@@ -18,6 +18,11 @@ const toY = (u, s = TL.scale) => {
 // Round book dates are estimates, so 760 BC is shown as 760, not 761.
 const bookYear = y => y <= 0 && y % 10 === 0 ? `${-y} BC` : fy(y);
 const evYear = e => { const c = crossYear(); if (c === 30) { if (e.id === 'cross' || e.id === 'pentecost') return 30; if (e.id === 'baptism') return 26; } return astro(e.year); };
+// Dark or light letters, whichever is easier to read on a bar of this colour.
+const inkOn = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  const L = .2126 * r + .7152 * g + .0722 * b; return (L + .05) ** 2 > 1.05 * .0547 ? '#0f130a' : '#ffffff';
+};
 const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };
 
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a'];
@@ -152,8 +157,7 @@ function viewTime(el) {
       }
       if (L.bars) for (const b of L.bars) if (vis(b.a, b.b)) {
         const a = Math.max(G, b.a - sx), e = Math.min(W, b.b - sx), w = e - a, n = Math.floor((w - 12) / 6.6), s = STREAMS[b.i];
-        const light = parseInt(b.c.slice(1, 3), 16) * .3 + parseInt(b.c.slice(3, 5), 16) * .59 + parseInt(b.c.slice(5), 16) * .11 > 125;
-        o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" fill="${light ? '#1e2417' : '#fffdf4'}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
+        o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
       }
       o.push('</g>');
     }

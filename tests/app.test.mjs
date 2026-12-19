@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {inkOn,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -101,4 +101,9 @@ test('index.html and sw.js carry the same version, so browsers load the newest f
   const html = fs.readFileSync('index.html', 'utf8'), v = fs.readFileSync('sw.js', 'utf8').match(/be-v(\d+)/)[1];
   const tags = html.match(/(src|href)="(js|css|data)\/[^"]+"/g); assert.ok(tags.length > 15);
   for (const x of tags) assert.ok(x.endsWith(`?v=${v}"`), x);
+});
+
+test('letters on every coloured bar are easy to read', () => {
+  const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  for (const s of A.STREAMS) { const a = lum(s[4]), b = lum(A.inkOn(s[4])); assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.5, s[3] + ' ' + s[4]); }
 });
