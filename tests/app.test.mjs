@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -59,10 +59,17 @@ test('every book has a story time that fits the Bible story', () => {
   for (const h of A.BSTORY) for (const [b] of h.tell) if (b !== 'Revelation') { const [x, y] = A.BOOK_STORY[A.bookId(b) - 1]; assert.ok(x <= h.b + 1 && y >= h.a - 1, `${b} in ${h.t}`); }
 });
 test('every title has a Bisaya line', () => {
-  const same = new Set(['Bhagavad Gita', 'Ang Dating Biblia (Tagalog)', 'Ang Biblia, Bugna (Cebuano)', 'New World Translation']);
-  const all = [...A.HISTORY, ...A.BSTORY, ...A.STORIES].map(x => x.en).concat(A.PHASES.map(p => p[0]), A.ERA_KEYS, Object.values(A.LAYERS));
+  const same = new Set(['Armageddon', 'Bhagavad Gita', 'Ang Dating Biblia (Tagalog)', 'Ang Biblia, Bugna (Cebuano)', 'New World Translation']);
+  const all = [...A.HISTORY, ...A.BSTORY, ...A.STORIES].map(x => x.en).concat(A.PHASES.map(p => p[0]), A.ERA_KEYS, A.ENDS.map(e => e.t), Object.values(A.LAYERS));
   assert.deepEqual(all.filter(s => !A.CEB[s] && !same.has(s)), []); assert.equal(A.CEB_CODES.length, 66); assert.equal(new Set(A.CEB_CODES).size, 66);
   A.setLang('ceb'); assert.equal(A.BSTORY[1].t, 'Ang Lunop ug ang mga nasod'); A.setLang('en'); assert.equal(A.BSTORY[1].t, 'The Flood and the nations');
+});
+test('the timeline ends with the Rapture, Tribulation, Armageddon and Millennium', () => {
+  assert.deepEqual(A.PHASES.slice(-4).map(p => p[0].split(' ·')[0]), ['Rapture', 'Tribulation', 'Armageddon', 'Millennium']);
+  assert.equal(A.PHASES.length, A.ERA_KEYS.length); assert.equal(A.PHASES.length, A.ERA_ART.length); assert.ok(A.ERA_ART.every(Boolean)); assert.equal(A.PHASES.at(-1)[2], A.T1);
+  A.PHASES.forEach((p, i) => { if (i) assert.equal(p[1], A.PHASES[i - 1][2]); });
+  for (const p of A.PROPHECIES.filter(p => p.done == null)) assert.equal(A.ENDS.filter(e => e.pr.includes(p.id)).length, 1, p.id);
+  for (const e of A.ENDS) for (const [b, c] of e.tell) for (const n of c.split('-')) assert.ok(+n <= A.BIBLE_BOOKS[A.bookId(b) - 1].counts.length, b);
 });
 test('Genesis lives add up as the text says', () => {
   const L = Object.fromEntries(A.GENLIVES.map(([n, b, l]) => [n, { b, d: b + l }]));

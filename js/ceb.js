@@ -50,7 +50,25 @@ Church|Iglesia
 Canon|Canon
 Dark Ages|Kangitngit
 Reformation|Repormasyon
-Future|Umaabot
+Rapture|Rapture
+Tribulation|Kagul-anan
+Armageddon|Armagedon
+Millennium|Milenyo
+Tribulation · 7 years|Kagul-anan · 7 ka tuig
+Millennium · 1,000 years|Milenyo · 1,000 ka tuig
+The Rapture|Ang Rapture
+The Tribulation|Ang Dakong Kagul-anan
+The Millennium|Ang Milenyo
+Time of each book|Panahon sa matag basahon
+Times|Panahon
+the Kingdom|Gingharian
+The years each book tells about|Mga tuig nga gisaysay sa basahon
+Each line shows the years the book tells about, in Bible order.|Ang matag linya nagpakita sa mga tuig nga gisaysay sa basahon, sumala sa han-ay sa Biblia.
+No dates set|Walay petsa
+No date given|Walay petsa
+7 years|7 ka tuig
+1,000 years|1,000 ka tuig
+End of the 7 years|Kataposan sa 7 ka tuig
 Creation · Patriarchs|Paglalang · Mga Patriarka
 Exodus · Judges|Paggawas · Mga Maghuhukom
 Exile · Return|Pagkabihag · Pagbalik
@@ -252,6 +270,7 @@ const ceb = s => LANG === 'ceb' && CEB[s] || s;
 const cebKey = (o, k) => { const en = o[k]; Object.defineProperty(o, k, { get: () => ceb(en), enumerable: true, configurable: true }); return en; };
 HISTORY.forEach(e => { e.en = cebKey(e, 'title'); });
 BSTORY.forEach(h => { h.en = cebKey(h, 't'); });
+ENDS.forEach(e => ['t', 'u', 'when'].forEach(k => cebKey(e, k)));
 STORIES.forEach(s => { s.en = cebKey(s, 't'); });
 PHASES.forEach(p => cebKey(p, 0));
 ERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));
