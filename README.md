@@ -16,23 +16,49 @@ Bible compilation/canon, dark-ages witnesses, Reformation,
 and modern events, connected to Daniel and Revelation prophecy
 with interpretation views labelled honestly.
 
-## Run the prototype
+## Run it
 
-Open `index.html` in a browser. No install needed.
+Open `index.html` in a browser. No install needed. Works on a
+computer and on a phone, upright (portrait) or sideways (landscape).
 
-- Click a stream, event, or book chip to open its lesson.
-- Click empty chart to read straight down that year:
-  what was happening at the same time, everywhere.
-- Zoom with the + / - buttons, search lessons, jump to
-  Abraham, Daniel, Reformation, Today, or Center the Cross.
+- **Timeline**: drag, pinch or use + and -. Tap an era picture to zoom
+  into it. Tap an empty place to read what happened that year.
+  Choose even eras or true years, AD 33 or AD 30, and the layers.
+- **Prophecy**: 50 animated drawings, 237 steps, with verses, dates
+  and the teaching view. Also one end-times chart.
+- **Bible**: KJV, Ang Dating Biblia, Bugna. Compare all three.
+  Tap a verse for cross references, prophecy, lessons and notes.
+- **Links**: 19,671 MySword cross references and about 376,000 from the
+  Treasury of Scripture Knowledge, as a moving map.
+- **History stories**: Jewish revolts and Masada, church fathers, how we
+  got our Bible, and how the Roman Catholic Church, Islam and the
+  Pentecostals began. Also how the King James Bible was checked, and how
+  the Adventists, Jehovah's Witnesses, Hinduism and Buddhism began.
+- **Calendar, terms, Hebrew and Greek, lessons, people, notes, search.**
+
+## Data
+
+`db/history.csv` (opens in Excel) and `db/prophecies.txt` are the files
+to edit. Then rebuild the app data and the SQLite database:
+
+    python tools/build-data.py ../Bible-Doodle-Studio/scripture/bible.sqlite
+
+Then add the larger cross-reference set (tsk.cmt.mybible.gz from
+mysword.info, unzipped):
+
+    python tools/build-tsk.py path/to/tsk.sqlite
+
+The build stops if a verse does not exist or an event has no source.
+Check everything (needs Node):
+
+    node --test tests/data.test.mjs tests/app.test.mjs
 
 ## Plan
 
-See [PLAN.md](PLAN.md) for the full plan, data sources
-(public-domain / CC-BY only), and honesty rules for dates
-and prophecy interpretation.
+See [PLAN.md](PLAN.md) for the full plan, data sources and honesty rules.
 
 ## Status
 
-Prototype v2 (2026-12-17). Sample data only; real data import
-is Phase 2 in the plan.
+v8 (2026-12-19), on branch `review/v8-prophecy-graphics`, waiting for
+the owner to test. Still open: full Strong's dictionary, lesson text, explanations in Tagalog
+and Cebuano.

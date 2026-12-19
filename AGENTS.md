@@ -23,3 +23,10 @@ Owner: Prexyll. Read PLAN.md before working.
 - GitHub calls sequentially; stop and report on rate limit.
 
 - Lesson source: owner lesson folder is the base; biblical/history teaching ONLY from Fundamental Baptist sources, labelled as that view. Never put private lesson-folder links in the repo.
+
+- Must open by double-click (file://): load data with script tags, never fetch().
+- Edit db/history.csv and db/prophecies.txt, then run tools/build-data.py. Do not edit data/history.js by hand.
+- Each prophecy step needs one drawing part in js/scenes.js. Run the tests in README.md.
+- Check portrait phone, landscape phone and computer sizes after any layout change.
+
+- After any change to js, css or data, raise the version in both `index.html` (`?v=`) and `sw.js` (`be-v`). A test checks they match.

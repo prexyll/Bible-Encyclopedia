@@ -1,0 +1,68 @@
+// Run: node --test tests/app.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
+const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
+const A = new Function(fake + files.map(read).join('\n') + ';return {ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+
+test('every verse reference in the app can be read', () => {
+  const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
+  for (const s of all) for (const r of s.split(';').filter(x => x.trim())) assert.ok(A.parseRef(r), r);
+  const bad = A.LESSONS.flatMap(l => l[6].filter(r => !A.parseRef(r)).map(r => `#${l[0]} ${r}`)); // typing or scan mistakes in the lesson files; the app hides them
+  console.log('lesson verses that do not exist:', bad.join(', ')); assert.ok(bad.length < 10);
+});
+test('reference names in other languages and short forms', () => {
+  for (const [s, b, c, v] of [['Jn 3:16', 43, 3, 16], ['1 cor 15:3-4', 46, 15, 3], ['Mga Awit 23', 19, 23, 0], ['Psalm 119:176', 19, 119, 176], ['Jude 3', 65, 1, 3], ['Song of Solomon 2:1', 22, 2, 1]]) { const r = A.parseRef(s); assert.deepEqual([r.b, r.c, r.v], [b, c, v], s); }
+  for (const s of ['John 99', 'John 3:99', 'hello', 'grace 5']) assert.equal(A.parseRef(s), null, s);
+});
+test('every cross reference is a real verse and is found from both sides', () => {
+  for (const [k, a] of Object.entries(A.MYSWORD_XREFS)) for (const x of [k, ...a]) { const r = A.unkey(x); assert.ok(r.b && r.v >= 1 && r.v <= A.BIBLE_BOOKS[r.b - 1].counts[r.c - 1], x); }
+  const out = A.crossOut(1, 1, 1)[0]; const back = [...A.crossBack(out.b, out.c, out.v), ...A.crossOut(out.b, out.c, out.v)];
+  assert.ok(back.some(r => r.b === 1 && r.c === 1 && r.v === 1));
+});
+test('every Treasury link is a real verse and is found from both sides', () => {
+  const cnt = A.BIBLE_BOOKS.map(b => b.counts), ok = (b, c, v) => cnt[b - 1]?.[c - 1] >= v && v > 0, D = {}; let n = 0;
+  for (let b = 1; b <= 66; b++) new Function('TSK_BOOK', read(`data/tsk/${b}.js`))((id, out, back) => { assert.equal(id, b); D[b] = { out, back }; });
+  for (const b in D) for (const k in D[b].out) {
+    const [c, v] = k.split(':'); assert.ok(ok(b, c, v));
+    for (const g of D[b].out[k]) for (const s of g[1].split(' ')) { n++; const r = A.tskRef(s); assert.ok(ok(r.b, r.c, r.v) && ok(r.b, r.c2, r.v2), s); assert.ok(` ${D[r.b].back[`${r.c}:${r.v}`]} `.includes(` ${b}.${c}.${v} `), `${b}.${k} ${s}`); }
+  }
+  assert.ok(n > 375000); assert.ok(D[27].out['9:24'] && D[45].out['3:23']);
+});
+test('history stories use real events in date order, and spelling help works', () => {
+  for (const s of A.STORIES) { const y = s.ev.map(id => { const e = A.HISTORY.find(h => h.id === id); assert.ok(e, id); return e.year; }); assert.deepEqual(y, [...y].sort((a, b) => a - b), s.id); assert.ok(!/NaN|undefined/.test(s.draw())); }
+  for (const [w, x] of [['macabian', 'Maccabean'], ['zelots', 'Zealots'], ['erasmuss', 'Erasmus'], ['massada', 'Masada']]) assert.ok(A.guess(w).includes(x), `${w}: ${A.guess(w)}`);
+  assert.equal(A.guess('masada').length, 0);
+});
+test('short end-times chart opens the right steps', () => {
+  const want = [/rapture/i, /covenant/i, /antichrist/i, /great tribulation/i, /armageddon/i, /thousand-year/i, /white throne/i];
+  A.ENDSHORT.forEach((s, i) => { assert.match(A.ENDTIMES[s[1]][0], want[i]); assert.ok(A.SCENES[s[2]]); });
+});
+test('links between records are real', () => {
+  const ids = new Set(A.PROPHECIES.map(p => p.id)), ls = new Set(A.LESSONS.map(l => l[0])), w = new Set(A.STRONGS.map(s => s[0]));
+  for (const x of A.TERMS) { if (x.p) assert.ok(ids.has(x.p), x.t); x.l?.forEach(n => assert.ok(ls.has(n), `${x.t} lesson ${n}`)); x.w?.forEach(n => assert.ok(w.has(n), `${x.t} ${n}`)); }
+  for (const e of A.ENDTIMES) assert.ok(ids.has(e[3]), e[0]);
+  for (const s of A.STREAMS) assert.ok(A.STREAM_INFO[s[5]], s[5]);
+  for (const k in A.STREAM_INFO) if (A.STREAM_INFO[k].pr) assert.ok(ids.has(A.STREAM_INFO[k].pr), k);
+  for (const e of A.HISTORY) if (e.prophecy) assert.ok(ids.has(e.prophecy), e.id);
+  assert.equal(A.BOOK_DATES.length, 66); A.BOOK_DATES.forEach((b, i) => assert.equal(A.bookId(b[0]), i + 1));
+});
+test('both timeline scales keep order and turn back to the same year', () => {
+  for (const s of ['era', 'true']) { let last = -1; for (let y = A.T0; y <= A.T1; y += 7) { const u = A.toU(y, s); assert.ok(u > last); last = u; assert.ok(Math.abs(A.toY(u, s) - y) < 1e-6); } }
+  assert.equal(A.fy(A.astro(-1)), '1 BC'); assert.equal(A.fy(A.astro(1)), 'AD 1'); assert.equal(A.astro(1) - A.astro(-1), 1);
+});
+test('Jewish calendar agrees with the system calendar, AD 1600 to 2200', () => {
+  const f = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), name = { Tishri: 'Tishri', Heshvan: 'Cheshvan', Tevet: 'Tevet', Shevat: 'Shevat', 'Adar II': 'Adar II', Tamuz: 'Tammuz' };
+  for (let j = A.Cal.gregToJdn(1600, 1, 1); j < A.Cal.gregToJdn(2200, 1, 1); j += 13) {
+    const g = A.Cal.jdnToGreg(j), p = Object.fromEntries(f.formatToParts(Date.UTC(g.y, g.m - 1, g.d)).map(x => [x.type, x.value])), h = A.Cal.jdnToHeb(j);
+    assert.equal(`${h.d} ${A.Cal.monthName(h.y, h.m)} ${h.y}`, `${p.day} ${name[p.month] || p.month} ${p.year}`);
+  }
+  const x = A.Cal.julToJdn(33, 4, 3); assert.equal(A.Cal.weekday(x), 5); assert.deepEqual(A.Cal.jdnToJul(x), { y: 33, m: 4, d: 3 });
+});
+test('index.html and sw.js carry the same version, so browsers load the newest files', () => {
+  const html = fs.readFileSync('index.html', 'utf8'), v = fs.readFileSync('sw.js', 'utf8').match(/be-v(\d+)/)[1];
+  const tags = html.match(/(src|href)="(js|css|data)\/[^"]+"/g); assert.ok(tags.length > 15);
+  for (const x of tags) assert.ok(x.endsWith(`?v=${v}"`), x);
+});

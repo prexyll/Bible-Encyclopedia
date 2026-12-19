@@ -1,0 +1,214 @@
+// Shared helpers: language, verse references, Bible loading, details panel, saved notes.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast(t('nosave')); return false; } },
+};
+
+// ---------- Language ----------
+const EDITIONS = { KJV: 'King James (English)', ADB: 'Ang Dating Biblia (Tagalog)', BUGNA: 'Ang Biblia, Bugna (Cebuano)' };
+const LANG_ED = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
+const UI = {
+  en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', notes: 'My notes', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', bookmark: 'Bookmark', note: 'Note', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '' },
+  tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', notes: 'Mga tala ko', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Tala', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag. Ang mga talata ay nasa Tagalog.' },
+  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', notes: 'Akong mga nota', about: 'Mahitungod niini', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Nota', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
+};
+let LANG = (() => { let s; try { s = localStorage.getItem('be-lang'); } catch {} if (UI[s]) return s; const n = (navigator.language || '').toLowerCase(); return n.startsWith('ceb') ? 'ceb' : /^(tl|fil)/.test(n) ? 'tl' : 'en'; })();
+const t = k => UI[LANG][k] ?? UI.en[k] ?? k;
+const ED = () => LANG_ED[LANG];
+const langNote = () => t('english') ? `<p class="hint">${t('english')}</p>` : '';
+
+// ---------- Years. Data uses -4 for 4 BC; maths uses 1 BC = 0 ----------
+const astro = y => y < 0 ? y + 1 : y;
+const fy = a => { a = Math.round(a); return a <= 0 ? `${1 - a} BC` : `AD ${a}`; };
+const crossYear = () => store.get('be-cross', 33);
+const fromCross = a => { const d = Math.round(a) - crossYear(); return d === 0 ? 'the year of the Cross' : `${Math.abs(d)} year${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'before' : 'after'} the Cross`; };
+
+// ---------- Verse references ----------
+const CODES = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(' ');
+const EXTRA = { psalm: 19, 'song of songs': 22, ex: 2, jn: 43, mt: 40, mk: 41, lk: 42, rm: 45, jas: 59, phil: 50, php: 50, pr: 20, dt: 5, is: 23, '1 kings': 11, '2 kings': 12, jgs: 7, jud: 65, apoc: 66 };
+const BOOK_ID = (() => {
+  const m = new Map();
+  const add = (n, id) => { n = n.toLowerCase(); if (!m.has(n)) m.set(n, id); };
+  BIBLE_BOOKS.forEach((b, i) => { for (const e in EDITIONS) add(b[e], b.id); add(CODES[i], b.id); add(CODES[i].replace(/^(\d)/, '$1 '), b.id); });
+  Object.entries(EXTRA).forEach(([k, v]) => add(k, v));
+  return m;
+})();
+const squash = s => s.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+function bookId(name) {
+  const n = squash(name);
+  if (BOOK_ID.has(n)) return BOOK_ID.get(n);
+  if (n.length < 2) return null;
+  for (const [k, id] of BOOK_ID) if (k.startsWith(n)) return id;
+  return null;
+}
+const bookName = (id, ed = ED()) => BIBLE_BOOKS[id - 1][ed];
+const pad = ([b, c, v]) => b * 1e6 + c * 1e3 + (v || 0);
+// "Daniel 9:24-27" -> {b,c,v,c2,v2}; whole chapters have v = 0
+function parseRef(s) {
+  const m = String(s).trim().replace(/[–—]/g, '-').match(/^((?:[1-3]\s*)?[A-Za-zÀ-ÿñÑ' .]+?)\.?\s*(\d+)(?:\s*[:.]\s*(\d+)(?:\s*-\s*(?:(\d+):)?(\d+))?|\s*-\s*(\d+))?$/);
+  if (!m) return null;
+  const b = bookId(m[1]); if (!b) return null;
+  const counts = BIBLE_BOOKS[b - 1].counts; let c = +m[2], v = +(m[3] || 0);
+  if (counts.length === 1 && !v && c > 1) { v = c; c = 1; }
+  if (c < 1 || c > counts.length || v > counts[c - 1]) return null;
+  const c2 = +(m[4] || m[6] || c), v2 = +(m[5] || 0) || v;
+  if (c2 < c || c2 > counts.length) return null;
+  return { b, c, v, c2, v2 };
+}
+const refName = r => `${bookName(r.b)} ${r.c}${r.v ? ':' + r.v : ''}${r.c2 !== r.c ? (r.v ? `-${r.c2}:${r.v2}` : `-${r.c2}`) : r.v2 > r.v ? '-' + r.v2 : ''}`;
+const refUrl = r => `#/bible/${r.b}/${r.c}${r.v ? '/' + r.v : ''}`;
+const refLink = (r, label) => `<a class="ref" data-ref="${r.b}.${r.c}.${r.v}.${r.c2}.${r.v2}" href="${refUrl(r)}">${esc(label || refName(r))}</a>`;
+const refList = s => String(s).split(';').map(x => parseRef(x)).filter(Boolean);
+const refLinks = s => refList(s).map(r => refLink(r)).join(' ');
+// turn verse names inside a sentence into links
+const linkify = s => esc(s).replace(/\b((?:[1-3] )?[A-Z][a-z]+(?: of Solomon)?) (\d+(?::\d+(?:-\d+(?::\d+)?)?|(?:-\d+)?))(?![\d:])/g, (all, b, n) => { const r = /^(AD|BC|Lesson|Year|About|Born|Died)$/.test(b) ? null : parseRef(`${b} ${n}`); return r ? refLink(r, all) : all; });
+const keyOf = (b, c, v) => `${CODES[b - 1]}.${c}.${v}`;
+const unkey = k => { const [x, c, v] = k.split('.'); const b = CODES.indexOf(x) + 1; return { b, c: +c, v: +v, c2: +c, v2: +v }; };
+const covers = (r, b, c, v) => r.b === b && pad([b, c, v]) >= pad([r.b, r.c, r.v]) && pad([b, c, v]) <= (r.v ? pad([r.b, r.c2, r.v2]) : pad([r.b, r.c2, 999]));
+
+// ---------- Bible text, one small file per book ----------
+const bibleCache = {}, bibleWait = {};
+function BE_BOOK(ed, id, chapters) { bibleCache[`${ed}/${id}`] = chapters; }
+function loadBook(ed, id) {
+  const k = `${ed}/${id}`;
+  if (bibleCache[k]) return Promise.resolve(bibleCache[k]);
+  return bibleWait[k] ||= new Promise((ok, bad) => {
+    const s = document.createElement('script'); s.src = `data/bible/${k}.js`;
+    s.onload = () => { s.remove(); bibleCache[k] ? ok(bibleCache[k]) : bad(new Error(k)); };
+    s.onerror = () => { s.remove(); delete bibleWait[k]; bad(new Error(`Could not load ${k}`)); };
+    document.head.append(s);
+  });
+}
+async function verses(r, ed = ED(), max = 12) {
+  const bk = await loadBook(ed, r.b), out = [];
+  for (let c = r.c; c <= r.c2; c++) {
+    const last = r.v ? (c === r.c2 ? r.v2 : bk[c - 1].length) : bk[c - 1].length;
+    for (let v = c === r.c ? r.v || 1 : 1; v <= last; v++) { if (out.length >= max) return Object.assign(out, { more: true }); out.push({ c, v, t: bk[c - 1][v - 1] }); }
+  }
+  return out;
+}
+const verseHtml = (vs, r) => vs.map(x => `<p class="vs"><sup>${r.c !== r.c2 ? x.c + ':' : ''}${x.v}</sup> ${esc(x.t)}</p>`).join('') + (vs.more ? '<p class="hint">The passage continues. Open it in the Bible.</p>' : '');
+// fill every <div data-verse="..."> under el
+async function fillVerses(el) {
+  await Promise.all($$('[data-verse]', el).map(async d => {
+    const r = refFromData(d.dataset.verse);
+    try { d.innerHTML = verseHtml(await verses(r, d.dataset.ed || ED(), +d.dataset.max || 12), r); } catch { d.innerHTML = '<p class="hint">This Bible text could not be loaded.</p>'; }
+  }));
+}
+const refData = r => [r.b, r.c, r.v, r.c2, r.v2].join('.');
+const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); return { b, c, v: v || 0, c2: c2 || c, v2: v2 || v || 0 }; };
+
+// ---------- Cross references, both directions ----------
+let backIndex;
+const crossOut = (b, c, v) => (MYSWORD_XREFS[keyOf(b, c, v)] || []).map(unkey);
+function crossBack(b, c, v) {
+  if (!backIndex) { backIndex = new Map(); for (const k in MYSWORD_XREFS) for (const x of MYSWORD_XREFS[k]) { if (!backIndex.has(x)) backIndex.set(x, []); backIndex.get(x).push(k); } }
+  const out = new Set(MYSWORD_XREFS[keyOf(b, c, v)] || []);
+  return (backIndex.get(keyOf(b, c, v)) || []).filter(k => !out.has(k)).map(unkey);
+}
+// Treasury of Scripture Knowledge: one file per book, loaded when needed
+const tskCache = {}, tskWait = {};
+function TSK_BOOK(b, out, back) { tskCache[b] = { out, back }; }
+function loadTsk(b) {
+  if (tskCache[b]) return Promise.resolve(tskCache[b]);
+  return tskWait[b] ||= new Promise((ok, bad) => {
+    const s = document.createElement('script'); s.src = `data/tsk/${b}.js`;
+    const fail = () => { delete tskWait[b]; bad(new Error(`Could not load links for book ${b}`)); };
+    s.onload = () => tskCache[b] ? ok(tskCache[b]) : fail(); s.onerror = fail; document.head.append(s);
+  });
+}
+const tskRef = s => { const [a, z] = s.split('-'), [b, c, v] = a.split('.').map(Number), [c2, v2] = z ? z.split('.').map(Number) : [c, v]; return { b, c, v, c2, v2 }; };
+const same = r => `${r.b}.${r.c}.${r.v}`;
+// groups: [words of the verse, refs]. back: verses that point here.
+const tskOut = (d, c, v) => (d.out[`${c}:${v}`] || []).map(([w, r]) => [w, r.split(' ').map(tskRef)]);
+const tskBack = (d, c, v) => (d.back[`${c}:${v}`] || '').split(' ').filter(Boolean).map(tskRef);
+// One list for the map: links also in MySword's short set, or that point both ways, come first.
+async function allLinks(b, c, v) {
+  const d = await loadTsk(b), o = tskOut(d, c, v).flatMap(g => g[1]), i = tskBack(d, c, v), mo = crossOut(b, c, v), mi = crossBack(b, c, v);
+  const inI = new Set(i.map(same)), inO = new Set(o.map(same)), m = new Set([...mo, ...mi].map(same));
+  const join = (first, rest, other) => { const seen = new Set(); return [...first, ...rest].filter(r => !seen.has(same(r)) && seen.add(same(r))).map((r, n) => ({ ...r, n, s: (m.has(same(r)) ? 2 : 0) + (other.has(same(r)) ? 1 : 0) })).sort((x, y) => y.s - x.s || x.n - y.n); };
+  const out = join(mo, o, inI), outSet = new Set(out.map(same));
+  return { out, back: join(mi, i, inO).filter(r => !outSet.has(same(r))), groups: tskOut(d, c, v) };
+}
+const groupHtml = (gs, url) => gs.map(([w, rs]) => `<p class="tg">${w ? `<b>${esc(w)}</b>` : ''}${rs.map(r => url ? `<a class="ref" href="${url(r)}">${esc(refName(r))}</a>` : refLink(r)).join(' ')}</p>`).join('');
+const prophecyRefs = PROPHECIES.map(p => ({ p, refs: p.steps.flatMap((s, i) => refList(s.r).map(r => ({ r, i }))) }));
+const propheciesAt = (b, c, v) => prophecyRefs.filter(x => x.refs.some(y => y.r.v && covers(y.r, b, c, v))).map(x => x.p);
+const lessonRefs = LESSONS.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) }));
+const lessonsAt = (b, c, v) => lessonRefs.filter(x => x.refs.some(r => covers(r, b, c, v))).map(x => x.l);
+const termRefs = TERMS.map(x => ({ x, refs: refList(x.r) }));
+const termsAt = (b, c, v) => termRefs.filter(y => y.refs.some(r => covers(r, b, c, v))).map(y => y.x);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pTitle = p => p[LANG] || p.en;
+const PGROUPS = { messiah: 'Messiah', nations: 'Nations and Israel', daniel: 'Daniel', church: 'Church', revelation: 'Revelation', end: 'Last things' };
+const pById = id => PROPHECIES.find(p => p.id === id);
+const pThumb = p => `<a class="pcard" href="#/prophecy/${p.id}"><span class="pic">${Art.svg(SCENES[p.id]())}</span><b>${esc(pTitle(p))}</b><span class="tag ${p.status}">${t(p.status)}</span></a>`;
+const pChip = p => `<a class="chip" href="#/prophecy/${p.id}">${esc(pTitle(p))}</a>`;
+const lChip = l => `<a class="chip" href="#/study/lesson/${l[0]}">#${l[0]} ${esc(l[1])}</a>`;
+
+// All 66 books as buttons. f(id) gives the attributes of one button or link.
+const bookGrid = (tag, f, on) => [['Old Testament', 1, 39], ['New Testament', 40, 66]].map(([h, a, z]) => `<h3>${h} (${z - a + 1})</h3><div class="books66">${BIBLE_BOOKS.slice(a - 1, z).map(b => `<${tag} class="${b.id < 40 ? 'ot' : 'nt'}" ${f(b.id)} ${b.id === on ? 'aria-current="true"' : ''}>${esc(b[ED()])}</${tag}>`).join('')}</div>`).join('');
+
+// ---------- Details panel ----------
+let panelFrom = null;
+function openPanel(html, { focus = true } = {}) {
+  const p = $('#panel'); if (p.hidden) panelFrom = document.activeElement;
+  p.hidden = false; document.body.classList.add('has-panel');
+  const b = $('#pbody'); b.innerHTML = html; b.scrollTop = 0; fillVerses(b);
+  if (focus) b.focus({ preventScroll: true });
+}
+function closePanel() {
+  const p = $('#panel'); if (p.hidden) return;
+  const inside = p.contains(document.activeElement);
+  p.hidden = true; document.body.classList.remove('has-panel');
+  document.dispatchEvent(new Event('panelclosed'));
+  if (inside && panelFrom?.isConnected) panelFrom.focus({ preventScroll: true });
+}
+let toastTimer;
+function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('on'), 2600); }
+
+// ---------- Notes: {"43.3.16": {b:1, n:"text", at:ms}} ----------
+const notes = () => store.get('be-notes', {});
+function setNote(k, change) {
+  const all = notes(), n = { ...all[k], ...change, at: Date.now() };
+  if (!n.b && !n.n) delete all[k]; else all[k] = n;
+  return store.set('be-notes', all);
+}
+
+// Panel for one verse or passage
+function versePanel(r) {
+  const one = r.v && r.c === r.c2 && r.v === r.v2;
+  const list = (title, html) => html ? `<h3>${title}</h3>${html}` : '';
+  const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
+  const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
+  const k = `${r.b}.${r.c}.${r.v}`, n = notes()[k] || {};
+  const pr = r.v ? propheciesAt(r.b, r.c, r.v) : [], ls = r.v ? lessonsAt(r.b, r.c, r.v) : [], ts = r.v ? termsAt(r.b, r.c, r.v) : [];
+  openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
+    <div class="row"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
+    ${r.v ? `<div class="notebox"><button class="btn" data-mark="${k}" aria-pressed="${!!n.b}">★ ${t('bookmark')}</button>
+    <label>${t('note')}<textarea data-note="${k}" rows="2">${esc(n.n || '')}</textarea></label><button class="btn" data-savenote="${k}">${t('save')}</button></div>` : ''}
+    ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
+    ${list(t('prophecy'), pr.map(pChip).join(''))}
+    ${list(`${t('related')} (${out.length})`, out.length ? `<ul class="xl">${rows(out)}</ul>` : '')}
+    ${r.v ? '<div id="tsk"></div>' : ''}
+    ${list(`Verses that point here (${back.length})`, back.length ? `<ul class="xl">${rows(back.slice(0, 12))}</ul>${back.length > 12 ? `<p class="hint">${back.length - 12} more on the connection map.</p>` : ''}` : '')}
+    ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
+    ${list(t('lessons'), ls.map(lChip).join(''))}`);
+  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = `<h3>Treasury of Scripture Knowledge (${n})</h3><p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`; }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
+}
+async function copyRef(r) {
+  const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? 'Copied' : 'Copy is blocked in this browser'); }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-ref],[data-mark],[data-savenote],[data-copy]'); if (!a || e.ctrlKey || e.metaKey) return;
+  const d = a.dataset;
+  if (d.ref) { e.preventDefault(); versePanel(refFromData(d.ref)); }
+  else if (d.copy) copyRef(refFromData(d.copy));
+  else if (d.mark) { const on = !notes()[d.mark]?.b; if (setNote(d.mark, { b: on ? 1 : 0 })) { a.setAttribute('aria-pressed', on); document.dispatchEvent(new Event('noteschanged')); } }
+  else if (setNote(d.savenote, { n: $(`[data-note="${d.savenote}"]`).value.trim() })) { toast('Note saved'); document.dispatchEvent(new Event('noteschanged')); }
+});

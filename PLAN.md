@@ -388,3 +388,23 @@ Armageddon; Second Coming; Judgment of Nations; Satan
 bound; Millennium 1,000y; Satan released; Great White
 Throne; New Heavens/Earth/Jerusalem. Added End Times panel
 23 steps linked to owner lessons.
+
+v8 rebuild (2026-12-19): index.html is now a small shell; code is in
+js/, data in data/, source tables in db/. History and Bible database
+(SQLite) built by tools/build-data.py. 50 prophecies drawn as our own
+animated graphics. Timeline redrawn at real positions, no stretched
+text, no overlaps. MySword cross references joined to the reader and
+the connection map. Portrait and landscape phone layouts.
+Daniel: page references to Larkin, The Book of Daniel (1929), selected
+pages only; where his dates differ, both are shown.
+TSK added 2026-12-19: about 376,000 links with the words they belong
+to, from the public-domain Treasury of Scripture Knowledge module.
+Only links and those words are kept, not the commentary notes.
+Open: full Strong's, lesson text, Answers Book Vol 2 (2 files),
+explanations in Tagalog and Cebuano, MySword licence check,
+owner check of Tagalog and Cebuano titles.
+
+Licence check (2026-12-19): the Treasury is a public-domain work. The
+MySword licence covers all its downloads and says not to host its
+official files. The app holds only verse pairs from them. Owner to ask
+MySword for a clear yes. The owner approved the merge to main.

@@ -1,0 +1,604 @@
+# Prophecy database. One block per prophecy; edit freely, then run tools/build-data.py
+# @ id | group | status (fulfilled, partly, future) | year given | year fulfilled (blank = future) | lesson numbers
+# en/tl/ceb = title, sum = short meaning, view = how other Christians read it
+# src = book reference, with a note where its dates differ from this app
+# - step title | Bible refs | explanation | when / match
+# Years: negative = BC. Teaching view: Fundamental Baptist, dispensational. No dates are set for future events.
+
+@ seed | messiah | partly | -4004 | 33 | 2,118
+en: The Seed of the Woman
+tl: Ang Binhi ng Babae
+ceb: Ang Binhi sa Babaye
+sum: The first promise of the Saviour. The serpent wounds His heel, but He crushes the serpent's head.
+view: Most Christians agree that this points to Christ. Jewish readers usually see mankind's struggle with evil.
+- The serpent deceives | Genesis 3:1-5; Revelation 12:9 | Satan speaks through the serpent and brings sin into the garden. | In the beginning
+- The seed of the woman | Genesis 3:15; Galatians 4:4 | The Saviour will come as the woman's seed, pointing to the virgin birth. | Born about 4 BC
+- His heel is bruised | Isaiah 53:5; Colossians 2:14-15 | At the Cross Christ is wounded for us, but not defeated. | AD 33
+- The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | Christ broke Satan's power at the Cross. The final sentence is still to come. | Won at the Cross, finished in the future
+
+@ abraham | messiah | partly | -2091 | 33 | 109,118
+en: The Promise to Abraham
+tl: Ang Pangako kay Abraham
+ceb: Ang Saad kang Abraham
+sum: God promises Abraham a land, a seed like the stars, and a blessing for all nations.
+view: Covenant theology sees the Church as receiving the land promise spiritually. This app's lessons teach that God still keeps it with Israel.
+- A great nation | Genesis 12:2; Genesis 15:5 | Abraham had no child, yet God promised seed like the stars. | Isaac, then Israel
+- A land | Genesis 15:18; Genesis 17:8 | God gives the land as an everlasting possession. | Partly under Joshua, fully in the Kingdom
+- All nations blessed | Genesis 12:3; Galatians 3:16 | The promised seed is Christ, who saves people from every nation. | AD 33 to today
+
+@ passover | messiah | fulfilled | -1446 | 33 | 9,37
+en: The Passover Lamb
+tl: Ang Kordero ng Paskua
+ceb: Ang Kordero sa Pasko
+sum: A spotless lamb died and its blood on the door saved the house. It pictures Christ our Passover.
+view: Widely agreed. The New Testament itself makes this match.
+- A lamb without blemish | Exodus 12:5; 1 Peter 1:19 | The lamb had to be perfect. Christ had no sin. | AD 33
+- Blood on the door | Exodus 12:7; Exodus 12:13 | God passed over every house under the blood. | Saved by His blood
+- No bone broken | Exodus 12:46; John 19:36 | The lamb's bones were kept whole. The soldiers did not break Jesus' legs. | AD 33
+- Christ our Passover | John 1:29; 1 Corinthians 5:7 | John calls Jesus the Lamb of God. He died at Passover. | AD 33
+
+@ brazen | messiah | fulfilled | -1407 | 33 | 17
+en: The Brass Serpent Lifted Up
+tl: Ang Tansong Ahas
+ceb: Ang Halas nga Tumbaga
+sum: Bitten people looked at the serpent on the pole and lived. So whoever believes in the lifted-up Son has eternal life.
+view: Widely agreed. Jesus explains it Himself in John 3.
+- The deadly bite | Numbers 21:6; Romans 6:23 | Sin, like the serpents' bite, brings death. | All have sinned
+- Lifted on a pole | Numbers 21:8-9 | God gave one remedy: look and live. | About 1407 BC
+- The Son lifted up | John 3:14-15; John 12:32-33 | Jesus says He must be lifted up in the same way. | AD 33
+- Look and live | John 3:16; Isaiah 45:22 | Not works, only faith in the One lifted up. | Today
+
+@ sceptre | messiah | partly | -1859 | -4 | 118
+en: The Sceptre, the Star and David's Throne
+tl: Ang Setro, ang Bituin at ang Trono ni David
+ceb: Ang Setro, ang Bitoon ug ang Trono ni David
+sum: The King will come from Judah, from Jacob, and from David's own family.
+view: Agreed that it points to Messiah. Some see David's throne as Christ's rule in heaven now; our lessons teach a future rule from Jerusalem.
+- Sceptre of Judah | Genesis 49:10; Hebrews 7:14 | The right to rule stays with the tribe of Judah until He comes. | Jesus is of Judah
+- Star out of Jacob | Numbers 24:17; Revelation 22:16 | Balaam sees a king far away in time. | Jesus, the bright and morning star
+- Throne of David | 2 Samuel 7:12-16; Luke 1:32-33 | David's throne is promised for ever. | Reign still future
+- The righteous Branch | Jeremiah 23:5-6; Isaiah 11:1-2 | A living branch grows from David's cut-down family tree. | First and second comings
+
+@ virgin | messiah | fulfilled | -734 | -4 | 15,118
+en: Born of a Virgin in Bethlehem
+tl: Isinilang ng Birhen sa Betlehem
+ceb: Natawo sa Ulay sa Betlehem
+sum: Isaiah gives the manner of His birth and Micah gives the town, about 700 years before.
+view: Matthew applies both to Jesus. Some scholars also see a first sign in Isaiah's own day.
+- A virgin shall conceive | Isaiah 7:14; Matthew 1:22-23 | His name is Immanuel, God with us. | About 4 BC
+- Born in Bethlehem | Micah 5:2; Matthew 2:1-6 | The ruler comes from the small town of Bethlehem. | About 4 BC
+- A child born, a Son given | Isaiah 9:6-7; Luke 2:11 | A human child who is also the mighty God. | Born, and will reign
+- Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. | About 4 BC
+
+@ donkey | messiah | fulfilled | -518 | 33 | 118
+en: The King on a Colt, Sold for Thirty Pieces
+tl: Ang Haring Nakasakay sa Asno
+ceb: Ang Hari nga Nagsakay sa Asno
+sum: Zechariah saw the King arrive humbly, then be valued at the price of a slave.
+view: Widely agreed, since the Gospels quote it.
+- Lowly, riding on a colt | Zechariah 9:9; Matthew 21:4-5 | He comes in peace, not on a war horse. | Triumphal entry
+- Hosanna | Psalms 118:25-26; Matthew 21:9 | The crowd welcomes Him with palm branches. | Triumphal entry
+- Thirty pieces of silver | Zechariah 11:12-13; Matthew 26:15 | Judas sells Him for the exact price. | AD 33
+- The potter's field | Zechariah 11:13; Matthew 27:5-7 | The money is thrown down in the Temple and buys the potter's field. | AD 33
+
+@ cross | messiah | fulfilled | -1000 | 33 | 2,118
+en: Psalm 22: the Cross Seen Before
+tl: Awit 22: Ang Krus na Nakita Noon Pa
+ceb: Salmo 22: Ang Krus nga Nakita Na Daan
+sum: David describes the Crucifixion about a thousand years before it happened.
+view: Christians agree it is fulfilled in Christ. Jewish readers see David's or Israel's own suffering.
+- Forsaken | Psalms 22:1; Matthew 27:46 | Jesus cries out the first line of the psalm. | AD 33
+- They mock Him | Psalms 22:7-8; Matthew 27:39-43 | The rulers use almost the same words. | AD 33
+- Hands and feet pierced | Psalms 22:16; John 20:25 | Written long before Rome used crucifixion. | AD 33
+- Lots for His clothes | Psalms 22:18; John 19:23-24 | Soldiers gamble for His coat. | AD 33
+- The ends of the world turn | Psalms 22:27; Psalms 22:31 | The psalm ends in victory: he hath done this. | The gospel goes out
+
+@ servant | messiah | fulfilled | -700 | 33 | 2,118
+en: Isaiah 53: the Suffering Servant
+tl: Isaias 53: Ang Nagdurusang Lingkod
+ceb: Isaias 53: Ang Nag-antos nga Alagad
+sum: The Servant takes our sin, dies in silence, and lives again. A full Isaiah scroll copied before Christ was found at Qumran.
+view: The New Testament applies it to Jesus. Many Jewish readers see the nation of Israel.
+- Despised and rejected | Isaiah 53:3; John 1:11 | His own people do not receive Him. | His ministry
+- Wounded for us | Isaiah 53:5-6; 1 Peter 2:24 | The LORD lays on Him the sin of us all. | AD 33
+- Silent like a lamb | Isaiah 53:7; Matthew 27:12-14 | He does not defend Himself. | AD 33
+- With the rich in His death | Isaiah 53:9; Matthew 27:57-60 | Joseph of Arimathaea gives his own new tomb. | AD 33
+- He shall prolong His days | Isaiah 53:10-11; Revelation 1:18 | After death He lives and makes many righteous. | The Resurrection
+
+@ resurrection | messiah | fulfilled | -1000 | 33 | 5,112
+en: He Is Risen: Psalm 16 and Jonah
+tl: Siya'y Nagbangon: Awit 16 at Jonas
+ceb: Nabanhaw Siya: Salmo 16 ug Jonas
+sum: God's Holy One will not decay in the grave. Jonah's three days in the fish are the sign.
+view: The Resurrection is agreed by all who hold the faith. The weekday of the Crucifixion is debated: many teach Friday, while others teach Wednesday because of the three nights.
+- Jonah in the fish | Jonah 1:17; Matthew 12:40 | Jesus says this is the sign of His own burial. | Three days and three nights
+- Not left in the grave | Psalms 16:10; Acts 2:29-32 | David died and decayed, so he spoke of Christ. | AD 33
+- The stone rolled away | Matthew 28:2-6 | The tomb is empty. | First day of the week
+- Firstfruits of the dead | 1 Corinthians 15:20-23 | Because He lives, His people will rise too. | Our future
+
+@ feasts | messiah | partly | -1446 | 33 | 9
+en: The Seven Feasts of the LORD
+tl: Ang Pitong Kapistahan ng Panginoon
+ceb: Ang Pito ka Pista sa Ginoo
+sum: Four spring feasts match Christ's first coming. Three autumn feasts point forward to Israel's future.
+view: The spring matches are widely agreed. The autumn matches are dispensational teaching, and teachers differ on details.
+- Passover | Leviticus 23:5; 1 Corinthians 5:7 | The Lamb is slain. | The Cross
+- Unleavened Bread | Leviticus 23:6; 1 Corinthians 5:8 | Bread without leaven pictures Christ without sin, in the grave. | His burial
+- Firstfruits | Leviticus 23:10-11; 1 Corinthians 15:20 | The first sheaf of harvest is lifted up. | The Resurrection
+- Pentecost | Leviticus 23:15-16; Acts 2:1-4 | Fifty days later the Spirit comes. | The Church age
+- Trumpets | Leviticus 23:24; Matthew 24:31 | A trumpet calls Israel together. | Future regathering
+- Atonement | Leviticus 23:27; Zechariah 12:10 | Israel mourns and turns to the One they pierced. | Future
+- Tabernacles | Leviticus 23:34; Zechariah 14:16 | God dwells with His people in joy. | The Kingdom
+
+@ nineveh | nations | fulfilled | -650 | -612 | 2
+en: Nineveh Shall Be Laid Waste
+tl: Ang Pagkawasak ng Ninive
+ceb: Ang Pagkalaglag sa Ninive
+sum: Nahum and Zephaniah foretell the end of the strongest city on earth.
+view: Widely agreed. Historians accept the fall in 612 BC; how far water helped is debated.
+- The bloody city | Nahum 3:1; Nahum 1:3 | God is slow to anger, but does not clear the wicked. | Assyria at its height
+- The river gates opened | Nahum 2:6; Nahum 1:8 | Nahum speaks of water and opened gates. | 612 BC
+- Empty and waste | Nahum 2:10; Zephaniah 2:13-15 | The great city becomes a place for animals. | A ruin by Mosul, Iraq
+
+@ tyre | nations | partly | -586 | -332 | 2
+en: Tyre Thrown Into the Sea
+tl: Ang Tiro ay Itinapon sa Dagat
+ceb: Ang Tiro Gitambog sa Dagat
+sum: Many nations come like waves. Tyre's stones and dust are laid in the water.
+view: Believers see Nebuchadnezzar, then Alexander. Critics note that the island city lived on and a town stands there today.
+- Many nations like waves | Ezekiel 26:3 | Not one army but wave after wave. | From about 585 BC
+- Nebuchadnezzar comes | Ezekiel 26:7-11; Ezekiel 29:18 | He besieges Tyre for about thirteen years. | About 585-573 BC
+- Stones in the water | Ezekiel 26:12 | Alexander scrapes up the old city to build a road to the island. | 332 BC
+- A place to spread nets | Ezekiel 26:5; Ezekiel 26:14 | The bare rock becomes a place for fishermen. | Seen by later travellers
+
+@ seventy | nations | fulfilled | -605 | -538 | 10
+en: Seventy Years in Babylon
+tl: Pitumpung Taon sa Babilonia
+ceb: Kapitoan ka Tuig sa Babilonia
+sum: Jeremiah gives the exact length of the captivity before it ends.
+view: Widely agreed. Some count 605 to 536 BC, and others count the Temple's ruin from 586 to 516 BC.
+src: Larkin, The Book of Daniel (1929), pp. 183-184, uses 606 BC for the captivity and 536 BC for the decree of Cyrus. Most historians today use 605 and 538 BC.
+- Captives leave Jerusalem | Jeremiah 25:9-11; Daniel 1:1-2 | Nebuchadnezzar takes the first captives. | 605 BC
+- The land rests | 2 Chronicles 36:20-21; Leviticus 26:34 | The land keeps the Sabbath years it was owed. | 70 years
+- Daniel reads the promise | Daniel 9:2; Jeremiah 29:10 | He counts the years and prays. | About 539 BC
+- They come home | Ezra 1:1-3; Psalms 126:1-2 | God brings them back as He said. | 538-536 BC
+
+@ cyrus | nations | fulfilled | -700 | -539 | 2
+en: Cyrus Named Before His Birth
+tl: Si Ciro ay Pinangalanan Bago Isilang
+ceb: Si Ciro Ginganlan Una pa Matawo
+sum: Isaiah names the king who will open Babylon's gates and free the Jews.
+view: Believers take it as written about 150 years before. Many critical scholars date this part of Isaiah later.
+- Called by name | Isaiah 44:28; Isaiah 45:1 | God names Cyrus as His shepherd. | Written about 700 BC
+- The river dried, the gates open | Isaiah 44:27; Isaiah 45:1-2 | Ancient writers say Cyrus's men lowered the river and walked in. | October 539 BC
+- Babylon falls in one night | Daniel 5:30-31; Isaiah 21:9 | Belshazzar feasts as the city is taken. | 539 BC
+- Build My house | Ezra 1:2; Isaiah 44:28 | Cyrus sends the Jews home to build the Temple. | 538 BC
+
+@ temple70 | nations | partly | 33 | 70 | 55
+en: Not One Stone Upon Another
+tl: Walang Batong Maiiwan sa Ibabaw ng Iba
+ceb: Walay Bato nga Mahabilin sa Ibabaw sa Lain
+sum: Jesus foretells the ruin of the Temple about 37 years before Rome does it.
+view: All agree on AD 70. Preterists see most of Matthew 24 fulfilled then; our lessons see a future Tribulation too.
+- He weeps over the city | Luke 19:41-44 | Jesus sees an army around Jerusalem. | AD 33
+- Armies surround Jerusalem | Luke 21:20; Daniel 9:26 | Titus encircles the city. | AD 70
+- Every stone thrown down | Matthew 24:1-2 | Fire burns the Temple and soldiers pull it apart. | AD 70
+- Led away into all nations | Luke 21:24; Deuteronomy 28:64 | Jewish people are scattered, and Gentiles tread the city. | AD 70 until the times of the Gentiles end
+
+@ bones | nations | partly | -586 | 1948 | 52,109
+en: Dry Bones Live: Israel Regathered
+tl: Nabuhay ang mga Tuyong Buto
+ceb: Nabuhi ang mga Uga nga Bukog
+sum: Ezekiel sees scattered Israel come back first as a nation, and later alive to God.
+view: Dispensational teachers see a beginning in 1948. Others see the return from Babylon, or the Church.
+- Very dry bones | Ezekiel 37:1-3; Ezekiel 37:11 | Israel says its hope is lost. | Scattered for centuries
+- Bone to his bone | Ezekiel 37:7-8 | The body comes together, but has no breath yet. | Israel reborn, 14 May 1948
+- Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives. | Still future
+- One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | The two sticks become one under one shepherd. | The Kingdom
+
+@ statue | daniel | partly | -603 | -539 | 2,55
+en: Daniel 2: the Great Image
+tl: Daniel 2: Ang Malaking Larawan
+ceb: Daniel 2: Ang Dakong Larawan
+sum: One statue shows the Gentile kingdoms from Babylon until Christ's Kingdom fills the earth.
+view: Conservative teachers agree on Babylon, Persia, Greece and Rome. Critical scholars split Media and Persia and end with Greece. Amillennial teachers see the stone as the Church.
+src: Larkin, The Book of Daniel (1929), pp. 28-55
+- Head of gold | Daniel 2:32; Daniel 2:37-38 | Daniel tells Nebuchadnezzar: thou art this head of gold. | Babylon, 605-539 BC
+- Chest and arms of silver | Daniel 2:32; Daniel 2:39 | Two arms, two peoples: Medes and Persians. | Medo-Persia, 539-331 BC
+- Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | Alexander's kingdom rules widely. | Greece, 331 to about 146 BC
+- Legs of iron | Daniel 2:33; Daniel 2:40 | Strong as iron, it breaks all others. | Rome, about 146 BC to AD 476 in the west
+- Feet of iron and clay | Daniel 2:33; Daniel 2:41-43 | Partly strong and partly broken. Ten toes match ten kings. | Last form of Rome, future
+- The stone cut without hands | Daniel 2:34-35; Daniel 2:44-45 | Christ's Kingdom strikes the feet and fills the earth. | Second Coming, future
+
+@ furnace | daniel | partly | -600 | | 51
+en: Daniel 3: the Golden Image and the Furnace
+tl: Daniel 3: Ang Larawang Ginto at ang Hurno
+ceb: Daniel 3: Ang Larawan nga Bulawan ug ang Hudno
+sum: Three men will not bow, and the Lord walks with them in the fire. It is history that also pictures the last days.
+view: The history is told in Daniel 3. Reading it as a picture of the Tribulation is dispensational teaching; others take it simply as an example of faith.
+src: Larkin, The Book of Daniel (1929), pp. 56-68. He calls the golden image a type of the image of the beast.
+- The image of gold | Daniel 3:1; Daniel 3:4-6 | Nebuchadnezzar makes it all gold and commands everyone to worship it. | Babylon, date not given
+- They will not bow | Daniel 3:16-18 | God is able to deliver us. But if not, we will not serve thy gods. | Shadrach, Meshach and Abednego
+- The fourth man in the fire | Daniel 3:24-25; Isaiah 43:2 | Four men walk loose, and the fire has not hurt them. | Delivered
+- A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | Another image will be worshipped, and God will again keep a faithful remnant of Israel. | Tribulation, future
+
+@ tree | daniel | fulfilled | -570 | -562 | 10
+en: Daniel 4: the Great Tree Cut Down
+tl: Daniel 4: Ang Malaking Punong Pinutol
+ceb: Daniel 4: Ang Dakong Kahoy nga Giputol
+sum: Proud Nebuchadnezzar loses his mind for seven times until he honours the God of heaven.
+view: Agreed as fulfilled in the king's own life. Some groups also read the seven times as a long prophetic period.
+src: Larkin, The Book of Daniel (1929), pp. 69-77
+- A tree that reaches heaven | Daniel 4:10-12; Daniel 4:22 | The tree is the king himself. | Babylon at its height
+- Cut it down | Daniel 4:13-14; Daniel 4:30-31 | While he boasts, a voice from heaven speaks. | One year later
+- The stump is left | Daniel 4:15-16; Daniel 4:33 | He lives like an animal until seven times pass. | Seven times
+- He looks up | Daniel 4:34; Daniel 4:37 | His mind returns and he praises the King of heaven. | Restored
+
+@ wall | daniel | fulfilled | -539 | -539 | 10
+en: Daniel 5: the Handwriting on the Wall
+tl: Daniel 5: Ang Sulat sa Pader
+ceb: Daniel 5: Ang Sulat sa Bungbong
+sum: At a drunken feast a hand writes Babylon's sentence. That same night it falls.
+view: Widely agreed. Records show Belshazzar ruled for his father Nabonidus, which fits the offer of third place.
+src: Larkin, The Book of Daniel (1929), pp. 78-105
+- The holy cups abused | Daniel 5:2-4 | Belshazzar drinks from the Temple vessels. | 539 BC
+- The fingers of a hand | Daniel 5:5-6 | The king's knees knock together. | The same hour
+- Mene, Mene | Daniel 5:25-26 | God has numbered thy kingdom, and finished it. | Numbered
+- Tekel | Daniel 5:27 | Weighed in the balances and found wanting. | Weighed
+- Peres | Daniel 5:28; Daniel 5:30-31 | Divided and given to the Medes and Persians. | That night
+
+@ lions | daniel | partly | -538 | | 16
+en: Daniel 6: the Lions' Den
+tl: Daniel 6: Ang Yungib ng mga Leon
+ceb: Daniel 6: Ang Langob sa mga Leon
+sum: Daniel prays and is thrown to the lions. God's angel shuts their mouths.
+view: The history is told in Daniel 6. Seeing Daniel as a picture of Israel's remnant is dispensational teaching.
+src: Larkin, The Book of Daniel (1929), pp. 106-114. He sees Daniel as a type of the Jewish remnant kept through the Tribulation.
+- A law against prayer | Daniel 6:7-9 | For thirty days no one may ask anything except of King Darius. | After 539 BC
+- Daniel still prays | Daniel 6:10; Psalms 55:17 | His window is open toward Jerusalem, three times a day. | As before
+- The angel shuts their mouths | Daniel 6:16; Daniel 6:22; Hebrews 11:33 | No hurt is found on him, because he believed in his God. | One night
+- Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | The king writes to all nations. It pictures Israel saved out of Jacob's trouble. | Tribulation, future
+
+@ beasts | daniel | partly | -553 | -539 | 2,55
+en: Daniel 7: Four Beasts From the Sea
+tl: Daniel 7: Apat na Hayop Mula sa Dagat
+ceb: Daniel 7: Upat ka Mananap Gikan sa Dagat
+sum: The same four kingdoms as the statue, now seen as God sees them: wild beasts.
+view: Futurist: the little horn is the coming Antichrist. Historicist Reformers saw the papacy. Critical scholars see Antiochus IV.
+src: Larkin, The Book of Daniel (1929), pp. 117-154
+- Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | Its wings are plucked and it stands like a man. | Babylon
+- Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia
+- Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | Very fast, then divided in four. | Greece
+- The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | Iron teeth and ten horns. | Rome, then ten future kings
+- The little horn | Daniel 7:8; Daniel 7:25 | He speaks great words and wears out the saints for three and a half times. | Antichrist, future
+- The Son of man receives the Kingdom | Daniel 7:9-10; Daniel 7:13-14 | He comes with the clouds of heaven. | Second Coming, future
+
+@ ramgoat | daniel | partly | -551 | -331 | 2,55
+en: Daniel 8: the Ram and the Goat
+tl: Daniel 8: Ang Tupang Lalaki at ang Kambing
+ceb: Daniel 8: Ang Lakeng Karnero ug ang Kanding
+sum: The angel names the animals: the ram is Media and Persia, the goat is Greece.
+view: Very widely agreed, because Daniel 8:20-21 gives the names. Our lessons also see Antiochus as a picture of Antichrist.
+src: Larkin, The Book of Daniel (1929), pp. 155-168. He joins this little horn with Daniel 7 and the wilful king of Daniel 11:36 as one person, the Antichrist.
+- The ram with two horns | Daniel 8:3-4; Daniel 8:20 | The higher horn came up last: Persia. | 550-331 BC
+- The goat that does not touch the ground | Daniel 8:5; Daniel 8:21 | Alexander moves with great speed. | 334-331 BC
+- The ram is broken | Daniel 8:6-7 | No one can save the ram. | Persia falls, 331 BC
+- The great horn broken, four come up | Daniel 8:8; Daniel 8:22 | Alexander dies young and generals divide his empire. | 323 BC, then four kingdoms
+- The little horn | Daniel 8:9-12; Daniel 8:23-25 | Antiochus IV defiles the Temple. | 167 BC, and a picture of Antichrist
+
+@ weeks | daniel | partly | -539 | 33 | 55
+en: Daniel 9: the Seventy Weeks
+tl: Daniel 9: Ang Pitumpung Sanglinggo
+ceb: Daniel 9: Ang Kapitoan ka Semana
+sum: Seventy sevens of years for Israel. Sixty-nine end with Messiah. One is still to come.
+view: Dispensational: a gap before week 70. Others run all 70 weeks together and end near AD 34 or AD 70. Start dates of 458, 445 and 444 BC are all taught.
+src: Larkin, The Book of Daniel (1929), pp. 169-218. Same teaching, different dates: he counts from 14 March 445 BC to the Triumphal Entry on 2 April AD 30. This chart uses 444 BC and AD 33.
+- The decree to rebuild | Daniel 9:25; Nehemiah 2:5-8 | The count starts with the order to restore Jerusalem. | 444 BC in this chart
+- Seven weeks: 49 years | Daniel 9:25 | Street and wall are rebuilt in troublous times. | City restored
+- Sixty-two weeks: 434 years | Daniel 9:25; Luke 19:42 | With the first 49, that is 483 years of 360 days: 173,880 days, about 476 of our years. | Reaches AD 33 on this count
+- Messiah cut off | Daniel 9:26; Isaiah 53:8 | He dies, but not for himself. | The Cross
+- The gap: the Church age | Daniel 9:26; Ephesians 3:4-6 | City and Temple fall, and the gospel goes to all nations. | AD 33 to today
+- The seventieth week | Daniel 9:27; Matthew 24:15 | A seven-year covenant, broken in the middle. | The Tribulation, future
+
+@ kings | daniel | partly | -536 | -164 | 2
+en: Daniel 11: Kings of North and South
+tl: Daniel 11: Mga Hari sa Hilaga at Timog
+ceb: Daniel 11: Mga Hari sa Amihanan ug Habagatan
+sum: The wars of Syria and Egypt told in detail, then the king of the last days.
+view: The match up to verse 35 is accepted by nearly all. Critics say that it is so exact that it was written later. Verse 36 onward is Antichrist in our lessons.
+src: Larkin, The Book of Daniel (1929), pp. 228-245
+- Persia's rich king | Daniel 11:2 | The fourth king stirs up all against Greece. | Xerxes, 480 BC
+- The mighty king divided | Daniel 11:3-4 | Alexander's realm goes to the four winds. | 323 BC
+- King of the south | Daniel 11:5; Daniel 11:11 | The Ptolemies rule from Egypt. | From 305 BC
+- King of the north | Daniel 11:6; Daniel 11:15 | The Seleucids rule from Syria. | From 312 BC
+- The vile person | Daniel 11:21; Daniel 11:31 | Antiochus IV stops the sacrifice. | 167 BC
+- The wilful king | Daniel 11:36-37; 2 Thessalonians 2:4 | He exalts himself above every god. | Antichrist, future
+
+@ timeend | daniel | future | -536 | | 46,51
+en: Daniel 12: the Time of the End
+tl: Daniel 12: Ang Panahon ng Wakas
+ceb: Daniel 12: Ang Panahon sa Katapusan
+sum: Michael stands up, trouble comes, and the dead awake. The book is sealed until then.
+view: All agree on a future resurrection. The numbers 1290 and 1335 are read in several ways, so we set no date.
+src: Larkin, The Book of Daniel (1929), pp. 246 onward
+- Michael stands up | Daniel 12:1; Revelation 12:7 | The prince of Israel defends his people. | Tribulation
+- A time of trouble | Daniel 12:1; Matthew 24:21 | Worse than any time before it. | Great Tribulation
+- The dead awake | Daniel 12:2; John 5:28-29 | Some to everlasting life, some to everlasting contempt. | Two resurrections
+- The sealed book | Daniel 12:4; Daniel 12:9 | Many run to and fro, and knowledge is increased. | Until the time of the end
+
+@ pentecost | church | partly | -830 | 33 | 34,65,99
+en: The Spirit Poured Out
+tl: Ibinuhos ang Espiritu
+ceb: Gibubo ang Espiritu
+sum: Joel promised the Spirit. Peter points to this promise on the day of Pentecost.
+view: Many dispensational teachers see Pentecost as a first taste, with the full promise for Israel still ahead. Others see it as complete.
+- I will pour out My Spirit | Joel 2:28-29; John 14:16-17 | Sons, daughters, servants and handmaids. | Promised about 830 BC, date debated
+- Tongues like fire | Acts 2:1-4; Acts 2:16-17 | The Church age begins. | AD 33
+- Three thousand saved | Acts 2:38-41; Acts 1:8 | They believe and are then baptized. | AD 33 to today
+- Sun and moon darkened | Joel 2:30-32; Acts 2:19-21 | These signs come before the day of the LORD. | Future
+
+@ olivet | church | partly | 33 | | 46,51
+en: Matthew 24: Signs of His Coming
+tl: Mateo 24: Mga Tanda ng Kanyang Pagparito
+ceb: Mateo 24: Mga Timaan sa Iyang Pag-anhi
+sum: On the Mount of Olives Jesus tells what comes before He returns, and says no man knows the day.
+view: Futurist: mainly the Tribulation. Preterist: mainly AD 70. Many see both.
+- False christs | Matthew 24:4-5; Matthew 24:24 | Many will be deceived. | Growing until the end
+- Wars, famines, earthquakes | Matthew 24:6-8 | These are the beginning of sorrows. | Like birth pains
+- The gospel to all nations | Matthew 24:14 | A witness goes out before the end. | Today and in the Tribulation
+- Abomination of desolation | Matthew 24:15-21 | Antichrist stands in the holy place. | Middle of the seven years
+- The Son of man appears | Matthew 24:29-31 | Every eye sees Him in power and great glory. | Second Coming
+- The fig tree: be ready | Matthew 24:32-36; Matthew 24:42 | Watch, but set no date. | No man knows the day
+
+@ rapture | church | future | 51 | | 49
+en: The Rapture of the Church
+tl: Ang Pagdagit sa Iglesia
+ceb: Ang Pagsakgaw sa Iglesia
+sum: Christ comes in the air for His own. The dead in Christ rise first, then the living are caught up.
+view: This app teaches before the Tribulation. Other believers place it at the middle, before the wrath, or at the end.
+- The Lord descends with a shout | 1 Thessalonians 4:16 | With the archangel's voice and the trump of God. | No date set
+- The dead in Christ rise first | 1 Thessalonians 4:16; 1 Corinthians 15:52 | Their bodies are raised incorruptible. | In a moment
+- We are caught up | 1 Thessalonians 4:17; John 14:2-3 | We meet the Lord in the air. | Together, for ever
+- Kept from the wrath | 1 Thessalonians 5:9; Revelation 3:10 | The blessed hope before the hour of trial. | Pre-Tribulation
+
+@ bema | church | future | 56 | | 8,50
+en: The Judgment Seat of Christ
+tl: Ang Hukuman ni Cristo
+ceb: Ang Hukmanan ni Cristo
+sum: Believers' works are tested for reward. This is not about losing salvation.
+view: Many Christians see one general judgment. Our lessons separate it from the Great White Throne.
+- We must all appear | 2 Corinthians 5:10; Romans 14:10 | Every believer gives account. | After the Rapture
+- Gold, silver, precious stones | 1 Corinthians 3:12-14 | Work done for Christ lasts through the fire. | Reward
+- Wood, hay, stubble | 1 Corinthians 3:12-15 | It burns, yet he himself is saved. | Loss of reward
+- The crowns | 2 Timothy 4:8; 1 Peter 5:4; Revelation 4:10 | Crowns are given, and laid at His feet. | Reward
+
+@ candlesticks | revelation | partly | 95 | 95 | 44,56
+en: Christ Among the Seven Churches
+tl: Si Cristo sa Gitna ng Pitong Iglesia
+ceb: Si Cristo Taliwala sa Pito ka Iglesia
+sum: The risen Christ walks among seven real churches in Asia and speaks to each one.
+view: All agree that they were real churches. Many dispensational teachers also see seven ages of church history; others do not.
+- Christ in the midst | Revelation 1:12-18; Revelation 1:20 | The candlesticks are the churches. | About AD 95
+- Ephesus | Revelation 2:1-7 | Good work, but left its first love. | Age view: apostles
+- Smyrna | Revelation 2:8-11 | Poor and suffering, yet rich. | Age view: persecution
+- Pergamos | Revelation 2:12-17 | Holds His name, but allows false teaching. | Age view: state church
+- Thyatira | Revelation 2:18-29 | Love and service, but allows Jezebel. | Age view: Middle Ages
+- Sardis | Revelation 3:1-6 | Has a name that it lives, but is dead. | Age view: Reformation
+- Philadelphia | Revelation 3:7-13 | An open door, and kept His word. | Age view: missions
+- Laodicea | Revelation 3:14-22 | Lukewarm, with Christ knocking outside. | Age view: last days
+
+@ throne | revelation | future | 95 | | 6,51
+en: The Throne and the Sealed Book
+tl: Ang Luklukan at ang Aklat na May Tatak
+ceb: Ang Trono ug ang Linukot nga may Silyo
+sum: John sees heaven. Only the Lamb is worthy to open the book.
+view: Some read it as worship in heaven now. Our lessons place it after the Rapture, before the seals.
+- One sat on the throne | Revelation 4:2-3 | A rainbow surrounds the throne. | Heaven
+- Twenty-four elders | Revelation 4:4; Revelation 4:10-11 | White robes and crowns of gold. | Often seen as the redeemed
+- Four living beasts | Revelation 4:6-8; Ezekiel 1:10 | Like a lion, a calf, a man and an eagle. | They never stop praising
+- The Lamb takes the book | Revelation 5:1-7; Revelation 5:9 | He was slain and has redeemed us by His blood. | Before the seals
+
+@ seals | revelation | future | 95 | | 51
+en: The Seven Seals
+tl: Ang Pitong Tatak
+ceb: Ang Pito ka Silyo
+sum: The Lamb opens the seals, and four horsemen ride out.
+view: Futurist: the first part of the Tribulation. Historicist: Roman and church history. Idealist: what happens in every age.
+- White horse: false peace | Revelation 6:1-2 | A rider with a bow goes out to conquer. Our lessons see Antichrist. | Seal 1
+- Red horse: war | Revelation 6:3-4 | Peace is taken from the earth. | Seal 2
+- Black horse: famine | Revelation 6:5-6 | Food is weighed, and a day's pay buys one measure. | Seal 3
+- Pale horse: death | Revelation 6:7-8 | A fourth of the earth is affected. | Seal 4
+- Souls under the altar | Revelation 6:9-11 | The martyrs cry, How long, O Lord? | Seal 5
+- The sky shaken | Revelation 6:12-17 | Sun black, moon like blood, stars falling. | Seal 6
+- Silence in heaven | Revelation 8:1-2 | The seventh seal brings the seven trumpets. | Seal 7
+
+@ sealed | revelation | future | 95 | | 51,117
+en: The 144,000 and the Great Multitude
+tl: Ang 144,000 at ang Lubhang Karamihan
+ceb: Ang 144,000 ug ang Dakong Panon
+sum: God seals 12,000 from each of twelve tribes, and countless people from every nation are saved.
+view: Our lessons take them as Israelites. Some see the whole Church. Jehovah's Witnesses take 144,000 as the full number who go to heaven.
+- Four angels hold the winds | Revelation 7:1-3 | Judgment waits until God's servants are sealed. | Tribulation
+- Twelve tribes sealed | Revelation 7:4-8; Revelation 14:1-5 | 12 tribes x 12,000 = 144,000. | Israel
+- A multitude from all nations | Revelation 7:9-10; Revelation 7:14 | They wash their robes in the blood of the Lamb. | Saved in great tribulation
+- God wipes away tears | Revelation 7:16-17 | The Lamb feeds them and leads them to living water. | For ever
+
+@ trumpets | revelation | future | 95 | | 51
+en: The Seven Trumpets
+tl: Ang Pitong Pakakak
+ceb: Ang Pito ka Trompeta
+sum: Seven angels sound, and a third part of the earth is struck.
+view: Futurist: real future judgments. Historicist: invasions of Rome and the rise of Islam.
+- Hail and fire | Revelation 8:7 | A third of the trees burn. | Trumpet 1
+- A burning mountain in the sea | Revelation 8:8-9 | A third of the sea becomes blood. | Trumpet 2
+- The star Wormwood | Revelation 8:10-11 | Rivers become bitter. | Trumpet 3
+- Sun, moon and stars darkened | Revelation 8:12 | A third of the light is gone. | Trumpet 4
+- Locusts from the pit | Revelation 9:1-11 | They hurt men for five months. First woe. | Trumpet 5
+- Two hundred million horsemen | Revelation 9:13-19 | A third part of men are killed. Second woe. | Trumpet 6
+- The kingdoms become Christ's | Revelation 11:15-19 | Heaven announces His reign. | Trumpet 7
+
+@ witnesses | revelation | future | 95 | | 51
+en: The Two Witnesses
+tl: Ang Dalawang Saksi
+ceb: Ang Duha ka Saksi
+sum: Two prophets preach in Jerusalem for 1,260 days, are killed, and rise again.
+view: Often named as Moses and Elijah, or Enoch and Elijah, but the text gives no names. Others see the witnessing Church.
+- They prophesy 1,260 days | Revelation 11:3-4; Zechariah 4:11-14 | Two olive trees and two candlesticks. | Three and a half years
+- Power from God | Revelation 11:5-6 | Fire, no rain, and water turned to blood. | Like Elijah and Moses
+- Killed by the beast | Revelation 11:7-10 | The world sees their bodies for three and a half days. | Jerusalem
+- They rise and ascend | Revelation 11:11-13 | A voice says, Come up hither. | Their enemies see it
+
+@ woman | revelation | partly | 95 | 33 | 16,51
+en: The Woman and the Dragon
+tl: Ang Babae at ang Dragon
+ceb: Ang Babaye ug ang Dragon
+sum: Israel brings forth the Man child. The dragon fails to destroy Him and turns on Israel.
+view: Our lessons: the woman is Israel. Others see God's people of all ages. Roman Catholics often see Mary.
+- A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | Joseph's dream gives the key: sun, moon and twelve stars are Israel. | Israel
+- The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. | Herod tried to kill Jesus
+- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ ascends and will rule all nations. | The Ascension
+- War in heaven | Revelation 12:7-12 | Michael fights and Satan is cast to the earth. | Middle of the Tribulation
+- Kept in the wilderness | Revelation 12:6; Revelation 12:14 | Eagle's wings carry her for 1,260 days. | Last half
+
+@ mark | revelation | future | 95 | | 51
+en: The Two Beasts and the Mark
+tl: Ang Dalawang Hayop at ang Tanda
+ceb: Ang Duha ka Mananap ug ang Marka
+sum: A world ruler rises from the sea, and a false prophet makes all people worship him.
+view: Futurist: Antichrist and the false prophet. Preterist: Nero and emperor worship. Historicist: the papacy. Do not guess names.
+- The beast from the sea | Revelation 13:1-2; Daniel 7:3-7 | Leopard, bear and lion in one, with seven heads and ten horns. | Antichrist
+- The deadly wound healed | Revelation 13:3-4 | The whole world wonders after him. | Middle of the Tribulation
+- Forty-two months | Revelation 13:5-7; Daniel 7:25 | He makes war with the saints. | Last three and a half years
+- The beast from the earth | Revelation 13:11-14; Revelation 19:20 | Like a lamb, but he speaks as a dragon. | The false prophet
+- The mark: 666 | Revelation 13:16-18; Revelation 14:9-11 | No one can buy or sell without it. | Last three and a half years
+
+@ angels14 | revelation | future | 95 | | 16,51
+en: Three Angels and the Harvest
+tl: Tatlong Anghel at ang Pag-aani
+ceb: Tulo ka Anghel ug ang Pag-ani
+sum: Before the final judgments, heaven gives a last call and a warning.
+view: Futurist: in the Tribulation. Seventh-day Adventists see their own movement here; our lessons do not.
+- The everlasting gospel | Revelation 14:6-7 | Fear God, and give glory to Him. | To every nation
+- Babylon is fallen | Revelation 14:8 | The false world system is doomed. | Announced
+- Do not take the mark | Revelation 14:9-12 | One of the strongest warnings in the Bible. | A last warning
+- The harvest of the earth | Revelation 14:14-20; Joel 3:13 | The sickle goes in, for the harvest is ripe. | Judgment
+
+@ vials | revelation | future | 95 | | 51
+en: The Seven Vials of Wrath
+tl: Ang Pitong Mangkok ng Galit
+ceb: Ang Pito ka Panaksan sa Kaligutgut
+sum: God's last and full judgments are poured out near the end of the seven years.
+view: Futurist: literal and future. Others read them as symbols of judgment in history.
+- Sores | Revelation 16:2 | On those with the mark. | Vial 1
+- Sea like blood | Revelation 16:3 | Every living thing in it dies. | Vial 2
+- Rivers like blood | Revelation 16:4-7 | They shed the blood of saints. | Vial 3
+- Scorching sun | Revelation 16:8-9 | Yet they do not repent. | Vial 4
+- Darkness | Revelation 16:10-11 | On the kingdom of the beast. | Vial 5
+- Euphrates dried up | Revelation 16:12-16 | The way is open to Armageddon. | Vial 6
+- The great earthquake | Revelation 16:17-21 | A voice says, It is done. | Vial 7
+
+@ babylon | revelation | future | 95 | | 51,110
+en: Babylon the Great Falls
+tl: Bumagsak ang Dakilang Babilonia
+ceb: Napukan ang Dakong Babilonia
+sum: A false religion rides the beast, and a rich world city falls in one hour.
+view: Many Baptists and Reformers see religious Rome. Others see ancient Rome, Jerusalem, or the whole world system.
+- The woman on the beast | Revelation 17:1-6 | Rich clothes, a golden cup, and the blood of the saints. | Religious Babylon
+- Seven mountains, ten kings | Revelation 17:9-14 | The angel explains the seven heads and ten horns. | Last world power
+- The kings turn on her | Revelation 17:16-17 | They burn her with fire. | Tribulation
+- The city falls in one hour | Revelation 18:2; Revelation 18:10; Revelation 18:21 | Like a millstone thrown into the sea. | End of the Tribulation
+- Come out of her | Revelation 18:4 | God calls His people to be separate. | For us today
+
+@ gog | end | future | -571 | | 52
+en: Gog and Magog Against Israel
+tl: Si Gog at Magog Laban sa Israel
+ceb: Si Gog ug Magog Batok sa Israel
+sum: A northern leader and his allies attack Israel, and God Himself destroys them.
+view: Our lesson 52 sees Russia and Muslim nations. The place of Rosh and Meshech, and the time, are debated.
+- Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15 | God says, I am against thee, O Gog. | Latter years
+- The allies | Ezekiel 38:5-6 | Persia, Ethiopia, Libya, Gomer and Togarmah. | Old names for nations around Israel
+- Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12 | Israel is back from many nations, living safely. | Needs Israel in the land
+- God fights for Israel | Ezekiel 38:19-23; Ezekiel 39:2-4 | Earthquake, hail and fire. | The nations know the LORD
+- Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards
+
+@ coming | end | future | 95 | | 47,54
+en: The Second Coming of Christ
+tl: Ang Ikalawang Pagparito ni Cristo
+ceb: Ang Ikaduhang Pag-anhi ni Cristo
+sum: Heaven opens. The King of kings returns with His saints and ends the battle of Armageddon.
+view: All Bible-believing Christians look for His return. They differ on what comes before and after.
+- The marriage of the Lamb | Revelation 19:7-9 | The Church is the bride, in clean white linen. | In heaven first
+- The rider on the white horse | Revelation 19:11-13; Revelation 19:16 | Faithful and True, King of Kings. | End of the Tribulation
+- The armies of heaven | Revelation 19:14; Jude 1:14 | His saints come back with Him. | With Him
+- Armageddon | Revelation 16:16; Revelation 19:17-19 | The kings of the earth gather to fight Him. | Megiddo and Jerusalem
+- The beast and false prophet taken | Revelation 19:20 | Both are cast alive into the lake of fire. | The war is over
+
+@ olives | end | future | -518 | | 47,54
+en: His Feet on the Mount of Olives
+tl: Ang Kanyang mga Paa sa Bundok ng Olibo
+ceb: Ang Iyang mga Tiil sa Bukid sa mga Olibo
+sum: The Lord stands where He went up. The mountain splits and living water flows.
+view: Premillennial: a real future event. Others read it as a picture of salvation.
+- All nations against Jerusalem | Zechariah 12:2-3; Zechariah 14:2 | The city is surrounded. | End of the Tribulation
+- His feet stand on the mountain | Zechariah 14:3-4; Acts 1:9-12 | He returns to the place He ascended from. | Second Coming
+- The mountain splits | Zechariah 14:4-5 | A very great valley opens east to west. | Second Coming
+- They look on Him they pierced | Zechariah 12:10; Revelation 1:7 | Israel mourns and believes. | Second Coming
+- Living waters flow | Zechariah 14:8-9; Ezekiel 47:1 | Half to the east and half to the west. The LORD is King over all the earth. | The Kingdom
+
+@ sheep | end | future | 33 | | 53
+en: The Sheep and the Goats
+tl: Ang mga Tupa at ang mga Kambing
+ceb: Ang mga Karnero ug ang mga Kanding
+sum: The King judges the living nations before His Kingdom begins.
+view: Many see one final judgment of everyone. Our lessons separate this from the Great White Throne.
+- The King on His throne | Matthew 25:31-32 | All nations are gathered before Him. | After the Second Coming
+- Sheep on the right | Matthew 25:33-40 | Their care for His brethren shows their faith. | They enter the Kingdom
+- Goats on the left | Matthew 25:41-46 | They go away into everlasting punishment. | Judgment
+
+@ millennium | end | future | -700 | | 48,53
+en: The Thousand-Year Kingdom
+tl: Ang Sanlibong Taong Paghahari
+ceb: Ang Usa ka Libo ka Tuig nga Paghari
+sum: Satan is bound. Christ rules from Jerusalem, and the earth has peace.
+view: Premillennial: a literal 1,000 years after He returns. Amillennial: the present age. Postmillennial: before He returns.
+- Satan bound | Revelation 20:1-3 | An angel with a key and a great chain. | 1,000 years
+- Christ reigns from Jerusalem | Isaiah 2:2-4; Zechariah 14:9 | Nations go up to learn His ways. Swords become plowshares. | The Kingdom
+- Wolf and lamb together | Isaiah 11:6-9; Isaiah 65:25 | A little child leads them. | Peace in nature
+- Saints reign with Him | Revelation 20:4-6 | Blessed is he that has part in the first resurrection. | 1,000 years
+- Satan loosed, then judged | Revelation 20:7-10 | One last rebellion, ended by fire from God. | After the 1,000 years
+
+@ ezektemple | end | future | -573 | | 53
+en: Ezekiel's Temple and the Healing River
+tl: Ang Templo at Ilog ni Ezekiel
+ceb: Ang Templo ug Suba ni Ezequiel
+sum: A measured Temple, the returning glory, and a river that makes the Dead Sea live.
+view: Dispensational: a real Temple in the Kingdom. Others see a picture of the Church or heaven.
+- The measured Temple | Ezekiel 40:2-5 | Many exact measurements are given. | The Kingdom
+- The glory returns | Ezekiel 43:2-5; Ezekiel 11:23 | The glory comes back from the east, the way it left. | The Kingdom
+- The river from the threshold | Ezekiel 47:1-5 | Ankles, knees, loins, then deep enough to swim. | The Kingdom
+- The waters healed | Ezekiel 47:8-12 | Fish live in the salt sea, and leaves are for medicine. | The Kingdom
+
+@ whitethrone | end | future | 95 | | 7,47
+en: The Great White Throne
+tl: Ang Malaking Puting Luklukan
+ceb: Ang Dakong Maputi nga Trono
+sum: The last judgment of the lost. The books are opened.
+view: All agree that there is a final judgment. Our lessons teach that only the unsaved stand here.
+- The great white throne | Revelation 20:11 | Earth and heaven flee away from His face. | After the 1,000 years
+- The dead stand before God | Revelation 20:12-13; John 5:28-29 | Small and great, from the sea and from the grave. | Second resurrection
+- The books opened | Revelation 20:12; Revelation 20:15 | The books of works, and the book of life. | Judgment
+- The lake of fire | Revelation 20:14-15; Matthew 25:41 | This is the second death. | For ever
+- The way of escape | John 5:24; Romans 10:9-13 | Believe on Christ now and you will not come into this judgment. | Today
+
+@ newjerusalem | end | future | 95 | | 6
+en: New Heaven, New Earth, New Jerusalem
+tl: Bagong Langit, Bagong Lupa, Bagong Jerusalem
+ceb: Bag-ong Langit, Bag-ong Yuta, Bag-ong Jerusalem
+sum: What was lost in Genesis is restored for ever. God lives with His people.
+view: All look for the eternal state. Some read the city's size and stones as symbols.
+- All things new | Revelation 21:1; Revelation 21:5; Isaiah 65:17 | The first heaven and earth are passed away. | Eternity
+- The holy city comes down | Revelation 21:2-3; Revelation 21:16 | As long and wide as it is high: 12,000 furlongs. | About 2,200 km each way
+- Twelve gates of pearl | Revelation 21:12-14; Revelation 21:21 | Names of the tribes and the apostles. | Never shut
+- The Lamb is the light | Revelation 21:22-27 | No temple, no sun, no night. | Eternity
+- River and tree of life | Revelation 22:1-2; Genesis 2:9 | The tree closed off in Genesis is open again. | Genesis restored
+- No more tears | Revelation 21:4; Revelation 22:17 | No more death, sorrow, crying or pain. Whosoever will, let him come. | For ever

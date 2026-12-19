@@ -1,0 +1,166 @@
+"""Build the encyclopedia database and the browser data files.
+
+  python tools/build-data.py path/to/bible.sqlite
+
+Sources you can edit:
+  db/history.csv      events (opens in Excel)
+  db/prophecies.txt   prophecies, step by step
+Bible text: Bible Doodle Studio scripture/bible.sqlite (KJV, ADB 1905, BUGNA 1917; public domain).
+
+Output:
+  db/encyclopedia.sqlite   everything in one database
+  data/*.js                the same data for the web app. Each Bible book is one small
+                           script, so the app also works by double-clicking index.html
+                           (browsers block fetch() on file://, but allow script tags).
+
+The build stops if a Bible reference does not exist or an event has no source.
+"""
+import csv
+import json
+import pathlib
+import re
+import sqlite3
+import sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+db = sqlite3.connect(f"file:{pathlib.Path(sys.argv[1]).resolve().as_posix()}?mode=ro", uri=True)
+meta = json.loads(db.execute("select json from metadata").fetchone()[0])
+
+
+def dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+# ---------- Bible text ----------
+for ed in ("KJV", "ADB", "BUGNA"):
+    for book in meta["books"]:
+        chapters = [[""] * n for n in book["counts"]]
+        for c, v, t in db.execute("select chapter,verse,text from verse where edition=? and book=?", (ed, book["id"])):
+            chapters[c - 1][v - 1] = t
+        write(root / "data/bible" / ed / f"{book['id']}.js", f'BE_BOOK("{ed}",{book["id"]},{dump(chapters)});\n')
+write(root / "data/books.js", "const BIBLE_BOOKS=" + dump([{k: b[k] for k in ("id", "KJV", "ADB", "BUGNA", "counts")} for b in meta["books"]]) + ";\n")
+
+# ---------- history + prophecy ----------
+names = {b["KJV"]: b for b in meta["books"]}
+
+
+def check_refs(text, where):
+    """Return [(book, chapter, from, to)]; stop on any verse that does not exist."""
+    out = []
+    for ref in filter(None, (r.strip() for r in text.split(";"))):
+        m = re.fullmatch(r"(.+?) (\d+):(\d+)(?:-(\d+))?", ref)
+        if not m or m[1] not in names:
+            raise SystemExit(f"{where}: cannot read reference '{ref}'")
+        b, c, v1 = names[m[1]], int(m[2]), int(m[3])
+        v2 = int(m[4] or v1)
+        if not (c <= len(b["counts"]) and 1 <= v1 <= v2 <= b["counts"][c - 1]):
+            raise SystemExit(f"{where}: verse does not exist '{ref}'")
+        out.append((b["id"], c, v1, v2))
+    return out
+
+
+def need(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+prophecies, cur = [], None
+for n, line in enumerate((root / "db/prophecies.txt").read_text(encoding="utf-8").splitlines(), 1):
+    line, where = line.strip(), f"db/prophecies.txt line {n}"
+    if not line or line.startswith("#"):
+        continue
+    if line.startswith("@"):
+        pid, group, status, given, done, lessons = (x.strip() for x in line[1:].split("|"))
+        need(status in ("fulfilled", "partly", "future"), f"{where}: unknown status")
+        cur = dict(id=pid, group=group, status=status, given=int(given), done=int(done) if done else None,
+                   lessons=[int(x) for x in lessons.split(",") if x], steps=[])
+        prophecies.append(cur)
+    elif line.startswith("- "):
+        title, refs, text, when = (p.strip() for p in line[2:].split("|"))
+        check_refs(refs, where)
+        cur["steps"].append(dict(t=title, r=refs, x=text, w=when))
+    else:
+        key, value = line.split(":", 1)
+        need(key in ("en", "tl", "ceb", "sum", "view", "src"), f"{where}: unknown line")
+        cur[key] = value.strip()
+ids = {p["id"] for p in prophecies}
+need(len(ids) == len(prophecies), "duplicate prophecy id")
+
+with open(root / "db/history.csv", encoding="utf-8-sig", newline="") as f:
+    events = list(csv.DictReader(f))
+for e in events:
+    where = f"db/history.csv '{e['id']}'"
+    check_refs(e["refs"], where)
+    need(e["certainty"] in ("exact", "about", "disputed"), f"{where}: certainty")
+    need(e["layer"] in ("bible", "jewish", "church", "father", "martyr", "canon", "world"), f"{where}: layer")
+    need(e["source"], f"{where}: no source, no claim")
+    need(not e["prophecy"] or e["prophecy"] in ids, f"{where}: unknown prophecy")
+    e["year"], e["end_year"] = int(e["year"]), int(e["end_year"]) if e["end_year"] else None
+    need(e["year"] != 0, f"{where}: there is no year 0")
+
+write(root / "data/history.js",
+      "// Built from db/ by tools/build-data.py. Do not edit here.\n"
+      f"const HISTORY={dump(events)};\nconst PROPHECIES={dump(prophecies)};\n")
+
+# ---------- one SQLite database with everything ----------
+target = root / "db/encyclopedia.sqlite"
+target.unlink(missing_ok=True)
+out = sqlite3.connect(target)
+out.executescript("""
+create table bible_edition(id text primary key,title text,lang text,year int,license text);
+create table book(id integer primary key,name_en text,name_tl text,name_ceb text);
+create table verse(edition text,book int,chapter int,verse int,text text,primary key(edition,book,chapter,verse)) without rowid;
+create table event(id text primary key,year int,end_year int,certainty text,layer text,title text,text text,source text,prophecy text);
+create table event_verse(event text,book int,chapter int,verse_from int,verse_to int);
+create table person(id integer primary key,name text unique);
+create table place(id integer primary key,name text unique);
+create table event_person(event text,person int);
+create table event_place(event text,place int);
+create table prophecy(id text primary key,grp text,status text,year_given int,year_fulfilled int,
+  title_en text,title_tl text,title_ceb text,summary text,other_views text,book_source text);
+create table prophecy_step(prophecy text,step int,title text,text text,fulfilment text,primary key(prophecy,step));
+create table prophecy_verse(prophecy text,step int,book int,chapter int,verse_from int,verse_to int);
+create table prophecy_lesson(prophecy text,lesson int);
+create table lesson(id integer primary key,number int,title text,topic text,verse_refs int,words int);
+create table strongs(id text primary key,word text,translit text,pronounce text,meaning text);
+create table cross_ref(from_ref text,to_ref text);
+""")
+out.executemany("insert into bible_edition values(?,?,?,?,?)", [(e["id"], e["title"], e["lang"], e["year"], e["license"]) for e in meta["editions"]])
+out.executemany("insert into book values(?,?,?,?)", [(b["id"], b["KJV"], b["ADB"], b["BUGNA"]) for b in meta["books"]])
+out.executemany("insert into verse values(?,?,?,?,?)", db.execute("select edition,book,chapter,verse,text from verse"))
+for e in events:
+    out.execute("insert into event values(?,?,?,?,?,?,?,?,?)",
+                [e[k] or None for k in ("id", "year", "end_year", "certainty", "layer", "title", "text", "source", "prophecy")])
+    out.executemany("insert into event_verse values(?,?,?,?,?)", [(e["id"], *r) for r in check_refs(e["refs"], e["id"])])
+    for kind, col in (("person", "people"), ("place", "place")):
+        for name in filter(None, (x.strip() for x in e[col].split(","))):
+            out.execute(f"insert or ignore into {kind}(name) values(?)", (name,))
+            out.execute(f"insert into event_{kind} select ?,id from {kind} where name=?", (e["id"], name))
+for p in prophecies:
+    out.execute("insert into prophecy values(?,?,?,?,?,?,?,?,?,?,?)",
+                [p.get(k) for k in ("id", "group", "status", "given", "done", "en", "tl", "ceb", "sum", "view", "src")])
+    out.executemany("insert into prophecy_lesson values(?,?)", [(p["id"], n) for n in p["lessons"]])
+    for i, s in enumerate(p["steps"], 1):
+        out.execute("insert into prophecy_step values(?,?,?,?,?)", (p["id"], i, s["t"], s["x"], s["w"]))
+        out.executemany("insert into prophecy_verse values(?,?,?,?,?,?)", [(p["id"], i, *r) for r in check_refs(s["r"], p["id"])])
+
+
+def js_const(file, name):
+    text = (root / "data" / file).read_text(encoding="utf-8")
+    start = f"const {name}="
+    return json.JSONDecoder().raw_decode(text, text.index(start) + len(start))[0]
+
+
+out.executemany("insert into lesson(number,title,topic,verse_refs,words) values(?,?,?,?,?)", [x[:5] for x in js_const("lessons.js", "LESSONS")])
+out.executemany("insert into strongs values(?,?,?,?,?)", js_const("strongs.js", "STRONGS"))
+out.executemany("insert into cross_ref values(?,?)", [(a, b) for a, bs in js_const("xrefs.js", "MYSWORD_XREFS").items() for b in bs])
+out.executescript("create index cross_from on cross_ref(from_ref); create index event_year on event(year);")
+out.commit()
+for t in ("verse", "event", "person", "place", "prophecy", "prophecy_step", "prophecy_verse", "cross_ref", "lesson", "strongs"):
+    print(f"{t:15}", out.execute(f"select count(*) from {t}").fetchone()[0])
+out.close()
