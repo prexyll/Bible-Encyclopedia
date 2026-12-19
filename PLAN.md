@@ -1,0 +1,390 @@
+# Bible Encyclopedia App — Plan v1
+Date: 2026-12-17
+Owner: Prexyll
+
+## Main idea
+One modern animated Bible encyclopedia.
+Not only reading. User can SEE the connection:
+Genesis -> Revelation history line, verse -> cross reference,
+prophecy -> history, word -> Hebrew/Greek meaning,
+term -> verses, event -> calendar date.
+
+Tap any point. Animated lines show what connects to it.
+
+## 7 main parts
+
+### 1. History Line: Genesis to Revelation
+- BC on the left, AD on the right. No year 0:
+  2 BC -> 1 BC -> AD 1 -> AD 2.
+- CENTER of the app timeline = death of Jesus on the cross.
+  Everything is also labelled "years before the cross" /
+  "years after the cross".
+- App default chronology (Prexyll, 2026-12-17):
+  Jesus born about 4 BC (range shown: 6-4 BC, before Herod
+  died in 4 BC — NOT AD 4), died AD 33.
+  Honest label: death year debated, AD 30 is the other main
+  candidate; user can switch AD 30 / AD 33 view and all
+  "before/after cross" counts update.
+  Note: born 4 BC + died AD 33 = about 36 years old
+  (4 + 33 - 1, because no year 0). Do not write age 33
+  with those two dates together.
+- Two scale modes: Era view (easy reading, eras spaced evenly)
+  and True-years view (real distance between dates).
+  Always label which mode is on screen.
+- One long timeline, zoom in / zoom out, swipe left-right.
+- Eras: Creation, Patriarchs, Exodus, Judges, Kings, Exile,
+  Return, Silence years, Jesus, Early Church, Revelation / Future.
+- Each event: date (exact / about / disputed), place, people,
+  verses, short simple explanation, picture/map.
+- Filter: Bible events only / Jewish history / World history / All.
+
+### 2. Connection Map (cross references)
+- Center = one verse, person, place, or topic.
+- Animated lines go out to connected verses.
+- Line color = type: quote, prophecy fulfilled, same topic,
+  same person, same place, parallel story.
+- Tap a connected verse -> it becomes the new center.
+- Strength filter: strong connections first, hide weak ones.
+
+### 3. Prophecy and History Match
+- Special view for Daniel and Revelation, also Isaiah, Ezekiel,
+  Zechariah, Matthew 24, etc.
+- Card layout: Prophecy verse -> Symbol meaning -> Historical
+  event -> Date -> Evidence / source.
+- Example chains: Daniel 2 statue -> Babylon, Medo-Persia,
+  Greece, Rome. Daniel 7 beasts. Daniel 8 ram/goat.
+  Revelation churches, seals, trumpets, beasts.
+- App teaching view (owner rule): Fundamental Baptist
+  DISPENSATIONAL, from his Keith Piper Answers Book lessons
+  (dispensations, rapture, tribulation, millennium,
+  Daniel 70 weeks). Label it clearly in the app.
+
+### 4. Hebrew and Greek Strong's Dictionary
+- Search: English word, Hebrew/Greek word, or Strong number
+  (example H7225, G3056).
+- Entry: original word, how to say it, meaning, root word,
+  how many times used, all verses, related words.
+- In Bible reading: tap a word -> Strong's card opens.
+- Start data: Strong's dictionaries (public domain),
+  OpenScriptures / STEPBible data (CC BY, give credit).
+
+### 5. Jewish and World Major Events
+- Same timeline, extra layers beside Bible events:
+  Egypt, Assyria, Babylon, Persia, Greece, Rome,
+  Temple built / destroyed, Maccabees, Herod,
+  AD 70 Jerusalem, Bar Kokhba, diaspora, 1948 Israel,
+  major wars and world events that connect to prophecy/history.
+- Every event shows: why it matters to the Bible story.
+
+### 6. Common Terms Encyclopedia
+- Simple pages for terms people always ask:
+  Trinity, Messiah/Christ, Covenant, Grace, Faith, Salvation,
+  Sabbath, Passover, Atonement, Resurrection, Rapture,
+  Antichrist, Millennium, New Jerusalem, Holy Spirit,
+  Angel, Demon, Heaven, Hell, Church, Baptism, Communion.
+- Each term: simple meaning first, then deep study,
+  key verses, Hebrew/Greek words, history of the term,
+  different Christian views (labelled fairly), connection map.
+
+### 7. Calendar and Date History
+- Bible/Jewish calendar beside modern calendar.
+- Jewish months (Nisan, Iyar, Sivan...), feasts
+  (Passover, Pentecost/Shavuot, Tabernacles/Sukkot...),
+  Sabbath, Jubilee, regnal years of kings.
+- Date converter: BC/AD, Jewish year, Julian/Gregorian change,
+  "about" dates with reason.
+- Today view: today's Jewish date, next feast, countdown.
+
+### 8. History After the Bible — Prophecy in All Eras
+(Prexyll addition, 2026-12-17)
+History that is NOT written in the Bible, but happened after,
+and connects to prophecy. Same timeline, extra layers the
+user can turn on/off: Bible / Prophecy-History / Church / World.
+Every event card: what happened, date, source, prophecy verse
+it connects to, interpretation view label, agreed/debated.
+
+Era chain (sample spine, expand later):
+- Apostles & first martyrs: Stephen (about AD 34), James,
+  Peter & Paul under Nero (AD 64-68), John on Patmos,
+  Jerusalem/Temple destroyed AD 70, Bar Kokhba AD 132-135.
+- Persecution under Rome: Ignatius (about AD 110),
+  Polycarp (AD 155), Lyons martyrs (AD 177),
+  Perpetua (AD 203), Decius (AD 250), Valerian (AD 258),
+  Diocletian Great Persecution (AD 303-311), Bibles burned.
+- Bible compilation (canon): books written, copied by hand,
+  Marcion's false list (about AD 140), Muratorian list
+  (about AD 170-200, date debated), Eusebius sorts books,
+  Athanasius AD 367 first exact 27-book New Testament list,
+  Hippo AD 393 / Carthage AD 397 affirm, Jerome's Latin
+  Vulgate, manuscripts: Dead Sea Scrolls, Codex Sinaiticus,
+  Codex Vaticanus. Show 66 / 73 / Orthodox book counts fairly.
+- Empire & church power: Edict of Milan AD 313,
+  Constantine, Nicaea AD 325, Sunday law AD 321,
+  Rome falls AD 476, rise of papal power (label views),
+  East-West split AD 1054, Crusades, Inquisition.
+- Witnesses in dark ages: Paulicians, Waldensians
+  (from about AD 1173, condemned AD 1184, hunted/martyred),
+  Albigensians, Wycliffe English Bible (about AD 1382),
+  Lollards burned, Jan Hus burned AD 1415, Jerome AD 1416.
+- Reformation: printing press (about AD 1450), Luther
+  95 Theses AD 1517, Diet of Worms AD 1521, Luther German
+  New Testament AD 1522, Zwingli, Calvin, Anabaptist martyrs,
+  Tyndale strangled/burned AD 1536, Marian martyrs
+  AD 1555-58, Foxe's Book of Martyrs AD 1563,
+  St Bartholomew massacre AD 1572, King James Bible AD 1611.
+- Modern era: French Revolution AD 1789, missions,
+  Bible societies, Dead Sea Scrolls found AD 1947,
+  Israel AD 1948, world wars, persecution today,
+  Bible in phones / internet. Revelation future = no date set.
+- Martyrs view: filter timeline to martyrs only — name, date,
+  place, who killed them, why, source. Respectful design,
+  no graphic pictures.
+
+Prophecy connection examples (always label the view):
+Daniel 2/7 kingdoms -> Babylon to Rome to divided Europe;
+Daniel 7 little horn / Revelation 13 -> historicist view:
+medieval church power and persecution; futurist view: future;
+Revelation 2-3 seven churches -> church eras (historicist)
+and/or first-century churches; Revelation 6 seals ->
+persecution eras. App shows the chain, user sees evidence.
+
+## One database under everything
+Everything is a "node" with connections:
+Book, Chapter, Verse, Person, Place, Event, Era, Prophecy,
+Symbol, Hebrew/Greek Word, Term, Feast, Empire/King.
+Connection types: quotes, fulfills, mentions, located-in,
+family-of, ruled, happened-at, means, related-to.
+This one design powers timeline + map + dictionary + terms.
+No separate apps. One brain, many views.
+
+## Design — Full View Web App (Prexyll, 2026-12-17)
+- FULL VIEW: first screen fills the whole screen. No small
+  boxes, no boring list. One big animated timeline scene:
+  Genesis on the far left, Cross glowing at center,
+  Revelation / New Jerusalem on the far right.
+- Background changes by era: garden, desert/Exodus sea,
+  Jerusalem temple, Babylon, Roman cross hill, early church,
+  medieval Alps, printing press, modern city, new Jerusalem.
+  Slow moving clouds, light rays, particles, flowing river
+  of time. Beautiful but readable; text always clear.
+- CLICK / TAP an era or event -> camera ZOOMS into that
+  specific timeline (smooth animation, not a page jump).
+  Inside that era: its own smaller timeline with events.
+- Inside each era/event, three panels slide in:
+  1. BIBLE — verses, books, people, cross references,
+     Strong's words for that era.
+  2. HISTORY — what happened in the world/Jewish/church
+     history at that time, with dates and sources.
+  3. PROPHECY — prophecy verse -> symbol -> historical
+     match, animated connecting lines, view label.
+- Click an event inside -> zoom one level deeper:
+  event page with animated graphic scene (example: Daniel
+  statue builds up kingdom by kingdom; Exodus sea opens;
+  cross light; printing press prints pages; martyrs = candles).
+- Breadcrumb always visible: All Eras > Reformation > Luther
+  1517. Back button zooms out. Search jumps with zoom flight.
+- Layers toggle on the full view: Bible / Prophecy /
+  Church / World / Martyrs. Turning a layer on animates
+  its points onto the same line.
+- Phone: swipe timeline, tap era, panels become bottom sheet.
+  Computer: mouse wheel zoom, drag timeline, hover preview.
+- Motion rule: every animation teaches something
+  (connection, time passing, kingdom rising/falling).
+  No random decoration that hides the meaning.
+
+### Reference image (Prexyll, 2026-12-17)
+Similar to Adams' Synchronological Chart / Map of History
+(Sebastian C. Adams, 1871): one huge chart, Bible genealogy/
+events on top, Stream of Time with century pillars, nations
+as colored parallel streams below, ruler = color change,
+split = revolt/division, merge = conquest, red crosses =
+persecution, red circles = councils. Read straight down a
+year column = everything happening at the same time.
+OUR VERSION: same idea, but modern interactive app —
+cleaner (not crowded), animated flowing streams, zoom,
+every stream/event/picture CLICKABLE, click opens a deep
+LESSON inside: Bible verses + history + prophecy match +
+Strong's words + terms + calendar + sources + quiz/next lesson.
+Do not copy Adams artwork/text directly; build our own data
+and art. Creation date 4004 BC in Adams = Ussher chronology;
+label it as one chronology view, with other views available.
+
+Adams & Century "Adams Time Chart 3.0" reference
+(Prexyll link, 2026-12-17): drag to move, pinch/+/- zoom,
+double-tap zoom, jump-to-moment buttons, "Pick a Bible
+moment, see what everyone else was doing" cards
+(Moses/Exodus, Solomon, Daniel, Jesus born, Cross AD 33
+with Rome/Britain/China same-time), gold-marked moments
+people never connect. Our app takes these interaction
+ideas further: every moment is a full lesson, not only
+a same-time card. Do not copy their product text/art.
+
+Books on the timeline (Prexyll, 2026-12-17): all 66 books
+shown as clickable book chips in a BOOKS row near the top,
+placed by approx. WRITTEN date, with a second connected
+line for the time the book's EVENTS cover (Genesis events
+from Creation, written in Moses' era). Toggle Books on/off.
+Click a book = book lesson: read, author, covers, people,
+places, cross references, Strong's, prophecy, next book.
+Written dates labelled approx./debated where scholars differ.
+
+## Screens
+1. Home: search + today's date/feast + continue studying
+2. Timeline (animated, zoom)
+3. Map (animated connection web)
+4. Bible reader (tap word / tap cross reference)
+5. Prophecy Match
+6. Dictionary (Strong's)
+7. Terms
+8. Calendar
+9. My notes / bookmarks / saved maps
+
+## Build order (do not build all at once)
+### Phase 1 — Prototype (first test for Prexyll)
+- Animated timeline Genesis -> Revelation (main eras/events)
+- Animated connection map (sample: Daniel 2, John 1:1, Trinity)
+- Term page sample: Trinity
+- Strong's sample: H7225 reshiyth, G3056 logos
+- Calendar sample: feasts + today
+- Post-Bible history sample chain (part 8, so the first build
+  already shows it): AD 70 Temple destroyed -> Athanasius
+  AD 367 Bible compilation -> Jan Hus AD 1415 -> Luther
+  AD 1517 Reformation, each with its prophecy-connection card.
+Goal: Prexyll sees and feels the design. Fix design early.
+
+### Phase 2 — Real data core
+- Import public-domain Bible text (WEB / KJV).
+- Import Strong's Hebrew/Greek.
+- Import cross references (OpenBible.info, CC BY, credit shown).
+- Build event/person/place database for timeline.
+- Search everything from one search box.
+
+### Phase 3 — Prophecy + History
+- Daniel and Revelation match cards with sources and views.
+- Jewish/world event layers on timeline.
+- Calendar converter + feast calculator.
+
+### Phase 4 — Polish and release
+- Offline mode (works without internet, like Bible Doodle).
+- Cebuano / Tagalog / English simple explanations.
+- Notes, bookmarks, share a map as picture.
+- Phone + computer (web app first, installable).
+
+## Lesson source rule (Prexyll, 2026-12-17)
+- Lessons are based on the owner's own lesson folder
+  (OneDrive link shared in chat; do NOT put the private
+  link in the public repo or app).
+- Biblical teaching and church-history teaching come
+  ONLY from Fundamental Baptist sources. Do not mix in
+  other denominations' doctrine as the app's teaching.
+- App labels this clearly: "Fundamental Baptist view".
+- Dates/facts still checked against evidence; if a lesson
+  date and historical evidence differ, show both and ask
+  the owner, do not silently change his lesson.
+- Lesson files are the owner's material: summarize/structure
+  for the app, keep his wording where he wants it, credit
+  the lesson source inside each lesson.
+
+## Data sources (legal, free)
+- Bible text: World English Bible / KJV — public domain.
+- Strong's: public domain dictionaries via OpenScriptures.
+- Cross references: OpenBible.info — CC BY (show credit).
+- People/places: Theographic / OpenBible geocoding — CC BY-SA/BY.
+- Always keep a Credits page. Never copy paid translations
+  (NIV, ESV, etc.) or paid dictionary text.
+
+## Rules for honesty
+- Date labels: exact / about / disputed.
+- Prophecy labels: interpretation view + agreed/debated.
+- Term pages: show main views fairly, verses for each.
+- Every claim links to verse or source. No source = no claim.
+
+## Open decisions for Prexyll
+1. App name? Ideas: Bible Atlas Live, Scripture Map,
+   Bible Connections, Genesis to Revelation.
+2. First language: English only, or English + Cebuano/Tagalog?
+3. Separate new app, or inside Bible Doodle Studio later?
+4. Phone first or computer first?
+
+## Interface phases & overlapping books (2026-12-17)
+Zoom levels: 1) General zoom-out = see ALL timeline.
+2) Phase click (Creation/Patriarchs, Exodus/Judges, Kings,
+Exile/Return, Silence, Jesus, Church/Martyrs, Canon/Empire,
+Dark Ages, Reformation/Modern, Future) = zoom to that phase.
+3) Book click = zoom into that book's timeline.
+Overlapping books (same written time, e.g. NT letters
+AD 48-95): chips stack in lanes so none hide another;
+selected book gold, same-time books red + listed as buttons
+in the lesson panel.
+Lessons extracted 2026-12-17: 126 PDFs, 115 text-extracted,
+11 scanned/image PDFs need OCR (Feasts, Maps, Charts,
+STOP tracts, Seven Dispensations, Second Coming Charts...).
+Index: lessons_index.json (private, not in repo).
+Real data v4 (2026-12-17): 126 lessons embedded (title/group/
+words/verse refs/top books), book panel shows your lessons
+for that book, prophecy sequence cards linked to lessons
+#46-56, terms (Trinity, Rapture, Tribulation, Millennium,
+Dispensation, Eternal Security, Feasts, Canon), Strong's
+full data downloaded OpenScriptures CC-BY-SA: 5,523 Greek +
+8,674 Hebrew entries in data/, key words in prototype.
+Search covers books, lessons, terms, Strong's, eras.
+Bible text + cross refs (2026-12-17): owner will add APK;
+Bible used is already in Bible Doodle app - extract from APK
+assets/DB, reuse same translation(s). Cross references:
+owner MySword or e-Sword module preferred for right set;
+importer import_bible.py inspects APK/MySword/e-Sword SQLite.
+Interim real set downloaded: OpenBible.info CC-BY,
+344,799 cross references, key verses in prototype v5.
+Check module licence before publishing any extracted text.
+MySword APK received 2026-12-17 (17.5): assets contain
+default.xrefs.twm (19,671 cross-ref pairs, decoded vi packed
+book/chapter/verse -> data/mysword_xrefs.json) and English
+headings (5,289). Bible text modules NOT inside APK; they
+download separately (KJV with Strong's, KJVLite, WEB...).
+Site theme: Olive & Cream like Bible Doodle (v6).
+Bible text copied from Bible Doodle GitHub (2026-12-17):
+scripture/bible.sqlite 27MB too large for MCP download, so
+rebuilt exact copy with Doodle's own build-scripture.mjs +
+extract-bugna.py from manifest sources; all source sha256
+and textSha256 matched Doodle manifest. 3 languages:
+KJV English 1769, ADB Ang Dating Biblia Tagalog 1905,
+BUGNA Ang Biblia Cebuano 1917; 31,102 verses each,
+93,306 rows, all public domain. Local: bible_text/scripture/
+MySword cross refs connected (2026-12-17): full default set
+19,671 pairs / 8,471 verses embedded in prototype, verse
+lookup + click-through chain. OpenBible 344,799 kept as
+second bigger layer. TSK module (Treasury of Scriptural
+Knowledge) not in APK; owner can send tsk module for the
+largest MySword cross-reference set.
+TSK obtained 2026-12-17 from mysword.info commentaries
+(tsk.cmt.mybible.gz, 4.9MB, unzipped 23MB SQLite, 31,152
+commentary rows, Torrey/Canne, public domain work).
+Extracted data/tsk_xrefs.json: 381,243 ref pairs,
+29,428 verses (includes some chapter-outline links).
+Layers: MySword default 19,671 embedded; TSK full in data;
+OpenBible 344,799 CC-BY second layer.
+Mobile + auto language (2026-12-17): responsive layout
+(phone: stacked header, full-width search, 44px tap buttons,
+single-column lessons, touch-scroll chart). Auto language
+only 3: English / Tagalog / Cebuano, detected from device
+language, manual EN/Tagalog/Cebuano buttons, choice saved.
+Bible text follows same 3: KJV / ADB / BUGNA.
+Spirit timeline lines (2026-12-17): 3 full rows under nations:
+Angels (gold, unbroken Creation->Future), Satan (dark red,
+fall undated -> Eden -> Cross defeated -> bound -> lake of
+fire), Demons (purple, idols -> cast out -> principalities
+-> Rev 9/16 -> judgment). Source: Lesson #16 Angels +
+Fundamental Baptist teaching, views labelled, no date set.
+Base timeline reference (2026-12-17): owner link to Campbell
+"A Biblical Timeline of End Time Events" (2001, AlwaysBeReady,
+non-profit photocopy permission). Structure only, own wording,
+do not copy image/text: Daniel 2 empires 1 Babylon, 2 Medo-
+Persia, 3 Greece, 4a Rome, 4b Revived Rome iron+clay ten
+kings, 5 God's Kingdom; Times of Gentiles; Cross AD 30-33;
+AD 70; Church Age YOU ARE HERE; Israel 1948; Rapture; Bema;
+Marriage of Lamb; 7yr agreement; 3.5+3.5 Tribulation;
+Antichrist midpoint/mark; Satan thrown down; Ezek 38-39;
+Armageddon; Second Coming; Judgment of Nations; Satan
+bound; Millennium 1,000y; Satan released; Great White
+Throne; New Heavens/Earth/Jerusalem. Added End Times panel
+23 steps linked to owner lessons.

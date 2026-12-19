@@ -1,0 +1,25 @@
+# AGENTS.md — Bible Encyclopedia
+
+Owner: Prexyll. Read PLAN.md before working.
+
+## Rules
+- Use clear, simple, direct English with the owner.
+- Timeline: BC left, AD right, no year 0, Cross AD 33 center.
+  Jesus born about 4 BC (show 6-4 BC range); AD 30 labelled
+  as the other debated death-date candidate.
+- Honesty labels everywhere: date exact/about/disputed;
+  prophecy interpretation view (historicist/futurist/
+  preterist/idealist) and agreed/debated. No date-setting
+  for future Revelation events.
+- Books on timeline by approx. written date, distinct from
+  event time. All 66 books clickable.
+- Data: public-domain / CC-BY sources only, with credits.
+  Never copy paid translations or paid dictionary text.
+  Do not copy Adams chart artwork/text; build our own.
+- Visual proof before claiming a design fix works:
+  render/screenshot and inspect, show the owner.
+- Work on a review branch; never merge to main before the
+  owner tests and explicitly approves.
+- GitHub calls sequentially; stop and report on rate limit.
+
+- Lesson source: owner lesson folder is the base; biblical/history teaching ONLY from Fundamental Baptist sources, labelled as that view. Never put private lesson-folder links in the repo.
