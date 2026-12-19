@@ -219,7 +219,33 @@ Beza's Greek New Testament|Ang Griyego nga Bag-ong Tugon ni Beza
 King James approves a new translation|Giaprobahan ni Haring James ang bag-ong hubad
 Rules for the King James translators|Mga lagda sa mga maghuhubad sa King James
 Six companies translate|Unom ka grupo ang naghubad
-First English Baptist church|Unang iglesia nga Baptist sa mga English
+John Smyth's church in Amsterdam|Ang iglesia ni John Smyth sa Amsterdam
+Novatian churches separate|Mibulag ang mga iglesia sa mga Novatian
+Donatists separate in North Africa|Mibulag ang mga Donatista sa Amihanang Aprika
+Paulician leader stoned|Gibato ang pangulo sa mga Paulician
+Peter of Bruys burned|Gisunog si Pedro sa Bruys
+Crusade against the Albigenses|Krusada batok sa mga Albigense
+Anabaptists write what they believe|Gisulat sa mga Anabaptist ang ilang gituohan
+John Smyth asks to join the Mennonites|Si John Smyth mihangyo nga moapil sa mga Mennonite
+Thomas Helwys returns to London|Mibalik si Thomas Helwys sa London
+Particular Baptists in London|Mga Particular Baptist sa London
+Baptist church in Providence|Iglesia nga Baptist sa Providence
+First London Baptist Confession|Unang Pahayag sa Pagtuo sa mga Baptist sa London
+Obadiah Holmes whipped in Boston|Gilatigo si Obadiah Holmes sa Boston
+Hercules Collins answers about John Smyth|Mitubag si Hercules Collins mahitungod kang John Smyth
+Spurgeon speaks about where Baptists came from|Si Spurgeon misulti kon diin gikan ang mga Baptist
+The pope condemns the Waldensians|Gikondena sa papa ang mga Waldense
+Albigenses burned at Montsegur|Gisunog ang mga Albigense sa Montsegur
+Balthasar Hubmaier burned in Vienna|Gisunog si Balthasar Hubmaier sa Vienna
+Death law against Anabaptists|Balaod sa kamatayon batok sa mga Anabaptist
+Waldensian villages destroyed at Merindol|Gilaglag ang mga baryo sa mga Waldense sa Merindol
+Dirk Willems saves his enemy|Giluwas ni Dirk Willems ang iyang kaaway
+The Piedmont Easter|Ang Pasko sa Pagkabanhaw sa Piedmont
+Waldenses, Albigenses and Anabaptists: killed for their faith|Mga Waldense, Albigense ug Anabaptist: gipatay tungod sa ilang pagtuo
+Baptist trail|Agianan
+The Trail of Blood printed|Giimprinta ang The Trail of Blood
+The Trail of Blood: Baptist history|Ang Agianan sa Dugo: kasaysayan sa mga Baptist
+Why John Smyth is not the founder of the Baptists|Nganong dili si John Smyth ang nagtukod sa mga Baptist
 Final review at Stationers Hall|Kataposang pagsusi sa Stationers Hall
 King James Bible published|Gipatik ang King James Bible
 The name Received Text|Ang ngalan nga Received Text

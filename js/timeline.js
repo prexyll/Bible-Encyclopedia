@@ -2,8 +2,8 @@
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
 const T0 = -4003, T1 = 2100, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium'];
-const LAYERS = { story: 'Bible story', arcs: 'Prophecy', books: 'Books', spans: 'Time of each book', bible: 'Bible', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', canon: 'Our Bible', world: 'World', nations: 'Nations', spirit: 'Unseen world' };
-const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
+const LAYERS = { story: 'Bible story', arcs: 'Prophecy', books: 'Books', spans: 'Time of each book', bible: 'Bible', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', nations: 'Nations', spirit: 'Unseen world' };
+const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
 const toU = (y, s = TL.scale) => {
   if (s === 'true') return y - T0;
@@ -97,7 +97,9 @@ function viewTime(el) {
     const maxRows = W < 700 ? 2 : 4;
     const chips = (id, name, items, max) => { if (off.has(id)) return; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, r.rows * 27 + (r.extra.length ? 25 : 0), r); };
     if (!off.has('books')) { const r = packBooks(SPAN * k); if (r.placed.every(b => b.x + b.w < p(2026))) r.ends = ENDS.flatMap((e, i) => e.tell.map(([b, c], r) => { const id = bookId(b), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s; return { id, c, r, x, s: fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`) }; })).filter(e => e.s); lane('books', LAYERS.books, r.top + r.rows * 27, r); }
-    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => e.layer === l).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), W < 700 ? 3 : 4);
+    // The Baptist trail row tells the whole Baptist story in one line. Its martyrs also stay in the Martyrs row.
+    const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
+    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => l === 'baptist' ? trail.has(e.id) : e.layer === l && !(l === 'church' && trail.has(e.id) && !off.has('baptist'))).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), (W < 700 ? 3 : 4) + (l === 'baptist' ? 3 : 0));
     row('bible');
     if (!off.has('spans')) { // one line for each book, in Bible order, from the first to the last year it tells about
       const bars = BOOK_STORY.map(([a, b], i) => { const y = i === 65 ? `${fy(a)} → ${ceb('the Kingdom')}` : a === b ? fy(astro(a)) : a < 0 && b < 0 ? `${-a}–${-b} BC` : `${fy(astro(a))} – ${fy(astro(b))}`, s = bookName(i + 1); return { i, s, y, w: s.length * 7.4 + y.length * 6.8 + 20, a: p(astro(a)), b: i === 65 ? SPAN * k : p(astro(b)) }; });
@@ -105,7 +107,7 @@ function viewTime(el) {
       bars.forEach(c => { c.r = share && c.i > 38 ? c.i - 39 : c.i; }); lane('spans', ceb('Times'), 22 + (share ? 39 : 66) * 19, { spans: bars });
     }
     if (!off.has('arcs')) lane('arcs', LAYERS.arcs, 118, { arcs: PROPHECIES.filter(q => q.given != null).map(q => ({ q, a: p(astro(q.given)), b: p(q.done != null ? astro(q.done) : endMid(q.id)), fut: q.done == null })) });
-    ['jewish', 'church', 'father', 'martyr', 'canon', 'world'].forEach(row);
+    ['jewish', 'church', 'father', 'martyr', 'baptist', 'canon', 'world'].forEach(row);
     const spirit = ['angels', 'satan', 'demons'];
     for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
       if (off.has(spirit.includes(kind) ? 'spirit' : 'nations')) continue;
