@@ -43,9 +43,9 @@ function viewSearch(el, [q = '']) {
   const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length})</h2><div>${a.slice(0, 30).join('')}</div>` : '';
   if (!w) { el.innerHTML = `<div class="page"><h1>${t('search')}</h1><p>Type a word, a name or a verse in the search box.</p></div>`; return; }
   const strong = STRONGS.filter(s => hit(s[0], s[1], s[2], s[4]));
-  const found = sec('History stories', STORIES.filter(s => hit(s.t, s.d)).map(s => `<a class="chip" href="#/study/story/${s.id}">${esc(s.t)}</a>`)) + sec(t('prophecy'), PROPHECIES.filter(p => hit(p.en, p.tl, p.ceb, p.sum, ...p.steps.map(s => s.t + ' ' + s.x))).map(pChip)) +
+  const found = sec(ceb('The Bible story'), BSTORY.map((h, i) => ({ h, i })).filter(({ h }) => hit(h.t, h.en, h.s, ...h.ev.map(e => e[1]))).map(({ h, i }) => `<a class="chip" href="#/story/${i + 1}">${i + 1}. ${esc(h.t)}</a>`)) + sec(ceb('History stories'), STORIES.filter(s => hit(s.t, s.en, s.d)).map(s => `<a class="chip" href="#/study/story/${s.id}">${esc(s.t)}</a>`)) + sec(t('prophecy'), PROPHECIES.filter(p => hit(p.en, p.tl, p.ceb, p.sum, ...p.steps.map(s => s.t + ' ' + s.x))).map(pChip)) +
     sec('Terms', TERMS.filter(x => hit(x.t, x.d, x.x)).map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`)) +
-    sec('History', HISTORY.filter(e => hit(e.title, e.text, e.people, e.place)).map(e => `<a class="chip" href="#/time" data-ev="${e.id}">${esc(e.title)}, ${fy(astro(e.year))}</a>`)) +
+    sec('History', HISTORY.filter(e => hit(e.title, e.en, e.text, e.people, e.place)).map(e => `<a class="chip" href="#/time" data-ev="${e.id}">${esc(e.title)}, ${fy(astro(e.year))}</a>`)) +
     sec('Hebrew and Greek', strong.map(s => `<a class="chip" href="#/study/word/${s[0]}">${s[0]} ${s[1]} ${esc(s[2])}</a>`)) + sec(t('lessons'), LESSONS.filter(l => hit(l[1])).map(lChip));
   const tip = guess(w);
   el.innerHTML = `<div class="page"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class="chip" href="#/search/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2>${t('bible')}: ${EDITIONS[ED()]}</h2>

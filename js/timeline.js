@@ -2,7 +2,7 @@
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
 const T0 = -4003, T1 = 2100, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Future'];
-const LAYERS = { arcs: 'Prophecy', books: 'Books', bible: 'Bible', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', canon: 'Our Bible', world: 'World', nations: 'Nations', spirit: 'Unseen world' };
+const LAYERS = { story: 'Bible story', arcs: 'Prophecy', books: 'Books', bible: 'Bible', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', canon: 'Our Bible', world: 'World', nations: 'Nations', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
 const toU = (y, s = TL.scale) => {
@@ -15,7 +15,9 @@ const toY = (u, s = TL.scale) => {
   const w = SPAN / PHASES.length, i = Math.max(0, Math.min(PHASES.length - 1, Math.floor(u / w)));
   return PHASES[i][1] + (u / w - i) * (PHASES[i][2] - PHASES[i][1]);
 };
-const evYear = e => { const c = crossYear(); if (c === 30) { if (e.id === 'cross' || e.id === 'pentecost') return 30; if (/baptized/.test(e.title)) return 26; } return astro(e.year); };
+// Round book dates are estimates, so 760 BC is shown as 760, not 761.
+const bookYear = y => y <= 0 && y % 10 === 0 ? `${-y} BC` : fy(y);
+const evYear = e => { const c = crossYear(); if (c === 30) { if (e.id === 'cross' || e.id === 'pentecost') return 30; if (e.id === 'baptism') return 26; } return astro(e.year); };
 const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };
 
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63'];
@@ -39,20 +41,21 @@ function viewTime(el) {
   const off = new Set(store.get('be-off2', []));
   el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
   <div class="tlbar"><div class="crumbs" id="crumbs"></div>
-    <div class="tools"><div class="seg" role="group" aria-label="Scale"><button data-scale="era">Even eras</button><button data-scale="true">True years</button></div>
-    <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">Cross AD 33</button><button data-cross="30">AD 30</button></div>
-    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">Layers</button>
+    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
+    <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
+    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div></div>
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
-  <div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div>
-  <svg id="mini" aria-hidden="true"></svg>`;
-  const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows');
+  <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
+  <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
+  const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
   let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0;
   const minK = () => (W - G) / SPAN, maxK = () => TL.scale === 'true' ? 60 : 24;
+  const startK = () => minK() * Math.max(1, PHASES.length * (W < 700 ? 120 : 190) / (W - G));
   const clamp = () => { TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = Math.max(0, Math.min(SPAN - (W - G) / TL.k, TL.x)); };
   const X = y => G + (toU(y) - TL.x) * TL.k;
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
-  function size() { const full = W && TL.k <= minK() * 1.02; W = rows.clientWidth; G = W < 700 ? 58 : 92; if (!TL.k || full) TL.k = minK(); lay = null; clamp(); draw(); }
+  function size() { const full = W && TL.k <= minK() * 1.02; W = rows.clientWidth; G = W < 700 ? 58 : 92; if (!TL.k) TL.k = startK(); else if (full) TL.k = minK(); lay = null; clamp(); draw(); }
 
   // Pack labels into rows; what does not fit becomes one "+n" chip.
   function pack(items, max) {
@@ -64,33 +67,40 @@ function viewTime(el) {
     }
     return { placed, extra, rows: ends.length };
   }
-  // Books never fold away: use full names when they fit, else short names, and slide a crowded chip right.
+  // Every book starts where its story happens, with a dot on the date. Nothing folds away and nothing overlaps.
+  // When a place is taken, the book goes in the next free row, or slides right a little.
   function packBooks(total) {
-    const sorted = BOOK_DATES.map((b, i) => ({ i, x: toU(b[1]) * TL.k, y: b[1], act: 'book:' + i, t: b[0] })).sort((a, b) => a.x - b.x || a.i - b.i);
-    const attempt = (name, rows, lim) => {
+    const sorted = BOOK_STORY.map(([y], i) => ({ i, u: toU(astro(y)) * TL.k, y: BOOK_DATES[i][1], at: y, act: 'book:' + i, t: LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0] })).sort((a, b) => a.at - b.at || a.i - b.i);
+    const cross = toU(crossYear()) * TL.k;
+    const attempt = (short, years, rows, lim) => {
       const ends = Array(rows).fill(-1e9), placed = [];
       for (const it of sorted) {
-        const s = name(it), w = s.length * 6.9 + 17 + (s.match(/[mMNO]/g) || []).length * 3; let r = 0, x = Infinity;
-        for (let j = 0; j < rows; j++) { const q = Math.max(it.x, ends[j] + 4); if (q < x - .5) { x = q; r = j; } }
-        if (x - it.x > lim || x + w > total - 2) return null;
-        ends[r] = x + w; placed.push({ ...it, x, w, s, r, dot: x - it.x < 2 ? 0 : -1 });
+        const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[it.i].replace(/^(\d)/, '$1 ') : it.t, yr = years ? bookYear(it.y) : '';
+        const w = s.length * 7 + 17 + (s.match(/[mMNOwW]/g) || []).length * 3 + (short ? 4 : 0) + (years ? yr.length * 6.6 + 8 : 0);
+        let r = 0, x = Infinity;
+        for (let j = 0; j < rows; j++) { const q = Math.max(it.u, ends[j] + 5); if (q < x - .5) { x = q; r = j; } }
+        if (x - it.u > lim || x + w > total - 1 || (it.i < 39 && lim < 1e9 && x + w > cross)) return null; // Old Testament books stay left of the Cross
+        ends[r] = x + w; placed.push({ ...it, s, yr, x, w, r, dot: x - it.u < 2 ? 0 : -1 });
       }
-      return { placed, extra: [], rows: Math.max(...placed.map(p => p.r)) + 1 };
+      return { placed, extra: [], rows: Math.max(...placed.map(p => p.r)) + 1, top: 22, note: 1 };
     };
-    const short = it => CODES[it.i].replace(/^(\d)/, '$1 ');
-    for (let n = 4; n <= 7; n++) { const r = attempt(it => it.t, n, 60); if (r) return r; }
-    for (let n = 5; n <= 14; n++) { const r = attempt(short, n, 70 + n * 14); if (r) return r; }
-    return attempt(short, 27, 1e9) || attempt(short, 66, 1e9);
+    for (let n = 5; n <= 14; n++) { const r = attempt(false, true, n, 40 + (n - 5) * 14); if (r) return r; }
+    for (let n = 9; n <= 15; n++) { const r = attempt(true, true, n, 110); if (r) return r; }
+    for (let n = 9; n <= 15; n++) { const r = attempt(true, false, n, 60); if (r) return r; }
+    return attempt(true, false, 27, 1e9) || attempt(true, false, 66, 1e9);
   }
   const TW = s => s.length * 6.7 + 20;
   function layout() {
     const k = TL.k, p = y => toU(y) * k, out = { lanes: [] }; let y = 8;
     const lane = (id, name, h, data) => { out.lanes.push({ id, name, y, h, ...data }); y += h + 8; };
-    if (!off.has('arcs')) lane('arcs', LAYERS.arcs, 118, { arcs: PROPHECIES.filter(q => q.given != null).map(q => ({ q, a: p(astro(q.given)), b: p(q.done != null ? astro(q.done) : 2062), fut: q.done == null })) });
+    if (!off.has('story')) lane('story', ceb('Story'), 44, { chs: BSTORY.map((h, i) => ({ i, a: p(astro(h.a)), b: i === 15 ? SPAN * k : p(astro(h.b)) })) });
     const maxRows = W < 700 ? 2 : 4;
     const chips = (id, name, items, max) => { if (off.has(id)) return; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, r.rows * 27 + (r.extra.length ? 25 : 0), r); };
-    if (!off.has('books')) { const r = packBooks(SPAN * k); lane('books', LAYERS.books, r.rows * 27, r); }
-    for (const l of ['bible', 'jewish', 'church', 'father', 'martyr', 'canon', 'world']) chips(l, LAYERS[l], HISTORY.filter(e => e.layer === l).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), W < 700 ? 3 : 4);
+    if (!off.has('books')) { const r = packBooks(SPAN * k); lane('books', LAYERS.books, r.top + r.rows * 27, r); }
+    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => e.layer === l).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), W < 700 ? 3 : 4);
+    row('bible');
+    if (!off.has('arcs')) lane('arcs', LAYERS.arcs, 118, { arcs: PROPHECIES.filter(q => q.given != null).map(q => ({ q, a: p(astro(q.given)), b: p(q.done != null ? astro(q.done) : 2062), fut: q.done == null })) });
+    ['jewish', 'church', 'father', 'martyr', 'canon', 'world'].forEach(row);
     const spirit = ['angels', 'satan', 'demons'];
     for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
       if (off.has(spirit.includes(kind) ? 'spirit' : 'nations')) continue;
@@ -114,9 +124,15 @@ function viewTime(el) {
         if (!vis(a, b)) continue; const A = a - sx, B = b - sx, h = Math.min(100, 22 + (B - A) * .22), on = q.id === TL.sel;
         o.push(`<g class="arc${on ? ' on' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}</title><path class="hit" d="M${A},114 C${A},${114 - h * 1.33} ${B},${114 - h * 1.33} ${B},114"/><path d="M${A},114 C${A},${114 - h * 1.33} ${B},${114 - h * 1.33} ${B},114" stroke="${GCOL[q.group]}" ${fut ? 'stroke-dasharray="5 5"' : ''}/><circle cx="${A}" cy="114" r="3" fill="${GCOL[q.group]}"/><circle cx="${B}" cy="114" r="4" fill="${fut ? 'none' : GCOL[q.group]}" stroke="${GCOL[q.group]}"/></g>`);
       }
-      const col = LCOL[L.id];
+      for (const c of L.chs || []) if (vis(c.a, c.b)) { // the Bible story: 16 numbered parts, the foundation of the chart
+        const h = BSTORY[c.i], a = Math.max(G, c.a - sx), w = Math.min(W, c.b - sx) - a, n = Math.floor((w - 34) / 7.4), cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, by = h.tell.map(([b, c]) => `${bookName(bookId(b))} ${c}`).join(', ') || ceb('No Bible book');
+        if (w < 1) continue;
+        o.push(`<g class="chap${TL.sel === 'ch:' + c.i ? ' on' : ''}${c.i % 2 ? ' alt' : ''}" data-act="ch:${c.i}" tabindex="0" role="button" aria-label="Part ${c.i + 1}, ${esc(h.t)}"><title>${c.i + 1}. ${esc(h.t)}, ${chYears(h)}</title><rect x="${a}" width="${Math.max(2, w - 1.5)}" height="42" rx="3"/>${w > 17 ? `<text x="${w > 62 ? a + 7 : a + w / 2}" y="${w > 62 ? 17 : 26}" ${w > 62 ? '' : 'text-anchor="middle"'} class="cn">${c.i + 1}</text>` : ''}${w > 62 ? `<text x="${a + 27}" y="17" class="ct">${esc(cut(h.t, n))}</text><text x="${a + 27}" y="34" class="cb">${esc(cut(by, Math.floor(n * 1.12)))}</text>` : ''}</g>`);
+      }
+      const col = LCOL[L.id], top = L.top || 0, picked = L.id === 'books' && /^book:/.test(TL.sel) ? BOOK_DATES[TL.sel.slice(5)][1] : null;
+      if (L.note) o.push(`<text x="${G + 6}" y="13" class="bnote">${ceb(W < 700 ? 'Dot = story begins. Year = written' : 'White dot: the story begins here. No dot: moved a little right to fit. The year shows when the book was written.')}</text>`);
       if (L.placed) {
-        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : ''}" data-act="${c.act}" transform="translate(${x} ${c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
+        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.yr ? `<text x="${c.w - 7}" y="16" text-anchor="end" class="yr">${c.yr}</text>` : ''}${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
         for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
       if (L.bars) for (const b of L.bars) if (vis(b.a, b.b)) {
@@ -127,11 +143,11 @@ function viewTime(el) {
       o.push('</g>');
     }
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
-    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>`));
+    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'books' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs><pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });
-    paintHead(cx); paintMini(); crumbs();
+    paintHead(cx); paintMini(); crumbs(); paintSides();
   }
   const eraHeight = () => innerHeight < 600 ? 44 : 84;
   let headKey = '';
@@ -169,6 +185,26 @@ function viewTime(el) {
     const h = `<button data-go="all">${t('all')}</button>${full ? '' : `<span>›</span><button data-go="${i}">${esc(PHASES[i][0])}</button>`}`;
     if ($('#crumbs').innerHTML !== h) $('#crumbs').innerHTML = h;
   }
+  // a normal scroll bar and side arrows, kept in step with the camera
+  let barAt = 0;
+  function paintSides() {
+    const max = SPAN - (W - G) / TL.k, none = max * TL.k < 2;
+    $('#goL').hidden = none || TL.x * TL.k < 2; $('#goR').hidden = none || (max - TL.x) * TL.k < 2; hbar.classList.toggle('none', none);
+    hbar.firstChild.style.width = hbar.clientWidth + max * TL.k + 'px';
+    if (Math.abs(hbar.scrollLeft - TL.x * TL.k) > 1) hbar.scrollLeft = TL.x * TL.k;
+    barAt = hbar.scrollLeft;
+  }
+  hbar.onscroll = () => { if (Math.abs(hbar.scrollLeft - barAt) < 2) return; cancelAnimationFrame(anim); TL.x = hbar.scrollLeft / TL.k; clamp(); draw(); };
+  const page = d => fly(TL.k, TL.x + d * (W - G) / TL.k * .75, 380);
+  $('#goL').onclick = () => page(-1); $('#goR').onclick = () => page(1);
+  // after a quick swipe the chart glides and slows down
+  function glide(v) {
+    v = Math.max(-2.5, Math.min(2.5, v));
+    let last = performance.now();
+    const go = now => { const dt = Math.min(40, now - last); last = now; const x = TL.x; TL.x -= v * dt / TL.k; clamp(); v *= Math.exp(-dt / 325); paint(); if (Math.abs(v) > .02 && TL.x !== x) anim = requestAnimationFrame(go); };
+    cancelAnimationFrame(anim); anim = requestAnimationFrame(go);
+  }
+
   // camera
   function fly(k, x, ms = 550) {
     cancelAnimationFrame(anim); k = Math.max(minK(), Math.min(maxK(), k)); x = Math.max(0, Math.min(SPAN - (W - G) / k, x));
@@ -190,6 +226,11 @@ function viewTime(el) {
     const i = a.indexOf(':'), kind = a.slice(0, i), id = a.slice(i + 1); TL.sel = kind === 'pr' ? id : a; TL.year = null;
     if (kind === 'ev') eventPanel(HISTORY.find(e => e.id === id));
     else if (kind === 'book') bookPanel(+id);
+    else if (kind === 'ch') storyPanel(+id);
+    else if (kind === 'books') {
+      const byDate = id === 'date', list = BOOK_DATES.map((b, i) => ({ b, i })).sort((m, n) => m.b[1] - n.b[1] || m.i - n.i);
+      openPanel(`<h2>${ceb('All 66 books')}</h2><div class="seg"><button data-act="books:all" aria-pressed="${!byDate}">${ceb('Bible order')}</button><button data-act="books:date" aria-pressed="${byDate}">${ceb('Date order')}</button></div><p class="hint">Tap a book to find it on the timeline.${byDate ? ' The years are about when each book was written. Scholars differ on many of them.' : ''}</p>${byDate ? `<ol class="bydate">${list.map(({ b, i }) => `<li><button class="rowb" data-act="book:${i}"><b>${esc(bookName(i + 1))}</b><span>${bookYear(b[1])}</span></button></li>`).join('')}</ol>` : bookGrid('button', b => `data-act="book:${b - 1}"`)}`);
+    }
     else if (kind === 'st') streamPanel(STREAMS[+id]);
     else if (kind === 'pr') { const p = pById(id); openPanel(`<h2>${esc(pTitle(p))}</h2>${pThumb(p)}<p>${esc(p.sum)}</p>${timesOf(p)}<a class="btn main" href="#/prophecy/${id}">Open the drawing, step by step</a>`); }
     else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class="hint">These are close together. Zoom in to spread them out.</p><ul class="plain">${ids.split(',').map(x => { const a = l === 'books' ? 'book:' + x : 'ev:' + x, e = l === 'books' ? { title: BOOK_DATES[x][0], y: BOOK_DATES[x][1] } : HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="${a}"><b>${esc(e.title)}</b><span>${fy(e.y ?? evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
@@ -201,23 +242,24 @@ function viewTime(el) {
     const st = STREAMS.filter(s => s[1] <= y && s[2] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span));
     openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('') || '<p>No stream on the chart.</p>'}
       <h3>Nearest events</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
-      ${bk.length ? `<h3>Bible books written near this time</h3>${bk.map(o => `<button class="chip" data-act="book:${o.i}">${esc(o.b[0])}</button>`).join('')}` : ''}`); draw();
+      ${bk.length ? `<h3>Bible books written near this time</h3>${bk.map(o => `<button class="chip" data-act="book:${o.i}">${esc(bookName(o.i + 1))}</button>`).join('')}` : ''}`); draw();
   };
-  $('#panel').onclick = e => { const a = e.target.closest('[data-act]'); if (a) { act(a.dataset.act); const m = a.dataset.act.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : BOOK_DATES[m[2]][1]); } };
+  $('#panel').onclick = e => { const a = e.target.closest('[data-act]'); if (a) { act(a.dataset.act); const m = a.dataset.act.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); } };
 
   // pointer: drag, pinch, tap
-  const pts = new Map(); let moved = 0, pinch = 0, downAct = null, lastTap = 0;
+  const pts = new Map(); let moved = 0, pinch = 0, downAct = null, lastTap = 0, vel = 0, velT = 0;
   stage.onpointerdown = e => {
-    if (e.button) return; cancelAnimationFrame(anim); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 1) { moved = 0; downAct = e.target.closest('[data-act],[data-era]'); } if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); moved = 99; }
+    if (e.button) return; cancelAnimationFrame(anim); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 1) { moved = 0; vel = 0; velT = e.timeStamp; downAct = e.target.closest('[data-act],[data-era]'); } if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); moved = 1e4; }
   };
   stage.onpointermove = e => {
-    const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x;
-    if (pts.size === 1) { moved += Math.abs(dx); if (moved > 5) { if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId); TL.x -= dx / TL.k; clamp(); draw(); } }
+    const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.pointerType === 'mouse' ? e.clientY - p.y : 0;
+    if (pts.size === 1) { moved += Math.abs(dx) + Math.abs(dy); const dt = Math.max(1, e.timeStamp - velT); vel = vel * .6 + dx / dt * .4; velT = e.timeStamp; if (moved > 5) { rows.scrollTop -= dy; if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId); TL.x -= dx / TL.k; clamp(); draw(); } }
     p.x = e.clientX; p.y = e.clientY;
     if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), px = (a.x + b.x) / 2 - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; if (pinch) TL.k *= d / pinch; pinch = d; TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); }
   };
   stage.onpointerup = e => {
-    if (!pts.delete(e.pointerId) || moved > 5) return;
+    if (!pts.delete(e.pointerId)) return;
+    if (moved > 5) { if (!pts.size && moved < 1e4 && Math.abs(vel) > .15 && e.timeStamp - velT < 60 && !calm()) glide(vel); return; }
     const px = e.clientX - stage.getBoundingClientRect().left;
     if (downAct?.dataset.era) return range(PHASES[downAct.dataset.era][1], PHASES[downAct.dataset.era][2]);
     if (downAct) return act(downAct.dataset.act);
@@ -225,7 +267,7 @@ function viewTime(el) {
     readYear(Math.round(toY(TL.x + (px - G) / TL.k)));
   };
   stage.onpointercancel = e => pts.delete(e.pointerId);
-  const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); const px = e.clientX - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; TL.k *= Math.exp(-e.deltaY * .0022); TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); TL.x += (e.deltaX || e.deltaY) / TL.k; clamp(); draw(); } };
+  const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); const px = e.clientX - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; TL.k *= Math.exp(-e.deltaY * .0022); TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || head.contains(e.target)) { e.preventDefault(); cancelAnimationFrame(anim); TL.x += (e.deltaX || e.deltaY) / TL.k; clamp(); draw(); } };
   stage.addEventListener('wheel', wheel, { passive: false });
   stage.onkeydown = e => {
     const a = e.target.closest('[data-act],[data-era]'), s = (W - G) / TL.k * .15;
@@ -249,7 +291,7 @@ function viewTime(el) {
   const unsel = () => { TL.sel = null; TL.year = null; draw(); };
   document.addEventListener('panelclosed', unsel);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size();
-  if (TL.goto) { const g = TL.goto; TL.goto = null; setTimeout(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : BOOK_DATES[m[2]][1]); }, 50); }
+  if (TL.goto) { const g = TL.goto; TL.goto = null; setTimeout(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
   return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
 }
 const timesOf = p => `<p class="meta">${t('given')}: ${p.given != null ? 'about ' + fy(astro(p.given)) : 'see steps'}${p.done != null ? ` · ${t('done')}${p.status === 'partly' ? ' in part' : ''}: ${fy(astro(p.done))}` : ''} · <span class="tag ${p.status}">${t(p.status)}</span></p>`;
@@ -265,9 +307,9 @@ function eventPanel(e) {
 function bookPanel(i) {
   const [name, y, about] = BOOK_DATES[i], id = bookId(name), les = BOOKLESSONS[name] || BOOKLESSONS[name.replace('Psalms', 'Psalm')] || [];
   const same = BOOK_DATES.map((b, j) => ({ b, j })).filter(o => o.j !== i && Math.abs(o.b[1] - y) <= 5), pr = prophecyRefs.filter(x => x.refs.some(q => q.r.b === id)).map(x => x.p);
-  openPanel(`<h2>${esc(bookName(id))}</h2><p class="meta">Written about ${fy(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>
-    <div class="row"><a class="btn main" href="#/bible/${id}/1">${t('openBible')}</a>${i ? `<button class="btn" data-act="book:${i - 1}">← ${esc(BOOK_DATES[i - 1][0])}</button>` : ''}${i < 65 ? `<button class="btn" data-act="book:${i + 1}">${esc(BOOK_DATES[i + 1][0])} →</button>` : ''}</div>
-    ${pr.length ? `<h3>${t('prophecy')}</h3>${pr.map(pChip).join('')}` : ''}${same.length ? `<h3>Written near the same time</h3>${same.map(o => `<button class="chip" data-act="book:${o.j}">${esc(o.b[0])}</button>`).join('')}` : ''}
+  openPanel(`<h2>${esc(bookName(id))}</h2><p class="meta">${((a, b) => a === b ? '' : `Its story: about ${a < 0 && b < 0 ? -a : fy(astro(a))} to ${fy(astro(b))}. `)(...BOOK_STORY[i])}Written about ${bookYear(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>
+    <div class="row"><a class="btn main" href="#/bible/${id}/1">${t('openBible')}</a>${i ? `<button class="btn" data-act="book:${i - 1}">← ${esc(bookName(i))}</button>` : ''}${i < 65 ? `<button class="btn" data-act="book:${i + 1}">${esc(bookName(i + 2))} →</button>` : ''}</div>
+    ${pr.length ? `<h3>${t('prophecy')}</h3>${pr.map(pChip).join('')}` : ''}${same.length ? `<h3>Written near the same time</h3>${same.map(o => `<button class="chip" data-act="book:${o.j}">${esc(bookName(o.j + 1))}</button>`).join('')}` : ''}
     ${les.length ? `<h3>${t('lessons')}</h3>${les.map(([n, title, c]) => `<a class="chip" href="#/study/lesson/${n}">#${n} ${esc(title)} (${c} verses)</a>`).join('')}` : ''}`);
 }
 function streamPanel(s) {

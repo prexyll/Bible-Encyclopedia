@@ -1,5 +1,5 @@
 // Routes: #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/notes  #/about
-const ROUTES = { time: viewTime, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, notes: viewNotes, about: viewAbout, more: viewMore, search: viewSearch };
+const ROUTES = { time: viewTime, story: viewStory, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, notes: viewNotes, about: viewAbout, more: viewMore, search: viewSearch };
 const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'notes', 'about'];
 let leave = null;
 function route() {
@@ -11,9 +11,9 @@ function route() {
   const v = $('#view');
   v.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   leave = ROUTES[name](v, parts.slice(1)) || null;
-  const on = name === 'end' ? 'prophecy' : name;
+  const on = name === 'end' ? 'prophecy' : name === 'story' ? 'time' : name;
   $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = `${$('h1', v)?.textContent || t(name)} · Bible Encyclopedia`;
+  document.title = `${$('h1', v)?.textContent || t(name)} · Ensiklopedya sa Biblia`;
 }
 function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;

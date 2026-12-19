@@ -14,7 +14,7 @@ const LANG_ED = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
 const UI = {
   en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', notes: 'My notes', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', bookmark: 'Bookmark', note: 'Note', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '' },
   tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', notes: 'Mga tala ko', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Tala', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag. Ang mga talata ay nasa Tagalog.' },
-  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', notes: 'Akong mga nota', about: 'Mahitungod niini', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Nota', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
+  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', notes: 'Mga nota', about: 'Mahitungod', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Nota', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
 };
 let LANG = (() => { let s; try { s = localStorage.getItem('be-lang'); } catch {} if (UI[s]) return s; const n = (navigator.language || '').toLowerCase(); return n.startsWith('ceb') ? 'ceb' : /^(tl|fil)/.test(n) ? 'tl' : 'en'; })();
 const t = k => UI[LANG][k] ?? UI.en[k] ?? k;
@@ -151,6 +151,21 @@ const lChip = l => `<a class="chip" href="#/study/lesson/${l[0]}">#${l[0]} ${esc
 
 // All 66 books as buttons. f(id) gives the attributes of one button or link.
 const bookGrid = (tag, f, on) => [['Old Testament', 1, 39], ['New Testament', 40, 66]].map(([h, a, z]) => `<h3>${h} (${z - a + 1})</h3><div class="books66">${BIBLE_BOOKS.slice(a - 1, z).map(b => `<${tag} class="${b.id < 40 ? 'ot' : 'nt'}" ${f(b.id)} ${b.id === on ? 'aria-current="true"' : ''}>${esc(b[ED()])}</${tag}>`).join('')}</div>`).join('');
+
+// Side arrows and mouse drag for a wide chart that scrolls sideways. Touch uses the browser's own scroll.
+function sideScroll(sc) {
+  const wrap = document.createElement('div'); wrap.className = 'sidewrap'; sc.replaceWith(wrap);
+  wrap.innerHTML = '<button class="side l" aria-label="Move left">‹</button><button class="side r" aria-label="Move right">›</button>'; wrap.prepend(sc);
+  const [l, r] = wrap.querySelectorAll('.side'), show = () => { l.hidden = sc.scrollLeft < 2; r.hidden = sc.scrollLeft + sc.clientWidth > sc.scrollWidth - 2; };
+  const go = d => sc.scrollBy({ left: d * sc.clientWidth * .75, behavior: calm() ? 'auto' : 'smooth' });
+  l.onclick = () => go(-1); r.onclick = () => go(1); sc.onscroll = show;
+  let x = null, far = 0;
+  sc.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.button && e.offsetY < sc.clientHeight) { x = e.clientX; far = 0; } };
+  sc.onpointermove = e => { if (x === null) return; if (!e.buttons) { x = null; return; } far += Math.abs(e.clientX - x); sc.scrollLeft -= e.clientX - x; x = e.clientX; };
+  sc.onpointerup = sc.onpointerleave = () => { x = null; };
+  sc.addEventListener('click', e => { if (far > 5) { e.stopPropagation(); e.preventDefault(); } far = 0; }, true);
+  const ro = new ResizeObserver(show); ro.observe(sc); return () => ro.disconnect();
+}
 
 // ---------- Details panel ----------
 let panelFrom = null;

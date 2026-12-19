@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -39,6 +39,35 @@ test('history stories use real events in date order, and spelling help works', (
 test('short end-times chart opens the right steps', () => {
   const want = [/rapture/i, /covenant/i, /antichrist/i, /great tribulation/i, /armageddon/i, /thousand-year/i, /white throne/i];
   A.ENDSHORT.forEach((s, i) => { assert.match(A.ENDTIMES[s[1]][0], want[i]); assert.ok(A.SCENES[s[2]]); });
+});
+test('the Bible story is in order, uses all 66 books and real verses', () => {
+  const S = A.BSTORY, seen = new Set(); assert.equal(S.length, 16); assert.equal(A.CH_ART.length, 16);
+  S.forEach((h, i) => {
+    if (i) assert.equal(h.a, S[i - 1].b, h.t);
+    for (const [b, c] of h.tell) { const id = A.bookId(b), [x, y] = c.split('-').map(Number); assert.ok(x <= y && y <= A.BIBLE_BOOKS[id - 1].counts.length, b + c); seen.add(id); }
+    for (const b of h.also || []) seen.add(A.bookId(b));
+    const ys = h.ev.map(e => e[0]).filter(Number.isFinite); assert.deepEqual(ys, [...ys].sort((m, n) => m - n), h.t);
+    for (const e of h.ev) for (const r of e[2].split(';')) assert.ok(A.parseRef(r), r);
+    for (const y of ys) assert.ok(y >= h.a && y <= h.b || i === 9 || i === 8, h.t + y);
+    assert.ok(!/NaN|undefined/.test(A.CH_ART[i]()), h.t);
+  });
+  assert.equal(seen.size, 66);
+});
+test('every book has a story time that fits the Bible story', () => {
+  assert.equal(A.BOOK_STORY.length, 66);
+  A.BOOK_STORY.forEach(([a, b], i) => { const n = A.BOOK_DATES[i][0]; assert.ok(a && b && a <= b, n); if (i > 39 && a === b) assert.equal(a, A.BOOK_DATES[i][1], n); });
+  for (const h of A.BSTORY) for (const [b] of h.tell) if (b !== 'Revelation') { const [x, y] = A.BOOK_STORY[A.bookId(b) - 1]; assert.ok(x <= h.b + 1 && y >= h.a - 1, `${b} in ${h.t}`); }
+});
+test('every title has a Bisaya line', () => {
+  const same = new Set(['Bhagavad Gita', 'Ang Dating Biblia (Tagalog)', 'Ang Biblia, Bugna (Cebuano)', 'New World Translation']);
+  const all = [...A.HISTORY, ...A.BSTORY, ...A.STORIES].map(x => x.en).concat(A.PHASES.map(p => p[0]), A.ERA_KEYS, Object.values(A.LAYERS));
+  assert.deepEqual(all.filter(s => !A.CEB[s] && !same.has(s)), []); assert.equal(A.CEB_CODES.length, 66); assert.equal(new Set(A.CEB_CODES).size, 66);
+  A.setLang('ceb'); assert.equal(A.BSTORY[1].t, 'Ang Lunop ug ang mga nasod'); A.setLang('en'); assert.equal(A.BSTORY[1].t, 'The Flood and the nations');
+});
+test('Genesis lives add up as the text says', () => {
+  const L = Object.fromEntries(A.GENLIVES.map(([n, b, l]) => [n, { b, d: b + l }]));
+  assert.equal(L.Methuselah.d, 1656); assert.equal(L.Noah.b + 600, 1656); assert.equal(L.Shem.b + 100, L.Arphaxad.b); // Genesis 7:6, 11:10
+  assert.equal(L.Abraham.b + 75, L.Terah.d); assert.equal(L.Abraham.b + 100, L.Isaac.b); assert.equal(L.Isaac.b + 60, L.Jacob.b); assert.equal(L.Jacob.b + 130, L.Joseph.b + 39); assert.ok(L.Adam.d > L.Lamech.b);
 });
 test('links between records are real', () => {
   const ids = new Set(A.PROPHECIES.map(p => p.id)), ls = new Set(A.LESSONS.map(l => l[0])), w = new Set(A.STRONGS.map(s => s[0]));

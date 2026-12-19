@@ -82,11 +82,11 @@ function viewEnd(el) {
       <path d="M${rx},${Y - 14} C${rx + 60},-10 ${cx - 60},-10 ${cx},${Y - 14}" class="heaven"/><text x="${(rx + cx) / 2}" y="22" class="et">The church with the Lord in heaven</text>
       ${ENDTIMES.map(card).join('')}<g><rect x="${X(7) + CW / 2 - 62}" y="${Y - 13}" width="62" height="26" rx="13" fill="#f4dd94"/><text x="${X(7) + CW / 2 - 31}" y="${Y + 5}" class="now2">Today</text></g></svg></div></div>`;
   const open = i => { const [title, when, refs, pid] = ENDTIMES[i]; $$('.ecard', el).forEach((g, j) => g.classList.toggle('on', i === j)); openPanel(`<h2>${i + 1}. ${esc(title)}</h2><p class="meta">${esc(when)}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${pThumb(pById(pid))}<div class="row between">${i ? `<button class="btn" data-go="${i - 1}">‹ ${t('prev')}</button>` : '<span></span>'}${i < 22 ? `<button class="btn main" data-go="${i + 1}">${t('next')} ›</button>` : ''}</div>`); };
-  const sc = $('.escroll', el), go = (x, b = calm() ? 'auto' : 'smooth') => sc.scrollTo({ left: x, behavior: b });
+  const sc = $('.escroll', el), unside = sideScroll(sc), go = (x, b = calm() ? 'auto' : 'smooth') => sc.scrollTo({ left: x, behavior: b });
   $('svg', sc).onclick = e => { const g = e.target.closest('.ecard'); if (g) open(+g.dataset.e); };
   sc.onkeydown = e => { const g = e.target.closest('.ecard'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+g.dataset.e); } };
   $('.eshort', el).onclick = e => { const b = e.target.closest('[data-o]'); if (b) open(+b.dataset.o); };
   $('.row', el).onclick = e => { const z = e.target.dataset.z; if (z) go(X(ZONES[z][0]) - CW / 2 - 10); };
   $('#panel').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { open(+g.dataset.go); go(X(+g.dataset.go) - sc.clientWidth / 2); } };
-  return () => { $('#panel').onclick = null; };
+  return () => { unside(); $('#panel').onclick = null; };
 }
