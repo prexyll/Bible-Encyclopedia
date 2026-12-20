@@ -163,3 +163,9 @@ test('the two Bible lines are complete', () => {
   for (const L of Object.values(A.BIBLE_LINES)) { assert.equal(L.length, 8); for (const [t, d, s, x, h] of L) { assert.ok(t && d && s && x, t); if (h) assert.ok(A.HISTORY.some(e => e.id === h), h); } }
   A.LINE_VERSES.forEach(([r]) => assert.ok(A.parseRef(r), r));
 });
+
+test('timeline rows: prophecy stands right above the time of each book, and no row is missing', () => {
+  const k = Object.keys(A.LAYERS); assert.equal(k[k.indexOf('arcs') + 1], 'spans'); assert.ok(k.includes('books')); assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 15);
+  const src = read('js/timeline.js'), at = x => src.indexOf(x), o = ["lane('story'", "lane('disp'", "lane('arcs'", "lane('spans'", "lane('books'", "row('bible')", 'streams(false);', "['jewish', 'church'", 'streams(true);'].map(at);
+  assert.ok(o.every((v, i) => v > 0 && (!i || v > o[i - 1])), o.join());
+});
