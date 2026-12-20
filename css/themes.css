@@ -13,23 +13,11 @@
 :root:not([data-theme=classic]) .tag.partly{color:var(--gold)}
 :root:not([data-theme=classic]) .tag.future{color:var(--mut)}
 :root:not([data-theme=classic]) #chart .yr,:root:not([data-theme=classic]) #chart .nt .yr{fill:var(--ink)}
-:root:not([data-theme=classic]) .arc-label{fill:var(--ink)!important}
-#stage.arc-hover .arc:not(.hover){opacity:.15}
-#stage .arc.hover{opacity:1}
-#stage .arc.hover path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
-#stage .arc.hover circle{stroke-width:3}
-#stage.arc-hover .arc-label:not(.hover){opacity:.15}
-#stage .arc-label.hover{opacity:1}
-.arc:focus{outline:none}
-.arc:focus path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
-.arc-label{pointer-events:auto}
 
-:root:not([data-theme=classic]){--surface:var(--panel);--gutter:var(--panel);--halo:var(--panel)}
 
-:root:not([data-theme=classic]){--prop-messiah:#795c16;--prop-nations:#a5470c;--prop-daniel:#225e85;--prop-church:#3d672c;--prop-revelation:#a43d35;--prop-end:#754386}
 
 /* Move the same Back control; retain its existing design and navigation. */
-#top #back{order:20;margin-left:auto}
+#top #back{order:1;margin-left:auto}
 :root:not([data-theme=classic]) .my,:root:not([data-theme=classic]) .mpl span,:root:not([data-theme=classic]) .sn sub,:root:not([data-theme=classic]) .lroot time,:root:not([data-theme=classic]) .lbox time,:root:not([data-theme=classic]) .chtop time{color:var(--gold)}
 :root:not([data-theme=classic]) .trailp .tscroll{background:var(--panel)}
 :root:not([data-theme=classic]) .ltbl th,:root:not([data-theme=classic]) .ltbl td{border-color:var(--line)}
@@ -42,28 +30,9 @@
 :root:not([data-theme=classic]) .lcols h2{background:var(--p2)}
 :root:not([data-theme=classic]) .lcols small{color:var(--mut)}
 
-/* Origin names sit below the curve area; only the background beside the dot is filled. */
-.origin-label{cursor:pointer}
-.origin-label-bg{fill:var(--panel)}
-.origin-label:focus{outline:none}
-.origin-label:focus .origin-label-bg{stroke:var(--gold);stroke-width:2}
-#stage .endpoint-hit{pointer-events:all;stroke:none}
-#stage.arc-hover .origin-label:not(.hover){opacity:.15}
-#stage .origin-label.hover{opacity:1}
+/* Keep language and theme together; Back precedes the full-width phone search row. */
+#preferences{display:flex;align-items:center;gap:8px;flex:none}
+#preferences #langs{order:0}
+@media(max-width:700px){#preferences{order:1}}
 
-.connection-categories{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;flex-basis:100%;border:0;margin:0;padding:0;color:var(--mut)}
-.connection-categories label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:34px}
-.connection-categories input{width:18px;height:18px;accent-color:var(--gold)}
-.connection-categories i{display:inline-block;width:12px;height:12px}
-
-.prophecy-group{cursor:pointer}
-.prophecy-group .origin-label-bg{stroke:var(--line);stroke-width:1}
-.prophecy-group:hover .origin-label-bg,.prophecy-group:focus .origin-label-bg{stroke:var(--gold);stroke-width:2}
-.arc-hover-name rect{fill:var(--panel);stroke:var(--line)}
-.arc-hover-name text{fill:var(--ink)!important}
-.prophecy-popover{position:fixed;z-index:70;max-height:min(340px,70dvh);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 12px;box-shadow:0 6px 22px #0005}
-.prophecy-popover .row{margin:0}
-.prophecy-popover .rowb{gap:10px;align-items:baseline}
-.prophecy-popover .rowb span{white-space:normal}
-
-@media(max-height:599px){.tlbar:has(.connection-categories){flex-wrap:wrap}.tlbar:has(.connection-categories) .tools{flex-wrap:wrap}.tlbar:has(.connection-categories) #crumbs{flex-shrink:0}}
+@media(min-width:701px) and (max-height:500px){#top #nav{flex:none}#top #find{flex:1;min-width:0}#top #find input{width:0;flex:1}}

@@ -1,4 +1,4 @@
-// Shared helpers: language, verse references, Bible loading and details panel.
+// Shared helpers: language, verse references, Bible loading, details panel, saved notes.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -96,10 +96,7 @@ const verseHtml = (vs, r) => vs.map(x => `<p class="vs"><sup>${r.c !== r.c2 ? x.
 async function fillVerses(el) {
   await Promise.all($$('[data-verse]', el).map(async d => {
     const r = refFromData(d.dataset.verse);
-    try {
-      const text = await verses(r,d.dataset.ed || ED(),+d.dataset.max || 12);
-      if (d.isConnected) d.innerHTML = verseHtml(text,r);
-    } catch { if (d.isConnected) d.innerHTML = '<p class="hint">This Bible text could not be loaded.</p>'; }
+    try { d.innerHTML = verseHtml(await verses(r, d.dataset.ed || ED(), +d.dataset.max || 12), r); } catch { d.innerHTML = '<p class="hint">This Bible text could not be loaded.</p>'; }
   }));
 }
 const refData = r => [r.b, r.c, r.v, r.c2, r.v2].join('.');
@@ -120,8 +117,8 @@ function loadTsk(b) {
   if (tskCache[b]) return Promise.resolve(tskCache[b]);
   return tskWait[b] ||= new Promise((ok, bad) => {
     const s = document.createElement('script'); s.src = `data/tsk/${b}.js`;
-    const fail = () => { s.remove(); delete tskWait[b]; bad(new Error(`Could not load links for book ${b}`)); };
-    s.onload = () => { s.remove(); tskCache[b] ? ok(tskCache[b]) : fail(); }; s.onerror = fail; document.head.append(s);
+    const fail = () => { delete tskWait[b]; bad(new Error(`Could not load links for book ${b}`)); };
+    s.onload = () => tskCache[b] ? ok(tskCache[b]) : fail(); s.onerror = fail; document.head.append(s);
   });
 }
 const tskRef = s => { const [a, z] = s.split('-'), [b, c, v] = a.split('.').map(Number), [c2, v2] = z ? z.split('.').map(Number) : [c, v]; return { b, c, v, c2, v2 }; };
@@ -182,7 +179,6 @@ function closePanel() {
   const p = $('#panel'); if (p.hidden) return;
   const inside = p.contains(document.activeElement);
   p.hidden = true; document.body.classList.remove('has-panel');
-  $('#pbody').replaceChildren();
   document.dispatchEvent(new Event('panelclosed'));
   if (inside && panelFrom?.isConnected) panelFrom.focus({ preventScroll: true });
 }

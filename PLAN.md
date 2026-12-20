@@ -461,26 +461,8 @@ Not built yet. Owner wants both dates, merged into one row.
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
 - All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.
 
-## Theme and prophecy upgrade — Codex development branch
+## v99: approved baseline restoration (owner scope, 2026-12-20)
 
-Presentation changes are isolated from the 285 theology lessons and generated data. Olive & Parchment is the default; the original v87 palette and three additional palettes use shared colour tokens and local storage. Prophecy arcs use horizontal collision-checked labels, keyboard and pointer highlighting, and detailed KJV connection panels based on existing records. See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for verification status, Windows commands and remaining limitations. No main merge or live deployment is authorized.
+Restore the application from approved v87 (`a167aecc82943155b3c226380569873f5ce9cb19`). Retain only five global themes with saved preferences, the Back button at the right of the lesson header, removal of My Notes, and removal of Bookmarks. Keep all original prophecy rendering/layout/navigation unchanged. Preserve all 285 lessons, Scripture, word studies, illustrations, typography, languages and doctrine. No accounts or login. No additional features from the future roadmap.
 
-## Origin labels and removal of personal features — v91
-
-Owner revision: remove personal notes, bookmarks and their navigation, routes, verse controls and markers. Theme and language preferences stay. Do not add accounts. Prophecy names move beside their own starting dots, in non-overlapping rows beneath the curved lines; the label and dot move together during zoom and pan. Replace the connection filter panel with the six existing colored category checkboxes, all checked by default. Category changes hide or restore complete connections. Preserve Scripture details, highlighting, chronology, all curriculum and artwork.
-
-## Compact grouped origins and performance — v93
-
-Supersedes the v91 stacked-name layout: the prophecy lane is fixed at 200px and does not grow with names or enabled categories. Nearby visible origin labels automatically merge according to available screen space. A group opens a fixed-position, scrollable list; choosing a member opens the existing KJV details. Hover changes only the affected nodes and an on-demand origin label. No chronology, lessons, artwork, themes or category data change.
-
-Performance work reuses the minimap background, skips duplicate paints, excludes off-screen arcs, avoids redraw during vertical scrolling, caches hover targets and related-event lookup, aborts transient global listeners on route exit and releases closed detail DOM. Compare main's approved v87 and the pre-fix commit in the cloud benchmark. Report measured results, not assumed speed-ups. Low-end coverage is CPU-throttled Chromium emulation.
-
-## Church teaching roadmap — owner-approved order
-
-1. Finish and validate the current performance fixes first: compact prophecy grouping, responsive navigation, bounded rendering, offline preservation and measured comparisons against approved v87.
-2. Implement **universal Full-screen View with zoom controls** before the automatic slideshow system. Full-screen View preserves the current page, its state, navigation and interactive functionality; it does not convert the page into slides. It must be practical for church teaching and Bible classes as soon as it is ready.
-3. Develop **Presentation Mode** as a separate feature. It automatically converts structured theology/lesson content into teaching slides, rather than simply enlarging the current page. Preserve the authored content and Scripture references.
-
-Both Full-screen View and Presentation Mode must support projectors, large televisions, keyboard controls, all five themes and offline functionality. Plan readable large-display operation and keyboard access to zoom, entry/exit and navigation while preserving the existing fonts and approved content. Full-screen View must restore the same page and interactive state when exited. Presentation Mode needs its own slide navigation and structured-content conversion design.
-
-These items are future work. This performance/grouping change does not introduce either mode.
+Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; push only that branch. No merge to main without owner testing and approval. Verification and static/offline details are in THEME_PROPHECY_DEVELOPMENT.md and PERFORMANCE_RESULTS.md. Earlier notes about origin labels, grouping or floating lists no longer describe current behavior.

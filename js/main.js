@@ -40,4 +40,4 @@ document.addEventListener('keydown', e => {
 $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
 addEventListener('hashchange', route);
 chrome(); route();
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

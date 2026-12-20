@@ -1,79 +1,42 @@
-# Compact prophecy performance results
+# v99 restoration verification and performance
 
-Application source tested: `7b7f381668856683ee296fc456b1ddc5d61baab7` (v98).
+Approved baseline: `a167aecc82943155b3c226380569873f5ce9cb19` (v87).
+Branch: `codex/theme-and-prophecy-upgrade`. Local verification: 2026-12-20.
 
-[Successful cloud run](https://github.com/prexyll/Bible-Encyclopedia/actions/runs/50639368918) · [Full-size screenshots](https://github.com/prexyll/Bible-Encyclopedia/actions/runs/50639368918/artifacts/17371835939) · [Raw benchmark trials and medians](https://github.com/prexyll/Bible-Encyclopedia/actions/runs/50639368918/artifacts/17371596688).
+## Functional and preservation results
 
-All 32 original v87 tests passed in the baseline checkout. All 45 current tests passed: the existing 40 plus five compact-group/performance regression tests. Responsive browser checks passed at desktop 1440×1000, tablet 768×1024, phone 390×844 and landscape 844×390, including touch selection, outside dismissal, fixed-height grouping, category visibility, zoom, theme persistence, language switching, no hover-driven chart rebuild, retained Bible-lane DOM during category changes, route-exit cleanup, offline Bible reading and file opening. The preservation diff confirms unchanged db/, data/ and illustration source files.
+- Untouched approved v87 suite: **32 passed, 0 failed**.
+- Restored application suite: **37 passed, 0 failed**, including all unchanged v87 tests, theme/default/persistence/contrast checks, personal-feature removal checks, Back integration and exact baseline preservation.
+- `db/`, `data/`, all illustrations/scenes and all original application modules except the three personal-feature removals plus navigation match v87. Specifically, `js/timeline.js` and `js/prophecy.js` are unchanged from the approved commit.
+- All 285 theology lessons, 50 prophecy drawings, all Scripture data and Hebrew/Greek word studies remain unchanged.
+- Rendered chart SVG matches v87 at 1440×1000 desktop, 390×844 portrait phone and 844×390 landscape phone: curves, endpoint dots/arrows, names and text paths, row positions/heights, original checkboxes and typography. Tests compare full-view, pan, zoom, true-year/even-era modes, layer toggle and selected connection states. All 50 desktop connections and three representative selections on each phone orientation are checked.
+- Five themes, saved choice, language switching, drawing navigation and Back navigation pass. My Notes/Bookmarks navigation, controls and functionality are absent.
+- Relative asset requests have no failures. Direct `index.html`/`file://` opening works. Theme switching works when storage is blocked.
+- A warmed service-worker cache supports offline timeline, themes and the opened Bible chapter with KJV+ Strong's. KJV, Tagalog and Cebuano chapter files are warmed before the offline check. As in v87, unvisited Bible books are not promised offline availability.
 
-The prophecy lane remains 200px with all 50 connections enabled. It does not grow with the number of names. Visible names group according to available screen space; floating lists stay outside layout.
+## Performance measurements
 
-## Method
+Three alternating local trials per version/profile, using Chrome **159.0.8154.108** with reduced motion and direct local file loading. Phone results use a 390×844 viewport and sixfold CPU throttling; this simulates a slower CPU and is not a physical phone test. Browser screenshot checks run separately. Medians below are milliseconds; navigation measurements include rendering frames. Individual trial results are in `performance-results.json` in the verification deliverables.
 
-Three fresh-context trials per version/profile; values below are medians from one GitHub-hosted Chromium run. “v87” is approved main `a167aecc82943155b3c226380569873f5ce9cb19`; “Before” is the owner-tested stacked-label branch `0ddb66d4ef04543d026e94ca5e8318184f3db920`; “After” is the source commit above.
+| Measurement | v87 desktop | Restored desktop | v87 phone 6× CPU | Restored phone 6× CPU |
+|---|---:|---:|---:|---:|
+| Initial timeline load | 267.0 | 237.8 | 1307.0 | 1581.2 |
+| Lesson navigation | 54.0 | 58.9 | 260.4 | 253.7 |
+| Bible navigation | 11.9 | 10.8 | 87.7 | 67.3 |
+| Timeline navigation | 39.5 | 46.6 | 285.8 | 304.3 |
+| Pan | 22.5 | 22.2 | 140.9 | 124.0 |
+| Zoom | 20.9 | 24.6 | 156.9 | 120.4 |
+| Open a connection | 47.9 | 44.0 | 238.4 | 220.2 |
+| Main-thread work for complete workload | 1422.5 | 1416.6 | 9090.6 | 7997.3 |
 
-Mobile uses 6× CPU throttling and touch emulation. It is not a physical low-end computer/phone test. Browser, host load, filesystem caches and the small sample size affect absolute timings. Frame-based interactions include two animation frames for settling, so results near 33ms are effectively at that measurement floor. Hover and theme bursts are synthetic stress cases, not single user-action latency.
+The restored browsing workload is comparable to v87. The desktop task total is essentially unchanged; the simulated phone task total is lower in these samples. Initial simulated-phone loading is higher (about 1.58s versus 1.31s), so these measurements do not claim every operation is faster. OS caching, local checkout paths and background activity can affect load measurements. Owner testing on the home PC remains the final hardware check.
 
-Main-thread/script/layout counters cover repeated browsing and timeline interactions, excluding the separately timed 100-theme-switch burst and forced GC. v87 lacks the new category controls, theme selector and hover-name behavior, so it performs fewer feature-specific operations. Heap readings are retained JavaScript heap after GC, not total OS/browser memory. Bible caches legitimately warm during the workload. Stable listener counts in this bounded test are evidence against duplication, not proof of unlimited leak-free operation.
+Theme switching, measured separately with forced style resolution, averages approximately 8.2ms per switch on desktop and 74.3ms under sixfold CPU throttling (median of trial averages). There is no theme-triggered prophecy redraw in the theme code.
 
-## Desktop
+Retained JavaScript heap is approximately 7.40/7.41 MiB for v87/restored on desktop and 7.42/7.43 MiB under the phone profile. The restored page has 30 additional DOM nodes and five additional event listeners for the theme picker. Listener counts are 43→53 for v87 and 48→58 for restored during the same initial-to-selected-panel workload; final counts repeat across all three trials. This comparison is not a general proof of zero memory leaks. Experimental connection renderers/listeners are removed, and the prophecy runtime is exactly v87. No browser exceptions occurred during the benchmark.
 
-| Measure | v87 | Before | After |
-| --- | ---: | ---: | ---: |
-| Initial ready, fresh context (ms) | 130.0 | 132.0 | 127.2 |
-| DOMContentLoaded (ms) | 93.5 | 96.2 | 71.1 |
-| Initial DOM nodes | 4299.0 | 4602.0 | 2461.0 |
-| Initial SVG descendants | 4177.0 | 4445.0 | 2298.0 |
-| Theology navigation (ms) | 32.2 | 33.4 | 33.3 |
-| Bible navigation (ms) | 33.3 | 32.4 | 33.3 |
-| Timeline navigation (ms) | 36.8 | 38.0 | 33.4 |
-| Pan (ms) | 33.3 | 33.3 | 33.3 |
-| Zoom (ms) | 33.3 | 33.3 | 33.4 |
-| Native scroll (ms) | 33.4 | 33.4 | 33.4 |
-| Prophecy details (ms) | 34.4 | 68.0 | 38.1 |
-| Category checkbox (ms) | — | 33.3 | 33.3 |
-| 1,000 hover events (ms) | 1.4 | 85.2 | 2.5 |
-| 100 theme switches + style flush (ms) | — | 498.4 | 479.4 |
-| Main-thread workload (ms) | 768.1 | 1182.0 | 741.9 |
-| Script workload (ms) | 231.0 | 390.3 | 213.0 |
-| Layout workload (ms) | 123.3 | 156.2 | 120.7 |
-| JS heap before browsing (MiB) | 5.5 | 5.5 | 5.4 |
-| JS heap after browsing (MiB) | 7.4 | 7.9 | 7.7 |
-| Listeners before browsing | 43.0 | 53.0 | 58.0 |
-| Listeners after browsing | 45.0 | 55.0 | 58.0 |
+## Reproduction and review
 
-## Mobile / slower-CPU emulation
+See THEME_PROPHECY_DEVELOPMENT.md for commands and prerequisites. `tests/browser.mjs` writes screenshots and `browser-results.json`; `tests/performance.mjs` writes raw trials and summary JSON. CI repeats the checks and uploads the results. Development test tooling is isolated from the static application. No backend, mandatory launcher or application dependency is introduced.
 
-| Measure | v87 | Before | After |
-| --- | ---: | ---: | ---: |
-| Initial ready, fresh context (ms) | 479.7 | 500.6 | 416.2 |
-| DOMContentLoaded (ms) | 408.7 | 428.8 | 353.0 |
-| Initial DOM nodes | 3549.0 | 3632.0 | 1165.0 |
-| Initial SVG descendants | 3427.0 | 3475.0 | 1002.0 |
-| Theology navigation (ms) | 109.3 | 110.5 | 62.7 |
-| Bible navigation (ms) | 30.6 | 33.6 | 26.5 |
-| Timeline navigation (ms) | 105.2 | 106.9 | 62.5 |
-| Pan (ms) | 63.2 | 66.4 | 50.0 |
-| Zoom (ms) | 66.2 | 66.4 | 50.0 |
-| Native scroll (ms) | 33.7 | 32.9 | 33.4 |
-| Prophecy details (ms) | 90.3 | 145.8 | 102.6 |
-| Category checkbox (ms) | — | 51.4 | 33.3 |
-| 1,000 hover events (ms) | 8.3 | 491.5 | 15.3 |
-| 100 theme switches + style flush (ms) | — | 3006.8 | 2836.2 |
-| Main-thread workload (ms) | 3110.6 | 4439.4 | 2566.1 |
-| Script workload (ms) | 997.2 | 1709.1 | 810.0 |
-| Layout workload (ms) | 477.2 | 565.8 | 403.3 |
-| JS heap before browsing (MiB) | 5.5 | 5.5 | 5.5 |
-| JS heap after browsing (MiB) | 7.4 | 7.9 | 7.7 |
-| Listeners before browsing | 43.0 | 53.0 | 58.0 |
-| Listeners after browsing | 45.0 | 55.0 | 58.0 |
-
-## Findings and limits
-
-On the CPU-throttled mobile profile, initial readiness improved about 17% versus the pre-fix branch; timeline navigation about 42%; pan/zoom about 25%; prophecy opening about 30%; category response about 35%; and the synthetic hover burst about 97%. Initial DOM count fell about 68%. The theme burst improved about 6%. Against v87, mobile timeline navigation improved about 41% and initial readiness about 13%.
-
-Desktop initial readiness and native scrolling were close to the frame/timing floor. Do not describe every action as dramatically faster. The new app's hover functionality has more work than v87's original CSS-only hover, even though it is substantially cheaper than the pre-fix custom hover handling.
-
-The updated app's listener count stayed at 58 before/after repeated browsing. Warm retained JS heap was about 7.7MiB versus 7.9MiB before. The test did not measure whole-machine CPU utilization, total resident browser memory or multi-hour use. Physical low-powered hardware and additional browsers still need owner testing.
-
-Illustrations, fonts, all 285 theology lessons, original Scripture data and doctrine remain unchanged. Full-screen View and Presentation Mode are roadmap items, not features delivered in this commit. PLAN.md places performance first, then state-preserving universal Full-screen View and zoom, then separate structured-lesson-to-slide Presentation Mode; both future modes must support projectors, large TVs, keyboards, all five themes and offline use.
+Desktop and phone screenshots include all five themes, original v87 comparisons, selected connections, drawings, lesson headers and offline examples. Owner approval is still required before merging this review branch into main.

@@ -27,14 +27,14 @@ computer and on a phone, upright (portrait) or sideways (landscape).
 - **Prophecy**: 50 animated drawings, 237 steps, with verses, dates
   and the teaching view. Also one end-times chart.
 - **Bible**: KJV, Ang Dating Biblia, Bugna. Compare all three.
-  Tap a verse for cross references, prophecy and lessons.
+  Tap a verse for cross references, prophecy, lessons and notes.
 - **Links**: 19,671 MySword cross references and about 376,000 from the
   Treasury of Scripture Knowledge, as a moving map.
 - **History stories**: Jewish revolts and Masada, church fathers, how we
   got our Bible, and how the Roman Catholic Church, Islam and the
   Pentecostals began. Also how the King James Bible was checked, and how
   the Adventists, Jehovah's Witnesses, Hinduism and Buddhism began.
-- **Calendar, terms, Hebrew and Greek, lessons, people, search.**
+- **Calendar, terms, Hebrew and Greek, lessons, people, notes, search.**
 
 ## Data
 
@@ -63,12 +63,8 @@ v63 (2026-12-20): Tribulation first 3½ years false peace, last 3½ years the wr
 prophecy steps linked to the timeline (see PROPHECY_LINKS.md), tap an era
 picture again to zoom back, Antiochus as a shadow only.
 
-## Theme and prophecy development branch
+## v99 restoration branch
 
-See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. Olive & Parchment is the default; Classic Dark preserves the original colours. Colored category checkboxes, origin-side prophecy labels and the Back button at the right of the shared header are included. This branch is for owner review and has not been approved for deployment.
+The original v87 prophecy system is restored exactly. Retained changes are the five global themes and saved preference, the Back button on the right of the shared lesson header, and removal of My Notes and Bookmarks. All original content, 285 theology lessons, illustrations, fonts, translations, word studies and language support remain unchanged.
 
-## Compact prophecy groups and performance
-
-The prophecy lane stays 200px high. Click a numbered origin group to open its floating list, or hover a connection to read its name. Zoom reveals individual names where they fit. Six category checkboxes remain; notes, bookmarks and the old filter panel remain removed.
-
-See [COMPACT_PROPHECY_PERFORMANCE.md](COMPACT_PROPHECY_PERFORMANCE.md) for verification and benchmark methodology. GitHub Actions runs all regression tests, responsive screenshots and a three-version performance comparison.
+Open `index.html` directly; no server, launcher or install is needed. See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the exact scope and verification commands, and [PERFORMANCE_RESULTS.md](PERFORMANCE_RESULTS.md) for measured comparisons. This separate review branch must not be merged to main before owner approval.

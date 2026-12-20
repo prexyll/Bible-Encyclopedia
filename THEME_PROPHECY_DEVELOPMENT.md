@@ -1,110 +1,47 @@
-# Theme and prophecy development
+# Theme and prophecy restoration — v99
 
-Current behavior: the v93 compact grouping update supersedes the historical stacked-origin layout described below. See [COMPACT_PROPHECY_PERFORMANCE.md](COMPACT_PROPHECY_PERFORMANCE.md) for the fixed 200px section, floating list and benchmark methodology.
+Branch: `codex/theme-and-prophecy-upgrade`.
+Approved baseline: `a167aecc82943155b3c226380569873f5ce9cb19` (v87).
 
-Branch: `codex/theme-and-prophecy-upgrade`. Base: Claude v87,
-`a167aecc82943155b3c226380569873f5ce9cb19`.
+## Approved scope
 
-## Colours
+The application is v87 with only these retained improvements:
 
-Olive & Parchment is the default. Classic Dark preserves the original palette. Use the palette button
-beside EN / TL / CEB to select Olive & Parchment, Navy & Antique Gold,
-Burgundy & Ivory or Clean White. The browser remembers the choice using
-`be-theme`. If storage is blocked, changing colours still works for the
-current page. The original CSS variables and additional theme tokens are
-centralized in `js/themes.js` and `css/themes.css`.
+- Five global themes: Olive & Parchment (default), Classic Dark, Navy & Antique Gold, Burgundy & Ivory and Clean White. The palette selector sits beside the language selector; changes apply immediately and `be-theme` saves the preference when storage is available.
+- The existing Back button sits at the right of the shared lesson/application header. Its appearance and history handler are unchanged.
+- My Notes and Bookmarks are removed, including their navigation, More card, routes, controls, saved-record access and change listeners. Old browser records are left untouched, but are no longer used. No accounts or login are added.
 
-The supplied accent swatches are separate from darker link colours so text
-has at least 4.5:1 contrast against each theme's main surfaces. Existing
-illustrations and semantic timeline bar colours remain intact. No lesson, font family or font size was rewritten. The existing Back button moves to the right of the shared application header.
+`js/timeline.js` and `js/prophecy.js` exactly match v87. This restores original arc curves, dots, connections, names on text paths, label collision logic, row positions, 120px prophecy lane, layout spacing, Layers checkboxes, gallery controls, drawing navigation and rendering/event handling. The original v87 endpoint-summary chips remain. Experimental origin grouping, floating lists, relocated labels, additional highlighting and connection filters are removed, along with `js/connections.js` and their CSS/tests. Later experimental loading/rendering changes in other modules are also reverted.
 
-## Connections
+All `db/` and `data/` files, artwork, scenes, illustrations, theology lessons, references, translations and word studies are unchanged from v87. All 285 theology lessons remain. Original fonts and sizes are preserved. English, Tagalog and Cebuano remain supported. Classic Dark uses the original palette; other themes change colours through a separate stylesheet. The only changes in `css/app.css` remove unused personal-note/bookmark styles.
 
-Prophecy arcs now accept keyboard focus and Enter / Space, as well as tap.
-Hover or focus highlights the connection and its endpoints while dimming
-unrelated arcs. Each arc has an accessible name and native tooltip with its
-origin and destination references.
+## Static and offline operation
 
-Horizontal names sit beside each connection's starting dot in separate rows below the curves. Origins that share a year receive separate rows, so names do not overlap. Names and dots share world coordinates and move together during zoom and horizontal or vertical scrolling. Long names are shortened to fit a phone; the accessible name, tooltip and details retain the full title. The existing timeline details panel
-shows the original prophecy, fulfilment or expected-event reference, KJV
-passages, connected events, step explanations, sources, and teaching view.
+Open `index.html` directly, including from `file://`. No application install, build, backend, BAT launcher or mandatory dependency is required. All assets use relative paths, suitable for a GitHub Pages repository subdirectory. The optional launcher added during experimentation is removed.
 
-All descriptions, event links, dates, uncertainty and shadow/fulfilment
-distinctions come from existing validated records. No new biblical
-relationships or future dates are introduced. Connection controls, categories and detail headings support English, Tagalog and Cebuano. Authored explanations retain the existing English wording; no lesson text has been machine-rewritten. Theme names are English palette names. Owner review of new Tagalog and Cebuano interface wording remains advisable.
+Offline behavior is the original v87 behavior: when served over HTTPS, the service worker saves the application and Bible books after their first opening. Books not yet opened still require access to their files. Theme assets are included in the service-worker core cache. The cache and index asset versions both advance to v99 so existing installations discard experimental cached files. Direct local opening uses the adjacent data files without a server.
 
-## Verification
+## Worktree and verification
 
-Run from the repository root with Node 22:
+Use the existing separate worktree at `C:\Projects\Bible-Encyclopedia-Worktrees\theme-and-prophecy-upgrade`. Keep the main checkout untouched. Push only the requested branch; owner approval is required before merging to main.
+
+From this worktree:
 
 ```powershell
 node --test tests/*.test.mjs
 ```
 
-The branch workflow also runs the original v87 suite in a separate
-checkout, verifies that `db/`, `data/` and illustration sources are
-unchanged, and runs Playwright at desktop, portrait-phone and
-landscape-phone sizes. Screenshots are saved as an Actions artifact.
-The browser checks exercise all five themes, persistence and keyboard
-opening of a connection.
+This runs the unchanged v87 tests and new scope/theme/removal checks. The preservation test compares runtime/content files with the approved commit.
 
-The first cloud run passed the original v87 tests, the expanded Node tests and the curriculum/artwork preservation check. Its browser test found a hover-handler error; this update corrects it and expands browser coverage for filters, Back placement and offline Bible reading. Consult the latest Actions result for final validation. Screenshots require visual owner review before approval.
-
-## Windows: separate worktree
-
-Git and Node are prerequisites. These commands leave the original checkout
-on its current branch. The target worktree directory must not already exist.
+Browser tooling is optional development tooling, never an application dependency. Install Playwright in an isolated tools folder or use CI. For local tests, set `PLAYWRIGHT_MODULE` to its `index.mjs` file URL if it is not installed in this worktree; set `BROWSER_CHANNEL=chrome` to use installed Chrome. Create an untouched detached v87 worktree and set `V87_ROOT` to that path. Set `VERIFY_OUTPUT` to a screenshots/results folder, then run:
 
 ```powershell
-Set-Location C:\Projects\Bible-Encyclopedia
-git fetch origin
-git worktree add C:\Projects\Bible-Encyclopedia-Worktrees\theme-and-prophecy-upgrade --track origin/codex/theme-and-prophecy-upgrade
-Set-Location C:\Projects\Bible-Encyclopedia-Worktrees\theme-and-prophecy-upgrade
-node --test tests/*.test.mjs
-.\START-BIBLE-ENCYCLOPEDIA.bat
+node tests/browser.mjs
+node tests/performance.mjs
 ```
 
-The batch file opens `index.html` directly. No server or application build
-is needed. Optional HTTP testing (requires Python):
+The browser test starts its own temporary local static server. It compares actual chart SVG geometry, names, endpoints, row heights, typography and controls with v87 at desktop, portrait-phone and landscape-phone sizes; checks selected connections, all five themes, saved preference, Back navigation, language switching, removal of personal controls, missing relative assets, direct local loading, blocked storage and warmed offline content. Offline testing registers the original worker explicitly on localhost; production automatic registration remains HTTPS-only as in v87.
 
-```powershell
-py -m http.server 8765 --bind 127.0.0.1
-```
+The benchmark runs separately from screenshot verification, alternating three trials of v87 and the restored version at desktop and simulated slower-phone CPU settings. See [PERFORMANCE_RESULTS.md](PERFORMANCE_RESULTS.md) for actual results and limits.
 
-Open http://127.0.0.1:8765/ while that command runs. Choose another free port
-if 8765 is occupied. This is a local address, not a deployment.
-
-If the development worktree already exists, use it rather than creating
-another. Commit or stash any work before pulling:
-
-```powershell
-Set-Location C:\Projects\Bible-Encyclopedia-Worktrees\theme-and-prophecy-upgrade
-git pull --ff-only
-```
-
-## Curriculum maintenance
-
-All 285 lessons and generated data remain unchanged. Future lesson work
-belongs in `db/theology.txt`; its header defines each required section.
-The existing `tools/build-data.py` process validates references and Strong's
-numbers against the Bible and KJV+ data. It requires the external Bible
-SQLite source documented in PLAN.md. Do not regenerate lessons to change
-presentation colours.
-
-No merge to main or live deployment is part of this branch.
-
-## Category checkboxes and Back positioning
-
-The six existing categories appear as colored checkboxes above the timeline, all checked by default. Unchecking hides the category's entire connections, including arcs, names and dots; checking restores them. Search, dropdown filters, isolation, reset and the connection count have been removed. Scripture references and related prophecy links remain available in the details panel.
-
-The same global Back control is at the right of the shared application header on study and theology pages (and other routes). Its icon, design and navigation handler remain unchanged. The header remains responsive.
-
-On localhost as well as HTTPS, the service worker caches app files. Bible books remain available offline after their first online opening. Books not yet opened still require a connection. Direct file opening also remains supported.
-
-The screenshot artifact includes a contact sheet (preview.jpg) and full-size images for each theme and device size. Existing prophecy artwork remains in connection details. Non-illustration SVG card and label surfaces use theme tokens; illustration scenes and semantic event colours are preserved.
-
-## Personal feature removal — v91
-
-My Notes and bookmarks are removed from navigation, More, verse details, the Bible reader, cross-reference pages and application routes. Legacy saved note records are left untouched in browser storage but are no longer read or displayed. Theme, language and Bible reader preferences remain. There are no login or registration features. All 285 lessons and illustration sources remain unchanged.
-
-Regression coverage checks category defaults and toggling, duplicate-origin stacking, label anchoring during zoom and pan, and absence of personal-feature controls. Browser screenshots cover all themes and desktop, portrait and landscape layouts. Consult this branch's latest Actions run for the final results.
+CI repeats the original v87 tests in a detached worktree, current tests, browser comparison, screenshots and benchmark. It uploads a verification artifact. Full-screen View, Floating Teaching Toolbar, Automatic Presentation Mode, Gospel Chronology and Bible Reading Calendar remain unimplemented.
