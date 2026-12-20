@@ -5,16 +5,21 @@ function gospelEventPanel(index){
  const references=refList(refs);
  const html='<h2>'+(index+1)+'. '+esc(title)+'</h2>'+
    '<p>'+esc(note)+'</p>'+
+   '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
    references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
    '<p class="hint">Chronological order is approximate where Scripture does not explicitly establish the sequence. Accounts are compared, not combined into invented quotations.</p>';
  openPanel(html);
+ const body=document.getElementById('pbody');
+ body.querySelector('#gospel-present-event').onclick=()=>{closePanel();Presentation.presentGospelEvent(index);};
+ body.querySelector('#gospel-prev-event').onclick=()=>gospelEventPanel(index-1);
+ body.querySelector('#gospel-next-event').onclick=()=>gospelEventPanel(index+1);
 }
 function viewGospelHarmony(el){
  const rows=GOSPEL_HARMONY.map(([title,refs,note],i)=>{
   const links=refList(refs).map(r=>refLink(r)).join(' · ');
   return '<article class="gospel-event"><button class="gospel-event-open" type="button" data-gospel-event="'+i+'"><strong>'+(i+1)+'. '+esc(title)+'</strong><span>View explanation and KJV passages</span></button><p>'+esc(note)+'</p><p class="gospel-refs">'+links+'</p></article>';
  }).join('');
- el.innerHTML='<div class="page wide gospel-harmony"><h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+GOSPEL_HARMONY.length+' verified-entry candidates so far. Full 300+ event coverage and presentation controls remain under development.</p>'+rows+'</div>';
+ el.innerHTML='<div class="page wide gospel-harmony"><h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+GOSPEL_HARMONY.length+' event entries in the review draft. The full 300+ event target remains under review; event presentation is available.</p>'+rows+'</div>';
  el.querySelectorAll('[data-gospel-event]').forEach(button=>button.onclick=()=>gospelEventPanel(Number(button.dataset.gospelEvent)));
 }
