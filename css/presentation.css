@@ -11,3 +11,11 @@
 #presentation-paper p{font-size:1em;margin:0 0 .6em}
 #presentation-paper sup{font-size:.65em;color:var(--gold)}
 @media(max-width:800px){#present-launch,#present-return{display:none!important}}
+
+/* Persistent lesson heading, centered topic-opening slides, and distinct content hierarchy. */
+#presentation-paper.presentation-opening{display:flex;align-items:center;justify-content:center}
+#presentation-paper .presentation-centered{width:100%;text-align:center}
+#presentation-paper .presentation-centered h1{font-size:clamp(36px,5vw,76px);line-height:1.18;color:var(--gold);margin:0}
+#presentation-paper .presentation-lesson-title{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 20px;font-size:clamp(22px,2.5vw,36px);font-weight:700;color:var(--gold)}
+#presentation-paper .presentation-topic{font-size:clamp(24px,3vw,42px);line-height:1.25;color:var(--ink);margin:0 0 28px}
+#presentation-paper .presentation-body{font-size:var(--teaching-font,42.6667px);line-height:1.4}
