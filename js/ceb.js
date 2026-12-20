@@ -67,6 +67,8 @@ Times|Panahon
 Still future|Umaabot pa
 Tribulation events|Mga hitabo sa Kagul-anan
 Middle|Tunga
+false peace|bakak nga kalinaw
+the wrath of God|ang kasuko sa Dios
 First 3½ years|Unang 3½ ka tuig
 Last 3½ years|Katapusang 3½ ka tuig
 The middle|Ang tunga

@@ -59,6 +59,6 @@ See [PLAN.md](PLAN.md) for the full plan, data sources and honesty rules.
 
 ## Status
 
-v62 (2026-12-20): Gog after the 1,000 years; arcs fixed for Daniel 8 and 11; Tribulation events in order (first 3½ years, middle, last 3½ years) with the Marriage of the Lamb; Eternity era with the White Throne, lake of fire and new heaven and earth. v51: Bible reader has KJV, Tagalog, Cebuano, KJV+ Strong's and Compare buttons in a toolbar that stays at the top Approved and merged to main. v50: one Bible row (story, events, books with written date),
+v63 (2026-12-20): Tribulation first 3½ years false peace, last 3½ years the wrath of God. v62: Gog after the 1,000 years; arcs fixed for Daniel 8 and 11; Tribulation events in order (first 3½ years, middle, last 3½ years) with the Marriage of the Lamb; Eternity era with the White Throne, lake of fire and new heaven and earth. v51: Bible reader has KJV, Tagalog, Cebuano, KJV+ Strong's and Compare buttons in a toolbar that stays at the top Approved and merged to main. v50: one Bible row (story, events, books with written date),
 prophecy steps linked to the timeline (see PROPHECY_LINKS.md), tap an era
 picture again to zoom back, Antiochus as a shadow only.
