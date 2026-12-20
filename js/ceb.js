@@ -244,6 +244,7 @@ The Piedmont Easter|Ang Pasko sa Pagkabanhaw sa Piedmont
 Waldenses, Albigenses and Anabaptists: killed for their faith|Mga Waldense, Albigense ug Anabaptist: gipatay tungod sa ilang pagtuo
 Baptist trail|Agianan
 Dispensations|Dispensasyon
+Word dictionaries|Mga diksyonaryo sa pulong
 Bible map|Mapa sa Biblia
 Map|Mapa
 Today|Karon

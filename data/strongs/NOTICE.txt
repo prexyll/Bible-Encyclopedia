@@ -1,0 +1,102 @@
+This folder holds text from the MySword module strong.dct.mybible, version 2.2. The notice below came with it.
+The Bible Encyclopedia keeps the definitions and leaves out the TWOT and TDNT page numbers. The verse lists were made again from the KJV with Strong's numbers.
+The files are plain, open JavaScript (JSON) and are free of charge.
+
+Brown-Driver-Briggs' Hebrew Definitions, Thayer's Greek Definitions and Strong's Hebrew and Greek Dictionaries Combined
+
+Enhanced with Tense, Voice & Mood, plus AV Usage
+
+The correctly formatted Strong's, BDB and Thayer's Dictionaries; complete Authorized Version verses; and the Tense, Voice & Mood are courtesy of Timothy S. Morton of www.bibleanalyzer.com/.
+
+The BDB and Thayer's Dictionaries' numbered entries are reformatted as HTML numbered lists by the MySword Team for better rendering in MySword.
+
+This new version of Strong's Dictionary for MySword initially released February 2012 shall replace the old version released last 2011 as there are some reported formatting issues especially with some BDB Definitions (e.g. H6213) and Authorized Version usages without commas; missing BDB definitions (e.g. H954) and missing Authorized Version verses (e.g. G1).
+
+Brown-Driver-Brigg's Information
+
+All of the original Hebrew and Aramaic words are arranged by the numbering system from Strong's Exhaustive Concordance of the Bible. In some cases more than one form of the word — such as the masculine and feminine forms of a noun — may be listed.
+
+Each entry is a Hebrew word, unless it is designated as Aramaic. Immediately after each word is given its equivalent in English letters, according to a system of transliteration. Then follows the phonetic. Next follows the Brown-Driver-Briggs' Definitions given in English.
+
+Then ensues a reference to the same word as found in Theological Wordbook of the Old Testament (TWOT), by R. Laird Harris, Gleason L. Archer, Jr., and Bruce K. Waltke. This section makes an association between the unique number used by TWOT with the Strong's number.
+
+Thayers Information
+
+All of the original Greek words are arranged by the numbering system from Strong's Exhaustive Concordance of the Bible. The Strong's numbering system arranges most Greek words by their alphabetical order. This renders reference easy without recourse to the Greek characters. In some cases more than one form of the word - such as the masculine, feminine, and neuter forms of a noun - may be listed.
+
+Immediately after each word is given its exact equivalent in English letters, according to the system of transliteration laid down in the scheme here following. Then follows the phonetic. Next follows the Thayer's Definitions given in English.
+
+Then ensues a reference to the same word as found in the ten-volume Theological Dictionary of the New Testament (TDNT), edited by Gerhard Kittel. Both volume and page numbers cite where the word may be found.
+
+The presence of an asterisk indicates that the corresponding entry in the Theological Dictionary of the New Testament may appear in a different form than that displayed in Thayers' Greek Definitions.
+
+Strong's Hebrew and Greek Dictionaries Information
+
+Dictionaries of Hebrew and Greek Words taken from Strong's Exhaustive
+Concordance
+
+ by James Strong, S.T.D., LL.D., 1890.
+
+Strong's Hebrew and Greek Dictionaries
+
+Enhanced with Tense, Voice & Mood, plus AV Usage
+
+Copyright 2011, Timothy S. Morton (www.BibleAnalyzer.com)
+
+All Rights Reserved
+
+The original Strong Hebrew and Greek Dictionaries are in the public domain.
+This greatly enhanced and expanded edition includes the Authorized
+Version usage of each Hebrew/Greek word and is protected by a derivative
+copyright to ensure its free and open distribution. Thus permission is granted by the copyright
+holder to allow this text to be used under the following conditions:
+
+This text, including any additions or improvements that may be
+made to the text, must be
+distributed free of charge.
+ If this text is in any way encrypted or placed in a
+proprietary
+format, it must also be provided separately, with any additions
+or improvements, in an
+open format, by the same party (by download is
+sufficient)
+ The text can be bundled with items that are sold (CD-Rom,
+etc.)
+on the condition it is freely offered separately, with any
+additions or improvements, by the same party, in an open format
+(by download is
+sufficient)
+ This copyright notice must be included with all distributions.
+
+In essence, this license states the user can use this text in any way
+they see fit as long as they freely provide the text, with any
+additions and/or improvements, in an open and
+easily accessible format (txt, SQLite, or any other readily accessible
+format), and include this copyright notice with every distribution in any form. If
+the user cannot abide by these terms, then no license is granted.
+
+There is no warranty expressed or implied in regard to this text.
+
+Signs Employed
+
++ (addition) denotes a rendering in the Authorized Version
+of one or more Hebrew/Greek words in connection with the one under
+consideration.
+
+x (multiplication) denotes a rendering in the Authorized Version
+that results from an idiom peculiar to the Hebrew/Greek.
+
+º (degree), appended to a Hebrew word, denotes a vowel-pointing
+corrected from that of the text. (This mark is set in Hebrew Bibles
+over syllables in which the vowels of the margin have been inserted
+instead of those properly belonging to the text.)
+
+( ) (parenthesis), in the renderings from the Authorized
+Version, denotes a word or syllable sometimes given in connection with
+the principal word to which it is annexed.
+
+[ ] (bracket), in the rendering from the Authorized Version,
+denotes the inclusion of an additional word in the Hebrew/Greek.
+
+Italics, at the end of a rendering from the Authorized Version, denote
+an explanation of the variations from the usual form.

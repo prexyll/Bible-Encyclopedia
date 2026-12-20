@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -132,4 +132,17 @@ test('the map has every event, every history place and real verses', () => {
 test('journey km are right', () => {
   const km = (a, b) => A.kmOf(A.PLACES[a], A.PLACES[b]);
   assert.ok(Math.abs(km('nazareth', 'bethlehem') - 111) < 3); assert.ok(Math.abs(km('athens', 'rome') - 1052) < 15); assert.ok(Math.abs(km('jerusalem', 'babylon') - 873) < 15);
+});
+
+test('KJV+, Strong and Webster data are complete and joined', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs'), dir = new URL('../data/', import.meta.url), D = { p: {}, s: {}, w: {} };
+  const run = f => new Function('BE_PLUS', 'BE_STRONG', 'BE_WEB', readFileSync(new URL(f, dir), 'utf8'))((b, d) => { D.p[b] = d; }, (k, d) => { D.s[k] = d; }, (k, d) => { D.w[k] = d; });
+  for (const x of ['plus', 'strongs', 'webster']) readdirSync(new URL(x, dir)).filter(f => f.endsWith('.js')).forEach(f => run(`${x}/${f}`));
+  let n = 0, bad = 0; for (let b = 1; b <= 66; b++) { const L = b < 40 ? 'H' : 'G'; D.p[b].forEach(c => c.forEach(v => { n++; for (const m of v.match(/\{\d+\}/g) || []) { const k = +m.slice(1, -1); if (!D.s[L + Math.floor(k / 500)]?.[k]) bad++; } })); }
+  assert.equal(n, 31102); assert.equal(bad, 0); assert.equal(D.s.find.length, 14197);
+  const love = D.s.G0[26], at = A.usedAt({ at: love[7] }); assert.ok(at.some(r => r.b === 46 && r.c === 13 && r.v === 13)); assert.ok(D.p[46][12][12].includes('{26}'));
+  for (const k of ['H430', 'G3056', 'G5547']) { const e = D.s[k[0] + Math.floor(k.slice(1) / 500)][k.slice(1)]; for (const r of A.usedAt({ at: e[7] })) assert.ok(D.p[r.b][r.c - 1][r.v - 1].includes(`{${k.slice(1)}}`), k); }
+  const ix = D.w.index; assert.ok(ix.every((w, i) => D.w[i][0][0].toLowerCase() === w && (!i || ix[i - 1] <= w)));
+  assert.deepEqual(A.verseAt(31101), { b: 66, c: 22, v: 21, c2: 22, v2: 21 }); assert.equal(A.strongNo(' g0026 '), 'G26'); assert.ok(A.webForms('believeth').includes('believe'));
+  assert.ok(!/undefined|NaN|[{}]/.test(A.plusHtml(D.p[1][0][1], 'H')));
 });

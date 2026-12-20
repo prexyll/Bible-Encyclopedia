@@ -4,22 +4,24 @@ function viewBible(el, [b, c, v]) {
   b = Math.min(66, Math.max(1, +b || last.b)); const counts = BIBLE_BOOKS[b - 1].counts;
   c = Math.min(counts.length, Math.max(1, +c || (b === last.b ? last.c : 1))); v = +v || 0;
   store.set('be-last', { b, c });
-  const cmp = store.get('be-compare', false), eds = cmp ? Object.keys(EDITIONS) : [ED()];
+  const cmp = store.get('be-compare', false), plus = !cmp && store.get('be-plus', false), eds = cmp ? Object.keys(EDITIONS) : [plus ? 'KJV' : ED()];
   const go = (b, c) => `#/bible/${b}/${c}`;
   const pv = c > 1 ? go(b, c - 1) : b > 1 ? go(b - 1, BIBLE_BOOKS[b - 2].counts.length) : '', nx = c < counts.length ? go(b, c + 1) : b < 66 ? go(b + 1, 1) : '';
   el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[ED()])}</option>`).join('')}</select>
-    <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><button class="btn" id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
-    <h1>${esc(bookName(b))} ${c}</h1><p class="hint">${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[ED()]} Tap a verse for its cross references, prophecy and notes. A small number shows how many links a verse has.</p>
-    <div id="text" class="${cmp ? 'cmp' : ''}"><p>${t('loading')}</p></div>
+    <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><button class="btn" id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button class="btn" id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
+    <h1>${esc(bookName(b))} ${c}</h1><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[ED()]} Tap a verse`} for its cross references, prophecy and notes.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
+    <div id="text" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
   $('#all66').onclick = e => { const g = $('#grid66'); g.hidden = !g.hidden; e.target.setAttribute('aria-expanded', !g.hidden); };
+  $('#plus').onclick = () => { store.set('be-plus', !plus); store.set('be-compare', false); viewBible(el, [b, c, v]); };
   $('#cmp').onclick = () => { store.set('be-compare', !cmp); viewBible(el, [b, c, v]); };
   let live = true;
-  Promise.all([loadTsk(b).catch(() => null), ...eds.map(e => loadBook(e, b))]).then(([td, ...bs]) => {
+  Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
     if (!live) return; const ns = notes(), n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
     $('#text').innerHTML = (cmp ? `<div class="vrow chead">${eds.map(e => `<b>${EDITIONS[e]}</b>`).join('')}</div>` : '') + Array.from({ length: n }, (_, i) => {
       const k = `${b}.${c}.${i + 1}`, m = ns[k], x = new Set([...crossOut(b, c, i + 1), ...(td ? tskOut(td, c, i + 1).flatMap(g => g[1]) : [])].map(same)).size, p = propheciesAt(b, c, i + 1).length;
+      if (plus) return `<div class="vrow${m?.b ? ' marked' : ''}${i + 1 === v ? ' target' : ''}" data-k="${k}" id="v${i + 1}"><button class="vn" data-ref="${k}.${c}.${i + 1}" aria-label="Verse ${i + 1}, links and notes">${i + 1}</button> <span lang="en">${plusVerse(pd, b, c, i + 1)}</span></div>`;
       return `<button class="vrow${m?.b ? ' marked' : ''}${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}${m?.n ? '<small class="pn" title="Has your note">✎</small>' : ''}`}</span>`).join('')}</button>`;
     }).join('');
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
@@ -43,7 +45,7 @@ function viewSearch(el, [q = '']) {
   const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length})</h2><div>${a.slice(0, 30).join('')}</div>` : '';
   if (!w) { el.innerHTML = `<div class="page"><h1>${t('search')}</h1><p>Type a word, a name or a verse in the search box.</p></div>`; return; }
   const strong = STRONGS.filter(s => hit(s[0], s[1], s[2], s[4]));
-  const found = sec(ceb('The Bible story'), BSTORY.map((h, i) => ({ h, i })).filter(({ h }) => hit(h.t, h.en, h.s, ...h.ev.map(e => e[1]))).map(({ h, i }) => `<a class="chip" href="#/story/${i + 1}">${i + 1}. ${esc(h.t)}</a>`)) + sec(ceb('History stories'), STORIES.filter(s => hit(s.t, s.en, s.d)).map(s => `<a class="chip" href="#/study/story/${s.id}">${esc(s.t)}</a>`)) + sec(t('prophecy'), PROPHECIES.filter(p => hit(p.en, p.tl, p.ceb, p.sum, ...p.steps.map(s => s.t + ' ' + s.x))).map(pChip)) +
+  const found = `<p><a class="btn" href="#/words/find/${encodeURIComponent(q)}">Look up “${esc(q)}” in the dictionaries</a></p>` + sec(ceb('The Bible story'), BSTORY.map((h, i) => ({ h, i })).filter(({ h }) => hit(h.t, h.en, h.s, ...h.ev.map(e => e[1]))).map(({ h, i }) => `<a class="chip" href="#/story/${i + 1}">${i + 1}. ${esc(h.t)}</a>`)) + sec(ceb('History stories'), STORIES.filter(s => hit(s.t, s.en, s.d)).map(s => `<a class="chip" href="#/study/story/${s.id}">${esc(s.t)}</a>`)) + sec(t('prophecy'), PROPHECIES.filter(p => hit(p.en, p.tl, p.ceb, p.sum, ...p.steps.map(s => s.t + ' ' + s.x))).map(pChip)) +
     sec('Terms', TERMS.filter(x => hit(x.t, x.d, x.x)).map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`)) +
     sec('History', HISTORY.filter(e => hit(e.title, e.en, e.text, e.people, e.place)).map(e => `<a class="chip" href="#/time" data-ev="${e.id}">${esc(e.title)}, ${fy(astro(e.year))}</a>`)) +
     sec('Hebrew and Greek', strong.map(s => `<a class="chip" href="#/study/word/${s[0]}">${s[0]} ${s[1]} ${esc(s[2])}</a>`)) + sec(t('lessons'), LESSONS.filter(l => hit(l[1])).map(lChip));
