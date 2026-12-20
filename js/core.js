@@ -169,16 +169,26 @@ function sideScroll(sc) {
 
 // ---------- Details panel ----------
 let panelFrom = null;
+const panelHistory = [];
+function panelBack() {
+  const saved = panelHistory.pop(); if (!saved) return;
+  const b = $('#pbody'); b.replaceChildren(...saved.nodes); b.scrollTop = saved.scroll;
+  $('#pback').hidden = !panelHistory.length;
+  b.focus({preventScroll:true});
+}
 function openPanel(html, { focus = true } = {}) {
-  const p = $('#panel'); if (p.hidden) panelFrom = document.activeElement;
+  const p = $('#panel'), wasOpen = !p.hidden; if (!wasOpen) panelFrom = document.activeElement;
   p.hidden = false; document.body.classList.add('has-panel');
-  const b = $('#pbody'); b.innerHTML = html; b.scrollTop = 0; fillVerses(b);
+  const b = $('#pbody');
+  if (wasOpen && b.childNodes.length) panelHistory.push({nodes:[...b.childNodes],scroll:b.scrollTop});
+  $('#pback').hidden = !panelHistory.length;
+  b.innerHTML = html; b.scrollTop = 0; fillVerses(b);
   if (focus) b.focus({ preventScroll: true });
 }
 function closePanel() {
   const p = $('#panel'); if (p.hidden) return;
   const inside = p.contains(document.activeElement);
-  p.hidden = true; document.body.classList.remove('has-panel');
+  p.hidden = true; panelHistory.length = 0; $('#pback').hidden = true; $('#pbody').replaceChildren(); document.body.classList.remove('has-panel');
   document.dispatchEvent(new Event('panelclosed'));
   if (inside && panelFrom?.isConnected) panelFrom.focus({ preventScroll: true });
 }
@@ -222,3 +232,37 @@ document.addEventListener('click', e => {
   if (d.ref) { e.preventDefault(); versePanel(refFromData(d.ref)); }
   else if (d.copy) copyRef(refFromData(d.copy));
 });
+
+ // Desktop Scripture hover preview: no navigation, lazy Bible loading.
+ (() => {
+   let target, timer, token = 0, tip;
+   const hide = () => { clearTimeout(timer); token++; target = null; tip?.remove(); tip = null; };
+   const anchor = e => e.target.closest?.('a[data-ref], a[href^="#/bible/"]');
+   const show = async (a, id) => {
+     let r;
+     if (a.dataset.ref) r = refFromData(a.dataset.ref);
+     else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
+     if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
+     try {
+       const vs = await verses(r, ED(), 200);
+       if (id !== token || !a.isConnected) return;
+       tip = document.createElement('div'); tip.className = 'scripture-hover'; tip.setAttribute('role','tooltip');
+       tip.innerHTML = '<strong>'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
+       document.body.append(tip);
+       const rect = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+       tip.style.left = Math.max(8,Math.min(rect.left,innerWidth-w-8))+'px';
+       tip.style.top = Math.max(8,Math.min(rect.bottom+6,innerHeight-h-8))+'px';
+     } catch {}
+   };
+   document.addEventListener('pointerover', e => {
+     if (e.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+     const a = anchor(e); if (a === target) return; hide(); if (!a) return;
+     target = a; const id = token; timer = setTimeout(()=>show(a,id),350);
+   });
+   document.addEventListener('pointerout', e => { if(target && !target.contains(e.relatedTarget)) hide(); });
+   document.addEventListener('click',hide,true);
+   document.addEventListener('scroll',hide,true);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+   window.addEventListener('hashchange',hide);
+   window.addEventListener('resize',hide);
+ })();
