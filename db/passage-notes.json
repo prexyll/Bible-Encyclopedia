@@ -996,6 +996,254 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "abel-offering",
+      "title": "Abel's offering and faith",
+      "primary": "Genesis 4:3-5",
+      "related": [
+        "Hebrews 11:4"
+      ],
+      "explanation": "Hebrews identifies faith as central to Abel's acceptable sacrifice. The contrast with Cain should be understood through the testimony of Scripture rather than speculation about unrecorded instructions.",
+      "topic": "Sacrifice",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "passover-blood",
+      "title": "The blood as a sign of deliverance",
+      "primary": "Exodus 12:5-13",
+      "related": [
+        "1 Corinthians 5:7",
+        "1 Peter 1:19"
+      ],
+      "explanation": "The Israelites were instructed to apply the lamb's blood to their doorways. God promised to pass over those houses. Paul identifies Christ as our passover, giving a New Testament basis for the typological connection.",
+      "topic": "Atonement",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "covenant-blood",
+      "title": "The covenant confirmed with blood",
+      "primary": "Exodus 24:5-8",
+      "related": [
+        "Hebrews 9:18-22",
+        "Matthew 26:28"
+      ],
+      "explanation": "Moses sprinkled blood in connection with Israel's covenant. Hebrews recalls this ceremony when explaining the relationship between death, covenant and remission.",
+      "topic": "Covenants",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "atonement-day",
+      "title": "The high priest on the Day of Atonement",
+      "primary": "Leviticus 16:11-17",
+      "related": [
+        "Hebrews 9:6-12"
+      ],
+      "explanation": "Aaron entered the holy place under prescribed conditions with sacrificial blood. Hebrews contrasts the repeated ministry of the earthly sanctuary with Christ's accomplished redemption.",
+      "topic": "Priesthood",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "lamb-of-god",
+      "title": "Christ the Lamb of God",
+      "primary": "John 1:29",
+      "related": [
+        "Isaiah 53:7",
+        "1 Peter 1:18-19"
+      ],
+      "explanation": "John identifies Jesus as the Lamb who takes away the sin of the world. The title directs attention to His saving mission and sacrificial death.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "blood-cleansing",
+      "title": "Walking in light and cleansing from sin",
+      "primary": "1 John 1:7",
+      "related": [
+        "1 John 1:9",
+        "Hebrews 9:14"
+      ],
+      "explanation": "John connects fellowship and walking in the light with cleansing through Christ's blood. The basis of cleansing is Christ, not the believer's ability to achieve sinlessness.",
+      "topic": "Fellowship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "church-purchased",
+      "title": "The church purchased at great cost",
+      "primary": "Acts 20:28",
+      "related": [
+        "1 Corinthians 6:19-20",
+        "1 Peter 5:2-3"
+      ],
+      "explanation": "Paul charges the Ephesian elders to care for the church purchased with blood. The cost of redemption gives weight to their responsibility as overseers.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "new-testament-cup",
+      "title": "The blood of the new testament",
+      "primary": "Matthew 26:27-28",
+      "related": [
+        "Luke 22:20",
+        "Hebrews 9:15-17"
+      ],
+      "explanation": "Jesus connects the cup with His blood shed for remission of sins. The memorial points to His death as the basis of the new testament.",
+      "topic": "Covenants",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "bold-access",
+      "title": "Access through Christ's blood",
+      "primary": "Hebrews 10:19-22",
+      "related": [
+        "Hebrews 4:16",
+        "Ephesians 2:18"
+      ],
+      "explanation": "Believers are invited to draw near to God through the way opened by Jesus. Their confidence rests on His priestly work and sacrifice.",
+      "topic": "Priesthood",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "redeemed-song",
+      "title": "The Lamb worthy of worship",
+      "primary": "Revelation 5:9-10",
+      "related": [
+        "Revelation 1:5-6",
+        "1 Peter 1:18-19"
+      ],
+      "explanation": "The heavenly song celebrates the Lamb's worthiness and redemption through His blood. Worship is grounded in His saving work.",
+      "topic": "Redemption",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "creation-word",
+      "title": "God created all things",
+      "primary": "Genesis 1:1",
+      "related": [
+        "John 1:1-3",
+        "Hebrews 11:3"
+      ],
+      "explanation": "Scripture opens with God as Creator. John identifies the Word as active in creation, and Hebrews connects understanding creation with faith in God's word.",
+      "topic": "Creation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "universal-sin",
+      "title": "All have sinned",
+      "primary": "Romans 3:23",
+      "related": [
+        "Romans 3:10-12",
+        "Romans 5:12"
+      ],
+      "explanation": "Paul establishes the universal need for God's righteousness. Neither religious privilege nor personal achievement removes the problem of sin.",
+      "topic": "Sin",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prophetic-inspiration",
+      "title": "The origin of prophetic Scripture",
+      "primary": "2 Peter 1:20-21",
+      "related": [
+        "2 Timothy 3:16-17"
+      ],
+      "explanation": "Peter attributes prophecy to men speaking as moved by the Holy Ghost rather than merely human initiative. This supports the doctrine of divine inspiration.",
+      "topic": "Bibliology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "risen-witnesses",
+      "title": "Witnesses of the risen Christ",
+      "primary": "1 Corinthians 15:3-8",
+      "related": [
+        "Luke 24:36-43",
+        "John 20:27"
+      ],
+      "explanation": "Paul presents Christ's death, burial and resurrection as central to the Gospel and names witnesses of His appearing. Luke and John describe the bodily character of the resurrection.",
+      "topic": "Resurrection",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "passed-to-life",
+      "title": "From death unto life",
+      "primary": "John 5:24",
+      "related": [
+        "John 3:16",
+        "John 10:28"
+      ],
+      "explanation": "Jesus promises everlasting life to the one who hears and believes. The Baptist understanding of eternal security rests on this assurance rather than human merit.",
+      "topic": "Eternal Security",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sound-doctrine",
+      "title": "Guarding doctrine and conduct",
+      "primary": "1 Timothy 4:16",
+      "related": [
+        "Titus 1:9",
+        "Titus 2:1"
+      ],
+      "explanation": "Timothy is charged to attend to both his life and teaching. Sound doctrine should be taught faithfully and reflected in conduct.",
+      "topic": "Doctrine",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "departure-faith",
+      "title": "Warnings against departure from the faith",
+      "primary": "1 Timothy 4:1-5",
+      "related": [
+        "2 Timothy 4:3-4"
+      ],
+      "explanation": "Paul warns of deceptive teaching and departure from the faith. The immediate examples include prohibitions concerning marriage and foods.",
+      "topic": "Doctrine",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "faith-not-assent",
+      "title": "Belief beyond mere acknowledgment",
+      "primary": "James 2:19",
+      "related": [
+        "James 2:17-18",
+        "Romans 4:5"
+      ],
+      "explanation": "James challenges a profession of faith that produces no corresponding action. Mere acknowledgment of God's existence is not the same as trusting Christ; works demonstrate faith rather than purchase justification.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
