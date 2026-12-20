@@ -172,7 +172,7 @@ test('timeline rows: prophecy stands right above ONE Bible row (story, events an
 
 test('every prophecy line has a start and an end, and a part still to come only when it is partly done', () => {
   const src = read('js/timeline.js'), still = [...src.match(/const STILL = \{(.+?)\}/)[1].matchAll(/(\w+): (\d)/g)];
-  assert.equal(still.length, 11);
+  assert.equal(still.length, 12);
   for (const [, id, i] of still) { const q = A.PROPHECIES.find(p => p.id === id); assert.equal(q?.status, 'partly', id); assert.ok(q.done != null && +i < 4, id); }
   for (const q of A.PROPHECIES) assert.ok(q.given != null && (q.done != null || q.status !== 'fulfilled'), q.id);
 });

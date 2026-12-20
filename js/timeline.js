@@ -24,7 +24,7 @@ const inkOn = hex => {
   const L = .2126 * r + .7152 * g + .0722 * b; return (L + .05) ** 2 > 1.05 * .0547 ? '#0f130a' : '#ffffff';
 };
 // Prophecies done in part: which future part finishes them (a place in ENDS), as their own steps say.
-const STILL = { seed: 3, abraham: 3, sceptre: 3, feasts: 3, bones: 3, statue: 2, beasts: 2, weeks: 1, kings: 1, pentecost: 1, woman: 1 };
+const STILL = { seed: 3, abraham: 3, sceptre: 3, feasts: 3, bones: 3, statue: 2, beasts: 2, ramgoat: 1, weeks: 1, kings: 1, pentecost: 1, woman: 1 }; // Daniel 8 and 11: Antiochus was only a shadow, the Antichrist is still to come
 const crossed = y => y === 33 ? crossYear() : astro(y);
 // Where a prophecy line starts, where it ends, and where the part still to come ends.
 const pEnds = q => { const i = STILL[q.id], f = PHASES[FUT + i]; return { a: crossed(q.given), b: q.done != null ? crossed(q.done) : endMid(q.id), c: f ? (f[1] + f[2]) / 2 : null }; };
@@ -157,9 +157,9 @@ function viewTime(el) {
         const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="${BASE}" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="${BASE}" r="5" fill="${kind === 'done' ? col : '#232a1a'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
         const on = L.arcs.find(e => e.q.id === TL.sel);
         for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {
-          const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = me && c != null; if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
+          const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = c != null; // the part still to come is always shown, dashed if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
           const d = curve(at(a), at(b)); // the part still to come is drawn when the prophecy is chosen
-          o.push(`<g class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
+          o.push(`<g class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me ? '' : 'tl'}" d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
         }
         if (on) { // each step lands where it happens: gold fulfilled, green in part, orange a shadow only, blue still to come
           const seen = new Set();

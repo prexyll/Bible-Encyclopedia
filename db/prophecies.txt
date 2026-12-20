@@ -328,8 +328,8 @@ src: Larkin, The Book of Daniel (1929), pp. 169-218. Same teaching, different da
 - The gap: the Church age | Daniel 9:26; Ephesians 3:4-6 | City and Temple fall, and the gospel goes to all nations. | AD 33 to today | = fulfil temple70
 - The seventieth week | Daniel 9:27; Matthew 24:15; 2 Thessalonians 2:4 | The prince that shall come makes a seven-year covenant with Israel. In the middle, after three and a half years, he breaks it, stops the sacrifice and defiles the Temple. | The Tribulation, future | T fulfil
 
-@ kings | daniel | partly | -536 | -164 | 2
-key: Daniel 11:2 | Daniel 11:35
+@ kings | daniel | partly | -536 | -175 | 2
+key: Daniel 11:2 | Daniel 11:20
 en: Daniel 11: Kings of North and South
 tl: Daniel 11: Mga Hari sa Hilaga at Timog
 ceb: Daniel 11: Mga Hari sa Amihanan ug Habagatan

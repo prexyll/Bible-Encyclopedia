@@ -290,7 +290,7 @@ Line ends: given at **Daniel 9:25**, fulfilled at **Daniel 9:26**
 
 ## Daniel 11: Kings of North and South
 
-Line ends: given at **Daniel 11:2**, fulfilled at **Daniel 11:35**
+Line ends: given at **Daniel 11:2**, fulfilled at **Daniel 11:20**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
