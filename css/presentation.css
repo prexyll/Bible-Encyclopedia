@@ -1,0 +1,13 @@
+/* Phase 4 desktop lesson presentation preview. */
+#present-launch,#present-return{border:1px solid var(--gold);border-radius:6px;background:var(--p2);color:var(--ink);padding:9px 15px;cursor:pointer}
+#present-return{position:fixed;right:20px;bottom:20px;z-index:110}
+#presentation-overlay{position:fixed;inset:0;z-index:105;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+#presentation-overlay header{flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px;background:var(--panel);border-bottom:1px solid var(--line);font:16px Georgia,serif}
+#presentation-overlay button,#presentation-overlay input{background:var(--p2);border:1px solid var(--line);border-radius:5px;color:var(--ink);padding:7px 10px;font:inherit}
+#presentation-overlay input{width:65px}
+#presentation-count{min-width:70px;text-align:center}
+#presentation-paper{flex:1;min-height:0;overflow:auto;width:min(1200px,100%);margin:auto;padding:clamp(20px,4vw,70px);font:var(--teaching-font,42.6667px)/1.4 Georgia,serif;overflow-wrap:anywhere}
+#presentation-paper h2{font-size:1.12em;color:var(--gold);margin:0 0 1em}
+#presentation-paper p{font-size:1em;margin:0 0 .6em}
+#presentation-paper sup{font-size:.65em;color:var(--gold)}
+@media(max-width:800px){#present-launch,#present-return{display:none!important}}
