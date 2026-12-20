@@ -190,3 +190,7 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 #pbody .verse-section { margin: .85em 0; border-bottom: 1px solid currentColor; padding-bottom: .55em; }
 #pbody .verse-section > summary { cursor: pointer; font-weight: bold; padding: .35em 0; }
 #pbody .verse-section > div { padding-top: .35em; }
+
+#pback { margin: .5rem 0 .5rem 1rem; }
+.scripture-hover { position: fixed; z-index: 9999; pointer-events: none; width: max-content; max-width: min(420px, calc(100vw - 16px)); max-height: 65vh; overflow: hidden; padding: .8rem 1rem; border: 1px solid currentColor; border-radius: 8px; background: var(--panel, var(--bg, Canvas)); color: var(--text, CanvasText); box-shadow: 0 4px 18px #0005; }
+.scripture-hover p { margin: .4em 0; }
