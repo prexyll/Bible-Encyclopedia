@@ -148,3 +148,6 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .lkdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 /* each row stands apart: a soft band on every other row and a thin line between rows */
 .band{fill:transparent;stroke:#ffffff1f;stroke-width:1;pointer-events:none}.band.odd{fill:#ffffff0d}.band.gb{fill:#ffffff06}.band.gb.odd{fill:#ffffff14}
+/* prophecy names written on the arcs */
+.atx{font-size:11.5px;font-weight:600;paint-order:stroke;stroke:#232a1a;stroke-width:3.5px;stroke-linejoin:round;cursor:pointer}.atx.on{font-size:13px}
+.endl .rowb{display:block;text-align:left;width:100%}.endl .rowb b{display:block;margin-bottom:3px}.endl .rowb span{display:block;font-size:.92em;color:var(--mut);white-space:normal}

@@ -96,7 +96,7 @@ function viewTime(el) {
         for (let t = tags.at(-1); t && t.k === g.k && t.x + t.w / 2 + 4 > g.x - g.w / 2; t = tags.at(-1)) { tags.pop(); g = { list: [...t.list, ...g.list], fut: g.fut, k: g.k }; name(g); }
         tags.push(g);
       }
-      lane('arcs', LAYERS.arcs, 146, { arcs, tags });
+      lane('arcs', LAYERS.arcs, 120, { arcs, tags });
     }
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
@@ -151,42 +151,44 @@ function viewTime(el) {
     for (const L of lay.lanes) {
       o.push(`<g transform="translate(0 ${L.y})">`);
       if (L.arcs) {
+        const BASE = L.h + 5; // the ends sit on the edge of the Bible row below
         // A line never leaves the screen without an end: at the edge it lands on an arrow.
-        const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},114 C${A},${114 - h} ${B},${114 - h} ${B},114`; };
-        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},108 l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="114" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="114" r="5" fill="${kind === 'done' ? col : '#232a1a'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
+        const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };
+        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="${BASE}" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="${BASE}" r="5" fill="${kind === 'done' ? col : '#232a1a'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
         const on = L.arcs.find(e => e.q.id === TL.sel);
         for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {
           const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = me && c != null; if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
           const d = curve(at(a), at(b)); // the part still to come is drawn when the prophecy is chosen
-          o.push(`<g class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
+          o.push(`<g class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
         }
         if (on) { // each step lands where it happens: gold fulfilled, green in part, orange a shadow only, blue still to come
           const seen = new Set();
           for (const s of on.q.steps) for (const a of s.at) {
             const y = linkYear(a); if (y == null) continue; const x = toU(y) * TL.k, kd = linkKind(a), key = Math.round(x) + kd; if (seen.has(key)) continue; seen.add(key);
-            if (kd === 'given') { o.push(`<circle class="lk" cx="${at(x)}" cy="114" r="6.5" style="stroke:${LINK_COL.given}"/>`); continue; }
-            o.push(`<path class="lk" d="${curve(at(on.a), at(x))}" style="stroke:${LINK_COL[kd]}" ${kd === 'fulfil' ? '' : `stroke-dasharray="${kd === 'age' ? '2 4' : '7 4'}"`}/><circle class="lkd" cx="${at(x)}" cy="114" r="4.5" style="fill:${LINK_COL[kd]}"/>`);
+            if (kd === 'given') { o.push(`<circle class="lk" cx="${at(x)}" cy="${BASE}" r="6.5" style="stroke:${LINK_COL.given}"/>`); continue; }
+            o.push(`<path class="lk" d="${curve(at(on.a), at(x))}" style="stroke:${LINK_COL[kd]}" ${kd === 'fulfil' ? '' : `stroke-dasharray="${kd === 'age' ? '2 4' : '7 4'}"`}/><circle class="lkd" cx="${at(x)}" cy="${BASE}" r="4.5" style="fill:${LINK_COL[kd]}"/>`);
           }
         }
-        const chip = (x, w, s, act, col, say) => o.push(`<g class="endt" ${act ? `data-act="${act}" tabindex="0" role="button" aria-label="${say || `Prophecies that end here: ${esc(s)}`}"` : ''} transform="translate(${x} 124)"><rect width="${w}" height="20" rx="10" ${col ? `style="stroke:${col}"` : ''}/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`), wide = s => s.length * 6.7 + 16;
-        if (on) { // the chosen prophecy names its own start and end
-          const P = pEnds(on.q), col = GCOL[on.q.group]; let min = lo - 4;
-          const L3 = [[on.a, `${t('given')} ${endName(P.a)} · ${shortRef(givenRef(on.q))}`], [on.b, `${endName(P.b)} · ${shortRef(doneRef(on.q))}`], ...(on.c == null ? [] : [[on.c, endName(P.c)]])].sort((m, n) => m[0] - n[0]).map(([x, s]) => ({ x: at(x), s, w: wide(s) }));
-          const xs = L3.map(e => { const x = Math.max(min, e.x - e.w / 2); min = x + e.w + 4; return x; }); let max = W - 4;
-          for (let i = xs.length - 1; i >= 0; i--) { xs[i] = Math.min(xs[i], max - L3[i].w); max = xs[i] - 4; }
-          L3.forEach((e, i) => chip(xs[i], e.w, e.s, '', col));
-        } else {
-          const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W), s = `+${later.length} ›`, w = wide(s), lim = later.length ? W - w - 8 : W - 4;
-          // The Cross and the future are placed first. A label in the way moves a little to the side, or waits until you zoom in.
-          const put = []; for (const g of [...L.tags].sort((m, n) => (m.k ? m.k === 3 ? 1 : 2 : 0) - (n.k ? n.k === 3 ? 1 : 2 : 0))) {
-            if (g.list.at(-1).b - sx < G - 1 || g.list[0].b - sx > W - 2) continue;
-            const fit = x => Math.max(G + 4, Math.min(x, lim - g.w)), x0 = fit(g.x - sx - g.w / 2), free = x => put.every(([a, b]) => x >= b + 3 || x + g.w + 3 <= a);
-            const x = [x0, ...put.flatMap(([a, b]) => [fit(a - g.w - 3), fit(b + 3)])].filter(x => free(x) && Math.abs(x - x0) < 110).sort((m, n) => Math.abs(m - x0) - Math.abs(n - x0))[0];
-            if (x != null) { put.push([x, x + g.w]); chip(x, g.w, g.s, 'ends:' + g.list.map(e => e.q.id).join(','), ''); }
-          }
-          if (later.length) chip(W - w - 4, w, s, 'ends:' + later.map(e => e.q.id).join(','), '', `${later.length} prophecies end later`);
+        // The name of each prophecy is written on its own arc. Where names would overlap, the shorter arc wins; zoom in to see more.
+        const put = [], hgt = (A, B) => Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33;
+        const named = on ? [on] : [...L.arcs].sort((m, n) => Math.abs(m.b - m.a) - Math.abs(n.b - n.a));
+        // the text follows the curve, so measure where it really lies: small boxes along the middle of the arc
+        const along = (A, B, len) => { const h = hgt(A, B), pt = t => { const u = 1 - t; return [u * u * u * A + 3 * u * u * t * A + 3 * u * t * t * B + t * t * t * B, BASE - 3 * u * t * h]; }, P = [...Array(81)].map((_, i) => pt(i / 80)), d = [0];
+          for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+          const m = d[40]; return { total: d[80], boxes: P.filter((_, i) => Math.abs(d[i] - m) <= len / 2 + 4).map(([x, y]) => [x - 6, x + 6, y - 17, y + 1]) }; };
+        const hits = bs => bs.some(a => put.some(b => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]));
+        for (const e of named) {
+          const A = at(e.a), B = at(e.b); if (!vis(Math.min(e.a, e.b), Math.max(e.a, e.b))) continue;
+          const P = pEnds(e.q), me = e === on, s = me ? `${pTitle(e.q)} · ${fy(P.a)} ${shortRef(givenRef(e.q))} → ${endName(P.b)} ${shortRef(doneRef(e.q))}` : pTitle(e.q), tw = s.length * 6.1 + 10, g = along(A, B, tw), room = Math.min(g.total * .9, Math.abs(B - A) * .72); // only the flatter top of the curve
+          if (tw <= room) { if (!me && hits(g.boxes)) continue; put.push(...g.boxes); o.push(`<text class="atx${me ? ' on' : ''}" dy="-4" data-act="pr:${e.q.id}" style="fill:${GCOL[e.q.group]}"><textPath href="#ap-${e.q.id}" startOffset="50%" text-anchor="middle">${esc(s)}</textPath></text>`); continue; }
+          if (me) { const w = s.length * 6.9 + 10, x = Math.max(G + 4 + w / 2, Math.min(W - 70 - w / 2, (A + B) / 2)); o.push(`<text class="atx on" x="${x}" y="16" text-anchor="middle" style="fill:${GCOL[e.q.group]}">${esc(s)}</text>`); continue; } // too small to write on: the chosen one goes on top
+          const n = Math.floor((room - 10) / 6.1); if (n < 9) continue; const short = s.slice(0, n - 1) + '…', g2 = along(A, B, short.length * 6.1 + 10); if (hits(g2.boxes)) continue;
+          put.push(...g2.boxes); o.push(`<text class="atx" dy="-4" data-act="pr:${e.q.id}" style="fill:${GCOL[e.q.group]}"><textPath href="#ap-${e.q.id}" startOffset="50%" text-anchor="middle">${esc(short)}</textPath></text>`);
         }
+        const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W);
+        if (later.length) { const s = `+${later.length} ›`, w = s.length * 6.7 + 16; o.push(`<g class="endt" data-act="ends:${later.map(e => e.q.id).join(',')}" tabindex="0" role="button" aria-label="${later.length} prophecies end later" transform="translate(${W - w - 4} 2)"><rect width="${w}" height="20" rx="10"/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`); }
       }
+
       for (const c of L.chs || []) if (vis(c.a, c.b)) { // the Bible story: 16 numbered parts, the foundation of the chart
         const h = c.h, a = Math.max(G, c.a - sx), w = Math.min(W, c.b - sx) - a, ind = c.n ? 27 : 7, n = Math.floor((w - ind - 7) / 7.4), cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, by = h.tell.map(([b, c]) => `${bookName(bookId(b))} ${c}`).join(', ') || ceb('No Bible book');
         if (w < 1) continue;
@@ -328,7 +330,7 @@ function viewTime(el) {
         const L = lay?.lanes.find(l => l.id === 'arcs'), top = rows.getBoundingClientRect().top, pn = $('#panel'), low = rows.getBoundingClientRect().bottom, sheet = getComputedStyle(pn).position === 'absolute', free = (sheet ? Math.min(pn.offsetParent.getBoundingClientRect().bottom - pn.offsetHeight, low) : low) - top;
         if (L && (L.y + 148 - rows.scrollTop > free || L.y + 100 < rows.scrollTop)) rows.scrollTop = Math.max(0, L.y + 148 - free); // keep both ends above the panel
       }, 120); }
-    else if (kind === 'ends') { TL.sel = null; openPanel(`<h2>${ceb('Where these prophecies end')}</h2><ul class="plain">${id.split(',').map(pById).map(q => { const e = pEnds(q); return `<li><button class="rowb" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${fy(e.a)} ${esc(shortRef(givenRef(q)))} → ${endName(e.b)} ${esc(shortRef(doneRef(q)))}${e.c == null ? '' : ' → ' + endName(e.c)}</span></button></li>`; }).join('')}</ul>`); }
+    else if (kind === 'ends') { TL.sel = null; openPanel(`<h2>${ceb('Where these prophecies end')}</h2><ul class="plain endl">${id.split(',').map(pById).map(q => { const e = pEnds(q); return `<li><button class="rowb" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${t('given')} ${fy(e.a)} · ${esc(shortRef(givenRef(q)))}</span><span>→ ${endName(e.b)} · ${esc(shortRef(doneRef(q)))}${e.c == null ? '' : ' → ' + endName(e.c)}</span></button></li>`; }).join('')}</ul>`); }
     else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class="hint">These are close together. Zoom in to spread them out.</p><ul class="plain">${ids.split(',').map(x => { const a = l === 'books' ? 'book:' + x : 'ev:' + x, e = l === 'books' ? { title: BOOK_DATES[x][0], y: BOOK_DATES[x][1] } : HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="${a}"><b>${esc(e.title)}</b><span>${fy(e.y ?? evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
     draw();
   };
