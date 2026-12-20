@@ -79,6 +79,7 @@ function viewTime(el) {
     return { placed, extra, rows: ends.length };
   }
   const TW = s => s.length * 6.7 + 20;
+  const tribTill = e => /^(Seal|Trumpet|Bowl) |^Covenant with|^The beast rules|^The mark|^Israel flees|^The Great Tribulation/.test(e[1]) ? 'e' : /^Two witnesses prophesy|^144,000/.test(e[1]) ? 'm' : '';
   function layout() {
     const k = TL.k, p = y => toU(y) * k, out = { lanes: [] }; let y = 8;
     const lane = (id, name, h, data) => { out.lanes.push({ id, name, y, h, ...data }); y += h + 8; };
@@ -118,14 +119,18 @@ function viewTime(el) {
           if (t1 - t0 >= Math.min(700, W - G - 16)) {
             const half = [0, 1, 2].map(h => TRIB.map((e, i) => ({ e, i, s: `${i + 1}. ${e[1]}` })).filter(o => o.e[0] === h)), cw = l => Math.max(...l.map(o => TW(o.s))) + 8;
             const mw = cw(half[1]), region = [[t0 + 6, mid - mw / 2 - 12], [mid - mw / 2, mid + mw / 2], [mid + mw / 2 + 12, t1 - 6]];
-            const heads = [`${ceb('First 3½ years')} · ${ceb('false peace')}`, ceb('The middle'), `${ceb('Last 3½ years')} · ${ceb('the wrath of God')}`];
+            const heads = [`${ceb('First 3½ years')} · ${ceb('false peace')}`, ceb('The middle'), `${ceb('Last 3½ years')} · ${ceb('the Great Tribulation')}`];
             const narrow = region[0][1] - region[0][0] < cw(half[0]) || region[2][1] - region[2][0] < cw(half[2]);
             if (narrow) { // narrow screen: the three parts one under the other
               let r = 0; const x = t0 + 6; half.forEach((list, h) => { const w = Math.max(...list.map(o => TW(o.s))); items.push({ k: 'trh', h, x, e: x + w, w, s: heads[h], fix: r++ }); list.forEach(({ i, s: t }) => items.push({ k: 'tr', i, h, x, e: x + TW(t), w: TW(t), s: t, fix: r++ })); });
-            } else // each part reads top to bottom, then the next column; the middle stands on the middle line
-            half.forEach((list, h) => { const w = cw(list), cols = h === 1 ? 1 : Math.max(1, Math.floor((region[h][1] - region[h][0]) / w)), rows = Math.ceil(list.length / cols);
-              const hx = region[h][0], he = h === 1 ? region[h][1] : Math.max(hx + w * cols - 8, hx + 170); items.push({ k: 'trh', h, x: hx, e: he, w: he - hx, s: heads[h], fix: 0 });
-              list.forEach(({ i, s: t }, j) => { const x = region[h][0] + Math.floor(j / rows) * w; items.push({ k: 'tr', i, h, x, e: x + TW(t), w: TW(t), s: t, fix: j % rows + 1 }); }); });
+            } else { // like the chart: one line each, in order; a judgment keeps going while the next one starts
+              const n = half.map(l => l.length), x0 = [t0 + 8, mid + 4, mid + 34], step = [(mid - t0 - 60) / Math.max(1, n[0]), 7, (t1 - mid - 120) / Math.max(1, n[2])];
+              [[t0 + 6, mid - 6, 0], [mid + 6, t1 - 6, 2]].forEach(([a, b, h]) => items.push({ k: 'trh', h, x: a, e: b, w: b - a, s: heads[h], fix: 0 })); // the middle is the dashed line
+              let r = 1; half.forEach((list, h) => list.forEach(({ i, s: t }, j) => {
+                const till = tribTill(TRIB[i]), x = Math.min(x0[h] + j * step[h], t1 - 4 - TW(t)), end = till === 'e' ? t1 - 4 : till === 'm' ? mid - 2 : x + TW(t), w = Math.max(end - x, TW(t));
+                items.push({ k: till ? 'trb' : 'tr', i, h, x, e: x + w, w, bar: till ? end - x : 0, s: t, fix: r++, g: /^Seal/.test(TRIB[i][1]) ? 'sl' : /^Trumpet/.test(TRIB[i][1]) ? 'tp' : /^Bowl/.test(TRIB[i][1]) ? 'bw' : 'ot' });
+              }));
+            }
             mid0 = narrow ? null : mid;
           } else { const s = `${TRIB.length} ${ceb('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
         }
@@ -232,6 +237,7 @@ function viewTime(el) {
         for (const c of L.mix) if (vis(c.x, c.e)) {
           const y = L.top + c.r * 27;
           if (c.k === 'tr') { const x = c.x - sx; o.push(`<g class="ev tr h${c.h}${TL.sel === 'tr:' + c.i ? ' on' : ''}" data-act="tr:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
+          if (c.k === 'trb') { const x = c.x - sx; o.push(`<g class="trb ${c.g} h${c.h}${TL.sel === 'tr:' + c.i ? ' on' : ''}" data-act="tr:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect class="hit" width="${c.w}" height="23"/><rect class="tb" width="${c.bar}" height="23" fill="url(#tg-${c.g})"/><rect class="tl" width="4" height="23"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'trh') { const x = c.x - sx; o.push(`<g class="trh h${c.h}" transform="translate(${x} ${y})"><rect width="${c.w}" height="23" rx="4"/><text x="${c.h === 1 ? c.w / 2 : 10}" y="16" ${c.h === 1 ? 'text-anchor="middle"' : ''}>${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'et') { const x = c.x - sx; o.push(`<g class="ev tr etn${TL.sel === 'et:' + c.i ? ' on' : ''}" data-act="et:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'trz') { const x = c.x - sx; o.push(`<g class="ev trz" data-act="trz:1" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="Zoom into the Tribulation events"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
@@ -251,7 +257,7 @@ function viewTime(el) {
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
     o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
-    chart.innerHTML = `<defs><pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
+    chart.innerHTML = `<defs>${[['sl', '#e08a7c'], ['tp', '#e8b04a'], ['bw', '#c9a4dc'], ['ot', '#8fa79a']].map(([g, c]) => `<linearGradient id="tg-${g}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".35" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity=".08"/></linearGradient>`).join('')}<pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });
     paintHead(cx); paintMini(); crumbs(); paintSides();
   }
@@ -355,7 +361,7 @@ function viewTime(el) {
       }, 120); }
     else if (kind === 'et') { const [title, refs, pid] = ETERNAL[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class="meta">${ceb('Eternity')} · ${ceb('After the 1,000 years')} · ${ceb('For ever')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class="row between">${+id ? `<button class="btn" data-act="et:${+id - 1}">← ${+id}</button>` : '<span></span>'}${+id < ETERNAL.length - 1 ? `<button class="btn" data-act="et:${+id + 1}">${+id + 2} →</button>` : ''}</div>`); }
     else if (kind === 'trz') { range(PHASES[FUT + 1][1], PHASES[FUT + 1][2], .01); return; }
-    else if (kind === 'tr') { const [h, title, refs, pid] = TRIB[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class="meta">${ceb('The Tribulation')} · ${TRIB_HALF[h]} · ${ceb('No date set')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<p class="hint">${ceb('The Bible gives the order of these events, not their dates. This app teaches a false peace in the first 3½ years and the wrath of God in the last 3½ years. Other teachers put the seals, and some trumpets, in the first half.')}</p><div class="row between">${+id ? `<button class="btn" data-act="tr:${+id - 1}">← ${+id}</button>` : '<span></span>'}${+id < TRIB.length - 1 ? `<button class="btn" data-act="tr:${+id + 1}">${+id + 2} →</button>` : ''}</div>`); }
+    else if (kind === 'tr') { const [h, title, refs, pid] = TRIB[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class="meta">${ceb('The Tribulation')} · ${TRIB_HALF[h]} · ${ceb('No date set')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<p class="hint">${ceb('The Bible gives the order of these events, not their dates. This app follows one line: the seventh seal brings the trumpets, and the seventh trumpet brings the bowls. Some teachers run the seals, trumpets and bowls side by side, or put the trumpets in the second half.')}</p><div class="row between">${+id ? `<button class="btn" data-act="tr:${+id - 1}">← ${+id}</button>` : '<span></span>'}${+id < TRIB.length - 1 ? `<button class="btn" data-act="tr:${+id + 1}">${+id + 2} →</button>` : ''}</div>`); }
     else if (kind === 'ends') { TL.sel = null; openPanel(`<h2>${ceb('Where these prophecies end')}</h2><ul class="plain endl">${id.split(',').map(pById).map(q => { const e = pEnds(q); return `<li><button class="rowb" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${t('given')} ${fy(e.a)} · ${esc(shortRef(givenRef(q)))}</span><span>→ ${endName(e.b)} · ${esc(shortRef(doneRef(q)))}${e.c == null ? '' : ' → ' + endName(e.c)}</span></button></li>`; }).join('')}</ul>`); }
     else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class="hint">These are close together. Zoom in to spread them out.</p><ul class="plain">${ids.split(',').map(x => { const a = l === 'books' ? 'book:' + x : 'ev:' + x, e = l === 'books' ? { title: BOOK_DATES[x][0], y: BOOK_DATES[x][1] } : HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="${a}"><b>${esc(e.title)}</b><span>${fy(e.y ?? evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
     draw();
