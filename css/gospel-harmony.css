@@ -13,3 +13,6 @@
 
 /* Gospel event details use the existing full-screen teaching panel, not split view. */
 body.teaching.gospel-detail-open #pbody .gospel-passage .ref{cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+
+#pbody .gospel-passage [data-verse] .vs{cursor:pointer;border-radius:5px;padding:2px 4px;margin-left:-4px}
+#pbody .gospel-passage [data-verse] .vs:hover{background:var(--p2);outline:1px solid var(--line)}
