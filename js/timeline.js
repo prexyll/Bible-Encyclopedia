@@ -2,7 +2,7 @@
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
 const T0 = -4003, T1 = 2118, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
-const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
+const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
 const toU = (y, s = TL.scale) => {
@@ -144,13 +144,13 @@ function viewTime(el) {
       let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
       lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
     }
-    const chips = (id, name, items, max) => { if (off.has(id)) return; const head = id === 'church' ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === 'church').map(({ s, i }) => ({ i, r: 0, a: p(s[1]), b: p(s[2]), t: s[3], c: s[4] })) : null; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, (head ? 30 : 0) + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: 30 } : r); };
+    const chips = (id, name, items, max) => { if (off.has(id)) return; const hk = { church: 'church', jewish: 'israel' }[id], hl = [], head = hk ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === hk).map(({ s, i }) => { const a = p(s[1]), b = p(s[2]); let r = hl.findIndex(e => e <= a + 1); if (r < 0) r = hl.length; hl[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; }) : null, ht = head ? hl.length * 25 + 5 : 0; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, ht + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: ht } : r); };
     // The Baptist trail row tells the whole Baptist story in one line. Its martyrs also stay in the Martyrs row.
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const row = l => chips(l, LAYERS[l], HISTORY.filter(e => l === 'baptist' ? trail.has(e.id) : e.layer === l && !(l === 'church' && trail.has(e.id) && !off.has('baptist'))).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), (W < 700 ? 3 : 4) + (l === 'baptist' ? 3 : 0));
     const spirit = ['angels', 'satan', 'demons'];
     const streams = unseen => { for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
-      if (kind === 'church' || spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
+      if (kind === 'church' || kind === 'israel' || spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
       const ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === kind).map(({ s, i }) => { let r = ends.findIndex(e => e <= s[1]); if (r < 0) r = ends.length; ends[r] = s[2]; return { i, r, a: p(s[1]), b: p(s[2]), t: s[3], c: s[4] }; });
       lane('st-' + kind, kind[0].toUpperCase() + kind.slice(1), ends.length * 25 - 1, { bars }); y -= 4;
     } y += 4; };

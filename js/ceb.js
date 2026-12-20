@@ -99,6 +99,7 @@ Prophecy|Propesiya
 Books|Basahon
 Bible|Biblia
 Jewish|Judio
+Israel|Israel
 Writers|Magsusulat
 Martyrs|Martir
 Our Bible|Atong Biblia
