@@ -1,6 +1,6 @@
 // Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0;
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null;
   const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -101,7 +101,7 @@ const Presentation = (() => {
   function close(keep=false){stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
   async function open(){
     if(!available()||!isLesson())return;
-    origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
+    gospelEventIndex=null;origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
     paper.textContent='Preparing complete lesson and Scripture slides…';
     const revision=++buildRevision;slides=await build();if(revision!==buildRevision)return;index=0;
     if(!slides.length){close();return;}show();root.querySelector('[data-present-close]').focus();
@@ -110,7 +110,9 @@ const Presentation = (() => {
     if(!['KJV','ADB','BUGNA'].includes(value)||value===edition)return;
     const old=slides[index], oldIndex=index, oldLength=slides.length;
     edition=value;stop();paper.textContent='Loading Scripture translation…';
-    const revision=++buildRevision, rebuilt=await build();if(revision!==buildRevision)return;
+    const revision=++buildRevision;
+    if(gospelEventIndex!==null){await presentGospelEvent(gospelEventIndex);return;}
+    const rebuilt=await build();if(revision!==buildRevision)return;
     slides=rebuilt;
     if(old?.ref){const match=slides.findIndex(s=>s.kind===old.kind&&s.ref&&refData(s.ref)===refData(old.ref));index=match>=0?match:Math.min(oldIndex,slides.length-1);}
     else index=Math.min(oldIndex,slides.length-1);
@@ -119,6 +121,7 @@ const Presentation = (() => {
   async function presentGospelEvent(eventIndex){
     const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
     if(!event||!available())return;
+    gospelEventIndex=eventIndex;
     stop();origin=location.hash;resume=false;root.hidden=false;document.body.classList.add('presenting');
     lessonTitle='Chronological Gospel Harmony';
     const [title,refs,note]=event;
