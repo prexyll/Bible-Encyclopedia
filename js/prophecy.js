@@ -54,10 +54,10 @@ const termsFor = p => { const x = TERMS.filter(y => y.p === p.id); return x.leng
 const ENDSHORT = [
   ['r1', 8, 'rapture', 'The Rapture', 'No date given', 'Christ takes His church up to meet Him in the air.', '1 Thessalonians 4:16-17'],
   ['t1', 11, 'seals', 'First half', '3½ years', 'The Antichrist makes a covenant with many. The seals bring war, famine and death.', 'Daniel 9:27'],
-  ['t2', 14, 'mark', 'Middle', 'After 3½ years', 'He breaks the covenant and sits in the Temple as God.', '2 Thessalonians 2:4'],
-  ['t3', 15, 'vials', 'Great Tribulation', '3½ years, 42 months', 'The mark of the beast, and the worst judgments on earth.', 'Matthew 24:21'],
-  ['a1', 17, 'coming', 'Armageddon', 'End of the 7 years', 'Christ comes back with His saints and defeats the armies.', 'Revelation 19:11-16'],
-  ['m1', 19, 'millennium', 'The Millennium', '1,000 years', 'Satan is bound. Christ reigns from Jerusalem in peace.', 'Revelation 20:1-6'],
+  ['t2', 13, 'mark', 'Middle', 'After 3½ years', 'He breaks the covenant and sits in the Temple as God.', '2 Thessalonians 2:4'],
+  ['t3', 14, 'vials', 'Great Tribulation', '3½ years, 42 months', 'The mark of the beast, and the worst judgments on earth.', 'Matthew 24:21'],
+  ['a1', 16, 'coming', 'Armageddon', 'End of the 7 years', 'Christ comes back with His saints and defeats the armies.', 'Revelation 19:11-16'],
+  ['m1', 18, 'millennium', 'The Millennium', '1,000 years', 'Satan is bound. Christ reigns from Jerusalem in peace.', 'Revelation 20:1-6'],
   ['f1', 21, 'whitethrone', 'Great White Throne', 'After the 1,000 years', 'The lost are judged. Then come the new heaven and new earth.', 'Revelation 20:11-15'],
 ];
 const endShort = () => { const card = ([c, i, pid, h, when, x, r]) => `<div class="es ${c}"><button data-o="${i}"><span class="pic">${Art.svg(SCENES[pid]())}</span><b>${h}</b><time>${when}</time><span>${x}</span></button>${refLink(refList(r)[0]).replace(/Thessalonians(?= \d)/g, 'Thess.')}</div>`;

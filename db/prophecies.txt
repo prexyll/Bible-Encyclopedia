@@ -555,17 +555,17 @@ view: Many Baptists and Reformers see religious Rome. Others see ancient Rome, J
 - Come out of her | Revelation 18:4 | God calls His people to be separate. | For us today | - lesson
 
 @ gog | end | future | -571 | | 52
-key: Ezekiel 38:2 | Ezekiel 38:22
+key: Ezekiel 38:2 | Revelation 20:8
 en: Gog and Magog Against Israel
 tl: Si Gog at Magog Laban sa Israel
 ceb: Si Gog ug Magog Batok sa Israel
-sum: A northern leader and his allies attack Israel, and God Himself destroys them.
-view: Our lesson 52 sees Russia and Muslim nations. The place of Rosh and Meshech, and the time, are debated.
-- Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15 | God says, I am against thee, O Gog. | Latter years | T fulfil
-- The allies | Ezekiel 38:5-6 | Persia, Ethiopia, Libya, Gomer and Togarmah. | Old names for nations around Israel | T fulfil
-- Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12 | Israel is back from many nations, living safely. | Needs Israel in the land | T fulfil
-- God fights for Israel | Ezekiel 38:19-23; Ezekiel 39:2-4 | Earthquake, hail and fire. | The nations know the LORD | T fulfil
-- Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | T fulfil
+sum: After the 1,000 years Satan is loosed. He gathers Gog and Magog against the beloved city, and fire from God devours them.
+view: This app places Gog and Magog after the 1,000 years, when Satan is loosed (Revelation 20:7-9). Many dispensational teachers, and lesson 52, put Ezekiel 38-39 before or in the Tribulation and see Revelation 20 as a second, later Gog and Magog. The place of Rosh and Meshech is debated.
+- Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15; Revelation 20:7-8 | Satan is loosed and goes out to deceive Gog and Magog. | After the 1,000 years | K fulfil
+- The allies | Ezekiel 38:5-6 | Persia, Ethiopia, Libya, Gomer and Togarmah. | Old names for nations around Israel | K fulfil
+- Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12; Revelation 20:9 | Israel lives safely in the land, and the nations compass the beloved city. | End of the Kingdom | K fulfil
+- God fights for Israel | Ezekiel 38:22; Ezekiel 39:6; Revelation 20:9-10 | Fire comes down from God out of heaven and devours them. Satan is cast into the lake of fire. | The last battle | K fulfil
+- Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | K fulfil
 
 @ coming | end | future | 95 | | 47,54
 key: Revelation 19:11 | Revelation 19:20

@@ -44,7 +44,6 @@ const ENDTIMES = [
   ['Judgment Seat of Christ', 'In heaven', '2 Corinthians 5:10; 1 Corinthians 3:13-15', 'bema'],
   ['Last form of Rome: ten kings', 'Future', 'Daniel 2:41-43; Daniel 7:24; Revelation 17:12', 'beasts'],
   ['Seven-year covenant', 'The Tribulation begins', 'Daniel 9:27; 1 Thessalonians 5:2-3', 'weeks'],
-  ['Gog and Magog', 'Near the first half in many outlines. Debated', 'Ezekiel 38:8-12', 'gog'],
   ['Seals opened', 'First part of the seven years', 'Revelation 6:1-8', 'seals'],
   ['Antichrist claims to be God', 'Middle of the week', '2 Thessalonians 2:3-4; Matthew 24:15; Revelation 13:5', 'mark'],
   ['Great Tribulation: trumpets and vials', 'Last three and a half years. Teachers differ on where the trumpets begin', 'Matthew 24:21; Revelation 8:1-2; Revelation 16:1', 'trumpets'],
@@ -53,6 +52,7 @@ const ENDTIMES = [
   ['Judgment of the nations', 'Before the Kingdom', 'Matthew 25:31-46', 'sheep'],
   ['The thousand-year Kingdom', '1,000 years', 'Revelation 20:1-6; Isaiah 11:1-10', 'millennium'],
   ['Satan loosed, last rebellion', 'A little season', 'Revelation 20:7-10', 'millennium'],
+  ['Gog and Magog against the beloved city', 'After the 1,000 years, when Satan is loosed', 'Revelation 20:8-9; Ezekiel 38:2', 'gog'],
   ['Great White Throne', 'After the 1,000 years', 'Revelation 20:11-15', 'whitethrone'],
   ['New heaven, new earth, New Jerusalem', 'For ever', 'Revelation 21:1-4; Isaiah 65:17', 'newjerusalem'],
 ];
