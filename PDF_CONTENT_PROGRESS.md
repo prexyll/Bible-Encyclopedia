@@ -267,3 +267,6 @@ Do not upload or commit any of the four original PDFs to the encyclopedia reposi
 
 ## v100 reader integration — owner requested
 Connected 228 English draft notes through data/passage-notes.js (generated from JSON), loaded by index.html and included in service worker core. js/core.js versePanel uses native collapsed details sections, study notes first, lessons second, then Strong's and existing reference sections; prophecy and terms retained when present. Matching uses existing parseRef/covers for first selected verse. Related references clickable. English fallback labelled in TL/CEB. Browser visual verification and full reference validation remain pending; regenerate JS when JSON changes. Version 100 review branch only, coordinate version on eventual integration.
+
+## v102 owner-approved panel layout
+Owner tested v101 hover/Back/Close and requested all information sections permanently open, no collapse controls. Study Notes remain first, Lessons second. v102 adds desktop Strong's word hover using existing lazy dictionary entries, with click still opening full dictionary. Preserve panel history and Scripture hover. This supersedes earlier collapsed-default instructions. Browser verification of v102 pending; no merge.
