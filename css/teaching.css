@@ -98,4 +98,4 @@ body.teaching .scripture-hover :where(p, span, div, strong, b, em, i) {
 }
 
 /* In fullscreen teaching, Back already provides navigation; keep study notes immediately visible. */
-body.teaching #pbody .verse-navigation-actions{display:none!important}
+body.teaching #pbody .verse-navigation-actions [data-copy],body.teaching #pbody .verse-navigation-actions a[href^="#/bible/"]{display:none!important}
