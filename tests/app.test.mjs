@@ -195,3 +195,9 @@ test('the Tribulation events are in order: first half, middle, second half, each
   const h = A.TRIB.map(e => e[0]); assert.deepEqual(h, [...h].sort((a, b) => a - b)); assert.ok(A.TRIB.length >= 30);
   for (const e of A.TRIB) assert.ok(A.PROPHECIES.some(p => p.id === e[3]), e[1]);
 });
+
+test('each Tribulation event has its day in the seven years, in order, the middle on day 1260', () => {
+  const d = A.TRIB.map(e => e[4]); assert.ok(d.every(x => x >= 0 && x <= 2520)); assert.deepEqual(d.filter((x, i) => A.TRIB[i][0] === 1), d.filter((x, i) => A.TRIB[i][0] === 1).map(() => 1260));
+  for (let i = 1; i < d.length; i++) if (A.TRIB[i][0] === A.TRIB[i - 1][0] && A.TRIB[i][0] === 2) assert.ok(d[i] >= d[i - 1], A.TRIB[i][1]);
+  assert.ok(A.TRIB.filter(e => e[0] === 0).every(e => e[4] < 1260) && A.TRIB.filter(e => e[0] === 2).every(e => e[4] >= 1260));
+});

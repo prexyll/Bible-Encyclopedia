@@ -67,6 +67,7 @@ Times|Panahon
 Still future|Umaabot pa
 Tribulation events|Mga hitabo sa Kagul-anan
 Middle|Tunga
+Year|Tuig
 false peace|bakak nga kalinaw
 the wrath of God|ang kasuko sa Dios
 the Great Tribulation|ang Dakong Kagul-anan

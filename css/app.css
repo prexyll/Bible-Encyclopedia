@@ -166,3 +166,4 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 /* the Tribulation as overlapping stairs: each judgment keeps going while the next one starts */
 .trb{cursor:pointer}.trb .hit{fill:transparent}.trb .tl{fill:#e08a7c}.trb.tp .tl{fill:#e8b04a}.trb.bw .tl{fill:#c9a4dc}.trb.ot .tl{fill:#8fa79a}
 #chart .trb text{fill:#f6efdb;font-weight:700;font-size:13px;paint-order:stroke;stroke:#1e2417;stroke-width:3px;stroke-linejoin:round}.trb:hover .tb,.trb.on .tb{filter:brightness(1.25)}.trb.on .tl{fill:#fff}
+.tryr{stroke:#f6efdb;stroke-width:1;stroke-dasharray:2 5;opacity:.28}.tryrt{fill:#cfc7ad;font-size:11px}

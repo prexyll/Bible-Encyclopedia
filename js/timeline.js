@@ -104,9 +104,9 @@ function viewTime(el) {
     if (!off.has('bible')) {
       const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
       const evs = HISTORY.filter(e => e.layer === 'bible');
-      let mid0 = null;
+      let mid0 = null, tb = null;
       const build = short => {
-        const items = []; mid0 = null;
+        const items = []; mid0 = null; tb = null;
         BOOK_STORY.forEach(([s0, s1], i) => {
           const a = p(astro(s0)), b = i === 65 ? p(PHASES[FUT][1]) - 4 : Math.max(p(astro(s1)), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy)));
           const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[i].replace(/^(\d)/, '$1 ') : LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
@@ -123,13 +123,14 @@ function viewTime(el) {
             const narrow = region[0][1] - region[0][0] < cw(half[0]) || region[2][1] - region[2][0] < cw(half[2]);
             if (narrow) { // narrow screen: the three parts one under the other
               let r = 0; const x = t0 + 6; half.forEach((list, h) => { const w = Math.max(...list.map(o => TW(o.s))); items.push({ k: 'trh', h, x, e: x + w, w, s: heads[h], fix: r++ }); list.forEach(({ i, s: t }) => items.push({ k: 'tr', i, h, x, e: x + TW(t), w: TW(t), s: t, fix: r++ })); });
-            } else { // like the chart: one line each, in order; a judgment keeps going while the next one starts
-              const n = half.map(l => l.length), x0 = [t0 + 8, mid + 4, mid + 34], step = [(mid - t0 - 60) / Math.max(1, n[0]), 7, (t1 - mid - 120) / Math.max(1, n[2])];
+            } else { // like the chart: one line each, at its place in the seven years; a judgment keeps going while the next one starts
+              const X = d => t0 + 8 + d / 2520 * (t1 - t0 - 16);
               [[t0 + 6, mid - 6, 0], [mid + 6, t1 - 6, 2]].forEach(([a, b, h]) => items.push({ k: 'trh', h, x: a, e: b, w: b - a, s: heads[h], fix: 0 })); // the middle is the dashed line
-              let r = 1; half.forEach((list, h) => list.forEach(({ i, s: t }, j) => {
-                const till = tribTill(TRIB[i]), x = Math.min(x0[h] + j * step[h], t1 - 4 - TW(t)), end = till === 'e' ? t1 - 4 : till === 'm' ? mid - 2 : x + TW(t), w = Math.max(end - x, TW(t));
-                items.push({ k: till ? 'trb' : 'tr', i, h, x, e: x + w, w, bar: till ? end - x : 0, s: t, fix: r++, g: /^Seal/.test(TRIB[i][1]) ? 'sl' : /^Trumpet/.test(TRIB[i][1]) ? 'tp' : /^Bowl/.test(TRIB[i][1]) ? 'bw' : 'ot' });
+              let r = 1; half.forEach(list => list.forEach(({ i, s: t }) => {
+                const e = TRIB[i], till = tribTill(e), at = X(e[4]), x = till ? at : Math.min(at, t1 - 4 - TW(t)), end = till === 'e' ? t1 - 4 : till === 'm' ? mid - 2 : x + TW(t), w = Math.max(end - x, TW(t));
+                items.push({ k: till ? 'trb' : 'tr', i, h: e[0], x, e: x + w, w, bar: till ? end - x : 0, s: t, fix: r++, g: /^Seal/.test(e[1]) ? 'sl' : /^Trumpet/.test(e[1]) ? 'tp' : /^Bowl/.test(e[1]) ? 'bw' : 'ot' });
               }));
+              tb = [t0 + 8, t1 - 8];
             }
             mid0 = narrow ? null : mid;
           } else { const s = `${TRIB.length} ${ceb('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
@@ -138,7 +139,7 @@ function viewTime(el) {
         ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
         const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
         for (const it of items.sort((m, n) => m.x - n.x || (m.k === 'ev') - (n.k === 'ev'))) { let r = it.fix ?? ends.findIndex(v => v + 5 <= it.x); if (r < 0) r = ends.length; while (ends.length < r) ends.push(-1e9); ends[r] = Math.max(ends[r] ?? -1e9, it.e); it.r = r; }
-        return { mix: items, rows: ends.length, mid: mid0 };
+        return { mix: items, rows: ends.length, mid: mid0, tb };
       };
       let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
       lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
@@ -232,6 +233,8 @@ function viewTime(el) {
         for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${top + L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
       if (L.mix) { // the one Bible row: events, books and the future chapters, under the story parts
+        if (L.tb) for (let k = 1; k < 7; k++) { if (k === 3.5) continue; const x = L.tb[0] + k / 7 * (L.tb[1] - L.tb[0]) - sx, mx = L.mid - sx; if (x > G && x < W && Math.abs(x - mx) > 120) o.push(`<line class="tryr" x1="${x}" x2="${x}" y1="${L.top + 25}" y2="${L.h}"/><text class="tryrt" x="${x + 4}" y="${L.h - 6}">${ceb('Year')} ${k + 1}</text>`); }
+        if (L.tb) { const x = L.tb[0] - sx; if (x > G - 2) o.push(`<text class="tryrt" x="${Math.max(G, x) + 4}" y="${L.h - 6}">${ceb('Year')} 1</text>`); }
         if (L.mid != null && vis(L.mid - 60, L.mid + 60)) { const x = L.mid - sx; o.push(`<line class="trmid" x1="${x}" x2="${x}" y1="${L.top - 4}" y2="${L.h}"/><text class="trmidt" x="${x + 5}" y="${L.h - 6}">${ceb('Middle')} · 3½ ${ceb('years')}</text>`); }
         const ch = /^ch:/.test(TL.sel) && BSTORY[TL.sel.slice(3)], chBooks = ch ? new Set(ch.tell.map(([b]) => bookId(b) - 1)) : null, inCh = y => ch && y >= astro(ch.a) - .5 && y <= astro(ch.b) + .5;
         for (const c of L.mix) if (vis(c.x, c.e)) {
