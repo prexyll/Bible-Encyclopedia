@@ -201,7 +201,7 @@ const Teaching = (() => {
       ${control('out',15,'−')}<output id="teach-scale" aria-live="polite">100%</output>${control('in',14,'+')}${control('reset',16,'↺')}
       <details id="teach-navigation"><summary data-label="27">☰ <span>${text(27)}</span></summary><div class="teach-links">${control('back',5,'←')}${control('forward',6,'→')}${links.map(([key,i,icon,url])=>`<a href="${url}" data-label="${i}" data-teach-route="${key}">${icon}<span>${key==='dictionary'?'Dictionary':text(i)}</span></a>`).join('')}</div></details>
       <details id="teach-display"><summary data-label="28">⚙ <span>${text(28)}</span></summary><div class="teach-settings">
-      <label><span data-setting-label="23">${text(23)}</span><input type="number" min="24" max="64" step="1" value="32" data-teach-font data-label="23"></label>
+      <label><span data-setting-label="23">${text(23)}</span><div class="teach-font-control"><input type="range" min="24" max="64" step="1" value="32" data-teach-font aria-label="Teaching font size"><output data-teach-font-value>32 pt</output><select data-teach-font-preset aria-label="Choose teaching font size"><option value="24">24 pt</option><option value="28">28 pt</option><option value="32" selected>32 pt</option><option value="36">36 pt</option><option value="40">40 pt</option><option value="44">44 pt</option><option value="48">48 pt</option><option value="56">56 pt</option><option value="64">64 pt</option></select></div></label>
       <label><span data-setting-label="24">${text(24)}</span><select data-reading-mode data-label="24">${modeNames.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></label>
       <select data-teach-theme data-label="19">${Object.entries(THEMES).map(([id,t])=>`<option value="${id}">${t.name}</option>`).join('')}</select><select data-teach-lang data-label="20"><option value="en">EN</option><option value="tl">TL</option><option value="ceb">CEB</option></select>
       </div></details></div><output id="teach-reading-status" aria-live="polite"></output></div>`;
@@ -212,9 +212,11 @@ const Teaching = (() => {
       else if(act==='previous-screen'||act==='next-screen'){stopRestore();TeachingReader.move(act==='next-screen'?1:-1);view().focus({preventScroll:true});resetIdle();}
       else zoom(act==='in'?.15:act==='out'?-.15:0);
     };
+    const syncFontControls=value=>{const n=Math.max(24,Math.min(64,Number(value)||32));bar.querySelector('[data-teach-font]').value=n;bar.querySelector('[data-teach-font-value]').textContent=n+' pt';const preset=bar.querySelector('[data-teach-font-preset]');preset.value=String(n);if(preset.selectedIndex<0)preset.value='';};
+    bar.addEventListener('input',e=>{if(e.target.matches('[data-teach-font]')){stopRestore();TeachingReader.setFont(e.target.value);syncFontControls(e.target.value);resetIdle();}});
     bar.onchange=e=>{
       if(e.target.matches('[data-teach-theme]'))applyTheme(e.target.value,true);
-      else if(e.target.matches('[data-teach-font]')){stopRestore();TeachingReader.setFont(e.target.value);}
+      else if(e.target.matches('[data-teach-font],[data-teach-font-preset]')){stopRestore();TeachingReader.setFont(e.target.value);syncFontControls(e.target.value);}
       else if(e.target.matches('[data-reading-mode]')){stopRestore();TeachingReader.setMode(e.target.value);}
       else if(e.target.matches('[data-teach-lang]')){
         pending=capture();rememberOrigin();LANG=e.target.value;
