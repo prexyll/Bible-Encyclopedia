@@ -64,7 +64,7 @@ try{
     await page.goto('http://127.0.0.1:8765/#/study/theo/1');
     await page.locator('#back:not([hidden])').waitFor();
     const back=await page.locator('#back').boundingBox(),palette=await page.locator('#theme-toggle').boundingBox();
-    if(back.x<=palette.x)throw Error('Back moved');
+    if(back.x+back.width<palette.x+palette.width-1)throw Error('Back is not aligned right on '+name);
     if(await page.locator('[data-mark],[data-note],[data-savenote],a[href="#/notes"]').count())throw Error('Personal controls returned');
     await page.screenshot({path:'screenshots/'+name+'-lesson.png'});
     await page.goto('http://127.0.0.1:8765/#/bible/43/3');

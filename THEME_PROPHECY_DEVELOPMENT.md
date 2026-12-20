@@ -1,5 +1,7 @@
 # Theme and prophecy development
 
+Current behavior: the v93 compact grouping update supersedes the historical stacked-origin layout described below. See [COMPACT_PROPHECY_PERFORMANCE.md](COMPACT_PROPHECY_PERFORMANCE.md) for the fixed 200px section, floating list and benchmark methodology.
+
 Branch: `codex/theme-and-prophecy-upgrade`. Base: Claude v87,
 `a167aecc82943155b3c226380569873f5ce9cb19`.
 
