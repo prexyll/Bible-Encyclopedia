@@ -36,3 +36,5 @@ CDP reports main-thread task/script/layout time, JS heap after forced garbage co
 The workflow artifact contains raw trials, median summaries and screenshots. Final measured results and limitations must be read from the successful run; no speed-up is claimed merely from code changes.
 
 The era header now creates SVG illustration DOM when an era is first visible, then reuses it. All original illustration strings and visual content remain unchanged; only hidden DOM creation is deferred. The landscape toolbar wraps the category row so that timeline controls stay reachable.
+
+Category checkbox changes update only the prophecy SVG lane when no selected connection has to be dismissed. Other timeline lanes and illustration nodes are retained; dismissing a hidden selection also refreshes its cross-lane guides. The browser suite checks Bible-lane DOM identity during category toggles.

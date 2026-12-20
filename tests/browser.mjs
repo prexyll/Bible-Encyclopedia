@@ -36,6 +36,7 @@ try{
     await page.screenshot({path:'screenshots/'+name+'-connection.png'});
     await page.locator('#pclose').click();await frame(page);
     await page.locator('[data-go="all"]').click();await frame(page);
+    await page.evaluate(()=>{window.retainedBibleLane=document.querySelector('[data-timeline-lane="bible"]');});
     const categories=page.locator('[data-connection-category]');
     if(await categories.count()!==6)throw Error('Six categories required');
     for(let i=0;i<6;i++){
@@ -44,6 +45,7 @@ try{
       if(await page.locator('#chart .arc[data-category="'+category+'"]').count())throw Error('Disabled category remains');
       await checkbox.check();await frame(page);
       if(await lane.getAttribute('data-lane-height')!=='200')throw Error('Checkbox changed lane height');
+      if(!await page.evaluate(()=>window.retainedBibleLane===document.querySelector('[data-timeline-lane="bible"]')))throw Error('Category toggle unnecessarily rebuilt Bible lane');
     }
     for(const box of await categories.all())await box.uncheck();await frame(page);
     if(await page.locator('#chart .arc,.prophecy-group,.origin-label').count())throw Error('Hidden categories remain');

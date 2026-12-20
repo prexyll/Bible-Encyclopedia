@@ -171,26 +171,8 @@ function viewTime(el) {
     streams(false); ['jewish', 'church', 'canon', 'world'].forEach(row); streams(true);
     out.h = y + 6; return out;
   }
-  function paint() {
-    if (!el.isConnected || !W) return;
-    if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; paintKey = ''; }
-    const nextKey = [W,rows.clientHeight,TL.k,TL.x,TL.sel,TL.year].join('|');
-    if (nextKey === paintKey) return;
-    paintKey = nextKey; closeGroup();
-    const sx = TL.x * TL.k - G, vis = (a, b) => b - sx > G - 4 && a - sx < W, o = [], cx = X(crossYear());
-    const H = Math.max(lay.h, rows.clientHeight); // whole column, so year lines reach the bottom
-    chart.setAttribute('width', W); chart.setAttribute('height', H);
-    // era shading and the Cross line
-    PHASES.forEach((f, i) => { const a = Math.max(G, X(f[1])), b = Math.min(W, X(f[2])); if (b > a) o.push(`<rect x="${a}" width="${b - a}" height="${H}" fill="${i >= FUT ? 'url(#fut)' : i % 2 ? '#fff' : '#000'}" opacity="${i >= FUT ? i % 2 ? .6 : 1 : .045}"/>`); });
-    if (cx > G && cx < W) o.push(`<line x1="${cx}" x2="${cx}" y2="${H}" class="crossline"/>`);
-    // straight lines down from the chosen prophecy or book: where it begins and where it ends
-    const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];
-    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(linkYear))].filter(y => y != null))] : bq ? [...new Set(bq)].map(astro) : [];
-    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : '#f4dd94'}"/>`); }
-    lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
-    for (const L of lay.lanes) {
-      o.push(`<g data-timeline-lane="${L.id}" data-lane-height="${L.h}" transform="translate(0 ${L.y})">`);
-      if (L.arcs) {
+  function arcMarkup(L,sx,vis) {
+    const o=[];
         const BASE = 125; // fixed curve baseline; compact labels never change lane height
         // A line never leaves the screen without an end: at the edge it lands on an arrow.
         const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };
@@ -222,7 +204,28 @@ function viewTime(el) {
         o.push('<g class="arc-hover-name" hidden pointer-events="none"><rect rx="3"/><text class="atx"></text></g>');
         const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W);
         if (later.length) { const s = `+${later.length} ›`, w = s.length * 6.7 + 16; o.push(`<g class="endt" data-act="ends:${later.map(e => e.q.id).join(',')}" tabindex="0" role="button" aria-label="${later.length} prophecies end later" transform="translate(${W - w - 4} 2)"><rect width="${w}" height="20" rx="10"/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`); }
-      }
+    return o.join('');
+  }
+  function paint() {
+    if (!el.isConnected || !W) return;
+    if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; paintKey = ''; }
+    const nextKey = [W,rows.clientHeight,TL.k,TL.x,TL.sel,TL.year].join('|');
+    if (nextKey === paintKey) return;
+    paintKey = nextKey; closeGroup();
+    const sx = TL.x * TL.k - G, vis = (a, b) => b - sx > G - 4 && a - sx < W, o = [], cx = X(crossYear());
+    const H = Math.max(lay.h, rows.clientHeight); // whole column, so year lines reach the bottom
+    chart.setAttribute('width', W); chart.setAttribute('height', H);
+    // era shading and the Cross line
+    PHASES.forEach((f, i) => { const a = Math.max(G, X(f[1])), b = Math.min(W, X(f[2])); if (b > a) o.push(`<rect x="${a}" width="${b - a}" height="${H}" fill="${i >= FUT ? 'url(#fut)' : i % 2 ? '#fff' : '#000'}" opacity="${i >= FUT ? i % 2 ? .6 : 1 : .045}"/>`); });
+    if (cx > G && cx < W) o.push(`<line x1="${cx}" x2="${cx}" y2="${H}" class="crossline"/>`);
+    // straight lines down from the chosen prophecy or book: where it begins and where it ends
+    const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];
+    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(linkYear))].filter(y => y != null))] : bq ? [...new Set(bq)].map(astro) : [];
+    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : '#f4dd94'}"/>`); }
+    lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
+    for (const L of lay.lanes) {
+      o.push(`<g data-timeline-lane="${L.id}" data-lane-height="${L.h}" transform="translate(0 ${L.y})">`);
+      if (L.arcs) o.push(arcMarkup(L,sx,vis));
 
       for (const c of L.chs || []) if (vis(c.a, c.b)) { // the Bible story: 16 numbered parts, the foundation of the chart
         const h = c.h, a = Math.max(G, c.a - sx), w = Math.min(W, c.b - sx) - a, ind = c.n ? 27 : 7, n = Math.floor((w - ind - 7) / 7.4), cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, by = h.tell.map(([b, c]) => `${bookName(bookId(b))} ${c}`).join(', ') || ceb('No Bible book');
@@ -460,9 +463,16 @@ function viewTime(el) {
     const key = e.target.dataset.connectionCategory;
     if (!Object.hasOwn(GCOL,key)) return;
     e.target.checked ? CONNECTION_CATEGORIES.add(key) : CONNECTION_CATEGORIES.delete(key);
-    const selected = PROPHECIES.find(p => p.id === TL.sel);
-    if (selected && !connectionMatches(selected)) { closePanel(); TL.sel = null; }
-    lay = null; hoverArc(null); draw();
+    closeGroup(); hoverArc(null);
+    const selected = PROPHECIES.find(p=>p.id===TL.sel);
+    if(selected && !connectionMatches(selected)) {closePanel();TL.sel=null;lay=null;draw();return;}
+    const lane = lay?.lanes.find(l=>l.id==='arcs'), node = $('[data-timeline-lane="arcs"]',chart);
+    if(lane && node) {
+      const p=y=>toU(y)*TL.k,sx=TL.x*TL.k-G,vis=(a,b)=>b-sx>G-4 && a-sx<W;
+      lane.arcs=PROPHECIES.filter(q=>q.given!=null && connectionMatches(q)).map(q=>{const e=pEnds(q);return {q,y:e.b,a:p(e.a),b:p(e.b),c:e.c==null?null:p(e.c),fut:q.done==null};});
+      node.innerHTML=arcMarkup(lane,sx,vis);
+      cacheArcTargets();
+    } else {lay=null;draw();}
   };
 
   // pointer: drag, pinch, tap
