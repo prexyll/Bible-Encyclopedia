@@ -48,6 +48,7 @@ function viewStudy(el, [tab = 'term', id, at]) {
       ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is the Fundamental Baptist view.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
     return page(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
+  if (tab === 'reading') { viewReadingCalendar(el, [id]); return; }
   if (tab === 'gospel') { viewGospelHarmony(el); return; }
   if (tab === 'theo') { const r = theoById(id); if (r) return page(theoLesson(r, quotes)); page(theoIndex()); theoFilter(el); return; }
   if (tab === 'word') {
