@@ -4,18 +4,19 @@ function viewBible(el, [b, c, v]) {
   b = Math.min(66, Math.max(1, +b || last.b)); const counts = BIBLE_BOOKS[b - 1].counts;
   c = Math.min(counts.length, Math.max(1, +c || (b === last.b ? last.c : 1))); v = +v || 0;
   store.set('be-last', { b, c });
-  const cmp = store.get('be-compare', false), plus = !cmp && store.get('be-plus', false), eds = cmp ? Object.keys(EDITIONS) : [plus ? 'KJV' : ED()];
+  const cmp = store.get('be-compare', false), plus = !cmp && store.get('be-plus', false), RED = EDITIONS[store.get('be-ed', '')] ? store.get('be-ed') : ED(), eds = cmp ? Object.keys(EDITIONS) : [plus ? 'KJV' : RED]; // the reader can use another Bible than the app language
   const go = (b, c) => `#/bible/${b}/${c}`;
   const pv = c > 1 ? go(b, c - 1) : b > 1 ? go(b - 1, BIBLE_BOOKS[b - 2].counts.length) : '', nx = c < counts.length ? go(b, c + 1) : b < 66 ? go(b + 1, 1) : '';
   el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[ED()])}</option>`).join('')}</select>
-    <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><button class="btn" id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button class="btn" id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
-    <h1>${esc(bookName(b))} ${c}</h1><p><a href="#/survey/${b}">${ceb('About this book')}</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[ED()]} Tap a verse`} for its cross references, prophecy and notes.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
+    <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><div class="seg ebar" role="group" aria-label="Bible translation">${Object.keys(EDITIONS).map(e => `<button data-ed="${e}" aria-pressed="${!cmp && !plus && RED === e}" title="${EDITIONS[e]}">${{ KJV: 'KJV', ADB: 'Tagalog', BUGNA: 'Cebuano' }[e]}</button>`).join('')}<button id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
+    <h1>${esc(bookName(b))} ${c}</h1><p><a href="#/survey/${b}">${ceb('About this book')}</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references, prophecy and notes.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
     <div id="text" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
   $('#all66').onclick = e => { const g = $('#grid66'); g.hidden = !g.hidden; e.target.setAttribute('aria-expanded', !g.hidden); };
-  $('#plus').onclick = () => { store.set('be-plus', !plus); store.set('be-compare', false); viewBible(el, [b, c, v]); };
+  $('#plus').onclick = () => { store.set('be-plus', true); store.set('be-compare', false); viewBible(el, [b, c, v]); };
   $('#cmp').onclick = () => { store.set('be-compare', !cmp); viewBible(el, [b, c, v]); };
+  $$('[data-ed]', el).forEach(x => x.onclick = () => { store.set('be-ed', x.dataset.ed); store.set('be-plus', false); store.set('be-compare', false); viewBible(el, [b, c, v]); });
   let live = true;
   Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
     if (!live) return; const ns = notes(), n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
