@@ -438,3 +438,17 @@ Not built yet. Owner wants both dates, merged into one row.
   crowded places keep the "+N" bubble, which opens a list.
   Tap a story bar = light up its events and books together.
   World/Jewish/Church/Martyrs layers stay as their own rows.
+- UPDATE (owner, 2026-12-20): connect PROPHECY to the one Bible row.
+  Each prophecy = a "given" point in the book/event where it was
+  spoken (Daniel 2 at Daniel's block) and an arc to each step's
+  fulfilment event on the same row (Daniel 9 -> Cross AD 33).
+  Arc types: gold solid = fulfilled; orange dashed = shadow/type
+  (Antiochus 167 BC); blue dashed arrow into the Future section =
+  not yet fulfilled, no date set. Tap a prophecy point = its arcs
+  light up, others fade. Tap an event = which prophecies it fulfils.
+  Accuracy: today steps only have a text "when". Add to each step
+  in db/prophecies.txt a year (or "future"), certainty
+  (exact/about/disputed), kind (fulfilment/shadow) and the
+  history.csv event id it links to. build-data.py checks that every
+  link points to a real event and a real verse. Owner checks the
+  list of links before it goes live.
