@@ -261,3 +261,6 @@ Total 852 pages. No reliable page-by-page completion ledger exists yet. Do not m
 226. Luke 14:15-24 — Excuses at the great supper (`invitation-excuses`)
 227. Luke 14:25-33 — Counting the cost of discipleship (`count-cost`)
 228. 2 Corinthians 8:11-12 — Giving according to what one has (`willing-giving`)
+
+## Owner decision — original PDF storage (2026-12-20)
+Do not upload or commit any of the four original PDFs to the encyclopedia repository. Keep only original study content, source inventory and progress records in GitHub. The PDFs remain in the owner's possession / original conversation attachments; their future availability is not guaranteed. Codex, Claude or ChatGPT must request access to the original PDFs when needed for further source review. Do not treat the existing notes as a complete substitute for the PDFs.
