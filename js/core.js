@@ -237,7 +237,7 @@ document.addEventListener('click', e => {
  (() => {
    let target, timer, token = 0, tip;
    const hide = () => { clearTimeout(timer); token++; target = null; tip?.remove(); tip = null; };
-   const anchor = e => e.target.closest?.('a[data-s], a[data-ref], a[href^="#/bible/"]');
+   const anchor = e => e.target.closest?.('a[data-s], a[data-ref], a[data-preview-ref], a[href^="#/bible/"]');
    const show = async (a, id) => {
      try {
        let html;
@@ -248,7 +248,7 @@ document.addEventListener('click', e => {
          html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+(e.n[0]==='H'?'Hebrew':'Greek')+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
        } else {
          let r;
-         if (a.dataset.ref) r = refFromData(a.dataset.ref);
+         if (a.dataset.ref || a.dataset.previewRef) r = refFromData(a.dataset.ref || a.dataset.previewRef);
          else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
          if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
          const vs = await verses(r, ED(), 200);
