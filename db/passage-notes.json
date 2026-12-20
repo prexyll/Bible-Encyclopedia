@@ -729,6 +729,273 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "sower-hearts",
+      "title": "Receiving the word",
+      "primary": "Mark 4:14-20",
+      "related": [
+        "Luke 8:11-15"
+      ],
+      "explanation": "Jesus explains the different responses to the sown word. Fruitfulness is contrasted with shallow reception, persecution and competing desires.",
+      "topic": "Christian Growth",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "fruitful-service",
+      "title": "Maintaining good works",
+      "primary": "Titus 3:14",
+      "related": [
+        "Titus 3:8",
+        "Galatians 5:22-23"
+      ],
+      "explanation": "Paul calls believers to meet genuine needs through useful service. Fruitfulness is expressed in practical conduct.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "harvest-joy",
+      "title": "Joy in the harvest",
+      "primary": "Exodus 23:16",
+      "related": [
+        "Leviticus 23:39-43"
+      ],
+      "explanation": "Israel's harvest celebrations acknowledged God's provision and the fruit of labour. These feasts belong to Israel's appointed calendar.",
+      "topic": "Biblical Feasts",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "children-gift",
+      "title": "Children as God's heritage",
+      "primary": "Psalm 127:3-5",
+      "related": [
+        "Proverbs 22:6"
+      ],
+      "explanation": "The psalm describes children as a gift rather than merely a human achievement. Parents have a responsibility to nurture them.",
+      "topic": "Family",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "work-heartily",
+      "title": "Serving sincerely at work",
+      "primary": "Colossians 3:22-25",
+      "related": [
+        "Ephesians 6:5-8"
+      ],
+      "explanation": "Paul addresses servants in their historical setting and emphasizes sincere service before the Lord rather than performance only when watched. The principle applies to honest work today.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "edifying-speech",
+      "title": "Speech that builds others up",
+      "primary": "Ephesians 4:29",
+      "related": [
+        "Colossians 3:8",
+        "Matthew 5:37"
+      ],
+      "explanation": "Believers should choose words that meet the needs of hearers and build them up. Truthfulness and restraint replace corrupt communication.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "backsliding-heart",
+      "title": "The danger of turning backward",
+      "primary": "Proverbs 14:14",
+      "related": [
+        "Revelation 2:4-5"
+      ],
+      "explanation": "The proverb warns about the consequences of a heart that turns away. Declining prayer, Scripture reading and love for others are practical reasons for self-examination.",
+      "topic": "Christian Growth",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "rich-fool",
+      "title": "The uncertainty of earthly wealth",
+      "primary": "Luke 12:13-21",
+      "related": [
+        "Hebrews 9:27",
+        "Luke 12:31"
+      ],
+      "explanation": "The rich fool prepares for material comfort but neglects his relationship with God. Jesus warns against measuring life by possessions.",
+      "topic": "Stewardship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "neighbour-good",
+      "title": "Doing good without delay",
+      "primary": "Proverbs 3:27-30",
+      "related": [
+        "Galatians 6:10"
+      ],
+      "explanation": "Wisdom includes helping when able, refusing needless conflict and avoiding harm to neighbours.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "friends-bring-man",
+      "title": "Faith expressed in bringing others to Jesus",
+      "primary": "Mark 2:1-5",
+      "related": [
+        "Luke 5:18-20"
+      ],
+      "explanation": "The men overcome obstacles to bring the paralysed man to Jesus. Their cooperation and persistence provide a practical illustration for Christian witness.",
+      "topic": "Evangelism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "crown-life",
+      "title": "Endurance and the crown of life",
+      "primary": "James 1:12",
+      "related": [
+        "Revelation 2:10"
+      ],
+      "explanation": "James connects endurance under trial with the promised crown of life. Baptist teaching distinguishes rewards for faithfulness from salvation received by grace.",
+      "topic": "Rewards",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "crown-glory",
+      "title": "Faithful shepherds and their reward",
+      "primary": "1 Peter 5:2-4",
+      "related": [
+        "1 Thessalonians 2:19"
+      ],
+      "explanation": "Peter urges elders to serve willingly and by example rather than for personal gain. Their hope is the appearing of the chief Shepherd.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "race-discipline",
+      "title": "Running with spiritual discipline",
+      "primary": "1 Corinthians 9:24-27",
+      "related": [
+        "Philippians 3:14",
+        "2 Timothy 2:5"
+      ],
+      "explanation": "Paul uses athletic competition to illustrate purposeful discipline in service. The emphasis is on an incorruptible reward.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "gifts-common-good",
+      "title": "Different gifts for shared benefit",
+      "primary": "1 Corinthians 12:4-11",
+      "related": [
+        "1 Corinthians 12:24-26"
+      ],
+      "explanation": "The Spirit distributes differing gifts for the benefit of the body. No member should use a gift as a reason for pride or contempt toward others.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "tongues-sign",
+      "title": "Tongues and the purpose of signs",
+      "primary": "1 Corinthians 14:21-22",
+      "related": [
+        "Exodus 4:6-8"
+      ],
+      "explanation": "Paul connects tongues with a sign and discusses their use in the assembly. The cessationist interpretation of sign gifts is a doctrinal position, distinct from the explicit wording of this passage.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "guard-heart",
+      "title": "Guarding the inward life",
+      "primary": "Proverbs 4:23",
+      "related": [
+        "Genesis 6:5",
+        "Psalm 19:14"
+      ],
+      "explanation": "The heart is central to conduct. Scripture calls believers to examine their thoughts and desires as well as outward behaviour.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "walk-wisely",
+      "title": "Walking circumspectly",
+      "primary": "Ephesians 5:15-17",
+      "related": [
+        "Titus 3:8"
+      ],
+      "explanation": "Paul urges careful conduct, wise use of time and understanding of the Lord's will rather than careless living.",
+      "topic": "Christian Growth",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "forgive-grace",
+      "title": "Forgiving as Christ forgave",
+      "primary": "Ephesians 4:32",
+      "related": [
+        "Colossians 3:13-14"
+      ],
+      "explanation": "Kindness and forgiveness reflect the grace believers have received in Christ. Forgiveness is not a denial that wrongdoing occurred.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "growth-virtues",
+      "title": "Adding virtues to faith",
+      "primary": "2 Peter 1:5-8",
+      "related": [
+        "Colossians 3:14",
+        "1 Corinthians 13:13"
+      ],
+      "explanation": "Peter describes qualities that should develop in the believer's life, culminating in brotherly kindness and charity. These qualities promote fruitful knowledge of Christ.",
+      "topic": "Christian Growth",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "stewardship-talents",
+      "title": "Accountability for entrusted resources",
+      "primary": "Matthew 25:14-30",
+      "related": [
+        "Luke 19:11-27",
+        "2 Corinthians 5:10"
+      ],
+      "explanation": "The parable emphasizes accountability to the returning master. Christian service can draw an application from faithful stewardship without treating every detail of the parable as a direct statement about church-age rewards.",
+      "topic": "Stewardship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
