@@ -12,7 +12,8 @@
 #   ex: ...                      Bible examples and history
 #   wrong: misunderstanding | Refs   then   fix: the Bible's correction
 #   apply: ...   end: ...        practical application and conclusion
-#   see: 4, 5                    related theology lessons     lessons: 1   related app lessons
+#   see: 4, 5                    related theology lessons
+#   lessons: Title; Title        related app lessons, by their title in db/lessons.txt
 # A line with no label continues the line above it.
 
 ## 1 Introduction to Theology
@@ -41,7 +42,7 @@ fix: Peter and John were unlearned and ignorant men, yet bold in the truth. The 
 apply: Set a time each day to read the Bible, and study one doctrine at a time with a notebook. Ask of every teaching you hear: where is that in the Bible?
 end: Theology is the joyful work of learning what God has said about Himself. Done with the Bible as the final authority, it makes believers stable, fruitful and ready to teach others.
 see: 4, 10, 12, 13
-lessons: 1
+lessons: Why We Can Trust the Bible
 
 ## 2 General and Special Revelation
 def: Revelation is God making Himself known. General revelation is what all people can know about God through creation and conscience. Special revelation is God speaking in words, finally and fully in His Son and in the written Scriptures.
@@ -69,7 +70,7 @@ fix: The faith was once for all delivered to the saints. God guides believers to
 apply: Thank God for His witness in creation, but share the gospel, because nature alone cannot save your neighbour. Test every claimed message from God by the written word.
 end: God has made Himself known in creation, in conscience, in His Son and in His written word. General revelation calls every person to seek God; special revelation shows them how to find Him in Christ.
 see: 3, 10, 14
-lessons: 4
+lessons: Evidence That God Exists
 
 ## 3 Divine Inspiration of Scripture
 def: Inspiration is the work of the Holy Spirit by which He moved the human writers of Scripture so that what they wrote was exactly what God wanted written. The Bible is God-breathed in its words, not only in its ideas, and in every part.
@@ -97,7 +98,7 @@ fix: Biblical inspiration means God moved them so that they wrote His words. It 
 apply: Read the Bible as God speaking to you. Memorise 2 Timothy 3:16-17, and treat every command and promise as God's own word.
 end: Because Scripture is God-breathed, it carries God's authority, truth and power. Every word matters because every word came from Him.
 see: 4, 5, 6, 10
-lessons: 1
+lessons: Why We Can Trust the Bible
 
 ## 4 Authority of the Scriptures
 def: The authority of Scripture means that the Bible, being God's word, has the right to command what we believe and how we live. It is the final authority over every church, creed, tradition, leader and personal feeling.
@@ -125,7 +126,7 @@ fix: The heart is deceitful. Any impression that disagrees with the word has no 
 apply: When a choice is to be made, ask first what the Bible says. Settle arguments with Scripture, not with what people think.
 end: Because the Bible is God's word, it rules. A believer and a church that bow to its authority will be kept from error and blessed in obedience.
 see: 3, 5, 10, 12
-lessons: 1
+lessons: Why We Can Trust the Bible
 
 ## 5 Inerrancy and Infallibility of Scripture
 def: Inerrancy means the Bible contains no errors in all that it says, whether about God, salvation, history or nature. Infallibility means it cannot fail or mislead; it will always prove true.
@@ -153,7 +154,7 @@ fix: God promised to preserve His words. Bible believers trust that what God ins
 apply: When you meet a hard verse, do not doubt God's word; study, pray and ask a faithful teacher. Build your life on promises that cannot fail.
 end: A perfect God gave a perfect word. Because Scripture cannot err or fail, believers can rest their souls on it completely.
 see: 3, 4, 6
-lessons: 1, 3
+lessons: Why We Can Trust the Bible; The Bible and the Natural World
 
 ## 6 Preservation of the Scriptures
 def: Preservation is God's promise and work of keeping His inspired words for every generation, so that His people always have His word. Bible believers hold that God kept His words through faithful copies in the received Hebrew and Greek texts, and in English through the King James Bible.
@@ -181,7 +182,7 @@ fix: Many verses and words are missing or changed in modern versions (see lesson
 apply: Thank God for a Bible you can hold and trust. Use one faithful Bible for reading, memory and preaching.
 end: The God who breathed out His word has watched over it. We have His word today, and it will stand for ever.
 see: 3, 5, 9
-lessons: 79, 80
+lessons: Which Bible? The King James Bible; Verses Left Out of Modern Versions
 
 ## 7 Canon of Scripture
 def: The canon is the list of books that God inspired and that therefore belong in the Bible: thirty-nine in the Old Testament and twenty-seven in the New, sixty-six in all. The church did not make books inspired; it recognized the books God had given.
@@ -209,7 +210,7 @@ fix: The Jews never received it, Jesus and the apostles never quote it as Script
 apply: Know the books of the Bible in order and why they are there. Do not accept new books, lost gospels or added writings as God's word.
 end: God gave sixty-six books and led His people to recognize them. The canon is complete, and nothing should be added or taken away.
 see: 8, 3, 10
-lessons: 1
+lessons: Why We Can Trust the Bible
 
 ## 8 Old and New Testament Formation
 def: This doctrine traces how God gave His word over about 1,500 years: the Old Testament through Moses and the prophets for Israel, and the New Testament through the apostles and their companions for the church, with Christ at the centre of both.
@@ -236,7 +237,7 @@ fix: All scripture, including the Old Testament, is profitable. Jesus taught fro
 apply: Read both testaments. When reading the Old, ask how it points to Christ; when reading the New, notice how it fulfils the Old.
 end: God built His word step by step, from Moses to John. Both testaments together are His complete message, centred on His Son.
 see: 7, 13, 39
-lessons: 93
+lessons: The Life of Christ
 
 ## 9 Understanding Bible Translations
 def: A translation carries God's words from Hebrew and Greek into another language. A faithful translation keeps the words and meaning of the original as exactly as possible, from a trustworthy text, rather than giving a loose paraphrase.
@@ -263,7 +264,7 @@ fix: Timothy's scriptures were copies, yet Paul called them holy scriptures able
 apply: Use the King James Bible for study and memory. If you read another language, compare it with the King James on key verses.
 end: God wants all people to have His words. A faithful translation from the preserved text gives them that, and believers should value it highly.
 see: 6, 7, 10
-lessons: 79, 80
+lessons: Which Bible? The King James Bible; Verses Left Out of Modern Versions
 
 ## 10 Sufficiency of Scripture
 def: The sufficiency of Scripture means the Bible contains everything we need to know for salvation and for living a godly life. We do not need extra revelations, traditions or worldly wisdom to complete it.
@@ -291,7 +292,7 @@ fix: God has given all that pertains to life and godliness. Medical help is not 
 apply: Go to the Bible first when facing any decision or problem. Learn to find answers by topic and by reading whole books.
 end: The Bible is enough. Those who know it well are equipped for salvation, service and every good work.
 see: 4, 11, 247
-lessons: 1
+lessons: Why We Can Trust the Bible
 
 ## 11 Illumination of the Holy Spirit
 def: Illumination is the work of the Holy Spirit in opening a believer's understanding so that he grasps and receives the truth of Scripture. It is not new revelation but light on what God has already written.
@@ -319,7 +320,7 @@ fix: Every believer has the anointing of the Spirit. Teachers help, but the word
 apply: Before reading, pray Psalm 119:18. Confess known sin, because a dirty heart dims spiritual sight.
 end: The Spirit who inspired the Bible opens believers' eyes to understand it. Depend on Him, study diligently, and obey what He shows you.
 see: 10, 12, 62
-lessons: 55
+lessons: Being Filled with the Spirit; Growing in Grace
 
 ## 12 Principles of Biblical Interpretation
 def: Biblical interpretation (hermeneutics) is the careful work of finding the meaning God intended in a passage. Bible believers read Scripture in its normal, literal sense, in context, comparing scripture with scripture, and rightly dividing it.
@@ -346,7 +347,7 @@ fix: Prophecies of Christ's first coming were fulfilled literally; we expect the
 apply: Read whole chapters, ask the questions of context, use a cross-reference, and check your conclusions against clear verses.
 end: God spoke to be understood. By reading plainly, in context, comparing scripture with scripture and rightly dividing, believers can know what God meant.
 see: 13, 11, 218
-lessons: 45
+lessons: The Seven Dispensations
 
 ## 13 Rightly Dividing the Word of Truth
 def: Rightly dividing the word of truth means handling Scripture accurately by noting the different people, covenants and ages God addresses, especially Israel, the Gentiles and the church, and law and grace, so each truth is applied where it belongs.
@@ -373,7 +374,7 @@ fix: Rightly dividing keeps all Scripture, but puts each part in its right place
 apply: When you read, ask: Who is this written to, and under what covenant? Then ask how it applies today.
 end: The Bible is one book with one Author, but God dealt with people in different ways in different ages. Rightly dividing lets us see its harmony and apply it correctly.
 see: 12, 218, 226, 227
-lessons: 45, 46
+lessons: The Seven Dispensations; God Has Not Cast Away Israel
 
 ## 14 The Existence of God
 def: The Bible never argues about whether God exists; it begins, In the beginning God. It teaches that God is real, personal and living, and that His existence is plain to every person through creation and conscience, though only faith in His word brings us to know Him.
@@ -400,7 +401,7 @@ fix: The LORD says there is none else. He is known only as He has revealed Himse
 apply: Thank God daily for clear signs of Him around you. When speaking with unbelievers, start from creation and conscience and move quickly to Christ.
 end: God exists, and He has not hidden Himself. The right response is not only to believe that He is, but to seek Him and trust His Son.
 see: 2, 15, 275
-lessons: 4
+lessons: Evidence That God Exists
 
 ## 15 The Nature of God
 def: The nature of God is what God is in Himself. The Bible teaches that God is spirit, personal, one, holy, light and love, a living Being distinct from His creation and not a force or part of nature.
@@ -428,7 +429,7 @@ fix: God is both love and light. His love does not cancel His holiness; the cros
 apply: Worship God as He is, not as you imagine Him. Reject pictures and ideas of God that the Bible does not give.
 end: God is the living, personal, holy and loving Spirit. Knowing what He is shapes how we worship, trust and obey Him.
 see: 14, 17, 28
-lessons: 4
+lessons: Evidence That God Exists
 
 ## 16 The Names of God
 def: In the Bible, God's names reveal His character and works. Each name tells something true about who He is, such as Elohim the mighty Creator, Jehovah the self-existent covenant God, and Adonai the Lord and Master.
@@ -457,7 +458,7 @@ fix: God hears all who call on Him in truth through Christ. The New Testament it
 apply: Pray using the meaning of God's names: thank Him as Provider, Healer, Banner and Peace in your own needs. Never take His name in vain.
 end: God has given His names so we can know and trust Him. Every name points to what He is for His people, and all are fulfilled in Christ.
 see: 15, 17, 38
-lessons: 4
+lessons: Evidence That God Exists
 
 ## 17 The Attributes of God
 def: The attributes of God are the perfections that belong to His being. Some are His alone (incommunicable), like being everywhere and unchanging; others He shares in part with man (communicable), like love, holiness and justice.
@@ -484,7 +485,7 @@ fix: His judgments are unsearchable. We know Him truly from His word, but never 
 apply: Study one attribute a week and praise God for it. Ask how that truth should change your fears, choices and worship.
 end: God's attributes show His glory. The more we know them, the more we trust, fear and love Him.
 see: 18, 19, 20, 23, 24, 25, 26, 27
-lessons: 4
+lessons: Evidence That God Exists
 
 ## 18 The Holiness of God
 def: God's holiness is His absolute moral purity and His being set apart from all sin and from all creation. It is often called the crown of His attributes, because the Bible repeats it three times: holy, holy, holy.
@@ -511,7 +512,7 @@ fix: God hates sin. Grace never gives permission to sin.
 apply: Approach God with reverence in prayer and worship. Put away habits you know grieve Him, and thank Him for making you holy in Christ.
 end: The holy God calls sinners to Himself through the blood of Christ and calls His children to be holy. Holiness should mark our worship and our walk.
 see: 17, 20, 118, 251
-lessons: 59
+lessons: Christian Character
 
 ## 19 The Love of God
 def: God's love is His eternal choice to give Himself for the good of others, even the undeserving. It is not mere feeling: it is shown supremely in giving His Son for sinners.
@@ -539,7 +540,7 @@ fix: God so loved the world and will have all men to be saved.
 apply: Rest in God's love when you fail, and let it make you love others, even the unkind. Tell sinners God loves them and gave His Son for them.
 end: God's love is the deepest reason for our salvation. It is shown at the cross, it never fails, and it calls us to love as we are loved.
 see: 15, 21, 101, 242
-lessons: 54
+lessons: What Real Love Is
 
 ## 20 The Justice and Righteousness of God
 def: God's righteousness is His perfect rightness in Himself; His justice is His acting rightly toward His creatures, rewarding good and punishing sin. God is never unfair and will judge everyone with perfect justice.
@@ -567,7 +568,7 @@ fix: Sin is against an infinite God. In the end all will confess His judgments a
 apply: Do not take revenge; leave wrongs to God's justice (Romans 12:19). Thank God that His justice was satisfied for you in Christ.
 end: God is perfectly just. Either our sin is judged in Christ, or we will answer for it ourselves.
 see: 17, 98, 110, 112
-lessons: 14
+lessons: Hell
 
 ## 21 The Mercy and Grace of God
 def: Mercy is God not giving us the punishment we deserve; grace is God giving us blessings we do not deserve. Both flow from His love and are shown fully in Christ.
@@ -595,7 +596,7 @@ fix: God forbid. Grace teaches holy living.
 apply: Show mercy because you received mercy (Luke 6:36). Rely on grace for daily strength rather than your own effort.
 end: Every believer is a trophy of God's mercy and grace. Our salvation, our service and our future all rest on undeserved favour.
 see: 19, 104, 227
-lessons: 9
+lessons: Saved by Grace, Not by Works
 
 ## 22 The Sovereignty of God
 def: God's sovereignty is His supreme rule over all things. He is King over all, does as He pleases, and works all things after the counsel of His will. Yet He does this without making man a puppet or making God the author of sin.
@@ -623,7 +624,7 @@ fix: God is not willing that any should perish and has no pleasure in the death 
 apply: Pray boldly, since God rules over all. Face trouble with peace, and obey God in what He has commanded you.
 end: The Lord God omnipotent reigns. His rule is a comfort to believers and a call to all people to submit to Him.
 see: 23, 30, 31, 78, 116
-lessons: 75
+lessons: God Is Faithful in Trials; Calvinism and the Bible
 
 ## 23 The Omnipotence of God
 def: God's omnipotence means He is all-powerful: He can do all that He wills, and nothing is too hard for Him. He cannot do what is against His own nature, such as lie or sin, because that would be weakness, not power.
@@ -651,7 +652,7 @@ fix: Behold, I am the LORD, the God of all flesh: is there any thing too hard fo
 apply: Bring impossible situations to God in prayer. Serve Him boldly, knowing His power works in you.
 end: The Almighty God holds all power. Our weakness is the place where His strength is shown.
 see: 17, 22, 32
-lessons: 82
+lessons: Growing Faith
 
 ## 24 The Omniscience of God
 def: God's omniscience means He knows all things perfectly: past, present and future, actual and possible, including every thought of every heart. He never learns, forgets or is surprised.
@@ -678,7 +679,7 @@ fix: Be sure your sin will find you out.
 apply: Be honest with God in prayer. Find comfort that He understands you perfectly, and live knowing He sees all.
 end: God knows everything, including us. That is a warning to the hypocrite and a deep comfort to His child.
 see: 17, 25, 116
-lessons: 72
+lessons: Prayer
 
 ## 25 The Omnipresence of God
 def: God's omnipresence means He is present everywhere at all times with His whole being. He is not spread thinly through space, nor limited by it, yet He is not the same as creation.
@@ -705,7 +706,7 @@ fix: God created the world and is present in it, but He is not the world.
 apply: Practise God's presence: pray anywhere, flee sin everywhere, and take courage when alone.
 end: There is nowhere God is not. For the believer that means constant companionship; for the sinner, no hiding place.
 see: 17, 24, 62
-lessons: 68
+lessons: Overcoming Worry, Fear and Sadness
 
 ## 26 The Immutability of God
 def: God's immutability means He does not change in His being, character, purposes or promises. He is the same yesterday, today and for ever.
@@ -732,7 +733,7 @@ fix: The same God shows love and judgment in both testaments.
 apply: Build your hope on God's unchanging promises, not on changing feelings. Stand on His unchanging truth in a changing world.
 end: In a world where everything moves, God stays the same. That is the rock of our confidence.
 see: 17, 27, 236
-lessons: 75
+lessons: God Is Faithful in Trials
 
 ## 27 The Eternity of God
 def: God's eternity means He has no beginning and no end. He is not bound by time, which He created; He is from everlasting to everlasting.
@@ -760,7 +761,7 @@ fix: This world will end; God and His people will remain.
 apply: Number your days and use them for eternity (Psalm 90:12). Rest in the God who outlasts every trouble.
 end: God is eternal. Life is short, but those who belong to Him share His everlasting life.
 see: 17, 26, 120, 217
-lessons: 13
+lessons: Heaven
 
 ## 28 The Trinity
 def: The Trinity is the Bible teaching that there is one God, who exists eternally as three distinct Persons: the Father, the Son and the Holy Ghost. Each Person is fully God, yet there are not three Gods but one.
@@ -788,7 +789,7 @@ fix: The Son spoke to the Father and the Father sent another Comforter. The Pers
 apply: Pray to the Father, through the Son, by the Spirit (Ephesians 2:18). Worship God as He has revealed Himself.
 end: The Trinity is above our understanding but not against reason. It is the God of the Bible: Father, Son and Holy Ghost, one God for ever.
 see: 15, 29, 34, 56
-lessons: 86, 87
+lessons: Jesus Is Jehovah; Jehovah's Witnesses and the Bible
 
 ## 29 God the Father
 def: God the Father is the first Person of the Trinity. He is the Father of our Lord Jesus Christ in an eternal relationship, the Creator and source of all, and by adoption the Father of every believer.
@@ -815,7 +816,7 @@ fix: The Father so loved the world that He gave His Son. He that has seen the So
 apply: Pray to God as a child to a loving Father. Trust His care and accept His correction.
 end: The Father of our Lord Jesus Christ has become our Father through Christ. Every blessing comes from Him.
 see: 28, 114, 243
-lessons: 8
+lessons: What God Gives Every Believer
 
 ## 30 The Will of God
 def: The will of God includes His sovereign purpose, which will surely come to pass, and His revealed will in Scripture, which tells us what to believe and do. Believers are to know and obey His revealed will.
@@ -842,7 +843,7 @@ fix: God permits sin but never desires or causes it.
 apply: Obey the will you know today; that is how you find the next step. Pray Thy will be done in every decision.
 end: God's will is good, acceptable and perfect. He that does the will of God abides for ever.
 see: 22, 31, 266
-lessons: 60
+lessons: Knowing God's Will
 
 ## 31 The Providence of God
 def: Providence is God's continual care and control over His creation, upholding all things, providing for His creatures and guiding all events toward His purposes, without being the author of sin.
@@ -869,7 +870,7 @@ fix: God provides through our diligence, not around our laziness.
 apply: Give thanks in hard things, trusting God's hand. Look back and record His providences in your life.
 end: Nothing escapes God's loving care. His providence turns even sorrow into good for those who love Him.
 see: 22, 30, 260
-lessons: 75
+lessons: God Is Faithful in Trials
 
 ## 32 The Creation of the Universe
 def: The creation of the universe is God's act of making all things out of nothing by His word, in six literal days, by the triune God and especially through the Son. Creation shows His glory and gives man his place and purpose.
@@ -897,7 +898,7 @@ fix: God called His finished work very good, and death came by sin, not before i
 apply: Worship God as Creator. Care for His creation as a steward, and answer evolution with the Bible and good evidence.
 end: In the beginning God created. The universe is His work, His property and His witness.
 see: 14, 73, 277
-lessons: 5
+lessons: Creation in Six Days
 
 ## 33 The Pre-existence of Christ
 def: The pre-existence of Christ is the truth that the Son of God existed before He was born in Bethlehem, from all eternity, with the Father. He did not begin at His birth; He came from heaven.
@@ -924,7 +925,7 @@ fix: All things were made by Him, so He cannot be one of the made things. He is 
 apply: Worship Jesus as the eternal Son, and marvel that He left glory for you.
 end: The baby in the manger was the eternal Word. His pre-existence is the foundation of His deity and the measure of His humility.
 see: 34, 36, 28
-lessons: 86
+lessons: Jesus Is Jehovah
 
 ## 34 The Deity of Jesus Christ
 def: The deity of Christ is the Bible truth that Jesus Christ is fully God, equal with the Father and the Holy Ghost, possessing all divine attributes and receiving worship that belongs only to God.
@@ -952,7 +953,7 @@ fix: There is no lesser god. All the fulness of the Godhead dwells in Him.
 apply: Worship Jesus, pray to Him and trust Him fully. Answer cults kindly from these verses.
 end: Jesus Christ is God over all, blessed for ever. Only God can save, and God came to save us.
 see: 33, 35, 28, 86
-lessons: 86, 87
+lessons: Jesus Is Jehovah; Jehovah's Witnesses and the Bible
 
 ## 35 The Humanity of Jesus Christ
 def: The humanity of Christ is the truth that the eternal Son became a real man with a true human body and soul, yet without sin. He is fully God and fully man in one Person.
@@ -979,7 +980,7 @@ fix: He was tempted in all points, yet without sin.
 apply: Bring your weakness to Jesus, who understands it from experience. Thank Him for becoming one of us.
 end: Jesus is truly man as well as truly God. Only such a Saviour could stand between God and men.
 see: 34, 36, 40, 52
-lessons: 93
+lessons: The Life of Christ
 
 ## 36 The Incarnation of Christ
 def: The incarnation is the act by which the eternal Son of God took a human nature and was born as a man, so that God came in the flesh to reveal the Father and redeem sinners.
@@ -1006,7 +1007,7 @@ fix: He came to redeem; the manger led to the cross.
 apply: Follow His humility in serving others (Philippians 2:5). Let Christmas point to the cross.
 end: God was manifest in the flesh. The incarnation is the wonder that made salvation possible.
 see: 33, 35, 37, 47
-lessons: 93
+lessons: The Life of Christ
 
 ## 37 The Virgin Birth
 def: The virgin birth is the Bible truth that Jesus was conceived by the Holy Ghost in the womb of Mary, a virgin, without a human father, so that He was both Son of God and son of Mary, free from Adam's sin nature.
@@ -1033,7 +1034,7 @@ fix: Joseph knew her not till Jesus was born, and Jesus had brothers and sisters
 apply: Believe God's word even when it describes miracles. Honour Mary as a faithful believer, but worship only her Son.
 end: The virgin birth is God's sign that Jesus is no ordinary man. He is the holy Son of God, born to save.
 see: 36, 39, 40
-lessons: 93
+lessons: The Life of Christ
 
 ## 38 The Names and Titles of Christ
 def: The names and titles of Christ describe who He is and what He does: Jesus, the Saviour; Christ, the Anointed One; Lord; Son of God; Son of man; the Word; the Lamb of God; and many more.
@@ -1061,7 +1062,7 @@ fix: To confess Jesus as Lord is to confess Him as God and Master.
 apply: Learn His names and pray them back to Him in praise. Call Him Lord and obey Him.
 end: Every name of Christ is a window into His glory. Together they show the Saviour we need.
 see: 34, 16, 45
-lessons: 88
+lessons: Jesus Is the Promised Messiah
 
 ## 39 Old Testament Prophecies Concerning Christ
 def: The Old Testament contains many prophecies about the Messiah's birth, life, death, resurrection and reign. Jesus fulfilled those of His first coming exactly, proving that He is the Christ and that the Bible is God's word; those of His second coming will be fulfilled just as literally.
@@ -1088,7 +1089,7 @@ fix: The servant suffers for the transgression of my people and was without viol
 apply: Use fulfilled prophecy when witnessing. Read Isaiah 53 and Psalm 22 at the Lord's Supper.
 end: The Old Testament points to Christ, and Christ fulfilled it. The rest will be fulfilled as surely.
 see: 38, 191, 210
-lessons: 2, 88
+lessons: Fulfilled Prophecy Shows God Wrote the Bible; Jesus Is the Promised Messiah
 
 ## 40 The Sinlessness of Christ
 def: The sinlessness of Christ means that Jesus never sinned in thought, word or deed, and had no sin nature. Because He was holy, He could be the spotless sacrifice for sinners.
@@ -1115,7 +1116,7 @@ fix: Righteous anger at sin is not sin; zeal for God's house moved Him.
 apply: Trust Christ's perfect righteousness for your acceptance, and follow His steps (1 Peter 2:21).
 end: Jesus is the only sinless man. That is why His death could pay for others, and why His life is our pattern.
 see: 35, 44, 47, 115
-lessons: 93
+lessons: The Life of Christ
 
 ## 41 The Earthly Ministry of Jesus Christ
 def: The earthly ministry of Christ is His public work of about three and a half years, from His baptism to His ascension, in which He preached the kingdom, taught, healed, trained the twelve and went to the cross.
@@ -1142,7 +1143,7 @@ fix: Some instructions were for Israel at that time; rightly divide while learni
 apply: Follow His example of compassion and purpose. Let your service point to His saving work.
 end: Jesus finished the work the Father gave Him. His life showed the Father and led straight to the cross.
 see: 42, 43, 45
-lessons: 93
+lessons: The Life of Christ
 
 ## 42 The Teachings of Jesus Christ
 def: The teachings of Jesus are the words He spoke about God, the kingdom, salvation, righteousness, prophecy and the life of His followers. He taught with unique authority, as God's own Word.
@@ -1169,7 +1170,7 @@ fix: It shows a righteousness we cannot reach by ourselves and drives us to Chri
 apply: Read a Gospel slowly, writing what Jesus teaches about each subject, and obey it.
 end: Jesus taught as God. His words will judge, guide and outlast all others.
 see: 41, 43, 12
-lessons: 92
+lessons: The Parables of Jesus
 
 ## 43 The Miracles of Jesus Christ
 def: The miracles of Christ were supernatural acts of power over nature, disease, demons and death. They proved who He was, showed compassion, and gave signs of the coming kingdom.
@@ -1196,7 +1197,7 @@ fix: Paul was not healed of his thorn and left Trophimus sick. God heals as He w
 apply: Believe that Jesus has all power and pray in faith, accepting His will.
 end: The miracles show Jesus as Lord over all. The greatest sign is His own resurrection.
 see: 41, 50, 67
-lessons: 78
+lessons: The Gift of Tongues in the Bible; Testing the Charismatic Movement
 
 ## 44 The Temptation of Christ
 def: The temptation of Christ was the real testing of Jesus by Satan in the wilderness and through His life. He overcame every temptation by the word of God, proving Himself the sinless Son and becoming our example and sympathetic High Priest.
@@ -1222,7 +1223,7 @@ fix: God tempts no man; He may test, but never entices to evil.
 apply: Memorise verses for your common temptations, and run to Christ for help when tempted.
 end: Christ defeated the tempter with the word. In Him we have both an example and the power to overcome.
 see: 40, 96, 175
-lessons: 61
+lessons: How Satan Attacks
 
 ## 45 Christ as Prophet, Priest and King
 def: Christ fulfils the three great offices of the Old Testament: Prophet who speaks for God, Priest who offers sacrifice and intercedes, and King who rules. He is the final and perfect fulfilment of all three.
@@ -1250,7 +1251,7 @@ fix: He will literally sit on David's throne and be king over all the earth.
 apply: Listen to Christ as Prophet, come to Him as Priest and obey Him as King.
 end: Jesus is all we need: God's final word, our only Priest and the coming King.
 see: 52, 211, 234
-lessons: 43
+lessons: The Thousand-Year Reign of Christ
 
 ## 46 The Suffering of Christ
 def: The suffering of Christ includes His humiliation in life, His agony in Gethsemane, the abuse at His trials and the pain of the cross, above all bearing God's wrath against sin. He suffered willingly, for us.
@@ -1277,7 +1278,7 @@ fix: His one offering perfected for ever them that are sanctified.
 apply: Remember His sufferings at the Lord's Supper and when you suffer for doing right.
 end: Christ suffered for sins once, the just for the unjust, to bring us to God.
 see: 47, 48, 260
-lessons: 27
+lessons: The Lord's Supper
 
 ## 47 The Substitutionary Death of Christ
 def: Christ's death was substitutionary: He died in the place of sinners, bearing the penalty of their sins so that all who believe are freed from condemnation. His death was for all men, and it is applied to those who believe.
@@ -1304,7 +1305,7 @@ fix: He is the propitiation for the whole world; even false teachers deny the Lo
 apply: Rest in the finished payment. Tell everyone that Christ died for them.
 end: Christ took our place. That is the heart of the gospel.
 see: 46, 48, 108, 109
-lessons: 6
+lessons: How to Be Saved
 
 ## 48 The Blood of Jesus Christ
 def: The blood of Christ is His poured-out life in death as the sacrifice for sin. The Bible gives the blood a central place: by it we are redeemed, forgiven, justified, cleansed and brought near to God.
@@ -1331,7 +1332,7 @@ fix: The cup is a memorial. The blood was shed once and applied by faith.
 apply: Sing and preach about the blood. Confess sin and trust the blood for cleansing.
 end: The precious blood of Christ is the price of our salvation. Every blessing comes through it.
 see: 47, 108, 109, 145
-lessons: 27
+lessons: The Lord's Supper
 
 ## 49 The Burial of Christ
 def: The burial of Christ is part of the gospel. Jesus really died and was laid in a tomb, fulfilling Scripture and proving the reality of His death, which made His resurrection undeniable.
@@ -1358,7 +1359,7 @@ fix: Paul lists it in the gospel itself.
 apply: Explain the burial when you share the gospel and when you see a baptism.
 end: Christ was truly dead and buried, so His rising is truly a resurrection.
 see: 47, 50, 144
-lessons: 93
+lessons: The Life of Christ
 
 ## 50 The Bodily Resurrection of Christ
 def: The resurrection is the historical event in which Jesus rose bodily from the dead on the third day, in the same body, now glorified. It proves His deity, His finished work and the coming resurrection of believers.
@@ -1385,7 +1386,7 @@ fix: That was the guards' paid story. Men do not die for what they know is a lie
 apply: Live in hope; your loved ones in Christ will rise. Witness boldly with the evidence.
 end: Christ is risen. Because He lives, we shall live also.
 see: 49, 51, 197, 279
-lessons: 93
+lessons: The Life of Christ
 
 ## 51 The Ascension of Christ
 def: The ascension is Christ's bodily return to heaven forty days after His resurrection. He sat down at the right hand of the Father, sent the Holy Spirit, and now serves as our High Priest until He comes again.
@@ -1412,7 +1413,7 @@ fix: I will not leave you comfortless. He is with us by His Spirit.
 apply: Set your affection on things above where Christ sits (Colossians 3:1). Pray with confidence to the exalted Christ.
 end: Our Saviour reigns at God's right hand. From there He helps us now and will come for us soon.
 see: 50, 52, 54
-lessons: 93
+lessons: The Life of Christ
 
 ## 52 The Intercessory Ministry of Christ
 def: Christ's intercession is His present work in heaven as our High Priest and Advocate. He prays for His people, presents His finished sacrifice for them, and keeps them saved.
@@ -1439,7 +1440,7 @@ fix: Our Advocate pleads for us; confession restores fellowship, not salvation.
 apply: Confess sins quickly to God through your Advocate. Pray for others as He prays for you.
 end: The risen Christ is praying for His people now. No believer stands alone.
 see: 45, 51, 121
-lessons: 10
+lessons: Kept Safe Forever in Christ
 
 ## 53 Christ as the Head of the Church
 def: Christ is the Head of the church, its founder, owner, authority and source of life. Every local church is to be ruled by Christ through His word, not by popes, bishops or men.
@@ -1466,7 +1467,7 @@ fix: The church belongs to Christ and must follow His word.
 apply: Pray that your church will follow Christ's word in every decision.
 end: Christ is Head of His church. A church that honours Him as Head will be healthy and blessed.
 see: 134, 140, 142
-lessons: 24
+lessons: What a Bible-Believing Baptist Church Stands For
 
 ## 54 The Second Coming of Christ
 def: The second coming is the literal, bodily, visible return of Jesus Christ to the earth at the end of the Tribulation, to judge His enemies, save Israel and set up His thousand-year kingdom. It is distinct from the rapture, which comes before the Tribulation.
@@ -1493,4 +1494,485 @@ fix: He comes for saints before the wrath and with saints after it.
 apply: Live ready and holy, and tell others before He comes.
 end: Jesus is coming again in power. That hope shapes how we live now.
 see: 198, 210, 211
-lessons: 38, 42
+lessons: The Rapture: Christ Comes for His Church; The Second Coming: Christ Comes with His Church
+
+## 55 The Personality of the Holy Spirit
+def: The Holy Spirit is a Person, not an impersonal force or influence. He has mind, emotions and will; He speaks, teaches, guides and can be grieved. Scripture calls Him He, not it.
+main: John 14:16-17; John 16:13-14; Ephesians 4:30
+word: G1565 | John 16:13 | ekeinos, that one, he. Jesus uses a personal pronoun: when he, the Spirit of truth, is come.
+word: G3076 | Ephesians 4:30 | lupeo, to make sorrowful, grieve. Only a person can be grieved.
+ot: Genesis 6:3; Nehemiah 9:20; Isaiah 63:10
+nt: John 14:16-17; John 14:26; John 16:7-14; Acts 13:2; Acts 15:28; Acts 16:6-7; Romans 8:26-27; 1 Corinthians 2:10-11; 1 Corinthians 12:11; Ephesians 4:30
+[F] He, not it | John 14:16-17; John 16:13
+Jesus calls the Spirit another Comforter, the same kind as Himself, and speaks of Him as He.
+[F] He teaches and reminds | John 14:26
+He shall teach you all things and bring all things to your remembrance.
+[I] Mind, feeling and will | 1 Corinthians 2:10-11; Ephesians 4:30; 1 Corinthians 12:11
+He searches the deep things of God, can be grieved, and divides gifts as He wills.
+[I] He speaks and directs | Acts 13:2; Acts 16:6-7
+The Holy Ghost said, Separate me Barnabas and Saul. He forbade Paul to preach in Asia at that time.
+[A] Sinned against as a person | Isaiah 63:10; Acts 5:3; Acts 7:51; Matthew 12:31
+He can be lied to, resisted, vexed and blasphemed. One cannot sin against a mere force.
+ex: In Acts the Spirit sends missionaries and decides with the apostles: it seemed good to the Holy Ghost, and to us (Acts 15:28).
+wrong: The Holy Spirit is God's power, like electricity. | John 16:13; 1 Corinthians 12:11
+fix: He has a will and speaks. He gives power, but He is a Person.
+wrong: It does not matter whether we call the Spirit he or it. | John 16:13-14
+fix: Jesus used he. Speaking rightly honours Him.
+apply: Speak to God knowing the Spirit is a Person who lives in you. Do not grieve Him by sin.
+end: The Holy Spirit is a divine Person who loves, teaches and leads believers. We should know Him, not merely use Him.
+see: 56, 28, 69
+lessons: Being Filled with the Spirit
+
+## 56 The Deity of the Holy Spirit
+def: The Holy Spirit is fully God, the third Person of the Trinity, equal with the Father and the Son, having all divine attributes and doing divine works.
+main: Acts 5:3-4; 2 Corinthians 3:17; Matthew 28:19
+word: G4151 | Acts 5:3 | pneuma, spirit. Ananias lied to the Holy Ghost.
+word: G2316 | Acts 5:4 | theos, God. Thou hast not lied unto men, but unto God.
+ot: Genesis 1:2; Job 33:4; Psalm 104:30; Psalm 139:7; Isaiah 40:13
+nt: Matthew 28:19; Luke 1:35; John 3:5-6; Acts 5:3-4; 1 Corinthians 2:10-11; 1 Corinthians 3:16; 2 Corinthians 3:17; 2 Corinthians 13:14; Hebrews 9:14
+[F] Lying to the Spirit is lying to God | Acts 5:3-4
+Peter treated the Holy Ghost and God as the same.
+[F] In the one name | Matthew 28:19; 2 Corinthians 13:14
+The Spirit stands with the Father and the Son.
+[I] Divine attributes | Psalm 139:7; 1 Corinthians 2:10; Hebrews 9:14
+He is everywhere, knows the deep things of God, and is the eternal Spirit.
+[I] Divine works | Genesis 1:2; Job 33:4; Luke 1:35; John 3:5
+He took part in creation, gives life, overshadowed Mary and gives the new birth.
+[A] Temple of God, temple of the Spirit | 1 Corinthians 3:16; 1 Corinthians 6:19
+Ye are the temple of God, and the Spirit of God dwells in you. Only God dwells in His temple.
+ex: The Spirit moved upon the waters at creation (Genesis 1:2). Ananias and Sapphira died for lying to Him (Acts 5).
+wrong: The Spirit is lower than the Father and the Son. | 2 Corinthians 13:14; Matthew 28:19
+fix: He is named equally with them.
+wrong: The Spirit is only the Father acting. | John 14:16; John 15:26
+fix: The Father sends another Comforter; the Spirit proceeds from the Father. He is distinct.
+apply: Worship God the Spirit together with the Father and the Son, and honour Him in your body.
+end: The Holy Spirit is God. When He lives in a believer, God Himself lives there.
+see: 55, 28, 62
+lessons: Being Filled with the Spirit
+
+## 57 The Names and Symbols of the Holy Spirit
+def: The Bible gives the Holy Spirit names that show His work, such as Comforter, Spirit of truth, Spirit of grace, and symbols that picture it, such as the dove, oil, water, wind, fire and the seal.
+main: John 14:16-17; Matthew 3:16; John 7:37-39
+word: G3875 | John 14:16 | parakletos, one called alongside to help, translated Comforter.
+word: G4058 | Matthew 3:16 | peristera, dove. The Spirit descended like a dove upon Jesus.
+ot: Genesis 1:2; Exodus 30:25-30; 1 Samuel 16:13; Isaiah 11:2; Isaiah 44:3; Zechariah 12:10
+nt: Matthew 3:16; John 3:8; John 7:37-39; John 14:16-17; Acts 2:2-3; Romans 8:2; Romans 8:15; Ephesians 1:13; Hebrews 10:29; 1 John 2:20
+[F] The Comforter | John 14:16
+He comes alongside believers to help, strengthen and guide.
+[F] The Spirit of truth | John 16:13
+He leads into truth and never against the word.
+[I] Symbols in Scripture | John 3:8; John 7:38-39; Acts 2:3; Ephesians 1:13
+Wind for His unseen power, living water for life and refreshing, fire for purifying, a seal for ownership.
+[I] Oil and anointing | 1 Samuel 16:13; 1 John 2:20; Acts 10:38
+Kings and priests were anointed with oil; believers have an unction from the Holy One.
+[A] Names that teach doctrine | Romans 8:2; Romans 8:15; Hebrews 10:29; Isaiah 11:2
+Spirit of life, Spirit of adoption, Spirit of grace, and the sevenfold description in Isaiah 11:2 resting on Messiah.
+ex: The dove at Jesus' baptism; cloven tongues like fire at Pentecost; David anointed by Samuel.
+wrong: Symbols like fire mean believers must seek physical signs. | John 3:8; Acts 2:3-4
+fix: Symbols picture His work; they are not experiences to chase.
+wrong: The Spirit is a dove or a force, since He is pictured that way. | Matthew 3:16; John 16:13
+fix: He descended like a dove; the symbol describes, it does not define.
+apply: Learn His names and ask Him to do in you what each name describes.
+end: The names and symbols of the Holy Spirit show the many ways He blesses God's people.
+see: 55, 63, 65
+lessons: Being Filled with the Spirit
+
+## 58 The Holy Spirit in the Old Testament
+def: In the Old Testament the Holy Spirit was active in creation, inspiration and empowering chosen people for special tasks. He came upon certain people, often for a time, rather than permanently indwelling every believer as in the church age.
+main: Genesis 1:2; Judges 6:34; 1 Samuel 16:13-14; 2 Peter 1:21
+word: H7307 | Genesis 1:2 | ruach, spirit, wind, breath. The Spirit of God moved upon the waters.
+word: H3847 | Judges 6:34 | labash, to clothe, translated came upon. The Spirit of the LORD clothed Gideon.
+ot: Genesis 1:2; Exodus 31:3; Numbers 11:25; Judges 14:6; 1 Samuel 16:13-14; Psalm 51:11; Ezekiel 36:27; Joel 2:28-29
+nt: 2 Peter 1:21; John 14:17; 1 Peter 1:10-11; Acts 2:16-17
+[F] In creation | Genesis 1:2; Job 26:13
+The Spirit moved upon the face of the waters and garnished the heavens.
+[F] Speaking by the prophets | 2 Peter 1:21; 1 Peter 1:10-11
+Holy men spake as moved by the Holy Ghost; the Spirit of Christ was in them.
+[I] Coming upon people for service | Exodus 31:3; Judges 6:34; Judges 14:6
+He filled Bezaleel for craftsmanship, clothed Gideon and came upon Samson.
+[I] He could depart | 1 Samuel 16:14; Psalm 51:11
+The Spirit departed from Saul, and David prayed, take not thy holy spirit from me.
+[A] Promise of a new indwelling | Ezekiel 36:27; John 14:17; Joel 2:28-29
+God promised to put His Spirit within. Jesus told the disciples He dwells with you, and shall be in you, marking a change in the church age.
+ex: Moses' elders prophesied (Numbers 11:25). Saul lost the Spirit and was troubled by an evil spirit.
+wrong: Since David prayed take not thy holy spirit, Christians can lose the Spirit. | Ephesians 4:30; John 14:16
+fix: Believers today are sealed and the Comforter abides for ever.
+wrong: The Spirit was not active before Pentecost. | Genesis 1:2; 2 Peter 1:21
+fix: He worked throughout the Old Testament, though differently.
+apply: Thank God that every believer now has the Spirit permanently. Learn from Saul's warning not to grieve Him.
+end: The Spirit worked mightily in the Old Testament, preparing for the fuller ministry promised in the New.
+see: 59, 62, 13
+lessons: The Old Testament Story
+
+## 59 The Holy Spirit in the New Testament
+def: In the New Testament the Holy Spirit came at Pentecost to begin the church age. He empowered Christ's ministry, came upon the church, indwells every believer, gives gifts, and empowers witness throughout the world.
+main: Acts 2:1-4; John 14:16-17; Acts 1:8
+word: G4130 | Acts 2:4 | pletho, to fill. They were all filled with the Holy Ghost.
+word: G1411 | Acts 1:8 | dunamis, power. Ye shall receive power.
+ot: Joel 2:28-32; Isaiah 32:15; Ezekiel 36:26-27
+nt: Luke 1:35; Luke 4:18; John 7:39; John 16:7; Acts 1:8; Acts 2:1-4; Acts 2:16-18; Acts 8:14-17; Acts 10:44-47; Acts 19:1-6; Romans 8:9
+[F] Promised by Jesus | John 14:16-17; John 16:7
+He would send the Comforter to abide for ever.
+[F] Came at Pentecost | Acts 2:1-4
+The Spirit filled the believers, and they spoke in other languages the wonderful works of God.
+[I] Power for witness | Acts 1:8; Acts 4:31
+His great purpose is bold testimony to Christ.
+[I] The Spirit and Christ's ministry | Luke 4:18; Acts 10:38
+Jesus was anointed with the Spirit and with power.
+[A] A transition in Acts | Acts 2:4; Acts 8:14-17; Acts 10:44-47; Acts 19:1-6
+In Acts the Spirit came to Jews, Samaritans, Gentiles and disciples of John, sometimes with signs, showing all were one in the church. After this transition, every believer receives the Spirit when he believes (Ephesians 1:13).
+ex: Peter's sermon explaining Joel; the house of Cornelius; the disciples at Ephesus.
+wrong: Acts is a pattern that every believer must receive the Spirit later with tongues. | Romans 8:9; Ephesians 1:13
+fix: If any man have not the Spirit, he is none of His. Believers receive Him at salvation.
+wrong: Pentecost fulfilled all of Joel 2. | Joel 2:30-31; Acts 2:16-20
+fix: Peter said this is that, showing the kind; the signs in the heavens await the day of the LORD.
+apply: Rely on the Spirit's power as you witness, and read Acts to see how He worked.
+end: The Spirit came to stay. Through Him the church has power to take the gospel to the ends of the earth.
+see: 58, 64, 136
+lessons: Being Filled with the Spirit; The Gift of Tongues in the Bible
+
+## 60 The Convicting Work of the Holy Spirit
+def: Conviction is the Holy Spirit's work of showing the world the truth about sin, righteousness and judgment, so that people see their guilt and their need of Christ.
+main: John 16:8-11
+word: G1651 | John 16:8 | elegcho, to convict, expose, translated reprove. He will reprove the world.
+ot: Genesis 6:3; 2 Samuel 12:7; Psalm 32:3-5
+nt: John 16:8-11; Acts 2:37; Acts 7:54; Acts 24:25; 1 Corinthians 14:24-25; Hebrews 4:12
+[F] Of sin | John 16:9
+Because they believe not on me: unbelief is the root sin.
+[F] Pricked in the heart | Acts 2:37
+At Pentecost hearers were pricked in their heart and asked what to do.
+[I] Of righteousness and judgment | John 16:10-11
+He shows Christ's righteousness and that Satan is judged, so judgment is coming.
+[I] Through the word | Hebrews 4:12; Acts 2:37
+The Spirit uses the preached word to pierce the heart.
+[A] Conviction can be resisted | Acts 7:51; Acts 24:25; Genesis 6:3
+Felix trembled but delayed. People can resist the Holy Ghost, and God warned that His Spirit will not always strive.
+ex: Nathan's thou art the man (2 Samuel 12:7). Felix trembled at Paul's preaching of judgment.
+wrong: Soul winners must convict people by pressure. | John 16:8; 1 Corinthians 2:4
+fix: The Spirit convicts; we preach the word plainly and pray.
+wrong: Feeling guilty means a person is saved. | Acts 24:25; 2 Corinthians 7:10
+fix: Conviction leads to salvation only when a person repents and believes.
+apply: Pray for the Spirit to convict lost friends. When He convicts you, respond quickly.
+end: No one comes to Christ without the Spirit showing his need. Conviction is a mercy, not to be resisted.
+see: 61, 106, 153
+lessons: Why Every Christian Should Witness
+
+## 61 Regeneration by the Holy Spirit
+def: Regeneration is the new birth, the Holy Spirit's act of giving spiritual life to a sinner at the moment he believes, making him a new creature and a child of God.
+main: John 3:3-7; Titus 3:5; 2 Corinthians 5:17
+word: G1080 | John 3:3 | gennao, to beget, be born. Except a man be born again.
+word: G3824 | Titus 3:5 | paliggenesia, new birth, translated regeneration.
+ot: Ezekiel 36:26-27; Jeremiah 31:33; Deuteronomy 30:6
+nt: John 1:12-13; John 3:3-8; 2 Corinthians 5:17; Ephesians 2:1-5; Titus 3:5; James 1:18; 1 Peter 1:23; 1 John 5:1
+[F] Ye must be born again | John 3:7
+Religion cannot fix a dead soul; it needs new life.
+[F] A new creature | 2 Corinthians 5:17
+Old things pass away; all things become new.
+[I] By the Spirit and the word | John 3:5-6; 1 Peter 1:23; James 1:18
+Born of the Spirit, by the incorruptible seed of the word.
+[I] Through faith | John 1:12-13; 1 John 5:1
+As many as received Him were born of God. Whoever believes is born of God.
+[A] Not baptismal regeneration | Titus 3:5; John 3:5; 1 Peter 1:23
+The washing of regeneration is the Spirit's cleansing, not water baptism. Born of water in John 3 is understood by many Baptists as natural birth or the word, never as baptism saving.
+ex: Nicodemus, a religious leader, needed the new birth (John 3). Lydia's heart was opened (Acts 16:14).
+wrong: Baptism makes a person born again. | Titus 3:5; 1 Corinthians 4:15
+fix: Paul begat the Corinthians through the gospel, not by baptizing them.
+wrong: We must be regenerated before we can believe. | John 1:12; John 20:31
+fix: Believing, ye might have life. Faith and new birth happen together; Scripture puts faith first in order.
+apply: Make sure you have been born again. Share John 3 with religious friends.
+end: God gives new life to dead sinners who trust Christ. The new birth is the start of everything.
+see: 60, 113, 62
+lessons: How to Be Saved; What God Gives Every Believer
+
+## 62 The Indwelling of the Holy Spirit
+def: Every believer in this church age is permanently indwelt by the Holy Spirit from the moment of salvation. His body is the temple of the Holy Ghost.
+main: Romans 8:9; 1 Corinthians 6:19-20; John 14:16-17
+word: G3611 | Romans 8:9 | oikeo, to dwell, make one's home. If so be that the Spirit of God dwell in you.
+word: G3485 | 1 Corinthians 6:19 | naos, temple, sanctuary. Your body is the temple of the Holy Ghost.
+ot: Ezekiel 36:27; Jeremiah 31:33
+nt: John 14:16-17; Romans 8:9-11; 1 Corinthians 3:16; 1 Corinthians 6:19-20; Galatians 4:6; 1 John 3:24; 1 John 4:13
+[F] He lives in you | 1 Corinthians 6:19
+God Himself makes His home in every believer.
+[F] For ever | John 14:16
+He abides with you for ever.
+[I] Every believer | Romans 8:9; 1 Corinthians 12:13
+If any man have not the Spirit, he is none of His. There are no Christians without the Spirit.
+[I] A holy temple | 1 Corinthians 6:18-20
+Because the Spirit lives in us, we flee fornication and glorify God in our body.
+[A] Assurance and resurrection | Romans 8:11; Romans 8:16; 1 John 4:13
+The Spirit bears witness with our spirit and will quicken our mortal bodies.
+ex: Jesus told the disciples, He dwelleth with you, and shall be in you (John 14:17).
+wrong: Only some Christians have the Spirit, after a second blessing. | Romans 8:9
+fix: Every true believer has the Spirit.
+wrong: The Spirit leaves when we sin. | John 14:16; Ephesians 4:30
+fix: He abides for ever, though He is grieved by sin.
+apply: Treat your body as God's temple: what you watch, eat, wear and do matters.
+end: The Holy Spirit lives in every believer. That is our privilege and our call to holiness.
+see: 63, 64, 65
+lessons: Being Filled with the Spirit
+
+## 63 The Sealing of the Holy Spirit
+def: The sealing of the Spirit is God's act at salvation of marking the believer as His own, securing him until the day of redemption. The Spirit Himself is the seal and the earnest, the first payment guaranteeing full salvation.
+main: Ephesians 1:13-14; Ephesians 4:30; 2 Corinthians 1:22
+word: G4972 | Ephesians 1:13 | sphragizo, to seal. Ye were sealed with that holy Spirit of promise.
+word: G728 | Ephesians 1:14 | arrhabon, a pledge or down payment, translated earnest.
+ot: Esther 8:8; Song of Solomon 8:6; Jeremiah 32:10
+nt: 2 Corinthians 1:22; 2 Corinthians 5:5; Ephesians 1:13-14; Ephesians 4:30; 2 Timothy 2:19
+[F] Sealed when you believed | Ephesians 1:13
+After ye believed, ye were sealed. It is not a later experience.
+[F] Until redemption | Ephesians 4:30
+Sealed unto the day of redemption.
+[I] The earnest | Ephesians 1:14; 2 Corinthians 5:5
+God's first payment that guarantees the rest.
+[I] Ownership | 2 Timothy 2:19
+The Lord knows them that are His.
+[A] A strong proof of security | Ephesians 4:30; Esther 8:8
+A king's seal could not be reversed. God's seal secures the believer; nothing in Scripture speaks of the seal being broken.
+ex: The king's ring sealed decrees in Persia (Esther 8:8). Jeremiah sealed a land deed (Jeremiah 32:10).
+wrong: The seal can be broken by sin. | Ephesians 4:30
+fix: Even when grieved, He seals unto the day of redemption.
+wrong: Sealing is a special experience for some believers. | Ephesians 1:13
+fix: All who believe are sealed.
+apply: Rest secure in God's seal, and live like one who belongs to God.
+end: God has marked you as His own until the day He completes your redemption.
+see: 62, 121, 122
+lessons: Kept Safe Forever in Christ
+
+## 64 The Baptism of the Holy Spirit
+def: The baptism of the Holy Spirit is the act by which the Spirit places every believer into the body of Christ at salvation. It happens once, to all believers, and is not a later experience to be sought.
+main: 1 Corinthians 12:13; Acts 1:5
+word: G907 | 1 Corinthians 12:13 | baptizo, to immerse, place into. By one Spirit are we all baptized into one body.
+word: G4983 | 1 Corinthians 12:13 | soma, body. Into one body.
+ot: Joel 2:28
+nt: Matthew 3:11; Acts 1:5; Acts 11:15-17; Romans 6:3-4; 1 Corinthians 12:13; Galatians 3:27; Ephesians 4:5; Colossians 2:12
+[F] All believers | 1 Corinthians 12:13
+We all, whether Jews or Gentiles, bond or free, are baptized into one body.
+[F] At salvation | Galatians 3:27
+As many as have been baptized into Christ have put on Christ.
+[I] Promised and begun | Matthew 3:11; Acts 1:5; Acts 11:15-16
+John promised it, Jesus said not many days hence, and Peter linked it with Pentecost.
+[I] One baptism | Ephesians 4:5
+The Spirit's baptism places us in Christ; water baptism pictures it.
+[A] Not the same as filling | 1 Corinthians 12:13; Ephesians 5:18
+Spirit baptism is once and never commanded; filling is repeated and commanded. Confusing them leads people to seek experiences.
+ex: Peter at Cornelius' house remembered the Lord's words, ye shall be baptized with the Holy Ghost (Acts 11:16).
+wrong: Spirit baptism is a second blessing shown by tongues. | 1 Corinthians 12:13; 1 Corinthians 12:30
+fix: All are baptized; do all speak with tongues? The answer is no.
+wrong: Water baptism and Spirit baptism are the same. | Acts 10:47
+fix: Cornelius received the Spirit, then water baptism.
+apply: Thank God you are part of Christ's body, and love other believers as members.
+end: Every believer has been baptized by the Spirit into Christ. It is a fact to believe, not a feeling to seek.
+see: 62, 65, 133
+lessons: Testing the Charismatic Movement
+
+## 65 The Filling of the Holy Spirit
+def: To be filled with the Spirit is to be controlled by Him. It is commanded of all believers, repeated, and shown by joyful worship, thankfulness, holy living and bold witness.
+main: Ephesians 5:18-21
+word: G4137 | Ephesians 5:18 | pleroo, to fill, to control fully. Be filled with the Spirit.
+word: G4130 | Acts 4:31 | pletho, to fill. They were all filled and spoke the word boldly.
+ot: Exodus 31:3; Micah 3:8
+nt: Luke 4:1; Acts 4:8; Acts 4:31; Acts 6:3; Acts 9:17; Acts 13:9; Ephesians 5:18-21; Galatians 5:16
+[F] A command | Ephesians 5:18
+Not drunk with wine, controlled by alcohol, but filled with the Spirit.
+[F] Results | Ephesians 5:19-21
+Singing, thanksgiving and submitting to one another.
+[I] Boldness | Acts 4:8; Acts 4:31
+Filled with the Spirit, Peter and the church spoke the word with boldness.
+[I] Conditions | Romans 12:1; 1 John 1:9; Colossians 3:16
+Yielding, confessing sin, and letting the word dwell richly.
+[A] Filled again and again | Acts 2:4; Acts 4:31
+The same believers were filled at Pentecost and again later. Filling is a daily walk, not a one-time event.
+ex: Stephen was full of the Holy Ghost and faith (Acts 6:5). Paul, filled, rebuked Elymas (Acts 13:9).
+wrong: Being filled means strange feelings or behaviour. | Ephesians 5:19-21; 1 Corinthians 14:33
+fix: The Spirit-filled life is shown by worship, thankfulness and order.
+wrong: Filling is the same as receiving the Spirit. | Ephesians 5:18; Romans 8:9
+fix: All believers have the Spirit; not all are filled.
+apply: Each morning yield to God, confess sin, and ask for His control and power to witness.
+end: God wants every believer controlled by His Spirit. A filled Christian is a fruitful and bold Christian.
+see: 64, 66, 72
+lessons: Being Filled with the Spirit
+
+## 66 The Fruit of the Holy Spirit
+def: The fruit of the Spirit is the Christlike character the Holy Spirit produces in a yielded believer: love, joy, peace, longsuffering, gentleness, goodness, faith, meekness and temperance.
+main: Galatians 5:22-23
+word: G2590 | Galatians 5:22 | karpos, fruit. The fruit of the Spirit is love.
+ot: Psalm 1:3; Psalm 92:14; Jeremiah 17:8
+nt: Matthew 7:16-20; John 15:1-8; Galatians 5:16-25; Ephesians 5:9; Philippians 1:11; Colossians 1:10; 2 Peter 1:5-8
+[F] Nine qualities, one fruit | Galatians 5:22-23
+They grow together as the Spirit's work.
+[F] Abide to bear fruit | John 15:4-5
+Without me ye can do nothing.
+[I] Works of the flesh versus fruit | Galatians 5:19-23
+The flesh produces sins; the Spirit produces character.
+[I] Pruning | John 15:2; Hebrews 12:11
+God prunes branches to bear more fruit, often through trials.
+[A] Fruit and gifts | Matthew 7:16-23; 1 Corinthians 13:1-3
+Gifts without love are nothing. Fruit, not gifts, proves the Spirit's work.
+ex: Jesus showed all of the fruit perfectly. Barnabas was a good man, full of the Holy Ghost (Acts 11:24).
+wrong: We produce fruit by trying harder. | John 15:5
+fix: Fruit comes from abiding; effort is real, but the life comes from Christ.
+wrong: Spiritual gifts prove spirituality. | 1 Corinthians 13:1-2; 1 Corinthians 3:1-3
+fix: Corinth had gifts but was carnal. Fruit shows maturity.
+apply: Pick one quality and ask God to grow it this month; watch for His pruning.
+end: The Spirit makes believers like Christ. That fruit is the clearest sign of His work.
+see: 65, 264, 72
+lessons: Christian Character
+
+## 67 The Gifts of the Holy Spirit
+def: Spiritual gifts are abilities the Holy Spirit gives to believers for serving and building up the church. Every believer has at least one. Many Baptists hold that the sign gifts, such as tongues and healings, ceased after the apostolic age.
+main: 1 Corinthians 12:4-11; Romans 12:4-8; 1 Peter 4:10-11
+word: G5486 | 1 Corinthians 12:4 | charisma, a gift of grace. There are diversities of gifts.
+word: G5321 | 1 Corinthians 12:7 | phanerosis, manifestation. Given to every man to profit withal.
+ot: Exodus 31:1-6; Numbers 11:16-17
+nt: Romans 12:4-8; 1 Corinthians 12:4-31; 1 Corinthians 13:8-10; 1 Corinthians 14:12; Ephesians 4:7-16; Hebrews 2:3-4; 1 Peter 4:10-11
+[F] Every believer has a gift | 1 Peter 4:10
+As every man has received the gift, minister the same.
+[F] For others | 1 Corinthians 12:7; 1 Corinthians 14:12
+Gifts are for profiting the church, not showing off.
+[I] Lists of gifts | Romans 12:6-8; Ephesians 4:11
+Prophesying, ministry, teaching, exhorting, giving, ruling, mercy; and gifted men given to churches.
+[I] The Spirit decides | 1 Corinthians 12:11
+He divides to every man as He will.
+[A] Sign gifts ceased | 1 Corinthians 13:8-10; Hebrews 2:3-4; Ephesians 2:20
+Tongues shall cease. Signs confirmed the apostles' message, and the apostles and prophets laid the foundation. Many Fundamental Baptists believe these sign gifts ended when Scripture was complete. Others hold different views; Scripture is our test.
+ex: Bezaleel's skill; Philip's daughters prophesied; Paul's healings and later his leaving Trophimus sick (2 Timothy 4:20).
+wrong: Everyone must speak in tongues. | 1 Corinthians 12:29-30
+fix: Do all speak with tongues? No.
+wrong: My gift makes me more spiritual. | 1 Corinthians 4:7
+fix: What hast thou that thou didst not receive?
+apply: Serve faithfully where your church needs you; gifts are discovered in service.
+end: God equips every believer to serve. Gifts used in love build up His church.
+see: 66, 65, 157
+lessons: The Gift of Tongues in the Bible; Testing the Charismatic Movement; Serving in the Church
+
+## 68 The Guidance of the Holy Spirit
+def: The Holy Spirit guides believers into truth and into God's will, chiefly through the Scriptures He inspired, and also through conscience, circumstances and godly counsel, never contrary to the word.
+main: John 16:13; Romans 8:14; Proverbs 3:5-6
+word: G3594 | John 16:13 | hodegeo, to lead the way, guide. He will guide you into all truth.
+word: G71 | Romans 8:14 | ago, to lead. As many as are led by the Spirit of God.
+ot: Psalm 32:8; Psalm 143:10; Proverbs 3:5-6; Isaiah 30:21
+nt: John 16:13; Acts 8:29; Acts 16:6-10; Romans 8:14; Galatians 5:18; 1 John 2:27
+[F] He guides into truth | John 16:13
+The Spirit leads believers to understand God's word.
+[F] Led as sons | Romans 8:14
+God's children are led by His Spirit.
+[I] Open and closed doors | Acts 16:6-10
+Paul was forbidden to go to Asia and Bithynia, and then called to Macedonia.
+[I] Peace and counsel | Colossians 3:15; Proverbs 11:14
+Let the peace of God rule; in many counsellors there is safety.
+[A] Testing impressions | 1 John 4:1; Isaiah 8:20
+Impressions must be tested by Scripture. The Spirit never leads against what He wrote.
+ex: Philip led to the desert road (Acts 8:26-29). Paul's Macedonian call.
+wrong: The Spirit told me to do something the Bible forbids. | Isaiah 8:20
+fix: Then it was not the Holy Spirit.
+wrong: Guidance means waiting for a voice before doing anything. | James 4:17; Ephesians 5:17
+fix: Do what you know to be right; God guides as we walk.
+apply: Pray, read, seek counsel and step forward in obedience.
+end: The Spirit is a faithful guide, and His map is the word.
+see: 30, 266, 11
+lessons: Knowing God's Will
+
+## 69 Grieving the Holy Spirit
+def: To grieve the Holy Spirit is to cause Him sorrow by sin in a believer's life. It does not drive Him away, but it hinders fellowship and blessing until the sin is confessed.
+main: Ephesians 4:30-32
+word: G3076 | Ephesians 4:30 | lupeo, to make sorrowful. Grieve not the holy Spirit of God.
+ot: Isaiah 63:10; Psalm 78:40
+nt: Ephesians 4:25-32; 1 John 1:9; 1 Thessalonians 4:7-8
+[F] Sin grieves Him | Ephesians 4:30
+Lying, anger, stealing and corrupt talk grieve the Spirit.
+[F] Confession restores | 1 John 1:9
+If we confess, He is faithful to forgive and cleanse.
+[I] Sins of the tongue and temper | Ephesians 4:29-31
+The context lists bitterness, wrath, clamour and evil speaking.
+[I] Put on instead | Ephesians 4:32
+Be kind, tenderhearted, forgiving.
+[A] Grieved but not gone | Ephesians 4:30
+In the same verse: sealed unto the day of redemption. Grieving affects fellowship, not salvation.
+ex: Israel vexed His holy Spirit in the wilderness (Isaiah 63:10).
+wrong: Grieving the Spirit means losing salvation. | Ephesians 4:30
+fix: He still seals unto redemption.
+wrong: Small sins do not matter. | Ephesians 4:29
+fix: Even corrupt words grieve Him.
+apply: Keep short accounts with God; confess quickly and make things right with people.
+end: The Spirit loves us enough to be grieved by our sin. Walk so as to bring Him joy.
+see: 70, 99, 262
+lessons: Taming the Tongue
+
+## 70 Quenching the Holy Spirit
+def: To quench the Spirit is to resist or suppress His work, like putting out a fire, by refusing His leading, despising His word or stopping His work in ourselves and others.
+main: 1 Thessalonians 5:19-21
+word: G4570 | 1 Thessalonians 5:19 | sbennumi, to extinguish, quench. Quench not the Spirit.
+ot: Leviticus 6:13; Jeremiah 20:9
+nt: Acts 7:51; 1 Thessalonians 5:16-22; 2 Timothy 1:6
+[F] Do not put out the fire | 1 Thessalonians 5:19
+Saying no to the Spirit's prompting quenches Him.
+[F] Despise not prophesyings | 1 Thessalonians 5:20
+Treating God's word lightly quenches His work.
+[I] Stir up the gift | 2 Timothy 1:6
+Timothy was told to fan into flame what God gave him.
+[I] Prove all things | 1 Thessalonians 5:21
+Not quenching is not believing everything; test all and hold the good.
+[A] Grieving and quenching | Ephesians 4:30; 1 Thessalonians 5:19
+Grieving is doing what He forbids; quenching is refusing what He wants. Both hinder a believer's life.
+ex: Jeremiah tried to stop speaking but the word was like fire in his bones (Jeremiah 20:9).
+wrong: Quenching the Spirit means questioning strange manifestations. | 1 Thessalonians 5:21; 1 John 4:1
+fix: Testing is commanded in the next verse.
+wrong: Only preachers can quench the Spirit. | 1 Thessalonians 5:19
+fix: The command is to all believers.
+apply: When the Spirit prompts you to witness, give or apologise, obey quickly.
+end: Keep the fire burning by saying yes to God.
+see: 69, 65, 249
+lessons: Being Filled with the Spirit
+
+## 71 The Blasphemy Against the Holy Spirit
+def: The blasphemy against the Holy Spirit was the sin of the Pharisees who saw Christ's works done by the Spirit and deliberately said they were done by Satan. Jesus said it would never be forgiven. A person worried that he has committed it shows he has not.
+main: Matthew 12:22-32; Mark 3:28-30
+word: G988 | Matthew 12:31 | blasphemia, slander, blasphemy. The blasphemy against the Holy Ghost shall not be forgiven.
+ot: Numbers 15:30-31
+nt: Matthew 12:22-32; Mark 3:22-30; Luke 12:10; John 3:18; John 3:36; 1 John 1:9
+[F] All sin can be forgiven | Matthew 12:31; 1 John 1:9
+All manner of sin and blasphemy shall be forgiven unto men, except this one.
+[F] What they did | Mark 3:22; Mark 3:30
+They said, He hath an unclean spirit.
+[I] A hardened rejection | Matthew 12:24-28
+They knew the work was of God and called it devilish, rejecting the clearest light.
+[I] Today the unforgivable state is unbelief | John 3:18; John 3:36
+Anyone who dies refusing Christ is never forgiven.
+[A] Can it happen today? | Mark 3:28-30; Matthew 12:28
+Many Baptist teachers hold it was tied to Christ's personal ministry on earth. Either way, no one who comes to Christ will be turned away (John 6:37).
+ex: The healing of a blind and dumb demoniac that the Pharisees credited to Beelzebub.
+wrong: I sinned badly, so I must have committed the unpardonable sin. | John 6:37; 1 John 1:9
+fix: Him that cometh to me I will in no wise cast out.
+wrong: Questioning a preacher's claims is blasphemy against the Spirit. | 1 John 4:1
+fix: Testing claims is commanded.
+apply: If you fear you are beyond forgiveness, come to Christ now. Warn others not to harden their hearts.
+end: The only sin God will not forgive is the one that refuses His forgiveness to the end.
+see: 60, 99, 125
+lessons: How to Be Saved
+
+## 72 Walking in the Spirit
+def: Walking in the Spirit is the daily Christian life lived step by step in dependence on the Holy Spirit, obeying His word, so that the believer does not fulfil the desires of the flesh.
+main: Galatians 5:16-25; Romans 8:4-6
+word: G4043 | Galatians 5:16 | peripateo, to walk about, conduct life. Walk in the Spirit.
+word: G4748 | Galatians 5:25 | stoicheo, to walk in line, keep in step. Let us also walk in the Spirit.
+ot: Micah 6:8; Genesis 5:24; Amos 3:3
+nt: Romans 8:1-14; Galatians 5:16-25; Ephesians 5:15-18; Colossians 2:6; 1 John 1:7
+[F] Step by step | Galatians 5:16
+Walking is daily and ordinary; it is how we live, not a big event.
+[F] Two desires | Galatians 5:17
+The flesh and the Spirit are contrary; the believer chooses which to follow.
+[I] Mind on the Spirit | Romans 8:5-6
+To be spiritually minded is life and peace.
+[I] Keep in step | Galatians 5:25
+If we live in the Spirit, let us also walk in the Spirit.
+[A] Not under law | Galatians 5:18; Romans 8:4
+Walking by the Spirit fulfils the righteousness of the law without putting the believer under the law.
+ex: Enoch walked with God (Genesis 5:24). Can two walk together except they be agreed?
+wrong: Walking in the Spirit means living by feelings. | Colossians 3:16; Psalm 119:105
+fix: The Spirit leads by the word.
+wrong: Christians cannot help sinning, so it does not matter. | Galatians 5:16; Romans 6:12-14
+fix: Walk in the Spirit and you shall not fulfil the lust of the flesh.
+apply: Begin each day yielding to God, and when you stumble, confess and keep walking.
+end: The Spirit-led life is a walk, not a leap. Step by step, He makes us like Christ.
+see: 65, 66, 100
+lessons: Being Filled with the Spirit; Christian Character

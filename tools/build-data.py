@@ -171,7 +171,7 @@ def build_theology():
                 txt, _, r = val.partition("|"); last = [txt.strip(), "", refs(r, where)]; cur["x"].append(last)
             elif key == "fix": need(cur["x"], f"{where}: fix: needs a wrong: before it"); cur["x"][-1][1] = val; last = cur["x"][-1]
             elif key == "see": cur["see"] = [int(x) for x in re.findall(r"\d+", val)]; last = None
-            elif key == "lessons": cur["les"] = [int(x) for x in re.findall(r"\d+", val)]; last = None
+            elif key == "lessons": cur["les"] = [x.strip() for x in val.split(";") if x.strip()]; last = None
             else: k = {"apply": "app"}.get(key, key); cur[k] = val; last = k
         else:
             # a line that continues the field or point above
@@ -181,7 +181,7 @@ def build_theology():
             else: raise SystemExit(f"{where}: cannot tell what this line belongs to")
     nums = [r["n"] for r in rows]
     need(len(set(nums)) == len(nums), "db/theology.txt: a lesson number is used twice")
-    t = (root / "data/lessons.js").read_text(encoding="utf-8"); lessons = {x[0] for x in json.JSONDecoder().raw_decode(t, t.index("const LESSONS=") + 14)[0]}
+    t = (root / "data/lessons.js").read_text(encoding="utf-8"); lessons = {x[1]: x[0] for x in json.JSONDecoder().raw_decode(t, t.index("const LESSONS=") + 14)[0]}
     for r in rows:
         w = f"theology {r['n']} {r['t']}"
         for k in ("def", "main", "ot", "nt", "app", "end"): need(r[k], f"{w}: missing {k}")
@@ -190,7 +190,8 @@ def build_theology():
         need(r["x"] and all(x[0] and x[1] for x in r["x"]), f"{w}: needs wrong: and fix: pairs")
         need(r["see"], f"{w}: needs see: links")
         for s in r["see"]: need(s in title and s != r["n"], f"{w}: see {s} is not in theology-list.txt")
-        for s in r["les"]: need(s in lessons, f"{w}: lesson {s} does not exist")
+        for s in r["les"]: need(s in lessons, f"{w}: no lesson titled '{s}' in db/lessons.txt")
+        r["les"] = [lessons[s] for s in r["les"]]
         r["p"].sort(key=lambda p: "FIA".index(p[0]))
     rows.sort(key=lambda r: r["n"])
     done = [sum(1 for r in rows if r["c"] == i) for i in range(len(cats))]
