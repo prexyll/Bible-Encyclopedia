@@ -34,13 +34,20 @@ function viewReadingCalendar(el,[date]){
     '<h2>'+selected.category+' · Week '+selected.week+'</h2><p><strong>'+readingIso(selected)+'</strong></p>'+
     (selected.extra?'<p class="hint">Extra year-end day: Week 52 reading repeated. The original plan contains 364 assignments.</p>':'')+
     '<p class="reading-assignment">'+esc(assignment.label)+'</p>'+
-    '<button id="reading-open">Read all assigned chapters</button>'+
-    '<div id="reading-scripture" aria-live="polite"></div>'+
+    '<button id="reading-open">Read all assigned chapters</button> <button id="reading-all-weeks" type="button">Show all 52 weeks</button>'+
+    '<div id="reading-scripture" aria-live="polite"></div><div id="reading-weeks" hidden></div>'+
     '<p class="hint">52 Week Bible Reading Plan © Michael Coley (1995–2009). Used with permission. Source: Bible-Reading.com.</p></div>';
   el.querySelector('#reading-prev').onclick=()=>location.hash='#/reading/'+readingIso(readingMove(selected,-1));
   el.querySelector('#reading-next').onclick=()=>location.hash='#/reading/'+readingIso(readingMove(selected,1));
   el.querySelector('#reading-today').onclick=()=>location.hash='#/reading/'+readingIso(current);
   el.querySelector('#reading-date').onchange=e=>{if(e.target.value)location.hash='#/reading/'+e.target.value;};
+  el.querySelector('#reading-all-weeks').onclick=()=>{
+   const list=el.querySelector('#reading-weeks'),button=el.querySelector('#reading-all-weeks');
+   list.hidden=!list.hidden;button.textContent=list.hidden?'Show all 52 weeks':'Hide all 52 weeks';
+   if(!list.hidden&&!list.childElementCount){
+    list.innerHTML='<h2>Full 52-week schedule</h2><div class="reading-week-list">'+READING_PLAN_52.map((week,i)=>'<section><h3>Week '+(i+1)+'</h3>'+week.map((reading,day)=>'<p><strong>'+READING_WEEKDAYS[day]+':</strong> '+esc(readingAssignment(reading).label)+'</p>').join('')+'</section>').join('')+'</div>';
+   }
+  };
   el.querySelector('#reading-open').onclick=async()=>{
    const button=el.querySelector('#reading-open'),target=el.querySelector('#reading-scripture');
    button.disabled=true;target.innerHTML='<p>Loading KJV Scripture…</p>';
