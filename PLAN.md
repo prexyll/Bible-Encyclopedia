@@ -247,7 +247,7 @@ No personal reading progress.
 No completion checkboxes.
 No login or accounts.
 
-Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library; verify permission to republish its exact schedule before importing it.
+Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library. Owner confirmed permission to reproduce its schedule publicly on 2026-12-20. The source credits Michael Coley (1995–2009) and says Used With Permission; retain visible attribution and source URL. Preserve the exact 52-by-7 reading assignments.
 
 PHASE 7 — COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
 
