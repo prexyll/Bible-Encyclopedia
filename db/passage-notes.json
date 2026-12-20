@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "description": "Original Scripture study notes. Primary and related references are KJV reference strings; resolve to book/chapter/verse ranges using the existing reader reference parser. Draft content; not yet connected to reader. Topic labels are not verified theology IDs.",
+  "notes": [
+    {
+      "id": "justification-faith",
+      "title": "Justification by faith",
+      "primary": "Romans 4:3-5",
+      "related": [
+        "Romans 3:24-26",
+        "Romans 5:1",
+        "Galatians 2:16"
+      ],
+      "explanation": "God declares the believer righteous through faith rather than on the basis of personal works. Abraham illustrates this principle before the giving of the Mosaic law.",
+      "topic": "Justification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "peace-with-god",
+      "title": "Peace with God",
+      "primary": "Romans 5:1",
+      "related": [
+        "Romans 5:8-11",
+        "John 14:27"
+      ],
+      "explanation": "Justification establishes peace with God through Jesus Christ. This reconciled relationship is distinct from the changing feelings of peace experienced in daily life.",
+      "topic": "Justification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "faith-hearing",
+      "title": "Faith and hearing Scripture",
+      "primary": "Romans 10:17",
+      "related": [
+        "Romans 10:8-15",
+        "1 Peter 1:23-25"
+      ],
+      "explanation": "The Gospel must be communicated so that people can hear and believe. The emphasis is on the message of Christ rather than the merit of the messenger.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "new-birth",
+      "title": "The necessity of the new birth",
+      "primary": "John 3:3-8",
+      "related": [
+        "John 1:12-13",
+        "2 Corinthians 5:17",
+        "Ephesians 2:1-5"
+      ],
+      "explanation": "Jesus distinguishes physical birth from birth by the Spirit. Religious improvement cannot replace the spiritual life God gives to those who receive Christ.",
+      "topic": "Regeneration",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "grace-works",
+      "title": "Grace and good works",
+      "primary": "Ephesians 2:8-10",
+      "related": [
+        "Romans 4:5",
+        "Titus 3:5-8"
+      ],
+      "explanation": "Salvation is God's gift received through faith, not a reward earned by works. Good works belong to the life that follows salvation.",
+      "topic": "Salvation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sanctification-word",
+      "title": "Sanctification through truth",
+      "primary": "John 17:17-19",
+      "related": [
+        "2 Timothy 2:21",
+        "2 Corinthians 7:1",
+        "Psalm 119:9"
+      ],
+      "explanation": "Christ prays that His disciples be set apart through God's truth. Separation from evil is accompanied by dedication to God's service.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "adoption",
+      "title": "Adoption and access to the Father",
+      "primary": "Romans 8:15-17",
+      "related": [
+        "Galatians 4:4-7",
+        "Ephesians 1:5",
+        "Romans 8:23"
+      ],
+      "explanation": "Believers receive the standing of children and heirs through Christ. Romans also looks forward to the redemption of the body, showing the future completion of this hope.",
+      "topic": "Adoption",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "blood-atonement",
+      "title": "Blood and atonement under the law",
+      "primary": "Leviticus 17:11",
+      "related": [
+        "Hebrews 9:22",
+        "Hebrews 10:4"
+      ],
+      "explanation": "God appointed blood for atonement upon the altar. The sacrificial system points toward the need for Christ's effective offering; animal blood could not finally remove sins.",
+      "topic": "Atonement",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "propitiation",
+      "title": "Christ's blood and God's righteousness",
+      "primary": "Romans 3:24-26",
+      "related": [
+        "Romans 5:9",
+        "Colossians 1:14",
+        "Hebrews 9:15"
+      ],
+      "explanation": "Paul connects redemption, faith and Christ's blood with God's righteousness. God remains just while justifying the believer because salvation rests upon Christ's sacrifice.",
+      "topic": "Atonement",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "eternal-redemption",
+      "title": "Eternal redemption through Christ",
+      "primary": "Hebrews 9:11-15",
+      "related": [
+        "Hebrews 10:10-14",
+        "1 Peter 1:18-19"
+      ],
+      "explanation": "Unlike the repeated sacrifices of the former priesthood, Christ entered by His own blood and obtained eternal redemption. His offering is sufficient and does not need repetition.",
+      "topic": "Redemption",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "reconciliation",
+      "title": "Reconciled through Christ's death",
+      "primary": "Romans 5:8-11",
+      "related": [
+        "Hebrews 2:17-18",
+        "2 Corinthians 5:18-21"
+      ],
+      "explanation": "God demonstrated His love while we were sinners. Through Christ's death believers are reconciled to God, and His risen life grounds their hope.",
+      "topic": "Reconciliation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "precious-blood",
+      "title": "The price of redemption",
+      "primary": "1 Peter 1:18-19",
+      "related": [
+        "Acts 20:28",
+        "Ephesians 1:7"
+      ],
+      "explanation": "Peter contrasts perishable wealth with the precious blood of Christ, the spotless Lamb. Redemption cannot be purchased by human wealth or inherited religious customs.",
+      "topic": "Redemption",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    }
+  ]
+}
