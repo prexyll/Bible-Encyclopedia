@@ -41,11 +41,12 @@ const Presentation = (() => {
     // Walk semantic sections once. Never collect nested headings and paragraphs twice.
     let heading=title;
     const container=page;
-    const sections=[...container.querySelectorAll('h2,.lpt,.quote,p.lead,p:not(.hint):not(.meta)')];
+    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2')];
     for(const el of sections){
       if(el.closest('.lpt')&&el!==el.closest('.lpt'))continue;
       if(el.closest('.quote')&&el!==el.closest('.quote'))continue;
-      if(el.closest('.mis,.wcard,.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;
+      if(el.closest('.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;
+      if(el.closest('.wcard,.mis')&&el!==el.closest('.wcard,.mis'))continue;
       if(el.matches('h2')){
         heading=textOnly(el);
         if(heading)result.push({title:heading,html:'',kind:'section'});
@@ -54,10 +55,23 @@ const Presentation = (() => {
         if(h){heading=h;result.push({title:h,html:'',kind:'section'});}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
+      }else if(el.matches('.wcard')){
+        const word=el.querySelector('.orig')?.textContent?.trim()||'Original-language word';
+        const strong=el.querySelector('a[href^="#/words/"]')?.textContent?.trim()||'';
+        const transliteration=el.querySelector('i')?.textContent?.trim()||'';
+        emit(heading,[word,transliteration,strong].filter(Boolean).join(' — '));
+        for(const p of el.querySelectorAll('p')){
+          if(p.querySelector('.orig'))continue;
+          emit(heading,textOnly(p));
+        }
+        await scripture(el);
+      }else if(el.matches('.mis')){
+        for(const p of el.querySelectorAll('p'))emit(heading,textOnly(p));
+        for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
       }else if(el.matches('.quote')){
         await scripture(el);
       }else if(el.matches('p')){
-        if(el.closest('.quote,.lpt'))continue;
+        if(el.closest('.quote,.lpt,.wcard,.mis'))continue;
         emit(heading,textOnly(el));
       }
     }
