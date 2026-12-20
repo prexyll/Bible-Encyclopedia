@@ -10,7 +10,7 @@ document.addEventListener('click',event=>{
  const holder=verse.closest('[data-verse]');
  const passage=refFromData(holder.dataset.verse);
  const marker=verse.querySelector('sup')?.textContent?.trim()||'';
- const match=marker.match(/^(?:(\\d+):)?(\\d+)$/);
+ const match=marker.match(/^(?:(\d+):)?(\d+)$/);
  if(!match)return;
  const chapter=match[1]?Number(match[1]):passage.c;
  const number=Number(match[2]);
