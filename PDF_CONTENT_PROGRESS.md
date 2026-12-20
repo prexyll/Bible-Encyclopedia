@@ -264,3 +264,6 @@ Total 852 pages. No reliable page-by-page completion ledger exists yet. Do not m
 
 ## Owner decision — original PDF storage (2026-12-20)
 Do not upload or commit any of the four original PDFs to the encyclopedia repository. Keep only original study content, source inventory and progress records in GitHub. The PDFs remain in the owner's possession / original conversation attachments; their future availability is not guaranteed. Codex, Claude or ChatGPT must request access to the original PDFs when needed for further source review. Do not treat the existing notes as a complete substitute for the PDFs.
+
+## v100 reader integration — owner requested
+Connected 228 English draft notes through data/passage-notes.js (generated from JSON), loaded by index.html and included in service worker core. js/core.js versePanel uses native collapsed details sections, study notes first, lessons second, then Strong's and existing reference sections; prophecy and terms retained when present. Matching uses existing parseRef/covers for first selected verse. Related references clickable. English fallback labelled in TL/CEB. Browser visual verification and full reference validation remain pending; regenerate JS when JSON changes. Version 100 review branch only, coordinate version on eventual integration.
