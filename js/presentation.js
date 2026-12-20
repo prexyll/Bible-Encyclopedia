@@ -79,7 +79,7 @@ const Presentation = (() => {
   }
   function verseSlide(ref,items){
     const html=items.map(v=>'<p><sup>'+v.c+':'+v.v+'</sup> '+esc(v.t)+'</p>').join('');
-    return {title:refName(ref)+' · '+edition,html,kind:'verse',ref};
+    return {title:refName(ref)+' · '+edition,html,kind:'verse',ref,firstVerse:items[0]?.c+':'+items[0]?.v};
   }
   function show(){
     if(!slides.length)return;
@@ -98,7 +98,7 @@ const Presentation = (() => {
     root.querySelector('[data-present-play]').textContent=timer?'Pause':'Play';
   }
   function move(delta){index=Math.max(0,Math.min(slides.length-1,index+delta));show();if(timer&&index===slides.length-1)stop();}
-  function close(keep=false){stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
+  function close(keep=false){if(!keep)++buildRevision;stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
   async function open(){
     if(!available()||!isLesson())return;
     gospelEventIndex=null;origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
@@ -108,7 +108,7 @@ const Presentation = (() => {
   }
   async function changeEdition(value){
     if(!['KJV','ADB','BUGNA'].includes(value)||value===edition)return;
-    const old=slides[index], oldIndex=index, oldLength=slides.length;
+    const old=slides[index], oldIndex=index;
     edition=value;stop();paper.textContent='Loading Scripture translation…';
     const revision=++buildRevision;
     if(gospelEventIndex!==null){await presentGospelEvent(gospelEventIndex,{preserveSlide:true,revision});return;}
@@ -145,8 +145,10 @@ const Presentation = (() => {
     if(currentRevision!==buildRevision)return;
     slides=nextSlides;
     if(prior?.ref){
-      const match=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref));
-      index=match>=0?match:Math.min(priorIndex,slides.length-1);
+      const priorVerse=prior.firstVerse;
+      const match=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref)&&slide.firstVerse===priorVerse);
+      const fallback=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref));
+      index=match>=0?match:fallback>=0?fallback:Math.min(priorIndex,slides.length-1);
     }else index=preserveSlide?Math.min(priorIndex,slides.length-1):0;
     show();
   }
