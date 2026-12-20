@@ -1,6 +1,6 @@
 // Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false;
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='';
   const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -13,8 +13,8 @@ const Presentation = (() => {
   }
   async function build(){
     const page=document.querySelector('#view .page');if(!page)return [];
-    const title=textOnly(page.querySelector('h1')||page);
-    const result=[{title,html:'<h2>'+esc(title)+'</h2>',kind:'title'}];
+    const title=textOnly(page.querySelector('h1')||page);lessonTitle=title;
+    const result=[{title,html:'',kind:'title'}];
     const emit=(heading,body)=>{
       if(!body)return;
       for(const part of chunks(body,420))result.push({title:heading,html:'<p>'+esc(part)+'</p>',kind:'point'});
@@ -48,10 +48,10 @@ const Presentation = (() => {
       if(el.closest('.mis,.wcard,.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;
       if(el.matches('h2')){
         heading=textOnly(el);
-        if(heading)result.push({title:heading,html:'<h2>'+esc(heading)+'</h2>',kind:'section'});
+        if(heading)result.push({title:heading,html:'',kind:'section'});
       }else if(el.matches('.lpt')){
         const h=textOnly(el.querySelector('h2,h3')||el);
-        if(h){heading=h;result.push({title:h,html:'<h2>'+esc(h)+'</h2>',kind:'section'});}
+        if(h){heading=h;result.push({title:h,html:'',kind:'section'});}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
       }else if(el.matches('.quote')){
@@ -69,7 +69,14 @@ const Presentation = (() => {
   }
   function show(){
     if(!slides.length)return;
-    const slide=slides[index];paper.innerHTML=(slide.kind==='title'||slide.kind==='section')?slide.html:'<h2>'+esc(slide.title)+'</h2>'+slide.html;
+    const slide=slides[index];
+    const opening=slide.kind==='title'||slide.kind==='section';
+    paper.classList.toggle('presentation-opening',opening);
+    paper.innerHTML=opening
+      ? '<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1></div>'
+      : '<div class="presentation-lesson-title">'+esc(lessonTitle)+'</div>'+
+        '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
+    paper.scrollTop=0;
     label.textContent=(index+1)+' / '+slides.length;
     root.querySelector('[data-present-prev]').disabled=index===0;
     root.querySelector('[data-present-next]').disabled=index===slides.length-1;
