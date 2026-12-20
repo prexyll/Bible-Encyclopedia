@@ -6917,3 +6917,489 @@ apply: Name someone you need to forgive, choose to release them before God today
 end: Forgiven people forgive. Forgiveness frees the heart from bitterness and shows the world the gospel of grace.
 see: 99, 242, 263
 lessons: What Real Love Is
+
+## 256 Biblical Contentment
+def: Contentment is a settled satisfaction in God and His provision, whatever our circumstances, learned through trusting Christ. It is not laziness or lack of ambition, but freedom from covetousness and complaining.
+main: Philippians 4:11-13; 1 Timothy 6:6-8; Hebrews 13:5
+word: G842 | Philippians 4:11 | autarkes, self-sufficient, satisfied, translated content. I have learned to be content.
+word: G841 | 1 Timothy 6:6 | autarkeia, sufficiency, contentment. Godliness with contentment is great gain.
+ot: Psalm 16:5-6; Psalm 23:1; Proverbs 15:16; Proverbs 30:8-9; Ecclesiastes 5:10
+nt: Luke 3:14; Luke 12:15; Philippians 4:11-13; Philippians 4:19; 1 Timothy 6:6-10; Hebrews 13:5
+[F] Learned, not natural | Philippians 4:11
+Paul said I have learned to be content in whatever state I am. Contentment grows through experience with God.
+[F] Godliness with contentment | 1 Timothy 6:6-8
+Godliness with contentment is great gain; having food and raiment let us be therewith content.
+[I] Through Christ | Philippians 4:12-13
+Paul knew how to be abased and to abound, and could do all things through Christ who strengthened him.
+[I] Free from covetousness | Hebrews 13:5; Luke 12:15
+Let your conversation be without covetousness, for He hath said, I will never leave thee. Life is not in abundance of things.
+[A] The danger of riches | 1 Timothy 6:9-10; Proverbs 30:8-9
+They that will be rich fall into temptation, and the love of money is the root of all evil. Agur prayed for neither poverty nor riches.
+ex: Paul wrote of contentment from a Roman prison (Philippians 1:13; Philippians 4:11). Israel complained in the wilderness despite God's daily manna (Numbers 11:4-6).
+wrong: Contentment means never trying to improve your situation. | Proverbs 6:6-8; 2 Thessalonians 3:10
+fix: Scripture praises diligent work. Contentment rests in God while working faithfully, without covetous craving.
+wrong: I will be content when I have enough. | Ecclesiastes 5:10; Luke 12:15
+fix: He that loveth silver shall not be satisfied with silver. Contentment comes from God, not from more.
+apply: Thank God daily for specific provisions, stop comparing yourself with others, and give generously.
+end: Contentment is a secret learned in Christ. Those who have Him have enough.
+see: 257, 240, 241
+lessons: Giving to God; Overcoming Worry, Fear and Sadness
+
+## 257 Biblical Stewardship
+def: Stewardship is managing everything God has entrusted to us, including life, time, body, talents, money, the gospel and creation, for His glory, knowing we will give account. God owns all; we are managers.
+main: 1 Corinthians 4:2; Psalm 24:1; 1 Peter 4:10
+word: G3623 | 1 Corinthians 4:2 | oikonomos, a household manager, steward. It is required in stewards.
+word: G4103 | 1 Corinthians 4:2 | pistos, trustworthy, faithful. That a man be found faithful.
+ot: Genesis 2:15; 1 Chronicles 29:11-14; Psalm 24:1; Psalm 90:12; Haggai 2:8
+nt: Matthew 25:14-30; Luke 12:42-48; Luke 16:10-12; 1 Corinthians 4:1-2; 1 Corinthians 6:19-20; Ephesians 5:15-16; Colossians 3:23-24; 1 Peter 4:10
+[F] God owns everything | Psalm 24:1; Haggai 2:8
+The earth is the LORD's and the fulness thereof. The silver and gold are His. We own nothing outright.
+[F] Faithful stewards | 1 Corinthians 4:2
+It is required in stewards that a man be found faithful, not famous or rich.
+[I] Talents and accounting | Matthew 25:14-30
+The master gave talents and later reckoned with his servants. Faithful use was rewarded; burying the talent was judged.
+[I] Time and body | Ephesians 5:15-16; 1 Corinthians 6:19-20
+Redeem the time, and glorify God in your body, which belongs to Him.
+[A] Faithful in little | Luke 16:10-12
+He that is faithful in that which is least is faithful also in much. God tests us with small things and money before greater trust.
+ex: Joseph managed Potiphar's house, then the prison, then Egypt faithfully (Genesis 39:4; Genesis 39:22; Genesis 41:41). David gave gladly, saying, all things come of thee (1 Chronicles 29:14).
+wrong: Stewardship is only about money. | 1 Peter 4:10; Ephesians 5:16
+fix: It covers gifts, time, body and the gospel, as well as money.
+wrong: What I earn is mine to use as I wish. | 1 Chronicles 29:14; Deuteronomy 8:17-18
+fix: God gives power to get wealth, and all things come of Him.
+apply: Review how you use your time, money and gifts this month, and adjust one area to serve God better.
+end: Everything belongs to God. Faithful stewards hear, Well done, thou good and faithful servant.
+see: 151, 152, 265
+lessons: Giving to God
+
+## 258 Christian Liberty
+def: Christian liberty is the believer's freedom in Christ from the law's condemnation and from man-made rules for acceptance with God. It is not freedom to sin; it is used in love, limited by Scripture and by care not to cause a weaker brother to stumble.
+main: Galatians 5:1; Galatians 5:13; 1 Corinthians 8:9; Romans 14:13
+word: G1657 | Galatians 5:13 | eleutheria, freedom, liberty. Ye have been called unto liberty.
+word: G4348 | 1 Corinthians 8:9 | proskomma, an obstacle, translated stumblingblock. Lest this liberty become a stumblingblock.
+ot: Psalm 119:45; Isaiah 61:1
+nt: John 8:32-36; Romans 6:18; Romans 14:1-23; 1 Corinthians 6:12; 1 Corinthians 8:1-13; 1 Corinthians 10:23-33; Galatians 5:1; Galatians 5:13-14; Colossians 2:16-23; 1 Peter 2:16
+[F] Free in Christ | Galatians 5:1; John 8:36
+Stand fast in the liberty wherewith Christ hath made us free. The Son makes free indeed.
+[F] Not licence | Galatians 5:13; 1 Peter 2:16
+Use not liberty for an occasion to the flesh; do not use it as a cloak of maliciousness.
+[I] Not everything helps | 1 Corinthians 6:12; 1 Corinthians 10:23
+All things are lawful, but not all things are expedient or edify. Liberty asks what helps.
+[I] Care for the weak | Romans 14:13; 1 Corinthians 8:9-13
+Do not put a stumblingblock in a brother's way. Paul would give up meat rather than make a brother fall.
+[A] Freedom from man's rules | Colossians 2:16-23
+Let no man judge you in meat or holy days; touch not, taste not rules have a show of wisdom but no power against the flesh.
+ex: Paul refused to circumcise Titus to protect the gospel (Galatians 2:3-5), but circumcised Timothy to open doors (Acts 16:3).
+wrong: Liberty means I can do anything I want. | Galatians 5:13; 1 Corinthians 6:12
+fix: Liberty is freedom to serve in love, not to indulge the flesh or be brought under any power.
+wrong: Every personal standard I keep must be required of all. | Romans 14:3-5
+fix: In doubtful things let every man be fully persuaded and do not judge another's servant.
+apply: Before using a liberty, ask whether it honours Christ, helps you, and protects weaker believers.
+end: Christ made us free to love and serve. Liberty guided by love glorifies God.
+see: 227, 259, 156
+lessons: Separation from Compromise
+
+## 259 Christian Responsibility
+def: Christian responsibility covers the duties believers have toward God, family, church, employers, government and neighbours: to obey, serve, work diligently, bear burdens, pay what is owed, and be a good witness, answering to God for all.
+main: Romans 14:12; Galatians 6:2-5; Colossians 3:23-24
+word: G3784 | Romans 15:1 | opheilo, to owe, be bound, translated ought. We then that are strong ought to bear the infirmities of the weak.
+word: G941 | Galatians 6:2 | bastazo, to carry, bear. Bear ye one another's burdens.
+ot: Micah 6:8; Proverbs 3:27; Ezekiel 3:17-18
+nt: Romans 13:1-8; Romans 14:12; Romans 15:1-2; Galatians 6:2-10; Ephesians 6:5-9; Colossians 3:23-24; 1 Thessalonians 4:11-12; 2 Thessalonians 3:10-12; 1 Timothy 5:8; James 4:17
+[F] Accountable to God | Romans 14:12
+Paul says every one of us shall give account of himself to God. No one else can answer for us.
+[F] Bear burdens | Galatians 6:2
+Bear ye one another's burdens, and so fulfil the law of Christ.
+[I] Work as unto the Lord | Colossians 3:23-24; Ephesians 6:5-7
+Workers serve their employers heartily as to the Lord, knowing they will receive the reward from Him.
+[I] Provide for family | 1 Timothy 5:8; 2 Thessalonians 3:10
+If any provide not for his own, he has denied the faith; if any would not work, neither should he eat.
+[A] Each his own load | Galatians 6:2; Galatians 6:5
+We bear one another's heavy burdens, yet every man shall bear his own load of responsibility before God.
+ex: Nehemiah's builders each repaired the wall near his own house (Nehemiah 3:28). Paul worked with his own hands to be an example (2 Thessalonians 3:8-9).
+wrong: Being spiritual means ignoring practical duties. | 1 Timothy 5:8; 2 Thessalonians 3:10-12
+fix: Scripture calls believers to work, provide, pay and serve faithfully.
+wrong: Others are responsible for my choices. | Romans 14:12; Ezekiel 18:20
+fix: Every one of us shall give account of himself to God, and the soul that sinneth, it shall die.
+apply: List your responsibilities to family, church and work, and ask God to help you keep each faithfully.
+end: Believers answer to God in every area. Faithful responsibility adorns the gospel.
+see: 257, 91, 157
+lessons: Marks of a Faithful Christian
+
+## 260 Trials and Suffering
+def: Trials and suffering come to every believer in a fallen world. God uses them to test and strengthen faith, produce patience and maturity, make us like Christ, comfort others and bring glory to Him. He gives grace in every trial and will end all suffering in glory.
+main: James 1:2-4; Romans 8:18; 1 Peter 1:6-7; 2 Corinthians 4:17
+word: G3986 | James 1:2 | peirasmos, a trial, testing, translated temptations. When ye fall into divers temptations.
+word: G5281 | James 1:3 | hupomone, endurance, translated patience. The trying of your faith worketh patience.
+ot: Genesis 50:20; Job 1:20-22; Job 23:10; Psalm 34:19; Psalm 119:71; Isaiah 43:2
+nt: John 16:33; Romans 5:3-5; Romans 8:18; Romans 8:28; 2 Corinthians 1:3-4; 2 Corinthians 4:16-18; 2 Corinthians 12:7-10; James 1:2-4; 1 Peter 1:6-7; 1 Peter 4:12-13; 1 Peter 5:10
+[F] Expect trials | John 16:33; 1 Peter 4:12
+In the world ye shall have tribulation; think it not strange concerning the fiery trial.
+[F] Not alone | Isaiah 43:2
+God promises, When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee.
+[I] Faith tested like gold | 1 Peter 1:6-7; Job 23:10
+Trials prove faith more precious than gold; when He has tried me, I shall come forth as gold.
+[I] Comfort to comfort others | 2 Corinthians 1:3-4
+God comforts us in all our tribulation, that we may comfort others.
+[A] Light affliction, eternal glory | 2 Corinthians 4:17-18; Romans 8:18
+Our light affliction, which is but for a moment, works an eternal weight of glory. Suffering is not wasted.
+ex: Job lost everything yet blessed God (Job 1:21). Joseph said, Ye thought evil, but God meant it unto good (Genesis 50:20). Paul's thorn taught him that God's grace is sufficient.
+wrong: Suffering always means God is punishing sin. | John 9:2-3; Job 42:7
+fix: Jesus said the blind man's condition was not because of his sin, and God rebuked Job's friends.
+wrong: Faithful Christians do not suffer. | 2 Timothy 3:12; John 16:33
+fix: All that will live godly in Christ Jesus shall suffer persecution.
+apply: In trials, pray, hold to God's promises, ask what He is teaching, and use your experience to comfort others.
+end: God brings His children through trials, shaping them for glory. Suffering is temporary; glory is eternal.
+see: 261, 31, 267
+lessons: God Is Faithful in Trials
+
+## 261 Chastening of the Lord
+def: Chastening is God's loving discipline of His children, correcting sin and training them in holiness. It proves they are true sons, it is never punishment to pay for sin, and it yields the peaceable fruit of righteousness to those who are trained by it.
+main: Hebrews 12:5-11; Proverbs 3:11-12; Revelation 3:19
+word: G3809 | Hebrews 12:5 | paideia, child training, discipline, translated chastening.
+word: G3811 | Hebrews 12:6 | paideuo, to train a child, chasten. Whom the Lord loveth He chasteneth.
+ot: Deuteronomy 8:5; 2 Samuel 7:14; Psalm 94:12; Psalm 119:67; Psalm 119:71; Proverbs 3:11-12
+nt: 1 Corinthians 11:30-32; Hebrews 12:5-11; James 5:15-16; Revelation 3:19
+[F] Proof of love | Hebrews 12:6; Revelation 3:19
+Whom the Lord loveth He chasteneth; as many as I love, I rebuke and chasten.
+[F] Proof of sonship | Hebrews 12:7-8
+If ye be without chastisement, then are ye bastards, and not sons. God disciplines His own children.
+[I] Do not despise or faint | Hebrews 12:5
+Despise not the chastening of the Lord, nor faint when thou art rebuked of Him.
+[I] It works good | Hebrews 12:10-11; Psalm 119:71
+God chastens for our profit, that we might be partakers of His holiness. It is good that I have been afflicted.
+[A] Judging ourselves | 1 Corinthians 11:31-32
+If we would judge ourselves, we should not be judged; we are chastened of the Lord, that we should not be condemned with the world.
+ex: David was chastened after his sin with Bathsheba (2 Samuel 12:10-14). Some Corinthians were sick or died for abusing the Lord's Supper (1 Corinthians 11:30).
+wrong: Chastening means God is paying me back to make up for sin. | Romans 8:1; Hebrews 12:10
+fix: Christ paid for sin; chastening is training for our profit, not payment.
+wrong: Every hardship is chastening for some sin. | John 9:3; 2 Corinthians 12:7
+fix: Some trials are for growth or God's glory, not correction of sin.
+apply: When chastened, ask God what He wants to correct, confess quickly, and accept His discipline as love.
+end: God's chastening is a Father's love. It hurts for a time, but it produces righteousness and peace.
+see: 260, 262, 263
+lessons: God Is Faithful in Trials
+
+## 262 Backsliding
+def: Backsliding is a believer's drifting away from close fellowship with God into coldness, worldliness or sin. It does not cancel salvation, but it brings loss of joy, testimony and reward, and God's chastening, until the believer returns.
+main: Jeremiah 3:22; Revelation 2:4-5; Proverbs 14:14
+word: H4878 | Jeremiah 3:22 | meshuwbah, turning away, translated backslidings. I will heal your backslidings.
+word: G863 | Revelation 2:4 | aphiemi, to leave, let go, translated left. Thou hast left thy first love.
+ot: Proverbs 14:14; Jeremiah 2:13; Jeremiah 2:19; Jeremiah 3:12-14; Jeremiah 3:22; Hosea 14:1-4
+nt: Matthew 26:69-75; Luke 15:11-24; Galatians 5:7; 2 Timothy 4:10; Hebrews 3:12-13; Revelation 2:4-5; Revelation 3:15-19
+[F] Leaving first love | Revelation 2:4
+Ephesus worked hard but had left its first love. Backsliding often begins in the heart.
+[F] Filled with his own ways | Proverbs 14:14
+The backslider in heart shall be filled with his own ways, reaping the emptiness of self-will.
+[I] Broken cisterns | Jeremiah 2:13
+God's people forsook the fountain of living waters for broken cisterns that hold no water.
+[I] Lukewarm | Revelation 3:15-17
+Laodicea was neither cold nor hot, rich in its own eyes but poor and blind.
+[A] The way back | Revelation 2:5; Hosea 14:1-2; Jeremiah 3:22
+Remember, repent and do the first works. Return unto the LORD; take with you words. God promises to heal backslidings.
+ex: Demas forsook Paul, having loved this present world (2 Timothy 4:10). Peter denied Christ but was restored (John 21:15-17).
+wrong: A backslider has lost his salvation. | Jeremiah 3:14; John 10:28
+fix: God calls backsliders His children: Turn, O backsliding children, for I am married unto you.
+wrong: Backsliding is not serious if I am still saved. | Hebrews 12:6; 1 Corinthians 3:15
+fix: It brings chastening and loss of reward, and dishonours Christ.
+apply: Notice early signs of drift, such as skipping the word, prayer and church, and return quickly.
+end: God welcomes back His wandering children. The way home is open through confession and repentance.
+see: 263, 261, 95
+lessons: Steps Away from God
+
+## 263 Spiritual Restoration
+def: Spiritual restoration is the return of a backslidden or fallen believer to fellowship with God and usefulness, through confession and repentance, received by God's forgiveness and helped gently by spiritual believers.
+main: Psalm 51:10-13; Galatians 6:1; 1 John 1:9; John 21:15-17
+word: G2675 | Galatians 6:1 | katartizo, to mend, repair, restore. Restore such an one in the spirit of meekness.
+word: H7725 | Psalm 51:12 | shuwb, to bring back, restore. Restore unto me the joy of thy salvation.
+ot: Psalm 23:3; Psalm 51:1-13; Isaiah 1:18; Jeremiah 3:22; Hosea 14:1-4; Joel 2:25
+nt: Luke 15:17-24; Luke 22:31-32; John 21:15-19; 2 Corinthians 2:6-8; Galatians 6:1-2; James 5:19-20; 1 John 1:9
+[F] He restoreth my soul | Psalm 23:3
+David says of the LORD his shepherd, He restoreth my soul. The Good Shepherd brings His wandering sheep back.
+[F] Confession opens the door | 1 John 1:9; Psalm 51:3-4
+If we confess our sins, He is faithful to forgive and cleanse. David confessed, I acknowledge my transgressions.
+[I] Joy restored | Psalm 51:12-13
+David asked God to restore the joy of salvation, and then he would teach transgressors God's ways.
+[I] Restore gently | Galatians 6:1; 2 Corinthians 2:7-8
+Spiritual believers restore the fallen in meekness, and churches confirm love to the repentant.
+[A] Restored to service | John 21:15-17; Luke 22:32
+Jesus asked Peter three times, Lovest thou me? and told him, Feed my sheep. Restoration includes renewed usefulness.
+ex: The prodigal son came home and the father ran to meet him (Luke 15:20). Peter, who denied Christ, preached at Pentecost (Acts 2:14).
+wrong: Once a believer falls badly, God can never use him again. | John 21:15-17; Joel 2:25
+fix: God restored Peter to feed His sheep and promises to restore the years the locust ate.
+wrong: Restoration means pretending the sin never happened. | Psalm 51:3; 2 Samuel 12:13-14
+fix: David confessed openly; some consequences remain, but fellowship is restored.
+apply: If you have drifted, confess and return today; if you know someone who has, go to them gently.
+end: God delights to restore His children. No failure is beyond His grace to heal.
+see: 99, 262, 148
+lessons: Kept Safe Forever in Christ
+
+## 264 Bearing Spiritual Fruit
+def: Bearing fruit is the result of abiding in Christ: Christlike character, good works, souls won and praise to God. Fruit is the evidence of genuine faith, it glorifies the Father, and it comes only through union with Christ.
+main: John 15:1-8; Galatians 5:22-23; Colossians 1:10
+word: G2590 | John 15:5 | karpos, fruit. The same bringeth forth much fruit.
+word: G3306 | John 15:5 | meno, to remain, abide. He that abideth in me.
+ot: Psalm 1:3; Psalm 92:13-14; Jeremiah 17:7-8
+nt: Matthew 7:16-20; Matthew 13:23; John 4:36; John 15:1-16; Romans 1:13; Romans 7:4; Galatians 5:22-23; Philippians 1:11; Colossians 1:10; Hebrews 13:15
+[F] Abide in Him | John 15:4-5
+As the branch cannot bear fruit of itself, except it abide in the vine, no more can ye.
+[F] Glorify the Father | John 15:8
+Jesus said, Herein is my Father glorified, that ye bear much fruit; so shall ye be my disciples.
+[I] Kinds of fruit | Galatians 5:22-23; Romans 1:13; Hebrews 13:15
+Character (the fruit of the Spirit), converts (fruit among the Gentiles), and praise (the fruit of our lips).
+[I] Pruning | John 15:2
+Every branch that bears fruit He purges, that it may bring forth more fruit.
+[A] Fruit that remains | John 15:16; Colossians 1:10
+Christ ordained us to bring forth fruit that remains, being fruitful in every good work.
+ex: The good ground brought forth thirty, sixty and a hundredfold (Matthew 13:23). The barren fig tree was cursed for having leaves but no fruit (Mark 11:13-14).
+wrong: Fruit is produced by human effort alone. | John 15:5
+fix: Without me ye can do nothing. Fruit comes through abiding.
+wrong: Fruit is the root of salvation. | Ephesians 2:8-10; Matthew 7:17
+fix: A good tree bears good fruit; salvation produces fruit, not the other way round.
+apply: Abide daily in Christ through the word and prayer, and look for one way to bear fruit this week.
+end: Branches abiding in the Vine bear much fruit, to the glory of the Father.
+see: 66, 124, 265
+lessons: Christian Character
+
+## 265 Faithfulness in Serving God
+def: Faithfulness is steady, reliable devotion to God and His work over time, in small and great things, whether seen or unseen. God requires faithfulness from His servants and promises to reward it.
+main: 1 Corinthians 4:2; Matthew 25:21; Revelation 2:10
+word: G4103 | Matthew 25:21 | pistos, trustworthy, faithful. Well done, thou good and faithful servant.
+word: G1401 | Matthew 25:21 | doulos, a servant, slave.
+ot: Numbers 12:7; 1 Samuel 2:35; Nehemiah 7:2; Psalm 101:6; Proverbs 20:6; Proverbs 28:20
+nt: Matthew 24:45-46; Matthew 25:14-30; Luke 16:10; 1 Corinthians 4:2; 1 Corinthians 15:58; Galatians 6:9; 1 Timothy 1:12; 2 Timothy 2:2; Hebrews 3:5; Revelation 2:10
+[F] Required of stewards | 1 Corinthians 4:2
+Paul says it is required in stewards that a man be found faithful, not successful or famous.
+[F] Well done | Matthew 25:21
+The faithful servant hears, Well done, enter thou into the joy of thy lord.
+[I] Steadfast and abounding | 1 Corinthians 15:58
+Be stedfast, unmoveable, always abounding in the work of the Lord, knowing your labour is not in vain.
+[I] Do not grow weary | Galatians 6:9
+Let us not be weary in well doing: for in due season we shall reap, if we faint not.
+[A] Counted faithful | 1 Timothy 1:12; Hebrews 3:5
+Paul thanked Christ for counting him faithful, putting him into the ministry. Moses was faithful in all his house as a servant.
+ex: Daniel served faithfully under several kings for decades (Daniel 6:4). Epaphras laboured fervently in prayer (Colossians 4:12).
+wrong: Only big ministries matter to God. | Luke 16:10; Matthew 25:21
+fix: Faithful over a few things, I will make thee ruler over many. Small faithfulness counts.
+wrong: Faithfulness means never having a setback. | Proverbs 24:16; Galatians 6:9
+fix: A just man falls seven times and rises again. Faithfulness keeps going.
+apply: Keep your commitments in church and work this week, especially the unseen ones, as unto the Lord.
+end: God values faithfulness above fame. He rewards those who serve Him steadily to the end.
+see: 257, 267, 201
+lessons: Marks of a Faithful Christian
+
+## 266 Discovering God's Will
+def: God's will is found first in His written word, which reveals most of what He wants. For personal decisions, He guides surrendered believers through Scripture, prayer, wise counsel, circumstances and the peace of God, never contrary to His word.
+main: Romans 12:1-2; Proverbs 3:5-6; Psalm 119:105
+word: G1381 | Romans 12:2 | dokimazo, to test, approve, translated prove. That ye may prove what is that good will of God.
+word: G2307 | Romans 12:2 | thelema, will, desire.
+ot: Psalm 32:8; Psalm 37:23; Psalm 119:105; Proverbs 3:5-6; Proverbs 11:14; Proverbs 16:9; Isaiah 30:21
+nt: Acts 16:6-10; Romans 12:1-2; Ephesians 5:15-17; Colossians 1:9; Colossians 3:15; 1 Thessalonians 4:3; 1 Thessalonians 5:18; James 1:5; James 4:13-15
+[F] It is mostly written | 1 Thessalonians 4:3; 1 Thessalonians 5:18; 1 Peter 2:15
+Scripture states God's will plainly: your sanctification, giving thanks, doing well.
+[F] Trust and acknowledge | Proverbs 3:5-6
+Trust in the LORD with all thine heart, and He shall direct thy paths.
+[I] A surrendered mind | Romans 12:1-2
+Present your body, be renewed in mind, and you will prove what His will is.
+[I] Counsel and wisdom | Proverbs 11:14; James 1:5
+In the multitude of counsellors there is safety, and God gives wisdom to those who ask.
+[A] Doors and peace | Acts 16:6-10; Colossians 3:15
+God closed doors for Paul and opened Macedonia; let the peace of God rule in your hearts. Circumstances and peace confirm, but never overrule, Scripture.
+ex: Abraham's servant prayed and was led to Rebekah (Genesis 24:27). Paul's plans were redirected by the Spirit (Acts 16:6-10).
+wrong: God's will is hidden and I might miss it forever. | Psalm 32:8; James 1:5
+fix: God promises to instruct and guide those who seek Him.
+wrong: Signs and feelings are the main way to know God's will. | Isaiah 8:20; 2 Peter 1:19
+fix: The word is the sure guide; signs and feelings must be tested by it.
+apply: For a decision, pray, search Scripture, seek godly counsel, watch circumstances, then step forward in faith.
+end: God wants to guide His children more than they want to be guided. Walk in what you know, and He will show the next step.
+see: 30, 68, 250
+lessons: Knowing God's Will
+
+## 267 Christian Perseverance
+def: Perseverance is a believer's continuing in faith, obedience and service despite trials, opposition and weariness, by God's grace. True believers continue because God keeps them, and they are urged to run the race with patience to the end.
+main: Hebrews 12:1-3; Galatians 6:9; James 1:12
+word: G5281 | Hebrews 12:1 | hupomone, endurance, translated patience. Let us run with patience the race.
+word: G4342 | Acts 2:42 | proskartereo, to persist, translated continued stedfastly.
+ot: Job 17:9; Psalm 37:24; Proverbs 24:16; Isaiah 40:29-31
+nt: Matthew 24:13; Acts 2:42; Acts 14:22; Romans 5:3-4; 1 Corinthians 15:58; Galatians 6:9; Philippians 1:6; Philippians 3:13-14; Hebrews 10:36; Hebrews 12:1-3; James 1:12; 1 Peter 5:10
+[F] Run with patience | Hebrews 12:1
+Lay aside every weight and sin, and run with patience the race set before us.
+[F] Looking unto Jesus | Hebrews 12:2-3
+Look to Jesus, who endured the cross, lest ye be wearied and faint.
+[I] Continuing steadfastly | Acts 2:42; Acts 14:22
+The first believers continued steadfastly; Paul exhorted disciples to continue in the faith.
+[I] Need of patience | Hebrews 10:36
+Ye have need of patience, that after ye have done the will of God, ye might receive the promise.
+[A] God keeps, believers continue | Philippians 1:6; 1 Peter 1:5; Matthew 24:13
+He that endures to the end shall be saved, in context of the Tribulation; believers continue because God, who began the work, finishes it. Perseverance is evidence of salvation, not the price of it.
+ex: Paul kept going through beatings, shipwrecks and prisons (2 Corinthians 11:23-28). Caleb still followed the LORD fully at eighty-five (Joshua 14:10-14).
+wrong: My perseverance keeps me saved. | Philippians 1:6; John 10:28
+fix: God keeps believers; perseverance is His work in us and the evidence of real faith.
+wrong: Perseverance means I will never stumble. | Proverbs 24:16; Psalm 37:24
+fix: Though he fall, he shall not be utterly cast down: for the LORD upholds him.
+apply: When tired, look to Jesus, lean on fellow believers, and keep doing the next right thing.
+end: God gives strength to keep going. The race ends in His presence with joy.
+see: 121, 260, 273
+lessons: God Is Faithful in Trials
+
+## 268 Biblical Marriage
+def: Marriage is God's lifelong covenant union of one man and one woman, created in Eden. It pictures Christ and the church. Husbands are to love and lead their wives, wives to submit to their husbands, and both to be faithful and keep the marriage bed pure.
+main: Genesis 2:18-24; Matthew 19:4-6; Ephesians 5:22-33
+word: H1692 | Genesis 2:24 | dabaq, to cling, adhere, translated cleave. Shall cleave unto his wife.
+word: G1062 | Hebrews 13:4 | gamos, marriage. Marriage is honourable in all.
+ot: Genesis 1:27-28; Genesis 2:18-25; Proverbs 5:15-19; Proverbs 18:22; Proverbs 31:10-31; Malachi 2:14-16
+nt: Matthew 19:3-9; 1 Corinthians 7:1-16; 1 Corinthians 7:39; 2 Corinthians 6:14; Ephesians 5:22-33; Colossians 3:18-19; Hebrews 13:4; 1 Peter 3:1-7
+[F] God's design | Genesis 2:24; Matthew 19:4-6
+One man and one woman, leaving parents, cleaving to each other, one flesh. What God joins, let not man separate.
+[F] Honourable and pure | Hebrews 13:4
+Marriage is honourable in all, and the bed undefiled; God will judge fornicators and adulterers.
+[I] Husbands love | Ephesians 5:25-29
+Husbands love your wives as Christ loved the church and gave Himself for it.
+[I] Wives submit | Ephesians 5:22-24; 1 Peter 3:1-4
+Wives submit to your own husbands as unto the Lord, with a meek and quiet spirit.
+[A] A picture of Christ and the church | Ephesians 5:31-32; Malachi 2:14-16
+Marriage is a great mystery concerning Christ and the church. God hates putting away; marriage is a covenant before Him.
+ex: Isaac loved Rebekah (Genesis 24:67). Priscilla and Aquila served God together as husband and wife (Acts 18:26).
+wrong: Marriage can be defined however society chooses. | Matthew 19:4-5; Genesis 2:24
+fix: Jesus pointed to creation: male and female, one man and one woman.
+wrong: Submission means the wife is inferior. | 1 Peter 3:7; Galatians 3:28
+fix: Husband and wife are heirs together of the grace of life; submission is a role, not lesser worth.
+apply: If married, show love and respect daily; if single, marry only in the Lord and keep yourself pure.
+end: Marriage is God's good gift and a picture of Christ's love. Honour it as He designed.
+see: 269, 74, 131
+lessons: Christian Marriage and Home
+
+## 269 Biblical Parenting
+def: Biblical parenting is raising children in the nurture and admonition of the Lord: teaching God's word, modelling faith, giving loving discipline, and pointing them to Christ for salvation. Parents are responsible before God for their children's training.
+main: Deuteronomy 6:6-7; Ephesians 6:4; Proverbs 22:6
+word: H2596 | Proverbs 22:6 | chanak, to train up, dedicate. Train up a child in the way he should go.
+word: G3809 | Ephesians 6:4 | paideia, training, discipline, translated nurture. Bring them up in the nurture and admonition of the Lord.
+ot: Genesis 18:19; Deuteronomy 6:4-9; Psalm 78:4-7; Psalm 127:3-5; Proverbs 13:24; Proverbs 22:6; Proverbs 22:15; Proverbs 29:15
+nt: Matthew 19:13-14; Ephesians 6:1-4; Colossians 3:20-21; 1 Timothy 3:4-5; 2 Timothy 1:5; 2 Timothy 3:15; Hebrews 12:9-10
+[F] Children are a gift | Psalm 127:3
+Children are an heritage of the LORD, and the fruit of the womb is His reward. They are gifts entrusted to parents.
+[F] Teach them diligently | Deuteronomy 6:6-7
+Talk of God's words when sitting, walking, lying down and rising up. Faith is taught at home.
+[I] Loving discipline | Proverbs 13:24; Proverbs 29:15
+He that loves his son chastens him betimes; a child left to himself brings shame. Discipline is love, not anger.
+[I] Do not provoke | Ephesians 6:4; Colossians 3:21
+Fathers, provoke not your children to wrath, lest they be discouraged.
+[A] Generations | Psalm 78:4-7; 2 Timothy 1:5
+Show the generation to come the praises of the LORD, that they might set their hope in God. Timothy's faith dwelt first in his grandmother and mother.
+ex: Hannah gave Samuel to the Lord (1 Samuel 1:27-28). Eli failed to restrain his sons and suffered judgment (1 Samuel 3:13).
+wrong: The church or school is responsible for children's spiritual training. | Deuteronomy 6:7; Ephesians 6:4
+fix: God gives the main responsibility to parents, especially fathers; the church helps.
+wrong: Discipline should be harsh to be effective. | Colossians 3:21; Ephesians 6:4
+fix: Discipline must be loving and not provoke children to wrath.
+apply: Read the Bible and pray with your children daily, discipline calmly, and talk often about Christ.
+end: Godly parenting passes faith to the next generation. God gives grace to parents who seek Him.
+see: 268, 153, 154
+lessons: Christian Marriage and Home; Wise Choices for Young People
+
+## 270 Christian Leadership
+def: Christian leadership is influencing others for God's purposes by serving them, following Christ's example. Leaders lead by example, humility, integrity and the word, and they will give account to God for those they lead.
+main: Mark 10:42-45; 1 Peter 5:2-4; John 13:14-15
+word: G4291 | Romans 12:8 | proistemi, to stand before, lead, translated ruleth. He that ruleth, with diligence.
+word: G1249 | Mark 10:43 | diakonos, a servant, translated minister. Whosoever will be great among you, shall be your minister.
+ot: Exodus 18:21; 2 Samuel 23:3-4; Nehemiah 2:17-18; Proverbs 29:2; Micah 6:8
+nt: Matthew 20:25-28; Mark 10:42-45; Luke 22:25-27; John 13:12-17; Romans 12:8; 1 Corinthians 11:1; Philippians 2:3-8; 1 Timothy 3:1-13; 1 Timothy 4:12; Hebrews 13:7; Hebrews 13:17; 1 Peter 5:1-4
+[F] Servant leadership | Mark 10:43-45
+Whoever will be great shall be your servant, for the Son of man came to serve.
+[F] Lead by example | 1 Corinthians 11:1; 1 Timothy 4:12
+Follow me as I follow Christ. Be an example in word, conduct, love, spirit, faith and purity.
+[I] Integrity | Exodus 18:21; 2 Samuel 23:3
+Able men, such as fear God, men of truth, hating covetousness. He that rules over men must be just.
+[I] Diligence | Romans 12:8; Nehemiah 4:6
+He that ruleth, with diligence. Nehemiah led the people to build because they had a mind to work.
+[A] Accountability | Hebrews 13:17; James 3:1; 1 Peter 5:4
+Leaders watch for souls as those that must give account, and teachers receive the greater judgment. The chief Shepherd will reward faithful leaders.
+ex: Jesus washed the disciples' feet (John 13:4-5). Nehemiah refused the governor's allowance to avoid burdening the people (Nehemiah 5:14-15).
+wrong: Leadership means being served and controlling others. | Mark 10:42-43; 1 Peter 5:3
+fix: Not as lords over God's heritage, but as examples and servants.
+wrong: Gifts matter more than character in leaders. | 1 Timothy 3:2-7
+fix: Most of the qualifications in 1 Timothy 3 concern character and home life, not talent or gifts.
+apply: Wherever you lead, at home, church or work, serve first, set the example, and pray for those you lead.
+end: Christ is the model leader: He served and gave Himself. Leaders who follow Him bless those they lead.
+see: 138, 252, 259
+lessons: Serving in the Church
+
+## 271 Personal Evangelism
+def: Personal evangelism is one believer sharing the gospel with another person, explaining their need, Christ's death and resurrection, and how to receive Him by faith, with love, clarity and dependence on the Spirit.
+main: Acts 8:30-35; 1 Peter 3:15; John 1:40-42
+word: G2097 | Acts 8:35 | euaggelizo, to bring good news, translated preached. Preached unto him Jesus.
+word: G3144 | Acts 1:8 | martus, a witness.
+ot: Proverbs 11:30; Psalm 126:5-6; Daniel 12:3
+nt: Matthew 4:19; Luke 19:10; John 1:40-46; John 4:7-42; Acts 1:8; Acts 8:26-38; Acts 16:29-32; Romans 1:16; Romans 10:13-15; Colossians 4:5-6; 1 Peter 3:15
+[F] Start where they are | John 4:7-10
+Jesus began with a request for water and turned to living water. Look for natural openings.
+[F] Bring them to Jesus | John 1:41-42; John 1:45-46
+Andrew found his brother; Philip said, Come and see. Personal invitations bring people to Christ.
+[I] Use Scripture | Acts 8:35
+Philip began at the same scripture and preached unto him Jesus. Let the Bible speak.
+[I] Gracious speech | Colossians 4:5-6; 1 Peter 3:15
+Walk in wisdom toward outsiders; let your speech be with grace; answer with meekness and fear.
+[A] Clear gospel, clear invitation | Romans 10:9-13; Acts 16:30-31
+Show sin, Christ's payment and resurrection, and the call to believe and call on Him; then lovingly invite a decision.
+ex: Jesus and the Samaritan woman led to many believing in her city (John 4:39). Philip and the Ethiopian (Acts 8). Paul and the jailer (Acts 16).
+wrong: I must know all the answers before I witness. | John 9:25; Acts 4:13
+fix: The healed man said, one thing I know. Share what you know.
+wrong: Personal evangelism is pushing religion on people. | 2 Corinthians 5:20; Colossians 4:6
+fix: We are ambassadors pleading with grace, telling good news, not forcing.
+apply: Learn a simple gospel outline with verses, pray for one person daily, and look for an opening to share.
+end: One person telling another is God's great method. You can be the one God uses.
+see: 153, 136, 103
+lessons: Why Every Christian Should Witness; Practice Questions for Witnessing
+
+## 272 Christian Accountability
+def: Accountability is believers helping one another walk faithfully by honest sharing, mutual encouragement, warning and prayer. It is God's provision against the deceitfulness of sin and the weakness of standing alone.
+main: Hebrews 3:12-13; Galatians 6:1-2; James 5:16
+word: G3870 | Hebrews 3:13 | parakaleo, to call alongside, exhort. Exhort one another daily.
+word: G240 | Galatians 6:2 | allelon, one another. Bear ye one another's burdens.
+ot: Ecclesiastes 4:9-12; Proverbs 27:6; Proverbs 27:17
+nt: Matthew 18:15; Romans 15:14; Galatians 6:1-2; Ephesians 4:25; Colossians 3:16; 1 Thessalonians 5:11; 1 Thessalonians 5:14; Hebrews 3:12-13; Hebrews 10:24-25; James 5:16
+[F] Two are better than one | Ecclesiastes 4:9-10
+If one falls, the other lifts him up; woe to him that is alone when he falls.
+[F] Exhort daily | Hebrews 3:13
+Exhort one another daily, lest any be hardened through the deceitfulness of sin.
+[I] Iron sharpens iron | Proverbs 27:17
+As iron sharpens iron, so a man sharpens the countenance of his friend.
+[I] Confess and pray | James 5:16
+Confess your faults one to another, and pray one for another.
+[A] Faithful wounds | Proverbs 27:6; Galatians 2:11
+Faithful are the wounds of a friend. Paul withstood Peter to his face when he was wrong.
+ex: Nathan confronted David (2 Samuel 12:7). Jonathan strengthened David's hand in God (1 Samuel 23:16).
+wrong: My spiritual life is private; it is no one else's business. | Hebrews 3:13; Galatians 6:1-2
+fix: God commands believers to exhort, restore and bear one another's burdens.
+wrong: Accountability means harsh policing. | Galatians 6:1; Ephesians 4:15
+fix: It is done in meekness, speaking the truth in love.
+apply: Find a faithful believer of the same sex to pray with and ask honest questions regularly.
+end: God never meant believers to stand alone. Mutual care keeps us faithful.
+see: 150, 95, 263
+lessons: Godly Friendship
+
+## 273 Finishing the Christian Race
+def: Finishing the race means remaining faithful to Christ until the end of life or His coming, keeping the faith, completing the work God gave, and receiving the crown. Paul's last words show how a believer finishes well.
+main: 2 Timothy 4:6-8; Acts 20:24; Hebrews 12:1-2
+word: G5055 | 2 Timothy 4:7 | teleo, to bring to an end, complete, translated finished. I have finished my course.
+word: G1408 | 2 Timothy 4:7 | dromos, a racecourse, course.
+ot: Joshua 14:10-14; Psalm 71:17-18; Psalm 92:14
+nt: Acts 13:36; Acts 20:24; 1 Corinthians 9:24-27; Philippians 3:12-14; Colossians 4:17; 2 Timothy 4:6-8; Hebrews 12:1-3; Revelation 2:10
+[F] Fought, finished, kept | 2 Timothy 4:7
+I have fought a good fight, I have finished my course, I have kept the faith.
+[F] Run to win | 1 Corinthians 9:24
+So run, that ye may obtain. Live with the finish line in view.
+[I] Finish with joy | Acts 20:24
+Paul counted not his life dear so that he might finish his course with joy and the ministry he received.
+[I] Fruitful in old age | Psalm 92:14; Psalm 71:18
+They shall still bring forth fruit in old age; David prayed to show God's strength to the next generation.
+[A] Self-discipline to avoid disqualification | 1 Corinthians 9:27
+Paul kept his body under, lest having preached to others he himself should be a castaway, disqualified from the prize and service, not from salvation.
+ex: David served his own generation by the will of God and fell asleep (Acts 13:36). Caleb at eighty-five asked for the mountain (Joshua 14:12).
+wrong: Older believers can retire from serving God. | Psalm 92:14; Joshua 14:10-12
+fix: Psalm 92 says the righteous shall still bring forth fruit in old age; Caleb asked for a mountain at eighty-five.
+wrong: A strong start guarantees a good finish. | 2 Timothy 4:10; 1 Corinthians 10:12
+fix: Demas started well but forsook Paul. Keep watching to the end.
+apply: Write down what God has given you to do, and ask Him daily for grace to finish it.
+end: The Christian life is a race to be finished. A crown of righteousness waits for all who love His appearing.
+see: 267, 201, 265
+lessons: Lessons from Faithful Christians
