@@ -282,12 +282,12 @@ function viewTime(el) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
     if (key !== headKey) { // pictures are built once, then only moved
       headKey = key;
-      head.innerHTML = PHASES.map((f, i) => `<g class="era" data-era="${i}" role="button" tabindex="0" aria-label="Zoom to ${esc(f[0])}"><rect class="eb" fill="${ERA_BG[i]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${ERA_ART[i]}</svg><rect class="shade"/><text class="en"></text></g>`).join('') + '<g id="ticks"></g>';
+      head.innerHTML = PHASES.map((f, i) => `<g class="era" data-era="${i}" role="button" tabindex="0" aria-label="Zoom to ${esc(f[0])}"><rect class="eb" fill="${ERA_BG[i]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice"></svg><rect class="shade"/><text class="en"></text></g>`).join('') + '<g id="ticks"></g>';
     }
     $$('.era', head).forEach((g, i) => {
       const a = X(PHASES[i][1]), b = X(PHASES[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
       g.style.display = show ? '' : 'none'; if (!show) return;
-      const s = $('svg', g), vw = vb - va; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 2.4 ? 'xMidYMid meet' : 'xMidYMax slice');
+      const s = $('svg', g), vw = vb - va; if (!s.childElementCount) s.innerHTML = ERA_ART[i]; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 2.4 ? 'xMidYMid meet' : 'xMidYMax slice');
       const bg = $('.eb', g); bg.setAttribute('x', va); bg.setAttribute('width', vw); bg.setAttribute('height', EH);
       const r = $('.shade', g); r.setAttribute('x', va); r.setAttribute('width', Math.max(0, vw - 1)); r.setAttribute('height', EH);
       const tx = $('.en', g), key = ERA_KEYS[i], fs = (vw - 10) / (key.length * .68), name = vw > f_w(PHASES[i][0]) ? PHASES[i][0] : vw > f_w(key) || fs > 9 ? key : ''; tx.textContent = name; tx.style.fontSize = name === key && vw <= f_w(key) ? fs + 'px' : ''; tx.setAttribute('x', va + 6); tx.setAttribute('y', EH - 8);

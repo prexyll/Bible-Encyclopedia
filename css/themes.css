@@ -65,3 +65,5 @@
 .prophecy-popover .row{margin:0}
 .prophecy-popover .rowb{gap:10px;align-items:baseline}
 .prophecy-popover .rowb span{white-space:normal}
+
+@media(max-height:599px){.tlbar:has(.connection-categories){flex-wrap:wrap}.tlbar:has(.connection-categories) .tools{flex-wrap:wrap}.tlbar:has(.connection-categories) #crumbs{flex-shrink:0}}

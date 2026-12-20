@@ -23,7 +23,7 @@ try{
     const group=page.locator('.prophecy-group').first();
     await group.evaluate(g=>g.scrollIntoView({block:'center',behavior:'instant'}));await frame(page);
     const heightBefore=await page.locator('#chart').getAttribute('height');
-    await group.focus();await page.keyboard.press('Enter');
+    if(name==='phone'||name==='landscape'){const rect=await group.boundingBox();await page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);}else{await group.focus();await page.keyboard.press('Enter');}
     await page.locator('#prophecy-list:not([hidden])').waitFor();
     if(await page.locator('[data-prophecy-pick]').count()<2)throw Error('Group list missing members');
     if(await page.locator('#chart').getAttribute('height')!==heightBefore)throw Error('Floating list expanded timeline');
@@ -47,6 +47,11 @@ try{
     }
     for(const box of await categories.all())await box.uncheck();await frame(page);
     if(await page.locator('#chart .arc,.prophecy-group,.origin-label').count())throw Error('Hidden categories remain');
+    for(const box of await categories.all()){
+      const category=await box.getAttribute('data-connection-category');await box.check();await frame(page);
+      if(await page.locator('#chart .arc:not([data-category="'+category+'"])').count())throw Error('Individual category isolation failed');
+      await box.uncheck();await frame(page);
+    }
     for(const box of await categories.all())await box.check();await frame(page);
     if(await page.locator('#chart .arc').count()!==50)throw Error('All 50 connections not restored in full view');
     const fullGroups=await page.locator('.prophecy-group').count();

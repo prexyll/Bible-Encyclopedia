@@ -34,3 +34,5 @@ Measures include fresh-context initial ready time and DOMContentLoaded, theology
 CDP reports main-thread task/script/layout time, JS heap after forced garbage collection and DOM/listener counts before/after repeated browsing. A warm Bible/data cache can legitimately grow memory; listener and heap samples are leak indicators rather than a proof that no leak can occur. CPU task time is not whole-machine CPU utilization. Throttled tests preserve illustrations and content.
 
 The workflow artifact contains raw trials, median summaries and screenshots. Final measured results and limitations must be read from the successful run; no speed-up is claimed merely from code changes.
+
+The era header now creates SVG illustration DOM when an era is first visible, then reuses it. All original illustration strings and visual content remain unchanged; only hidden DOM creation is deferred. The landscape toolbar wraps the category row so that timeline controls stay reachable.

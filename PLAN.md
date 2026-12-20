@@ -474,3 +474,13 @@ Owner revision: remove personal notes, bookmarks and their navigation, routes, v
 Supersedes the v91 stacked-name layout: the prophecy lane is fixed at 200px and does not grow with names or enabled categories. Nearby visible origin labels automatically merge according to available screen space. A group opens a fixed-position, scrollable list; choosing a member opens the existing KJV details. Hover changes only the affected nodes and an on-demand origin label. No chronology, lessons, artwork, themes or category data change.
 
 Performance work reuses the minimap background, skips duplicate paints, excludes off-screen arcs, avoids redraw during vertical scrolling, caches hover targets and related-event lookup, aborts transient global listeners on route exit and releases closed detail DOM. Compare main's approved v87 and the pre-fix commit in the cloud benchmark. Report measured results, not assumed speed-ups. Low-end coverage is CPU-throttled Chromium emulation.
+
+## Church teaching roadmap — owner-approved order
+
+1. Finish and validate the current performance fixes first: compact prophecy grouping, responsive navigation, bounded rendering, offline preservation and measured comparisons against approved v87.
+2. Implement **universal Full-screen View with zoom controls** before the automatic slideshow system. Full-screen View preserves the current page, its state, navigation and interactive functionality; it does not convert the page into slides. It must be practical for church teaching and Bible classes as soon as it is ready.
+3. Develop **Presentation Mode** as a separate feature. It automatically converts structured theology/lesson content into teaching slides, rather than simply enlarging the current page. Preserve the authored content and Scripture references.
+
+Both Full-screen View and Presentation Mode must support projectors, large televisions, keyboard controls, all five themes and offline functionality. Plan readable large-display operation and keyboard access to zoom, entry/exit and navigation while preserving the existing fonts and approved content. Full-screen View must restore the same page and interactive state when exited. Presentation Mode needs its own slide navigation and structured-content conversion design.
+
+These items are future work. This performance/grouping change does not introduce either mode.

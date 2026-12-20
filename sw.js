@@ -1,5 +1,5 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v93';
+const V = 'be-v94';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest', 'css/app.css', 'css/themes.css', ...['books', 'history', 'timeline', 'places', 'survey', 'terms', 'lessons', 'theology', 'strongs', 'xrefs'].map(f => `data/${f}.js`), ...['themes', 'connections', 'art', 'scenes', 'stories', 'calendar', 'core', 'timeline', 'biblestory', 'dispensations', 'ceb', 'map', 'prophecy', 'survey', 'lines', 'words', 'bible', 'theology', 'study', 'trail', 'main'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('be-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
