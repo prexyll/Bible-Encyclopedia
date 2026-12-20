@@ -16,3 +16,8 @@ body.teaching.gospel-detail-open #pbody .gospel-passage .ref{cursor:pointer;text
 
 #pbody .gospel-passage [data-verse] .vs{cursor:pointer;border-radius:5px;padding:2px 4px;margin-left:-4px}
 #pbody .gospel-passage [data-verse] .vs:hover{background:var(--p2);outline:1px solid var(--line)}
+
+/* Clear, theme-aware selection that remains after the pointer moves away. */
+.gospel-event-open.gospel-selected,.gospel-event-open.gospel-selected:hover{background:var(--p2);border:2px solid var(--gold);box-shadow:inset 5px 0 0 var(--gold);padding:11px 15px}
+.gospel-event-open.gospel-selected strong{color:var(--ink)}
+#pbody .gospel-passage [data-verse] .vs.gospel-verse-selected{background:var(--p2);outline:2px solid var(--gold)}
