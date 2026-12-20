@@ -28,13 +28,32 @@ function gospelMarkEvent(index){
   if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
  });
 }
+// Locations are shown only where the passage identifies a place clearly.
+const GOSPEL_KNOWN_PLACES=[
+ [/wedding at cana|nobleman.s son|royal official/i,'Cana of Galilee'],
+ [/announcement to mary|rejection at nazareth/i,'Nazareth'],
+ [/birth of jesus at bethlehem/i,'Bethlehem'],
+ [/jesus and the samaritan woman|samaritan|jacob.s well/i,'Samaria'],
+ [/bethesda/i,'Jerusalem (Bethesda)'],
+ [/gethsemane/i,'Gethsemane, Jerusalem'],
+ [/bethany/i,'Bethany'],
+ [/jericho|zacchaeus|bartimaeus/i,'Jericho'],
+ [/gennesaret/i,'Gennesaret'],
+ [/bethsaida/i,'Bethsaida'],
+ [/capernaum/i,'Capernaum'],
+ [/jerusalem|temple cleansing|nicodemus/i,'Jerusalem']
+];
+function gospelPlace(title){return GOSPEL_KNOWN_PLACES.find(([pattern])=>pattern.test(title))?.[1]||null;}
 function gospelEventPanel(index){
  gospelMarkEvent(index);
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
  const references=refList(refs);
+ const place=gospelPlace(title);
  const html='<h2 class="gospel-sticky-title">'+(index+1)+'. '+esc(title)+'</h2>'+
    '<p>'+esc(note)+'</p>'+gospelChronologyNote(note)+
+   (place?'<p class="gospel-location"><strong>Location:</strong> '+esc(place)+'</p>':'<p class="hint">Location: not established from this event title.</p>')+
+   '<p><a class="btn" href="#/map">Open Bible Map</a></p>'+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
    references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
