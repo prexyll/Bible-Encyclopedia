@@ -15,9 +15,21 @@ document.addEventListener('click',event=>{
  const chapter=match[1]?Number(match[1]):passage.c;
  const number=Number(match[2]);
  event.preventDefault();
+ document.querySelectorAll('#pbody .gospel-passage .vs.gospel-verse-selected').forEach(el=>el.classList.remove('gospel-verse-selected'));
+ verse.classList.add('gospel-verse-selected');
  versePanel({b:passage.b,c:chapter,v:number,c2:chapter,v2:number});
 });
+let gospelSelectedEvent=-1;
+function gospelMarkEvent(index){
+ gospelSelectedEvent=index;
+ document.querySelectorAll('[data-gospel-event]').forEach(button=>{
+  const selected=Number(button.dataset.gospelEvent)===index;
+  button.classList.toggle('gospel-selected',selected);
+  if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+ });
+}
 function gospelEventPanel(index){
+ gospelMarkEvent(index);
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
  const references=refList(refs);
@@ -48,5 +60,6 @@ function viewGospelHarmony(el){
    status.textContent=shown+' of '+GOSPEL_HARMONY.length+' episodes';
  };
  filter.oninput();
+ gospelMarkEvent(gospelSelectedEvent);
  el.querySelectorAll('[data-gospel-event]').forEach(button=>button.onclick=()=>gospelEventPanel(Number(button.dataset.gospelEvent)));
 }
