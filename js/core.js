@@ -207,7 +207,7 @@ function versePanel(r) {
   const k = `${r.b}.${r.c}.${r.v}`;
   const pr = r.v ? propheciesAt(r.b, r.c, r.v) : [], ls = r.v ? lessonsAt(r.b, r.c, r.v) : [], ts = r.v ? termsAt(r.b, r.c, r.v) : [];
   openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
-    <div class="row"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
+    <div class="row verse-navigation-actions"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
     ${list(`${noteTitle} (${notes.length})`, noteHtml)}
     ${list(`${t("lessons")} (${ls.length})`, ls.map(lChip).join(""))}
