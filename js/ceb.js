@@ -244,6 +244,33 @@ The Piedmont Easter|Ang Pasko sa Pagkabanhaw sa Piedmont
 Waldenses, Albigenses and Anabaptists: killed for their faith|Mga Waldense, Albigense ug Anabaptist: gipatay tungod sa ilang pagtuo
 Baptist trail|Agianan
 Dispensations|Dispensasyon
+Two lines of Bible text|Duha ka linya sa teksto sa Biblia
+The line of the King James Bible|Ang linya sa King James nga Biblia
+The corrupt line|Ang nadaot nga linya
+The first writings|Ang unang mga sinulat
+What changes in the verses|Unsay nausab sa mga bersikulo
+Good to know|Maayong mahibaloan
+Bible survey|Pagsusi sa Biblia
+About this book|Mahitungod niining basahon
+Who wrote each book, when, why, and what is in it.|Kinsa ang nagsulat sa matag basahon, kanus-a, ngano, ug unsa ang sulod niini.
+Author|Tagsulat
+Date|Petsa
+Title|Ulohan
+Subject|Hilisgotan
+Theme|Tema
+Purpose|Katuyoan
+Audience|Gisulatan
+Time covered|Panahon nga gisaysay
+Key verses|Mahinungdanong mga bersikulo
+Place written|Dapit nga gisulatan
+Shows Christ as|Nagpakita kang Kristo nga
+Kind of theme|Matang sa tema
+Paul and this church or person|Si Pablo ug kining iglesia o tawo
+Other names|Ubang mga ngalan
+Outline|Balangkas
+Events to remember|Mga hitabo nga angayng hinumdoman
+Kinds of psalms|Mga matang sa salmo
+Key passages|Mahinungdanong mga bahin
 Word dictionaries|Mga diksyonaryo sa pulong
 Bible map|Mapa sa Biblia
 Map|Mapa

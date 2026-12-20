@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -145,4 +145,21 @@ test('KJV+, Strong and Webster data are complete and joined', async () => {
   const ix = D.w.index; assert.ok(ix.every((w, i) => D.w[i][0][0].toLowerCase() === w && (!i || ix[i - 1] <= w)));
   assert.deepEqual(A.verseAt(31101), { b: 66, c: 22, v: 21, c2: 22, v2: 21 }); assert.equal(A.strongNo(' g0026 '), 'G26'); assert.ok(A.webForms('believeth').includes('believe'));
   assert.ok(!/undefined|NaN|[{}]/.test(A.plusHtml(D.p[1][0][1], 'H')));
+});
+
+test('the Bible survey covers all 66 books and its verses exist', () => {
+  assert.equal(A.SURVEY.length, 66);
+  A.SURVEY.forEach((b, i) => {
+    const name = A.BIBLE_BOOKS[i].KJV, counts = A.BIBLE_BOOKS[i].counts; assert.ok(b.rows.length >= 2, name);
+    for (const r of [...b.out.map(x => x[2]), ...(b.keys || []).map(x => x[1]), ...b.rows.filter(x => /^Key/.test(x[0])).map(x => x[1])].filter(Boolean)) {
+      assert.match(A.surveyRefs(r, i + 1), /<a /, `${name} ${r}`);
+      const refs = /^vs/.test(r) ? ['1:' + r.slice(4)] : r.match(/\d+:\d+(-(\d+:)?\d+)?/g) || []; refs.forEach(x => assert.ok(A.parseRef(`${name} ${x}`), `${name} ${x}`));
+      for (const n of /^(Chap|Psalm)/.test(r) ? r.match(/\d+/g) : []) assert.ok(+n <= counts.length, `${name} ${r}`);
+    }
+  });
+});
+
+test('the two Bible lines are complete', () => {
+  for (const L of Object.values(A.BIBLE_LINES)) { assert.equal(L.length, 8); for (const [t, d, s, x, h] of L) { assert.ok(t && d && s && x, t); if (h) assert.ok(A.HISTORY.some(e => e.id === h), h); } }
+  A.LINE_VERSES.forEach(([r]) => assert.ok(A.parseRef(r), r));
 });
