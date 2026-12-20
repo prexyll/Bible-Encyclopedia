@@ -1,0 +1,30 @@
+// Phase 5 Gospel harmony pilot. References are KJV; order of some events is debated.
+// Parallel accounts are distinguished from sequential events; Acts covers the transition after the ascension.
+const GOSPEL_HARMONY=[
+['Prologue: the eternal Word','John 1:1-18','John identifies Christ before the incarnation. This is a theological prologue, not a dated earthly event.'],
+['Announcement of John the Baptist','Luke 1:5-25','Gabriel announces the forerunner to Zacharias.'],
+['Announcement to Mary','Luke 1:26-38','The angel announces the virgin conception of Jesus.'],
+['Mary visits Elisabeth','Luke 1:39-56','Elisabeth acknowledges the mother of her Lord.'],
+['Birth of John the Baptist','Luke 1:57-80','John is born and Zacharias prophesies.'],
+['Joseph receives the angelic message','Matthew 1:18-25','Joseph is told that Mary’s child is conceived of the Holy Ghost. The timing relative to Luke 1 is not precisely dated.'],
+['Birth of Jesus at Bethlehem','Matthew 1:25; Luke 2:1-7','Jesus is born at Bethlehem; Matthew gives a concise account while Luke supplies the journey and manger.'],
+['Angels and shepherds','Luke 2:8-20','The shepherds hear the angelic announcement and visit the child.'],
+['Circumcision and naming','Luke 2:21','Jesus is named on the eighth day.'],
+['Presentation in the temple','Luke 2:22-38','Simeon and Anna testify concerning Jesus.'],
+['Visit of the wise men','Matthew 2:1-12','The wise men visit the young child. The exact interval after the birth is not stated.'],
+['Flight into Egypt and return','Matthew 2:13-23','Joseph takes the family to Egypt, then returns and settles in Nazareth.'],
+['Jesus at twelve years old','Luke 2:40-52','Jesus speaks with the teachers in the temple.'],
+['John begins preaching','Matthew 3:1-12; Mark 1:1-8; Luke 3:1-18; John 1:19-28','The forerunner calls Israel to repentance. John 1 records his testimony.'],
+['Baptism of Jesus','Matthew 3:13-17; Mark 1:9-11; Luke 3:21-22; John 1:29-34','The Synoptics narrate the baptism; John records the Baptist’s testimony about the Spirit descending.'],
+['Temptation in the wilderness','Matthew 4:1-11; Mark 1:12-13; Luke 4:1-13','Matthew and Luke report the temptations in different sequences; Mark gives a brief summary.'],
+['First disciples follow Jesus','John 1:35-51','Andrew, Simon Peter, Philip, and Nathanael are introduced. This precedes the later call to leave their fishing.'],
+['Wedding at Cana','John 2:1-11','Jesus performs the first recorded sign in John.'],
+['Early Jerusalem visit and Nicodemus','John 2:13-3:21','John records the temple action and Nicodemus. Whether the temple action is distinct from the final-week event is debated.'],
+['Jesus and the Samaritan woman','John 4:1-42','Jesus teaches about living water and true worship.'],
+['Beginning of Galilean preaching','Matthew 4:12-17; Mark 1:14-15; Luke 4:14-15; John 4:43-45','The accounts summarize the beginning of public Galilean ministry.'],
+['Call of fishermen to follow','Matthew 4:18-22; Mark 1:16-20; Luke 5:1-11','The accounts concern Peter, Andrew, James and John; Luke gives the miraculous catch.'],
+['Choosing the twelve apostles','Matthew 10:1-4; Mark 3:13-19; Luke 6:12-16','Peter, Andrew, James son of Zebedee, John, Philip, Bartholomew, Thomas, Matthew, James son of Alphaeus, Lebbaeus/Thaddaeus (Judas son of James in Luke), Simon the Canaanite/Zealot, Judas Iscariot. Naming identifications require careful comparison.'],
+['Crucifixion and burial','Matthew 27; Mark 15; Luke 23; John 19','All four Gospels record the crucifixion. Detailed event sequencing requires a separate harmonization.'],
+['Resurrection appearances','Matthew 28; Mark 16; Luke 24; John 20-21; Acts 1:3','The Gospels give complementary selections of appearances; Acts describes the forty days.'],
+['Ascension and apostolic continuation','Luke 24:50-53; Acts 1:4-11','Luke and Acts connect the ascension with the beginning of the apostolic witness.']
+];
