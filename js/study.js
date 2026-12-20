@@ -34,7 +34,7 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew and Greek'], ['lesson', 'Lessons'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew and Greek'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonTable = rows => rows.length ? `<div class="tblw"><table class="ltbl"><thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => `<section class="lpt"><h2>${i + 1}. ${esc(p[0])}</h2>${p[1] ? `<p>${linkify(p[1])}</p>` : ''}${lessonTable(p[3] || [])}${quotes(p[2].map(parseRef).filter(Boolean))}</section>`).join('');
