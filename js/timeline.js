@@ -2,7 +2,7 @@
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
 const T0 = -4003, T1 = 2100, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium'];
-const LAYERS = { story: 'Bible story', disp: 'Dispensations', arcs: 'Prophecy', spans: 'Time of each book', books: 'Books', bible: 'Bible', nations: 'Nations', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
+const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Jewish', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
 const toU = (y, s = TL.scale) => {
@@ -78,33 +78,10 @@ function viewTime(el) {
     }
     return { placed, extra, rows: ends.length };
   }
-  // Every book starts where its story happens, with a dot on the date. Nothing folds away and nothing overlaps.
-  // When a place is taken, the book goes in the next free row, or slides right a little.
-  function packBooks(total) {
-    const sorted = BOOK_STORY.map(([y], i) => ({ i, u: toU(astro(y)) * TL.k, y: BOOK_DATES[i][1], at: y, act: 'book:' + i, t: LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0] })).sort((a, b) => a.at - b.at || a.i - b.i);
-    const cross = toU(crossYear()) * TL.k;
-    const attempt = (short, years, rows, lim) => {
-      const ends = Array(rows).fill(-1e9), placed = [];
-      for (const it of sorted) {
-        const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[it.i].replace(/^(\d)/, '$1 ') : it.t, yr = years ? bookYear(it.y) : '';
-        const w = s.length * 7 + 17 + (s.match(/[mMNOwW]/g) || []).length * 3 + (short ? 4 : 0) + (years ? yr.length * 6.6 + 8 : 0);
-        let r = 0, x = Infinity;
-        for (let j = 0; j < rows; j++) { const q = Math.max(it.u, ends[j] + 5); if (q < x - .5) { x = q; r = j; } }
-        if (x - it.u > lim || x + w > (lim < 1e9 ? toU(2026) * TL.k - 4 : total - 1) || (it.i < 39 && lim < 1e9 && x + w > cross)) return null; // Old Testament books stay left of the Cross
-        ends[r] = x + w; placed.push({ ...it, s, yr, x, w, r, dot: x - it.u < 2 ? 0 : -1 });
-      }
-      return { placed, extra: [], rows: Math.max(...placed.map(p => p.r)) + 1, top: 22, note: 1 };
-    };
-    for (let n = 5; n <= 14; n++) { const r = attempt(false, true, n, 40 + (n - 5) * 14); if (r) return r; }
-    for (let n = 9; n <= 15; n++) { const r = attempt(true, true, n, 110); if (r) return r; }
-    for (let n = 9; n <= 15; n++) { const r = attempt(true, false, n, 60); if (r) return r; }
-    return attempt(true, false, 27, 1e9) || attempt(true, false, 66, 1e9);
-  }
   const TW = s => s.length * 6.7 + 20;
   function layout() {
     const k = TL.k, p = y => toU(y) * k, out = { lanes: [] }; let y = 8;
     const lane = (id, name, h, data) => { out.lanes.push({ id, name, y, h, ...data }); y += h + 8; };
-    if (!off.has('story')) lane('story', ceb('Story'), 44, { chs: [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) }))] });
     if (!off.has('disp')) { // seven dispensations; Innocence gets a small box because the Bible gives no length
       const u = [-4004, -4004, -2348, -2091, -1446].map(y => p(astro(y))); u[1] += 24; u.push(p(crossYear()), p(PHASES[FUT + 1][1]), p(PHASES[FUT + 3][1]), p(T1));
       lane('disp', LAYERS.disp, 44, { chs: [...DISPS.map((h, i) => ({ h, k: 'dis', act: 'disp:' + i, n: i + 1, a: u[i > 5 ? 7 : i], b: i > 5 ? u[8] : u[i + 1] })), { h: ENDS[1], act: 'end:1', a: u[6], b: u[7] }] });
@@ -121,17 +98,32 @@ function viewTime(el) {
       }
       lane('arcs', LAYERS.arcs, 146, { arcs, tags });
     }
-    if (!off.has('spans')) { // one line for each book, in Bible order, from the first to the last year it tells about
-      const bars = BOOK_STORY.map(([a, b], i) => { const y = i === 65 ? `${fy(a)} → ${ceb('the Kingdom')}` : a === b ? fy(astro(a)) : a < 0 && b < 0 ? `${-a}–${-b} BC` : `${fy(astro(a))} – ${fy(astro(b))}`, s = bookName(i + 1); return { i, s, y, w: s.length * 7.4 + y.length * 6.8 + 20, a: p(astro(a)), b: i === 65 ? SPAN * k : p(astro(b)) }; });
-      const share = bars.slice(0, 27).every((c, i) => Math.max(c.b, c.a + 5) + c.w < bars[i + 39].a); // New Testament beside the Old when there is room
-      bars.forEach(c => { c.r = share && c.i > 38 ? c.i - 39 : c.i; }); lane('spans', ceb('Times'), 22 + (share ? 39 : 66) * 19, { spans: bars });
+    // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
+    // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
+    if (!off.has('bible')) {
+      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
+      const evs = HISTORY.filter(e => e.layer === 'bible');
+      const build = short => {
+        const items = [];
+        BOOK_STORY.forEach(([s0, s1], i) => {
+          const a = p(astro(s0)), b = i === 65 ? total : Math.max(p(astro(s1)), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy)));
+          const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[i].replace(/^(\d)/, '$1 ') : LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
+          const yr = short ? '' : '✎ ' + bookYear(wy), tw = s.length * 7 + 17 + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);
+          items.push({ k: 'book', i, a, b, wx, wy, s, yr, tw, x: Math.min(a, wx - 7), e: Math.max(b, wx + 7, a + tw), act: 'book:' + i });
+        });
+        for (const e of evs) { const x = p(evYear(e)), t = short && e.title.length > 15 ? e.title.slice(0, 14) + '…' : e.title, w = TW(t); items.push({ k: 'ev', x: Math.min(x, total - w), dot: x - Math.min(x, total - w), e: Math.min(x, total - w) + w, w, s: t, t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty }); }
+        ENDS.forEach((en, i) => en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
+        const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
+        for (const it of items.sort((m, n) => m.x - n.x || (m.k === 'ev') - (n.k === 'ev'))) { let r = ends.findIndex(v => v + 5 <= it.x); if (r < 0) r = ends.length; ends[r] = it.e; it.r = r; }
+        return { mix: items, rows: ends.length };
+      };
+      let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
+      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
     }
     const chips = (id, name, items, max) => { if (off.has(id)) return; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, r.rows * 27 + (r.extra.length ? 25 : 0), r); };
-    if (!off.has('books')) { const r = packBooks(SPAN * k); if (r.placed.every(b => b.x + b.w < p(2026))) r.ends = ENDS.flatMap((e, i) => e.tell.map(([b, c], r) => { const id = bookId(b), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s; return { id, c, r, x, s: fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`) }; })).filter(e => e.s); lane('books', LAYERS.books, r.top + r.rows * 27, r); }
     // The Baptist trail row tells the whole Baptist story in one line. Its martyrs also stay in the Martyrs row.
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const row = l => chips(l, LAYERS[l], HISTORY.filter(e => l === 'baptist' ? trail.has(e.id) : e.layer === l && !(l === 'church' && trail.has(e.id) && !off.has('baptist'))).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), (W < 700 ? 3 : 4) + (l === 'baptist' ? 3 : 0));
-    row('bible');
     const spirit = ['angels', 'satan', 'demons'];
     const streams = unseen => { for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
       if (spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
@@ -205,6 +197,17 @@ function viewTime(el) {
         for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.yr ? `<text x="${c.w - 7}" y="16" text-anchor="end" class="yr">${c.yr}</text>` : ''}${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
         for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
+      if (L.mix) { // the one Bible row: events, books and the future chapters, under the story parts
+        const ch = /^ch:/.test(TL.sel) && BSTORY[TL.sel.slice(3)], chBooks = ch ? new Set(ch.tell.map(([b]) => bookId(b) - 1)) : null, inCh = y => ch && y >= astro(ch.a) - .5 && y <= astro(ch.b) + .5;
+        for (const c of L.mix) if (vis(c.x, c.e)) {
+          const y = L.top + c.r * 27;
+          if (c.k === 'end') { const w = c.e - c.x; o.push(`<g class="ev endb ${c.id < 40 ? 'ot' : 'nt'}" data-act="read:${c.id}/${parseInt(c.c)}" transform="translate(${c.x - sx} ${y})" tabindex="${c.x - sx > G ? 0 : -1}" role="link" aria-label="Read ${esc(c.s)}"><rect width="${w}" height="23" rx="4" style="--c:${LCOL.books}"/><text x="8" y="16">${esc(c.s)}</text></g>`); continue; }
+          if (c.k === 'ev') { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : inCh(c.y) ? ' same' : ''}" data-act="${c.act}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}"><rect width="${c.w}" height="23" rx="11" style="--c:${LCOL.bible}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="10" y="16">${esc(c.s)}</text><circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${LCOL.bible}"/></g>`); continue; }
+          const A = c.a - sx, B = c.b - sx, P = c.wx - sx, F = A + Math.max(B - A, c.tw), T = Math.max(A, G) + 8, on = c.act === TL.sel;
+          const inF = P >= A - 3 && P <= F + 3, dl = inF ? '' : P > F ? `<line class="dl" x1="${F}" x2="${P - 6}" y1="11.5" y2="11.5"/>` : `<line class="dl" x1="${P + 6}" x2="${A}" y1="11.5" y2="11.5"/>`;
+          o.push(`<g class="bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}" data-act="${c.act}" transform="translate(0 ${y})" tabindex="${A > G ? 0 : -1}" role="button" aria-label="${esc(bookName(c.i + 1))}: tells about ${esc(chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] }))}, written about ${bookYear(c.wy)}"><title>${esc(bookName(c.i + 1))}: the story ${c.i === 65 ? fy(BOOK_STORY[65][0]) + ' → ' + ceb('the Kingdom') : chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] })}; written about ${bookYear(c.wy)}</title><rect class="hit" x="${c.x - sx}" width="${c.e - c.x}" height="23"/><rect class="fr" x="${A}" width="${F - A}" height="23" rx="4"/><rect class="tb" x="${A}" width="${Math.max(5, B - A)}" height="23" rx="4"/>${dl}${inF ? `<path class="pen" d="M${P},18 l4.5,6 h-9z"/>` : `<path class="pen" d="M${P},3 l5,6 -5,14 -5,-14z"/>`}${T + 20 < F || A >= G ? `<text x="${T}" y="16"><tspan class="sn">${esc(c.s)}</tspan>${c.yr ? `<tspan class="yr" dx="6">${c.yr}</tspan>` : ''}</text>` : ''}</g>`);
+        }
+      }
       if (L.bars) for (const b of L.bars) if (vis(b.a, b.b)) {
         const a = Math.max(G, b.a - sx), e = Math.min(W, b.b - sx), w = e - a, n = Math.floor((w - 12) / 6.6), s = STREAMS[b.i];
         o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
@@ -212,7 +215,7 @@ function viewTime(el) {
       o.push('</g>');
     }
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
-    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'books' || L.id === 'spans' && off.has('books') ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
+    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs><pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });

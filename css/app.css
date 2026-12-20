@@ -136,3 +136,9 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .lbox{position:relative;flex:1;width:100%;padding:11px 14px;background:var(--panel);border:1.5px solid #a98f43;border-radius:8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.bad .lbox{border-color:#b05a4c}.lbox:hover{background:var(--p2)}.lbox b,.lbox time,.lbox span{display:block}.lbox time{font-size:.9rem}.lbox span{color:var(--mut);font-size:.95rem;line-height:1.4;margin-top:3px}.good .lbox.end{background:#d9b85c;color:#1e2417;border-color:#f3e6c4}.good .lbox.end time,.good .lbox.end span{color:#1e2417}.bad .lbox.end{background:#6b342c}.bad .lbox.end span{color:#f3ded9}
 .lver>div{display:grid;grid-template-columns:150px 1fr 1fr;gap:4px 18px;padding:10px 0;border-top:1px solid var(--line)}.lver p{margin:0}.lm{color:#f0b9ae}
 @media(max-width:699px){.lcols{gap:0 12px}.lcols h2{flex-direction:column;text-align:center;padding:10px 8px;font-size:1rem}.lbox{padding:9px 10px}.lbox b{font-size:.98rem;line-height:1.25}.lbox time{font-size:.84rem}.lbox span{font-size:.88rem}.lver>div{grid-template-columns:1fr}}
+/* one Bible row: a book = bar over the years it tells about + pen where it was written */
+.bk{cursor:pointer}.bk.ot{--b:#d9b24c}.bk.nt{--b:#7fb3d0}.bk .hit{fill:transparent}.bk .fr{fill:#2f3723;stroke:var(--b);stroke-width:1.2}.bk .tb{fill:var(--b);opacity:.42}
+.bk text{font-size:13px;fill:var(--ink)}.bk .sn{font-weight:700}#chart .bk .yr{font-size:11.5px;fill:#e8cf86;font-weight:400}#chart .bk.nt .yr{fill:#a9d3ea}
+.bk .dl{stroke:var(--b);stroke-width:1.6;stroke-dasharray:3 3}.bk .pen{fill:#f6efdb;stroke:#1e2417;stroke-width:1}
+.bk:hover .fr,.bk:focus .fr{stroke-width:2.4}.bk:focus{outline:none}.bk.on .tb{opacity:1}.bk.on .fr{stroke:#f6efdb;stroke-width:2.4}.bk.on .pen{fill:#e8806f}
+.bk.same .fr{fill:#8e2f2a}.bk.same .tb{opacity:.7}#chart .bk.same .yr{fill:#fff}

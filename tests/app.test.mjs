@@ -164,9 +164,9 @@ test('the two Bible lines are complete', () => {
   A.LINE_VERSES.forEach(([r]) => assert.ok(A.parseRef(r), r));
 });
 
-test('timeline rows: prophecy stands right above the time of each book, and no row is missing', () => {
-  const k = Object.keys(A.LAYERS); assert.equal(k[k.indexOf('arcs') + 1], 'spans'); assert.ok(k.includes('books')); assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 15);
-  const src = read('js/timeline.js'), at = x => src.indexOf(x), o = ["lane('story'", "lane('disp'", "lane('arcs'", "lane('spans'", "lane('books'", "row('bible')", 'streams(false);', "['jewish', 'church'", 'streams(true);'].map(at);
+test('timeline rows: prophecy stands right above ONE Bible row (story, events and books together), and no row is missing', () => {
+  const k = Object.keys(A.LAYERS); assert.equal(k[k.indexOf('arcs') + 1], 'bible'); assert.ok(!k.includes('books') && !k.includes('spans') && !k.includes('story')); assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 12);
+  const src = read('js/timeline.js'), at = x => src.indexOf(x), o = ["lane('disp'", "lane('arcs'", "lane('bible'", 'streams(false);', "['jewish', 'church'", 'streams(true);'].map(at);
   assert.ok(o.every((v, i) => v > 0 && (!i || v > o[i - 1])), o.join());
 });
 
