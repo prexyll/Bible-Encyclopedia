@@ -32,7 +32,21 @@ Owner: Prexyll. Read PLAN.md before working.
   owner tests and explicitly approves.
 - GitHub calls sequentially; stop and report on rate limit.
 
-- Lesson source: owner lesson folder is the base; biblical/history teaching ONLY from Fundamental Baptist sources, labelled as that view. Never put private lesson-folder links in the repo.
+- Lessons live in db/lessons.txt (format at its top); tools/build-data.py makes data/lessons.js and checks every verse. Write lessons in our own words: never copy a book's text, titles or numbering.
+- Never put private lesson-folder links in the repo.
+
+## Doctrine (permanent, for every lesson, theology entry and explanation)
+- Fundamental Baptist, Bible-believing view. The Bible is the final authority for faith, doctrine and practice.
+- King James Version only for English Scripture quotations.
+- Salvation by grace through faith in Jesus Christ alone, not by works.
+- Eternal security of the truly saved believer.
+- Water baptism by immersion, as obedience after salvation, not needed for salvation.
+- Israel and the Church are distinct.
+- Prophecy: premillennial, pretribulational, dispensational. No date-setting.
+- Do not present teachings contrary to this position as accepted Bible teaching; where other views exist, name them as other views.
+- Mark the difference between what a verse plainly says and a theological interpretation of it.
+- Never invent Scripture references, Hebrew or Greek meanings, Strong's numbers or historical facts. Check Strong's numbers against data/strongs and verses against the Bible database.
+- Do not take verses out of context to support a chosen conclusion.
 
 - Must open by double-click (file://): load data with script tags, never fetch().
 - Edit db/history.csv and db/prophecies.txt, then run tools/build-data.py. Do not edit data/history.js by hand.

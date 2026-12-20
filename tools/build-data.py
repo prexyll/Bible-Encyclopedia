@@ -69,6 +69,53 @@ def need(ok, message):
         raise SystemExit(message)
 
 
+def build_lessons():
+    """db/lessons.txt -> data/lessons.js. Numbers follow the order in the file."""
+    topics, rows, cur, pt, topic = {}, [], None, None, None
+    for i, raw in enumerate((root / "db/lessons.txt").read_text(encoding="utf-8").splitlines(), 1):
+        line, where = raw.strip(), f"db/lessons.txt line {i}"
+        if not line or line.startswith("# ") and not topics:
+            continue
+        if line.startswith("== "):
+            key, name = (x.strip() for x in line[3:].split("|"))
+            topics[key], topic = name, key
+        elif line.startswith("# "):
+            cur = [len(rows) + 1, line[2:].strip(), topic, 0, 0, [], [], "", []]
+            rows.append(cur); pt = None
+        elif line.startswith("- "):
+            head, _, refs = line[2:].partition("|")
+            refs = [r.strip() for r in refs.split(";") if r.strip()]
+            check_refs("; ".join(re.sub(r"^Psalm ", "Psalms ", r) for r in refs), where)
+            pt = [head.strip(), "", refs, []]; cur[8].append(pt)
+        elif line.startswith("|"):
+            need(pt is not None, f"{where}: a table must be inside a point")
+            pt[3].append([c.strip() for c in line.strip("|").split("|")])
+        else:
+            need(cur is not None, f"{where}: text before the first lesson")
+            if pt is None: cur[7] = (cur[7] + " " + line).strip()
+            else: pt[1] = (pt[1] + " " + line).strip()
+    for r in rows:
+        need(r[7] and r[8], f"lesson {r[0]} {r[1]}: needs an opening and at least one point")
+        refs = list(dict.fromkeys(x for p in r[8] for x in p[2]))
+        r[3], r[6] = len(refs), refs
+        r[5] = list(dict.fromkeys(re.fullmatch(r"(.+?) \d+:.*", x)[1] for x in refs))
+    titles = [r[1] for r in rows]
+    need(len(set(titles)) == len(titles), "two lessons have the same title")
+    by = {}
+    for r in rows:
+        for x in r[6]:
+            b = re.fullmatch(r"(.+?) \d+:.*", x)[1]
+            by.setdefault(b, {}).setdefault(r[0], [r[0], r[1], 0])[2] += 1
+    book = {b: sorted(v.values(), key=lambda x: -x[2]) for b, v in by.items()}
+    write(root / "data/lessons.js", "// Made by tools/build-data.py from db/lessons.txt. Edit that file, not this one.\n"
+          "// [number, title, topic, verse count, 0, books, all verses, opening, [[point, text, verses, table rows]]]\n"
+          f"const LESSON_TOPICS={dump(topics)};\nconst LESSONS={dump(rows)};\nconst BOOKLESSONS={dump(book)};\n")
+    print(f"lessons         {len(rows)}")
+
+
+build_lessons()
+
+
 prophecies, cur = [], None
 for n, line in enumerate((root / "db/prophecies.txt").read_text(encoding="utf-8").splitlines(), 1):
     line, where = line.strip(), f"db/prophecies.txt line {n}"

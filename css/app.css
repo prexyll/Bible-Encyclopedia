@@ -178,3 +178,5 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .tchs{columns:2 280px;padding-left:22px}.tchs li{margin:4px 0;break-inside:avoid}
 #chart .x{}.tgrp.out .tn,.tgrp.out .ty{fill:#f6efdb;paint-order:stroke;stroke:#1d2316;stroke-width:3px;stroke-linejoin:round}
 .ev.trl rect{stroke:#f2a65a !important;stroke-width:2.6 !important}
+.lpt{margin:1.4em 0 0}.lpt h2{margin-bottom:.3em}
+.tblw{overflow-x:auto;margin:.6em 0}.ltbl{border-collapse:collapse;width:100%;font-size:.95em}.ltbl th,.ltbl td{border:1px solid #ffffff22;padding:.45em .6em;text-align:left;vertical-align:top}.ltbl thead th{background:#d9b95a22;color:var(--gold,#e0c46c)}.ltbl tbody th{font-weight:600}

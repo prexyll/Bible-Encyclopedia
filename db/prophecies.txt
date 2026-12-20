@@ -204,7 +204,7 @@ view: All agree on AD 70. Preterists see most of Matthew 24 fulfilled then; our 
 - Every stone thrown down | Matthew 24:1-2 | Fire burns the Temple and soldiers pull it apart. | AD 70 | = fulfil temple70
 - Led away into all nations | Luke 21:24; Deuteronomy 28:64 | Jewish people are scattered, and Gentiles tread the city. | AD 70 until the times of the Gentiles end | = fulfil temple70
 
-@ bones | nations | partly | -586 | 1948 | 42,46
+@ bones | nations | partly | -586 | 1948 | 44,46
 key: Ezekiel 37:11 | Ezekiel 37:21
 en: Dry Bones Live: Israel Regathered
 tl: Nabuhay ang mga Tuyong Buto
@@ -406,7 +406,7 @@ view: Many Christians see one general judgment. Our lessons separate it from the
 - Wood, hay, stubble | 1 Corinthians 3:12-15 | It burns, yet he himself is saved. | Loss of reward | R fulfil
 - The crowns | 2 Timothy 4:8; 1 Peter 5:4; Revelation 4:10 | Crowns are given, and laid at His feet. | Reward | R fulfil
 
-@ candlesticks | revelation | partly | 95 | 95 | 32,43
+@ candlesticks | revelation | partly | 95 | 95 | 32,42
 key: Revelation 1:20 | Revelation 1:11
 en: Christ Among the Seven Churches
 tl: Si Cristo sa Gitna ng Pitong Iglesia
@@ -554,7 +554,7 @@ view: Many Baptists and Reformers see religious Rome. Others see ancient Rome, J
 - The city falls in one hour | Revelation 18:2; Revelation 18:10; Revelation 18:21 | Like a millstone thrown into the sea. | End of the Tribulation | T fulfil
 - Come out of her | Revelation 18:4 | God calls His people to be separate. | For us today | - lesson
 
-@ gog | end | future | -571 | | 42
+@ gog | end | future | -571 | | 44
 key: Ezekiel 38:2 | Revelation 20:8
 en: Gog and Magog Against Israel
 tl: Si Gog at Magog Laban sa Israel
@@ -567,7 +567,7 @@ view: This app places Gog and Magog after the 1,000 years, when Satan is loosed 
 - God fights for Israel | Ezekiel 38:22; Ezekiel 39:6; Revelation 20:9-10 | Fire comes down from God out of heaven and devours them. Satan is cast into the lake of fire. | The last battle | K fulfil
 - Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | K fulfil
 
-@ coming | end | future | 95 | | 43
+@ coming | end | future | 95 | | 42
 key: Revelation 19:11 | Revelation 19:20
 en: The Second Coming of Christ
 tl: Ang Ikalawang Pagparito ni Cristo
@@ -580,7 +580,7 @@ view: All Bible-believing Christians look for His return. They differ on what co
 - Armageddon | Revelation 16:16; Revelation 19:17-19 | The kings of the earth gather to fight Him. | Megiddo and Jerusalem | A fulfil
 - The beast and false prophet taken | Revelation 19:20 | Both are cast alive into the lake of fire. | The war is over | A fulfil
 
-@ olives | end | future | -518 | | 43
+@ olives | end | future | -518 | | 42
 key: Zechariah 14:4 | Acts 1:11
 en: His Feet on the Mount of Olives
 tl: Ang Kanyang mga Paa sa Bundok ng Olibo
@@ -593,7 +593,7 @@ view: Premillennial: a real future event. Others read it as a picture of salvati
 - They look on Him they pierced | Zechariah 12:10; Revelation 1:7 | Israel mourns and believes. | Second Coming | A fulfil
 - Living waters flow | Zechariah 14:8-9; Ezekiel 47:1 | Half to the east and half to the west. The LORD is King over all the earth. | The Kingdom | K fulfil
 
-@ sheep | end | future | 33 | | 44
+@ sheep | end | future | 33 | | 43
 key: Matthew 25:31 | Matthew 25:34
 en: The Sheep and the Goats
 tl: Ang mga Tupa at ang mga Kambing
@@ -604,7 +604,7 @@ view: Many see one final judgment of everyone. Our lessons separate this from th
 - Sheep on the right | Matthew 25:33-40 | Their care for His brethren shows their faith. | They enter the Kingdom | A fulfil
 - Goats on the left | Matthew 25:41-46 | They go away into everlasting punishment. | Judgment | A fulfil
 
-@ millennium | end | future | -700 | | 44,45
+@ millennium | end | future | -700 | | 43,45
 key: Revelation 20:4 | Revelation 20:6
 en: The Thousand-Year Kingdom
 tl: Ang Sanlibong Taong Paghahari
@@ -617,7 +617,7 @@ view: Premillennial: a literal 1,000 years after He returns. Amillennial: the pr
 - Saints reign with Him | Revelation 20:4-6 | Blessed is he that has part in the first resurrection. | 1,000 years | K fulfil
 - Satan loosed, then judged | Revelation 20:7-10 | One last rebellion, ended by fire from God. | After the 1,000 years | K fulfil
 
-@ ezektemple | end | future | -573 | | 44
+@ ezektemple | end | future | -573 | | 43
 key: Ezekiel 43:2 | Ezekiel 43:7
 en: Ezekiel's Temple and the Healing River
 tl: Ang Templo at Ilog ni Ezekiel
@@ -629,7 +629,7 @@ view: Dispensational: a real Temple in the Kingdom. Others see a picture of the 
 - The river from the threshold | Ezekiel 47:1-5 | Ankles, knees, loins, then deep enough to swim. | The Kingdom | K fulfil
 - The waters healed | Ezekiel 47:8-12 | Fish live in the salt sea, and leaves are for medicine. | The Kingdom | K fulfil
 
-@ whitethrone | end | future | 95 | | 14,43
+@ whitethrone | end | future | 95 | | 14,42
 key: Revelation 20:11 | Revelation 20:15
 en: The Great White Throne
 tl: Ang Malaking Puting Luklukan
