@@ -47,5 +47,13 @@ try {
     await page.context().setOffline(false);
     await page.close();
   }
+  const preview = await browser.newPage({ viewport: { width: 1080, height: 750 } });
+  const files = ['desktop-olive.png','phone-olive.png','desktop-classic.png','desktop-navy.png','desktop-burgundy.png','desktop-white.png'];
+  const cards = await Promise.all(files.map(async file => '<figure style="margin:4px"><figcaption>' + file + '</figcaption><img style="width:350px;height:325px;object-fit:contain;object-position:top" src="data:image/png;base64,' + (await fs.readFile('screenshots/' + file)).toString('base64') + '"></figure>'));
+  await preview.setContent('<body style="margin:0;background:#ddd;font:14px sans-serif;display:grid;grid-template-columns:repeat(3,360px)">' + cards.join('') + '</body>');
+  await preview.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  const jpg = await preview.screenshot({ type:'jpeg',quality:55,path:'screenshots/preview.jpg' });
+  console.log('SCREENSHOT_PREVIEW:' + jpg.toString('base64'));
+  await preview.close();
   if (errors.length) throw Error(errors.join('\n'));
 } finally { await browser.close(); }

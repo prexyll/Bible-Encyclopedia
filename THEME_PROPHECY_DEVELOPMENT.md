@@ -100,3 +100,5 @@ Expand Prophecy connections above the timeline to search names, verses and autho
 The same global Back control is at the right of the shared application header on study and theology pages (and other routes). Its icon, design and navigation handler remain unchanged. The header remains responsive.
 
 On localhost as well as HTTPS, the service worker caches app files. Bible books remain available offline after their first online opening. Books not yet opened still require a connection. Direct file opening also remains supported.
+
+The screenshot artifact includes a contact sheet (preview.jpg) and full-size images for each theme and device size. Existing prophecy artwork remains in connection details. Non-illustration SVG card and label surfaces use theme tokens; illustration scenes and semantic event colours are preserved.

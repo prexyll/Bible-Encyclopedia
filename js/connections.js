@@ -44,7 +44,7 @@ function connectionLabels(items, left, right, base, selected) {
 }
 function prophecyConnectionPanel(p) {
   const quote = refs => refList(refs).map(r => refLink(r) + '<div data-verse="' + refData(r) + '" data-ed="KJV" data-max="200"></div>').join('');
-  return '<h2>' + esc(pTitle(p)) + '</h2><p class="meta">' + esc(ct(p.group)) + '</p>' + timesOf(p) +
+  return '<h2>' + esc(pTitle(p)) + '</h2>' + pThumb(p) + '<p class="meta">' + esc(ct(p.group)) + '</p>' + timesOf(p) +
     '<h3>' + ct('original') + ' · KJV</h3>' + quote(givenRef(p)) +
     '<h3>' + ct('fulfilment') + ' · KJV</h3>' + quote(doneRef(p)) +
     '<h3>' + ct('significance') + '</h3><p>' + esc(p.sum) + '</p>' +

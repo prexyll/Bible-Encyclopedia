@@ -38,3 +38,11 @@
 :root:not([data-theme=classic]) .my,:root:not([data-theme=classic]) .mpl span,:root:not([data-theme=classic]) .sn sub,:root:not([data-theme=classic]) .lroot time,:root:not([data-theme=classic]) .lbox time,:root:not([data-theme=classic]) .chtop time{color:var(--gold)}
 :root:not([data-theme=classic]) .trailp .tscroll{background:var(--panel)}
 :root:not([data-theme=classic]) .ltbl th,:root:not([data-theme=classic]) .ltbl td{border-color:var(--line)}
+
+:root:not([data-theme=classic]) .ev:not(.on):not(:hover) rect,:root:not([data-theme=classic]) .endt rect,:root:not([data-theme=classic]) .bk .fr,:root:not([data-theme=classic]) .more rect,:root:not([data-theme=classic]) .ecard>rect{fill:var(--panel)}
+:root:not([data-theme=classic]) .chap:not(.on) rect{fill:var(--p2)}
+:root:not([data-theme=classic]) #chart .chap:not(.on) text{fill:var(--ink)}
+:root:not([data-theme=classic]) #stage .era .en{fill:#f6efdb}
+:root:not([data-theme=classic]) #ticks .cx,:root:not([data-theme=classic]) .crossline{fill:var(--gold);stroke:var(--gold)}
+:root:not([data-theme=classic]) .lcols h2{background:var(--p2)}
+:root:not([data-theme=classic]) .lcols small{color:var(--mut)}
