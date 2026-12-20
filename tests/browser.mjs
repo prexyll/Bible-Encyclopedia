@@ -7,7 +7,7 @@ try {
   await fs.mkdir('screenshots', { recursive: true });
   for (const [name, width, height] of [['desktop',1440,1000],['phone',390,844],['landscape',844,390]]) {
     const page = await browser.newPage({ viewport: { width, height }, isMobile: name !== 'desktop', hasTouch: name !== 'desktop' });
-    page.on('pageerror', e => errors.push(name + ': ' + e.message));
+    page.on('pageerror', e => errors.push(name + ': ' + (e.stack || e.message)));
     await page.goto('http://127.0.0.1:8765/#/time');
     await page.locator('#chart .arc').first().waitFor();
     for (const theme of ['classic','olive','navy','burgundy','white']) {
@@ -23,6 +23,28 @@ try {
     await page.locator('#pbody h3').filter({ hasText: 'Original prophecy' }).waitFor();
     await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
     await page.screenshot({ path: 'screenshots/' + name + '-connection.png' });
+    await page.locator('#pclose').click();
+    await page.locator('#connection-tools summary').click();
+    await page.locator('#connection-isolate').selectOption({ index: 1 });
+    await page.waitForFunction(() => document.querySelectorAll('#chart .arc').length === 1);
+    await page.locator('#connection-reset').click();
+    await page.waitForFunction(() => document.querySelectorAll('#chart .arc').length > 1);
+    await page.locator('#connection-tools summary').click();
+    await page.goto('http://127.0.0.1:8765/#/study/theo/1');
+    await page.locator('#back:not([hidden])').waitFor();
+    const back = await page.locator('#back').boundingBox(), palette = await page.locator('#theme-toggle').boundingBox();
+    if (back.x <= palette.x) throw Error('Back is not on the right');
+    await page.screenshot({ path: 'screenshots/' + name + '-lesson-back.png' });
+    await page.locator('#back').click();
+    await page.locator('#chart').waitFor();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.goto('http://127.0.0.1:8765/#/bible/43/3');
+    await page.locator('#text .vrow').first().waitFor();
+    await page.context().setOffline(true);
+    await page.reload();
+    await page.locator('#text .vrow').first().waitFor();
+    await page.screenshot({ path: 'screenshots/' + name + '-offline-bible.png' });
+    await page.context().setOffline(false);
     await page.close();
   }
   if (errors.length) throw Error(errors.join('\n'));

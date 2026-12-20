@@ -9,13 +9,13 @@ function themeApp(saved, blocked = false) {
   return { ...new Function('document', 'localStorage', read('js/themes.js') + '; return {THEMES,savedTheme,applyTheme};')(document, storage), root, values };
 }
 const labels = new Function(read('js/connections.js') + ';return connectionLabels;')();
-test('five themes preserve the original default and restore only valid saved choices', () => {
+test('five themes use Olive & Parchment by default and restore only valid saved choices', () => {
   const app = themeApp(null);
   assert.equal(Object.keys(app.THEMES).length, 5);
-  assert.equal(app.root.dataset.theme, 'classic');
-  assert.equal(app.values['--bg'], '#1e2417');
+  assert.equal(app.root.dataset.theme, 'olive');
+  assert.equal(app.values['--bg'], '#F8F5ED');
   for (const id of Object.keys(app.THEMES)) { app.applyTheme(id, true); assert.equal(app.savedTheme(), id); assert.equal(app.root.dataset.theme, id); }
-  assert.equal(themeApp('invalid').root.dataset.theme, 'classic');
+  assert.equal(themeApp('invalid').root.dataset.theme, 'olive');
   assert.equal(themeApp('navy').root.dataset.theme, 'navy');
   assert.doesNotThrow(() => themeApp(null, true).applyTheme('olive', true));
 });
@@ -48,4 +48,21 @@ test('connection details keep KJV, source data, interpretation and no-date label
   assert.ok(timeline.includes('openPanel(prophecyConnectionPanel(p))'));
   assert.ok(timeline.includes('role="button" aria-label="${esc(pTitle(q))}'));
   assert.ok(!timeline.includes('<textPath'));
+});
+
+test('connection filters compose search, category, status and isolation', () => {
+  const matches = new Function(read('js/connections.js') + ';return connectionMatches;')();
+  const prophecy = { id:'seed',en:'The promised seed',group:'messiah',status:'partly',key:['Genesis 3:15','Romans 16:20'],sum:'Promise',view:'Fundamental Baptist',steps:[{t:'A shadow',r:'Genesis 3:15',x:'Existing explanation',at:[{k:'shadow'}]}] };
+  const base = { query:'',category:'',status:'',isolate:'' };
+  assert.ok(matches(prophecy,{...base,query:'promised Genesis'}));
+  assert.ok(matches(prophecy,{...base,status:'interpretive'}));
+  assert.ok(matches(prophecy,{...base,category:'messiah',status:'partly',isolate:'seed'}));
+  for (const filter of [{query:'unrelated'},{category:'church'},{status:'future'},{isolate:'other'}]) assert.equal(matches(prophecy,{...base,...filter}),false);
+});
+test('Back uses the same single button at the right of the shared header', () => {
+  const html = read('index.html'), header = html.slice(html.indexOf('<header'),html.indexOf('</header>'));
+  assert.equal((html.match(/id="back"/g) || []).length,1);
+  assert.ok(header.indexOf('id="back"') > header.indexOf('id="theme-picker"'));
+  assert.ok(read('css/themes.css').includes('#top #back{order:20;margin-left:auto}'));
+  assert.ok(read('js/main.js').includes("$('#back').onclick = () => { if (VISITED.length > 1) history.back(); };"));
 });

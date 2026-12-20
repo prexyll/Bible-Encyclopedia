@@ -56,6 +56,7 @@ function viewTime(el) {
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
+    ${connectionTools()}
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
@@ -89,7 +90,7 @@ function viewTime(el) {
     }
     // Prophecy stands right above the years of each book, so both can be read straight up and down.
     if (!off.has('arcs')) {
-      const arcs = PROPHECIES.filter(q => q.given != null).map(q => { const e = pEnds(q); return { q, y: e.b, a: p(e.a), b: p(e.b), c: e.c == null ? null : p(e.c), fut: q.done == null }; }), tags = [];
+      const arcs = PROPHECIES.filter(q => q.given != null && connectionMatches(q)).map(q => { const e = pEnds(q); return { q, y: e.b, a: p(e.a), b: p(e.b), c: e.c == null ? null : p(e.c), fut: q.done == null }; }), tags = [];
       // One label under each end. Ends that stand too close share a label with the number of prophecies.
       const name = g => { const a = g.list[0].y, b = g.list.at(-1).y, n = g.list.length; g.s = (a === b || endName(a) === endName(b) ? endName(a) : g.fut ? ceb('Still future') : a < 0 && b < 0 ? `${fy(a).replace(' BC', '')}–${fy(b)}` : `${fy(a)} – ${fy(b)}`) + (n > 1 ? ` · ${n}` : ` · ${shortRef(doneRef(g.list[0].q))}`); g.w = g.s.length * 6.7 + 16; g.x = (g.list[0].b + g.list.at(-1).b) / 2; };
       for (const e of [...arcs].sort((m, n) => m.b - n.b)) {
@@ -371,12 +372,28 @@ function viewTime(el) {
   const hoverArc = target => {
     const hit = target?.closest?.('[data-act^="pr:"]'), id = hit?.dataset.act;
     stage.classList.toggle('arc-hover', !!id);
-    $('.arc,.arc-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
+    $$('.arc,.arc-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
   };
   stage.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') hoverArc(e.target); });
   stage.addEventListener('pointerleave', () => hoverArc(null));
   stage.addEventListener('focusin', e => hoverArc(e.target));
   stage.addEventListener('focusout', e => hoverArc(e.relatedTarget));
+
+  const filterChange = () => {
+    const f = CONNECTION_FILTER;
+    f.query = $('#connection-query').value; f.category = $('#connection-category').value;
+    f.status = $('#connection-status').value; f.isolate = $('#connection-isolate').value;
+    closePanel(); TL.sel = null; lay = null;
+    $('#connection-count').textContent = PROPHECIES.filter(p => connectionMatches(p)).length + ' / ' + PROPHECIES.length;
+    hoverArc(null); draw();
+  };
+  $('#connection-tools').oninput = filterChange;
+  $('#connection-tools').onchange = filterChange;
+  $('#connection-reset').onclick = () => {
+    ['query','category','status','isolate'].forEach(k => $('#connection-' + k).value = '');
+    filterChange();
+  };
+  $('#connection-count').textContent = PROPHECIES.filter(p => connectionMatches(p)).length + ' / ' + PROPHECIES.length;
 
   // pointer: drag, pinch, tap
   const pts = new Map(); let moved = 0, pinch = 0, downAct = null, lastTap = 0, vel = 0, velT = 0;

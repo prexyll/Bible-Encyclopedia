@@ -1,16 +1,16 @@
-// Colour settings only. Classic Dark preserves the original v87 palette.
+// Colour settings only. Olive & Parchment is the default; Classic Dark preserves v87.
 const THEMES = {
   classic: { name: 'Classic Dark (Original)', scheme: 'dark', primary: '#1e2417', bg: '#1e2417', accent: '#d9b85c', panel: '#2a3120', p2: '#353e29', ink: '#f6efdb', mut: '#c9c2a8', gold: '#d9b85c', olive: '#8a9a5b', red: '#e08a7c', line: '#55603f' },
   olive: { name: 'Olive & Parchment', scheme: 'light', primary: '#344536', bg: '#F8F5ED', accent: '#B49A62', panel: '#efebdf', p2: '#e5dfcd', ink: '#263328', mut: '#53604e', gold: '#705b2c', olive: '#4d603d', red: '#9b3b30', line: '#a6ac98' },
   navy: { name: 'Navy & Antique Gold', scheme: 'light', primary: '#182B49', bg: '#F7F5EF', accent: '#BFA15D', panel: '#eeece3', p2: '#e1e4e8', ink: '#182B49', mut: '#49576a', gold: '#725a22', olive: '#4a6239', red: '#983c38', line: '#a4acb7' },
   burgundy: { name: 'Burgundy & Ivory', scheme: 'light', primary: '#632D36', bg: '#FBF7EE', accent: '#B99A64', panel: '#f1e8df', p2: '#e9dbd8', ink: '#632D36', mut: '#72535a', gold: '#70572a', olive: '#4b623c', red: '#9b303c', line: '#b49c9e' },
-  white: { name: 'Clean White', scheme: 'light', primary: '#FFFFFF', bg: '#FFFFFF', accent: '#64748B', panel: '#f8fafc', p2: '#e2e8f0', ink: '#1e293b', mut: '#475569', gold: '#475569', olive: '#456335', red: '#a33333', line: '#94a3b8' }
+  white: { name: 'Clean White', scheme: 'light', primary: '#FFFFFF', bg: '#F5F6F7', accent: '#64748B', panel: '#f8fafc', p2: '#e2e8f0', ink: '#1e293b', mut: '#475569', gold: '#475569', olive: '#456335', red: '#a33333', line: '#94a3b8' }
 };
 function savedTheme() {
-  try { const id = localStorage.getItem('be-theme'); return Object.hasOwn(THEMES, id) ? id : 'classic'; } catch { return 'classic'; }
+  try { const id = localStorage.getItem('be-theme'); return Object.hasOwn(THEMES, id) ? id : 'olive'; } catch { return 'olive'; }
 }
 function applyTheme(id, save = false) {
-  if (!Object.hasOwn(THEMES, id)) id = 'classic';
+  if (!Object.hasOwn(THEMES, id)) id = 'olive';
   const theme = THEMES[id], root = document.documentElement;
   root.dataset.theme = id;
   for (const [key, value] of Object.entries(theme)) if (key !== 'name' && key !== 'scheme') root.style.setProperty('--' + key, value);

@@ -65,4 +65,4 @@ picture again to zoom back, Antiochus as a shadow only.
 
 ## Theme and prophecy development branch
 
-See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. The original colour theme remains the default. This branch is for owner review and has not been approved for deployment.
+See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. Olive & Parchment is the default; Classic Dark preserves the original colours. Connection filters, isolation and the Back button at the right of the shared header are included. This branch is for owner review and has not been approved for deployment.

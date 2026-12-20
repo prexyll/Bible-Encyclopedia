@@ -27,3 +27,14 @@
 :root:not([data-theme=classic]){--surface:var(--panel);--gutter:var(--panel);--halo:var(--panel)}
 
 :root:not([data-theme=classic]){--prop-messiah:#795c16;--prop-nations:#a5470c;--prop-daniel:#225e85;--prop-church:#3d672c;--prop-revelation:#a43d35;--prop-end:#754386}
+
+/* Move the same Back control; retain its existing design and navigation. */
+#top #back{order:20;margin-left:auto}
+#connection-tools{flex-basis:100%;max-height:160px;overflow:auto}
+#connection-tools summary{cursor:pointer;color:var(--gold)}
+#connection-tools input,#connection-tools select{background:var(--panel);color:var(--ink);border:1px solid var(--line);max-width:100%;min-width:0}
+.connection-legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut)}
+.connection-legend i{display:inline-block;width:12px;height:12px;margin-right:5px}
+:root:not([data-theme=classic]) .my,:root:not([data-theme=classic]) .mpl span,:root:not([data-theme=classic]) .sn sub,:root:not([data-theme=classic]) .lroot time,:root:not([data-theme=classic]) .lbox time,:root:not([data-theme=classic]) .chtop time{color:var(--gold)}
+:root:not([data-theme=classic]) .trailp .tscroll{background:var(--panel)}
+:root:not([data-theme=classic]) .ltbl th,:root:not([data-theme=classic]) .ltbl td{border-color:var(--line)}
