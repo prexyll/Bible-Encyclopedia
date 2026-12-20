@@ -33,7 +33,7 @@ function gospelEventPanel(index){
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
  const references=refList(refs);
- const html='<h2>'+(index+1)+'. '+esc(title)+'</h2>'+
+ const html='<h2 class="gospel-sticky-title">'+(index+1)+'. '+esc(title)+'</h2>'+
    '<p>'+esc(note)+'</p>'+gospelChronologyNote(note)+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
