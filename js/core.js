@@ -188,7 +188,10 @@ function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('o
 // Panel for one verse or passage
 function versePanel(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
-  const list = (title, html) => html ? `<h3>${title}</h3>${html}` : '';
+  const list = (title, html) => html ? `<details class="verse-section"><summary>${title}</summary><div>${html}</div></details>` : '';
+  const notes = PASSAGE_NOTES.filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
+  const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
+  const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p><p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;
@@ -196,15 +199,17 @@ function versePanel(r) {
   openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
     <div class="row"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
+    ${list(`${noteTitle} (${notes.length})`, noteHtml)}
+    ${list(`${t("lessons")} (${ls.length})`, ls.map(lChip).join(""))}
     ${one ? '<div id="pplus"></div>' : ''}
     ${list(t('prophecy'), pr.map(pChip).join(''))}
     ${list(`${t('related')} (${out.length})`, out.length ? `<ul class="xl">${rows(out)}</ul>` : '')}
     ${r.v ? '<div id="tsk"></div>' : ''}
     ${list(`Verses that point here (${back.length})`, back.length ? `<ul class="xl">${rows(back.slice(0, 12))}</ul>${back.length > 12 ? `<p class="hint">${back.length - 12} more on the connection map.</p>` : ''}` : '')}
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
-    ${list(t('lessons'), ls.map(lChip).join(''))}`);
-  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = `<h3>KJV+ Strong's</h3><p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Tap a word for its Hebrew or Greek meaning.</p>`; }, () => {}); }
-  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = `<h3>Treasury of Scripture Knowledge (${n})</h3><p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`; }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
+    `);
+  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Tap a word for its Hebrew or Greek meaning.</p>`); }, () => {}); }
+  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
 async function copyRef(r) {
   const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
