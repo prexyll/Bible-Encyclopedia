@@ -1,7 +1,7 @@
 // Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
 const Presentation = (() => {
   let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null;
-  const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
+  const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
