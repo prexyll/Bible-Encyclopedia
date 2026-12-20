@@ -8,15 +8,15 @@ function themeApp(saved, blocked = false) {
   const storage = { getItem() { if (blocked) throw Error('blocked'); return saved; }, setItem(k, v) { if (blocked) throw Error('blocked'); saved = v; } };
   return { ...new Function('document', 'localStorage', read('js/themes.js') + '; return {THEMES,savedTheme,applyTheme};')(document, storage), root, values };
 }
-test('five themes use Olive & Parchment by default and restore only valid saved choices', () => {
+test('five themes use Classic Dark by default and restore only valid saved choices', () => {
   const app = themeApp(null);
   assert.equal(Object.keys(app.THEMES).length, 5);
-  assert.equal(app.root.dataset.theme, 'olive');
-  assert.equal(app.values['--bg'], '#F8F5ED');
+  assert.equal(app.root.dataset.theme, 'classic');
+  assert.equal(app.values['--bg'], '#1e2417');
   for (const id of Object.keys(app.THEMES)) { app.applyTheme(id, true); assert.equal(app.savedTheme(), id); assert.equal(app.root.dataset.theme, id); }
-  assert.equal(themeApp('invalid').root.dataset.theme, 'olive');
+  assert.equal(themeApp('invalid').root.dataset.theme, 'classic');
   assert.equal(themeApp('navy').root.dataset.theme, 'navy');
-  assert.doesNotThrow(() => themeApp(null, true).applyTheme('olive', true));
+  assert.doesNotThrow(() => themeApp(null, true).applyTheme('classic', true));
 });
 test('every theme has readable body, secondary text and action colours', () => {
   const lum = hex => hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((n, x, i) => n + x * [.2126, .7152, .0722][i], 0);
