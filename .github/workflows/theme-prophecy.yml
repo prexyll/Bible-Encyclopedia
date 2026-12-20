@@ -32,9 +32,29 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bible-server.log 2>&1 &
           node tests/browser.mjs
-      - name: Performance comparison against v87 and pre-fix branch
+      - uses: actions/upload-artifact@v4
         if: always()
+        with:
+          name: theme-prophecy-screenshots
+          path: screenshots/
+
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser setup
         run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Compare approved v87, pre-fix branch and current
+        run: |
+          git worktree add /tmp/bible-v87 a167aecc82943155b3c226380569873f5ce9cb19
           git worktree add /tmp/bible-before 0ddb66d4ef04543d026e94ca5e8318184f3db920
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bible-perf-current.log 2>&1 &
           python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/bible-v87 > /tmp/bible-perf-v87.log 2>&1 &
@@ -43,7 +63,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: theme-prophecy-screenshots
-          path: |
-            screenshots/
-            performance-results/
+          name: performance-results
+          path: performance-results/
