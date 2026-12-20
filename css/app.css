@@ -183,3 +183,5 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .wcard{border:1px solid #ffffff1f;border-radius:10px;padding:.6em .9em;margin:.6em 0}.wcard p{margin:.25em 0}.wcard .orig{font-size:1.3em}
 .lvl{border-left:3px solid #d9b95a66;padding-left:.9em;margin:1.6em 0}.lvlI{border-color:#8fb3d966}.lvlA{border-color:#c98a8a66}.lvl h3{margin:1em 0 .3em}
 .mis{border:1px solid #c98a8a44;border-radius:10px;padding:.5em .9em;margin:.6em 0}.mis p{margin:.3em 0}
+#back{flex:none;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:5px 10px;font-size:15px;cursor:pointer;white-space:nowrap}#back:hover{border-color:var(--gold,#e0c46c)}
+@media (max-width:700px){#back span{display:none}#back{padding:5px 9px}}

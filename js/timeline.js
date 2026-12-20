@@ -55,7 +55,7 @@ function viewTime(el) {
     <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
-    <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div></div>
+    <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
@@ -413,6 +413,7 @@ function viewTime(el) {
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
   mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
+  $('#zr').onclick = () => { eraBack = null; cancelAnimationFrame(anim); rows.scrollTo?.({ top: 0, behavior: 'smooth' }); fly(startK(), 0, 450); };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(PHASES[g][1], PHASES[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
   $('#layers').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store.set('be-off2', [...off]); lay = null; draw(); };

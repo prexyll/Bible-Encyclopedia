@@ -2,7 +2,15 @@
 const ROUTES = { trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, notes: viewNotes, about: viewAbout, more: viewMore, search: viewSearch };
 const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'notes', 'about'];
 let leave = null;
+// Back button: remembers the pages visited in this app, so it never leaves the app.
+const VISITED = [];
+function track() {
+  const h = location.hash || '#/time';
+  if (VISITED.length > 1 && VISITED[VISITED.length - 2] === h) VISITED.pop(); else if (VISITED[VISITED.length - 1] !== h) VISITED.push(h);
+  $('#back').hidden = VISITED.length < 2;
+}
 function route() {
+  track();
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
   const name = ROUTES[parts[0]] ? parts[0] : 'time';
   leave?.(); leave = null;
@@ -24,6 +32,7 @@ function chrome() {
 $('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; LANG = l; try { localStorage.setItem('be-lang', l); } catch {} chrome(); route(); };
 $('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const r = parseRef(q); $('#q').blur(); location.hash = r ? refUrl(r) : '#/search/' + encodeURIComponent(q); };
 $('#pclose').onclick = closePanel;
+$('#back').onclick = () => { if (VISITED.length > 1) history.back(); };
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closePanel();
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
