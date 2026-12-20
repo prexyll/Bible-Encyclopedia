@@ -1,10 +1,12 @@
 // Gospel harmony review: event list and Bible-style right detail panel.
+const GOSPEL_UNCERTAIN = /uncertain|debated|not precisely|not stated|not specified|differ|distinct|textual.history|exact (?:date|time|place|interval)|may differ|different settings|whether/i;
+function gospelChronologyNote(note){return GOSPEL_UNCERTAIN.test(note)?'<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>':'';}
 function gospelEventPanel(index){
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
  const references=refList(refs);
  const html='<h2>'+(index+1)+'. '+esc(title)+'</h2>'+
-   '<p>'+esc(note)+'</p>'+
+   '<p>'+esc(note)+'</p>'+gospelChronologyNote(note)+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
    references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
