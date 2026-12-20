@@ -205,7 +205,7 @@ function viewTime(el) {
         // Names sit beside the starting dot, never on the curved part of a connection.
         for (const label of L.originLabels) {
           const x = label.x - sx, dotX = label.dotX - sx;
-          if (dotX < G + 2 || dotX > W - 12) continue;
+          if (dotX < G - 1 || dotX > W - 2) continue;
           const width = label.box[1] - label.box[0];
           o.push(`<g data-category="${label.group}" class="origin-label${label.id === TL.sel ? ' on' : ''}" data-act="pr:${label.id}" tabindex="0" role="button" aria-label="${esc(label.name)}"><title>${esc(label.name)}</title><rect class="origin-label-bg" x="${x - 2}" y="${label.y - 17}" width="${width + 4}" height="22" rx="2"/><text class="atx arc-label${label.id === TL.sel ? ' on' : ''}" x="${x}" y="${label.y}" text-anchor="start" data-act="pr:${label.id}" style="fill:${GCOL[label.group]}">${esc(label.text)}</text></g>`);
         }
@@ -382,7 +382,7 @@ function viewTime(el) {
   const hoverArc = target => {
     const hit = target?.closest?.('[data-act^="pr:"]'), id = hit?.dataset.act;
     stage.classList.toggle('arc-hover', !!id);
-    $('.arc,.arc-label,.origin-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
+    $$('.arc,.arc-label,.origin-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
   };
   stage.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') hoverArc(e.target); });
   stage.addEventListener('pointerleave', () => hoverArc(null));
