@@ -2,6 +2,21 @@
 const GOSPEL_UNCERTAIN = /uncertain|debated|not precisely|not stated|not specified|differ|distinct|textual.history|exact (?:date|time|place|interval)|may differ|different settings|whether/i;
 function gospelChronologyNote(note){return GOSPEL_UNCERTAIN.test(note)?'<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>':'';}
 document.addEventListener('panelclosed',()=>document.body.classList.remove('gospel-detail-open'));
+// In Gospel fullscreen details, each rendered Scripture verse opens the normal
+// Bible information panel (study notes, cross-references, Treasury, and Strong's).
+document.addEventListener('click',event=>{
+ const verse=event.target.closest?.('#pbody .gospel-passage [data-verse] .vs');
+ if(!verse||event.target.closest('a,button')||event.ctrlKey||event.metaKey)return;
+ const holder=verse.closest('[data-verse]');
+ const passage=refFromData(holder.dataset.verse);
+ const marker=verse.querySelector('sup')?.textContent?.trim()||'';
+ const match=marker.match(/^(?:(\\d+):)?(\\d+)$/);
+ if(!match)return;
+ const chapter=match[1]?Number(match[1]):passage.c;
+ const number=Number(match[2]);
+ event.preventDefault();
+ versePanel({b:passage.b,c:chapter,v:number,c2:chapter,v2:number});
+});
 function gospelEventPanel(index){
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
