@@ -59,6 +59,6 @@ See [PLAN.md](PLAN.md) for the full plan, data sources and honesty rules.
 
 ## Status
 
-v51 (2026-12-20): Bible reader has KJV, Tagalog, Cebuano, KJV+ Strong's and Compare buttons in a toolbar that stays at the top (review branch `review/bible-translation-bar`). v50, approved and merged to main: one Bible row (story, events, books with written date),
+v51 (2026-12-20): Bible reader has KJV, Tagalog, Cebuano, KJV+ Strong's and Compare buttons in a toolbar that stays at the top Approved and merged to main. v50: one Bible row (story, events, books with written date),
 prophecy steps linked to the timeline (see PROPHECY_LINKS.md), tap an era
 picture again to zoom back, Antiochus as a shadow only.
