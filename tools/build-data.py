@@ -109,7 +109,7 @@ for e in events:
     need(e["year"] != 0, f"{where}: there is no year 0")
 
 # Each prophecy step points to where it happens on the timeline: a real event, a year, or a future part (no date set).
-FUTURE, KINDS, byid = "RTAK", ("given", "fulfil", "part", "shadow", "age", "lesson"), {e["id"]: e for e in events}
+FUTURE, KINDS, byid = "RTAKE", ("given", "fulfil", "part", "shadow", "age", "lesson"), {e["id"]: e for e in events}
 for p in prophecies:
     for s in p["steps"]:
         where, at = s.pop("where"), []
@@ -135,7 +135,7 @@ for p in prophecies:
 
 # A list of every prophecy link, for the owner to check (rebuilt each time).
 def say(a):
-    when = ("Rapture", "Tribulation", "Second Coming", "Kingdom")[a["f"]] + ", no date" if "f" in a else (f"{-a['y']} BC" if a["y"] < 0 else f"AD {a['y']}") + f" ({a['c']})" if "y" in a else "no date"
+    when = ("Rapture", "Tribulation", "Second Coming", "Kingdom", "Eternity")[a["f"]] + ", no date" if "f" in a else (f"{-a['y']} BC" if a["y"] < 0 else f"AD {a['y']}") + f" ({a['c']})" if "y" in a else "no date"
     return f"{a['k']}: {when}" + (f" = {byid[a['e']]['title']}" if a.get("e") else "")
 lines = ["# Prophecy links on the timeline", "", "Built by tools/build-data.py from db/prophecies.txt. Check each line; change the last column in db/prophecies.txt.", ""]
 for p in prophecies:
@@ -188,7 +188,7 @@ for p in prophecies:
     out.executemany("insert into prophecy_lesson values(?,?)", [(p["id"], n) for n in p["lessons"]])
     for i, s in enumerate(p["steps"], 1):
         out.execute("insert into prophecy_step values(?,?,?,?,?)", (p["id"], i, s["t"], s["x"], s["w"]))
-        out.executemany("insert into prophecy_link values(?,?,?,?,?,?,?)", [(p["id"], i, a["k"], a.get("y"), a.get("c"), "RTAK"[a["f"]] if "f" in a else None, a.get("e")) for a in s["at"]])
+        out.executemany("insert into prophecy_link values(?,?,?,?,?,?,?)", [(p["id"], i, a["k"], a.get("y"), a.get("c"), "RTAKE"[a["f"]] if "f" in a else None, a.get("e")) for a in s["at"]])
         out.executemany("insert into prophecy_verse values(?,?,?,?,?,?)", [(p["id"], i, *r) for r in check_refs(s["r"], p["id"])])
 
 

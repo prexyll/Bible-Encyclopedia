@@ -113,7 +113,7 @@ const BOOK_DATES=[
 ["Jude",65,"Contend for faith"],
 ["Revelation",95,"Prophecy, New Jerusalem"]
 ];
-const PHASES=[["Creation · Patriarchs",-4003,-1445],["Exodus · Judges",-1445,-1049],["Kings",-1049,-585],["Exile · Return",-585,-332],["Silence Years",-332,-3],["Jesus",-3,33],["Church · Martyrs",33,313],["Canon · Empire",313,1054],["Dark Ages",1054,1517],["Reformation · Modern",1517,2026],["Rapture",2026,2044],["Tribulation · 7 years",2044,2062],["Armageddon",2062,2080],["Millennium · 1,000 years",2080,2100]];
+const PHASES=[["Creation · Patriarchs",-4003,-1445],["Exodus · Judges",-1445,-1049],["Kings",-1049,-585],["Exile · Return",-585,-332],["Silence Years",-332,-3],["Jesus",-3,33],["Church · Martyrs",33,313],["Canon · Empire",313,1054],["Dark Ages",1054,1517],["Reformation · Modern",1517,2026],["Rapture",2026,2044],["Tribulation · 7 years",2044,2062],["Armageddon",2062,2080],["Millennium · 1,000 years",2080,2100],["Eternity",2100,2118]];
 const STREAM_INFO={
 "creation":{"t":"Creation & Flood","d":"Genesis 1-11 · Ussher: 4004 BC (one chronology view)","b":"Gen 1:1 beginning. H7225 reshiyth. See also John 1:1, Rev 21 new creation.","h":"Other chronology views exist; app labels the view, never hides it.","p":"Gen 3:15 first promise → line runs to the Cross center.","pr":"seed"},
 "abraham":{"t":"Abraham","d":"about 2000 BC · ~2,032 years before the Cross","b":"Gen 12 covenant: blessing to all nations. Gal 3:16 seed = Christ.","h":"Egypt + Mesopotamia powers at the same time: read straight down the chart.","p":"Covenant promise → Jesus → all nations.","pr":"abraham"},

@@ -5,10 +5,10 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {TRIB,ETERNAL,BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
-  const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
+  const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.TRIB.map(x => x[2]), ...A.ETERNAL.map(x => x[1]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
   for (const s of all) for (const r of s.split(';').filter(x => x.trim())) assert.ok(A.parseRef(r), r);
   const bad = A.LESSONS.flatMap(l => l[6].filter(r => !A.parseRef(r)).map(r => `#${l[0]} ${r}`)); // typing or scan mistakes in the lesson files; the app hides them
   console.log('lesson verses that do not exist:', bad.join(', ')); assert.ok(bad.length < 10);
@@ -64,8 +64,8 @@ test('every title has a Bisaya line', () => {
   assert.deepEqual(all.filter(s => !A.CEB[s] && !same.has(s)), []); assert.equal(A.CEB_CODES.length, 66); assert.equal(new Set(A.CEB_CODES).size, 66);
   A.setLang('ceb'); assert.equal(A.BSTORY[1].t, 'Ang Lunop ug ang mga nasod'); A.setLang('en'); assert.equal(A.BSTORY[1].t, 'The Flood and the nations');
 });
-test('the timeline ends with the Rapture, Tribulation, Armageddon and Millennium', () => {
-  assert.deepEqual(A.PHASES.slice(-4).map(p => p[0].split(' ·')[0]), ['Rapture', 'Tribulation', 'Armageddon', 'Millennium']);
+test('the timeline ends with the Rapture, Tribulation, Armageddon, Millennium and Eternity', () => {
+  assert.deepEqual(A.PHASES.slice(-5).map(p => p[0].split(' ·')[0]), ['Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity']);
   assert.equal(A.PHASES.length, A.ERA_KEYS.length); assert.equal(A.PHASES.length, A.ERA_ART.length); assert.ok(A.ERA_ART.every(Boolean)); assert.equal(A.PHASES.at(-1)[2], A.T1);
   A.PHASES.forEach((p, i) => { if (i) assert.equal(p[1], A.PHASES[i - 1][2]); });
   for (const p of A.PROPHECIES.filter(p => p.done == null)) assert.equal(A.ENDS.filter(e => e.pr.includes(p.id)).length, 1, p.id);
@@ -173,7 +173,7 @@ test('timeline rows: prophecy stands right above ONE Bible row (story, events an
 test('every prophecy line has a start and an end, and a part still to come only when it is partly done', () => {
   const src = read('js/timeline.js'), still = [...src.match(/const STILL = \{(.+?)\}/)[1].matchAll(/(\w+): (\d)/g)];
   assert.equal(still.length, 12);
-  for (const [, id, i] of still) { const q = A.PROPHECIES.find(p => p.id === id); assert.equal(q?.status, 'partly', id); assert.ok(q.done != null && +i < 4, id); }
+  for (const [, id, i] of still) { const q = A.PROPHECIES.find(p => p.id === id); assert.equal(q?.status, 'partly', id); assert.ok(q.done != null && +i < 5, id); }
   for (const q of A.PROPHECIES) assert.ok(q.given != null && (q.done != null || q.status !== 'fulfilled'), q.id);
 });
 
@@ -181,7 +181,7 @@ test('every prophecy step has a timeline link to a real event, year or future pa
   const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson'];
   for (const p of A.PROPHECIES) for (const s of p.steps) {
     assert.ok(s.at && s.at.length, p.id + ' ' + s.t);
-    for (const a of s.at) { assert.ok(kinds.includes(a.k), s.t); if (a.e) assert.ok(ev.has(a.e), a.e); if (a.f != null) assert.ok(a.f >= 0 && a.f < 4 && a.y == null, s.t); if (a.y != null) assert.ok(['exact', 'about', 'disputed'].includes(a.c), s.t); }
+    for (const a of s.at) { assert.ok(kinds.includes(a.k), s.t); if (a.e) assert.ok(ev.has(a.e), a.e); if (a.f != null) assert.ok(a.f >= 0 && a.f < 5 && a.y == null, s.t); if (a.y != null) assert.ok(['exact', 'about', 'disputed'].includes(a.c), s.t); }
   }
   const little = A.PROPHECIES.find(p => p.id === 'ramgoat').steps[4].at; // Antiochus is only a shadow; the Antichrist fulfils it
   assert.deepEqual(little.map(a => a.k), ['shadow', 'fulfil']); assert.equal(little[0].e, 'antiochus'); assert.equal(little[1].f, 1);
@@ -189,4 +189,9 @@ test('every prophecy step has a timeline link to a real event, year or future pa
 
 test('every prophecy has a given verse and a fulfilled verse for the two ends of its line', () => {
   for (const p of A.PROPHECIES) { assert.equal(p.key?.length, 2, p.id); assert.ok(p.key.every(r => /^[1-3]? ?[A-Za-z ]+ \d+:\d+(-\d+)?$/.test(r)), p.id); }
+});
+
+test('the Tribulation events are in order: first half, middle, second half, each with a real prophecy', () => {
+  const h = A.TRIB.map(e => e[0]); assert.deepEqual(h, [...h].sort((a, b) => a - b)); assert.ok(A.TRIB.length >= 30);
+  for (const e of A.TRIB) assert.ok(A.PROPHECIES.some(p => p.id === e[3]), e[1]);
 });

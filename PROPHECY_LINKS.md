@@ -11,7 +11,7 @@ Line ends: given at **Genesis 3:15**, fulfilled at **Hebrews 2:14**
 | 1 | The serpent deceives | Genesis 3:1-5; Revelation 12:9 | given: 4004 BC (disputed) = The Fall and the first promise |
 | 2 | The seed of the woman | Genesis 3:15; Galatians 4:4 | fulfil: 4 BC (disputed) = Jesus Christ is born |
 | 3 | His heel is bruised | Isaiah 53:5; Colossians 2:14-15 | fulfil: AD 33 (disputed) = The Cross and Resurrection |
-| 4 | The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | fulfil: AD 33 (disputed) = The Cross and Resurrection; fulfil: Kingdom, no date |
+| 4 | The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | fulfil: AD 33 (disputed) = The Cross and Resurrection; fulfil: Eternity, no date |
 
 ## The Promise to Abraham
 
@@ -309,7 +309,7 @@ Line ends: given at **Daniel 12:1**, fulfilled at **Matthew 24:21**
 |---|---|---|---|
 | 1 | Michael stands up | Daniel 12:1; Revelation 12:7 | fulfil: Tribulation, no date |
 | 2 | A time of trouble | Daniel 12:1; Matthew 24:21 | fulfil: Tribulation, no date |
-| 3 | The dead awake | Daniel 12:2; John 5:28-29 | fulfil: Rapture, no date; fulfil: Kingdom, no date |
+| 3 | The dead awake | Daniel 12:2; John 5:28-29 | fulfil: Rapture, no date; fulfil: Eternity, no date |
 | 4 | The sealed book | Daniel 12:4; Daniel 12:9 | lesson: no date |
 
 ## The Spirit Poured Out
@@ -407,7 +407,7 @@ Line ends: given at **Revelation 7:4**, fulfilled at **Revelation 7:14**
 | 1 | Four angels hold the winds | Revelation 7:1-3 | fulfil: Tribulation, no date |
 | 2 | Twelve tribes sealed | Revelation 7:4-8; Revelation 14:1-5 | fulfil: Tribulation, no date |
 | 3 | A multitude from all nations | Revelation 7:9-10; Revelation 7:14 | fulfil: Tribulation, no date |
-| 4 | God wipes away tears | Revelation 7:16-17 | fulfil: Kingdom, no date |
+| 4 | God wipes away tears | Revelation 7:16-17 | fulfil: Eternity, no date |
 
 ## The Seven Trumpets
 
@@ -570,10 +570,10 @@ Line ends: given at **Revelation 20:11**, fulfilled at **Revelation 20:15**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
-| 1 | The great white throne | Revelation 20:11 | fulfil: Kingdom, no date |
-| 2 | The dead stand before God | Revelation 20:12-13; John 5:28-29 | fulfil: Kingdom, no date |
-| 3 | The books opened | Revelation 20:12; Revelation 20:15 | fulfil: Kingdom, no date |
-| 4 | The lake of fire | Revelation 20:14-15; Matthew 25:41 | fulfil: Kingdom, no date |
+| 1 | The great white throne | Revelation 20:11 | fulfil: Eternity, no date |
+| 2 | The dead stand before God | Revelation 20:12-13; John 5:28-29 | fulfil: Eternity, no date |
+| 3 | The books opened | Revelation 20:12; Revelation 20:15 | fulfil: Eternity, no date |
+| 4 | The lake of fire | Revelation 20:14-15; Matthew 25:41 | fulfil: Eternity, no date |
 | 5 | The way of escape | John 5:24; Romans 10:9-13 | lesson: no date |
 
 ## New Heaven, New Earth, New Jerusalem
@@ -582,9 +582,9 @@ Line ends: given at **Revelation 21:2**, fulfilled at **Revelation 21:4**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
-| 1 | All things new | Revelation 21:1; Revelation 21:5; Isaiah 65:17 | fulfil: Kingdom, no date |
-| 2 | The holy city comes down | Revelation 21:2-3; Revelation 21:16 | fulfil: Kingdom, no date |
-| 3 | Twelve gates of pearl | Revelation 21:12-14; Revelation 21:21 | fulfil: Kingdom, no date |
-| 4 | The Lamb is the light | Revelation 21:22-27 | fulfil: Kingdom, no date |
-| 5 | River and tree of life | Revelation 22:1-2; Genesis 2:9 | fulfil: Kingdom, no date |
-| 6 | No more tears | Revelation 21:4; Revelation 22:17 | fulfil: Kingdom, no date |
+| 1 | All things new | Revelation 21:1; Revelation 21:5; Isaiah 65:17 | fulfil: Eternity, no date |
+| 2 | The holy city comes down | Revelation 21:2-3; Revelation 21:16 | fulfil: Eternity, no date |
+| 3 | Twelve gates of pearl | Revelation 21:12-14; Revelation 21:21 | fulfil: Eternity, no date |
+| 4 | The Lamb is the light | Revelation 21:22-27 | fulfil: Eternity, no date |
+| 5 | River and tree of life | Revelation 22:1-2; Genesis 2:9 | fulfil: Eternity, no date |
+| 6 | No more tears | Revelation 21:4; Revelation 22:17 | fulfil: Eternity, no date |

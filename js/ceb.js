@@ -59,9 +59,20 @@ Millennium · 1,000 years|Milenyo · 1,000 ka tuig
 The Rapture|Ang Rapture
 The Tribulation|Ang Dakong Kagul-anan
 The Millennium|Ang Milenyo
+Eternity|Ang Kahangtoran
+After the 1,000 years|Human sa 1,000 ka tuig
+For ever|Hangtod sa kahangtoran
 Time of each book|Panahon sa matag basahon
 Times|Panahon
 Still future|Umaabot pa
+Tribulation events|Mga hitabo sa Kagul-anan
+Middle|Tunga
+First 3½ years|Unang 3½ ka tuig
+Last 3½ years|Katapusang 3½ ka tuig
+The middle|Ang tunga
+days|ka adlaw
+years|ka tuig
+No date set|Walay petsa nga gitakda
 On the timeline|Sa linya sa panahon
 Prophecy that points here|Tagna nga nagtudlo dinhi
 Where these prophecies end|Asa matapos kining mga propesiya

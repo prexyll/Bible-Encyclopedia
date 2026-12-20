@@ -4,7 +4,7 @@
 # key = the verse where it is given | the verse where it is fulfilled (shown at the two ends on the timeline)
 # src = book reference, with a note where its dates differ from this app
 # - step title | Bible refs | explanation | when / match | timeline link(s), separated by ";"
-#   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K kind" (future part: Rapture, Tribulation, Second Coming, Kingdom; no date), "- kind" (no date)
+#   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K|E kind" (future part: Rapture, Tribulation, Second Coming, Kingdom, Eternity; no date), "- kind" (no date)
 #   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), age (church-age view), lesson (no timeline point)
 # Years: negative = BC. Teaching view: Fundamental Baptist, dispensational. No dates are set for future events.
 
@@ -18,7 +18,7 @@ view: Most Christians agree that this points to Christ. Jewish readers usually s
 - The serpent deceives | Genesis 3:1-5; Revelation 12:9 | Satan speaks through the serpent and brings sin into the garden. | In the beginning | = given fall
 - The seed of the woman | Genesis 3:15; Galatians 4:4 | The Saviour will come as the woman's seed, pointing to the virgin birth. | Born about 4 BC | = fulfil birth
 - His heel is bruised | Isaiah 53:5; Colossians 2:14-15 | At the Cross Christ is wounded for us, but not defeated. | AD 33 | = fulfil cross
-- The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | Christ broke Satan's power at the Cross. The final sentence is still to come. | Won at the Cross, finished in the future | = fulfil cross; K fulfil
+- The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | Christ broke Satan's power at the Cross. The final sentence is still to come. | Won at the Cross, finished in the future | = fulfil cross; E fulfil
 
 @ abraham | messiah | partly | -2091 | 33 | 109,118
 key: Genesis 12:3 | Galatians 3:16
@@ -353,7 +353,7 @@ view: All agree on a future resurrection. The numbers 1290 and 1335 are read in 
 src: Larkin, The Book of Daniel (1929), pp. 246 onward
 - Michael stands up | Daniel 12:1; Revelation 12:7 | The prince of Israel defends his people. | Tribulation | T fulfil
 - A time of trouble | Daniel 12:1; Matthew 24:21 | Worse than any time before it. | Great Tribulation | T fulfil
-- The dead awake | Daniel 12:2; John 5:28-29 | Some to everlasting life, some to everlasting contempt. | Two resurrections | R fulfil; K fulfil
+- The dead awake | Daniel 12:2; John 5:28-29 | Some to everlasting life, some to everlasting contempt. | Two resurrections | R fulfil; E fulfil
 - The sealed book | Daniel 12:4; Daniel 12:9 | Many run to and fro, and knowledge is increased. | Until the time of the end | - lesson
 
 @ pentecost | church | partly | -830 | 33 | 34,65,99
@@ -459,7 +459,7 @@ view: Our lessons take them as Israelites. Some see the whole Church. Jehovah's 
 - Four angels hold the winds | Revelation 7:1-3 | Judgment waits until God's servants are sealed. | Tribulation | T fulfil
 - Twelve tribes sealed | Revelation 7:4-8; Revelation 14:1-5 | 12 tribes x 12,000 = 144,000. | Israel | T fulfil
 - A multitude from all nations | Revelation 7:9-10; Revelation 7:14 | They wash their robes in the blood of the Lamb. | Saved in great tribulation | T fulfil
-- God wipes away tears | Revelation 7:16-17 | The Lamb feeds them and leads them to living water. | For ever | K fulfil
+- God wipes away tears | Revelation 7:16-17 | The Lamb feeds them and leads them to living water. | For ever | E fulfil
 
 @ trumpets | revelation | future | 95 | | 51
 key: Revelation 8:6 | Revelation 11:15
@@ -636,10 +636,10 @@ tl: Ang Malaking Puting Luklukan
 ceb: Ang Dakong Maputi nga Trono
 sum: The last judgment of the lost. The books are opened.
 view: All agree that there is a final judgment. Our lessons teach that only the unsaved stand here.
-- The great white throne | Revelation 20:11 | Earth and heaven flee away from His face. | After the 1,000 years | K fulfil
-- The dead stand before God | Revelation 20:12-13; John 5:28-29 | Small and great, from the sea and from the grave. | Second resurrection | K fulfil
-- The books opened | Revelation 20:12; Revelation 20:15 | The books of works, and the book of life. | Judgment | K fulfil
-- The lake of fire | Revelation 20:14-15; Matthew 25:41 | This is the second death. | For ever | K fulfil
+- The great white throne | Revelation 20:11 | Earth and heaven flee away from His face. | After the 1,000 years | E fulfil
+- The dead stand before God | Revelation 20:12-13; John 5:28-29 | Small and great, from the sea and from the grave. | Second resurrection | E fulfil
+- The books opened | Revelation 20:12; Revelation 20:15 | The books of works, and the book of life. | Judgment | E fulfil
+- The lake of fire | Revelation 20:14-15; Matthew 25:41 | This is the second death. | For ever | E fulfil
 - The way of escape | John 5:24; Romans 10:9-13 | Believe on Christ now and you will not come into this judgment. | Today | - lesson
 
 @ newjerusalem | end | future | 95 | | 6
@@ -649,9 +649,9 @@ tl: Bagong Langit, Bagong Lupa, Bagong Jerusalem
 ceb: Bag-ong Langit, Bag-ong Yuta, Bag-ong Jerusalem
 sum: What was lost in Genesis is restored for ever. God lives with His people.
 view: All look for the eternal state. Some read the city's size and stones as symbols.
-- All things new | Revelation 21:1; Revelation 21:5; Isaiah 65:17 | The first heaven and earth are passed away. | Eternity | K fulfil
-- The holy city comes down | Revelation 21:2-3; Revelation 21:16 | As long and wide as it is high: 12,000 furlongs. | About 2,200 km each way | K fulfil
-- Twelve gates of pearl | Revelation 21:12-14; Revelation 21:21 | Names of the tribes and the apostles. | Never shut | K fulfil
-- The Lamb is the light | Revelation 21:22-27 | No temple, no sun, no night. | Eternity | K fulfil
-- River and tree of life | Revelation 22:1-2; Genesis 2:9 | The tree closed off in Genesis is open again. | Genesis restored | K fulfil
-- No more tears | Revelation 21:4; Revelation 22:17 | No more death, sorrow, crying or pain. Whosoever will, let him come. | For ever | K fulfil
+- All things new | Revelation 21:1; Revelation 21:5; Isaiah 65:17 | The first heaven and earth are passed away. | Eternity | E fulfil
+- The holy city comes down | Revelation 21:2-3; Revelation 21:16 | As long and wide as it is high: 12,000 furlongs. | About 2,200 km each way | E fulfil
+- Twelve gates of pearl | Revelation 21:12-14; Revelation 21:21 | Names of the tribes and the apostles. | Never shut | E fulfil
+- The Lamb is the light | Revelation 21:22-27 | No temple, no sun, no night. | Eternity | E fulfil
+- River and tree of life | Revelation 22:1-2; Genesis 2:9 | The tree closed off in Genesis is open again. | Genesis restored | E fulfil
+- No more tears | Revelation 21:4; Revelation 22:17 | No more death, sorrow, crying or pain. Whosoever will, let him come. | For ever | E fulfil

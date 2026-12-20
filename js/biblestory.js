@@ -40,9 +40,64 @@ const ENDS = [
   { t: 'The Rapture', u: 'Rapture', when: 'No date given', pic: 'rapture', s: 'Christ comes in the air and takes His church up to meet Him. The dead in Christ rise first.', tell: [['1 Thessalonians', '4'], ['1 Corinthians', '15'], ['John', '14']], pr: ['rapture', 'bema'] },
   { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and breaks it in the middle. God judges the earth with the seals, the trumpets and the vials.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'throne', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },
   { t: 'Armageddon', u: 'Armageddon', when: 'End of the 7 years', pic: 'coming', s: 'The armies of the world gather at Armageddon. Christ comes back with His saints and defeats them.', tell: [['Joel', '3'], ['Zechariah', '14'], ['Revelation', '16'], ['Revelation', '19']], pr: ['coming', 'olives', 'sheep'] },
-  { t: 'The Millennium', u: 'Millennium', when: '1,000 years', pic: 'millennium', s: 'Satan is bound. Christ reigns from Jerusalem in peace for 1,000 years. After this come the Great White Throne, and the new heaven and new earth.', tell: [['Isaiah', '11'], ['Micah', '4'], ['Ezekiel', '40-48'], ['Revelation', '20-22']], pr: ['millennium', 'ezektemple', 'whitethrone', 'newjerusalem', 'gog'] },
+  { t: 'The Millennium', u: 'Millennium', when: '1,000 years', pic: 'millennium', s: 'Satan is bound. Christ reigns from Jerusalem in peace for 1,000 years.', tell: [['Isaiah', '11'], ['Micah', '4'], ['Ezekiel', '40-48'], ['Revelation', '20-22']], pr: ['millennium', 'ezektemple', 'gog'] },
+  { t: 'Eternity', u: 'Eternity', when: 'For ever', pic: 'newjerusalem', s: 'After the 1,000 years the dead stand before the Great White Throne. Death and hell and all whose names are not in the book of life are cast into the lake of fire. God makes a new heaven and a new earth, and the New Jerusalem comes down. God dwells with His people for ever.', tell: [['Revelation', '20-22'], ['Isaiah', '65'], ['2 Peter', '3']], pr: ['whitethrone', 'newjerusalem'] },
 ];
 const FUT = PHASES.length - ENDS.length; // the first future part
+// The Tribulation, event by event, in the order this app teaches. The Bible gives the order, not the dates.
+// [half: 0 first half, 1 middle, 2 second half, title, verses, prophecy]
+const TRIB = [
+  [0, 'Covenant with many for seven years', 'Daniel 9:27', 'weeks'],
+  [0, 'Seal 1: white horse, false peace', 'Revelation 6:1-2', 'seals'],
+  [0, 'Seal 2: red horse, war', 'Revelation 6:3-4', 'seals'],
+  [0, 'Seal 3: black horse, famine', 'Revelation 6:5-6', 'seals'],
+  [0, 'Seal 4: pale horse, death', 'Revelation 6:7-8', 'seals'],
+  [0, 'Seal 5: souls under the altar', 'Revelation 6:9-11', 'seals'],
+  [0, 'Seal 6: the sky shaken', 'Revelation 6:12-17', 'seals'],
+  [0, '144,000 of Israel sealed', 'Revelation 7:4-8', 'sealed'],
+  [0, 'A great multitude saved', 'Revelation 7:9-14', 'sealed'],
+  [0, 'Two witnesses prophesy 1,260 days', 'Revelation 11:3-6', 'witnesses'],
+  [0, 'Seal 7: silence in heaven', 'Revelation 8:1-2', 'seals'],
+  [0, 'Trumpet 1: hail and fire', 'Revelation 8:7', 'trumpets'],
+  [0, 'Trumpet 2: a burning mountain', 'Revelation 8:8-9', 'trumpets'],
+  [0, 'Trumpet 3: the star Wormwood', 'Revelation 8:10-11', 'trumpets'],
+  [0, 'Trumpet 4: sun, moon, stars dark', 'Revelation 8:12', 'trumpets'],
+  [0, 'Trumpet 5: locusts from the pit', 'Revelation 9:1-11', 'trumpets'],
+  [0, 'Trumpet 6: 200 million horsemen', 'Revelation 9:13-19', 'trumpets'],
+  [1, 'The witnesses killed and raised', 'Revelation 11:7-12', 'witnesses'],
+  [1, 'Trumpet 7: the kingdoms become Christ’s', 'Revelation 11:15', 'trumpets'],
+  [1, 'War in heaven, Satan cast down', 'Revelation 12:7-9', 'woman'],
+  [1, 'The beast’s deadly wound healed', 'Revelation 13:3', 'mark'],
+  [1, 'Covenant broken: abomination in the Temple', 'Daniel 9:27; Matthew 24:15; 2 Thessalonians 2:4', 'weeks'],
+  [1, 'Israel flees to the wilderness', 'Revelation 12:6; Revelation 12:14; Matthew 24:16', 'woman'],
+  [2, 'The Great Tribulation begins', 'Matthew 24:21; Daniel 12:1', 'timeend'],
+  [2, 'The beast rules 42 months', 'Revelation 13:5-7', 'mark'],
+  [2, 'The false prophet and the image', 'Revelation 13:11-15', 'mark'],
+  [2, 'The mark of the beast: 666', 'Revelation 13:16-18', 'mark'],
+  [2, 'Three angels warn the earth', 'Revelation 14:6-11', 'angels14'],
+  [2, 'Vial 1: sores', 'Revelation 16:2', 'vials'],
+  [2, 'Vial 2: the sea as blood', 'Revelation 16:3', 'vials'],
+  [2, 'Vial 3: rivers as blood', 'Revelation 16:4-7', 'vials'],
+  [2, 'Vial 4: scorching sun', 'Revelation 16:8-9', 'vials'],
+  [2, 'Vial 5: darkness', 'Revelation 16:10-11', 'vials'],
+  [2, 'Vial 6: Euphrates dried up', 'Revelation 16:12-16', 'vials'],
+  [2, 'Vial 7: the great earthquake', 'Revelation 16:17-21', 'vials'],
+  [2, 'Babylon falls in one hour', 'Revelation 18:2; Revelation 18:10', 'babylon'],
+  [2, 'Marriage of the Lamb in heaven', 'Revelation 19:7-9', 'coming'],
+  [2, 'Armies gather at Armageddon', 'Revelation 16:16; Revelation 19:19', 'coming'],
+];
+// After the 1,000 years, for ever. [title, verses, prophecy]
+const ETERNAL = [
+  ['The Great White Throne', 'Revelation 20:11-12', 'whitethrone'],
+  ['The dead judged by their works', 'Revelation 20:12-13', 'whitethrone'],
+  ['The lost cast into the lake of fire', 'Revelation 20:14-15; Revelation 21:8', 'whitethrone'],
+  ['A new heaven and a new earth', 'Revelation 21:1; Isaiah 65:17; 2 Peter 3:13', 'newjerusalem'],
+  ['The New Jerusalem comes down', 'Revelation 21:2; Revelation 21:10-11', 'newjerusalem'],
+  ['God dwells with His people: no more tears', 'Revelation 21:3-4', 'newjerusalem'],
+  ['The river and the tree of life', 'Revelation 22:1-2', 'newjerusalem'],
+  ['They shall reign for ever and ever', 'Revelation 22:3-5', 'newjerusalem'],
+];
+const TRIB_HALF = ['First half, 3½ years', 'The middle', 'Second half, 3½ years'];
 const endMid = id => { const i = Math.max(0, ENDS.findIndex(e => e.pr.includes(id))), p = PHASES[FUT + i]; return (p[1] + p[2]) / 2; };
 const endPanel = i => { const e = ENDS[i]; openPanel(`<h2>${esc(e.t)}</h2><p class="meta">${e.when}</p><span class="pic">${Art.svg(SCENES[e.pic]())}</span><p>${esc(e.s)}</p><h3>${ceb('Read it in')}</h3><div class="bks">${e.tell.map(([b, c]) => chBook(b, c)).join('')}</div><h3>${t('prophecy')}</h3>${e.pr.filter(p => !['furnace', 'lions'].includes(p)).map(p => pChip(pById(p))).join('')}<p class="hint">This order follows the Fundamental Baptist, pretribulation view. Other Christians order some events differently. The Bible gives no dates for these events.</p><a class="btn main" href="#/end">${t('endtimes')}</a><div class="row between"><button class="btn" data-act="${i ? `end:${i - 1}` : 'ch:14'}">‹ ${t('prev')}</button>${i < 3 ? `<button class="btn" data-act="end:${i + 1}">${t('next')} ›</button>` : ''}</div>`); };
 
