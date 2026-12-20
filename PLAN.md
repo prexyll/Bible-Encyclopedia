@@ -427,3 +427,14 @@ Not built yet. Owner wants both dates, merged into one row.
   date, Daniel). App view first, other view in the book panel.
 - Replaces the rule "books by written date" once the owner
   approves; then update AGENTS.md.
+- UPDATE (owner, 2026-12-20): merge ALL Bible rows into ONE.
+  Remove the separate Story, Books and Bible (events) rows.
+  One "Bible" row, built top to bottom:
+  1. Story bar (1-14) as the header of each block.
+  2. Under it, that chapter's events (dots + labels, e.g. Flood,
+     Tower of Babel, God calls Abraham).
+  3. Then that chapter's books (event bar + pen at written date).
+  Events and books share the same lanes so nothing overlaps;
+  crowded places keep the "+N" bubble, which opens a list.
+  Tap a story bar = light up its events and books together.
+  World/Jewish/Church/Martyrs layers stay as their own rows.
