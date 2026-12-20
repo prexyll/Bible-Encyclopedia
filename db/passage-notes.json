@@ -2289,6 +2289,313 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "trial-patience",
+      "title": "Tribulation and patience",
+      "primary": "Romans 5:3-5",
+      "related": [
+        "James 1:2-4"
+      ],
+      "explanation": "Paul traces the development of patience, experience and hope through tribulation. The believer's hope rests on God's love, not a guarantee of immediate relief.",
+      "topic": "Suffering",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "wait-lord",
+      "title": "Resting in the Lord",
+      "primary": "Psalm 37:7-9",
+      "related": [
+        "Psalm 40:1",
+        "Ecclesiastes 7:8"
+      ],
+      "explanation": "David urges patient trust rather than anger or envy at the apparent success of evildoers.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "daniel-prayer",
+      "title": "Daniel's steadfast prayer",
+      "primary": "Daniel 6:10-23",
+      "related": [
+        "Acts 5:29"
+      ],
+      "explanation": "Daniel continues his established practice of prayer despite the royal prohibition. His deliverance demonstrates God's power, not a promise that every faithful believer escapes persecution.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "peace-prayer",
+      "title": "Prayer and the peace of God",
+      "primary": "Philippians 4:6-7",
+      "related": [
+        "1 Peter 5:7"
+      ],
+      "explanation": "Paul directs anxious believers toward prayer, supplication and thanksgiving. God's peace guards their hearts and minds through Christ.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "comfort-resurrection",
+      "title": "Comfort in the resurrection hope",
+      "primary": "1 Thessalonians 4:13-18",
+      "related": [
+        "1 Corinthians 15:51-57"
+      ],
+      "explanation": "Paul does not forbid grief; he distinguishes Christian sorrow from sorrow without hope. The resurrection and reunion with the Lord provide comfort.",
+      "topic": "Hope",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "crown-righteousness",
+      "title": "Loving Christ's appearing",
+      "primary": "2 Timothy 4:6-8",
+      "related": [
+        "Titus 2:13"
+      ],
+      "explanation": "Paul anticipates the crown of righteousness after finishing his course. He extends this expectation to those who love Christ's appearing.",
+      "topic": "Rewards",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "farmer-patience",
+      "title": "Waiting patiently for the Lord",
+      "primary": "James 5:7-11",
+      "related": [
+        "Romans 8:25"
+      ],
+      "explanation": "James uses the farmer's waiting and the endurance of the prophets and Job to encourage patience until the Lord's coming.",
+      "topic": "Hope",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "epaphras-prayer",
+      "title": "Labouring in prayer for others",
+      "primary": "Colossians 4:12",
+      "related": [
+        "Colossians 1:9-10"
+      ],
+      "explanation": "Epaphras prays earnestly for believers to stand mature and complete in God's will. Intercession is a meaningful form of service.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "thankful-will",
+      "title": "Thanksgiving in every circumstance",
+      "primary": "1 Thessalonians 5:16-18",
+      "related": [
+        "Ephesians 5:20"
+      ],
+      "explanation": "Paul joins rejoicing, continuing prayer and thanksgiving as practices of Christian life. Giving thanks in hardship does not require calling wrongdoing good.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "father-discipline",
+      "title": "The Father's corrective discipline",
+      "primary": "Hebrews 12:5-11",
+      "related": [
+        "Proverbs 3:11-12"
+      ],
+      "explanation": "Divine chastening is presented as fatherly correction directed toward holiness and righteousness, rather than condemnation. Not every hardship can be identified as correction for a specific sin.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "whole-sanctification",
+      "title": "Sanctification of the whole person",
+      "primary": "1 Thessalonians 5:23-24",
+      "related": [
+        "Ephesians 5:26",
+        "2 Thessalonians 2:13"
+      ],
+      "explanation": "Paul prays for complete sanctification and points to God's faithfulness. Christian holiness concerns the whole person.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "clean-way",
+      "title": "Cleansing one's way by Scripture",
+      "primary": "Psalm 119:9",
+      "related": [
+        "John 17:17",
+        "Psalm 119:11"
+      ],
+      "explanation": "The psalm connects a clean manner of life with attention to God's word. Reading Scripture should be accompanied by obedience.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "yield-members",
+      "title": "Yielding ourselves to righteousness",
+      "primary": "Romans 6:19-22",
+      "related": [
+        "Romans 12:1",
+        "2 Corinthians 7:1"
+      ],
+      "explanation": "Paul contrasts former service to sin with service to righteousness. Holiness is the fruit of belonging to God, not the purchase price of eternal life.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "vessel-service",
+      "title": "A vessel prepared for good work",
+      "primary": "2 Timothy 2:20-22",
+      "related": [
+        "2 Corinthians 7:1"
+      ],
+      "explanation": "Paul uses household vessels to illustrate readiness for honourable service, urging separation from wrongdoing and pursuit of righteousness.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "temptation-desire",
+      "title": "How temptation develops into sin",
+      "primary": "James 1:13-15",
+      "related": [
+        "1 Corinthians 10:13",
+        "Hebrews 4:15"
+      ],
+      "explanation": "James distinguishes God's character from the enticement arising through sinful desire. Being tempted is not identical to yielding to temptation.",
+      "topic": "Temptation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "godly-sorrow",
+      "title": "Godly sorrow and repentance",
+      "primary": "2 Corinthians 7:9-11",
+      "related": [
+        "Acts 3:19"
+      ],
+      "explanation": "Paul distinguishes sorrow that produces repentance from worldly sorrow. The immediate context concerns the Corinthians' response to correction.",
+      "topic": "Repentance",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "saviour-suffering",
+      "title": "Christ's suffering and help for the tempted",
+      "primary": "Hebrews 2:10-18",
+      "related": [
+        "Hebrews 4:15-16"
+      ],
+      "explanation": "Christ's suffering qualifies Him as a merciful and faithful high priest who helps the tempted. His perfection through suffering does not imply previous moral imperfection.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "comfort-others",
+      "title": "Receiving comfort to comfort others",
+      "primary": "2 Corinthians 1:3-7",
+      "related": [
+        "Romans 12:15"
+      ],
+      "explanation": "Paul blesses God as the source of comfort and connects received consolation with the ability to help others in distress.",
+      "topic": "Suffering",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prayer-effectual",
+      "title": "Earnest prayer and restoration",
+      "primary": "James 5:13-18",
+      "related": [
+        "1 Kings 17:1",
+        "1 Kings 18:42-45"
+      ],
+      "explanation": "James encourages prayer in affliction and mutual confession. Elijah illustrates earnest prayer; the passage does not promise that every request will be granted in the requested manner.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prayer-faith",
+      "title": "Faith in prayer",
+      "primary": "Mark 11:22-25",
+      "related": [
+        "1 John 5:14-15",
+        "Matthew 6:7-13"
+      ],
+      "explanation": "Jesus teaches faith in God and forgiveness in connection with prayer. Confidence in God's ability is consistent with submission to His will.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prodigal-return",
+      "title": "The returning son",
+      "primary": "Luke 15:17-24",
+      "related": [
+        "Luke 15:7",
+        "Luke 15:10"
+      ],
+      "explanation": "The son recognizes his condition and returns to his father. In the context of the three lost-and-found parables, the father's welcome illustrates joy over repentance.",
+      "topic": "Repentance",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "presumptuous-sins",
+      "title": "Prayer against presumptuous sin",
+      "primary": "Psalm 19:12-14",
+      "related": [
+        "Romans 13:14"
+      ],
+      "explanation": "David asks for cleansing from hidden faults and restraint from deliberate wrongdoing. He desires acceptable words and inward meditation.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "equip-saints",
+      "title": "Equipping believers for ministry",
+      "primary": "Ephesians 4:11-16",
+      "related": [
+        "2 Timothy 3:16-17"
+      ],
+      "explanation": "Christ gives ministers for the equipping of saints and building up of the body. Maturity includes doctrinal stability and speaking truth in love.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
