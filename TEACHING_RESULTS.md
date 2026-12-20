@@ -100,3 +100,7 @@ Start-Process .\index.html
 On desktop, use ⛶ or Alt+Enter, then the toolbar's Display settings to choose the font and reading mode. Open a lesson/reference and test Return to Lesson before approving. Normal GitHub Pages use needs no install, BAT launcher or backend.
 
 For the complete browser/performance test setup and architecture, see TEACHING_MODE.md. All remaining phases and the owner specifications are in PLAN.md. Push only the development branch; no main merge or production deployment is authorized.
+
+## CI browser compatibility
+
+The reading resize check uses Chromium display-metrics emulation to verify viewport repagination and retained reading position. Newer Chromium rejects direct window resizing during native full-screen. This changes only the test harness; native full-screen entry/exit remains covered by the teaching lifecycle suite. The corrected reading suite also passes locally for desktop, laptop and projector profiles.

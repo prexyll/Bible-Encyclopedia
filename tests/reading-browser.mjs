@@ -77,7 +77,8 @@ try{
   assert.equal(await page.evaluate(()=>location.hash),'#/study/theo/1');assert.deepEqual(await page.evaluate(()=>TeachingReader.snapshot().anchor),lesson.state.anchor,'Return lost reading point');assert.equal(await page.evaluate(()=>TeachingReader.mode),'section');assert.equal(await page.evaluate(()=>TeachingReader.pageInfo.index),lesson.state.index,'Return lost reading screen');assert.equal(await page.evaluate(()=>TeachingReader.fontPt),44);assert.equal(await page.evaluate(()=>Teaching.scale),lesson.scale);
   await page.screenshot({path:path.join(output,'reading-'+device+'-lesson-section.png')});
   // Resize recalculates pages while retaining the selected reading anchor.
-  const saved=await page.evaluate(()=>TeachingReader.snapshot().anchor);await page.setViewportSize({width:Math.max(320,width-50),height:Math.max(280,height-50)});await settled(page);assert.deepEqual(await page.evaluate(()=>TeachingReader.snapshot().anchor),saved,'Resize lost reading position');
+  // Emulate a display resolution change without asking Chromium to resize a native full-screen window.
+  const saved=await page.evaluate(()=>TeachingReader.snapshot().anchor),display=await context.newCDPSession(page);await display.send('Emulation.setDeviceMetricsOverride',{width:width-50,height:height-50,deviceScaleFactor:1,mobile:false});await settled(page);assert.equal(await page.evaluate(()=>innerWidth),width-50);assert.deepEqual(await page.evaluate(()=>TeachingReader.snapshot().anchor),saved,'Resize lost reading position');
   await page.keyboard.press('Escape');await settled(page);assert.equal(await page.evaluate(()=>Teaching.active),false);
   results.push({device,fonts:samples,continuous:true,singleVerse:true,fit:true,selectedText:true,lessonSection:true,completeScripture:true,languagePosition:true,themePosition:true,normalTypography:true});
   console.log('PASS screen reading '+device);await context.close();
