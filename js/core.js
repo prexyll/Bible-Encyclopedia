@@ -198,7 +198,7 @@ function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('o
 // Panel for one verse or passage
 function versePanel(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
-  const list = (title, html) => html ? `<details class="verse-section"><summary>${title}</summary><div>${html}</div></details>` : '';
+  const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
   const notes = PASSAGE_NOTES.filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
   const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
   const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p><p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
@@ -218,7 +218,7 @@ function versePanel(r) {
     ${list(`Verses that point here (${back.length})`, back.length ? `<ul class="xl">${rows(back.slice(0, 12))}</ul>${back.length > 12 ? `<p class="hint">${back.length - 12} more on the connection map.</p>` : ''}` : '')}
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
     `);
-  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Tap a word for its Hebrew or Greek meaning.</p>`); }, () => {}); }
+  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
   if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
 async function copyRef(r) {
@@ -237,17 +237,26 @@ document.addEventListener('click', e => {
  (() => {
    let target, timer, token = 0, tip;
    const hide = () => { clearTimeout(timer); token++; target = null; tip?.remove(); tip = null; };
-   const anchor = e => e.target.closest?.('a[data-ref], a[href^="#/bible/"]');
+   const anchor = e => e.target.closest?.('a[data-s], a[data-ref], a[href^="#/bible/"]');
    const show = async (a, id) => {
-     let r;
-     if (a.dataset.ref) r = refFromData(a.dataset.ref);
-     else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
-     if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
      try {
-       const vs = await verses(r, ED(), 200);
+       let html;
+       if (a.dataset.s) {
+         const ns = a.dataset.s.split(',').map(strongNo).filter(Boolean);
+         const es = (await Promise.all(ns.map(strongEntry))).filter(Boolean);
+         if (!es.length) return;
+         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+(e.n[0]==='H'?'Hebrew':'Greek')+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
+       } else {
+         let r;
+         if (a.dataset.ref) r = refFromData(a.dataset.ref);
+         else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
+         if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
+         const vs = await verses(r, ED(), 200);
+         html = '<strong>'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
+       }
        if (id !== token || !a.isConnected) return;
        tip = document.createElement('div'); tip.className = 'scripture-hover'; tip.setAttribute('role','tooltip');
-       tip.innerHTML = '<strong>'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
+       tip.innerHTML = html;
        document.body.append(tip);
        const rect = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
        tip.style.left = Math.max(8,Math.min(rect.left,innerWidth-w-8))+'px';
