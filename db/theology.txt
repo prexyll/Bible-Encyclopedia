@@ -5161,3 +5161,382 @@ apply: Stand without fear against defeated enemies, and warn the lost that hell 
 end: Demons are doomed. Christ's victory will be complete, and evil will be shut away for ever.
 see: 180, 214, 168
 lessons: Hell
+
+## 191 Introduction to Bible Prophecy
+def: Bible prophecy is God's revelation of future events, given through His prophets and apostles. About a quarter of Scripture was prophecy when written. Fulfilled prophecy proves God's word, and unfulfilled prophecy, read literally and dispensationally, tells of the rapture, Tribulation, second coming, millennium and eternal state. No one may set dates.
+main: 2 Peter 1:19-21; Isaiah 46:9-10; Amos 3:7
+word: G4394 | 2 Peter 1:20 | propheteia, prophecy, a speaking forth of God's message. No prophecy of the scripture is of any private interpretation.
+word: G2078 | 2 Timothy 3:1 | eschatos, last, final. In the last days perilous times shall come.
+ot: Deuteronomy 18:21-22; Isaiah 46:9-10; Daniel 2:28; Daniel 12:4; Amos 3:7
+nt: Matthew 24:36; Luke 24:25-27; Acts 3:18-21; 2 Timothy 3:1; 2 Peter 1:19-21; 2 Peter 3:3-13; Revelation 1:3; Revelation 22:7
+[F] God tells the future | Isaiah 46:9-10
+Only God declares the end from the beginning. Prophecy shows He is God.
+[F] A blessing | Revelation 1:3; Revelation 22:7
+Blessed is he that readeth and they that hear the words of this prophecy. Prophecy is meant to be studied.
+[I] A more sure word | 2 Peter 1:19
+Peter called prophecy a light shining in a dark place until the day dawn. We take heed to it.
+[I] Tested by fulfilment | Deuteronomy 18:21-22
+A true prophet's words come to pass. Every fulfilled prophecy confirms Scripture.
+[A] Literal, futurist, dispensational | Luke 1:31-33; Acts 1:6-7; Daniel 9:24-27
+Prophecies of Christ's first coming were fulfilled literally, so we expect the rest the same way. Most of Revelation 4-22 is future. Other views (historicist, preterist, idealist) are named in this app but not followed.
+ex: Daniel understood Jeremiah's seventy years by reading the book (Daniel 9:2). Jesus rebuked the disciples as slow of heart to believe all that the prophets had spoken (Luke 24:25).
+wrong: Prophecy is too hard and divisive, so it is better avoided. | Revelation 1:3; 2 Timothy 3:16
+fix: God promises a blessing for reading Revelation, and all Scripture is profitable.
+wrong: Studying prophecy means setting dates. | Matthew 24:36; Acts 1:7
+fix: It is not for you to know the times or the seasons. We study to be ready, not to predict days.
+apply: Read prophecy regularly with a teachable heart, let it strengthen faith and holiness, and avoid date-setters.
+end: Prophecy shows God controls history and is bringing it to Christ's triumph. It calls believers to watchfulness and hope.
+see: 39, 192, 218
+lessons: Signs of the Last Days; Fulfilled Prophecy Shows God Wrote the Bible
+
+## 192 Physical Death
+def: Physical death is the separation of the spirit and soul from the body. It entered the world through sin and is appointed to all men, except those alive at the rapture. For the believer it is a departure to be with Christ; for the lost, a step toward judgment.
+main: Hebrews 9:27; Ecclesiastes 12:7; Philippians 1:21-23
+word: G599 | Hebrews 9:27 | apothnesko, to die off, die. It is appointed unto men once to die.
+word: H4194 | Psalm 116:15 | maveth, death. Precious in the sight of the LORD is the death of His saints.
+ot: Genesis 3:19; Psalm 23:4; Psalm 90:10-12; Psalm 116:15; Ecclesiastes 12:7
+nt: Romans 5:12; 1 Corinthians 15:26; 1 Corinthians 15:51-57; 2 Corinthians 5:1-8; Philippians 1:21-23; 1 Thessalonians 4:13-14; Hebrews 2:14-15; Hebrews 9:27; James 4:14
+[F] Appointed to all | Hebrews 9:27
+Every person faces death, then judgment. No one escapes except those raptured.
+[F] Precious to God | Psalm 116:15
+The death of His saints is precious to the LORD. God cares when His children die.
+[I] Separation, not end | Ecclesiastes 12:7; James 2:26
+The body returns to dust, the spirit to God. The person continues to exist.
+[I] Gain for the believer | Philippians 1:21-23; 2 Corinthians 5:8
+Paul said, For to me to live is Christ, and to die is gain; to depart and be with Christ is far better.
+[A] The last enemy | 1 Corinthians 15:26; 1 Corinthians 15:54-57; Hebrews 2:14-15
+Death is an enemy, but its sting is removed for believers, and it will be destroyed. Christ delivered those who feared death.
+ex: Stephen saw heaven opened and fell asleep praying (Acts 7:56-60). Paul faced death saying, I have finished my course (2 Timothy 4:6-8).
+wrong: Death is natural and nothing to be concerned about. | Romans 5:12; Hebrews 9:27
+fix: Death is the result of sin and leads to judgment. Everyone must be ready.
+wrong: Believers should fear death. | Hebrews 2:15; Philippians 1:21
+fix: Christ delivered them from the fear of death; to die is gain.
+apply: Prepare for death by trusting Christ, use your days wisely, and comfort grieving believers with hope.
+end: Death is certain, but for the believer it is the doorway to Christ's presence. Christ will destroy it at last.
+see: 83, 193, 197
+lessons: What Happens at Death
+
+## 193 The Intermediate State
+def: The intermediate state is the condition of people between death and the resurrection. Believers are consciously present with the Lord in heaven; unbelievers are consciously in torment in hades, awaiting final judgment. There is no soul sleep, purgatory or second chance.
+main: 2 Corinthians 5:6-8; Philippians 1:23; Luke 16:19-31
+word: G1736 | 2 Corinthians 5:8 | endemeo, to be at home. Present with the Lord.
+word: G360 | Philippians 1:23 | analuo, to depart, loose anchor. Having a desire to depart.
+ot: Psalm 16:10-11; Ecclesiastes 12:7
+nt: Luke 16:19-31; Luke 23:43; Acts 7:59; 2 Corinthians 5:1-8; Philippians 1:21-23; Hebrews 12:23; Revelation 6:9-11
+[F] With the Lord | 2 Corinthians 5:8
+Absent from the body, present with the Lord. No waiting room for believers.
+[F] Today | Luke 23:43
+To day shalt thou be with me in paradise, said Jesus to the dying thief.
+[I] Conscious | Luke 16:23-25; Revelation 6:9-10
+The rich man saw, felt and remembered; the martyr souls cry out to God. The dead are aware.
+[I] Waiting for the body | 2 Corinthians 5:1-4; Revelation 6:11
+Believers in heaven wait for the resurrection body and the completion of God's plan.
+[A] Not purgatory | Hebrews 10:14; 1 John 1:7
+Christ's one offering perfected believers for ever, and His blood cleanses from all sin. There is no purging after death.
+ex: Moses and Elijah talked with Jesus at the transfiguration (Matthew 17:3). The spirits of just men made perfect are in heavenly Jerusalem (Hebrews 12:23).
+wrong: The soul sleeps until the resurrection. | Luke 23:43; Philippians 1:23
+fix: Paul would not call unconscious sleep far better; the thief would be with Christ that day.
+wrong: There is purgatory to pay for remaining sins. | Hebrews 10:14; Romans 8:1
+fix: There is no condemnation to those in Christ, whose work is finished.
+apply: Comfort grieving believers: their loved ones in Christ are with Him now. Urge the lost to be ready.
+end: Death does not suspend existence. Believers go straight to Christ; the lost await judgment.
+see: 194, 192, 195
+lessons: What Happens at Death
+
+## 194 Paradise and Abraham's Bosom
+def: Before Christ's resurrection, the righteous dead went to a place of comfort called Abraham's bosom or paradise, separated by a great gulf from the place of torment in hades. Many Bible teachers believe that at His ascension Christ led the Old Testament saints to heaven, so that paradise is now with God above.
+main: Luke 16:22-26; Luke 23:43; 2 Corinthians 12:2-4
+word: G3857 | Luke 23:43 | paradeisos, a park, garden, paradise.
+word: G2859 | Luke 16:22 | kolpos, bosom, a place of closeness. Carried into Abraham's bosom.
+ot: Psalm 16:10; Psalm 49:15
+nt: Luke 16:22-26; Luke 23:43; Acts 2:27; Acts 2:31; 2 Corinthians 12:2-4; Ephesians 4:8-10; Revelation 2:7
+[F] Comfort for the righteous | Luke 16:22; Luke 16:25
+Lazarus was carried by angels to Abraham's bosom and comforted.
+[F] Paradise promised | Luke 23:43
+Jesus promised the thief a place with Him in paradise that day.
+[I] A great gulf | Luke 16:26
+No one could pass between comfort and torment. Destiny is fixed at death.
+[I] Paradise now above | 2 Corinthians 12:2-4; Revelation 2:7
+Paul was caught up to the third heaven, into paradise. The tree of life is in the paradise of God.
+[A] Leading captivity captive | Ephesians 4:8-10; Psalm 68:18
+When He ascended He led captivity captive, after descending into the lower parts of the earth. Many dispensational teachers see this as moving the righteous dead to heaven; others read it differently.
+ex: Jesus' account of the rich man and Lazarus gives the clearest picture of the two compartments of the dead before the cross (Luke 16:19-31).
+wrong: Luke 16 is only a parable with no real meaning about the afterlife. | Luke 16:20; Luke 16:26
+fix: Jesus named Lazarus and Abraham, and He would not teach falsely about the dead even in a story.
+wrong: People can be prayed out of torment into paradise. | Luke 16:26
+fix: Abraham said a great gulf is fixed, so that none can pass from one side to the other. Prayers cannot move the dead.
+apply: Find comfort that God's people have always been cared for at death, and urge the lost to settle their destiny now.
+end: God has always had a place of comfort for His people. Today paradise is with Christ above.
+see: 193, 196, 195
+lessons: What Happens at Death; Heaven
+
+## 195 Heaven
+def: Heaven is the dwelling place of God, where Christ is now, where believers go at death, and from which Christ will return. In the end God will make a new heaven and new earth, with the New Jerusalem, where His people live with Him for ever.
+main: John 14:2-3; Philippians 3:20; Revelation 21:1-4
+word: G3772 | Philippians 3:20 | ouranos, heaven, the sky, God's abode. Our conversation is in heaven.
+word: G3438 | John 14:2 | mone, a staying place, abode, translated mansions.
+ot: 1 Kings 8:30; Psalm 16:11; Isaiah 6:1-3; Isaiah 66:1
+nt: Matthew 6:9-10; John 14:2-3; 2 Corinthians 5:1; 2 Corinthians 12:2-4; Philippians 3:20; Hebrews 11:16; Hebrews 12:22-24; 1 Peter 1:4; Revelation 4:1-11; Revelation 21:1-4; Revelation 22:3-5
+[F] A real place | John 14:2-3
+In my Father's house are many mansions; I go to prepare a place for you.
+[F] Our home | Philippians 3:20; Hebrews 11:16
+Our citizenship is in heaven, and God has prepared a city for His people.
+[I] God's throne | Isaiah 66:1; Revelation 4:2-11
+Heaven is God's throne, where He is worshipped day and night.
+[I] An inheritance kept | 1 Peter 1:4
+Incorruptible, undefiled, that fades not away, reserved in heaven for you.
+[A] Heaven and the new earth | Revelation 21:1-3; 2 Peter 3:13
+The final home of believers is the new heaven and new earth, where the tabernacle of God is with men.
+ex: Isaiah saw the Lord's throne (Isaiah 6). Paul was caught up and heard unspeakable words (2 Corinthians 12:4). John saw a door opened in heaven (Revelation 4:1).
+wrong: Heaven is a state of mind, not a place. | John 14:2-3; Acts 1:11
+fix: Jesus went bodily to prepare a place and will come back from it.
+wrong: Everyone goes to heaven. | Matthew 7:21; Revelation 21:27
+fix: Nothing that defiles shall enter, only those written in the Lamb's book of life.
+apply: Set your affection on heaven, lay up treasure there, and long for Christ's presence.
+end: Heaven is God's home and the believer's future. Its best feature is that Christ is there.
+see: 215, 216, 217
+lessons: Heaven
+
+## 196 Hell and Hades
+def: Hades (Hebrew sheol, often translated hell) is the place of the dead; for the lost it is now a place of conscious torment until the great white throne. After that judgment, death and hell are cast into the lake of fire, called Gehenna by Jesus, the final eternal hell.
+main: Luke 16:23-24; Mark 9:43-48; Revelation 20:13-15
+word: G86 | Luke 16:23 | hades, the unseen world of the dead, translated hell. In hell he lift up his eyes, being in torments.
+word: G1067 | Mark 9:43 | geenna, Gehenna, the place of final punishment, translated hell. The fire that never shall be quenched.
+word: H7585 | Psalm 16:10 | sheol, the grave, the world of the dead, translated hell.
+ot: Psalm 9:17; Psalm 16:10; Isaiah 14:9-15; Isaiah 66:24; Daniel 12:2
+nt: Matthew 5:22; Matthew 10:28; Matthew 25:41; Matthew 25:46; Mark 9:43-48; Luke 16:19-31; 2 Thessalonians 1:8-9; Revelation 14:10-11; Revelation 20:13-15
+[F] Real torment | Luke 16:23-24
+The rich man was in torment in flame and longed for a drop of water.
+[F] Jesus warned | Matthew 10:28; Mark 9:43-48
+Fear Him which is able to destroy both soul and body in hell, where the fire is not quenched.
+[I] Hades and the lake of fire | Revelation 20:13-14
+Hades gives up its dead for judgment, then death and hell are cast into the lake of fire.
+[I] Everlasting | Matthew 25:46; Revelation 14:11
+The smoke of their torment ascendeth up for ever and ever, and they have no rest day nor night. Hell does not end.
+[A] Words in the King James Bible | Psalm 16:10; Acts 2:27; Mark 9:43
+The King James Bible uses hell for sheol, hades and gehenna. Context shows whether the grave, the present place of the lost, or the final lake of fire is meant.
+ex: Korah and his company went down alive into the pit (Numbers 16:33). Jesus' account of the rich man gives a view of hades before the final judgment.
+wrong: Hell is not eternal; the wicked are annihilated. | Matthew 25:46; Revelation 14:11
+fix: The same everlasting describes both heaven and hell.
+wrong: Hell is only the grave. | Luke 16:23-24
+fix: The rich man was conscious and tormented, not merely buried.
+apply: Let hell's reality move you to share Christ urgently and to thank Him for saving you from it.
+end: Hell is real and eternal, but no one needs to go there. Christ bore the judgment for all who believe.
+see: 214, 84, 193
+lessons: Hell
+
+## 197 The Resurrection of the Believers
+def: The resurrection of believers is God raising their bodies from the dead, glorified and immortal, to be reunited with their spirits. Church-age believers are raised at the rapture; Old Testament and Tribulation saints are raised at Christ's return to the earth. Together these make up the first resurrection.
+main: 1 Thessalonians 4:16; 1 Corinthians 15:51-54; John 11:25-26
+word: G450 | 1 Thessalonians 4:16 | anistemi, to stand up, rise. The dead in Christ shall rise first.
+word: G386 | John 11:25 | anastasis, resurrection. I am the resurrection, and the life.
+ot: Job 19:25-27; Isaiah 26:19; Daniel 12:2
+nt: John 5:28-29; John 11:25-26; Romans 8:11; 1 Corinthians 15:20-23; 1 Corinthians 15:35-54; Philippians 3:20-21; 1 Thessalonians 4:13-18; Revelation 20:4-6
+[F] They shall rise | 1 Thessalonians 4:16
+When the Lord descends from heaven with a shout, the dead in Christ shall rise first, before the living are changed.
+[F] Christ the firstfruits | 1 Corinthians 15:20-23
+Christ rose first; afterward they that are Christ's at His coming.
+[I] A changed body | 1 Corinthians 15:42-44
+Sown in corruption, raised in incorruption; sown a natural body, raised a spiritual body.
+[I] Job's hope | Job 19:25-27
+Job knew his Redeemer lived and that in his flesh he would see God.
+[A] Order in the first resurrection | 1 Corinthians 15:23; Revelation 20:4-6; Daniel 12:2
+Every man in his own order: Christ, then the church at the rapture, then Old Testament and Tribulation saints at His return. Blessed is he that has part in the first resurrection.
+ex: Lazarus came forth from the grave at Christ's word, a picture of the coming resurrection (John 11:43-44). Graves opened after Christ's resurrection (Matthew 27:52-53).
+wrong: The resurrection is only spiritual. | 1 Corinthians 15:42-44; Luke 24:39
+fix: Bodies sown in the grave are raised; Christ's own resurrection was bodily.
+wrong: All the dead are raised at the same time. | Revelation 20:5-6; 1 Corinthians 15:23
+fix: The rest of the dead live not again until the thousand years are finished.
+apply: Grieve with hope at believers' funerals, and care for your body as one that will be raised.
+end: Because Christ rose, believers will rise. Death does not have the last word.
+see: 198, 119, 213
+lessons: The Rapture: Christ Comes for His Church; What Happens at Death
+
+## 198 The Rapture of the Church
+def: The rapture is Christ's coming in the air for His church, when dead believers are raised and living believers are changed and caught up to meet Him. It is imminent, can happen at any moment, and takes place before the seven-year Tribulation.
+main: 1 Thessalonians 4:13-18; 1 Corinthians 15:51-53; John 14:1-3
+word: G726 | 1 Thessalonians 4:17 | harpazo, to snatch away, seize, translated caught up.
+word: G529 | 1 Thessalonians 4:17 | apantesis, a meeting, going out to meet. To meet the Lord in the air.
+ot: Genesis 5:24; 2 Kings 2:11; Isaiah 26:19-21
+nt: John 14:1-3; 1 Corinthians 15:51-53; Philippians 3:20-21; 1 Thessalonians 1:10; 1 Thessalonians 4:13-18; 1 Thessalonians 5:9; 2 Thessalonians 2:1-8; Titus 2:13; Revelation 3:10; Revelation 4:1
+[F] Caught up | 1 Thessalonians 4:17
+Living believers will be caught up together with the raised dead to meet the Lord in the air.
+[F] I will come again | John 14:3
+Jesus said, I will come again, and receive you unto myself; that where I am, there ye may be also.
+[I] In a moment | 1 Corinthians 15:51-52
+In the twinkling of an eye, at the last trump, believers will be changed.
+[I] Kept from the wrath | 1 Thessalonians 5:9; Revelation 3:10
+God has not appointed us to wrath; He keeps the church from the hour of temptation coming on the whole world.
+[A] Pretribulational and imminent | Titus 2:13; 2 Thessalonians 2:6-8; Revelation 4:1
+Believers are told to look for Christ, not for the Antichrist. The restrainer is removed before the man of sin is revealed. The church is not seen on earth in Revelation 4-18. Others hold mid-, pre-wrath or post-tribulation views; this app follows the pretribulational view.
+ex: Enoch was taken without death (Genesis 5:24), and Elijah went up by a whirlwind (2 Kings 2:11), pictures of being caught up.
+wrong: The rapture is not in the Bible because the word is not there. | 1 Thessalonians 4:17
+fix: Caught up translates harpazo, which means to snatch away. The event is plainly taught.
+wrong: The church must go through the Tribulation. | 1 Thessalonians 1:10; Revelation 3:10
+fix: Jesus delivers us from the wrath to come and keeps us from the hour of temptation.
+apply: Live ready every day, comfort one another with these words, and win the lost before He comes.
+end: Christ could come for His church today. That blessed hope comforts, purifies and motivates.
+see: 199, 54, 204
+lessons: The Rapture: Christ Comes for His Church
+
+## 199 The Blessed Hope
+def: The blessed hope is the believer's joyful expectation of the glorious appearing of Jesus Christ for His church. It is a certain hope, not wishful thinking, and it purifies and motivates believers to holy living and service.
+main: Titus 2:11-14; 1 John 3:2-3; 1 Thessalonians 4:18
+word: G1680 | Titus 2:13 | elpis, hope, confident expectation. Looking for that blessed hope.
+word: G4327 | Titus 2:13 | prosdechomai, to wait for, expect, translated looking for.
+ot: Job 19:25-27; Psalm 17:15
+nt: Romans 8:23-25; 1 Corinthians 1:7; Philippians 3:20; Colossians 3:4; 1 Thessalonians 1:9-10; 1 Thessalonians 4:18; Titus 2:13; Hebrews 9:28; James 5:7-8; 1 John 3:2-3
+[F] Looking for Him | Titus 2:13
+Believers look for the glorious appearing of the great God and our Saviour Jesus Christ.
+[F] Comfort | 1 Thessalonians 4:18
+Comfort one another with these words. The hope of His coming heals grief.
+[I] A purifying hope | 1 John 3:3
+Every man that has this hope in him purifies himself, even as He is pure.
+[I] Patient waiting | James 5:7-8; 1 Thessalonians 1:10
+Be patient, stablish your hearts, for the coming of the Lord draws nigh. Believers serve while they wait.
+[A] Grace teaches us to look | Titus 2:11-13
+The same grace that saves teaches us to deny ungodliness and live soberly, looking for that blessed hope.
+ex: The Thessalonians turned to God to serve the living and true God and to wait for His Son from heaven (1 Thessalonians 1:9-10).
+wrong: The hope of Christ's coming makes Christians lazy. | 1 John 3:3; Luke 19:13
+fix: The hope purifies, and Christ said occupy till I come.
+wrong: The blessed hope is the Tribulation or the Antichrist's coming. | Titus 2:13; 1 Thessalonians 5:9
+fix: Believers look for Christ Himself, not for wrath.
+apply: Start each day remembering He may come today, and let that shape your speech, choices and witness.
+end: The blessed hope is Christ Himself coming for His own. Live as one who expects Him.
+see: 198, 241, 54
+lessons: The Rapture: Christ Comes for His Church
+
+## 200 The Judgment Seat of Christ
+def: The judgment seat of Christ (bema) is where every church-age believer will stand after the rapture to have his life and service evaluated and rewarded. It is not about salvation, which is settled, but about rewards gained or lost.
+main: 2 Corinthians 5:10; 1 Corinthians 3:11-15; Romans 14:10-12
+word: G968 | 2 Corinthians 5:10 | bema, a raised platform, a judge's seat. The judgment seat of Christ.
+word: G5319 | 2 Corinthians 5:10 | phaneroo, to make manifest, translated appear. We must all appear.
+ot: Ecclesiastes 12:14; Daniel 12:3
+nt: Matthew 25:21; Luke 19:15-19; Romans 14:10-12; 1 Corinthians 3:11-15; 1 Corinthians 4:5; 1 Corinthians 9:24-27; 2 Corinthians 5:9-10; 1 John 2:28; Revelation 22:12
+[F] Every believer | 2 Corinthians 5:10
+We must all appear before the judgment seat of Christ, to receive the things done in the body.
+[F] Not condemnation | Romans 8:1; John 5:24
+Believers shall not come into condemnation. This judgment is for rewards.
+[I] Fire tests the work | 1 Corinthians 3:12-15
+Gold, silver and precious stones survive; wood, hay and stubble burn. Some suffer loss but are saved.
+[I] Motives revealed | 1 Corinthians 4:5
+The Lord will make manifest the counsels of the hearts, and every man shall have praise of God.
+[A] Before the marriage supper | Revelation 19:7-8; 2 Corinthians 5:10
+The bride is arrayed in fine linen, the righteous acts of saints, after the judgment seat in heaven during the Tribulation on earth.
+ex: In the parable of the pounds the servants were rewarded according to faithfulness (Luke 19:15-19). Paul ran so as to obtain an incorruptible crown (1 Corinthians 9:24-25).
+wrong: Believers will be judged to see if they get into heaven. | John 5:24; Romans 8:1
+fix: Salvation is settled; the judgment seat deals with rewards.
+wrong: Since I am saved, how I live does not matter. | 2 Corinthians 5:9-10; 1 John 2:28
+fix: We will give account, and some will be ashamed before Him at His coming.
+apply: Serve with pure motives, and do today what you will be glad of at His judgment seat.
+end: Every believer will meet Christ as Judge of his works. Faithfulness now brings joy then.
+see: 201, 198, 15
+lessons: The Judgment Seat of Christ; Rewards for Believers
+
+## 201 The Rewards and Crowns of Believers
+def: God promises rewards to believers for faithful service, given at the judgment seat of Christ. The New Testament names crowns: the incorruptible crown, the crown of rejoicing, the crown of righteousness, the crown of life and the crown of glory. Believers will cast their crowns before Christ.
+main: 2 Timothy 4:8; 1 Peter 5:4; Revelation 22:12
+word: G4735 | 2 Timothy 4:8 | stephanos, a victor's wreath, crown. A crown of righteousness.
+word: G3408 | Revelation 22:12 | misthos, pay, reward. My reward is with me.
+ot: Daniel 12:3; Proverbs 11:18
+nt: Matthew 6:19-21; Matthew 10:41-42; Luke 6:35; 1 Corinthians 9:25; 1 Thessalonians 2:19; 2 Timothy 4:8; Hebrews 11:6; James 1:12; 1 Peter 5:4; Revelation 2:10; Revelation 4:10-11; Revelation 22:12
+[F] God rewards | Hebrews 11:6; Matthew 10:42
+God is a rewarder of them that diligently seek Him; even a cup of cold water given in His name is remembered.
+[F] Treasure in heaven | Matthew 6:19-21
+Lay up treasures in heaven, where moth and rust do not corrupt.
+[I] Five crowns | 1 Corinthians 9:25; 1 Thessalonians 2:19; 2 Timothy 4:8; James 1:12; 1 Peter 5:4
+Incorruptible (self-control), rejoicing (soul winning), righteousness (loving His appearing), life (enduring trial) and glory (faithful shepherds).
+[I] Faithful unto death | Revelation 2:10
+Be thou faithful unto death, and I will give thee a crown of life.
+[A] Cast before the throne | Revelation 4:10-11
+The elders cast their crowns before the throne, saying Thou art worthy. Rewards become offerings of worship to Christ.
+ex: Paul called the Thessalonians his crown of rejoicing (1 Thessalonians 2:19). Daniel says soul winners shine as the stars (Daniel 12:3).
+wrong: Seeking rewards is selfish. | Hebrews 11:26; Hebrews 12:2
+fix: Moses had respect unto the recompence of the reward; Jesus endured the cross for the joy set before Him.
+wrong: Rewards are the same for everyone. | 1 Corinthians 3:8; Luke 19:17-19
+fix: Every man receives his own reward according to his own labour.
+apply: Serve faithfully even when unseen, win souls, endure trials, and love His appearing.
+end: Christ will reward faithfulness generously. The greatest joy will be laying our crowns at His feet.
+see: 200, 15, 265
+lessons: Rewards for Believers
+
+## 202 The Marriage Supper of the Lamb
+def: The marriage of the Lamb is the union of Christ and His bride, the church, in heaven after the rapture and the judgment seat; the marriage supper is the celebration that follows, which many believe continues as Christ returns and begins His kingdom. Blessed are they that are called to it.
+main: Revelation 19:7-9; Ephesians 5:25-27; 2 Corinthians 11:2
+word: G1062 | Revelation 19:9 | gamos, a wedding, marriage feast. Called unto the marriage supper of the Lamb.
+word: G3565 | Revelation 21:9 | numphe, a bride. The bride, the Lamb's wife.
+ot: Isaiah 61:10; Isaiah 62:5; Hosea 2:19-20
+nt: Matthew 22:1-14; Matthew 25:1-13; Matthew 26:29; John 3:29; 2 Corinthians 11:2; Ephesians 5:25-27; Revelation 19:7-9; Revelation 21:2; Revelation 21:9
+[F] The bride is ready | Revelation 19:7
+The marriage of the Lamb is come, and His wife hath made herself ready.
+[F] Blessed are the guests | Revelation 19:9
+Blessed are they which are called unto the marriage supper of the Lamb.
+[I] Fine linen | Revelation 19:8
+She is arrayed in fine linen, clean and white, the righteousness of saints.
+[I] Presented pure | 2 Corinthians 11:2; Ephesians 5:27
+Christ will present the church to Himself a glorious church, without spot or wrinkle.
+[A] Bride and guests | Revelation 19:7-9; Matthew 25:1-10; John 3:29
+Dispensational teachers distinguish the church as the bride from other saints, such as Old Testament believers, as friends and guests. Christ said He would drink the fruit of the vine new in His Father's kingdom.
+ex: Jewish weddings had a betrothal, the groom's coming for the bride, and a feast, which many see as a picture of the rapture and supper (Matthew 25:1-10).
+wrong: The marriage supper is just a symbol of salvation. | Revelation 19:7-9; Matthew 26:29
+fix: Scripture places it at a specific time after the bride is made ready and before Christ rides out.
+wrong: Israel is the bride of the Lamb in Revelation 19. | 2 Corinthians 11:2; Ephesians 5:25
+fix: The New Testament presents the church as Christ's espoused bride; Israel's restoration is a separate promise.
+apply: Keep yourself pure as one betrothed to Christ, and invite others to the feast while there is room.
+end: The church's story ends in a wedding. Christ will rejoice over His bride for ever.
+see: 198, 200, 210
+lessons: The Rapture: Christ Comes for His Church
+
+## 203 Daniel's Seventy Weeks
+def: Daniel's seventy weeks (Daniel 9:24-27) are seventy sevens of years, 490 years, decreed for Israel and Jerusalem. Sixty-nine weeks ran from the command to rebuild Jerusalem to Messiah the Prince; then Messiah was cut off and the prophetic clock paused. The seventieth week, seven years, is the future Tribulation.
+main: Daniel 9:24-27
+word: H7620 | Daniel 9:24 | shabuwa, a period of seven, a week. Seventy weeks are determined.
+word: H4899 | Daniel 9:25 | mashiyach, anointed one, Messiah. Unto the Messiah the Prince.
+ot: Nehemiah 2:1-8; Jeremiah 25:11-12; Daniel 9:2; Daniel 9:24-27
+nt: Matthew 24:15; Mark 13:14; Luke 19:41-44; Luke 21:20-24; 2 Thessalonians 2:3-4; Revelation 11:2-3; Revelation 12:6; Revelation 13:5
+[F] Seventy weeks for Israel | Daniel 9:24
+Seventy weeks are determined upon thy people and upon thy holy city. This prophecy is about Israel.
+[F] Messiah cut off | Daniel 9:26
+After sixty-two weeks Messiah shall be cut off, but not for Himself. Christ died for others.
+[I] Sixty-nine weeks | Daniel 9:25; Nehemiah 2:1-8
+From the command to restore Jerusalem (often dated to Artaxerxes in Nehemiah 2) to Messiah the Prince are seven weeks and sixty-two weeks.
+[I] The city destroyed | Daniel 9:26; Luke 19:43-44
+The people of the prince that shall come destroyed the city and sanctuary; Rome did so in AD 70.
+[A] The gap and the last week | Daniel 9:27; Matthew 24:15; Revelation 13:5
+The prince that shall come confirms a covenant for one week and breaks it in the midst. Jesus placed the abomination of desolation in the future. Revelation's 1,260 days and 42 months match the two halves. Antiochus Epiphanes was only a shadow.
+ex: Daniel was praying over Jeremiah's seventy years when Gabriel brought this prophecy (Daniel 9:2; Daniel 9:21). Jesus wept over Jerusalem because she knew not the time of her visitation (Luke 19:41-44).
+wrong: The seventieth week was fulfilled at Christ's first coming. | Matthew 24:15; Matthew 24:21
+fix: Jesus put the abomination of desolation and great tribulation after His day, still future.
+wrong: The he of verse 27 is Christ. | Daniel 9:26-27; 2 Thessalonians 2:3-4
+fix: The nearest he is the prince that shall come, whose people destroyed the city. He breaks the covenant, as the man of sin does.
+apply: Marvel at God's exact timing, and let it strengthen your trust in the rest of prophecy.
+end: Daniel's seventy weeks show God's precise plan for Israel. Sixty-nine are fulfilled; one remains.
+see: 204, 205, 13
+lessons: Daniel's Seventy Weeks
+
+## 204 The Tribulation Period
+def: The Tribulation is the future seven-year period after the rapture, Daniel's seventieth week, when God pours out judgment on a Christ-rejecting world and brings Israel to repentance. It begins with the Antichrist's covenant and false peace; at the midpoint he breaks it and the great tribulation follows, ending at Christ's return.
+main: Matthew 24:21; Daniel 9:27; Jeremiah 30:7; Revelation 6:1-17
+word: G2347 | Matthew 24:21 | thlipsis, pressure, affliction, tribulation. Then shall be great tribulation.
+word: H6869 | Jeremiah 30:7 | tsarah, trouble, distress. It is even the time of Jacob's trouble.
+ot: Isaiah 13:9-13; Isaiah 24:1-6; Jeremiah 30:7; Daniel 9:27; Daniel 12:1; Joel 2:1-2; Zephaniah 1:14-18
+nt: Matthew 24:4-31; 1 Thessalonians 5:1-9; 2 Thessalonians 2:3-12; Revelation 6:1-17; Revelation 7:9-14; Revelation 8:1-13; Revelation 11:15; Revelation 13:1-18; Revelation 16:1-21
+[F] Unequalled trouble | Matthew 24:21
+Such as was not since the beginning of the world to this time, no, nor ever shall be.
+[F] Jacob's trouble | Jeremiah 30:7
+It is the time of Jacob's trouble, but he shall be saved out of it. God's purpose includes Israel's salvation.
+[I] False peace, then wrath | 1 Thessalonians 5:3; Daniel 9:27
+When they say Peace and safety, sudden destruction comes. The first half brings false peace and the seals; the second half the great tribulation.
+[I] Seals, trumpets, bowls | Revelation 6:1; Revelation 8:1-2; Revelation 11:15; Revelation 16:1
+The seventh seal brings the seven trumpets, and the seventh trumpet brings the seven bowls of God's wrath, in order.
+[A] Saved in the Tribulation | Revelation 7:4; Revelation 7:9-14
+God seals 144,000 of Israel, and a great multitude out of every nation comes out of great tribulation washed in the Lamb's blood. Salvation continues, though many are martyred.
+ex: The plagues on Egypt foreshadowed God's judgments on a rebellious world (Exodus 7-12; Revelation 16). The app's timeline shows the forty Tribulation events in order across the 2,520 days.
+wrong: The Tribulation is happening now in the church age. | Revelation 3:10; Revelation 6:16-17
+fix: The great day of His wrath is future, after the church is kept from that hour.
+wrong: We can calculate the date the Tribulation begins. | Matthew 24:36; Acts 1:7
+fix: No date can be set; the rapture comes first, and no sign must precede it.
+apply: Be thankful for deliverance from the wrath to come, and warn others that judgment is coming.
+end: The Tribulation shows God's holiness against sin and His faithfulness to Israel. It ends with the King's return.
+see: 203, 205, 210
+lessons: The Seven Years of Tribulation; Signs of the Last Days
