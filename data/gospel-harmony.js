@@ -305,5 +305,4 @@ const GOSPEL_HARMONY=[
 ["Forty days of appearances","Acts 1:1-5","Acts describes forty days of appearances and teaching."],
 ["Disciples wait in Jerusalem","Acts 1:4-8; Luke 24:49","Jesus instructs the apostles to wait for the Father's promise."],
 ["Ascension witnessed from Olivet","Acts 1:9-12; Luke 24:50-53","Jesus ascends and two men announce His future return."],
-['Ascension and apostolic continuation','Luke 24:50-53; Acts 1:4-11','Luke and Acts connect the ascension with the beginning of the apostolic witness.']
 ];
