@@ -1799,6 +1799,216 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "judgment-seat",
+      "title": "Accountability before Christ",
+      "primary": "2 Corinthians 5:10",
+      "related": [
+        "Romans 14:10-12",
+        "1 Corinthians 3:11-15"
+      ],
+      "explanation": "Paul reminds believers that their conduct matters before Christ. Baptist teaching distinguishes accountability for service from justification by faith.",
+      "topic": "Judgment",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "jacob-trouble",
+      "title": "The time of Jacob's trouble",
+      "primary": "Jeremiah 30:4-7",
+      "related": [
+        "Daniel 12:1",
+        "Jeremiah 30:8-11"
+      ],
+      "explanation": "Jeremiah addresses Israel and Judah, describing distress followed by deliverance. Dispensational interpretation relates this passage to a future tribulation.",
+      "topic": "Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "seventy-weeks",
+      "title": "Daniel's seventy weeks",
+      "primary": "Daniel 9:24-27",
+      "related": [
+        "Matthew 24:15",
+        "Daniel 12:1"
+      ],
+      "explanation": "The prophecy concerns Daniel's people and holy city. The dispensational reading distinguishes the final week from the preceding sixty-nine; its timing is an interpretation rather than an explicit calendar date.",
+      "topic": "Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "nations-judgment",
+      "title": "The King judges the nations",
+      "primary": "Matthew 25:31-46",
+      "related": [
+        "Joel 3:2",
+        "Matthew 19:28"
+      ],
+      "explanation": "Jesus describes the Son of man enthroned and separating those gathered before Him. Dispensational interpreters commonly place this judgment at His return; the identity of His brethren is debated.",
+      "topic": "Judgment",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "white-throne",
+      "title": "The great white throne",
+      "primary": "Revelation 20:11-15",
+      "related": [
+        "Revelation 20:5-6",
+        "John 5:28-29"
+      ],
+      "explanation": "John describes the dead standing before God, the opened books and the book of life. This judgment follows the millennium in the premillennial reading.",
+      "topic": "Judgment",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "angels-judgment",
+      "title": "Saints and the judgment of angels",
+      "primary": "1 Corinthians 6:1-3",
+      "related": [
+        "Jude 1:6",
+        "2 Peter 2:4"
+      ],
+      "explanation": "Paul appeals to the saints' future responsibilities when addressing disputes among believers. Scripture gives few details about their participation in judging angels.",
+      "topic": "Judgment",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "self-judgment",
+      "title": "Examining ourselves before God",
+      "primary": "1 Corinthians 11:31-32",
+      "related": [
+        "1 John 1:9",
+        "Hebrews 12:6"
+      ],
+      "explanation": "Paul distinguishes the Lord's corrective chastening from condemnation with the world. Self-examination encourages repentance and restored fellowship.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "king-return",
+      "title": "The returning King",
+      "primary": "Revelation 19:11-16",
+      "related": [
+        "Zechariah 14:3-4",
+        "Matthew 24:30"
+      ],
+      "explanation": "John presents Christ as the faithful and righteous King who judges. The premillennial interpretation connects His appearing with the reign described in Revelation 20.",
+      "topic": "Second Coming",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "new-creation",
+      "title": "The new heaven and new earth",
+      "primary": "Revelation 21:1-4",
+      "related": [
+        "Isaiah 65:17",
+        "2 Peter 3:13"
+      ],
+      "explanation": "John describes God's dwelling with His people and the end of death, sorrow and pain. The text does not assign redeemed nations to other planets.",
+      "topic": "Eschatology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "resurrection-order",
+      "title": "Christ the firstfruits",
+      "primary": "1 Corinthians 15:20-23",
+      "related": [
+        "John 5:28-29",
+        "Revelation 20:5-6"
+      ],
+      "explanation": "Paul grounds the resurrection of believers in Christ's resurrection and describes an order. Scripture does not specify numerical percentages for different groups of resurrected saints.",
+      "topic": "Resurrection",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "patient-promise",
+      "title": "The Lord's patience",
+      "primary": "2 Peter 3:8-9",
+      "related": [
+        "2 Peter 3:13-15",
+        "Romans 2:4"
+      ],
+      "explanation": "Peter answers objections concerning the apparent delay of the Lord's promise by emphasizing divine patience and repentance. The passage supplies no date for Christ's return.",
+      "topic": "Second Coming",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "word-lamp",
+      "title": "Scripture as a lamp",
+      "primary": "Psalm 119:105",
+      "related": [
+        "Psalm 119:130",
+        "Proverbs 6:23"
+      ],
+      "explanation": "The psalmist portrays God's word as guidance for daily conduct. Understanding Scripture should lead to obedience.",
+      "topic": "Bible Study",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "leaven-warning",
+      "title": "The influence of false teaching",
+      "primary": "Galatians 5:7-9",
+      "related": [
+        "Matthew 16:6-12",
+        "1 Corinthians 5:6-8"
+      ],
+      "explanation": "Paul uses leaven to illustrate the spreading influence of error. Its symbolic meaning depends on context rather than a universal rule for every biblical occurrence.",
+      "topic": "Doctrine",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "angel-light",
+      "title": "Recognizing deceptive appearances",
+      "primary": "2 Corinthians 11:13-15",
+      "related": [
+        "1 John 4:1",
+        "Galatians 1:8"
+      ],
+      "explanation": "Paul warns that false apostles can disguise themselves as servants of righteousness. Claims of spiritual authority must be examined against the Gospel.",
+      "topic": "Discernment",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "smyrna-faithful",
+      "title": "Faithfulness under persecution",
+      "primary": "Revelation 2:8-11",
+      "related": [
+        "James 1:12",
+        "1 Peter 4:12-16"
+      ],
+      "explanation": "Christ addresses the historical church at Smyrna, acknowledging its suffering and encouraging faithfulness. Assigning the seven churches to successive historical ages is an interpretive scheme, not an explicit statement of the text.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
