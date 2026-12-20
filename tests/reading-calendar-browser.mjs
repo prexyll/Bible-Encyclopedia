@@ -12,6 +12,9 @@ try{
  await page.locator('.reading-calendar').waitFor();
  assert.match(await page.locator('h2').first().innerText(),/Week 1/);
  assert.match(await page.locator('.reading-assignment').innerText(),/Job 1–2/);
+ assert.equal(await page.locator('.reading-day-card').count(),7);
+ assert.match(await page.locator('.reading-day-card').first().innerText(),/Sunday · Epistles/);
+ assert.match(await page.locator('.reading-day-card').nth(4).innerText(),/Thursday · Poetry/);
  await page.locator('#reading-open').click();
  await page.locator('.reading-chapter').first().waitFor();
  assert.equal(await page.locator('.reading-chapter').count(),2);
@@ -23,6 +26,8 @@ try{
  await page.keyboard.press('Escape');
  await page.locator('#reading-all-weeks').click();
  assert.equal(await page.locator('.reading-week-list section').count(),52);
+ assert.match(await page.locator('.reading-week-list section').first().innerText(),/Sunday · Epistles/);
+ assert.match(await page.locator('.reading-week-list section').first().innerText(),/Saturday · Gospels/);
  await page.locator('#reading-next').click();
  await page.waitForTimeout(200);
  console.log('Next-day navigation diagnostics:',JSON.stringify({url:page.url(),errors,heading:await page.locator('.reading-assignment').innerText()}));
