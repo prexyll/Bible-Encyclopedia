@@ -61,6 +61,8 @@ The Tribulation|Ang Dakong Kagul-anan
 The Millennium|Ang Milenyo
 Time of each book|Panahon sa matag basahon
 Times|Panahon
+Still future|Umaabot pa
+Where these prophecies end|Asa matapos kining mga propesiya
 the Kingdom|Gingharian
 The years each book tells about|Mga tuig nga gisaysay sa basahon
 Each line shows the years the book tells about, in Bible order.|Ang matag linya nagpakita sa mga tuig nga gisaysay sa basahon, sumala sa han-ay sa Biblia.
