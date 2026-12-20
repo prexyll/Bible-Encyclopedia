@@ -53,3 +53,8 @@ test('every Gospel harmony reference fits the actual KJV book chapter and verse 
  }
  assert.ok(checked>=500,'Expected at least 500 cross references');
 });
+
+test('final-week events and crucifixion darkness follow the narrative sequence',()=>{
+ const order=['Triumphal entry','Preparation for Passover','Gethsemane prayer','Arrest and betrayal','Jesus before Pilate','Jesus before Herod','Barabbas released','Journey to Golgotha','Jesus is crucified','Darkness covers the land','Cry of forsakenness','Jesus dies on the cross','Burial by Joseph of Arimathaea','Women find the empty tomb','Ascension witnessed from Olivet'];
+ for(let i=1;i<order.length;i++)assert.ok(position(order[i-1])>=0&&position(order[i])>position(order[i-1]),order[i-1]+' must precede '+order[i]);
+});
