@@ -374,3 +374,527 @@ apply: When you read, ask: Who is this written to, and under what covenant? Then
 end: The Bible is one book with one Author, but God dealt with people in different ways in different ages. Rightly dividing lets us see its harmony and apply it correctly.
 see: 12, 218, 226, 227
 lessons: 45, 46
+
+## 14 The Existence of God
+def: The Bible never argues about whether God exists; it begins, In the beginning God. It teaches that God is real, personal and living, and that His existence is plain to every person through creation and conscience, though only faith in His word brings us to know Him.
+main: Genesis 1:1; Hebrews 11:6; Romans 1:19-20
+word: H430 | Genesis 1:1 | elohim, God. A plural form used with singular verbs for the one true God, the mighty Creator.
+word: G2316 | Hebrews 11:6 | theos, God. He that comes to God must believe that He is.
+ot: Genesis 1:1; Psalm 14:1; Psalm 19:1; Psalm 90:2; Isaiah 40:26; Isaiah 45:18
+nt: Acts 14:15-17; Acts 17:24-28; Romans 1:18-21; Hebrews 3:4; Hebrews 11:3; Hebrews 11:6
+[F] God simply is | Genesis 1:1; Exodus 3:14
+Scripture starts with God already there. He told Moses His name, I AM THAT I AM: He has no beginning and depends on nothing.
+[F] Creation points to a Creator | Psalm 19:1; Hebrews 3:4
+Every house has a builder. The heavens and the order of the world declare that Someone made them.
+[I] The witness inside every person | Romans 2:14-15; Ecclesiastes 3:11
+Conscience and the sense of eternity in man's heart are a witness to God that no culture has been without.
+[I] Unbelief is a moral choice | Psalm 14:1; Romans 1:21-22
+The fool says in his heart there is no God. Romans says men hold down the truth because they do not want to glorify Him.
+[A] Faith and evidence | Hebrews 11:3; Hebrews 11:6; John 20:29-31
+Evidence leaves people without excuse, but we know God by faith in His word. The arguments from cause, design and conscience support faith; they do not replace it.
+ex: Paul reasoned with philosophers at Athens from creation to the resurrection (Acts 17:22-31). Pharaoh asked, Who is the LORD? and then learned by the plagues (Exodus 5:2; Exodus 9:16).
+wrong: Science has proved there is no God. | Hebrews 11:3; Psalm 19:1
+fix: Science studies how creation works; it cannot explain why there is anything at all. The order science depends on points to a lawgiver.
+wrong: Every religion's god is the same God. | Isaiah 45:5; John 14:6
+fix: The LORD says there is none else. He is known only as He has revealed Himself, and fully in Christ.
+apply: Thank God daily for clear signs of Him around you. When speaking with unbelievers, start from creation and conscience and move quickly to Christ.
+end: God exists, and He has not hidden Himself. The right response is not only to believe that He is, but to seek Him and trust His Son.
+see: 2, 15, 275
+lessons: 4
+
+## 15 The Nature of God
+def: The nature of God is what God is in Himself. The Bible teaches that God is spirit, personal, one, holy, light and love, a living Being distinct from His creation and not a force or part of nature.
+main: John 4:24; 1 John 1:5; 1 John 4:8; Deuteronomy 6:4
+word: G4151 | John 4:24 | pneuma, spirit. God is a Spirit, not made of matter, and must be worshipped in spirit and in truth.
+word: G5457 | 1 John 1:5 | phos, light. God is light, perfect in purity and truth, with no darkness at all.
+word: G26 | 1 John 4:8 | agape, love. God is love; love belongs to His very nature.
+ot: Deuteronomy 6:4; Exodus 3:14; Psalm 90:2; Isaiah 6:3; Isaiah 40:18; Isaiah 57:15
+nt: John 4:24; John 5:26; 1 Timothy 1:17; 1 Timothy 6:16; 1 John 1:5; 1 John 4:8
+[F] God is a person | Exodus 3:14; Psalm 94:9
+God speaks, hears, sees, loves and decides. He is not an energy but He who made the ear and the eye.
+[F] God is spirit | John 4:24; 1 Timothy 1:17
+God is invisible and cannot be pictured by idols. When the Bible speaks of His hand or eye, it uses words we understand.
+[I] God is one and living | Deuteronomy 6:4; Jeremiah 10:10; John 5:26
+The LORD our God is one LORD. He is the living God, who has life in Himself.
+[I] Light and love | 1 John 1:5; 1 John 4:8-10
+God is perfectly holy and perfectly loving. The cross shows both: His holiness punished sin, His love provided the Substitute.
+[A] Distinct from creation | Isaiah 40:18; Isaiah 40:25; Romans 1:25
+God is not the universe (pantheism) or a part of it. Men worshipped the creature more than the Creator. God made all things and is above all.
+ex: Israel made a golden calf to picture God and was judged (Exodus 32). Jesus told the Samaritan woman that true worshippers worship the Father in spirit and truth (John 4:20-24).
+wrong: God is a force or energy in everything. | Psalm 94:9-10; Isaiah 40:25
+fix: God is personal: He knows, plans and loves. He is the Creator, not the creation.
+wrong: A loving God would not judge anyone. | 1 John 1:5; Hebrews 12:29
+fix: God is both love and light. His love does not cancel His holiness; the cross satisfies both.
+apply: Worship God as He is, not as you imagine Him. Reject pictures and ideas of God that the Bible does not give.
+end: God is the living, personal, holy and loving Spirit. Knowing what He is shapes how we worship, trust and obey Him.
+see: 14, 17, 28
+lessons: 4
+
+## 16 The Names of God
+def: In the Bible, God's names reveal His character and works. Each name tells something true about who He is, such as Elohim the mighty Creator, Jehovah the self-existent covenant God, and Adonai the Lord and Master.
+main: Exodus 3:13-15; Exodus 6:3; Psalm 83:18
+word: H3068 | Exodus 6:3 | Jehovah (YHWH), the LORD in capitals in the King James Bible: the eternal, self-existent God of the covenant.
+word: H7706 | Genesis 17:1 | Shaddai, the Almighty. God told Abram, I am the Almighty God; walk before me.
+word: H136 | Genesis 15:2 | Adonai, Lord, master. Abram called God Lord GOD, his Master.
+word: H5945 | Genesis 14:18 | Elyon, most high. Melchizedek was priest of the most high God.
+ot: Genesis 14:18-22; Genesis 22:14; Exodus 15:26; Exodus 17:15; Judges 6:24; Psalm 23:1; Jeremiah 23:6; Ezekiel 48:35
+nt: Matthew 1:23; Matthew 6:9; John 8:58; Romans 8:15; Revelation 1:8
+[F] God's name shows who He is | Exodus 3:13-15; Psalm 9:10
+They that know Thy name will put their trust in Thee. To know His names is to know Him better.
+[F] The LORD in capitals | Psalm 83:18; Exodus 6:3
+Where the King James Bible prints LORD or GOD in capitals, the Hebrew has God's covenant name, Jehovah.
+[I] Compound names of Jehovah | Genesis 22:14; Exodus 15:26; Exodus 17:15; Judges 6:24; Jeremiah 23:6
+Jehovah-jireh, the LORD will provide; the LORD that healeth; Jehovah-nissi, my banner; Jehovah-shalom, peace; THE LORD OUR RIGHTEOUSNESS.
+[I] The Father's name for us | Matthew 6:9; Romans 8:15
+Jesus taught us to pray, Our Father. By adoption believers cry Abba, Father.
+[A] I AM and Jesus | Exodus 3:14; John 8:58; Revelation 1:8
+Jesus took the name I AM, and the Jews took up stones because they understood He claimed to be Jehovah. He is Alpha and Omega, the Almighty.
+ex: Abraham named the mount Jehovah-jireh after God provided the ram (Genesis 22:13-14). Moses built an altar Jehovah-nissi after the victory over Amalek (Exodus 17:15).
+wrong: God's names are magic words to be repeated for power. | Matthew 6:7; Acts 19:13-16
+fix: God's name is to be trusted and honoured, not used as a charm. The sons of Sceva learned this.
+wrong: Only one special form of God's name may be used, or prayer is not heard. | Romans 10:13; Philippians 2:9-11
+fix: God hears all who call on Him in truth through Christ. The New Testament itself uses Lord for Jehovah.
+apply: Pray using the meaning of God's names: thank Him as Provider, Healer, Banner and Peace in your own needs. Never take His name in vain.
+end: God has given His names so we can know and trust Him. Every name points to what He is for His people, and all are fulfilled in Christ.
+see: 15, 17, 38
+lessons: 4
+
+## 17 The Attributes of God
+def: The attributes of God are the perfections that belong to His being. Some are His alone (incommunicable), like being everywhere and unchanging; others He shares in part with man (communicable), like love, holiness and justice.
+main: Psalm 145:3; Isaiah 6:3; Romans 11:33-36
+word: H6918 | Isaiah 6:3 | qadosh, holy. Set apart, pure. The seraphim cry holy three times.
+word: G5046 | Matthew 5:48 | teleios, perfect, complete. Our Father in heaven is perfect.
+ot: Exodus 34:6-7; Deuteronomy 32:4; Psalm 90:2; Psalm 139:1-12; Psalm 145:3; Isaiah 6:3; Malachi 3:6
+nt: Matthew 5:48; Romans 11:33-36; 1 Timothy 1:17; James 1:17; 1 John 1:5; 1 John 4:8
+[F] God is perfect in every way | Matthew 5:48; Deuteronomy 32:4
+His work is perfect; all His ways are judgment. Nothing in God is lacking or wrong.
+[F] What God showed Moses | Exodus 34:6-7
+The LORD, merciful and gracious, longsuffering, abundant in goodness and truth, and who will by no means clear the guilty.
+[I] His alone | Psalm 90:2; Psalm 139:7-10; Malachi 3:6; Psalm 147:5
+Only God is eternal, everywhere, unchanging, all-knowing and all-powerful. These attributes are covered in their own lessons.
+[I] Shared with us in part | 1 Peter 1:16; Ephesians 5:1; Colossians 3:12
+God calls His children to be holy, loving, merciful and just as He is, because we were made in His image.
+[A] Attributes in harmony | Psalm 85:10; Romans 3:26
+Mercy and truth met together; righteousness and peace kissed. At the cross God is just and the justifier of him that believes. No attribute cancels another.
+ex: Moses saw God's goodness pass by and heard His name proclaimed (Exodus 33:18-19; Exodus 34:5-7). Isaiah saw His holiness and said, Woe is me.
+wrong: God is only love, so other attributes do not matter. | Exodus 34:7; Romans 11:22
+fix: Behold the goodness and severity of God. We must not shrink God to one attribute.
+wrong: God can be fully understood by man. | Romans 11:33; Isaiah 55:8-9
+fix: His judgments are unsearchable. We know Him truly from His word, but never exhaustively.
+apply: Study one attribute a week and praise God for it. Ask how that truth should change your fears, choices and worship.
+end: God's attributes show His glory. The more we know them, the more we trust, fear and love Him.
+see: 18, 19, 20, 23, 24, 25, 26, 27
+lessons: 4
+
+## 18 The Holiness of God
+def: God's holiness is His absolute moral purity and His being set apart from all sin and from all creation. It is often called the crown of His attributes, because the Bible repeats it three times: holy, holy, holy.
+main: Isaiah 6:1-5; 1 Peter 1:15-16; Revelation 4:8
+word: H6942 | Leviticus 11:44 | qadash, to be set apart, sanctify. Sanctify yourselves, for I am holy.
+word: G40 | 1 Peter 1:16 | hagios, holy, set apart. Be ye holy, for I am holy.
+ot: Exodus 15:11; Leviticus 11:44; Leviticus 19:2; Isaiah 6:3; Isaiah 57:15; Habakkuk 1:13
+nt: 1 Peter 1:15-16; Hebrews 12:10; Hebrews 12:14; 1 John 1:5; Revelation 4:8; Revelation 15:4
+[F] Holy, holy, holy | Isaiah 6:3; Revelation 4:8
+In both testaments heavenly beings never stop declaring God's holiness.
+[F] God cannot approve sin | Habakkuk 1:13
+He is of purer eyes than to behold evil. Sin is serious because God is holy.
+[I] Holiness and the sinner | Isaiah 6:5-7
+Isaiah saw God and cried, Woe is me, for I am undone. Then a coal from the altar cleansed him. God's holiness humbles us before it lifts us.
+[I] Be ye holy | 1 Peter 1:15-16; Hebrews 12:14
+God calls His saved children to holy living, not to be saved, but because they belong to Him.
+[A] Holiness in the tabernacle and the cross | Hebrews 9:7-8; Hebrews 10:19-20; 2 Corinthians 5:21
+The veil and the holiest place taught that sinners cannot approach God without blood. Christ's death opened the way and gave us His righteousness.
+ex: Nadab and Abihu offered strange fire and died (Leviticus 10:1-3). Uzzah touched the ark (2 Samuel 6:6-7). Ananias and Sapphira lied to the Holy Ghost (Acts 5:1-11).
+wrong: Holiness means following man-made rules to be accepted by God. | Titus 3:5; Colossians 2:20-23
+fix: We are made holy in position by Christ. Practical holiness grows from His grace, not from man-made rules.
+wrong: God is so loving He does not care much about sin. | Habakkuk 1:13; Romans 6:1-2
+fix: God hates sin. Grace never gives permission to sin.
+apply: Approach God with reverence in prayer and worship. Put away habits you know grieve Him, and thank Him for making you holy in Christ.
+end: The holy God calls sinners to Himself through the blood of Christ and calls His children to be holy. Holiness should mark our worship and our walk.
+see: 17, 20, 118, 251
+lessons: 59
+
+## 19 The Love of God
+def: God's love is His eternal choice to give Himself for the good of others, even the undeserving. It is not mere feeling: it is shown supremely in giving His Son for sinners.
+main: John 3:16; 1 John 4:8-10; Romans 5:8
+word: G25 | John 3:16 | agapao, to love. God so loved the world that He gave.
+word: G26 | 1 John 4:8 | agape, love. God is love.
+word: H2617 | Jeremiah 31:3 | chesed, kindness, translated lovingkindness: steadfast covenant love.
+ot: Deuteronomy 7:7-8; Psalm 103:11-13; Jeremiah 31:3; Hosea 11:1-4; Zephaniah 3:17
+nt: John 3:16; John 15:13; Romans 5:8; Romans 8:35-39; Ephesians 2:4-5; 1 John 3:1; 1 John 4:8-19
+[F] God loves the world | John 3:16
+God's love reaches every person. It moved Him to give His only begotten Son.
+[F] Love proved at the cross | Romans 5:8; 1 John 4:10
+God commended His love while we were yet sinners. Herein is love, not that we loved God.
+[I] Love that never lets go | Romans 8:35-39; Jeremiah 31:3
+Nothing can separate believers from the love of God which is in Christ Jesus. It is everlasting love.
+[I] Love that disciplines | Hebrews 12:6; Revelation 3:19
+As many as I love, I rebuke and chasten. God's love seeks our holiness, not only our comfort.
+[A] General love and family love | John 3:16; Ephesians 5:25; 1 John 3:1
+God loves all people and offers salvation to all; He also has a special family love for those who are His children. Both are taught, and neither denies the other.
+ex: Hosea's love for unfaithful Gomer pictured God's love for Israel (Hosea 3:1). The prodigal son's father ran to meet him (Luke 15:20).
+wrong: God's love means He accepts everyone whatever they believe or do. | John 3:36; John 3:18
+fix: God's love provides salvation, but he that believes not the Son shall not see life.
+wrong: God loves only the elect. | John 3:16; 1 Timothy 2:4
+fix: God so loved the world and will have all men to be saved.
+apply: Rest in God's love when you fail, and let it make you love others, even the unkind. Tell sinners God loves them and gave His Son for them.
+end: God's love is the deepest reason for our salvation. It is shown at the cross, it never fails, and it calls us to love as we are loved.
+see: 15, 21, 101, 242
+lessons: 54
+
+## 20 The Justice and Righteousness of God
+def: God's righteousness is His perfect rightness in Himself; His justice is His acting rightly toward His creatures, rewarding good and punishing sin. God is never unfair and will judge everyone with perfect justice.
+main: Deuteronomy 32:4; Psalm 89:14; Romans 3:25-26
+word: H6662 | Deuteronomy 32:4 | tsaddiq, just, righteous. Just and right is He.
+word: H4941 | Deuteronomy 32:4 | mishpat, judgment, justice. All His ways are judgment.
+word: G1342 | Romans 3:26 | dikaios, just. God is just and the justifier of him which believeth in Jesus.
+ot: Genesis 18:25; Deuteronomy 32:4; Psalm 89:14; Psalm 97:2; Ezekiel 18:20
+nt: Acts 17:31; Romans 2:5-6; Romans 3:25-26; 2 Thessalonians 1:6-9; Revelation 16:5-7; Revelation 20:12-13
+[F] The Judge of all the earth does right | Genesis 18:25; Deuteronomy 32:4
+Abraham trusted that God would never act unjustly. God has no unfairness in Him.
+[F] Sin must be punished | Ezekiel 18:20; Romans 6:23
+The soul that sins shall die. A just God cannot overlook sin.
+[I] Justice satisfied at the cross | Romans 3:25-26; 1 Peter 3:18
+God set forth Christ as a propitiation, so He can be just and still justify sinners. Christ suffered, the just for the unjust.
+[I] Judgment to come | Acts 17:31; Romans 2:5-6
+God has appointed a day to judge the world by Jesus Christ, rendering to every man according to his deeds.
+[A] Righteousness given | Romans 3:21-22; 2 Corinthians 5:21; Philippians 3:9
+The same righteousness that condemns sinners is given to believers through faith. We are made the righteousness of God in Him.
+ex: The flood and Sodom showed God's justice (Genesis 7; Genesis 19). Achan's hidden sin brought judgment (Joshua 7). In Revelation the saints say, True and righteous are thy judgments.
+wrong: God grades on a curve; if my good outweighs my bad I will be fine. | James 2:10; Romans 3:20
+fix: Breaking one point makes us guilty of all. Only Christ's righteousness counts.
+wrong: Eternal punishment is unfair. | Revelation 16:5-7; Romans 9:20
+fix: Sin is against an infinite God. In the end all will confess His judgments are true and righteous.
+apply: Do not take revenge; leave wrongs to God's justice (Romans 12:19). Thank God that His justice was satisfied for you in Christ.
+end: God is perfectly just. Either our sin is judged in Christ, or we will answer for it ourselves.
+see: 17, 98, 110, 112
+lessons: 14
+
+## 21 The Mercy and Grace of God
+def: Mercy is God not giving us the punishment we deserve; grace is God giving us blessings we do not deserve. Both flow from His love and are shown fully in Christ.
+main: Ephesians 2:4-9; Titus 3:5-7; Lamentations 3:22-23
+word: G5485 | Ephesians 2:8 | charis, grace, unmerited favour. By grace are ye saved.
+word: G1656 | Ephesians 2:4 | eleos, mercy. God, who is rich in mercy.
+word: H7356 | Lamentations 3:22 | rachamim, compassions, tender mercies. His compassions fail not.
+ot: Exodus 34:6; Psalm 103:8-14; Lamentations 3:22-23; Micah 7:18; Isaiah 55:7
+nt: Luke 18:13; Romans 5:20-21; 2 Corinthians 12:9; Ephesians 2:4-9; Titus 2:11-12; Titus 3:5; Hebrews 4:16
+[F] Mercy holds back punishment | Lamentations 3:22; Psalm 103:10
+It is of the LORD's mercies that we are not consumed. He has not dealt with us after our sins.
+[F] Grace gives what we do not deserve | Ephesians 2:8-9
+Salvation is a gift of grace, not of works.
+[I] Grace that teaches | Titus 2:11-12
+The same grace that saves also teaches us to deny ungodliness and live soberly.
+[I] Grace for every need | 2 Corinthians 12:9; Hebrews 4:16
+God's grace is sufficient in weakness, and we come boldly to the throne of grace for help.
+[A] Grace and law | Romans 5:20; Romans 6:14; John 1:17
+Where sin abounded, grace did much more abound. Believers are not under law but under grace, which does not mean freedom to sin.
+ex: David spared Mephibosheth for Jonathan's sake (2 Samuel 9). The publican prayed, God be merciful to me a sinner (Luke 18:13). Paul, chief of sinners, obtained mercy (1 Timothy 1:15-16).
+wrong: Grace is God helping us earn salvation. | Romans 11:6; Ephesians 2:9
+fix: If it is by grace, it is no more of works.
+wrong: Since we are under grace, sin does not matter. | Romans 6:1-2; Titus 2:12
+fix: God forbid. Grace teaches holy living.
+apply: Show mercy because you received mercy (Luke 6:36). Rely on grace for daily strength rather than your own effort.
+end: Every believer is a trophy of God's mercy and grace. Our salvation, our service and our future all rest on undeserved favour.
+see: 19, 104, 227
+lessons: 9
+
+## 22 The Sovereignty of God
+def: God's sovereignty is His supreme rule over all things. He is King over all, does as He pleases, and works all things after the counsel of His will. Yet He does this without making man a puppet or making God the author of sin.
+main: Psalm 103:19; Daniel 4:35; Ephesians 1:11
+word: H4910 | Psalm 103:19 | mashal, to rule. His kingdom ruleth over all.
+word: G1413 | 1 Timothy 6:15 | dunastes, ruler, translated Potentate. He is the blessed and only Potentate.
+word: G1203 | Acts 4:24 | despotes, master, sovereign Lord. The church prayed to the Lord who made heaven and earth.
+ot: 1 Chronicles 29:11-12; Psalm 103:19; Psalm 115:3; Proverbs 21:1; Isaiah 46:9-10; Daniel 4:34-35
+nt: Acts 4:24-28; Romans 8:28; Romans 9:20-21; Ephesians 1:11; 1 Timothy 6:15; Revelation 19:6
+[F] God rules over all | Psalm 103:19; Psalm 115:3
+Our God is in the heavens; He has done whatsoever He pleased.
+[F] Comfort for believers | Romans 8:28
+Because God rules, all things work together for good to them that love God.
+[I] Over kings and nations | Proverbs 21:1; Daniel 4:34-35
+The king's heart is in the hand of the LORD. Nebuchadnezzar learned that the most High rules in the kingdom of men.
+[I] Over evil, without doing evil | Genesis 50:20; Acts 4:27-28; James 1:13
+Men meant evil against Joseph, but God meant it for good. Wicked men crucified Christ, yet they did what God's counsel determined. God tempts no man.
+[A] Sovereignty and human responsibility | Joshua 24:15; Matthew 23:37; 1 Timothy 2:4
+God's sovereignty does not cancel real human choice. He commands all men to repent, wants all to be saved, and holds those who refuse responsible. Most Fundamental Baptists reject the view that God chose some to be lost.
+ex: God hardened and used Pharaoh, who first hardened his own heart (Exodus 8:15; Exodus 9:12). Esther was brought to the kingdom for such a time as this (Esther 4:14).
+wrong: If God is sovereign, it does not matter what I do. | Philippians 2:12-13; Joshua 24:15
+fix: God works through our obedience and holds us accountable. Choose you this day.
+wrong: God's sovereignty means He decided who would be damned. | 2 Peter 3:9; Ezekiel 33:11
+fix: God is not willing that any should perish and has no pleasure in the death of the wicked.
+apply: Pray boldly, since God rules over all. Face trouble with peace, and obey God in what He has commanded you.
+end: The Lord God omnipotent reigns. His rule is a comfort to believers and a call to all people to submit to Him.
+see: 23, 30, 31, 78, 116
+lessons: 75
+
+## 23 The Omnipotence of God
+def: God's omnipotence means He is all-powerful: He can do all that He wills, and nothing is too hard for Him. He cannot do what is against His own nature, such as lie or sin, because that would be weakness, not power.
+main: Genesis 18:14; Jeremiah 32:17; Revelation 19:6
+word: H7706 | Genesis 17:1 | Shaddai, Almighty. God revealed Himself to Abram as the Almighty God.
+word: H6381 | Genesis 18:14 | pala, to be wonderful or hard. Is any thing too hard for the LORD?
+word: G3841 | Revelation 19:6 | pantokrator, ruler of all, translated omnipotent. The Lord God omnipotent reigneth.
+ot: Genesis 17:1; Genesis 18:14; Job 42:2; Psalm 33:6-9; Isaiah 40:28-29; Jeremiah 32:17; Jeremiah 32:27
+nt: Matthew 19:26; Luke 1:37; Ephesians 1:19-20; Ephesians 3:20; Hebrews 1:3; Revelation 19:6
+[F] Nothing too hard | Jeremiah 32:17; Luke 1:37
+With God nothing shall be impossible. He made heaven and earth by His great power.
+[F] Power to save | Romans 1:16; Hebrews 7:25
+The gospel is the power of God unto salvation. He is able to save to the uttermost.
+[I] Power to keep and help | Jude 1:24; Ephesians 3:20; Isaiah 40:29
+He is able to keep you from falling and to do exceeding abundantly above all we ask. He gives power to the faint.
+[I] Power seen in the resurrection | Ephesians 1:19-20
+The same mighty power that raised Christ from the dead works toward us who believe.
+[A] What God cannot do | Titus 1:2; 2 Timothy 2:13; James 1:13
+God cannot lie, cannot deny Himself, and cannot be tempted with evil. Omnipotence is perfect power joined to perfect holiness.
+ex: Sarah laughed, but God gave Isaac (Genesis 18:12-14; Genesis 21:1-2). The Red Sea parted (Exodus 14). Jesus stilled the storm and raised Lazarus.
+wrong: If God is all-powerful, He must do anything I ask. | 1 John 5:14; James 4:3
+fix: God's power works according to His will. We ask according to His will.
+wrong: Some problems are too big for God. | Jeremiah 32:27
+fix: Behold, I am the LORD, the God of all flesh: is there any thing too hard for me?
+apply: Bring impossible situations to God in prayer. Serve Him boldly, knowing His power works in you.
+end: The Almighty God holds all power. Our weakness is the place where His strength is shown.
+see: 17, 22, 32
+lessons: 82
+
+## 24 The Omniscience of God
+def: God's omniscience means He knows all things perfectly: past, present and future, actual and possible, including every thought of every heart. He never learns, forgets or is surprised.
+main: Psalm 139:1-6; Psalm 147:5; Hebrews 4:13
+word: H8394 | Psalm 147:5 | tabuwn, understanding. His understanding is infinite.
+word: G1097 | 1 John 3:20 | ginosko, to know. God is greater than our heart and knows all things.
+ot: 1 Samuel 16:7; Psalm 139:1-6; Psalm 147:4-5; Proverbs 15:3; Isaiah 46:9-10; Jeremiah 17:10
+nt: Matthew 6:8; Matthew 10:29-30; Acts 15:18; Romans 11:33; Hebrews 4:13; 1 John 3:20
+[F] God knows me | Psalm 139:1-4
+He knows my sitting down and rising up and every word before it is on my tongue.
+[F] God knows my needs | Matthew 6:8; Matthew 10:29-30
+Your Father knows what things you need before you ask. Even the hairs of your head are numbered.
+[I] God sees the heart | 1 Samuel 16:7; Jeremiah 17:10
+Man looks on the outward appearance, but the LORD looks on the heart.
+[I] Nothing hidden | Hebrews 4:13; Proverbs 15:3
+All things are naked and opened unto His eyes. Secret sin is never secret to God.
+[A] Foreknowledge and prophecy | Isaiah 46:9-10; Acts 15:18
+Known unto God are all His works from the beginning. His perfect knowledge of the future is why prophecy is always fulfilled. Foreknowledge does not force man's choices.
+ex: God knew where Adam hid and what Achan buried (Genesis 3:9-11; Joshua 7:21). Jesus knew Nathanael under the fig tree and Peter's coming denial (John 1:48; Matthew 26:34).
+wrong: God does not know the future choices of free people. | Isaiah 46:10; Psalm 139:4
+fix: God declares the end from the beginning and knows our words before we say them.
+wrong: I can hide some sins from God. | Hebrews 4:13; Numbers 32:23
+fix: Be sure your sin will find you out.
+apply: Be honest with God in prayer. Find comfort that He understands you perfectly, and live knowing He sees all.
+end: God knows everything, including us. That is a warning to the hypocrite and a deep comfort to His child.
+see: 17, 25, 116
+lessons: 72
+
+## 25 The Omnipresence of God
+def: God's omnipresence means He is present everywhere at all times with His whole being. He is not spread thinly through space, nor limited by it, yet He is not the same as creation.
+main: Psalm 139:7-10; Jeremiah 23:23-24; Acts 17:27-28
+word: H4392 | Jeremiah 23:24 | male, full, filling. Do not I fill heaven and earth? saith the LORD.
+word: H7307 | Psalm 139:7 | ruach, spirit. Whither shall I go from thy spirit?
+ot: Genesis 28:15-16; 1 Kings 8:27; Psalm 139:7-12; Proverbs 15:3; Jeremiah 23:23-24
+nt: Matthew 18:20; Matthew 28:20; Acts 17:27-28; Hebrews 13:5
+[F] No place without God | Psalm 139:7-10
+Whether in heaven or the grave, the uttermost sea or the dark, His hand is there.
+[F] Never alone | Hebrews 13:5; Matthew 28:20
+I will never leave thee, nor forsake thee. Lo, I am with you alway.
+[I] Not contained by buildings | 1 Kings 8:27; Acts 7:48-49
+Solomon confessed the heaven of heavens cannot contain God, much less the temple.
+[I] Near to all, but present differently | Isaiah 59:2; John 14:23
+God is everywhere, yet sin separates people from fellowship with Him, and He makes His home in a special way with believers.
+[A] Not pantheism | Acts 17:24-28; Romans 1:25
+In Him we live and move, but God is distinct from the world He made.
+ex: Jacob woke at Bethel and said, Surely the LORD is in this place (Genesis 28:16). Jonah tried to flee from the presence of the LORD and failed (Jonah 1:3).
+wrong: God lives only in temples, shrines or certain places. | Acts 17:24; John 4:21-23
+fix: God dwells not in temples made with hands. True worship is in spirit and truth anywhere.
+wrong: Since God is everywhere, everything is God. | Isaiah 45:18; Romans 1:25
+fix: God created the world and is present in it, but He is not the world.
+apply: Practise God's presence: pray anywhere, flee sin everywhere, and take courage when alone.
+end: There is nowhere God is not. For the believer that means constant companionship; for the sinner, no hiding place.
+see: 17, 24, 62
+lessons: 68
+
+## 26 The Immutability of God
+def: God's immutability means He does not change in His being, character, purposes or promises. He is the same yesterday, today and for ever.
+main: Malachi 3:6; James 1:17; Hebrews 13:8
+word: H8138 | Malachi 3:6 | shanah, to change. I am the LORD, I change not.
+word: G3883 | James 1:17 | parallage, variation, translated variableness. With the Father of lights is no variableness.
+ot: Numbers 23:19; 1 Samuel 15:29; Psalm 33:11; Psalm 102:25-27; Malachi 3:6
+nt: Hebrews 1:10-12; Hebrews 6:17-18; Hebrews 13:8; James 1:17
+[F] God does not change | Malachi 3:6
+Because He does not change, the sons of Jacob are not consumed. His faithfulness depends on His unchanging nature.
+[F] Jesus is the same | Hebrews 13:8
+Jesus Christ the same yesterday, and to day, and for ever.
+[I] Unchanging promises | Hebrews 6:17-18; Numbers 23:19
+God confirmed His promise with an oath, two immutable things, so that we have strong consolation.
+[I] Unchanging standards | Psalm 119:89; Matthew 24:35
+God's moral standards do not move with culture.
+[A] When God repents | Jonah 3:10; Jeremiah 18:7-10; 1 Samuel 15:29
+When the Bible says God repented, it describes His unchanging response to man's change, such as Nineveh's repentance. His nature and purposes stay the same.
+ex: God kept His promise to Abraham through centuries (Genesis 15; Joshua 21:45). Nineveh repented and God spared it, as He always does for the repentant.
+wrong: God changes His mind like people do. | Numbers 23:19
+fix: God is not a man that He should lie or repent. His dealings change as people change, but He does not.
+wrong: God was harsh in the Old Testament and soft in the New. | Malachi 3:6; Hebrews 12:29
+fix: The same God shows love and judgment in both testaments.
+apply: Build your hope on God's unchanging promises, not on changing feelings. Stand on His unchanging truth in a changing world.
+end: In a world where everything moves, God stays the same. That is the rock of our confidence.
+see: 17, 27, 236
+lessons: 75
+
+## 27 The Eternity of God
+def: God's eternity means He has no beginning and no end. He is not bound by time, which He created; He is from everlasting to everlasting.
+main: Psalm 90:2; Isaiah 57:15; 1 Timothy 1:17
+word: H5769 | Psalm 90:2 | olam, everlasting, long duration. From everlasting to everlasting, thou art God.
+word: H5703 | Isaiah 57:15 | ad, perpetuity, translated eternity. The high and lofty One that inhabiteth eternity.
+word: G126 | Romans 1:20 | aidios, everlasting, translated eternal. His eternal power and Godhead.
+ot: Genesis 21:33; Deuteronomy 33:27; Psalm 90:1-4; Psalm 102:24-27; Isaiah 40:28; Isaiah 57:15
+nt: John 8:58; Romans 16:26; 1 Timothy 1:17; 2 Peter 3:8; Revelation 1:8
+[F] No beginning, no end | Psalm 90:2
+Before the mountains, from everlasting to everlasting, God is God.
+[F] The eternal refuge | Deuteronomy 33:27
+The eternal God is thy refuge, and underneath are the everlasting arms.
+[I] Above time | 2 Peter 3:8; Psalm 90:4
+One day is with the Lord as a thousand years. God is not slow; He is patient.
+[I] Eternal life from the eternal God | John 17:3; 1 John 5:11
+God gives His children everlasting life, a share in His own life.
+[A] The eternal Son | John 8:58; Micah 5:2; Revelation 1:8
+Christ's goings forth have been from of old, from everlasting. He is the Alpha and Omega, eternal God.
+ex: Abraham called on the name of the everlasting God at Beersheba (Genesis 21:33). Moses wrote Psalm 90 contrasting man's short life with God's eternity.
+wrong: God was created or developed over time. | Isaiah 43:10; Psalm 90:2
+fix: Before me there was no God formed.
+wrong: Time will just go on for ever the same way. | 2 Peter 3:10-13; Revelation 21:1
+fix: This world will end; God and His people will remain.
+apply: Number your days and use them for eternity (Psalm 90:12). Rest in the God who outlasts every trouble.
+end: God is eternal. Life is short, but those who belong to Him share His everlasting life.
+see: 17, 26, 120, 217
+lessons: 13
+
+## 28 The Trinity
+def: The Trinity is the Bible teaching that there is one God, who exists eternally as three distinct Persons: the Father, the Son and the Holy Ghost. Each Person is fully God, yet there are not three Gods but one.
+main: Deuteronomy 6:4; Matthew 28:19; 2 Corinthians 13:14; 1 John 5:7
+word: H259 | Deuteronomy 6:4 | echad, one, united. The LORD our God is one LORD.
+word: G3686 | Matthew 28:19 | onoma, name. Baptizing in the name (one name) of the Father, Son and Holy Ghost.
+word: G5140 | 1 John 5:7 | treis, three. There are three that bear record in heaven, and these three are one.
+ot: Genesis 1:26; Genesis 11:7; Deuteronomy 6:4; Isaiah 6:8; Isaiah 48:16; Psalm 110:1
+nt: Matthew 3:16-17; Matthew 28:19; John 1:1; John 14:16-17; Acts 5:3-4; 2 Corinthians 13:14; 1 John 5:7
+[F] One God | Deuteronomy 6:4; Isaiah 45:5
+The Bible is clear there is only one God.
+[F] Three Persons | Matthew 3:16-17; Matthew 28:19
+At Jesus' baptism the Son is in the water, the Spirit descends like a dove, and the Father speaks from heaven.
+[I] Each Person is God | John 6:27; John 1:1; Acts 5:3-4
+The Father is God, the Word was God, and lying to the Holy Ghost is lying to God.
+[I] Hints in the Old Testament | Genesis 1:26; Isaiah 6:8; Isaiah 48:16
+Let us make man in our image. Who will go for us? The Lord GOD and His Spirit has sent me.
+[A] Guarding against errors | John 14:16; John 17:5; 1 John 5:7
+The Persons are not three modes of one Person (the Son prays to the Father, and the Spirit is another Comforter), nor three gods. 1 John 5:7, kept in the King James Bible, states it plainly.
+ex: The early church baptized in the one name of the three. Through history churches have rejected Arius (who denied the Son's deity) and Sabellius (who denied distinct Persons).
+wrong: The Trinity means Christians worship three gods. | Deuteronomy 6:4; 1 John 5:7
+fix: These three are one. There is one God in three Persons.
+wrong: Jesus is the Father, who just appears in different roles. | John 17:5; John 14:16
+fix: The Son spoke to the Father and the Father sent another Comforter. The Persons are distinct.
+apply: Pray to the Father, through the Son, by the Spirit (Ephesians 2:18). Worship God as He has revealed Himself.
+end: The Trinity is above our understanding but not against reason. It is the God of the Bible: Father, Son and Holy Ghost, one God for ever.
+see: 15, 29, 34, 56
+lessons: 86, 87
+
+## 29 God the Father
+def: God the Father is the first Person of the Trinity. He is the Father of our Lord Jesus Christ in an eternal relationship, the Creator and source of all, and by adoption the Father of every believer.
+main: Matthew 6:9; John 17:1-5; Ephesians 1:3; Romans 8:15
+word: G3962 | Matthew 6:9 | pater, father. Our Father which art in heaven.
+word: G5 | Romans 8:15 | abba, father, an Aramaic word of close family trust.
+ot: Deuteronomy 32:6; Psalm 68:5; Psalm 89:26; Psalm 103:13; Isaiah 63:16; Malachi 2:10
+nt: Matthew 6:9; Matthew 7:11; John 3:35; John 14:6; John 17:1-5; Romans 8:15; Galatians 4:4-6; Ephesians 1:3; James 1:17
+[F] Our Father in heaven | Matthew 6:9; Matthew 7:11
+Believers can pray to God as their Father, who loves to give good things.
+[F] The way to the Father | John 14:6
+No man comes unto the Father but by Christ.
+[I] Father of our Lord Jesus Christ | John 3:35; John 17:5
+The Father loves the Son and shared glory with Him before the world was.
+[I] Father by adoption | Galatians 4:4-6; Romans 8:15
+God sent His Son to redeem us so we might receive the adoption of sons, and the Spirit cries Abba, Father.
+[A] Not everyone is God's child | John 8:42-44; John 1:12
+God is Creator of all, but only those who receive Christ are His children. Jesus told unbelieving religious men, Ye are of your father the devil.
+ex: Jesus taught His disciples the Lord's prayer (Matthew 6:9-13). The prodigal son's father pictures the Father's welcome to repenting sinners (Luke 15:20-24).
+wrong: Everyone is a child of God. | John 1:12; John 8:44
+fix: We become God's children by faith in Christ.
+wrong: The Father is harsh and the Son is kind. | John 3:16; John 14:9
+fix: The Father so loved the world that He gave His Son. He that has seen the Son has seen the Father.
+apply: Pray to God as a child to a loving Father. Trust His care and accept His correction.
+end: The Father of our Lord Jesus Christ has become our Father through Christ. Every blessing comes from Him.
+see: 28, 114, 243
+lessons: 8
+
+## 30 The Will of God
+def: The will of God includes His sovereign purpose, which will surely come to pass, and His revealed will in Scripture, which tells us what to believe and do. Believers are to know and obey His revealed will.
+main: Romans 12:1-2; Ephesians 1:11; Deuteronomy 29:29
+word: G2307 | Romans 12:2 | thelema, will, desire. The good, acceptable and perfect will of God.
+word: G1012 | Ephesians 1:11 | boule, counsel, purpose. God works all things after the counsel of His own will.
+ot: Deuteronomy 29:29; Psalm 40:8; Psalm 143:10; Proverbs 3:5-6; Isaiah 46:10
+nt: Matthew 6:10; Matthew 26:39; Romans 12:1-2; Ephesians 1:11; 1 Thessalonians 4:3; 1 Thessalonians 5:18; 1 Peter 2:15; 1 John 2:17
+[F] God's will is written | 1 Thessalonians 4:3; 1 Thessalonians 5:18
+Much of His will is already plain: be holy, give thanks in everything.
+[F] Thy will be done | Matthew 6:10; Matthew 26:39
+Jesus taught us to pray for God's will and Himself prayed, not my will, but thine.
+[I] Secret and revealed | Deuteronomy 29:29
+The secret things belong to God; the things revealed belong to us, that we may do them.
+[I] Proving God's will | Romans 12:1-2
+A surrendered life and a renewed mind prove what God's will is.
+[A] Sovereign purpose and personal duty | Ephesians 1:11; 1 Timothy 2:4; Matthew 23:37
+God's purpose cannot fail, yet He also wills things men refuse, such as their salvation. We live by His revealed will and trust His purpose.
+ex: Jesus in Gethsemane submitted to the Father's will (Luke 22:42). Paul's plans were changed by the Spirit (Acts 16:6-10).
+wrong: God's will is a hidden secret I must find by signs. | Psalm 119:105; Romans 12:2
+fix: God's will is mainly revealed in His word and proved by obedience.
+wrong: Whatever happens must be what God wants, so sin is His will. | 1 Thessalonians 4:3; James 1:13
+fix: God permits sin but never desires or causes it.
+apply: Obey the will you know today; that is how you find the next step. Pray Thy will be done in every decision.
+end: God's will is good, acceptable and perfect. He that does the will of God abides for ever.
+see: 22, 31, 266
+lessons: 60
+
+## 31 The Providence of God
+def: Providence is God's continual care and control over His creation, upholding all things, providing for His creatures and guiding all events toward His purposes, without being the author of sin.
+main: Romans 8:28; Hebrews 1:3; Genesis 50:20
+word: G4903 | Romans 8:28 | sunergeo, to work together. All things work together for good.
+word: H3070 | Genesis 22:14 | Jehovah-jireh, the LORD will see to it, will provide.
+ot: Genesis 22:8; Genesis 22:14; Genesis 45:5-8; Genesis 50:20; Psalm 104:10-30; Psalm 145:15-16; Esther 4:14
+nt: Matthew 6:26-33; Matthew 10:29-31; Acts 17:25-28; Romans 8:28; Colossians 1:17; Hebrews 1:3
+[F] God provides | Matthew 6:26-33; Genesis 22:8
+If God feeds the birds, will He not care for you? God will provide.
+[F] God works all things for good | Romans 8:28
+Not every thing is good, but God works all things together for good for His children.
+[I] Upholding creation | Colossians 1:17; Hebrews 1:3
+By Christ all things consist; He upholds all things by the word of His power.
+[I] Guiding history | Genesis 45:5-8; Esther 4:14
+God sent Joseph ahead to save lives, and placed Esther in the palace for such a time.
+[A] Providence and evil | Genesis 50:20; Acts 2:23; James 1:13
+God overrules evil without approving it. The cross is the clearest case: wicked hands, God's determinate counsel.
+ex: The book of Esther never names God, yet His hand is seen in every step. Ruth happened to glean in Boaz's field (Ruth 2:3).
+wrong: Things happen by luck or fate. | Proverbs 16:33; Matthew 10:29
+fix: The lot is cast, but the decision is the LORD's. Not a sparrow falls without the Father.
+wrong: Since God provides, I need not work or plan. | 2 Thessalonians 3:10; Proverbs 6:6-8
+fix: God provides through our diligence, not around our laziness.
+apply: Give thanks in hard things, trusting God's hand. Look back and record His providences in your life.
+end: Nothing escapes God's loving care. His providence turns even sorrow into good for those who love Him.
+see: 22, 30, 260
+lessons: 75
+
+## 32 The Creation of the Universe
+def: The creation of the universe is God's act of making all things out of nothing by His word, in six literal days, by the triune God and especially through the Son. Creation shows His glory and gives man his place and purpose.
+main: Genesis 1:1; Exodus 20:11; Hebrews 11:3; Colossians 1:16
+word: H1254 | Genesis 1:1 | bara, to create. Used only of God's creating.
+word: G2936 | Colossians 1:16 | ktizo, to create. By Him were all things created.
+word: G2675 | Hebrews 11:3 | katartizo, to fit or frame. The worlds were framed by the word of God.
+ot: Genesis 1:1-31; Genesis 2:1-3; Exodus 20:11; Nehemiah 9:6; Psalm 33:6-9; Isaiah 45:18
+nt: John 1:1-3; Acts 17:24; Romans 1:20; Colossians 1:16-17; Hebrews 11:3; Revelation 4:11
+[F] God made everything | Genesis 1:1; Revelation 4:11
+He created all things, and for His pleasure they are and were created.
+[F] By His word | Psalm 33:6-9; Hebrews 11:3
+He spake, and it was done. Things seen were not made of things that appear.
+[I] Six days | Exodus 20:11; Genesis 1:31
+God made heaven, earth and sea and all in them in six days, and rested the seventh. Everything was very good.
+[I] Christ the Creator | John 1:3; Colossians 1:16-17
+All things were made by Him and for Him.
+[A] Creation and the gospel | Romans 5:12; Romans 8:20-22; Revelation 21:1
+Death entered by sin, creation groans, and God will make a new heaven and new earth. Denying a good creation and a real fall undermines why Christ came.
+ex: The Sabbath command was based on creation week. Paul at Athens preached the God who made the world (Acts 17:24). Through history Bible believers have rejected evolution as contrary to Scripture.
+wrong: Genesis 1 is poetry or myth, not history. | Exodus 20:11; Matthew 19:4
+fix: Jesus and Moses treat it as real history.
+wrong: God used evolution over millions of years. | Genesis 1:31; Romans 5:12
+fix: God called His finished work very good, and death came by sin, not before it.
+apply: Worship God as Creator. Care for His creation as a steward, and answer evolution with the Bible and good evidence.
+end: In the beginning God created. The universe is His work, His property and His witness.
+see: 14, 73, 277
+lessons: 5
