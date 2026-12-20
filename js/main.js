@@ -1,5 +1,5 @@
 // Routes: #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
+const ROUTES = { gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
 const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'about'];
 let leave = null;
 // Back button: remembers the pages visited in this app, so it never leaves the app.
@@ -30,7 +30,7 @@ function route() {
         v.scrollTop = pageScroll.get(key);
     });
   }
-  const on = name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
+  const on = name === 'gospel' ? 'bible' : name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
   $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = `${$('h1', v)?.textContent || t(name)} · Ensiklopedya sa Biblia`;
 }

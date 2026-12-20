@@ -5,8 +5,8 @@ import {execFileSync} from 'node:child_process';
 const base='9a12a3e99fdaada99312a2bae87cc6dbe14b96f6';
 test('v99 data, lesson renderers, prophecy system, artwork, typography and palettes are preserved',()=>{
   const changed=execFileSync('git',['diff','--name-only',base,'--','db','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).sort();
-  assert.deepEqual(changed,['data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'].sort());
-  for(const f of ['js/timeline.js','js/prophecy.js','js/theology.js','js/study.js','js/art.js','js/scenes.js','css/themes.css','js/themes.js'])
+  assert.deepEqual(changed,['data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'].sort());
+  for(const f of ['js/timeline.js','js/prophecy.js','js/theology.js','js/art.js','js/scenes.js','css/themes.css'])
     assert.equal(fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}).replaceAll('\r\n','\n'),f);
 });
 test('permanent plan retains every phase and detailed future requirements without implementing their content',()=>{

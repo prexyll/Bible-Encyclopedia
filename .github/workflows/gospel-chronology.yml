@@ -1,0 +1,26 @@
+name: Gospel chronology phase 5 validation
+on:
+  push:
+    branches:
+      - chatgpt/gospel-chronology-phase5
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check syntax of Gospel and presentation modules
+        run: |
+          node --check js/gospel-harmony.js
+          node --check js/presentation.js
+          node --check data/gospel-harmony.js
+      - name: Run all Node regression tests
+        run: node --test tests/*.test.mjs

@@ -1,7 +1,7 @@
 // Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0;
-  const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null;
+  const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
@@ -79,7 +79,7 @@ const Presentation = (() => {
   }
   function verseSlide(ref,items){
     const html=items.map(v=>'<p><sup>'+v.c+':'+v.v+'</sup> '+esc(v.t)+'</p>').join('');
-    return {title:refName(ref)+' · '+edition,html,kind:'verse',ref};
+    return {title:refName(ref)+' · '+edition,html,kind:'verse',ref,firstVerse:items[0]?.c+':'+items[0]?.v};
   }
   function show(){
     if(!slides.length)return;
@@ -98,22 +98,58 @@ const Presentation = (() => {
     root.querySelector('[data-present-play]').textContent=timer?'Pause':'Play';
   }
   function move(delta){index=Math.max(0,Math.min(slides.length-1,index+delta));show();if(timer&&index===slides.length-1)stop();}
-  function close(keep=false){stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
+  function close(keep=false){if(!keep)++buildRevision;stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
   async function open(){
     if(!available()||!isLesson())return;
-    origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
+    gospelEventIndex=null;origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
     paper.textContent='Preparing complete lesson and Scripture slides…';
     const revision=++buildRevision;slides=await build();if(revision!==buildRevision)return;index=0;
     if(!slides.length){close();return;}show();root.querySelector('[data-present-close]').focus();
   }
   async function changeEdition(value){
     if(!['KJV','ADB','BUGNA'].includes(value)||value===edition)return;
-    const old=slides[index], oldIndex=index, oldLength=slides.length;
+    const old=slides[index], oldIndex=index;
     edition=value;stop();paper.textContent='Loading Scripture translation…';
-    const revision=++buildRevision, rebuilt=await build();if(revision!==buildRevision)return;
+    const revision=++buildRevision;
+    if(gospelEventIndex!==null){await presentGospelEvent(gospelEventIndex,{preserveSlide:true,revision});return;}
+    const rebuilt=await build();if(revision!==buildRevision)return;
     slides=rebuilt;
     if(old?.ref){const match=slides.findIndex(s=>s.kind===old.kind&&s.ref&&refData(s.ref)===refData(old.ref));index=match>=0?match:Math.min(oldIndex,slides.length-1);}
     else index=Math.min(oldIndex,slides.length-1);
+    show();
+  }
+  async function presentGospelEvent(eventIndex,{preserveSlide=false,revision=null}={}){
+    const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
+    if(!event||!available())return;
+    const prior=preserveSlide?slides[index]:null;
+    const priorIndex=index;
+    const currentRevision=revision===null?++buildRevision:revision;
+    gospelEventIndex=eventIndex;
+    stop();if(!preserveSlide){origin=location.hash;resume=false;}
+    root.hidden=false;document.body.classList.add('presenting');
+    lessonTitle='Chronological Gospel Harmony';
+    const [title,refs,note]=event;
+    const nextSlides=[{title:(eventIndex+1)+'. '+title,html:'',kind:'title'},{title,html:'<p>'+esc(note)+'</p>',kind:'point'}];
+    paper.textContent='Loading Scripture…';
+    for(const ref of refList(refs)){
+      try{
+        const all=await verses(ref,edition,10000);
+        let batch=[];
+        for(const verse of all){
+          if(batch.length&&[...batch,verse].reduce((n,x)=>n+x.t.length+12,0)>420){nextSlides.push(verseSlide(ref,batch));batch=[];}
+          batch.push(verse);
+        }
+        if(batch.length)nextSlides.push(verseSlide(ref,batch));
+      }catch{nextSlides.push({title:refName(ref),html:'<p>Open this passage in the Bible to load its text.</p>',kind:'notice',ref});}
+    }
+    if(currentRevision!==buildRevision)return;
+    slides=nextSlides;
+    if(prior?.ref){
+      const priorVerse=prior.firstVerse;
+      const match=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref)&&slide.firstVerse===priorVerse);
+      const fallback=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref));
+      index=match>=0?match:fallback>=0?fallback:Math.min(priorIndex,slides.length-1);
+    }else index=preserveSlide?Math.min(priorIndex,slides.length-1):0;
     show();
   }
   function play(){if(timer){stop();show();return;}timer=setInterval(()=>{if(index<slides.length-1)move(1);else{stop();show();}},seconds*1000);show();}
@@ -150,5 +186,5 @@ const Presentation = (() => {
     sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-  return {open,close};
+  return {open,close,presentGospelEvent};
 })();

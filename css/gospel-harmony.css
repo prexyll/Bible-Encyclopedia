@@ -1,0 +1,31 @@
+.gospel-harmony{max-width:1000px}.gospel-event{padding:14px 0;border-bottom:1px solid var(--line)}.gospel-event h2{margin:0 0 8px;color:var(--gold)}.gospel-event p{margin:8px 0}.gospel-refs{line-height:2}
+.gospel-event-open{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer;font:inherit}
+.gospel-event-open strong{font-size:1.12em;color:var(--gold)}
+.gospel-event-open span{font-size:.85em;color:var(--mut)}
+.gospel-event-open:hover,.gospel-event-open:focus-visible{border-color:var(--gold)}
+.gospel-passage{padding:12px 0;border-bottom:1px solid var(--line)}
+.gospel-passage .vs{line-height:1.6}
+
+#gospel-filter{display:block;width:100%;max-width:700px;margin:8px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+#gospel-results{color:var(--mut);font-size:.9em;margin:0 0 14px}
+
+.gospel-caution{border-left:3px solid var(--gold);padding:8px 12px;background:var(--p2);font-size:.95em}
+
+/* Gospel event details use the existing full-screen teaching panel, not split view. */
+body.teaching.gospel-detail-open #pbody .gospel-passage .ref{cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+
+#pbody .gospel-passage [data-verse] .vs{cursor:pointer;border-radius:5px;padding:2px 4px;margin-left:-4px}
+#pbody .gospel-passage [data-verse] .vs:hover{background:var(--p2);outline:1px solid var(--line)}
+
+/* Clear, theme-aware selection that remains after the pointer moves away. */
+.gospel-event-open.gospel-selected,.gospel-event-open.gospel-selected:hover{background:var(--p2);border:2px solid var(--gold);box-shadow:inset 5px 0 0 var(--gold);padding:11px 15px}
+.gospel-event-open.gospel-selected strong{color:var(--ink)}
+#pbody .gospel-passage [data-verse] .vs.gospel-verse-selected{background:var(--p2);outline:2px solid var(--gold)}
+
+/* Keep the event identity visible while its Scripture scrolls below. */
+body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{
+ position:sticky;top:-24px;z-index:5;margin:0 0 .45em;padding:16px 52px 16px 14px;
+ background:var(--panel);color:var(--ink);border-bottom:2px solid var(--gold);
+ box-shadow:0 4px 12px #0003;line-height:1.2;
+}
+@media(max-width:700px){body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{top:-12px;padding:12px 42px 12px 8px}}

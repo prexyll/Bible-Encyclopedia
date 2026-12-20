@@ -1,9 +1,9 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v106';
+const V = 'be-v123';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest',
-  'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css',
-  ...['books','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
-  ...['themes','art','scenes','stories','calendar','core','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation'].map(f => `js/${f}.js`)];
+  'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css',
+  ...['books','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
+  ...['themes','art','scenes','stories','calendar','core','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const previous = (await caches.keys()).filter(x => x.startsWith('be-') && x !== V), current = await caches.open(V);
