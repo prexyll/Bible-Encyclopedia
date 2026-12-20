@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../data/gospel-harmony.js',import.meta.url),'utf8');
+const events=vm.runInNewContext(source+'\nGOSPEL_HARMONY');
+const titles=events.map(e=>e[0]);
+const position=title=>titles.indexOf(title);
+test('Gospel harmony has at least 303 titled, documented study episodes',()=>{
+ assert.ok(events.length>=303,'Only '+events.length+' episodes');
+ assert.equal(new Set(titles).size,titles.length,'Duplicate titles');
+ for(const [title,refs,note] of events){
+  assert.ok(title.trim()&&note.trim(),title);
+  assert.ok(refs.trim(),title+' lacks references');
+  assert.ok(refs.split(';').every(x=>/^(Matthew|Mark|Luke|John|Acts|1 Corinthians)\s+\d+(?::\d+(?:-\d+(?::\d+)?)?|(?:-\d+))?$/.test(x.trim())),title+': '+refs);
+ }
+});
+test('original teaching sequence follows the baptism, temptation, disciples, and Cana',()=>{
+ const order=['Baptism of Jesus','Temptation in the wilderness','John identifies Jesus as the Lamb of God','Andrew and another disciple follow Jesus','Andrew brings Simon Peter to Jesus','Jesus calls Philip','Philip brings Nathanael','Wedding at Cana','Brief stay in Capernaum after Cana','Jesus cleanses the temple early in His ministry','Nicodemus visits Jesus by night'];
+ for(const name of order)assert.ok(position(name)>=0,name);
+ for(let i=1;i<order.length;i++)assert.ok(position(order[i-1])<position(order[i]),order[i-1]+' must precede '+order[i]);
+});
+test('ascension follows resurrection and final appearances',()=>{
+ assert.ok(position('Women find the empty tomb')<position('Ascension witnessed from Olivet'));
+ assert.ok(position('Appearance to gathered disciples')<position('Ascension witnessed from Olivet'));
+});
