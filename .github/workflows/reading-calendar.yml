@@ -1,0 +1,22 @@
+name: Phase 6 Bible reading calendar validation
+on:
+  push:
+    branches:
+      - chatgpt/phase6-reading-calendar
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check js/reading-calendar.js
+          node --check js/reading-calendar-view.js
+          node --test tests/*.test.mjs
