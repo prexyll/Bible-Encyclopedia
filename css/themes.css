@@ -1,0 +1,29 @@
+/* Existing page typography, geometry, and artwork remain in app.css. */
+#theme-picker{position:relative;flex:none}
+#theme-toggle{background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+#theme-menu{position:absolute;right:0;top:100%;z-index:80;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:270px;max-width:90vw;padding:6px}
+#theme-menu button{align-items:center;justify-content:flex-start}
+#theme-menu [aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-2px}
+.theme-swatch{display:inline-block;border:4px solid;border-radius:50%;width:28px;height:28px;flex:none;text-align:center;line-height:20px}
+:root:not([data-theme=classic]) :focus-visible{outline-color:var(--gold)}
+:root:not([data-theme=classic]) #rows,:root:not([data-theme=classic]) .gut{background:var(--panel);fill:var(--panel)}
+:root:not([data-theme=classic]) .atx{stroke:var(--panel)}
+:root:not([data-theme=classic]) .side{background:var(--panel);color:var(--ink)}
+:root:not([data-theme=classic]) .tag.fulfilled{color:var(--olive)}
+:root:not([data-theme=classic]) .tag.partly{color:var(--gold)}
+:root:not([data-theme=classic]) .tag.future{color:var(--mut)}
+:root:not([data-theme=classic]) #chart .yr,:root:not([data-theme=classic]) #chart .nt .yr{fill:var(--ink)}
+:root:not([data-theme=classic]) .arc-label{fill:var(--ink)!important}
+#stage.arc-hover .arc:not(.hover){opacity:.15}
+#stage .arc.hover{opacity:1}
+#stage .arc.hover path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
+#stage .arc.hover circle{stroke-width:3}
+#stage.arc-hover .arc-label:not(.hover){opacity:.15}
+#stage .arc-label.hover{opacity:1}
+.arc:focus{outline:none}
+.arc:focus path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
+.arc-label{pointer-events:auto}
+
+:root:not([data-theme=classic]){--surface:var(--panel);--gutter:var(--panel);--halo:var(--panel)}
+
+:root:not([data-theme=classic]){--prop-messiah:#795c16;--prop-nations:#a5470c;--prop-daniel:#225e85;--prop-church:#3d672c;--prop-revelation:#a43d35;--prop-end:#754386}

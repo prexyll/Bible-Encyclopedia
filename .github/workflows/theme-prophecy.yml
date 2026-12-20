@@ -1,0 +1,39 @@
+name: Theme and prophecy regression
+on:
+  push:
+    branches: [codex/theme-and-prophecy-upgrade]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Original v87 tests
+        run: |
+          git worktree add /tmp/bible-v87 a167aecc82943155b3c226380569873f5ce9cb19
+          cd /tmp/bible-v87
+          node --test tests/*.test.mjs
+      - name: Preserve curriculum and artwork
+        run: git diff --exit-code a167aecc82943155b3c226380569873f5ce9cb19 -- db data js/art.js js/scenes.js
+      - name: All regression tests
+        run: node --test tests/*.test.mjs
+      - name: Browser setup
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Desktop and mobile screenshots
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bible-server.log 2>&1 &
+          node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-prophecy-screenshots
+          path: screenshots/

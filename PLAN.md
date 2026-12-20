@@ -460,3 +460,7 @@ Not built yet. Owner wants both dates, merged into one row.
   links (see: theology numbers, lessons: app lesson titles).
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
 - All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.
+
+## Theme and prophecy upgrade — Codex development branch
+
+Presentation changes are isolated from the 285 theology lessons and generated data. The original v87 theme remains the default; four additional palettes use shared colour tokens and local storage. Prophecy arcs use horizontal collision-checked labels, keyboard and pointer highlighting, and detailed KJV connection panels based on existing records. See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for verification status, Windows commands and remaining limitations. No main merge or live deployment is authorized.
