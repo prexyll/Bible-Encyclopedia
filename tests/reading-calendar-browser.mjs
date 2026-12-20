@@ -19,7 +19,9 @@ try{
  await page.locator('#reading-all-weeks').click();
  assert.equal(await page.locator('.reading-week-list section').count(),52);
  await page.locator('#reading-next').click();
- await page.waitForURL('**/#/reading/2026-01-02');
+ await page.waitForTimeout(200);
+ console.log('Next-day navigation diagnostics:',JSON.stringify({url:page.url(),errors,heading:await page.locator('.reading-assignment').innerText()}));
+ assert.equal(new URL(page.url()).hash,'#/reading/2026-01-02','Next Day must change the URL to January 2');
  await page.locator('.reading-assignment').filter({hasText:'Isaiah 1–6'}).waitFor();
  assert.match(await page.locator('.reading-assignment').innerText(),/Isaiah 1–6/);
  await page.goto('file://'+path.join(root,'index.html')+'#/calendar');
