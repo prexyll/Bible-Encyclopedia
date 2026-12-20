@@ -3490,3 +3490,405 @@ apply: Ask daily what the word tells you to do, and do it promptly, out of love 
 end: Saved by grace, believers obey out of love. Obedience is the joyful path of those who belong to Christ.
 see: 123, 249, 250
 lessons: Why We Obey God
+
+## 129 The Meaning of the Church
+def: The word church in the New Testament means a called-out assembly. It is used mainly of local assemblies of baptized believers who meet together under Christ, and also of the church in a general or institutional sense. It never means a building or a denomination.
+main: Matthew 16:18; Acts 2:41-47; 1 Corinthians 1:2
+word: G1577 | Matthew 16:18 | ekklesia, a called-out assembly, church. Upon this rock I will build my church.
+ot: Deuteronomy 9:10; Psalm 22:22; Psalm 89:5
+nt: Matthew 16:18; Matthew 18:17; Acts 2:47; Acts 7:38; Acts 14:23; Acts 19:32; Romans 16:5; 1 Corinthians 1:2; Galatians 1:2; Ephesians 3:21; Revelation 1:4
+[F] Called-out people | Acts 2:47; 1 Corinthians 1:2
+The church is people called out of the world by the gospel to Christ. The church at Corinth was them that are sanctified in Christ Jesus, called to be saints.
+[F] Not a building | Romans 16:5; Acts 2:46
+Paul greets the church that is in their house. The first believers met in homes and the temple courts; the church is the people, not the place.
+[I] An assembly | Acts 19:32; Acts 19:39; Acts 7:38
+The same word is used of a town assembly at Ephesus and of Israel in the wilderness. The Lord's church is His called assembly gathered under Him.
+[I] Most often local | Galatians 1:2; Revelation 1:4; Acts 14:23
+The Bible speaks of the churches of Galatia and the seven churches of Asia, each with its own elders. Most uses of church refer to a particular local congregation.
+[A] Local and general sense | Matthew 16:18; Ephesians 3:21; Ephesians 5:25
+Baptists hold that the church Christ built is seen in local assemblies. Some verses speak of the church as an institution or of all the redeemed. Every believer should belong to a local New Testament church.
+ex: Jesus first spoke of the church at Caesarea Philippi (Matthew 16:18). Within weeks of Pentecost the church at Jerusalem numbered thousands (Acts 2:41; Acts 4:4).
+wrong: The church is a building where Christians meet. | Romans 16:5; 1 Peter 2:5
+fix: The church is people, living stones built into a spiritual house. Buildings are only places where the church meets.
+wrong: The church means a denomination or an organization over many congregations. | Revelation 2:1; Acts 14:23
+fix: The New Testament shows independent local churches, each addressed by Christ directly, not a ruling body over them.
+apply: Think of your church as people you belong to, not a place you visit. Join and serve a local Bible-believing church.
+end: The church is Christ's called-out assembly. Knowing what it is helps us value it and take our place in it.
+see: 130, 132, 141
+lessons: Why the Church Exists
+
+## 130 The Origin of the Church
+def: The church was founded by Jesus Christ Himself, who said I will build my church, gathered His first disciples during His ministry, and empowered the church with the Holy Spirit at Pentecost. It was not started by an apostle, a council or a reformer.
+main: Matthew 16:18; Acts 2:1-4; Acts 2:41-47
+word: G3618 | Matthew 16:18 | oikodomeo, to build a house. I will build my church.
+ot: Psalm 118:22; Isaiah 28:16; Daniel 2:44
+nt: Matthew 4:18-22; Matthew 16:18; Matthew 18:17; Mark 3:13-15; Acts 1:15; Acts 2:1-4; Acts 2:41-47; 1 Corinthians 12:28; Ephesians 2:20
+[F] Christ built it | Matthew 16:18
+Jesus said I will build my church. The church belongs to Christ because He founded it.
+[F] On the rock | Matthew 16:16-18; 1 Corinthians 3:11
+Peter confessed Christ as the Son of God. The church is built on Christ Himself, for other foundation can no man lay.
+[I] Gathered during His ministry | Mark 3:13-15; Matthew 18:17; Acts 1:15
+Jesus called, trained and ordained His disciples and gave instructions for church discipline before the cross. About 120 met together before Pentecost.
+[I] Empowered at Pentecost | Acts 2:1-4; Acts 2:41
+The Spirit came upon the assembled disciples, and three thousand saved and baptized were added to them.
+[A] Baptist view of continuity | Matthew 16:18; Ephesians 3:21
+Jesus promised the gates of hell would not prevail. Many Baptists believe churches of the New Testament kind have continued through history, though under many names. This is a historical conviction, held with care, and labelled as the Baptist succession view.
+ex: The Twelve were called from fishing boats and a tax office (Matthew 4:18-22; Matthew 9:9). The church in Jerusalem continued steadfastly in doctrine, fellowship, breaking of bread and prayers.
+wrong: The church was founded by Peter as the first pope. | 1 Corinthians 3:11; Ephesians 2:20
+fix: Christ is the foundation and chief corner stone. Peter was an apostle and fellow elder (1 Peter 5:1), not the church's foundation.
+wrong: The church began with the Reformation or a later denomination. | Matthew 16:18; Ephesians 3:21
+fix: Christ built His church in the first century and promised it would continue throughout all ages.
+apply: Honour Christ as the founder of His church, and measure today's churches by the pattern He gave in the New Testament.
+end: The church is Christ's work. He began it, He builds it, and nothing will prevail against it.
+see: 129, 53, 158
+lessons: What a Bible-Believing Baptist Church Stands For
+
+## 131 The Nature of the Church
+def: The church is a spiritual body of saved, baptized believers, joined to Christ and to one another, indwelt by the Holy Spirit, and set apart to God. It is described as a body, a bride, a building, a temple, a flock and the pillar and ground of the truth.
+main: 1 Timothy 3:15; Ephesians 2:19-22; 1 Corinthians 12:27
+word: G4769 | 1 Timothy 3:15 | stulos, a pillar. The church of the living God, the pillar and ground of the truth.
+word: G1477 | 1 Timothy 3:15 | hedraioma, a support, foundation, translated ground.
+ot: Psalm 87:1-3; Isaiah 28:16
+nt: Acts 20:28; 1 Corinthians 3:16-17; 1 Corinthians 12:12-27; 2 Corinthians 11:2; Ephesians 2:19-22; Ephesians 5:25-27; 1 Timothy 3:15; 1 Peter 2:5; 1 Peter 2:9
+[F] Saved people | Acts 2:47
+The Lord added to the church daily such as should be saved. The church is made up of believers.
+[F] God's household | Ephesians 2:19; 1 Timothy 3:15
+Believers are of the household of God. The church is the house of God, where His family lives by His rules.
+[I] A holy temple | 1 Corinthians 3:16-17; Ephesians 2:21-22
+Know ye not that ye are the temple of God? The church is a habitation of God through the Spirit, to be kept holy.
+[I] Pillar and ground of the truth | 1 Timothy 3:15
+The church holds up and supports the truth in the world, like a pillar and its foundation.
+[A] A spiritual priesthood | 1 Peter 2:5; 1 Peter 2:9
+The church is a spiritual house and a holy priesthood, offering spiritual sacrifices. Every member is a priest before God through Christ.
+ex: Paul warned the Ephesian elders to feed the church of God, which He purchased with His own blood (Acts 20:28). Ananias and Sapphira learned how holy God's church is (Acts 5:11).
+wrong: The church is a social club or charity. | 1 Timothy 3:15; Ephesians 2:21-22
+fix: The church is God's house and temple, built for His glory and truth, not a human organization for good causes.
+wrong: Unsaved people can be true members of Christ's church. | Acts 2:41; Acts 2:47
+fix: The New Testament church received saved people who were then baptized. Membership is for believers.
+apply: Treat your church as God's house: be reverent, truthful and holy, and help hold up the truth there.
+end: The church is the living house of God on earth, holding up His truth. Its nature calls its members to holiness and faithfulness.
+see: 129, 133, 137
+lessons: Pictures of the Church in the Bible
+
+## 132 The Local New Testament Church
+def: A local New Testament church is a congregation of saved, scripturally baptized believers, joined together by agreement in doctrine and fellowship, observing the ordinances, governed by Christ through His word, with pastors and deacons, carrying out the Great Commission.
+main: Acts 2:41-42; Acts 14:23; Philippians 1:1
+word: G1577 | Acts 14:23 | ekklesia, assembly, church. They ordained them elders in every church.
+word: G4245 | Acts 14:23 | presbuteros, an elder. Elders were ordained in each church.
+ot: Exodus 18:21; Numbers 11:16
+nt: Acts 2:41-47; Acts 6:1-6; Acts 13:1-3; Acts 14:23; Acts 15:22; Acts 20:17; Romans 16:1; 1 Corinthians 1:2; Philippians 1:1; Revelation 2:1
+[F] A real congregation | 1 Corinthians 1:2; Philippians 1:1
+Paul wrote to the church of God which is at Corinth and to the saints at Philippi with the bishops and deacons. Churches had names, places and members.
+[F] The marks of the first church | Acts 2:41-42
+Gladly received the word, baptized, added, continuing in the apostles' doctrine, fellowship, breaking of bread and prayers.
+[I] Pastors and deacons | Philippians 1:1; Acts 14:23
+The New Testament names two church offices: bishops (pastors, elders) and deacons.
+[I] Acting as a body | Acts 6:3-5; Acts 15:22
+The whole church chose the seven and joined in sending messengers. Local churches made decisions together.
+[A] The seven churches | Revelation 2:1; Revelation 2:7
+Christ addressed each church separately, praising, rebuking and warning. He deals with local churches directly, and each answers to Him.
+ex: The church at Antioch sent out Barnabas and Saul (Acts 13:1-3). The church at Philippi supported Paul again and again (Philippians 4:15-16).
+wrong: You can be a good Christian without a local church. | Hebrews 10:25; Acts 2:41
+fix: Every believer in the New Testament was added to a local church. God commands us not to forsake assembling together.
+wrong: Any group of Christians meeting anywhere is a church. | Acts 14:23; Philippians 1:1
+fix: A church is an organized body of baptized believers with leaders, ordinances and a commission, not just a gathering.
+apply: Commit yourself to a local Bible-believing church: join, attend, serve, give and submit to its biblical leadership.
+end: Christ works through local churches. Every believer belongs in one, and every church should follow the New Testament pattern.
+see: 137, 140, 142
+lessons: Why Go to Church; What a Bible-Believing Baptist Church Stands For
+
+## 133 The Body of Christ
+def: The church is called the body of Christ: Christ is the head, and believers are members with different gifts and roles, joined together, needing each other, and working for the growth of the whole.
+main: 1 Corinthians 12:12-27; Ephesians 4:15-16; Romans 12:4-5
+word: G4983 | 1 Corinthians 12:27 | soma, body. Now ye are the body of Christ.
+word: G3196 | 1 Corinthians 12:27 | melos, a limb, member. And members in particular.
+ot: Psalm 133:1
+nt: Romans 12:4-5; 1 Corinthians 10:17; 1 Corinthians 12:12-27; Ephesians 1:22-23; Ephesians 4:4; Ephesians 4:15-16; Colossians 1:18; Colossians 2:19
+[F] Many members, one body | Romans 12:4-5
+As the body has many members with different jobs, so believers are one body in Christ, every one members one of another.
+[F] Every member matters | 1 Corinthians 12:21-22
+The eye cannot say to the hand, I have no need of thee. The weaker-seeming members are necessary.
+[I] Different gifts for the body | 1 Corinthians 12:18; Romans 12:6
+God set the members in the body as it pleased Him, with gifts differing according to grace.
+[I] Growing together | Ephesians 4:15-16
+The whole body, fitly joined together, grows by what every joint supplies, building itself up in love.
+[A] Body and local church | 1 Corinthians 12:27; 1 Corinthians 1:2
+Paul told the local church at Corinth, Ye are the body of Christ. The body picture applies first to each local church, where members actually function together, and also expresses the unity of all believers in Christ.
+ex: Corinth had division over leaders and gifts, and Paul used the body picture to correct it (1 Corinthians 1:10-13; 1 Corinthians 12).
+wrong: Some members are more important than others. | 1 Corinthians 12:22-25
+fix: God gives more honour to the parts that lack it, so there is no division and members care for one another.
+wrong: I can be a member of the body without being part of a local church. | 1 Corinthians 12:27; Hebrews 10:25
+fix: The body works together in practice; a hand cut off from the body does no work.
+apply: Find your place and use your gift in your church. Honour and help members who seem less important.
+end: The church is Christ's body. Each member is needed, and together they show Christ to the world.
+see: 131, 134, 67
+lessons: Pictures of the Church in the Bible
+
+## 134 Christ as the Head of the Church
+def: Christ is the only Head of the church. He rules it through His word and Spirit, gives it life and direction, and every local church is answerable directly to Him. No pope, bishop, council or convention is head over the churches.
+main: Colossians 1:18; Ephesians 1:22-23; Ephesians 5:23
+word: G2776 | Colossians 1:18 | kephale, head. He is the head of the body, the church.
+word: G4409 | Colossians 1:18 | proteuo, to be first, have the preeminence. That in all things He might have the preeminence.
+ot: Psalm 2:6; Psalm 118:22; Isaiah 9:6-7
+nt: Matthew 23:8-10; Ephesians 1:22-23; Ephesians 4:15; Ephesians 5:23-24; Colossians 1:18; Colossians 2:19; 1 Peter 5:4; Revelation 1:12-20; Revelation 2:1
+[F] The only Head | Ephesians 5:23
+Christ is the head of the church, and He is the saviour of the body. No one shares that place.
+[F] First place in everything | Colossians 1:18
+In all things He must have the preeminence. A church exists for Christ, not for its leaders.
+[I] Rule through the word | Ephesians 5:24; John 14:23
+As the church is subject unto Christ, it obeys His word. Christ's headship is exercised through Scripture, not new revelations.
+[I] Holding the Head | Colossians 2:19
+Some lost touch with the Head by false teaching; the whole body is nourished by staying connected to Christ.
+[A] Walking among the churches | Revelation 1:13; Revelation 2:1; Revelation 2:5
+Christ walks among the candlesticks and can remove a church's candlestick. Each church answers to Him directly, which is the basis of local church autonomy.
+ex: Christ's letters to the seven churches show Him judging and correcting each church personally (Revelation 2-3).
+wrong: A pope, bishop or denominational office is the head of the church on earth. | Ephesians 5:23; Matthew 23:8-10
+fix: One is your Master, even Christ. He has no earthly substitute as head.
+wrong: The pastor is the head of the church. | 1 Peter 5:2-4
+fix: The pastor is an under-shepherd who answers to the chief Shepherd. He leads under Christ, not in His place.
+apply: In church decisions ask what Christ's word says. Honour leaders, but give Christ the preeminence.
+end: Christ alone is Head of His church. A church that keeps Him first, and His word central, is healthy.
+see: 53, 140, 142
+lessons: What a Bible-Believing Baptist Church Stands For
+
+## 135 The Purpose of the Church
+def: The church exists to glorify God, to evangelize the lost, to baptize and teach believers, to build them up to maturity, to worship together, and to uphold the truth in the world until Christ comes.
+main: Ephesians 3:21; Matthew 28:19-20; Ephesians 4:11-16
+word: G3619 | Ephesians 4:12 | oikodome, building up, translated edifying. For the edifying of the body of Christ.
+word: G2677 | Ephesians 4:12 | katartismos, complete equipping, translated perfecting. For the perfecting of the saints.
+ot: Psalm 96:1-3; Isaiah 43:21
+nt: Matthew 28:19-20; Acts 2:42-47; Ephesians 3:10; Ephesians 3:21; Ephesians 4:11-16; 1 Timothy 3:15; 1 Peter 2:9; Hebrews 10:24-25
+[F] To glorify God | Ephesians 3:21
+Unto Him be glory in the church by Christ Jesus throughout all ages. God's glory is the church's first purpose.
+[F] To make disciples | Matthew 28:19-20
+Go, teach all nations, baptize them, and teach them to observe all things. The church exists for this mission.
+[I] To build up believers | Ephesians 4:11-12
+God gave pastors and teachers for the perfecting of the saints, for the work of the ministry, for edifying the body.
+[I] To stir one another up | Hebrews 10:24-25
+Believers gather to provoke one another to love and good works, especially as the day approaches.
+[A] To display God's wisdom | Ephesians 3:10; 1 Peter 2:9
+Through the church the manifold wisdom of God is made known even to principalities in heavenly places. The church shows forth the praises of Him who called it.
+ex: The church at Jerusalem praised God, had favour with the people, and grew daily (Acts 2:47). Thessalonica sounded out the word everywhere (1 Thessalonians 1:8).
+wrong: The church exists mainly to meet people's social needs. | Matthew 28:19-20; Ephesians 3:21
+fix: Love and good works are part of church life, but its purpose is God's glory and making disciples.
+wrong: The church's job is only to save souls, not to teach. | Matthew 28:20; Ephesians 4:12-14
+fix: Christ commanded teaching to observe all things, and the church grows believers into maturity.
+apply: Join your church's work of evangelism and teaching, and come to services ready to build others up.
+end: The church exists for God's glory and Christ's mission. Every member shares in that purpose.
+see: 136, 146, 153
+lessons: Why the Church Exists
+
+## 136 The Mission of the Church
+def: The church's mission is the Great Commission: to go into all the world, preach the gospel to every creature, make disciples, baptize them, and teach them to observe all that Christ commanded, beginning at home and reaching to the ends of the earth.
+main: Matthew 28:18-20; Mark 16:15; Acts 1:8
+word: G3100 | Matthew 28:19 | matheteuo, to make disciples, translated teach. Go ye therefore, and teach all nations.
+word: G3144 | Acts 1:8 | martus, a witness. Ye shall be witnesses unto me.
+ot: Genesis 12:3; Psalm 67:1-2; Isaiah 49:6
+nt: Matthew 28:18-20; Mark 16:15; Luke 24:46-48; John 20:21; Acts 1:8; Acts 8:4; Acts 13:1-3; Romans 10:13-15; 2 Corinthians 5:18-20
+[F] Go and tell | Mark 16:15
+Go ye into all the world, and preach the gospel to every creature. Every person needs to hear.
+[F] With Christ's authority | Matthew 28:18-20
+All power is given unto me; go ye therefore. Christ backs the mission and promises to be with us alway.
+[I] Disciple, baptize, teach | Matthew 28:19-20
+The commission has an order: make disciples, baptize them, then teach them to observe all things.
+[I] Everywhere at once | Acts 1:8
+Jerusalem, Judaea, Samaria and the uttermost part of the earth, a pattern of home, region and world missions.
+[A] Given to the church | Matthew 28:20; Acts 13:1-3
+The promise lo, I am with you alway, even unto the end of the world, shows the commission continues past the apostles, through churches. Antioch sent missionaries as a church.
+ex: After persecution, believers went everywhere preaching the word (Acts 8:4). Paul's missionary journeys planted churches across the Roman world.
+wrong: The Great Commission was only for the apostles. | Matthew 28:20; Acts 8:4
+fix: Christ promised His presence to the end of the age, and ordinary believers preached the word everywhere.
+wrong: Missions means only sending money overseas. | Acts 1:8; Acts 8:4
+fix: The mission starts at home with every member witnessing, as well as sending missionaries.
+apply: Witness where you live, pray for missionaries by name, and give to missions through your church.
+end: Every church is a missionary church. Christ's last command is our first concern.
+see: 153, 154, 155
+lessons: Taking the Gospel to the World; Why Every Christian Should Witness
+
+## 137 Biblical Church Membership
+def: Church membership is the commitment of a saved, baptized believer to a local church, joining in its fellowship, doctrine, ordinances, service, giving and discipline. In the New Testament believers were added to churches, and churches knew who belonged to them.
+main: Acts 2:41-42; Acts 2:47; 1 Corinthians 12:27
+word: G4369 | Acts 2:41 | prostithemi, to add to. There were added unto them about three thousand souls.
+word: G2842 | Acts 2:42 | koinonia, fellowship, partnership.
+ot: Psalm 122:1; Psalm 133:1
+nt: Acts 2:41-47; Acts 5:13-14; Acts 9:26-28; Romans 16:1-2; 1 Corinthians 5:12-13; 1 Corinthians 12:27; Hebrews 10:24-25; Hebrews 13:17
+[F] Saved, baptized, added | Acts 2:41
+They that gladly received his word were baptized: and the same day there were added unto them. This is the Bible order.
+[F] Continuing steadfastly | Acts 2:42
+Members continued in doctrine, fellowship, breaking of bread and prayers. Membership means faithful participation.
+[I] Known and received | Acts 9:26-28; Romans 16:1-2
+The Jerusalem church was careful about receiving Saul until Barnabas spoke for him. Paul commended Phebe to be received by the church at Rome.
+[I] Inside and outside | 1 Corinthians 5:12-13
+Paul speaks of judging them that are within and putting away the wicked from among you. Churches had clear membership.
+[A] Submission and care | Hebrews 13:17; 1 Peter 5:2-3
+Members obey and submit to their leaders, who watch for their souls as they that must give account. Membership is a covenant of mutual care.
+ex: Three thousand were added at Pentecost (Acts 2:41). The church at Corinth put a sinning member out and later restored him (1 Corinthians 5; 2 Corinthians 2:6-8).
+wrong: Church membership is not in the Bible. | Acts 2:41; 1 Corinthians 5:12
+fix: People were added, counted, received and even put out. That assumes a known membership.
+wrong: Anyone who attends is automatically a member. | Acts 2:41; Acts 5:13
+fix: Of the rest durst no man join himself to them. Membership followed salvation and baptism.
+apply: If you are saved and baptized, join a Bible-believing church and keep your commitment faithfully.
+end: God places believers in local churches. Membership is a privilege and a responsibility that helps believers grow.
+see: 132, 148, 157
+lessons: Why Go to Church
+
+## 138 The Qualifications of a Pastor
+def: A pastor (also called bishop or elder) is the God-called leader who shepherds a local church, feeding it with the word and overseeing it. Scripture gives clear qualifications for his life, home, doctrine and character; he must be a man.
+main: 1 Timothy 3:1-7; Titus 1:5-9; 1 Peter 5:1-4
+word: G1985 | 1 Timothy 3:2 | episkopos, an overseer, translated bishop. A bishop then must be blameless.
+word: G4166 | Ephesians 4:11 | poimen, a shepherd, translated pastors.
+word: G4165 | 1 Peter 5:2 | poimaino, to shepherd, feed. Feed the flock of God.
+ot: Jeremiah 3:15; Ezekiel 34:2-10
+nt: Acts 20:17; Acts 20:28-31; Ephesians 4:11-12; 1 Timothy 3:1-7; 1 Timothy 4:12-16; 2 Timothy 2:24-26; 2 Timothy 4:1-5; Titus 1:5-9; Hebrews 13:17; 1 Peter 5:1-4
+[F] Three names, one office | Acts 20:17; Acts 20:28; 1 Peter 5:1-2
+Paul called the elders of Ephesus and told them the Holy Ghost made them overseers to feed the church. Elder, bishop and pastor describe the same man.
+[F] Blameless life | 1 Timothy 3:2-3
+He must be blameless, vigilant, sober, of good behaviour, given to hospitality, apt to teach, not given to wine, not greedy of money.
+[I] A godly home | 1 Timothy 3:4-5; Titus 1:6
+He must be the husband of one wife and rule his own house well, for if he cannot rule his own house, how shall he take care of the church?
+[I] Sound in doctrine | Titus 1:9; 2 Timothy 4:2
+He must hold fast the faithful word, able to exhort and convince the gainsayers. He preaches the word in season and out.
+[A] Shepherd, not lord | 1 Peter 5:2-4; Ezekiel 34:2-4
+Pastors feed the flock willingly, not for money, not as lords over God's heritage, but as examples, answering to the chief Shepherd.
+ex: Timothy at Ephesus and Titus in Crete were told to appoint qualified men (1 Timothy 3; Titus 1:5). Paul warned the Ephesian elders of wolves and told them to watch (Acts 20:29-31).
+wrong: Women can be pastors if they are gifted. | 1 Timothy 2:12; 1 Timothy 3:2
+fix: Scripture requires the pastor to be the husband of one wife and does not permit a woman to usurp authority over the man in teaching. Women serve in many other ways.
+wrong: A pastor's ability matters more than his character. | 1 Timothy 3:2-7; Titus 1:7-8
+fix: Most of the qualifications concern character and home. Gifts never excuse an ungodly life.
+apply: Pray for your pastor, obey his biblical leadership, and hold leaders to God's standards with respect.
+end: God gives churches shepherds who meet His standards. Faithful pastors feed the flock and answer to Christ.
+see: 139, 140, 147
+lessons: Serving in the Church
+
+## 139 The Qualifications of a Deacon
+def: Deacons are servants chosen by the church to care for practical needs so that the pastor can give himself to prayer and the word. Scripture sets clear spiritual and family qualifications for them.
+main: 1 Timothy 3:8-13; Acts 6:1-6
+word: G1249 | 1 Timothy 3:8 | diakonos, a servant, minister, translated deacons. Likewise must the deacons be grave.
+ot: Exodus 18:21; Numbers 11:16-17
+nt: Acts 6:1-6; Romans 16:1; Philippians 1:1; 1 Timothy 3:8-13
+[F] Servants of the church | Acts 6:1-4
+The first seven were chosen to serve tables so the apostles could continue in prayer and the ministry of the word.
+[F] Full of the Spirit and wisdom | Acts 6:3
+Look ye out seven men of honest report, full of the Holy Ghost and wisdom. Spiritual qualities come first.
+[I] Character | 1 Timothy 3:8-9
+Grave, not doubletongued, not given to much wine, not greedy, holding the mystery of the faith in a pure conscience.
+[I] Proved first | 1 Timothy 3:10
+Let these also first be proved; then let them use the office, being found blameless.
+[A] Family and reward | 1 Timothy 3:11-13
+Their wives must be grave and faithful; deacons must be the husbands of one wife, ruling their homes well. Those who serve well gain a good degree and great boldness in the faith.
+ex: Stephen and Philip were among the first seven; Stephen became the first martyr, and Philip an evangelist (Acts 6:5; Acts 7; Acts 8:5). After they were chosen the word increased (Acts 6:7).
+wrong: Deacons are a board that runs the church. | Acts 6:2-4; 1 Timothy 3:8
+fix: Deacons are servants who support the ministry; spiritual oversight belongs to the pastor under Christ and the congregation.
+wrong: Anyone willing can be a deacon. | 1 Timothy 3:8-10
+fix: Deacons must meet the biblical qualifications and be proved first.
+apply: Support your deacons in their service, and if God leads you to serve, grow in the qualities Scripture requires.
+end: Deacons free pastors for the word and care for the church's needs. Faithful service brings growth and blessing.
+see: 138, 140, 157
+lessons: Serving in the Church
+
+## 140 Biblical Church Government
+def: Biblical church government is congregational rule under the headship of Christ, led by pastors and served by deacons. Each local church decides its own affairs by its members, following Scripture, without control by any outside hierarchy.
+main: Acts 6:3-5; Acts 14:23; Matthew 18:17; Acts 15:22
+word: G5500 | Acts 14:23 | cheirotoneo, to stretch out the hand, vote, appoint, translated ordained.
+word: G4128 | Acts 6:5 | plethos, a multitude, the whole company. The saying pleased the whole multitude.
+ot: Numbers 27:16-17; Deuteronomy 1:13
+nt: Matthew 18:15-17; Acts 1:15-26; Acts 6:1-6; Acts 13:1-3; Acts 14:23; Acts 15:22; 1 Corinthians 5:4-5; 2 Corinthians 8:19; Hebrews 13:17
+[F] Christ the Head, the word the rule | Ephesians 5:23-24
+Every decision is to be made under Christ and according to Scripture.
+[F] Pastors lead, deacons serve | Philippians 1:1; Hebrews 13:17
+The church has two offices: pastors who lead and feed, and deacons who serve. Members submit to biblical leadership.
+[I] The congregation decides | Acts 6:3-5; Acts 15:22
+The whole multitude chose the seven, and it pleased the apostles and elders with the whole church to send messengers.
+[I] Discipline by the church | Matthew 18:17; 1 Corinthians 5:4-5
+Tell it unto the church. Paul told the church, when ye are gathered together, to act in discipline.
+[A] Not episcopal or presbyterian | Acts 14:23; 2 Corinthians 8:19
+The word ordained in Acts 14:23 can carry the idea of choosing by show of hands, and churches chose their messengers. Baptists hold congregational government rather than rule by bishops or by a ruling board over churches.
+ex: The church at Jerusalem chose Matthias and the seven (Acts 1:23-26; Acts 6:5). The church at Antioch sent Barnabas and Saul (Acts 13:3).
+wrong: Bishops or a denominational headquarters should govern local churches. | Matthew 23:8-10; Revelation 2:1
+fix: Christ addresses and governs each church directly. Church government in the New Testament is local.
+wrong: Congregational rule means the majority can vote against Scripture. | Acts 15:15-16; 2 Timothy 3:16
+fix: The congregation decides under Christ and His word. A vote cannot overturn what God has said.
+apply: Take part in your church's decisions prayerfully, with Scripture open, and support your leaders.
+end: God's pattern is a self-governing church under Christ, led by pastors, served by deacons, deciding together by His word.
+see: 141, 142, 134
+lessons: What a Bible-Believing Baptist Church Stands For
+
+## 141 The Authority of the Local Church
+def: The local church has authority from Christ to preach the gospel, receive and dismiss members, observe the ordinances, exercise discipline, choose its leaders and send out missionaries. This authority is spiritual, given by Christ and limited by His word.
+main: Matthew 18:17-20; Matthew 28:18-20; 1 Corinthians 5:4-5
+word: G1210 | Matthew 18:18 | deo, to bind. Whatsoever ye shall bind on earth shall be bound in heaven.
+word: G1577 | Matthew 18:17 | ekklesia, assembly. Tell it unto the church.
+ot: Deuteronomy 17:8-11
+nt: Matthew 16:19; Matthew 18:15-20; Matthew 28:18-20; Acts 13:1-3; Acts 14:26-27; Acts 15:22-29; 1 Corinthians 5:4-5; 1 Corinthians 11:2; 1 Timothy 3:15
+[F] Christ gives authority | Matthew 28:18-20
+All power is Christ's, and He sends His church with His authority to make disciples, baptize and teach.
+[F] The ordinances | 1 Corinthians 11:2; Matthew 28:19
+Paul praised the church for keeping the ordinances as delivered. Baptism and the Lord's Supper are church ordinances.
+[I] Discipline | Matthew 18:17-18; 1 Corinthians 5:4-5
+The church can bind and loose in matters of discipline, acting in the name of the Lord Jesus.
+[I] Sending missionaries | Acts 13:1-3; Acts 14:26-27
+Antioch separated, fasted, prayed and sent Barnabas and Saul, who later reported back to the church.
+[A] Spiritual, not civil | John 18:36; Matthew 22:21
+Christ's kingdom is not of this world. A church's authority is spiritual; it does not use the sword or force faith, and Baptists have always held separation of church and state.
+ex: Corinth put a sinning man out (1 Corinthians 5:13). Jerusalem's church sent letters settling the Gentile question (Acts 15:22-29).
+wrong: Christians answer only to God, not to any church. | Hebrews 13:17; Matthew 18:17
+fix: God placed believers under the care of churches and leaders who watch for their souls.
+wrong: A church can command anything it likes. | Acts 5:29; Mark 7:7
+fix: A church's authority is limited by Scripture; teaching men's commandments as doctrine is vain.
+apply: Respect your church's biblical authority, and do Christ's work through it, especially in baptism, missions and discipline.
+end: Christ has entrusted His work to local churches. Their authority is real, spiritual and bound by His word.
+see: 140, 142, 148
+lessons: What a Bible-Believing Baptist Church Stands For
+
+## 142 The Autonomy of the Local Church
+def: The autonomy of the local church means each church is self-governing under Christ, free from control by any outside body, though churches may cooperate in fellowship and missions. This is one of the Baptist distinctives.
+main: Acts 6:3; Revelation 2:1; Acts 15:22
+word: G1980 | Acts 6:3 | episkeptomai, to look upon, select, translated look ye out. Look ye out among you seven men.
+ot: Exodus 18:21
+nt: Matthew 18:17; Acts 6:3-6; Acts 13:1-3; Acts 15:2; Acts 15:22; Romans 15:26; 2 Corinthians 8:1-5; 2 Corinthians 8:19; Revelation 2:1-7; Revelation 3:14-22
+[F] Each church answers to Christ | Revelation 2:1; Revelation 2:7
+Christ sent a letter to each of the seven churches. He said, He that hath an ear, let him hear what the Spirit saith unto the churches.
+[F] Choosing their own leaders | Acts 6:3; Acts 14:23
+The church at Jerusalem looked out its own deacons. Churches chose their own leaders.
+[I] Cooperation without control | Romans 15:26; 2 Corinthians 8:1-5
+Churches of Macedonia and Achaia gave freely to help the poor saints at Jerusalem. They worked together willingly.
+[I] Sending messengers | 2 Corinthians 8:19; Acts 15:2
+Churches chose messengers to travel with gifts or to seek counsel, without surrendering their independence.
+[A] Acts 15 is not a ruling council | Acts 15:2; Acts 15:22-28
+Antioch sent to Jerusalem because the false teachers came from there. The decision pleased the whole church and was received freely; it did not set up a body ruling over all churches.
+ex: Many Baptist churches through history kept their independence under persecution, refusing state or bishop control. Churches in fellowships today still decide their own affairs.
+wrong: Independence means churches should not work together. | Romans 15:26; 2 Corinthians 8:19
+fix: Churches cooperated in giving and sending messengers. Autonomy refuses control, not fellowship.
+wrong: A national body has the right to tell local churches what to do. | Revelation 2:1; Matthew 23:8
+fix: Christ is the only Head. Each church answers to Him directly.
+apply: Value your church's freedom to follow Christ, and use it to cooperate with like-minded churches in missions.
+end: Each local church stands before Christ alone. That freedom guards truth and keeps Christ as Head.
+see: 140, 141, 158
+lessons: What a Bible-Believing Baptist Church Stands For
+
+## 143 Water Baptism
+def: Water baptism is the first ordinance Christ gave His church. It is the immersion of a believer in water, in the name of the Father, Son and Holy Ghost, as a public testimony picturing Christ's death, burial and resurrection and the believer's death to sin and new life. It follows salvation and does not save.
+main: Matthew 28:19; Acts 2:41; Romans 6:3-5
+word: G908 | Romans 6:4 | baptisma, baptism, immersion. Buried with Him by baptism into death.
+word: G907 | Matthew 28:19 | baptizo, to immerse, dip. Baptizing them in the name of the Father.
+ot: Genesis 7:23; Exodus 14:22
+nt: Matthew 3:13-17; Matthew 28:19; Acts 2:38-41; Acts 8:12; Acts 8:36-39; Acts 10:47-48; Acts 16:30-34; Acts 18:8; Acts 19:4-5; Romans 6:3-5; Colossians 2:12; 1 Peter 3:21
+[F] Commanded by Christ | Matthew 28:19
+Jesus commanded His church to baptize disciples. It is not optional for believers.
+[F] After believing | Acts 8:12; Acts 18:8
+When they believed Philip preaching, they were baptized, both men and women. Many Corinthians hearing believed, and were baptized.
+[I] What it pictures | Romans 6:3-5; Colossians 2:12
+Buried with Him by baptism and raised to walk in newness of life. Baptism shows the gospel and the believer's union with Christ.
+[I] In the threefold name | Matthew 28:19
+Baptism is in the name of the Father, and of the Son, and of the Holy Ghost, honouring the whole Trinity.
+[A] Proper administrator and church | Matthew 28:19-20; Acts 2:41; Acts 19:3-5
+Baptists hold that baptism is given to the church, so it should be done by a New Testament church. The disciples at Ephesus were baptized again because their first baptism lacked the right meaning.
+ex: Jesus was baptized by John in the Jordan to fulfil all righteousness (Matthew 3:15). The jailer and his house were baptized the same hour of the night they believed (Acts 16:33).
+wrong: Babies should be baptized. | Acts 8:37; Acts 2:41
+fix: In the Bible only those who believed were baptized. Babies cannot believe, so infant baptism is not New Testament baptism.
+wrong: Baptism washes away sin and saves. | 1 Peter 3:21; Acts 10:43-47
+fix: Peter calls baptism a figure and the answer of a good conscience. Cornelius was saved before baptism.
+apply: If you are saved, follow the Lord in believer's baptism by immersion. Attend baptisms and rejoice with new believers.
+end: Baptism is the believer's public step of obedience, picturing the gospel. Every saved person should take it.
+see: 144, 126, 145
+lessons: Believer's Baptism; Does Baptism Save?
