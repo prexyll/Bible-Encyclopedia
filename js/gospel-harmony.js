@@ -12,14 +12,22 @@ function gospelEventPanel(index){
  openPanel(html);
  const body=document.getElementById('pbody');
  body.querySelector('#gospel-present-event').onclick=()=>{closePanel();Presentation.presentGospelEvent(index);};
- body.querySelector('#gospel-prev-event').onclick=()=>gospelEventPanel(index-1);
- body.querySelector('#gospel-next-event').onclick=()=>gospelEventPanel(index+1);
+ body.querySelector('#gospel-prev-event').onclick=()=>{if(index>0)gospelEventPanel(index-1);};
+ body.querySelector('#gospel-next-event').onclick=()=>{if(index<GOSPEL_HARMONY.length-1)gospelEventPanel(index+1);};
 }
 function viewGospelHarmony(el){
  const rows=GOSPEL_HARMONY.map(([title,refs,note],i)=>{
   const links=refList(refs).map(r=>refLink(r)).join(' · ');
   return '<article class="gospel-event"><button class="gospel-event-open" type="button" data-gospel-event="'+i+'"><strong>'+(i+1)+'. '+esc(title)+'</strong><span>View explanation and KJV passages</span></button><p>'+esc(note)+'</p><p class="gospel-refs">'+links+'</p></article>';
  }).join('');
- el.innerHTML='<div class="page wide gospel-harmony"><h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+GOSPEL_HARMONY.length+' event entries in the review draft. The full 300+ event target remains under review; event presentation is available.</p>'+rows+'</div>';
+ el.innerHTML='<div class="page wide gospel-harmony"><h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+GOSPEL_HARMONY.length+' study episodes. The complete original-topic reconciliation remains under review.</p><label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search 304 events, e.g. Cana or John 3"><p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+rows+'</div></div>';
+ const cards=[...el.querySelectorAll('.gospel-event')];
+ const filter=el.querySelector('#gospel-filter'),status=el.querySelector('#gospel-results');
+ filter.oninput=()=>{
+   const query=filter.value.trim().toLowerCase();let shown=0;
+   cards.forEach((card,i)=>{const event=GOSPEL_HARMONY[i];const found=!query||event.some(part=>part.toLowerCase().includes(query))||String(i+1)===query;card.hidden=!found;if(found)shown++;});
+   status.textContent=shown+' of '+GOSPEL_HARMONY.length+' episodes';
+ };
+ filter.oninput();
  el.querySelectorAll('[data-gospel-event]').forEach(button=>button.onclick=()=>gospelEventPanel(Number(button.dataset.gospelEvent)));
 }
