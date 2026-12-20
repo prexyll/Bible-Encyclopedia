@@ -5891,3 +5891,517 @@ apply: Live today in light of forever, invest in what lasts, and invite others t
 end: God's plan ends in endless joy for His people and His glory. Amen. Even so, come, Lord Jesus.
 see: 215, 216, 84
 lessons: Heaven
+
+## 218 Introduction to Dispensationalism
+def: Dispensationalism is a way of reading the Bible that recognises distinct ways, or stewardships, in which God has managed His dealings with mankind across history. It reads Scripture literally, keeps Israel and the church distinct, and sees God's glory as the unifying purpose. Salvation in every age is by grace through faith.
+main: Ephesians 3:2; Ephesians 1:10; 2 Timothy 2:15
+word: G3622 | Ephesians 3:2 | oikonomia, management of a household, stewardship, translated dispensation. The dispensation of the grace of God.
+word: G3718 | 2 Timothy 2:15 | orthotomeo, to cut straight, rightly dividing.
+ot: Genesis 2:16-17; Genesis 9:1-6; Genesis 12:1-3; Exodus 19:3-8
+nt: John 1:17; Romans 6:14; 1 Corinthians 9:17; 1 Corinthians 10:32; Ephesians 1:10; Ephesians 3:2-9; Colossians 1:25-26; 2 Timothy 2:15
+[F] What a dispensation is | Ephesians 3:2; Colossians 1:25
+Paul speaks of the dispensation of the grace of God given to him. It is a stewardship, a household arrangement under God.
+[F] Rightly dividing | 2 Timothy 2:15
+Noticing to whom and when God spoke helps us handle Scripture correctly.
+[I] Seven commonly taught | Genesis 2:16; Genesis 3:7; Genesis 9:6; Genesis 12:1; Exodus 19:5; John 1:17; Revelation 20:4
+Innocence, conscience, human government, promise, law, grace and kingdom. In each, man is tested, fails, and God judges and moves forward His plan.
+[I] Israel and the church distinct | 1 Corinthians 10:32; Ephesians 3:5-6
+Jews, Gentiles and the church of God are distinguished. The church is a mystery not revealed in earlier ages.
+[A] Literal reading and God's glory | Ephesians 1:10-12; Romans 11:36
+Dispensationalism follows the normal, literal meaning, which yields distinct dispensations. Its centre is God's glory, not only man's salvation. Covenant theology reads the Bible differently, seeing one covenant of grace and the church as new Israel.
+ex: The change from law to grace is seen when the Jerusalem council did not put Gentile believers under Moses (Acts 15). Jesus' kingdom offer to Israel and the church's later commission show different stewardships.
+wrong: Dispensationalists teach different ways of salvation in different ages. | Romans 4:3; Hebrews 11:6
+fix: Salvation has always been by grace through faith; what differs is the revelation given and the rule of life.
+wrong: Dispensationalism is a recent invention, so it must be wrong. | Ephesians 3:2; Acts 15:14-17
+fix: The word dispensation is in Scripture, and the distinctions come from the text. A system is judged by the Bible, not by its age.
+apply: When reading any passage, ask which dispensation and covenant it belongs to before applying it.
+end: Dispensationalism helps believers see the Bible's unity and progress, giving each truth its proper place.
+see: 13, 226, 227
+lessons: The Seven Dispensations
+
+## 219 Innocence
+def: The dispensation of innocence covers Adam and Eve in Eden before the fall. Man was created sinless, placed in a perfect environment, given work and one command. He failed by disobeying, bringing sin and death into the world.
+main: Genesis 2:15-17; Genesis 3:6; Ecclesiastes 7:29
+word: H6680 | Genesis 2:16 | tsavah, to command. The LORD God commanded the man.
+word: H5869 | Genesis 3:6 | ayin, eye. Pleasant to the eyes.
+ot: Genesis 1:26-31; Genesis 2:8-25; Genesis 3:1-24
+nt: Romans 5:12; 1 Corinthians 15:22; 2 Corinthians 11:3; 1 Timothy 2:13-14
+[F] A perfect start | Genesis 1:31; Ecclesiastes 7:29
+God made man upright, and when He finished creation everything was very good: no sin, no death, no curse.
+[F] One command | Genesis 2:16-17
+Eat freely of every tree but one. The test was simple and fair.
+[I] The failure | Genesis 3:6
+Eve was deceived by the serpent, and Adam, not deceived, chose to eat with her. Innocence was lost at once.
+[I] Judgment and grace | Genesis 3:15-21; Genesis 3:23-24
+God judged with the curse and expulsion from Eden, but promised the seed and clothed them with skins.
+[A] Lesson of the dispensation | Romans 5:12; 1 Timothy 2:14
+Even a sinless man in a perfect place failed when tested. Man's need was never only a better environment.
+ex: Cherubim guarded the way to the tree of life after the fall (Genesis 3:24).
+wrong: Adam would have stayed innocent if his surroundings were better. | Genesis 2:8-9; Genesis 3:6
+fix: His surroundings were perfect; the failure was in the will.
+wrong: The fall is an allegory. | Romans 5:12-14
+fix: Paul treats Adam's sin as a real act with real consequences.
+apply: Do not blame circumstances for sin; trust God's word over every voice that questions it.
+end: Innocence ended in failure, but grace appeared at once in the promise of a Redeemer.
+see: 80, 81, 220
+lessons: The Seven Dispensations
+
+## 220 Conscience
+def: The dispensation of conscience runs from the fall to the flood. Man, now knowing good and evil, was responsible to do right by conscience and to approach God by sacrifice. Wickedness grew until God judged the world by the flood, saving Noah's family by grace.
+main: Genesis 4:3-7; Genesis 6:5-8; Romans 2:15
+word: H7257 | Genesis 4:7 | rabats, to crouch, lie down. Sin lieth at the door.
+word: G4893 | Romans 2:15 | suneidesis, conscience.
+ot: Genesis 3:22; Genesis 4:1-26; Genesis 5:21-24; Genesis 6:1-22; Genesis 7:1-24
+nt: Luke 17:26-27; Romans 2:14-15; Hebrews 11:4-7; 1 Peter 3:20; 2 Peter 2:5
+[F] Knowing good and evil | Genesis 3:22
+Man became as one of us, to know good and evil, and was responsible to choose good.
+[F] Sacrifice by faith | Genesis 4:4; Hebrews 11:4
+Abel offered a more excellent sacrifice by faith, a lamb, and God accepted it.
+[I] Sin at the door | Genesis 4:7
+God warned Cain that sin crouched at the door, but he could rule over it. Cain chose murder.
+[I] Growing wickedness | Genesis 6:5; Genesis 6:11
+Every imagination of man's heart was only evil, and the earth was filled with violence.
+[A] Judgment and grace | Genesis 6:8; Genesis 7:23; 1 Peter 3:20
+The flood destroyed all flesh, but Noah found grace and eight souls were saved. Conscience alone did not restrain sin.
+ex: Enoch walked with God and was not, for God took him (Genesis 5:24). Noah preached righteousness for years before the flood (2 Peter 2:5).
+wrong: If people just follow their conscience, they will be good. | Genesis 6:5; Jeremiah 17:9
+fix: Under conscience the world became so evil that God sent the flood.
+wrong: Noah was saved because he was sinless. | Genesis 6:8; Genesis 9:21
+fix: Noah found grace, and later he sinned. He was saved by grace through faith.
+apply: Keep a tender conscience, but rely on God's word and grace, not conscience alone.
+end: Conscience showed that man cannot rule himself. God judged the world and kept His promise through Noah.
+see: 79, 219, 221
+lessons: The Seven Dispensations
+
+## 221 Human Government
+def: The dispensation of human government began after the flood, when God gave man authority to govern society, including capital punishment for murder. Man failed by uniting in pride at Babel, and God scattered the nations. Government remains God's institution today.
+main: Genesis 9:5-6; Romans 13:1-4; Genesis 11:1-9
+word: H8210 | Genesis 9:6 | shaphak, to pour out, shed. Whoso sheddeth man's blood, by man shall his blood be shed.
+word: G1849 | Romans 13:1 | exousia, authority, translated powers. Let every soul be subject unto the higher powers.
+ot: Genesis 8:20-22; Genesis 9:1-17; Genesis 10:8-10; Genesis 11:1-9
+nt: Acts 17:26; Romans 13:1-7; 1 Timothy 2:1-2; Titus 3:1; 1 Peter 2:13-17
+[F] Government from God | Romans 13:1
+There is no power but of God; the powers that be are ordained of God.
+[F] Life protected | Genesis 9:6
+God gave man the duty to punish murder because man is made in God's image.
+[I] Babel's pride | Genesis 11:4
+Let us build us a city and a tower, and make us a name. Man used government to unite against God.
+[I] Scattered by God | Genesis 11:7-9
+God came down, confused their language so they could not understand one another, and scattered them over the earth.
+[A] Government still stands | 1 Peter 2:13-14; Romans 13:4
+Believers submit to every ordinance of man for the Lord's sake; rulers bear the sword to punish evil. When a dispensation passes, some principles continue.
+ex: Nimrod founded Babel and other cities (Genesis 10:8-10). Daniel served faithfully under Babylonian and Persian kings, yet obeyed God first.
+wrong: Christians should ignore government. | Romans 13:1-2; Titus 3:1
+fix: God ordained government; believers obey and pray for rulers, except when they command sin (Acts 5:29).
+wrong: World government will bring peace. | Genesis 11:4-9; Revelation 13:7
+fix: Babel and the coming Antichrist show united human rule apart from God ends in rebellion.
+apply: Obey the laws of your land, pay taxes, pray for leaders, and keep God first.
+end: God gave government for order, but man used it for pride. Only Christ's government will be perfect.
+see: 220, 222, 230
+lessons: The Seven Dispensations
+
+## 222 Promise
+def: The dispensation of promise began with God's call of Abraham and lasted until the law at Sinai. God made unconditional promises to Abraham and his seed of land, nation and blessing. Abraham's descendants lived by faith in God's promise, but often failed and ended in bondage in Egypt.
+main: Genesis 12:1-3; Galatians 3:16-18; Hebrews 11:8-10
+word: G1860 | Galatians 3:17 | epaggelia, a promise. The law cannot disannul the promise.
+word: H1288 | Genesis 12:3 | barak, to bless. In thee shall all families of the earth be blessed.
+ot: Genesis 12:1-3; Genesis 15:1-21; Genesis 17:1-8; Genesis 22:16-18; Genesis 26:3-4; Genesis 28:13-15; Exodus 1:8-14
+nt: Romans 4:13-22; Galatians 3:6-9; Galatians 3:16-18; Hebrews 6:13-18; Hebrews 11:8-22
+[F] God called Abraham | Genesis 12:1
+Get thee out of thy country, unto a land that I will shew thee. Abraham obeyed by faith.
+[F] Great promises | Genesis 12:2-3
+A great nation, a great name, blessing, and blessing to all families of the earth.
+[I] Counted righteous by faith | Genesis 15:6
+Abraham believed in the LORD, and He counted it to him for righteousness.
+[I] Failure and Egypt | Genesis 12:10; Exodus 1:13-14
+Abraham went down to Egypt in famine; later his descendants ended in bondage there.
+[A] Promise before law | Galatians 3:17-18
+The law, 430 years after, cannot disannul the covenant confirmed before. The inheritance is by promise, not law.
+ex: Abraham offered Isaac, believing God could raise him (Hebrews 11:17-19). Jacob and Joseph trusted God's promises in Egypt (Hebrews 11:21-22).
+wrong: God's promises to Abraham were conditional on Israel's obedience. | Genesis 15:9-18; Hebrews 6:13
+fix: God alone passed between the pieces and swore by Himself. The promise depends on Him.
+wrong: The promises to Abraham are only spiritual. | Genesis 17:8; Genesis 15:18
+fix: God promised a land with boundaries as an everlasting possession, as well as spiritual blessing.
+apply: Trust God's promises as Abraham did, even when you cannot see how He will keep them.
+end: The age of promise shows God's grace choosing and blessing. His promises to Abraham still stand.
+see: 231, 223, 208
+lessons: The Seven Dispensations
+
+## 223 Law
+def: The dispensation of law began at Sinai, when God gave Israel the Mosaic covenant with its commandments, sacrifices and priesthood. It lasted until the cross. Israel broke the law repeatedly, ending in exile and in rejecting the Messiah. The law showed sin and pointed to Christ.
+main: Exodus 19:5-8; Galatians 3:19-25; John 1:17
+word: G3551 | Galatians 3:19 | nomos, law. Wherefore then serveth the law? It was added because of transgressions.
+word: H8451 | Psalm 19:7 | towrah, instruction, law. The law of the LORD is perfect.
+ot: Exodus 19:3-8; Exodus 20:1-17; Exodus 24:3-8; Deuteronomy 28:1-68; 2 Kings 17:7-23; Jeremiah 31:32
+nt: Matthew 5:17-18; Luke 16:16; John 1:17; Acts 15:10; Romans 3:19-20; Romans 10:4; Galatians 3:19-25; Hebrews 8:7-13; Hebrews 10:1-4
+[F] Given at Sinai | Exodus 19:5-8; Exodus 20:1-3
+Israel said, All that the LORD hath spoken we will do. God gave the ten commandments and the whole law.
+[F] The law is good | Romans 7:12; Psalm 19:7
+The law is holy, and the commandment holy, and just, and good.
+[I] Added because of transgressions | Galatians 3:19; Romans 3:20
+The law was added because of transgressions, exposing sin until the Seed should come to whom the promise was made.
+[I] Israel's failure | 2 Kings 17:7-18; Acts 7:51-53
+Israel broke the covenant, worshipped idols, was exiled, and finally rejected Christ.
+[A] Fulfilled and ended | Matthew 5:17; Romans 10:4; Hebrews 8:13
+Christ fulfilled the law; He is the end of the law for righteousness. The old covenant is made old and ready to vanish.
+ex: The golden calf came while Moses was on the mount (Exodus 32). The prophets called Israel back to the law again and again.
+wrong: The law was a way of salvation for Israel. | Galatians 3:11; Romans 4:3
+fix: No man is justified by the law; Old Testament believers were justified by faith.
+wrong: Christians must keep the law of Moses, including the sabbath and food laws. | Acts 15:10; Colossians 2:16
+fix: Gentile believers were not placed under Moses; the shadows have passed.
+apply: Let the law show you your need, and then rejoice in Christ who fulfilled it for you.
+end: The law was holy, but it could not give life. It led Israel, and us, to Christ.
+see: 232, 227, 127
+lessons: The Seven Dispensations; Saved by Grace, Not by Works
+
+## 224 Grace
+def: The dispensation of grace, the church age, began at Pentecost after Christ's death, resurrection and ascension, and will end at the rapture. God offers salvation freely to all through faith in Christ, forms the church of Jews and Gentiles, and indwells every believer by the Spirit. The age will close with widespread apostasy.
+main: John 1:17; Ephesians 3:2-6; Titus 2:11-14
+word: G5485 | John 1:17 | charis, grace. Grace and truth came by Jesus Christ.
+word: G3622 | Ephesians 3:2 | oikonomia, stewardship, dispensation. The dispensation of the grace of God.
+ot: Joel 2:28-32; Isaiah 49:6
+nt: John 1:17; Acts 2:1-4; Acts 15:14; Romans 6:14; Romans 11:25; Ephesians 2:8-9; Ephesians 2:14-16; Ephesians 3:2-6; 1 Thessalonians 4:16-17; 2 Timothy 3:1-5; Titus 2:11-14
+[F] Grace appeared | Titus 2:11
+The grace of God that brings salvation has appeared to all men.
+[F] Not under law | Romans 6:14
+Sin shall not have dominion over you, for ye are not under the law, but under grace. The rule of life has changed.
+[I] One body of Jews and Gentiles | Ephesians 2:14-16; Ephesians 3:6
+Christ made both Jew and Gentile one, breaking down the middle wall. Ephesians calls this a mystery revealed in this age.
+[I] Taking out a people | Acts 15:14
+God visits the Gentiles to take out of them a people for His name.
+[A] How the age ends | 2 Timothy 3:1-5; 2 Thessalonians 2:3; 1 Thessalonians 4:17
+Perilous times, a falling away, and then the rapture of the church. The professing church largely fails, but Christ keeps His true church.
+ex: Pentecost began the age (Acts 2); Cornelius showed Gentiles included (Acts 10); Paul's missionary journeys spread the gospel.
+wrong: Grace means God no longer cares about holiness. | Titus 2:11-12; Romans 6:1-2
+fix: The grace that brings salvation also teaches us to deny ungodliness and worldly lusts and live righteously.
+wrong: The church age will end with the whole world converted. | 2 Timothy 3:1; Luke 18:8
+fix: Scripture predicts apostasy, and asks whether the Son of man shall find faith on the earth.
+apply: Use this age of grace to spread the gospel while the door is open, for it will close at the rapture.
+end: We live in the age of grace. God's offer is free and wide open, but it will close.
+see: 227, 226, 198
+lessons: The Seven Dispensations; Saved by Grace, Not by Works
+
+## 225 The Millennial Kingdom
+def: The dispensation of the kingdom is the thousand-year reign of Christ on earth after His second coming. Christ rules in righteousness from Jerusalem, Satan is bound, Israel is restored, and the earth enjoys peace. Yet at its end many rebel when Satan is loosed, showing again man's need of grace.
+main: Revelation 20:1-10; Ephesians 1:10; Isaiah 11:1-10
+word: G3622 | Ephesians 1:10 | oikonomia, stewardship, dispensation. The dispensation of the fulness of times.
+word: G346 | Ephesians 1:10 | anakephalaioomai, to sum up, translated gather together in one. To gather together in one all things in Christ.
+ot: Psalm 72:1-19; Isaiah 2:1-4; Isaiah 11:1-10; Isaiah 65:20-25; Jeremiah 23:5-6; Ezekiel 40:1-4; Zechariah 14:9-21
+nt: Matthew 19:28; Luke 1:32-33; Acts 3:19-21; 1 Corinthians 15:24-25; Revelation 20:1-10
+[F] Christ the King | Zechariah 14:9; Luke 1:32-33
+The LORD shall be king over all the earth, on David's throne.
+[F] Righteousness and peace | Isaiah 11:4-9
+He judges the poor with righteousness, and they shall not hurt nor destroy in all His holy mountain.
+[I] The fulness of times | Ephesians 1:10
+God gathers together in one all things in Christ, heaven and earth.
+[I] Times of refreshing | Acts 3:19-21
+Restitution of all things spoken by the prophets comes when Christ returns.
+[A] The final test | Revelation 20:7-9
+Even under perfect rule, people born in the kingdom rebel when Satan is loosed. Every dispensation proves man's need of God's grace.
+ex: Long life returns (Isaiah 65:20). Nations go up to keep the feast of tabernacles (Zechariah 14:16).
+wrong: The kingdom is fulfilled in the church today. | Revelation 20:1-3; Acts 1:6-7
+fix: Satan is not bound, and Jesus said the kingdom's restoration to Israel was a matter of the Father's timing.
+wrong: The kingdom will be perfect, so no one will sin. | Isaiah 65:20; Revelation 20:8
+fix: Sin is restrained but still possible; the final rebellion shows it.
+apply: Pray thy kingdom come and live now as a loyal subject of the coming King.
+end: The kingdom age will display Christ's glory on earth and close God's dealings with man in history.
+see: 211, 212, 234
+lessons: The Thousand-Year Reign of Christ; The Seven Dispensations
+
+## 226 The Distinction Between Israel and the Church
+def: Israel and the church are distinct in Scripture. Israel is the nation descended from Abraham, Isaac and Jacob, with land, covenant and kingdom promises; the church is the body of Christ, Jews and Gentiles, a mystery revealed in the New Testament, begun at Pentecost and taken up at the rapture. The church does not replace Israel.
+main: 1 Corinthians 10:32; Ephesians 3:3-6; Romans 11:1-2; Romans 11:25-29
+word: G3466 | Ephesians 3:3 | musterion, a secret now revealed, mystery. By revelation He made known unto me the mystery.
+word: G1672 | 1 Corinthians 10:32 | Hellen, a Greek, used for non-Jews, translated Gentiles. Neither to the Jews, nor to the Gentiles, nor to the church of God.
+ot: Genesis 17:7-8; Exodus 19:5-6; Jeremiah 31:35-37; Amos 9:14-15
+nt: Matthew 16:18; Acts 15:14-17; Romans 9:4-5; Romans 11:1-29; 1 Corinthians 10:32; Ephesians 2:11-22; Ephesians 3:3-6; Colossians 1:25-27
+[F] Three groups | 1 Corinthians 10:32
+Paul says give none offence to the Jews, the Gentiles, or the church of God, naming three groups separately.
+[F] Israel's promises remain | Romans 9:4-5; Romans 11:29
+To Israel belong the adoption, glory, covenants, law, service and promises; the gifts and calling of God are without repentance.
+[I] The church a mystery | Ephesians 3:5-6; Colossians 1:26
+The church, Jew and Gentile in one body, was not made known in other ages.
+[I] Future for both | Romans 11:25-26; 1 Thessalonians 4:17
+The church is caught up; afterward all Israel shall be saved.
+[A] Why it matters | Acts 1:6-7; Romans 11:18-21
+Confusing them leads to taking Israel's land and kingdom promises from her or putting the church under Israel's law. Covenant theology and replacement theology merge them; dispensational Baptists keep them distinct while both are saved through Christ.
+ex: The apostles asked, Lord, wilt thou at this time restore again the kingdom to Israel? Jesus did not deny it (Acts 1:6-7).
+wrong: The church is spiritual Israel and inherits all Israel's promises. | Romans 11:1-2; Romans 11:29
+fix: God has not cast away Israel; His promises to her stand.
+wrong: Because they are distinct, Jews and Gentiles are saved differently. | Acts 15:11; Romans 10:12
+fix: There is no difference: the same Lord is rich unto all that call upon Him.
+apply: Read Israel's promises as Israel's, rejoice in the church's blessings in Christ, and pray for Israel's salvation.
+end: God has two great programs, Israel and the church, both for His glory and both fulfilled in Christ.
+see: 208, 13, 218
+lessons: God Has Not Cast Away Israel; The Seven Dispensations
+
+## 227 The Relationship Between Law and Grace
+def: Law and grace are different principles. Law demands righteousness and condemns failure; grace gives righteousness freely in Christ. Believers are not under the law of Moses but under grace, yet grace does not lead to lawlessness; it produces holy living by the Spirit.
+main: John 1:17; Romans 6:14-15; Galatians 3:23-25; Titus 2:11-12
+word: G5485 | Romans 6:14 | charis, grace. Ye are not under the law, but under grace.
+word: G2673 | Romans 7:6 | katargeo, to make inactive, release, translated delivered. Now we are delivered from the law.
+ot: Exodus 19:5; Deuteronomy 27:26; Jeremiah 31:31-33
+nt: John 1:17; Romans 3:21-24; Romans 6:14-15; Romans 7:4-6; Romans 8:3-4; Romans 10:4; Galatians 2:16-21; Galatians 3:10-13; Galatians 3:23-25; Galatians 5:1; Galatians 5:13-18; Titus 2:11-12
+[F] Two different principles | John 1:17
+The law was given by Moses, but grace and truth came by Jesus Christ.
+[F] Delivered from the law | Romans 7:4-6
+Believers died to the law through the body of Christ, to serve in newness of spirit.
+[I] Law condemns, grace saves | Galatians 3:10-13
+The law curses those who fail; Christ redeemed us from that curse.
+[I] Not licence | Romans 6:15; Galatians 5:13
+Shall we sin, because we are not under the law? God forbid. Use not liberty for the flesh.
+[A] The righteousness of the law fulfilled | Romans 8:3-4; Galatians 5:16-18
+What the law could not do, God did in Christ, so the righteousness of the law is fulfilled in us who walk after the Spirit. If ye be led of the Spirit, ye are not under the law.
+ex: Paul withstood Peter when he drew back from Gentiles under pressure from law-keepers (Galatians 2:11-16). The Galatians were bewitched into mixing law with grace.
+wrong: Grace and law can be mixed: believe, then keep the law to be saved. | Galatians 2:21; Galatians 5:4
+fix: If righteousness came by the law, Christ died in vain. Mixing them falls from grace.
+wrong: Grace means God's moral commands no longer matter. | Titus 2:11-12; Romans 13:8-10
+fix: Grace teaches godly living, and love fulfils the law.
+apply: Rest in grace for your standing with God, and let the Spirit and the word guide holy living out of love.
+end: Law shows our need; grace meets it. Living under grace, believers fulfil what the law required, by the Spirit.
+see: 223, 224, 127
+lessons: Saved by Grace, Not by Works; The Sabbath and the Lord's Day
+
+## 228 The Edenic Covenant
+def: The Edenic covenant is God's arrangement with Adam in innocence: man was to fill the earth, have dominion over it, tend the garden, eat freely of its trees, and not eat of the tree of the knowledge of good and evil, on pain of death. It was conditional and was broken by man's sin.
+main: Genesis 1:26-30; Genesis 2:15-17
+word: H7287 | Genesis 1:28 | radah, to rule, have dominion. Have dominion over the fish of the sea.
+word: H6680 | Genesis 2:16 | tsavah, to command. The LORD God commanded the man.
+ot: Genesis 1:26-31; Genesis 2:8-17; Psalm 8:4-8; Hosea 6:7
+nt: Romans 5:12-14; 1 Corinthians 15:22; Hebrews 2:6-9
+[F] Be fruitful and rule | Genesis 1:28
+God blessed man to multiply, fill the earth, subdue it and have dominion.
+[F] One prohibition | Genesis 2:16-17
+Free to eat of every tree, but not of the tree of the knowledge of good and evil.
+[I] Work in the garden | Genesis 2:15
+Man was to dress and keep the garden, meaningful work before the fall.
+[I] Death as the penalty | Genesis 2:17
+God warned, In the day that thou eatest thereof thou shalt surely die. Disobedience would bring death.
+[A] Restored through the last Adam | Hebrews 2:6-9; Psalm 8:4-6
+Man's dominion was lost, but we see Jesus crowned with glory and honour; through Him man's intended rule will be restored.
+ex: Adam named the animals as one with authority (Genesis 2:19). Hosea says Israel like men (or like Adam) transgressed the covenant (Hosea 6:7).
+wrong: Dominion means man may abuse creation. | Genesis 2:15; Psalm 24:1
+fix: The earth is the LORD's; man rules as a steward to dress and keep it.
+wrong: God was unfair to test Adam. | Genesis 2:16; James 1:13
+fix: The command was simple and the provision generous. Adam chose to disobey.
+apply: Care for God's creation as His steward, and obey His word even in small things.
+end: The Edenic covenant shows God's goodness and man's failure. Christ will restore what Adam lost.
+see: 219, 229, 236
+lessons: Creation in Six Days
+
+## 229 The Adamic Covenant
+def: The Adamic covenant is God's word to Adam, Eve and the serpent after the fall. It pronounced the curse on the serpent, pain for the woman, toil and death for the man, and the cursed ground, but also gave the first promise of a Redeemer, the seed of the woman who would crush the serpent's head. It remains in force until the curse is lifted.
+main: Genesis 3:14-19
+word: H779 | Genesis 3:17 | arar, to curse. Cursed is the ground for thy sake.
+word: H2233 | Genesis 3:15 | zera, seed, offspring. Between thy seed and her seed.
+ot: Genesis 3:14-24; Isaiah 7:14
+nt: Romans 5:12; Romans 8:20-22; Romans 16:20; Galatians 4:4; 1 Timothy 2:14-15; Hebrews 2:14; Revelation 22:3
+[F] The curse | Genesis 3:17-19
+Thorns, sweat, toil, and returning to dust became man's lot.
+[F] The first gospel | Genesis 3:15
+The seed of the woman would bruise the serpent's head, while His heel was bruised.
+[I] The woman's sorrow | Genesis 3:16
+God told the woman that her sorrow in childbirth would be multiplied and her relationship with her husband marked by strain.
+[I] Creation under the curse | Romans 8:20-22
+The whole creation groans under bondage, waiting for deliverance.
+[A] Fulfilled in Christ | Galatians 4:4; Hebrews 2:14; Revelation 22:3
+Christ, made of a woman, destroyed the devil's power through death. In the end there shall be no more curse.
+ex: God clothed Adam and Eve with coats of skins (Genesis 3:21), the first hint of a covering sacrifice.
+wrong: The curse means life has no hope. | Genesis 3:15; Romans 8:20-21
+fix: Creation was subjected in hope, and the promise of the Seed was given with the curse.
+wrong: The seed of the woman is a general idea about mankind. | Galatians 3:16; Galatians 4:4
+fix: Scripture points to one Seed, Christ, born of a woman.
+apply: When life feels cursed, remember God's promise in the same chapter, fulfilled in Christ.
+end: The Adamic covenant explains the world's pain and holds out the first promise of the Saviour.
+see: 81, 228, 236
+lessons: How to Be Saved
+
+## 230 The Noahic Covenant
+def: The Noahic covenant is God's unconditional promise to Noah, his descendants and every living creature never again to destroy the earth by a flood, sealed with the rainbow. It also established the order of seasons, permission to eat meat, and human government with capital punishment for murder.
+main: Genesis 8:20-22; Genesis 9:1-17
+word: H1285 | Genesis 9:9 | beriyth, a covenant, a binding agreement. I establish my covenant with you.
+word: H7198 | Genesis 9:13 | qesheth, a bow. I do set my bow in the cloud.
+ot: Genesis 8:20-22; Genesis 9:1-17; Isaiah 54:9
+nt: Matthew 24:37-39; 1 Peter 3:20; 2 Peter 3:5-7
+[F] No more flood | Genesis 9:11
+Neither shall there any more be a flood to destroy the earth.
+[F] The rainbow | Genesis 9:13-16
+God set His bow in the cloud as a token of the covenant, and said He would look on it and remember His promise.
+[I] Seasons continue | Genesis 8:22
+While the earth remains, seedtime and harvest, cold and heat, summer and winter, day and night shall not cease.
+[I] Life protected | Genesis 9:5-6
+Man's blood is precious; murder is punished because man is in God's image.
+[A] Fire next time | 2 Peter 3:6-7; Isaiah 54:9
+The world that then was perished by water; the heavens and earth now are reserved unto fire. God keeps His flood promise and still judges.
+ex: Noah built an altar after the flood, and God smelled a sweet savour (Genesis 8:20-21).
+wrong: The flood was only local. | Genesis 7:19-23; Genesis 9:11
+fix: God promised never again to destroy the earth by a flood; local floods still happen, so the promise refers to a worldwide flood.
+wrong: The rainbow is just a symbol for human causes. | Genesis 9:13
+fix: God gave it as His own token of His covenant.
+apply: When you see a rainbow, thank God for His faithfulness, and remember judgment is coming by fire.
+end: God's covenant with Noah still holds. His faithfulness to it is a pledge of His faithfulness to all His promises.
+see: 221, 231, 236
+lessons: The Old Testament Story
+
+## 231 The Abrahamic Covenant
+def: The Abrahamic covenant is God's unconditional and everlasting covenant with Abraham, promising him a great nation, the land of Canaan for ever, and blessing to all families of the earth through his seed. It is the foundation of God's program for Israel and of blessing to the Gentiles through Christ.
+main: Genesis 12:1-3; Genesis 15:18; Genesis 17:7-8
+word: H1285 | Genesis 17:7 | beriyth, covenant. I will establish my covenant between me and thee.
+word: H5769 | Genesis 17:7 | owlam, everlasting. For an everlasting covenant.
+ot: Genesis 12:1-3; Genesis 13:14-17; Genesis 15:1-21; Genesis 17:1-21; Genesis 22:15-18; Psalm 105:8-11
+nt: Luke 1:72-73; Acts 3:25; Romans 4:13-16; Galatians 3:6-9; Galatians 3:16-18; Hebrews 6:13-18
+[F] Three promises | Genesis 12:2-3; Genesis 12:7
+A great nation, a land, and blessing to all families of the earth.
+[F] Everlasting | Genesis 17:7-8
+An everlasting covenant and the land of Canaan for an everlasting possession.
+[I] Unconditional | Genesis 15:9-18
+God alone passed between the pieces while Abraham slept; the covenant rests on God's oath.
+[I] Blessing to Gentiles | Galatians 3:8; Galatians 3:16
+The gospel was preached to Abraham: In thee shall all nations be blessed, through his Seed, Christ.
+[A] Land, seed and blessing developed | Deuteronomy 30:1-5; 2 Samuel 7:12-16; Jeremiah 31:31-34
+The land promise is expanded in the Land covenant, the seed promise in the Davidic covenant, the blessing promise in the New covenant.
+ex: God showed Abraham the stars (Genesis 15:5). God repeated the covenant to Isaac and Jacob (Genesis 26:3-4; Genesis 28:13-14).
+wrong: The covenant was cancelled when Israel sinned. | Psalm 105:8-10; Hebrews 6:17-18
+fix: It is everlasting and confirmed by God's oath.
+wrong: The land promise is only heaven. | Genesis 15:18; Genesis 17:8
+fix: God named the land and its borders; heaven is not from the river of Egypt to the Euphrates.
+apply: Trust God's oath-bound promises; He has never broken a word to Abraham's seed or to you.
+end: The Abrahamic covenant is the backbone of Bible prophecy and the channel of blessing to the world through Christ.
+see: 222, 233, 208
+lessons: God Has Not Cast Away Israel
+
+## 232 The Mosaic Covenant
+def: The Mosaic covenant is the conditional covenant God made with Israel at Sinai, giving the law with blessings for obedience and curses for disobedience. It governed Israel's national life, worship and priesthood, revealed sin, and pointed to Christ. It was temporary and has been replaced by the new covenant.
+main: Exodus 19:5-8; Exodus 24:3-8; Deuteronomy 28:1-2; Deuteronomy 28:15
+word: H1285 | Exodus 19:5 | beriyth, covenant. If ye will obey my voice indeed, and keep my covenant.
+word: H5459 | Exodus 19:5 | segullah, special possession, translated peculiar treasure.
+ot: Exodus 19:3-8; Exodus 20:1-17; Exodus 24:3-8; Exodus 31:13; Leviticus 26:3-46; Deuteronomy 28:1-68
+nt: John 1:17; Romans 10:4; 2 Corinthians 3:6-14; Galatians 3:17-25; Hebrews 8:6-13; Hebrews 9:15-22
+[F] If ye will obey | Exodus 19:5
+The covenant depended on Israel's obedience: blessing if they obeyed, curses if they did not.
+[F] Sealed with blood | Exodus 24:7-8
+Moses read the book of the covenant, the people promised obedience, and he sprinkled the blood of the covenant on them.
+[I] Blessings and curses | Deuteronomy 28:1-2; Deuteronomy 28:15
+Obedience brought blessing in the land; disobedience brought defeat and exile.
+[I] A ministration of condemnation | 2 Corinthians 3:7-9
+Glorious, yet it ministered death because it could not give life.
+[A] Temporary | Galatians 3:19; Hebrews 8:13
+It was added till the Seed should come, and the new covenant makes the first old.
+ex: Israel promised, All that the LORD hath said will we do, and almost at once made the golden calf (Exodus 24:7; Exodus 32).
+wrong: The Mosaic covenant is the same as the Abrahamic. | Galatians 3:17-18
+fix: The law came 430 years after and cannot disannul the promise; one is conditional, the other unconditional.
+wrong: Christians are under the Mosaic covenant. | Hebrews 8:13; Romans 6:14
+fix: Believers are under grace and the new covenant in Christ's blood.
+apply: Learn from Israel's failure that we cannot keep God's law in our own strength, and trust Christ.
+end: The Mosaic covenant was holy but temporary. It prepared the way for a better covenant.
+see: 223, 235, 227
+lessons: Saved by Grace, Not by Works
+
+## 233 The Land Covenant
+def: The Land covenant (sometimes called the Palestinian covenant) in Deuteronomy 29-30 confirms Israel's right to the land promised to Abraham. It foretells Israel's scattering for disobedience and their regathering, repentance, restoration to the land and prosperity in the last days. It is unconditional as to final fulfilment.
+main: Deuteronomy 30:1-10
+word: H7725 | Deuteronomy 30:3 | shuwb, to turn back, return. The LORD thy God will turn thy captivity.
+word: H3423 | Deuteronomy 30:5 | yarash, to take possession, inherit, translated possessed.
+ot: Genesis 15:18; Deuteronomy 29:1; Deuteronomy 30:1-10; Ezekiel 16:60-63; Ezekiel 36:24-28; Ezekiel 37:21-25; Amos 9:14-15
+nt: Luke 21:24; Acts 1:6-7; Romans 11:26-27
+[F] The land given | Deuteronomy 30:5; Genesis 15:18
+God will bring Israel into the land their fathers possessed.
+[F] Scattered and gathered | Deuteronomy 30:3-4
+Even if driven to the outmost parts of heaven, God will gather them.
+[I] A circumcised heart | Deuteronomy 30:6
+God will circumcise their heart to love Him, a promise linked with the new covenant.
+[I] Fulfilled at Christ's return | Ezekiel 36:24-28; Amos 9:15
+God says He will plant them upon their land, and they shall no more be pulled up. This awaits Christ's return.
+[A] Distinct from Sinai | Deuteronomy 29:1
+These are the words of the covenant beside the covenant which He made with them in Horeb. Israel's enjoyment of the land depended on obedience, but their ownership rests on God's promise.
+ex: Israel was exiled to Assyria and Babylon and later scattered by Rome, as Moses warned (Deuteronomy 28:64).
+wrong: Israel lost the land promise for ever by sin. | Deuteronomy 30:1-5; Amos 9:15
+fix: God foretold both the scattering and the regathering.
+wrong: The land promise has been fulfilled and ended. | Amos 9:15; Ezekiel 37:25
+fix: Israel will dwell there for ever, never to be pulled up, which has not yet happened.
+apply: Watch God's faithfulness to Israel's land promises, and pray for Jerusalem's peace.
+end: The Land covenant guarantees Israel's place in God's land under Messiah.
+see: 231, 208, 234
+lessons: God Has Not Cast Away Israel
+
+## 234 The Davidic Covenant
+def: The Davidic covenant is God's unconditional promise to David of an everlasting house, throne and kingdom. It is fulfilled in Jesus Christ, the Son of David, who will sit on David's throne and reign over Israel and the world in the millennial kingdom and for ever.
+main: 2 Samuel 7:12-16; Psalm 89:3-4; Luke 1:31-33
+word: H3678 | 2 Samuel 7:13 | kicce, a seat of honour, throne. I will stablish the throne of his kingdom for ever.
+word: H1004 | 2 Samuel 7:16 | bayith, a house, household, dynasty. Thine house and thy kingdom shall be established for ever.
+ot: 2 Samuel 7:8-17; 1 Chronicles 17:11-14; Psalm 89:3-4; Psalm 89:28-37; Isaiah 9:6-7; Jeremiah 23:5-6; Jeremiah 33:17-21; Ezekiel 37:24-25; Amos 9:11
+nt: Matthew 1:1; Luke 1:31-33; Acts 2:29-36; Acts 15:15-17; Romans 1:3; Revelation 3:7; Revelation 22:16
+[F] Throne for ever | 2 Samuel 7:16
+Thy throne shall be established for ever. David's line will never fail.
+[F] Fulfilled in Jesus | Luke 1:32-33
+God shall give Him the throne of His father David, and of His kingdom there shall be no end.
+[I] Chastened but not cast off | 2 Samuel 7:14-15; Psalm 89:30-34
+Sin in David's line brought chastening, but God would not take His mercy away.
+[I] The tabernacle of David | Amos 9:11; Acts 15:16-17
+God will build again the tabernacle of David that is fallen down.
+[A] Throne in heaven and on earth | Acts 2:30-36; Revelation 3:21; Matthew 25:31
+Christ is now exalted at the Father's right hand on His Father's throne; He will sit on His own throne of glory, David's throne, at His return. Many dispensational teachers keep these distinct.
+ex: Peter preached that God swore to David to raise up Christ to sit on his throne (Acts 2:30). Jesus is called the root and offspring of David (Revelation 22:16).
+wrong: The Davidic covenant is fulfilled by Christ ruling the church now. | Luke 1:32-33; Matthew 25:31
+fix: Christ will reign over the house of Jacob on David's throne when He comes in glory.
+wrong: David's line ended, so the promise failed. | Matthew 1:1; Luke 1:32
+fix: The promise lives in Jesus, the Son of David, who lives for ever.
+apply: Worship Jesus as the promised King, and trust that every promise to David will be kept.
+end: God promised David an everlasting King. Jesus is that King, and His kingdom is coming.
+see: 45, 211, 39
+lessons: The Thousand-Year Reign of Christ
+
+## 235 The New Covenant
+def: The New covenant, promised to Israel in Jeremiah 31, is God's unconditional covenant to write His law on hearts, forgive sins, and give a full knowledge of Him. It was ratified by Christ's blood. The church shares its spiritual blessings now, and Israel will receive it nationally when Christ returns.
+main: Jeremiah 31:31-34; Luke 22:20; Hebrews 8:6-13
+word: H2319 | Jeremiah 31:31 | chadash, new. I will make a new covenant with the house of Israel.
+word: G1242 | Hebrews 8:8 | diatheke, covenant, testament. A new covenant with the house of Israel.
+word: G2537 | Hebrews 8:8 | kainos, new in quality. A new covenant.
+ot: Jeremiah 31:31-34; Jeremiah 32:40; Ezekiel 36:25-28; Ezekiel 37:26
+nt: Matthew 26:28; Luke 22:20; Romans 11:26-27; 1 Corinthians 11:25; 2 Corinthians 3:6; Hebrews 8:6-13; Hebrews 9:15; Hebrews 10:15-18; Hebrews 12:24; Hebrews 13:20
+[F] In His blood | Luke 22:20
+This cup is the new testament in my blood, which is shed for you.
+[F] Sins remembered no more | Jeremiah 31:34; Hebrews 10:17
+God promises, their sins and iniquities will I remember no more. Forgiveness under the new covenant is complete.
+[I] Law in the heart | Jeremiah 31:33; Ezekiel 36:26-27
+God promises to write His law in their hearts and to put His Spirit within them, causing them to walk in His statutes.
+[I] A better covenant | Hebrews 8:6
+Christ is Mediator of a better covenant, established upon better promises.
+[A] Israel and the church | Jeremiah 31:31; Romans 11:27; 2 Corinthians 3:6
+The covenant is made with Israel and Judah and will be fulfilled to them at Christ's return. Paul calls believers able ministers of the new testament, so the church enjoys its spiritual blessings now through Christ's blood.
+ex: Jesus instituted the Lord's Supper with the words of the new covenant (Matthew 26:28).
+wrong: The new covenant is only for Israel, so the church has no part. | 2 Corinthians 3:6; 1 Corinthians 11:25
+fix: Paul ministered the new testament and the church remembers the blood of the new testament.
+wrong: The church has replaced Israel in the new covenant. | Romans 11:26-27; Jeremiah 31:35-36
+fix: God will still take away Israel's sins as a nation, as surely as the sun shines.
+apply: Remember the new covenant at the Lord's Supper, and live by the Spirit God has given within.
+end: The new covenant is God's final answer to sin: forgiveness, a new heart and Himself.
+see: 48, 145, 236
+lessons: The Lord's Supper; God Has Not Cast Away Israel
+
+## 236 The Fulfilment of God's Covenants
+def: All God's covenants find their fulfilment in Jesus Christ. The conditional covenants exposed man's failure; the unconditional covenants with Abraham, the land, David and the new covenant will all be completely fulfilled, partly now and fully at Christ's return and in the eternal state, proving God's faithfulness.
+main: 2 Corinthians 1:20; Romans 15:8; Hebrews 6:17-18
+word: G3483 | 2 Corinthians 1:20 | nai, yes. All the promises of God in Him are yea.
+word: G281 | 2 Corinthians 1:20 | amen, truly, so be it. And in Him Amen.
+ot: Numbers 23:19; Joshua 21:45; Psalm 89:34; Psalm 105:8-10; Isaiah 55:3
+nt: Luke 1:68-73; Romans 11:29; Romans 15:8; 2 Corinthians 1:20; Galatians 3:16; Hebrews 6:13-18; Hebrews 13:20; Revelation 21:3
+[F] God keeps His word | Joshua 21:45; Numbers 23:19
+There failed not ought of any good thing which the LORD had spoken.
+[F] Yes in Christ | 2 Corinthians 1:20
+Paul says all the promises of God in Christ are yea, and in Him Amen, unto the glory of God by us.
+[I] Confirming the promises to the fathers | Romans 15:8
+Paul says Jesus Christ was a minister of the circumcision to confirm the promises made unto the fathers.
+[I] Immutable counsel | Hebrews 6:17-18
+God confirmed His promise by an oath, so by two immutable things we have strong consolation.
+[A] Already and not yet | Luke 1:68-73; Romans 11:26-27; Revelation 21:3
+Zacharias praised God for remembering His covenant in sending Christ; Israel's national salvation and the eternal dwelling of God with men are still ahead.
+ex: Solomon praised God that not one word had failed of all His good promise by Moses (1 Kings 8:56).
+wrong: God's covenants with Israel have been cancelled. | Psalm 89:34; Romans 11:29
+fix: My covenant will I not break. His gifts and calling are without repentance.
+wrong: All the covenants are already completely fulfilled. | Acts 3:19-21; Romans 11:26
+fix: Times of restitution and Israel's salvation are still future.
+apply: Rest your hope on God's unbreakable promises, and praise Him for keeping every word in Christ.
+end: Every covenant points to Christ and will be fulfilled. God's faithfulness is the believer's anchor.
+see: 231, 234, 235
+lessons: God Has Not Cast Away Israel
