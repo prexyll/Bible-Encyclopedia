@@ -2596,6 +2596,272 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "world-love",
+      "title": "Love not the world",
+      "primary": "1 John 2:15-17",
+      "related": [
+        "Romans 12:2",
+        "John 17:14-16"
+      ],
+      "explanation": "John contrasts desires belonging to the present world with doing God's will. Separation concerns sinful values, not withdrawal from all human contact.",
+      "topic": "Separation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "renewed-mind",
+      "title": "Transformation through a renewed mind",
+      "primary": "Romans 12:1-2",
+      "related": [
+        "Ephesians 4:22-24"
+      ],
+      "explanation": "Paul appeals to God's mercies as the basis for presenting ourselves to God and resisting conformity to the world.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "moses-choice",
+      "title": "Choosing faithfulness over temporary pleasure",
+      "primary": "Hebrews 11:24-26",
+      "related": [
+        "Exodus 2:11-15"
+      ],
+      "explanation": "Moses chose identification with God's people over the privileges of Pharaoh's household. Hebrews contrasts temporary pleasure with lasting reward.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "unequal-yoke",
+      "title": "The unequal yoke",
+      "primary": "2 Corinthians 6:14-18",
+      "related": [
+        "1 Corinthians 5:9-10"
+      ],
+      "explanation": "Paul warns against partnerships that compromise allegiance to God. The passage concerns spiritual fidelity, not racial or ethnic separation.",
+      "topic": "Separation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "body-temple",
+      "title": "Glorifying God in the body",
+      "primary": "1 Corinthians 6:19-20",
+      "related": [
+        "Romans 12:1"
+      ],
+      "explanation": "Paul grounds bodily holiness in the indwelling Spirit and Christ's purchase of believers. The immediate context concerns sexual immorality.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "weaker-brother",
+      "title": "Liberty and the weaker brother",
+      "primary": "1 Corinthians 8:9-13",
+      "related": [
+        "Romans 14:13-21"
+      ],
+      "explanation": "Christian liberty must be exercised with love. Paul is willing to surrender a permissible practice rather than cause another believer to stumble.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "bridle-tongue",
+      "title": "The power of the tongue",
+      "primary": "James 3:2-10",
+      "related": [
+        "Proverbs 18:21",
+        "Ephesians 4:29"
+      ],
+      "explanation": "James compares speech to a bit, rudder and fire. Small words can have great consequences; blessing God is inconsistent with cursing people made in His likeness.",
+      "topic": "Speech",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "wisdom-above",
+      "title": "Wisdom from above",
+      "primary": "James 3:13-18",
+      "related": [
+        "Proverbs 9:10"
+      ],
+      "explanation": "James contrasts envy and strife with wisdom characterized by purity, peace, gentleness and mercy. True wisdom is demonstrated in conduct.",
+      "topic": "Wisdom",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "enoch-walk",
+      "title": "Enoch walked with God",
+      "primary": "Genesis 5:21-24",
+      "related": [
+        "Hebrews 11:5-6"
+      ],
+      "explanation": "Genesis records Enoch's walk with God, and Hebrews connects his testimony with faith. His translation is exceptional, not a promise that believers avoid physical death.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "obedience-sacrifice",
+      "title": "Obedience rather than sacrifice",
+      "primary": "1 Samuel 15:22-23",
+      "related": [
+        "Psalm 51:16-17"
+      ],
+      "explanation": "Samuel rebukes Saul for substituting sacrifice for obedience to God's command. Religious activity cannot excuse deliberate disobedience.",
+      "topic": "Obedience",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "wilderness-route",
+      "title": "God leads Israel by another route",
+      "primary": "Exodus 13:17-18",
+      "related": [
+        "Exodus 14:13-14"
+      ],
+      "explanation": "God leads Israel away from the shorter route because of the prospect of war and their possible return to Egypt. The account illustrates His knowledge of their condition.",
+      "topic": "Providence",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "money-love",
+      "title": "The danger of loving money",
+      "primary": "1 Timothy 6:6-10",
+      "related": [
+        "Hebrews 13:5",
+        "Luke 12:15"
+      ],
+      "explanation": "Paul contrasts contentment with the desire to become rich. The warning concerns love of money rather than money itself.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "fear-wisdom",
+      "title": "The beginning of wisdom",
+      "primary": "Proverbs 9:10",
+      "related": [
+        "Proverbs 1:7",
+        "Proverbs 3:7"
+      ],
+      "explanation": "Reverence for the Lord is foundational to biblical wisdom. It challenges self-sufficiency and encourages departure from evil.",
+      "topic": "Wisdom",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "heart-defilement",
+      "title": "What defiles a person",
+      "primary": "Matthew 15:18-20",
+      "related": [
+        "Mark 7:20-23"
+      ],
+      "explanation": "Jesus locates moral defilement in the evil proceeding from the heart rather than merely in external ritual observance.",
+      "topic": "Sin",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "honour-humility",
+      "title": "Humility before honour",
+      "primary": "Proverbs 18:12",
+      "related": [
+        "Proverbs 15:33",
+        "Proverbs 22:4"
+      ],
+      "explanation": "Proverbs contrasts pride preceding destruction with humility preceding honour. The principle commends teachability rather than self-exaltation.",
+      "topic": "Humility",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "virtuous-woman",
+      "title": "Character of the virtuous woman",
+      "primary": "Proverbs 31:25-31",
+      "related": [
+        "Proverbs 31:10-20"
+      ],
+      "explanation": "The poem praises strength, wisdom, diligence, kindness and fear of the Lord. Its emphasis is character rather than outward charm.",
+      "topic": "Family",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "growing-love",
+      "title": "Increasing love toward others",
+      "primary": "1 Thessalonians 3:12-13",
+      "related": [
+        "John 13:34-35"
+      ],
+      "explanation": "Paul prays that love will abound toward fellow believers and all people, connecting this growth with holiness before God.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "restore-meekness",
+      "title": "Restoring a fallen believer",
+      "primary": "Galatians 6:1-2",
+      "related": [
+        "James 5:19-20"
+      ],
+      "explanation": "Paul calls spiritual believers to restore someone overtaken in a fault with meekness and awareness of their own vulnerability.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "good-thoughts",
+      "title": "Directing the mind toward good things",
+      "primary": "Philippians 4:8-9",
+      "related": [
+        "Psalm 19:14"
+      ],
+      "explanation": "Paul urges attention to truth, purity and virtue, followed by practicing what has been learned.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "serpent-question",
+      "title": "The serpent challenges God's word",
+      "primary": "Genesis 3:1-6",
+      "related": [
+        "Genesis 2:16-17",
+        "2 Corinthians 11:3"
+      ],
+      "explanation": "The serpent questions and contradicts God's command. The narrative shows how deception and desire contribute to disobedience without specifying the fruit's species.",
+      "topic": "Fall",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
