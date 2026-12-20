@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const base='9a12a3e99fdaada99312a2bae87cc6dbe14b96f6';
+test('v99 data, lesson renderers, prophecy system, artwork, typography and palettes are preserved',()=>{
+  assert.equal(execFileSync('git',['diff','--name-only',base,'--','db','data'],{encoding:'utf8'}).trim(),'');
+  for(const f of ['js/timeline.js','js/prophecy.js','js/theology.js','js/study.js','js/core.js','js/art.js','js/scenes.js','css/app.css','css/themes.css','js/themes.js'])
+    assert.equal(fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}).replaceAll('\r\n','\n'),f);
+});
+test('permanent plan retains every phase and detailed future requirements without implementing their content',()=>{
+  const plan=fs.readFileSync('PLAN.md','utf8');for(let n=1;n<=14;n++)assert.ok(plan.includes('Phase '+n+':'),'Phase '+n);
+  for(const required of ['annual calendar boundary rule','50 entries per page','Ferdinand Magellan as a Jesuit','Isaac Nathan ben Kalonymus','Return to the exact slide'])assert.ok(plan.includes(required),required);
+});
+
+test('desktop-only scope supersedes mobile presentation layouts',()=>{
+  const plan=fs.readFileSync('PLAN.md','utf8');assert.ok(plan.includes('Latest owner scope — desktop teaching only'));
+  const css=fs.readFileSync('css/teaching.css','utf8');assert.ok(!css.includes('@media(max-width:700px)'));
+});
+
+test('desktop eligibility blocks phones/tablets while allowing mouse/trackpad laptops',()=>{
+  const prefix=fs.readFileSync('js/teaching-reader.js','utf8').split('const TeachingReader')[0];
+  const eligible=(navigator,fine)=>new Function('navigator','matchMedia',prefix+';return teachingDesktopAvailable();')(navigator,()=>({matches:fine}));
+  assert.equal(eligible({userAgent:'Windows NT Chrome',platform:'Win32',maxTouchPoints:0},true),true);
+  assert.equal(eligible({userAgent:'Windows NT Chrome',platform:'Win32',maxTouchPoints:5},true),true);
+  assert.equal(eligible({userAgent:'Android Chrome',platform:'Linux',maxTouchPoints:5},true),false);
+  assert.equal(eligible({userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:5},true),false);
+  assert.equal(eligible({userAgent:'Windows NT Chrome',platform:'Win32',maxTouchPoints:1},false),false);
+});

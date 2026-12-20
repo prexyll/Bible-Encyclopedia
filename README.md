@@ -27,14 +27,14 @@ computer and on a phone, upright (portrait) or sideways (landscape).
 - **Prophecy**: 50 animated drawings, 237 steps, with verses, dates
   and the teaching view. Also one end-times chart.
 - **Bible**: KJV, Ang Dating Biblia, Bugna. Compare all three.
-  Tap a verse for cross references, prophecy, lessons and notes.
+  Tap a verse for cross references, prophecy and lessons.
 - **Links**: 19,671 MySword cross references and about 376,000 from the
   Treasury of Scripture Knowledge, as a moving map.
 - **History stories**: Jewish revolts and Masada, church fathers, how we
   got our Bible, and how the Roman Catholic Church, Islam and the
   Pentecostals began. Also how the King James Bible was checked, and how
   the Adventists, Jehovah's Witnesses, Hinduism and Buddhism began.
-- **Calendar, terms, Hebrew and Greek, lessons, people, notes, search.**
+- **Calendar, terms, Hebrew and Greek, lessons, people, search.**
 
 ## Data
 
@@ -68,3 +68,10 @@ picture again to zoom back, Antiochus as a shadow only.
 The original v87 prophecy system is restored exactly. Retained changes are the five global themes and saved preference, the Back button on the right of the shared lesson header, and removal of My Notes and Bookmarks. All original content, 285 theology lessons, illustrations, fonts, translations, word studies and language support remain unchanged.
 
 Open `index.html` directly; no server, launcher or install is needed. See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the exact scope and verification commands, and [PERFORMANCE_RESULTS.md](PERFORMANCE_RESULTS.md) for measured comparisons. This separate review branch must not be merged to main before owner approval.
+
+
+## Current development: full-screen teaching (Phases 2 and 3)
+
+The separate `codex/fullscreen-teaching-mode` branch adds desktop/laptop-only native/expanded full-screen, a movable teaching toolbar, temporary Return to Lesson state, independent 24–64 pt teaching text (32 pt default), graphical zoom and measured reading screens. Mobile teaching controls are hidden; existing mobile Bible/lesson browsing stays unchanged. Normal typography, the original prophecy system, all five themes and all existing content remain intact. Later roadmap phases are recorded in PLAN.md and are not implemented.
+
+See [TEACHING_MODE.md](TEACHING_MODE.md) for usage, restoration architecture, known behavior and Windows PowerShell testing instructions. See [TEACHING_RESULTS.md](TEACHING_RESULTS.md) for verification evidence. Do not merge or deploy this branch before owner local testing and approval.

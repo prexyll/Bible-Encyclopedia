@@ -1,15 +1,15 @@
-// Three alternating trials against v87. Browser tooling is for development only.
+// Three alternating trials against approved v99. Browser tooling is for development only.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium,root,baseline,output,frame,fileURL,launchOptions} from './browser-support.mjs';
 const browser=await chromium.launch(launchOptions),raw=[];
 const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
 try{
- for(const mobile of [false,true])for(let trial=0;trial<3;trial++)for(const [version,dir]of [['v87',baseline],['restored',root]]){
-  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:1000},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
+ for(const slowLaptop of [false,true])for(let trial=0;trial<3;trial++)for(const [version,dir]of [['v99',process.env.V99_ROOT||'/tmp/bible-v99'],['teaching',root]]){
+  const context=await browser.newContext({viewport:slowLaptop?{width:1366,height:768}:{width:1440,height:1000},isMobile:false,hasTouch:false,reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage(),cdp=await context.newCDPSession(page),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await cdp.send('Emulation.setCPUThrottlingRate',{rate:mobile?6:1});await cdp.send('Performance.enable');
+  await cdp.send('Emulation.setCPUThrottlingRate',{rate:slowLaptop?6:1});await cdp.send('Performance.enable');
   const t=performance.now();await page.goto(fileURL(dir)+'#/time');await page.locator('#chart .arc').first().waitFor();await frame(page);
   const initialMs=performance.now()-t;
   const metrics=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
@@ -37,18 +37,18 @@ try{
   });
   const end=await metrics();await cdp.send('HeapProfiler.collectGarbage');const retained=await metrics(),after=await cdp.send('Memory.getDOMCounters');
   let themeSwitchMs=null;
-  if(version==='restored')themeSwitchMs=await page.evaluate(()=>{
+  if(version==='teaching')themeSwitchMs=await page.evaluate(()=>{
     const t=performance.now();for(let i=0;i<20;i++){applyTheme(i%2?'olive':'navy');getComputedStyle(document.documentElement).getPropertyValue('--bg');}return(performance.now()-t)/20;
   });
-  const row={version,profile:mobile?'phone-6x':'desktop',trial,initialMs,themeSwitchMs,taskMs:(end.TaskDuration-start.TaskDuration)*1000,heapMB:retained.JSHeapUsedSize/1048576,listenersBefore:before.jsEventListeners,listenersAfter:after.jsEventListeners,nodesAfter:after.nodes,errors};
+  const row={version,profile:slowLaptop?'laptop-6x':'desktop',trial,initialMs,themeSwitchMs,taskMs:(end.TaskDuration-start.TaskDuration)*1000,heapMB:retained.JSHeapUsedSize/1048576,listenersBefore:before.jsEventListeners,listenersAfter:after.jsEventListeners,nodesAfter:after.nodes,errors};
   for(const [k,v]of Object.entries(timings))row[k+'Ms']=median(v);
   raw.push(row);console.log(JSON.stringify(row));await context.close();
  }
  const summary=[];
- for(const profile of ['desktop','phone-6x'])for(const version of ['v87','restored']){
+ for(const profile of ['desktop','laptop-6x'])for(const version of ['v99','teaching']){
   const rows=raw.filter(r=>r.profile===profile&&r.version===version),s={profile,version};
   for(const k of ['initialMs','lessonMs','bibleMs','timelineMs','panMs','zoomMs','clickMs','themeSwitchMs','taskMs','heapMB','listenersBefore','listenersAfter','nodesAfter'])s[k]=rows[0][k]===null?null:median(rows.map(r=>r[k]));summary.push(s);
  }
- await fs.mkdir(output,{recursive:true});await fs.writeFile(path.join(output,'performance-results.json'),JSON.stringify({browser:browser.version(),note:'Three local alternating Chrome trials. file:// loading, reduced motion; 6x CPU throttling simulates a slower phone, not physical phone measurements. Task duration covers identical 18-route and pan/zoom/connection workloads; theme switching is measured separately. GC runs before retained heap/listener readings. No CI hardware equivalence claim.',raw,summary},null,2));
+ await fs.mkdir(output,{recursive:true});await fs.writeFile(path.join(output,'performance-results.json'),JSON.stringify({browser:browser.version(),note:'Three local alternating Chrome trials. file:// loading, reduced motion; 6x CPU throttling simulates a slower laptop, not physical phone measurements. Task duration covers identical 18-route and pan/zoom/connection workloads; theme switching is measured separately. GC runs before retained heap/listener readings. No CI hardware equivalence claim.',raw,summary},null,2));
  console.log('SUMMARY '+JSON.stringify(summary));if(raw.some(r=>r.errors.length))throw Error('Browser errors');
 }finally{await browser.close();}

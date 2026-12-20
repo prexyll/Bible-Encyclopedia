@@ -138,7 +138,7 @@ function linkOverview(el) {
   }
   const pick = b => { sel = +b; $$('#wb button').forEach(x => x.toggleAttribute('aria-current', +x.dataset.b === sel)); play(); };
   $('#wb').onclick = e => { if (e.target.dataset.b) { pick(e.target.dataset.b); cv.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); } }; $('#wall').onclick = () => pick(0); $('#winfo').onclick = e => { if (e.target.dataset.b) pick(e.target.dataset.b); };
-  cv.onclick = e => { const r = cv.getBoundingClientRect(); if (e.clientY - r.top < H - 60) return; const p = (e.clientX - r.left - 6) / (W - 12) * starts[66], i = BIBLE_BOOKS.findIndex((_, i) => p < starts[i + 1]); if (i >= 0) pick(sel === i + 1 ? 0 : i + 1); };
+  cv.onclick = e => { const r = cv.getBoundingClientRect(); if ((e.clientY - r.top) * H / r.height < H - 60) return; const p = ((e.clientX - r.left) * W / r.width - 6) / (W - 12) * starts[66], i = BIBLE_BOOKS.findIndex((_, i) => p < starts[i + 1]); if (i >= 0) pick(sel === i + 1 ? 0 : i + 1); };
   const ro = new ResizeObserver(() => { const w = cv.clientWidth; if (w === W || !w) return; W = w; H = Math.min(440, Math.max(240, W * .48)); const d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px'; g.setTransform(d, 0, 0, d, 0, 0); requestAnimationFrame(play); }); ro.observe(cv);
   return () => { ro.disconnect(); cancelAnimationFrame(raf); };
 }

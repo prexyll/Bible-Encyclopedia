@@ -1,3 +1,5 @@
+> Historical v99 restoration record. v99 is now the approved main baseline. Current owner-authorized Phases 2 and 3 are developed separately on `codex/fullscreen-teaching-mode`; see TEACHING_MODE.md and the current roadmap in PLAN.md. Statements below about features being unimplemented refer to v99.
+
 # Theme and prophecy restoration — v99
 
 Branch: `codex/theme-and-prophecy-upgrade`.

@@ -1,0 +1,46 @@
+name: Full-screen teaching regression
+on:
+  push:
+    branches: [codex/fullscreen-teaching-mode]
+permissions:
+  contents: read
+jobs:
+  teaching:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Approved comparison checkouts and v99 tests
+        run: |
+          git worktree add /tmp/bible-v87 a167aecc82943155b3c226380569873f5ce9cb19
+          git worktree add /tmp/bible-v99 9a12a3e99fdaada99312a2bae87cc6dbe14b96f6
+          cd /tmp/bible-v99
+          node --test tests/*.test.mjs
+      - name: All regression and preservation tests
+        run: node --test tests/*.test.mjs
+      - name: Development browser setup
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Original prophecy and responsive regression
+        run: node tests/browser.mjs
+      - name: Teaching lifecycle and navigation
+        run: node tests/teaching-browser.mjs
+      - name: Reading screens, font sizes and complete Scripture
+        run: node tests/reading-browser.mjs
+      - name: Preserve normal mobile design and disable teaching controls
+        run: node tests/mobile-compat.mjs
+      - name: Compare normal browsing against v99
+        run: node tests/performance.mjs
+      - name: Teaching performance and cleanup
+        run: node tests/teaching-performance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fullscreen-teaching-verification
+          path: screenshots/

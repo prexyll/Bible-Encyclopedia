@@ -1,2 +1,7 @@
 db/encyclopedia.sqlite
 __pycache__/
+
+# Optional local development tooling and verification output
+node_modules/
+work/
+screenshots/

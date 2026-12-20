@@ -1,8 +1,22 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v99';
-const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest', 'css/app.css', 'css/themes.css', ...['books', 'history', 'timeline', 'places', 'survey', 'terms', 'lessons', 'theology', 'strongs', 'xrefs'].map(f => `data/${f}.js`), ...['themes', 'art', 'scenes', 'stories', 'calendar', 'core', 'timeline', 'biblestory', 'dispensations', 'ceb', 'map', 'prophecy', 'survey', 'lines', 'words', 'bible', 'theology', 'study', 'trail', 'main'].map(f => `js/${f}.js`)];
+const V = 'be-v100';
+const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest', 'css/app.css', 'css/themes.css', 'css/teaching.css', ...['books', 'history', 'timeline', 'places', 'survey', 'terms', 'lessons', 'theology', 'strongs', 'xrefs'].map(f => `data/${f}.js`), ...['themes', 'art', 'scenes', 'stories', 'calendar', 'core', 'timeline', 'biblestory', 'dispensations', 'ceb', 'map', 'prophecy', 'survey', 'lines', 'words', 'bible', 'theology', 'study', 'trail', 'teaching-reader', 'teaching', 'main'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('be-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const previous = (await caches.keys()).filter(x => x.startsWith('be-') && x !== V), current = await caches.open(V);
+  const dataPath = new URL('data/', self.registration.scope).pathname;
+  // The approved data is unchanged. Preserve previously opened books/dictionaries during the cache upgrade.
+  for (const name of previous) {
+    const old = await caches.open(name);
+    for (const request of await old.keys()) {
+      const url = new URL(request.url);
+      if (url.origin !== location.origin || !url.pathname.startsWith(dataPath) || await current.match(request, {ignoreSearch:true})) continue;
+      const response = await old.match(request); if (response) await current.put(request, response);
+    }
+    await caches.delete(name);
+  }
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   // newest file when online, saved file when offline

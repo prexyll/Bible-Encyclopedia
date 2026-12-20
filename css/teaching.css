@@ -1,0 +1,72 @@
+/* All font/layout changes below are restricted to explicit teaching mode. */
+#teach-enter{flex:none;order:1;border:1px solid var(--line);border-radius:6px;background:var(--p2);color:var(--ink);padding:5px 10px;font-size:20px;line-height:1.2;min-height:36px}
+body.teaching #top,body.teaching #nav{display:none}
+body.teaching #body{margin-bottom:0}
+body.teaching #view{scroll-padding-block:12px 70px}
+body.teaching #view>.page{font-size:var(--teaching-font,42.6667px);max-width:1200px;overflow-wrap:anywhere}
+body.teaching #view>.page::after{content:'';display:block;height:64px}
+body.teaching #view .page h1{font-size:1.2em}
+body.teaching #view .page h2{font-size:1.1em}
+body.teaching #view .page h3{font-size:1em}
+body.teaching #view .page .meta,body.teaching #view .page .hint,body.teaching #view .page .lead,body.teaching #view .page table,body.teaching #view .page .quote{font-size:inherit}
+body.teaching #text .vrow{font-size:var(--teaching-font,42.6667px);line-height:1.45}
+body.teaching #view .page nav[aria-label=Study]{display:none}
+body.teaching #view .bbar,body.teaching #view .controls,body.teaching #view .page>.seg{font-size:17px}
+body.teaching #view .draw,body.teaching #view .escroll,body.teaching #view .chpic,body.teaching #view .pic{overflow:auto;max-width:100%}
+body.teaching #view .draw svg,body.teaching #view .escroll>svg,body.teaching #view .chpic svg,body.teaching #view .pic svg,body.teaching #view canvas{zoom:var(--teaching-graphic-scale,1)}
+body.teaching #view img{max-width:100%}
+body.teaching #view .tblw{max-width:100%;overflow:auto}
+body.teaching #pbody{font-size:var(--teaching-font,42.6667px);overflow-wrap:anywhere}
+body.teaching #pbody h2{font-size:1.1em}
+body.teaching #pbody .hint{font-size:inherit}
+#teaching-toolbar{position:fixed;right:12px;bottom:12px;z-index:100;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 15px #0004;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);font:15px/1.3 Georgia,'Times New Roman',serif;overflow:auto}
+#teaching-toolbar button,#teaching-toolbar a,#teaching-toolbar select,#teaching-toolbar input,#teaching-toolbar summary{font:inherit;color:var(--ink);background:var(--p2);border:1px solid var(--line);border-radius:5px;min-height:38px;padding:6px 9px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#teaching-toolbar summary{cursor:pointer;list-style:none}
+#teaching-toolbar button:disabled{opacity:.45}
+#teaching-toolbar button:hover,#teaching-toolbar a:hover,#teaching-toolbar summary:hover{border-color:var(--gold)}
+#teaching-toolbar :focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#teaching-toolbar .teach-handle{display:flex;align-items:center;gap:4px;padding:4px}
+#teaching-toolbar #teach-move{cursor:move;touch-action:none;flex:1;background:transparent;border-color:transparent;justify-content:flex-start}
+#teaching-toolbar #teach-move span{font-size:14px}
+#teach-content{padding:0 5px 5px;max-width:760px}
+.teach-primary{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#teaching-toolbar details[open]{flex-basis:100%}
+.teach-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px;padding-top:5px}
+#teaching-toolbar .teach-links a,#teaching-toolbar .teach-links button{white-space:normal;text-align:center}
+.teach-settings{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:5px}
+.teach-settings label{display:flex;flex-direction:column;gap:3px}
+.teach-settings select{max-width:100%;min-width:0}
+#teaching-toolbar [data-teach-font]{width:100%;min-width:60px}
+#teach-scale{min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+#teaching-toolbar [data-teach=in] span,#teaching-toolbar [data-teach=out] span,#teaching-toolbar [data-teach=reset] span,#teaching-toolbar [data-teach=previous-screen] span,#teaching-toolbar [data-teach=next-screen] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#teach-reading-status{display:block;font-size:13px;max-width:740px;padding:5px 3px 0;overflow-wrap:anywhere}
+#teaching-reader{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.teaching-reading-pages #view{display:none!important}
+#reading-context{flex:none;min-height:48px;padding:8px 20px;font:16px/1.3 Georgia,'Times New Roman',serif;border-bottom:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
+#reading-paper{flex:1;min-height:0;overflow:auto;padding:16px 24px 24px;scroll-padding-bottom:60px}
+.reading-canvas{display:flow-root;width:100%;max-width:1200px;margin:0 auto;font:var(--teaching-font,42.6667px)/1.45 Georgia,'Times New Roman',serif;color:var(--ink);overflow-wrap:anywhere}
+.reading-canvas p,.reading-canvas li,.reading-canvas td,.reading-canvas th,.reading-canvas small,.reading-canvas span,.reading-canvas a,.reading-canvas button{font-size:inherit}
+.reading-canvas h1{font-size:1.2em;margin:.3em 0 .5em}
+.reading-canvas h2{font-size:1.1em;margin:.4em 0 .5em}
+.reading-canvas h3,.reading-canvas h4{font-size:1em;margin:.4em 0 .5em}
+.reading-canvas p,.reading-verse{margin:0 0 .55em}
+.reading-verse>span{display:block}
+.reading-canvas svg,.reading-canvas img{max-width:100%;height:auto}
+.reading-canvas table{max-width:100%;font:inherit;border-collapse:collapse}
+.reading-canvas sup{font-size:.65em;vertical-align:super}
+#teaching-measure{position:fixed;left:-100000px;top:0;max-width:none;pointer-events:none;visibility:hidden;contain:layout style}
+@media(max-height:500px){#teach-content{max-width:740px}#teaching-toolbar button,#teaching-toolbar a,#teaching-toolbar select,#teaching-toolbar summary{min-height:32px;padding:4px 7px}#teaching-toolbar{font-size:13px}#reading-context{min-height:38px;padding-block:5px}}
+@media print{#teach-enter,#teaching-toolbar,#teaching-reader,#teaching-measure{display:none!important}.teaching-reading-pages #view{display:block!important}}
+
+/* Authored reading text keeps the chosen size. Verse-number superscripts and UI controls remain distinct. */
+body.teaching #view .page :where(p,li,td,th,.wcard,.orig,.hint,.meta,.lead,.vs,.quote,.lpt,.mis){font-size:inherit!important}
+.reading-canvas :where(p,div,span,b,strong,i,em,small,a,button,td,th,li,blockquote){font-size:inherit!important}
+
+.reading-canvas button.vrow{display:block;width:100%;border:0;padding:0;text-align:left;background:none;color:inherit;white-space:normal;line-height:inherit;font-family:inherit;user-select:text}
+body.teaching #text .vrow{user-select:text}
+/* Page-edge spacing never consumes room needed by a readable continuation line. */
+.reading-canvas>[data-reading-text]:first-child{margin-top:0}
+.reading-canvas>[data-reading-text]:last-child{margin-bottom:0}
+
+#teaching-toolbar #teach-move{flex:0 1 auto}
+#teach-brief{flex:1;min-width:0;max-width:440px;font-size:13px;line-height:1.3;overflow-wrap:anywhere;padding:0 5px}

@@ -82,6 +82,11 @@ function viewMap(el, [tab, id]) {
   svg.onpointerup = svg.onpointercancel = ev => ptr.delete(ev.pointerId);
   const ro = new ResizeObserver(() => { const first = !W, w = box.clientWidth, h = box.clientHeight; if (w === W && h === H) return; W = w; H = h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); if (first) show(cur, 0); else fly(goal(list[cur]), 0); });
   ro.observe(box);
-  return () => { ro.disconnect(); cancelAnimationFrame(anim); el.onclick = null; };
+  // Session-only camera adapter. Normal map rendering and interaction stay unchanged.
+  const releaseTeaching = typeof Teaching !== 'undefined' && teachingDesktopAvailable() ? Teaching.registerStateAdapter('map', {
+    capture: () => ({cur,camera:{...C},hash:`#/map/${hist ? 'history' : 'bible'}/${list[cur].id}`}),
+    restore: state => { show(state.cur,0); fly(state.camera,0); }
+  }) : () => {};
+  return () => { releaseTeaching(); ro.disconnect(); cancelAnimationFrame(anim); el.onclick = null; };
 }
 const ceb2 = e => LANG === 'ceb' ? e.c : e.t;

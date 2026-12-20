@@ -1,3 +1,591 @@
+# Current permanent development roadmap — owner approved 2026-12-20
+
+This section supersedes older phase numbering and historical notes about personal features. Phase 1 is complete at approved v99 (`9a12a3e99fdaada99312a2bae87cc6dbe14b96f6`). Implement only Phases 2 and 3 on `codex/fullscreen-teaching-mode`, in a separate worktree from latest main. Phases 4–13 remain pending; Phase 14 remains ongoing. Do not merge or deploy this development branch. Stop for owner local testing and explicit approval after delivery.
+
+## Current implementation record — v100 review branch
+
+Phases 2 and 3, including desktop-only full-screen/toolbar, independent 24–64 pt teaching text (32 pt default), five reading modes, measured continuations, temporary Return to Lesson and complete navigation, are implemented for owner testing. Mobile remains the v99 responsive application with teaching entry hidden and blocked. Phase 4 automatic presentation remains pending and desktop-only; Phases 5–13 remain pending and Phase 14 remains ongoing. No new lesson/dictionary/history content was authored in this phase. See TEACHING_MODE.md and TEACHING_RESULTS.md for usage, all changed files, verification, screenshots, performance and limits. Do not merge or deploy this branch; stop and wait for owner testing and explicit approval after delivery.
+
+## Latest owner scope — desktop teaching only (2026-12-20)
+
+This scope update overrides earlier requirements for mobile teaching layouts. Full-screen teaching, teaching zoom, the floating toolbar, default 32 pt adjustable Scripture reading and the future automatic presentation feature are **desktop/laptop only**, for computers connected to projectors or large TV screens. Hide and disable these controls on mobile. Keep existing mobile responsive layout, fonts, navigation, Bible reading and lesson browsing unchanged. Do not build separate mobile presentation layouts. Mobile testing is compatibility/regression testing only. Focus current development on completing desktop Phases 2 and 3; automatic presentation remains pending. Push only the current development branch and do not merge into main without owner local testing and approval.
+
+## Additional owner requirements — current Phases 2 and 3 (2026-12-20)
+
+These requirements extend the current full-screen teaching work; screen-based reading is part of Phase 2, not the future automatic presentation/slideshow phase.
+
+- Default teaching text is **32 pt = 42.6667 CSS px**. Provide an adjustable **24–64 pt** size, independent from graphical zoom. Never automatically shrink below the selected teaching size. Preserve the selected size while navigating. Normal website typography remains unchanged outside teaching mode.
+- Reading modes: whole chapter with continuous scrolling; one verse at a time; a group of verses fitting the visible screen; one lesson section/teaching point at a time; selected text only. Calculate capacity from actual available width/height and selected size. Divide long content into consecutive screen-sized pages. Do not cut off text or omit Scripture. Keep verses/paragraphs together when they fit; oversized individual verses/paragraphs need readable continuations.
+- Provide Previous/Next reading screen, arrow-key and Page Up/Page Down navigation, and standard keyboard-based presentation-remote support. Show chapter/context, current verse range and screen number. Recalculate for font or viewport changes, preserving the current text position. Support all five themes and EN/TL/CEB, offline use, native full-screen/fallback and mouse/keyboard/touch. Preserve independent graphical zoom for timelines, maps and illustrations.
+- Complete floating navigation: Back, Forward, Bible, Timeline, Prophecy, Maps, Theology, Lessons, Hebrew/Greek/Aramaic Dictionary, Illustrations, Calendar, Return to Lesson. Link to the existing dictionary now; do not implement the Phase 7 dictionary expansion or claim new Aramaic data.
+- Display controls: EN, TL, CEB; five-theme selector; teaching font size default 32 pt; graphical Zoom In/Out/Reset; Previous/Next reading screen; Exit Full-screen. Reuse existing language/theme systems. Neither language nor theme changes should exit teaching or unnecessarily lose reading position.
+- Back/Forward restore temporary teaching history. Return to Lesson restores original lesson, section, scroll, reading screen, expanded state and graphical zoom. Keep the toolbar movable, collapsible and auto-hiding; group secondary settings in expandable menus to avoid obscuring teaching content.
+- Update relevant guides and tests. Push only `codex/fullscreen-teaching-mode`; no main merge or production deployment before owner local testing and explicit approval.
+
+The complete owner requirements below are retained verbatim as the permanent specification. The historical plan and completed records follow, unchanged.
+
+TASK 1 — PERMANENT DEVELOPMENT ROADMAP
+==================================================
+
+Update PLAN.md with the complete development roadmap below. Preserve existing useful instructions and completed development records.
+
+Phase 1: Five themes, original prophecy restoration, right-side Back button, removal of My Notes and Bookmarks — COMPLETED.
+
+Phase 2: Universal Full-screen View and Zoom — IMPLEMENT NOW.
+
+Phase 3: Floating Teaching Toolbar and Return to Lesson — IMPLEMENT NOW.
+
+Phase 4: Automatic Presentation and Slideshow Mode — PENDING.
+
+Phase 5: Complete Chronology of the Four Gospels — PENDING.
+
+Phase 6: Public 52-week Bible Reading Calendar — PENDING.
+
+Phase 7: Complete Hebrew, Greek and Aramaic Dictionary — PENDING.
+
+Phase 8: Calendars and Biblical Timekeeping Lessons — PENDING.
+
+Phase 9: History of BC and AD — PENDING.
+
+Phase 10: Bible History, Chapters and Verses — PENDING.
+
+Phase 11: Church History and Interactive Timeline — PENDING.
+
+Phase 12: Jesuits and Christian Missionary History — PENDING.
+
+Phase 13: Christianity and Baptist History in the Philippines — PENDING.
+
+Phase 14: Continuous Expansion of Lessons and Illustrations — ONGOING.
+
+Record all detailed requirements below in PLAN.md so future Codex and Claude development sessions will not forget them.
+
+Implement only phases 2 and 3 during this development.
+
+==================================================
+TASK 2 — UNIVERSAL FULL-SCREEN VIEW
+==================================================
+
+Create a universal full-screen feature for church teaching, Bible studies, classrooms, projectors and televisions.
+
+Support all applicable sections:
+
+- Bible reading
+- Biblical timeline
+- Prophecy timeline
+- Theology lessons
+- Bible lessons
+- Historical stories
+- Hebrew and Greek dictionary
+- People and places
+- Maps
+- Charts
+- Illustrations
+- Calendar
+
+Full-screen mode must display the existing content. Do not redesign the content or automatically convert lessons into slides. Automatic slides will be implemented separately in Phase 4.
+
+Requirements:
+
+1. Add a consistent full-screen button.
+2. Add Zoom In, Zoom Out and Reset Zoom.
+3. Support Escape to exit.
+4. Hide unnecessary navigation during teaching.
+5. Preserve all interactive graphics, links and illustrations.
+6. Preserve scrolling and navigation.
+7. Preserve the current page and scroll position when entering or exiting full-screen.
+8. Support mouse, keyboard and touchscreen.
+9. Support all five existing themes.
+10. Provide an expanded-view fallback if native browser full-screen is unavailable.
+11. Support offline operation with available local content.
+12. Ensure text and graphics remain readable on projectors and televisions.
+13. Prevent unwanted horizontal scrolling, clipped content and overlapping controls.
+14. Preserve existing timeline and prophecy zoom functionality without conflicting with universal zoom.
+15. Maintain good performance.
+
+==================================================
+TASK 3 — FLOATING TEACHING TOOLBAR
+==================================================
+
+Create a compact floating toolbar for full-screen teaching.
+
+Include controls for:
+
+- Back
+- Forward
+- Bible
+- Timeline
+- Prophecy
+- Maps
+- Theology
+- Lessons
+- Illustrations
+- Zoom In
+- Zoom Out
+- Reset Zoom
+- Return to Lesson
+- Exit Full-screen
+
+Requirements:
+
+1. Toolbar must be movable.
+2. Toolbar must be collapsible.
+3. Provide automatic hiding when not in use.
+4. Allow the teacher to reveal it easily.
+5. Prevent the toolbar from permanently covering Scripture or illustrations.
+6. Allow navigation between sections without exiting full-screen.
+7. Support desktop and mobile.
+8. Support all five themes.
+9. Use compact, consistent icons and accessible labels.
+10. Preserve the approved v99 visual design.
+
+RETURN TO LESSON — VERY IMPORTANT
+
+Example:
+
+A teacher is teaching a theology lesson.
+
+The teacher opens a Bible reference, timeline, prophecy, map or illustration.
+
+After explaining that reference, the teacher presses Return to Lesson.
+
+The system must return to the exact original teaching position.
+
+Restore:
+
+- Original lesson
+- Original section
+- Scroll position
+- Zoom level
+- Expanded content state
+- Relevant navigation state
+
+Use temporary session navigation history.
+
+Design the navigation architecture so future automatic presentation mode can also restore the exact slide.
+
+Do not introduce login, accounts, My Notes, Bookmarks or personal tracking.
+
+==================================================
+FUTURE PHASES — RECORD IN PLAN.MD ONLY
+==================================================
+
+PHASE 4 — AUTOMATIC PRESENTATION MODE
+
+Automatically convert structured lessons into presentation slides.
+
+Requirements:
+
+- Separate from normal full-screen mode.
+- Automatically generate teaching slides.
+- Full KJV Scripture immediately after each teaching point.
+- Large readable text.
+- Manual slide navigation.
+- Optional automatic slideshow.
+- Adjustable slide duration.
+- Keyboard and presentation remote support.
+- Illustrations and animated timelines.
+- Maps and prophecy graphics.
+- Return to the exact slide after opening a reference.
+- English, Tagalog and Cebuano support.
+- Offline compatibility.
+
+PHASE 5 — CHRONOLOGY OF THE FOUR GOSPELS
+
+Develop complete chronological lessons covering Jesus Christ's earthly ministry from birth to ascension.
+
+Include:
+
+- Matthew, Mark, Luke, John and Acts.
+- Comprehensive cross-references.
+- Parallel Gospel accounts.
+- Differences and omissions between accounts.
+- Complete relevant names and lists.
+- All twelve apostles.
+- Miracles.
+- Parables.
+- Teachings.
+- Journeys.
+- Jewish customs.
+- Biblical geography.
+- Maps and illustrations.
+- Full KJV Scripture.
+- Distinguish established chronology from uncertain chronology.
+
+The owner already has an ongoing chronological Gospel study. Integrate the existing lessons when supplied.
+
+PHASE 6 — PUBLIC BIBLE READING CALENDAR
+
+Use the owner's supplied 52-week Bible Reading Plan exactly, subject to confirming republication permission.
+
+Weekly categories:
+
+Sunday — Epistles
+Monday — Law
+Tuesday — History
+Wednesday — Psalms
+Thursday — Poetry
+Friday — Prophecy
+Saturday — Gospels
+
+Requirements:
+
+- Public common reading schedule.
+- Automatically show today's reading based on the actual date.
+- Today button.
+- Previous Day button.
+- Next Day button.
+- Calendar date selection.
+- Full 52-week schedule.
+- Home page access to today's reading.
+- Read Scripture button.
+- Open all assigned chapters continuously.
+- Include complete Scripture and chapter headings.
+- Full-screen reading support.
+
+No personal start date.
+No personal reading progress.
+No completion checkboxes.
+No login or accounts.
+
+Confirm the annual calendar boundary rule with the owner before implementation.
+
+PHASE 7 — COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
+
+The existing Hebrew and Greek words section currently displays only 29 selected words.
+
+First verify the completeness of the existing Strong's dictionary data.
+
+Do not create another dictionary if the complete data already exists.
+
+Requirements:
+
+- Access all available dictionary entries.
+- Search the entire dictionary.
+- Search by original word.
+- Search by transliteration.
+- Search by English meaning.
+- Search by Strong's number.
+- Pagination with 50 entries per page.
+- Normal scrolling within each page.
+- Previous and Next page controls.
+- Page numbers.
+- Total matching results.
+- All languages filter.
+- Hebrew filter.
+- Greek filter.
+- Aramaic filter.
+- Distinct colors and labels for each language.
+- Use verified language metadata.
+- Preserve original definitions.
+- Preserve clickable Strong's references.
+- Support all five themes.
+- Offline search.
+- Fast loading.
+
+Do not render thousands of entries simultaneously.
+
+PHASE 8 — CALENDARS AND BIBLICAL TIMEKEEPING
+
+Create comprehensive lessons covering:
+
+1. Origin of calendars.
+2. Solar calendars.
+3. Lunar calendars.
+4. Lunisolar calendars.
+5. Hebrew calendar.
+6. Egyptian calendar.
+7. Babylonian calendar.
+8. Ancient Roman calendar.
+9. Julian calendar.
+10. Gregorian calendar.
+11. Islamic Hijri calendar.
+12. Hebrew months.
+13. Biblical feasts.
+14. Jewish hours.
+15. Jewish night watches.
+16. Roman timekeeping.
+17. Leap years.
+18. Calendar calculations.
+19. Biblical and prophetic chronology.
+
+Explain the origin of each calendar, its inventor or reformer where historically known, historical background, calendar structure, months, calculations and biblical relevance.
+
+Include Julius Caesar, Sosigenes, Pope Gregory XIII, Hillel II and Caliph Umar where relevant.
+
+Distinguish historical evidence from traditional attribution.
+
+PHASE 9 — HISTORY OF BC AND AD
+
+Create lessons covering:
+
+- Dionysius Exiguus.
+- Introduction of AD dating in AD 525.
+- Bede and the development of backward dating before Christ.
+- BC and AD.
+- BCE and CE.
+- Why traditional BC/AD dating has no year zero.
+- Historical date calculations.
+- Relationship between calendar systems and year numbering.
+- Historical dating of the birth of Jesus Christ.
+
+Include illustrations and chronological charts.
+
+PHASE 10 — HISTORY OF THE BIBLE
+
+Create comprehensive lessons covering:
+
+- How the Bible was originally written.
+- Original Hebrew, Aramaic and Greek.
+- Ancient manuscripts.
+- Scrolls and codices.
+- Biblical canon.
+- Inspiration and preservation.
+- Transmission of Scripture.
+- Who divided the Bible into chapters.
+- Who divided the Bible into verses.
+- History of punctuation and numbering.
+- Printing press.
+- Bible translations.
+- History of the English Bible.
+- History of the 1611 King James Bible.
+
+Include important historical figures:
+
+- Stephen Langton.
+- Isaac Nathan ben Kalonymus.
+- Robert Estienne (Stephanus).
+- Johannes Gutenberg.
+- John Wycliffe.
+- William Tyndale.
+- Miles Coverdale.
+- King James I.
+
+Explain that modern chapter and verse numbering was added later as a reference aid and was not part of the original inspired manuscripts.
+
+PHASE 11 — CHURCH HISTORY AND INTERACTIVE TIMELINE
+
+Create a comprehensive interactive Church History Timeline from the apostolic period to modern Christianity.
+
+Include:
+
+- Apostolic churches.
+- Early Christianity.
+- Roman persecution.
+- Constantine.
+- Edict of Milan.
+- Council of Nicaea.
+- Early church councils.
+- Medieval Christianity.
+- Rise of Islam.
+- East-West Schism.
+- Crusades.
+- Reformation.
+- Baptist history.
+- Religious revivals.
+- Missionary movements.
+- Modern Christianity.
+- Fundamental Baptist movements.
+
+Each event should be clickable and include:
+
+- Date.
+- Historical background.
+- Important people.
+- Geographical location.
+- Illustrations.
+- Related events.
+- Related lessons.
+- Doctrinal significance where relevant.
+- Historical sources.
+
+Keep this distinct from the original biblical prophecy timeline.
+
+PHASE 12 — JESUITS AND CHRISTIAN MISSIONARY HISTORY
+
+Include:
+
+- Ignatius of Loyola.
+- Formation of the Society of Jesus.
+- Francis Xavier.
+- Jesuit missionary journeys in Asia.
+- Ferdinand Magellan.
+- Catholic missionary orders.
+- Augustinians.
+- Franciscans.
+- Dominicans.
+- Protestant missionary movements.
+- William Carey.
+- Adoniram Judson.
+- Baptist missionary movements.
+
+Include dates, maps, missionary journeys, historical illustrations and connections to Church History.
+
+Clearly distinguish explorers, missionaries and religious orders. Do not incorrectly classify Ferdinand Magellan as a Jesuit.
+
+PHASE 13 — CHRISTIANITY IN THE PHILIPPINES
+
+Include:
+
+- Ferdinand Magellan's arrival in 1521.
+- First recorded Mass in the Philippines.
+- Lapu-Lapu.
+- Battle of Mactan.
+- Spanish colonization.
+- Catholic missionary orders.
+- Jesuit missions.
+- History of Catholicism in the Philippines.
+- Arrival of Protestant missionaries.
+- History of Baptist churches in the Philippines.
+- Fundamental Baptist churches and missions.
+
+Include historical maps, timelines, important people and illustrations.
+
+Distinguish documented historical facts from traditions and disputed claims.
+
+PHASE 14 — CONTINUOUS ENCYCLOPEDIA EXPANSION
+
+Continue adding:
+
+- Bible lessons.
+- Theology lessons.
+- Historical stories.
+- Biblical people.
+- Biblical places.
+- Biblical terms.
+- Hebrew, Greek and Aramaic studies.
+- Maps.
+- Illustrations.
+- Chronological charts.
+- Cross-references.
+- Christian history.
+- Biblical archaeology.
+- Jewish customs.
+- Missionary history.
+
+==================================================
+PERMANENT DESIGN AND DOCTRINAL REQUIREMENTS
+==================================================
+
+Preserve the approved v99 design.
+
+Do not unnecessarily change:
+
+- Fonts.
+- Font sizes.
+- Typography.
+- Writing style.
+- Layout.
+- Spacing.
+- Navigation.
+- Existing illustrations.
+- Original prophecy system.
+- Existing Bible content.
+- All 285 theology lessons.
+
+Preserve all five themes:
+
+1. Olive and Parchment — default.
+2. Classic Dark.
+3. Navy and Antique Gold.
+4. Burgundy and Ivory.
+5. Clean White.
+
+All new components must support all five themes.
+
+Maintain:
+
+- Fundamental Baptist doctrinal perspective.
+- Non-Calvinist theology.
+- KJV as authoritative English Scripture.
+- English, Tagalog and Cebuano support.
+- Comprehensive biblical cross-references.
+- Historical accuracy.
+- Existing writing style.
+- Offline compatibility.
+- GitHub Pages compatibility.
+
+Clearly distinguish historical facts, traditions, disputed claims and doctrinal interpretations.
+
+Do not invent historical dates, relationships or biblical references.
+
+Do not reintroduce My Notes, Bookmarks, login or user accounts.
+
+The application is a public Bible Encyclopedia.
+
+Do not require a BAT file, backend server or installation for normal GitHub Pages use.
+
+==================================================
+TESTING AND PERFORMANCE
+==================================================
+
+Run all existing regression tests.
+
+Add new tests for:
+
+- Full-screen entry and exit.
+- Escape key.
+- Full-screen fallback.
+- Zoom In and Zoom Out.
+- Reset Zoom.
+- Floating toolbar movement.
+- Toolbar collapse and auto-hide.
+- Back and Forward navigation.
+- Return to Lesson.
+- Exact scroll position restoration.
+- Zoom restoration.
+- Navigation between sections.
+- All five themes.
+- Desktop.
+- Mobile.
+- Keyboard.
+- Touchscreen.
+- Offline functionality.
+- Existing timeline and prophecy functionality.
+- Preservation of all 285 theology lessons.
+- Performance regression.
+
+Avoid unnecessary DOM rendering, repeated event listeners, excessive animations and memory leaks.
+
+Compare performance against approved v99.
+
+==================================================
+FINAL DELIVERY
+==================================================
+
+Implement ONLY Phase 2 and Phase 3.
+
+Record all remaining phases and detailed requirements in PLAN.md.
+
+Update relevant Markdown development guides.
+
+Provide:
+
+1. Implementation summary.
+2. Complete list of changed files.
+3. Automated test results.
+4. Desktop screenshots.
+5. Mobile screenshots.
+6. Performance comparison.
+7. Known limitations.
+8. Final commit SHA.
+9. Windows PowerShell local testing instructions.
+
+Push only to:
+
+codex/fullscreen-teaching-mode
+
+Do not merge into main.
+
+Do not deploy the development branch to production.
+
+Never merge main until the owner completes local testing and explicitly approves.
+
+After completing these tasks, stop and wait for owner testing and approval.
+
+---
+
+# Historical plan and completed development records
+
 # Bible Encyclopedia App — Plan v1
 Date: 2026-12-17
 Owner: Prexyll

@@ -10,6 +10,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 function route() {
+  Teaching.beforeRoute();
   track();
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
   const name = ROUTES[parts[0]] ? parts[0] : 'time';
@@ -18,7 +19,8 @@ function route() {
   document.body.dataset.view = name;
   const v = $('#view');
   v.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  leave = ROUTES[name](v, parts.slice(1)) || null;
+  if (!Teaching.restoreLesson(v)) leave = ROUTES[name](v, parts.slice(1)) || null;
+  Teaching.afterRoute();
   const on = name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
   $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = `${$('h1', v)?.textContent || t(name)} · Ensiklopedya sa Biblia`;
