@@ -167,7 +167,7 @@ nt: Matthew 5:18; Matthew 24:35; 1 Peter 1:23-25; John 10:35
 [F] God promised to keep His words | Psalm 12:6-7; Isaiah 40:8
 The grass withers, but the word of our God shall stand for ever. God did not inspire a book only to lose it.
 [F] Christ's words will not pass away | Matthew 24:35
-Jesus promised that His words would outlast the universe.
+Jesus promised that His words would outlast the universe itself. Heaven and earth will pass away, but not one of His words; God's people will always have them.
 [I] Kept for every generation | Psalm 100:5; Isaiah 59:21
 His truth endures to all generations, and His words shall not depart out of the mouth of thy seed for ever. Each generation must have access to God's words.
 [I] Preserved through copying and the believing churches | Jeremiah 36:27-28; 1 Timothy 3:15
@@ -581,7 +581,7 @@ nt: Luke 18:13; Romans 5:20-21; 2 Corinthians 12:9; Ephesians 2:4-9; Titus 2:11-
 [F] Mercy holds back punishment | Lamentations 3:22; Psalm 103:10
 It is of the LORD's mercies that we are not consumed. He has not dealt with us after our sins.
 [F] Grace gives what we do not deserve | Ephesians 2:8-9
-Salvation is a gift of grace, not of works.
+Salvation is a gift of grace, not of works. God gives forgiveness, eternal life and a place in His family to sinners who deserve the opposite.
 [I] Grace that teaches | Titus 2:11-12
 The same grace that saves also teaches us to deny ungodliness and live soberly.
 [I] Grace for every need | 2 Corinthians 12:9; Hebrews 4:16
@@ -590,9 +590,9 @@ God's grace is sufficient in weakness, and we come boldly to the throne of grace
 Where sin abounded, grace did much more abound. Believers are not under law but under grace, which does not mean freedom to sin.
 ex: David spared Mephibosheth for Jonathan's sake (2 Samuel 9). The publican prayed, God be merciful to me a sinner (Luke 18:13). Paul, chief of sinners, obtained mercy (1 Timothy 1:15-16).
 wrong: Grace is God helping us earn salvation. | Romans 11:6; Ephesians 2:9
-fix: If it is by grace, it is no more of works.
+fix: Romans 11:6 says if it is by grace, then it is no more of works. Grace and earning cannot be mixed; grace gives freely to those who trust Christ.
 wrong: Since we are under grace, sin does not matter. | Romans 6:1-2; Titus 2:12
-fix: God forbid. Grace teaches holy living.
+fix: Paul answers, God forbid. Grace does not excuse sin; it teaches us to deny ungodliness and to live soberly and righteously.
 apply: Show mercy because you received mercy (Luke 6:36). Rely on grace for daily strength rather than your own effort.
 end: Every believer is a trophy of God's mercy and grace. Our salvation, our service and our future all rest on undeserved favour.
 see: 19, 104, 227
@@ -675,7 +675,7 @@ ex: God knew where Adam hid and what Achan buried (Genesis 3:9-11; Joshua 7:21).
 wrong: God does not know the future choices of free people. | Isaiah 46:10; Psalm 139:4
 fix: God declares the end from the beginning and knows our words before we say them.
 wrong: I can hide some sins from God. | Hebrews 4:13; Numbers 32:23
-fix: Be sure your sin will find you out.
+fix: Moses warned, Be sure your sin will find you out. Nothing is hidden from God, and every secret will be brought into judgment.
 apply: Be honest with God in prayer. Find comfort that He understands you perfectly, and live knowing He sees all.
 end: God knows everything, including us. That is a warning to the hypocrite and a deep comfort to His child.
 see: 17, 25, 116
@@ -718,11 +718,11 @@ nt: Hebrews 1:10-12; Hebrews 6:17-18; Hebrews 13:8; James 1:17
 [F] God does not change | Malachi 3:6
 Because He does not change, the sons of Jacob are not consumed. His faithfulness depends on His unchanging nature.
 [F] Jesus is the same | Hebrews 13:8
-Jesus Christ the same yesterday, and to day, and for ever.
+Jesus Christ is the same yesterday, and to day, and for ever. The Saviour who forgave, healed and kept His word in the Gospels is the same Saviour today.
 [I] Unchanging promises | Hebrews 6:17-18; Numbers 23:19
 God confirmed His promise with an oath, two immutable things, so that we have strong consolation.
 [I] Unchanging standards | Psalm 119:89; Matthew 24:35
-God's moral standards do not move with culture.
+God's moral standards do not move with culture or votes. What He called sin in the Bible is still sin, and what He called good is still good.
 [A] When God repents | Jonah 3:10; Jeremiah 18:7-10; 1 Samuel 15:29
 When the Bible says God repented, it describes His unchanging response to man's change, such as Nineveh's repentance. His nature and purposes stay the same.
 ex: God kept His promise to Abraham through centuries (Genesis 15; Joshua 21:45). Nineveh repented and God spared it, as He always does for the repentant.
@@ -755,7 +755,7 @@ God gives His children everlasting life, a share in His own life.
 Christ's goings forth have been from of old, from everlasting. He is the Alpha and Omega, eternal God.
 ex: Abraham called on the name of the everlasting God at Beersheba (Genesis 21:33). Moses wrote Psalm 90 contrasting man's short life with God's eternity.
 wrong: God was created or developed over time. | Isaiah 43:10; Psalm 90:2
-fix: Before me there was no God formed.
+fix: God says, Before me there was no God formed, neither shall there be after me. He was never made; He has always been.
 wrong: Time will just go on for ever the same way. | 2 Peter 3:10-13; Revelation 21:1
 fix: This world will end; God and His people will remain.
 apply: Number your days and use them for eternity (Psalm 90:12). Rest in the God who outlasts every trouble.
@@ -772,7 +772,7 @@ word: G5140 | 1 John 5:7 | treis, three. There are three that bear record in hea
 ot: Genesis 1:26; Genesis 11:7; Deuteronomy 6:4; Isaiah 6:8; Isaiah 48:16; Psalm 110:1
 nt: Matthew 3:16-17; Matthew 28:19; John 1:1; John 14:16-17; Acts 5:3-4; 2 Corinthians 13:14; 1 John 5:7
 [F] One God | Deuteronomy 6:4; Isaiah 45:5
-The Bible is clear there is only one God.
+The Bible is clear there is only one God. Hear, O Israel: the LORD our God is one LORD. The Trinity never means three gods.
 [F] Three Persons | Matthew 3:16-17; Matthew 28:19
 At Jesus' baptism the Son is in the water, the Spirit descends like a dove, and the Father speaks from heaven.
 [I] Each Person is God | John 6:27; John 1:1; Acts 5:3-4
@@ -801,7 +801,7 @@ nt: Matthew 6:9; Matthew 7:11; John 3:35; John 14:6; John 17:1-5; Romans 8:15; G
 [F] Our Father in heaven | Matthew 6:9; Matthew 7:11
 Believers can pray to God as their Father, who loves to give good things.
 [F] The way to the Father | John 14:6
-No man comes unto the Father but by Christ.
+No man comes unto the Father but by Christ. Prayer, worship and salvation come to the Father only through the Son.
 [I] Father of our Lord Jesus Christ | John 3:35; John 17:5
 The Father loves the Son and shared glory with Him before the world was.
 [I] Father by adoption | Galatians 4:4-6; Romans 8:15
@@ -810,7 +810,7 @@ God sent His Son to redeem us so we might receive the adoption of sons, and the 
 God is Creator of all, but only those who receive Christ are His children. Jesus told unbelieving religious men, Ye are of your father the devil.
 ex: Jesus taught His disciples the Lord's prayer (Matthew 6:9-13). The prodigal son's father pictures the Father's welcome to repenting sinners (Luke 15:20-24).
 wrong: Everyone is a child of God. | John 1:12; John 8:44
-fix: We become God's children by faith in Christ.
+fix: God is Creator of all, but we become His children only by receiving Christ, as John 1:12 says: to them gave He power to become the sons of God.
 wrong: The Father is harsh and the Son is kind. | John 3:16; John 14:9
 fix: The Father so loved the world that He gave His Son. He that has seen the Son has seen the Father.
 apply: Pray to God as a child to a loving Father. Trust His care and accept His correction.
@@ -887,12 +887,12 @@ He spake, and it was done. Things seen were not made of things that appear.
 [I] Six days | Exodus 20:11; Genesis 1:31
 God made heaven, earth and sea and all in them in six days, and rested the seventh. Everything was very good.
 [I] Christ the Creator | John 1:3; Colossians 1:16-17
-All things were made by Him and for Him.
+All things were made by Him and for Him, things in heaven and in earth, visible and invisible. The Son is the Creator, not a creature.
 [A] Creation and the gospel | Romans 5:12; Romans 8:20-22; Revelation 21:1
 Death entered by sin, creation groans, and God will make a new heaven and new earth. Denying a good creation and a real fall undermines why Christ came.
 ex: The Sabbath command was based on creation week. Paul at Athens preached the God who made the world (Acts 17:24). Through history Bible believers have rejected evolution as contrary to Scripture.
 wrong: Genesis 1 is poetry or myth, not history. | Exodus 20:11; Matthew 19:4
-fix: Jesus and Moses treat it as real history.
+fix: Jesus quoted Genesis 1 and 2 as real history when teaching on marriage, and Moses based the Sabbath command on the six days. Scripture reads it as fact.
 wrong: God used evolution over millions of years. | Genesis 1:31; Romans 5:12
 fix: God called His finished work very good, and death came by sin, not before it.
 apply: Worship God as Creator. Care for His creation as a steward, and answer evolution with the Bible and good evidence.
@@ -965,7 +965,7 @@ nt: Luke 2:52; John 1:14; John 4:6; John 11:35; John 19:28; Galatians 4:4; 1 Tim
 [F] A real man | Luke 2:52; John 4:6
 He grew in wisdom and stature, was tired, hungry and thirsty.
 [F] He wept | John 11:35
-Jesus felt real sorrow at the grave of His friend.
+Jesus felt real sorrow at the grave of His friend Lazarus, even though He was about to raise him. His tears show a true human heart.
 [I] Why He had to be man | Hebrews 2:14-17
 To die for men He needed flesh and blood, and to be a merciful High Priest He was made like His brethren.
 [I] Still man today | 1 Timothy 2:5; Acts 1:11
@@ -990,18 +990,18 @@ word: G5319 | 1 Timothy 3:16 | phaneroo, to make visible. God was manifest in th
 ot: Genesis 3:15; Isaiah 7:14; Isaiah 9:6; Micah 5:2
 nt: Matthew 1:23; Luke 1:35; John 1:14; John 1:18; Romans 8:3; Galatians 4:4-5; Philippians 2:5-8; 1 Timothy 3:16; Hebrews 10:5
 [F] God with us | Matthew 1:23
-Emmanuel means God with us. God came near in Jesus.
+Emmanuel means God with us. In Jesus the holy God came near to sinners, living among them, so that we could know Him.
 [F] In the fulness of time | Galatians 4:4-5
 God sent His Son at the right time, made of a woman, to redeem.
 [I] He humbled Himself | Philippians 2:5-8
 He made Himself of no reputation, took the form of a servant, and humbled Himself to the cross.
 [I] To declare the Father | John 1:18; John 14:9
-No man has seen God; the Son has declared Him.
+No man has seen God at any time; the only begotten Son has declared Him. Jesus said, he that hath seen me hath seen the Father.
 [A] A body prepared | Hebrews 10:5-10; Romans 8:3
 God prepared Him a body so He could offer it once for all, in the likeness of sinful flesh, to condemn sin.
 ex: Gabriel announced to Mary (Luke 1:26-35). The angels sang to shepherds (Luke 2:8-14). 1 Timothy 3:16 in the King James Bible says God was manifest in the flesh.
 wrong: The incarnation means God turned into a man and stopped being God. | Colossians 2:9; John 1:1
-fix: He added humanity; He did not lose deity.
+fix: The Son added a human nature; He did not lose His divine nature. In Him dwells all the fulness of the Godhead bodily (Colossians 2:9).
 wrong: Christmas is only a sweet story about a baby. | Galatians 4:4-5; 1 Timothy 1:15
 fix: He came to redeem; the manger led to the cross.
 apply: Follow His humility in serving others (Philippians 2:5). Let Christmas point to the cross.
@@ -1074,7 +1074,7 @@ nt: Matthew 1:22-23; Matthew 2:5-6; Matthew 21:4-5; Matthew 27:9-10; Luke 24:25-
 [F] All about Him | Luke 24:27
 Jesus began at Moses and all the prophets and showed the things concerning Himself.
 [F] His birth | Micah 5:2; Isaiah 7:14; Matthew 2:5-6
-Born in Bethlehem, of a virgin.
+He would be born in Bethlehem (Micah 5:2), of a virgin (Isaiah 7:14). The scribes knew Micah's prophecy and told Herod exactly where to look.
 [I] His death | Psalm 22:16-18; Isaiah 53:5; Zechariah 11:12-13; John 19:24
 Pierced hands and feet, garments divided by lot, wounded for our sins, sold for thirty pieces of silver.
 [I] His resurrection | Psalm 16:10; Acts 2:25-31
@@ -1099,11 +1099,11 @@ word: G299 | Hebrews 9:14 | amomos, without blemish, translated without spot.
 ot: Exodus 12:5; Leviticus 22:21; Isaiah 53:9
 nt: Luke 23:4; Luke 23:41; John 8:29; John 8:46; 2 Corinthians 5:21; Hebrews 4:15; Hebrews 7:26; 1 Peter 1:19; 1 Peter 2:22; 1 John 3:5
 [F] He did no sin | 1 Peter 2:22; 1 John 3:5
-In Him is no sin. Neither was guile found in His mouth.
+John says, in Him is no sin. Peter, who lived with Him three years, says He did no sin, neither was guile found in His mouth.
 [F] Even His enemies agreed | Luke 23:4; Luke 23:41; John 8:46
 Pilate found no fault, the thief said He had done nothing amiss, and Jesus asked, Which of you convinceth me of sin?
 [I] Tempted yet without sin | Hebrews 4:15
-He faced real temptation and won every time.
+He was tempted in all points like as we are, yet without sin. He faced real temptation and won every time, so He can help us.
 [I] The spotless Lamb | Exodus 12:5; 1 Peter 1:19
 The passover lamb had to be without blemish; Christ is the lamb without blemish and without spot.
 [A] Could He have sinned? | Hebrews 13:8; James 1:13; Hebrews 4:15
@@ -1137,7 +1137,7 @@ He ordained twelve that they should be with Him and that He might send them fort
 After the leaders rejected Him, He spoke in parables and began to teach His death. Dispensational teachers see this as the point where the kingdom offer was postponed until His return.
 ex: The baptism, the temptation, the call of the fishermen, the sermon on the mount, the feeding of five thousand, the transfiguration and the triumphal entry.
 wrong: Jesus came mainly as a moral teacher or social reformer. | Luke 19:10; Mark 10:45
-fix: He came to give His life a ransom for many.
+fix: Jesus said He came not to be ministered unto but to minister, and to give His life a ransom for many. His teaching serves His saving work.
 wrong: Everything Jesus said to Israel is a direct command to the church. | Matthew 10:5-6; Matthew 15:24
 fix: Some instructions were for Israel at that time; rightly divide while learning from all.
 apply: Follow His example of compassion and purpose. Let your service point to His saving work.
@@ -1155,7 +1155,7 @@ nt: Matthew 5:1-12; Matthew 7:24-29; Matthew 13:34-35; Matthew 24:35; John 3:1-2
 [F] Words of life | John 6:63; John 6:68
 The words He spoke are spirit and life. Peter said, Thou hast the words of eternal life.
 [F] Never man spake like this man | John 7:46
-Even officers sent to arrest Him were struck by His words.
+Even the officers sent to arrest Him came back empty-handed, saying, Never man spake like this man. His words carried divine authority.
 [I] Main themes | John 3:3; Matthew 6:33; John 14:6; Matthew 24:30
 The new birth, the kingdom, Himself as the only way, prayer, love and His return.
 [I] Parables | Matthew 13:10-13; Matthew 13:34-35
@@ -1182,11 +1182,11 @@ nt: Matthew 11:2-5; Mark 2:10-12; John 2:11; John 3:2; John 5:36; John 10:37-38;
 [F] Signs that we might believe | John 20:30-31
 John recorded signs so that we might believe that Jesus is the Christ.
 [F] Power over everything | Mark 4:39; Mark 5:8; Luke 7:14-15
-He stilled the storm, cast out devils and raised the dead.
+He stilled the storm, cast out devils, healed every kind of disease and raised the dead. Nature, demons, sickness and death all obeyed Him.
 [I] Proof of who He is | Matthew 11:2-5; Isaiah 35:5-6
 To John's question He answered with the very works Isaiah had foretold of Messiah.
 [I] Compassion | Matthew 14:14; Mark 1:41
-He was moved with compassion and healed.
+Again and again He was moved with compassion and healed. His miracles showed the heart of God as well as His power.
 [A] Signs to Israel, not a pattern for all times | 1 Corinthians 1:22; Hebrews 2:3-4; Matthew 12:39
 The Jews require a sign; God confirmed the word with signs. Many Baptists hold that sign miracles marked the ministry of Christ and the apostles and are not the normal pattern for churches today, though God still answers prayer.
 ex: Water into wine (John 2), the five thousand fed (John 6), the man born blind (John 9), Lazarus raised (John 11).
@@ -1212,7 +1212,7 @@ Because He suffered being tempted, He is able to help those who are tempted.
 [I] Three areas | 1 John 2:16; Genesis 3:6; Matthew 4:3-9
 Lust of the flesh, lust of the eyes, pride of life: the same as in Eden, but this time the Man won.
 [I] The second Adam | Romans 5:19; 1 Corinthians 15:45
-Where Adam fell in a garden, Christ stood in a wilderness.
+Where Adam fell in a garden with every blessing, Christ stood firm in a wilderness after forty days of fasting. The last Adam won where the first lost.
 [A] Led by the Spirit | Matthew 4:1; Luke 4:14
 The Spirit led Him to be tested, and He returned in the power of the Spirit. God allows testing; Satan tempts to sin.
 ex: The forty days of fasting; Satan quoting Psalm 91 out of context; angels ministering afterward.
@@ -1234,7 +1234,7 @@ word: G935 | Revelation 19:16 | basileus, king. KING OF KINGS.
 ot: Deuteronomy 18:15-18; Psalm 2:6; Psalm 110:1-4; Isaiah 9:7; Zechariah 6:13
 nt: John 1:18; Acts 3:22-23; Hebrews 1:1-2; Hebrews 4:14-16; Hebrews 7:24-27; Luke 1:32-33; Revelation 19:16
 [F] Prophet | Hebrews 1:1-2; Acts 3:22
-God has spoken to us by His Son, the Prophet like Moses.
+God has spoken to us by His Son, the Prophet like Moses whom Israel was told to hear. He brought God's final and full word.
 [F] Priest | Hebrews 7:27; Hebrews 4:14-16
 He offered Himself once and now helps us at the throne of grace.
 [I] King | Luke 1:32-33; Revelation 19:16
@@ -1261,7 +1261,7 @@ word: H4341 | Isaiah 53:3 | makob, pain, sorrow. A man of sorrows.
 ot: Psalm 22:1; Psalm 22:14-18; Isaiah 50:6; Isaiah 52:14; Isaiah 53:3-7
 nt: Matthew 26:37-39; Matthew 27:26-31; Matthew 27:46; Luke 22:44; Hebrews 2:10; Hebrews 5:7-8; Hebrews 12:2; 1 Peter 2:21-24
 [F] A man of sorrows | Isaiah 53:3
-He was despised and rejected, acquainted with grief.
+Isaiah saw Him despised and rejected of men, a man of sorrows and acquainted with grief. His whole life on earth carried suffering.
 [F] For us | 1 Peter 2:24; Isaiah 53:5
 He bore our sins in His own body, and with His stripes we are healed.
 [I] Gethsemane | Luke 22:42-44; Matthew 26:38
@@ -1288,7 +1288,7 @@ word: G473 | Mark 10:45 | anti, instead of, in place of. A ransom for (in place 
 ot: Genesis 22:13; Exodus 12:13; Leviticus 16:21-22; Isaiah 53:4-6; Isaiah 53:10-12
 nt: Mark 10:45; Romans 5:6-8; 2 Corinthians 5:14-15; 2 Corinthians 5:21; Galatians 3:13; 1 Timothy 2:6; Hebrews 2:9; 1 Peter 2:24; 1 Peter 3:18; 1 John 2:2
 [F] He died for me | Galatians 2:20; Romans 5:8
-The Son of God loved me and gave Himself for me.
+Paul wrote, the Son of God loved me and gave Himself for me. Every believer can say this personally; His death was for each one.
 [F] In my place | 1 Peter 3:18; Isaiah 53:6
 The just for the unjust. The LORD laid on Him the iniquity of us all.
 [I] Pictures of substitution | Genesis 22:13; Leviticus 16:21-22
@@ -1303,7 +1303,7 @@ fix: He bore our sins. Example is part of it, but payment is the heart.
 wrong: Christ died only for the elect. | 1 John 2:2; 2 Peter 2:1
 fix: He is the propitiation for the whole world; even false teachers deny the Lord that bought them.
 apply: Rest in the finished payment. Tell everyone that Christ died for them.
-end: Christ took our place. That is the heart of the gospel.
+end: Christ took our place, bore our sins and paid our debt. That substitution is the heart of the gospel and the ground of every believer's peace.
 see: 46, 48, 108, 109
 lessons: How to Be Saved
 
@@ -1315,9 +1315,9 @@ word: H1818 | Leviticus 17:11 | dam, blood. The life of the flesh is in the bloo
 ot: Genesis 4:4; Exodus 12:13; Leviticus 17:11; Leviticus 16:14-15
 nt: Matthew 26:28; Acts 20:28; Romans 3:25; Romans 5:9; Ephesians 1:7; Ephesians 2:13; Colossians 1:20; Hebrews 9:12-14; Hebrews 9:22; 1 Peter 1:18-19; 1 John 1:7; Revelation 1:5
 [F] No remission without blood | Hebrews 9:22
-Sin brings death, so forgiveness requires a life given.
+Without shedding of blood is no remission. Sin brings death, so forgiveness requires a life given; God provided that life in His Son.
 [F] Cleansing blood | 1 John 1:7; Revelation 1:5
-The blood of Jesus Christ cleanses us from all sin.
+The blood of Jesus Christ His Son cleanses us from all sin. No sin is too great and no stain too deep for His blood.
 [I] Redeemed and justified | 1 Peter 1:18-19; Romans 5:9
 Not with silver and gold but with precious blood. Justified by His blood, we shall be saved from wrath.
 [I] Brought near | Ephesians 2:13; Hebrews 10:19
@@ -1342,9 +1342,9 @@ word: G3419 | Mark 15:46 | mnemeion, a tomb, translated sepulchre.
 ot: Isaiah 53:9; Psalm 16:10; Jonah 1:17
 nt: Matthew 12:40; Matthew 27:57-66; John 19:38-42; Romans 6:4; 1 Corinthians 15:3-4; Colossians 2:12
 [F] Part of the gospel | 1 Corinthians 15:3-4
-Christ died, was buried, and rose again.
+Paul's summary of the gospel is that Christ died for our sins, was buried, and rose again the third day, all according to the scriptures.
 [F] He really died | John 19:33-34; Mark 15:44-45
-Soldiers saw He was dead; Pilate confirmed it.
+The soldiers saw He was dead and did not break His legs; a spear brought blood and water. Pilate confirmed His death before releasing the body.
 [I] With the rich in His death | Isaiah 53:9; Matthew 27:57-60
 Joseph of Arimathaea, a rich man, laid Him in his own new tomb.
 [I] Three days and nights | Matthew 12:40; Jonah 1:17
@@ -1355,7 +1355,7 @@ ex: Nicodemus brought about a hundred pound weight of spices (John 19:39). The c
 wrong: Jesus only fainted and revived in the tomb. | John 19:33-34; Mark 15:44
 fix: Roman soldiers knew death; blood and water flowed from His side.
 wrong: The burial is not important. | 1 Corinthians 15:3-4
-fix: Paul lists it in the gospel itself.
+fix: Paul lists the burial in the gospel itself (1 Corinthians 15:4). It proves the death was real and the resurrection was a true rising from the grave.
 apply: Explain the burial when you share the gospel and when you see a baptism.
 end: Christ was truly dead and buried, so His rising is truly a resurrection.
 see: 47, 50, 144
@@ -1369,7 +1369,7 @@ word: G386 | 1 Corinthians 15:21 | anastasis, resurrection, standing up again.
 ot: Psalm 16:10; Isaiah 53:10-11; Job 19:25-26
 nt: Matthew 28:1-10; Luke 24:36-43; John 20:24-29; Acts 2:24-32; Romans 1:4; Romans 4:25; 1 Corinthians 15:3-23; 1 Peter 1:3
 [F] He is risen | Matthew 28:6
-He is not here: for He is risen, as He said.
+The angel said, He is not here: for He is risen, as He said. Jesus had predicted His resurrection, and He kept His word.
 [F] Proof He is the Son of God | Romans 1:4
 Declared to be the Son of God with power by the resurrection.
 [I] A real body | Luke 24:39-43; John 20:27
@@ -1384,7 +1384,7 @@ fix: He spoke of the temple of His body; His wounds remained.
 wrong: The disciples stole the body. | Matthew 28:11-15; Acts 5:29-32
 fix: That was the guards' paid story. Men do not die for what they know is a lie.
 apply: Live in hope; your loved ones in Christ will rise. Witness boldly with the evidence.
-end: Christ is risen. Because He lives, we shall live also.
+end: Christ is risen indeed. Because He lives, we shall live also; His resurrection guarantees ours and gives power for Christian living now.
 see: 49, 51, 197, 279
 lessons: The Life of Christ
 
@@ -1396,11 +1396,11 @@ word: G1869 | Acts 1:9 | epairo, to lift up. He was taken up.
 ot: Psalm 24:7-10; Psalm 68:18; Psalm 110:1
 nt: Mark 16:19; Luke 24:50-51; John 16:7; John 20:17; Acts 1:9-11; Acts 2:33-36; Ephesians 1:20-22; Ephesians 4:8-10; Hebrews 1:3; Hebrews 4:14
 [F] He went up | Acts 1:9
-While they watched, a cloud received Him.
+While the disciples watched on the Mount of Olives, He was taken up and a cloud received Him out of their sight. It was visible and bodily.
 [F] He will come back the same way | Acts 1:11
-This same Jesus shall come in like manner.
+The angels said this same Jesus shall come in like manner as ye have seen Him go. He will return personally, bodily and visibly.
 [I] Sat down | Hebrews 1:3; Hebrews 10:12
-He sat down because His sacrifice was finished.
+Priests in the temple stood daily; Christ sat down at the right hand of God because His one sacrifice for sins was finished for ever.
 [I] Sent the Spirit | John 16:7; Acts 2:33
 It was expedient that He go away so the Comforter would come.
 [A] Exalted above all | Ephesians 1:20-22; Philippians 2:9; Psalm 110:1
@@ -1423,7 +1423,7 @@ word: G3875 | 1 John 2:1 | parakletos, one called alongside, translated advocate
 ot: Isaiah 53:12; Zechariah 3:1-5; Exodus 28:29
 nt: Luke 22:31-32; John 17:9-24; Romans 8:34; Hebrews 4:14-16; Hebrews 7:24-25; Hebrews 9:24; 1 John 2:1-2
 [F] He prays for us | Romans 8:34
-Christ at God's right hand makes intercession for us.
+Christ is at the right hand of God and also makes intercession for us. He prays for His people right now, by name.
 [F] Our Advocate | 1 John 2:1
 If any man sin, we have an advocate with the Father, Jesus Christ the righteous.
 [I] He saves to the uttermost | Hebrews 7:25
@@ -1434,7 +1434,7 @@ He prayed that Peter's faith fail not, and in John 17 for all who would believe.
 Who shall condemn? Christ died, rose and intercedes. His priestly work in heaven is a strong ground for eternal security.
 ex: The high priest bore Israel's names on his breastplate (Exodus 28:29). Joshua the priest in filthy clothes was defended against Satan (Zechariah 3).
 wrong: We need saints or Mary to pray to God for us. | 1 Timothy 2:5; Hebrews 7:25
-fix: One mediator, who always lives to intercede.
+fix: There is one mediator between God and men, the man Christ Jesus, who ever liveth to make intercession. We need no other.
 wrong: When a Christian sins, he loses salvation until forgiven again. | 1 John 2:1-2
 fix: Our Advocate pleads for us; confession restores fellowship, not salvation.
 apply: Confess sins quickly to God through your Advocate. Pray for others as He prays for you.
@@ -1450,13 +1450,13 @@ word: G4983 | Colossians 1:18 | soma, body. He is the head of the body, the chur
 ot: Psalm 118:22; Isaiah 28:16
 nt: Matthew 16:18; Acts 20:28; Ephesians 1:22-23; Ephesians 4:15-16; Ephesians 5:23-27; Colossians 1:18; Colossians 2:19; 1 Peter 2:4-7; 1 Peter 5:4
 [F] He built it | Matthew 16:18
-I will build my church. The church belongs to Christ.
+Jesus said, I will build my church. The church is His idea, His work and His possession, not the property of any man.
 [F] He bought it | Acts 20:28
-He purchased it with His own blood.
+Paul told the Ephesian elders that God purchased the church with His own blood. Its members are bought at the highest price.
 [I] Head over all | Ephesians 1:22-23; Colossians 1:18
-In all things He has the preeminence.
+God gave Christ to be head over all things to the church, so that in all things He might have the preeminence, the first place.
 [I] The chief Shepherd | 1 Peter 5:2-4
-Pastors are under-shepherds who will answer to Him.
+Pastors are under-shepherds who feed the flock willingly and will answer to the chief Shepherd when He appears.
 [A] No earthly head | Matthew 23:8-10; Ephesians 5:23
 Christ is the only head of the church. Baptists reject any human head over churches and hold that each local church answers directly to Him.
 ex: Christ walked among the seven candlesticks and spoke to each church (Revelation 1:13; Revelation 2-3).
@@ -1464,7 +1464,7 @@ wrong: The pope is the visible head of the church. | Ephesians 5:23; Colossians 
 fix: Christ is the head; no man is given that place.
 wrong: The church belongs to its members to run as they like. | Acts 20:28; Colossians 1:18
 fix: The church belongs to Christ and must follow His word.
-apply: Pray that your church will follow Christ's word in every decision.
+apply: Pray that your church will follow Christ's word in every decision, and test plans and teaching by asking what the Head has said.
 end: Christ is Head of His church. A church that honours Him as Head will be healthy and blessed.
 see: 134, 140, 142
 lessons: What a Bible-Believing Baptist Church Stands For
@@ -1477,13 +1477,13 @@ word: G2064 | Acts 1:11 | erchomai, to come. This same Jesus shall so come.
 ot: Daniel 7:13-14; Zechariah 12:10; Zechariah 14:3-9; Isaiah 63:1-4
 nt: Matthew 24:27-31; Matthew 25:31-32; Acts 1:11; 2 Thessalonians 1:7-10; Jude 1:14-15; Revelation 1:7; Revelation 19:11-21
 [F] He is coming again | Acts 1:11; John 14:3
-The angels promised the same Jesus would return.
+The angels promised that the same Jesus who went up would return. Jesus Himself said, I will come again.
 [F] Every eye shall see Him | Revelation 1:7; Matthew 24:30
-It will be public and visible to all.
+Unlike the rapture, the second coming will be public and visible to all. Every eye shall see Him, and the tribes of the earth shall mourn.
 [I] With His saints | Jude 1:14; Revelation 19:14; Zechariah 14:5
 He comes with ten thousands of His saints who were raptured earlier.
 [I] To judge and to reign | Matthew 25:31-32; Revelation 19:15; Revelation 20:4
-He judges the nations and begins His reign.
+He judges the nations gathered before Him, binds Satan, and begins His thousand-year reign with His saints.
 [A] Two stages | 1 Thessalonians 4:16-17; Titus 2:13; Zechariah 14:4
 The rapture is Christ coming for His church in the air before the Tribulation; the second coming is Christ coming with His church to the earth after it. Keeping them distinct explains passages that seem to conflict.
 ex: The disciples gazing up at the ascension; Enoch's prophecy (Jude 14); Israel looking on Him whom they pierced (Zechariah 12:10).
@@ -1491,8 +1491,8 @@ wrong: Christ came back spiritually in AD 70. | Acts 1:11; Revelation 1:7
 fix: His return is bodily and seen by every eye; that has not happened.
 wrong: The rapture and second coming are one event. | 1 Thessalonians 5:9; Revelation 19:14
 fix: He comes for saints before the wrath and with saints after it.
-apply: Live ready and holy, and tell others before He comes.
-end: Jesus is coming again in power. That hope shapes how we live now.
+apply: Live ready and holy, looking for His coming. Tell others the gospel now, before the day when it will be too late.
+end: Jesus is coming again in power and great glory. That certain hope comforts believers, warns sinners and shapes how we live now.
 see: 198, 210, 211
 lessons: The Rapture: Christ Comes for His Church; The Second Coming: Christ Comes with His Church
 
@@ -1517,7 +1517,7 @@ ex: In Acts the Spirit sends missionaries and decides with the apostles: it seem
 wrong: The Holy Spirit is God's power, like electricity. | John 16:13; 1 Corinthians 12:11
 fix: He has a will and speaks. He gives power, but He is a Person.
 wrong: It does not matter whether we call the Spirit he or it. | John 16:13-14
-fix: Jesus used he. Speaking rightly honours Him.
+fix: Jesus used the personal word he of the Spirit. Speaking of Him as a Person honours Him and keeps us from treating God as a thing.
 apply: Speak to God knowing the Spirit is a Person who lives in you. Do not grieve Him by sin.
 end: The Holy Spirit is a divine Person who loves, teaches and leads believers. We should know Him, not merely use Him.
 see: 56, 28, 69
@@ -1531,9 +1531,9 @@ word: G2316 | Acts 5:4 | theos, God. Thou hast not lied unto men, but unto God.
 ot: Genesis 1:2; Job 33:4; Psalm 104:30; Psalm 139:7; Isaiah 40:13
 nt: Matthew 28:19; Luke 1:35; John 3:5-6; Acts 5:3-4; 1 Corinthians 2:10-11; 1 Corinthians 3:16; 2 Corinthians 3:17; 2 Corinthians 13:14; Hebrews 9:14
 [F] Lying to the Spirit is lying to God | Acts 5:3-4
-Peter treated the Holy Ghost and God as the same.
+Peter said Ananias lied to the Holy Ghost, then said he had lied unto God. He treated the Holy Ghost and God as the same.
 [F] In the one name | Matthew 28:19; 2 Corinthians 13:14
-The Spirit stands with the Father and the Son.
+In baptism and in Paul's blessing the Spirit stands with the Father and the Son in one name, as an equal Person of the Godhead.
 [I] Divine attributes | Psalm 139:7; 1 Corinthians 2:10; Hebrews 9:14
 He is everywhere, knows the deep things of God, and is the eternal Spirit.
 [I] Divine works | Genesis 1:2; Job 33:4; Luke 1:35; John 3:5
@@ -1542,7 +1542,7 @@ He took part in creation, gives life, overshadowed Mary and gives the new birth.
 Ye are the temple of God, and the Spirit of God dwells in you. Only God dwells in His temple.
 ex: The Spirit moved upon the waters at creation (Genesis 1:2). Ananias and Sapphira died for lying to Him (Acts 5).
 wrong: The Spirit is lower than the Father and the Son. | 2 Corinthians 13:14; Matthew 28:19
-fix: He is named equally with them.
+fix: He is named equally with the Father and the Son in the baptismal command and the apostolic blessing, sharing the one name of God.
 wrong: The Spirit is only the Father acting. | John 14:16; John 15:26
 fix: The Father sends another Comforter; the Spirit proceeds from the Father. He is distinct.
 apply: Worship God the Spirit together with the Father and the Son, and honour Him in your body.
@@ -1558,9 +1558,9 @@ word: G4058 | Matthew 3:16 | peristera, dove. The Spirit descended like a dove u
 ot: Genesis 1:2; Exodus 30:25-30; 1 Samuel 16:13; Isaiah 11:2; Isaiah 44:3; Zechariah 12:10
 nt: Matthew 3:16; John 3:8; John 7:37-39; John 14:16-17; Acts 2:2-3; Romans 8:2; Romans 8:15; Ephesians 1:13; Hebrews 10:29; 1 John 2:20
 [F] The Comforter | John 14:16
-He comes alongside believers to help, strengthen and guide.
+The Comforter comes alongside believers to help, strengthen and guide. Jesus called Him another Comforter, one just like Himself.
 [F] The Spirit of truth | John 16:13
-He leads into truth and never against the word.
+The Spirit of truth leads believers into truth and never against the word He inspired. Any spirit that contradicts Scripture is not He.
 [I] Symbols in Scripture | John 3:8; John 7:38-39; Acts 2:3; Ephesians 1:13
 Wind for His unseen power, living water for life and refreshing, fire for purifying, a seal for ownership.
 [I] Oil and anointing | 1 Samuel 16:13; 1 John 2:20; Acts 10:38
@@ -1572,7 +1572,7 @@ wrong: Symbols like fire mean believers must seek physical signs. | John 3:8; Ac
 fix: Symbols picture His work; they are not experiences to chase.
 wrong: The Spirit is a dove or a force, since He is pictured that way. | Matthew 3:16; John 16:13
 fix: He descended like a dove; the symbol describes, it does not define.
-apply: Learn His names and ask Him to do in you what each name describes.
+apply: Learn His names and ask Him to do in you what each name describes: comfort you, teach you truth, give you life, and assure you of adoption.
 end: The names and symbols of the Holy Spirit show the many ways He blesses God's people.
 see: 55, 63, 65
 lessons: Being Filled with the Spirit
@@ -1612,13 +1612,13 @@ word: G1411 | Acts 1:8 | dunamis, power. Ye shall receive power.
 ot: Joel 2:28-32; Isaiah 32:15; Ezekiel 36:26-27
 nt: Luke 1:35; Luke 4:18; John 7:39; John 16:7; Acts 1:8; Acts 2:1-4; Acts 2:16-18; Acts 8:14-17; Acts 10:44-47; Acts 19:1-6; Romans 8:9
 [F] Promised by Jesus | John 14:16-17; John 16:7
-He would send the Comforter to abide for ever.
+Jesus promised that He would pray the Father to send the Comforter, who would abide with believers for ever.
 [F] Came at Pentecost | Acts 2:1-4
 The Spirit filled the believers, and they spoke in other languages the wonderful works of God.
 [I] Power for witness | Acts 1:8; Acts 4:31
-His great purpose is bold testimony to Christ.
+Ye shall receive power and be witnesses. His great purpose in the believer is bold testimony to Christ, not displays of power.
 [I] The Spirit and Christ's ministry | Luke 4:18; Acts 10:38
-Jesus was anointed with the Spirit and with power.
+Jesus Himself was anointed with the Holy Ghost and with power, and in the Spirit's power He went about doing good and healing.
 [A] A transition in Acts | Acts 2:4; Acts 8:14-17; Acts 10:44-47; Acts 19:1-6
 In Acts the Spirit came to Jews, Samaritans, Gentiles and disciples of John, sometimes with signs, showing all were one in the church. After this transition, every believer receives the Spirit when he believes (Ephesians 1:13).
 ex: Peter's sermon explaining Joel; the house of Cornelius; the disciples at Ephesus.
@@ -1638,13 +1638,13 @@ word: G1651 | John 16:8 | elegcho, to convict, expose, translated reprove. He wi
 ot: Genesis 6:3; 2 Samuel 12:7; Psalm 32:3-5
 nt: John 16:8-11; Acts 2:37; Acts 7:54; Acts 24:25; 1 Corinthians 14:24-25; Hebrews 4:12
 [F] Of sin | John 16:9
-Because they believe not on me: unbelief is the root sin.
+The Spirit convicts of sin, because they believe not on me. Unbelief toward Christ is the root sin that keeps a person lost.
 [F] Pricked in the heart | Acts 2:37
 At Pentecost hearers were pricked in their heart and asked what to do.
 [I] Of righteousness and judgment | John 16:10-11
 He shows Christ's righteousness and that Satan is judged, so judgment is coming.
 [I] Through the word | Hebrews 4:12; Acts 2:37
-The Spirit uses the preached word to pierce the heart.
+The Spirit uses the preached word, sharper than any twoedged sword, to pierce the heart and show a sinner his need.
 [A] Conviction can be resisted | Acts 7:51; Acts 24:25; Genesis 6:3
 Felix trembled but delayed. People can resist the Holy Ghost, and God warned that His Spirit will not always strive.
 ex: Nathan's thou art the man (2 Samuel 12:7). Felix trembled at Paul's preaching of judgment.
@@ -1665,11 +1665,11 @@ word: G3824 | Titus 3:5 | paliggenesia, new birth, translated regeneration.
 ot: Ezekiel 36:26-27; Jeremiah 31:33; Deuteronomy 30:6
 nt: John 1:12-13; John 3:3-8; 2 Corinthians 5:17; Ephesians 2:1-5; Titus 3:5; James 1:18; 1 Peter 1:23; 1 John 5:1
 [F] Ye must be born again | John 3:7
-Religion cannot fix a dead soul; it needs new life.
+Jesus told a religious teacher, Ye must be born again. Religion cannot fix a dead soul; it needs new life from God.
 [F] A new creature | 2 Corinthians 5:17
-Old things pass away; all things become new.
+If any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.
 [I] By the Spirit and the word | John 3:5-6; 1 Peter 1:23; James 1:18
-Born of the Spirit, by the incorruptible seed of the word.
+Believers are born of the Spirit, by the incorruptible seed of the word of God. The Spirit uses Scripture to bring new life.
 [I] Through faith | John 1:12-13; 1 John 5:1
 As many as received Him were born of God. Whoever believes is born of God.
 [A] Not baptismal regeneration | Titus 3:5; John 3:5; 1 Peter 1:23
@@ -1692,9 +1692,9 @@ word: G3485 | 1 Corinthians 6:19 | naos, temple, sanctuary. Your body is the tem
 ot: Ezekiel 36:27; Jeremiah 31:33
 nt: John 14:16-17; Romans 8:9-11; 1 Corinthians 3:16; 1 Corinthians 6:19-20; Galatians 4:6; 1 John 3:24; 1 John 4:13
 [F] He lives in you | 1 Corinthians 6:19
-God Himself makes His home in every believer.
+Your body is the temple of the Holy Ghost which is in you. God Himself makes His home in every believer.
 [F] For ever | John 14:16
-He abides with you for ever.
+Jesus promised the Comforter would abide with you for ever, not leave when we fail, as the Spirit departed from Saul.
 [I] Every believer | Romans 8:9; 1 Corinthians 12:13
 If any man have not the Spirit, he is none of His. There are no Christians without the Spirit.
 [I] A holy temple | 1 Corinthians 6:18-20
@@ -1703,7 +1703,7 @@ Because the Spirit lives in us, we flee fornication and glorify God in our body.
 The Spirit bears witness with our spirit and will quicken our mortal bodies.
 ex: Jesus told the disciples, He dwelleth with you, and shall be in you (John 14:17).
 wrong: Only some Christians have the Spirit, after a second blessing. | Romans 8:9
-fix: Every true believer has the Spirit.
+fix: Romans 8:9 says if any man have not the Spirit of Christ, he is none of His. Every true believer has the Spirit from the start.
 wrong: The Spirit leaves when we sin. | John 14:16; Ephesians 4:30
 fix: He abides for ever, though He is grieved by sin.
 apply: Treat your body as God's temple: what you watch, eat, wear and do matters.
@@ -1721,19 +1721,19 @@ nt: 2 Corinthians 1:22; 2 Corinthians 5:5; Ephesians 1:13-14; Ephesians 4:30; 2 
 [F] Sealed when you believed | Ephesians 1:13
 After ye believed, ye were sealed. It is not a later experience.
 [F] Until redemption | Ephesians 4:30
-Sealed unto the day of redemption.
+Believers are sealed unto the day of redemption, when their bodies are raised and salvation is complete. The seal holds until then.
 [I] The earnest | Ephesians 1:14; 2 Corinthians 5:5
-God's first payment that guarantees the rest.
+The Spirit is the earnest of our inheritance, God's first payment that guarantees the rest. God does not pay a deposit and then walk away.
 [I] Ownership | 2 Timothy 2:19
-The Lord knows them that are His.
+The foundation of God stands sure, having this seal: The Lord knoweth them that are His. The seal marks ownership.
 [A] A strong proof of security | Ephesians 4:30; Esther 8:8
 A king's seal could not be reversed. God's seal secures the believer; nothing in Scripture speaks of the seal being broken.
 ex: The king's ring sealed decrees in Persia (Esther 8:8). Jeremiah sealed a land deed (Jeremiah 32:10).
 wrong: The seal can be broken by sin. | Ephesians 4:30
 fix: Even when grieved, He seals unto the day of redemption.
 wrong: Sealing is a special experience for some believers. | Ephesians 1:13
-fix: All who believe are sealed.
-apply: Rest secure in God's seal, and live like one who belongs to God.
+fix: Ephesians 1:13 says after ye believed, ye were sealed. All who believe are sealed; it is not a later experience for a few.
+apply: Rest secure in God's seal when doubts come, and live like one who belongs to God, avoiding what grieves the Spirit who sealed you.
 end: God has marked you as His own until the day He completes your redemption.
 see: 62, 121, 122
 lessons: Kept Safe Forever in Christ
@@ -1775,7 +1775,7 @@ nt: Luke 4:1; Acts 4:8; Acts 4:31; Acts 6:3; Acts 9:17; Acts 13:9; Ephesians 5:1
 [F] A command | Ephesians 5:18
 Not drunk with wine, controlled by alcohol, but filled with the Spirit.
 [F] Results | Ephesians 5:19-21
-Singing, thanksgiving and submitting to one another.
+The results of filling are singing and making melody in the heart, giving thanks always for all things, and submitting to one another.
 [I] Boldness | Acts 4:8; Acts 4:31
 Filled with the Spirit, Peter and the church spoke the word with boldness.
 [I] Conditions | Romans 12:1; 1 John 1:9; Colossians 3:16
@@ -1799,11 +1799,11 @@ word: G2590 | Galatians 5:22 | karpos, fruit. The fruit of the Spirit is love.
 ot: Psalm 1:3; Psalm 92:14; Jeremiah 17:8
 nt: Matthew 7:16-20; John 15:1-8; Galatians 5:16-25; Ephesians 5:9; Philippians 1:11; Colossians 1:10; 2 Peter 1:5-8
 [F] Nine qualities, one fruit | Galatians 5:22-23
-They grow together as the Spirit's work.
+Paul says fruit, not fruits. Love, joy, peace and the rest grow together as one harvest of the Spirit's work.
 [F] Abide to bear fruit | John 15:4-5
-Without me ye can do nothing.
+Jesus said, Without me ye can do nothing. Fruit comes from abiding in Him like a branch in the vine.
 [I] Works of the flesh versus fruit | Galatians 5:19-23
-The flesh produces sins; the Spirit produces character.
+The flesh produces adultery, hatred, strife and the like; the Spirit produces Christlike character. The two lists show two sources.
 [I] Pruning | John 15:2; Hebrews 12:11
 God prunes branches to bear more fruit, often through trials.
 [A] Fruit and gifts | Matthew 7:16-23; 1 Corinthians 13:1-3
@@ -1826,20 +1826,20 @@ word: G5321 | 1 Corinthians 12:7 | phanerosis, manifestation. Given to every man
 ot: Exodus 31:1-6; Numbers 11:16-17
 nt: Romans 12:4-8; 1 Corinthians 12:4-31; 1 Corinthians 13:8-10; 1 Corinthians 14:12; Ephesians 4:7-16; Hebrews 2:3-4; 1 Peter 4:10-11
 [F] Every believer has a gift | 1 Peter 4:10
-As every man has received the gift, minister the same.
+As every man has received the gift, even so minister the same one to another. No believer is left out of serving.
 [F] For others | 1 Corinthians 12:7; 1 Corinthians 14:12
-Gifts are for profiting the church, not showing off.
+The manifestation of the Spirit is given to every man to profit withal. Gifts are for building up the church, not showing off.
 [I] Lists of gifts | Romans 12:6-8; Ephesians 4:11
 Prophesying, ministry, teaching, exhorting, giving, ruling, mercy; and gifted men given to churches.
 [I] The Spirit decides | 1 Corinthians 12:11
-He divides to every man as He will.
+The Spirit divides to every man severally as He will. We do not choose our gifts; we use the ones He gives.
 [A] Sign gifts ceased | 1 Corinthians 13:8-10; Hebrews 2:3-4; Ephesians 2:20
 Tongues shall cease. Signs confirmed the apostles' message, and the apostles and prophets laid the foundation. Many Fundamental Baptists believe these sign gifts ended when Scripture was complete. Others hold different views; Scripture is our test.
 ex: Bezaleel's skill; Philip's daughters prophesied; Paul's healings and later his leaving Trophimus sick (2 Timothy 4:20).
 wrong: Everyone must speak in tongues. | 1 Corinthians 12:29-30
-fix: Do all speak with tongues? No.
+fix: Paul asks, do all speak with tongues? The expected answer is no. Gifts differ, and no single gift proves a person has the Spirit.
 wrong: My gift makes me more spiritual. | 1 Corinthians 4:7
-fix: What hast thou that thou didst not receive?
+fix: Paul asks, what hast thou that thou didst not receive? Gifts are grace, not merit, so they give no ground for pride.
 apply: Serve faithfully where your church needs you; gifts are discovered in service.
 end: God equips every believer to serve. Gifts used in love build up His church.
 see: 66, 65, 157
@@ -1853,22 +1853,22 @@ word: G71 | Romans 8:14 | ago, to lead. As many as are led by the Spirit of God.
 ot: Psalm 32:8; Psalm 143:10; Proverbs 3:5-6; Isaiah 30:21
 nt: John 16:13; Acts 8:29; Acts 16:6-10; Romans 8:14; Galatians 5:18; 1 John 2:27
 [F] He guides into truth | John 16:13
-The Spirit leads believers to understand God's word.
+The Spirit of truth guides believers into all truth, leading them to understand God's word and to obey it.
 [F] Led as sons | Romans 8:14
-God's children are led by His Spirit.
+As many as are led by the Spirit of God, they are the sons of God. Being led is a mark of every child of God.
 [I] Open and closed doors | Acts 16:6-10
 Paul was forbidden to go to Asia and Bithynia, and then called to Macedonia.
 [I] Peace and counsel | Colossians 3:15; Proverbs 11:14
 Let the peace of God rule; in many counsellors there is safety.
 [A] Testing impressions | 1 John 4:1; Isaiah 8:20
 Impressions must be tested by Scripture. The Spirit never leads against what He wrote.
-ex: Philip led to the desert road (Acts 8:26-29). Paul's Macedonian call.
+ex: Philip was led to the desert road and to the Ethiopian's chariot (Acts 8:26-29). Paul was stopped twice, then called to Macedonia by a vision (Acts 16:6-10).
 wrong: The Spirit told me to do something the Bible forbids. | Isaiah 8:20
-fix: Then it was not the Holy Spirit.
+fix: Then it was not the Holy Spirit. The Spirit who wrote the Bible will never lead anyone to disobey it.
 wrong: Guidance means waiting for a voice before doing anything. | James 4:17; Ephesians 5:17
 fix: Do what you know to be right; God guides as we walk.
-apply: Pray, read, seek counsel and step forward in obedience.
-end: The Spirit is a faithful guide, and His map is the word.
+apply: Pray, read the Bible, seek godly counsel and step forward in obedience. God guides those who are already walking.
+end: The Holy Spirit is a faithful guide, and His map is the word. Those who follow Him will not walk in darkness.
 see: 30, 266, 11
 lessons: Knowing God's Will
 
@@ -1879,20 +1879,20 @@ word: G3076 | Ephesians 4:30 | lupeo, to make sorrowful. Grieve not the holy Spi
 ot: Isaiah 63:10; Psalm 78:40
 nt: Ephesians 4:25-32; 1 John 1:9; 1 Thessalonians 4:7-8
 [F] Sin grieves Him | Ephesians 4:30
-Lying, anger, stealing and corrupt talk grieve the Spirit.
+In Ephesians 4, lying, lasting anger, stealing and corrupt talk are named just before the command. These sins grieve the Spirit.
 [F] Confession restores | 1 John 1:9
-If we confess, He is faithful to forgive and cleanse.
+If we confess our sins, He is faithful and just to forgive and to cleanse. Fellowship with the Spirit is restored at once.
 [I] Sins of the tongue and temper | Ephesians 4:29-31
 The context lists bitterness, wrath, clamour and evil speaking.
 [I] Put on instead | Ephesians 4:32
-Be kind, tenderhearted, forgiving.
+Instead of bitterness, be kind, tenderhearted and forgiving, even as God for Christ's sake has forgiven you.
 [A] Grieved but not gone | Ephesians 4:30
 In the same verse: sealed unto the day of redemption. Grieving affects fellowship, not salvation.
-ex: Israel vexed His holy Spirit in the wilderness (Isaiah 63:10).
+ex: Israel rebelled and vexed His holy Spirit in the wilderness, so He fought against them (Isaiah 63:10; Psalm 78:40). Their story warns believers today.
 wrong: Grieving the Spirit means losing salvation. | Ephesians 4:30
-fix: He still seals unto redemption.
+fix: The same verse says He still seals unto the day of redemption. Grieving Him breaks fellowship, not the seal.
 wrong: Small sins do not matter. | Ephesians 4:29
-fix: Even corrupt words grieve Him.
+fix: Even corrupt words grieve Him (Ephesians 4:29-30). There are no unimportant sins to a holy God.
 apply: Keep short accounts with God; confess quickly and make things right with people.
 end: The Spirit loves us enough to be grieved by our sin. Walk so as to bring Him joy.
 see: 70, 99, 262
@@ -1905,22 +1905,22 @@ word: G4570 | 1 Thessalonians 5:19 | sbennumi, to extinguish, quench. Quench not
 ot: Leviticus 6:13; Jeremiah 20:9
 nt: Acts 7:51; 1 Thessalonians 5:16-22; 2 Timothy 1:6
 [F] Do not put out the fire | 1 Thessalonians 5:19
-Saying no to the Spirit's prompting quenches Him.
+Like water on a fire, saying no to the Spirit's prompting quenches His work. Each refusal makes the next easier.
 [F] Despise not prophesyings | 1 Thessalonians 5:20
-Treating God's word lightly quenches His work.
+Despise not prophesyings: treating God's word and its preaching lightly quenches the Spirit's work in a heart and a church.
 [I] Stir up the gift | 2 Timothy 1:6
-Timothy was told to fan into flame what God gave him.
+Timothy was told to stir up the gift of God, to fan into flame what God gave him rather than let it die down.
 [I] Prove all things | 1 Thessalonians 5:21
 Not quenching is not believing everything; test all and hold the good.
 [A] Grieving and quenching | Ephesians 4:30; 1 Thessalonians 5:19
 Grieving is doing what He forbids; quenching is refusing what He wants. Both hinder a believer's life.
 ex: Jeremiah tried to stop speaking but the word was like fire in his bones (Jeremiah 20:9).
 wrong: Quenching the Spirit means questioning strange manifestations. | 1 Thessalonians 5:21; 1 John 4:1
-fix: Testing is commanded in the next verse.
+fix: The very next verse says, Prove all things; hold fast that which is good. Testing claims is commanded, not quenching.
 wrong: Only preachers can quench the Spirit. | 1 Thessalonians 5:19
-fix: The command is to all believers.
+fix: The command is to all believers in Thessalonica. Every Christian can quench or welcome the Spirit's work.
 apply: When the Spirit prompts you to witness, give or apologise, obey quickly.
-end: Keep the fire burning by saying yes to God.
+end: Keep the fire burning by saying yes to God, honouring His word and testing all things by it.
 see: 69, 65, 249
 lessons: Being Filled with the Spirit
 
@@ -1933,18 +1933,18 @@ nt: Matthew 12:22-32; Mark 3:22-30; Luke 12:10; John 3:18; John 3:36; 1 John 1:9
 [F] All sin can be forgiven | Matthew 12:31; 1 John 1:9
 All manner of sin and blasphemy shall be forgiven unto men, except this one.
 [F] What they did | Mark 3:22; Mark 3:30
-They said, He hath an unclean spirit.
+They said, He hath an unclean spirit, and by the prince of devils He casts out devils. They called the Spirit's work Satan's.
 [I] A hardened rejection | Matthew 12:24-28
 They knew the work was of God and called it devilish, rejecting the clearest light.
 [I] Today the unforgivable state is unbelief | John 3:18; John 3:36
-Anyone who dies refusing Christ is never forgiven.
+He that believeth not is condemned already. Anyone who dies refusing Christ is never forgiven; that is the unforgivable state today.
 [A] Can it happen today? | Mark 3:28-30; Matthew 12:28
 Many Baptist teachers hold it was tied to Christ's personal ministry on earth. Either way, no one who comes to Christ will be turned away (John 6:37).
 ex: The healing of a blind and dumb demoniac that the Pharisees credited to Beelzebub.
 wrong: I sinned badly, so I must have committed the unpardonable sin. | John 6:37; 1 John 1:9
 fix: Him that cometh to me I will in no wise cast out.
 wrong: Questioning a preacher's claims is blasphemy against the Spirit. | 1 John 4:1
-fix: Testing claims is commanded.
+fix: Testing claims is commanded (1 John 4:1). Rejecting a false teacher is obedience, not blasphemy.
 apply: If you fear you are beyond forgiveness, come to Christ now. Warn others not to harden their hearts.
 end: The only sin God will not forgive is the one that refuses His forgiveness to the end.
 see: 60, 99, 125
@@ -1962,17 +1962,18 @@ Walking is daily and ordinary; it is how we live, not a big event.
 [F] Two desires | Galatians 5:17
 The flesh and the Spirit are contrary; the believer chooses which to follow.
 [I] Mind on the Spirit | Romans 8:5-6
-To be spiritually minded is life and peace.
+To be carnally minded is death, but to be spiritually minded is life and peace. Walking begins with what we set our minds on.
 [I] Keep in step | Galatians 5:25
-If we live in the Spirit, let us also walk in the Spirit.
+If we live in the Spirit, let us also walk in the Spirit, keeping in step with Him like soldiers in a line.
 [A] Not under law | Galatians 5:18; Romans 8:4
 Walking by the Spirit fulfils the righteousness of the law without putting the believer under the law.
 ex: Enoch walked with God (Genesis 5:24). Can two walk together except they be agreed?
 wrong: Walking in the Spirit means living by feelings. | Colossians 3:16; Psalm 119:105
-fix: The Spirit leads by the word.
+fix: The Spirit leads by the word He inspired, not by changing moods. Feelings must follow truth, not lead it.
 wrong: Christians cannot help sinning, so it does not matter. | Galatians 5:16; Romans 6:12-14
 fix: Walk in the Spirit and you shall not fulfil the lust of the flesh.
 apply: Begin each day yielding to God, and when you stumble, confess and keep walking.
 end: The Spirit-led life is a walk, not a leap. Step by step, He makes us like Christ.
 see: 65, 66, 100
 lessons: Being Filled with the Spirit; Christian Character
+
