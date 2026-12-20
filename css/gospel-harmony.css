@@ -11,10 +11,5 @@
 
 .gospel-caution{border-left:3px solid var(--gold);padding:8px 12px;background:var(--p2);font-size:.95em}
 
-/* In fullscreen teaching, retain the chronology on the left while showing Bible details on the right. */
-@media (min-width: 900px){
- body.teaching.gospel-detail-open #body:has(#panel:not([hidden])) #panel{position:relative;inset:auto;width:min(48vw,780px);height:100%;max-width:60%;flex:none;border-left:2px solid var(--gold);box-shadow:-8px 0 24px #0003;z-index:50}
- body.teaching.gospel-detail-open #body:has(#panel:not([hidden])) #view{visibility:visible;flex:1;min-width:0;overflow:auto}
- body.teaching.gospel-detail-open #body:has(#panel:not([hidden])) #pbody{padding:20px clamp(16px,2vw,34px) 80px}
- body.teaching.gospel-detail-open #pbody{font-size:clamp(22px,2.4vw,var(--teaching-font,42.6667px))}
-}
+/* Gospel event details use the existing full-screen teaching panel, not split view. */
+body.teaching.gospel-detail-open #pbody .gospel-passage .ref{cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
