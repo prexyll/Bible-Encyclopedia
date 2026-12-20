@@ -26,7 +26,7 @@ try{
     page.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));
     await old.goto(fileURL(baseline)+'#/time');await old.locator('#chart .arc').first().waitFor();
     await page.goto(server.url+'#/time');await page.locator('#chart .arc').first().waitFor();
-    assert.equal(await page.locator('html').getAttribute('data-theme'),'olive');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'classic');
     await full(old);await full(page);
     const approved=await snapshot(old);
     assert.equal(approved.arcs.length,50);
