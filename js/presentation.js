@@ -111,34 +111,44 @@ const Presentation = (() => {
     const old=slides[index], oldIndex=index, oldLength=slides.length;
     edition=value;stop();paper.textContent='Loading Scripture translation…';
     const revision=++buildRevision;
-    if(gospelEventIndex!==null){await presentGospelEvent(gospelEventIndex);return;}
+    if(gospelEventIndex!==null){await presentGospelEvent(gospelEventIndex,{preserveSlide:true,revision});return;}
     const rebuilt=await build();if(revision!==buildRevision)return;
     slides=rebuilt;
     if(old?.ref){const match=slides.findIndex(s=>s.kind===old.kind&&s.ref&&refData(s.ref)===refData(old.ref));index=match>=0?match:Math.min(oldIndex,slides.length-1);}
     else index=Math.min(oldIndex,slides.length-1);
     show();
   }
-  async function presentGospelEvent(eventIndex){
+  async function presentGospelEvent(eventIndex,{preserveSlide=false,revision=null}={}){
     const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
     if(!event||!available())return;
+    const prior=preserveSlide?slides[index]:null;
+    const priorIndex=index;
+    const currentRevision=revision===null?++buildRevision:revision;
     gospelEventIndex=eventIndex;
-    stop();origin=location.hash;resume=false;root.hidden=false;document.body.classList.add('presenting');
+    stop();if(!preserveSlide){origin=location.hash;resume=false;}
+    root.hidden=false;document.body.classList.add('presenting');
     lessonTitle='Chronological Gospel Harmony';
     const [title,refs,note]=event;
-    slides=[{title:(eventIndex+1)+'. '+title,html:'',kind:'title'},{title,html:'<p>'+esc(note)+'</p>',kind:'point'}];
+    const nextSlides=[{title:(eventIndex+1)+'. '+title,html:'',kind:'title'},{title,html:'<p>'+esc(note)+'</p>',kind:'point'}];
     paper.textContent='Loading Scripture…';
     for(const ref of refList(refs)){
       try{
         const all=await verses(ref,edition,10000);
         let batch=[];
         for(const verse of all){
-          if(batch.length&&[...batch,verse].reduce((n,x)=>n+x.t.length+12,0)>420){slides.push(verseSlide(ref,batch));batch=[];}
+          if(batch.length&&[...batch,verse].reduce((n,x)=>n+x.t.length+12,0)>420){nextSlides.push(verseSlide(ref,batch));batch=[];}
           batch.push(verse);
         }
-        if(batch.length)slides.push(verseSlide(ref,batch));
-      }catch{slides.push({title:refName(ref),html:'<p>Open this passage in the Bible to load its text.</p>',kind:'notice',ref});}
+        if(batch.length)nextSlides.push(verseSlide(ref,batch));
+      }catch{nextSlides.push({title:refName(ref),html:'<p>Open this passage in the Bible to load its text.</p>',kind:'notice',ref});}
     }
-    index=0;show();
+    if(currentRevision!==buildRevision)return;
+    slides=nextSlides;
+    if(prior?.ref){
+      const match=slides.findIndex(slide=>slide.kind===prior.kind&&slide.ref&&refData(slide.ref)===refData(prior.ref));
+      index=match>=0?match:Math.min(priorIndex,slides.length-1);
+    }else index=preserveSlide?Math.min(priorIndex,slides.length-1):0;
+    show();
   }
   function play(){if(timer){stop();show();return;}timer=setInterval(()=>{if(index<slides.length-1)move(1);else{stop();show();}},seconds*1000);show();}
   function init(){
