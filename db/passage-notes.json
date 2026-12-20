@@ -454,6 +454,281 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "cornelius-faith",
+      "title": "The Spirit received before water baptism",
+      "primary": "Acts 10:43-48",
+      "related": [
+        "Acts 11:15-18",
+        "Acts 15:7-11"
+      ],
+      "explanation": "Cornelius and his household receive the Holy Ghost while hearing Peter's message, before water baptism. In the Baptist understanding, baptism follows faith rather than producing salvation.",
+      "topic": "Baptism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "pentecost-context",
+      "title": "Peter's appeal at Pentecost",
+      "primary": "Acts 2:36-41",
+      "related": [
+        "Acts 10:43-48",
+        "Acts 15:11"
+      ],
+      "explanation": "Peter addresses hearers concerning the crucified and risen Messiah. Read their response alongside the later reception of Gentile believers; the Baptist interpretation distinguishes repentance and faith from the ordinance of baptism.",
+      "topic": "Baptism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "baptism-picture",
+      "title": "Burial and newness of life",
+      "primary": "Romans 6:3-4",
+      "related": [
+        "Colossians 2:12",
+        "Acts 8:36-39"
+      ],
+      "explanation": "Paul connects union with Christ to death, burial and resurrection. Believer's immersion portrays this reality and the call to walk in newness of life.",
+      "topic": "Baptism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-baptism",
+      "title": "One body through the Spirit",
+      "primary": "1 Corinthians 12:13",
+      "related": [
+        "Ephesians 4:4-6"
+      ],
+      "explanation": "The Spirit joins believers into one body regardless of their background. The passage emphasizes shared spiritual identity rather than a second class of Christians.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prayer-elements",
+      "title": "Supplications, prayers, intercessions and thanks",
+      "primary": "1 Timothy 2:1-4",
+      "related": [
+        "Luke 11:9",
+        "Philippians 4:6"
+      ],
+      "explanation": "Paul calls for prayer on behalf of others, including rulers. Christian prayer includes requests, intercession and thanksgiving, not only personal needs.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prayer-name",
+      "title": "Prayer in Jesus' name",
+      "primary": "John 16:23-24",
+      "related": [
+        "Matthew 6:9",
+        "John 15:7"
+      ],
+      "explanation": "Jesus teaches His disciples to ask the Father in His name. This expresses dependence on His authority and relationship with the Father rather than reliance on a formula.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prayer-abiding",
+      "title": "Abiding in Christ and prayer",
+      "primary": "John 15:4-7",
+      "related": [
+        "1 John 5:14-15",
+        "Matthew 6:7"
+      ],
+      "explanation": "Jesus connects asking with abiding in Him and His words abiding in the disciple. Prayer is fellowship with God, not empty repetition.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "thanksgiving-food",
+      "title": "Receiving food with thanksgiving",
+      "primary": "1 Timothy 4:4-5",
+      "related": [
+        "Romans 14:6"
+      ],
+      "explanation": "Paul teaches that God's provision is to be received with thanksgiving. Prayer acknowledges the giver rather than treating ordinary blessings as entitlement.",
+      "topic": "Prayer",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "confession",
+      "title": "Confession and cleansing",
+      "primary": "1 John 1:9",
+      "related": [
+        "1 John 2:1-2"
+      ],
+      "explanation": "God's faithfulness and justice ground the promise of forgiveness and cleansing. Believers should confess sin rather than conceal or deny it.",
+      "topic": "Fellowship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "temptation-escape",
+      "title": "God provides a way of escape",
+      "primary": "1 Corinthians 10:13",
+      "related": [
+        "Hebrews 4:15",
+        "James 1:14-15"
+      ],
+      "explanation": "Temptation is not itself surrender to sin. God provides a way to endure temptation, and the believer must respond in obedience.",
+      "topic": "Temptation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "supper-memorial",
+      "title": "Remembering Christ until He comes",
+      "primary": "1 Corinthians 11:23-26",
+      "related": [
+        "Luke 22:19-20",
+        "Hebrews 10:10-14"
+      ],
+      "explanation": "The bread and cup commemorate Christ's death and proclaim it until His return. Baptist teaching understands the Supper as a memorial rather than a repeated sacrifice.",
+      "topic": "Lord's Supper",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "supper-examination",
+      "title": "Self-examination at the Lord's Supper",
+      "primary": "1 Corinthians 11:27-34",
+      "related": [
+        "1 Corinthians 11:17-22"
+      ],
+      "explanation": "Paul corrects selfish conduct and divisions in the assembly. Participants should examine themselves and treat the gathering with reverence and consideration for others.",
+      "topic": "Lord's Supper",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "passover-memorial",
+      "title": "The Passover remembrance",
+      "primary": "Exodus 12:12-14",
+      "related": [
+        "1 Corinthians 5:7",
+        "Luke 22:15-20"
+      ],
+      "explanation": "Israel was instructed to remember deliverance from Egypt. Paul identifies Christ as our passover, connecting the earlier event with His sacrifice.",
+      "topic": "Typology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "abraham-call",
+      "title": "Abraham responds to God's call",
+      "primary": "Genesis 12:1-4",
+      "related": [
+        "Hebrews 11:8",
+        "Genesis 15:6"
+      ],
+      "explanation": "Abraham leaves his homeland in response to God's promise. His journey illustrates obedience arising from trust in God.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "hope-anchor",
+      "title": "Hope as an anchor",
+      "primary": "Hebrews 6:19-20",
+      "related": [
+        "2 Corinthians 5:1-4",
+        "Psalm 17:15"
+      ],
+      "explanation": "The believer's hope is anchored in God's promise and Christ's priestly work, providing stability amid present uncertainty.",
+      "topic": "Hope",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "works-tested",
+      "title": "The testing of Christian service",
+      "primary": "1 Corinthians 3:11-15",
+      "related": [
+        "Romans 12:1",
+        "2 Corinthians 5:10"
+      ],
+      "explanation": "Christ is the foundation, and the quality of work built upon it will be tested. Paul distinguishes loss of reward from the salvation of the person described.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "virgin-birth",
+      "title": "The conception of Jesus",
+      "primary": "Matthew 1:18-23",
+      "related": [
+        "Isaiah 7:14",
+        "Luke 1:35"
+      ],
+      "explanation": "Matthew identifies Jesus' conception as the work of the Holy Ghost and connects His birth with the promise of Immanuel. This supports the doctrine of the virgin birth.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sinless-suffering",
+      "title": "Christ understands temptation",
+      "primary": "Hebrews 4:15-16",
+      "related": [
+        "Hebrews 2:10",
+        "Hebrews 2:18"
+      ],
+      "explanation": "Jesus experienced temptation without sin. His suffering enables believers to approach the throne of grace confidently for mercy and help.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "saviour-title",
+      "title": "Saviour, Christ and Lord",
+      "primary": "Luke 2:11",
+      "related": [
+        "Philippians 2:11",
+        "Matthew 1:21"
+      ],
+      "explanation": "The angel's announcement identifies Jesus as the promised Christ and Saviour. His lordship and saving mission are central to the message of His birth.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "watchman-duty",
+      "title": "The watchman's responsibility",
+      "primary": "Ezekiel 3:17-21",
+      "related": [
+        "Ezekiel 33:7-9"
+      ],
+      "explanation": "God appoints Ezekiel to warn Israel faithfully. The immediate commission belongs to the prophet; Christian teachers may draw an application concerning responsibility to communicate God's warnings.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
