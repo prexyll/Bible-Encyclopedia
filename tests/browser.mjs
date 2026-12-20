@@ -39,14 +39,15 @@ try {
       await page.locator('#theme-toggle').click(); await page.locator('[data-theme-choice="'+theme+'"]').click();
       await page.locator('#zi').click();
       const name=page.locator('#chart .origin-label').first();
-      await name.scrollIntoViewIfNeeded();
+      await name.evaluate(group => group.scrollIntoView({block:'center',behavior:'instant'}));
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const metrics=await name.evaluate(group => {
         const text=group.querySelector('text'), id=group.dataset.act;
         const dot=[...document.querySelectorAll('#chart .arc')].find(a=>a.dataset.act===id)?.querySelector('circle.start');
         return dot ? {x:+text.getAttribute('x'),y:+text.getAttribute('y'),dotX:+dot.getAttribute('cx'),dotY:+dot.getAttribute('cy')} : null;
       });
       if (!metrics || Math.abs(metrics.y-metrics.dotY-4)>.01 || Math.abs(metrics.x-metrics.dotX)>275) throw Error('Origin label is detached from its dot');
-      await name.focus(); await page.keyboard.press('Enter');
+      await name.evaluate(group => group.focus({preventScroll:true})); await page.keyboard.press('Enter');
       await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
       await page.locator('#pclose').click();
       await page.locator('#zo').click();
