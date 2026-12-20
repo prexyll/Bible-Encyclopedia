@@ -1521,6 +1521,284 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "ark-testimony",
+      "title": "Ark of the testimony",
+      "primary": "Exodus 25:10-16",
+      "related": [
+        "Hebrews 9:4",
+        "Deuteronomy 10:1-5"
+      ],
+      "explanation": "The ark was a gold-covered chest containing the testimony. Its prescribed dimensions were two and a half cubits long and one and a half cubits wide and high.",
+      "topic": "Tabernacle",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "mercy-seat",
+      "title": "The mercy seat",
+      "primary": "Exodus 25:17-22",
+      "related": [
+        "Leviticus 16:14-15",
+        "Hebrews 9:5"
+      ],
+      "explanation": "The mercy seat covered the ark beneath the cherubim. God appointed it as a place of meeting with Moses; sacrificial blood was applied there on the Day of Atonement.",
+      "topic": "Tabernacle",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "manna-bread",
+      "title": "Manna and the bread of life",
+      "primary": "Exodus 16:14-36",
+      "related": [
+        "John 6:31-35",
+        "John 6:48-51"
+      ],
+      "explanation": "God supplied Israel with manna in the wilderness. Jesus contrasts that temporary provision with Himself as the bread of life.",
+      "topic": "Typology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "aaron-rod",
+      "title": "Aaron's rod and priestly authority",
+      "primary": "Numbers 17:1-11",
+      "related": [
+        "Hebrews 9:4",
+        "Hebrews 5:4"
+      ],
+      "explanation": "The budding rod confirmed God's choice of Aaron following challenges to priestly authority. It was preserved as a testimony against rebellion.",
+      "topic": "Priesthood",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "tabernacle-pattern",
+      "title": "The sanctuary pattern",
+      "primary": "Exodus 25:8-9",
+      "related": [
+        "Hebrews 8:4-5",
+        "Hebrews 9:23-24"
+      ],
+      "explanation": "God instructed Moses to construct the sanctuary according to the revealed pattern. Hebrews relates earthly priestly service to heavenly realities without assigning a separate prophetic meaning to every furnishing.",
+      "topic": "Tabernacle",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "altar-sacrifice",
+      "title": "The altar of burnt offering",
+      "primary": "Exodus 27:1-8",
+      "related": [
+        "Leviticus 1:3-9",
+        "Hebrews 10:11-14"
+      ],
+      "explanation": "The altar measured five cubits square and three cubits high. Its sacrificial function provides background for Hebrews' contrast between repeated offerings and Christ's sufficient sacrifice.",
+      "topic": "Tabernacle",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "priest-consecration",
+      "title": "Consecration of Aaron and his sons",
+      "primary": "Exodus 29:1-9",
+      "related": [
+        "Leviticus 8:6-13",
+        "Hebrews 5:1-5"
+      ],
+      "explanation": "Washing, clothing and anointing formed part of the prescribed consecration of Israel's priests. Their office was appointed by God, not assumed independently.",
+      "topic": "Priesthood",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "abraham-promise",
+      "title": "God's promise to Abraham",
+      "primary": "Genesis 22:15-18",
+      "related": [
+        "Genesis 26:2-5",
+        "Galatians 3:16"
+      ],
+      "explanation": "God reaffirmed His promise of descendants and blessing to Abraham. Paul identifies Christ as central to the promised seed.",
+      "topic": "Covenants",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "jacob-promise",
+      "title": "God's promise at Bethel",
+      "primary": "Genesis 28:12-15",
+      "related": [
+        "Genesis 12:1-3",
+        "Genesis 35:9-12"
+      ],
+      "explanation": "God confirmed to Jacob the promises of land, descendants and blessing, together with assurance of His presence during Jacob's journey.",
+      "topic": "Covenants",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "judah-sceptre",
+      "title": "The ruler from Judah",
+      "primary": "Genesis 49:8-12",
+      "related": [
+        "Hebrews 7:14",
+        "Revelation 5:5"
+      ],
+      "explanation": "Jacob's blessing associates Judah with rulership. The New Testament identifies Jesus with Judah; the messianic reading of Shiloh is a traditional interpretation.",
+      "topic": "Messianic Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "joseph-providence",
+      "title": "God's providence in Joseph's suffering",
+      "primary": "Genesis 50:19-21",
+      "related": [
+        "Genesis 45:4-8",
+        "Acts 7:9-10"
+      ],
+      "explanation": "Joseph recognizes God's preserving purpose despite his brothers' wrongdoing. His suffering and later deliverance offer parallels to Christ, but Scripture does not explicitly identify every event as a type.",
+      "topic": "Providence",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "moses-prophet",
+      "title": "A prophet like Moses",
+      "primary": "Deuteronomy 18:15-19",
+      "related": [
+        "Acts 3:22-26",
+        "Acts 7:37"
+      ],
+      "explanation": "Moses foretells a prophet whom Israel must hear. Peter applies this promise to Jesus, providing explicit New Testament support for the connection.",
+      "topic": "Messianic Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "joshua-rest",
+      "title": "Joshua and the promised rest",
+      "primary": "Hebrews 4:8-11",
+      "related": [
+        "Joshua 21:43-45",
+        "Hebrews 3:18-19"
+      ],
+      "explanation": "The name Jesus in Hebrews 4:8 refers to Joshua in context. The writer distinguishes Israel's entrance into Canaan from the further rest of which Scripture speaks.",
+      "topic": "Typology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "david-covenant",
+      "title": "The enduring Davidic throne",
+      "primary": "2 Samuel 7:12-16",
+      "related": [
+        "Luke 1:32-33",
+        "Acts 13:34"
+      ],
+      "explanation": "God promises David an enduring house and kingdom. The promise has an immediate connection to Solomon and a messianic fulfillment in Jesus Christ.",
+      "topic": "Covenants",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "king-entry",
+      "title": "The meek King enters Jerusalem",
+      "primary": "Matthew 21:1-5",
+      "related": [
+        "Zechariah 9:9",
+        "John 12:14-15"
+      ],
+      "explanation": "Matthew explicitly connects Jesus' entry on a donkey with Zechariah's prophecy. The event presents His kingship and humility.",
+      "topic": "Messianic Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "balaam-warning",
+      "title": "Balaam's resisted warning",
+      "primary": "Numbers 22:21-35",
+      "related": [
+        "2 Peter 2:15-16"
+      ],
+      "explanation": "God used the donkey to expose Balaam's failure to recognize the danger before him. Peter recalls the incident in his warning against unrighteous gain.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "red-sea-deliverance",
+      "title": "Deliverance at the Red Sea",
+      "primary": "Exodus 14:13-31",
+      "related": [
+        "Exodus 15:1-18",
+        "1 Corinthians 10:1-6"
+      ],
+      "explanation": "God delivered Israel from Pharaoh's pursuing army. Paul uses the wilderness generation as an example for believers, warning against presumption despite great privileges.",
+      "topic": "Typology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "wilderness-unbelief",
+      "title": "Unbelief in the wilderness",
+      "primary": "Hebrews 3:7-19",
+      "related": [
+        "Numbers 14:1-35",
+        "Psalm 95:7-11"
+      ],
+      "explanation": "Hebrews recalls Israel's refusal to trust God and enter the land. The warning calls hearers not to harden their hearts against God's voice.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "prosperity-envy",
+      "title": "Understanding the prosperity of the wicked",
+      "primary": "Psalm 73:1-28",
+      "related": [
+        "Psalm 37:1-7"
+      ],
+      "explanation": "Asaph struggles with envy until he considers the final outcome of the wicked in God's sanctuary. His perspective returns to the enduring value of nearness to God.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "job-suffering",
+      "title": "Suffering is not always punishment",
+      "primary": "Job 1:8-22",
+      "related": [
+        "Job 2:3-10",
+        "James 5:11"
+      ],
+      "explanation": "Job's suffering occurs despite God's testimony to his uprightness. The narrative cautions against assuming that every hardship is punishment for a particular personal sin.",
+      "topic": "Suffering",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
