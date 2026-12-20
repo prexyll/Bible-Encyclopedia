@@ -116,6 +116,27 @@ const Presentation = (() => {
     else index=Math.min(oldIndex,slides.length-1);
     show();
   }
+  async function presentGospelEvent(eventIndex){
+    const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
+    if(!event||!available())return;
+    stop();origin=location.hash;resume=false;root.hidden=false;document.body.classList.add('presenting');
+    lessonTitle='Chronological Gospel Harmony';
+    const [title,refs,note]=event;
+    slides=[{title:(eventIndex+1)+'. '+title,html:'',kind:'title'},{title,html:'<p>'+esc(note)+'</p>',kind:'point'}];
+    paper.textContent='Loading Scripture…';
+    for(const ref of refList(refs)){
+      try{
+        const all=await verses(ref,edition,10000);
+        let batch=[];
+        for(const verse of all){
+          if(batch.length&&[...batch,verse].reduce((n,x)=>n+x.t.length+12,0)>420){slides.push(verseSlide(ref,batch));batch=[];}
+          batch.push(verse);
+        }
+        if(batch.length)slides.push(verseSlide(ref,batch));
+      }catch{slides.push({title:refName(ref),html:'<p>Open this passage in the Bible to load its text.</p>',kind:'notice',ref});}
+    }
+    index=0;show();
+  }
   function play(){if(timer){stop();show();return;}timer=setInterval(()=>{if(index<slides.length-1)move(1);else{stop();show();}},seconds*1000);show();}
   function init(){
     if(!available())return;
@@ -150,5 +171,5 @@ const Presentation = (() => {
     sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-  return {open,close};
+  return {open,close,presentGospelEvent};
 })();
