@@ -46,7 +46,7 @@ function viewTime(el) {
   const off = new Set(store.get('be-off2', []));
   el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
   <div class="tlbar"><div class="crumbs" id="crumbs"></div>
-    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
+    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div></div>
@@ -327,6 +327,7 @@ function eventPanel(e) {
     ${p ? pThumb(p) : ''}<p>${esc(e.text)}</p>${e.refs ? `<h3>Read</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
     ${e.place || e.people ? `<h3>People and places</h3>${[...e.people.split(','), ...e.place.split(',')].map(s => s.trim()).filter(Boolean).map(s => `<a class="chip" href="#/study/name/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}` : ''}
     ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">Story: ${esc(s.t)}</a>`).join(' ')}
+    ${mapPlace(e.place.split(',')[0].trim()) ? `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>` : ''}
     <h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
   $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] <= y && s[2] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
 }

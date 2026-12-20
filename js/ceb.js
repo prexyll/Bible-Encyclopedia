@@ -244,6 +244,14 @@ The Piedmont Easter|Ang Pasko sa Pagkabanhaw sa Piedmont
 Waldenses, Albigenses and Anabaptists: killed for their faith|Mga Waldense, Albigense ug Anabaptist: gipatay tungod sa ilang pagtuo
 Baptist trail|Agianan
 Dispensations|Dispensasyon
+Bible map|Mapa sa Biblia
+Map|Mapa
+Today|Karon
+Genesis to Revelation|Genesis ngadto sa Pinadayag
+All history|Tanang kasaysayan
+about|mga
+Whole journey|Tibuok nga panaw
+See it on the map|Tan-awa sa mapa
 The 7 dispensations|Ang 7 ka dispensasyon
 Innocence|Walay sala
 Conscience|Tanlag

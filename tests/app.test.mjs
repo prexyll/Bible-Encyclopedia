@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -116,4 +116,20 @@ test('the seven dispensations are complete and use real verses', () => {
     for (const [b, c] of d.tell) { const [m, n] = c.split('-').map(Number); assert.ok(m <= n && n <= A.BIBLE_BOOKS[A.bookId(b) - 1].counts.length, b + c); }
   });
   for (const s of A.STREAMS) assert.ok(A.STREAM_INFO[s[5]], s[3]);
+});
+
+test('the map has every event, every history place and real verses', () => {
+  for (const e of A.MAP_EVENTS) { assert.ok(e.x && e.c && e.y, e.t); assert.ok(e.g >= 0 && e.g < 16, e.t); e.p.forEach(p => assert.ok(A.mapPlace(p), e.t + ' ' + p)); for (const r of e.r.split(';')) assert.ok(A.parseRef(r), r); }
+  const gs = A.MAP_EVENTS.map(e => e.g); assert.deepEqual(gs, [...gs].sort((a, b) => a - b));
+  for (const p of Object.values(A.PLACES)) { assert.ok(p.n && p.now && p.land, p.id); assert.ok(Math.abs(p.lat) < 70 && Math.abs(p.lon) < 180 && p.lat && p.lon, p.id); assert.match(p.sure, /^(sure|likely|debated|region)$/, p.id); }
+  for (const e of A.HISTORY) for (const s of e.place.split(',').map(x => x.trim()).filter(Boolean)) assert.ok(A.mapPlace(s), e.id + ' ' + s);
+  const hit = (p, x, y) => p.reduce((c, [a, b], i) => { const [m, n] = p[(i || p.length) - 1]; return (b > y) !== (n > y) && x < (m - a) * (y - b) / (n - b) + a ? !c : c; }, false);
+  const near = (p, x, y) => p.some(([a, b], i) => { const [m, n] = p[(i || p.length) - 1], l = (m - a) ** 2 + (n - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (m - a) + (y - b) * (n - b)) / l)); return Math.hypot(x - a - t * (m - a), y - b - t * (n - b)) < .12; });
+  const wet = Object.values(A.PLACES).filter(p => p.sure !== 'region' && p.id !== 'redsea' && !A.COAST.land.some(l => hit(l, p.lon, p.lat) || near(l, p.lon, p.lat)));
+  assert.deepEqual(wet.map(p => p.id), []);
+});
+
+test('journey km are right', () => {
+  const km = (a, b) => A.kmOf(A.PLACES[a], A.PLACES[b]);
+  assert.ok(Math.abs(km('nazareth', 'bethlehem') - 111) < 3); assert.ok(Math.abs(km('athens', 'rome') - 1052) < 15); assert.ok(Math.abs(km('jerusalem', 'babylon') - 873) < 15);
 });
