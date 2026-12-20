@@ -2009,6 +2009,286 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "heart-belief",
+      "title": "Believing with the heart",
+      "primary": "Romans 10:9-13",
+      "related": [
+        "Acts 16:30-31",
+        "John 3:16"
+      ],
+      "explanation": "Paul connects heartfelt faith in the risen Lord with confession. The promise extends to Jew and Gentile alike; salvation is not earned by reciting a formula.",
+      "topic": "Salvation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sent-preachers",
+      "title": "The need to hear the Gospel",
+      "primary": "Romans 10:14-15",
+      "related": [
+        "Isaiah 52:7",
+        "Acts 8:35"
+      ],
+      "explanation": "Paul traces the relationship between sending, preaching, hearing and believing. Evangelism communicates the message of Christ rather than relying on the messenger's status.",
+      "topic": "Evangelism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "philip-eunuch",
+      "title": "Philip explains Isaiah",
+      "primary": "Acts 8:26-39",
+      "related": [
+        "Isaiah 53:7-8",
+        "Acts 21:8"
+      ],
+      "explanation": "Philip the evangelist begins with the passage the Ethiopian is reading and preaches Jesus. The KJV records the man's confession of faith before baptism. Philip the evangelist is distinguished from Philip the apostle.",
+      "topic": "Evangelism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "jailer-believes",
+      "title": "The Philippian jailer's question",
+      "primary": "Acts 16:25-34",
+      "related": [
+        "Romans 10:13",
+        "Ephesians 2:8-9"
+      ],
+      "explanation": "Paul and Silas direct the jailer to believe on the Lord Jesus Christ. They speak the word to his household, and baptism follows the proclamation of the Gospel.",
+      "topic": "Salvation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "light-gentiles",
+      "title": "A light to the Gentiles",
+      "primary": "Isaiah 49:6",
+      "related": [
+        "Luke 2:32",
+        "Acts 13:47"
+      ],
+      "explanation": "Isaiah describes the servant's mission extending beyond Israel. Luke associates this hope with Jesus, and Paul and Barnabas cite the passage in their Gentile mission.",
+      "topic": "Messianic Prophecy",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "council-grace",
+      "title": "Grace and the Jerusalem council",
+      "primary": "Acts 15:6-21",
+      "related": [
+        "Acts 10:44-48",
+        "Galatians 2:16"
+      ],
+      "explanation": "Peter recalls God's acceptance of Gentiles through faith, and James cites the prophets. The council rejects imposing circumcision and the Mosaic law as requirements for salvation.",
+      "topic": "Church History",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "assurance-record",
+      "title": "Knowing that we have eternal life",
+      "primary": "1 John 5:11-13",
+      "related": [
+        "John 5:24",
+        "2 Timothy 1:12"
+      ],
+      "explanation": "John grounds assurance in God's testimony concerning His Son. Believers may know they have eternal life rather than depend solely on changing feelings.",
+      "topic": "Assurance",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "christ-receives",
+      "title": "Christ receives those who come",
+      "primary": "John 6:37",
+      "related": [
+        "John 6:40",
+        "John 10:27-29"
+      ],
+      "explanation": "Jesus promises not to cast out those who come to Him. This promise supports assurance in Christ rather than confidence in personal merit.",
+      "topic": "Eternal Security",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-earnest",
+      "title": "The Spirit as earnest of inheritance",
+      "primary": "Ephesians 1:13-14",
+      "related": [
+        "2 Corinthians 1:21-22",
+        "Ephesians 4:30"
+      ],
+      "explanation": "Paul describes believers as sealed with the promised Holy Spirit. The earnest is a pledge of their inheritance, grounding hope in God's commitment.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "faithful-steward",
+      "title": "Faithfulness in entrusted ministry",
+      "primary": "1 Corinthians 4:1-2",
+      "related": [
+        "1 Peter 4:10",
+        "2 Timothy 2:2"
+      ],
+      "explanation": "Paul describes ministers as servants of Christ and stewards of God's mysteries. Faithfulness, rather than popularity or financial success, is the stated requirement.",
+      "topic": "Christian Service",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "christ-in-you",
+      "title": "Christ in you, the hope of glory",
+      "primary": "Colossians 1:25-28",
+      "related": [
+        "Romans 8:10-11",
+        "Philippians 3:20-21"
+      ],
+      "explanation": "Paul describes the revealed mystery of Christ among and in believers, including Gentiles. Their hope of glory is grounded in Him.",
+      "topic": "Hope",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "marriage-mystery",
+      "title": "Marriage and Christ's relationship to the church",
+      "primary": "Ephesians 5:25-33",
+      "related": [
+        "Genesis 2:24",
+        "Revelation 19:7-9"
+      ],
+      "explanation": "Paul connects the one-flesh marriage relationship with Christ and the church. Christ's sacrificial love provides the pattern for a husband's conduct.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "antioch-mission",
+      "title": "The sending of Barnabas and Saul",
+      "primary": "Acts 13:1-4",
+      "related": [
+        "Acts 11:25-26",
+        "Acts 14:26-28"
+      ],
+      "explanation": "The church at Antioch worships, fasts and responds to the Holy Ghost's direction. Barnabas and Saul are sent for missionary work and later report to the church.",
+      "topic": "Missions",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "pastor-flock",
+      "title": "Overseers and the flock",
+      "primary": "Acts 20:17-35",
+      "related": [
+        "1 Peter 5:1-4",
+        "1 Timothy 3:1-7"
+      ],
+      "explanation": "Paul addresses the Ephesian elders and charges them to guard and care for the flock. The passage emphasizes responsibility, vigilance and service.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "obey-god",
+      "title": "Obeying God rather than men",
+      "primary": "Acts 5:27-29",
+      "related": [
+        "Romans 13:1-7",
+        "1 Peter 2:13-17"
+      ],
+      "explanation": "The apostles refuse an order prohibiting their testimony about Christ. Scripture teaches respect for civil authority while recognizing God's higher authority.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "giving-blessing",
+      "title": "The blessing of giving",
+      "primary": "Acts 20:35",
+      "related": [
+        "2 Corinthians 9:7",
+        "Proverbs 19:17"
+      ],
+      "explanation": "Paul recalls Jesus' teaching on giving while urging support for the weak. Generosity is an expression of service, not a method of purchasing salvation.",
+      "topic": "Giving",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "rock-wilderness",
+      "title": "The rock in the wilderness",
+      "primary": "1 Corinthians 10:1-4",
+      "related": [
+        "Exodus 17:1-7",
+        "Numbers 20:7-12"
+      ],
+      "explanation": "Paul explicitly connects the spiritual rock with Christ. Israel's privileges did not excuse subsequent disobedience, which is central to Paul's warning.",
+      "topic": "Typology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sin-omission",
+      "title": "Knowing good and failing to do it",
+      "primary": "James 4:17",
+      "related": [
+        "Luke 12:47-48",
+        "Romans 14:23"
+      ],
+      "explanation": "James identifies failure to perform known good as sin. In context, the warning follows teaching about presumptuous plans and dependence on God's will.",
+      "topic": "Sin",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "living-quickened",
+      "title": "Made alive with Christ",
+      "primary": "Ephesians 2:1-7",
+      "related": [
+        "Colossians 2:13",
+        "Titus 3:5"
+      ],
+      "explanation": "Paul contrasts former spiritual death with life through God's mercy. The following verses explain salvation by grace through faith and the resulting good works.",
+      "topic": "Regeneration",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "only-way",
+      "title": "Christ the way to the Father",
+      "primary": "John 14:6",
+      "related": [
+        "Acts 4:12",
+        "1 Timothy 2:5"
+      ],
+      "explanation": "Jesus identifies Himself as the way, truth and life. Access to the Father rests on Christ rather than religious affiliation or personal achievement.",
+      "topic": "Salvation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
