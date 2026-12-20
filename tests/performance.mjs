@@ -39,16 +39,21 @@ async function run(version,port,mobile,trial){
       click.push(await time(()=>document.querySelector('#chart .arc').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))));
       document.querySelector('#pclose').click();await frame();
     }
-    let theme100Ms=null;
-    if(typeof applyTheme==='function'){
-      const start=performance.now();for(let i=0;i<100;i++){applyTheme(i%2?'olive':'navy');getComputedStyle(document.documentElement).getPropertyValue('--bg');}theme100Ms=performance.now()-start;
-    }
+    const theme100Ms=null;
     return {theology,bible,timeline,pan,zoom,scroll,category,click,hover1000Ms,theme100Ms};
   });
-  await cdp.send('HeapProfiler.collectGarbage');const end=await metrics(),domAfter=await cdp.send('Memory.getDOMCounters');
+  const end=await metrics();
+  timings.theme100Ms=await page.evaluate(()=>{
+    if(typeof applyTheme!=='function')return null;
+    const start=performance.now();
+    for(let i=0;i<100;i++){applyTheme(i%2?'olive':'navy');getComputedStyle(document.documentElement).getPropertyValue('--bg');}
+    return performance.now()-start;
+  });
+  const withThemes=await metrics();
+  await cdp.send('HeapProfiler.collectGarbage');const retained=await metrics(),domAfter=await cdp.send('Memory.getDOMCounters');
   const result={version,profile:mobile?'mobile-6x':'desktop',trial,initialMs,...initial};
   for(const key of ['theology','bible','timeline','pan','zoom','scroll','category','click'])result[key+'Ms']=median(timings[key]);
-  Object.assign(result,{hover1000Ms:timings.hover1000Ms,theme100Ms:timings.theme100Ms,mainThreadTaskMs:(end.TaskDuration-start.TaskDuration)*1000,scriptMs:(end.ScriptDuration-start.ScriptDuration)*1000,layoutMs:(end.LayoutDuration-start.LayoutDuration)*1000,heapBeforeMB:start.JSHeapUsedSize/1048576,heapAfterMB:end.JSHeapUsedSize/1048576,domBefore,domAfter,wallMs:performance.now()-wallStart,errors});
+  Object.assign(result,{hover1000Ms:timings.hover1000Ms,theme100Ms:timings.theme100Ms,mainThreadTaskMs:(end.TaskDuration-start.TaskDuration)*1000,totalTaskWithThemesMs:(withThemes.TaskDuration-start.TaskDuration)*1000,scriptMs:(end.ScriptDuration-start.ScriptDuration)*1000,layoutMs:(end.LayoutDuration-start.LayoutDuration)*1000,heapBeforeMB:start.JSHeapUsedSize/1048576,heapAfterMB:retained.JSHeapUsedSize/1048576,domBefore,domAfter,wallMs:performance.now()-wallStart,errors});
   raw.push(result);console.log('PERF_TRIAL:'+JSON.stringify(result));await context.close();
 }
 try{

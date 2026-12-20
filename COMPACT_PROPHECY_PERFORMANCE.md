@@ -40,3 +40,7 @@ The era header now creates SVG illustration DOM when an era is first visible, th
 Category checkbox changes update only the prophecy SVG lane when no selected connection has to be dismissed. Other timeline lanes and illustration nodes are retained; dismissing a hidden selection also refreshes its cross-lane guides. The browser suite checks Bible-lane DOM identity during category toggles.
 
 Route exit also cancels pending camera timers and prevents future animation/paint callbacks from writing to a detached timeline. A browser regression check opens a prophecy, immediately navigates to the Bible, and watches the old chart for unwanted mutations.
+
+The hover/route/pan/zoom/category workload and the synthetic 100-theme-switch burst are measured separately. Main-thread/script/layout counters exclude forced-GC and the theme burst; totalTaskWithThemesMs records the combined workload. Category controls and hover labels are absent in v87, so its workload has fewer features. Final comparisons should distinguish v87 from the pre-fix branch.
+
+Touch group and prophecy activation uses the completed native click/tap, avoiding compatibility-click selection through a list that was just opened on pointer release.

@@ -23,7 +23,7 @@ try{
     const group=page.locator('.prophecy-group').first();
     await group.evaluate(g=>g.scrollIntoView({block:'center',behavior:'instant'}));await frame(page);
     const heightBefore=await page.locator('#chart').getAttribute('height');
-    if(name==='phone'||name==='landscape'){const rect=await group.boundingBox();const x=rect.x+rect.width/2,y=rect.y+rect.height/2;console.log('GROUP_TAP:'+JSON.stringify({name,rect,hit:await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.outerHTML,{x,y})}));await page.touchscreen.tap(x,y);console.log('GROUP_TAP_RESULT:'+JSON.stringify(await page.evaluate(()=>({hidden:document.querySelector('#prophecy-list').hidden,scroll:document.querySelector('#rows').scrollTop,active:document.activeElement?.outerHTML?.slice(0,150)}))));if(await page.locator('#prophecy-list').isHidden()){const debug=await page.screenshot({type:'jpeg',quality:55,path:'screenshots/'+name+'-tap-debug.jpg'});console.log('TAP_PREVIEW:'+debug.toString('base64'));}}else{await group.focus();await page.keyboard.press('Enter');}
+    if(name==='phone'||name==='landscape'){const rect=await group.boundingBox();await page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);}else{await group.focus();await page.keyboard.press('Enter');}
     await page.locator('#prophecy-list:not([hidden])').waitFor();
     if(await page.locator('[data-prophecy-pick]').count()<2)throw Error('Group list missing members');
     if(await page.locator('#chart').getAttribute('height')!==heightBefore)throw Error('Floating list expanded timeline');

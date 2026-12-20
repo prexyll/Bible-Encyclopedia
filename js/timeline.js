@@ -498,11 +498,18 @@ function viewTime(el) {
     if (moved > 5) { eraBack = null; if (!pts.size && moved < 1e4 && Math.abs(vel) > .15 && e.timeStamp - velT < 60 && !calm()) glide(vel); return; }
     const px = e.clientX - stage.getBoundingClientRect().left;
     if (downAct?.dataset.era) return eraTap(+downAct.dataset.era);
-    if (downAct) return act(downAct.dataset.act);
+    if (downAct) { if (/^(pr|pg):/.test(downAct.dataset.act || '')) return; return act(downAct.dataset.act); }
     if (px < G) return; const now = Date.now(); if (now - lastTap < 320) { lastTap = 0; return zoom(2.2, px); } lastTap = now;
     readYear(Math.round(toY(TL.x + (px - G) / TL.k)));
   };
   stage.onpointercancel = e => pts.delete(e.pointerId);
+  // Open prophecy UI on the completed click, preventing touch compatibility clicks
+  // from falling through a newly opened list/panel onto one of its buttons.
+  stage.addEventListener('click',e=>{
+    const hit=e.target.closest?.('[data-act^="pr:"],[data-act^="pg:"]');
+    if(hit && moved<=5){e.preventDefault();act(hit.dataset.act);}
+  },{signal:lifetime.signal});
+
   const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); eraBack = null; const px = e.clientX - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; TL.k *= Math.exp(-e.deltaY * .0022); TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || head.contains(e.target)) { e.preventDefault(); cancelAnimationFrame(anim); TL.x += (e.deltaX || e.deltaY) / TL.k; clamp(); draw(); } };
   stage.addEventListener('wheel', wheel, { passive: false });
   stage.onkeydown = e => {
