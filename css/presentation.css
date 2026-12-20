@@ -25,3 +25,6 @@
 #presentation-overlay header label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #presentation-overlay header select{background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px;font:inherit;max-width:155px}
 @media(max-width:1100px){#presentation-overlay header{flex-wrap:wrap}}
+
+/* Explicitly honor the hidden attribute despite the flex presentation layout. */
+#presentation-overlay[hidden],#present-return[hidden],#present-launch[hidden]{display:none!important}
