@@ -452,3 +452,11 @@ Not built yet. Owner wants both dates, merged into one row.
   history.csv event id it links to. build-data.py checks that every
   link points to a real event and a real verse. Owner checks the
   list of links before it goes live.
+
+## Theology curriculum (branch claude/encyclopedia-theology-curriculum)
+- 285 lessons from the owner's list in db/theology-list.txt; text in db/theology.txt (format at its top).
+- Build: python3 tools/build-data.py ../bible-doodle-studio/scripture/bible.sqlite. It checks every verse, every
+  Strong's word (number must appear in that verse's KJV+ text, data/plus), all required parts, minimum lengths,
+  links (see: theology numbers, lessons: app lesson titles).
+- Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
+- To continue: add the next ## N lessons in order, run the build, fix what it reports, raise ?v= and be-v, run tests.
