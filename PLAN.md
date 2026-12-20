@@ -464,3 +464,7 @@ Not built yet. Owner wants both dates, merged into one row.
 ## Theme and prophecy upgrade — Codex development branch
 
 Presentation changes are isolated from the 285 theology lessons and generated data. Olive & Parchment is the default; the original v87 palette and three additional palettes use shared colour tokens and local storage. Prophecy arcs use horizontal collision-checked labels, keyboard and pointer highlighting, and detailed KJV connection panels based on existing records. See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for verification status, Windows commands and remaining limitations. No main merge or live deployment is authorized.
+
+## Origin labels and removal of personal features — v91
+
+Owner revision: remove personal notes, bookmarks and their navigation, routes, verse controls and markers. Theme and language preferences stay. Do not add accounts. Prophecy names move beside their own starting dots, in non-overlapping rows beneath the curved lines; the label and dot move together during zoom and pan. Replace the connection filter panel with the six existing colored category checkboxes, all checked by default. Category changes hide or restore complete connections. Preserve Scripture details, highlighting, chronology, all curriculum and artwork.

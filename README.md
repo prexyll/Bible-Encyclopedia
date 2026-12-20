@@ -27,14 +27,14 @@ computer and on a phone, upright (portrait) or sideways (landscape).
 - **Prophecy**: 50 animated drawings, 237 steps, with verses, dates
   and the teaching view. Also one end-times chart.
 - **Bible**: KJV, Ang Dating Biblia, Bugna. Compare all three.
-  Tap a verse for cross references, prophecy, lessons and notes.
+  Tap a verse for cross references, prophecy and lessons.
 - **Links**: 19,671 MySword cross references and about 376,000 from the
   Treasury of Scripture Knowledge, as a moving map.
 - **History stories**: Jewish revolts and Masada, church fathers, how we
   got our Bible, and how the Roman Catholic Church, Islam and the
   Pentecostals began. Also how the King James Bible was checked, and how
   the Adventists, Jehovah's Witnesses, Hinduism and Buddhism began.
-- **Calendar, terms, Hebrew and Greek, lessons, people, notes, search.**
+- **Calendar, terms, Hebrew and Greek, lessons, people, search.**
 
 ## Data
 
@@ -65,4 +65,4 @@ picture again to zoom back, Antiochus as a shadow only.
 
 ## Theme and prophecy development branch
 
-See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. Olive & Parchment is the default; Classic Dark preserves the original colours. Connection filters, isolation and the Back button at the right of the shared header are included. This branch is for owner review and has not been approved for deployment.
+See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. Olive & Parchment is the default; Classic Dark preserves the original colours. Colored category checkboxes, origin-side prophecy labels and the Back button at the right of the shared header are included. This branch is for owner review and has not been approved for deployment.

@@ -5,40 +5,33 @@ const CONNECTION_UI = {
   ceb: { controls:'Mga koneksyon sa propesiya', search:'Pangitaa ang koneksyon', category:'Kategoriya', status:'Kahimtang', all:'Tanan', isolate:'Ipakita ang usa ka koneksyon', reset:'I-reset ang mga filter', interpretive:'Mga koneksyon nga adunay interpretasyon', original:'Orihinal nga propesiya', fulfilment:'Katumanan o gipaabot nga hitabo', significance:'Kahinungdanon sa Biblia', view:'Panglantaw sa pagtudlo · Fundamental Baptist', context:'May kalabotang mga hitabo ug bersikulo', sources:'Mga tinubdan', drawing:'Ablihi ang hulagway, matag lakang', related:'May kalabotang mga propesiya', messiah:'Mesiyas', nations:'Mga nasod', daniel:'Daniel', church:'Iglesia', revelation:'Pinadayag', end:'Kataposang mga panahon' }
 };
 const ct = key => CONNECTION_UI[LANG]?.[key] || CONNECTION_UI.en[key] || key;
-const CONNECTION_FILTER = { query:'', category:'', status:'', isolate:'' };
-function connectionMatches(p, filter = CONNECTION_FILTER) {
-  if (filter.category && p.group !== filter.category || filter.isolate && p.id !== filter.isolate) return false;
-  if (filter.status === 'interpretive') {
-    if (!p.steps.some(s => s.at.some(a => ['shadow','age','lesson'].includes(a.k)))) return false;
-  } else if (filter.status && p.status !== filter.status) return false;
-  const words = (filter.query || '').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  const text = [p.en,p.tl,p.ceb,p.sum,p.view,...(p.key || []),...p.steps.flatMap(s => [s.t,s.r,s.x])].join(' ').toLocaleLowerCase();
-  return words.every(word => text.includes(word));
+const CONNECTION_CATEGORIES = new Set(['messiah','nations','daniel','church','revelation','end']);
+function connectionMatches(p, categories = CONNECTION_CATEGORIES) {
+  return categories.has(p.group);
 }
 function connectionTools() {
-  const f = CONNECTION_FILTER, options = (items, selected) => items.map(([v,n]) => '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
-  return '<details id="connection-tools"><summary>' + ct('controls') + '</summary><div class="row">' +
-    '<label>' + ct('search') + ' <input id="connection-query" type="search" value="' + esc(f.query) + '"></label>' +
-    '<label>' + ct('category') + ' <select id="connection-category">' + options([['',ct('all')],...Object.keys(PGROUPS).map(k => [k,ct(k)])], f.category) + '</select></label>' +
-    '<label>' + ct('status') + ' <select id="connection-status">' + options([['',ct('all')],...['fulfilled','partly','future'].map(k => [k,t(k)]),['interpretive',ct('interpretive')]],f.status) + '</select></label>' +
-    '<label>' + ct('isolate') + ' <select id="connection-isolate">' + options([['',ct('all')],...PROPHECIES.map(p => [p.id,pTitle(p)])],f.isolate) + '</select></label>' +
-    '<button class="btn" id="connection-reset">' + ct('reset') + '</button><output id="connection-count" aria-live="polite"></output></div></details>' +
-    '<div class="connection-legend" aria-label="' + esc(ct('category')) + '">' + Object.entries(GCOL).map(([k,color]) => '<span><i aria-hidden="true" style="background:' + color + '"></i>' + esc(ct(k)) + '</span>').join('') + '</div>';
+  return '<fieldset class="connection-categories"><legend class="sr">' + esc(ct('category')) + '</legend>' +
+    Object.entries(GCOL).map(([key,color]) => '<label><input type="checkbox" data-connection-category="' + key + '"' +
+      (CONNECTION_CATEGORIES.has(key) ? ' checked' : '') + '><i aria-hidden="true" style="background:' + color + '"></i>' + esc(ct(key)) + '</label>').join('') + '</fieldset>';
 }
-// Collision-free horizontal labels. Coordinates are recomputed at every zoom.
-function connectionLabels(items, left, right, base, selected) {
-  const boxes = [], out = [], gap = 6, room = right - left;
-  for (const item of [...items].sort((a, b) => (b.id === selected) - (a.id === selected) || Math.abs(a.b - a.a) - Math.abs(b.b - b.a))) {
-    if (Math.max(item.a, item.b) < left || Math.min(item.a, item.b) > right || room < 60) continue;
-    const maxChars = Math.floor((room - 16) / 8);
-    const text = item.name.length > maxChars ? item.name.slice(0, maxChars - 1) + '…' : item.name;
-    const w = text.length * 8 + 12, a = Math.max(left, Math.min(right, item.a)), b = Math.max(left, Math.min(right, item.b));
-    if (item.id !== selected && Math.abs(b - a) < w + 12) continue;
-    const x = Math.max(left + w / 2, Math.min(right - w / 2, (a + b) / 2));
-    const y = Math.max(16, base - Math.min(100, 22 + Math.abs(b - a) * .22) * 1.33 * .75 - 5);
-    const box = [x - w / 2, x + w / 2, y - 16, y + 4];
-    if (boxes.some(q => box[0] < q[1] + gap && q[0] < box[1] + gap && box[2] < q[3] + gap && q[2] < box[3] + gap)) continue;
-    boxes.push(box); out.push({ ...item, x, y, text, box });
+// Origin labels occupy their own rows below the curves, anchored to the actual given year.
+// All coordinates are world pixels: panning subtracts the same offset from label and dot.
+function connectionLabels(items, left, right, base, selected, maxWidth = 260) {
+  const ends = [], out = [], lineHeight = 24;
+  const room = Math.min(maxWidth, right - left - 22);
+  if (room < 40) return out;
+  for (const item of [...items].sort((a,b) => a.a - b.a || a.id.localeCompare(b.id))) {
+    if (item.a < left || item.a > right) continue;
+    const maxChars = Math.max(2, Math.floor((Math.min(room,Math.max(right-item.a-10,item.a-left-10)) - 12) / 8));
+    const text = item.name.length > maxChars ? item.name.slice(0,maxChars - 1) + '…' : item.name;
+    const w = text.length * 8 + 12;
+    const x = item.a + 10 + w <= right ? item.a + 10 : item.a - 10 - w;
+    const lo = Math.min(item.a - 12,x), hi = Math.max(item.a + 12,x + w);
+    let row = ends.findIndex(end => end + 8 <= lo);
+    if (row < 0) row = ends.length;
+    ends[row] = hi;
+    const y = base + 24 + row * lineHeight;
+    out.push({ ...item, x, y, dotX:item.a, dotY:y - 4, row, text, box:[x,x+w,y-16,y+4] });
   }
   return out;
 }

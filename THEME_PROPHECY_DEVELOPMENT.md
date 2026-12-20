@@ -23,9 +23,7 @@ Hover or focus highlights the connection and its endpoints while dimming
 unrelated arcs. Each arc has an accessible name and native tooltip with its
 origin and destination references.
 
-Horizontal labels are recomputed at each zoom. Labels that cannot fit
-without colliding are omitted; zoom in or select an arc to see its name.
-The selected label takes priority. The existing timeline details panel
+Horizontal names sit beside each connection's starting dot in separate rows below the curves. Origins that share a year receive separate rows, so names do not overlap. Names and dots share world coordinates and move together during zoom and horizontal or vertical scrolling. Long names are shortened to fit a phone; the accessible name, tooltip and details retain the full title. The existing timeline details panel
 shows the original prophecy, fulfilment or expected-event reference, KJV
 passages, connected events, step explanations, sources, and teaching view.
 
@@ -93,12 +91,18 @@ presentation colours.
 
 No merge to main or live deployment is part of this branch.
 
-## Connection controls and Back positioning
+## Category checkboxes and Back positioning
 
-Expand Prophecy connections above the timeline to search names, verses and authored explanations, filter categories or statuses, or isolate a named connection. Interpretive links means existing shadow, church-age or lesson links; it does not create a new fulfilment claim. Category colours are explained by the visible legend. Reset filters restores all connections. Related prophecies share an existing event link. Scripture reference links open the Bible reader.
+The six existing categories appear as colored checkboxes above the timeline, all checked by default. Unchecking hides the category's entire connections, including arcs, names and dots; checking restores them. Search, dropdown filters, isolation, reset and the connection count have been removed. Scripture references and related prophecy links remain available in the details panel.
 
 The same global Back control is at the right of the shared application header on study and theology pages (and other routes). Its icon, design and navigation handler remain unchanged. The header remains responsive.
 
 On localhost as well as HTTPS, the service worker caches app files. Bible books remain available offline after their first online opening. Books not yet opened still require a connection. Direct file opening also remains supported.
 
 The screenshot artifact includes a contact sheet (preview.jpg) and full-size images for each theme and device size. Existing prophecy artwork remains in connection details. Non-illustration SVG card and label surfaces use theme tokens; illustration scenes and semantic event colours are preserved.
+
+## Personal feature removal — v91
+
+My Notes and bookmarks are removed from navigation, More, verse details, the Bible reader, cross-reference pages and application routes. Legacy saved note records are left untouched in browser storage but are no longer read or displayed. Theme, language and Bible reader preferences remain. There are no login or registration features. All 285 lessons and illustration sources remain unchanged.
+
+Regression coverage checks category defaults and toggling, duplicate-origin stacking, label anchoring during zoom and pan, and absence of personal-feature controls. Browser screenshots cover all themes and desktop, portrait and landscape layouts. Consult this branch's latest Actions run for the final results.

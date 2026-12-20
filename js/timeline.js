@@ -98,7 +98,8 @@ function viewTime(el) {
         for (let t = tags.at(-1); t && t.k === g.k && t.x + t.w / 2 + 4 > g.x - g.w / 2; t = tags.at(-1)) { tags.pop(); g = { list: [...t.list, ...g.list], fut: g.fut, k: g.k }; name(g); }
         tags.push(g);
       }
-      lane('arcs', LAYERS.arcs, 120, { arcs, tags });
+      const originLabels = connectionLabels(arcs.map(e => ({ id:e.q.id, a:e.a, b:e.b, name:pTitle(e.q), group:e.q.group })), 0, SPAN * k, 125, TL.sel, Math.min(260,W - G - 32));
+      lane('arcs', LAYERS.arcs, Math.max(150,...originLabels.map(label => label.y + 8)), { arcs, tags, originLabels });
     }
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
@@ -178,15 +179,20 @@ function viewTime(el) {
     for (const L of lay.lanes) {
       o.push(`<g transform="translate(0 ${L.y})">`);
       if (L.arcs) {
-        const BASE = L.h + 5; // the ends sit on the edge of the Bible row below
+        const BASE = 125; // labels and starting dots occupy dedicated rows below the clean curves
         // A line never leaves the screen without an end: at the edge it lands on an arrow.
         const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };
-        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="${BASE}" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="${BASE}" r="5" fill="${kind === 'done' ? col : '#232a1a'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
+        const dot = (x, col, kind, y = BASE) => {
+          const px = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0;
+          if (far) return `<path class="tip" d="M${px - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>`;
+          return `<circle class="endpoint-hit" cx="${px}" cy="${y}" r="12" fill="transparent"/><circle class="endpoint ${kind}" cx="${px}" cy="${y}" r="${kind === 'start' ? 3 : 5}" fill="${kind === 'start' || kind === 'done' ? col : 'var(--panel)'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${px},${y-5} a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`;
+        };
         const on = L.arcs.find(e => e.q.id === TL.sel);
         for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {
           const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = c != null; // the part still to come is always shown, dashed if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
-          const d = curve(at(a), at(b)); // the part still to come is drawn when the prophecy is chosen
-          o.push(`<g tabindex="0" role="button" aria-label="${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}" class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me ? '' : 'tl'}" d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
+          const label = L.originLabels.find(label => label.id === q.id), startY = label && !far0(a) ? label.dotY : BASE;
+          const d = (startY !== BASE ? `M${at(a)},${startY} L${at(a)},${BASE} ` : '') + curve(at(a), at(b));
+          o.push(`<g tabindex="0" role="button" aria-label="${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}" data-category="${q.group}" class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me ? '' : 'tl'}" d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start', startY)}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
         }
         if (on) { // each step lands where it happens: gold fulfilled, green in part, orange a shadow only, blue still to come
           const seen = new Set();
@@ -196,9 +202,13 @@ function viewTime(el) {
             o.push(`<path class="lk" d="${curve(at(on.a), at(x))}" style="stroke:${LINK_COL[kd]}" ${kd === 'fulfil' ? '' : `stroke-dasharray="${kd === 'age' ? '2 4' : '7 4'}"`}/><circle class="lkd" cx="${at(x)}" cy="${BASE}" r="4.5" style="fill:${LINK_COL[kd]}"/>`);
           }
         }
-        // Horizontal names stay inside the viewport; crowded labels return as users zoom.
-        const labels = connectionLabels(L.arcs.map(e => ({ id: e.q.id, a: e.a - sx, b: e.b - sx, name: pTitle(e.q), group: e.q.group })), G + 8, W - 65, BASE, TL.sel);
-        for (const label of labels) o.push(`<text class="atx arc-label${label.id === TL.sel ? ' on' : ''}" x="${label.x}" y="${label.y}" text-anchor="middle" data-act="pr:${label.id}" style="fill:${GCOL[label.group]}"><title>${esc(label.name)}</title>${esc(label.text)}</text>`);
+        // Names sit beside the starting dot, never on the curved part of a connection.
+        for (const label of L.originLabels) {
+          const x = label.x - sx, dotX = label.dotX - sx;
+          if (dotX < G + 2 || dotX > W - 12) continue;
+          const width = label.box[1] - label.box[0];
+          o.push(`<g data-category="${label.group}" class="origin-label${label.id === TL.sel ? ' on' : ''}" data-act="pr:${label.id}" tabindex="0" role="button" aria-label="${esc(label.name)}"><title>${esc(label.name)}</title><rect class="origin-label-bg" x="${x - 2}" y="${label.y - 17}" width="${width + 4}" height="22" rx="2"/><text class="atx arc-label${label.id === TL.sel ? ' on' : ''}" x="${x}" y="${label.y}" text-anchor="start" data-act="pr:${label.id}" style="fill:${GCOL[label.group]}">${esc(label.text)}</text></g>`);
+        }
         const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W);
         if (later.length) { const s = `+${later.length} ›`, w = s.length * 6.7 + 16; o.push(`<g class="endt" data-act="ends:${later.map(e => e.q.id).join(',')}" tabindex="0" role="button" aria-label="${later.length} prophecies end later" transform="translate(${W - w - 4} 2)"><rect width="${w}" height="20" rx="10"/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`); }
       }
@@ -372,28 +382,21 @@ function viewTime(el) {
   const hoverArc = target => {
     const hit = target?.closest?.('[data-act^="pr:"]'), id = hit?.dataset.act;
     stage.classList.toggle('arc-hover', !!id);
-    $$('.arc,.arc-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
+    $('.arc,.arc-label,.origin-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
   };
   stage.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') hoverArc(e.target); });
   stage.addEventListener('pointerleave', () => hoverArc(null));
   stage.addEventListener('focusin', e => hoverArc(e.target));
   stage.addEventListener('focusout', e => hoverArc(e.relatedTarget));
 
-  const filterChange = () => {
-    const f = CONNECTION_FILTER;
-    f.query = $('#connection-query').value; f.category = $('#connection-category').value;
-    f.status = $('#connection-status').value; f.isolate = $('#connection-isolate').value;
-    closePanel(); TL.sel = null; lay = null;
-    $('#connection-count').textContent = PROPHECIES.filter(p => connectionMatches(p)).length + ' / ' + PROPHECIES.length;
-    hoverArc(null); draw();
+  $('.connection-categories', el).onchange = e => {
+    const key = e.target.dataset.connectionCategory;
+    if (!Object.hasOwn(GCOL,key)) return;
+    e.target.checked ? CONNECTION_CATEGORIES.add(key) : CONNECTION_CATEGORIES.delete(key);
+    const selected = PROPHECIES.find(p => p.id === TL.sel);
+    if (selected && !connectionMatches(selected)) { closePanel(); TL.sel = null; }
+    lay = null; hoverArc(null); draw();
   };
-  $('#connection-tools').oninput = filterChange;
-  $('#connection-tools').onchange = filterChange;
-  $('#connection-reset').onclick = () => {
-    ['query','category','status','isolate'].forEach(k => $('#connection-' + k).value = '');
-    filterChange();
-  };
-  $('#connection-count').textContent = PROPHECIES.filter(p => connectionMatches(p)).length + ' / ' + PROPHECIES.length;
 
   // pointer: drag, pinch, tap
   const pts = new Map(); let moved = 0, pinch = 0, downAct = null, lastTap = 0, vel = 0, velT = 0;

@@ -26,20 +26,30 @@ test('every theme has readable body, secondary text and action colours', () => {
     assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.5, theme.name + ': ' + foreground + '/' + background);
   }
 });
-test('horizontal labels stay in the viewport and never overlap, including narrow phones', () => {
-  for (const width of [320, 390, 844, 1440]) {
-    const items = Array.from({ length: 50 }, (_, i) => ({ id: String(i), a: i * 4, b: width - i * 3, name: 'Prophecy connection ' + i }));
-    const placed = labels(items, 60, width - 12, 125, '20');
-    assert.ok(placed.some(p => p.id === '20'));
-    for (const p of placed) { assert.ok(p.box[0] >= 60 && p.box[1] <= width - 12); assert.ok(!p.text.includes('undefined')); }
-    for (let i = 0; i < placed.length; i++) for (const q of placed.slice(i + 1)) { const p = placed[i]; assert.ok(!(p.box[0] < q.box[1] && q.box[0] < p.box[1] && p.box[2] < q.box[3] && q.box[2] < p.box[3])); }
+test('every origin gets a horizontal name beside its dot without overlapping other names', () => {
+  for (const width of [320,390,844,1440]) {
+    const items = Array.from({length:50},(_,i) => ({id:String(i),a:60 + i % 5 * 20,b:width-12,name:'Prophecy connection ' + i}));
+    const placed = labels(items,60,width-12,125,null);
+    assert.equal(placed.length,50);
+    for (const p of placed) {
+      assert.ok(p.box[0] >= 60 && p.box[1] <= width-12);
+      assert.equal(p.dotX,p.a); assert.equal(p.dotY,p.y-4); assert.ok(p.box[2] > 125);
+      assert.ok(p.x === p.a + 10 || p.box[1] === p.a - 10);
+    }
+    for (let i=0;i<placed.length;i++) for (const q of placed.slice(i+1)) {
+      const p=placed[i]; assert.ok(!(p.box[0]<q.box[1] && q.box[0]<p.box[1] && p.box[2]<q.box[3] && q.box[2]<p.box[3]));
+    }
   }
 });
-test('zoom reveals labels and tiny/offscreen connections do not clutter the chart', () => {
-  const small = [{ id: 'one', a: 0, b: 50, name: 'A long prophecy name' }];
-  assert.equal(labels(small, 0, 600, 125, null).length, 0);
-  assert.equal(labels([{ ...small[0], b: 500 }], 0, 600, 125, null).length, 1);
-  assert.equal(labels([{ ...small[0], a: -200, b: -100 }], 0, 600, 125, null).length, 0);
+test('labels follow their actual origin during pan and zoom rather than the midpoint of the arc', () => {
+  const item={id:'one',a:100,b:800,name:'A prophecy'};
+  const before=labels([item],0,2000,125,null)[0];
+  const longer=labels([{...item,b:1600}],0,2000,125,null)[0];
+  assert.equal(before.x,longer.x); assert.equal(before.y,longer.y);
+  const zoom=labels([{...item,a:200,b:1600}],0,4000,125,null)[0];
+  assert.equal(zoom.x-before.x,100);
+  assert.equal((zoom.x-80)-(zoom.dotX-80),10);
+  assert.equal(labels([{...item,a:-20}],0,1000,125,null).length,0);
 });
 test('connection details keep KJV, source data, interpretation and no-date labels', () => {
   const source = read('js/connections.js'), timeline = read('js/timeline.js');
@@ -50,14 +60,23 @@ test('connection details keep KJV, source data, interpretation and no-date label
   assert.ok(!timeline.includes('<textPath'));
 });
 
-test('connection filters compose search, category, status and isolation', () => {
-  const matches = new Function(read('js/connections.js') + ';return connectionMatches;')();
-  const prophecy = { id:'seed',en:'The promised seed',group:'messiah',status:'partly',key:['Genesis 3:15','Romans 16:20'],sum:'Promise',view:'Fundamental Baptist',steps:[{t:'A shadow',r:'Genesis 3:15',x:'Existing explanation',at:[{k:'shadow'}]}] };
-  const base = { query:'',category:'',status:'',isolate:'' };
-  assert.ok(matches(prophecy,{...base,query:'promised Genesis'}));
-  assert.ok(matches(prophecy,{...base,status:'interpretive'}));
-  assert.ok(matches(prophecy,{...base,category:'messiah',status:'partly',isolate:'seed'}));
-  for (const filter of [{query:'unrelated'},{category:'church'},{status:'future'},{isolate:'other'}]) assert.equal(matches(prophecy,{...base,...filter}),false);
+test('all six category checkboxes default on and independently hide and restore connections', () => {
+  const {matches,categories}=new Function(read('js/connections.js')+';return {matches:connectionMatches,categories:CONNECTION_CATEGORIES};')();
+  assert.equal(categories.size,6);
+  for (const category of [...categories]) {
+    assert.equal(matches({group:category}),true);
+    categories.delete(category); assert.equal(matches({group:category}),false);
+    for (const other of categories) assert.equal(matches({group:other}),true);
+    categories.add(category); assert.equal(matches({group:category}),true);
+  }
+  for (const selector of ['connection-query','connection-status','connection-isolate','connection-reset','connection-count','connection-tools']) assert.ok(!read('js/connections.js').includes(selector));
+});
+test('notes and bookmark routes, buttons, icons and handlers are removed without changing preferences', () => {
+  const files=['js/core.js','js/main.js','js/bible.js','js/study.js'];
+  for (const file of files) assert.ok(!/viewNotes|notes\(\)|setNote|data-mark|data-note|data-savenote|noteschanged|be-notes|Notes and bookmark/.test(read(file)),file);
+  assert.ok(!read('js/main.js').includes("'notes'"));
+  assert.ok(read('js/main.js').includes("localStorage.setItem('be-lang'"));
+  assert.ok(read('js/themes.js').includes("localStorage.setItem('be-theme'"));
 });
 test('Back uses the same single button at the right of the shared header', () => {
   const html = read('index.html'), header = html.slice(html.indexOf('<header'),html.indexOf('</header>'));

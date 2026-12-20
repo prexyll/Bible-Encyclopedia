@@ -9,7 +9,7 @@ function viewBible(el, [b, c, v]) {
   const pv = c > 1 ? go(b, c - 1) : b > 1 ? go(b - 1, BIBLE_BOOKS[b - 2].counts.length) : '', nx = c < counts.length ? go(b, c + 1) : b < 66 ? go(b + 1, 1) : '';
   el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[ED()])}</option>`).join('')}</select>
     <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><div class="seg ebar" role="group" aria-label="Bible translation">${Object.keys(EDITIONS).map(e => `<button data-ed="${e}" aria-pressed="${!cmp && !plus && RED === e}" title="${EDITIONS[e]}">${{ KJV: 'KJV', ADB: 'Tagalog', BUGNA: 'Cebuano' }[e]}</button>`).join('')}<button id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
-    <h1>${esc(bookName(b))} ${c}</h1><p><a href="#/survey/${b}">${ceb('About this book')}</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references, prophecy and notes.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
+    <h1>${esc(bookName(b))} ${c}</h1><p><a href="#/survey/${b}">${ceb('About this book')}</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
     <div id="text" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
@@ -19,17 +19,15 @@ function viewBible(el, [b, c, v]) {
   $$('[data-ed]', el).forEach(x => x.onclick = () => { store.set('be-ed', x.dataset.ed); store.set('be-plus', false); store.set('be-compare', false); viewBible(el, [b, c, v]); });
   let live = true;
   Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
-    if (!live) return; const ns = notes(), n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
+    if (!live) return; const n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
     $('#text').innerHTML = (cmp ? `<div class="vrow chead">${eds.map(e => `<b>${EDITIONS[e]}</b>`).join('')}</div>` : '') + Array.from({ length: n }, (_, i) => {
-      const k = `${b}.${c}.${i + 1}`, m = ns[k], x = new Set([...crossOut(b, c, i + 1), ...(td ? tskOut(td, c, i + 1).flatMap(g => g[1]) : [])].map(same)).size, p = propheciesAt(b, c, i + 1).length;
-      if (plus) return `<div class="vrow${m?.b ? ' marked' : ''}${i + 1 === v ? ' target' : ''}" data-k="${k}" id="v${i + 1}"><button class="vn" data-ref="${k}.${c}.${i + 1}" aria-label="Verse ${i + 1}, links and notes">${i + 1}</button> <span lang="en">${plusVerse(pd, b, c, i + 1)}</span></div>`;
-      return `<button class="vrow${m?.b ? ' marked' : ''}${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}${m?.n ? '<small class="pn" title="Has your note">✎</small>' : ''}`}</span>`).join('')}</button>`;
+      const k = `${b}.${c}.${i + 1}`, x = new Set([...crossOut(b, c, i + 1), ...(td ? tskOut(td, c, i + 1).flatMap(g => g[1]) : [])].map(same)).size, p = propheciesAt(b, c, i + 1).length;
+      if (plus) return `<div class="vrow${i + 1 === v ? ' target' : ''}" data-k="${k}" id="v${i + 1}"><button class="vn" data-ref="${k}.${c}.${i + 1}" aria-label="Verse ${i + 1}, cross references and prophecy">${i + 1}</button> <span lang="en">${plusVerse(pd, b, c, i + 1)}</span></div>`;
+      return `<button class="vrow${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}`}</span>`).join('')}</button>`;
     }).join('');
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
   }, () => { if (live) $('#text').innerHTML = '<p>This book could not be loaded. Check that the data folder is beside index.html.</p>'; });
-  const mark = () => { const ns = notes(); $$('#text [data-ref]').forEach(x => x.classList.toggle('marked', !!ns[x.dataset.ref.split('.').slice(0, 3).join('.')]?.b)); };
-  document.addEventListener('noteschanged', mark);
-  return () => { live = false; document.removeEventListener('noteschanged', mark); };
+  return () => { live = false; };
 }
 
 // ---------- Search everything ----------
@@ -92,7 +90,7 @@ function verseMap(el, b, c, v, A) {
     <div id="map"></div>${out.length > 18 || back.length > 16 ? '<p class="hint">The map shows the strongest links: those also in MySword, or that point both ways. All are listed below.</p>' : ''}${!out.length && !back.length ? `<p>This verse has no cross references. These verses near it have some:</p><p>${near(b, c, v)}</p>` : ''}
     ${!short && A.groups.length ? `<h2>Links by the words of the verse</h2>${groupHtml(A.groups, url)}` : ''}
     <div class="two">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class="xl">${a.slice(0, 25).map(r => `<li><a class="ref" href="${url(r)}">${esc(refName(r))}</a><div data-verse="${refData(r)}"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class="tg">${a.slice(25).map(r => `<a class="ref" href="${url(r)}">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>
-    <div class="row"><button class="btn" data-ref="${refData(me)}">Notes and bookmark</button><a class="btn" href="${refUrl(me)}">${t('openBible')}</a></div></div>`;
+    <div class="row"><a class="btn" href="${refUrl(me)}">${t('openBible')}</a></div></div>`;
   fillVerses(el);
   let stop = () => {};
   $('#lmode').onclick = e => { const m = e.target.dataset.m; if (m) { store.set('be-links', m); stop(); stop = verseMap(el, b, c, v, A); } };

@@ -1,4 +1,4 @@
-// Shared helpers: language, verse references, Bible loading, details panel, saved notes.
+// Shared helpers: language, verse references, Bible loading and details panel.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -12,9 +12,9 @@ const store = {
 const EDITIONS = { KJV: 'King James (English)', ADB: 'Ang Dating Biblia (Tagalog)', BUGNA: 'Ang Biblia, Bugna (Cebuano)' };
 const LANG_ED = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
 const UI = {
-  en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', notes: 'My notes', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', bookmark: 'Bookmark', note: 'Note', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '' },
-  tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', notes: 'Mga tala ko', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Tala', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag. Ang mga talata ay nasa Tagalog.' },
-  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', notes: 'Mga nota', about: 'Mahitungod', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', bookmark: 'I-bookmark', note: 'Nota', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
+  en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '' },
+  tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag. Ang mga talata ay nasa Tagalog.' },
+  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', about: 'Mahitungod', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
 };
 let LANG = (() => { let s; try { s = localStorage.getItem('be-lang'); } catch {} if (UI[s]) return s; const n = (navigator.language || '').toLowerCase(); return n.startsWith('ceb') ? 'ceb' : /^(tl|fil)/.test(n) ? 'tl' : 'en'; })();
 const t = k => UI[LANG][k] ?? UI.en[k] ?? k;
@@ -185,26 +185,16 @@ function closePanel() {
 let toastTimer;
 function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('on'), 2600); }
 
-// ---------- Notes: {"43.3.16": {b:1, n:"text", at:ms}} ----------
-const notes = () => store.get('be-notes', {});
-function setNote(k, change) {
-  const all = notes(), n = { ...all[k], ...change, at: Date.now() };
-  if (!n.b && !n.n) delete all[k]; else all[k] = n;
-  return store.set('be-notes', all);
-}
-
 // Panel for one verse or passage
 function versePanel(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
   const list = (title, html) => html ? `<h3>${title}</h3>${html}` : '';
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
-  const k = `${r.b}.${r.c}.${r.v}`, n = notes()[k] || {};
+  const k = `${r.b}.${r.c}.${r.v}`;
   const pr = r.v ? propheciesAt(r.b, r.c, r.v) : [], ls = r.v ? lessonsAt(r.b, r.c, r.v) : [], ts = r.v ? termsAt(r.b, r.c, r.v) : [];
   openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
     <div class="row"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
-    ${r.v ? `<div class="notebox"><button class="btn" data-mark="${k}" aria-pressed="${!!n.b}">★ ${t('bookmark')}</button>
-    <label>${t('note')}<textarea data-note="${k}" rows="2">${esc(n.n || '')}</textarea></label><button class="btn" data-savenote="${k}">${t('save')}</button></div>` : ''}
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
     ${one ? '<div id="pplus"></div>' : ''}
     ${list(t('prophecy'), pr.map(pChip).join(''))}
@@ -222,10 +212,8 @@ async function copyRef(r) {
   catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? 'Copied' : 'Copy is blocked in this browser'); }
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-ref],[data-mark],[data-savenote],[data-copy]'); if (!a || e.ctrlKey || e.metaKey) return;
+  const a = e.target.closest('[data-ref],[data-copy]'); if (!a || e.ctrlKey || e.metaKey) return;
   const d = a.dataset;
   if (d.ref) { e.preventDefault(); versePanel(refFromData(d.ref)); }
   else if (d.copy) copyRef(refFromData(d.copy));
-  else if (d.mark) { const on = !notes()[d.mark]?.b; if (setNote(d.mark, { b: on ? 1 : 0 })) { a.setAttribute('aria-pressed', on); document.dispatchEvent(new Event('noteschanged')); } }
-  else if (setNote(d.savenote, { n: $(`[data-note="${d.savenote}"]`).value.trim() })) { toast('Note saved'); document.dispatchEvent(new Event('noteschanged')); }
 });

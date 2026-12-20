@@ -24,12 +24,38 @@ try {
     await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
     await page.screenshot({ path: 'screenshots/' + name + '-connection.png' });
     await page.locator('#pclose').click();
-    await page.locator('#connection-tools summary').click();
-    await page.locator('#connection-isolate').selectOption({ index: 1 });
-    await page.waitForFunction(() => document.querySelectorAll('#chart .arc').length === 1);
-    await page.locator('#connection-reset').click();
-    await page.waitForFunction(() => document.querySelectorAll('#chart .arc').length > 1);
-    await page.locator('#connection-tools summary').click();
+    const categories=page.locator('[data-connection-category]');
+    if (await categories.count() !== 6) throw Error('Expected six categories');
+    for (let i=0;i<6;i++) {
+      const checkbox=categories.nth(i), category=await checkbox.getAttribute('data-connection-category');
+      if (!await checkbox.isChecked()) throw Error('Category must default checked');
+      await checkbox.uncheck();
+      await page.waitForFunction(category => !document.querySelector('#chart .arc[data-category="'+category+'"]') && !document.querySelector('#chart .origin-label[data-category="'+category+'"]'),category);
+      await checkbox.check();
+      await page.waitForFunction(category => !!document.querySelector('#chart .arc[data-category="'+category+'"]'),category);
+    }
+    if (await page.locator('#connection-tools,#connection-query,#connection-isolate,#connection-count').count()) throw Error('Old filter panel remains');
+    for (const theme of ['classic','olive','navy','burgundy','white']) {
+      await page.locator('#theme-toggle').click(); await page.locator('[data-theme-choice="'+theme+'"]').click();
+      await page.locator('#zi').click();
+      const name=page.locator('#chart .origin-label').first();
+      await name.scrollIntoViewIfNeeded();
+      const metrics=await name.evaluate(group => {
+        const text=group.querySelector('text'), id=group.dataset.act;
+        const dot=[...document.querySelectorAll('#chart .arc')].find(a=>a.dataset.act===id)?.querySelector('circle.start');
+        return dot ? {x:+text.getAttribute('x'),y:+text.getAttribute('y'),dotX:+dot.getAttribute('cx'),dotY:+dot.getAttribute('cy')} : null;
+      });
+      if (!metrics || Math.abs(metrics.y-metrics.dotY-4)>.01 || Math.abs(metrics.x-metrics.dotX)>275) throw Error('Origin label is detached from its dot');
+      await name.focus(); await page.keyboard.press('Enter');
+      await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
+      await page.locator('#pclose').click();
+      await page.locator('#zo').click();
+    }
+    for (const category of await categories.all()) await category.uncheck();
+    await page.waitForFunction(()=>document.querySelectorAll('#chart .arc,#chart .origin-label').length===0);
+    for (const category of await categories.all()) await category.check();
+    await page.waitForFunction(()=>document.querySelectorAll('#chart .arc').length===50);
+    await page.screenshot({path:'screenshots/'+name+'-origin-labels.png'});
     await page.goto('http://127.0.0.1:8765/#/study/theo/1');
     await page.locator('#back:not([hidden])').waitFor();
     const back = await page.locator('#back').boundingBox(), palette = await page.locator('#theme-toggle').boundingBox();
@@ -40,6 +66,11 @@ try {
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.goto('http://127.0.0.1:8765/#/bible/43/3');
     await page.locator('#text .vrow').first().waitFor();
+    await page.locator('#text .vrow[data-ref]').first().click();
+    await page.locator('#pbody').waitFor();
+    if (await page.locator('[data-mark],[data-note],[data-savenote],a[href="#/notes"]').count()) throw Error('Personal controls remain');
+    if (/bookmark|my notes/i.test(await page.locator('#pbody').innerText())) throw Error('Personal feature text remains');
+    await page.locator('#pclose').click();
     await page.context().setOffline(true);
     await page.reload();
     await page.locator('#text .vrow').first().waitFor();
