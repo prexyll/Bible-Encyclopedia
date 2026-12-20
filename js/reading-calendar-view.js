@@ -15,6 +15,22 @@ function readingMove(info,offset){
  const d=new Date(Date.UTC(info.year,info.month-1,info.day+offset));
  return readingDateInfo(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
 }
+const READING_DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function readingDateForWeek(year,week,weekday){
+ const jan1=new Date(Date.UTC(year,0,1)).getUTCDay();
+ const offset=(weekday-jan1+7)%7+(week-1)*7;
+ const d=new Date(Date.UTC(year,0,1+offset));
+ return d.getUTCFullYear()===year?readingDateInfo(year,d.getUTCMonth()+1,d.getUTCDate()):null;
+}
+function readingWeekMarkup(week,year,selectedDate){
+ return '<div class="reading-day-grid">'+READING_PLAN_52[week-1].map((text,day)=>{
+  const date=readingDateForWeek(year,week,day);
+  const active=date&&readingIso(date)===selectedDate;
+  const label=READING_DAY_NAMES[day]+' · '+READING_WEEKDAYS[day];
+  return '<div class="reading-day-card'+(active?' reading-day-selected':'')+'"><strong>'+label+'</strong><span>'+esc(readingAssignment(text).label)+'</span>'+
+   (date?'<a href="#/reading/'+readingIso(date)+'"'+(active?' aria-current="date"':'')+'>Read '+READING_DAY_NAMES[day]+'</a>':'<small>Not in this calendar year</small>')+'</div>';
+ }).join('')+'</div>';
+}
 function viewReadingCalendar(el,[date]){
  let selected;
  try{
@@ -33,7 +49,8 @@ function viewReadingCalendar(el,[date]){
     '<label>Select date <input id="reading-date" type="date" value="'+readingIso(selected)+'"></label></div>'+
     '<h2>'+selected.category+' · Week '+selected.week+'</h2><p><strong>'+readingIso(selected)+'</strong></p>'+
     (selected.extra?'<p class="hint">Extra year-end day: Week 52 reading repeated. The original plan contains 364 assignments.</p>':'')+
-    '<p class="reading-assignment">'+esc(assignment.label)+'</p>'+
+    '<p class="reading-assignment">'+esc(assignment.label)+'</p>'+ 
+    '<h2>Week '+selected.week+' · Sunday to Saturday</h2>'+readingWeekMarkup(selected.week,selected.year,readingIso(selected))+
     '<button id="reading-open">Read all assigned chapters</button> <button id="reading-all-weeks" type="button">Show all 52 weeks</button>'+
     '<div id="reading-scripture" aria-live="polite"></div><div id="reading-weeks" hidden></div>'+
     '<p class="hint">52 Week Bible Reading Plan © Michael Coley (1995–2009). Used with permission. Source: Bible-Reading.com.</p></div>';
@@ -45,7 +62,7 @@ function viewReadingCalendar(el,[date]){
    const list=el.querySelector('#reading-weeks'),button=el.querySelector('#reading-all-weeks');
    list.hidden=!list.hidden;button.textContent=list.hidden?'Show all 52 weeks':'Hide all 52 weeks';
    if(!list.hidden&&!list.childElementCount){
-    list.innerHTML='<h2>Full 52-week schedule</h2><div class="reading-week-list">'+READING_PLAN_52.map((week,i)=>'<section><h3>Week '+(i+1)+'</h3>'+week.map((reading,day)=>'<p><strong>'+READING_WEEKDAYS[day]+':</strong> '+esc(readingAssignment(reading).label)+'</p>').join('')+'</section>').join('')+'</div>';
+    list.innerHTML='<h2>Full 52-week schedule</h2><div class="reading-week-list">'+READING_PLAN_52.map((week,i)=>'<section><h3>Week '+(i+1)+'</h3>'+week.map((reading,day)=>'<p><strong>'+READING_DAY_NAMES[day]+' · '+READING_WEEKDAYS[day]+':</strong> '+esc(readingAssignment(reading).label)+'</p>').join('')+'</section>').join('')+'</div>';
    }
   };
   el.querySelector('#reading-open').onclick=async()=>{
