@@ -59,7 +59,6 @@ See [PLAN.md](PLAN.md) for the full plan, data sources and honesty rules.
 
 ## Status
 
-v50 (2026-12-20), on branch `review/zoom-toggle-antiochus`, waiting for
-the owner to test: one Bible row (story, events, books with written date),
+v50 (2026-12-20), approved by the owner and merged to main: one Bible row (story, events, books with written date),
 prophecy steps linked to the timeline (see PROPHECY_LINKS.md), tap an era
 picture again to zoom back, Antiochus as a shadow only.
