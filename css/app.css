@@ -156,3 +156,4 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .ebar{flex-wrap:wrap}.ebar button{white-space:nowrap}
 @media (max-width:640px){.ebar{flex:1 1 100%;max-width:100%}.ebar button{flex:1 1 auto;padding:7px 6px;font-size:14px}.bbar{gap:6px}}
 .arc path.tl{opacity:.38}
+.rowb.stack{display:block;width:100%}.rowb.stack b{display:block;margin-bottom:3px}.rowb.stack span{display:block;font-size:.92em;color:var(--mut);white-space:normal}
