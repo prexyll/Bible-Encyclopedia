@@ -1,6 +1,7 @@
 // Gospel harmony review: event list and Bible-style right detail panel.
 const GOSPEL_UNCERTAIN = /uncertain|debated|not precisely|not stated|not specified|differ|distinct|textual.history|exact (?:date|time|place|interval)|may differ|different settings|whether/i;
 function gospelChronologyNote(note){return GOSPEL_UNCERTAIN.test(note)?'<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>':'';}
+document.addEventListener('panelclosed',()=>document.body.classList.remove('gospel-detail-open'));
 function gospelEventPanel(index){
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
@@ -11,6 +12,7 @@ function gospelEventPanel(index){
    '<h3>Parallel Scripture accounts</h3>'+
    references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
    '<p class="hint">Chronological order is approximate where Scripture does not explicitly establish the sequence. Accounts are compared, not combined into invented quotations.</p>';
+ document.body.classList.add('gospel-detail-open');
  openPanel(html);
  const body=document.getElementById('pbody');
  body.querySelector('#gospel-present-event').onclick=()=>{closePanel();Presentation.presentGospelEvent(index);};
