@@ -96,3 +96,6 @@ body.teaching .scripture-hover {
 body.teaching .scripture-hover :where(p, span, div, strong, b, em, i) {
   font-size: inherit !important;
 }
+
+/* In fullscreen teaching, Back already provides navigation; keep study notes immediately visible. */
+body.teaching #pbody .verse-navigation-actions{display:none!important}
