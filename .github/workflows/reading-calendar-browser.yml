@@ -1,0 +1,25 @@
+name: Phase 6 browser verification
+on:
+  push:
+    branches:
+      - chatgpt/phase6-reading-calendar
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test public reading calendar in Chromium
+        run: node tests/reading-calendar-browser.mjs
