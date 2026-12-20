@@ -15,7 +15,7 @@ try{
  await page.locator('#reading-open').click();
  await page.locator('.reading-chapter').first().waitFor();
  assert.equal(await page.locator('.reading-chapter').count(),2);
- assert.ok((await page.locator('.reading-chapter .vs').count())>50);
+ assert.equal(await page.locator('.reading-chapter .vs').count(),35,'Job 1 (22 verses) and Job 2 (13 verses) must load completely');
  await page.locator('#reading-all-weeks').click();
  assert.equal(await page.locator('.reading-week-list section').count(),52);
  await page.locator('#reading-next').click();
