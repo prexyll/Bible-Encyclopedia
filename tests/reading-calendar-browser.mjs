@@ -16,6 +16,11 @@ try{
  await page.locator('.reading-chapter').first().waitFor();
  assert.equal(await page.locator('.reading-chapter').count(),2);
  assert.equal(await page.locator('.reading-chapter .vs').count(),35,'Job 1 (22 verses) and Job 2 (13 verses) must load completely');
+ await page.locator('#teach-enter').click();
+ await page.waitForFunction(()=>document.body.classList.contains('teaching'));
+ assert.equal(await page.locator('.reading-chapter').count(),2,'Scripture remains available in fullscreen teaching');
+ assert.equal(await page.locator('.reading-chapter .vs').count(),35,'All verses remain visible in fullscreen teaching');
+ await page.keyboard.press('Escape');
  await page.locator('#reading-all-weeks').click();
  assert.equal(await page.locator('.reading-week-list section').count(),52);
  await page.locator('#reading-next').click();
