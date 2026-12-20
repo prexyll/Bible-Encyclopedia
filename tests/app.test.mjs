@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {TRIB,ETERNAL,BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {THEOLOGY,THEO_CATS,theoAt,TRIB,ETERNAL,BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.TRIB.map(x => x[2]), ...A.ETERNAL.map(x => x[1]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -200,4 +200,18 @@ test('each Tribulation event has its day in the seven years, in order, the middl
   const d = A.TRIB.map(e => e[4]); assert.ok(d.every(x => x >= 0 && x <= 2520)); assert.deepEqual(d.filter((x, i) => A.TRIB[i][0] === 1), d.filter((x, i) => A.TRIB[i][0] === 1).map(() => 1260));
   for (let i = 1; i < d.length; i++) if (A.TRIB[i][0] === A.TRIB[i - 1][0] && A.TRIB[i][0] === 2) assert.ok(d[i] >= d[i - 1], A.TRIB[i][1]);
   assert.ok(A.TRIB.filter(e => e[0] === 0).every(e => e[4] < 1260) && A.TRIB.filter(e => e[0] === 2).every(e => e[4] >= 1260));
+});
+
+test('theology lessons are complete and linked', () => {
+  const list = A.THEO_CATS.reduce((a, c) => a + c[2] - c[1] + 1, 0), nums = new Set(A.THEOLOGY.map(r => r.n));
+  assert.equal(list, 285); assert.equal(nums.size, A.THEOLOGY.length);
+  for (const r of A.THEOLOGY) {
+    for (const k of ['def', 'ex', 'app', 'end']) assert.ok(r[k].length > 40, `${r.n} ${k}`);
+    assert.ok(r.main.length && r.ot.length && r.nt.length && r.x.length && r.see.length, `${r.n} parts`);
+    assert.deepEqual([...new Set(r.p.map(p => p[0]))], ['F', 'I', 'A'], `${r.n} levels`);
+    for (const ref of [...r.main, ...r.ot, ...r.nt, ...r.p.flatMap(p => p[3]), ...r.x.flatMap(x => x[2])]) assert.ok(A.parseRef(ref), `${r.n} ${ref}`);
+    for (const w of r.w) assert.ok(/^[GH]\d+$/.test(w[0]) && w[3] && A.parseRef(w[1]), `${r.n} ${w[0]}`);
+    for (const s of r.see) assert.ok(s >= 1 && s <= 285 && s !== r.n, `${r.n} see ${s}`);
+  }
+  assert.ok(A.theoAt(55, 3, 16).some(r => r.n === 3));
 });

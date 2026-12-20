@@ -113,7 +113,96 @@ def build_lessons():
     print(f"lessons         {len(rows)}")
 
 
+def strongs_dict():
+    d = {}
+    for f in (root / "data/strongs").glob("*.js"):
+        m = re.fullmatch(r"([GH])\d+\.js", f.name)
+        if not m: continue
+        t = f.read_text(encoding="utf-8"); obj = json.loads(t[t.index("{"):t.rindex("}") + 1])
+        for n, v in obj.items(): d[m[1] + n] = v
+    return d
+
+
+def plus_has(num, ref):
+    """True when the KJV+ text of ref (one verse or a short range) carries Strong's number num."""
+    (b, c, v1, v2), = check_refs(re.sub(r"^Psalm ", "Psalms ", ref), "word " + num)
+    t = (root / "data/plus" / f"{b}.js").read_text(encoding="utf-8")
+    ch = json.loads(t[t.index("["):t.rindex("]") + 1])[c - 1]
+    want = "{" + num[1:] + "}"
+    return (num[0] == "H") == (b <= 39) and any(want in ch[v - 1] or "{" + num[1:].lstrip("0") + "}" in ch[v - 1] for v in range(v1, v2 + 1))
+
+
+def build_theology():
+    """db/theology.txt + db/theology-list.txt -> data/theology.js. Every part is checked."""
+    cats, title, cat = [], {}, None
+    for line in (root / "db/theology-list.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("== "): cat = line[3:].strip(); cats.append([cat, 0, 0])
+        elif re.match(r"\d+\. ", line):
+            n, t = line.split(". ", 1); n = int(n); title[n] = (t.strip(), len(cats) - 1)
+            cats[-1][1] = cats[-1][1] or n; cats[-1][2] = n
+    need(sorted(title) == list(range(1, len(title) + 1)), "theology-list: numbers must run 1, 2, 3 ...")
+    S, rows, cur, last = strongs_dict(), [], None, None
+    def refs(text, where):
+        r = [x.strip() for x in text.split(";") if x.strip()]
+        check_refs("; ".join(re.sub(r"^Psalm ", "Psalms ", x) for x in r), where); return r
+    path = root / "db/theology.txt"
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line, where = raw.strip(), f"db/theology.txt line {i}"
+        if not line or line.startswith("# "): continue
+        m = re.fullmatch(r"## (\d+) (.+)", line)
+        if m:
+            n = int(m[1]); need(n in title and title[n][0] == m[2].strip(), f"{where}: '{m[2]}' is not number {n} in theology-list.txt")
+            cur = {"n": n, "t": m[2].strip(), "c": title[n][1], "def": "", "main": [], "w": [], "ot": [], "nt": [], "p": [], "ex": "", "x": [], "app": "", "end": "", "see": [], "les": []}
+            rows.append(cur); last = None; continue
+        need(cur is not None, f"{where}: text before the first lesson")
+        m = re.fullmatch(r"\[([FIA])\] (.+?)(?: \| (.+))?", line)
+        if m:
+            last = [m[1], m[2].strip(), "", refs(m[3] or "", where)]; cur["p"].append(last); continue
+        key, sep, val = line.partition(": ")
+        if sep and key in ("def", "main", "word", "ot", "nt", "ex", "wrong", "fix", "apply", "end", "see", "lessons"):
+            val = val.strip()
+            if key == "word":
+                num, ref, note = (x.strip() for x in (val.split("|") + ["", ""])[:3])
+                need(num in S, f"{where}: {num} is not in the Strong's dictionary")
+                need(plus_has(num, ref), f"{where}: {num} is not used in {ref} (KJV+ text)")
+                e = S[num]; cur["w"].append([num, ref, note, e[0], e[1], e[3], e[4]]); last = None
+            elif key in ("main", "ot", "nt"): cur[key] += refs(val, where); last = None
+            elif key == "wrong":
+                txt, _, r = val.partition("|"); last = [txt.strip(), "", refs(r, where)]; cur["x"].append(last)
+            elif key == "fix": need(cur["x"], f"{where}: fix: needs a wrong: before it"); cur["x"][-1][1] = val; last = cur["x"][-1]
+            elif key == "see": cur["see"] = [int(x) for x in re.findall(r"\d+", val)]; last = None
+            elif key == "lessons": cur["les"] = [int(x) for x in re.findall(r"\d+", val)]; last = None
+            else: k = {"apply": "app"}.get(key, key); cur[k] = val; last = k
+        else:
+            # a line that continues the field or point above
+            if isinstance(last, list) and len(last) == 4: last[2] = (last[2] + " " + line).strip()
+            elif isinstance(last, list): last[1] = (last[1] + " " + line).strip()
+            elif isinstance(last, str): cur[last] = (cur[last] + " " + line).strip()
+            else: raise SystemExit(f"{where}: cannot tell what this line belongs to")
+    nums = [r["n"] for r in rows]
+    need(len(set(nums)) == len(nums), "db/theology.txt: a lesson number is used twice")
+    t = (root / "data/lessons.js").read_text(encoding="utf-8"); lessons = {x[0] for x in json.JSONDecoder().raw_decode(t, t.index("const LESSONS=") + 14)[0]}
+    for r in rows:
+        w = f"theology {r['n']} {r['t']}"
+        for k in ("def", "main", "ot", "nt", "app", "end"): need(r[k], f"{w}: missing {k}")
+        need({p[0] for p in r["p"]} == set("FIA"), f"{w}: needs [F], [I] and [A] points")
+        need(all(p[2] and p[3] for p in r["p"]), f"{w}: every point needs text and verses")
+        need(r["x"] and all(x[0] and x[1] for x in r["x"]), f"{w}: needs wrong: and fix: pairs")
+        need(r["see"], f"{w}: needs see: links")
+        for s in r["see"]: need(s in title and s != r["n"], f"{w}: see {s} is not in theology-list.txt")
+        for s in r["les"]: need(s in lessons, f"{w}: lesson {s} does not exist")
+        r["p"].sort(key=lambda p: "FIA".index(p[0]))
+    rows.sort(key=lambda r: r["n"])
+    done = [sum(1 for r in rows if r["c"] == i) for i in range(len(cats))]
+    write(root / "data/theology.js", "// Made by tools/build-data.py from db/theology.txt. Edit that file, not this one.\n"
+          f"const THEO_CATS={dump([[c[0], c[1], c[2], d] for c, d in zip(cats, done)])};\nconst THEOLOGY={dump(rows)};\n")
+    print(f"theology        {len(rows)} of {len(title)}")
+    ahead = sorted({s for r in rows for s in r["see"]} - set(nums))
+    if ahead: print(f"  links to lessons not written yet: {ahead}")
+
+
 build_lessons()
+build_theology()
 
 
 prophecies, cur = [], None

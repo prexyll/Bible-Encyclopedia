@@ -1,0 +1,303 @@
+# The theology curriculum: categories and lesson titles with their numbers (owner's list).
+# Lesson text goes in db/theology.txt; tools/build-data.py checks every lesson there matches this list.
+== Bibliology — Doctrine of the Bible
+1. Introduction to Theology
+2. General and Special Revelation
+3. Divine Inspiration of Scripture
+4. Authority of the Scriptures
+5. Inerrancy and Infallibility of Scripture
+6. Preservation of the Scriptures
+7. Canon of Scripture
+8. Old and New Testament Formation
+9. Understanding Bible Translations
+10. Sufficiency of Scripture
+11. Illumination of the Holy Spirit
+12. Principles of Biblical Interpretation
+13. Rightly Dividing the Word of Truth
+== Theology Proper — Doctrine of God
+14. The Existence of God
+15. The Nature of God
+16. The Names of God
+17. The Attributes of God
+18. The Holiness of God
+19. The Love of God
+20. The Justice and Righteousness of God
+21. The Mercy and Grace of God
+22. The Sovereignty of God
+23. The Omnipotence of God
+24. The Omniscience of God
+25. The Omnipresence of God
+26. The Immutability of God
+27. The Eternity of God
+28. The Trinity
+29. God the Father
+30. The Will of God
+31. The Providence of God
+32. The Creation of the Universe
+== Christology — Doctrine of Jesus Christ
+33. The Pre-existence of Christ
+34. The Deity of Jesus Christ
+35. The Humanity of Jesus Christ
+36. The Incarnation of Christ
+37. The Virgin Birth
+38. The Names and Titles of Christ
+39. Old Testament Prophecies Concerning Christ
+40. The Sinlessness of Christ
+41. The Earthly Ministry of Jesus Christ
+42. The Teachings of Jesus Christ
+43. The Miracles of Jesus Christ
+44. The Temptation of Christ
+45. Christ as Prophet, Priest and King
+46. The Suffering of Christ
+47. The Substitutionary Death of Christ
+48. The Blood of Jesus Christ
+49. The Burial of Christ
+50. The Bodily Resurrection of Christ
+51. The Ascension of Christ
+52. The Intercessory Ministry of Christ
+53. Christ as the Head of the Church
+54. The Second Coming of Christ
+== Pneumatology — Doctrine of the Holy Spirit
+55. The Personality of the Holy Spirit
+56. The Deity of the Holy Spirit
+57. The Names and Symbols of the Holy Spirit
+58. The Holy Spirit in the Old Testament
+59. The Holy Spirit in the New Testament
+60. The Convicting Work of the Holy Spirit
+61. Regeneration by the Holy Spirit
+62. The Indwelling of the Holy Spirit
+63. The Sealing of the Holy Spirit
+64. The Baptism of the Holy Spirit
+65. The Filling of the Holy Spirit
+66. The Fruit of the Holy Spirit
+67. The Gifts of the Holy Spirit
+68. The Guidance of the Holy Spirit
+69. Grieving the Holy Spirit
+70. Quenching the Holy Spirit
+71. The Blasphemy Against the Holy Spirit
+72. Walking in the Spirit
+== Anthropology — Doctrine of Man
+73. The Creation of Man
+74. Man Created in the Image of God
+75. The Body, Soul and Spirit
+76. The Purpose of Man's Creation
+77. The Nature of Man
+78. Human Responsibility and Choice
+79. The Conscience of Man
+80. The Original State of Man
+81. The Fall of Man
+82. The Spiritual Condition of Fallen Man
+83. Physical and Spiritual Death
+84. The Eternal Destiny of Man
+== Hamartiology — Doctrine of Sin
+85. The Origin of Sin
+86. The Definition of Sin
+87. The Entrance of Sin into the World
+88. The Sin Nature
+89. Original Sin
+90. Personal Sin
+91. Sins of Commission and Omission
+92. The Universality of Sin
+93. The Consequences of Sin
+94. The Bondage of Sin
+95. The Deceitfulness of Sin
+96. Temptation and Sin
+97. The Wages of Sin
+98. God's Judgment Against Sin
+99. Confession and Forgiveness of Sin
+100. Victory Over Sin
+== Soteriology — Doctrine of Salvation
+101. God's Plan of Salvation
+102. Man's Need for Salvation
+103. The Gospel of Jesus Christ
+104. Salvation by Grace
+105. Salvation Through Faith
+106. Biblical Repentance
+107. Saving Faith
+108. Redemption
+109. Atonement
+110. Propitiation
+111. Reconciliation
+112. Justification
+113. Regeneration — The New Birth
+114. Adoption into God's Family
+115. Imputation of Righteousness
+116. Election and Predestination
+117. The Calling of God
+118. Sanctification
+119. Glorification
+120. Eternal Life
+121. Eternal Security of the Believer
+122. Assurance of Salvation
+123. Salvation and Good Works
+124. The Evidence of Genuine Salvation
+125. False Professions of Faith
+126. Salvation and Water Baptism
+127. Salvation and the Law
+128. Salvation and Christian Obedience
+== Ecclesiology — Doctrine of the Church
+129. The Meaning of the Church
+130. The Origin of the Church
+131. The Nature of the Church
+132. The Local New Testament Church
+133. The Body of Christ
+134. Christ as the Head of the Church
+135. The Purpose of the Church
+136. The Mission of the Church
+137. Biblical Church Membership
+138. The Qualifications of a Pastor
+139. The Qualifications of a Deacon
+140. Biblical Church Government
+141. The Authority of the Local Church
+142. The Autonomy of the Local Church
+143. Water Baptism
+144. Baptism by Immersion
+145. The Lord's Supper
+146. Biblical Worship
+147. Biblical Preaching and Teaching
+148. Church Discipline
+149. Church Unity
+150. Christian Fellowship
+151. Biblical Giving
+152. Tithes and Offerings
+153. Evangelism
+154. Discipleship
+155. World Missions
+156. Biblical Separation
+157. The Responsibilities of Church Members
+158. Baptist Distinctives
+== Angelology — Doctrine of Angels
+159. The Creation of Angels
+160. The Nature of Angels
+161. The Classification of Angels
+162. Cherubim and Seraphim
+163. Michael the Archangel
+164. Gabriel the Messenger
+165. The Ministry of Angels
+166. Angels in the Life of Christ
+167. Angels and Believers
+168. The Fallen Angels
+169. The Future Ministry of Angels
+== Satanology — Doctrine of Satan
+170. The Origin of Satan
+171. The Fall of Satan
+172. The Names and Titles of Satan
+173. The Nature of Satan
+174. The Works of Satan
+175. Satan as the Tempter
+176. Satan as the Accuser
+177. Satan as the Deceiver
+178. The Limitations of Satan
+179. The Defeat of Satan Through Christ
+180. The Final Judgment of Satan
+== Demonology — Doctrine of Demons
+181. The Nature of Demons
+182. The Origin of Demons
+183. The Activities of Demons
+184. Demonic Possession and Influence
+185. False Doctrines and Seducing Spirits
+186. Witchcraft and the Occult
+187. Spiritual Warfare
+188. The Armour of God
+189. Resisting the Devil
+190. The Final Destiny of Demons
+== Eschatology — Doctrine of Last Things
+191. Introduction to Bible Prophecy
+192. Physical Death
+193. The Intermediate State
+194. Paradise and Abraham's Bosom
+195. Heaven
+196. Hell and Hades
+197. The Resurrection of the Believers
+198. The Rapture of the Church
+199. The Blessed Hope
+200. The Judgment Seat of Christ
+201. The Rewards and Crowns of Believers
+202. The Marriage Supper of the Lamb
+203. Daniel's Seventy Weeks
+204. The Tribulation Period
+205. The Antichrist
+206. The False Prophet
+207. The Mark of the Beast
+208. The Nation of Israel in Bible Prophecy
+209. The Battle of Armageddon
+210. The Second Coming of Christ
+211. The Millennial Kingdom
+212. The Final Rebellion
+213. The Great White Throne Judgment
+214. The Lake of Fire
+215. The New Heaven and New Earth
+216. The New Jerusalem
+217. The Eternal State
+== Dispensational Theology
+218. Introduction to Dispensationalism
+219. Innocence
+220. Conscience
+221. Human Government
+222. Promise
+223. Law
+224. Grace
+225. The Millennial Kingdom
+226. The Distinction Between Israel and the Church
+227. The Relationship Between Law and Grace
+== Biblical Covenants
+228. The Edenic Covenant
+229. The Adamic Covenant
+230. The Noahic Covenant
+231. The Abrahamic Covenant
+232. The Mosaic Covenant
+233. The Land Covenant
+234. The Davidic Covenant
+235. The New Covenant
+236. The Fulfilment of God's Covenants
+== Practical Theology — Christian Living
+237. The Christian's Identity in Christ
+238. Spiritual Growth
+239. Spiritual Maturity
+240. Biblical Faith
+241. Biblical Hope
+242. Biblical Love
+243. Biblical Prayer
+244. The Acts of Prayer
+245. Hindrances to Answered Prayer
+246. Biblical Fasting
+247. Reading and Studying the Bible
+248. Biblical Meditation
+249. Obedience to God
+250. Submission to God's Will
+251. Christian Holiness
+252. Biblical Humility
+253. Biblical Wisdom
+254. The Fear of the Lord
+255. Biblical Forgiveness
+256. Biblical Contentment
+257. Biblical Stewardship
+258. Christian Liberty
+259. Christian Responsibility
+260. Trials and Suffering
+261. Chastening of the Lord
+262. Backsliding
+263. Spiritual Restoration
+264. Bearing Spiritual Fruit
+265. Faithfulness in Serving God
+266. Discovering God's Will
+267. Christian Perseverance
+268. Biblical Marriage
+269. Biblical Parenting
+270. Christian Leadership
+271. Personal Evangelism
+272. Christian Accountability
+273. Finishing the Christian Race
+== Apologetics — Defence of the Christian Faith
+274. Introduction to Christian Apologetics
+275. Evidence for the Existence of God
+276. The Reliability of the Bible
+277. Creation and Evolution
+278. The Historical Evidence for Jesus Christ
+279. Evidence for the Resurrection
+280. The Problem of Evil and Suffering
+281. The Exclusivity of Salvation Through Christ
+282. Recognizing False Teachers
+283. Recognizing False Gospels
+284. Testing Every Doctrine by Scripture
+285. Contending for the Faith

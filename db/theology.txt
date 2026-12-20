@@ -1,0 +1,376 @@
+# Theology and Bible Doctrines. Our own words, Fundamental Baptist view, King James Bible only.
+# Numbers and titles must match db/theology-list.txt. Every lesson needs every part below.
+#   ## 3 Lesson title            number and title from the list
+#   def: ...                     definition of the doctrine
+#   main: Ref; Ref               main foundational Scripture
+#   word: G2315 | Ref | note     Strong's number, a verse that uses it, our note. The build checks the
+#                                number is in the KJV+ text of that verse and adds the Greek/Hebrew word.
+#   ot: Refs    nt: Refs         Old and New Testament references
+#   [F] Heading | Refs           a point for new believers (Foundational)
+#   [I] Heading | Refs           a point for growing Christians (Intermediate)
+#   [A] Heading | Refs           a point for teachers and preachers (Advanced)
+#   ex: ...                      Bible examples and history
+#   wrong: misunderstanding | Refs   then   fix: the Bible's correction
+#   apply: ...   end: ...        practical application and conclusion
+#   see: 4, 5                    related theology lessons     lessons: 1   related app lessons
+# A line with no label continues the line above it.
+
+## 1 Introduction to Theology
+def: Theology is the study of God and of all that He has revealed about Himself and His works. Bible theology gathers what Scripture says on each subject, puts it in order and lets the Bible be its own final judge. It is not man's ideas about God but a careful study of God's own words.
+main: 2 Timothy 3:16-17; 2 Timothy 2:15
+word: G1319 | 2 Timothy 3:16 | didaskalia, translated doctrine: teaching, the content of what is taught. Scripture is profitable first of all for doctrine.
+word: G2316 | John 1:1 | theos, God. Theology takes its name from this word and logos, word or account.
+word: G3056 | John 1:1 | logos, word. Christ Himself is the Word, the full revelation of God.
+ot: Deuteronomy 29:29; Hosea 4:6; Jeremiah 9:23-24; Psalm 119:97-99
+nt: John 17:3; Acts 17:11; Titus 2:1; 1 Timothy 4:16; 2 Peter 3:18
+[F] Why every believer needs doctrine | Hosea 4:6; 1 Timothy 4:16
+God says His people are destroyed for lack of knowledge. Doctrine is not only for preachers; every saved person should know what the Bible teaches about God, Christ, salvation and the church. Paul told Timothy to take heed to himself and to the doctrine.
+[F] Knowing God is life | John 17:3; Jeremiah 9:23-24
+Eternal life is to know the only true God and Jesus Christ whom He sent. Theology is not dry facts; it helps us know and love the God who saved us.
+[I] The Bible is the only source and judge | Isaiah 8:20; Acts 17:11
+Bible-believing theology does not start with church tradition, philosophy or feelings. Every idea is tested: to the law and to the testimony. The Bereans searched the scriptures daily to see whether Paul's teaching was so.
+[I] The main divisions | 2 Timothy 3:16; Titus 2:1
+Systematic theology studies the Bible by subject: the Bible itself, God, Christ, the Holy Spirit, man, sin, salvation, the church, angels, Satan, demons and last things. This app follows that order and adds dispensations, covenants, Christian living and defence of the faith.
+[A] Doctrine and interpretation | Deuteronomy 29:29; 1 Corinthians 4:6
+Some truths are stated plainly in Scripture; others are conclusions drawn from many verses. A careful teacher says which is which, holds firmly what God has said, and does not go beyond that which is written.
+ex: Ezra prepared his heart to seek the law of the LORD, to do it and to teach it (Ezra 7:10). The early church continued steadfastly in the apostles' doctrine (Acts 2:42). Faithful Baptist churches through history were known as people of the Book.
+wrong: Doctrine divides; we only need to love Jesus. | Titus 2:1; 1 Timothy 4:16
+fix: Loving Jesus means believing what He said (John 14:15). Paul commands sound doctrine, and false doctrine is what destroys churches. True doctrine unites believers around the truth.
+wrong: Theology is only for scholars. | Acts 4:13; Psalm 119:130
+fix: Peter and John were unlearned and ignorant men, yet bold in the truth. The entrance of God's words gives understanding unto the simple.
+apply: Set a time each day to read the Bible, and study one doctrine at a time with a notebook. Ask of every teaching you hear: where is that in the Bible?
+end: Theology is the joyful work of learning what God has said about Himself. Done with the Bible as the final authority, it makes believers stable, fruitful and ready to teach others.
+see: 4, 10, 12, 13
+lessons: 1
+
+## 2 General and Special Revelation
+def: Revelation is God making Himself known. General revelation is what all people can know about God through creation and conscience. Special revelation is God speaking in words, finally and fully in His Son and in the written Scriptures.
+main: Psalm 19:1-3; Romans 1:19-20; Hebrews 1:1-2
+word: G5319 | Romans 1:19 | phaneroo, to make manifest. God has shown Himself plainly to all men through what He made.
+word: G602 | Galatians 1:12 | apokalupsis, revelation, an uncovering. Paul received his gospel by the revelation of Jesus Christ, not from men.
+word: H5608 | Psalm 19:1 | saphar, to declare, to recount. The heavens tell the glory of God day after day.
+ot: Psalm 19:1-11; Job 12:7-9; Amos 3:7; Numbers 12:6-8
+nt: Romans 1:18-21; Romans 2:14-15; Acts 14:17; Acts 17:24-27; John 1:18; 2 Peter 1:21
+[F] God speaks through creation | Psalm 19:1-3; Acts 14:17
+Every sunrise, star and season tells that God exists and is powerful and good. He left not Himself without witness, giving rain and fruitful seasons.
+[F] God speaks through His word | Hebrews 1:1-2; 2 Timothy 3:15
+Creation shows that God exists, but it cannot tell us how to be saved. For that God spoke through prophets and finally through His Son, and the holy scriptures are able to make us wise unto salvation.
+[I] Conscience is a witness | Romans 2:14-15
+Even people without the Bible have God's law written in their hearts, and their conscience accuses or excuses them. This makes every person accountable.
+[I] Enough to condemn, not to save | Romans 1:20-21; Romans 10:14
+General revelation leaves men without excuse, but no one is saved by looking at nature. That is why the gospel must be preached.
+[A] Christ the final word | John 1:18; Hebrews 1:2; Revelation 22:18-19
+God spoke in many ways in the past, but He has spoken in these last days by His Son. The written word is now complete; the church does not wait for new revelation but explains and obeys what has been given.
+ex: Paul at Lystra pointed pagans to the God who gives rain (Acts 14:15-17), and at Athens to the God who made the world (Acts 17:24-31); then he preached Christ and the resurrection. Moses spoke with God mouth to mouth (Numbers 12:8).
+wrong: People who never heard the gospel are saved by following nature or conscience. | Romans 1:20; Acts 4:12
+fix: Creation leaves people without excuse, but salvation is only through the name of Jesus. This is why missions matter.
+wrong: God still gives new revelation equal to the Bible through prophets and visions today. | Jude 1:3; Revelation 22:18
+fix: The faith was once for all delivered to the saints. God guides believers today through His completed word, not by adding to it.
+apply: Thank God for His witness in creation, but share the gospel, because nature alone cannot save your neighbour. Test every claimed message from God by the written word.
+end: God has made Himself known in creation, in conscience, in His Son and in His written word. General revelation calls every person to seek God; special revelation shows them how to find Him in Christ.
+see: 3, 10, 14
+lessons: 4
+
+## 3 Divine Inspiration of Scripture
+def: Inspiration is the work of the Holy Spirit by which He moved the human writers of Scripture so that what they wrote was exactly what God wanted written. The Bible is God-breathed in its words, not only in its ideas, and in every part.
+main: 2 Timothy 3:16; 2 Peter 1:20-21
+word: G2315 | 2 Timothy 3:16 | theopneustos, given by inspiration of God, literally God-breathed. Scripture came out of God's mouth.
+word: G1124 | 2 Timothy 3:16 | graphe, scripture, the writings. What is inspired is the written text.
+word: G5342 | 2 Peter 1:21 | phero, to bear or carry along, translated moved. The writers were carried along by the Holy Ghost.
+ot: 2 Samuel 23:2; Jeremiah 1:9; Exodus 4:12; Isaiah 59:21
+nt: Matthew 4:4; John 10:35; 1 Corinthians 2:13; 2 Peter 3:15-16; 1 Thessalonians 2:13
+[F] God is the Author | 2 Timothy 3:16
+All scripture, not some parts, is given by inspiration of God. When we read the Bible, God is speaking.
+[F] Holy men moved by the Holy Ghost | 2 Peter 1:20-21
+The Bible did not come by the will of man. God used about forty writers over some 1,500 years, but one Author guided them all.
+[I] Every word | Matthew 4:4; Matthew 5:18
+Man lives by every word that proceeds out of the mouth of God. Jesus said not one jot or tittle shall pass from the law. Inspiration reaches to the words, which Baptists call verbal and plenary inspiration.
+[I] The writers knew they spoke for God | 2 Samuel 23:2; 1 Corinthians 14:37
+David said, The Spirit of the LORD spake by me, and his word was in my tongue. Paul said the things he wrote are the commandments of the Lord.
+[A] Not dictation, not mere human genius | 1 Corinthians 2:13; 2 Peter 3:15-16
+The writers kept their own styles, yet the words were taught by the Holy Ghost. Peter counts Paul's letters among the other scriptures. The Bible is fully God's word and written through men, without error from either side.
+ex: Jeremiah had God's words put in his mouth (Jeremiah 1:9). The Thessalonians received Paul's preaching not as the word of men but as it is in truth, the word of God (1 Thessalonians 2:13).
+wrong: The Bible contains God's word, but not every part is inspired. | 2 Timothy 3:16; John 10:35
+fix: All scripture is inspired, and Jesus said the scripture cannot be broken. We may not pick which parts are God's.
+wrong: Inspired only means the writers were inspired like great poets. | 2 Peter 1:21
+fix: Biblical inspiration means God moved them so that they wrote His words. It is unique to Scripture.
+apply: Read the Bible as God speaking to you. Memorise 2 Timothy 3:16-17, and treat every command and promise as God's own word.
+end: Because Scripture is God-breathed, it carries God's authority, truth and power. Every word matters because every word came from Him.
+see: 4, 5, 6, 10
+lessons: 1
+
+## 4 Authority of the Scriptures
+def: The authority of Scripture means that the Bible, being God's word, has the right to command what we believe and how we live. It is the final authority over every church, creed, tradition, leader and personal feeling.
+main: Isaiah 8:20; Matthew 4:4; 2 Timothy 3:16-17
+word: G1849 | Matthew 7:29 | exousia, authority, the right to rule. Jesus taught as one having authority, and His words carry that authority.
+word: G1125 | Matthew 4:4 | grapho, to write. Jesus answered Satan with It is written; the written word settled the matter.
+word: H1697 | Psalm 119:89 | dabar, word. God's word is settled in heaven for ever.
+ot: Deuteronomy 4:2; Joshua 1:8; Psalm 119:89; Psalm 138:2; Isaiah 40:8
+nt: Matthew 4:4-10; Matthew 15:3-9; Mark 7:13; John 12:48; Acts 17:11; 2 Timothy 4:2
+[F] It is written | Matthew 4:4; Matthew 4:7; Matthew 4:10
+Jesus defeated every temptation with the Scriptures. If the Son of God submitted to the written word, so should we.
+[F] The word will judge | John 12:48
+The word that Christ spoke will judge people in the last day. The Bible is not a book we judge; it judges us.
+[I] Above tradition | Mark 7:9; Mark 7:13; Matthew 15:3
+Jesus rebuked the Pharisees for making the word of God of none effect through their tradition. No church tradition can stand over Scripture.
+[I] Above leaders and experiences | Galatians 1:8; Acts 17:11
+Even an apostle or an angel must be rejected if he preaches another gospel. Paul's own hearers checked him by the scriptures.
+[A] The Baptist principle of final authority | 2 Timothy 3:16-17; Isaiah 8:20
+Baptists have held that the Bible is the sole and final rule of faith and practice. Church government, ordinances and doctrine must all be shown from Scripture.
+ex: Josiah found the book of the law and the whole nation turned back to God (2 Kings 22:8-13; 2 Kings 23:2-3). The Reformers and the Anabaptists suffered rather than deny what the Bible plainly taught.
+wrong: The church gave us the Bible, so the church is above it. | Psalm 119:89; Ephesians 2:20
+fix: God gave the Bible; the church only received and recognized it. The church is built on the foundation of the apostles and prophets.
+wrong: My feelings or what God told me personally is equal to Scripture. | Jeremiah 17:9; Isaiah 8:20
+fix: The heart is deceitful. Any impression that disagrees with the word has no light in it.
+apply: When a choice is to be made, ask first what the Bible says. Settle arguments with Scripture, not with what people think.
+end: Because the Bible is God's word, it rules. A believer and a church that bow to its authority will be kept from error and blessed in obedience.
+see: 3, 5, 10, 12
+lessons: 1
+
+## 5 Inerrancy and Infallibility of Scripture
+def: Inerrancy means the Bible contains no errors in all that it says, whether about God, salvation, history or nature. Infallibility means it cannot fail or mislead; it will always prove true.
+main: Psalm 12:6; John 17:17; Proverbs 30:5
+word: G225 | John 17:17 | aletheia, truth. Jesus said, Thy word is truth, not only true in places.
+word: H571 | Psalm 119:160 | emeth, truth, firmness. The whole of God's word is true from the beginning.
+word: H6884 | Psalm 12:6 | tsaraph, to refine, translated tried. God's words are like silver refined seven times.
+ot: Numbers 23:19; Psalm 19:7-9; Psalm 119:140; Psalm 119:160; Proverbs 30:5-6
+nt: John 10:35; John 17:17; Titus 1:2; Hebrews 6:18; Matthew 5:18
+[F] God cannot lie | Titus 1:2; Numbers 23:19
+God is not a man, that He should lie. Since the Bible is His word, it is true.
+[F] Pure words | Psalm 12:6; Proverbs 30:5
+Every word of God is pure, like silver tried in a furnace and purified seven times.
+[I] The scripture cannot be broken | John 10:35; Matthew 5:18
+Jesus built an argument on one word in a Psalm and said the scripture cannot be broken. He treated even small details as certain.
+[I] True in history and nature | Matthew 12:40; Matthew 19:4; Luke 17:26-27
+Jesus spoke of Adam and Eve, Noah's flood and Jonah as real events. If the Bible were wrong about history, we could not trust it about heaven.
+[A] Apparent difficulties | 2 Peter 3:16; Proverbs 25:2
+Some passages are hard to understand, and some seem to disagree. Careful study, context and comparing scripture with scripture answer them; many supposed errors have been removed by later knowledge. A difficulty is not an error.
+ex: For years critics said the Hittites never existed; archaeology then found their empire. Daniel's Belshazzar was doubted until records showed he ruled with his father Nabonidus.
+wrong: The Bible is true in religion but has mistakes in science and history. | John 3:12; Psalm 119:160
+fix: Jesus asked, If I have told you earthly things and ye believe not, how shall ye believe heavenly things? The sum of God's word is truth.
+wrong: Only the original manuscripts were without error, so no Bible today can be trusted. | Psalm 12:7; Matthew 24:35
+fix: God promised to preserve His words. Bible believers trust that what God inspired He also kept (see Preservation).
+apply: When you meet a hard verse, do not doubt God's word; study, pray and ask a faithful teacher. Build your life on promises that cannot fail.
+end: A perfect God gave a perfect word. Because Scripture cannot err or fail, believers can rest their souls on it completely.
+see: 3, 4, 6
+lessons: 1, 3
+
+## 6 Preservation of the Scriptures
+def: Preservation is God's promise and work of keeping His inspired words for every generation, so that His people always have His word. Bible believers hold that God kept His words through faithful copies in the received Hebrew and Greek texts, and in English through the King James Bible.
+main: Psalm 12:6-7; Matthew 24:35; 1 Peter 1:23-25
+word: H8104 | Psalm 12:7 | shamar, to keep, guard. Thou shalt keep them, O LORD.
+word: H5341 | Psalm 12:7 | natsar, to preserve, watch over. God preserves them from this generation for ever.
+word: G3928 | Matthew 24:35 | parerchomai, to pass away. Heaven and earth shall pass away, but Christ's words shall not.
+ot: Psalm 12:6-7; Psalm 33:11; Psalm 100:5; Psalm 119:89; Psalm 119:152; Isaiah 40:8; Isaiah 59:21
+nt: Matthew 5:18; Matthew 24:35; 1 Peter 1:23-25; John 10:35
+[F] God promised to keep His words | Psalm 12:6-7; Isaiah 40:8
+The grass withers, but the word of our God shall stand for ever. God did not inspire a book only to lose it.
+[F] Christ's words will not pass away | Matthew 24:35
+Jesus promised that His words would outlast the universe.
+[I] Kept for every generation | Psalm 100:5; Isaiah 59:21
+His truth endures to all generations, and His words shall not depart out of the mouth of thy seed for ever. Each generation must have access to God's words.
+[I] Preserved through copying and the believing churches | Jeremiah 36:27-28; 1 Timothy 3:15
+When King Jehoiakim burned Jeremiah's scroll, God had it written again with all the same words. God used believing people and churches, the pillar and ground of the truth, to copy and keep His word.
+[A] Two views of the text | Psalm 12:6-7; Romans 3:2
+Most modern versions rest on a few old manuscripts that leave out many verses. Bible-believing Baptists hold that God kept His words in the received text that was used by the churches for centuries, and that the King James Bible faithfully gives these words in English.
+ex: The Masoretes counted letters to copy the Old Testament exactly. Thousands of Greek copies agree in the received text. William Tyndale died for translating from these texts, and the King James translators built on his work in 1611.
+wrong: God inspired the originals but left it to scholars to recover them. | Psalm 12:7; Matthew 24:35
+fix: God promised to keep His words, not to make them depend on the latest scholarship.
+wrong: All versions say the same thing, so it does not matter which one we use. | Revelation 22:19; Proverbs 30:6
+fix: Many verses and words are missing or changed in modern versions (see lesson Verses Left Out of Modern Versions). We should take nothing away.
+apply: Thank God for a Bible you can hold and trust. Use one faithful Bible for reading, memory and preaching.
+end: The God who breathed out His word has watched over it. We have His word today, and it will stand for ever.
+see: 3, 5, 9
+lessons: 79, 80
+
+## 7 Canon of Scripture
+def: The canon is the list of books that God inspired and that therefore belong in the Bible: thirty-nine in the Old Testament and twenty-seven in the New, sixty-six in all. The church did not make books inspired; it recognized the books God had given.
+main: Romans 3:1-2; Luke 24:44; 2 Peter 3:15-16
+word: G2583 | Galatians 6:16 | kanon, a rule or measuring rod. Canon means the books that are the rule of faith.
+word: G3051 | Romans 3:2 | logion, oracles, utterances of God. The Jews were entrusted with the oracles of God.
+word: G1121 | 2 Timothy 3:15 | gramma, letters or writings. Timothy knew the holy scriptures from a child.
+ot: Deuteronomy 31:24-26; Joshua 24:26; 1 Samuel 10:25; Daniel 9:2
+nt: Luke 11:51; Luke 24:44; Romans 3:2; 1 Thessalonians 5:27; 2 Peter 3:15-16; Revelation 22:18-19
+[F] Sixty-six books | Luke 24:44
+Jesus spoke of the law of Moses, the prophets and the psalms, the three parts of the Hebrew Bible, the same books as our Old Testament.
+[F] God gave the books | 2 Timothy 3:16; Romans 3:2
+A book is in the canon because God inspired it, not because men voted for it.
+[I] The Old Testament canon | Luke 11:51; Romans 3:2
+Jesus spoke of the blood of the prophets from Abel to Zacharias, from Genesis to Chronicles, the first and last books in the Hebrew order. The Jews kept these oracles; the Apocrypha was never part of their Scripture.
+[I] The New Testament canon | 2 Peter 3:15-16; 1 Thessalonians 5:27; Colossians 4:16
+The apostles' letters were read in the churches and counted as Scripture even while the apostles lived. Peter put Paul's epistles with the other scriptures.
+[A] Tests the churches saw | Ephesians 2:20; Galatians 1:8; John 10:27
+The books recognized came from apostles or prophets, agreed with earlier revelation, and were received by believers everywhere. Christ's sheep hear His voice. The canon closed with Revelation, which warns against adding.
+ex: Daniel read in the books of Jeremiah about the seventy years (Daniel 9:2). Paul told the Colossians to swap letters with Laodicea. Early lists and the churches' use show the same 27 New Testament books.
+wrong: The Catholic Church created the canon at a council. | Romans 3:2; 2 Peter 3:16
+fix: Believers already used these books as Scripture long before any council. Councils only recorded what God's people had received.
+wrong: The Apocrypha belongs in the Bible. | Luke 24:44; Romans 3:2
+fix: The Jews never received it, Jesus and the apostles never quote it as Scripture, and it contains errors and teachings like prayers for the dead.
+apply: Know the books of the Bible in order and why they are there. Do not accept new books, lost gospels or added writings as God's word.
+end: God gave sixty-six books and led His people to recognize them. The canon is complete, and nothing should be added or taken away.
+see: 8, 3, 10
+lessons: 1
+
+## 8 Old and New Testament Formation
+def: This doctrine traces how God gave His word over about 1,500 years: the Old Testament through Moses and the prophets for Israel, and the New Testament through the apostles and their companions for the church, with Christ at the centre of both.
+main: Hebrews 1:1-2; Luke 24:27; Exodus 17:14
+word: H5612 | Exodus 17:14 | sepher, a book or writing. God told Moses to write a memorial in a book.
+word: G1242 | Hebrews 8:8 | diatheke, covenant or testament. The New Testament is God's new covenant.
+ot: Exodus 24:4; Deuteronomy 31:9; Joshua 24:26; Isaiah 30:8; Jeremiah 30:2; Jeremiah 36:2
+nt: John 14:26; John 16:13; Luke 1:1-4; Romans 15:4; 2 Peter 1:16-21; Revelation 1:11
+[F] The Old Testament prepares | Luke 24:27; Romans 15:4
+Law, history, poetry and prophecy were written for our learning, and all point to Christ.
+[F] The New Testament fulfils | Hebrews 1:1-2; John 1:17
+God who spoke through prophets has spoken by His Son. The Gospels tell His life, Acts the first churches, the epistles teach and Revelation shows the end.
+[I] Written by command | Exodus 24:4; Jeremiah 30:2; Revelation 1:11
+Again and again God told His servants to write. The Bible was meant to be a written, lasting record.
+[I] The Spirit's promise to the apostles | John 14:26; John 16:13
+Jesus promised the Spirit would bring His words to their remembrance and guide them into all truth. This explains the New Testament.
+[A] One book, one story | Luke 24:44; 2 Corinthians 3:14-16
+The Old Testament is the New concealed, and the New is the Old revealed. Yet the Old Testament promises to Israel are not taken over by the church; both testaments must be rightly divided.
+ex: Moses wrote all the words of the LORD (Exodus 24:4). Luke carefully set out an orderly account from eyewitnesses (Luke 1:1-4). John was told on Patmos to write in a book and send it to the seven churches.
+wrong: The New Testament was written centuries later by people who never knew Jesus. | 2 Peter 1:16; 1 John 1:1-3
+fix: The writers were eyewitnesses or wrote from eyewitnesses, within the first generation.
+wrong: Christians do not need the Old Testament. | Romans 15:4; 2 Timothy 3:16
+fix: All scripture, including the Old Testament, is profitable. Jesus taught from it.
+apply: Read both testaments. When reading the Old, ask how it points to Christ; when reading the New, notice how it fulfils the Old.
+end: God built His word step by step, from Moses to John. Both testaments together are His complete message, centred on His Son.
+see: 7, 13, 39
+lessons: 93
+
+## 9 Understanding Bible Translations
+def: A translation carries God's words from Hebrew and Greek into another language. A faithful translation keeps the words and meaning of the original as exactly as possible, from a trustworthy text, rather than giving a loose paraphrase.
+main: Nehemiah 8:8; Proverbs 30:5-6; Revelation 22:18-19
+word: H6567 | Nehemiah 8:8 | parash, to make distinct, translated distinctly. The Levites read the law clearly so people understood.
+word: G3177 | Matthew 1:23 | methermeneuo, to translate or interpret. Matthew translates Emmanuel: God with us. The Bible itself translates.
+ot: Nehemiah 8:8; Deuteronomy 4:2; Proverbs 30:5-6; Psalm 12:6
+nt: Matthew 1:23; Mark 5:41; John 1:41; Acts 2:6-11; Revelation 22:18-19
+[F] God wants every nation to read His word | Acts 2:6-11; Romans 16:26
+At Pentecost every man heard in his own language. The gospel is for all nations, so Scripture must be translated.
+[F] Faithful, not loose | Proverbs 30:6; Deuteronomy 4:2
+Add thou not unto His words. A translation should carry over what God said, not what the translator thinks He meant.
+[I] Word for word | Matthew 4:4; Nehemiah 8:8
+Since every word proceeds from God's mouth, Bible believers prefer formal, word-for-word translation, with added words marked in italics as in the King James Bible.
+[I] The source text matters | Psalm 12:6-7; Revelation 22:19
+A translation is only as good as the text behind it. Translations from the received text keep verses that many modern versions drop.
+[A] Why the King James Bible | Psalm 12:6-7; 2 Corinthians 2:17
+It comes from the received Hebrew and Greek texts, uses careful word-for-word method, and has been proven by the churches for four centuries. In this app other languages, like Tagalog (Ang Dating Biblia) and Cebuano, are offered as older translations from the same tradition, with the King James as the standard.
+ex: Ezra's helpers gave the sense of the law to returned exiles. Tyndale wanted a ploughboy to know Scripture. The King James translators worked from the received texts in 1604-1611.
+wrong: Paraphrases are just as good, because they are easier. | Matthew 4:4; Proverbs 30:6
+fix: A paraphrase gives a man's opinion of the meaning. We live by every word God spoke.
+wrong: Since no translation is inspired, none can be trusted. | Psalm 12:7; 2 Timothy 3:15
+fix: Timothy's scriptures were copies, yet Paul called them holy scriptures able to make him wise unto salvation. God's preserved words in a faithful translation are His word.
+apply: Use the King James Bible for study and memory. If you read another language, compare it with the King James on key verses.
+end: God wants all people to have His words. A faithful translation from the preserved text gives them that, and believers should value it highly.
+see: 6, 7, 10
+lessons: 79, 80
+
+## 10 Sufficiency of Scripture
+def: The sufficiency of Scripture means the Bible contains everything we need to know for salvation and for living a godly life. We do not need extra revelations, traditions or worldly wisdom to complete it.
+main: 2 Timothy 3:16-17; 2 Peter 1:3; Psalm 19:7
+word: G739 | 2 Timothy 3:17 | artios, complete, fitted, translated perfect. Scripture makes the man of God complete.
+word: G1822 | 2 Timothy 3:17 | exartizo, to equip fully, translated throughly furnished.
+word: H8549 | Psalm 19:7 | tamiym, complete, without blemish, translated perfect. The law of the LORD is perfect.
+ot: Psalm 19:7-11; Psalm 119:105; Deuteronomy 29:29; Isaiah 8:20
+nt: 2 Timothy 3:15-17; 2 Peter 1:3-4; Luke 16:29-31; John 20:31; Jude 1:3
+[F] Enough to save | 2 Timothy 3:15; John 20:31
+The scriptures make us wise unto salvation. John wrote so that we might believe and have life.
+[F] Enough to guide | Psalm 119:105; 2 Timothy 3:17
+God's word is a lamp and a light, making us complete for every good work.
+[I] All things that pertain to life and godliness | 2 Peter 1:3-4
+God has given us all things through the knowledge of Him and His exceeding great and precious promises.
+[I] More sure than signs | Luke 16:29-31; 2 Peter 1:19
+If people will not hear Moses and the prophets, they will not be persuaded though one rose from the dead. Peter called the written word more sure than his experience on the mount.
+[A] Sufficiency and counselling, worship and church life | 2 Timothy 3:16; Colossians 2:8; 1 Corinthians 2:4-5
+Scripture gives doctrine, reproof, correction and instruction. Churches should shape worship, counselling and ministry by the word, not by worldly philosophy or marketing.
+ex: The rich man begged that Lazarus be sent to warn his brothers; Abraham answered that they had Moses and the prophets (Luke 16:27-31).
+wrong: We need new prophecies and visions to know God's will today. | Jude 1:3; 2 Timothy 3:17
+fix: The word makes the believer perfect and throughly furnished. God leads through His word and Spirit, never apart from Scripture.
+wrong: The Bible is fine for faith, but real life problems need psychology. | 2 Peter 1:3; Psalm 19:7
+fix: God has given all that pertains to life and godliness. Medical help is not wrong, but the soul's needs are met by God's word.
+apply: Go to the Bible first when facing any decision or problem. Learn to find answers by topic and by reading whole books.
+end: The Bible is enough. Those who know it well are equipped for salvation, service and every good work.
+see: 4, 11, 247
+lessons: 1
+
+## 11 Illumination of the Holy Spirit
+def: Illumination is the work of the Holy Spirit in opening a believer's understanding so that he grasps and receives the truth of Scripture. It is not new revelation but light on what God has already written.
+main: 1 Corinthians 2:9-14; Luke 24:45; Psalm 119:18
+word: G5461 | Ephesians 1:18 | photizo, to give light, translated enlightened. Paul prayed for the eyes of their understanding to be enlightened.
+word: G1272 | Luke 24:45 | dianoigo, to open thoroughly. Christ opened their understanding to understand the scriptures.
+word: H1540 | Psalm 119:18 | galah, to uncover. Open thou mine eyes that I may behold wondrous things.
+ot: Psalm 119:18; Psalm 119:130; Proverbs 2:6; Daniel 2:22
+nt: John 14:26; John 16:13-14; 1 Corinthians 2:9-16; Ephesians 1:17-18; 1 John 2:20; 1 John 2:27
+[F] The natural man cannot understand | 1 Corinthians 2:14
+The unsaved person sees spiritual things as foolishness because they are spiritually discerned.
+[F] The Spirit teaches believers | John 16:13; 1 John 2:27
+The Spirit of truth guides believers into truth. Every Christian can understand the Bible.
+[I] Prayer and study together | Psalm 119:18; 2 Timothy 2:15
+Illumination does not replace study. We pray for open eyes and also study to be approved.
+[I] Obedience brings more light | John 7:17; Hebrews 5:14
+If any man will do His will, he shall know of the doctrine. Light obeyed brings more light.
+[A] Illumination is not inspiration | 1 Corinthians 2:13; Jude 1:3
+Inspiration produced the text; illumination helps us understand it. No illumination today adds to Scripture, and it never contradicts the plain meaning of the words.
+ex: On the Emmaus road the disciples' hearts burned when Christ opened the scriptures (Luke 24:32). Lydia's heart was opened by the Lord to attend to Paul's words (Acts 16:14).
+wrong: The Spirit tells me what a verse means, whatever the words say. | 2 Peter 1:20; 1 Corinthians 14:37
+fix: The Spirit who wrote the words will not lead us against them. Context and comparing scripture with scripture are tools He uses.
+wrong: Only pastors or scholars can understand the Bible. | 1 John 2:27; Psalm 119:130
+fix: Every believer has the anointing of the Spirit. Teachers help, but the word gives light to the simple.
+apply: Before reading, pray Psalm 119:18. Confess known sin, because a dirty heart dims spiritual sight.
+end: The Spirit who inspired the Bible opens believers' eyes to understand it. Depend on Him, study diligently, and obey what He shows you.
+see: 10, 12, 62
+lessons: 55
+
+## 12 Principles of Biblical Interpretation
+def: Biblical interpretation (hermeneutics) is the careful work of finding the meaning God intended in a passage. Bible believers read Scripture in its normal, literal sense, in context, comparing scripture with scripture, and rightly dividing it.
+main: 2 Timothy 2:15; 2 Peter 1:20; Nehemiah 8:8
+word: G1955 | 2 Peter 1:20 | epilusis, an explaining or solving, translated interpretation. No scripture is of any private interpretation.
+word: G4793 | 1 Corinthians 2:13 | sugkrino, to compare or combine, translated comparing. Spiritual things are compared with spiritual.
+ot: Nehemiah 8:8; Isaiah 28:9-10; Deuteronomy 4:2; Proverbs 25:2
+nt: Luke 24:27; Acts 17:11; 1 Corinthians 2:13; 2 Timothy 2:15; 2 Peter 1:20; 2 Peter 3:16
+[F] Read it plainly | Nehemiah 8:8
+Take words in their normal sense unless the passage shows they are figures. When the plain sense makes sense, seek no other sense.
+[F] Read the context | Acts 17:11
+Ask who is speaking, to whom, when and why. A text without its context can be made to say anything.
+[I] Compare scripture with scripture | 1 Corinthians 2:13; Isaiah 28:10
+The Bible is its own best commentary. Precept upon precept, line upon line; clear passages explain harder ones.
+[I] Notice figures of speech and types | John 10:9; Galatians 4:24
+Jesus is the Door in a figure; Hagar and Sarah are an allegory because Paul says so. We do not invent hidden meanings beyond what Scripture shows.
+[A] Literal, grammatical, historical and dispensational | 2 Timothy 2:15; Romans 15:8; Galatians 6:16
+Grammar and history set the meaning; rightly dividing notices to whom promises were given. Israel's promises are not spiritualized into the church. Application may be broad, but interpretation is one.
+ex: The Pharisees misused Scripture by tradition; Satan quoted Psalm 91 out of context, and Jesus answered, It is written again (Matthew 4:6-7).
+wrong: Each person can decide what a verse means for him. | 2 Peter 1:20
+fix: Scripture has one meaning, God's. We may apply it to our lives, but we must not invent its meaning.
+wrong: Prophecy should be taken spiritually, not literally. | Luke 1:31-33; Micah 5:2
+fix: Prophecies of Christ's first coming were fulfilled literally; we expect the same for His second coming and kingdom.
+apply: Read whole chapters, ask the questions of context, use a cross-reference, and check your conclusions against clear verses.
+end: God spoke to be understood. By reading plainly, in context, comparing scripture with scripture and rightly dividing, believers can know what God meant.
+see: 13, 11, 218
+lessons: 45
+
+## 13 Rightly Dividing the Word of Truth
+def: Rightly dividing the word of truth means handling Scripture accurately by noting the different people, covenants and ages God addresses, especially Israel, the Gentiles and the church, and law and grace, so each truth is applied where it belongs.
+main: 2 Timothy 2:15
+word: G3718 | 2 Timothy 2:15 | orthotomeo, to cut straight, translated rightly dividing, like cutting a straight path or a straight line in work.
+word: G4704 | 2 Timothy 2:15 | spoudazo, to be diligent, translated study.
+ot: Isaiah 61:1-2; Genesis 17:7-8; Jeremiah 31:31-33; Daniel 9:24-27
+nt: Luke 4:18-21; 1 Corinthians 10:32; Romans 6:14; Ephesians 3:2-6; Galatians 3:24-25; John 1:17
+[F] Study to be approved | 2 Timothy 2:15
+God wants workmen who are not ashamed. Rightly dividing takes diligent study.
+[F] Three groups of people | 1 Corinthians 10:32
+Give none offence, neither to the Jews, nor to the Gentiles, nor to the church of God. The Bible itself divides humanity this way.
+[I] Law and grace | John 1:17; Romans 6:14; Galatians 3:24-25
+The law came by Moses; grace and truth by Jesus Christ. Believers today are not under the law but under grace.
+[I] Jesus divided the text | Luke 4:18-21; Isaiah 61:1-2
+In Nazareth Jesus read Isaiah 61 and stopped mid-verse, before the day of vengeance. The first coming and the second coming are separated in that one sentence.
+[A] A key to the whole Bible | Ephesians 3:2-6; Daniel 9:24-27; Romans 11:25-27
+The church is a mystery not revealed in other ages; Daniel's seventy weeks are for Israel, and the church age is the gap between the 69th and 70th weeks. Without rightly dividing, people take Israel's curses or laws and put them on the church, or take the church's hope from Israel.
+ex: Peter had to learn that God now accepts Gentiles without the law (Acts 10; Acts 15:7-11). Paul rebuked the Galatians for going back to the law.
+wrong: Every command in the Bible applies to Christians in the same way. | Acts 15:10-11; Hebrews 7:12
+fix: All Scripture is for us, but not all is to us. Old Testament food laws and sacrifices were for Israel under the law.
+wrong: Dividing the Bible means throwing away parts of it. | 2 Timothy 3:16; Romans 15:4
+fix: Rightly dividing keeps all Scripture, but puts each part in its right place.
+apply: When you read, ask: Who is this written to, and under what covenant? Then ask how it applies today.
+end: The Bible is one book with one Author, but God dealt with people in different ways in different ages. Rightly dividing lets us see its harmony and apply it correctly.
+see: 12, 218, 226, 227
+lessons: 45, 46
