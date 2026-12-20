@@ -288,7 +288,13 @@ function viewTime(el) {
     if (ms) anim = requestAnimationFrame(go); else go(s);
   }
   const range = (a, b, m = .04) => { const u0 = toU(a), u1 = toU(b), w = u1 - u0; fly((W - G) / (w * (1 + 2 * m)), u0 - w * m); };
-  const zoom = (f, px = (W + G) / 2) => { const u = TL.x + (px - G) / TL.k, k = Math.max(minK(), Math.min(maxK(), TL.k * f)); fly(k, u - (px - G) / k, 260); };
+  // tap an era picture: first tap zooms in, a second tap on the same picture goes back to the view before
+  let eraBack = null;
+  const eraTap = i => {
+    if (eraBack && eraBack.i === i) { const b = eraBack; eraBack = null; return fly(b.k, b.x); }
+    eraBack = { i, k: eraBack ? eraBack.k : TL.k, x: eraBack ? eraBack.x : TL.x }; range(PHASES[i][1], PHASES[i][2]);
+  };
+  const zoom = (f, px = (W + G) / 2) => { eraBack = null; const u = TL.x + (px - G) / TL.k, k = Math.max(minK(), Math.min(maxK(), TL.k * f)); fly(k, u - (px - G) / k, 260); };
   const center = y => fly(Math.max(TL.k, minK() * 6), toU(y) - (W - G) / 2 / Math.max(TL.k, minK() * 6));
 
   // details
@@ -337,26 +343,26 @@ function viewTime(el) {
   };
   stage.onpointerup = e => {
     if (!pts.delete(e.pointerId)) return;
-    if (moved > 5) { if (!pts.size && moved < 1e4 && Math.abs(vel) > .15 && e.timeStamp - velT < 60 && !calm()) glide(vel); return; }
+    if (moved > 5) { eraBack = null; if (!pts.size && moved < 1e4 && Math.abs(vel) > .15 && e.timeStamp - velT < 60 && !calm()) glide(vel); return; }
     const px = e.clientX - stage.getBoundingClientRect().left;
-    if (downAct?.dataset.era) return range(PHASES[downAct.dataset.era][1], PHASES[downAct.dataset.era][2]);
+    if (downAct?.dataset.era) return eraTap(+downAct.dataset.era);
     if (downAct) return act(downAct.dataset.act);
     if (px < G) return; const now = Date.now(); if (now - lastTap < 320) { lastTap = 0; return zoom(2.2, px); } lastTap = now;
     readYear(Math.round(toY(TL.x + (px - G) / TL.k)));
   };
   stage.onpointercancel = e => pts.delete(e.pointerId);
-  const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); const px = e.clientX - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; TL.k *= Math.exp(-e.deltaY * .0022); TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || head.contains(e.target)) { e.preventDefault(); cancelAnimationFrame(anim); TL.x += (e.deltaX || e.deltaY) / TL.k; clamp(); draw(); } };
+  const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); eraBack = null; const px = e.clientX - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; TL.k *= Math.exp(-e.deltaY * .0022); TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); } else if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || head.contains(e.target)) { e.preventDefault(); cancelAnimationFrame(anim); TL.x += (e.deltaX || e.deltaY) / TL.k; clamp(); draw(); } };
   stage.addEventListener('wheel', wheel, { passive: false });
   stage.onkeydown = e => {
     const a = e.target.closest('[data-act],[data-era]'), s = (W - G) / TL.k * .15;
-    if ((e.key === 'Enter' || e.key === ' ') && a) { e.preventDefault(); a.dataset.era ? range(PHASES[a.dataset.era][1], PHASES[a.dataset.era][2]) : act(a.dataset.act); }
+    if ((e.key === 'Enter' || e.key === ' ') && a) { e.preventDefault(); a.dataset.era ? eraTap(+a.dataset.era) : act(a.dataset.act); }
     else if (e.key === 'ArrowLeft') fly(TL.k, TL.x - s, 200); else if (e.key === 'ArrowRight') fly(TL.k, TL.x + s, 200);
     else if (e.key === '+' || e.key === '=') zoom(1.6); else if (e.key === '-') zoom(1 / 1.6); else if (e.key === '0') range(T0, T1, 0);
   };
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
-  mini.onpointerdown = e => { mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
+  mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
-  $('#crumbs').onclick = e => { const g = e.target.dataset.go; if (g === 'all') range(T0, T1, 0); else if (g) range(PHASES[g][1], PHASES[g][2]); };
+  $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(PHASES[g][1], PHASES[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
   $('#layers').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store.set('be-off2', [...off]); lay = null; draw(); };
   const press = () => { $$('[data-scale]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === TL.scale)); $$('[data-cross]', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.cross === crossYear())); };

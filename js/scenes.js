@@ -163,7 +163,7 @@ const SCENES = (() => {
     P(2, goat(400, 366, 1.25, { horns: 1, run: true, flip: true }), line('M500,330 H580 M490,300 H560 M510,360 H590', C.white, 5, 'class="dash" stroke-dasharray="30 10"'), label(420, 414, 'Greece', 24)) +
     P(3, line('M230,250 l18,34 M256,236 l-6,30 M214,236 l14,20', C.red, 5), star(246, 238, 30, C.gold2, 8, 'pulse'), G(300, 470, .9, line('M-20,0 C-40,-20 -30,-40 -10,-38 M20,4 C44,-10 46,-34 30,-40', '#c8ad78', 8))) +
     P(4, goat(640, 440, 1.2, { horns: 4 }), label(640, 474, 'four kingdoms', 22)) +
-    P(5, temple(700, 190, .62), glow(728, 232, 40, '#ff5a3c', .9), path('M722,250 L730,212 L740,250Z', C.ink), fires(676, 120, 60, 3, .4), label(700, 216, '', 10));
+    P(5, temple(700, 190, .62), glow(728, 232, 40, '#ff5a3c', .9), path('M722,250 L730,212 L740,250Z', C.ink), fires(676, 120, 60, 3, .4), label(440, 62, 'Antiochus: a shadow', 20), label(440, 88, 'Antichrist: the fulfilment', 20));
 
   S.weeks = () => {
     const bar = (x, w, c, t, u) => rect(x, 200, w, 66, c, 'rx="8"') + label(x + w / 2, 230, t, w < 110 ? 21 : 27, { dark: 1 }) + label(x + w / 2, 254, u, w < 110 ? 15.5 : 19, { dark: 1 });
@@ -181,7 +181,7 @@ const SCENES = (() => {
     P(2, medal(400, 130, 92, G(400, 160, 1, rep(4, i => G([-42, 42, -42, 42][i], [-34, -34, 40, 40][i], .7, crown(0, 0, 1), { rot: [-16, 16, 12, -12][i] })) + line('M0,-70 V60 M-70,-8 H70', C.red, 5)), 'Greece in four')) +
     P(3, medal(660, 130, 92, mountain(690, 216, 150, 120, C.sand) + sun(600, 90, 18) + person(626, 222, 1.2, { robe: '#b5793a', crown: true, arms: 'hold' }), 'South: Egypt', { bg: '#a9814b' })) +
     P(4, medal(140, 370, 92, mountain(90, 460, 170, 130, '#6f7a86', true) + person(164, 462, 1.25, { robe: '#4d87a0', crown: true, arms: 'one' }) + sword(190, 366, .7), 'North: Syria')) +
-    P(5, medal(400, 370, 92, altar(410, 462, 1) + fires(388, 402, 44, 3, .5) + person(344, 462, 1.1, { robe: C.blood, crown: true, arms: 'point' }), 'Antiochus', { bg: '#5a2f27' })) +
+    P(5, medal(400, 370, 92, altar(410, 462, 1) + fires(388, 402, 44, 3, .5) + person(344, 462, 1.1, { robe: C.blood, crown: true, arms: 'point' }), 'Antiochus: shadow', { bg: '#5a2f27' })) +
     P(6, medal(660, 370, 92, glow(660, 370, 110, '#c43c2a', .7) + throne(660, 466, 1.05, '#3a3a3a') + person(660, 440, 1.15, { robe: '#17181a', crown: C.red, skin: '#6d5a4a', arms: 'up' }), 'Antichrist', { bg: '#241416' }));
 
   S.timeend = () => sky('storm') + ground(400, '#5a5c3c', '#3b3d28') +

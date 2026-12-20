@@ -264,7 +264,7 @@ en: Daniel 7: Four Beasts From the Sea
 tl: Daniel 7: Apat na Hayop Mula sa Dagat
 ceb: Daniel 7: Upat ka Mananap Gikan sa Dagat
 sum: The same four kingdoms as the statue, now seen as God sees them: wild beasts.
-view: Futurist: the little horn is the coming Antichrist. Historicist Reformers saw the papacy. Critical scholars see Antiochus IV.
+view: Futurist: the little horn is the coming Antichrist. Historicist Reformers saw the papacy. Critical scholars see Antiochus IV; our lessons see him only as a shadow of the Antichrist.
 src: Larkin, The Book of Daniel (1929), pp. 117-154
 - Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | Its wings are plucked and it stands like a man. | Babylon
 - Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia
@@ -278,13 +278,13 @@ en: Daniel 8: the Ram and the Goat
 tl: Daniel 8: Ang Tupang Lalaki at ang Kambing
 ceb: Daniel 8: Ang Lakeng Karnero ug ang Kanding
 sum: The angel names the animals: the ram is Media and Persia, the goat is Greece.
-view: Very widely agreed, because Daniel 8:20-21 gives the names. Our lessons also see Antiochus as a picture of Antichrist.
+view: The ram and goat are very widely agreed, because Daniel 8:20-21 gives the names. Critical scholars stop at Antiochus IV. Our lessons see Antiochus only as a shadow: the vision is for the time of the end (8:17, 8:19), so the full fulfilment is the Antichrist.
 src: Larkin, The Book of Daniel (1929), pp. 155-168. He joins this little horn with Daniel 7 and the wilful king of Daniel 11:36 as one person, the Antichrist.
 - The ram with two horns | Daniel 8:3-4; Daniel 8:20 | The higher horn came up last: Persia. | 550-331 BC
 - The goat that does not touch the ground | Daniel 8:5; Daniel 8:21 | Alexander moves with great speed. | 334-331 BC
 - The ram is broken | Daniel 8:6-7 | No one can save the ram. | Persia falls, 331 BC
 - The great horn broken, four come up | Daniel 8:8; Daniel 8:22 | Alexander dies young and generals divide his empire. | 323 BC, then four kingdoms
-- The little horn | Daniel 8:9-12; Daniel 8:23-25 | Antiochus IV defiles the Temple. | 167 BC, and a picture of Antichrist
+- The little horn | Daniel 8:9-12; Daniel 8:17; Daniel 8:23-25 | Antiochus IV defiled the Temple in 167 BC, but he was only a shadow. The vision is for the time of the end: the Antichrist fulfils it. | Shadow 167 BC; fulfilment future
 
 @ weeks | daniel | partly | -539 | 33 | 55
 en: Daniel 9: the Seventy Weeks
@@ -298,7 +298,7 @@ src: Larkin, The Book of Daniel (1929), pp. 169-218. Same teaching, different da
 - Sixty-two weeks: 434 years | Daniel 9:25; Luke 19:42 | With the first 49, that is 483 years of 360 days: 173,880 days, about 476 of our years. | Reaches AD 33 on this count
 - Messiah cut off | Daniel 9:26; Isaiah 53:8 | He dies, but not for himself. | The Cross
 - The gap: the Church age | Daniel 9:26; Ephesians 3:4-6 | City and Temple fall, and the gospel goes to all nations. | AD 33 to today
-- The seventieth week | Daniel 9:27; Matthew 24:15 | A seven-year covenant, broken in the middle. | The Tribulation, future
+- The seventieth week | Daniel 9:27; Matthew 24:15; 2 Thessalonians 2:4 | The prince that shall come makes a seven-year covenant with Israel. In the middle, after three and a half years, he breaks it, stops the sacrifice and defiles the Temple. | The Tribulation, future
 
 @ kings | daniel | partly | -536 | -164 | 2
 en: Daniel 11: Kings of North and South
@@ -311,7 +311,7 @@ src: Larkin, The Book of Daniel (1929), pp. 228-245
 - The mighty king divided | Daniel 11:3-4 | Alexander's realm goes to the four winds. | 323 BC
 - King of the south | Daniel 11:5; Daniel 11:11 | The Ptolemies rule from Egypt. | From 305 BC
 - King of the north | Daniel 11:6; Daniel 11:15 | The Seleucids rule from Syria. | From 312 BC
-- The vile person | Daniel 11:21; Daniel 11:31 | Antiochus IV stops the sacrifice. | 167 BC
+- The vile person | Daniel 11:21; Daniel 11:31; Matthew 24:15 | Antiochus IV stopped the sacrifice: only a shadow. Jesus still spoke of the abomination as future. | Shadow, 167 BC
 - The wilful king | Daniel 11:36-37; 2 Thessalonians 2:4 | He exalts himself above every god. | Antichrist, future
 
 @ timeend | daniel | future | -536 | | 46,51
