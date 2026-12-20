@@ -2862,6 +2862,284 @@
       "kind": "passage",
       "language": "en",
       "review": "draft"
+    },
+    {
+      "id": "another-comforter",
+      "title": "The promised Comforter",
+      "primary": "John 14:16-18",
+      "related": [
+        "John 14:26",
+        "John 16:7"
+      ],
+      "explanation": "Jesus prepares His disciples for His departure by promising another Comforter who will abide with them. The promise emphasizes God's continuing presence.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-conviction",
+      "title": "Conviction of sin, righteousness and judgment",
+      "primary": "John 16:8-11",
+      "related": [
+        "Acts 2:37",
+        "Acts 7:51"
+      ],
+      "explanation": "Jesus describes the Spirit's work of reproving the world, connecting sin with unbelief, righteousness with His return to the Father, and judgment with the defeat of the prince of this world.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-truth",
+      "title": "The Spirit of truth glorifies Christ",
+      "primary": "John 16:13-15",
+      "related": [
+        "John 14:26",
+        "1 Corinthians 2:12-13"
+      ],
+      "explanation": "Jesus promises guidance to His disciples through the Spirit, whose ministry glorifies Christ. This does not make every personal impression an infallible revelation.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-indwelling",
+      "title": "Belonging to Christ through the Spirit",
+      "primary": "Romans 8:9-11",
+      "related": [
+        "1 Corinthians 6:19",
+        "John 14:17"
+      ],
+      "explanation": "Paul identifies the indwelling Spirit with belonging to Christ and connects His presence with the future resurrection of believers.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "mortify-deeds",
+      "title": "Putting sinful deeds to death",
+      "primary": "Romans 8:12-14",
+      "related": [
+        "Colossians 3:5",
+        "Galatians 5:16"
+      ],
+      "explanation": "Believers are not obligated to live according to the flesh. Paul calls them to put sinful practices to death through the Spirit.",
+      "topic": "Sanctification",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "walk-spirit",
+      "title": "Walking in the Spirit",
+      "primary": "Galatians 5:16-18",
+      "related": [
+        "Romans 8:13",
+        "Galatians 5:25"
+      ],
+      "explanation": "Paul describes the conflict between flesh and Spirit. Walking in the Spirit involves ongoing dependence on God rather than yielding to sinful desires.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "fruit-spirit",
+      "title": "The fruit of the Spirit",
+      "primary": "Galatians 5:22-23",
+      "related": [
+        "Ephesians 5:9",
+        "Colossians 3:12-15"
+      ],
+      "explanation": "Paul contrasts the works of the flesh with the Spirit's fruit: love, joy, peace, longsuffering, gentleness, goodness, faith, meekness and temperance. Spiritual maturity is expressed in character.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-teaching",
+      "title": "The Spirit and spiritual understanding",
+      "primary": "1 Corinthians 2:12-14",
+      "related": [
+        "John 16:13",
+        "2 Timothy 3:16-17"
+      ],
+      "explanation": "Paul attributes understanding of God's revealed gifts to the Spirit. Spiritual understanding does not remove the need to read Scripture carefully in context.",
+      "topic": "Bible Study",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "abiding-anointing",
+      "title": "The abiding anointing",
+      "primary": "1 John 2:20-27",
+      "related": [
+        "John 14:26",
+        "1 John 4:1"
+      ],
+      "explanation": "John encourages believers to remain in the truth they received rather than follow deceivers. His teaching does not prohibit faithful biblical instruction by other believers.",
+      "topic": "Holy Spirit",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "spirit-witness",
+      "title": "Power to bear witness",
+      "primary": "Acts 1:8",
+      "related": [
+        "Acts 4:31",
+        "Luke 24:49"
+      ],
+      "explanation": "Jesus promises the disciples power through the Holy Ghost to bear witness from Jerusalem outward. The emphasis is on testimony concerning Christ.",
+      "topic": "Evangelism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "contentment-strength",
+      "title": "Learning contentment",
+      "primary": "Philippians 4:11-13",
+      "related": [
+        "1 Timothy 6:6-8",
+        "Hebrews 13:5"
+      ],
+      "explanation": "Paul has learned contentment in abundance and need through Christ's strength. The passage concerns endurance in changing circumstances rather than unlimited personal achievement.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "church-discipline",
+      "title": "Responsibility in church discipline",
+      "primary": "1 Corinthians 5:1-13",
+      "related": [
+        "Galatians 6:1",
+        "2 Corinthians 2:6-8"
+      ],
+      "explanation": "Paul rebukes the congregation for tolerating serious immorality. Church discipline concerns accountability within the congregation and should not become an excuse for cruelty.",
+      "topic": "Church",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "complete-christ",
+      "title": "Complete in Christ",
+      "primary": "Colossians 2:9-10",
+      "related": [
+        "Colossians 2:8",
+        "Ephesians 2:8-9"
+      ],
+      "explanation": "Paul grounds the believer's completeness in Christ, in whom the fulness of the Godhead dwells bodily. Human philosophies and religious additions cannot improve His sufficiency.",
+      "topic": "Christology",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "circumcision-hands",
+      "title": "Circumcision made without hands",
+      "primary": "Colossians 2:11-13",
+      "related": [
+        "Romans 6:4",
+        "Philippians 3:3"
+      ],
+      "explanation": "Paul uses circumcision imagery to describe the believer's relationship to Christ and the putting off of the flesh. The passage does not require physical circumcision for salvation.",
+      "topic": "Salvation",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "reconciliation-ministry",
+      "title": "The ministry of reconciliation",
+      "primary": "2 Corinthians 5:18-21",
+      "related": [
+        "Romans 5:10-11",
+        "2 Corinthians 5:17"
+      ],
+      "explanation": "God reconciles through Christ and entrusts the message of reconciliation to His servants. Christ bears sin on behalf of sinners without becoming morally sinful.",
+      "topic": "Evangelism",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "sowing-reaping",
+      "title": "Sowing and reaping",
+      "primary": "Galatians 6:7-10",
+      "related": [
+        "2 Corinthians 9:6",
+        "Galatians 5:16"
+      ],
+      "explanation": "Paul contrasts sowing to the flesh with sowing to the Spirit and encourages perseverance in doing good. The principle is not a guarantee of material wealth.",
+      "topic": "Christian Living",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "noah-faith",
+      "title": "Noah responds to God's warning",
+      "primary": "Hebrews 11:7",
+      "related": [
+        "Genesis 6:8-22",
+        "Genesis 7:16"
+      ],
+      "explanation": "Noah responds to God's warning by preparing the ark. Hebrews presents his obedience as an expression of faith; speculative symbolism about every part of the ark is unnecessary.",
+      "topic": "Faith",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "invitation-excuses",
+      "title": "Excuses at the great supper",
+      "primary": "Luke 14:15-24",
+      "related": [
+        "Matthew 22:1-14"
+      ],
+      "explanation": "Jesus describes invited guests who allow ordinary concerns to displace their response to the invitation. The parable warns against rejecting God's call.",
+      "topic": "Discipleship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "count-cost",
+      "title": "Counting the cost of discipleship",
+      "primary": "Luke 14:25-33",
+      "related": [
+        "Matthew 16:24-26"
+      ],
+      "explanation": "Jesus calls disciples to place allegiance to Him above competing loyalties and illustrates the seriousness of commitment. The cost of following Him is distinct from earning salvation.",
+      "topic": "Discipleship",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
+    },
+    {
+      "id": "willing-giving",
+      "title": "Giving according to what one has",
+      "primary": "2 Corinthians 8:11-12",
+      "related": [
+        "2 Corinthians 9:7",
+        "Acts 20:35"
+      ],
+      "explanation": "Paul values a willing mind and giving according to available means, not according to resources a person does not possess.",
+      "topic": "Giving",
+      "kind": "passage",
+      "language": "en",
+      "review": "draft"
     }
   ]
 }
