@@ -46,3 +46,7 @@ The hover/route/pan/zoom/category workload and the synthetic 100-theme-switch bu
 Touch group and prophecy activation uses the completed native click/tap, avoiding compatibility-click selection through a list that was just opened on pointer release.
 
 Theme token rules are installed once from the shared five-theme definitions; switching changes one root data attribute and updates selection/meta state. This preserves unrelated inline root styles and avoids repeatedly assigning every token. No route or application rebuild occurs.
+
+## Measured results
+
+See [PERFORMANCE_RESULTS.md](PERFORMANCE_RESULTS.md) for the successful v98 run, complete desktop/mobile median tables, screenshots and limitations.
