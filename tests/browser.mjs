@@ -6,7 +6,7 @@ const errors = [];
 try {
   await fs.mkdir('screenshots', { recursive: true });
   for (const [name, width, height] of [['desktop',1440,1000],['phone',390,844],['landscape',844,390]]) {
-    const page = await browser.newPage({ viewport: { width, height }, isMobile: name !== 'desktop', hasTouch: name !== 'desktop' });
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', isMobile: name !== 'desktop', hasTouch: name !== 'desktop' });
     page.on('pageerror', e => errors.push(name + ': ' + (e.stack || e.message)));
     await page.goto('http://127.0.0.1:8765/#/time');
     await page.locator('#chart .arc').first().waitFor();
