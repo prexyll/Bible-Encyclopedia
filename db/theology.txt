@@ -7403,3 +7403,327 @@ apply: Write down what God has given you to do, and ask Him daily for grace to f
 end: The Christian life is a race to be finished. A crown of righteousness waits for all who love His appearing.
 see: 267, 201, 265
 lessons: Lessons from Faithful Christians
+
+## 274 Introduction to Christian Apologetics
+def: Apologetics is the reasoned defence of the Christian faith. It answers questions and objections with Scripture and evidence, with meekness and respect, so that people may see the truth of the gospel. It begins with the authority of God's word and aims at pointing people to Christ.
+main: 1 Peter 3:15; Jude 1:3; Philippians 1:7
+word: G627 | 1 Peter 3:15 | apologia, a verbal defence, translated answer. Ready always to give an answer.
+word: G1864 | Jude 1:3 | epagonizomai, to struggle for, translated earnestly contend.
+ot: Isaiah 1:18; Isaiah 41:21-23
+nt: Acts 17:2-3; Acts 17:16-34; Acts 18:4; Acts 26:24-28; 2 Corinthians 10:4-5; Philippians 1:7; Philippians 1:16-17; Colossians 4:5-6; 2 Timothy 2:24-26; 1 Peter 3:15; Jude 1:3
+[F] Be ready | 1 Peter 3:15
+Sanctify the Lord God in your hearts, and be ready always to give an answer for the hope in you.
+[F] With meekness | 1 Peter 3:15; 2 Timothy 2:24-25
+Answer with meekness and fear; the servant of the Lord must be gentle, in meekness instructing.
+[I] Paul reasoned | Acts 17:2-3; Acts 18:4
+Paul reasoned out of the scriptures, opening and alleging that Christ must suffer and rise.
+[I] Defence of the gospel | Philippians 1:7; Philippians 1:17
+Paul was set for the defence of the gospel. Apologetics serves the message.
+[A] Scripture first | 2 Corinthians 10:4-5; Isaiah 8:20
+We cast down arguments against God by spiritual weapons. Evidence supports faith, but God's word is the final authority, and only the Spirit convinces.
+ex: Paul at Athens began with their altar to the unknown God and ended with the resurrection (Acts 17:22-31).
+wrong: Apologetics means winning arguments. | 2 Timothy 2:24-25; Colossians 4:6
+fix: The goal is to help people come to repentance and the truth, with grace.
+wrong: Faith needs no reasons. | 1 Peter 3:15; Acts 1:3
+fix: God calls us to give reasons, and He gave many infallible proofs.
+apply: Learn answers to common questions, practise gentle replies, and always bring the talk back to Christ.
+end: Apologetics clears away obstacles so people can see Christ clearly and hear the gospel without excuse.
+see: 275, 276, 285
+lessons: Answering Common Questions When Witnessing
+
+## 275 Evidence for the Existence of God
+def: God has given clear evidence of His existence: the created universe, its design and order, the moral law in human hearts, the universal sense of God, fulfilled prophecy and the person of Jesus Christ. The evidence leaves people without excuse, though only faith receives Him.
+main: Romans 1:19-20; Psalm 19:1-3; Hebrews 3:4
+word: G2529 | Romans 1:20 | kathorao, to see clearly. Are clearly seen, being understood.
+word: G379 | Romans 1:20 | anapologetos, without defence, translated without excuse.
+ot: Job 12:7-10; Psalm 14:1; Psalm 19:1-6; Psalm 94:9; Isaiah 40:26
+nt: Acts 14:15-17; Acts 17:24-28; Romans 1:18-21; Romans 2:14-15; Hebrews 3:4; Hebrews 11:3; Hebrews 11:6
+[F] Something cannot come from nothing | Hebrews 3:4; Genesis 1:1
+Every house is built by some man; he that built all things is God. The universe needs a cause.
+[F] Design shows a Designer | Psalm 19:1; Psalm 94:9
+The heavens declare God's glory; He that planted the ear, shall He not hear?
+[I] The moral law | Romans 2:14-15
+People everywhere know right and wrong because God wrote His law in their hearts.
+[I] Without excuse | Romans 1:20-21
+Creation shows His eternal power and Godhead so clearly that men are without excuse.
+[A] Christ the final evidence | John 1:18; John 14:9
+No man has seen God; the Son has declared Him. The best evidence for God is Jesus Christ, His life, death and resurrection.
+ex: Paul pointed the people of Lystra to the God who gives rain and fruitful seasons (Acts 14:17).
+wrong: Science has disproved God. | Hebrews 11:3; Psalm 19:1
+fix: Science studies how God's universe works; it cannot explain why anything exists or why it is ordered.
+wrong: Evidence alone will make people believe. | Romans 1:21; Luke 16:31
+fix: Men often suppress the truth; the Spirit and the word must open hearts.
+apply: Use creation and conscience as starting points in conversations, and move to Christ and the gospel.
+end: The evidence for God is everywhere in creation and conscience. The greatest evidence of all is His Son.
+see: 14, 2, 277
+lessons: Evidence That God Exists
+
+## 276 The Reliability of the Bible
+def: The Bible is reliable: its text has been preserved through many copies, its history is confirmed by archaeology, its prophecies have been fulfilled, it is unified across many writers, and Christ Himself affirmed it. Above all it is reliable because God inspired it.
+main: Luke 1:1-4; 2 Peter 1:16-21; Psalm 12:6-7
+word: G803 | Luke 1:4 | asphaleia, security, certainty. That thou mightest know the certainty of those things.
+word: G5039 | Acts 1:3 | tekmerion, a sure sign, translated infallible proofs.
+ot: Psalm 12:6-7; Psalm 119:160; Isaiah 40:8; Isaiah 46:9-10
+nt: Matthew 5:18; Luke 1:1-4; Luke 24:44; John 10:35; John 17:17; Acts 1:3; 1 Corinthians 15:3-8; 2 Timothy 3:16; 2 Peter 1:16-21
+[F] Careful eyewitness records | Luke 1:1-4; 2 Peter 1:16
+Luke investigated carefully from eyewitnesses; Peter said we were eyewitnesses of His majesty.
+[F] Jesus trusted it | Matthew 5:18; John 10:35
+Not one jot or tittle shall pass; the scripture cannot be broken.
+[I] Fulfilled prophecy | Isaiah 46:9-10; Luke 24:44
+Hundreds of prophecies came true, which no merely human book could do.
+[I] Preserved | Psalm 12:6-7; Isaiah 40:8
+God promised to keep His words, and thousands of copies show careful preservation.
+[A] History and archaeology | Daniel 5:1; Acts 13:7
+Details once doubted, such as Belshazzar, the Hittites and Sergius Paulus as proconsul, have been confirmed. Archaeology supports, but does not establish, Scripture's authority.
+ex: The Dead Sea Scrolls (found 1947) include an Isaiah scroll about a thousand years older than earlier known copies and closely matching them.
+wrong: The Bible was changed many times over the centuries. | Psalm 12:6-7; Matthew 24:35
+fix: God promised to preserve His words, and the agreement of copies shows careful transmission.
+wrong: The Bible is full of historical errors. | Luke 1:3-4; John 17:17
+fix: Again and again, discoveries have confirmed biblical details once doubted.
+apply: Learn a few strong evidences, but rest your confidence on God's own promise about His word.
+end: The Bible is trustworthy in every way because it is God's own word, inspired by Him and kept by Him.
+see: 3, 5, 6
+lessons: Why We Can Trust the Bible; Fulfilled Prophecy Shows God Wrote the Bible
+
+## 277 Creation and Evolution
+def: The Bible teaches that God created all things in six days, each kind reproducing after its kind, with man made directly in God's image. Evolution teaches that life arose by chance and developed over millions of years from simple forms. The two accounts conflict at their roots, and believers hold to God's word.
+main: Genesis 1:1; Genesis 1:21-27; Exodus 20:11
+word: H1254 | Genesis 1:21 | bara, to create. God created great whales.
+word: H4327 | Genesis 1:21 | miyn, kind, sort. After their kind.
+ot: Genesis 1:1-31; Genesis 2:7; Exodus 20:11; Job 38:4-7; Psalm 33:6-9; Psalm 104:24
+nt: Mark 10:6; John 1:3; Acts 17:24-26; Romans 1:20-25; Romans 5:12; 1 Corinthians 15:39; Colossians 1:16; Hebrews 11:3; 2 Peter 3:3-6
+[F] God created | Genesis 1:1; Colossians 1:16
+In the beginning God created; all things were made by Christ.
+[F] After their kind | Genesis 1:21; Genesis 1:24-25
+Plants and animals reproduce after their kind, a pattern repeated ten times in Genesis 1.
+[I] Man is special | Genesis 2:7; 1 Corinthians 15:39
+God formed man from dust and breathed life; man's flesh is distinct from beasts'.
+[I] Death after sin | Romans 5:12; Genesis 1:31
+Death entered by sin, so a good creation did not include millions of years of death before Adam.
+[A] Willingly ignorant | 2 Peter 3:3-6; Romans 1:22-25
+Scoffers deny creation and the flood; men exchange the truth for a lie and worship the creature. Some Christians try to blend evolution with Genesis; Fundamental Baptists hold that this compromises Scripture.
+ex: Jesus said from the beginning of the creation God made them male and female (Mark 10:6), placing man at the beginning, not at the end of long ages.
+wrong: Evolution is proven fact, so Genesis must be myth. | Hebrews 11:3; Job 38:4
+fix: No one observed origins; God, who was there, has told us. Faith rests on His word.
+wrong: God used evolution to create. | Genesis 1:31; Romans 5:12
+fix: Evolution requires death and struggle before sin; God called creation very good and death came by sin.
+apply: Teach children creation from Genesis, learn good answers, and see God's design with wonder.
+end: God is Creator, not chance. Believing creation honours Him and makes sense of the gospel.
+see: 32, 73, 275
+lessons: Creation in Six Days
+
+## 278 The Historical Evidence for Jesus Christ
+def: Jesus Christ is a real historical person. The New Testament, written by eyewitnesses and their companions within decades, records His life, and early non-Christian writers also mention Him. The question is not whether He lived, but who He is.
+main: Luke 1:1-4; 2 Peter 1:16; 1 John 1:1-3
+word: G2030 | 2 Peter 1:16 | epoptes, an eyewitness. Were eyewitnesses of His majesty.
+word: G3454 | 2 Peter 1:16 | muthos, a myth, translated fables. Not cunningly devised fables.
+ot: Isaiah 53:3-9; Micah 5:2; Daniel 9:25-26
+nt: Luke 1:1-4; Luke 2:1-2; Luke 3:1-2; John 19:35; John 20:30-31; John 21:24; Acts 2:22; Acts 26:26; 1 Corinthians 15:3-8; 2 Peter 1:16; 1 John 1:1-3
+[F] Eyewitnesses | 1 John 1:1-3; 2 Peter 1:16
+That which we have heard, seen and handled declare we unto you; not cunningly devised fables.
+[F] Set in real history | Luke 2:1-2; Luke 3:1-2
+Luke names Caesar Augustus, Cyrenius, Tiberius, Pontius Pilate and Herod, real rulers.
+[I] Done openly | Acts 2:22; Acts 26:26
+Peter reminded the crowd of works done in the midst of you; Paul said, this thing was not done in a corner.
+[I] Written early | 1 Corinthians 15:3-8
+Writing within about twenty-five years, Paul lists witnesses of the risen Christ, most still alive and able to be asked.
+[A] Witnesses outside the Bible | Luke 1:1; Acts 26:26
+Early Roman and Jewish writers, such as Tacitus and Josephus, mention Christ and His crucifixion under Pilate. They confirm the main facts, but the Gospels are the fullest and most reliable record.
+ex: John said he saw blood and water from Christ's side and bare record (John 19:35). Thomas touched the wounds (John 20:27).
+wrong: Jesus never existed. | Luke 3:1-2; Acts 26:26
+fix: His life is set in known history and was public. Historians generally accept that He lived.
+wrong: Jesus was only a good teacher. | John 10:30-33; John 14:6
+fix: His claims to be God and the only way leave no room for merely a good teacher.
+apply: Know the facts of Christ's life and their setting, and press people to consider who He is.
+end: Jesus lived in history. The record calls everyone to decide what they will do with Him.
+see: 279, 276, 34
+lessons: The Life of Christ
+
+## 279 Evidence for the Resurrection
+def: The resurrection of Christ is the central evidence for Christianity. It is supported by the empty tomb, many appearances to individuals and groups, the transformed disciples, the conversion of skeptics like James and Paul, and the birth of the church in Jerusalem itself.
+main: 1 Corinthians 15:3-8; Acts 1:3; Matthew 28:5-7
+word: G3700 | 1 Corinthians 15:5 | optanomai, to appear, be seen, translated seen. He was seen of Cephas.
+word: G5039 | Acts 1:3 | tekmerion, a sure sign, translated infallible proofs.
+ot: Psalm 16:10; Isaiah 53:10-12
+nt: Matthew 27:62-66; Matthew 28:1-15; Luke 24:13-43; John 20:1-29; John 21:1-14; Acts 1:3; Acts 2:24-32; Acts 4:33; 1 Corinthians 15:3-20
+[F] The tomb was empty | Matthew 28:5-6
+He is not here: for He is risen. Even the guards and leaders could not produce the body.
+[F] Many witnesses | 1 Corinthians 15:5-8
+Peter, the twelve, over five hundred at once, James, all the apostles, and Paul saw Him.
+[I] Changed disciples | Acts 4:13; Acts 4:33
+Frightened men who fled became bold preachers willing to die. Something real happened.
+[I] Skeptics converted | 1 Corinthians 15:7-8; Galatians 1:13-16
+James, His brother who had not believed, and Saul the persecutor both met the risen Christ.
+[A] Answering alternatives | Matthew 28:11-15; Luke 24:39; John 19:33-34
+The stolen-body story was paid for by the priests; Christ's body was handled; the soldiers confirmed His death, ruling out the swoon theory.
+ex: The church began in Jerusalem, the very city where He was buried, within weeks (Acts 2:41).
+wrong: The disciples imagined it or saw visions. | Luke 24:39-43; 1 Corinthians 15:6
+fix: He ate with them and was seen by hundreds at once; hallucinations are not shared by groups.
+wrong: The resurrection is a matter of faith, not evidence. | Acts 1:3; 1 Corinthians 15:14-15
+fix: God gave many infallible proofs, and Paul rests the faith on the historical fact.
+apply: Learn the main evidences and share them, ending with what the resurrection means: Christ lives and saves.
+end: Christ is risen indeed. The evidence is strong, and the risen Lord calls every person to faith.
+see: 50, 278, 276
+lessons: The Life of Christ; How to Be Saved
+
+## 280 The Problem of Evil and Suffering
+def: The problem of evil asks how a good and all-powerful God can allow evil and suffering. Scripture answers that evil came through the free rebellion of creatures, that God permits it for wise purposes, overrules it for good, has entered suffering Himself in Christ, and will one day end it completely.
+main: Genesis 50:20; Romans 8:18-28; Revelation 21:4
+word: H7451 | Genesis 50:20 | ra, bad, evil. Ye thought evil against me; but God meant it unto good.
+word: G18 | Romans 8:28 | agathos, good. All things work together for good.
+ot: Genesis 3:1-19; Genesis 50:20; Deuteronomy 29:29; Job 1:21-22; Job 38:1-4; Job 42:1-6; Psalm 73:16-17; Habakkuk 1:13
+nt: Luke 13:1-5; John 9:1-3; John 16:33; Romans 5:12; Romans 8:18-28; 2 Corinthians 4:17; Hebrews 2:10; Hebrews 4:15; Revelation 21:4
+[F] Evil came by sin | Romans 5:12; Genesis 3:17
+God made all good; sin entered through man, and with it death and the curse.
+[F] God will end it | Revelation 21:4
+God will wipe away all tears; no more death, sorrow, crying or pain.
+[I] God overrules for good | Genesis 50:20; Romans 8:28
+Joseph's brothers meant evil, but God meant it for good. He works all things together for good to those who love Him.
+[I] God suffered too | Hebrews 2:10; Hebrews 4:15
+Christ was made perfect through sufferings and can sympathise. God did not stay distant from pain.
+[A] Trusting when we do not understand | Job 38:1-4; Job 42:1-6; Deuteronomy 29:29
+God did not give Job every reason, but showed His greatness, and Job trusted. Secret things belong to God.
+ex: Jesus said the tower of Siloam victims were no worse sinners than others, and called all to repent (Luke 13:4-5). The cross was the worst evil and the greatest good.
+wrong: If evil exists, God must not exist or must not be good. | Habakkuk 1:13; Romans 5:8
+fix: Evil comes from creatures' rebellion; God's goodness is shown in giving His Son to defeat it.
+wrong: All suffering is punishment for a person's own sin. | John 9:2-3; Luke 13:2-5
+fix: Jesus rejected that idea; suffering in a fallen world touches everyone.
+apply: Weep with those who weep, point them to Christ who suffered, and hold to the hope of a world without evil.
+end: God has not ignored evil. He has dealt with it at the cross and will banish it for ever.
+see: 260, 85, 31
+lessons: God Is Faithful in Trials
+
+## 281 The Exclusivity of Salvation Through Christ
+def: The Bible teaches that salvation is found only in Jesus Christ. He is the one way to God, the only mediator, and the only name by which people can be saved. Other religions, however sincere, cannot save.
+main: John 14:6; Acts 4:12; 1 Timothy 2:5
+word: G3598 | John 14:6 | hodos, a road, way. I am the way, the truth, and the life.
+word: G3686 | Acts 4:12 | onoma, a name. None other name under heaven.
+ot: Exodus 20:3; Isaiah 43:11; Isaiah 45:21-22
+nt: John 3:18; John 3:36; John 10:7-9; John 14:6; Acts 4:12; 1 Corinthians 3:11; Galatians 1:8-9; 1 Timothy 2:5-6; 1 John 5:11-12
+[F] The way | John 14:6
+No man cometh unto the Father, but by me. Jesus Himself claimed to be the only way.
+[F] No other name | Acts 4:12
+There is none other name under heaven given among men, whereby we must be saved.
+[I] One mediator | 1 Timothy 2:5
+There is one God, and one mediator between God and men, the man Christ Jesus.
+[I] The door | John 10:9
+I am the door: by me if any man enter in, he shall be saved.
+[A] Exclusive yet open to all | John 3:16; 1 Timothy 2:4-6
+The way is narrow but offered to whosoever believes. Christ gave Himself a ransom for all; the exclusiveness is in the Saviour, not in who may come.
+ex: Peter told the rulers there is salvation in no other (Acts 4:12). Paul told the idol-worshipping Athenians God now commands all men to repent (Acts 17:30).
+wrong: All religions lead to the same God. | John 14:6; Isaiah 45:21
+fix: Jesus said no one comes to the Father but by Him; God says there is no Saviour beside Him.
+wrong: Saying Christ is the only way is unloving. | 1 John 5:11-12; Romans 10:14
+fix: If there is only one cure, love tells everyone about it.
+apply: Speak of Christ's uniqueness with humility and love, and support missions to those who have not heard.
+end: Jesus is the only Saviour. That is why the gospel must go to every person.
+see: 103, 155, 283
+lessons: Answering Common Questions When Witnessing; Islam and the Jesus of the Bible
+
+## 282 Recognizing False Teachers
+def: False teachers bring teaching contrary to God's word, especially about Christ and the gospel. Scripture tells believers to test them by their doctrine, their fruits, their motives and their view of Christ, and to avoid them.
+main: Matthew 7:15-20; 2 Peter 2:1-3; 1 John 4:1
+word: G5572 | 2 Peter 2:1 | pseudodidaskalos, a false teacher.
+word: G5578 | Matthew 7:15 | pseudoprophetes, a false prophet. Beware of false prophets.
+ot: Deuteronomy 13:1-5; Deuteronomy 18:20-22; Jeremiah 23:16-22; Ezekiel 13:1-10
+nt: Matthew 7:15-20; Matthew 24:11; Matthew 24:24; Acts 20:29-30; Romans 16:17-18; 2 Corinthians 11:13-15; 1 Timothy 4:1-3; 2 Timothy 4:3-4; 2 Peter 2:1-3; 1 John 4:1-3; 2 John 1:9-11; Jude 1:3-4
+[F] Beware | Matthew 7:15
+Beware of false prophets in sheep's clothing; inwardly they are ravening wolves.
+[F] Test them | 1 John 4:1
+Try the spirits whether they are of God, because many false prophets are gone out.
+[I] Their doctrine of Christ | 1 John 4:2-3; 2 John 1:9
+Do they confess Jesus Christ come in the flesh, and abide in His doctrine?
+[I] Their fruits and motives | Matthew 7:16; 2 Peter 2:3; Romans 16:18
+By their fruits ye shall know them; through covetousness they make merchandise of you; they serve their own belly.
+[A] From inside the church | Acts 20:29-30; 2 Peter 2:1
+Grievous wolves enter, and of your own selves shall men arise. False teachers often come with good words and bring in damnable heresies privily.
+ex: Hymenaeus and Philetus overthrew some by saying the resurrection was past (2 Timothy 2:17-18). Diotrephes loved preeminence (3 John 1:9).
+wrong: A popular or successful teacher must be from God. | 2 Timothy 4:3; Matthew 7:22-23
+fix: People heap teachers to suit their lusts; many who did wonderful works will hear I never knew you.
+wrong: We should not judge any teacher. | 1 John 4:1; Acts 17:11
+fix: God commands testing; the Bereans checked even Paul.
+apply: Compare every teacher with Scripture, watch their lives, and warn others in love.
+end: Wolves exist, but the word exposes them. Believers who know the truth are not easily deceived.
+see: 185, 283, 284
+lessons: Beware of False Churches
+
+## 283 Recognizing False Gospels
+def: A false gospel is any message that changes the good news of salvation by grace through faith in Christ's death and resurrection, by adding works, rituals, law-keeping or another saviour, or by removing the cross, sin or repentance. Paul calls such a gospel accursed.
+main: Galatians 1:6-9; 1 Corinthians 15:1-4; Ephesians 2:8-9
+word: G2087 | Galatians 1:6 | heteros, another of a different kind. Unto another gospel.
+word: G3344 | Galatians 1:7 | metastrepho, to turn around, pervert. Would pervert the gospel of Christ.
+ot: Isaiah 64:6; Jeremiah 6:14
+nt: Acts 15:1; Acts 15:10-11; Romans 3:28; Romans 11:6; 1 Corinthians 15:1-4; 2 Corinthians 11:4; Galatians 1:6-9; Galatians 2:16; Galatians 2:21; Galatians 5:4; Ephesians 2:8-9; Colossians 2:8
+[F] Only one gospel | Galatians 1:6-7
+There is not another gospel, only some who would pervert the gospel of Christ.
+[F] Accursed | Galatians 1:8-9
+Even if an angel preaches another gospel, let him be accursed. Paul said it twice.
+[I] Adding works | Acts 15:1; Galatians 2:16
+Some taught, Except ye be circumcised, ye cannot be saved. Adding anything to Christ is a false gospel.
+[I] Another Jesus | 2 Corinthians 11:4
+False teachers preach another Jesus, another spirit, another gospel.
+[A] Subtracting truth | Jeremiah 6:14; 1 Corinthians 15:3
+A gospel without sin, repentance, the cross or the resurrection is also false. Peace, peace, when there is no peace.
+ex: The Galatian churches were turning from grace to the law (Galatians 3:1-3). Paul rebuked Peter when his actions denied the gospel (Galatians 2:14).
+wrong: Small differences in the gospel do not matter. | Galatians 1:8-9; Galatians 5:4
+fix: Adding works means falling from grace; Paul pronounced a curse on changing the gospel.
+wrong: A gospel of health and wealth is the true gospel. | 1 Timothy 6:5-10; 1 Corinthians 15:3-4
+fix: The gospel is Christ's death and resurrection for sin, not a promise of riches.
+apply: Know the true gospel well, and listen for additions or subtractions in what you hear.
+end: There is one gospel: Christ crucified and risen for sinners, received by faith. Guard it.
+see: 103, 104, 282
+lessons: Beware of False Churches; Saved by Grace, Not by Works
+
+## 284 Testing Every Doctrine by Scripture
+def: Believers are commanded to test every teaching, preacher, experience and spirit by the written word of God. Scripture is the final authority; what agrees with it is held fast, and what contradicts it is rejected.
+main: Acts 17:11; 1 Thessalonians 5:21; Isaiah 8:20
+word: G350 | Acts 17:11 | anakrino, to examine closely, translated searched. Searched the scriptures daily.
+word: G1381 | 1 Thessalonians 5:21 | dokimazo, to test, approve, translated prove. Prove all things.
+ot: Deuteronomy 13:1-5; Isaiah 8:20
+nt: Acts 17:11; 1 Corinthians 14:29; Galatians 1:8; 1 Thessalonians 5:21; 2 Timothy 3:16-17; 1 John 4:1; Revelation 2:2
+[F] The Bereans | Acts 17:11
+They received the word gladly and searched the scriptures daily, whether those things were so.
+[F] Prove all things | 1 Thessalonians 5:21
+Paul commands, Prove all things; hold fast that which is good. Testing is every believer's duty.
+[I] To the law and testimony | Isaiah 8:20
+If they speak not according to this word, it is because there is no light in them.
+[I] Test even angels | Galatians 1:8
+Even an angel from heaven must be rejected if he preaches another gospel.
+[A] Commended for testing | Revelation 2:2; 1 Corinthians 14:29
+Christ praised Ephesus for trying those who claimed to be apostles. Prophets in the church were to be judged.
+ex: The Bereans checked Paul and were called more noble (Acts 17:11). Ephesus found false apostles to be liars (Revelation 2:2).
+wrong: Questioning a preacher is a lack of faith. | Acts 17:11
+fix: The Bereans were called noble for checking Paul by Scripture.
+wrong: My experience is enough proof. | Isaiah 8:20; 2 Corinthians 11:14
+fix: Experiences can deceive; Satan can appear as an angel of light. Test by the word.
+apply: Keep a Bible open during sermons and lessons, and check new ideas before accepting them.
+end: The Bible is the test of every teaching. Believers who search it daily stay safe.
+see: 4, 10, 285
+lessons: Beware of False Churches; Why We Can Trust the Bible
+
+## 285 Contending for the Faith
+def: Contending for the faith is earnestly defending and preserving the body of truth God delivered once for all to the saints. Believers stand for sound doctrine, resist error and preach the gospel, with love, courage and a holy life, until Christ comes.
+main: Jude 1:3; 2 Timothy 4:7; Philippians 1:27
+word: G1864 | Jude 1:3 | epagonizomai, to struggle for, translated earnestly contend.
+word: G530 | Jude 1:3 | hapax, once, once for all. The faith which was once delivered unto the saints.
+ot: Nehemiah 4:14-18; Daniel 3:16-18; Daniel 6:10
+nt: Acts 4:19-20; Acts 20:27-31; 1 Corinthians 16:13; Ephesians 6:10-18; Philippians 1:7; Philippians 1:27-28; 1 Timothy 6:12; 2 Timothy 1:13-14; 2 Timothy 4:1-8; Titus 1:9; Jude 1:3; Jude 1:20-23
+[F] Earnestly contend | Jude 1:3
+Jude urged believers to earnestly contend for the faith once delivered to the saints.
+[F] Stand fast | 1 Corinthians 16:13
+Watch ye, stand fast in the faith, quit you like men, be strong.
+[I] Keep what was committed | 2 Timothy 1:13-14
+Hold fast the form of sound words; that good thing committed to thee keep by the Holy Ghost.
+[I] Striving together | Philippians 1:27
+Stand fast in one spirit, with one mind striving together for the faith of the gospel.
+[A] With mercy and holiness | Jude 1:20-23
+Build yourselves up in your most holy faith, keep yourselves in God's love, have compassion on some, and save others with fear. Contending is not cruelty.
+ex: Daniel's friends refused to bow (Daniel 3:16-18). Peter and John said, We cannot but speak (Acts 4:20). Faithful Baptists through history suffered rather than give up Bible truth.
+wrong: Contending means being harsh and quarrelsome. | 2 Timothy 2:24-25; Jude 1:22
+fix: The Lord's servant must be gentle, and contenders have compassion.
+wrong: The faith keeps changing, so we must update it. | Jude 1:3; Hebrews 13:8
+fix: It was delivered once for all; we preserve it, not reinvent it.
+apply: Learn the faith well, stand for truth in your church and home, and do it with grace and courage.
+end: God's truth is worth defending. Keep the faith, as Paul did, until the Lord comes.
+see: 274, 284, 1
+lessons: Separation from Compromise; What a Bible-Believing Baptist Church Stands For

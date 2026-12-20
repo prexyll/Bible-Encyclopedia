@@ -9,7 +9,7 @@ const refChips = list => list.map(parseRef).filter(Boolean).map(r => refLink(r))
 
 function theoIndex() {
   const done = THEOLOGY.length, all = THEO_CATS.reduce((a, c) => a + c[2] - c[1] + 1, 0);
-  return `<h1>Theology and Bible Doctrines</h1><p class="hint">${done} of ${all} lessons written so far, from the Bible alone, in the Fundamental Baptist view, with King James verses. Each lesson has foundational, intermediate and advanced parts.</p>
+  return `<h1>Theology and Bible Doctrines</h1><p class="hint">${done} of ${all} lessons, from the Bible alone, in the Fundamental Baptist view, with King James verses. Each lesson has foundational, intermediate and advanced parts.</p>
     <input id="tf" type="search" placeholder="Filter by title, doctrine or verse (e.g. John 3)" aria-label="Filter theology lessons">
     <div id="tl">${THEO_CATS.map(([name, a, b, d], i) => { const rs = THEOLOGY.filter(r => r.c === i); return `<section data-cat="${i}"><h2>${esc(name)} <span class="meta">${d} of ${b - a + 1}</span></h2>${rs.length ? `<div class="rows">${rs.map(r => `<a class="rowb" data-k="${esc((r.t + ' ' + name + ' ' + r.def + ' ' + [...r.main, ...r.ot, ...r.nt].join(' ')).toLowerCase())}" href="#/study/theo/${r.n}"><b>${r.n}. ${esc(r.t)}</b><span>${r.w.length ? r.w.length + ' Hebrew/Greek ' + (r.w.length > 1 ? 'words' : 'word') : ''}</span></a>`).join('')}</div>` : '<p class="hint">Coming in a later batch.</p>'}</section>`; }).join('')}</div>`;
 }

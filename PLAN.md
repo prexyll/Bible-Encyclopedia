@@ -459,4 +459,4 @@ Not built yet. Owner wants both dates, merged into one row.
   Strong's word (number must appear in that verse's KJV+ text, data/plus), all required parts, minimum lengths,
   links (see: theology numbers, lessons: app lesson titles).
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
-- To continue: add the next ## N lessons in order, run the build, fix what it reports, raise ?v= and be-v, run tests.
+- All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.

@@ -204,7 +204,8 @@ test('each Tribulation event has its day in the seven years, in order, the middl
 
 test('theology lessons are complete and linked', () => {
   const list = A.THEO_CATS.reduce((a, c) => a + c[2] - c[1] + 1, 0), nums = new Set(A.THEOLOGY.map(r => r.n));
-  assert.equal(list, 285); assert.equal(nums.size, A.THEOLOGY.length);
+  assert.equal(list, 285); assert.equal(nums.size, A.THEOLOGY.length); assert.equal(A.THEOLOGY.length, 285);
+  for (const r of A.THEOLOGY) for (const s of r.see) assert.ok(nums.has(s), `${r.n} see ${s} is written`);
   for (const r of A.THEOLOGY) {
     for (const k of ['def', 'ex', 'app', 'end']) assert.ok(r[k].length > 40, `${r.n} ${k}`);
     assert.ok(r.main.length && r.ot.length && r.nt.length && r.x.length && r.see.length, `${r.n} parts`);
