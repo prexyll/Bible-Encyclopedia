@@ -1,6 +1,6 @@
 // Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='';
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0;
   const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -26,7 +26,7 @@ const Presentation = (() => {
         if(!ref?.b||!ref?.c)continue;
         try{
           // Read complete KJV text in bounded batches; never use the preview's four-verse limit.
-          const full=await verses(ref,'KJV',10000);
+          const full=await verses(ref,edition,10000);
           let current=[];
           for(const v of full){
             const length=[...current,v].reduce((n,x)=>n+x.t.length+12,0);
@@ -79,7 +79,7 @@ const Presentation = (() => {
   }
   function verseSlide(ref,items){
     const html=items.map(v=>'<p><sup>'+v.c+':'+v.v+'</sup> '+esc(v.t)+'</p>').join('');
-    return {title:refName(ref)+' · KJV',html,kind:'verse',ref};
+    return {title:refName(ref)+' · '+edition,html,kind:'verse',ref};
   }
   function show(){
     if(!slides.length)return;
@@ -103,14 +103,24 @@ const Presentation = (() => {
     if(!available()||!isLesson())return;
     origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
     paper.textContent='Preparing complete lesson and Scripture slides…';
-    slides=await build();index=0;
+    const revision=++buildRevision;slides=await build();if(revision!==buildRevision)return;index=0;
     if(!slides.length){close();return;}show();root.querySelector('[data-present-close]').focus();
+  }
+  async function changeEdition(value){
+    if(!['KJV','ADB','BUGNA'].includes(value)||value===edition)return;
+    const old=slides[index], oldIndex=index, oldLength=slides.length;
+    edition=value;stop();paper.textContent='Loading Scripture translation…';
+    const revision=++buildRevision, rebuilt=await build();if(revision!==buildRevision)return;
+    slides=rebuilt;
+    if(old?.ref){const match=slides.findIndex(s=>s.kind===old.kind&&s.ref&&refData(s.ref)===refData(old.ref));index=match>=0?match:Math.min(oldIndex,slides.length-1);}
+    else index=Math.min(oldIndex,slides.length-1);
+    show();
   }
   function play(){if(timer){stop();show();return;}timer=setInterval(()=>{if(index<slides.length-1)move(1);else{stop();show();}},seconds*1000);show();}
   function init(){
     if(!available())return;
     root=document.createElement('section');root.id='presentation-overlay';root.hidden=true;root.setAttribute('aria-label','Lesson presentation');
-    root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
+    root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Translation <select data-present-edition aria-label="Scripture translation"><option value="KJV">EN · KJV</option><option value="ADB">TL · ADB</option><option value="BUGNA">CEB · BUGNA</option></select></label><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
     document.body.append(root);paper=root.querySelector('#presentation-paper');label=root.querySelector('#presentation-count');
     const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
     const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');show();};
@@ -123,6 +133,7 @@ const Presentation = (() => {
       if(b.hasAttribute('data-present-play'))play();
       if(b.hasAttribute('data-present-ref')){const r=slides[index].ref;if(r){close(true);location.hash=refUrl(r);}}
     };
+    root.querySelector('[data-present-edition]').onchange=e=>changeEdition(e.target.value);
     root.querySelector('[data-present-seconds]').onchange=e=>{seconds=Math.max(3,Math.min(300,+e.target.value||12));e.target.value=seconds;if(timer){stop();play();}};
     document.addEventListener('keydown',e=>{if(!visible()||e.target.matches('input,select,textarea'))return;
       if(e.key==='Escape'){e.preventDefault();close();}
