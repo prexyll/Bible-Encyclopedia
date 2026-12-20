@@ -186,3 +186,7 @@ test('every prophecy step has a timeline link to a real event, year or future pa
   const little = A.PROPHECIES.find(p => p.id === 'ramgoat').steps[4].at; // Antiochus is only a shadow; the Antichrist fulfils it
   assert.deepEqual(little.map(a => a.k), ['shadow', 'fulfil']); assert.equal(little[0].e, 'antiochus'); assert.equal(little[1].f, 1);
 });
+
+test('every prophecy has a given verse and a fulfilled verse for the two ends of its line', () => {
+  for (const p of A.PROPHECIES) { assert.equal(p.key?.length, 2, p.id); assert.ok(p.key.every(r => /^[1-3]? ?[A-Za-z ]+ \d+:\d+(-\d+)?$/.test(r)), p.id); }
+});

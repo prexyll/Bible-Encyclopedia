@@ -4,6 +4,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Seed of the Woman
 
+Line ends: given at **Genesis 3:15**, fulfilled at **Hebrews 2:14**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The serpent deceives | Genesis 3:1-5; Revelation 12:9 | given: 4004 BC (disputed) = The Fall and the first promise |
@@ -13,6 +15,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Promise to Abraham
 
+Line ends: given at **Genesis 12:3**, fulfilled at **Galatians 3:16**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A great nation | Genesis 12:2; Genesis 15:5 | fulfil: 1446 BC (disputed) = The Law given at Sinai |
@@ -20,6 +24,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 3 | All nations blessed | Genesis 12:3; Galatians 3:16 | fulfil: AD 33 (disputed) = The Cross and Resurrection |
 
 ## The Passover Lamb
+
+Line ends: given at **Exodus 12:5**, fulfilled at **1 Corinthians 5:7**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -30,6 +36,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Brass Serpent Lifted Up
 
+Line ends: given at **Numbers 21:8**, fulfilled at **John 3:14**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The deadly bite | Numbers 21:6; Romans 6:23 | given: 1407 BC (about) |
@@ -38,6 +46,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | Look and live | John 3:16; Isaiah 45:22 | lesson: no date |
 
 ## The Sceptre, the Star and David's Throne
+
+Line ends: given at **Genesis 49:10**, fulfilled at **Luke 1:32**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -48,6 +58,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Born of a Virgin in Bethlehem
 
+Line ends: given at **Isaiah 7:14**, fulfilled at **Matthew 1:23**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A virgin shall conceive | Isaiah 7:14; Matthew 1:22-23 | fulfil: 4 BC (disputed) = Jesus Christ is born |
@@ -57,6 +69,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The King on a Colt, Sold for Thirty Pieces
 
+Line ends: given at **Zechariah 9:9**, fulfilled at **Matthew 21:5**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Lowly, riding on a colt | Zechariah 9:9; Matthew 21:4-5 | fulfil: AD 33 (disputed) = The Cross and Resurrection |
@@ -65,6 +79,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | The potter's field | Zechariah 11:13; Matthew 27:5-7 | fulfil: AD 33 (disputed) = The Cross and Resurrection |
 
 ## Psalm 22: the Cross Seen Before
+
+Line ends: given at **Psalms 22:1**, fulfilled at **Matthew 27:46**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -76,6 +92,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Isaiah 53: the Suffering Servant
 
+Line ends: given at **Isaiah 53:5**, fulfilled at **1 Peter 2:24**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Despised and rejected | Isaiah 53:3; John 1:11 | fulfil: AD 29 (disputed) = Jesus is baptized |
@@ -86,6 +104,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## He Is Risen: Psalm 16 and Jonah
 
+Line ends: given at **Psalms 16:10**, fulfilled at **Acts 2:31**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Jonah in the fish | Jonah 1:17; Matthew 12:40 | given: 760 BC (about) = Jonah preaches to Nineveh; fulfil: AD 33 (disputed) = The Cross and Resurrection |
@@ -94,6 +114,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | Firstfruits of the dead | 1 Corinthians 15:20-23 | fulfil: AD 33 (disputed) = The Cross and Resurrection; fulfil: Rapture, no date |
 
 ## The Seven Feasts of the LORD
+
+Line ends: given at **Leviticus 23:5**, fulfilled at **1 Corinthians 5:7**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -107,6 +129,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Nineveh Shall Be Laid Waste
 
+Line ends: given at **Nahum 1:8**, fulfilled at **Nahum 2:6**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The bloody city | Nahum 3:1; Nahum 1:3 | given: 650 BC (about) |
@@ -114,6 +138,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 3 | Empty and waste | Nahum 2:10; Zephaniah 2:13-15 | fulfil: 612 BC (exact) = Nineveh falls |
 
 ## Tyre Thrown Into the Sea
+
+Line ends: given at **Ezekiel 26:3**, fulfilled at **Ezekiel 26:12**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -124,6 +150,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Seventy Years in Babylon
 
+Line ends: given at **Jeremiah 25:11**, fulfilled at **Ezra 1:1**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Captives leave Jerusalem | Jeremiah 25:9-11; Daniel 1:1-2 | fulfil: 605 BC (exact) = Daniel taken to Babylon |
@@ -132,6 +160,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | They come home | Ezra 1:1-3; Psalms 126:1-2 | fulfil: 538 BC (about) = Cyrus sends the Jews home |
 
 ## Cyrus Named Before His Birth
+
+Line ends: given at **Isaiah 45:1**, fulfilled at **Daniel 5:30**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -142,6 +172,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Not One Stone Upon Another
 
+Line ends: given at **Luke 19:43**, fulfilled at **Matthew 24:2**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | He weeps over the city | Luke 19:41-44 | given: AD 33 (disputed) = The Cross and Resurrection |
@@ -151,6 +183,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Dry Bones Live: Israel Regathered
 
+Line ends: given at **Ezekiel 37:11**, fulfilled at **Ezekiel 37:21**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Very dry bones | Ezekiel 37:1-3; Ezekiel 37:11 | part: AD 70 (exact) = Jerusalem and the Temple destroyed |
@@ -159,6 +193,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | fulfil: Kingdom, no date |
 
 ## Daniel 2: the Great Image
+
+Line ends: given at **Daniel 2:31**, fulfilled at **Daniel 2:39**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -171,6 +207,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 3: the Golden Image and the Furnace
 
+Line ends: given at **Daniel 3:1**, fulfilled at **Revelation 13:15**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The image of gold | Daniel 3:1; Daniel 3:4-6 | given: 600 BC (disputed) |
@@ -180,6 +218,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 4: the Great Tree Cut Down
 
+Line ends: given at **Daniel 4:10**, fulfilled at **Daniel 4:33**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A tree that reaches heaven | Daniel 4:10-12; Daniel 4:22 | given: 570 BC (about) |
@@ -188,6 +228,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | He looks up | Daniel 4:34; Daniel 4:37 | fulfil: 562 BC (about) |
 
 ## Daniel 5: the Handwriting on the Wall
+
+Line ends: given at **Daniel 5:5**, fulfilled at **Daniel 5:30**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -199,6 +241,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 6: the Lions' Den
 
+Line ends: given at **Daniel 6:16**, fulfilled at **Jeremiah 30:7**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A law against prayer | Daniel 6:7-9 | given: 538 BC (about) |
@@ -207,6 +251,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | fulfil: Tribulation, no date |
 
 ## Daniel 7: Four Beasts From the Sea
+
+Line ends: given at **Daniel 7:3**, fulfilled at **Daniel 7:17**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -219,6 +265,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 8: the Ram and the Goat
 
+Line ends: given at **Daniel 8:3**, fulfilled at **Daniel 8:21**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The ram with two horns | Daniel 8:3-4; Daniel 8:20 | fulfil: 550 BC (about) |
@@ -228,6 +276,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 5 | The little horn | Daniel 8:9-12; Daniel 8:17; Daniel 8:23-25 | shadow: 167 BC (exact) = Antiochus defiles the Temple; fulfil: Tribulation, no date |
 
 ## Daniel 9: the Seventy Weeks
+
+Line ends: given at **Daniel 9:25**, fulfilled at **Daniel 9:26**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -240,6 +290,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 11: Kings of North and South
 
+Line ends: given at **Daniel 11:2**, fulfilled at **Daniel 11:35**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Persia's rich king | Daniel 11:2 | fulfil: 480 BC (exact) |
@@ -251,6 +303,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Daniel 12: the Time of the End
 
+Line ends: given at **Daniel 12:1**, fulfilled at **Matthew 24:21**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Michael stands up | Daniel 12:1; Revelation 12:7 | fulfil: Tribulation, no date |
@@ -260,6 +314,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Spirit Poured Out
 
+Line ends: given at **Joel 2:28**, fulfilled at **Acts 2:16**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | I will pour out My Spirit | Joel 2:28-29; John 14:16-17 | given: 830 BC (disputed) |
@@ -268,6 +324,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | Sun and moon darkened | Joel 2:30-32; Acts 2:19-21 | fulfil: Tribulation, no date |
 
 ## Matthew 24: Signs of His Coming
+
+Line ends: given at **Matthew 24:3**, fulfilled at **Matthew 24:15**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -280,6 +338,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Rapture of the Church
 
+Line ends: given at **1 Thessalonians 4:16**, fulfilled at **1 Corinthians 15:52**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The Lord descends with a shout | 1 Thessalonians 4:16 | fulfil: Rapture, no date |
@@ -289,6 +349,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Judgment Seat of Christ
 
+Line ends: given at **2 Corinthians 5:10**, fulfilled at **1 Corinthians 3:14**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | We must all appear | 2 Corinthians 5:10; Romans 14:10 | fulfil: Rapture, no date |
@@ -297,6 +359,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | The crowns | 2 Timothy 4:8; 1 Peter 5:4; Revelation 4:10 | fulfil: Rapture, no date |
 
 ## Christ Among the Seven Churches
+
+Line ends: given at **Revelation 1:20**, fulfilled at **Revelation 1:11**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -311,6 +375,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Throne and the Sealed Book
 
+Line ends: given at **Revelation 4:1**, fulfilled at **Revelation 5:9**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | One sat on the throne | Revelation 4:2-3 | fulfil: Rapture, no date |
@@ -319,6 +385,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | The Lamb takes the book | Revelation 5:1-7; Revelation 5:9 | fulfil: Rapture, no date |
 
 ## The Seven Seals
+
+Line ends: given at **Revelation 6:1**, fulfilled at **Revelation 6:17**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -332,6 +400,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The 144,000 and the Great Multitude
 
+Line ends: given at **Revelation 7:4**, fulfilled at **Revelation 7:14**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Four angels hold the winds | Revelation 7:1-3 | fulfil: Tribulation, no date |
@@ -340,6 +410,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | God wipes away tears | Revelation 7:16-17 | fulfil: Kingdom, no date |
 
 ## The Seven Trumpets
+
+Line ends: given at **Revelation 8:6**, fulfilled at **Revelation 11:15**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -353,6 +425,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Two Witnesses
 
+Line ends: given at **Revelation 11:3**, fulfilled at **Revelation 11:12**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | They prophesy 1,260 days | Revelation 11:3-4; Zechariah 4:11-14 | fulfil: Tribulation, no date |
@@ -361,6 +435,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | They rise and ascend | Revelation 11:11-13 | fulfil: Tribulation, no date |
 
 ## The Woman and the Dragon
+
+Line ends: given at **Revelation 12:1**, fulfilled at **Revelation 12:5**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -372,6 +448,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Two Beasts and the Mark
 
+Line ends: given at **Revelation 13:1**, fulfilled at **Revelation 13:16**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The beast from the sea | Revelation 13:1-2; Daniel 7:3-7 | fulfil: Tribulation, no date |
@@ -382,6 +460,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Three Angels and the Harvest
 
+Line ends: given at **Revelation 14:6**, fulfilled at **Revelation 14:14**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The everlasting gospel | Revelation 14:6-7 | fulfil: Tribulation, no date |
@@ -390,6 +470,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | The harvest of the earth | Revelation 14:14-20; Joel 3:13 | fulfil: Second Coming, no date |
 
 ## The Seven Vials of Wrath
+
+Line ends: given at **Revelation 16:1**, fulfilled at **Revelation 16:17**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -403,6 +485,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Babylon the Great Falls
 
+Line ends: given at **Revelation 17:1**, fulfilled at **Revelation 18:2**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The woman on the beast | Revelation 17:1-6 | fulfil: Tribulation, no date |
@@ -412,6 +496,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 5 | Come out of her | Revelation 18:4 | lesson: no date |
 
 ## Gog and Magog Against Israel
+
+Line ends: given at **Ezekiel 38:2**, fulfilled at **Ezekiel 38:22**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -423,6 +509,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Second Coming of Christ
 
+Line ends: given at **Revelation 19:11**, fulfilled at **Revelation 19:20**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The marriage of the Lamb | Revelation 19:7-9 | fulfil: Tribulation, no date |
@@ -432,6 +520,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 5 | The beast and false prophet taken | Revelation 19:20 | fulfil: Second Coming, no date |
 
 ## His Feet on the Mount of Olives
+
+Line ends: given at **Zechariah 14:4**, fulfilled at **Acts 1:11**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -443,6 +533,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## The Sheep and the Goats
 
+Line ends: given at **Matthew 25:31**, fulfilled at **Matthew 25:34**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The King on His throne | Matthew 25:31-32 | fulfil: Second Coming, no date |
@@ -450,6 +542,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 3 | Goats on the left | Matthew 25:41-46 | fulfil: Second Coming, no date |
 
 ## The Thousand-Year Kingdom
+
+Line ends: given at **Revelation 20:4**, fulfilled at **Revelation 20:6**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -461,6 +555,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 
 ## Ezekiel's Temple and the Healing River
 
+Line ends: given at **Ezekiel 43:2**, fulfilled at **Ezekiel 43:7**
+
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | The measured Temple | Ezekiel 40:2-5 | fulfil: Kingdom, no date |
@@ -469,6 +565,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 4 | The waters healed | Ezekiel 47:8-12 | fulfil: Kingdom, no date |
 
 ## The Great White Throne
+
+Line ends: given at **Revelation 20:11**, fulfilled at **Revelation 20:15**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
@@ -479,6 +577,8 @@ Built by tools/build-data.py from db/prophecies.txt. Check each line; change the
 | 5 | The way of escape | John 5:24; Romans 10:9-13 | lesson: no date |
 
 ## New Heaven, New Earth, New Jerusalem
+
+Line ends: given at **Revelation 21:2**, fulfilled at **Revelation 21:4**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|

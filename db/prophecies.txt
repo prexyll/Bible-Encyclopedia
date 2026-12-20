@@ -1,6 +1,7 @@
 # Prophecy database. One block per prophecy; edit freely, then run tools/build-data.py
 # @ id | group | status (fulfilled, partly, future) | year given | year fulfilled (blank = future) | lesson numbers
 # en/tl/ceb = title, sum = short meaning, view = how other Christians read it
+# key = the verse where it is given | the verse where it is fulfilled (shown at the two ends on the timeline)
 # src = book reference, with a note where its dates differ from this app
 # - step title | Bible refs | explanation | when / match | timeline link(s), separated by ";"
 #   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K kind" (future part: Rapture, Tribulation, Second Coming, Kingdom; no date), "- kind" (no date)
@@ -8,6 +9,7 @@
 # Years: negative = BC. Teaching view: Fundamental Baptist, dispensational. No dates are set for future events.
 
 @ seed | messiah | partly | -4004 | 33 | 2,118
+key: Genesis 3:15 | Hebrews 2:14
 en: The Seed of the Woman
 tl: Ang Binhi ng Babae
 ceb: Ang Binhi sa Babaye
@@ -19,6 +21,7 @@ view: Most Christians agree that this points to Christ. Jewish readers usually s
 - The serpent's head is crushed | Hebrews 2:14; Romans 16:20; Revelation 20:10 | Christ broke Satan's power at the Cross. The final sentence is still to come. | Won at the Cross, finished in the future | = fulfil cross; K fulfil
 
 @ abraham | messiah | partly | -2091 | 33 | 109,118
+key: Genesis 12:3 | Galatians 3:16
 en: The Promise to Abraham
 tl: Ang Pangako kay Abraham
 ceb: Ang Saad kang Abraham
@@ -29,6 +32,7 @@ view: Covenant theology sees the Church as receiving the land promise spirituall
 - All nations blessed | Genesis 12:3; Galatians 3:16 | The promised seed is Christ, who saves people from every nation. | AD 33 to today | = fulfil cross
 
 @ passover | messiah | fulfilled | -1446 | 33 | 9,37
+key: Exodus 12:5 | 1 Corinthians 5:7
 en: The Passover Lamb
 tl: Ang Kordero ng Paskua
 ceb: Ang Kordero sa Pasko
@@ -40,6 +44,7 @@ view: Widely agreed. The New Testament itself makes this match.
 - Christ our Passover | John 1:29; 1 Corinthians 5:7 | John calls Jesus the Lamb of God. He died at Passover. | AD 33 | = fulfil cross
 
 @ brazen | messiah | fulfilled | -1407 | 33 | 17
+key: Numbers 21:8 | John 3:14
 en: The Brass Serpent Lifted Up
 tl: Ang Tansong Ahas
 ceb: Ang Halas nga Tumbaga
@@ -51,6 +56,7 @@ view: Widely agreed. Jesus explains it Himself in John 3.
 - Look and live | John 3:16; Isaiah 45:22 | Not works, only faith in the One lifted up. | Today | - lesson
 
 @ sceptre | messiah | partly | -1859 | -4 | 118
+key: Genesis 49:10 | Luke 1:32
 en: The Sceptre, the Star and David's Throne
 tl: Ang Setro, ang Bituin at ang Trono ni David
 ceb: Ang Setro, ang Bitoon ug ang Trono ni David
@@ -62,6 +68,7 @@ view: Agreed that it points to Messiah. Some see David's throne as Christ's rule
 - The righteous Branch | Jeremiah 23:5-6; Isaiah 11:1-2 | A living branch grows from David's cut-down family tree. | First and second comings | = fulfil birth; K fulfil
 
 @ virgin | messiah | fulfilled | -734 | -4 | 15,118
+key: Isaiah 7:14 | Matthew 1:23
 en: Born of a Virgin in Bethlehem
 tl: Isinilang ng Birhen sa Betlehem
 ceb: Natawo sa Ulay sa Betlehem
@@ -73,6 +80,7 @@ view: Matthew applies both to Jesus. Some scholars also see a first sign in Isai
 - Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. | About 4 BC | = fulfil birth
 
 @ donkey | messiah | fulfilled | -518 | 33 | 118
+key: Zechariah 9:9 | Matthew 21:5
 en: The King on a Colt, Sold for Thirty Pieces
 tl: Ang Haring Nakasakay sa Asno
 ceb: Ang Hari nga Nagsakay sa Asno
@@ -84,6 +92,7 @@ view: Widely agreed, since the Gospels quote it.
 - The potter's field | Zechariah 11:13; Matthew 27:5-7 | The money is thrown down in the Temple and buys the potter's field. | AD 33 | = fulfil cross
 
 @ cross | messiah | fulfilled | -1000 | 33 | 2,118
+key: Psalms 22:1 | Matthew 27:46
 en: Psalm 22: the Cross Seen Before
 tl: Awit 22: Ang Krus na Nakita Noon Pa
 ceb: Salmo 22: Ang Krus nga Nakita Na Daan
@@ -96,6 +105,7 @@ view: Christians agree it is fulfilled in Christ. Jewish readers see David's or 
 - The ends of the world turn | Psalms 22:27; Psalms 22:31 | The psalm ends in victory: he hath done this. | The gospel goes out | = fulfil pentecost
 
 @ servant | messiah | fulfilled | -700 | 33 | 2,118
+key: Isaiah 53:5 | 1 Peter 2:24
 en: Isaiah 53: the Suffering Servant
 tl: Isaias 53: Ang Nagdurusang Lingkod
 ceb: Isaias 53: Ang Nag-antos nga Alagad
@@ -108,6 +118,7 @@ view: The New Testament applies it to Jesus. Many Jewish readers see the nation 
 - He shall prolong His days | Isaiah 53:10-11; Revelation 1:18 | After death He lives and makes many righteous. | The Resurrection | = fulfil cross
 
 @ resurrection | messiah | fulfilled | -1000 | 33 | 5,112
+key: Psalms 16:10 | Acts 2:31
 en: He Is Risen: Psalm 16 and Jonah
 tl: Siya'y Nagbangon: Awit 16 at Jonas
 ceb: Nabanhaw Siya: Salmo 16 ug Jonas
@@ -119,6 +130,7 @@ view: The Resurrection is agreed by all who hold the faith. The weekday of the C
 - Firstfruits of the dead | 1 Corinthians 15:20-23 | Because He lives, His people will rise too. | Our future | = fulfil cross; R fulfil
 
 @ feasts | messiah | partly | -1446 | 33 | 9
+key: Leviticus 23:5 | 1 Corinthians 5:7
 en: The Seven Feasts of the LORD
 tl: Ang Pitong Kapistahan ng Panginoon
 ceb: Ang Pito ka Pista sa Ginoo
@@ -133,6 +145,7 @@ view: The spring matches are widely agreed. The autumn matches are dispensationa
 - Tabernacles | Leviticus 23:34; Zechariah 14:16 | God dwells with His people in joy. | The Kingdom | K fulfil
 
 @ nineveh | nations | fulfilled | -650 | -612 | 2
+key: Nahum 1:8 | Nahum 2:6
 en: Nineveh Shall Be Laid Waste
 tl: Ang Pagkawasak ng Ninive
 ceb: Ang Pagkalaglag sa Ninive
@@ -143,6 +156,7 @@ view: Widely agreed. Historians accept the fall in 612 BC; how far water helped 
 - Empty and waste | Nahum 2:10; Zephaniah 2:13-15 | The great city becomes a place for animals. | A ruin by Mosul, Iraq | = fulfil nineveh
 
 @ tyre | nations | partly | -586 | -332 | 2
+key: Ezekiel 26:3 | Ezekiel 26:12
 en: Tyre Thrown Into the Sea
 tl: Ang Tiro ay Itinapon sa Dagat
 ceb: Ang Tiro Gitambog sa Dagat
@@ -154,6 +168,7 @@ view: Believers see Nebuchadnezzar, then Alexander. Critics note that the island
 - A place to spread nets | Ezekiel 26:5; Ezekiel 26:14 | The bare rock becomes a place for fishermen. | Seen by later travellers | - fulfil
 
 @ seventy | nations | fulfilled | -605 | -538 | 10
+key: Jeremiah 25:11 | Ezra 1:1
 en: Seventy Years in Babylon
 tl: Pitumpung Taon sa Babilonia
 ceb: Kapitoan ka Tuig sa Babilonia
@@ -166,6 +181,7 @@ src: Larkin, The Book of Daniel (1929), pp. 183-184, uses 606 BC for the captivi
 - They come home | Ezra 1:1-3; Psalms 126:1-2 | God brings them back as He said. | 538-536 BC | = fulfil cyrus_decree
 
 @ cyrus | nations | fulfilled | -700 | -539 | 2
+key: Isaiah 45:1 | Daniel 5:30
 en: Cyrus Named Before His Birth
 tl: Si Ciro ay Pinangalanan Bago Isilang
 ceb: Si Ciro Ginganlan Una pa Matawo
@@ -177,6 +193,7 @@ view: Believers take it as written about 150 years before. Many critical scholar
 - Build My house | Ezra 1:2; Isaiah 44:28 | Cyrus sends the Jews home to build the Temple. | 538 BC | = fulfil cyrus_decree
 
 @ temple70 | nations | partly | 33 | 70 | 55
+key: Luke 19:43 | Matthew 24:2
 en: Not One Stone Upon Another
 tl: Walang Batong Maiiwan sa Ibabaw ng Iba
 ceb: Walay Bato nga Mahabilin sa Ibabaw sa Lain
@@ -188,6 +205,7 @@ view: All agree on AD 70. Preterists see most of Matthew 24 fulfilled then; our 
 - Led away into all nations | Luke 21:24; Deuteronomy 28:64 | Jewish people are scattered, and Gentiles tread the city. | AD 70 until the times of the Gentiles end | = fulfil temple70
 
 @ bones | nations | partly | -586 | 1948 | 52,109
+key: Ezekiel 37:11 | Ezekiel 37:21
 en: Dry Bones Live: Israel Regathered
 tl: Nabuhay ang mga Tuyong Buto
 ceb: Nabuhi ang mga Uga nga Bukog
@@ -199,6 +217,7 @@ view: Dispensational teachers see a beginning in 1948. Others see the return fro
 - One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | The two sticks become one under one shepherd. | The Kingdom | K fulfil
 
 @ statue | daniel | partly | -603 | -539 | 2,55
+key: Daniel 2:31 | Daniel 2:39
 en: Daniel 2: the Great Image
 tl: Daniel 2: Ang Malaking Larawan
 ceb: Daniel 2: Ang Dakong Larawan
@@ -213,6 +232,7 @@ src: Larkin, The Book of Daniel (1929), pp. 28-55
 - The stone cut without hands | Daniel 2:34-35; Daniel 2:44-45 | Christ's Kingdom strikes the feet and fills the earth. | Second Coming, future | A fulfil
 
 @ furnace | daniel | partly | -600 | | 51
+key: Daniel 3:1 | Revelation 13:15
 en: Daniel 3: the Golden Image and the Furnace
 tl: Daniel 3: Ang Larawang Ginto at ang Hurno
 ceb: Daniel 3: Ang Larawan nga Bulawan ug ang Hudno
@@ -225,6 +245,7 @@ src: Larkin, The Book of Daniel (1929), pp. 56-68. He calls the golden image a t
 - A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | Another image will be worshipped, and God will again keep a faithful remnant of Israel. | Tribulation, future | T fulfil
 
 @ tree | daniel | fulfilled | -570 | -562 | 10
+key: Daniel 4:10 | Daniel 4:33
 en: Daniel 4: the Great Tree Cut Down
 tl: Daniel 4: Ang Malaking Punong Pinutol
 ceb: Daniel 4: Ang Dakong Kahoy nga Giputol
@@ -237,6 +258,7 @@ src: Larkin, The Book of Daniel (1929), pp. 69-77
 - He looks up | Daniel 4:34; Daniel 4:37 | His mind returns and he praises the King of heaven. | Restored | -562:about fulfil
 
 @ wall | daniel | fulfilled | -539 | -539 | 10
+key: Daniel 5:5 | Daniel 5:30
 en: Daniel 5: the Handwriting on the Wall
 tl: Daniel 5: Ang Sulat sa Pader
 ceb: Daniel 5: Ang Sulat sa Bungbong
@@ -250,6 +272,7 @@ src: Larkin, The Book of Daniel (1929), pp. 78-105
 - Peres | Daniel 5:28; Daniel 5:30-31 | Divided and given to the Medes and Persians. | That night | = fulfil babylon_falls
 
 @ lions | daniel | partly | -538 | | 16
+key: Daniel 6:16 | Jeremiah 30:7
 en: Daniel 6: the Lions' Den
 tl: Daniel 6: Ang Yungib ng mga Leon
 ceb: Daniel 6: Ang Langob sa mga Leon
@@ -262,6 +285,7 @@ src: Larkin, The Book of Daniel (1929), pp. 106-114. He sees Daniel as a type of
 - Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | The king writes to all nations. It pictures Israel saved out of Jacob's trouble. | Tribulation, future | T fulfil
 
 @ beasts | daniel | partly | -553 | -539 | 2,55
+key: Daniel 7:3 | Daniel 7:17
 en: Daniel 7: Four Beasts From the Sea
 tl: Daniel 7: Apat na Hayop Mula sa Dagat
 ceb: Daniel 7: Upat ka Mananap Gikan sa Dagat
@@ -276,6 +300,7 @@ src: Larkin, The Book of Daniel (1929), pp. 117-154
 - The Son of man receives the Kingdom | Daniel 7:9-10; Daniel 7:13-14 | He comes with the clouds of heaven. | Second Coming, future | A fulfil
 
 @ ramgoat | daniel | partly | -551 | -331 | 2,55
+key: Daniel 8:3 | Daniel 8:21
 en: Daniel 8: the Ram and the Goat
 tl: Daniel 8: Ang Tupang Lalaki at ang Kambing
 ceb: Daniel 8: Ang Lakeng Karnero ug ang Kanding
@@ -289,6 +314,7 @@ src: Larkin, The Book of Daniel (1929), pp. 155-168. He joins this little horn w
 - The little horn | Daniel 8:9-12; Daniel 8:17; Daniel 8:23-25 | Antiochus IV defiled the Temple in 167 BC, but he was only a shadow. The vision is for the time of the end: the Antichrist fulfils it. | Shadow 167 BC; fulfilment future | = shadow antiochus; T fulfil
 
 @ weeks | daniel | partly | -539 | 33 | 55
+key: Daniel 9:25 | Daniel 9:26
 en: Daniel 9: the Seventy Weeks
 tl: Daniel 9: Ang Pitumpung Sanglinggo
 ceb: Daniel 9: Ang Kapitoan ka Semana
@@ -303,6 +329,7 @@ src: Larkin, The Book of Daniel (1929), pp. 169-218. Same teaching, different da
 - The seventieth week | Daniel 9:27; Matthew 24:15; 2 Thessalonians 2:4 | The prince that shall come makes a seven-year covenant with Israel. In the middle, after three and a half years, he breaks it, stops the sacrifice and defiles the Temple. | The Tribulation, future | T fulfil
 
 @ kings | daniel | partly | -536 | -164 | 2
+key: Daniel 11:2 | Daniel 11:35
 en: Daniel 11: Kings of North and South
 tl: Daniel 11: Mga Hari sa Hilaga at Timog
 ceb: Daniel 11: Mga Hari sa Amihanan ug Habagatan
@@ -317,6 +344,7 @@ src: Larkin, The Book of Daniel (1929), pp. 228-245
 - The wilful king | Daniel 11:36-37; 2 Thessalonians 2:4 | He exalts himself above every god. | Antichrist, future | T fulfil
 
 @ timeend | daniel | future | -536 | | 46,51
+key: Daniel 12:1 | Matthew 24:21
 en: Daniel 12: the Time of the End
 tl: Daniel 12: Ang Panahon ng Wakas
 ceb: Daniel 12: Ang Panahon sa Katapusan
@@ -329,6 +357,7 @@ src: Larkin, The Book of Daniel (1929), pp. 246 onward
 - The sealed book | Daniel 12:4; Daniel 12:9 | Many run to and fro, and knowledge is increased. | Until the time of the end | - lesson
 
 @ pentecost | church | partly | -830 | 33 | 34,65,99
+key: Joel 2:28 | Acts 2:16
 en: The Spirit Poured Out
 tl: Ibinuhos ang Espiritu
 ceb: Gibubo ang Espiritu
@@ -340,6 +369,7 @@ view: Many dispensational teachers see Pentecost as a first taste, with the full
 - Sun and moon darkened | Joel 2:30-32; Acts 2:19-21 | These signs come before the day of the LORD. | Future | T fulfil
 
 @ olivet | church | partly | 33 | | 46,51
+key: Matthew 24:3 | Matthew 24:15
 en: Matthew 24: Signs of His Coming
 tl: Mateo 24: Mga Tanda ng Kanyang Pagparito
 ceb: Mateo 24: Mga Timaan sa Iyang Pag-anhi
@@ -353,6 +383,7 @@ view: Futurist: mainly the Tribulation. Preterist: mainly AD 70. Many see both.
 - The fig tree: be ready | Matthew 24:32-36; Matthew 24:42 | Watch, but set no date. | No man knows the day | - lesson
 
 @ rapture | church | future | 51 | | 49
+key: 1 Thessalonians 4:16 | 1 Corinthians 15:52
 en: The Rapture of the Church
 tl: Ang Pagdagit sa Iglesia
 ceb: Ang Pagsakgaw sa Iglesia
@@ -364,6 +395,7 @@ view: This app teaches before the Tribulation. Other believers place it at the m
 - Kept from the wrath | 1 Thessalonians 5:9; Revelation 3:10 | The blessed hope before the hour of trial. | Pre-Tribulation | R fulfil
 
 @ bema | church | future | 56 | | 8,50
+key: 2 Corinthians 5:10 | 1 Corinthians 3:14
 en: The Judgment Seat of Christ
 tl: Ang Hukuman ni Cristo
 ceb: Ang Hukmanan ni Cristo
@@ -375,6 +407,7 @@ view: Many Christians see one general judgment. Our lessons separate it from the
 - The crowns | 2 Timothy 4:8; 1 Peter 5:4; Revelation 4:10 | Crowns are given, and laid at His feet. | Reward | R fulfil
 
 @ candlesticks | revelation | partly | 95 | 95 | 44,56
+key: Revelation 1:20 | Revelation 1:11
 en: Christ Among the Seven Churches
 tl: Si Cristo sa Gitna ng Pitong Iglesia
 ceb: Si Cristo Taliwala sa Pito ka Iglesia
@@ -390,6 +423,7 @@ view: All agree that they were real churches. Many dispensational teachers also 
 - Laodicea | Revelation 3:14-22 | Lukewarm, with Christ knocking outside. | Age view: last days | 1900:about age
 
 @ throne | revelation | future | 95 | | 6,51
+key: Revelation 4:1 | Revelation 5:9
 en: The Throne and the Sealed Book
 tl: Ang Luklukan at ang Aklat na May Tatak
 ceb: Ang Trono ug ang Linukot nga may Silyo
@@ -401,6 +435,7 @@ view: Some read it as worship in heaven now. Our lessons place it after the Rapt
 - The Lamb takes the book | Revelation 5:1-7; Revelation 5:9 | He was slain and has redeemed us by His blood. | Before the seals | R fulfil
 
 @ seals | revelation | future | 95 | | 51
+key: Revelation 6:1 | Revelation 6:17
 en: The Seven Seals
 tl: Ang Pitong Tatak
 ceb: Ang Pito ka Silyo
@@ -415,6 +450,7 @@ view: Futurist: the first part of the Tribulation. Historicist: Roman and church
 - Silence in heaven | Revelation 8:1-2 | The seventh seal brings the seven trumpets. | Seal 7 | T fulfil
 
 @ sealed | revelation | future | 95 | | 51,117
+key: Revelation 7:4 | Revelation 7:14
 en: The 144,000 and the Great Multitude
 tl: Ang 144,000 at ang Lubhang Karamihan
 ceb: Ang 144,000 ug ang Dakong Panon
@@ -426,6 +462,7 @@ view: Our lessons take them as Israelites. Some see the whole Church. Jehovah's 
 - God wipes away tears | Revelation 7:16-17 | The Lamb feeds them and leads them to living water. | For ever | K fulfil
 
 @ trumpets | revelation | future | 95 | | 51
+key: Revelation 8:6 | Revelation 11:15
 en: The Seven Trumpets
 tl: Ang Pitong Pakakak
 ceb: Ang Pito ka Trompeta
@@ -440,6 +477,7 @@ view: Futurist: real future judgments. Historicist: invasions of Rome and the ri
 - The kingdoms become Christ's | Revelation 11:15-19 | Heaven announces His reign. | Trumpet 7 | A fulfil
 
 @ witnesses | revelation | future | 95 | | 51
+key: Revelation 11:3 | Revelation 11:12
 en: The Two Witnesses
 tl: Ang Dalawang Saksi
 ceb: Ang Duha ka Saksi
@@ -451,6 +489,7 @@ view: Often named as Moses and Elijah, or Enoch and Elijah, but the text gives n
 - They rise and ascend | Revelation 11:11-13 | A voice says, Come up hither. | Their enemies see it | T fulfil
 
 @ woman | revelation | partly | 95 | 33 | 16,51
+key: Revelation 12:1 | Revelation 12:5
 en: The Woman and the Dragon
 tl: Ang Babae at ang Dragon
 ceb: Ang Babaye ug ang Dragon
@@ -463,6 +502,7 @@ view: Our lessons: the woman is Israel. Others see God's people of all ages. Rom
 - Kept in the wilderness | Revelation 12:6; Revelation 12:14 | Eagle's wings carry her for 1,260 days. | Last half | T fulfil
 
 @ mark | revelation | future | 95 | | 51
+key: Revelation 13:1 | Revelation 13:16
 en: The Two Beasts and the Mark
 tl: Ang Dalawang Hayop at ang Tanda
 ceb: Ang Duha ka Mananap ug ang Marka
@@ -475,6 +515,7 @@ view: Futurist: Antichrist and the false prophet. Preterist: Nero and emperor wo
 - The mark: 666 | Revelation 13:16-18; Revelation 14:9-11 | No one can buy or sell without it. | Last three and a half years | T fulfil
 
 @ angels14 | revelation | future | 95 | | 16,51
+key: Revelation 14:6 | Revelation 14:14
 en: Three Angels and the Harvest
 tl: Tatlong Anghel at ang Pag-aani
 ceb: Tulo ka Anghel ug ang Pag-ani
@@ -486,6 +527,7 @@ view: Futurist: in the Tribulation. Seventh-day Adventists see their own movemen
 - The harvest of the earth | Revelation 14:14-20; Joel 3:13 | The sickle goes in, for the harvest is ripe. | Judgment | A fulfil
 
 @ vials | revelation | future | 95 | | 51
+key: Revelation 16:1 | Revelation 16:17
 en: The Seven Vials of Wrath
 tl: Ang Pitong Mangkok ng Galit
 ceb: Ang Pito ka Panaksan sa Kaligutgut
@@ -500,6 +542,7 @@ view: Futurist: literal and future. Others read them as symbols of judgment in h
 - The great earthquake | Revelation 16:17-21 | A voice says, It is done. | Vial 7 | T fulfil
 
 @ babylon | revelation | future | 95 | | 51,110
+key: Revelation 17:1 | Revelation 18:2
 en: Babylon the Great Falls
 tl: Bumagsak ang Dakilang Babilonia
 ceb: Napukan ang Dakong Babilonia
@@ -512,6 +555,7 @@ view: Many Baptists and Reformers see religious Rome. Others see ancient Rome, J
 - Come out of her | Revelation 18:4 | God calls His people to be separate. | For us today | - lesson
 
 @ gog | end | future | -571 | | 52
+key: Ezekiel 38:2 | Ezekiel 38:22
 en: Gog and Magog Against Israel
 tl: Si Gog at Magog Laban sa Israel
 ceb: Si Gog ug Magog Batok sa Israel
@@ -524,6 +568,7 @@ view: Our lesson 52 sees Russia and Muslim nations. The place of Rosh and Meshec
 - Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | T fulfil
 
 @ coming | end | future | 95 | | 47,54
+key: Revelation 19:11 | Revelation 19:20
 en: The Second Coming of Christ
 tl: Ang Ikalawang Pagparito ni Cristo
 ceb: Ang Ikaduhang Pag-anhi ni Cristo
@@ -536,6 +581,7 @@ view: All Bible-believing Christians look for His return. They differ on what co
 - The beast and false prophet taken | Revelation 19:20 | Both are cast alive into the lake of fire. | The war is over | A fulfil
 
 @ olives | end | future | -518 | | 47,54
+key: Zechariah 14:4 | Acts 1:11
 en: His Feet on the Mount of Olives
 tl: Ang Kanyang mga Paa sa Bundok ng Olibo
 ceb: Ang Iyang mga Tiil sa Bukid sa mga Olibo
@@ -548,6 +594,7 @@ view: Premillennial: a real future event. Others read it as a picture of salvati
 - Living waters flow | Zechariah 14:8-9; Ezekiel 47:1 | Half to the east and half to the west. The LORD is King over all the earth. | The Kingdom | K fulfil
 
 @ sheep | end | future | 33 | | 53
+key: Matthew 25:31 | Matthew 25:34
 en: The Sheep and the Goats
 tl: Ang mga Tupa at ang mga Kambing
 ceb: Ang mga Karnero ug ang mga Kanding
@@ -558,6 +605,7 @@ view: Many see one final judgment of everyone. Our lessons separate this from th
 - Goats on the left | Matthew 25:41-46 | They go away into everlasting punishment. | Judgment | A fulfil
 
 @ millennium | end | future | -700 | | 48,53
+key: Revelation 20:4 | Revelation 20:6
 en: The Thousand-Year Kingdom
 tl: Ang Sanlibong Taong Paghahari
 ceb: Ang Usa ka Libo ka Tuig nga Paghari
@@ -570,6 +618,7 @@ view: Premillennial: a literal 1,000 years after He returns. Amillennial: the pr
 - Satan loosed, then judged | Revelation 20:7-10 | One last rebellion, ended by fire from God. | After the 1,000 years | K fulfil
 
 @ ezektemple | end | future | -573 | | 53
+key: Ezekiel 43:2 | Ezekiel 43:7
 en: Ezekiel's Temple and the Healing River
 tl: Ang Templo at Ilog ni Ezekiel
 ceb: Ang Templo ug Suba ni Ezequiel
@@ -581,6 +630,7 @@ view: Dispensational: a real Temple in the Kingdom. Others see a picture of the 
 - The waters healed | Ezekiel 47:8-12 | Fish live in the salt sea, and leaves are for medicine. | The Kingdom | K fulfil
 
 @ whitethrone | end | future | 95 | | 7,47
+key: Revelation 20:11 | Revelation 20:15
 en: The Great White Throne
 tl: Ang Malaking Puting Luklukan
 ceb: Ang Dakong Maputi nga Trono
@@ -593,6 +643,7 @@ view: All agree that there is a final judgment. Our lessons teach that only the 
 - The way of escape | John 5:24; Romans 10:9-13 | Believe on Christ now and you will not come into this judgment. | Today | - lesson
 
 @ newjerusalem | end | future | 95 | | 6
+key: Revelation 21:2 | Revelation 21:4
 en: New Heaven, New Earth, New Jerusalem
 tl: Bagong Langit, Bagong Lupa, Bagong Jerusalem
 ceb: Bag-ong Langit, Bag-ong Yuta, Bag-ong Jerusalem

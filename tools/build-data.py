@@ -86,8 +86,13 @@ for n, line in enumerate((root / "db/prophecies.txt").read_text(encoding="utf-8"
         cur["steps"].append(dict(t=title, r=refs, x=text, w=when, link=link, where=where))
     else:
         key, value = line.split(":", 1)
-        need(key in ("en", "tl", "ceb", "sum", "view", "src"), f"{where}: unknown line")
+        need(key in ("en", "tl", "ceb", "sum", "view", "src", "key"), f"{where}: unknown line")
         cur[key] = value.strip()
+        if key == "key":
+            k = [x.strip() for x in value.split("|")]
+            need(len(k) == 2, f"{where}: key needs two verses: given | fulfilled")
+            for r in k: check_refs(r, where)
+            cur["key"] = k
 ids = {p["id"] for p in prophecies}
 need(len(ids) == len(prophecies), "duplicate prophecy id")
 
@@ -134,7 +139,7 @@ def say(a):
     return f"{a['k']}: {when}" + (f" = {byid[a['e']]['title']}" if a.get("e") else "")
 lines = ["# Prophecy links on the timeline", "", "Built by tools/build-data.py from db/prophecies.txt. Check each line; change the last column in db/prophecies.txt.", ""]
 for p in prophecies:
-    lines += [f"## {p['en']}", "", "| # | Step | Verses | Timeline link |", "|---|---|---|---|"]
+    lines += [f"## {p['en']}", "", f"Line ends: given at **{p['key'][0]}**, fulfilled at **{p['key'][1]}**", "", "| # | Step | Verses | Timeline link |", "|---|---|---|---|"]
     lines += [f"| {i} | {s['t']} | {s['r']} | {'; '.join(say(a) for a in s['at'])} |" for i, s in enumerate(p["steps"], 1)] + [""]
 (root / "PROPHECY_LINKS.md").write_text("\n".join(lines), encoding="utf-8")
 
