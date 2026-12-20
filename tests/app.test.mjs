@@ -176,3 +176,13 @@ test('every prophecy line has a start and an end, and a part still to come only 
   for (const [, id, i] of still) { const q = A.PROPHECIES.find(p => p.id === id); assert.equal(q?.status, 'partly', id); assert.ok(q.done != null && +i < 4, id); }
   for (const q of A.PROPHECIES) assert.ok(q.given != null && (q.done != null || q.status !== 'fulfilled'), q.id);
 });
+
+test('every prophecy step has a timeline link to a real event, year or future part', () => {
+  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson'];
+  for (const p of A.PROPHECIES) for (const s of p.steps) {
+    assert.ok(s.at && s.at.length, p.id + ' ' + s.t);
+    for (const a of s.at) { assert.ok(kinds.includes(a.k), s.t); if (a.e) assert.ok(ev.has(a.e), a.e); if (a.f != null) assert.ok(a.f >= 0 && a.f < 4 && a.y == null, s.t); if (a.y != null) assert.ok(['exact', 'about', 'disputed'].includes(a.c), s.t); }
+  }
+  const little = A.PROPHECIES.find(p => p.id === 'ramgoat').steps[4].at; // Antiochus is only a shadow; the Antichrist fulfils it
+  assert.deepEqual(little.map(a => a.k), ['shadow', 'fulfil']); assert.equal(little[0].e, 'antiochus'); assert.equal(little[1].f, 1);
+});

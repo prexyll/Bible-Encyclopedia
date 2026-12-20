@@ -11,8 +11,14 @@ Owner: Prexyll. Read PLAN.md before working.
   prophecy interpretation view (historicist/futurist/
   preterist/idealist) and agreed/debated. No date-setting
   for future Revelation events.
-- Books on timeline by approx. written date, distinct from
-  event time. All 66 books clickable.
+- ONE Bible row (owner, 2026-12-20): story parts on top, then Bible
+  events and the 66 books together. Each book = bar over the years
+  its story tells about + pen (✎) at its approx. WRITTEN date, dotted
+  line when written later. All 66 books clickable.
+- Every prophecy step has a timeline link (last column of
+  db/prophecies.txt): fulfil / part / shadow / age / given / lesson.
+  Antiochus = shadow only; Antichrist = fulfilment. Owner checks
+  PROPHECY_LINKS.md (built by tools/build-data.py).
 - Data: public-domain / CC-BY sources only, with credits.
   Never copy paid translations or paid dictionary text.
   Do not copy Adams chart artwork/text; build our own.

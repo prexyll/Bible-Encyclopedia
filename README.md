@@ -59,6 +59,7 @@ See [PLAN.md](PLAN.md) for the full plan, data sources and honesty rules.
 
 ## Status
 
-v8 (2026-12-19), on branch `review/v8-prophecy-graphics`, waiting for
-the owner to test. Still open: full Strong's dictionary, lesson text, explanations in Tagalog
-and Cebuano.
+v47 (2026-12-20), on branch `review/zoom-toggle-antiochus`, waiting for
+the owner to test: one Bible row (story, events, books with written date),
+prophecy steps linked to the timeline (see PROPHECY_LINKS.md), tap an era
+picture again to zoom back, Antiochus as a shadow only.

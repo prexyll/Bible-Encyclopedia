@@ -81,9 +81,9 @@ for n, line in enumerate((root / "db/prophecies.txt").read_text(encoding="utf-8"
                    lessons=[int(x) for x in lessons.split(",") if x], steps=[])
         prophecies.append(cur)
     elif line.startswith("- "):
-        title, refs, text, when = (p.strip() for p in line[2:].split("|"))
+        title, refs, text, when, link = (p.strip() for p in line[2:].split("|"))
         check_refs(refs, where)
-        cur["steps"].append(dict(t=title, r=refs, x=text, w=when))
+        cur["steps"].append(dict(t=title, r=refs, x=text, w=when, link=link, where=where))
     else:
         key, value = line.split(":", 1)
         need(key in ("en", "tl", "ceb", "sum", "view", "src"), f"{where}: unknown line")
@@ -102,6 +102,41 @@ for e in events:
     need(not e["prophecy"] or e["prophecy"] in ids, f"{where}: unknown prophecy")
     e["year"], e["end_year"] = int(e["year"]), int(e["end_year"]) if e["end_year"] else None
     need(e["year"] != 0, f"{where}: there is no year 0")
+
+# Each prophecy step points to where it happens on the timeline: a real event, a year, or a future part (no date set).
+FUTURE, KINDS, byid = "RTAK", ("given", "fulfil", "part", "shadow", "age", "lesson"), {e["id"]: e for e in events}
+for p in prophecies:
+    for s in p["steps"]:
+        where, at = s.pop("where"), []
+        for one in filter(None, (x.strip() for x in s.pop("link").split(";"))):
+            w = one.split()
+            need(len(w) in (2, 3) and w[1] in KINDS, f"{where}: cannot read link '{one}'")
+            if w[0] == "=":
+                need(len(w) == 3 and w[2] in byid, f"{where}: unknown event in '{one}'")
+                ev = byid[w[2]]; at.append(dict(y=ev["year"], c=ev["certainty"], k=w[1], e=w[2]))
+            elif w[0] in FUTURE:
+                need(len(w) == 2, f"{where}: a future part has no event yet '{one}'")
+                at.append(dict(f=FUTURE.index(w[0]), k=w[1]))
+            elif w[0] == "-":
+                at.append(dict(k=w[1]))
+            else:
+                y, _, c = w[0].partition(":")
+                need(re.fullmatch(r"-?\d+", y) and int(y) != 0 and c in ("exact", "about", "disputed"), f"{where}: cannot read year in '{one}'")
+                at.append(dict(y=int(y), c=c, k=w[1], **({"e": w[2]} if len(w) == 3 else {})))
+                need(len(w) == 2 or w[2] in byid, f"{where}: unknown event in '{one}'")
+            need(at[-1]["k"] != "lesson" or "y" not in at[-1] and "f" not in at[-1], f"{where}: a lesson has no timeline point")
+        need(at, f"{where}: every step needs a timeline link")
+        s["at"] = at
+
+# A list of every prophecy link, for the owner to check (rebuilt each time).
+def say(a):
+    when = ("Rapture", "Tribulation", "Second Coming", "Kingdom")[a["f"]] + ", no date" if "f" in a else (f"{-a['y']} BC" if a["y"] < 0 else f"AD {a['y']}") + f" ({a['c']})" if "y" in a else "no date"
+    return f"{a['k']}: {when}" + (f" = {byid[a['e']]['title']}" if a.get("e") else "")
+lines = ["# Prophecy links on the timeline", "", "Built by tools/build-data.py from db/prophecies.txt. Check each line; change the last column in db/prophecies.txt.", ""]
+for p in prophecies:
+    lines += [f"## {p['en']}", "", "| # | Step | Verses | Timeline link |", "|---|---|---|---|"]
+    lines += [f"| {i} | {s['t']} | {s['r']} | {'; '.join(say(a) for a in s['at'])} |" for i, s in enumerate(p["steps"], 1)] + [""]
+(root / "PROPHECY_LINKS.md").write_text("\n".join(lines), encoding="utf-8")
 
 write(root / "data/history.js",
       "// Built from db/ by tools/build-data.py. Do not edit here.\n"
@@ -124,6 +159,7 @@ create table event_place(event text,place int);
 create table prophecy(id text primary key,grp text,status text,year_given int,year_fulfilled int,
   title_en text,title_tl text,title_ceb text,summary text,other_views text,book_source text);
 create table prophecy_step(prophecy text,step int,title text,text text,fulfilment text,primary key(prophecy,step));
+create table prophecy_link(prophecy text,step int,kind text,year int,certainty text,future text,event text);
 create table prophecy_verse(prophecy text,step int,book int,chapter int,verse_from int,verse_to int);
 create table prophecy_lesson(prophecy text,lesson int);
 create table lesson(id integer primary key,number int,title text,topic text,verse_refs int,words int);
@@ -147,6 +183,7 @@ for p in prophecies:
     out.executemany("insert into prophecy_lesson values(?,?)", [(p["id"], n) for n in p["lessons"]])
     for i, s in enumerate(p["steps"], 1):
         out.execute("insert into prophecy_step values(?,?,?,?,?)", (p["id"], i, s["t"], s["x"], s["w"]))
+        out.executemany("insert into prophecy_link values(?,?,?,?,?,?,?)", [(p["id"], i, a["k"], a.get("y"), a.get("c"), "RTAK"[a["f"]] if "f" in a else None, a.get("e")) for a in s["at"]])
         out.executemany("insert into prophecy_verse values(?,?,?,?,?,?)", [(p["id"], i, *r) for r in check_refs(s["r"], p["id"])])
 
 
@@ -161,6 +198,6 @@ out.executemany("insert into strongs values(?,?,?,?,?)", js_const("strongs.js", 
 out.executemany("insert into cross_ref values(?,?)", [(a, b) for a, bs in js_const("xrefs.js", "MYSWORD_XREFS").items() for b in bs])
 out.executescript("create index cross_from on cross_ref(from_ref); create index event_year on event(year);")
 out.commit()
-for t in ("verse", "event", "person", "place", "prophecy", "prophecy_step", "prophecy_verse", "cross_ref", "lesson", "strongs"):
+for t in ("verse", "event", "person", "place", "prophecy", "prophecy_step", "prophecy_link", "prophecy_verse", "cross_ref", "lesson", "strongs"):
     print(f"{t:15}", out.execute(f"select count(*) from {t}").fetchone()[0])
 out.close()

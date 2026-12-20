@@ -62,6 +62,8 @@ The Millennium|Ang Milenyo
 Time of each book|Panahon sa matag basahon
 Times|Panahon
 Still future|Umaabot pa
+On the timeline|Sa linya sa panahon
+Prophecy that points here|Tagna nga nagtudlo dinhi
 Where these prophecies end|Asa matapos kining mga propesiya
 the Kingdom|Gingharian
 The years each book tells about|Mga tuig nga gisaysay sa basahon
