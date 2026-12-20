@@ -19,6 +19,11 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Prepare approved baseline worktrees for browser comparison
+        run: |
+          git fetch --no-tags origin a167aecc82943155b3c226380569873f5ce9cb19 9a12a3e99fdaada99312a2bae87cc6dbe14b96f6
+          git worktree add /tmp/bible-v87 a167aecc82943155b3c226380569873f5ce9cb19
+          git worktree add /tmp/bible-v99 9a12a3e99fdaada99312a2bae87cc6dbe14b96f6
       - name: Run existing browser regressions
         run: |
           node tests/browser.mjs
