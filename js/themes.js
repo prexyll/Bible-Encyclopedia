@@ -1,4 +1,4 @@
-// Colour settings only. Olive & Parchment is the default; Classic Dark preserves v87.
+// Colour settings only. Classic Dark is the default; Olive & Parchment remains selectable.
 const THEMES = {
   classic: { name: 'Classic Dark', scheme: 'dark', primary: '#1e2417', bg: '#1e2417', accent: '#d9b85c', panel: '#2a3120', p2: '#353e29', ink: '#f6efdb', mut: '#c9c2a8', gold: '#d9b85c', olive: '#8a9a5b', red: '#e08a7c', line: '#55603f' },
   olive: { name: 'Olive & Parchment', scheme: 'light', primary: '#344536', bg: '#F8F5ED', accent: '#B49A62', panel: '#efebdf', p2: '#e5dfcd', ink: '#263328', mut: '#53604e', gold: '#705b2c', olive: '#4d603d', red: '#9b3b30', line: '#a6ac98' },
@@ -17,10 +17,10 @@ if(document.head && document.createElement) {
   document.head.append(sheet);themeSheetReady=true;
 }
 function savedTheme() {
-  try { const id = localStorage.getItem('be-theme'); return Object.hasOwn(THEMES, id) ? id : 'olive'; } catch { return 'olive'; }
+  try { const id = localStorage.getItem('be-theme'); return Object.hasOwn(THEMES, id) ? id : 'classic'; } catch { return 'classic'; }
 }
 function applyTheme(id, save = false) {
-  if (!Object.hasOwn(THEMES, id)) id = 'olive';
+  if (!Object.hasOwn(THEMES, id)) id = 'classic';
   const theme = THEMES[id], root = document.documentElement;
   root.dataset.theme = id;
   if (!themeSheetReady) {
