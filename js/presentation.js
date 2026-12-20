@@ -1,0 +1,100 @@
+// Phase 4 presentation preview. Session-only, desktop only; never rewrites source lessons.
+const Presentation = (() => {
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false;
+  const available=()=>typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
+  const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
+  const stop=()=>{clearInterval(timer);timer=0;};
+  const visible=()=>root&&!root.hidden;
+  const textOnly=el=>el.textContent.replace(/\s+/g,' ').trim();
+  function chunks(text,limit=360){
+    const words=text.split(/\s+/),out=[];let part='';
+    for(const word of words){if(part&&(part+' '+word).length>limit){out.push(part);part='';}part+=(part?' ':'')+word;}
+    if(part)out.push(part);return out;
+  }
+  async function build(){
+    const page=document.querySelector('#view .page');if(!page)return [];
+    const title=textOnly(page.querySelector('h1')||page);
+    const result=[{title,html:'<h2>'+esc(title)+'</h2>',kind:'title'}];
+    const elements=[...page.querySelectorAll('h2,h3,.lpt,p,li')].filter(el=>!el.closest('nav,.controls,.bbar,.filters,.meta,.hint')&&textOnly(el));
+    const seen=new Set();
+    for(const el of elements){
+      if(el.closest('li')&&el.parentElement.closest('li'))continue;
+      const t=textOnly(el);if(!t||seen.has(el))continue;seen.add(el);
+      const heading=el.matches('h2,h3,.lpt');
+      for(const part of chunks(t,heading?260:420))result.push({title:heading?part:title,html:'<p>'+esc(part)+'</p>',kind:'point'});
+      const refs=[...el.querySelectorAll('a[data-ref]')].slice(0,4);
+      for(const a of refs){
+        const ref=refFromData(a.dataset.ref);
+        if(!ref?.b||!ref?.c)continue;
+        // The entire referenced passage is fetched, never summarized.
+        try{
+          const full=await verses(ref,'KJV',1000);
+          let current=[];
+          for(const v of full){
+            const next=[...current,v],length=next.reduce((n,x)=>n+x.t.length+12,0);
+            if(current.length&&length>450){result.push(verseSlide(ref,current));current=[];}
+            current.push(v);
+          }
+          if(current.length)result.push(verseSlide(ref,current));
+        }catch{result.push({title:refName(ref),html:'<p>Scripture is not available offline yet. Open the reference in the Bible first.</p>',kind:'verse'});}
+      }
+    }
+    return result;
+  }
+  function verseSlide(ref,items){
+    const html=items.map(v=>'<p><sup>'+v.c+':'+v.v+'</sup> '+esc(v.t)+'</p>').join('');
+    return {title:refName(ref)+' · KJV',html,kind:'verse',ref};
+  }
+  function show(){
+    if(!slides.length)return;
+    const slide=slides[index];paper.innerHTML='<h2>'+esc(slide.title)+'</h2>'+slide.html;
+    label.textContent=(index+1)+' / '+slides.length;
+    root.querySelector('[data-present-prev]').disabled=index===0;
+    root.querySelector('[data-present-next]').disabled=index===slides.length-1;
+    root.querySelector('[data-present-ref]').hidden=!slide.ref;
+    root.querySelector('[data-present-play]').textContent=timer?'Pause':'Play';
+  }
+  function move(delta){index=Math.max(0,Math.min(slides.length-1,index+delta));show();if(timer&&index===slides.length-1)stop();}
+  function close(keep=false){stop();if(root)root.hidden=true;document.body.classList.remove('presenting');resume=keep;document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);}
+  async function open(){
+    if(!available()||!isLesson())return;
+    origin=location.hash;resume=false;stop();root.hidden=false;document.body.classList.add('presenting');
+    paper.textContent='Preparing complete lesson and Scripture slides…';
+    slides=await build();index=0;
+    if(!slides.length){close();return;}show();root.querySelector('[data-present-close]').focus();
+  }
+  function play(){if(timer){stop();show();return;}timer=setInterval(()=>{if(index<slides.length-1)move(1);else{stop();show();}},seconds*1000);show();}
+  function init(){
+    if(!available())return;
+    root=document.createElement('section');root.id='presentation-overlay';root.hidden=true;root.setAttribute('aria-label','Lesson presentation');
+    root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
+    document.body.append(root);paper=root.querySelector('#presentation-paper');label=root.querySelector('#presentation-count');
+    const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
+    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');show();};
+    document.body.append(back);
+    root.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.hasAttribute('data-present-close'))close();
+      if(b.hasAttribute('data-present-prev'))move(-1);
+      if(b.hasAttribute('data-present-next'))move(1);
+      if(b.hasAttribute('data-present-play'))play();
+      if(b.hasAttribute('data-present-ref')){const r=slides[index].ref;if(r){close(true);location.hash=refUrl(r);}}
+    };
+    root.querySelector('[data-present-seconds]').onchange=e=>{seconds=Math.max(3,Math.min(300,+e.target.value||12));e.target.value=seconds;if(timer){stop();play();}};
+    document.addEventListener('keydown',e=>{if(!visible()||e.target.matches('input,select,textarea'))return;
+      if(e.key==='Escape'){e.preventDefault();close();}
+      if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();move(1);}
+      if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();move(-1);}
+    });
+    const sync=()=>{
+      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');show();}
+      const page=document.querySelector('#view .page');
+      launch.remove();if(isLesson()&&page){const h=page.querySelector('h1');if(h)h.after(launch);else page.prepend(launch);}
+    };
+    new MutationObserver(()=>{if(!visible())sync();}).observe(document.getElementById('view'),{childList:true,subtree:false});
+    addEventListener('hashchange',()=>{if(visible())close(true);setTimeout(sync,0);});
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  return {open,close};
+})();
