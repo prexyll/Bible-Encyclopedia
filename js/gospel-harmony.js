@@ -28,32 +28,34 @@ function gospelMarkEvent(index){
   if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
  });
 }
-// Locations are shown only where the passage identifies a place clearly.
-const GOSPEL_KNOWN_PLACES=[
- [/wedding at cana|nobleman.s son|royal official/i,'Cana of Galilee'],
- [/announcement to mary|rejection at nazareth/i,'Nazareth'],
- [/birth of jesus at bethlehem/i,'Bethlehem'],
- [/jesus and the samaritan woman|samaritan|jacob.s well/i,'Samaria'],
- [/bethesda/i,'Jerusalem (Bethesda)'],
- [/gethsemane/i,'Gethsemane, Jerusalem'],
- [/bethany/i,'Bethany'],
- [/jericho|zacchaeus|bartimaeus/i,'Jericho'],
- [/gennesaret/i,'Gennesaret'],
- [/bethsaida/i,'Bethsaida'],
- [/capernaum/i,'Capernaum'],
- [/jerusalem|temple cleansing|nicodemus/i,'Jerusalem']
+// Only link a Gospel topic to an explicitly corresponding existing Bible-map event.
+// Do not send unrelated topics to the generic map or imply a location for them.
+const GOSPEL_MAP_MATCHES=[
+ [/^birth of jesus at bethlehem$/i,'Jesus is born in Bethlehem'],
+ [/^flight (?:into|to) egypt$|^the family flees to egypt$/i,'The family flees to Egypt'],
+ [/^jesus at twelve years old$|^boy jesus (?:in|at) the temple$/i,'The boy Jesus goes to the Temple'],
+ [/^baptism of jesus$/i,'Jesus is baptized'],
+ [/^wedding at cana$/i,'Jesus teaches in Galilee'],
+ [/^jesus offers living water$|^jesus asks a samaritan woman for water$|^true worship in spirit and truth$/i,"Jesus at Jacob's well"],
+ [/^raising lazarus$/i,'Lazarus is raised'],
+ [/^jesus is crucified$|^jesus dies on the cross$/i,'The Cross and the empty tomb'],
+ [/^ascension witnessed from olivet$/i,'Jesus goes up to heaven']
 ];
-function gospelPlace(title){return GOSPEL_KNOWN_PLACES.find(([pattern])=>pattern.test(title))?.[1]||null;}
+function gospelMapRoute(title){
+ const match=GOSPEL_MAP_MATCHES.find(([pattern])=>pattern.test(title));
+ if(!match||typeof MAP_EVENTS==='undefined')return null;
+ const index=MAP_EVENTS.findIndex(event=>event.t===match[1]);
+ return index<0?null:'#/map/bible/'+(index+1);
+}
 function gospelEventPanel(index){
  gospelMarkEvent(index);
  const event=GOSPEL_HARMONY[index];if(!event)return;
  const [title,refs,note]=event;
  const references=refList(refs);
- const place=gospelPlace(title);
+ const mapRoute=gospelMapRoute(title);
  const html='<h2 class="gospel-sticky-title">'+(index+1)+'. '+esc(title)+'</h2>'+
    '<p>'+esc(note)+'</p>'+gospelChronologyNote(note)+
-   (place?'<p class="gospel-location"><strong>Location:</strong> '+esc(place)+'</p>':'<p class="hint">Location: not established from this event title.</p>')+
-   '<p><a class="btn" href="#/map">Open Bible Map</a></p>'+
+   (mapRoute?'<p><a class="btn" href="'+mapRoute+'">Show this event on Bible Map</a></p>':'')+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
    references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
