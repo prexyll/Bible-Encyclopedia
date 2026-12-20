@@ -64,11 +64,17 @@ function viewTime(el) {
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
   let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0, paintKey = '', miniWidth = 0;
   const lifetime = new AbortController();
+  let alive = true;
+  const pendingTimers = new Set();
+  const defer = (fn,ms) => {
+    const timer = setTimeout(()=>{pendingTimers.delete(timer);if(alive)fn();},ms);
+    pendingTimers.add(timer);return timer;
+  };
   const minK = () => (W - G) / SPAN, maxK = () => TL.scale === 'true' ? 60 : 24;
   const startK = () => minK() * Math.max(1, PHASES.length * (W < 700 ? 120 : 190) / (W - G));
   const clamp = () => { TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = Math.max(0, Math.min(SPAN - (W - G) / TL.k, TL.x)); };
   const X = y => G + (toU(y) - TL.x) * TL.k;
-  const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
+  const draw = () => { if(!alive)return; cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
   function size() {
     miniWidth = mini.clientWidth;
     const width = rows.clientWidth;
@@ -207,7 +213,7 @@ function viewTime(el) {
     return o.join('');
   }
   function paint() {
-    if (!el.isConnected || !W) return;
+    if (!alive || !stage.isConnected || !W) return;
     if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; paintKey = ''; }
     const nextKey = [W,rows.clientHeight,TL.k,TL.x,TL.sel,TL.year].join('|');
     if (nextKey === paintKey) return;
@@ -335,7 +341,7 @@ function viewTime(el) {
   function glide(v) {
     v = Math.max(-2.5, Math.min(2.5, v));
     let last = performance.now();
-    const go = now => { const dt = Math.min(40, now - last); last = now; const x = TL.x; TL.x -= v * dt / TL.k; clamp(); v *= Math.exp(-dt / 325); paint(); if (Math.abs(v) > .02 && TL.x !== x) anim = requestAnimationFrame(go); };
+    const go = now => { if(!alive)return; const dt = Math.min(40, now - last); last = now; const x = TL.x; TL.x -= v * dt / TL.k; clamp(); v *= Math.exp(-dt / 325); paint(); if (Math.abs(v) > .02 && TL.x !== x) anim = requestAnimationFrame(go); };
     cancelAnimationFrame(anim); anim = requestAnimationFrame(go);
   }
 
@@ -345,6 +351,7 @@ function viewTime(el) {
     if (calm()) ms = 0;
     const k0 = TL.k, v = (W - G) / 2, c0 = TL.x + v / k0, c1 = x + v / k, s = performance.now();
     const go = now => {
+      if(!alive)return;
       const p = ms ? Math.min(1, (now - s) / ms) : 1, e = 1 - (1 - p) ** 3; TL.k = k0 * (k / k0) ** e;
       const q = Math.abs(1 / k - 1 / k0) > 1e-9 ? (1 / TL.k - 1 / k0) / (1 / k - 1 / k0) : e; // keeps the target steady
       TL.x = c0 + (c1 - c0) * q - v / TL.k; clamp(); paint(); if (p < 1) anim = requestAnimationFrame(go);
@@ -374,7 +381,7 @@ function viewTime(el) {
       openPanel(`<h2>${ceb('All 66 books')}</h2><div class="seg"><button data-act="books:all" aria-pressed="${!byDate}">${ceb('Bible order')}</button><button data-act="books:date" aria-pressed="${byDate}">${ceb('Date order')}</button></div><p class="hint">Tap a book to find it on the timeline.${byDate ? ' The years are about when each book was written. Scholars differ on many of them.' : ''}</p>${byDate ? `<ol class="bydate">${list.map(({ b, i }) => `<li><button class="rowb" data-act="book:${i}"><b>${esc(bookName(i + 1))}</b><span>${bookYear(b[1])}</span></button></li>`).join('')}</ol>` : bookGrid('button', b => `data-act="book:${b - 1}"`)}`);
     }
     else if (kind === 'st') streamPanel(STREAMS[+id]);
-    else if (kind === 'pr') { const p = pById(id); openPanel(prophecyConnectionPanel(p)); setTimeout(() => { // move back until both the start and the end can be seen
+    else if (kind === 'pr') { const p = pById(id); openPanel(prophecyConnectionPanel(p)); defer(() => { // move back until both the start and the end can be seen
         if (TL.sel !== id || p.given == null || !el.isConnected) return; const e = Object.values(pEnds(p)).filter(y => y != null), a = Math.min(...e), b = Math.max(...e);
         if (X(a) < G - 1 || X(b) > W - 2) range(a, b, .12);
         const L = lay?.lanes.find(l => l.id === 'arcs'), top = rows.getBoundingClientRect().top, pn = $('#panel'), low = rows.getBoundingClientRect().bottom, sheet = getComputedStyle(pn).position === 'absolute', free = (sheet ? Math.min(pn.offsetParent.getBoundingClientRect().bottom - pn.offsetHeight, low) : low) - top;
@@ -521,8 +528,8 @@ function viewTime(el) {
   const unsel = () => { TL.sel = null; TL.year = null; draw(); };
   document.addEventListener('panelclosed', unsel);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size();
-  if (TL.goto) { const g = TL.goto; TL.goto = null; setTimeout(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
-  return () => { lifetime.abort(); closeGroup(); arcTargets.clear(); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
+  if (TL.goto) { const g = TL.goto; TL.goto = null; defer(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
+  return () => { alive=false;pendingTimers.forEach(clearTimeout);pendingTimers.clear();lifetime.abort(); closeGroup(); arcTargets.clear(); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
 }
 // Where each prophecy step lands on the timeline (from the links in db/prophecies.txt).
 const LINK_COL = { fulfil: '#f4dd94', part: '#b6cf86', shadow: '#e88a35', age: '#c9a4dc', future: '#7fb3d0', given: '#f6efdb', lesson: '#8c9672' };

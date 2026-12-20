@@ -68,6 +68,16 @@ try{
     if(await page.evaluate(()=>window.rootMutations)!==0)throw Error('Hover rebuilt timeline SVG');
     await page.evaluate(()=>window.testObserver.disconnect());
     if(await page.locator('#chart .arc-hover-name[hidden]').count())throw Error('Hover name not revealed');
+    await page.evaluate(()=>{
+      const chart=document.querySelector('#chart');window.detachedPaints=0;
+      window.detachedObserver=new MutationObserver(records=>{window.detachedPaints+=records.length;});
+      window.detachedObserver.observe(chart,{childList:true});
+      chart.querySelector('.arc').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+      location.hash='#/bible/43/3';
+    });
+    await page.locator('#text .vrow').first().waitFor();await page.waitForTimeout(250);
+    if(await page.evaluate(()=>window.detachedPaints)!==0)throw Error('Timeline kept painting after route exit');
+    await page.evaluate(()=>window.detachedObserver.disconnect());
     await page.goto('http://127.0.0.1:8765/#/study/theo/1');
     await page.locator('#back:not([hidden])').waitFor();
     const back=await page.locator('#back').boundingBox(),palette=await page.locator('#theme-toggle').boundingBox();

@@ -38,3 +38,5 @@ The workflow artifact contains raw trials, median summaries and screenshots. Fin
 The era header now creates SVG illustration DOM when an era is first visible, then reuses it. All original illustration strings and visual content remain unchanged; only hidden DOM creation is deferred. The landscape toolbar wraps the category row so that timeline controls stay reachable.
 
 Category checkbox changes update only the prophecy SVG lane when no selected connection has to be dismissed. Other timeline lanes and illustration nodes are retained; dismissing a hidden selection also refreshes its cross-lane guides. The browser suite checks Bible-lane DOM identity during category toggles.
+
+Route exit also cancels pending camera timers and prevents future animation/paint callbacks from writing to a detached timeline. A browser regression check opens a prophecy, immediately navigates to the Bible, and watches the old chart for unwanted mutations.
