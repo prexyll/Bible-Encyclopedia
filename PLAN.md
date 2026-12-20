@@ -247,7 +247,7 @@ No personal reading progress.
 No completion checkboxes.
 No login or accounts.
 
-Confirm the annual calendar boundary rule with the owner before implementation.
+Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library; verify permission to republish its exact schedule before importing it.
 
 PHASE 7 — COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
 
