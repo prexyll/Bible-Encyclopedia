@@ -167,3 +167,13 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .trb{cursor:pointer}.trb .hit{fill:transparent}.trb .tl{fill:#e08a7c}.trb.tp .tl{fill:#e8b04a}.trb.bw .tl{fill:#c9a4dc}.trb.ot .tl{fill:#8fa79a}
 #chart .trb text{fill:#f6efdb;font-weight:700;font-size:13px;paint-order:stroke;stroke:#1e2417;stroke-width:3px;stroke-linejoin:round}.trb:hover .tb,.trb.on .tb{filter:brightness(1.25)}.trb.on .tl{fill:#fff}
 .tryr{stroke:#f6efdb;stroke-width:1;stroke-dasharray:2 5;opacity:.28}.tryrt{fill:#cfc7ad;font-size:11px}
+/* the Baptist trail chart */
+.trailp .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#1d2316;margin:10px 0 18px}.trailsvg{display:block}
+.river{fill:none;stroke:url(#riv);stroke-width:10;stroke-linecap:round;opacity:.9}.rivt{fill:#f4dd94;font-size:13px;font-weight:700}
+.tcen{stroke:#ffffff14}.tcent{fill:var(--mut);font-size:11px}.branch{fill:none;stroke-width:3;opacity:.7}
+.tgrp{cursor:pointer}.tbar{opacity:.85}.thit{fill:transparent}.tgrp text{font-size:13px}.tgrp .tn{fill:#1e2417;font-weight:700}.tgrp .ty{fill:#2d3320}
+.tgrp:hover .tbar,.tgrp:focus .tbar,.tgrp.on .tbar{opacity:1;stroke:#fff;stroke-width:2}.tgrp:focus{outline:none}
+.drop{fill:#c43c2a;stroke:#1e2417;stroke-width:1}.tdot{fill:#f6efdb;stroke:#1e2417}
+.tleg{display:flex;flex-wrap:wrap;gap:16px;font-size:.92em;color:var(--mut)}.tleg .lg{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}.tleg .lg.drop{background:#c43c2a;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}.tleg .lg.dot{background:#f6efdb;border-radius:50%}
+.tchs{columns:2 280px;padding-left:22px}.tchs li{margin:4px 0;break-inside:avoid}
+#chart .x{}.tgrp.out .tn,.tgrp.out .ty{fill:#f6efdb;paint-order:stroke;stroke:#1d2316;stroke-width:3px;stroke-linejoin:round}
