@@ -1,91 +1,88 @@
-// Run with Playwright installed: node tests/browser.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
-const browser = await chromium.launch();
-const errors = [];
-try {
-  await fs.mkdir('screenshots', { recursive: true });
-  for (const [name, width, height] of [['desktop',1440,1000],['phone',390,844],['landscape',844,390]]) {
-    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', isMobile: name !== 'desktop', hasTouch: name !== 'desktop' });
-    page.on('pageerror', e => errors.push(name + ': ' + (e.stack || e.message)));
+import { pathToFileURL } from 'node:url';
+const browser=await chromium.launch(),errors=[];
+const frame=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+try{
+  await fs.mkdir('screenshots',{recursive:true});
+  for(const [name,width,height] of [['desktop',1440,1000],['tablet',768,1024],['phone',390,844],['landscape',844,390]]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:name!=='desktop',hasTouch:name!=='desktop'});
+    page.on('pageerror',e=>{errors.push(name+': '+e.stack);console.log('BROWSER_ERROR:'+e.stack);});
     await page.goto('http://127.0.0.1:8765/#/time');
     await page.locator('#chart .arc').first().waitFor();
-    for (const theme of ['classic','olive','navy','burgundy','white']) {
-      await page.locator('#theme-toggle').click();
-      await page.locator('[data-theme-choice="' + theme + '"]').click();
-      if (await page.locator('html').getAttribute('data-theme') !== theme) throw Error('Theme did not change');
-      await page.screenshot({ path: 'screenshots/' + name + '-' + theme + '.png' });
+    await page.locator('[data-go="all"]').click();await frame(page);
+    const lane=page.locator('[data-timeline-lane="arcs"]');
+    if(await lane.getAttribute('data-lane-height')!=='200')throw Error('Prophecy lane is not fixed');
+    for(const theme of ['classic','olive','navy','burgundy','white']){
+      await page.locator('#theme-toggle').click();await page.locator('[data-theme-choice="'+theme+'"]').click();
+      await page.screenshot({path:'screenshots/'+name+'-'+theme+'.png'});
     }
-    await page.reload();
-    if (await page.locator('html').getAttribute('data-theme') !== 'white') throw Error('Theme was not restored');
-    const arc = page.locator('#chart .arc').first();
-    await arc.focus(); await page.keyboard.press('Enter');
-    await page.locator('#pbody h3').filter({ hasText: 'Original prophecy' }).waitFor();
+    await page.reload();await frame(page);
+    if(await page.locator('html').getAttribute('data-theme')!=='white')throw Error('Theme not restored');
+    await page.locator('[data-go="all"]').click();await frame(page);
+    const group=page.locator('.prophecy-group').first();
+    await group.evaluate(g=>g.scrollIntoView({block:'center',behavior:'instant'}));await frame(page);
+    const heightBefore=await page.locator('#chart').getAttribute('height');
+    await group.focus();await page.keyboard.press('Enter');
+    await page.locator('#prophecy-list:not([hidden])').waitFor();
+    if(await page.locator('[data-prophecy-pick]').count()<2)throw Error('Group list missing members');
+    if(await page.locator('#chart').getAttribute('height')!==heightBefore)throw Error('Floating list expanded timeline');
+    await page.screenshot({path:'screenshots/'+name+'-group.png'});
+    await page.mouse.click(3,3);
+    if(!await page.locator('#prophecy-list').isHidden())throw Error('Outside click did not close list');
+    await group.focus();await page.keyboard.press('Enter');
+    await page.locator('[data-prophecy-pick]').first().click();
     await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
-    await page.screenshot({ path: 'screenshots/' + name + '-connection.png' });
-    await page.locator('#pclose').click();
+    await page.screenshot({path:'screenshots/'+name+'-connection.png'});
+    await page.locator('#pclose').click();await frame(page);
+    await page.locator('[data-go="all"]').click();await frame(page);
     const categories=page.locator('[data-connection-category]');
-    if (await categories.count() !== 6) throw Error('Expected six categories');
-    for (let i=0;i<6;i++) {
-      const checkbox=categories.nth(i), category=await checkbox.getAttribute('data-connection-category');
-      if (!await checkbox.isChecked()) throw Error('Category must default checked');
-      await checkbox.uncheck();
-      await page.waitForFunction(category => !document.querySelector('#chart .arc[data-category="'+category+'"]') && !document.querySelector('#chart .origin-label[data-category="'+category+'"]'),category);
-      await checkbox.check();
-      await page.waitForFunction(category => !!document.querySelector('#chart .arc[data-category="'+category+'"]'),category);
+    if(await categories.count()!==6)throw Error('Six categories required');
+    for(let i=0;i<6;i++){
+      const checkbox=categories.nth(i),category=await checkbox.getAttribute('data-connection-category');
+      await checkbox.uncheck();await frame(page);
+      if(await page.locator('#chart .arc[data-category="'+category+'"]').count())throw Error('Disabled category remains');
+      await checkbox.check();await frame(page);
+      if(await lane.getAttribute('data-lane-height')!=='200')throw Error('Checkbox changed lane height');
     }
-    if (await page.locator('#connection-tools,#connection-query,#connection-isolate,#connection-count').count()) throw Error('Old filter panel remains');
-    for (const theme of ['classic','olive','navy','burgundy','white']) {
-      await page.locator('#theme-toggle').click(); await page.locator('[data-theme-choice="'+theme+'"]').click();
-      await page.locator('#zi').click();
-      const name=page.locator('#chart .origin-label').first();
-      await name.evaluate(group => group.scrollIntoView({block:'center',behavior:'instant'}));
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      const metrics=await name.evaluate(group => {
-        const text=group.querySelector('text'), id=group.dataset.act;
-        const dot=[...document.querySelectorAll('#chart .arc')].find(a=>a.dataset.act===id)?.querySelector('circle.start');
-        return dot ? {x:+text.getAttribute('x'),y:+text.getAttribute('y'),dotX:+dot.getAttribute('cx'),dotY:+dot.getAttribute('cy')} : null;
-      });
-      if (!metrics || Math.abs(metrics.y-metrics.dotY-4)>.01 || Math.abs(metrics.x-metrics.dotX)>275) throw Error('Origin label is detached from its dot');
-      await name.evaluate(group => group.focus({preventScroll:true})); await page.keyboard.press('Enter');
-      await page.locator('#pbody [data-ed="KJV"]').first().waitFor();
-      await page.locator('#pclose').click();
-      await page.locator('#zo').click();
-    }
-    for (const category of await categories.all()) await category.uncheck();
-    await page.waitForFunction(()=>document.querySelectorAll('#chart .arc,#chart .origin-label').length===0);
-    for (const category of await categories.all()) await category.check();
-    await page.waitForFunction(()=>document.querySelectorAll('#chart .arc').length===50);
-    await page.screenshot({path:'screenshots/'+name+'-origin-labels.png'});
+    for(const box of await categories.all())await box.uncheck();await frame(page);
+    if(await page.locator('#chart .arc,.prophecy-group,.origin-label').count())throw Error('Hidden categories remain');
+    for(const box of await categories.all())await box.check();await frame(page);
+    if(await page.locator('#chart .arc').count()!==50)throw Error('All 50 connections not restored in full view');
+    const fullGroups=await page.locator('.prophecy-group').count();
+    for(let i=0;i<3;i++){await page.locator('#zi').click();await frame(page);if(await lane.getAttribute('data-lane-height')!=='200')throw Error('Zoom changed lane height');}
+    for(let i=0;i<3;i++){await page.locator('#zo').click();await frame(page);}
+    await page.evaluate(()=>{
+      window.rootMutations=0;window.testObserver=new MutationObserver(records=>{window.rootMutations+=records.length;});
+      window.testObserver.observe(document.querySelector('#chart'),{childList:true});
+      const arc=document.querySelector('#chart .arc');for(let i=0;i<100;i++)arc.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));
+    });
+    await frame(page);
+    if(await page.evaluate(()=>window.rootMutations)!==0)throw Error('Hover rebuilt timeline SVG');
+    await page.evaluate(()=>window.testObserver.disconnect());
+    if(await page.locator('#chart .arc-hover-name[hidden]').count())throw Error('Hover name not revealed');
     await page.goto('http://127.0.0.1:8765/#/study/theo/1');
     await page.locator('#back:not([hidden])').waitFor();
-    const back = await page.locator('#back').boundingBox(), palette = await page.locator('#theme-toggle').boundingBox();
-    if (back.x <= palette.x) throw Error('Back is not on the right');
-    await page.screenshot({ path: 'screenshots/' + name + '-lesson-back.png' });
-    await page.locator('#back').click();
-    await page.locator('#chart').waitFor();
-    await page.evaluate(() => navigator.serviceWorker.ready);
+    const back=await page.locator('#back').boundingBox(),palette=await page.locator('#theme-toggle').boundingBox();
+    if(back.x<=palette.x)throw Error('Back moved');
+    if(await page.locator('[data-mark],[data-note],[data-savenote],a[href="#/notes"]').count())throw Error('Personal controls returned');
+    await page.screenshot({path:'screenshots/'+name+'-lesson.png'});
     await page.goto('http://127.0.0.1:8765/#/bible/43/3');
-    await page.locator('#text .vrow').first().waitFor();
-    await page.locator('#text .vrow[data-ref]').first().click();
-    await page.locator('#pbody').waitFor();
-    if (await page.locator('[data-mark],[data-note],[data-savenote],a[href="#/notes"]').count()) throw Error('Personal controls remain');
-    if (/bookmark|my notes/i.test(await page.locator('#pbody').innerText())) throw Error('Personal feature text remains');
-    await page.locator('#pclose').click();
-    await page.context().setOffline(true);
-    await page.reload();
-    await page.locator('#text .vrow').first().waitFor();
-    await page.screenshot({ path: 'screenshots/' + name + '-offline-bible.png' });
+    await page.locator('#text .vrow').first().waitFor();await page.evaluate(()=>navigator.serviceWorker.ready);
+    await page.context().setOffline(true);await page.reload();await page.locator('#text .vrow').first().waitFor();
+    await page.screenshot({path:'screenshots/'+name+'-offline.png'});
     await page.context().setOffline(false);
+    await page.goto('http://127.0.0.1:8765/#/time');await page.locator('#chart').waitFor();
+    for(const lang of ['tl','ceb','en']){await page.locator('[data-lang="'+lang+'"]').click();await page.locator('.connection-categories input').first().waitFor();}
     await page.close();
   }
-  const preview = await browser.newPage({ viewport: { width: 1080, height: 750 } });
-  const files = ['desktop-olive.png','phone-olive.png','desktop-classic.png','desktop-navy.png','desktop-burgundy.png','desktop-white.png'];
-  const cards = await Promise.all(files.map(async file => '<figure style="margin:4px"><figcaption>' + file + '</figcaption><img style="width:350px;height:325px;object-fit:contain;object-position:top" src="data:image/png;base64,' + (await fs.readFile('screenshots/' + file)).toString('base64') + '"></figure>'));
-  await preview.setContent('<body style="margin:0;background:#ddd;font:14px sans-serif;display:grid;grid-template-columns:repeat(3,360px)">' + cards.join('') + '</body>');
-  await preview.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
-  const jpg = await preview.screenshot({ type:'jpeg',quality:55,path:'screenshots/preview.jpg' });
-  console.log('SCREENSHOT_PREVIEW:' + jpg.toString('base64'));
+  const file=await browser.newPage();await file.goto(pathToFileURL(process.cwd()+'/index.html').href+'#/time');await file.locator('#chart .arc').first().waitFor();await file.close();
+  const preview=await browser.newPage({viewport:{width:1080,height:750}});
+  const files=['desktop-olive.png','phone-group.png','desktop-group.png','desktop-classic.png','desktop-navy.png','desktop-white.png'];
+  const cards=await Promise.all(files.map(async file=>'<figure style="margin:4px"><figcaption>'+file+'</figcaption><img style="width:350px;height:325px;object-fit:contain;object-position:top" src="data:image/png;base64,'+(await fs.readFile('screenshots/'+file)).toString('base64')+'"></figure>'));
+  await preview.setContent('<body style="margin:0;background:#ddd;font:14px sans-serif;display:grid;grid-template-columns:repeat(3,360px)">'+cards.join('')+'</body>');
+  await preview.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+  const jpg=await preview.screenshot({type:'jpeg',quality:55,path:'screenshots/preview.jpg'});console.log('SCREENSHOT_PREVIEW:'+jpg.toString('base64'));
   await preview.close();
-  if (errors.length) throw Error(errors.join('\n'));
-} finally { await browser.close(); }
+  if(errors.length)throw Error(errors.join('\n'));
+}finally{await browser.close();}

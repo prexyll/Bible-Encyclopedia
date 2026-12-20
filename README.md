@@ -66,3 +66,9 @@ picture again to zoom back, Antiochus as a shadow only.
 ## Theme and prophecy development branch
 
 See [THEME_PROPHECY_DEVELOPMENT.md](THEME_PROPHECY_DEVELOPMENT.md) for the five colour themes, interactive connection details, regression checks, limitations and Windows worktree commands. Olive & Parchment is the default; Classic Dark preserves the original colours. Colored category checkboxes, origin-side prophecy labels and the Back button at the right of the shared header are included. This branch is for owner review and has not been approved for deployment.
+
+## Compact prophecy groups and performance
+
+The prophecy lane stays 200px high. Click a numbered origin group to open its floating list, or hover a connection to read its name. Zoom reveals individual names where they fit. Six category checkboxes remain; notes, bookmarks and the old filter panel remain removed.
+
+See [COMPACT_PROPHECY_PERFORMANCE.md](COMPACT_PROPHECY_PERFORMANCE.md) for verification and benchmark methodology. GitHub Actions runs all regression tests, responsive screenshots and a three-version performance comparison.

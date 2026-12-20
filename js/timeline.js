@@ -58,16 +58,26 @@ function viewTime(el) {
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
     ${connectionTools()}
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
+  <div id="prophecy-list" class="prophecy-popover" role="dialog" aria-label="${esc(ct('choose'))}" hidden><div class="row between"><b>${esc(ct('choose'))}</b><button class="btn" data-group-close aria-label="${esc(ct('close'))}">×</button></div><div class="prophecy-choices"></div></div>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
-  let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0;
+  let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0, paintKey = '', miniWidth = 0;
+  const lifetime = new AbortController();
   const minK = () => (W - G) / SPAN, maxK = () => TL.scale === 'true' ? 60 : 24;
   const startK = () => minK() * Math.max(1, PHASES.length * (W < 700 ? 120 : 190) / (W - G));
   const clamp = () => { TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = Math.max(0, Math.min(SPAN - (W - G) / TL.k, TL.x)); };
   const X = y => G + (toU(y) - TL.x) * TL.k;
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
-  function size() { const full = W && TL.k <= minK() * 1.02; W = rows.clientWidth; G = W < 700 ? 58 : 92; if (!TL.k) TL.k = startK(); else if (full) TL.k = minK(); lay = null; clamp(); draw(); }
+  function size() {
+    miniWidth = mini.clientWidth;
+    const width = rows.clientWidth;
+    if (width === W) { draw(); return; }
+    const full = W && TL.k <= minK()*1.02;
+    W = width; G = W<700 ? 58 : 92;
+    if(!TL.k) TL.k=startK(); else if(full)TL.k=minK();
+    lay=null;clamp();draw();
+  }
 
   // Pack labels into rows; what does not fit becomes one "+n" chip.
   function pack(items, max) {
@@ -98,8 +108,7 @@ function viewTime(el) {
         for (let t = tags.at(-1); t && t.k === g.k && t.x + t.w / 2 + 4 > g.x - g.w / 2; t = tags.at(-1)) { tags.pop(); g = { list: [...t.list, ...g.list], fut: g.fut, k: g.k }; name(g); }
         tags.push(g);
       }
-      const originLabels = connectionLabels(arcs.map(e => ({ id:e.q.id, a:e.a, b:e.b, name:pTitle(e.q), group:e.q.group })), 0, SPAN * k, 125, TL.sel, Math.min(260,W - G - 32));
-      lane('arcs', LAYERS.arcs, Math.max(150,...originLabels.map(label => label.y + 8)), { arcs, tags, originLabels });
+      lane('arcs', LAYERS.arcs, 200, { arcs, tags });
     }
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
@@ -164,7 +173,10 @@ function viewTime(el) {
   }
   function paint() {
     if (!el.isConnected || !W) return;
-    if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; }
+    if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; paintKey = ''; }
+    const nextKey = [W,rows.clientHeight,TL.k,TL.x,TL.sel,TL.year].join('|');
+    if (nextKey === paintKey) return;
+    paintKey = nextKey; closeGroup();
     const sx = TL.x * TL.k - G, vis = (a, b) => b - sx > G - 4 && a - sx < W, o = [], cx = X(crossYear());
     const H = Math.max(lay.h, rows.clientHeight); // whole column, so year lines reach the bottom
     chart.setAttribute('width', W); chart.setAttribute('height', H);
@@ -177,9 +189,9 @@ function viewTime(el) {
     for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : '#f4dd94'}"/>`); }
     lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
     for (const L of lay.lanes) {
-      o.push(`<g transform="translate(0 ${L.y})">`);
+      o.push(`<g data-timeline-lane="${L.id}" data-lane-height="${L.h}" transform="translate(0 ${L.y})">`);
       if (L.arcs) {
-        const BASE = 125; // labels and starting dots occupy dedicated rows below the clean curves
+        const BASE = 125; // fixed curve baseline; compact labels never change lane height
         // A line never leaves the screen without an end: at the edge it lands on an arrow.
         const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };
         const dot = (x, col, kind, y = BASE) => {
@@ -190,8 +202,8 @@ function viewTime(el) {
         const on = L.arcs.find(e => e.q.id === TL.sel);
         for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {
           const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = c != null; // the part still to come is always shown, dashed if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
-          const label = L.originLabels.find(label => label.id === q.id), startY = label && !far0(a) ? label.dotY : BASE;
-          const d = (startY !== BASE ? `M${at(a)},${startY} L${at(a)},${BASE} ` : '') + curve(at(a), at(b));
+          if (!vis(Math.min(a,b),Math.max(a,b,c ?? a))) continue;
+          const startY = BASE, d = curve(at(a),at(b));
           o.push(`<g tabindex="0" role="button" aria-label="${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}" data-category="${q.group}" class="arc${me ? ' on' : on ? ' dim' : ''}" data-act="pr:${q.id}"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me ? '' : 'tl'}" d="${curve(at(b), at(c))}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start', startY)}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future') : ''}</g>`);
         }
         if (on) { // each step lands where it happens: gold fulfilled, green in part, orange a shadow only, blue still to come
@@ -202,13 +214,12 @@ function viewTime(el) {
             o.push(`<path class="lk" d="${curve(at(on.a), at(x))}" style="stroke:${LINK_COL[kd]}" ${kd === 'fulfil' ? '' : `stroke-dasharray="${kd === 'age' ? '2 4' : '7 4'}"`}/><circle class="lkd" cx="${at(x)}" cy="${BASE}" r="4.5" style="fill:${LINK_COL[kd]}"/>`);
           }
         }
-        // Names sit beside the starting dot, never on the curved part of a connection.
-        for (const label of L.originLabels) {
-          const x = label.x - sx, dotX = label.dotX - sx;
-          if (dotX < G - 1 || dotX > W - 2) continue;
-          const width = label.box[1] - label.box[0];
-          o.push(`<g data-category="${label.group}" class="origin-label${label.id === TL.sel ? ' on' : ''}" data-act="pr:${label.id}" tabindex="0" role="button" aria-label="${esc(label.name)}"><title>${esc(label.name)}</title><rect class="origin-label-bg" x="${x - 2}" y="${label.y - 17}" width="${width + 4}" height="22" rx="2"/><text class="atx arc-label${label.id === TL.sel ? ' on' : ''}" x="${x}" y="${label.y}" text-anchor="start" data-act="pr:${label.id}" style="fill:${GCOL[label.group]}">${esc(label.text)}</text></g>`);
+        const groups = compactConnectionGroups(L.arcs.map(e => ({id:e.q.id,a:e.a-sx,name:pTitle(e.q),origin:givenRef(e.q),group:e.q.group})),G+4,W-8,BASE,ct('prophecies'));
+        for (const group of groups) {
+          const single = group.items.length === 1, item = group.items[0], action = single ? 'pr:'+item.id : 'pg:'+group.items.map(i=>i.id).join(',');
+          o.push(`<g class="${single ? 'origin-label' : 'prophecy-group'}" data-act="${action}" data-category="${single ? item.group : 'mixed'}" tabindex="0" role="button" aria-haspopup="${single ? 'false' : 'dialog'}" aria-label="${esc(group.name)}"><title>${esc(group.items.map(i=>i.name+' · '+i.origin).join('; '))}</title><rect class="origin-label-bg" x="${group.x}" y="${group.y-18}" width="${group.w}" height="24" rx="4"/><text class="atx arc-label" x="${group.x+8}" y="${group.y}" data-act="${action}" style="fill:${single ? GCOL[item.group] : 'var(--ink)'}">${esc(group.text)}</text></g>`);
         }
+        o.push('<g class="arc-hover-name" hidden pointer-events="none"><rect rx="3"/><text class="atx"></text></g>');
         const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W);
         if (later.length) { const s = `+${later.length} ›`, w = s.length * 6.7 + 16; o.push(`<g class="endt" data-act="ends:${later.map(e => e.q.id).join(',')}" tabindex="0" role="button" aria-label="${later.length} prophecies end later" transform="translate(${W - w - 4} 2)"><rect width="${w}" height="20" rx="10"/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`); }
       }
@@ -262,6 +273,7 @@ function viewTime(el) {
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs>${[['sl', '#e08a7c'], ['tp', '#e8b04a'], ['bw', '#c9a4dc'], ['ot', '#8fa79a']].map(([g, c]) => `<linearGradient id="tg-${g}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".35" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity=".08"/></linearGradient>`).join('')}<pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });
+    cacheArcTargets();
     paintHead(cx); paintMini(); crumbs(); paintSides();
   }
   const eraHeight = () => innerHeight < 600 ? 44 : 84;
@@ -291,8 +303,11 @@ function viewTime(el) {
     $('#ticks').innerHTML = tk.join('');
   }
   const f_w = s => s.length * 8 + 10;
+  let miniKey = '';
   function paintMini() {
-    const w = mini.clientWidth, m = u => u / SPAN * w;
+    const w = miniWidth || W, m = u => u / SPAN * w, key = [w,TL.scale,crossYear()].join();
+    if (key === miniKey) { const win = $('.win',mini); if(win) {win.setAttribute('x',m(TL.x));win.setAttribute('width',Math.max(6,m((W-G)/TL.k)));} return; }
+    miniKey = key;
     mini.innerHTML = PHASES.map((f, i) => `<rect x="${m(toU(f[1]))}" width="${m(toU(f[2])) - m(toU(f[1])) - 1}" height="22" fill="${i >= FUT ? '#c9a94e' : i % 2 ? '#55603f' : '#414a30'}"/>`).join('') +
       HISTORY.map(e => `<rect x="${m(toU(evYear(e)))}" y="5" width="1.5" height="12" fill="${LCOL[e.layer]}"/>`).join('') + `<rect class="cxm" x="${m(toU(crossYear())) - 1}" width="3" height="22"/><rect class="win" x="${m(TL.x)}" width="${Math.max(6, m((W - G) / TL.k))}" height="22" rx="3"/>`;
   }
@@ -345,7 +360,7 @@ function viewTime(el) {
 
   // details
   const act = a => {
-    const i = a.indexOf(':'), kind = a.slice(0, i), id = a.slice(i + 1); if (kind === 'read') { location.hash = '#/bible/' + id; return; } TL.sel = kind === 'pr' ? id : a; TL.year = null;
+    const i = a.indexOf(':'), kind = a.slice(0, i), id = a.slice(i + 1); if (kind === 'pg') { showGroup(id.split(',')); return; } if (kind === 'read') { location.hash = '#/bible/' + id; return; } TL.sel = kind === 'pr' ? id : a; TL.year = null;
     if (kind === 'ev') eventPanel(HISTORY.find(e => e.id === id));
     else if (kind === 'book') bookPanel(+id);
     else if (kind === 'ch') storyPanel(+id);
@@ -379,15 +394,67 @@ function viewTime(el) {
   };
   $('#panel').onclick = e => { const a = e.target.closest('[data-act]'); if (a) { act(a.dataset.act); const m = a.dataset.act.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); } };
 
-  const hoverArc = target => {
-    const hit = target?.closest?.('[data-act^="pr:"]'), id = hit?.dataset.act;
-    stage.classList.toggle('arc-hover', !!id);
-    $$('.arc,.arc-label,.origin-label', stage).forEach(n => n.classList.toggle('hover', !!id && n.dataset.act === id));
+  const popover = $('#prophecy-list',el);
+  let groupTrigger = null, hovered = null, arcTargets = new Map();
+  function closeGroup(focus = false) {
+    if (!popover || popover.hidden) return;
+    popover.hidden = true; $('.prophecy-choices',popover).replaceChildren();
+    if (focus && groupTrigger?.isConnected) groupTrigger.focus({preventScroll:true});
+    groupTrigger = null;
+  }
+  function showGroup(ids) {
+    const candidates = ids.map(pById).filter(p=>p && connectionMatches(p));
+    if (!candidates.length) return;
+    groupTrigger = $$('.prophecy-group',stage).find(g=>g.dataset.act === 'pg:'+ids.join(','));
+    $('.prophecy-choices',popover).innerHTML = candidates.map(p=>`<button type="button" class="rowb" data-prophecy-pick="${p.id}"><b>${esc(pTitle(p))}</b><span>${esc(givenRef(p))}</span></button>`).join('');
+    popover.hidden = false;
+    const bounds = groupTrigger?.getBoundingClientRect() || {left:G,top:100,bottom:124};
+    const width = Math.min(340,innerWidth-24);
+    popover.style.width = width+'px';
+    popover.style.left = Math.max(12,Math.min(innerWidth-width-12,bounds.left))+'px';
+    popover.style.top = Math.max(12,Math.min(innerHeight-popover.offsetHeight-12,bounds.bottom+6))+'px';
+    $('[data-prophecy-pick]',popover)?.focus({preventScroll:true});
+  }
+  popover.onclick = e => {
+    const pick = e.target.closest('[data-prophecy-pick]');
+    if (pick) { const id = pick.dataset.prophecyPick; closeGroup(); act('pr:'+id); }
+    else if(e.target.closest('[data-group-close]')) closeGroup(true);
   };
-  stage.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') hoverArc(e.target); });
-  stage.addEventListener('pointerleave', () => hoverArc(null));
-  stage.addEventListener('focusin', e => hoverArc(e.target));
-  stage.addEventListener('focusout', e => hoverArc(e.relatedTarget));
+  document.addEventListener('pointerdown',e=>{ if(!popover.contains(e.target) && !e.target.closest?.('.prophecy-group')) closeGroup(); },{signal:lifetime.signal});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && !popover.hidden) {e.preventDefault();closeGroup(true);}},{signal:lifetime.signal});
+  rows.addEventListener('scroll',()=>{closeGroup();hoverArc(null);},{passive:true,signal:lifetime.signal});
+  function cacheArcTargets() {
+    arcTargets = new Map(); hovered = null; stage.classList.remove('arc-hover');
+    $$('.arc,.arc-label,.origin-label',stage).forEach(node=>{
+      const id = node.dataset.act;
+      if (!id?.startsWith('pr:')) return;
+      if (!arcTargets.has(id)) arcTargets.set(id,[]);
+      arcTargets.get(id).push(node);
+    });
+  }
+  const hoverArc = target => {
+    const id = target?.closest?.('[data-act^="pr:"]')?.dataset.act || null;
+    if (id === hovered) return;
+    for (const node of arcTargets.get(hovered) || []) node.classList.remove('hover');
+    hovered = id;
+    for (const node of arcTargets.get(id) || []) node.classList.add('hover');
+    stage.classList.toggle('arc-hover',!!id);
+    const tip = $('.arc-hover-name',chart); if (!tip) return;
+    tip.toggleAttribute('hidden',!id); if(!id) return;
+    const p = pById(id.slice(3)), arc = (arcTargets.get(id)||[]).find(n=>n.classList.contains('arc')), dot = arc?.querySelector('circle.start');
+    if(!p) {tip.setAttribute('hidden','');return;}
+    const name = pTitle(p), width = Math.min(W-G-20,name.length*8+16), x = Math.max(G+8,Math.min(W-width-8,(dot ? +dot.getAttribute('cx') : G)+10));
+    const text = $('text',tip), rect = $('rect',tip);
+    const max = Math.max(8,Math.floor((width-12)/8)), lines = [];
+    for(let at=0;at<name.length;at+=max) lines.push(name.slice(at,at+max));
+    text.replaceChildren(...lines.map((line,i)=>{const span=document.createElementNS('http://www.w3.org/2000/svg','tspan');span.textContent=line;span.setAttribute('x',x+6);span.setAttribute('dy',i?'18':'0');return span;}));
+    text.setAttribute('x',x+6);text.setAttribute('y',145);
+    rect.setAttribute('x',x);rect.setAttribute('y',128);rect.setAttribute('width',width);rect.setAttribute('height',Math.max(24,lines.length*18+6));
+  };
+  stage.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')hoverArc(e.target);},{signal:lifetime.signal});
+  stage.addEventListener('pointerleave',()=>hoverArc(null),{signal:lifetime.signal});
+  stage.addEventListener('focusin',e=>hoverArc(e.target),{signal:lifetime.signal});
+  stage.addEventListener('focusout',e=>hoverArc(e.relatedTarget),{signal:lifetime.signal});
 
   $('.connection-categories', el).onchange = e => {
     const key = e.target.dataset.connectionCategory;
@@ -405,7 +472,7 @@ function viewTime(el) {
   };
   stage.onpointermove = e => {
     const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.pointerType === 'mouse' ? e.clientY - p.y : 0;
-    if (pts.size === 1) { moved += Math.abs(dx) + Math.abs(dy); const dt = Math.max(1, e.timeStamp - velT); vel = vel * .6 + dx / dt * .4; velT = e.timeStamp; if (moved > 5) { rows.scrollTop -= dy; if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId); TL.x -= dx / TL.k; clamp(); draw(); } }
+    if (pts.size === 1) { moved += Math.abs(dx) + Math.abs(dy); const dt = Math.max(1, e.timeStamp - velT); vel = vel * .6 + dx / dt * .4; velT = e.timeStamp; if (moved > 5) { rows.scrollTop -= dy; if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId); if (Math.abs(dx) > .1) { TL.x -= dx / TL.k; clamp(); draw(); } } }
     p.x = e.clientX; p.y = e.clientY;
     if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), px = (a.x + b.x) / 2 - stage.getBoundingClientRect().left, u = TL.x + (px - G) / TL.k; if (pinch) TL.k *= d / pinch; pinch = d; TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = u - (px - G) / TL.k; clamp(); draw(); }
   };
@@ -445,7 +512,7 @@ function viewTime(el) {
   document.addEventListener('panelclosed', unsel);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size();
   if (TL.goto) { const g = TL.goto; TL.goto = null; setTimeout(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
-  return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
+  return () => { lifetime.abort(); closeGroup(); arcTargets.clear(); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
 }
 // Where each prophecy step lands on the timeline (from the links in db/prophecies.txt).
 const LINK_COL = { fulfil: '#f4dd94', part: '#b6cf86', shadow: '#e88a35', age: '#c9a4dc', future: '#7fb3d0', given: '#f6efdb', lesson: '#8c9672' };

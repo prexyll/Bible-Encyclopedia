@@ -47,6 +47,50 @@ function prophecyConnectionPanel(p) {
       s.at.map(a => { const event = a.e && HISTORY.find(e => e.id === a.e); return '<p class="meta">' + esc(LINK_NAME[linkKind(a)]) + ' · ' + esc(linkWhen(a)) + '</p>' + (event ? '<button class="chip" data-act="ev:' + esc(event.id) + '">' + esc(event.title) + '</button><p>' + esc(event.text) + '</p>' : ''); }).join('') +
       quote(s.r) + '</section>').join('') +
     (p.src ? '<h3>' + ct('sources') + '</h3><p class="hint">' + esc(p.src) + '</p>' : '') +
-    '<h3>' + ct('related') + '</h3>' + PROPHECIES.filter(q => q.id !== p.id && q.steps.some(s => s.at.some(a => a.e && p.steps.some(ps => ps.at.some(pa => pa.e === a.e))))).map(q => '<button class="chip" data-act="pr:' + esc(q.id) + '">' + esc(pTitle(q)) + '</button>').join('') +
+    '<h3>' + ct('related') + '</h3>' + relatedProphecies(p).map(q => '<button class="chip" data-act="pr:' + esc(q.id) + '">' + esc(pTitle(q)) + '</button>').join('') +
     '<a class="btn main" href="#/prophecy/' + esc(p.id) + '">' + ct('drawing') + '</a>';
+}
+
+// Compact groups use actual given-year positions in screen pixels. Nearby labels merge;
+// their arcs and endpoint coordinates are never moved by grouping.
+function compactConnectionGroups(items, left, right, base = 125, noun = 'prophecies') {
+  const out = [], room = right - left - 8;
+  if (room < 32) return out;
+  const describe = g => {
+    g.name = g.items.length === 1 ? g.items[0].name : g.items.length + ' ' + noun;
+    const max = Math.max(2,Math.floor((Math.min(240,room)-16)/8));
+    g.text = g.name.length > max ? g.name.slice(0,max-1) + '…' : g.name;
+    g.w = g.text.length * 8 + 16;
+    g.a = g.items[0].a;
+    g.x = Math.max(left+4,Math.min(right-g.w-4,g.a+10));
+    g.y = base + 32;
+    g.box = [g.x,g.x+g.w,g.y-18,g.y+6];
+    return g;
+  };
+  for (const item of [...items].filter(i => i.a >= left-1 && i.a <= right+1).sort((a,b) => a.a-b.a || a.id.localeCompare(b.id))) {
+    let g = describe({items:[item]});
+    while (out.length && out[out.length-1].box[1] + 8 > g.box[0]) {
+      g = describe({items:[...out.pop().items,...g.items]});
+    }
+    out.push(g);
+  }
+  return out;
+}
+Object.assign(CONNECTION_UI.en,{prophecies:'prophecies',choose:'Choose a prophecy',close:'Close'});
+Object.assign(CONNECTION_UI.tl,{prophecies:'propesiya',choose:'Pumili ng propesiya',close:'Isara'});
+Object.assign(CONNECTION_UI.ceb,{prophecies:'propesiya',choose:'Pilia ang propesiya',close:'Sirad-i'});
+
+let prophecyEventIndex;
+function relatedProphecies(p) {
+  if (!prophecyEventIndex) {
+    prophecyEventIndex = new Map();
+    for (const q of PROPHECIES) for (const step of q.steps) for (const link of step.at) {
+      if (!link.e) continue;
+      if (!prophecyEventIndex.has(link.e)) prophecyEventIndex.set(link.e,new Set());
+      prophecyEventIndex.get(link.e).add(q);
+    }
+  }
+  const related = new Set();
+  for (const step of p.steps) for (const link of step.at) for (const q of prophecyEventIndex.get(link.e)||[]) if(q!==p)related.add(q);
+  return [...related];
 }

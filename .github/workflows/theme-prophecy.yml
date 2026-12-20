@@ -32,8 +32,17 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bible-server.log 2>&1 &
           node tests/browser.mjs
+      - name: Performance comparison against v87 and pre-fix branch
+        run: |
+          git worktree add /tmp/bible-before 0ddb66d4ef04543d026e94ca5e8318184f3db920
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bible-perf-current.log 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/bible-v87 > /tmp/bible-perf-v87.log 2>&1 &
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/bible-before > /tmp/bible-perf-before.log 2>&1 &
+          node tests/performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: theme-prophecy-screenshots
-          path: screenshots/
+          path: |
+            screenshots/
+            performance-results/

@@ -468,3 +468,9 @@ Presentation changes are isolated from the 285 theology lessons and generated da
 ## Origin labels and removal of personal features — v91
 
 Owner revision: remove personal notes, bookmarks and their navigation, routes, verse controls and markers. Theme and language preferences stay. Do not add accounts. Prophecy names move beside their own starting dots, in non-overlapping rows beneath the curved lines; the label and dot move together during zoom and pan. Replace the connection filter panel with the six existing colored category checkboxes, all checked by default. Category changes hide or restore complete connections. Preserve Scripture details, highlighting, chronology, all curriculum and artwork.
+
+## Compact grouped origins and performance — v93
+
+Supersedes the v91 stacked-name layout: the prophecy lane is fixed at 200px and does not grow with names or enabled categories. Nearby visible origin labels automatically merge according to available screen space. A group opens a fixed-position, scrollable list; choosing a member opens the existing KJV details. Hover changes only the affected nodes and an on-demand origin label. No chronology, lessons, artwork, themes or category data change.
+
+Performance work reuses the minimap background, skips duplicate paints, excludes off-screen arcs, avoids redraw during vertical scrolling, caches hover targets and related-event lookup, aborts transient global listeners on route exit and releases closed detail DOM. Compare main's approved v87 and the pre-fix commit in the cloud benchmark. Report measured results, not assumed speed-ups. Low-end coverage is CPU-throttled Chromium emulation.
