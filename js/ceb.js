@@ -243,6 +243,29 @@ Dirk Willems saves his enemy|Giluwas ni Dirk Willems ang iyang kaaway
 The Piedmont Easter|Ang Pasko sa Pagkabanhaw sa Piedmont
 Waldenses, Albigenses and Anabaptists: killed for their faith|Mga Waldense, Albigense ug Anabaptist: gipatay tungod sa ilang pagtuo
 Baptist trail|Agianan
+Dispensations|Dispensasyon
+The 7 dispensations|Ang 7 ka dispensasyon
+Innocence|Walay sala
+Conscience|Tanlag
+Human Government|Pagdumala sa tawo
+Promise|Saad
+Law|Balaod
+Grace|Grasya
+Kingdom|Gingharian
+The test|Ang pagsulay
+What man did|Gibuhat sa tawo
+What man does|Ginabuhat sa tawo
+What man will do|Buhaton sa tawo
+Judgment|Paghukom
+God’s grace|Grasya sa Dios
+Rome destroys Corinth|Gilaglag sa Roma ang Corinto
+Rome takes Egypt, the last Greek kingdom|Giilog sa Roma ang Ehipto, ang kataposang gingharian sa Grego
+The Visigoths plunder Rome|Gitulis sa mga Visigoth ang Roma
+The Vandals plunder Rome|Gitulis sa mga Vandal ang Roma
+Charlemagne crowned emperor in Rome|Gikoronahan si Charlemagne isip emperador sa Roma
+Crusaders plunder Constantinople|Gitulis sa mga Krusado ang Constantinopla
+The Holy Roman Empire ends|Natapos ang Balaang Imperyo sa Roma
+Who defeated the Roman Empire, and what came after?|Kinsa ang nakapildi sa Imperyo sa Roma, ug unsay misunod?
 The Trail of Blood printed|Giimprinta ang The Trail of Blood
 The Trail of Blood: Baptist history|Ang Agianan sa Dugo: kasaysayan sa mga Baptist
 Why John Smyth is not the founder of the Baptists|Nganong dili si John Smyth ang nagtukod sa mga Baptist
@@ -297,6 +320,7 @@ const cebKey = (o, k) => { const en = o[k]; Object.defineProperty(o, k, { get: (
 HISTORY.forEach(e => { e.en = cebKey(e, 'title'); });
 BSTORY.forEach(h => { h.en = cebKey(h, 't'); });
 ENDS.forEach(e => ['t', 'u', 'when'].forEach(k => cebKey(e, k)));
+DISPS.forEach(d => cebKey(d, 't'));
 STORIES.forEach(s => { s.en = cebKey(s, 't'); });
 PHASES.forEach(p => cebKey(p, 0));
 ERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {inkOn,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -106,4 +106,14 @@ test('index.html and sw.js carry the same version, so browsers load the newest f
 test('letters on every coloured bar are easy to read', () => {
   const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
   for (const s of A.STREAMS) { const a = lum(s[4]), b = lum(A.inkOn(s[4])); assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.5, s[3] + ' ' + s[4]); }
+});
+
+test('the seven dispensations are complete and use real verses', () => {
+  assert.equal(A.DISPS.length, 7); assert.equal(A.DISP_ART.length, 7);
+  A.DISPS.forEach((d, i) => {
+    assert.equal(d.q.length, 4); assert.ok(A.ceb(d.t)); assert.ok(!/NaN|undefined/.test(A.DISP_ART[i]()));
+    for (const [, , r] of d.q) for (const v of r.split(';')) assert.ok(A.parseRef(v), v);
+    for (const [b, c] of d.tell) { const [m, n] = c.split('-').map(Number); assert.ok(m <= n && n <= A.BIBLE_BOOKS[A.bookId(b) - 1].counts.length, b + c); }
+  });
+  for (const s of A.STREAMS) assert.ok(A.STREAM_INFO[s[5]], s[3]);
 });
