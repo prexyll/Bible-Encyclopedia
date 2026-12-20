@@ -2,7 +2,7 @@
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
 const T0 = -4003, T1 = 2118, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
-const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', father: 'Writers', martyr: 'Martyrs', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
+const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
 const toU = (y, s = TL.scale) => {
@@ -145,17 +145,19 @@ function viewTime(el) {
       lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
     }
     const chips = (id, name, items, max) => { if (off.has(id)) return; const hk = { church: 'church', jewish: 'israel' }[id], hl = [], head = hk ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === hk).map(({ s, i }) => { const a = p(s[1]), b = p(s[2]); let r = hl.findIndex(e => e <= a + 1); if (r < 0) r = hl.length; hl[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; }) : null, ht = head ? hl.length * 25 + 5 : 0; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, ht + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: ht } : r); };
-    // The Baptist trail row tells the whole Baptist story in one line. Its martyrs also stay in the Martyrs row.
+    // One Church row: church events, the early writers (✎) and the martyrs (†), each shown once.
+    // The Baptist trail checkbox lights up its events in this row (see the trail chart page for the whole story).
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
-    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => l === 'baptist' ? trail.has(e.id) : e.layer === l && !(l === 'church' && trail.has(e.id) && !off.has('baptist'))).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), (W < 700 ? 3 : 4) + (l === 'baptist' ? 3 : 0));
+    const MARK = { father: '✎ ', martyr: '† ' }, inRow = l => l === 'church' ? ['church', 'father', 'martyr'] : [l];
+    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + e.title; return { x: p(evYear(e)), w: TW(t), t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
     const spirit = ['angels', 'satan', 'demons'];
-    const streams = unseen => { for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
-      if (kind === 'church' || kind === 'israel' || spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
-      const ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === kind).map(({ s, i }) => { let r = ends.findIndex(e => e <= s[1]); if (r < 0) r = ends.length; ends[r] = s[2]; return { i, r, a: p(s[1]), b: p(s[2]), t: s[3], c: s[4] }; });
-      lane('st-' + kind, kind[0].toUpperCase() + kind.slice(1), ends.length * 25 - 1, { bars }); y -= 4;
-    } y += 4; };
+    const streams = unseen => { // all nations share one row, and so do angels, Satan and demons: each bar takes the first free line
+      if (off.has(unseen ? 'spirit' : 'nations')) return;
+      const ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && spirit.includes(o.s[0]) === unseen).sort((m, n) => m.s[1] - n.s[1]).map(({ s, i }) => { const a = p(s[1]), b = p(s[2]); let r = ends.findIndex(e => e + 2 <= a); if (r < 0) r = ends.length; ends[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; });
+      lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, ends.length * 25 - 1, { bars });
+    };
     // The nations stand beside the Bible events, because prophecy speaks about them. Later history follows below.
-    streams(false); ['jewish', 'church', 'father', 'martyr', 'baptist', 'canon', 'world'].forEach(row); streams(true);
+    streams(false); ['jewish', 'church', 'canon', 'world'].forEach(row); streams(true);
     out.h = y + 6; return out;
   }
   function paint() {
@@ -229,7 +231,7 @@ function viewTime(el) {
       if (L.note) o.push(`<text x="${G + 6}" y="13" class="bnote">${ceb(W < 700 ? 'Dot = story begins. Year = written' : 'White dot: the story begins here. No dot: moved a little right to fit. The year shows when the book was written.')}</text>`);
       for (const e of L.ends || []) { const w = e.s.length * 7 + 22; if (vis(e.x, e.x + w)) o.push(`<g class="ev endb ${e.id < 40 ? 'ot' : 'nt'}" data-act="read:${e.id}/${parseInt(e.c)}" transform="translate(${e.x - sx} ${top + e.r * 27})" tabindex="${e.x - sx > G ? 0 : -1}" role="link" aria-label="Read ${esc(e.s)}"><rect width="${w}" height="23" rx="4" style="--c:${col}"/><text x="8" y="16">${esc(e.s)}</text></g>`); }
       if (L.placed) {
-        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : pl?.has(c.act.slice(3)) ? ' same' : picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.yr ? `<text x="${c.w - 7}" y="16" text-anchor="end" class="yr">${c.yr}</text>` : ''}${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
+        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.trl ? ' trl' : ''}${c.act === TL.sel ? ' on' : pl?.has(c.act.slice(3)) ? ' same' : picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${c.k ? LCOL[c.k] : col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.yr ? `<text x="${c.w - 7}" y="16" text-anchor="end" class="yr">${c.yr}</text>` : ''}${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
         for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${top + L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
       if (L.mix) { // the one Bible row: events, books and the future chapters, under the story parts

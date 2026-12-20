@@ -165,7 +165,7 @@ test('the two Bible lines are complete', () => {
 });
 
 test('timeline rows: prophecy stands right above ONE Bible row (story, events and books together), and no row is missing', () => {
-  const k = Object.keys(A.LAYERS); assert.equal(k[k.indexOf('arcs') + 1], 'bible'); assert.ok(!k.includes('books') && !k.includes('spans') && !k.includes('story')); assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 12);
+  const k = Object.keys(A.LAYERS); assert.equal(k[k.indexOf('arcs') + 1], 'bible'); assert.ok(!k.includes('books') && !k.includes('spans') && !k.includes('story')); assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 10);
   const src = read('js/timeline.js'), at = x => src.indexOf(x), o = ["lane('disp'", "lane('arcs'", "lane('bible'", 'streams(false);', "['jewish', 'church'", 'streams(true);'].map(at);
   assert.ok(o.every((v, i) => v > 0 && (!i || v > o[i - 1])), o.join());
 });

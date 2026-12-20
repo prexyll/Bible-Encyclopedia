@@ -15,6 +15,10 @@ Owner: Prexyll. Read PLAN.md before working.
   events and the 66 books together. Each book = bar over the years
   its story tells about + pen (✎) at its approx. WRITTEN date, dotted
   line when written later. All 66 books clickable.
+- Rows (owner, 2026-12-20): one Nations row (all empires packed),
+  one Israel row (periods on top of Jewish events), one Church row
+  (church events + ✎ writers + † martyrs; Baptist trail checkbox
+  lights trail events gold; no event twice), one Unseen world row.
 - Every prophecy step has a timeline link (last column of
   db/prophecies.txt): fulfil / part / shadow / age / given / lesson.
   Antiochus = shadow only; Antichrist = fulfilment. Owner checks

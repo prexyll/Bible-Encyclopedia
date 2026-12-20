@@ -177,3 +177,4 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .tleg{display:flex;flex-wrap:wrap;gap:16px;font-size:.92em;color:var(--mut)}.tleg .lg{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}.tleg .lg.drop{background:#c43c2a;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}.tleg .lg.dot{background:#f6efdb;border-radius:50%}
 .tchs{columns:2 280px;padding-left:22px}.tchs li{margin:4px 0;break-inside:avoid}
 #chart .x{}.tgrp.out .tn,.tgrp.out .ty{fill:#f6efdb;paint-order:stroke;stroke:#1d2316;stroke-width:3px;stroke-linejoin:round}
+.ev.trl rect{stroke:#f2a65a !important;stroke-width:2.6 !important}
