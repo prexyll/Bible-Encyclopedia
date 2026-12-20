@@ -1,5 +1,5 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v105';
+const V = 'be-v106';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest',
   'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css',
   ...['books','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
