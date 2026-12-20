@@ -55,7 +55,7 @@ Tap any point. Animated lines show what connects to it.
   Greece, Rome. Daniel 7 beasts. Daniel 8 ram/goat.
   Revelation churches, seals, trumpets, beasts.
 - App teaching view (owner rule): Fundamental Baptist
-  DISPENSATIONAL, from his Keith Piper Answers Book lessons
+  DISPENSATIONAL, from the owner's lessons
   (dispensations, rapture, tribulation, millennium,
   Daniel 70 weeks). Label it clearly in the app.
 
@@ -400,7 +400,7 @@ pages only; where his dates differ, both are shown.
 TSK added 2026-12-19: about 376,000 links with the words they belong
 to, from the public-domain Treasury of Scripture Knowledge module.
 Only links and those words are kept, not the commentary notes.
-Open: full Strong's, lesson text, Answers Book Vol 2 (2 files),
+Open: full Strong's,
 explanations in Tagalog and Cebuano, MySword licence check,
 owner check of Tagalog and Cebuano titles.
 

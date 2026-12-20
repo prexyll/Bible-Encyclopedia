@@ -27,7 +27,7 @@ const STORIES = (() => {
         scroll(110, 290, 1.15) + label(110, 380, 'Scrolls', 20) +
         rect(236, 410, 190, 12, C.brown) + rect(246, 190, 14, 222, C.brown) + rect(402, 190, 14, 222, C.brown) + rect(238, 182, 186, 18, C.brown) + rect(322, 200, 18, 74, C.iron) + line('M286,232 H378', C.iron, 7) + rect(278, 274, 106, 14, '#8b6a48') + rect(270, 330, 122, 12, '#8b6a48') + path('M284,330 l8,-14 h86 l-8,14Z', C.cream) + label(331, 448, 'Printing', 20) +
         book(650, 285, 2.1) + crown(650, 190, 1.15) + label(650, 400, 'King James, 1611', 22) + line('M186,290 H226 M440,290 H500', C.gold2, 5, 'class="dash" stroke-dasharray="10 8"') },
-    { id: 'kjv', t: 'How the King James Bible was approved and checked', l: [104, 105],
+    { id: 'kjv', t: 'How the King James Bible was approved and checked', l: [79],
       d: 'King James approved the work in 1604. About 47 scholars in six companies translated, and every part was planned to be checked again and again before 1611.',
       qa: [['Was it checked 7 times?', 'The number seven appears in three ways. First, seven or more men in each company were to work on the same chapter, each one alone (rule 8). Second, many Baptists count the King James as the seventh in a line of English Bibles: Tyndale, Coverdale, Matthew, Great, Geneva, Bishops, King James. They join this to Psalm 12:6, "purified seven times". The count leaves out some others, such as Wycliffe, and the verse itself does not name English Bibles. Third, the translators wrote that the work took them "twise seven times seventie two dayes and more".'],
         ['Or 14 times?', 'Alexander McClure wrote in 1853 that, under the rules, each part must have been examined at least fourteen times: by at least 7 men alone, by their company together, by the 5 other companies, and by the final committee. 7 + 1 + 5 + 1 = 14. This is his count from the plan. No record shows that every verse had all 14 checks.'],
@@ -39,7 +39,7 @@ const STORIES = (() => {
           rect(540, 132, 200, 12, C.brown) + rep(4, i => person(568 + i * 48, 134, .7, { robe: ['#8e2f2a', '#4d87a0', '#7d8c4f', '#c9a24a'][i], beard: true })) + num(640, 172, 8) + label(640, 52, 'Their company', 22) +
           rep(5, i => book(80 + i * 92, 320, .75) + num(80 + i * 92, 376, 9 + i)) + label(264, 264, '5 other companies', 22) +
           glow(650, 330, 120) + book(650, 325, 1.4) + crown(650, 268, .8) + num(650, 392, 14) + label(650, 238, 'Final committee', 22) + label(400, 474, 'The plan for checking, 1604 to 1611', 22); } },
-    { id: 'catholic', t: 'How the Roman Catholic Church began', l: [110],
+    { id: 'catholic', t: 'How the Roman Catholic Church began', l: [83],
       d: 'It grew step by step: a state church, a ruling bishop in Rome, then a pope with lands, councils and doctrines.',
       note: 'Roman Catholics teach that Jesus started their church with Peter as the first pope (Matthew 16:18). Baptists answer that the rock is Christ (1 Corinthians 3:11) and that the papacy grew over centuries. Historians give no single starting year. This story follows the Baptist view, and the dates come from the named sources.',
       ev: ['milan', 'nicaea', 'theodosius', 'leo', 'gregory', 'papalstates', 'schism', 'lateran4', 'luther', 'trent', 'vatican1', 'vatican2'],
@@ -57,7 +57,7 @@ const STORIES = (() => {
       ev: ['nineveh', 'babylon_falls', 'alexander', 'corinth146', 'pompey', 'egypt30', 'temple70', 'milan', 'rome410', 'vandals455', 'rome_falls', 'charlemagne', 'constantinople1204', 'constantinople1453', 'hre1806'],
       draw: () => sky('dusk') + glow(560, 250, 190) + ground(370, '#8d7f52', '#665a38') + rect(330, 352, 400, 26, '#cbbf9f') + rep(5, i => { const x = 350 + i * 78, h = [180, 180, 96, 132, 58][i]; return rect(x, 352 - h, 36, h, '#f1e5c4') + rep(2, j => rect(x + 9 + j * 13, 358 - h, 4, h - 10, '#cbbf9f')) + (h === 180 ? rect(x - 7, 160, 50, 14, '#d9cdaa') : path(`M${x},${353 - h} l10,-14 8,9 9,-12 9,17Z`, '#f1e5c4')); }) +
         rect(338, 136, 146, 26, '#e3d6b2') + path('M332,138 L410,92 L490,138Z', '#d9cdaa') + path('M590,396 l70,-18 10,30 -70,20Z', '#e3d6b2') + fires(540, 350, 190, 4, 1.15) + army(50, 452, 230, 6, .95, { robe: '#5b4a3a' }) + crown(400, 440, 1.3) + label(400, 484, 'Rome, AD 476', 26) },
-    { id: 'baptist', t: 'The Trail of Blood: Baptist history', l: [31, 34, 38],
+    { id: 'baptist', t: 'The Trail of Blood: Baptist history', l: [24, 26, 28],
       d: 'Baptists believe that Jesus started His church and promised to keep it. This story follows believers who were hunted for their faith, from the first church to the Baptists of today.',
       qa: [['What is the Trail of Blood?', 'It is the name of a small book by the Baptist preacher James Milton Carroll, printed in 1931. He taught that churches like the first one have lived in every age since Christ. Rulers and state churches hunted them and gave them many names. "Blood" means the blood of the martyrs. The view rests on the promise of Jesus that the gates of hell will not prevail against His church (Matthew 16:18).'],
         ['How did Carroll know a true church?', 'He looked for marks from the New Testament. Christ alone is the head (Colossians 1:18). The Bible is the only rule (2 Timothy 3:16-17). The members are saved people (Acts 2:47). Baptism is for believers, and then comes the Lord\'s Supper (Acts 2:41-42). The officers are pastors and deacons (Philippians 1:1). Each church governs itself under Christ. The church does not use the sword, and it is free from the state (2 Corinthians 10:4; Matthew 22:21).'],
@@ -69,7 +69,7 @@ const STORIES = (() => {
         path('M130,236 C240,300 110,360 270,372 C430,384 350,438 520,428 C600,424 620,400 660,388', 'none', 'stroke="#8e2f2a" stroke-width="20" stroke-linecap="round"') +
         person(236, 350, 1, { robe: '#8b6a48', beard: true }) + fires(318, 356, 60, 2, .75) + person(440, 388, 1, { robe: '#4d87a0' }) + book(508, 366, .55) + crowd(250, 476, 250, 7, .6) +
         rect(618, 262, 120, 122, '#f6efdb') + path('M604,266 L678,206 L752,266Z', '#7a4b35') + rect(664, 324, 30, 60, '#5b3a26') + rect(674, 168, 8, 44, C.cream) + rect(663, 180, 30, 7, C.cream) + rect(634, 290, 18, 30, '#f4dd94') + rect(706, 290, 18, 30, '#f4dd94') + label(130, 356, 'The first church', 18) + label(678, 416, 'Today', 20) + label(440, 60, 'Matthew 16:18', 28) },
-    { id: 'hunted', t: 'Waldenses, Albigenses and Anabaptists: killed for their faith', l: [110, 34],
+    { id: 'hunted', t: 'Waldenses, Albigenses and Anabaptists: killed for their faith', l: [26, 83],
       d: 'For hundreds of years, people who did not follow the Roman Catholic Church were hunted, drowned and burned. This is the story of three of these groups.',
       qa: [['Who were the Waldenses?', 'Peter Waldo of Lyons gave away his riches about 1173. His followers carried parts of the Bible in the language of the people and preached two by two. They hid in the Alps for centuries. Records say that some of them refused infant baptism. From 1532 they moved toward the Reformation, and their church still lives in Italy today.'],
         ['Who were the Albigenses?', 'They lived in southern France, near the town of Albi, and are also called Cathars. Carroll and other Baptists counted them as fellow believers. But the records say that they believed in two gods and said that the body and the world are evil. The Bible says that God made all things, and made them good (Genesis 1:31; Colossians 1:16). Most of the records come from their enemies, so we cannot know everything. Even so, killing them was a great wrong.'],
@@ -80,7 +80,7 @@ const STORIES = (() => {
       draw: () => sky('dusk') + mountain(170, 340, 420, 260, '#6b7280') + mountain(470, 340, 420, 210, '#7d8494') + mountain(690, 340, 320, 170, '#6b7280') + path('M170,80 l-38,52 18,-8 20,14 20,-14 18,8Z', '#f6efdb') + path('M470,130 l-32,36 16,-6 16,12 16,-12 16,6Z', '#f6efdb') + ground(330, '#6d7548', '#4d5a34') +
         rep(3, i => rect(520 + i * 84, 300 + (i % 2) * 14, 58, 46, '#a98f6a') + path(`M${512 + i * 84},${302 + (i % 2) * 14} l37,-30 37,30Z`, '#5b3a26')) + fires(528, 300, 180, 4, .9) +
         person(150, 440, 1.35, { robe: '#8b6a48', beard: true }) + book(214, 388, .62) + person(286, 440, 1.3, { robe: '#4d87a0' }) + person(350, 446, 1.15, { robe: '#e6d9b8' }) + person(404, 450, .8, { robe: '#7d8c4f' }) + army(560, 452, 190, 5, .8) + label(270, 484, 'Hebrews 11:37-38', 22) },
-    { id: 'smyth', t: 'Why John Smyth is not the founder of the Baptists', l: [31, 34],
+    { id: 'smyth', t: 'Why John Smyth is not the founder of the Baptists', l: [24, 26],
       d: 'Many books say that John Smyth started the Baptists in 1609. Here are the reasons many Baptists say no, and what is true on the other side.',
       qa: [['The short answer', 'Baptists say that the founder is Jesus Christ (Matthew 16:18; 1 Corinthians 3:11). John Smyth was an English preacher who saw that baptism is for believers. But people believed this before him, he left his own group soon after, and other Baptists did not come from him.'],
         ['Reason 1: others came before him', 'Anabaptists baptized believers in Zurich in 1525, which is 84 years before Smyth. In 1527 they wrote it as the first point of what they believed. In the New Testament, people believed first and were baptized after that (Acts 8:12; Acts 18:8).'],
@@ -95,24 +95,24 @@ const STORIES = (() => {
         rect(0, 366, 800, 134, '#4d87a0') + rep(5, i => line(`M${40 + i * 160},${420 + (i % 2) * 34} q24,-10 48,0 t48,0`, '#8fc3de', 3)) + rect(0, 356, 800, 16, '#b7a67d') +
         person(190, 360, 2, { robe: '#3b3a44', beard: true, hair: '#5b4029' }) + rect(268, 306, 16, 52, '#8b8169') + rect(250, 352, 52, 8, '#8b8169') + path('M232,282 H320 C316,310 236,310 232,282Z', '#b7a67d') + path('M232,282 H320 q-44,10 -88,0Z', '#8fc3de') +
         label(190, 400, 'John Smyth, 1609', 22) + label(560, 470, 'Amsterdam', 24) },
-    { id: 'islam', t: 'How Islam began', l: [119, 120, 123],
+    { id: 'islam', t: 'How Islam began', l: [89],
       d: 'From Muhammad in Mecca to the caliphs, Jerusalem, and the divide between Sunni and Shia.',
       note: 'Muslims believe that Islam is the first faith of Adam and Abraham, and that Muhammad only restored it. Much of his life story was written down more than 100 years after he died. The Bible teaches that Jesus is the Son of God who died and rose again. Speak of this with meekness and respect (1 Peter 3:15).',
       ev: ['muhammad', 'quran_begins', 'islam', 'mecca630', 'caliphs', 'umar', 'uthman', 'karbala', 'dome', 'tours', 'crusade', 'constantinople1453'],
       draw: () => sky('night') + stars(60, 260, 11) + glow(140, 110, 80) + circ(140, 110, 34, C.gold2) + circ(154, 102, 30, '#1b2233') + ground(405, '#c79a62', '#a87a48') + path('M0,405 C120,340 240,370 330,405Z', '#b98352') +
         path('M270,412 V286 H530 V412Z', '#4d87a0') + rep(5, i => path(`M${284 + i * 50},412 V336 A16,18 0 0 1 ${316 + i * 50},336 V412Z`, '#24485a') + rect(282 + i * 50, 296, 36, 12, '#8fc3de')) + rect(262, 278, 276, 12, '#e6d9b8') + rect(330, 236, 140, 44, '#8fc3de') + path('M322,238 C306,130 494,130 478,238Z', C.gold) + path('M400,152 C450,152 486,186 478,238 H440 C450,196 430,166 400,152Z', '#b98c33', 'opacity=".5"') + rect(398, 134, 4, 24, C.gold) + palm(620, 430, 1.5) + palm(700, 445, 1.15) + palm(200, 440, 1.2) + label(400, 462, 'Dome of the Rock, AD 691', 22) },
-    { id: 'pentecostal', t: 'How the Pentecostals began', l: [100],
+    { id: 'pentecostal', t: 'How the Pentecostals began', l: [77],
       d: 'The modern movement began in the United States in 1901 and 1906. It grew from the Holiness movement and spread to older churches after 1960.',
       note: 'Pentecostals believe that tongues, healing and prophecy continue today, as in Acts 2. Our lessons teach that tongues were real languages (Acts 2:8), given as a sign, and that these gifts ended in the first century (1 Corinthians 13:8-10). Many Pentecostals trust in Christ alone for salvation. Oneness Pentecostals deny the Trinity.',
       ev: ['pentecost', 'montanus', 'wesley', 'irving', 'topeka', 'azusa', 'assemblies', 'oneness', 'charismatic'],
       draw: () => sky('dusk') + stars(26, 160, 8) + ground(400, '#6d6348', '#4d4634') + rect(210, 190, 380, 214, '#d8c9a3') + rep(9, i => line(`M210,${212 + i * 22} H590`, '#b7a67d', 2)) + path('M190,194 L400,104 L610,194Z', '#7a4b35') + rect(366, 300, 68, 104, '#5b3a26') + [[244, 224], [310, 224], [456, 224], [522, 224], [244, 316], [522, 316]].map(([x, y]) => rect(x, y, 42, 56, '#f4dd94') + line(`M${x + 21},${y} v56 M${x},${y + 28} h42`, '#7a4b35', 3)).join('') + glow(400, 350, 130) +
         crowd(110, 470, 580, 13, .78, { arms: 'up' }) + label(400, 84, 'Azusa Street, 1906', 26) },
-    { id: 'sda', t: 'How the Seventh-day Adventists began', l: [111, 113, 97],
+    { id: 'sda', t: 'How the Seventh-day Adventists began', l: [75, 84],
       d: 'A date set for the return of Christ failed in 1844. From a small group who went on came the Seventh-day Adventist Church in 1863.',
       note: 'Adventists believe in the Trinity and in salvation by grace through faith. They also teach Saturday worship, the sleep of the soul after death, and a judgment in heaven that began in 1844. Baptists answer that no man knows the day (Matthew 24:36), that the Sabbath was a shadow of Christ (Colossians 2:16-17), that Christ entered the holy place once for all (Hebrews 9:12), and that believers who die are with the Lord (2 Corinthians 5:8).',
       ev: ['miller', 'disappointment', 'ellenwhite', 'bates', 'sda1863'],
       draw: () => sky('night') + stars(70, 300, 9) + glow(400, 120, 190) + path('M0,500 V400 C160,400 240,300 400,296 C560,300 640,400 800,400 V500Z', '#4d5a34') + path('M0,500 V450 C240,420 560,420 800,450 V500Z', '#36402a') + crowd(250, 336, 300, 8, .8, { arms: 'up' }) + crowd(90, 452, 620, 12, .75) + label(400, 70, '22 October 1844', 28) },
-    { id: 'jw', t: "How the Jehovah's Witnesses began", l: [116, 117, 115],
+    { id: 'jw', t: "How the Jehovah's Witnesses began", l: [86, 87],
       d: 'Charles Taze Russell began a Bible class near Pittsburgh and a magazine in 1879. The name came in 1931.',
       note: "Jehovah's Witnesses teach that Jesus is God's first creation and is Michael the archangel, that the Holy Spirit is a force, and that there is no hell. Baptists answer that Jesus is God (John 1:1; John 20:28; Colossians 2:9), that the Spirit is a person who speaks (Acts 13:2), and that salvation is by faith in the finished work of Christ (Ephesians 2:8-9). Answer them with meekness (1 Peter 3:15).",
       ev: ['russell', 'watchtower', 'jw1914', 'jw1925', 'jw1931', 'nwt'],
