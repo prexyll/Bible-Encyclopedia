@@ -120,13 +120,13 @@ function viewTime(el) {
       let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
       lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
     }
-    const chips = (id, name, items, max) => { if (off.has(id)) return; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, r.rows * 27 + (r.extra.length ? 25 : 0), r); };
+    const chips = (id, name, items, max) => { if (off.has(id)) return; const head = id === 'church' ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === 'church').map(({ s, i }) => ({ i, r: 0, a: p(s[1]), b: p(s[2]), t: s[3], c: s[4] })) : null; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, (head ? 30 : 0) + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: 30 } : r); };
     // The Baptist trail row tells the whole Baptist story in one line. Its martyrs also stay in the Martyrs row.
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const row = l => chips(l, LAYERS[l], HISTORY.filter(e => l === 'baptist' ? trail.has(e.id) : e.layer === l && !(l === 'church' && trail.has(e.id) && !off.has('baptist'))).map(e => ({ x: p(evYear(e)), w: TW(e.title), t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty })), (W < 700 ? 3 : 4) + (l === 'baptist' ? 3 : 0));
     const spirit = ['angels', 'satan', 'demons'];
     const streams = unseen => { for (const kind of [...new Set(STREAMS.map(s => s[0]))]) {
-      if (spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
+      if (kind === 'church' || spirit.includes(kind) !== unseen || off.has(unseen ? 'spirit' : 'nations')) continue;
       const ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === kind).map(({ s, i }) => { let r = ends.findIndex(e => e <= s[1]); if (r < 0) r = ends.length; ends[r] = s[2]; return { i, r, a: p(s[1]), b: p(s[2]), t: s[3], c: s[4] }; });
       lane('st-' + kind, kind[0].toUpperCase() + kind.slice(1), ends.length * 25 - 1, { bars }); y -= 4;
     } y += 4; };
@@ -147,6 +147,7 @@ function viewTime(el) {
     const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];
     const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(linkYear))].filter(y => y != null))] : bq ? [...new Set(bq)].map(astro) : [];
     for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : '#f4dd94'}"/>`); }
+    lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
     for (const L of lay.lanes) {
       o.push(`<g transform="translate(0 ${L.y})">`);
       if (L.arcs) {
@@ -203,7 +204,7 @@ function viewTime(el) {
       for (const e of L.ends || []) { const w = e.s.length * 7 + 22; if (vis(e.x, e.x + w)) o.push(`<g class="ev endb ${e.id < 40 ? 'ot' : 'nt'}" data-act="read:${e.id}/${parseInt(e.c)}" transform="translate(${e.x - sx} ${top + e.r * 27})" tabindex="${e.x - sx > G ? 0 : -1}" role="link" aria-label="Read ${esc(e.s)}"><rect width="${w}" height="23" rx="4" style="--c:${col}"/><text x="8" y="16">${esc(e.s)}</text></g>`); }
       if (L.placed) {
         for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : pl?.has(c.act.slice(3)) ? ' same' : picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}"><rect width="${c.w}" height="23" rx="${L.id === 'books' ? 4 : 11}" style="--c:${col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/><text x="${L.id === 'books' ? 8 : 10}" y="16">${esc(c.s)}</text>${c.yr ? `<text x="${c.w - 7}" y="16" text-anchor="end" class="yr">${c.yr}</text>` : ''}${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
-        for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
+        for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${top + L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
       if (L.mix) { // the one Bible row: events, books and the future chapters, under the story parts
         const ch = /^ch:/.test(TL.sel) && BSTORY[TL.sel.slice(3)], chBooks = ch ? new Set(ch.tell.map(([b]) => bookId(b) - 1)) : null, inCh = y => ch && y >= astro(ch.a) - .5 && y <= astro(ch.b) + .5;
@@ -223,7 +224,7 @@ function viewTime(el) {
       o.push('</g>');
     }
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
-    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
+    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs><pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });

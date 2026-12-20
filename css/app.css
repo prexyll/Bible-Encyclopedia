@@ -146,3 +146,5 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .lk{fill:none;stroke-width:2.4;pointer-events:none}circle.lk{fill:#232a1a}.lkd{pointer-events:none;stroke:#1e2417;stroke-width:1}
 .lks li{display:grid;grid-template-columns:12px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14}.lks i{width:12px;height:12px;border-radius:50%;margin-top:5px}.lks b{display:block}.lks span{display:block;font-size:.9em;color:var(--mut)}.lks .chip{margin-top:4px}
 .lkdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* each row stands apart: a soft band on every other row and a thin line between rows */
+.band{fill:transparent;stroke:#ffffff1f;stroke-width:1;pointer-events:none}.band.odd{fill:#ffffff0d}.band.gb{fill:#ffffff06}.band.gb.odd{fill:#ffffff14}
