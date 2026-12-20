@@ -408,3 +408,22 @@ Licence check (2026-12-19): the Treasury is a public-domain work. The
 MySword licence covers all its downloads and says not to host its
 official files. The app holds only verse pairs from them. Owner to ask
 MySword for a clear yes. The owner approved the merge to main.
+
+## Plan: one Books row with event time + written time (owner, 2026-12-20)
+Not built yet. Owner wants both dates, merged into one row.
+- Each book = one bar from its EVENT start to EVENT end
+  (BOOK_STORY). Genesis: Creation to Joseph. Short books = a dot.
+- A pen mark on the same lane = WRITTEN date (BOOK_DATES).
+  If written later than the events, a thin dotted line joins
+  the bar end to the pen (Genesis: Joseph -> Moses 1446 BC).
+  If written during the events (most prophets, letters), the
+  pen sits on the bar.
+- Chip text: "Genesis · events 4004-1805 BC · written ~1446 BC".
+- Story bars (1-14) stay on top; each book sits under its
+  story bar by event time, lanes stacked so none overlap.
+- Books with no clear event span (Proverbs, Psalms, letters):
+  bar = the writer's active years; label "about".
+- Disputed dates keep the about/disputed label (Job, Exodus
+  date, Daniel). App view first, other view in the book panel.
+- Replaces the rule "books by written date" once the owner
+  approves; then update AGENTS.md.
