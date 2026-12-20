@@ -15,28 +15,50 @@ const Presentation = (() => {
     const page=document.querySelector('#view .page');if(!page)return [];
     const title=textOnly(page.querySelector('h1')||page);
     const result=[{title,html:'<h2>'+esc(title)+'</h2>',kind:'title'}];
-    const elements=[...page.querySelectorAll('h2,h3,.lpt,p,li')].filter(el=>!el.closest('nav,.controls,.bbar,.filters,.meta,.hint')&&textOnly(el));
-    const seen=new Set();
-    for(const el of elements){
-      if(el.closest('li')&&el.parentElement.closest('li'))continue;
-      const t=textOnly(el);if(!t||seen.has(el))continue;seen.add(el);
-      const heading=el.matches('h2,h3,.lpt');
-      for(const part of chunks(t,heading?260:420))result.push({title:heading?part:title,html:'<p>'+esc(part)+'</p>',kind:'point'});
-      const refs=[...el.querySelectorAll('a[data-ref]')].slice(0,4);
+    const emit=(heading,body)=>{
+      if(!body)return;
+      for(const part of chunks(body,420))result.push({title:heading,html:'<p>'+esc(part)+'</p>',kind:'point'});
+    };
+    const scripture=async node=>{
+      const refs=[...node.querySelectorAll('a[data-ref]')];
       for(const a of refs){
         const ref=refFromData(a.dataset.ref);
         if(!ref?.b||!ref?.c)continue;
-        // The entire referenced passage is fetched, never summarized.
         try{
-          const full=await verses(ref,'KJV',1000);
+          // Read complete KJV text in bounded batches; never use the preview's four-verse limit.
+          const full=await verses(ref,'KJV',10000);
           let current=[];
           for(const v of full){
-            const next=[...current,v],length=next.reduce((n,x)=>n+x.t.length+12,0);
-            if(current.length&&length>450){result.push(verseSlide(ref,current));current=[];}
+            const length=[...current,v].reduce((n,x)=>n+x.t.length+12,0);
+            if(current.length&&length>420){result.push(verseSlide(ref,current));current=[];}
             current.push(v);
           }
           if(current.length)result.push(verseSlide(ref,current));
-        }catch{result.push({title:refName(ref),html:'<p>Scripture is not available offline yet. Open the reference in the Bible first.</p>',kind:'verse'});}
+          if(full.more)result.push({title:refName(ref),html:'<p>Passage exceeds the supported reading limit. Open in Bible for the remainder.</p>',kind:'notice',ref});
+        }catch{result.push({title:refName(ref),html:'<p>Scripture could not be loaded. Open in Bible to read it.</p>',kind:'notice',ref});}
+      }
+    };
+    // Walk semantic sections once. Never collect nested headings and paragraphs twice.
+    let heading=title;
+    const container=page;
+    const sections=[...container.querySelectorAll('h2,.lpt,.quote,p.lead,p:not(.hint):not(.meta)')];
+    for(const el of sections){
+      if(el.closest('.lpt')&&el!==el.closest('.lpt'))continue;
+      if(el.closest('.quote')&&el!==el.closest('.quote'))continue;
+      if(el.closest('.mis,.wcard,.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;
+      if(el.matches('h2')){
+        heading=textOnly(el);
+        if(heading)result.push({title:heading,html:'<h2>'+esc(heading)+'</h2>',kind:'section'});
+      }else if(el.matches('.lpt')){
+        const h=textOnly(el.querySelector('h2,h3')||el);
+        if(h){heading=h;result.push({title:h,html:'<h2>'+esc(h)+'</h2>',kind:'section'});}
+        for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
+        for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
+      }else if(el.matches('.quote')){
+        await scripture(el);
+      }else if(el.matches('p')){
+        if(el.closest('.quote,.lpt'))continue;
+        emit(heading,textOnly(el));
       }
     }
     return result;
@@ -47,7 +69,7 @@ const Presentation = (() => {
   }
   function show(){
     if(!slides.length)return;
-    const slide=slides[index];paper.innerHTML='<h2>'+esc(slide.title)+'</h2>'+slide.html;
+    const slide=slides[index];paper.innerHTML=(slide.kind==='title'||slide.kind==='section')?slide.html:'<h2>'+esc(slide.title)+'</h2>'+slide.html;
     label.textContent=(index+1)+' / '+slides.length;
     root.querySelector('[data-present-prev]').disabled=index===0;
     root.querySelector('[data-present-next]').disabled=index===slides.length-1;
