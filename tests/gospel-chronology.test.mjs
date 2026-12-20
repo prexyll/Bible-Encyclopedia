@@ -24,3 +24,32 @@ test('ascension follows resurrection and final appearances',()=>{
  assert.ok(position('Women find the empty tomb')<position('Ascension witnessed from Olivet'));
  assert.ok(position('Appearance to gathered disciples')<position('Ascension witnessed from Olivet'));
 });
+
+test('every Gospel harmony reference fits the actual KJV book chapter and verse counts',()=>{
+ const booksSource=fs.readFileSync(new URL('../data/books.js',import.meta.url),'utf8');
+ const books=vm.runInNewContext(booksSource+'\nBIBLE_BOOKS');
+ let checked=0;
+ for(const [title,refs] of events){
+  for(const text of refs.split(';')){
+   const match=text.trim().match(/^(Matthew|Mark|Luke|John|Acts|1 Corinthians)\s+(\d+)(?::(\d+)(?:-(\d+)(?::(\d+))?)?)?$/);
+   assert.ok(match,title+': invalid reference syntax '+text);
+   const [,name,chapter,verse,last,finalVerse]=match;
+   const book=books.find(b=>b.KJV===name);
+   assert.ok(book,title+': unknown book '+name);
+   const c=Number(chapter),v=verse?Number(verse):null;
+   assert.ok(c>=1&&c<=book.counts.length,title+': '+text);
+   if(v!==null)assert.ok(v>=1&&v<=book.counts[c-1],title+': '+text);
+   if(last!==undefined){
+    if(finalVerse!==undefined){
+     const endChapter=Number(last),endVerse=Number(finalVerse);
+     assert.ok(endChapter>=c&&endChapter<=book.counts.length,title+': '+text);
+     assert.ok(endVerse>=1&&endVerse<=book.counts[endChapter-1],title+': '+text);
+    }else{
+     assert.ok(v!==null&&Number(last)>=v&&Number(last)<=book.counts[c-1],title+': '+text);
+    }
+   }
+   checked++;
+  }
+ }
+ assert.ok(checked>=500,'Expected at least 500 cross references');
+});
