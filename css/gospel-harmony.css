@@ -21,3 +21,11 @@ body.teaching.gospel-detail-open #pbody .gospel-passage .ref{cursor:pointer;text
 .gospel-event-open.gospel-selected,.gospel-event-open.gospel-selected:hover{background:var(--p2);border:2px solid var(--gold);box-shadow:inset 5px 0 0 var(--gold);padding:11px 15px}
 .gospel-event-open.gospel-selected strong{color:var(--ink)}
 #pbody .gospel-passage [data-verse] .vs.gospel-verse-selected{background:var(--p2);outline:2px solid var(--gold)}
+
+/* Keep the event identity visible while its Scripture scrolls below. */
+body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{
+ position:sticky;top:-24px;z-index:5;margin:0 0 .45em;padding:16px 52px 16px 14px;
+ background:var(--panel);color:var(--ink);border-bottom:2px solid var(--gold);
+ box-shadow:0 4px 12px #0003;line-height:1.2;
+}
+@media(max-width:700px){body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{top:-12px;padding:12px 42px 12px 8px}}
