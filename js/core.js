@@ -169,16 +169,26 @@ function sideScroll(sc) {
 
 // ---------- Details panel ----------
 let panelFrom = null;
+const panelHistory = [];
+function panelBack() {
+  const saved = panelHistory.pop(); if (!saved) return;
+  const b = $('#pbody'); b.replaceChildren(...saved.nodes); b.scrollTop = saved.scroll;
+  $('#pback').hidden = !panelHistory.length;
+  b.focus({preventScroll:true});
+}
 function openPanel(html, { focus = true } = {}) {
-  const p = $('#panel'); if (p.hidden) panelFrom = document.activeElement;
+  const p = $('#panel'), wasOpen = !p.hidden; if (!wasOpen) panelFrom = document.activeElement;
   p.hidden = false; document.body.classList.add('has-panel');
-  const b = $('#pbody'); b.innerHTML = html; b.scrollTop = 0; fillVerses(b);
+  const b = $('#pbody');
+  if (wasOpen && b.childNodes.length) panelHistory.push({nodes:[...b.childNodes],scroll:b.scrollTop});
+  $('#pback').hidden = !panelHistory.length;
+  b.innerHTML = html; b.scrollTop = 0; fillVerses(b);
   if (focus) b.focus({ preventScroll: true });
 }
 function closePanel() {
   const p = $('#panel'); if (p.hidden) return;
   const inside = p.contains(document.activeElement);
-  p.hidden = true; document.body.classList.remove('has-panel');
+  p.hidden = true; panelHistory.length = 0; $('#pback').hidden = true; $('#pbody').replaceChildren(); document.body.classList.remove('has-panel');
   document.dispatchEvent(new Event('panelclosed'));
   if (inside && panelFrom?.isConnected) panelFrom.focus({ preventScroll: true });
 }
@@ -188,7 +198,10 @@ function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('o
 // Panel for one verse or passage
 function versePanel(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
-  const list = (title, html) => html ? `<h3>${title}</h3>${html}` : '';
+  const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
+  const notes = PASSAGE_NOTES.filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
+  const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
+  const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p><p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;
@@ -196,15 +209,17 @@ function versePanel(r) {
   openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
     <div class="row"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
+    ${list(`${noteTitle} (${notes.length})`, noteHtml)}
+    ${list(`${t("lessons")} (${ls.length})`, ls.map(lChip).join(""))}
     ${one ? '<div id="pplus"></div>' : ''}
     ${list(t('prophecy'), pr.map(pChip).join(''))}
     ${list(`${t('related')} (${out.length})`, out.length ? `<ul class="xl">${rows(out)}</ul>` : '')}
     ${r.v ? '<div id="tsk"></div>' : ''}
     ${list(`Verses that point here (${back.length})`, back.length ? `<ul class="xl">${rows(back.slice(0, 12))}</ul>${back.length > 12 ? `<p class="hint">${back.length - 12} more on the connection map.</p>` : ''}` : '')}
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
-    ${list(t('lessons'), ls.map(lChip).join(''))}`);
-  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = `<h3>KJV+ Strong's</h3><p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Tap a word for its Hebrew or Greek meaning.</p>`; }, () => {}); }
-  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = `<h3>Treasury of Scripture Knowledge (${n})</h3><p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`; }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
+    `);
+  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
+  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
 async function copyRef(r) {
   const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
@@ -217,3 +232,89 @@ document.addEventListener('click', e => {
   if (d.ref) { e.preventDefault(); versePanel(refFromData(d.ref)); }
   else if (d.copy) copyRef(refFromData(d.copy));
 });
+
+ // Desktop Scripture hover preview: no navigation, lazy Bible loading.
+ (() => {
+   let target, timer, token = 0, tip;
+   const hide = () => { clearTimeout(timer); token++; target = null; tip?.remove(); tip = null; };
+   const anchor = e => e.target.closest?.('a[data-s], a[data-ref], a[href^="#/bible/"]');
+   const show = async (a, id) => {
+     try {
+       let html;
+       if (a.dataset.s) {
+         const ns = a.dataset.s.split(',').map(strongNo).filter(Boolean);
+         const es = (await Promise.all(ns.map(strongEntry))).filter(Boolean);
+         if (!es.length) return;
+         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+(e.n[0]==='H'?'Hebrew':'Greek')+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
+       } else {
+         let r;
+         if (a.dataset.ref) r = refFromData(a.dataset.ref);
+         else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
+         if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
+         const vs = await verses(r, ED(), 200);
+         html = '<strong>'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
+       }
+       if (id !== token || !a.isConnected) return;
+       tip = document.createElement('div'); tip.className = 'scripture-hover'; tip.setAttribute('role','tooltip');
+       tip.innerHTML = html;
+       document.body.append(tip);
+       const rect = a.getBoundingClientRect();
+       const margin = 12;
+       const viewportW = document.documentElement.clientWidth;
+       const viewportH = document.documentElement.clientHeight;
+       const teaching = document.body.classList.contains('teaching');
+
+       if (teaching) {
+         tip.style.maxWidth = Math.max(280, viewportW - margin * 2) + 'px';
+         tip.style.maxHeight = 'none';
+         tip.style.overflow = 'visible';
+
+         const available = viewportH - margin * 2;
+         const chosen = parseFloat(getComputedStyle(document.body)
+           .getPropertyValue('--teaching-font')) || 42.6667;
+
+         for (const factor of [1, .9, .8, .7, .6]) {
+           tip.style.fontSize = Math.max(18, chosen * factor) + 'px';
+           if (tip.getBoundingClientRect().height <= available) break;
+         }
+       }
+
+       const box = tip.getBoundingClientRect();
+       const left = Math.max(margin,
+         Math.min(rect.left, viewportW - box.width - margin));
+
+       const below = viewportH - rect.bottom - margin;
+       const above = rect.top - margin;
+
+       let top;
+       if (box.height <= below) top = rect.bottom + 6;
+       else if (box.height <= above) top = rect.top - box.height - 6;
+       else top = Math.max(margin, (viewportH - box.height) / 2);
+
+       tip.style.left = left + 'px';
+       tip.style.top = top + 'px';
+     } catch {}
+   };
+   document.addEventListener('pointerover', e => {
+     if (e.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+     const a = anchor(e); if (a === target) return; hide(); if (!a) return;
+     target = a; const id = token; timer = setTimeout(()=>show(a,id),350);
+   });
+   document.addEventListener('pointerout', e => {
+     if (!target) return;
+     const next = e.relatedTarget;
+     if (target.contains(next) || tip?.contains(next)) return;
+     if (e.target === target || target.contains(e.target) || tip?.contains(e.target)) {
+       timer = setTimeout(() => {
+         if (!tip?.matches(':hover') && !target?.matches(':hover')) hide();
+       }, 250);
+     }
+   });
+   document.addEventListener('click',hide,true);
+   document.addEventListener('scroll',hide,true);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+   if (typeof window !== 'undefined') {
+     window.addEventListener('hashchange',hide);
+     window.addEventListener('resize',hide);
+   }
+ })();

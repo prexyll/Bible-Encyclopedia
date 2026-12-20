@@ -1054,3 +1054,7 @@ Not built yet. Owner wants both dates, merged into one row.
 Restore the application from approved v87 (`a167aecc82943155b3c226380569873f5ce9cb19`). Retain only five global themes with saved preferences, the Back button at the right of the lesson header, removal of My Notes, and removal of Bookmarks. Keep all original prophecy rendering/layout/navigation unchanged. Preserve all 285 lessons, Scripture, word studies, illustrations, typography, languages and doctrine. No accounts or login. No additional features from the future roadmap.
 
 Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; push only that branch. No merge to main without owner testing and approval. Verification and static/offline details are in THEME_PROPHECY_DEVELOPMENT.md and PERFORMANCE_RESULTS.md. Earlier notes about origin labels, grouping or floating lists no longer describe current behavior.
+
+## PDF content expansion — paused by owner (2026-12-20)
+
+See [PDF_CONTENT_PROGRESS.md](PDF_CONTENT_PROGRESS.md) for the complete handoff, 228-note inventory, all four PDF sources, completed survey and lesson changes, and remaining review tasks. Resume on chatgpt/encyclopedia-content-expansion. Review all source pages systematically, consolidate overlaps, validate and translate before release. Study Notes belong in the existing verse information panel with Show/Hide, collapsed by default. Keep Codex application development separate. No merge or deployment without owner approval.

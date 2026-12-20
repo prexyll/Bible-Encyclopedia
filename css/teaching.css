@@ -80,3 +80,19 @@ body.teaching #body:has(#panel:not([hidden])) #panel{position:absolute;inset:0;w
 body.teaching #body:has(#panel:not([hidden])) #pbody{width:100%;max-width:none;min-width:0;padding:24px clamp(20px,4vw,64px) 80px;box-sizing:border-box}
 body.teaching #body:has(#panel:not([hidden])) #pclose{position:sticky;align-self:flex-end;top:8px;right:8px;flex:none;z-index:60;cursor:pointer}
 body.teaching #body:has(#panel:not([hidden])) #view{visibility:hidden}
+
+
+/* Scripture hover previews use the selected teaching font size. */
+body.teaching .scripture-hover {
+  font-size: var(--teaching-font, 42.6667px) !important;
+  line-height: 1.45;
+  width: min(760px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: min(75dvh, 850px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+body.teaching .scripture-hover :where(p, span, div, strong, b, em, i) {
+  font-size: inherit !important;
+}
