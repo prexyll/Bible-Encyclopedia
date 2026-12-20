@@ -457,7 +457,7 @@ function bookPanel(i) {
   openPanel(`<h2>${esc(bookName(id))}</h2><p class="meta">${((a, b) => a === b ? '' : `Its story: about ${a < 0 && b < 0 ? -a : fy(astro(a))} to ${fy(astro(b))}. `)(...BOOK_STORY[i])}Written about ${bookYear(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>
     <div class="row"><a class="btn main" href="#/bible/${id}/1">${t('openBible')}</a><a class="btn" href="#/survey/${id}">${ceb('Bible survey')}</a>${i ? `<button class="btn" data-act="book:${i - 1}">← ${esc(bookName(i))}</button>` : ''}${i < 65 ? `<button class="btn" data-act="book:${i + 1}">${esc(bookName(i + 2))} →</button>` : ''}</div>
     ${pr.length ? `<h3>${t('prophecy')}</h3>${pr.map(pChip).join('')}` : ''}${same.length ? `<h3>Written near the same time</h3>${same.map(o => `<button class="chip" data-act="book:${o.j}">${esc(bookName(o.j + 1))}</button>`).join('')}` : ''}
-    ${les.length ? `<h3>${t('lessons')}</h3>${les.map(([n, title, c]) => `<a class="chip" href="#/study/lesson/${n}">#${n} ${esc(title)} (${c} verses)</a>`).join('')}` : ''}`);
+    ${les.length ? `<h3>${t('lessons')}</h3>${les.map(([n, title, c]) => `<a class="chip" href="#/study/lesson/${n}">${n}. ${esc(title)} (${c} verses)</a>`).join('')}` : ''}`);
 }
 function streamPanel(s) {
   const I = STREAM_INFO[s[5]], p = I.pr && pById(I.pr);

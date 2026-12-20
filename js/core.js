@@ -147,7 +147,7 @@ const PGROUPS = { messiah: 'Messiah', nations: 'Nations and Israel', daniel: 'Da
 const pById = id => PROPHECIES.find(p => p.id === id);
 const pThumb = p => `<a class="pcard" href="#/prophecy/${p.id}"><span class="pic">${Art.svg(SCENES[p.id]())}</span><b>${esc(pTitle(p))}</b><span class="tag ${p.status}">${t(p.status)}</span></a>`;
 const pChip = p => `<a class="chip" href="#/prophecy/${p.id}">${esc(pTitle(p))}</a>`;
-const lChip = l => `<a class="chip" href="#/study/lesson/${l[0]}">#${l[0]} ${esc(l[1])}</a>`;
+const lChip = l => `<a class="chip" href="#/study/lesson/${l[0]}">${l[0]}. ${esc(l[1])}</a>`;
 
 // All 66 books as buttons. f(id) gives the attributes of one button or link.
 const bookGrid = (tag, f, on) => [['Old Testament', 1, 39], ['New Testament', 40, 66]].map(([h, a, z]) => `<h3>${h} (${z - a + 1})</h3><div class="books66">${BIBLE_BOOKS.slice(a - 1, z).map(b => `<${tag} class="${b.id < 40 ? 'ot' : 'nt'}" ${f(b.id)} ${b.id === on ? 'aria-current="true"' : ''}>${esc(b[ED()])}</${tag}>`).join('')}</div>`).join('');
