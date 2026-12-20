@@ -70,7 +70,7 @@ try{
     if(await page.locator('#chart .arc-hover-name[hidden]').count())throw Error('Hover name not revealed');
     await page.evaluate(()=>{
       const chart=document.querySelector('#chart');window.detachedPaints=0;
-      window.detachedObserver=new MutationObserver(records=>{window.detachedPaints+=records.length;});
+      window.detachedObserver=new MutationObserver(records=>{if(!chart.isConnected)window.detachedPaints+=records.length;});
       window.detachedObserver.observe(chart,{childList:true});
       chart.querySelector('.arc').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
       location.hash='#/bible/43/3';

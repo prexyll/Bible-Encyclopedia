@@ -6,6 +6,16 @@ const THEMES = {
   burgundy: { name: 'Burgundy & Ivory', scheme: 'light', primary: '#632D36', bg: '#FBF7EE', accent: '#B99A64', panel: '#f1e8df', p2: '#e9dbd8', ink: '#632D36', mut: '#72535a', gold: '#70572a', olive: '#4b623c', red: '#9b303c', line: '#b49c9e' },
   white: { name: 'Clean White', scheme: 'light', primary: '#FFFFFF', bg: '#F5F6F7', accent: '#64748B', panel: '#f8fafc', p2: '#e2e8f0', ink: '#1e293b', mut: '#475569', gold: '#475569', olive: '#456335', red: '#a33333', line: '#94a3b8' }
 };
+// Install the five token sets once. A theme change then updates one root attribute,
+// avoiding repeated inline-style writes and preserving unrelated root styles.
+const THEME_RULES = Object.entries(THEMES).map(([id,theme]) =>
+  ':root[data-theme="'+id+'"]{' + Object.entries(theme).filter(([key])=>key!=='name'&&key!=='scheme').map(([key,value])=>'--'+key+':'+value).join(';')+';color-scheme:'+theme.scheme+'}'
+).join('\n');
+let themeSheetReady = false;
+if(document.head && document.createElement) {
+  const sheet=document.createElement('style');sheet.id='be-theme-tokens';sheet.textContent=THEME_RULES;
+  document.head.append(sheet);themeSheetReady=true;
+}
 function savedTheme() {
   try { const id = localStorage.getItem('be-theme'); return Object.hasOwn(THEMES, id) ? id : 'olive'; } catch { return 'olive'; }
 }
@@ -13,8 +23,10 @@ function applyTheme(id, save = false) {
   if (!Object.hasOwn(THEMES, id)) id = 'olive';
   const theme = THEMES[id], root = document.documentElement;
   root.dataset.theme = id;
-  for (const [key, value] of Object.entries(theme)) if (key !== 'name' && key !== 'scheme') root.style.setProperty('--' + key, value);
-  root.style.colorScheme = theme.scheme;
+  if (!themeSheetReady) {
+    for (const [key, value] of Object.entries(theme)) if (key !== 'name' && key !== 'scheme') root.style.setProperty('--' + key, value);
+    root.style.colorScheme = theme.scheme;
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.bg);
   if (save) { try { localStorage.setItem('be-theme', id); } catch {} }
   document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === id)));

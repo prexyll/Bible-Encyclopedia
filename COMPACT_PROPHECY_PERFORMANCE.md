@@ -44,3 +44,5 @@ Route exit also cancels pending camera timers and prevents future animation/pain
 The hover/route/pan/zoom/category workload and the synthetic 100-theme-switch burst are measured separately. Main-thread/script/layout counters exclude forced-GC and the theme burst; totalTaskWithThemesMs records the combined workload. Category controls and hover labels are absent in v87, so its workload has fewer features. Final comparisons should distinguish v87 from the pre-fix branch.
 
 Touch group and prophecy activation uses the completed native click/tap, avoiding compatibility-click selection through a list that was just opened on pointer release.
+
+Theme token rules are installed once from the shared five-theme definitions; switching changes one root data attribute and updates selection/meta state. This preserves unrelated inline root styles and avoids repeatedly assigning every token. No route or application rebuild occurs.
