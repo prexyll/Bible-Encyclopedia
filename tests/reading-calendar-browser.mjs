@@ -19,7 +19,8 @@ try{
  await page.locator('#reading-all-weeks').click();
  assert.equal(await page.locator('.reading-week-list section').count(),52);
  await page.locator('#reading-next').click();
- await page.locator('.reading-assignment').waitFor();
+ await page.waitForURL('**/#/reading/2026-01-02');
+ await page.locator('.reading-assignment').filter({hasText:'Isaiah 1–6'}).waitFor();
  assert.match(await page.locator('.reading-assignment').innerText(),/Isaiah 1–6/);
  await page.goto('file://'+path.join(root,'index.html')+'#/calendar');
  await page.locator('a[href="#/reading"]').first().waitFor();
