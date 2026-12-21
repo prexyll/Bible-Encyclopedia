@@ -22,3 +22,6 @@ jobs:
         run: node --test tests/speed.test.mjs
       - name: Media validation and preview checks
         run: node --test tests/fot-media.test.mjs tests/fot-media-catalog.test.mjs tests/fot-media-player.test.mjs tests/fot-media-review.test.mjs
+
+      - name: SQLite v3 candidate schema checks
+        run: python3 -m unittest discover -s tests -p 'test_fot_schema_v3.py'
