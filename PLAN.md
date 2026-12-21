@@ -343,6 +343,9 @@ Requirements:
 
 Do not render thousands of entries simultaneously.
 
+## Owner-approved permanent content storage rule (2026-12-21)
+All new lessons, theology and historical content must be authored in one versioned SQLite master and exported as deterministic JavaScript assets for the offline portable browser. No independently maintained JS lesson/history sources. Existing legacy sources migrate losslessly with stable IDs, references, provenance, backups and parity checks. Phase 8 must integrate into the normal SQLite exporter before merge; interactive calculators remain a later increment.
+
 PHASE 8 — CALENDARS AND BIBLICAL TIMEKEEPING
 
 Create comprehensive lessons covering:
