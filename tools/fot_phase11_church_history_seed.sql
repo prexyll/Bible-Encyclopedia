@@ -21,3 +21,28 @@ INSERT INTO church_event_source VALUES
 (1,1,'Acts 2:41–47 (KJV)','https://www.biblegateway.com/passage/?search=Acts%202%3A41-47&version=KJV','primary','Scripture reference; link only'),
 (2,1,'Acts 7:54–8:4 (KJV)','https://www.biblegateway.com/passage/?search=Acts%207%3A54-8%3A4&version=KJV','primary','Scripture reference; link only'),
 (3,1,'Acts 11:19–26 (KJV)','https://www.biblegateway.com/passage/?search=Acts%2011%3A19-26&version=KJV','primary','Scripture reference; link only');
+
+-- Representative post-apostolic history for timeline-scale review.
+-- These are historical summaries, not events described in the KJV.
+INSERT INTO church_event VALUES
+(4,2,'First Council of Nicaea',325,NULL,'AD 325.','Nicaea, Bithynia (modern Iznik, Turkey)','Emperor Constantine convened bishops at Nicaea in 325 to address controversies including the teaching of Arius. The council formulated a creed concerning the Son and the Father.','secondary','Fundamental Baptist application: evaluate all doctrinal formulations by Scripture, distinguishing biblical teaching from later ecclesiastical authority.'),
+(5,3,'The East-West Schism',1054,NULL,'AD 1054 is the conventional landmark; separation developed over centuries.','Rome and Constantinople','The events of 1054, including reciprocal excommunications involving papal representatives and the patriarch of Constantinople, became a conventional marker in the gradual division between Eastern and Western Christianity.','secondary','Fundamental Baptist application: church institutions and their historical divisions must not replace Scripture as the final authority.'),
+(6,4,'Martin Luther and the Ninety-Five Theses',1517,NULL,'AD 1517.','Wittenberg, Saxony','Martin Luther circulated the Ninety-Five Theses in 1517, challenging the preaching and practice surrounding indulgences. The episode became a landmark in the Protestant Reformation.','secondary','Fundamental Baptist application: test teachings and church practices against the Word of God.'),
+(7,4,'Early English Baptist congregation in Amsterdam',1609,NULL,'Approximately AD 1609; details of early Baptist origins remain historically debated.','Amsterdam, Dutch Republic','John Smyth and an English Separatist congregation in Amsterdam are associated with an early Baptist movement around 1609. Historians distinguish this documented movement from claims of an uninterrupted institutional Baptist succession.','secondary','Fundamental Baptist application: believer baptism and local church convictions should be defended from Scripture, without presenting disputed succession claims as established history.'),
+(8,5,'William Carey sails for India',1793,NULL,'AD 1793.','Bengal, India','William Carey arrived in Bengal in 1793 and became associated with the growth of the modern Protestant missionary movement and Bible translation efforts.','secondary','Fundamental Baptist application: the Great Commission calls believers to make disciples and teach the nations.');
+
+INSERT INTO church_event_source VALUES
+(4,1,'Encyclopaedia Britannica — First Council of Nicaea','https://www.britannica.com/event/First-Council-of-Nicaea-325','secondary','Reference link; no article text reproduced'),
+(5,1,'Encyclopaedia Britannica — East-West Schism','https://www.britannica.com/event/East-West-Schism-1054','secondary','Reference link; no article text reproduced'),
+(6,1,'Encyclopaedia Britannica — Ninety-five Theses','https://www.britannica.com/event/Ninety-five-Theses','secondary','Reference link; no article text reproduced'),
+(7,1,'Encyclopaedia Britannica — Baptist','https://www.britannica.com/topic/Baptist','secondary','Reference link; no article text reproduced'),
+(8,1,'Encyclopaedia Britannica — William Carey','https://www.britannica.com/biography/William-Carey','secondary','Reference link; no article text reproduced');
+
+-- KJV passages below are doctrinal study connections, not historical sources
+-- proving the post-biblical dates or events above.
+INSERT INTO church_event_reference VALUES
+(4,1,43,1,1,3),
+(5,1,49,4,1,6),
+(6,1,44,17,11,11),
+(7,1,44,8,36,38),
+(8,1,40,28,18,20);
