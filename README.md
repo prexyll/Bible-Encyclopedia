@@ -1,4 +1,8 @@
-# Bible Encyclopedia
+# Foundation of Truth (FOT)
+
+Approved application identity: **Foundation of Truth**, with Bible Encyclopedia as a component. **1 Timothy 3:15 — KJV** · **The pillar and ground of the truth.** · **Study · Teach · Present · Worship**. Fundamental Baptist; primary Bible: King James Version. Repository name and published URL remain unchanged.
+
+See [Architecture study](FOT_ARCHITECTURE_STUDY.md), [permanent identity and roadmap](FOT_ROADMAP.md), and [observed database schema](DATABASE_INVENTORY.md). This is a documentation-only review; no application migration, merge or deployment is authorized. Historical records below retain their original context; Classic Dark is the current default.
 
 A modern interactive Bible encyclopedia web app.
 

@@ -1,4 +1,12 @@
-# Current permanent development roadmap — owner approved 2026-12-20
+# Foundation of Truth — latest permanent direction
+
+The owner approved **Foundation of Truth (FOT)**: **1 Timothy 3:15 — KJV**; **The pillar and ground of the truth.**; **Study · Teach · Present · Worship**. Fundamental Baptist, primary Bible King James Version. Bible Encyclopedia becomes a component. Keep repository name and published URL unchanged.
+
+Read [FOT_ROADMAP.md](FOT_ROADMAP.md) for permanent rules and future Windows EXE, approved automatic updates, dual-screen, Hymnal and administrative editor requirements. [FOT_ARCHITECTURE_STUDY.md](FOT_ARCHITECTURE_STUDY.md) records measured architecture, proposed schema/engines, migration/testing/rollback and limitations. Proposals await owner approval. Preserve all historical records below; their older status/default-theme wording is superseded where inconsistent. Classic Dark remains the default.
+
+Verified study status: main `8b11cce`; Phase 6 local/remote `08ebd2f` is not merged into main. Existing encyclopedia DB is present locally but stale/incomplete relative to main; do not regenerate it during this study. No engines/database/assets changed, no Phase 7/Windows/Hymnal/dual-screen implementation, no merge or deployment. Stop for architecture review.
+
+# Historical permanent development roadmap — owner approved 2026-12-20
 
 This section supersedes older phase numbering and historical notes about personal features. Phase 1 is complete at approved v99 (`9a12a3e99fdaada99312a2bae87cc6dbe14b96f6`). Implement only Phases 2 and 3 on `codex/fullscreen-teaching-mode`, in a separate worktree from latest main. Phases 4–13 remain pending; Phase 14 remains ongoing. Do not merge or deploy this development branch. Stop for owner local testing and explicit approval after delivery.
 
@@ -1058,3 +1066,5 @@ Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; pus
 ## PDF content expansion — paused by owner (2026-12-20)
 
 See [PDF_CONTENT_PROGRESS.md](PDF_CONTENT_PROGRESS.md) for the complete handoff, 228-note inventory, all four PDF sources, completed survey and lesson changes, and remaining review tasks. Resume on chatgpt/encyclopedia-content-expansion. Review all source pages systematically, consolidate overlaps, validate and translate before release. Study Notes belong in the existing verse information panel with Show/Hide, collapsed by default. Keep Codex application development separate. No merge or deployment without owner approval.
+
+Latest future-roadmap extension: Service Planner with saved/editable church schedules; operator/congregation dual-screen output; Bible verses, hymns, manual text, graphics, images and videos; pastor's PowerPoint integration; Visual Slide Editor with fonts/colors/symbols/shapes/graphics/layers/reusable templates; Live preview and Go Live; installable offline Windows EXE; automatic application/content updates. See FOT_ROADMAP.md for permanent requirements and preservation constraints. Future requirements only; do not implement now.

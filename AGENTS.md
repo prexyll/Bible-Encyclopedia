@@ -1,4 +1,6 @@
-# AGENTS.md — Bible Encyclopedia
+# AGENTS.md — Foundation of Truth (FOT)
+
+Latest owner scope: read [FOT_ROADMAP.md](FOT_ROADMAP.md) and [FOT_ARCHITECTURE_STUDY.md](FOT_ARCHITECTURE_STUDY.md). Foundation of Truth is the approved application name; Bible Encyclopedia becomes a component. Keep repository name and website URL. Classic Dark remains default. This branch is a documentation-only study: no engine changes, database regeneration/migration, asset removal, Phase 7, EXE, dual-screen, Hymnal, merge or deployment. Stop for owner architecture approval. Earlier implementation-branch directions below are historical and do not authorize implementation in this study.
 
 Owner: Prexyll. Read PLAN.md before working.
 
