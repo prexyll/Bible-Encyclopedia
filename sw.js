@@ -1,9 +1,9 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v126';
+const V = 'be-v127';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest',
-  'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css',
-  ...['books','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
-  ...['themes','art','scenes','stories','calendar','core','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony'].map(f => `js/${f}.js`)];
+  'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css', 'css/reading-calendar.css',
+  ...['books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
+  ...['themes','reading-calendar','reading-calendar-view','art','scenes','stories','calendar','core','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony'].map(f => `js/${f}.js`)];
 const N = V.slice(4);
 // Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.
 const PAGE = ['./', 'index.html'], FILES = CORE.filter(f => !PAGE.includes(f)).map(f => /^(js|css|data)\//.test(f) ? `${f}?v=${N}` : f);
