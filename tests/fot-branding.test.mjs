@@ -9,10 +9,10 @@ test('Foundation of Truth visible and installed identity',()=>{
   assert.equal(manifest.name,'Foundation of Truth');
   assert.equal(manifest.short_name,'FOT');
 });
-test('v131 asset URLs and service worker cache match',()=>{
+test('v132 asset URLs and service worker cache match',()=>{
   const html=read('index.html'),sw=read('sw.js');
-  assert.match(sw,/be-v131/);
+  assert.match(sw,/be-v132/);
   const versions=[...html.matchAll(/\?v=(\d+)/g)].map(m=>m[1]);
   assert.ok(versions.length>0);
-  assert.ok(versions.every(v=>v==='131'));
+  assert.ok(versions.every(v=>v==='132'));
 });
