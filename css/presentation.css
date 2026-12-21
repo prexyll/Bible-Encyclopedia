@@ -57,3 +57,14 @@
 .fot-operator-live h2,.fot-operator-live [role="status"]{width:100%}
 .fot-operator-live select,.fot-operator-live input{max-width:240px}
 @media(max-width:700px){.fot-operator-top,.fot-operator-bottom{grid-template-columns:minmax(0,1fr)}}
+
+/* Manual hymn form: ordered editable sections and explicit preview selection. */
+.fot-hymn-editor{display:grid;gap:8px;min-width:0}
+.fot-hymn-editor[hidden]{display:none}
+.fot-hymn-editor p{margin:3px 0;font-size:.86rem}
+.fot-hymn-sections{display:grid;gap:8px}
+.fot-hymn-section{border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
+.fot-hymn-section-toolbar,.fot-hymn-actions,.fot-hymn-parts{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.fot-hymn-section-toolbar select{flex:1;min-width:100px;width:auto}
+.fot-hymn-section textarea{display:block;margin-top:6px;resize:vertical}
+.fot-hymn-parts button[aria-pressed="true"]{outline:2px solid var(--gold)}
