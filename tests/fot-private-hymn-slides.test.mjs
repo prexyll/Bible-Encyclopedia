@@ -39,6 +39,17 @@ test('only explicit attribution is withheld from lyric slides',()=>{
  assert.match(deck.slides[2].html,/Unlabelled singer name/);
  assert.ok(!deck.slides.some(x=>x.html?.includes('Words by:')));
 });
+test('special chorus instructions are retained without automatic rearrangement',()=>{
+ const context=vm.createContext({PresentationSlides:{opening:(kind,title)=>({kind,title})}});
+ vm.runInContext(read('js/fot-private-hymn-slides.js')+';globalThis.adapter=FOTPrivateHymnSlides;',context);
+ const record={language:'ceb',number:'249',title:'Sample',raw_body:'Refrain (awiton una sa stanza 1 ug human sa stanza 5):\nSing first\n\n1. First stanza\nSecond line'};
+ const deck=context.adapter.build(record);
+ assert.equal(deck.performanceNotes.length,1);
+ assert.match(deck.performanceNotes[0].instruction,/awiton una/);
+ assert.equal(deck.slides[1].title,'Chorus / Refrain');
+ assert.equal(deck.slides[2].title,'Stanza 1');
+ assert.match(deck.slides[1].html,/Sing first/);
+});
 test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
  assert.match(app,/privatePresent\.onclick=/);
