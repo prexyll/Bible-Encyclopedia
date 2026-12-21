@@ -33,3 +33,7 @@ Provide a Church History entry in Study, a chronological index with era filters 
 - Test file://, offline after caching, mobile/desktop, keyboard navigation, performance, original content parity and SQLite export.
 - Provide screenshots and Windows PowerShell review commands.
 - Push only this branch. Owner must test and explicitly approve before merging to main.
+
+## Increment 1 progress (review only)
+
+The v6 additive schema and non-destructive migration now seed five era labels and three Scripture-grounded apostolic events: Jerusalem believers (Acts 2), Stephen and scattering (Acts 7–8), and Antioch (Acts 11). Dates are approximate and not asserted as precise historical dates. The seed stores public reference links, KJV coordinates, separate doctrinal applications and provenance metadata. Browser UI, timeline integration, later-era sourced events, full automated tests and generated exports remain pending. The previously generated schema-only v6 file does not include this seed: regenerate from the unchanged v5 master using a NEW output filename. Do not merge or deploy until reviewed.
