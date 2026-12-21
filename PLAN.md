@@ -1,3 +1,7 @@
+# Permanent Hymnal SQLite authority — 2026-12-21
+
+Both English and Cebuano/Bisaya hymn collections must be persisted in the FOT SQLite content master, with original hymn numbers, language, stanza/chorus ordering, provenance, and rights metadata. Public browser builds receive deterministic lazy exports only; do not use JS catalogs as independent authoring authorities. The owner's 254 Cebuano lyrics remain private pending redistribution rights. English starter titles are metadata only until verified original lyrics are imported. Shared Presentation Engine consumes approved hymn records through one adapter. No merge/deployment without owner review.
+
 # FOT v132 media and hymnal review — 2026-12-21
 
 The media player, isolated preview, catalog validation, and multilingual hymnal metadata/rights gate are on `chatgpt/fot-v132-media-player`. GitHub CI passed at `86e69812`. See `FOT_MEDIA_PLAYER_REVIEW.md` and `FOT_HYMNAL_ROADMAP.md`. The owner's existing Bisaya hymnal is awaiting source upload and copyright review; do not import lyrics yet. Next: separate SQLite v3 candidate migration and round-trip tests, then owner browser review. Preserve 340 KiB startup budget, file://, existing Bible content, and no merge/deployment before approval.
