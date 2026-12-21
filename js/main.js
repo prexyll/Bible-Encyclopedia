@@ -48,7 +48,9 @@ function watchForUpdates() {
   }).catch(() => {});
 }
 function route() {
-  if (refreshIfReady(true) || waitForFiles()) return;
+  if (refreshIfReady(true)) return;
+  Teaching.routeRequested();
+  if (waitForFiles()) return;
   Teaching.beforeRoute();
   if (currentPage) pageScroll.set(currentPage, $('#view').scrollTop);
   track(); currentPage = location.hash || '#/time';

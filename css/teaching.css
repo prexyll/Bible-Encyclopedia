@@ -2,7 +2,8 @@
 #teach-enter{flex:none;order:1;border:1px solid var(--line);border-radius:6px;background:var(--p2);color:var(--ink);padding:5px 10px;font-size:20px;line-height:1.2;min-height:36px}
 body.teaching #top,body.teaching #nav{display:none}
 body.teaching #body{margin-bottom:0}
-body.teaching #view{scroll-padding-block:12px 70px}
+/* Teaching owns the saved scroll position across routes and layout changes. */
+body.teaching #view{scroll-padding-block:12px 70px;overflow-anchor:none}
 body.teaching #view>.page{font-size:var(--teaching-font,42.6667px);max-width:1200px;overflow-wrap:anywhere}
 body.teaching #view>.page::after{content:'';display:block;height:64px}
 body.teaching #view .page h1{font-size:1.2em}

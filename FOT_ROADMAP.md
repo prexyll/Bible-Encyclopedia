@@ -1,3 +1,7 @@
+# Current teaching navigation review (2026-12-21)
+
+Increment 3 addresses the existing Back/Return position regression in the shared teaching engine, without changing SQLite content or the approved design. See FOT_TEACHING_NAVIGATION.md. The structured master is still under review and unmerged; test both the original-source and generated apps. Future service/presentation features remain separate.
+
 # Current SQLite master export review (2026-12-21)
 
 Increment 1 passed full audit parity (441 data assets, 57 app tests). Increment 2 builds a compact schema-v2 export candidate with generated classic-script assets, while retaining the v1 audit separately. See FOT_MASTER_EXPORT.md. Not yet approved for production; field-level authoring, identity rendering and shared engine integration remain future increments. No published content or user interface changes.

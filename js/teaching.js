@@ -7,9 +7,9 @@ const Teaching = (() => {
     ceb: ['Tibuok screen','Mga kontrol sa pagtudlo','Ibalhin ang toolbar','Pakunhori ang toolbar','Palapda ang toolbar','Balik','Padayon','Biblia','Timeline','Propesiya','Mga mapa','Teolohiya','Mga leksyon','Mga hulagway','Padak-a','Pakunhori','Ibalik ang zoom','Balik sa leksyon','Gawas sa tibuok screen','Kolor','Pinulongan','Diksiyonaryong Hebreohanon, Griyego ug Aramaiko','Kalendaryo','Gidak-on sa teksto (pt)','Paagi sa pagbasa','Miaging screen','Sunod nga screen','Adto','Mga setting']
   };
   const links = [['bible',7,'▤','#/bible'],['time',8,'↔','#/time'],['prophecy',9,'⌁','#/prophecy'],['map',10,'⌖','#/map'],['theology',11,'T','#/study/theo'],['lessons',12,'L','#/study/lesson'],['dictionary',21,'א','#/words'],['illustrations',13,'▧','#/prophecy'],['calendar',22,'▦','#/calendar']];
-  let active = false, native = false, session = null, pending = null, rendered = '', scale = 1;
+  let active = false, native = false, session = null, pending = null, departure = null, rendered = '', scale = 1;
   let bar, content, toggle, idle = 0, lifecycle, restoreFrame = 0, restoreTimer = 0, observer, moving = null;
-  let collapsed = false, hidden = false, position = null, localizedLang = null, restoreGeneration = 0, restoreScrollCleanup = null, keyboardInteraction = false, modeRevision = 0;
+  let collapsed = false, hidden = false, position = null, localizedLang = null, restoreGeneration = 0, keyboardInteraction = false, modeRevision = 0;
   const view = () => document.getElementById('view');
   const hash = () => location.hash || '#/time';
   const text = i => (labels[LANG] || labels.en)[i];
@@ -30,7 +30,7 @@ const Teaching = (() => {
       step: +(view().querySelector('.steps li.on')?.dataset.n || 0), details: [...view().querySelectorAll('details')].map(el=>({path:pathOf(el),open:el.open})), forms:[...view().querySelectorAll('input,select')].map(el=>({path:pathOf(el),value:el.value,checked:el.checked})), focus: view().contains(document.activeElement)?pathOf(document.activeElement):null,
       timeline: {...TL}, map: {...MAP_CAM}, extensions };
   }
-  function stopRestore() { restoreScrollCleanup?.(); restoreScrollCleanup=null; restoreGeneration++; cancelAnimationFrame(restoreFrame); clearTimeout(restoreTimer); observer?.disconnect(); observer = null; }
+  function stopRestore() { restoreGeneration++; cancelAnimationFrame(restoreFrame); clearTimeout(restoreTimer); observer?.disconnect(); observer = null; }
   function setScale(n) {
     scale = Math.max(.75, Math.min(2.5, Math.round(n * 100) / 100));
     view().style.setProperty('--teaching-graphic-scale', nativeZoom() ? 1 : scale);
@@ -50,9 +50,8 @@ const Teaching = (() => {
     TeachingReader.restore(state.reader);
     const scroll = () => {if(generation!==restoreGeneration)return;state.scroll.forEach(s => { const el = find(s.path); if (el) { el.scrollTop = s.top; el.scrollLeft = s.left; } });};
     scroll();
-    const container=view(), expected=state.scroll.find(s=>s.path==='#view')?.top;
-    const onScroll=()=>{const max=container.scrollHeight-container.clientHeight;if(expected!=null&&Math.abs(container.scrollTop-expected)>1&&expected<=max)stopRestore();};
-    container.addEventListener('scroll',onScroll,{passive:true}); restoreScrollCleanup=()=>container.removeEventListener('scroll',onScroll);
+    // Resize/layout and asynchronous Scripture can dispatch scroll events too.
+    // Only actual teacher input cancels the bounded position restoration.
     // Only watch a restored page while already-requested Scripture finishes filling it.
     if (view().firstElementChild) { observer = new ResizeObserver(scroll); observer.observe(view().firstElementChild); restoreTimer = setTimeout(stopRestore, 1200); }
     restoreFrame = requestAnimationFrame(() => {
@@ -63,9 +62,16 @@ const Teaching = (() => {
       });
     });
   }
-  function rememberOrigin() {
+  function rememberOrigin(state) {
     if (!active || !session?.origin || session.excursion || rendered !== session.origin.hash) return;
-    session.origin.state = capture();session.origin.hash=session.origin.state.hash;rendered=session.origin.state.hash;
+    session.origin.state = state || capture();session.origin.hash=session.origin.state.hash;rendered=session.origin.state.hash;
+  }
+  // Save the departing DOM before a deferred data group or route can change it.
+  // The route may be requested again when its classic scripts finish loading.
+  function routeRequested(target = hash()) {
+    if (!active || !session || !rendered || rendered === target) return;
+    if (departure?.from === rendered && departure.to === target) return;
+    departure = {from:rendered,to:target,state:capture()};
   }
   function makeOrigin() {
     if(!session.origin||(isLesson(rendered)&&session.origin.kind==='page'&&!session.excursion))session.origin={hash:rendered,title:document.querySelector('#view h1')?.textContent||'',state:capture(),fragment:null,parkable:isLesson(rendered),kind:isLesson(rendered)?'lesson':'page'};
@@ -73,8 +79,10 @@ const Teaching = (() => {
   function beforeRoute() {
     if (!active) { if (rendered && rendered !== hash()) { scale = 1; view().style.removeProperty('--teaching-graphic-scale'); } return; }
     stopRestore();
-    if (rendered && session.entries[session.index]) session.entries[session.index] = capture();
-    rememberOrigin();
+    const state = departure?.from === rendered && departure.to === hash() ? departure.state : capture();
+    departure = null;
+    if (rendered && session.entries[session.index]) session.entries[session.index] = state;
+    rememberOrigin(state);
     const origin = session.origin;
     if(origin&&rendered===origin.hash&&rendered!==hash()){
       if(origin.parkable&&!origin.fragment){
@@ -109,6 +117,7 @@ const Teaching = (() => {
   function navigate(state, index = null) {
     if (!active || !state) return;
     rememberOrigin(); pending = state; session.targetIndex = index;
+    routeRequested(state.hash);
     if (hash() === state.hash) { closePanel(); restore(state); pending = null; session.excursion = false; update(); }
     else location.hash = state.hash;
   }
@@ -159,7 +168,7 @@ const Teaching = (() => {
     const state = capture(), readingAnchor=TeachingReader.finish(); active = false; native = false;const revision=++modeRevision;
     lifecycle.abort(); lifecycle=null; pressedPointers.clear();clearTimeout(idle); stopRestore();
     document.body.classList.remove('teaching'); bar.hidden = true;
-    session = pending = null; moving = null;
+    session = pending = departure = null; moving = null;
     requestAnimationFrame(()=>{if(active||revision!==modeRevision)return;TeachingReader.alignSource(readingAnchor);document.getElementById('teach-enter').focus({preventScroll:true});});
   }
   async function exit() {
@@ -181,8 +190,15 @@ const Teaching = (() => {
     addEventListener('resize',clampPosition,opts);
     // Capture the lesson before a verse panel changes its width/scroll position.
     document.addEventListener('click',e => {
-      if (!e.target.closest('#view [data-ref],#view a[href^="#/"],#teaching-reader [data-ref],#teaching-reader a[href^="#/"]')) return;
-      rememberOrigin(); if (session?.origin?.hash === rendered) session.excursion = true;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const toolbarRoute=e.target.closest('[data-teach-route]');
+      if(toolbarRoute){routeRequested(toolbarRoute.getAttribute('href'));return;}
+      const ref=e.target.closest('#view [data-ref],#view a[href^="#/"],#teaching-reader [data-ref],#teaching-reader a[href^="#/"]');
+      if(!ref)return;
+      const routeLink=!ref.hasAttribute('data-ref')&&ref.matches('a[href^="#/"]');
+      if(routeLink)routeRequested(ref.getAttribute('href'));
+      rememberOrigin(routeLink&&departure?.from===rendered?departure.state:null);
+      if (session?.origin?.hash === rendered) session.excursion = true;
     },{capture:true,signal:lifecycle.signal});
     document.addEventListener('fullscreenchange',() => { if (document.fullscreenElement === document.documentElement) native = true; else if (native) finish(); },opts);
     try { if (document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen(); native = document.fullscreenElement === document.documentElement; } } catch { native = document.fullscreenElement===document.documentElement; }
@@ -242,13 +258,14 @@ const Teaching = (() => {
       if(e.shiftKey&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key))return;
       const outside=!e.target.closest('#teaching-toolbar');
       const screenKey=['PageDown','PageUp'].includes(e.key)||((outside||closedSettings)&&['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))||(outside&&e.key===' ');
+      if(outside&&['Home','End','PageUp','PageDown','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))stopRestore();
       if(TeachingReader.canPage&&screenKey){e.preventDefault();e.stopImmediatePropagation();stopRestore();TeachingReader.move(['PageUp','ArrowLeft','ArrowUp'].includes(e.key)?-1:1);return;}
       if(['+','=','-','0'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();zoom(e.key==='0'?0:e.key==='-'?-.15:.15);}
     },true);
     localize();
   }
   document.addEventListener('DOMContentLoaded',init,{once:true});
-  return {enter,exit,beforeRoute,afterRoute,restoreLesson,returnLesson,
+  return {enter,exit,routeRequested,beforeRoute,afterRoute,restoreLesson,returnLesson,
     registerStateAdapter(id,adapter){adapters.set(id,adapter);return()=>adapters.delete(id);},
     get active(){return active;}, get scale(){return scale;}};
 })();

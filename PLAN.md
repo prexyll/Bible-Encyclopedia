@@ -1,3 +1,7 @@
+# FOT shared teaching navigation review — increment 3 (2026-12-21)
+
+Address the exact-position Back/Return defect reproduced on original v127 and the SQLite-generated app. See [FOT_TEACHING_NAVIGATION.md](FOT_TEACHING_NAVIGATION.md). Review version v128 on the existing SQLite review branch; preserve all content and existing layout. Both full browser gates and owner local testing must pass before any production promotion. No main merge or deployment.
+
 # FOT SQLite master export review — increment 2 (2026-12-21)
 
 Owner approved proceeding with structured SQLite export. Build the compact schema-v2 master from the verified v1 audit, generate all browser data from structured records, and compare decoded content/credits and browser behavior before promotion. See [FOT_MASTER_EXPORT.md](FOT_MASTER_EXPORT.md). Use separate review branch `chatgpt/fot-sqlite-master-export`; main v127 and both original databases stay unchanged. No deployment. Shared teaching/presentation engine extraction and identity rendering remain separate follow-up work.
