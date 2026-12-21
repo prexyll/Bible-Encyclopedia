@@ -44,10 +44,11 @@ function viewFOTControlCenter(target){
    const opt=document.createElement('option');opt.value=value;opt.textContent=label;mode.append(opt);
  }
  const openLive=document.createElement('button');openLive.type='button';openLive.textContent='Open Live Window';
+ const reconnect=document.createElement('button');reconnect.type='button';reconnect.textContent='Reconnect Live';
  const live=document.createElement('button');live.type='button';live.textContent='Go Live';live.disabled=true;
  const clearLive=document.createElement('button');clearLive.type='button';clearLive.textContent='Clear Live';
  const liveNotice=document.createElement('p');liveNotice.setAttribute('role','status');liveNotice.textContent='Open Live Window before going live.';
- scheduleBox.append(scheduleList,standby,custom,addStandby,mode,openLive,live,clearLive,liveNotice);
+ scheduleBox.append(scheduleList,standby,custom,addStandby,mode,openLive,reconnect,live,clearLive,liveNotice);
  layout.append(library,preview,scheduleBox);page.append(h,description,layout);target.append(page);
  let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null,liveWindow=null,liveReady=false;
  const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
@@ -117,6 +118,12 @@ function viewFOTControlCenter(target){
    if(event.data.action==='ready'){liveReady=true;live.disabled=false;liveNotice.textContent='Live window ready. Select an item, then Go Live.';}
  };
  window.addEventListener('message',receiveLive);
+ reconnect.onclick=()=>{
+   if(!liveWindow||liveWindow.closed){liveReady=false;live.disabled=true;liveNotice.textContent='Live window is closed. Open a new Live window.';return;}
+   liveReady=false;live.disabled=true;
+   liveWindow.postMessage({channel:'fot-live-v1',action:'pair'},location.origin);
+   liveNotice.textContent='Reconnecting Live window…';
+ };
  openLive.onclick=async()=>{
    if(location.protocol==='file:'){liveNotice.textContent='For secure Live window messaging, open the app through HTTPS or localhost.';return;}
    // Popup must be created synchronously inside the operator click.
