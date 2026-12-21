@@ -67,10 +67,12 @@ test('manual editor mounts, saves, reloads and sends only chosen section to Live
  const storage=new Map(),messages=[],listeners={};
  const liveWindow={closed:false,addEventListener(){},postMessage(message){messages.push(message);}};
  const window={addEventListener(k,fn){listeners[k]=fn;},removeEventListener(){},open(){return liveWindow;},confirm(){return true;}};
- const document={createElement:tag=>new Element(tag)};
+ const document={createElement:tag=>new Element(tag),addEventListener(){},removeEventListener(){}};
  const context=vm.createContext({window,document,location:{origin:'https://example.test',protocol:'https:'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:fn=>fn(),FOTServiceSchedule:model,LESSONS:[]});
  vm.runInContext(readFileSync(new URL('../js/fot-control-center.js',import.meta.url),'utf8'),context);
- const root=new Element('root');context.viewFOTControlCenter(root);
+ const root=new Element('root'),oldPage=new Element('section');oldPage.textContent='Previous timeline';root.append(oldPage);
+ context.viewFOTControlCenter(root);
+ assert.equal(root.children.length,1);assert.equal(oldPage.parent,null);
  const button=label=>root.querySelectorAll('button').find(x=>x.textContent===label);
  const field=label=>['input','textarea','select'].flatMap(tag=>root.querySelectorAll(tag)).find(x=>x.attrs['aria-label']===label);
  field('Song title').value='Test song';field('Verse 1 lyrics').value='First stanza';
@@ -87,4 +89,11 @@ test('manual editor mounts, saves, reloads and sends only chosen section to Live
  button('All sections').onclick();const n=messages.length;button('Go Live').onclick();assert.equal(messages.length,n);
  const reopened=new Element('root');context.viewFOTControlCenter(reopened);
  assert.ok(reopened.querySelectorAll('select').some(x=>x.children.some(o=>o.textContent==='Test song')));
+ // The Hymnal route must also replace the previous page, even when opened directly from file://.
+ context.FOTHymnalView={mount(){return {dispose(){}};}};context.FOT_ENGLISH_HYMNS=[];
+ context.location.protocol='file:';
+ vm.runInContext(readFileSync(new URL('../js/fot-hymnal-app.js',import.meta.url),'utf8'),context);
+ const prior=root.children[0];const cleanup=context.viewFOTHymnal(root);
+ assert.equal(root.children.length,1);assert.equal(prior.parent,null);
+ assert.equal(root.querySelector('h1').textContent,'Hymnal');cleanup();
 });
