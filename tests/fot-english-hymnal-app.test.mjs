@@ -15,5 +15,5 @@ test('English hymnal catalog is available as a deferred module',()=>{
 test('in-app hymnal displays English catalog without private upload',()=>{
  const source=read('js/fot-hymnal-app.js');
  assert.match(source,/show\(english\)/);
- assert.match(source,/show\(\[\.\.\.english,\.\.\.records/);
+ assert.match(source,/show\(\[\.\.\.english,\.\.\.records\.map/);
 });
