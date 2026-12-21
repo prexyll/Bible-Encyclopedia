@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundation of Truth — Media Review</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#171c17;color:#f2f2e8}
+body{max-width:900px;margin:2rem auto;padding:0 1rem}
+input,select,button{font:inherit;padding:.65rem;margin:.3rem 0;background:#28342b;color:inherit;border:1px solid #809078;border-radius:6px}
+input{width:min(100%,600px);box-sizing:border-box}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e4ca78}
+label{display:block;margin-top:1rem}
+.fot-media-viewer{padding:1rem;border:1px solid #7a8a73;border-radius:10px;margin-top:1rem}
+.fot-media-content{display:block;max-width:100%;width:100%;max-height:65vh;object-fit:contain;aspect-ratio:16/9}
+audio.fot-media-content{aspect-ratio:auto}#status{min-height:1.5em}
+</style></head><body>
+<h1>Foundation of Truth — Media Review</h1>
+<p>Isolated development preview. No media is stored or uploaded. Use only content you own or have permission to present. Local media paths are relative to this preview's folder.</p>
+<label for="kind">Media type</label><select id="kind"><option value="youtube">YouTube</option><option value="video">Local video</option><option value="audio">Local audio</option><option value="image">Local image</option></select>
+<label for="title">Title</label><input id="title" value="Media preview" maxlength="240">
+<label for="source">YouTube HTTPS URL or local media/ path</label><input id="source" placeholder="https://www.youtube.com/watch?v=...">
+<div><button id="preview" type="button">Preview</button> <button id="close" type="button">Stop and close</button></div>
+<p id="status" role="status" aria-live="polite"></p><div id="stage"></div>
+<script src="js/fot-media.js"></script><script src="js/fot-media-player.js"></script>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  let active=null;
+  function stop(){if(active){active.dispose();active=null;}$('stage').replaceChildren();}
+  $('close').onclick=()=>{stop();$('status').textContent='Playback stopped.';};
+  $('preview').onclick=()=>{
+    stop();
+    const item={id:'preview',title:$('title').value,type:$('kind').value,source:$('source').value.trim()};
+    try{active=FOTMediaPlayer.create(item);$('stage').append(active.element);$('status').textContent='Preview ready. Playback starts only when you choose it.';}
+    catch(e){$('status').textContent=e.message;}
+  };
+  addEventListener('pagehide',stop);
+})();
+</script></body></html>
