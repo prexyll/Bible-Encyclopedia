@@ -8,6 +8,7 @@ on:
       - 'js/fot-private-hymn-slides.js'
       - 'js/presentation.js'
       - 'tests/fot-hymnal-browser.mjs'
+      - 'tests/fot-hymnal-hosted-browser.mjs'
       - '.github/workflows/fot-hymnal-browser.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +29,6 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Test private Hymnal and shared Presentation in Chromium
-        run: node tests/fot-hymnal-browser.mjs
+        run: node tests/fot-hymnal-browser.mjs && node tests/fot-hymnal-hosted-browser.mjs
       - name: Verify startup size
         run: node --test tests/speed.test.mjs
