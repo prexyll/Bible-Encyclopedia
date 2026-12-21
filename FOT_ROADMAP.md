@@ -1,3 +1,7 @@
+# Owner-approved SQLite-first content architecture (2026-12-21)
+
+All Foundation of Truth lessons, theology, history, calendar teaching, prophecy narratives and structured references must use the versioned SQLite master as their single authoritative content source. Browser JavaScript files are deterministic exports, not parallel editable datasets. New phases require schema migrations, lossless validation, source-rights/provenance checks, and full offline browser regression coverage. Existing text/JS sources migrate incrementally without destructive replacement. The Phase 8 standalone candidate migration is transitional; full integration into the central master exporter remains required before release. Preserve file:// portability and defer interactive calendar calculators.
+
 # Phase 7 implementation — local owner review
 
 The current owner task authorizes dictionary implementation and supersedes older
