@@ -1,4 +1,4 @@
-# Phase 10 — History of the Bible (v146)
+# Phase 10 — History of the Bible (v147)
 
 Fourteen original lessons in the Study menu, covering the full Phase 10 roadmap:
 writing, languages, ancient manuscripts, scrolls and codices, canon, inspiration and
@@ -22,8 +22,10 @@ and a static reference table. The existing interactive Antioch/Alexandria Bible-
 Test in a separate review worktree; no main merge or website update without owner approval.
 
 ## Navigation refinement
-Study opens a full-width category menu. Study and Calendar pages use the available viewport width, including desktop teaching mode. Every lesson detail has a consistent right-hand Back to its own lesson list. Category indexes return to Study (calendar lessons to Calendar). The approved lesson content and SQLite schema are unchanged.
+Study opens a grouped category menu. Study and Calendar pages and lessons share Prophecy’s centered 1180px maximum width (1200px in desktop teaching mode). The dedicated reading, Gospel chronology and dictionary workspaces remain full width. Every lesson detail has a consistent right-hand Back to its own lesson list. Category indexes return to Study (calendar lessons to Calendar). The approved lesson content and SQLite schema are unchanged.
 
 Standard navigation/action buttons use compact shared sizing. Study and Calendar menus wrap instead of stretching every button. Reading controls use the shared style; specialized controls retain their functional sizing.
 
 Study now groups destinations by purpose, using the established clickable lesson-row style. Calendar uses matching sections for current dates, study links, calculators and feasts. Phase 8–10 lesson indexes use the same shared link-panel renderer; static charts remain static.
+
+Prophecy now shows the End Times Chart as a clearly labelled navigation row above the drawing filters, using the same row style as Study and Calendar. The chart, drawing content and filters are unchanged.

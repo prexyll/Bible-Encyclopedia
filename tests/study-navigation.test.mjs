@@ -28,15 +28,19 @@ test('term detail uses category Back; term list uses Study Back; no duplicate ta
  ctx.viewStudy(el,['term']);
  assert.match(el.innerHTML,/href="#\/study">Back to Study/);
 });
-test('full-width Study and Calendar layout remains available in desktop teaching mode',()=>{
+test('Study and Calendar share Prophecy margins in normal and teaching mode',()=>{
  const css=read('css/app.css'), teaching=read('css/teaching.css');
  assert.match(css,/\.section-grid\{display:grid;grid-template-columns:repeat\(auto-fit/);
  const buttonRule=css.match(/\.btn\{[^}]+\}/)[0];
  assert.match(buttonRule,/min-height:40px;padding:7px 12px;font:400 \.9rem/);
  assert.match(css,/\.section-links>\.section-link\{border-top:1px solid var\(--line\)/);
  assert.match(css,/\.page \.lesson-back\{display:flex;justify-content:flex-end/);
- assert.match(css,/body:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
- assert.match(teaching,/body\.teaching:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
+ assert.match(css,/--page-wide:1180px/);
+ assert.match(css,/\.page\.wide\{max-width:var\(--page-wide\)\}/);
+ assert.match(css,/body:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:var\(--page-wide\);width:100%/);
+ assert.match(teaching,/body\.teaching:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:1200px;width:100%/);
+ assert.match(teaching,/body\.teaching #view>\.page\{[^}]*max-width:1200px/);
+ assert.match(css,/body:is\(\[data-view="reading"\],\[data-view="gospel"\],\[data-view="words"\]\) #view>\.page\{max-width:none/);
  assert.doesNotMatch(teaching,/nav\[aria-label=Study\]\{display:none/);
  assert.match(read('js/teaching.js'),/bc-ad\|bible-history/);
  assert.match(study,/<nav aria-label="Calendar"/);
@@ -57,4 +61,19 @@ test('Calendar grouped panels retain every action, form and feast control',()=>{
  assert.ok(controls['#feasts'].innerHTML.includes('Purim'));
  assert.equal(typeof controls['#conv'].oninput,'function');
  assert.equal(typeof controls['#span'].oninput,'function');
+});
+
+test('Prophecy exposes the End Times Chart before filters with the shared link row',()=>{
+ const linkRow=new Function('esc',read('js/lesson-view.js')+';return LessonView.linkRow;')(esc);
+ const filter={focus(){}};
+ const ctx=vm.createContext({t:s=>s==='endtimes'?'End times chart':s,esc,LessonView:{linkRow},PROPHECIES:[{id:'a',group:'messiah',status:'fulfilled'}],PGROUPS:{messiah:'Messiah'},langNote:()=>'',pThumb:p=>'<article>'+p.id+'</article>',pById:()=>null,$:()=>filter});
+ vm.runInContext(read('js/prophecy.js').split('function viewer(')[0],ctx);
+ const el={};ctx.viewProphecy(el,[]);
+ assert.match(el.innerHTML,/<nav class="section-panel prophecy-tools"[^>]*><a class="rowb section-link" href="#\/end">/);
+ assert.match(el.innerHTML,/End times chart/);
+ assert.ok(el.innerHTML.indexOf('href="#/end"')<el.innerHTML.indexOf('class="filters"'));
+ assert.equal((el.innerHTML.match(/href="#\/end"/g)||[]).length,1);
+ assert.match(el.innerHTML,/1 of 1 drawings/);
+ filter.onclick({target:{dataset:{s:'future'}}});
+ assert.match(el.innerHTML,/0 of 1 drawings/);
 });

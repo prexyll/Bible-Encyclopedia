@@ -101,8 +101,9 @@ body.teaching .scripture-hover :where(p, span, div, strong, b, em, i) {
 /* In fullscreen teaching, Back already provides navigation; keep study notes immediately visible. */
 body.teaching #pbody .verse-navigation-actions [data-copy],body.teaching #pbody .verse-navigation-actions a[href^="#/bible/"]{display:none!important}
 
-/* Keep Study and Calendar content expanded, including in desktop teaching mode. */
-body.teaching:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"],[data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}
+/* Match Prophecy margins in teaching mode; keep dedicated reading and dictionary workspaces wide. */
+body.teaching:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"]) #view>.page{max-width:1200px;width:100%}
+body.teaching:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}
 
 body.teaching .section-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 body.teaching .section-link .section-link-copy{font-size:inherit}

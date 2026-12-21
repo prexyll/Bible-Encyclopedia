@@ -22,12 +22,15 @@ const LessonView = (() => {
     return `<div class="row between">${previous ? link(previous) : '<span></span>'}${next ? link(next) : ''}</div>`;
   }
   // Section navigation uses the same row links as the established lesson lists.
+  function linkRow({href,label,description}) {
+    return `<a class="rowb section-link" href="${esc(href)}"><span class="section-link-copy"><b>${esc(label)}</b>${description ? `<small>${esc(description)}</small>` : ''}</span><span class="section-link-arrow" aria-hidden="true">›</span></a>`;
+  }
   function linkPanel(title, entries) {
-    return `<section class="section-panel"><h2>${esc(title)}</h2><div class="section-links">${entries.map(({href,label,description}) => `<a class="rowb section-link" href="${esc(href)}"><span class="section-link-copy"><b>${esc(label)}</b>${description ? `<small>${esc(description)}</small>` : ''}</span><span class="section-link-arrow" aria-hidden="true">›</span></a>`).join('')}</div></section>`;
+    return `<section class="section-panel"><h2>${esc(title)}</h2><div class="section-links">${entries.map(linkRow).join('')}</div></section>`;
   }
   function mount(el, html, prefix = '') {
     el.innerHTML = `<div class="page">${prefix}${html}</div>`;
     fillVerses(el);
   }
-  return Object.freeze({passages, point, table, crumb, heading, navigation, linkPanel, mount});
+  return Object.freeze({passages, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
 })();
