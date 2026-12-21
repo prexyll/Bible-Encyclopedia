@@ -39,11 +39,17 @@ function viewFOTControlCenter(target){
  }
  const custom=document.createElement('input');custom.placeholder='Custom standby message';custom.setAttribute('aria-label','Custom standby message');
  const addStandby=document.createElement('button');addStandby.type='button';addStandby.textContent='Add standby';
- const live=document.createElement('button');live.type='button';live.textContent='Go Live';live.disabled=true;live.title='Independent Live output is not implemented yet';
- const liveNotice=document.createElement('p');liveNotice.textContent='Live output is not enabled in this review build.';
- scheduleBox.append(scheduleList,standby,custom,addStandby,live,liveNotice);
+ const mode=document.createElement('select');mode.setAttribute('aria-label','Display mode');
+ for(const [value,label] of [['auto','Auto Detect'],['second','Second Monitor'],['single','Single Screen']]){
+   const opt=document.createElement('option');opt.value=value;opt.textContent=label;mode.append(opt);
+ }
+ const openLive=document.createElement('button');openLive.type='button';openLive.textContent='Open Live Window';
+ const live=document.createElement('button');live.type='button';live.textContent='Go Live';live.disabled=true;
+ const clearLive=document.createElement('button');clearLive.type='button';clearLive.textContent='Clear Live';
+ const liveNotice=document.createElement('p');liveNotice.setAttribute('role','status');liveNotice.textContent='Open Live Window before going live.';
+ scheduleBox.append(scheduleList,standby,custom,addStandby,mode,openLive,live,clearLive,liveNotice);
  layout.append(library,preview,scheduleBox);page.append(h,description,layout);target.append(page);
- let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null;
+ let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null,liveWindow=null,liveReady=false;
  const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
  const renderPreview=()=>{previewText.textContent=selected?selected.title+' — '+selected.language+'\n'+(selected.body||selected.ref):'Select or enter content to preview.';};
  const renderSchedule=()=>{
@@ -106,6 +112,37 @@ function viewFOTControlCenter(target){
  addStandby.onclick=()=>{
    try{const s=FOTServiceSchedule.standby(standby.value,custom.value);const item={type:'standby',language:language.value,title:s.kind==='custom'?s.message:standby.options[standby.selectedIndex].text,body:s.message};entries=FOTServiceSchedule.insert(entries,item);renderSchedule();notice.textContent='Standby added.';}catch(e){notice.textContent=e.message;}
  };
+ const receiveLive=event=>{
+   if(event.origin!==location.origin||event.source!==liveWindow||event.data?.channel!=='fot-live-v1')return;
+   if(event.data.action==='ready'){liveReady=true;live.disabled=false;liveNotice.textContent='Live window ready. Select an item, then Go Live.';}
+ };
+ window.addEventListener('message',receiveLive);
+ openLive.onclick=async()=>{
+   if(location.protocol==='file:'){liveNotice.textContent='For secure Live window messaging, open the app through HTTPS or localhost.';return;}
+   // Popup must be created synchronously inside the operator click.
+   liveWindow=window.open('fot-live.html','fot-live','width=1280,height=720');
+   liveReady=false;live.disabled=true;
+   if(!liveWindow){liveNotice.textContent='Popup blocked. Allow popups for this app and try again.';return;}
+   const pair=()=>{if(!liveWindow||liveWindow.closed)return;liveWindow.postMessage({channel:'fot-live-v1',action:'pair'},location.origin);};
+   liveWindow.addEventListener('load',pair,{once:true});
+   setTimeout(pair,500);
+   if(mode.value!=='single'&&'getScreenDetails' in window){
+     try{
+       const details=await window.getScreenDetails();
+       const other=details.screens.find(s=>!s.isCurrentScreen);
+       if(other&&liveWindow&&!liveWindow.closed){liveWindow.moveTo(other.availLeft,other.availTop);liveWindow.resizeTo(other.availWidth,other.availHeight);}
+       else if(mode.value==='second')liveNotice.textContent='No secondary display found. Move the Live window manually.';
+     }catch{liveNotice.textContent='Screen placement permission unavailable. Move the Live window manually.';}
+   }
+   if(!liveReady)liveNotice.textContent='Live window opened. Waiting for connection.';
+ };
+ live.onclick=()=>{
+   if(!liveReady||!liveWindow||liveWindow.closed){live.disabled=true;liveReady=false;liveNotice.textContent='Open the Live window again.';return;}
+   if(!selected){liveNotice.textContent='Select a schedule item before going live.';return;}
+   liveWindow.postMessage({channel:'fot-live-v1',action:'show',item:{title:selected.title,body:selected.body,ref:selected.ref,language:selected.language}},location.origin);
+   liveNotice.textContent='Sent to Live: '+selected.title;
+ };
+ clearLive.onclick=()=>{if(liveReady&&liveWindow&&!liveWindow.closed)liveWindow.postMessage({channel:'fot-live-v1',action:'clear'},location.origin);};
  setTab('manual-hymn');renderPreview();
- return ()=>{page.remove();};
+ return ()=>{window.removeEventListener('message',receiveLive);page.remove();};
 }
