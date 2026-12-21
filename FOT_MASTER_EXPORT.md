@@ -1,5 +1,22 @@
 # Foundation of Truth — SQLite migration increment 2
 
+## v134 inventory correction — local review
+
+The validators support the original 441-asset inventory and the current 442-asset
+inventory. The sole reviewed addition is `data/fot-english-hymns.js`, with exactly
+12 `FOT_ENGLISH_HYMNS` title metadata records (E001–E012, English, unreviewed rights,
+source attribution, and unique nonempty titles). These are not approved lyrics.
+Both schemas check the exact published paths; a count-preserving substitution,
+missing asset, unrelated extra asset, or damaged Hymnal dataset fails validation.
+The master exporter retains every record and verifies decoded export parity and
+source comments against the immutable audit. Existing Scripture, dictionary,
+cross-reference, integrity and foreign-key checks remain in force.
+
+On managed Windows systems the candidate is published with atomic no-overwrite
+rename; other systems retain no-overwrite hard-link publication. Existing files
+are never replaced. `tests/test_fot_inventory.py` covers both inventories in both
+schemas and rejects malformed metadata and changed exported titles.
+
 This branch builds on the verified v1 audit candidate and v127 application.
 It is a review only. The published files, main, old database, and v1 audit
 candidate are not changed. The FOT identity rendering, shared UI engines, EXE,

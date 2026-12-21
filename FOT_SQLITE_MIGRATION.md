@@ -1,5 +1,13 @@
 # Foundation of Truth — SQLite migration, increment 1
 
+The v134 inventory validator now accepts exactly the original 441 published paths
+or those paths plus `data/fot-english-hymns.js`. The latter must contain the verified
+12 English title metadata records, including language, E001–E012 catalog IDs,
+unreviewed rights and source attribution. The new asset is imported and exported;
+it is not excluded from completeness or parity verification. Full record, byte,
+integrity, foreign-key and export checks are preserved. See FOT_MASTER_EXPORT.md
+and tests/test_fot_inventory.py for the shared schema-v1/schema-v2 coverage.
+
 The current main v127 is the approved baseline. This candidate does not change
 the runtime, the live site, the old encyclopedia.sqlite, or any data JS file.
 It builds a **new** SQLite database from the tracked published content, rather

@@ -25,6 +25,19 @@ CATEGORIES = ("Epistles", "Law", "History", "Psalms", "Poetry", "Prophecy", "Gos
 EDITIONS = ("KJV", "ADB", "BUGNA", "KJV_PLUS")
 CODES = "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev".split()
 CODE_IDS = {code: i for i, code in enumerate(CODES, 1)}
+HYMN_ASSET = "data/fot-english-hymns.js"
+HYMN_DATASET = "FOT_ENGLISH_HYMNS"
+# Fixed published inventory, not a count-only allowance for arbitrary extra files.
+BASELINE_ASSETS = frozenset(
+    [f"data/{name}.js" for name in ("books", "gospel-harmony", "history", "lessons",
+     "passage-notes", "places", "reading-plan", "strongs", "survey", "terms",
+     "theology", "timeline", "xrefs")]
+    + [f"data/bible/{ed}/{book}.js" for ed in ("KJV", "ADB", "BUGNA") for book in range(1, 67)]
+    + [f"data/{group}/{book}.js" for group in ("plus", "tsk") for book in range(1, 67)]
+    + [f"data/strongs/{series}{chunk}.js" for series, count in (("H", 18), ("G", 12)) for chunk in range(count)]
+    + ["data/strongs/find.js", "data/strongs/NOTICE.txt", "data/webster/index.js"]
+    + [f"data/webster/{chunk}.js" for chunk in range(65)]
+)
 
 
 def require(condition, message):
@@ -34,6 +47,15 @@ def require(condition, message):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def publish_database(temp, dest):
+    # Windows rename is atomic and refuses an existing destination. Hard-link
+    # creation is unavailable in some managed Windows workspaces.
+    if os.name == "nt":
+        os.rename(temp, dest)
+    else:
+        os.link(temp, dest)
 
 
 def dump(value):
@@ -108,6 +130,39 @@ def get_dataset(db, path, name):
         return {k: json.loads(v) for k, v in rows}
     values = [json.loads(v) for _, v in rows]
     return values if header[0] == "array" else values[0]
+
+
+def validate_inventory(db):
+    """Accept the original inventory or its one reviewed metadata-only extension."""
+    paths = [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser'")]
+    expected = BASELINE_ASSETS | ({HYMN_ASSET} if HYMN_ASSET in paths else set())
+    require(len(BASELINE_ASSETS) == 441, "Internal baseline inventory error")
+    require(len(paths) == len(expected) and set(paths) == expected,
+            f"Published asset inventory mismatch: missing={sorted(expected-set(paths))}, extra={sorted(set(paths)-expected)}")
+    headers = db.execute("SELECT asset_path,name,shape,record_count FROM dataset WHERE asset_path=? OR name=?",
+                         (HYMN_ASSET, HYMN_DATASET)).fetchall()
+    if HYMN_ASSET not in paths:
+        require(not headers, "Hymnal dataset exists without its published asset")
+        return len(paths)
+    require(headers == [(HYMN_ASSET, HYMN_DATASET, "array", 12)],
+            "English Hymnal must contain exactly one 12-record title dataset")
+    rows = db.execute("SELECT ordinal,record_key,payload FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal",
+                      (HYMN_ASSET, HYMN_DATASET)).fetchall()
+    require([(r[0], r[1]) for r in rows] == [(i, str(i)) for i in range(12)],
+            "English Hymnal title records are missing or out of order")
+    titles = []
+    for i, (_, _, payload) in enumerate(rows, 1):
+        record = json.loads(payload)
+        require(isinstance(record, dict) and set(record) == {"language", "number", "title", "rights", "source"},
+                "English Hymnal record must contain title metadata only")
+        require(record["language"] == "en" and record["number"] == f"E{i:03}",
+                "English Hymnal language or catalog number mismatch")
+        require(record["rights"] == "unreviewed" and isinstance(record["source"], str) and record["source"].strip(),
+                "English Hymnal source/rights metadata mismatch")
+        require(isinstance(record["title"], str) and record["title"].strip(), "Missing English hymn title")
+        titles.append(record["title"])
+    require(len(set(titles)) == 12, "Duplicate English hymn titles")
+    return len(paths)
 
 
 def init_scripture(db, books):
@@ -265,8 +320,7 @@ def validate(db):
         found = db.execute("SELECT record_count FROM dataset WHERE name=?", (name,)).fetchall()
         require(found == [(n,)], f"{name}: expected {n} records, got {found}")
         print(f"{name}: {n}")
-    count = db.execute("SELECT count(*) FROM source_asset WHERE scope='browser'").fetchone()[0]
-    require(count == 441, f"Expected 441 published data/ assets, got {count}")
+    count = validate_inventory(db)
     print(f"Published assets: {count}; integrity_check=ok; foreign_key_check=ok")
 
 
@@ -311,7 +365,7 @@ def build(root, dest):
                            reading_rows(plan, extracted["aliases"], books))
             validate(db)
         # Atomic no-overwrite publication on the same filesystem (including NTFS).
-        os.link(temp, dest)
+        publish_database(temp, dest)
     finally:
         temp.unlink(missing_ok=True)
     print(f"Candidate: {dest} ({dest.stat().st_size:,} bytes), baseline {baseline}")

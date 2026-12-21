@@ -5,7 +5,8 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('English hymnal catalog is available as a deferred module',()=>{
  const html=read('index.html'),core=read('js/core.js');
- assert.match(html,/<template id="later">[\s\S]*data\/fot-english-hymns\.js\?v=133/);
+ const version=read('sw.js').match(/const V = 'be-v(\d+)'/)[1];
+ assert.match(html,new RegExp('<template id="later">[\\s\\S]*data/fot-english-hymns\\.js\\?v='+version+'"'));
  assert.match(core,/hymnal: \['data\/fot-english-hymns\.js'/);
  const context=vm.createContext({});
  vm.runInContext(read('data/fot-english-hymns.js')+';globalThis.records=FOT_ENGLISH_HYMNS;',context);

@@ -73,6 +73,19 @@ class FOTTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fot.safe_asset(Path(directory), "data/..\\private")
 
+    def test_database_publication_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, dest = Path(directory)/"staged.sqlite", Path(directory)/"master.sqlite"
+            source.write_bytes(b"new")
+            dest.write_bytes(b"existing")
+            with self.assertRaises(OSError):
+                fot.publish_database(source, dest)
+            self.assertEqual(dest.read_bytes(), b"existing")
+            self.assertEqual(source.read_bytes(), b"new")
+            dest.unlink()
+            fot.publish_database(source, dest)
+            self.assertEqual(dest.read_bytes(), b"new")
+
 
 if __name__ == "__main__":
     unittest.main()

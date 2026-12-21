@@ -1,3 +1,14 @@
+# Phase 7 dictionary — current local review (2026-12-21)
+
+Owner authorized Phase 7 on `codex/fot-phase7-dictionary`, based on approved v134
+`4e14fd9`. First corrected SQLite validation to support exact 441/442 inventories,
+including all twelve English Hymnal title records, and generated/verified the v2
+master locally. v135 adds complete dictionary browsing/search, verified Chaldee
+classification, 50-entry pagination and existing detail/panel integration. Frozen
+Hymnal, Presentation and canonical Bible/dictionary content remain unchanged.
+See FOT_PHASE7_DICTIONARY.md and FOT_CONTENT_ROADMAP.md for evidence, tests and
+remaining Windows baseline SQLite errors. No push, merge or deployment.
+
 # Presentation Control Center v133 — review update (2026-12-21)
 
 The attached owner development task reopens manual structured Hymnal editing while retaining JSON import and existing encryption. This supersedes the historical manual-only/paused-editor scope below for this review increment. Implemented on separate `codex/fot-presentation-control-center` worktree: top Schedule/Preview/Live, bottom library/selection, explicit ordered hymn parts with repeats and import/export, Bible chapters/ranges/Select All, lesson section selection, and local/YouTube media Preview/Live. No content database changes, private collection publication, merge or deployment. See [FOT_CONTROL_CENTER_REVIEW.md](FOT_CONTROL_CENTER_REVIEW.md) for tests, Windows commands, session-only storage and physical-monitor limitations.

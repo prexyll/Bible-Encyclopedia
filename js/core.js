@@ -270,7 +270,7 @@ document.addEventListener('click', e => {
          const ns = a.dataset.s.split(',').map(strongNo).filter(Boolean);
          const es = (await Promise.all(ns.map(strongEntry))).filter(Boolean);
          if (!es.length) return;
-         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+(e.n[0]==='H'?'Hebrew':'Greek')+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
+         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+languageBadge(strongLanguage(e))+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
        } else {
          let r;
          if (a.dataset.ref || a.dataset.previewRef) r = refFromData(a.dataset.ref || a.dataset.previewRef);
