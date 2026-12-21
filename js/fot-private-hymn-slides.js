@@ -10,7 +10,9 @@ const FOTPrivateHymnSlides = (() => {
     const blocks = record.raw_body.replace(/\r\n?/g,'\n').split(/\n\s*\n/).filter(x=>x.trim());
     const slides=[PresentationSlides.opening('title',title,'private-hymn-title')];
     for(let i=0;i<blocks.length;i++){
-      slides.push(...PresentationSlides.text('Part '+(i+1),blocks[i],'private-hymn-part-'+i,{split:false}));
+      const body=blocks[i].trim();
+      const safe=body.replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+      slides.push({title:'Part '+(i+1),html:'<p style="white-space:pre-wrap">'+safe+'</p>',kind:'point',sourceId:'private-hymn-part-'+i,chunk:0});
     }
     return {title,slides,partCount:blocks.length};
   }
