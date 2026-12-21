@@ -17,6 +17,15 @@ test('private hymn uses shared slide model and preserves original line breaks',(
  assert.match(deck.slides[2].html,/Refrain\nLine 4/);
  assert.equal(context.adapter.build({...record,number:'255'}),null);
 });
+test('numbered stanzas and explicit chorus labels preserve original source text',()=>{
+ const context=vm.createContext({PresentationSlides:{opening:(kind,title)=>({kind,title})}});
+ vm.runInContext(read('js/fot-private-hymn-slides.js')+';globalThis.adapter=FOTPrivateHymnSlides;',context);
+ const raw='1. First stanza\nSecond line\n\nCoro:\nSing together\n\n2. Second stanza\nLast line\n\nUnmarked text';
+ const deck=context.adapter.build({language:'ceb',number:'254',title:'Sample',raw_body:raw});
+ assert.deepEqual(deck.slides.slice(1).map(x=>x.title),['Stanza 1','Chorus / Refrain','Stanza 2','Part 4']);
+ assert.match(deck.slides[2].html,/Coro:\nSing together/);
+ assert.match(deck.slides[3].html,/2\. Second stanza\nLast line/);
+});
 test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
  assert.match(app,/privatePresent\.onclick=/);
