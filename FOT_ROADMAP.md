@@ -50,3 +50,22 @@ These are permanent future requirements only; no implementation is authorized by
 - Automatic application and content updates: preserve saved schedules, editable slides, templates and settings; authenticate packages, migrate safely, support backup/rollback and interrupted-download recovery, and defer disruptive activation during live services.
 
 Service Planner, PowerPoint integration, Visual Slide Editor, media presentation, Live preview/Go Live, dual-screen, Windows EXE and updates remain planned work. Implementation requires a separately approved scope and regression/rollback design.
+
+## Media Library and Multimedia Presentation Engine — future requirements
+
+Owner-requested permanent roadmap extension. Future development only: do not implement during this architecture study.
+
+- Support local video and audio files, YouTube links through the official embedded player, and compatible online video sources. Use approved provider integrations and respect each platform's playback and embedding restrictions.
+- Support images, animated graphics and motion backgrounds.
+- Allow multimedia items to be added to saved, editable church service schedules.
+- Support playback controls, volume, mute, seeking and looping, subject to source/provider capabilities; show unavailable controls honestly.
+- Support operator preview before sending media to the congregation's screen, integrated with Live preview and explicit Go Live controls.
+- Support dual-screen video and audio presentation with private operator controls and congregation output. Plan audio routing so operator preview does not accidentally reach the congregation or play twice.
+- Support video backgrounds behind Scripture, hymnal lyrics and custom text, preserving readable text, layering and shared theme/font controls.
+- Preserve offline playback for local media. Online links remain online-dependent unless the platform explicitly permits another delivery method; do not bypass platform restrictions or promise offline YouTube playback.
+- Store media metadata and references in SQLite; keep large media files in separate organized folders. Track stable media IDs, relative paths or provider URLs/IDs, type, duration/dimensions where available, provenance, licensing, and missing-file status. Keep user-owned library data separate from published content updates.
+- Include referenced local media files when exporting portable church service packages, with a manifest and portable relative paths. Validate missing assets and package integrity; include online links as references and clearly identify internet requirements. Respect export/redistribution permissions.
+- Respect copyright, licensing and online platform restrictions for playback, embedding, projection and redistribution.
+- Integrate the Media Library and Multimedia Presentation Engine with the shared Presentation Engine, Visual Slide Editor, Service Planner, Navigation and dual-screen state. Reuse common slide/layer models, transport controls and preview/live transitions rather than creating independent presentation systems.
+
+Future acceptance planning must cover supported local formats/codecs, browser autoplay/fullscreen rules, provider limitations, seek/loop synchronization, audio ownership, background/text layering, offline playback, missing media, portable package round-trips and projector reconnect/resync. Verify current provider requirements during implementation. No new media runtime, library, schema or player is implemented by this documentation change.
