@@ -12,6 +12,7 @@ function viewChurchHistory(el, [id = '']) {
       '</p><h2>Historical account</h2><p>' + esc(item.narrative) + '</p>' +
       '<p class="hint">Evidence classification: ' + esc(item.evidence) + '. Dates may be approximate.</p>' +
       '<h2>Fundamental Baptist application</h2><p>' + esc(item.application) + '</p>' +
+      (item.id === 7 ? '<p><a class="btn" href="#/study/story/smyth">Read existing lesson: Why John Smyth is not the founder of the Baptists</a></p>' : '') +
       '<h2>KJV Scripture</h2>' + LessonView.passages(item.refs.map(parseRef).filter(Boolean),{max:null,edition:'KJV'}) +
       '<h2>Sources</h2><ul>' + item.sources.map(s => '<li><a target="_blank" rel="noopener noreferrer" href="' +
       esc(s.url) + '">' + esc(s.title) + '</a> <span class="hint">(' + esc(s.type) + ')</span></li>').join('') +
@@ -51,6 +52,7 @@ function viewChurchHistory(el, [id = '']) {
       '<h3>Historical sources</h3><ul>'+item.sources.map(s => '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.type)+')</li>').join('')+'</ul>' +
       '<h3>KJV study connections</h3><p>'+item.refs.map(r => '<a class="chip" href="#/search/'+encodeURIComponent(r)+'">'+esc(r)+'</a>').join(' ')+'</p>' +
       '<h3>Fundamental Baptist application</h3><p>'+esc(item.application)+'</p>' +
+      (item.id === 7 ? '<p><a class="btn" href="#/study/story/smyth">Existing lesson: Why John Smyth is not the founder of the Baptists</a></p>' : '') +
       '<p><a class="btn" href="#/church-history/'+item.id+'">Open full study →</a></p>';
   }
   function draw() {
