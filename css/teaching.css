@@ -20,7 +20,7 @@ body.teaching #view .tblw{max-width:100%;overflow:auto}
 body.teaching #pbody{font-size:var(--teaching-font,42.6667px);overflow-wrap:anywhere}
 body.teaching #pbody h2{font-size:1.1em}
 body.teaching #pbody .hint{font-size:inherit}
-#teaching-toolbar{position:fixed;right:12px;bottom:12px;z-index:100;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 15px #0004;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);font:15px/1.3 Georgia,'Times New Roman',serif;overflow:auto}
+#teaching-toolbar{position:fixed;right:12px;bottom:12px;z-index:100;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 15px #0004;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);font:15px/1.3 var(--fot-font);overflow:auto}
 #teaching-toolbar button,#teaching-toolbar a,#teaching-toolbar select,#teaching-toolbar input,#teaching-toolbar summary{font:inherit;color:var(--ink);background:var(--p2);border:1px solid var(--line);border-radius:5px;min-height:38px;padding:6px 9px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 #teaching-toolbar summary{cursor:pointer;list-style:none}
 #teaching-toolbar button:disabled{opacity:.45}
@@ -43,9 +43,9 @@ body.teaching #pbody .hint{font-size:inherit}
 #teach-reading-status{display:block;font-size:13px;max-width:740px;padding:5px 3px 0;overflow-wrap:anywhere}
 #teaching-reader{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
 .teaching-reading-pages #view{display:none!important}
-#reading-context{flex:none;min-height:48px;padding:8px 20px;font:16px/1.3 Georgia,'Times New Roman',serif;border-bottom:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
+#reading-context{flex:none;min-height:48px;padding:8px 20px;font:16px/1.3 var(--fot-font);border-bottom:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
 #reading-paper{flex:1;min-height:0;overflow:auto;padding:16px 24px 24px;scroll-padding-bottom:60px}
-.reading-canvas{display:flow-root;width:100%;max-width:1200px;margin:0 auto;font:var(--teaching-font,42.6667px)/1.45 Georgia,'Times New Roman',serif;color:var(--ink);overflow-wrap:anywhere}
+.reading-canvas{display:flow-root;width:100%;max-width:1200px;margin:0 auto;font:var(--teaching-font,42.6667px)/1.45 var(--fot-font);color:var(--ink);overflow-wrap:anywhere}
 .reading-canvas p,.reading-canvas li,.reading-canvas td,.reading-canvas th,.reading-canvas small,.reading-canvas span,.reading-canvas a,.reading-canvas button{font-size:inherit}
 .reading-canvas h1{font-size:1.2em;margin:.3em 0 .5em}
 .reading-canvas h2{font-size:1.1em;margin:.4em 0 .5em}

@@ -193,6 +193,8 @@ const TeachingReader = (() => {
     root.addEventListener('click',e=>{const link=e.target.closest('[data-ev]');if(link)TL.goto='ev:'+link.dataset.ev;});
     document.getElementById('body').insertBefore(root,document.getElementById('panel'));paper=root.querySelector('#reading-paper');canvas=root.querySelector('#reading-canvas');status=root.querySelector('#reading-context');
     measure=document.createElement('div');measure.id='teaching-measure';measure.className='reading-canvas';measure.setAttribute('aria-hidden','true');measure.inert=true;document.body.append(measure);
+    // If the local font finishes while teaching, remeasure using the final glyph metrics.
+    document.addEventListener('fot-font-ready',()=>{if(running){const anchor=visibleAnchor();if(paged())schedule(anchor);else reflow(anchor);}});
     source().addEventListener('scroll',()=>{if(!running||scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;label();});},{passive:true});
     document.addEventListener('selectionchange',()=>{
       if(!running)return;const selection=getSelection();if(!selection?.rangeCount||selection.isCollapsed)return;

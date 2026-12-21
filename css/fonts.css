@@ -1,0 +1,8 @@
+/* Local Source Sans 3 subsets, renamed FOT Sans under the SIL OFL. */
+@font-face{font-family:"FOT Sans";src:url("fonts/fot-sans-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"FOT Sans";src:url("fonts/fot-sans-bold.woff2") format("woff2");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"FOT Sans";src:url("fonts/fot-sans-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"FOT Sans";src:url("fonts/fot-sans-bolditalic.woff2") format("woff2");font-style:italic;font-weight:600 900;font-display:swap}
+:root{--fot-font:"FOT Sans",Arial,"Noto Sans Hebrew",sans-serif}
+/* Show the first timeline immediately with a system fallback; download fonts after it paints. */
+:root.fot-font-pending{--fot-font:Arial,"Noto Sans Hebrew",sans-serif}

@@ -97,9 +97,19 @@ document.addEventListener('keydown', e => {
 $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
 addEventListener('hashchange', route);
 chrome(); route();
+// Load local typography after the first page; never block the initial timeline on font files.
+function loadFOTFonts() {
+  const root = document.documentElement;
+  const activate = () => {
+    root.classList.remove('fot-font-pending');
+    document.dispatchEvent(new Event('fot-font-ready'));
+  };
+  if (!document.fonts) { activate(); return; }
+  Promise.all([document.fonts.load('400 17px "FOT Sans"'), document.fonts.load('700 17px "FOT Sans"')]).then(activate, activate);
+}
 // After the first page: get the large files quietly, then save the app for offline use.
-const afterFirstPage = () => loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading'])).catch(() => {}).then(() => {
+const afterFirstPage = () => { loadFOTFonts(); return loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading'])).catch(() => {}).then(() => {
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
   watchForUpdates();
-});
+}); };
 if (document.readyState === 'complete') setTimeout(afterFirstPage, 300); else addEventListener('load', () => setTimeout(afterFirstPage, 300));
