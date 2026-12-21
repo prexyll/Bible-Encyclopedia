@@ -64,6 +64,7 @@ function viewFOTHymnal(el) {
   privatePresent.onclick=()=>{
     const record=privateRecords[Number(privateSelect.value)];
     const deck=FOTPrivateHymnSlides.build(record);
+    if(deck)deck.onLock=()=>{relock();status.textContent='Cebuano hymns locked.';};
     if(!deck){status.textContent='No unlocked hymn text available.';return;}
     if(typeof Presentation==='undefined'){status.textContent='Presentation unavailable.';return;}
     const launch=++launchRevision;
