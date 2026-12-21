@@ -37,3 +37,9 @@ Provide a Church History entry in Study, a chronological index with era filters 
 ## Increment 1 progress (review only)
 
 The v6 additive schema and non-destructive migration now seed five era labels and three Scripture-grounded apostolic events: Jerusalem believers (Acts 2), Stephen and scattering (Acts 7–8), and Antioch (Acts 11). Dates are approximate and not asserted as precise historical dates. The seed stores public reference links, KJV coordinates, separate doctrinal applications and provenance metadata. Browser UI, timeline integration, later-era sourced events, full automated tests and generated exports remain pending. The previously generated schema-only v6 file does not include this seed: regenerate from the unchanged v5 master using a NEW output filename. Do not merge or deploy until reviewed.
+
+## Increment 2 — review status
+
+Twelve SQLite-seeded events now span all five eras. The Church History Study route provides era filtering, search, selectable named timeline markers, year-scale navigation, automatic scroll/focus to the selected source-detail panel, and links to approved historical stories. The historical dataset remains a small sample, not a complete church history; dates and doctrinal interpretations are distinguished.
+
+Added `tests/test_fot_phase11_church_history.py` for schema integrity, foreign keys, event/source coverage, deterministic browser export and overwrite refusal. Run on Windows with `python -m unittest discover -s tests -p "test_fot_*.py"`. Full browser, offline, performance and original-content parity acceptance remains pending. Do not merge or deploy without owner approval.
