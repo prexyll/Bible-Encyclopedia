@@ -24,4 +24,4 @@ jobs:
         run: node --test tests/fot-media.test.mjs tests/fot-media-catalog.test.mjs tests/fot-media-player.test.mjs tests/fot-media-review.test.mjs
 
       - name: SQLite v3 candidate schema checks
-        run: python3 -m unittest discover -s tests -p 'test_fot_schema_v3.py' && python3 -m unittest discover -s tests -p 'test_fot_v3_candidate.py' && python3 -m unittest discover -s tests -p 'test_fot_english_hymn_sqlite.py'
+        run: python3 -m unittest discover -s tests -p 'test_fot_schema_v3.py' && python3 -m unittest discover -s tests -p 'test_fot_v3_candidate.py' && python3 -m unittest discover -s tests -p 'test_fot_english_hymn_sqlite.py' && python3 -m unittest discover -s tests -p 'test_fot_hymn_export.py'
