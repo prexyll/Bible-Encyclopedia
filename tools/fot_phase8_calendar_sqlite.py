@@ -41,22 +41,26 @@ def migrate(source, destination, data):
     rows=load_source(data)
     destination.parent.mkdir(parents=True,exist_ok=True)
     # SQLite backup gives a consistent copy without mutating the original.
-    with closing(sqlite3.connect(f"file:{source.as_posix()}?mode=ro",uri=True)) as src, closing(sqlite3.connect(destination)) as db:
-        src.backup(db)
-        with db:
-            if db.execute("PRAGMA user_version").fetchone()[0]!=2:
-                raise ValueError("Expected a schema-v2 master")
-            db.execute("PRAGMA foreign_keys=ON")
-            db.executescript(SCHEMA)
-            for x in rows:
-                db.execute("INSERT INTO calendar_lesson VALUES(?,?,?,?)",(x["id"],x["title"],x["history"],x["bible"]))
-                for n,ref in enumerate(x["refs"].split(";")):
-                    db.execute("INSERT INTO calendar_lesson_reference VALUES(?,?,?)",(x["id"],n,ref.strip()))
-            db.execute("PRAGMA user_version=3")
-            if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
-                raise ValueError("Candidate integrity check failed")
-            if db.execute("PRAGMA foreign_key_check").fetchall():
-                raise ValueError("Candidate foreign key check failed")
+    try:
+        with closing(sqlite3.connect(f"file:{source.as_posix()}?mode=ro",uri=True)) as src, closing(sqlite3.connect(destination)) as db:
+            src.backup(db)
+            with db:
+                if db.execute("PRAGMA user_version").fetchone()[0]!=2:
+                    raise ValueError("Expected a schema-v2 master")
+                db.execute("PRAGMA foreign_keys=ON")
+                db.executescript(SCHEMA)
+                for x in rows:
+                    db.execute("INSERT INTO calendar_lesson VALUES(?,?,?,?)",(x["id"],x["title"],x["history"],x["bible"]))
+                    for n,ref in enumerate(x["refs"].split(";")):
+                        db.execute("INSERT INTO calendar_lesson_reference VALUES(?,?,?)",(x["id"],n,ref.strip()))
+                db.execute("PRAGMA user_version=3")
+                if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
+                    raise ValueError("Candidate integrity check failed")
+                if db.execute("PRAGMA foreign_key_check").fetchall():
+                    raise ValueError("Candidate foreign key check failed")
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
     print("New Phase 8 SQLite candidate created:",destination)
 
 def render(db):
