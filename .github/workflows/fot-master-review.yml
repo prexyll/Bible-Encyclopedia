@@ -43,8 +43,21 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Compare original v127 teaching browser behavior
+        id: original_teaching
+        continue-on-error: true
+        run: node tests/teaching-browser.mjs
       - name: Test direct file opening and full-screen teaching in generated app
+        id: generated_teaching
+        continue-on-error: true
         working-directory: work/fot-generated-app
         run: |
           node tests/reading-calendar-browser.mjs
           node tests/teaching-browser.mjs
+      - name: Require both browser checks to pass
+        if: always()
+        run: |
+          echo "Original teaching: ${{ steps.original_teaching.outcome }}"
+          echo "Generated teaching: ${{ steps.generated_teaching.outcome }}"
+          test "${{ steps.original_teaching.outcome }}" = success
+          test "${{ steps.generated_teaching.outcome }}" = success
