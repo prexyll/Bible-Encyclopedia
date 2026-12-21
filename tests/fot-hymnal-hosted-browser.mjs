@@ -1,12 +1,24 @@
 import assert from 'node:assert/strict';
-import {chromium,root,fileURL,launchOptions} from './browser-support.mjs';
+import {chromium,root,launchOptions} from './browser-support.mjs';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,sep,extname} from 'node:path';
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{
+ const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}
+ try{const body=await readFile(path===root?resolve(root,'index.html'):path);res.writeHead(200,{'content-type':mime[extname(path)]||'application/octet-stream'});res.end(body);}
+ catch{res.writeHead(404);res.end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const address='http://127.0.0.1:'+server.address().port;
 
 const browser=await chromium.launch(launchOptions);
 try{
  const page=await browser.newPage({viewport:{width:1366,height:768}});
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(fileURL(root)+'#/hymnal');
+ await page.goto(address+'/#/hymnal');
  await page.locator('.fot-hymnal-results button').first().waitFor();
  const records=Array.from({length:254},(_,i)=>({
    language:'ceb',number:String(i+1),title:'Protected test hymn '+(i+1),
@@ -32,4 +44,4 @@ try{
  assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
  assert.deepEqual(errors,[]);
  console.log('PASS hosted ciphertext only loads on demand, correct password unlocks, wrong password stays locked');
-}finally{await browser.close();}
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
