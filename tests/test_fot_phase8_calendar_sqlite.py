@@ -1,5 +1,6 @@
 """Phase 8 SQLite lesson round-trip and non-destructive migration tests."""
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import sys
@@ -18,14 +19,14 @@ class CalendarSQLiteTests(unittest.TestCase):
             master = folder / "master-v2.sqlite"
             candidate = folder / "phase8-v3.sqlite"
             output = folder / "calendar-lessons.js"
-            with sqlite3.connect(master) as db:
+            with closing(sqlite3.connect(master)) as db, db:
                 db.execute("PRAGMA user_version=2")
                 db.execute("CREATE TABLE sentinel (value TEXT NOT NULL)")
                 db.execute("INSERT INTO sentinel VALUES ('unchanged')")
             before = master.read_bytes()
             phase8.migrate(master, candidate, ROOT / "data/calendar-lessons.js")
             self.assertEqual(master.read_bytes(), before)
-            with sqlite3.connect(candidate) as db:
+            with closing(sqlite3.connect(candidate)) as db:
                 self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
                 self.assertEqual(db.execute("SELECT value FROM sentinel").fetchone()[0], "unchanged")
                 self.assertEqual(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0], 19)
@@ -44,7 +45,7 @@ class CalendarSQLiteTests(unittest.TestCase):
             folder = Path(folder)
             master = folder / "bad.sqlite"
             candidate = folder / "candidate.sqlite"
-            with sqlite3.connect(master) as db:
+            with closing(sqlite3.connect(master)) as db, db:
                 db.execute("PRAGMA user_version=1")
             with self.assertRaises(ValueError):
                 phase8.migrate(master, candidate, ROOT / "data/calendar-lessons.js")
