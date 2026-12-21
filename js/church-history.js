@@ -35,7 +35,7 @@ function viewChurchHistory(el, [id = '']) {
     '</div></section>' +
     '<section class="section-panel"><h2>Historical timeline</h2><p class="hint">Five eras · Century scale · Select a marker to examine its sources and Scripture connections. Dates may be approximate.</p>' +
     '<div id="church-timeline" role="group" aria-label="Church history timeline"></div></section>' +
-    '<section class="section-panel" id="church-detail" aria-live="polite"></section>' +
+    '<section class="section-panel" id="church-detail" tabindex="-1" aria-live="polite"></section>' +
     '<div id="church-results"></div></div>';
   const search = el.querySelector('#church-search'), eraFilter = el.querySelector('#church-era');
   const scale = el.querySelector('#church-scale'), timeline = el.querySelector('#church-timeline');
@@ -98,7 +98,19 @@ function viewChurchHistory(el, [id = '']) {
     output.innerHTML = matches.length ? LessonView.linkPanel('Events in this period',matches.map(e=>({href:'#/church-history/'+e.id,label:yearText(e.year)+' — '+e.title,description:e.place+' · '+e.dateNote}))) : '<p class="hint">No events in this period. Change the era, search or time scale.</p>';
     renderDetail(matches.find(e=>e.id===selected)||null);
     timeline.querySelectorAll('.church-marker').forEach(node => {
-      const activate = () => {selected=Number(node.dataset.id);renderDetail(matches.find(e=>e.id===selected));timeline.querySelectorAll('.church-marker').forEach(n=>n.querySelector('rect')?.setAttribute('fill',Number(n.dataset.id)===selected?'var(--gold)':'var(--bg,#202719)'));};
+      const activate = () => {
+        selected=Number(node.dataset.id);
+        renderDetail(matches.find(e=>e.id===selected));
+        timeline.querySelectorAll('.church-marker').forEach(n=>{
+          const active=Number(n.dataset.id)===selected;
+          n.querySelector('rect')?.setAttribute('fill',active?'var(--gold)':'var(--bg,#202719)');
+          n.setAttribute('aria-pressed',String(active));
+        });
+        detail.style.outline='2px solid var(--gold)';
+        detail.style.outlineOffset='-2px';
+        detail.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});
+        detail.focus({preventScroll:true});
+      };
       node.addEventListener('click',activate);
       node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
     });
