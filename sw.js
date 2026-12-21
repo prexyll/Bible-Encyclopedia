@@ -3,7 +3,7 @@ const V = 'be-v132';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest',
   'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css', 'css/reading-calendar.css',
   ...['fot-english-hymns','books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
-  ...['themes','reading-calendar','reading-calendar-view','art','scenes','stories','calendar','core','lesson-view','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony','fot-hymnal','fot-hymn-slides','fot-private-hymn-slides','fot-hymnal-view','fot-hymnal-app'].map(f => `js/${f}.js`)];
+  ...['themes','reading-calendar','reading-calendar-view','art','scenes','stories','calendar','core','lesson-view','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony','fot-hymnal','fot-hymn-slides','fot-private-hymn-slides','fot-hymn-crypto','fot-hymnal-view','fot-hymnal-app'].map(f => `js/${f}.js`)];
 const N = V.slice(4);
 // Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.
 const PAGE = ['./', 'index.html'], FILES = CORE.filter(f => !PAGE.includes(f)).map(f => /^(js|css|data)\//.test(f) ? `${f}?v=${N}` : f);
