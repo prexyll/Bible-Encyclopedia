@@ -10,17 +10,22 @@ const FOTPrivateHymnSlides = (() => {
     const blocks = record.raw_body.replace(/\r\n?/g,'\n').split(/\n\s*\n/).filter(x=>x.trim());
     const slides=[PresentationSlides.opening('title',title,'private-hymn-title')];
     const warnings=[];
+    const credits=[];
     for(let i=0;i<blocks.length;i++){
       const body=blocks[i].trim();
       const safe=body.replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
       const first=body.split('\n')[0].trim();
+      // Only explicitly labelled credit blocks are excluded from projection.
+      // Unlabelled names stay visible for review instead of risking lost lyrics.
+      const credit=/^(?:words by|music by|lyrics by|author|composer|text by|tune by)\s*:/i.test(first);
+      if(credit){credits.push({part:i+1,text:body});continue;}
       const stanza=/^(\d{1,2})\s*[.)]\s+/.exec(first);
       const chorus=/^(?:coro|chorus|refrain)(?:\s*\([^\n]*\))?\s*:/i.test(first);
       const label=stanza?'Stanza '+stanza[1]:chorus?'Chorus / Refrain':'Part '+(i+1);
       if(!stanza&&!chorus)warnings.push({part:i+1,reason:'No explicit stanza or chorus marker'});
       slides.push({title:label,html:'<p style="white-space:pre-wrap">'+safe+'</p>',kind:'point',sourceId:'private-hymn-part-'+i,chunk:0});
     }
-    return {title,slides,partCount:blocks.length,warnings};
+    return {title,slides,partCount:slides.length-1,warnings,credits};
   }
   return Object.freeze({build});
 })();
