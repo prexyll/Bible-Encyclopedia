@@ -9,6 +9,7 @@ import sqlite3
 import tempfile
 
 SCHEMA = Path(__file__).with_suffix(".sql")
+SEED = Path(__file__).with_name("fot_phase11_church_history_seed.sql")
 
 def migrate(source: Path, destination: Path):
     source, destination = source.resolve(), destination.resolve()
@@ -27,10 +28,13 @@ def migrate(source: Path, destination: Path):
                 target.execute("PRAGMA foreign_keys=ON")
                 with target:
                     target.executescript(SCHEMA.read_text(encoding="utf-8"))
+                    target.executescript(SEED.read_text(encoding="utf-8"))
+                    if target.execute("SELECT count(*) FROM church_event").fetchone() != (3,):
+                        raise ValueError("Phase 11 seed inventory mismatch")
                     target.execute("PRAGMA user_version=6")
                     target.execute(
                         "INSERT INTO schema_migration VALUES(6,?,?)",
-                        (hashlib.sha256(SCHEMA.read_bytes()).hexdigest(), datetime.now(timezone.utc).isoformat()))
+                        (hashlib.sha256(SCHEMA.read_bytes() + SEED.read_bytes()).hexdigest(), datetime.now(timezone.utc).isoformat()))
                     if target.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
                         raise ValueError("SQLite integrity failure")
                     if target.execute("PRAGMA foreign_key_check").fetchall():
