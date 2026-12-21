@@ -5,7 +5,8 @@ import {readFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{
- const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ const path=resolve(root,'.'+pathname.replace(/^\\/+/,''));
  if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}
  try{const body=await readFile(path===root?resolve(root,'index.html'):path);res.writeHead(200,{'content-type':mime[extname(path)]||'application/octet-stream'});res.end(body);}
  catch{res.writeHead(404);res.end();}
