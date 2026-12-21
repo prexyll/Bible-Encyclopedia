@@ -38,21 +38,24 @@ jobs:
       - name: Generated app content, functionality, speed and theme regressions
         working-directory: work/fot-generated-app
         run: |
-          node --test tests/app.test.mjs tests/data.test.mjs tests/gospel-chronology.test.mjs tests/reading-assignments.test.mjs tests/reading-calendar.test.mjs tests/reading-plan.test.mjs tests/speed.test.mjs tests/themes-restoration.test.mjs
+          node --test tests/app.test.mjs tests/data.test.mjs tests/gospel-chronology.test.mjs tests/reading-assignments.test.mjs tests/reading-calendar.test.mjs tests/reading-plan.test.mjs tests/speed.test.mjs tests/themes-restoration.test.mjs tests/lesson-renderer.test.mjs
       - name: Install Chromium
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Compare original v127 teaching browser behavior
+      - name: Test source app shared lesson and teaching behavior
         id: original_teaching
         continue-on-error: true
-        run: node tests/teaching-browser.mjs
-      - name: Test direct file opening and full-screen teaching in generated app
+        run: |
+          node tests/lesson-renderer-browser.mjs
+          node tests/teaching-browser.mjs
+      - name: Test direct file opening, lessons and teaching in generated app
         id: generated_teaching
         continue-on-error: true
         working-directory: work/fot-generated-app
         run: |
           node tests/reading-calendar-browser.mjs
+          node tests/lesson-renderer-browser.mjs
           node tests/teaching-browser.mjs
       - name: Require both browser checks to pass
         if: always()
@@ -61,3 +64,12 @@ jobs:
           echo "Generated teaching: ${{ steps.generated_teaching.outcome }}"
           test "${{ steps.original_teaching.outcome }}" = success
           test "${{ steps.generated_teaching.outcome }}" = success
+      - name: Upload shared lesson screenshots for owner review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fot-lesson-renderer-v129
+          path: |
+            screenshots/lesson-renderer-*.png
+            work/fot-generated-app/screenshots/lesson-renderer-*.png
+          if-no-files-found: warn

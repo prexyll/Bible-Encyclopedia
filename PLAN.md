@@ -1,3 +1,7 @@
+# FOT shared lesson renderer review — increment 4 (2026-12-21)
+
+Extract common lesson and Scripture rendering into LessonView; retain exact v128 output and all existing teaching/presentation behavior. See [FOT_LESSON_RENDERER.md](FOT_LESSON_RENDERER.md). Version v129 review only. Preserve all historical data/prophecy/artwork gates, add all-record HTML parity and direct-file browser regression. No content writing, no main merge/deployment.
+
 # FOT shared teaching navigation review — increment 3 (2026-12-21)
 
 Address the exact-position Back/Return defect reproduced on original v127 and the SQLite-generated app. See [FOT_TEACHING_NAVIGATION.md](FOT_TEACHING_NAVIGATION.md). Review version v128 on the existing SQLite review branch; preserve all content and existing layout. Both full browser gates and owner local testing must pass before any production promotion. No main merge or deployment.

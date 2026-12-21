@@ -58,7 +58,7 @@ function gospelEventPanel(index){
    (mapRoute?'<p><a class="btn" href="'+mapRoute+'">Show this event on Bible Map</a></p>':'')+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(index===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(index===GOSPEL_HARMONY.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
-   references.map(r=>'<section class="gospel-passage"><h3>'+refLink(r)+'</h3><div data-verse="'+refData(r)+'" data-max="1000"></div></section>').join('')+
+   LessonView.passages(references,{layout:'parallel',max:1000})+
    '<p class="hint">Chronological order is approximate where Scripture does not explicitly establish the sequence. Accounts are compared, not combined into invented quotations.</p>';
  document.body.classList.add('gospel-detail-open');
  openPanel(html);

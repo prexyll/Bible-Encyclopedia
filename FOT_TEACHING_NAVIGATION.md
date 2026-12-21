@@ -21,7 +21,11 @@ features, migration or main merge are included here.
   service-worker cache name rather than hard-coding v100.
 - Cache and asset version v128 are coordinated. The separate generated app and
   existing source must both pass the full regression gate. Browser verification
-  is pending until CI completes; do not merge or deploy.
+  subsequently passed for both apps (desktop/laptop, exact restoration, file://,
+  offline and cache upgrade) at 29a7dc3818052c95eeba820bf42fe9dbf89f244c:
+  https://github.com/prexyll/Bible-Encyclopedia/actions/runs/50733712356.
+  12/12 Python, 57/57 source and 52/52 generated Node tests; 441 assets matched.
+  Do not merge or deploy before owner approval.
 
 Owner local testing and explicit approval are still required. No Windows EXE,
 hymnal, dual-screen service planner, or authored/edited content shipped.

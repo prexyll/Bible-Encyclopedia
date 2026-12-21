@@ -1,0 +1,29 @@
+// Shared lesson markup. Domain adapters choose existing semantic variants; no per-lesson layout.
+// Text is escaped or linkified here; Scripture text still comes from core.fillVerses afterwards.
+const LessonView = (() => {
+  function passages(refs, {layout = 'quote', max = 4, edition = null} = {}) {
+    return refs.map(r => {
+      const link = refLink(r), holder = `<div data-verse="${refData(r)}"${max == null ? '' : ` data-max="${max}"`}${edition == null ? '' : ` data-ed="${esc(edition)}"`}></div>`;
+      return layout === 'parallel' ? `<section class="gospel-passage"><h3>${link}</h3>${holder}</section>` : `<div class="quote">${link}${holder}</div>`;
+    }).join('');
+  }
+  function table(rows = []) {
+    return rows.length ? `<div class="tblw"><table class="ltbl"><thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  }
+  function point({title, text, refs, rows = [], number, variant = 'lesson'}, quoteRenderer = passages) {
+    const theology = variant === 'theology', tag = theology ? 'div' : 'section', heading = theology ? 'h3' : 'h2';
+    const label = (number == null ? '' : number + '. ') + esc(title);
+    return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? `<p>${linkify(text)}</p>` : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
+  }
+  const crumb = (href, label) => `<p class="crumbs"><a href="${esc(href)}">← ${esc(label)}</a></p>`;
+  const heading = (number, title, meta) => `<h1>${number}. ${esc(title)}</h1><p class="meta">${esc(meta)}</p>`;
+  function navigation(previous, next) {
+    const link = x => `<a class="btn" href="${esc(x.href)}">${esc(x.label)}</a>`;
+    return `<div class="row between">${previous ? link(previous) : '<span></span>'}${next ? link(next) : ''}</div>`;
+  }
+  function mount(el, html, prefix = '') {
+    el.innerHTML = `<div class="page">${prefix}${html}</div>`;
+    fillVerses(el);
+  }
+  return Object.freeze({passages, point, table, crumb, heading, navigation, mount});
+})();

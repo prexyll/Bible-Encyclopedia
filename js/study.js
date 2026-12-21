@@ -36,12 +36,11 @@ const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const 
 const LG = LESSON_TOPICS;
 const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew and Greek'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
-const lessonTable = rows => rows.length ? `<div class="tblw"><table class="ltbl"><thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => `<section class="lpt"><h2>${i + 1}. ${esc(p[0])}</h2>${p[1] ? `<p>${linkify(p[1])}</p>` : ''}${lessonTable(p[3] || [])}${quotes(p[2].map(parseRef).filter(Boolean))}</section>`).join('');
+const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = 'term', id, at]) {
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
-  const tabs = `<nav class="seg wrap" aria-label="Study">${STUDY.map(([k, n]) => `<a href="#/study/${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`, page = h => { el.innerHTML = `<div class="page">${tabs}${h}</div>`; fillVerses(el); };
-  const crumb = `<p class="crumbs"><a href="#/study/${tab}">← ${STUDY.find(s => s[0] === tab)[1]}</a></p>`, quotes = rs => rs.map(r => `<div class="quote">${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div></div>`).join('');
+  const tabs = `<nav class="seg wrap" aria-label="Study">${STUDY.map(([k, n]) => `<a href="#/study/${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`, page = h => LessonView.mount(el, h, tabs);
+  const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;
   if (tab === 'term') {
     const x = TERMS.find(y => slug(y.t) === id);
     if (x) return page(`${crumb}<h1>${esc(x.t)}</h1><p class="lead">${esc(x.d)}</p>${langNote()}<p>${esc(x.x)}</p>${x.p ? `<div class="one">${pThumb(pById(x.p))}</div>` : ''}<h2>Key verses</h2>${quotes(refList(x.r))}
@@ -58,9 +57,9 @@ function viewStudy(el, [tab = 'term', id, at]) {
   }
   if (tab === 'lesson') {
     const l = LESSONS.find(y => y[0] === +id);
-    if (l) { const ps = PROPHECIES.filter(p => p.lessons?.includes(l[0])), i = LESSONS.indexOf(l); return page(`${crumb}<h1>${l[0]}. ${esc(l[1])}</h1><p class="meta">${esc(LG[l[2]] || l[2])}</p><p class="lead">${linkify(l[7] || '')}</p>
+    if (l) { const ps = PROPHECIES.filter(p => p.lessons?.includes(l[0])), i = LESSONS.indexOf(l); return page(`${crumb}${LessonView.heading(l[0], l[1], LG[l[2]] || l[2])}<p class="lead">${linkify(l[7] || '')}</p>
       ${lessonPoints(l, quotes)}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
-      <div class="row between">${LESSONS[i - 1] ? `<a class="btn" href="#/study/lesson/${LESSONS[i - 1][0]}">← ${t('prev')}</a>` : '<span></span>'}${LESSONS[i + 1] ? `<a class="btn" href="#/study/lesson/${LESSONS[i + 1][0]}">${t('next')} →</a>` : ''}</div>`); }
+      ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];
     page(`<h1>${t('lessons')}</h1><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
     $('#lf').oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); }; return;
@@ -96,7 +95,7 @@ const TESTIMONY = [
   ['They understood because they read', 'In the days of Nehemiah, the people read the Word of God, and they understood it. We can understand it too, when we read it.', ['Nehemiah 8:8', 'Nehemiah 8:12']],
 ];
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
-  ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${refs.map(parseRef).map(r => `<div class="quote">${refLink(r)}<div data-verse="${refData(r)}" data-ed="KJV"></div></div>`).join('')}`).join('')}</section>`;
+  ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
   el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}

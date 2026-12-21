@@ -1,3 +1,7 @@
+# Current shared lesson renderer review (2026-12-21)
+
+Increment 4 extracts common Scripture, lesson point, heading, navigation and study shell rendering without redesign. See FOT_LESSON_RENDERER.md. Increment 3 v128 passed both full teaching browser gates at 29a7dc3. SQLite remains a review candidate; future authoring and presentation/identity work remains separate. No production merge.
+
 # Current teaching navigation review (2026-12-21)
 
 Increment 3 addresses the existing Back/Return position regression in the shared teaching engine, without changing SQLite content or the approved design. See FOT_TEACHING_NAVIGATION.md. The structured master is still under review and unmerged; test both the original-source and generated apps. Future service/presentation features remain separate.
