@@ -39,6 +39,13 @@ try{
   await page.getByRole('button',{name:'Unlock Cebuano'}).click();
   await page.getByText(/Unlock failed:/).waitFor();
   assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
+  await page.locator('input[type=password]').fill('correct horse battery staple');
+  await page.getByRole('button',{name:'Unlock Cebuano',exact:true}).click();
+  await page.getByText('254 Cebuano hymns unlocked for this session.').waitFor();
+  await page.evaluate(()=>Object.defineProperty(document,'visibilityState',{configurable:true,get:()=> 'hidden'}));
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.getByText('Cebuano hymns locked when this tab was hidden.').waitFor();
+  assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
   assert.deepEqual(errors,[]);
   console.log('PASS local hymn import, English starter, shared presentation and preserved stanza line breaks');
 }finally{await browser.close();}
