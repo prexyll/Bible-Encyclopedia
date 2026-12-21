@@ -1,3 +1,7 @@
+# Owner decision — Presentation first; Hymnal lyrics paused (2026-12-21)
+
+ACTIVE SCOPE: Build the Foundation of Truth Presentation Control Center: Bible selection by reference and range, Lessons, Media, service schedule, separate Preview and Live, language fixed at insertion, and selectable standby screens (logo, God Bless, Happy Birthday, custom message). Hymnal is now **manual text entry or paste only when needed**. No further hymn lyric imports, English/Cebuano catalog expansion, SQLite hymn migration, automatic chorus parsing, or encrypted-hymnal development in the active phase. Existing experimental v132 Hymnal code is retained on the review branch only, not promoted as the new product requirement. Earlier Hymnal roadmap sections below are HISTORICAL/DEFERRED and superseded by this decision. Do not merge or deploy without owner approval.
+
 # Owner-protected Cebuano Hymnal — 2026-12-21
 
 Require password-unlocked, authenticated encryption of the owner's 254 private Cebuano hymn texts for online HTTPS and offline desktop operation. Never publish plaintext lyrics, passwords, or keys in GitHub Pages/repository, even behind a UI lock. Locking must clear active decrypted lyrics and projection; encrypted package may be cached for offline use. Implement only after review of `FOT_PROTECTED_HYMNAL_SECURITY.md`, browser compatibility, cryptographic test vectors and owner acceptance. English public-domain hymns remain independently accessible. Password recovery and device revocation are not promised without separate design.
