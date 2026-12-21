@@ -29,7 +29,7 @@ function viewFOTControlCenter(target){
  const notice=document.createElement('p');notice.setAttribute('role','status');
  const fields=document.createElement('div');fields.className='fot-operator-fields';
  fields.append(search,language,samples,sampleNote,title,ref,findVerses,verseResults,lessonResults,body,add,notice);
- samples.onchange=()=>{if(samples.value){title.value=samples.value;body.value='';}};
+ samples.onchange=()=>{if(samples.value){editor.reset();title.value=samples.value;body.value='';selected=null;renderPreview();}};
  library.append(tabs,fields);
  heading(preview,'Selection Preview');
  const previewText=document.createElement('div');previewText.className='fot-operator-preview';previewText.setAttribute('aria-live','polite');
