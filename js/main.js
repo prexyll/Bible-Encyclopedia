@@ -17,11 +17,16 @@ function waitForFiles() {
   if (laterReady(need)) return false;
   const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
   if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
-  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, () => {
+  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {
     if (location.hash !== h) return;
-    if (!first) return toast('This page could not load. Check your internet and tap again.');
-    v.innerHTML = '<div class="page"><p>This page could not load. Check your internet.</p><button class="btn" type="button">Try again</button></div>';
-    $('button', v).onclick = () => { v.replaceChildren(); route(); };
+    const detail=String(error?.message||'Unknown loading error');
+    v.replaceChildren();
+    const page=document.createElement('div');page.className='page';
+    const heading=document.createElement('h1');heading.textContent='Could not open '+(p[0]==='hymnal'?'Hymnal':'this page');
+    const message=document.createElement('p');message.textContent='A required application file could not load. '+detail;
+    const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry';
+    retry.onclick=()=>{v.replaceChildren();route();};
+    page.append(heading,message,retry);v.append(page);
   });
   return true;
 }
