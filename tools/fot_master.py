@@ -65,7 +65,11 @@ def source_paths(db):
 
 
 def validate(db, baseline=False):
-    audit.require(db.execute("PRAGMA user_version").fetchone() == (2,), "Not an FOT schema-v2 master")
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    audit.require(version in (2, 3), "Expected FOT schema-v2 master or Phase 8 schema-v3 candidate")
+    if version == 3:
+        audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
+        audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -295,10 +299,19 @@ def export(master,dest,root):
             validate(db)
             fwd_back = treasury(db)
             baseline = db.execute("SELECT baseline_commit FROM content_release").fetchone()[0]
-            manifest = {"baseline_commit":baseline,"schema_version":2,"mode":"structured SQL export","assets":[]}
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            manifest = {"baseline_commit":baseline,"schema_version":version,"mode":"structured SQL export","assets":[]}
             for path in source_paths(db):
                 raw = render_asset(db,path,fwd_back)
                 out = audit.safe_asset(stage,path)
+                out.parent.mkdir(parents=True,exist_ok=True)
+                out.write_bytes(raw)
+                manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version == 3:
+                from fot_phase8_calendar_sqlite import render as render_calendar
+                raw = render_calendar(db)
+                path = "data/calendar-lessons.js"
+                out = stage / path
                 out.parent.mkdir(parents=True,exist_ok=True)
                 out.write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
