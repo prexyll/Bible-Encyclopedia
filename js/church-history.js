@@ -34,27 +34,38 @@ function viewChurchHistory(el, [id = '']) {
     const q = search.value.trim().toLocaleLowerCase(), era = filter.value;
     const matches = events.filter(e => (!era || String(e.era) === era) &&
       (!q || [e.title,e.place,e.narrative,e.dateNote].some(v => String(v || '').toLocaleLowerCase().includes(q))));
-    // Compact chronological lanes. The horizontal axis is proportional to
-    // approximate dates; labels use staggered rows to avoid overlap.
+    // Chronological axis with anchored year ticks and alternating event cards.
+    // Give close dates a minimum separation, preserving order and avoiding overlap.
     if (matches.length) {
-      const years = matches.map(e => e.year);
-      const lo = Math.min(...years), hi = Math.max(...years), span = Math.max(1, hi - lo);
-      const lanes = Math.min(3, matches.length);
-      const height = 118 + (lanes - 1) * 44;
-      timeline.innerHTML = '<div style="overflow-x:auto;padding:12px 4px">' +
-        '<div style="position:relative;min-width:760px;height:' + height + 'px">' +
-        '<div style="position:absolute;top:12px;left:2%;right:2%;height:2px;background:var(--gold)"></div>' +
-        matches.map((e,i) => {
-          const percent = 2 + ((e.year - lo) / span) * 96;
-          const lane = i % lanes, top = 34 + lane * 44;
-          // Keep long labels inside the timeline viewport.
-          const x = Math.max(0, Math.min(100,percent));
-          const left = Math.min(78,Math.max(0,x - 9));
-          return '<div style="position:absolute;top:' + top + 'px;left:' + left + '%;width:22%;min-width:145px">' +
-            '<a class="btn" style="display:block;padding:5px 7px;font-size:12px;line-height:1.3;white-space:normal;text-align:left" href="#/church-history/' + e.id + '" title="' + esc(e.title) + '">' +
-            '<b>AD ' + e.year + '</b> · ' + esc(e.title) + '</a></div>';
+      const sorted = [...matches].sort((a,b) => a.year - b.year || a.id - b.id);
+      const lo = sorted[0].year, hi = sorted[sorted.length - 1].year;
+      const scale = Math.max(1, hi - lo);
+      const width = Math.max(880, sorted.length * 150);
+      const start = 80, end = width - 100, cardWidth = 180;
+      let last = -Infinity;
+      const positions = sorted.map(e => {
+        const ideal = start + ((e.year - lo) / scale) * (end - start);
+        const x = Math.max(ideal, last + cardWidth + 14);
+        last = x;
+        return {e,x};
+      });
+      const actualWidth = Math.max(width,last + cardWidth + 30);
+      const axisY = 156;
+      timeline.innerHTML = '<div style="overflow-x:auto;padding:8px 0 14px">' +
+        '<div style="position:relative;width:' + actualWidth + 'px;height:322px;margin:0 auto">' +
+        '<div style="position:absolute;left:30px;right:30px;top:' + axisY + 'px;height:3px;background:var(--gold)"></div>' +
+        positions.map(({e,x},i) => {
+          const upper = i % 2 === 0, cardTop = upper ? 15 : 207;
+          const stemTop = upper ? 96 : axisY, stemHeight = upper ? axisY - 96 : 51;
+          return '<div style="position:absolute;left:' + (x + 7) + 'px;top:' + (axisY - 6) + 'px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--bg,#1e2417)"></div>' +
+            '<div style="position:absolute;left:' + (x + 13) + 'px;top:' + stemTop + 'px;width:2px;height:' + stemHeight + 'px;background:var(--gold);opacity:.8"></div>' +
+            '<a href="#/church-history/' + e.id + '" class="btn" style="position:absolute;left:' + x + 'px;top:' + cardTop +
+            'px;width:' + cardWidth + 'px;min-height:64px;box-sizing:border-box;white-space:normal;text-align:left;padding:8px;font-size:12px;line-height:1.35">' +
+            '<b>AD ' + e.year + '</b><span style="display:block;margin-top:4px">' + esc(e.title) + '</span></a>';
         }).join('') +
-        '</div><p class="hint">AD ' + lo + ' – AD ' + hi + ' · ' + matches.length + ' events. Scroll horizontally on narrow screens.</p></div>';
+        '<span style="position:absolute;left:30px;top:171px;font-size:12px">AD ' + lo + '</span>' +
+        '<span style="position:absolute;right:30px;top:171px;font-size:12px">AD ' + hi + '</span>' +
+        '</div><p class="hint">' + sorted.length + ' events · Dates are approximate. Scroll horizontally to follow the chronology.</p></div>';
     } else {
       timeline.innerHTML = '<p class="hint">No events in this selection.</p>';
     }
