@@ -201,3 +201,8 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 
 /* Phase 8B calculator forms use the existing theme and typography. */
 .calendar-tools .form{align-items:end}.calendar-tools .form label{min-width:100px}.calendar-tools table{width:100%}.calendar-tools .result{overflow-wrap:anywhere}.calendar-tools th,.calendar-tools td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+
+/* Study landing and consistent back-to-list navigation. */
+.study-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;width:100%;margin:16px 0 24px}.study-menu .btn{width:100%;min-height:64px;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:14px 18px;font-weight:600}.page .lesson-back{display:flex;justify-content:flex-end;width:100%;margin:0 0 12px;white-space:normal;overflow:visible}.lesson-back .btn{text-align:right;max-width:100%;overflow-wrap:anywhere}
+/* Use available viewport width for Study, Calendar, and their lesson/library routes. */
+body:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"],[data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}

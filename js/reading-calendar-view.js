@@ -43,7 +43,7 @@ function viewReadingCalendar(el,[date]){
   const reading=READING_PLAN_52[selected.week-1][selected.weekday];
   const assignment=readingAssignment(reading);
   const all=Array.from({length:assignment.to-assignment.from+1},(_,i)=>assignment.from+i);
-  el.innerHTML='<div class="page reading-calendar"><h1>52-Week Bible Reading Calendar</h1>'+
+  el.innerHTML='<div class="page reading-calendar">'+LessonView.crumb('#/study','Study')+'<h1>52-Week Bible Reading Calendar</h1>'+
     '<p class="lead">Public reading plan · January 1 annual reset · KJV</p>'+
     '<div class="reading-controls"><button id="reading-prev">Previous Day</button><button id="reading-today">Today</button><button id="reading-next">Next Day</button>'+
     '<label>Select date <input id="reading-date" type="date" value="'+readingIso(selected)+'"></label></div>'+

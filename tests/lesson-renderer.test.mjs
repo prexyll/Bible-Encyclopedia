@@ -26,7 +26,7 @@ test('shared lesson points preserve heading semantics, text, table order and pas
 });
 test('shared heading, breadcrumb, previous and next retain markup and safely escape labels',()=>{
   assert.equal(V.heading(7,'Test <truth>','Topic & more'),'<h1>7. Test &lt;truth&gt;</h1><p class="meta">Topic &amp; more</p>');
-  assert.equal(V.crumb('#/study/lesson','Lessons'),'<p class="crumbs"><a href="#/study/lesson">← Lessons</a></p>');
+  assert.equal(V.crumb('#/study/lesson','Lessons'),'<p class="crumbs lesson-back"><a class="btn" href="#/study/lesson">Back to Lessons</a></p>');
   assert.equal(V.navigation(null,{href:'#/study/lesson/2',label:'Next →'}),'<div class="row between"><span></span><a class="btn" href="#/study/lesson/2">Next →</a></div>');
   assert.equal(V.navigation({href:'#/study/theo/1',label:'← 1'},null),'<div class="row between"><a class="btn" href="#/study/theo/1">← 1</a></div>');
 });

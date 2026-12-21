@@ -1,4 +1,4 @@
-# Phase 10 — History of the Bible (v143)
+# Phase 10 — History of the Bible (v144)
 
 Fourteen original lessons in the Study menu, covering the full Phase 10 roadmap:
 writing, languages, ancient manuscripts, scrolls and codices, canon, inspiration and
@@ -20,3 +20,6 @@ and a static reference table. The existing interactive Antioch/Alexandria Bible-
   KJV passage links, static charts, mobile/desktop readability and offline behavior before merge.
 
 Test in a separate review worktree; no main merge or website update without owner approval.
+
+## Navigation refinement
+Study opens a full-width category menu. Study and Calendar pages use the available viewport width, including desktop teaching mode. Every lesson detail has a consistent right-hand Back to its own lesson list. Category indexes return to Study (calendar lessons to Calendar). The approved lesson content and SQLite schema are unchanged.

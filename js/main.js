@@ -75,7 +75,7 @@ function route() {
         v.scrollTop = pageScroll.get(key);
     });
   }
-  const on = name === 'gospel' ? 'bible' : name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
+  const on = ['bc-ad','bible-history'].includes(name) ? 'study' : ['calendar-lessons','calendar-tools','reading'].includes(name) ? 'calendar' : name === 'gospel' ? 'bible' : name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
   $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
