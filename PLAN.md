@@ -1,3 +1,7 @@
+# Phase 6 integration review — v127 (2026-12-21)
+
+Phase 6 uses the owner-approved January 1 annual reset, original 364 assignments, actual weekday categories, selected week and full 52-week schedule, continuous KJV reading and existing desktop teaching mode. This review integrates the approved calendar with main's deferred loading, offline cache and auto-refresh improvements. Calendar scripts load on demand or after the first page; the small stylesheet stays in the shell. Keep the 340 KB first-page limit and the two matching version numbers. This integration is on `chatgpt/phase6-main-integration`; run all regressions and owner local testing before merging. The FOT identity, SQLite architecture migration, and future presentation/hymnal/multimedia work remain separate from this review.
+
 # Current permanent development roadmap — owner approved 2026-12-20
 
 This section supersedes older phase numbering and historical notes about personal features. Phase 1 is complete at approved v99 (`9a12a3e99fdaada99312a2bae87cc6dbe14b96f6`). Implement only Phases 2 and 3 on `codex/fullscreen-teaching-mode`, in a separate worktree from latest main. Phases 4–13 remain pending; Phase 14 remains ongoing. Do not merge or deploy this development branch. Stop for owner local testing and explicit approval after delivery.
@@ -247,7 +251,7 @@ No personal reading progress.
 No completion checkboxes.
 No login or accounts.
 
-Confirm the annual calendar boundary rule with the owner before implementation.
+The annual calendar boundary rule is January 1. Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library. Owner confirmed permission to reproduce its schedule publicly on 2026-12-20. The source credits Michael Coley (1995–2009) and says Used With Permission; retain visible attribution and source URL. Preserve the exact 52-by-7 reading assignments.
 
 PHASE 7 — COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
 
