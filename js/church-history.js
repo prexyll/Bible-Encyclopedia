@@ -62,7 +62,7 @@ function viewChurchHistory(el, [id = '']) {
       (!q || [e.title,e.place,e.narrative,e.dateNote].some(v=>String(v||'').toLocaleLowerCase().includes(q))) &&
       e.year>=min && e.year<=max);
     const width = 1000, left = 34, right = 966, x = y => left + (y-min)/(max-min)*(right-left);
-    const bandTop = 40, bandHeight = 38, axisY = 230;
+    const bandTop = 24, bandHeight = 29, axisY = 184;
     const tickStep = period && period<=200 ? 25 : period===500 ? 100 : 200;
     const ticks = [];
     for(let y=Math.ceil(min/tickStep)*tickStep;y<=max;y+=tickStep) ticks.push(y);
@@ -73,23 +73,23 @@ function viewChurchHistory(el, [id = '']) {
     }).join('');
     // Named, keyboard-accessible event labels. Allocate lanes by screen position
     // so closely dated events remain individually visible at the full-history scale.
-    const laneEnds = Array(5).fill(-Infinity), labelWidth = 174;
+    const laneEnds = Array(5).fill(-Infinity), labelWidth = 146;
     const markers = matches.map(e => {
-      const px = x(e.year), labelX = Math.max(4,Math.min(822,px-22));
+      const px = x(e.year), labelX = Math.max(4,Math.min(850,px-15));
       let lane = laneEnds.findIndex(end => labelX >= end + 8);
       if (lane < 0) lane = laneEnds.indexOf(Math.min(...laneEnds));
       laneEnds[lane] = labelX + labelWidth;
-      const labelY = 270 + lane*45;
-      const name = e.title.length > 27 ? e.title.slice(0,26)+'…' : e.title;
+      const labelY = 218 + lane*34;
+      const name = e.title.length > 22 ? e.title.slice(0,21)+'…' : e.title;
       return '<g class="church-marker" data-id="'+e.id+'" tabindex="0" role="button" style="cursor:pointer" aria-label="Study '+esc(yearText(e.year)+' '+e.title)+'">' +
         '<title>'+esc(yearText(e.year)+' — '+e.title)+'</title>' +
         '<line x1="'+px+'" y1="'+axisY+'" x2="'+(labelX+12)+'" y2="'+labelY+'" stroke="var(--gold)" opacity=".65"></line>' +
         '<circle cx="'+px+'" cy="'+axisY+'" r="6" fill="var(--gold)"></circle>' +
-        '<rect x="'+labelX+'" y="'+labelY+'" width="'+labelWidth+'" height="39" rx="5" stroke="var(--gold)" stroke-width="1" fill="'+(selected===e.id?'var(--gold)':'var(--bg,#202719)')+'"></rect>' +
-        '<text x="'+(labelX+8)+'" y="'+(labelY+15)+'" font-size="11" fill="currentColor" font-weight="bold">'+esc(yearText(e.year))+'</text>' +
-        '<text x="'+(labelX+8)+'" y="'+(labelY+30)+'" font-size="11" fill="currentColor">'+esc(name)+'</text></g>';
+        '<rect x="'+labelX+'" y="'+labelY+'" width="'+labelWidth+'" height="29" rx="4" stroke="var(--gold)" stroke-width="1" fill="'+(selected===e.id?'var(--gold)':'var(--bg,#202719)')+'"></rect>' +
+        '<text x="'+(labelX+8)+'" y="'+(labelY+12)+'" font-size="10" fill="currentColor" font-weight="bold">'+esc(yearText(e.year))+'</text>' +
+        '<text x="'+(labelX+8)+'" y="'+(labelY+24)+'" font-size="11" fill="currentColor">'+esc(name)+'</text></g>';
     }).join('');
-    timeline.innerHTML = '<div style="overflow-x:auto"><svg viewBox="0 0 1000 540" style="display:block;width:100%;min-width:680px;max-height:540px" role="img" aria-label="Church history eras, year scale and selectable event markers">' +
+    timeline.innerHTML = '<div style="overflow-x:auto"><svg viewBox="0 0 1000 420" style="display:block;width:100%;min-width:680px;max-height:420px" role="img" aria-label="Church history eras, year scale and selectable event markers">' +
       bands+'<line x1="'+left+'" y1="'+axisY+'" x2="'+right+'" y2="'+axisY+'" stroke="var(--gold)" stroke-width="3"></line>' +
       ticks.map(y=>'<line x1="'+x(y)+'" y1="'+(axisY-7)+'" x2="'+x(y)+'" y2="'+(axisY+7)+'" stroke="var(--gold)"></line><text x="'+x(y)+'" y="'+(axisY+62)+'" font-size="12" text-anchor="middle" fill="currentColor">'+yearText(y)+'</text>').join('') +
       markers+'</svg></div><p class="hint">'+matches.length+' events in view · Select a circle, or use the event list below. Zoom to a century for closely spaced events.</p>';
