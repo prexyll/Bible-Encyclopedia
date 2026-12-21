@@ -23,3 +23,6 @@ test('sw.js saves every app file for offline use', () => {
   for (const f of names(html)) assert.ok(core.includes(f), `${f} is missing from CORE in sw.js`);
   for (const f of core) assert.ok(f === './' || fs.existsSync(new URL('../' + f, import.meta.url)), `${f} does not exist`);
 });
+test('About waits for the cross references that it counts', () => {
+  if (/bookLinks\(\)/.test(read('js/study.js'))) assert.match(read('js/main.js'), /const NEEDS = \{[^\n]*about: \(\) => \['links'\]/);
+});
