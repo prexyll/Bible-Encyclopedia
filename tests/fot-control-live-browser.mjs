@@ -38,6 +38,12 @@ try{
  assert.equal(await output.locator('#heading').innerText(),'Opening Song');
  await operator.getByRole('button',{name:'Clear Live'}).click();
  await output.getByText('Standby').waitFor();
+ await operator.getByRole('button',{name:'Reconnect Live'}).click();
+ await operator.waitForFunction(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent==='Go Live');return b&&!b.disabled;});
+ await output.getByRole('button',{name:'Fullscreen',exact:true}).click();
+ await output.waitForFunction(()=>!!document.fullscreenElement);
+ await output.getByRole('button',{name:'Exit Fullscreen'}).click();
+ await output.waitForFunction(()=>!document.fullscreenElement);
  assert.deepEqual(errors,[]);
  console.log('PASS separate Live output, explicit Go Live, Preview isolation and Clear Live');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
