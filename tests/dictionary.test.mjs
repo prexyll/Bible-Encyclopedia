@@ -70,9 +70,15 @@ test('complete index stays outside startup and no frozen content changes are nee
   assert.match(read('js/words.js'),/refLink\(r\)/);
   assert.match(read('js/words.js'),/webster\(query\)/);
 });
-test('Hymnal, Presentation and all canonical Bible and dictionary content remain byte-for-byte v134',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
-  const frozen=['db','js/bible.js','js/presentation.js','css/presentation.css','js/fot-control-center.js','js/fot-hymnal-app.js','js/fot-hymnal.js','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js','js/fot-service-schedule.js'];
+test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
+  const frozen=['db','js/presentation.js','js/fot-control-center.js','js/fot-hymnal-app.js','js/fot-hymnal.js','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js','js/fot-service-schedule.js'];
   assert.equal(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim(),'');
+  // The owner approved the exact v137 typography-only changes to these two files.
+  // Pin their reviewed contents instead of removing them from preservation coverage.
+  for (const file of ['js/bible.js','css/presentation.css']) {
+    const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
+    assert.equal(read(file).replaceAll('\r\n','\n'),approved.replaceAll('\r\n','\n'),file);
+  }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),['data/calendar-lessons.js']);
 });
