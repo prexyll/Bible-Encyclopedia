@@ -21,58 +21,78 @@ function viewChurchHistory(el, [id = '']) {
     if (typeof fillVerses === 'function') fillVerses(el);
     return;
   }
+  const ordered = [...events].sort((a,b) => a.year-b.year || a.id-b.id);
+  const yearText = y => y < 0 ? Math.abs(y)+' BC' : 'AD '+y;
   el.innerHTML = '<div class="page">' + back + '<h1>Church History</h1>' +
-    '<p class="lead">Chronological historical records. Dates are approximate; Scripture and later historical interpretation are distinguished.</p>' +
-    '<div class="section-panel"><label for="church-search">Search events</label> <input id="church-search" type="search" placeholder="Event or place">' +
-    ' <label for="church-era">Historical era</label> <select id="church-era"><option value="">All eras</option>' +
-    eras.map(e => '<option value="'+e.id+'">'+esc(e.title)+'</option>').join('') + '</select></div>' +
-    '<section class="section-panel"><h2>Interactive chronology</h2><p class="hint">Event positions use their approximate recorded years; spacing is proportional within the visible range.</p>' +
-    '<div id="church-timeline" role="group" aria-label="Church history chronological timeline"></div></section>' +
-    '<div id="church-results" aria-live="polite"></div></div>';
-  const search = el.querySelector('#church-search'), filter = el.querySelector('#church-era'), output = el.querySelector('#church-results'), timeline = el.querySelector('#church-timeline');
-  function draw() {
-    const q = search.value.trim().toLocaleLowerCase(), era = filter.value;
-    const matches = events.filter(e => (!era || String(e.era) === era) &&
-      (!q || [e.title,e.place,e.narrative,e.dateNote].some(v => String(v || '').toLocaleLowerCase().includes(q))));
-    // Chronological axis with anchored year ticks and alternating event cards.
-    // Give close dates a minimum separation, preserving order and avoiding overlap.
-    if (matches.length) {
-      const sorted = [...matches].sort((a,b) => a.year - b.year || a.id - b.id);
-      const lo = sorted[0].year, hi = sorted[sorted.length - 1].year;
-      const scale = Math.max(1, hi - lo);
-      const width = Math.max(880, sorted.length * 150);
-      const start = 80, end = width - 100, cardWidth = 180;
-      let last = -Infinity;
-      const positions = sorted.map(e => {
-        const ideal = start + ((e.year - lo) / scale) * (end - start);
-        const x = Math.max(ideal, last + cardWidth + 14);
-        last = x;
-        return {e,x};
-      });
-      const actualWidth = Math.max(width,last + cardWidth + 30);
-      const axisY = 156;
-      timeline.innerHTML = '<div style="overflow-x:auto;padding:8px 0 14px">' +
-        '<div style="position:relative;width:' + actualWidth + 'px;height:322px;margin:0 auto">' +
-        '<div style="position:absolute;left:30px;right:30px;top:' + axisY + 'px;height:3px;background:var(--gold)"></div>' +
-        positions.map(({e,x},i) => {
-          const upper = i % 2 === 0, cardTop = upper ? 15 : 207;
-          const stemTop = upper ? 96 : axisY, stemHeight = upper ? axisY - 96 : 51;
-          return '<div style="position:absolute;left:' + (x + 7) + 'px;top:' + (axisY - 6) + 'px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--bg,#1e2417)"></div>' +
-            '<div style="position:absolute;left:' + (x + 13) + 'px;top:' + stemTop + 'px;width:2px;height:' + stemHeight + 'px;background:var(--gold);opacity:.8"></div>' +
-            '<a href="#/church-history/' + e.id + '" class="btn" style="position:absolute;left:' + x + 'px;top:' + cardTop +
-            'px;width:' + cardWidth + 'px;min-height:64px;box-sizing:border-box;white-space:normal;text-align:left;padding:8px;font-size:12px;line-height:1.35">' +
-            '<b>AD ' + e.year + '</b><span style="display:block;margin-top:4px">' + esc(e.title) + '</span></a>';
-        }).join('') +
-        '<span style="position:absolute;left:30px;top:171px;font-size:12px">AD ' + lo + '</span>' +
-        '<span style="position:absolute;right:30px;top:171px;font-size:12px">AD ' + hi + '</span>' +
-        '</div><p class="hint">' + sorted.length + ' events · Dates are approximate. Scroll horizontally to follow the chronology.</p></div>';
-    } else {
-      timeline.innerHTML = '<p class="hint">No events in this selection.</p>';
+    '<p class="lead">Study the history of Christianity by period, event and source. Historical evidence is distinguished from KJV teaching applications.</p>' +
+    '<section class="section-panel"><div class="row" style="flex-wrap:wrap;align-items:end;gap:12px">' +
+    '<label>Search events <input id="church-search" type="search" placeholder="Person, event or place"></label>' +
+    '<label>Historical era <select id="church-era"><option value="">All eras</option>' +
+    eras.map(e => '<option value="'+e.id+'">'+esc(e.title)+'</option>').join('') + '</select></label>' +
+    '<label>Time scale <select id="church-scale"><option value="all">All history</option><option value="500">500 years</option><option value="200">200 years</option><option value="100">100 years</option></select></label>' +
+    '<button class="btn" id="church-prev" type="button">← Earlier</button><button class="btn" id="church-next" type="button">Later →</button>' +
+    '</div></section>' +
+    '<section class="section-panel"><h2>Historical timeline</h2><p class="hint">Five eras · Century scale · Select a marker to examine its sources and Scripture connections. Dates may be approximate.</p>' +
+    '<div id="church-timeline" role="group" aria-label="Church history timeline"></div></section>' +
+    '<section class="section-panel" id="church-detail" aria-live="polite"></section>' +
+    '<div id="church-results"></div></div>';
+  const search = el.querySelector('#church-search'), eraFilter = el.querySelector('#church-era');
+  const scale = el.querySelector('#church-scale'), timeline = el.querySelector('#church-timeline');
+  const detail = el.querySelector('#church-detail'), output = el.querySelector('#church-results');
+  let center = 1000, selected = null;
+  function renderDetail(item) {
+    if (!item) {
+      detail.innerHTML = '<h2>Study an event</h2><p class="hint">Choose a marker on the timeline to inspect the historical account, source evidence, KJV connections and doctrinal application.</p>';
+      return;
     }
-    output.innerHTML = '<p class="hint">' + matches.length + ' historical event(s)</p>' +
-      (matches.length ? LessonView.linkPanel('Chronological events',matches.map(e => ({
-        href:'#/church-history/'+e.id,label:'AD '+e.year+' — '+e.title,description:e.place+' · '+e.dateNote
-      }))) : '<p>No matching events.</p>');
+    const era = eras.find(e => e.id === item.era);
+    detail.innerHTML = '<h2>'+esc(item.title)+'</h2><p class="hint">'+yearText(item.year)+' · '+esc(era?.title || '')+' · '+esc(item.place || 'Location not established')+'</p>' +
+      '<p>'+esc(item.narrative)+'</p><p class="hint">'+esc(item.dateNote)+' · Evidence: '+esc(item.evidence)+'</p>' +
+      '<h3>Historical sources</h3><ul>'+item.sources.map(s => '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.type)+')</li>').join('')+'</ul>' +
+      '<h3>KJV study connections</h3><p>'+item.refs.map(r => '<a class="chip" href="#/search/'+encodeURIComponent(r)+'">'+esc(r)+'</a>').join(' ')+'</p>' +
+      '<h3>Fundamental Baptist application</h3><p>'+esc(item.application)+'</p>' +
+      '<p><a class="btn" href="#/church-history/'+item.id+'">Open full study →</a></p>';
   }
-  search.addEventListener('input',draw); filter.addEventListener('change',draw); draw();
+  function draw() {
+    const q = search.value.trim().toLocaleLowerCase(), eraId = eraFilter.value;
+    const period = scale.value === 'all' ? null : Number(scale.value);
+    const min = period ? Math.max(30,center-period/2) : 30;
+    const max = period ? min+period : Math.max(2000,...eras.map(e=>e.end||2000));
+    const matches = ordered.filter(e => (!eraId || String(e.era)===eraId) &&
+      (!q || [e.title,e.place,e.narrative,e.dateNote].some(v=>String(v||'').toLocaleLowerCase().includes(q))) &&
+      e.year>=min && e.year<=max);
+    const width = 1000, left = 34, right = 966, x = y => left + (y-min)/(max-min)*(right-left);
+    const bandTop = 40, bandHeight = 38, axisY = 230;
+    const tickStep = period && period<=200 ? 25 : period===500 ? 100 : 200;
+    const ticks = [];
+    for(let y=Math.ceil(min/tickStep)*tickStep;y<=max;y+=tickStep) ticks.push(y);
+    const bands = eras.filter(e => (e.end||max)>=min && e.start<=max).map((e,i) => {
+      const a=Math.max(min,e.start), b=Math.min(max,e.end||max);
+      return '<rect x="'+x(a)+'" y="'+(bandTop+i*bandHeight)+'" width="'+Math.max(2,x(b)-x(a))+'" height="29" rx="5" fill="var(--gold)" opacity=".12"></rect>' +
+        '<text x="'+(x(a)+5)+'" y="'+(bandTop+i*bandHeight+19)+'" font-size="12" fill="currentColor">'+esc(e.title)+'</text>';
+    }).join('');
+    const markers = matches.map((e,i) => {
+      const px=x(e.year), upper=i%2===0, cy=upper?axisY-29:axisY+29;
+      return '<g><line x1="'+px+'" y1="'+axisY+'" x2="'+px+'" y2="'+cy+'" stroke="var(--gold)" opacity=".8"></line>' +
+        '<circle cx="'+px+'" cy="'+axisY+'" r="5" fill="var(--gold)"></circle>' +
+        '<circle class="church-marker" data-id="'+e.id+'" cx="'+px+'" cy="'+cy+'" r="10" fill="'+(selected===e.id?'var(--gold)':'var(--bg,#202719)')+'" stroke="var(--gold)" stroke-width="2" tabindex="0" role="button" aria-label="'+esc(yearText(e.year)+' '+e.title)+'"><title>'+esc(yearText(e.year)+' — '+e.title)+'</title></circle></g>';
+    }).join('');
+    timeline.innerHTML = '<div style="overflow-x:auto"><svg viewBox="0 0 1000 335" style="display:block;width:100%;min-width:680px;max-height:335px" role="img" aria-label="Church history eras, year scale and selectable event markers">' +
+      bands+'<line x1="'+left+'" y1="'+axisY+'" x2="'+right+'" y2="'+axisY+'" stroke="var(--gold)" stroke-width="3"></line>' +
+      ticks.map(y=>'<line x1="'+x(y)+'" y1="'+(axisY-7)+'" x2="'+x(y)+'" y2="'+(axisY+7)+'" stroke="var(--gold)"></line><text x="'+x(y)+'" y="'+(axisY+62)+'" font-size="12" text-anchor="middle" fill="currentColor">'+yearText(y)+'</text>').join('') +
+      markers+'</svg></div><p class="hint">'+matches.length+' events in view · Select a circle, or use the event list below. Zoom to a century for closely spaced events.</p>';
+    output.innerHTML = matches.length ? LessonView.linkPanel('Events in this period',matches.map(e=>({href:'#/church-history/'+e.id,label:yearText(e.year)+' — '+e.title,description:e.place+' · '+e.dateNote}))) : '<p class="hint">No events in this period. Change the era, search or time scale.</p>';
+    renderDetail(matches.find(e=>e.id===selected)||null);
+    timeline.querySelectorAll('.church-marker').forEach(node => {
+      const activate = () => {selected=Number(node.dataset.id);renderDetail(matches.find(e=>e.id===selected));timeline.querySelectorAll('.church-marker').forEach(n=>n.setAttribute('fill',Number(n.dataset.id)===selected?'var(--gold)':'var(--bg,#202719)'));};
+      node.addEventListener('click',activate);
+      node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+    });
+  }
+  search.addEventListener('input',draw);
+  eraFilter.addEventListener('change',()=>{const era=eras.find(e=>String(e.id)===eraFilter.value);if(era){center=(era.start+(era.end||2000))/2;scale.value='all';}draw();});
+  scale.addEventListener('change',()=>{if(scale.value!=='all'&&center===1000)center=100;draw();});
+  el.querySelector('#church-prev').addEventListener('click',()=>{if(scale.value==='all')scale.value='500';center=Math.max(30,center-Number(scale.value)/2);draw();});
+  el.querySelector('#church-next').addEventListener('click',()=>{if(scale.value==='all')scale.value='500';center=Math.min(2000,center+Number(scale.value)/2);draw();});
+  draw();
 }
