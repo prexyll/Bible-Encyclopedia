@@ -18,10 +18,14 @@ const FOTHymnalView = (() => {
     const next=doc.createElement('button');next.textContent='Next';
     controls.append(previous,next);
     reader.appendChild(controls);
+    const present=doc.createElement('button');present.type='button';present.textContent='Present Hymn';
+    present.onclick=()=>{const deck=typeof FOTHymnSlides!=='undefined'&&FOTHymnSlides.build(current);if(deck&&typeof Presentation!=='undefined')Presentation.presentDeck(deck);};
+    reader.appendChild(present);
     const content=doc.createElement('div');reader.appendChild(content);
     function show(){
       content.replaceChildren();
-      if(!current)return;
+      if(!current){present.hidden=true;return;}
+      present.hidden=!(typeof FOTHymnSlides!=='undefined'&&FOTHymnSlides.build(current));
       const heading=doc.createElement('h3');heading.textContent=current.number+' — '+current.title;content.appendChild(heading);
       const parts=current.verses.map((text,i)=>({label:'Verse '+(i+1),text}));
       if(current.chorus)parts.push({label:'Chorus',text:current.chorus});
