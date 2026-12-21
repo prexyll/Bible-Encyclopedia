@@ -26,7 +26,7 @@ test('shared lesson points preserve heading semantics, text, table order and pas
 });
 test('shared heading, breadcrumb, previous and next retain markup and safely escape labels',()=>{
   assert.equal(V.heading(7,'Test <truth>','Topic & more'),'<h1>7. Test &lt;truth&gt;</h1><p class="meta">Topic &amp; more</p>');
-  assert.equal(V.crumb('#/study/lesson','Lessons'),'<p class="crumbs"><a href="#/study/lesson">← Lessons</a></p>');
+  assert.equal(V.crumb('#/study/lesson','Lessons'),'<p class="crumbs lesson-back"><a class="btn" href="#/study/lesson">Back to Lessons</a></p>');
   assert.equal(V.navigation(null,{href:'#/study/lesson/2',label:'Next →'}),'<div class="row between"><span></span><a class="btn" href="#/study/lesson/2">Next →</a></div>');
   assert.equal(V.navigation({href:'#/study/theo/1',label:'← 1'},null),'<div class="row between"><a class="btn" href="#/study/theo/1">← 1</a></div>');
 });
@@ -34,4 +34,13 @@ test('shared mount preserves the approved page shell and starts Scripture loadin
   const el={};V.mount(el,'<h1>Lesson</h1>','<nav>Study</nav>');
   assert.equal(el.innerHTML,'<div class="page"><nav>Study</nav><h1>Lesson</h1></div>');
   assert.deepEqual(app.filled,[el.innerHTML]);
+});
+
+test('shared category link panel escapes text and renders ordinary clickable rows',()=>{
+ const html=V.linkPanel('Study & tools',[{href:'#/calendar',label:'Calendar <today>',description:'Date & feasts'}]);
+ assert.match(html,/class="section-panel"/);
+ assert.match(html,/class="rowb section-link" href="#\/calendar"/);
+ assert.match(html,/Study &amp; tools/);
+ assert.match(html,/Calendar &lt;today&gt;/);
+ assert.match(html,/Date &amp; feasts/);
 });

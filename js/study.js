@@ -8,13 +8,18 @@ function viewCalendar(el) {
   const n = new Date(), now = Cal.gregToJdn(n.getFullYear(), n.getMonth() + 1, n.getDate()), up = Cal.upcoming(now), H = Cal.jdnToHeb(now); calYear ??= H.y;
   const fr = f => `<li><b>${f.name}</b><span>${dmy(Cal.jdnToGreg(f.jdn))}, ${WD[Cal.weekday(f.jdn)]}</span><span class="hint">${f.hd} ${f.hm}${f.days > 1 ? `, ${f.days} days` : ''}${f.lev ? '' : ', not in Leviticus 23'}</span><p>${esc(f.meaning)}. ${refLinks(f.refs)}</p></li>`;
   const away = up[0].jdn - now;
-  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><p><a class="btn main" href="#/calendar-lessons">Calendars and Biblical Timekeeping — 19 Lessons</a></p><p><a class="btn" href="#/bc-ad">History of BC and AD — 9 Lessons</a></p><p><a class="btn" href="#/calendar-tools">Biblical Timekeeping Calculators</a></p><p><a class="btn" href="#/reading">Today's Bible Reading — Open the 52-Week Plan</a></p>
-    <section class="today"><p>${t('today')}: ${WD[Cal.weekday(now)]}, ${dmy(Cal.jdnToGreg(now))}</p><p class="big">${heb(now)}</p><p class="hint">The Jewish day begins at sunset, so after sunset it is already ${heb(now + 1)}.</p>
-    <p><b>${up[0].name}</b> ${away > 0 ? `begins in ${away} day${away === 1 ? '' : 's'}` : 'is now'}. Next is ${up[1].name}, in ${up[1].jdn - now} days.</p></section>
-    <h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
-    <h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
-    <h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
-    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p>
+  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><div class="section-grid calendar-overview">
+    <section class="section-panel today calendar-today"><h2>${t('today')}</h2><p>${WD[Cal.weekday(now)]}, ${dmy(Cal.jdnToGreg(now))}</p><p class="big">${heb(now)}</p><p class="hint">The Jewish day begins at sunset, so after sunset it is already ${heb(now + 1)}.</p><p><b>${up[0].name}</b> ${away > 0 ? `begins in ${away} day${away === 1 ? '' : 's'}` : 'is now'}. Next is ${up[1].name}, in ${up[1].jdn - now} days.</p></section>
+    <nav aria-label="Calendar">${LessonView.linkPanel('Study and tools', [
+      {href:'#/calendar-lessons',label:'Calendars and Biblical Timekeeping',description:'19 lessons'},
+      {href:'#/bc-ad',label:'History of BC and AD',description:'9 lessons'},
+      {href:'#/calendar-tools',label:'Biblical Timekeeping Calculators',description:'Jewish hours, calendar conversions and more'},
+      {href:'#/reading',label:"Today's Bible Reading",description:'52-week reading plan'}
+    ])}</nav></div>
+        <div class="section-grid calendar-workbench"><section class="section-panel"><h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
+    </section><section class="section-panel"><h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
+    </section></div><section class="section-panel"><h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
+    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p></section>
     <details><summary>How exact is this?</summary><p>Jewish dates use today's fixed rules, set about the 4th century AD. Before that, months began when the new moon was seen, so Bible-time dates here can be off by a day or a month. The usual calendar means Julian up to 4 October 1582 and Gregorian from 15 October 1582. There is no year 0: 1 BC is followed by AD 1.</p></details></div>`;
   const conv = () => {
     const f = new FormData($('#conv')), d = +f.get('d'), m = +f.get('m'), y = f.get('e') === 'BC' ? 1 - f.get('y') : +f.get('y'), o = $('#cout'); let c = f.get('c');
@@ -34,29 +39,39 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
-function viewStudy(el, [tab = 'term', id, at]) {
+function viewStudy(el, [tab = '', id, at]) {
+  if (!tab) {
+    const groups = [
+      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons'], ['theo','Bible doctrines']]],
+      ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['gospel','Events in the earthly ministry of Jesus']]],
+      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
+    ];
+    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(([k,description])=>({href:'#/study/'+k,label:STUDY.find(([id])=>id===k)[1],description})))).join('')}</nav></div>`;
+    return;
+  }
   // Keep the legacy Study route working while displaying the complete dictionary.
   if (tab === 'word') return viewWords(el, []);
   if (tab === 'bc-ad') return viewBcAdLessons(el, [id]);
+  if (tab === 'bible-history') return viewBibleHistoryLessons(el, [id]);
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
-  const tabs = `<nav class="seg wrap" aria-label="Study">${STUDY.map(([k, n]) => `<a href="#/study/${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`, page = h => LessonView.mount(el, h, tabs);
+  const page = h => LessonView.mount(el, h), listPage = h => LessonView.mount(el, h, LessonView.crumb('#/study', 'Study'));
   const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;
   if (tab === 'term') {
     const x = TERMS.find(y => slug(y.t) === id);
     if (x) return page(`${crumb}<h1>${esc(x.t)}</h1><p class="lead">${esc(x.d)}</p>${langNote()}<p>${esc(x.x)}</p>${x.p ? `<div class="one">${pThumb(pById(x.p))}</div>` : ''}<h2>Key verses</h2>${quotes(refList(x.r))}
       ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is the Fundamental Baptist view.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
-    return page(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
+    return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
   if (tab === 'reading') { viewReadingCalendar(el, [id]); return; }
   if (tab === 'gospel') { viewGospelHarmony(el); return; }
-  if (tab === 'theo') { const r = theoById(id); if (r) return page(theoLesson(r, quotes)); page(theoIndex()); theoFilter(el); return; }
+  if (tab === 'theo') { const r = theoById(id); if (r) return page(theoLesson(r, quotes)); listPage(theoIndex()); theoFilter(el); return; }
   if (tab === 'word') {
     const s = STRONGS.find(y => y[0] === id);
     if (s) { const used = TERMS.filter(x => x.w?.includes(s[0])); return page(`${crumb}<h1>${esc(s[1])}</h1>${wCard(s)}${used.length ? `<h2>Terms</h2>${used.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join('')}` : ''}`); }
-    return page(`<h1>Hebrew and Greek words</h1><p class="hint">${STRONGS.length} key words from Strong's dictionaries. The meanings keep Strong's own short wording.</p>${STRONGS.map(wCard).join('')}`);
+    return listPage(`<h1>Hebrew and Greek words</h1><p class="hint">${STRONGS.length} key words from Strong's dictionaries. The meanings keep Strong's own short wording.</p>${STRONGS.map(wCard).join('')}`);
   }
   if (tab === 'lesson') {
     const l = LESSONS.find(y => y[0] === +id);
@@ -64,12 +79,12 @@ function viewStudy(el, [tab = 'term', id, at]) {
       ${lessonPoints(l, quotes)}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
       ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];
-    page(`<h1>${t('lessons')}</h1><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
+    listPage(`<h1>${t('lessons')}</h1><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
     $('#lf').oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); }; return;
   }
   if (tab === 'story') {
     const s = STORIES.find(y => y.id === id), pic = y => Art.svg(y.draw());
-    if (!s) return page(`<h1>${ceb('History stories')}</h1>${langNote()}<div class="gallery">${STORIES.map(y => `<a class="pcard" href="#/study/story/${y.id}"><span class="pic">${pic(y)}</span><b>${esc(y.t)}</b><span class="hint">${y.ev.length} steps</span></a>`).join('')}</div>`);
+    if (!s) return listPage(`<h1>${ceb('History stories')}</h1>${langNote()}<div class="gallery">${STORIES.map(y => `<a class="pcard" href="#/study/story/${y.id}"><span class="pic">${pic(y)}</span><b>${esc(y.t)}</b><span class="hint">${y.ev.length} steps</span></a>`).join('')}</div>`);
     page(`${crumb}<h1>${esc(s.t)}</h1><div class="draw">${pic(s)}</div><p class="lead">${esc(s.d)}</p>${langNote()}${(s.qa || []).map(([q, a]) => `<div class="viewbox"><h2>${esc(q)}</h2><p>${linkify(a)}</p></div>`).join('')}<ol class="story">${s.ev.map(k => HISTORY.find(e => e.id === k)).map(e => `<li id="s-${e.id}" style="--c:${LCOL[e.layer]}"><time>${certain[e.certainty] === certain.exact ? '' : 'about '}${fy(astro(e.year))}</time><h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>${e.refs ? `<p>${refLinks(e.refs)}</p>` : ''}<p class="hint">Source: ${esc(e.source)}</p><a href="#/time" data-ev="${e.id}">Show on the timeline</a></li>`).join('')}</ol>
       ${['baptist', 'hunted', 'smyth'].includes(s.id) ? `<p><a class="btn main" href="#/trail">${ceb('The Baptist trail chart')}</a></p>` : ''}<div class="viewbox"><h2>Good to know</h2><p>${linkify(s.note)}</p></div>${s.l ? `<h2>${t('lessons')}</h2>${s.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join('')}` : ''}<div class="row">${STORIES.filter(y => y !== s).map(y => `<a class="btn" href="#/study/story/${y.id}">${esc(y.t)}</a>`).join('')}</div>`);
     $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
@@ -78,7 +93,7 @@ function viewStudy(el, [tab = 'term', id, at]) {
   }
   const x = NAMES.find(y => y.n === id), goEv = () => $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
   if (x) { const ps = [...new Set(x.ev.map(e => e.prophecy).filter(Boolean))].map(pById).filter(Boolean); page(`${crumb}<h1>${esc(x.n)}</h1><h2>On the timeline</h2><ul class="plain">${x.ev.sort((a, b) => a.year - b.year).map(e => `<li><a class="rowb" href="#/time" data-ev="${e.id}"><b>${esc(e.title)}</b><span>${fy(astro(e.year))}</span></a><p>${esc(e.text)} ${refLinks(e.refs)}</p></li>`).join('')}</ul>${ps.length ? `<h2>${t('prophecy')}</h2><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}<p><a class="btn" href="#/search/${encodeURIComponent(x.n)}">Search the Bible for ${esc(x.n)}</a></p>`); return goEv(); }
-  page(`<h1>People and places</h1>${[['person', 'People'], ['place', 'Places']].map(([k, h]) => `<h2>${h}</h2>${NAMES.filter(y => y.k === k).map(y => `<a class="chip" href="#/study/name/${encodeURIComponent(y.n)}">${esc(y.n)}</a>`).join('')}`).join('')}`);
+  listPage(`<h1>People and places</h1>${[['person', 'People'], ['place', 'Places']].map(([k, h]) => `<h2>${h}</h2>${NAMES.filter(y => y.k === k).map(y => `<a class="chip" href="#/study/name/${encodeURIComponent(y.n)}">${esc(y.n)}</a>`).join('')}`).join('')}`);
 }
 const wCard = s => `<div class="word"><b lang="${s[0][0] === 'H' ? 'he' : 'el'}">${esc(s[1])}</b><span>${esc(s[2])}</span><a href="#/words/${s[0]}">${s[0]}</a><p>${esc(s[4])}</p></div>`;
 

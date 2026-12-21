@@ -15,15 +15,22 @@ const LessonView = (() => {
     const label = (number == null ? '' : number + '. ') + esc(title);
     return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? `<p>${linkify(text)}</p>` : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
   }
-  const crumb = (href, label) => `<p class="crumbs"><a href="${esc(href)}">← ${esc(label)}</a></p>`;
+  const crumb = (href, label) => `<p class="crumbs lesson-back"><a class="btn" href="${esc(href)}">Back to ${esc(label)}</a></p>`;
   const heading = (number, title, meta) => `<h1>${number}. ${esc(title)}</h1><p class="meta">${esc(meta)}</p>`;
   function navigation(previous, next) {
     const link = x => `<a class="btn" href="${esc(x.href)}">${esc(x.label)}</a>`;
     return `<div class="row between">${previous ? link(previous) : '<span></span>'}${next ? link(next) : ''}</div>`;
   }
+  // Section navigation uses the same row links as the established lesson lists.
+  function linkRow({href,label,description}) {
+    return `<a class="rowb section-link" href="${esc(href)}"><span class="section-link-copy"><b>${esc(label)}</b>${description ? `<small>${esc(description)}</small>` : ''}</span><span class="section-link-arrow" aria-hidden="true">›</span></a>`;
+  }
+  function linkPanel(title, entries) {
+    return `<section class="section-panel"><h2>${esc(title)}</h2><div class="section-links">${entries.map(linkRow).join('')}</div></section>`;
+  }
   function mount(el, html, prefix = '') {
     el.innerHTML = `<div class="page">${prefix}${html}</div>`;
     fillVerses(el);
   }
-  return Object.freeze({passages, point, table, crumb, heading, navigation, mount});
+  return Object.freeze({passages, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
 })();

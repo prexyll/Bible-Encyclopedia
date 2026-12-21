@@ -4,7 +4,8 @@ function viewProphecy(el, [id, step]) {
   if (id && pById(id)) return viewer(el, pById(id), +step || 0);
   const btn = (k, v, n) => `<button data-${k}="${v}" aria-pressed="${PF[k] === v}">${n}</button>`;
   const list = PROPHECIES.filter(p => (!PF.g || p.group === PF.g) && (!PF.s || p.status === PF.s));
-  el.innerHTML = `<div class="page wide"><div class="headrow"><h1>${t('prophecy')}</h1><a class="btn main" href="#/end">${t('endtimes')}</a></div>
+  el.innerHTML = `<div class="page wide"><h1>${t('prophecy')}</h1>
+    <nav class="section-panel prophecy-tools" aria-label="${esc(t('endtimes'))}">${LessonView.linkRow({href:'#/end',label:t('endtimes'),description:'View the complete prophetic timeline'})}</nav>
     <p class="hint">Teaching view: Fundamental Baptist, dispensational. Each page also says where other Christians differ.</p>${langNote()}
     <div class="filters"><div class="seg wrap">${btn('g', '', 'All')}${Object.entries(PGROUPS).map(([k, n]) => btn('g', k, n)).join('')}</div>
     <div class="seg wrap">${btn('s', '', 'Any status')}${['fulfilled', 'partly', 'future'].map(k => btn('s', k, t(k))).join('')}</div></div>

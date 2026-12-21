@@ -11,7 +11,7 @@ body.teaching #view .page h2{font-size:1.1em}
 body.teaching #view .page h3{font-size:1em}
 body.teaching #view .page .meta,body.teaching #view .page .hint,body.teaching #view .page .lead,body.teaching #view .page table,body.teaching #view .page .quote{font-size:inherit}
 body.teaching #text .vrow{font-size:var(--teaching-font,42.6667px);line-height:1.45}
-body.teaching #view .page nav[aria-label=Study]{display:none}
+body.teaching #view .page nav.seg[aria-label=Study]{display:none}
 body.teaching #view .bbar,body.teaching #view .controls,body.teaching #view .page>.seg{font-size:17px}
 body.teaching #view .draw,body.teaching #view .escroll,body.teaching #view .chpic,body.teaching #view .pic{overflow:auto;max-width:100%}
 body.teaching #view .draw svg,body.teaching #view .escroll>svg,body.teaching #view .chpic svg,body.teaching #view .pic svg,body.teaching #view canvas{zoom:var(--teaching-graphic-scale,1)}
@@ -100,3 +100,10 @@ body.teaching .scripture-hover :where(p, span, div, strong, b, em, i) {
 
 /* In fullscreen teaching, Back already provides navigation; keep study notes immediately visible. */
 body.teaching #pbody .verse-navigation-actions [data-copy],body.teaching #pbody .verse-navigation-actions a[href^="#/bible/"]{display:none!important}
+
+/* Match Prophecy margins in teaching mode; keep dedicated reading and dictionary workspaces wide. */
+body.teaching:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"]) #view>.page{max-width:1200px;width:100%}
+body.teaching:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}
+
+body.teaching .section-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+body.teaching .section-link .section-link-copy{font-size:inherit}

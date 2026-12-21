@@ -75,10 +75,10 @@ test('feast dates use existing fixed calendar records and leap-year Purim',()=>{
 });
 test('calculators are reachable from Calendar and lessons, lazy and offline',()=>{
   const html=read('index.html'),core=read('js/core.js'),main=read('js/main.js'),sw=read('sw.js');
-  assert.match(html,/<template id="later">[\s\S]*js\/calendar-tools\.js\?v=141/);
+  assert.match(html,/<template id="later">[\s\S]*js\/calendar-tools\.js\?v=147/);
   assert.match(core,/calendarTools: \['js\/calendar-tools\.js'\]/);
   assert.match(main,/'calendar-tools': \(\) => \['calendarTools'\]/);
-  assert.match(read('js/study.js'),/href="#\/calendar-tools"/);
+  assert.match(read('js/study.js'),/href:'#\/calendar-tools'/);
   assert.match(read('js/calendar-lessons.js'),/href="#\/calendar-tools\//);
   assert.match(sw,/'calendar-tools'/);
   assert.doesNotMatch(read('js/calendar-tools.js'),/\bfetch\s*\(|\blocalStorage\b|navigator\.geolocation/);

@@ -39,15 +39,20 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   assert.equal(current.lessonIds.length,102);
   assert.equal(current.theologyIds.length,285);
   assert.equal(current.gospelCount,304);
-  // Only the Study menu label was intentionally renamed in Phase 7; retain strict parity for all teaching content.
-  const normalizeStudyMenu = html => html.replace('href="#/study/word" >Hebrew, Greek and Aramaic</a>', 'href="#/study/word" >Hebrew and Greek</a>');
+  // Owner-approved Study landing and right-hand Back control change navigation only.
+  // Strip only the historical Study tab bar and normalize the new Back markup
+  // to its original equivalent; all lesson content remains byte-for-byte compared.
+  const normalizeStudyMenu = html => html
+    .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')
+    .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');
   for(const lang of ['en','tl','ceb']){
     prior.setLang(lang);current.setLang(lang);
     for(const [tab,ids] of [['lesson',current.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
-      for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),prior.study(tab,id),lang+' '+tab+'/'+id);
+      for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),normalizeStudyMenu(prior.study(tab,id)),lang+' '+tab+'/'+id);
     }
     for(let i=0;i<current.gospelCount;i++)assert.equal(current.gospel(i),prior.gospel(i),lang+' Gospel '+(i+1));
     assert.equal(current.about(),prior.about(),lang+' About testimony');
   }
   console.log('Exact HTML parity:',current.lessonIds.length,'Bible lessons,',current.theologyIds.length,'theology lessons,',current.termIds.length,'terms,',current.gospelCount,'Gospel panels and About in three languages');
 });
+

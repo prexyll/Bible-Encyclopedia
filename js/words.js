@@ -57,7 +57,7 @@ document.addEventListener('click', e => { const a = e.target.closest?.('[data-s]
 
 function viewWordDetail(el, [a = '']) {
   const n = strongNo(a); let live = true;
-  el.innerHTML = `<div class="page"><h1>Strong's Dictionary</h1><p><a class="btn" href="#/words">Browse dictionary</a></p><form id="wf" class="row"><input id="wq" type="search" value="${esc(n)}" aria-label="Dictionary search"><button class="btn main">${t('search')}</button></form><div id="wr"><p>${t('loading')}</p></div></div>`;
+  el.innerHTML = `<div class="page">${LessonView.crumb('#/words', 'Dictionary')}<h1>Strong's Dictionary</h1><form id="wf" class="row"><input id="wq" type="search" value="${esc(n)}" aria-label="Dictionary search"><button class="btn main">${t('search')}</button></form><div id="wr"><p>${t('loading')}</p></div></div>`;
   $('#wf').onsubmit = event => { event.preventDefault(); location.hash = dictionaryRoute($('#wq').value.trim(), 'all'); };
   const R = $('#wr'), fail = () => { if (live) R.innerHTML = '<p>The dictionary could not be loaded. Open it once while you are online.</p>'; };
   strongEntry(n).then(e => {
@@ -108,7 +108,7 @@ function viewWords(el, [a = '', b = '', c = '', d = '']) {
   const language = ['hebrew', 'greek', 'aramaic'].includes(selected) ? selected : 'all';
   const requested = a === 'find' ? d : c;
   let live = true;
-  el.innerHTML = `<div class="page dictionary-page"><h1>Hebrew, Greek and Aramaic Dictionary</h1>
+  el.innerHTML = `<div class="page dictionary-page">${LessonView.crumb('#/study', 'Study')}<h1>Hebrew, Greek and Aramaic Dictionary</h1>
     <p class="lead">Browse all 14,197 Strong's entries. Search an original word, transliteration, definition, KJV translated word, or Strong's number.</p>
     <form id="wf" class="row"><input id="wq" type="search" value="${esc(query)}" placeholder="Word, meaning, H0430 or G0026" aria-label="Dictionary search"><button class="btn main">${t('search')}</button></form>
     <label for="dictionary-language">Language </label><select id="dictionary-language">${[['all','All languages'],['hebrew','Hebrew'],['greek','Greek'],['aramaic','Aramaic']].map(([value, label]) => `<option value="${value}"${language === value ? ' selected' : ''}>${label}</option>`).join('')}</select>
