@@ -18,6 +18,22 @@ FORBIDDEN_NAMES = {
 PRIVATE_SUFFIXES = (".sqlite", ".sqlite3", ".db", ".apk")
 SAFE_ENCRYPTED = "fot-cebuano-encrypted.json"
 
+def valid_envelope(envelope):
+    if not isinstance(envelope, dict):
+        return False
+    if set(envelope) != {"format", "version", "kdf", "iterations", "salt", "nonce", "ciphertext"}:
+        return False
+    if envelope["format"] != "fot-ceb-hymns" or envelope["version"] != 1:
+        return False
+    if envelope["kdf"] != "PBKDF2-SHA256" or envelope["iterations"] != 600000:
+        return False
+    for field, length in (("salt", 16), ("nonce", 12)):
+        value = envelope[field]
+        if not isinstance(value, list) or len(value) != length or not all(type(n) is int and 0 <= n <= 255 for n in value):
+            return False
+    value = envelope["ciphertext"]
+    return isinstance(value, list) and len(value) >= 17 and all(type(n) is int and 0 <= n <= 255 for n in value)
+
 def check(root: Path):
     if not root.is_dir():
         raise ValueError("Public asset directory not found")
@@ -40,9 +56,7 @@ def check(root: Path):
             import json
             try:
                 envelope=json.loads(path.read_text(encoding="utf-8"))
-                if not (isinstance(envelope,dict) and envelope.get("format")=="fot-ceb-hymns" and
-                        envelope.get("version")==1 and isinstance(envelope.get("ciphertext"),list) and
-                        isinstance(envelope.get("nonce"),list) and isinstance(envelope.get("salt"),list)):
+                if not valid_envelope(envelope):
                     problems.append(str(rel)+": invalid encrypted package")
             except (ValueError, UnicodeError):
                 problems.append(str(rel)+": invalid encrypted package")
