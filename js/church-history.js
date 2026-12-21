@@ -3,8 +3,12 @@ function viewChurchHistory(el, [id = '']) {
   // Reuse existing approved historical studies; these are related readings, not duplicate event records.
   const relatedStudies = {
     4: [['writers', 'Church fathers and early writers']],
+    9: [['writers', 'Church fathers and early writers']],
+    10: [['writers', 'Church fathers and early writers']],
     5: [['catholic', 'How the Roman Catholic Church began']],
-    7: [['smyth', 'Why John Smyth is not the founder of the Baptists'], ['baptist', 'The Trail of Blood: Baptist history']]
+    7: [['smyth', 'Why John Smyth is not the founder of the Baptists'], ['baptist', 'The Trail of Blood: Baptist history']],
+    11: [['hunted', 'Waldenses, Albigenses and Anabaptists: killed for their faith']],
+    12: [['baptist', 'The Trail of Blood: Baptist history']]
   };
   const relatedLinks = item => (relatedStudies[item.id] || []).length ?
     '<h3>Related existing Foundation of Truth studies</h3><p>' + relatedStudies[item.id].map(([key,title]) =>
