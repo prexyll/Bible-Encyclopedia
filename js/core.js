@@ -104,7 +104,7 @@ const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); r
 
 // ---------- Large files loaded after the first page (SPEED.md) ----------
 // The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
-const LATER = { links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
+const LATER = { links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
 const laterDone = new Set(), laterWait = {};
 function loadLaterFile(f) {
   return laterWait[f] ||= new Promise((ok, bad) => {
