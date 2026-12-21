@@ -65,3 +65,5 @@ Owner: Prexyll. Read PLAN.md before working.
 - Read FOT_ROADMAP.md, FOT_ARCHITECTURE_STUDY.md and FOT_SQLITE_MIGRATION.md before architecture work; historical claims may be superseded by newer records.
 - The SQLite candidate is separate from the old encyclopedia.sqlite and from public runtime assets. Never overwrite either during migration; prove completeness and export parity before promotion.
 - Current increment retains existing browser behavior. Do not run the old destructive builder to update the candidate; keep all future service/EXE features scoped separately.
+
+- For structured master export, also read FOT_MASTER_EXPORT.md. Retain the v1 audit database separately. Never regenerate or deploy in-place before owner review; test the separate generated browser app directly.

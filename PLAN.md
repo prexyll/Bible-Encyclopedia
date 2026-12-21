@@ -1,3 +1,7 @@
+# FOT SQLite master export review — increment 2 (2026-12-21)
+
+Owner approved proceeding with structured SQLite export. Build the compact schema-v2 master from the verified v1 audit, generate all browser data from structured records, and compare decoded content/credits and browser behavior before promotion. See [FOT_MASTER_EXPORT.md](FOT_MASTER_EXPORT.md). Use separate review branch `chatgpt/fot-sqlite-master-export`; main v127 and both original databases stay unchanged. No deployment. Shared teaching/presentation engine extraction and identity rendering remain separate follow-up work.
+
 # Foundation of Truth migration review — 2026-12-21
 
 Owner approved Phase 6 v127 and its integration is merged on main. Begin the separately reviewed SQLite migration increment on `chatgpt/fot-sqlite-foundation`. Read [FOT_ROADMAP.md](FOT_ROADMAP.md), [FOT_ARCHITECTURE_STUDY.md](FOT_ARCHITECTURE_STUDY.md) (historical study), and [FOT_SQLITE_MIGRATION.md](FOT_SQLITE_MIGRATION.md). In this increment, build a new candidate from the approved published content and demonstrate exact export/record parity, without changing browser runtime or overwriting the legacy DB. Promotion to sole relational authority, shared engine changes, identity rendering and future features are separate review steps. No main merge before owner tests and explicitly approves.

@@ -1,0 +1,50 @@
+name: FOT structured SQLite export
+on:
+  push:
+    branches:
+      - chatgpt/fot-sqlite-master-export
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Importer and master unit tests
+        run: python -m unittest discover -s tests -p 'test_fot_*.py'
+      - name: Build and verify audit and independent compact master
+        run: |
+          python tools/fot_db.py build --output work/fot-audit.sqlite
+          python tools/fot_db.py verify --database work/fot-audit.sqlite
+          python tools/fot_master.py migrate --candidate work/fot-audit.sqlite --output work/fot-master.sqlite
+      - name: Generate browser assets from SQL and verify content parity
+        run: |
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app
+          python tools/fot_master.py verify --candidate work/fot-audit.sqlite --generated work/fot-generated-app
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-repeat
+          cmp work/fot-generated-app/fot-content-manifest.json work/fot-generated-repeat/fot-content-manifest.json
+      - name: Existing source regressions (including historical byte-preservation tests)
+        run: node --test tests/*.test.mjs
+      - name: Generated app content, functionality, speed and theme regressions
+        working-directory: work/fot-generated-app
+        run: |
+          node --test tests/app.test.mjs tests/data.test.mjs tests/gospel-chronology.test.mjs tests/reading-assignments.test.mjs tests/reading-calendar.test.mjs tests/reading-plan.test.mjs tests/speed.test.mjs tests/themes-restoration.test.mjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test direct file opening and full-screen teaching in generated app
+        working-directory: work/fot-generated-app
+        run: |
+          node tests/reading-calendar-browser.mjs
+          node tests/teaching-browser.mjs

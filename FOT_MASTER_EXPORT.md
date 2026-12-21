@@ -1,0 +1,64 @@
+# Foundation of Truth — SQLite migration increment 2
+
+This branch builds on the verified v1 audit candidate and v127 application.
+It is a review only. The published files, main, old database, and v1 audit
+candidate are not changed. The FOT identity rendering, shared UI engines, EXE,
+service planner, hymnal, and dual-screen/media work remain separate increments.
+
+## Build a new master and test a fully generated application
+
+In a clean review worktree, with Python (SQLite JSON support) and Node installed:
+
+    python -m unittest discover -s tests -p "test_fot_*.py"
+    python tools/fot_db.py build --output work/fot-audit.sqlite
+    python tools/fot_db.py verify --database work/fot-audit.sqlite
+    python tools/fot_master.py migrate --candidate work/fot-audit.sqlite --output work/fot-master.sqlite
+    python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app
+    python tools/fot_master.py verify --candidate work/fot-audit.sqlite --generated work/fot-generated-app
+    Start-Process .\work\fot-generated-app\index.html
+
+Choose new output paths if those already exist. Open the generated app, not the
+original index.html, to test content produced by SQLite. Neither a web server nor
+Python or SQLite installation is needed to use the generated browser app.
+
+## Structure and duplicate removal
+
+- v1 audit: preserved separately with exact source bytes, hashes, and old complete
+  structured record projections. This remains rollback evidence.
+- v2 master: stores provenance metadata and the non-JS notice file, not archived
+  JS bytes. Retains the complete structured domain records. Canonical Scripture
+  and reading assignments, MySword and Treasury cross-reference coordinates are
+  relational. Treasury group boundaries are preserved; reverse links are rebuilt
+  from normalized forward links. Asset IDs replace repeated path keys on edges.
+- Book metadata and schedule arrays are derived from their canonical tables.
+  Strong's search rows are derived from the dictionary records plus preserved
+  order; Webster index is derived from the first entry of each sorted shard.
+  Duplicate dataset projections for those derived structures are omitted.
+- Other domain records are still structured JSON payloads in SQLite, not one giant
+  source script. Their original field values, stable IDs, and ordering remain.
+  Field-level normalization, validation of newly authored content, rights review,
+  and derived lesson/prophecy indexes need further work before sole-authority
+  production promotion.
+- Export uses only the master database to generate data assets and the tracked
+  unchanged shell for code/styles/art. The exporter does not open the v1 audit DB
+  or read source-data JS. The copy of the app includes verification tests; the
+  master and audit databases are **not included** in the generated app.
+
+## Verification
+
+Check both schema integrity and foreign keys; compare every generated asset's
+decoded records and Scripture/cross-reference rows against the original v1 audit.
+The literal formatting of generated root scripts may differ, but the values,
+JS undefined marker, callback shapes, original reading labels, and source comments
+must be preserved. Run the full original regression suite and a separate suite
+against the generated app. Historical git-based byte-preservation tests run on
+the original checkout rather than the intentionally regenerated output; content
+verification of the generated app is stricter than just checking record counts.
+Run Chromium direct file and teaching tests. Keep the 340 KiB first-page limit.
+Repeat the export with the same database and compare manifests for determinism.
+
+Do not edit original data files or deploy this review build. Existing cache
+version v127 is retained in the local review shell; before public deployment,
+allocate a fresh coordinated cache/asset version and approve the generated release.
+An editor or controlled authoring transaction and dependency-index regeneration
+remain next steps; the audit is not deleted just because an export passed.

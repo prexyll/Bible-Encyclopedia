@@ -1,3 +1,7 @@
+# Current SQLite master export review (2026-12-21)
+
+Increment 1 passed full audit parity (441 data assets, 57 app tests). Increment 2 builds a compact schema-v2 export candidate with generated classic-script assets, while retaining the v1 audit separately. See FOT_MASTER_EXPORT.md. Not yet approved for production; field-level authoring, identity rendering and shared engine integration remain future increments. No published content or user interface changes.
+
 # Current implementation status (2026-12-21)
 
 Phase 6 is merged on main at v127. Owner approved starting the SQLite migration. Increment 1 is the separately reviewed lossless candidate import and parity tooling documented in FOT_SQLITE_MIGRATION.md; it does not promote SQLite to sole authority, rename the repository, modify the public runtime, or implement future features. The permanent roadmap and historical study below are retained.

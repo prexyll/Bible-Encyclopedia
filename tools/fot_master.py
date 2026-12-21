@@ -1,0 +1,376 @@
+"""Create a compact schema-v2 FOT master and generate a separate review app.
+
+The v1 audit database stays read-only. Unlike the audit exporter, this exporter
+reconstructs the data scripts from SQL rows and does not need original JS bytes.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from contextlib import closing
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import tempfile
+
+import fot_db as audit
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = HERE / "fot_schema_v2.sql"
+SKIP_DATASETS = ("BIBLE_BOOKS", "READING_PLAN_52", "MYSWORD_XREFS",
+                 "tsk:forward", "tsk:reverse", "strong:find", "webster:index")
+UNDEFINED = {"$fot_type": "js.undefined"}
+
+
+def comments(raw):
+    """Retain all original full-line provenance comments, including inline sections."""
+    return "\n".join(line.lstrip() for line in raw.decode("utf-8-sig").splitlines()
+                     if line.lstrip().startswith("//"))
+
+
+def js_value(value):
+    """Serialize trusted structured rows; preserve the known optional JS value."""
+    if value == UNDEFINED:
+        return "void 0"
+    if isinstance(value, list):
+        return "[" + ",".join(js_value(v) for v in value) + "]"
+    if isinstance(value, dict):
+        return "{" + ",".join((("[" + audit.dump(k) + "]") if k == "__proto__" else audit.dump(k))
+                              + ":" + js_value(v) for k, v in value.items()) + "}"
+    return audit.dump(value)
+
+
+def group_numbers(kind, data):
+    """One group number for each original ordered edge, across the asset."""
+    number = 0
+    for value in data.values():
+        if kind == "mysword":
+            for _ in value:
+                yield number
+            number += 1
+        else:
+            for _, target_string in value:
+                for _ in target_string.split():
+                    yield number
+                number += 1
+
+
+def source_paths(db):
+    return [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser' ORDER BY path")]
+
+
+def validate(db, baseline=False):
+    audit.require(db.execute("PRAGMA user_version").fetchone() == (2,), "Not an FOT schema-v2 master")
+    audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
+    audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
+    audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
+        (SELECT count(*) FROM dataset_record r WHERE r.asset_path=d.asset_path AND r.dataset_name=d.name)
+        LIMIT 1""").fetchone(), "Dataset record count metadata is stale")
+    for table, n in {"book":66, "chapter":1189, "canonical_verse":31102,
+                     "verse_text":124408, "reading_assignment":364}.items():
+        audit.require(db.execute(f"SELECT count(*) FROM {table}").fetchone() == (n,), f"Incomplete {table}")
+    audit.require(db.execute("SELECT edition_id,count(*) FROM verse_text GROUP BY edition_id ORDER BY edition_id").fetchall()
+                  == [(ed,31102) for ed in sorted(audit.EDITIONS)], "Edition completeness failure")
+    audit.require(not db.execute("SELECT 1 FROM dataset WHERE name IN (" +
+                  ",".join("?" for _ in SKIP_DATASETS) + ") LIMIT 1", SKIP_DATASETS).fetchone(),
+                  "Duplicate derived datasets were retained in the master")
+    ids = [r[0] for r in db.execute("SELECT strong_id FROM lexeme")]
+    order = [r[0] for r in db.execute("SELECT strong_id FROM strong_find_order ORDER BY ordinal")]
+    audit.require(len(ids) == len(set(ids)) and set(ids) == set(order), "Strong's order/entry mismatch")
+    if baseline:
+        expected = {"lexeme":14197, "dictionary_entry":61200}
+        for table, n in expected.items():
+            audit.require(db.execute(f"SELECT count(*) FROM {table}").fetchone() == (n,), f"Incomplete {table}")
+        for kind, n in [("mysword",19671),("tsk",376389)]:
+            audit.require(db.execute("SELECT count(*) FROM cross_reference WHERE kind=?", (kind,)).fetchone() == (n,),
+                          f"Incomplete {kind} links")
+        audit.require(len(source_paths(db)) == 441, "Incomplete asset inventory")
+    print("Master SQLite integrity and foreign keys: OK")
+
+
+def copy_table(src, dst, table):
+    # Fixed internal table names only, never supplied by the CLI.
+    cur = src.execute(f"SELECT * FROM {table}")
+    columns = ",".join(x[0] for x in cur.description)
+    dst.executemany(f"INSERT INTO {table}({columns}) VALUES(" +
+                    ",".join("?" for _ in cur.description) + ")", cur)
+
+
+def migrate(candidate, dest):
+    candidate, dest = candidate.resolve(), dest.resolve()
+    audit.require(candidate.is_file(), f"Missing audit candidate: {candidate}")
+    audit.require(dest.name != "encyclopedia.sqlite" and not dest.exists(),
+                  f"Refusing to overwrite a database: {dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=".fot-master-building-", suffix=".sqlite", dir=dest.parent)
+    os.close(fd)
+    temp = Path(name)
+    try:
+        with closing(audit.connect_readonly(candidate)) as src, closing(sqlite3.connect(temp)) as dst, dst:
+            audit.validate(src)
+            dst.executescript(SCHEMA.read_text(encoding="utf-8"))
+            copy_table(src, dst, "schema_migration")
+            dst.execute("INSERT INTO schema_migration VALUES(2,?,?)",
+                        (audit.digest(SCHEMA.read_bytes()), datetime.now(timezone.utc).isoformat()))
+            baseline = src.execute("SELECT baseline_commit FROM content_release").fetchone()[0]
+            dst.execute("INSERT INTO content_release VALUES(1,?,2,'structured browser export master candidate')",
+                        (baseline,))
+            asset_ids = {}
+            for aid, (path, scope, sha, size, raw, rights) in enumerate(src.execute(
+                    "SELECT path,scope,sha256,byte_count,content,rights_review FROM source_asset ORDER BY path"), 1):
+                audit.require(len(raw) == size and audit.digest(raw) == sha, f"Audit asset corrupt: {path}")
+                header = comments(raw) if scope == "browser" and path.endswith(".js") else ""
+                dst.execute("INSERT INTO source_asset VALUES(?,?,?,?,?,?,?)",
+                            (aid,path,scope,sha,size,rights,header))
+                asset_ids[path] = aid
+                if scope == "browser" and not path.endswith(".js"):
+                    dst.execute("INSERT INTO retained_asset VALUES(?,?)", (aid,raw))
+            for table in ("edition","book","chapter","canonical_verse","verse_text","reading_plan","reading_assignment"):
+                copy_table(src,dst,table)
+            aliases = {}
+            for label, bid in src.execute("SELECT original_label,book_id FROM reading_assignment"):
+                m = re.fullmatch(r"(.*?)\s+\d+(?:-\d+)?", label)
+                alias = m[1] if m else label
+                audit.require(alias not in aliases or aliases[alias] == bid, f"Ambiguous reading alias: {alias}")
+                aliases[alias] = bid
+            dst.executemany("INSERT INTO reading_alias VALUES(?,?)", aliases.items())
+            for row in src.execute("SELECT * FROM dataset ORDER BY asset_path,name"):
+                path,name = row[:2]
+                if name in SKIP_DATASETS:
+                    continue
+                dst.execute("INSERT INTO dataset VALUES(?,?,?,?)", row)
+                dst.executemany("INSERT INTO dataset_record VALUES(?,?,?,?,?)", src.execute(
+                    "SELECT * FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal", (path,name)))
+            order = audit.get_dataset(src, "data/strongs/find.js", "strong:find")
+            dst.executemany("INSERT INTO strong_find_order VALUES(?,?)",
+                            ((i,row[0]) for i,row in enumerate(order)))
+            for path in ["data/xrefs.js", *[f"data/tsk/{bid}.js" for bid in range(1,67)]]:
+                kind = "mysword" if path == "data/xrefs.js" else "tsk"
+                grouped = audit.get_dataset(src,path,"MYSWORD_XREFS" if kind == "mysword" else "tsk:forward")
+                old = src.execute("SELECT * FROM cross_reference WHERE asset_path=? ORDER BY ordinal", (path,)).fetchall()
+                expected = list(audit.cross_rows(path,kind,grouped,None if kind=="mysword" else int(Path(path).stem)))
+                audit.require(old == expected, f"Audit reference projection differs: {path}")
+                groups = list(group_numbers(kind,grouped))
+                audit.require(len(groups) == len(old), f"Group boundary mismatch: {path}")
+                dst.executemany("INSERT INTO cross_reference VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                ((asset_ids[path], row[1], group, *row[2:]) for row,group in zip(old,groups)))
+            validate(dst,baseline=True)
+        os.link(temp,dest)
+    finally:
+        temp.unlink(missing_ok=True)
+    print(f"Audit bytes: {candidate.stat().st_size:,}; compact master bytes: {dest.stat().st_size:,}")
+
+
+def books(db):
+    return [{"id":bid,"KJV":kjv,"ADB":adb,"BUGNA":bugna,
+             "counts":[n for n, in db.execute("SELECT verse_count FROM chapter WHERE book_id=? ORDER BY number",(bid,))]}
+            for bid,kjv,adb,bugna in db.execute("SELECT * FROM book ORDER BY id")]
+
+
+def reading_plan(db):
+    rows = db.execute("SELECT * FROM reading_assignment WHERE plan_id='public-52' ORDER BY week,weekday").fetchall()
+    plan = [[row[4] for row in rows[i:i+7]] for i in range(0,len(rows),7)]
+    aliases = dict(db.execute("SELECT alias,book_id FROM reading_alias"))
+    audit.require(rows == audit.reading_rows(plan,aliases,books(db)), "Reading labels and coordinates disagree")
+    return plan
+
+
+def scripture(db,ed,bid):
+    counts = [n for n, in db.execute("SELECT verse_count FROM chapter WHERE book_id=? ORDER BY number",(bid,))]
+    chapters = [[] for _ in counts]
+    for c,v,text in db.execute("SELECT chapter,verse,text FROM verse_text WHERE edition_id=? AND book_id=? ORDER BY chapter,verse",(ed,bid)):
+        audit.require(v == len(chapters[c-1])+1, "Non-contiguous Scripture coordinates")
+        chapters[c-1].append(text)
+    audit.require([len(ch) for ch in chapters] == counts and bool(counts), "Incomplete Scripture book")
+    return chapters
+
+
+def mysword(db):
+    values = {}
+    for fb,fc,fv,tb,tc,tv,ec,ev in db.execute("""SELECT from_book,from_chapter,from_verse,to_book,to_chapter,
+            to_verse,end_chapter,end_verse FROM cross_reference WHERE kind='mysword' ORDER BY ordinal"""):
+        audit.require((tc,tv)==(ec,ev),"MySword callback requires a single target verse")
+        key = f"{audit.CODES[fb-1]}.{fc}.{fv}"
+        values.setdefault(key,[]).append(f"{audit.CODES[tb-1]}.{tc}.{tv}")
+    return values
+
+
+def treasury(db):
+    forward, reverse = defaultdict(dict), defaultdict(dict)
+    last = None
+    for fb,fc,fv,tb,tc,tv,ec,ev,label,group in db.execute("""SELECT from_book,from_chapter,from_verse,
+        to_book,to_chapter,to_verse,end_chapter,end_verse,word_label,group_no
+        FROM cross_reference WHERE kind='tsk' ORDER BY from_book,ordinal"""):
+        source, target = f"{fc}:{fv}", f"{tb}.{tc}.{tv}"
+        if (tc,tv)!=(ec,ev):
+            target += f"-{ec}.{ev}"
+        groups = forward[fb].setdefault(source,[])
+        identity = (fb,fc,fv,group)
+        if last != identity:
+            groups.append([label,[]])
+        audit.require(groups[-1][0] == label, "Treasury group labels disagree")
+        groups[-1][1].append(target)
+        last = identity
+        reverse[tb].setdefault(f"{tc}:{tv}",{}).setdefault(f"{fb}.{fc}.{fv}",None)
+    for book in range(1,67):
+        forward[book] = {key:[[label," ".join(targets)] for label,targets in groups]
+                         for key,groups in forward[book].items()}
+        reverse[book] = {key:" ".join(sources) for key,sources in reverse[book].items()}
+    return forward, reverse
+
+
+def strong_find(db):
+    data = {key:json.loads(payload) for key,payload in db.execute("SELECT strong_id,payload FROM lexeme")}
+    rows = []
+    for key, in db.execute("SELECT strong_id FROM strong_find_order ORDER BY ordinal"):
+        entry = data[key]
+        rows.append([key,entry[0],entry[1],", ".join(w[0] for w in entry[6][:6]),len(entry[7].split())])
+    return rows
+
+
+def web_index(db):
+    result = []
+    for path,name in db.execute("SELECT asset_path,name FROM dataset WHERE name GLOB 'webster:[0-9]*' ORDER BY CAST(substr(name,9) AS INTEGER)"):
+        first = db.execute("SELECT payload FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal LIMIT 1",(path,name)).fetchone()
+        audit.require(first is not None, f"Empty Webster shard {path}")
+        result.append(json.loads(first[0])[0].lower())
+    return result
+
+
+def render_asset(db,path,treasury_data=None):
+    """Return a generated content asset; read no audit bytes or original JS files."""
+    def callback(name,*args):
+        return (name + "(" + ",".join(audit.dump(x) for x in args) + ");\n").encode("utf-8")
+    if m := re.fullmatch(r"data/bible/(KJV|ADB|BUGNA)/(\d+)\.js",path):
+        ed,bid = m[1],int(m[2])
+        return callback("BE_BOOK",ed,bid,scripture(db,ed,bid))
+    if m := re.fullmatch(r"data/plus/(\d+)\.js",path):
+        bid = int(m[1])
+        return callback("BE_PLUS",bid,scripture(db,"KJV_PLUS",bid))
+    if m := re.fullmatch(r"data/tsk/(\d+)\.js",path):
+        bid = int(m[1])
+        fwd,back = treasury_data if treasury_data is not None else treasury(db)
+        return callback("TSK_BOOK",bid,fwd[bid],back[bid])
+    if m := re.fullmatch(r"data/strongs/([GH]\d+|find)\.js",path):
+        key = m[1]
+        value = strong_find(db) if key == "find" else audit.get_dataset(db,path,"strong:"+key)
+        return callback("BE_STRONG",key,value)
+    if m := re.fullmatch(r"data/webster/(\d+|index)\.js",path):
+        key = m[1]
+        value = web_index(db) if key == "index" else audit.get_dataset(db,path,"webster:"+key)
+        return callback("BE_WEB",key if key=="index" else int(key),value)
+    if re.fullmatch(r"data/[^/]+\.js",path):
+        header = db.execute("SELECT comments FROM source_asset WHERE path=?",(path,)).fetchone()[0]
+        if path == "data/books.js":
+            values = {"BIBLE_BOOKS":books(db)}
+        elif path == "data/reading-plan.js":
+            values = {"READING_PLAN_52":reading_plan(db)}
+        elif path == "data/xrefs.js":
+            values = {"MYSWORD_XREFS":mysword(db)}
+        else:
+            values = {name:audit.get_dataset(db,path,name) for name, in db.execute(
+                      "SELECT name FROM dataset WHERE asset_path=? ORDER BY name",(path,))}
+        audit.require(bool(values),f"Unknown root dataset {path}")
+        top = "// Generated from Foundation of Truth SQLite master. Original provenance comments follow.\n"
+        return (top + (header+"\n" if header else "") + "".join(
+                f"const {name}={js_value(value)};\n" for name,value in values.items())).encode("utf-8")
+    raw = db.execute("SELECT r.content,s.sha256 FROM retained_asset r JOIN source_asset s ON s.id=r.asset_id WHERE s.path=?",(path,)).fetchone()
+    audit.require(raw is not None and audit.digest(raw[0]) == raw[1],f"Missing/corrupt retained asset {path}")
+    return raw[0]
+
+
+def export(master,dest,root):
+    dest,root = dest.resolve(),root.resolve()
+    audit.require(not dest.exists(),f"Export destination already exists: {dest}")
+    audit.require(not dest.is_relative_to(root/"data"),"Do not write generated content inside source data/")
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".fot-generated-",dir=dest.parent))
+    try:
+        with closing(audit.connect_readonly(master)) as db:
+            validate(db)
+            fwd_back = treasury(db)
+            baseline = db.execute("SELECT baseline_commit FROM content_release").fetchone()[0]
+            manifest = {"baseline_commit":baseline,"schema_version":2,"mode":"structured SQL export","assets":[]}
+            for path in source_paths(db):
+                raw = render_asset(db,path,fwd_back)
+                out = audit.safe_asset(stage,path)
+                out.parent.mkdir(parents=True,exist_ok=True)
+                out.write_bytes(raw)
+                manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
+        # Copy only the tracked browser shell/verification scripts, never the DB,
+        # audit assets, private sources, node_modules or untracked user files.
+        for path in audit.git(root,"ls-files","-z","--","index.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","tests","PLAN.md").decode("utf-8").split("\0"):
+            if not path:
+                continue
+            src,out = root/path,stage/path
+            audit.require(src.resolve().is_relative_to(root) and not src.is_symlink(),f"Unsafe shell asset: {path}")
+            out.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(src,out)
+        audit.require((stage/"index.html").exists(),"Missing browser shell")
+        audit.require(not dest.exists(),f"Destination appeared: {dest}")
+        stage.rename(dest)
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+    print(f"Generated review app: {dest}")
+
+
+def verify_generated(candidate,generated):
+    generated = generated.resolve()
+    with closing(audit.connect_readonly(candidate)) as src:
+        audit.validate(src)
+        paths = source_paths(src)
+        actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
+        audit.require(paths == actual,"Generated asset inventory mismatch")
+        decoded = audit.extract_roots(generated,paths)
+        roots = decoded["datasets"]
+        canonical = audit.get_dataset(src,"data/books.js","BIBLE_BOOKS")
+        for path in paths:
+            raw = audit.safe_asset(generated,path).read_bytes()
+            if path in roots:
+                expected = {name for name, in src.execute("SELECT name FROM dataset WHERE asset_path=?",(path,))}
+                audit.require(set(roots[path])==expected,f"Root declaration inventory mismatch: {path}")
+            if path.endswith(".js"):
+                audit.project(src,path,raw.decode("utf-8"),roots,canonical,verify=True)
+                if path in roots:
+                    original = src.execute("SELECT content FROM source_asset WHERE path=?",(path,)).fetchone()[0]
+                    audit.require(all(line in raw.decode("utf-8") for line in comments(original).splitlines()),f"Provenance comment lost: {path}")
+            else:
+                audit.require(audit.digest(raw)==src.execute("SELECT sha256 FROM source_asset WHERE path=?",(path,)).fetchone()[0],
+                              f"Notice changed: {path}")
+        # Prove all original labels and coordinates, not only the plan display.
+        plan = roots["data/reading-plan.js"]["READING_PLAN_52"]
+        audit.require(src.execute("SELECT * FROM reading_assignment ORDER BY week,weekday").fetchall()
+                      == audit.reading_rows(plan,decoded["aliases"],canonical),"Reading schedule changed")
+    print("All 441 generated assets match the audit's decoded content and source credits.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command",required=True)
+    m = sub.add_parser("migrate")
+    m.add_argument("--candidate",type=Path,required=True)
+    m.add_argument("--output",type=Path,required=True)
+    e = sub.add_parser("export")
+    e.add_argument("--database",type=Path,required=True)
+    e.add_argument("--output",type=Path,required=True)
+    e.add_argument("--root",type=Path,default=HERE.parent)
+    v = sub.add_parser("verify")
+    v.add_argument("--candidate",type=Path,required=True)
+    v.add_argument("--generated",type=Path,required=True)
+    args=parser.parse_args()
+    if args.command=="migrate":
+        migrate(args.candidate,args.output)
+    elif args.command=="export":
+        export(args.database,args.output,args.root)
+    else:
+        verify_generated(args.candidate,args.generated)
+
+
+if __name__=="__main__":
+    main()
