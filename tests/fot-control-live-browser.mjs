@@ -27,7 +27,8 @@ try{
  const output=await popup;
  await output.waitForLoadState();
  await operator.getByRole('button',{name:'Go Live'}).waitFor({state:'visible'});
- await operator.waitForFunction(()=>!document.querySelector('button')?.disabled);
+ await operator.getByRole('button',{name:'Go Live'}).waitFor({state:'visible'});
+ await operator.waitForFunction(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent==='Go Live');return b&&!b.disabled;});
  await operator.getByRole('button',{name:'Go Live'}).click();
  await output.getByRole('heading',{name:'Opening Song'}).waitFor();
  assert.match(await output.locator('#body').innerText(),/First line for projection/);
