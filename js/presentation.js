@@ -166,6 +166,7 @@ const Presentation = (() => {
     keep=keep&&!loading&&slides.length>0;
     ++buildRevision;loading=false;stop();if(root){root.hidden=true;root.querySelector('[data-present-lock-hymn]').hidden=true;}
     document.body.classList.remove('presenting');resume=keep;
+    if(hymnLock&&!keep){hymnDeck=null;slides=[];anchor=null;lessonTitle='';hymnLock=null;}
     document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);
   }
   function preparing(message){
