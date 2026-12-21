@@ -81,7 +81,7 @@ function route() {
 }
 function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;
-  $('#nav').innerHTML = [...NAV, 'more'].map(n => `<a href="#/${n}" data-to="${n}" class="${NAV.indexOf(n) > 3 ? 'wide' : n === 'more' ? 'narrow' : ''}">${n === 'hymnal' ? 'Hymnal' : t(n)}</a>`).join('');
+  $('#nav').innerHTML = [...NAV, 'more'].map(n => `<a href="#/${n}" data-to="${n}" class="${NAV.indexOf(n) > 3 ? 'wide' : n === 'more' ? 'narrow' : ''}">${n === 'hymnal' ? 'Hymnal' : n === 'control' ? 'Presentation' : t(n)}</a>`).join('');
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }
