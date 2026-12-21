@@ -28,6 +28,17 @@ test('numbered stanzas and explicit chorus labels preserve original source text'
  assert.equal(deck.warnings.length,1);
  assert.equal(deck.warnings[0].part,4);
 });
+test('only explicit attribution is withheld from lyric slides',()=>{
+ const context=vm.createContext({PresentationSlides:{opening:(kind,title)=>({kind,title})}});
+ vm.runInContext(read('js/fot-private-hymn-slides.js')+';globalThis.adapter=FOTPrivateHymnSlides;',context);
+ const record={language:'ceb',number:'5',title:'Sample',raw_body:'1. Sing this verse\nAgain\n\nWords by: Sample Author\n\nUnlabelled singer name'};
+ const deck=context.adapter.build(record);
+ assert.equal(deck.partCount,2);
+ assert.equal(deck.credits.length,1);
+ assert.equal(deck.credits[0].text,'Words by: Sample Author');
+ assert.match(deck.slides[2].html,/Unlabelled singer name/);
+ assert.ok(!deck.slides.some(x=>x.html?.includes('Words by:')));
+});
 test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
  assert.match(app,/privatePresent\.onclick=/);
