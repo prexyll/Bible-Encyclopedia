@@ -1,53 +1,63 @@
-// FOT hymnal route. Private hymn JSON stays on the owner's device.
+// Protected Hymnal route. Private text is decrypted only in memory after explicit unlock.
 function viewFOTHymnal(el) {
   const page=document.createElement('div');page.className='page';
   const heading=document.createElement('h1');heading.textContent='Hymnal · English / Bisaya';
-  const note=document.createElement('p');note.textContent='English starter titles are included. Load your private Bisaya hymn JSON to add its titles on this device. Lyrics remain unavailable until publication rights are reviewed.';
-  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label','Choose private hymn JSON');
+  const note=document.createElement('p');note.textContent='English titles are public. Cebuano lyrics require your encrypted hymnal file and password. No files are uploaded.';
+  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label','Choose encrypted Cebuano hymnal');
+  const password=document.createElement('input');password.type='password';password.autocomplete='off';password.placeholder='Hymnal password';password.setAttribute('aria-label','Cebuano hymnal password');
+  const unlock=document.createElement('button');unlock.type='button';unlock.textContent='Unlock Cebuano';
+  const lock=document.createElement('button');lock.type='button';lock.textContent='Lock Cebuano';lock.disabled=true;
   const status=document.createElement('p');status.setAttribute('role','status');
-  const stage=document.createElement('div');
-  const privateSection=document.createElement('section');
-  const privateTitle=document.createElement('h2');privateTitle.textContent='Private Cebuano hymn presentation';
+  const stage=document.createElement('div'),privateSection=document.createElement('section');
+  const privateTitle=document.createElement('h2');privateTitle.textContent='Unlocked Cebuano hymns';
   const privateSelect=document.createElement('select');privateSelect.setAttribute('aria-label','Choose private hymn');
-  const privatePresent=document.createElement('button');privatePresent.type='button';privatePresent.textContent='Present selected private hymn';privatePresent.disabled=true;
+  const privatePresent=document.createElement('button');privatePresent.type='button';privatePresent.textContent='Present selected private hymn';
   privateSection.append(privateTitle,privateSelect,privatePresent);privateSection.hidden=true;
-  let privateRecords=[];
+  page.append(heading,note,input,password,unlock,lock,status,stage,privateSection);el.append(page);
+  const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
+  let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false;
+  const show=records=>{mounted?.dispose();mounted=FOTHymnalView.mount(stage,records);};
+  const relock=()=>{
+    ++revision;
+    if(privatePresentation&&typeof Presentation!=='undefined')Presentation.close();
+    privatePresentation=false;privateRecords=[];
+    privateSelect.replaceChildren();privateSection.hidden=true;privatePresent.disabled=true;
+    password.value='';lock.disabled=true;show(english);
+  };
+  show(english);
+  status.textContent='Cebuano lyrics locked. Choose an encrypted package to unlock.';
+  unlock.onclick=async()=>{
+    const file=input.files?.[0],attempt=++revision;
+    if(!file||file.size>10*1024*1024){status.textContent='Choose an encrypted file under 10 MB.';return;}
+    const secret=password.value;password.value='';
+    if(!secret){status.textContent='Enter your password.';return;}
+    unlock.disabled=true;
+    try{
+      const envelope=JSON.parse(await file.text());
+      if(!envelope||envelope.format!=='fot-ceb-hymns')throw Error('An encrypted hymnal package is required.');
+      const records=await FOTHymnCrypto.decrypt(envelope,secret);
+      if(disposed||attempt!==revision)return;
+      if(records.some(x=>!x.title||!x.raw_body||!x.number)||new Set(records.map(x=>String(x.number))).size!==254)
+        throw Error('Incomplete private hymnal.');
+      privateRecords=records;
+      privateSelect.replaceChildren();
+      for(let i=0;i<records.length;i++){
+        const opt=document.createElement('option');opt.value=String(i);opt.textContent=records[i].number+' · '+records[i].title;privateSelect.append(opt);
+      }
+      show([...english,...records.map(x=>({language:'ceb',number:String(x.number),title:x.title,rights:'unreviewed'}))]);
+      privateSection.hidden=false;privatePresent.disabled=false;lock.disabled=false;
+      status.textContent='254 Cebuano hymns unlocked for this session.';
+    }catch(e){if(attempt===revision){relock();status.textContent='Unlock failed: '+e.message;}}
+    finally{unlock.disabled=false;}
+  };
   privatePresent.onclick=()=>{
     const record=privateRecords[Number(privateSelect.value)];
     const deck=FOTPrivateHymnSlides.build(record);
-    if(!deck){status.textContent='This hymn has no valid text.';return;}
-    if(typeof Presentation==='undefined'){status.textContent='Presentation engine is unavailable on this device.';return;}
-    Presentation.presentDeck(deck).then(ok=>{if(!ok)status.textContent='Presentation requires a supported desktop browser.';});
+    if(!deck){status.textContent='No unlocked hymn text available.';return;}
+    if(typeof Presentation==='undefined'){status.textContent='Presentation unavailable.';return;}
+    Presentation.presentDeck(deck).then(ok=>{if(ok)privatePresentation=true;else status.textContent='Presentation requires a supported desktop browser.';});
   };
-  page.append(heading,note,input,status,stage,privateSection);el.append(page);
-  let mounted=null,token=0;
-  const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
-  const show=records=>{mounted?.dispose();mounted=FOTHymnalView.mount(stage,records);};
-  show(english);
-  status.textContent=english.length+' English hymn titles ready. Load your private Bisaya collection to browse both languages.';
-  input.onchange=async()=>{
-    const current=++token;
-    mounted?.dispose();mounted=null;stage.replaceChildren();privateSection.hidden=true;privatePresent.disabled=true;privateRecords=[];
-    const file=input.files?.[0];if(!file)return;
-    if(file.size>10*1024*1024){status.textContent='File is too large.';return;}
-    try{
-      const raw=JSON.parse(await file.text());
-      if(current!==token)return;
-      if(!Array.isArray(raw))throw new Error('Expected a hymn array');
-      const records=raw.map(x=>({
-        language:x.language||'ceb',number:String(x.number),title:x.title,
-        rights:'unreviewed'
-      }));
-      // Unreviewed lyrics must not be rendered in the public app.
-      show([...english,...records.filter(x=>x.language!=='en')]);
-      privateRecords=raw.filter(x=>x.language==='ceb'&&typeof x.raw_body==='string'&&x.raw_body.trim());
-      privateSelect.replaceChildren();
-      for(let i=0;i<privateRecords.length;i++){
-        const opt=document.createElement('option');opt.value=String(i);opt.textContent=String(privateRecords[i].number)+' · '+privateRecords[i].title;privateSelect.append(opt);
-      }
-      privateSection.hidden=!privateRecords.length;privatePresent.disabled=!privateRecords.length;
-      status.textContent=english.length+' English and '+records.filter(x=>x.language!=='en').length+' additional hymn titles loaded. Lyrics are withheld pending rights review.';
-    }catch(e){status.textContent='Cannot read hymnal: '+e.message;}
-  };
-  return ()=>{++token;mounted?.dispose();};
+  lock.onclick=()=>{relock();status.textContent='Cebuano hymns locked.';};
+  input.onchange=()=>{relock();status.textContent='Encrypted file selected. Enter password to unlock.';};
+  return ()=>{disposed=true;relock();mounted?.dispose();};
 }
