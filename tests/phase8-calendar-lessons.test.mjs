@@ -29,7 +29,7 @@ test('Phase 8 KJV references use valid canonical chapter and verse coordinates',
     }
   }
 });
-test('Phase 8 content loads on demand and leaves calculators for later',()=>{
+test('Phase 8 lesson content loads separately from calculator logic',()=>{
   const html=read('index.html'),main=read('js/main.js'),core=read('js/core.js');
   assert.match(html,/<template id="later">[\s\S]*data\/calendar-lessons\.js/);
   assert.match(core,/calendarLessons: \['data\/calendar-lessons\.js', 'js\/calendar-lessons\.js'\]/);

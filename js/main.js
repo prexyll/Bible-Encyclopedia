@@ -1,5 +1,5 @@
 // Routes: #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
+const ROUTES = { 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
 const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'hymnal', 'control', 'about'];
 let leave = null;
 // Back button: remembers the pages visited in this app, so it never leaves the app.
@@ -11,7 +11,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;

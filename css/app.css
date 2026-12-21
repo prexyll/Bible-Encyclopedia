@@ -198,3 +198,6 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 #pback { margin: .5rem 0 .5rem 1rem; }
 .scripture-hover { position: fixed; z-index: 9999; pointer-events: none; width: max-content; max-width: min(420px, calc(100vw - 16px)); max-height: 65vh; overflow: hidden; padding: .8rem 1rem; border: 1px solid currentColor; border-radius: 8px; background: var(--panel, var(--bg, Canvas)); color: var(--text, CanvasText); box-shadow: 0 4px 18px #0005; }
 .scripture-hover p { margin: .4em 0; }
+
+/* Phase 8B calculator forms use the existing theme and typography. */
+.calendar-tools .form{align-items:end}.calendar-tools .form label{min-width:100px}.calendar-tools table{width:100%}.calendar-tools .result{overflow-wrap:anywhere}.calendar-tools th,.calendar-tools td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
