@@ -51,7 +51,11 @@ mysword.info, unzipped):
 The build stops if a verse does not exist or an event has no source.
 Check everything (needs Node):
 
-    node --test tests/data.test.mjs tests/app.test.mjs
+    node --test tests/data.test.mjs tests/app.test.mjs tests/speed.test.mjs
+
+## Adding something new without making it slow
+
+See [SPEED.md](SPEED.md): where each kind of content goes, what to run, and the speed limit.
 
 ## Plan
 

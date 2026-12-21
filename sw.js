@@ -1,10 +1,20 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v123';
+const V = 'be-v124';
 const CORE = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest',
   'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css',
   ...['books','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
   ...['themes','art','scenes','stories','calendar','core','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony'].map(f => `js/${f}.js`)];
-self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
+const N = V.slice(4);
+// Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.
+const PAGE = ['./', 'index.html'], FILES = CORE.filter(f => !PAGE.includes(f)).map(f => /^(js|css|data)\//.test(f) ? `${f}?v=${N}` : f);
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(V), page = await fetch(new Request('index.html', { cache: 'reload' })), html = await page.clone().text();
+  // Right after a release the server can still send the old page. Stop here; the browser tries again on the next visit.
+  if (!page.ok || !html.includes(`?v=${N}"`)) throw new Error('index.html is not version ' + N);
+  await c.addAll(FILES);
+  for (const p of PAGE) await c.put(p, page.clone());
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const previous = (await caches.keys()).filter(x => x.startsWith('be-') && x !== V), current = await caches.open(V);
   const dataPath = new URL('data/', self.registration.scope).pathname;
@@ -21,7 +31,17 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  // newest file when online, saved file when offline
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(V).then(s => s.put(e.request, c))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || Response.error())));
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  const save = async r => { if (r.ok) await (await caches.open(V)).put(e.request, r.clone()); return r; };
+  e.respondWith((async () => {
+    const c = await caches.open(V), kept = await c.match(e.request, { ignoreSearch: e.request.mode === 'navigate' });
+    if (kept) {
+      // Saved copy first, so the app opens at once. A new version number replaces the app files.
+      // Bible, Strong's and dictionary files have no version number, so refresh those quietly for next time.
+      if (!url.search && url.pathname.includes('/data/')) e.waitUntil(fetch(e.request).then(save).catch(() => {}));
+      return kept;
+    }
+    return fetch(e.request).then(save).catch(async () => (await c.match(e.request, { ignoreSearch: true })) || Response.error());
+  })());
 });

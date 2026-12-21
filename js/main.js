@@ -10,7 +10,45 @@ function track() {
   if (VISITED.length > 1 && VISITED[VISITED.length - 2] === h) VISITED.pop(); else if (VISITED[VISITED.length - 1] !== h) VISITED.push(h);
   $('#back').hidden = VISITED.length < 2;
 }
+// Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
+const NEEDS = { bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], study: p => p[1] === 'theo' ? ['theology'] : [] };
+function waitForFiles() {
+  const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
+  if (laterReady(need)) return false;
+  const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
+  if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
+  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, () => {
+    if (location.hash !== h) return;
+    if (!first) return toast('This page could not load. Check your internet and tap again.');
+    v.innerHTML = '<div class="page"><p>This page could not load. Check your internet.</p><button class="btn" type="button">Try again</button></div>';
+    $('button', v).onclick = () => { v.replaceChildren(); route(); };
+  });
+  return true;
+}
+// Auto refresh. When a new version is saved, the app reloads itself on the same page.
+// It waits while the owner is teaching, showing slides, typing, reading further down, or touching the screen.
+let updateReady = false, lastTouch = 0;
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false;
+const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
+function refreshIfReady(newPage) {
+  if (!updateReady || presenting() || !(newPage || document.hidden || !reading())) return false;
+  updateReady = false; location.reload(); return true;
+}
+function watchForUpdates() {
+  const sw = navigator.serviceWorker;
+  for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
+  let had = !!sw.controller; // the very first save is not an update
+  sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
+  setInterval(refreshIfReady, 3000, false);
+  return sw.register('sw.js').then(reg => {
+    let last = Date.now(); // look again when the app comes back to the screen, and every 30 minutes
+    const look = wait => { if (!document.hidden && Date.now() - last > wait) { last = Date.now(); reg.update().catch(() => {}); } };
+    document.addEventListener('visibilitychange', () => { refreshIfReady(); look(60000); });
+    setInterval(look, 60000, 1800000);
+  }).catch(() => {});
+}
 function route() {
+  if (refreshIfReady(true) || waitForFiles()) return;
   Teaching.beforeRoute();
   if (currentPage) pageScroll.set(currentPage, $('#view').scrollTop);
   track(); currentPage = location.hash || '#/time';
@@ -52,4 +90,9 @@ document.addEventListener('keydown', e => {
 $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
 addEventListener('hashchange', route);
 chrome(); route();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+// After the first page: get the large files quietly, then save the app for offline use.
+const afterFirstPage = () => loadLater(['links']).then(() => loadLater(['theology'])).catch(() => {}).then(() => {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  watchForUpdates();
+});
+if (document.readyState === 'complete') setTimeout(afterFirstPage, 300); else addEventListener('load', () => setTimeout(afterFirstPage, 300));

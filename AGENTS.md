@@ -54,3 +54,9 @@ Owner: Prexyll. Read PLAN.md before working.
 - Check portrait phone, landscape phone and computer sizes after any layout change.
 
 - After any change to js, css or data, raise the version in both `index.html` (`?v=`) and `sw.js` (`be-v`). A test checks they match.
+
+## Speed (permanent; read SPEED.md before adding anything)
+- The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.
+- New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
+- Content per Bible book goes in one file per book, loaded only when that book opens.
+- Raising the version number is what sends an update to phones. The app then refreshes itself.

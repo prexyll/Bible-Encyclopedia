@@ -102,12 +102,31 @@ async function fillVerses(el) {
 const refData = r => [r.b, r.c, r.v, r.c2, r.v2].join('.');
 const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); return { b, c, v: v || 0, c2: c2 || c, v2: v2 || v || 0 }; };
 
+// ---------- Large files loaded after the first page (SPEED.md) ----------
+// The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
+const LATER = { links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'] };
+const laterDone = new Set(), laterWait = {};
+function loadLaterFile(f) {
+  return laterWait[f] ||= new Promise((ok, bad) => {
+    const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?')), s = document.createElement('script');
+    s.src = tag.getAttribute('src');
+    s.onload = () => { s.remove(); ok(); };
+    s.onerror = () => { s.remove(); delete laterWait[f]; bad(new Error(`Could not load ${f}`)); };
+    document.head.append(s);
+  });
+}
+const laterReady = groups => groups.every(g => laterDone.has(g));
+// In one group the files run in order, because js/theology.js reads data/theology.js.
+const loadLater = groups => Promise.all(groups.map(async g => { for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
+
 // ---------- Cross references, both directions ----------
 let backIndex;
-const crossOut = (b, c, v) => (MYSWORD_XREFS[keyOf(b, c, v)] || []).map(unkey);
+const NO_XREFS = {}, xrefs = () => typeof MYSWORD_XREFS === 'undefined' ? NO_XREFS : MYSWORD_XREFS;
+const crossOut = (b, c, v) => (xrefs()[keyOf(b, c, v)] || []).map(unkey);
 function crossBack(b, c, v) {
+  if (xrefs() === NO_XREFS) return [];
   if (!backIndex) { backIndex = new Map(); for (const k in MYSWORD_XREFS) for (const x of MYSWORD_XREFS[k]) { if (!backIndex.has(x)) backIndex.set(x, []); backIndex.get(x).push(k); } }
-  const out = new Set(MYSWORD_XREFS[keyOf(b, c, v)] || []);
+  const out = new Set(xrefs()[keyOf(b, c, v)] || []);
   return (backIndex.get(keyOf(b, c, v)) || []).filter(k => !out.has(k)).map(unkey);
 }
 // Treasury of Scripture Knowledge: one file per book, loaded when needed
@@ -195,11 +214,17 @@ function closePanel() {
 let toastTimer;
 function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('on'), 2600); }
 
-// Panel for one verse or passage
+// Panel for one verse or passage. Waits for the cross references the first time; without them it still opens.
+let panelAsk = 0;
 function versePanel(r) {
+  const ask = ++panelAsk, at = location.hash, show = () => { if (ask === panelAsk && at === location.hash) versePanelNow(r); };
+  if (laterReady(['links'])) return versePanelNow(r);
+  toast(t('loading')); loadLater(['links']).then(show, show);
+}
+function versePanelNow(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
   const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
-  const notes = PASSAGE_NOTES.filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
+  const notes = (typeof PASSAGE_NOTES === 'undefined' ? [] : PASSAGE_NOTES).filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
   const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
   const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p><p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
