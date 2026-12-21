@@ -29,6 +29,7 @@ test('overview and details render with KJV, static charts, sources and next/prev
     assert.doesNotMatch(chart,/background:|border-radius:/);
   }
   assertStaticChart(el.innerHTML,data[12].chart);
+  assert.ok(el.innerHTML.includes('#/bible-history/text-lines'));
   for(let i=1;i<=14;i++)assert.ok(el.innerHTML.includes('#/bible-history/'+i+'"'));
   for(let i=1;i<=14;i++){
     ctx.viewBibleHistoryLessons(el,[String(i)]);
@@ -36,6 +37,7 @@ test('overview and details render with KJV, static charts, sources and next/prev
     assert.ok(el.innerHTML.includes(data[i-1].title));
     assert.ok(el.innerHTML.includes('KJV study passages'));
     assert.ok(el.innerHTML.includes('Historical sources'));
+    if ([3,6,7,12,13,14].includes(i)) assert.ok(el.innerHTML.includes('#/bible-history/text-lines'));
 
   }
 });
@@ -43,6 +45,26 @@ test('Study menu and offline assets are wired',()=>{
   assert.match(read('js/study.js'),/\['bible-history', 'History of the Bible'\]/);
   assert.match(read('js/main.js'),/p\[1\] === 'bible-history' \? \['bibleHistory'\]/);
   assert.match(read('js/core.js'),/bibleHistory: \['data\/bible-history-lessons.js', 'js\/bible-history-lessons.js'\]/);
-  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bible-history-lessons.js\?v=142[\s\S]*js\/bible-history-lessons.js\?v=142/);
+  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bible-history-lessons.js\?v=143[\s\S]*js\/bible-history-lessons.js\?v=143/);
   assert.equal(read('sw.js').match(/'bible-history-lessons'/g).length,2);
+});
+
+test('Bible history reuses original interactive lineage map and returns its cleanup',()=>{
+  let called=0, inserted='', disposed=false;
+  const el={querySelector:selector=>{
+    assert.equal(selector,'.page.lines');
+    return {insertAdjacentHTML:(position,html)=>{assert.equal(position,'afterbegin');inserted=html;}};
+  }};
+  const ctx=vm.createContext({viewLines:target=>{
+    assert.equal(target,el);
+    called++;
+    return ()=>{disposed=true};
+  }});
+  vm.runInContext(read('js/bible-history-lessons.js'),ctx);
+  const dispose=ctx.viewBibleHistoryLessons(el,['text-lines']);
+  assert.equal(called,1);
+  assert.match(inserted,/href="#\/bible-history"/);
+  assert.match(inserted,/href="#\/bible-history\/7"/);
+  dispose();
+  assert.ok(disposed);
 });

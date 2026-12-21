@@ -1,11 +1,11 @@
-# Phase 10 — History of the Bible (v142)
+# Phase 10 — History of the Bible (v143)
 
 Fourteen original lessons in the Study menu, covering the full Phase 10 roadmap:
 writing, languages, ancient manuscripts, scrolls and codices, canon, inspiration and
 preservation, transmission, chapter and verse numbering, punctuation, Gutenberg,
 translations, English Bible history, and the 1611 KJV. Each has historically sourced
 background, a separately labelled Fundamental Baptist application, KJV passage links
-and a static reference table. Historical sources are links, not copied artwork or text.
+and a static reference table. The existing interactive Antioch/Alexandria Bible-text lineage map is directly accessible from the overview and relevant lessons; its original content and behavior are unchanged. Historical sources are links, not copied artwork or text.
 
 ## SQLite-first
 - Authoritative seed: `tools/fot_phase10_bible_history.sql` (normalized lessons, sections,
