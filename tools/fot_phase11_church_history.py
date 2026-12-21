@@ -75,8 +75,8 @@ def export_browser(database: Path, output: Path):
                                narrative=body,evidence=status,application=application,sources=sources,refs=refs))
     payload = {"eras":eras,"events":events}
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_bytes(("/* Generated from Phase 11 SQLite v6. Do not edit. */\\nconst FOT_CHURCH_HISTORY = " +
-                        json.dumps(payload,ensure_ascii=False,indent=2) + ";\\n").encode("utf-8"))
+    output.write_bytes(("/* Generated from Phase 11 SQLite v6. Do not edit. */\nconst FOT_CHURCH_HISTORY = " +
+                        json.dumps(payload,ensure_ascii=False,indent=2) + ";\n").encode("utf-8"))
     return len(events)
 
 if __name__ == "__main__":
