@@ -30,7 +30,7 @@ def migrate(source: Path, destination: Path):
                 with target:
                     target.executescript(SCHEMA.read_text(encoding="utf-8"))
                     target.executescript(SEED.read_text(encoding="utf-8"))
-                    if target.execute("SELECT count(*) FROM church_event").fetchone() != (8,):
+                    if target.execute("SELECT count(*) FROM church_event").fetchone() != (12,):
                         raise ValueError("Phase 11 seed inventory mismatch")
                     target.execute("PRAGMA user_version=6")
                     target.execute(
