@@ -58,6 +58,11 @@ function viewFOTHymnal(el) {
     Presentation.presentDeck(deck).then(ok=>{if(ok)privatePresentation=true;else status.textContent='Presentation requires a supported desktop browser.';});
   };
   lock.onclick=()=>{relock();status.textContent='Cebuano hymns locked.';};
+  // Hide/leave requires a new password. The private package itself is never stored.
+  const onVisibility=()=>{if(document.visibilityState==='hidden'&&privateRecords.length){relock();status.textContent='Cebuano hymns locked when this tab was hidden.';}};
+  document.addEventListener('visibilitychange',onVisibility);
+  const onPageHide=()=>relock();
+  window.addEventListener('pagehide',onPageHide);
   input.onchange=()=>{relock();status.textContent='Encrypted file selected. Enter password to unlock.';};
-  return ()=>{disposed=true;relock();mounted?.dispose();};
+  return ()=>{disposed=true;document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);relock();mounted?.dispose();};
 }
