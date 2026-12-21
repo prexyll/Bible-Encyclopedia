@@ -71,20 +71,32 @@ function viewChurchHistory(el, [id = '']) {
       return '<rect x="'+x(a)+'" y="'+(bandTop+i*bandHeight)+'" width="'+Math.max(2,x(b)-x(a))+'" height="29" rx="5" fill="var(--gold)" opacity=".12"></rect>' +
         '<text x="'+(x(a)+5)+'" y="'+(bandTop+i*bandHeight+19)+'" font-size="12" fill="currentColor">'+esc(e.title)+'</text>';
     }).join('');
-    const markers = matches.map((e,i) => {
-      const px=x(e.year), upper=i%2===0, cy=upper?axisY-29:axisY+29;
-      return '<g><line x1="'+px+'" y1="'+axisY+'" x2="'+px+'" y2="'+cy+'" stroke="var(--gold)" opacity=".8"></line>' +
-        '<circle cx="'+px+'" cy="'+axisY+'" r="5" fill="var(--gold)"></circle>' +
-        '<circle class="church-marker" data-id="'+e.id+'" cx="'+px+'" cy="'+cy+'" r="10" fill="'+(selected===e.id?'var(--gold)':'var(--bg,#202719)')+'" stroke="var(--gold)" stroke-width="2" tabindex="0" role="button" aria-label="'+esc(yearText(e.year)+' '+e.title)+'"><title>'+esc(yearText(e.year)+' — '+e.title)+'</title></circle></g>';
+    // Named, keyboard-accessible event labels. Allocate lanes by screen position
+    // so closely dated events remain individually visible at the full-history scale.
+    const laneEnds = Array(5).fill(-Infinity), labelWidth = 174;
+    const markers = matches.map(e => {
+      const px = x(e.year), labelX = Math.max(4,Math.min(822,px-22));
+      let lane = laneEnds.findIndex(end => labelX >= end + 8);
+      if (lane < 0) lane = laneEnds.indexOf(Math.min(...laneEnds));
+      laneEnds[lane] = labelX + labelWidth;
+      const labelY = 270 + lane*45;
+      const name = e.title.length > 27 ? e.title.slice(0,26)+'…' : e.title;
+      return '<g class="church-marker" data-id="'+e.id+'" tabindex="0" role="button" style="cursor:pointer" aria-label="Study '+esc(yearText(e.year)+' '+e.title)+'">' +
+        '<title>'+esc(yearText(e.year)+' — '+e.title)+'</title>' +
+        '<line x1="'+px+'" y1="'+axisY+'" x2="'+(labelX+12)+'" y2="'+labelY+'" stroke="var(--gold)" opacity=".65"></line>' +
+        '<circle cx="'+px+'" cy="'+axisY+'" r="6" fill="var(--gold)"></circle>' +
+        '<rect x="'+labelX+'" y="'+labelY+'" width="'+labelWidth+'" height="39" rx="5" stroke="var(--gold)" stroke-width="1" fill="'+(selected===e.id?'var(--gold)':'var(--bg,#202719)')+'"></rect>' +
+        '<text x="'+(labelX+8)+'" y="'+(labelY+15)+'" font-size="11" fill="currentColor" font-weight="bold">'+esc(yearText(e.year))+'</text>' +
+        '<text x="'+(labelX+8)+'" y="'+(labelY+30)+'" font-size="11" fill="currentColor">'+esc(name)+'</text></g>';
     }).join('');
-    timeline.innerHTML = '<div style="overflow-x:auto"><svg viewBox="0 0 1000 335" style="display:block;width:100%;min-width:680px;max-height:335px" role="img" aria-label="Church history eras, year scale and selectable event markers">' +
+    timeline.innerHTML = '<div style="overflow-x:auto"><svg viewBox="0 0 1000 540" style="display:block;width:100%;min-width:680px;max-height:540px" role="img" aria-label="Church history eras, year scale and selectable event markers">' +
       bands+'<line x1="'+left+'" y1="'+axisY+'" x2="'+right+'" y2="'+axisY+'" stroke="var(--gold)" stroke-width="3"></line>' +
       ticks.map(y=>'<line x1="'+x(y)+'" y1="'+(axisY-7)+'" x2="'+x(y)+'" y2="'+(axisY+7)+'" stroke="var(--gold)"></line><text x="'+x(y)+'" y="'+(axisY+62)+'" font-size="12" text-anchor="middle" fill="currentColor">'+yearText(y)+'</text>').join('') +
       markers+'</svg></div><p class="hint">'+matches.length+' events in view · Select a circle, or use the event list below. Zoom to a century for closely spaced events.</p>';
     output.innerHTML = matches.length ? LessonView.linkPanel('Events in this period',matches.map(e=>({href:'#/church-history/'+e.id,label:yearText(e.year)+' — '+e.title,description:e.place+' · '+e.dateNote}))) : '<p class="hint">No events in this period. Change the era, search or time scale.</p>';
     renderDetail(matches.find(e=>e.id===selected)||null);
     timeline.querySelectorAll('.church-marker').forEach(node => {
-      const activate = () => {selected=Number(node.dataset.id);renderDetail(matches.find(e=>e.id===selected));timeline.querySelectorAll('.church-marker').forEach(n=>n.setAttribute('fill',Number(n.dataset.id)===selected?'var(--gold)':'var(--bg,#202719)'));};
+      const activate = () => {selected=Number(node.dataset.id);renderDetail(matches.find(e=>e.id===selected));timeline.querySelectorAll('.church-marker').forEach(n=>n.querySelector('rect')?.setAttribute('fill',Number(n.dataset.id)===selected?'var(--gold)':'var(--bg,#202719)'));};
       node.addEventListener('click',activate);
       node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
     });
