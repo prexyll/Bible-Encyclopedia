@@ -10,7 +10,7 @@ try{
   await page.locator('h1').filter({hasText:'Hymnal'}).waitFor();
   await page.locator('.fot-hymnal-results button').first().waitFor();
   assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
-  assert.match(await page.locator('body').innerText(),/English hymn titles/);
+  assert.match(await page.locator('body').innerText(),/Cebuano lyrics locked/);
   // Test data only. No copyrighted hymns are bundled in this test.
   const fixture=[{language:'ceb',number:'1',title:'Local test hymn',
     raw_body:'First line\nSecond line\n\nNext stanza\nLast line'}];
