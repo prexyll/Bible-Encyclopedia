@@ -8,7 +8,7 @@ const server=createServer(async(req,res)=>{
  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
  const path=resolve(root,pathname.slice(1));
  if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}
- try{const body=await readFile(path===root?resolve(root,'index.html'):path);res.writeHead(200,{'content-type':mime[extname(path)]||'application/octet-stream'});res.end(body);}
+ try{const body=await readFile(path===root?resolve(root,'index.html'):path);res.writeHead(200,{'content-type':mime[extname(path===root?'index.html':path)]||'application/octet-stream'});res.end(body);}
  catch{res.writeHead(404);res.end();}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
