@@ -14,10 +14,14 @@ try{
   // Test data only. No copyrighted hymns are bundled in this test.
   const fixture=[{language:'ceb',number:'1',title:'Local test hymn',
     raw_body:'First line\nSecond line\n\nNext stanza\nLast line'}];
+  const envelope=await page.evaluate(async fixture=>FOTHymnCrypto.encrypt(Array.from({length:254},(_,i)=>({language:'ceb',number:String(i+1),title:i===0?'Local test hymn':'Test hymn '+(i+1),raw_body:i===0?'First line\\nSecond line\\n\\nNext stanza\\nLast line':'Test stanza'})),'correct horse battery staple'),fixture);
   await page.locator('input[type=file]').setInputFiles({
-    name:'local-private-hymns.json',mimeType:'application/json',
-    buffer:Buffer.from(JSON.stringify(fixture),'utf8')
+    name:'encrypted-hymns.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify(envelope),'utf8')
   });
+  await page.locator('input[type=password]').fill('correct horse battery staple');
+  await page.getByRole('button',{name:'Unlock Cebuano'}).click();
+  await page.getByText('254 Cebuano hymns unlocked for this session.').waitFor();
   await page.locator('button').filter({hasText:'Present selected private hymn'}).waitFor();
   await page.locator('button').filter({hasText:'Present selected private hymn'}).click();
   await page.waitForFunction(()=>document.querySelector('#presentation-overlay')?.hidden===false);
