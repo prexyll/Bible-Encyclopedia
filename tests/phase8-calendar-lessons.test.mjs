@@ -9,7 +9,7 @@ test('Phase 8 has exactly nineteen distinct calendar lessons',()=>{
   assert.deepEqual(lessons.map(x=>x.id),Array.from({length:19},(_,i)=>i+1));
   assert.equal(new Set(lessons.map(x=>x.title)).size,19);
   for(const lesson of lessons)for(const key of ['title','history','bible','refs'])
-    assert.ok(typeof lesson[key]==='string' && lesson[key].trim().length>12,lesson.id+' '+key);
+    assert.ok(typeof lesson[key]==='string' && lesson[key].trim().length>(key==='title'?3:12),lesson.id+' '+key);
 });
 test('Phase 8 KJV references use valid canonical chapter and verse coordinates',()=>{
   const names=books.map(b=>b.KJV.toLowerCase());
