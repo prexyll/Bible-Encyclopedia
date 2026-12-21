@@ -31,8 +31,7 @@ try{
   assert.match(await paper.innerText(),/First line\nSecond line/);
   await page.locator('[data-present-next]').click();
   assert.match(await paper.innerText(),/Next stanza\nLast line/);
-  // Simulate a lock request while fullscreen presentation intercepts pointer input.
-  await page.evaluate(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Lock Cebuano').click());
+  await page.locator('[data-present-lock-hymn]').click();
   assert.ok(await page.locator('#presentation-overlay').isHidden());
   assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
   assert.ok(await page.locator('button').filter({hasText:'Present selected private hymn'}).isHidden());
