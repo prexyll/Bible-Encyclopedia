@@ -1,3 +1,7 @@
+# Foundation of Truth migration review — 2026-12-21
+
+Owner approved Phase 6 v127 and its integration is merged on main. Begin the separately reviewed SQLite migration increment on `chatgpt/fot-sqlite-foundation`. Read [FOT_ROADMAP.md](FOT_ROADMAP.md), [FOT_ARCHITECTURE_STUDY.md](FOT_ARCHITECTURE_STUDY.md) (historical study), and [FOT_SQLITE_MIGRATION.md](FOT_SQLITE_MIGRATION.md). In this increment, build a new candidate from the approved published content and demonstrate exact export/record parity, without changing browser runtime or overwriting the legacy DB. Promotion to sole relational authority, shared engine changes, identity rendering and future features are separate review steps. No main merge before owner tests and explicitly approves.
+
 # Phase 6 integration review — v127 (2026-12-21)
 
 Phase 6 uses the owner-approved January 1 annual reset, original 364 assignments, actual weekday categories, selected week and full 52-week schedule, continuous KJV reading and existing desktop teaching mode. This review integrates the approved calendar with main's deferred loading, offline cache and auto-refresh improvements. Calendar scripts load on demand or after the first page; the small stylesheet stays in the shell. Keep the 340 KB first-page limit and the two matching version numbers. This integration is on `chatgpt/phase6-main-integration`; run all regressions and owner local testing before merging. The FOT identity, SQLite architecture migration, and future presentation/hymnal/multimedia work remain separate from this review.

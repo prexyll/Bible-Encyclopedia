@@ -1,0 +1,32 @@
+name: FOT SQLite migration candidate
+on:
+  push:
+    branches:
+      - chatgpt/fot-sqlite-foundation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test schema and importer
+        run: python -m unittest discover -s tests -p test_fot_db.py
+      - name: Build new candidate database
+        run: python tools/fot_db.py build --output work/fot-candidate.sqlite
+      - name: Export exact browser assets and verify every record
+        run: |
+          python tools/fot_db.py export --database work/fot-candidate.sqlite --output work/fot-export
+          python tools/fot_db.py verify --database work/fot-candidate.sqlite --export-dir work/fot-export
+      - name: Existing app regression
+        run: node --test tests/*.test.mjs

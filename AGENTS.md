@@ -60,3 +60,8 @@ Owner: Prexyll. Read PLAN.md before working.
 - New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
 - Content per Bible book goes in one file per book, loaded only when that book opens.
 - Raising the version number is what sends an update to phones. The app then refreshes itself.
+
+## Foundation of Truth migration (owner-approved identity)
+- Read FOT_ROADMAP.md, FOT_ARCHITECTURE_STUDY.md and FOT_SQLITE_MIGRATION.md before architecture work; historical claims may be superseded by newer records.
+- The SQLite candidate is separate from the old encyclopedia.sqlite and from public runtime assets. Never overwrite either during migration; prove completeness and export parity before promotion.
+- Current increment retains existing browser behavior. Do not run the old destructive builder to update the candidate; keep all future service/EXE features scoped separately.
