@@ -21,9 +21,18 @@ test('overview and details render with KJV, calculators, sources and next/previo
   const ctx=vm.createContext({FOT_BC_AD_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,LessonView:{passages:(r,o)=>{assert.equal(o.edition,'KJV');return r.join(';')}},fillVerses:()=>{}});
   vm.runInContext(read('js/bc-ad-lessons.js'),ctx);
   const el={};ctx.viewBcAdLessons(el,[]);
+  function assertStaticChart(html, rows){
+    const chart=html.match(/<table class="bc-ad-chart"[\s\S]*?<\/table>/)?.[0];
+    assert.ok(chart);
+    assert.equal((chart.match(/<th scope="row"/g)||[]).length,rows.length);
+    assert.doesNotMatch(chart,/<a\b|<button\b|class="cards?"|tabindex=|onclick=|cursor:pointer/);
+    assert.doesNotMatch(chart,/background:|border-radius:/);
+  }
+  assertStaticChart(el.innerHTML,data[3].chart);
   for(let i=1;i<=9;i++)assert.ok(el.innerHTML.includes('#/bc-ad/'+i+'"'));
   for(let i=1;i<=9;i++){
     ctx.viewBcAdLessons(el,[String(i)]);
+    assertStaticChart(el.innerHTML,data[i-1].chart);
     assert.ok(el.innerHTML.includes(data[i-1].title));
     assert.ok(el.innerHTML.includes('KJV study passages'));
     assert.ok(el.innerHTML.includes('Historical sources'));
@@ -35,6 +44,6 @@ test('Study and Calendar entry points and offline assets are wired',()=>{
   assert.match(read('js/study.js'),/href="#\/bc-ad"/);
   assert.match(read('js/main.js'),/p\[1\] === 'bc-ad' \? \['bcAd'\]/);
   assert.match(read('js/core.js'),/bcAd: \['data\/bc-ad-lessons.js', 'js\/bc-ad-lessons.js'\]/);
-  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bc-ad-lessons.js\?v=140[\s\S]*js\/bc-ad-lessons.js\?v=140/);
+  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bc-ad-lessons.js\?v=141[\s\S]*js\/bc-ad-lessons.js\?v=141/);
   assert.equal(read('sw.js').match(/'bc-ad-lessons'/g).length,2);
 });

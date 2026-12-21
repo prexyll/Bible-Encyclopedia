@@ -1,8 +1,8 @@
-# Phase 9 — History of BC and AD (v140)
+# Phase 9 — History of BC and AD (v141)
 
 Nine English lessons, available through Study → History of BC and AD and Calendar.
 Each lesson separates historical background from KJV-based biblical teaching, includes
-source links and a chronological or comparison diagram, and links to Phase 8B tools.
+source links and a non-interactive chronological or comparison table, and links to Phase 8B tools.
 The 6–4 BC estimate of Christ's birth is explicitly approximate, with disputed chronology
 acknowledged rather than presenting it as a biblical date.
 
