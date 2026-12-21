@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundation of Truth — Hymnal Review</title>
+<style>
+:root{color-scheme:dark;font:18px system-ui,sans-serif;background:#171c17;color:#f4f1e7}
+body{max-width:1000px;margin:2rem auto;padding:0 1rem}
+button,input,select{font:inherit;padding:.65rem;background:#28342b;color:inherit;border:1px solid #83917b;border-radius:6px}
+button{cursor:pointer;margin:.25rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e4ca78}
+.fot-hymnal-results{display:flex;flex-wrap:wrap;gap:.25rem;margin:1rem 0}
+.fot-hymnal-reader{border:1px solid #83917b;padding:1rem;border-radius:10px;min-height:10rem}
+.fot-hymnal-reader p{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.5}
+</style></head><body>
+<h1>Foundation of Truth — Hymnal Review</h1>
+<p>Interface demonstration only. Example titles are placeholders, not imported hymns. No copyrighted lyrics are bundled.</p>
+<div id="hymnal"></div>
+<script src="js/fot-hymnal.js"></script><script src="js/fot-hymnal-view.js"></script>
+<script>
+FOTHymnalView.mount(document.getElementById('hymnal'),[
+ {language:'ceb',number:'1',title:'Bisaya hymn — sample record',rights:'unreviewed'},
+ {language:'en',number:'1',title:'English hymn — sample record',rights:'unreviewed'},
+ {language:'tl',number:'1',title:'Tagalog hymn — sample record',rights:'unreviewed'}
+]);
+</script></body></html>

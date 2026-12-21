@@ -1,0 +1,34 @@
+name: FOT Hymnal browser review
+on:
+  push:
+    branches:
+      - chatgpt/fot-v132-media-player
+    paths:
+      - 'js/fot-hymnal*'
+      - 'js/fot-private-hymn-slides.js'
+      - 'js/presentation.js'
+      - 'tests/fot-hymnal-browser.mjs'
+      - 'tests/fot-hymnal-hosted-browser.mjs'
+      - '.github/workflows/fot-hymnal-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium browser test dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test private Hymnal and shared Presentation in Chromium
+        run: node tests/fot-hymnal-browser.mjs && node tests/fot-hymnal-hosted-browser.mjs
+      - name: Verify startup size
+        run: node --test tests/speed.test.mjs

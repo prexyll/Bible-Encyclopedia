@@ -104,7 +104,7 @@ const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); r
 
 // ---------- Large files loaded after the first page (SPEED.md) ----------
 // The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
-const LATER = { links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'] };
+const LATER = { control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-control-center.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
 const laterDone = new Set(), laterWait = {};
 function loadLaterFile(f) {
   return laterWait[f] ||= new Promise((ok, bad) => {
@@ -270,7 +270,7 @@ document.addEventListener('click', e => {
          const ns = a.dataset.s.split(',').map(strongNo).filter(Boolean);
          const es = (await Promise.all(ns.map(strongEntry))).filter(Boolean);
          if (!es.length) return;
-         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+(e.n[0]==='H'?'Hebrew':'Greek')+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
+         html = es.map(e => '<div><strong>'+esc(e.n)+' — '+esc(e.word)+' ('+esc(e.tr)+')</strong><p class="hint">'+languageBadge(strongLanguage(e))+'</p><p>'+esc(e.def.split(' KJV:')[0])+'</p></div>').join('');
        } else {
          let r;
          if (a.dataset.ref || a.dataset.previewRef) r = refFromData(a.dataset.ref || a.dataset.previewRef);

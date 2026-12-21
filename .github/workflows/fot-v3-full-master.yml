@@ -1,0 +1,52 @@
+name: FOT v3 full-master preservation
+on:
+  push:
+    branches:
+      - chatgpt/fot-v132-media-player
+    paths:
+      - 'tools/fot_v3_candidate.py'
+      - 'tools/fot_schema_v3_extension.sql'
+      - 'tests/test_fot_v3_candidate.py'
+      - '.github/workflows/fot-v3-full-master.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build audited source and v2 master
+        run: |
+          python tools/fot_db.py build --output work/fot-audit.sqlite
+          python tools/fot_db.py verify --database work/fot-audit.sqlite
+          python tools/fot_master.py migrate --candidate work/fot-audit.sqlite --output work/fot-master.sqlite
+      - name: Create independent v3 candidate and validate complete records
+        run: |
+          python tools/fot_v3_candidate.py --source work/fot-master.sqlite --output work/fot-v3.sqlite
+          python - <<'PY'
+          import sqlite3
+          with sqlite3.connect('work/fot-v3.sqlite') as db:
+              assert db.execute('PRAGMA user_version').fetchone()[0] == 3
+              assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+              assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+              for table, expected in [('book',66),('chapter',1189),('canonical_verse',31102),('verse_text',124408),('reading_assignment',364)]:
+                  assert db.execute(f'SELECT count(*) FROM {table}').fetchone()[0] == expected, table
+              assert db.execute('SELECT count(*) FROM hymn').fetchone()[0] == 0
+              assert db.execute('SELECT count(*) FROM media_asset').fetchone()[0] == 0
+          print('Full v3 master verified; original tables compared by migration tool')
+          PY
+      - name: Verify v2-generated browser content remains unchanged
+        run: |
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app
+          python tools/fot_master.py verify --candidate work/fot-audit.sqlite --generated work/fot-generated-app
+          node --test tests/speed.test.mjs

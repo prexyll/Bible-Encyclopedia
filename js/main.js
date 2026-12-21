@@ -1,6 +1,6 @@
 // Routes: #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
-const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'about'];
+const ROUTES = { control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
+const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'hymnal', 'control', 'about'];
 let leave = null;
 // Back button: remembers the pages visited in this app, so it never leaves the app.
 const VISITED = [];
@@ -11,17 +11,22 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;
   const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
   if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
-  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, () => {
+  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {
     if (location.hash !== h) return;
-    if (!first) return toast('This page could not load. Check your internet and tap again.');
-    v.innerHTML = '<div class="page"><p>This page could not load. Check your internet.</p><button class="btn" type="button">Try again</button></div>';
-    $('button', v).onclick = () => { v.replaceChildren(); route(); };
+    const detail=String(error?.message||'Unknown loading error');
+    v.replaceChildren();
+    const page=document.createElement('div');page.className='page';
+    const heading=document.createElement('h1');heading.textContent='Could not open '+(p[0]==='hymnal'?'Hymnal':'this page');
+    const message=document.createElement('p');message.textContent='A required application file could not load. '+detail;
+    const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry';
+    retry.onclick=()=>{v.replaceChildren();route();};
+    page.append(heading,message,retry);v.append(page);
   });
   return true;
 }
@@ -72,11 +77,11 @@ function route() {
   }
   const on = name === 'gospel' ? 'bible' : name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
   $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = `${$('h1', v)?.textContent || t(name)} · Ensiklopedya sa Biblia`;
+  document.title = `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
 function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;
-  $('#nav').innerHTML = [...NAV, 'more'].map(n => `<a href="#/${n}" data-to="${n}" class="${NAV.indexOf(n) > 3 ? 'wide' : n === 'more' ? 'narrow' : ''}">${t(n)}</a>`).join('');
+  $('#nav').innerHTML = [...NAV, 'more'].map(n => `<a href="#/${n}" data-to="${n}" class="${NAV.indexOf(n) > 3 ? 'wide' : n === 'more' ? 'narrow' : ''}">${n === 'hymnal' ? 'Hymnal' : n === 'control' ? 'Presentation' : t(n)}</a>`).join('');
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }

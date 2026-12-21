@@ -67,7 +67,7 @@ const PresentationSlides = (() => {
 })();
 
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null;
+  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -164,8 +164,9 @@ const Presentation = (() => {
   }
   function close(keep=false){
     keep=keep&&!loading&&slides.length>0;
-    ++buildRevision;loading=false;stop();if(root)root.hidden=true;
+    ++buildRevision;loading=false;stop();if(root){root.hidden=true;root.querySelector('[data-present-lock-hymn]').hidden=true;}
     document.body.classList.remove('presenting');resume=keep;
+    if(hymnLock&&!keep){hymnDeck=null;slides=[];anchor=null;lessonTitle='';hymnLock=null;}
     document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);
   }
   function preparing(message){
@@ -180,7 +181,7 @@ const Presentation = (() => {
     const revision=++buildRevision,route=origin,eventIndex=gospelEventIndex;
     preparing(message);
     let deck;
-    try{deck=eventIndex===null?await build(requestedEdition):await buildGospel(eventIndex,requestedEdition);}
+    try{deck=hymnDeck || (eventIndex===null?await build(requestedEdition):await buildGospel(eventIndex,requestedEdition));}
     catch{deck=null;}
     if(revision!==buildRevision||!visible()||location.hash!==route)return;
     loading=false;
@@ -193,9 +194,10 @@ const Presentation = (() => {
   }
   async function open(){
     if(!root||!available()||!isLesson())return;
-    gospelEventIndex=null;origin=location.hash;resume=false;slides=[];index=0;anchor=null;
+    hymnDeck=null;hymnLock=null;gospelEventIndex=null;origin=location.hash;resume=false;slides=[];index=0;anchor=null;
     document.querySelector('#present-return')?.toggleAttribute('hidden',true);
     root.hidden=false;document.body.classList.add('presenting');
+    root.querySelector('[data-present-edition]').hidden=false;
     await rebuild(edition,{message:'Preparing complete lesson and Scripture slides…',focus:true});
   }
   async function changeEdition(value){
@@ -206,10 +208,23 @@ const Presentation = (() => {
   async function presentGospelEvent(eventIndex){
     const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
     if(!root||!event||!available())return;
-    gospelEventIndex=eventIndex;origin=location.hash;resume=false;slides=[];index=0;anchor=null;
+    hymnDeck=null;hymnLock=null;gospelEventIndex=eventIndex;origin=location.hash;resume=false;slides=[];index=0;anchor=null;
     document.querySelector('#present-return')?.toggleAttribute('hidden',true);
     root.hidden=false;document.body.classList.add('presenting');
+    root.querySelector('[data-present-edition]').hidden=false;
     await rebuild(edition,{message:'Loading Scripture…',focus:true});
+  }
+  async function presentDeck(deck){
+    if(!root||!available()||!deck||!Array.isArray(deck.slides)||!deck.slides.length)return false;
+    close();hymnDeck={title:String(deck.title||'Hymnal'),slides:deck.slides};
+    hymnLock=typeof deck.onLock==='function'?deck.onLock:null;
+    gospelEventIndex=null;origin=location.hash;resume=false;slides=[];index=0;anchor=null;
+    document.querySelector('#present-return')?.toggleAttribute('hidden',true);
+    root.hidden=false;document.body.classList.add('presenting');
+    root.querySelector('[data-present-edition]').hidden=true;
+    root.querySelector('[data-present-lock-hymn]').hidden=!hymnLock;
+    await rebuild(edition,{message:'Preparing hymn slides…',focus:true});
+    return true;
   }
   function play(){
     if(loading||!slides.length||index===slides.length-1)return;
@@ -219,13 +234,14 @@ const Presentation = (() => {
   function init(){
     if(!available())return;
     root=document.createElement('section');root.id='presentation-overlay';root.hidden=true;root.setAttribute('aria-label','Lesson presentation');
-    root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Translation <select data-present-edition aria-label="Scripture translation"><option value="KJV">EN · KJV</option><option value="ADB">TL · ADB</option><option value="BUGNA">CEB · BUGNA</option></select></label><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
+    root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-lock-hymn type="button" hidden>Lock Cebuano</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Translation <select data-present-edition aria-label="Scripture translation"><option value="KJV">EN · KJV</option><option value="ADB">TL · ADB</option><option value="BUGNA">CEB · BUGNA</option></select></label><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
     document.body.append(root);paper=root.querySelector('#presentation-paper');label=root.querySelector('#presentation-count');
     const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
     const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');show();};
     document.body.append(back);
     root.onclick=e=>{
       const b=e.target.closest('button');if(!b)return;
+      if(b.hasAttribute('data-present-lock-hymn')){const lock=hymnLock;close();hymnLock=null;hymnDeck=null;lock?.();return;}
       if(b.hasAttribute('data-present-close'))close();
       if(b.hasAttribute('data-present-prev'))move(-1);
       if(b.hasAttribute('data-present-next'))move(1);
@@ -249,5 +265,5 @@ const Presentation = (() => {
     sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-  return {open,close,presentGospelEvent};
+  return {open,close,presentGospelEvent,presentDeck};
 })();

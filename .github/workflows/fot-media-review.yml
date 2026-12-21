@@ -1,0 +1,30 @@
+name: FOT v132 media review
+on:
+  push:
+    branches:
+      - chatgpt/fot-v132-media-player
+  workflow_dispatch:
+jobs:
+  media-and-regression:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Full application regression
+        run: node --test tests/*.test.mjs
+      - name: Startup asset budget
+        run: node --test tests/speed.test.mjs
+      - name: Media validation and preview checks
+        run: node --test tests/fot-media.test.mjs tests/fot-media-catalog.test.mjs tests/fot-media-player.test.mjs tests/fot-media-review.test.mjs
+
+      - name: SQLite v3 candidate schema checks
+        run: python3 -m unittest discover -s tests -p 'test_fot_schema_v3.py' && python3 -m unittest discover -s tests -p 'test_fot_v3_candidate.py' && python3 -m unittest discover -s tests -p 'test_fot_english_hymn_sqlite.py' && python3 -m unittest discover -s tests -p 'test_fot_hymn_export.py' && python3 -m unittest discover -s tests -p 'test_fot_private_cebuano_import.py' && python3 -m unittest discover -s tests -p 'test_fot_private_hymn_export.py' && python3 -m unittest discover -s tests -p 'test_fot_public_asset_guard.py' && python3 -m unittest discover -s tests -p 'test_fot_review_private_hymn_blocks.py'
+
+      - name: Reject accidental private Hymnal files in public app tree
+        run: python3 tools/fot_public_asset_guard.py --public-root data

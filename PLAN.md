@@ -1,3 +1,38 @@
+# Phase 7 dictionary — current local review (2026-12-21)
+
+Owner authorized Phase 7 on `codex/fot-phase7-dictionary`, based on approved v134
+`4e14fd9`. First corrected SQLite validation to support exact 441/442 inventories,
+including all twelve English Hymnal title records, and generated/verified the v2
+master locally. v135 adds complete dictionary browsing/search, verified Chaldee
+classification, 50-entry pagination and existing detail/panel integration. Frozen
+Hymnal, Presentation and canonical Bible/dictionary content remain unchanged.
+See FOT_PHASE7_DICTIONARY.md and FOT_CONTENT_ROADMAP.md for evidence, tests and
+remaining Windows baseline SQLite errors. No push, merge or deployment.
+
+# Presentation Control Center v133 — review update (2026-12-21)
+
+The attached owner development task reopens manual structured Hymnal editing while retaining JSON import and existing encryption. This supersedes the historical manual-only/paused-editor scope below for this review increment. Implemented on separate `codex/fot-presentation-control-center` worktree: top Schedule/Preview/Live, bottom library/selection, explicit ordered hymn parts with repeats and import/export, Bible chapters/ranges/Select All, lesson section selection, and local/YouTube media Preview/Live. No content database changes, private collection publication, merge or deployment. See [FOT_CONTROL_CENTER_REVIEW.md](FOT_CONTROL_CENTER_REVIEW.md) for tests, Windows commands, session-only storage and physical-monitor limitations.
+
+# Presentation display routing — owner requirement (2026-12-21)
+
+The Presentation Control Center must support dual-monitor worship projection. On supported desktop browsers, detect secondary displays when permissions are granted, and offer an operator-initiated separate Live browser window with placement/fullscreen on the secondary display where supported. Browser window-management APIs, popup blocking and permissions vary: do not promise silent automatic positioning without permission. Keep operator controls and private preview on Monitor 1; only Live output on Monitor 2. Provide explicit Auto Detect / Second Monitor / Single Screen choices, plus a manual Move/Fullscreen fallback. Support single-monitor presentation without a second display. Preview and Live must be independent; editing Preview must not change Live until Go Live. Closing/disconnecting the secondary display must not expose private operator controls. Preserve performance and offline compatibility. No merge without owner review.
+
+# Owner decision — Presentation first; Hymnal lyrics paused (2026-12-21)
+
+ACTIVE SCOPE: Build the Foundation of Truth Presentation Control Center: Bible selection by reference and range, Lessons, Media, service schedule, separate Preview and Live, language fixed at insertion, and selectable standby screens (logo, God Bless, Happy Birthday, custom message). Hymnal is now **manual text entry or paste only when needed**. No further hymn lyric imports, English/Cebuano catalog expansion, SQLite hymn migration, automatic chorus parsing, or encrypted-hymnal development in the active phase. Existing experimental v132 Hymnal code is retained on the review branch only, not promoted as the new product requirement. Earlier Hymnal roadmap sections below are HISTORICAL/DEFERRED and superseded by this decision. Do not merge or deploy without owner approval.
+
+# Owner-protected Cebuano Hymnal — 2026-12-21
+
+Require password-unlocked, authenticated encryption of the owner's 254 private Cebuano hymn texts for online HTTPS and offline desktop operation. Never publish plaintext lyrics, passwords, or keys in GitHub Pages/repository, even behind a UI lock. Locking must clear active decrypted lyrics and projection; encrypted package may be cached for offline use. Implement only after review of `FOT_PROTECTED_HYMNAL_SECURITY.md`, browser compatibility, cryptographic test vectors and owner acceptance. English public-domain hymns remain independently accessible. Password recovery and device revocation are not promised without separate design.
+
+# Permanent Hymnal SQLite authority — 2026-12-21
+
+Both English and Cebuano/Bisaya hymn collections must be persisted in the FOT SQLite content master, with original hymn numbers, language, stanza/chorus ordering, provenance, and rights metadata. Public browser builds receive deterministic lazy exports only; do not use JS catalogs as independent authoring authorities. The owner's 254 Cebuano lyrics remain private pending redistribution rights. English starter titles are metadata only until verified original lyrics are imported. Shared Presentation Engine consumes approved hymn records through one adapter. No merge/deployment without owner review.
+
+# FOT v132 media and hymnal review — 2026-12-21
+
+The media player, isolated preview, catalog validation, and multilingual hymnal metadata/rights gate are on `chatgpt/fot-v132-media-player`. GitHub CI passed at `86e69812`. See `FOT_MEDIA_PLAYER_REVIEW.md` and `FOT_HYMNAL_ROADMAP.md`. The owner's existing Bisaya hymnal is awaiting source upload and copyright review; do not import lyrics yet. Next: separate SQLite v3 candidate migration and round-trip tests, then owner browser review. Preserve 340 KiB startup budget, file://, existing Bible content, and no merge/deployment before approval.
+
 # FOT shared presentation engine review — increment 5 (2026-12-21)
 
 Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
@@ -1073,13 +1108,15 @@ Not built yet. Owner wants both dates, merged into one row.
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
 - All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.
 
-## v99: approved baseline restoration (owner scope, 2026-12-20)
-
-Restore the application from approved v87 (`a167aecc82943155b3c226380569873f5ce9cb19`). Retain only five global themes with saved preferences, the Back button at the right of the lesson header, removal of My Notes, and removal of Bookmarks. Keep all original prophecy rendering/layout/navigation unchanged. Preserve all 285 lessons, Scripture, word studies, illustrations, typography, languages and doctrine. No accounts or login. No additional features from the future roadmap.
-
-Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; push only that branch. No merge to main without owner testing and approval. Verification and static/offline details are in THEME_PROPHECY_DEVELOPMENT.md and PERFORMANCE_RESULTS.md. Earlier notes about origin labels, grouping or floating lists no longer describe current behavior.
-
-## PDF content expansion — paused by owner (2026-12-20)
-
-See [PDF_CONTENT_PROGRESS.md](PDF_CONTENT_PROGRESS.md) for the complete handoff, 228-note inventory, all four PDF sources, completed survey and lesson changes, and remaining review tasks. Resume on chatgpt/encyclopedia-content-expansion. Review all source pages systematically, consolidate overlaps, validate and translate before release. Study Notes belong in the existing verse information panel with Show/Hide, collapsed by default. Keep Codex application development separate. No merge or deployment without owner approval.
-
+#…10848 tokens truncated…r') && !target?.matches(':hover')) hide();
+       }, 250);
+     }
+   });
+   document.addEventListener('click',hide,true);
+   document.addEventListener('scroll',hide,true);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+   if (typeof window !== 'undefined') {
+     window.addEventListener('hashchange',hide);
+     window.addEventListener('resize',hide);
+   }
+ })();

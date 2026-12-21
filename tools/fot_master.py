@@ -18,6 +18,7 @@ import sqlite3
 import tempfile
 
 import fot_db as audit
+import fot_dictionary as dictionary
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "fot_schema_v2.sql"
@@ -81,6 +82,7 @@ def validate(db, baseline=False):
     ids = [r[0] for r in db.execute("SELECT strong_id FROM lexeme")]
     order = [r[0] for r in db.execute("SELECT strong_id FROM strong_find_order ORDER BY ordinal")]
     audit.require(len(ids) == len(set(ids)) and set(ids) == set(order), "Strong's order/entry mismatch")
+    audit.validate_inventory(db)
     if baseline:
         expected = {"lexeme":14197, "dictionary_entry":61200}
         for table, n in expected.items():
@@ -88,7 +90,6 @@ def validate(db, baseline=False):
         for kind, n in [("mysword",19671),("tsk",376389)]:
             audit.require(db.execute("SELECT count(*) FROM cross_reference WHERE kind=?", (kind,)).fetchone() == (n,),
                           f"Incomplete {kind} links")
-        audit.require(len(source_paths(db)) == 441, "Incomplete asset inventory")
     print("Master SQLite integrity and foreign keys: OK")
 
 
@@ -159,7 +160,7 @@ def migrate(candidate, dest):
                 dst.executemany("INSERT INTO cross_reference VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                                 ((asset_ids[path], row[1], group, *row[2:]) for row,group in zip(old,groups)))
             validate(dst,baseline=True)
-        os.link(temp,dest)
+        audit.publish_database(temp,dest)
     finally:
         temp.unlink(missing_ok=True)
     print(f"Audit bytes: {candidate.stat().st_size:,}; compact master bytes: {dest.stat().st_size:,}")
@@ -304,13 +305,19 @@ def export(master,dest,root):
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
-        for path in audit.git(root,"ls-files","-z","--","index.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","tests","PLAN.md").decode("utf-8").split("\0"):
+        for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","tests","PLAN.md").decode("utf-8").split("\0"):
             if not path:
                 continue
             src,out = root/path,stage/path
             audit.require(src.resolve().is_relative_to(root) and not src.is_symlink(),f"Unsafe shell asset: {path}")
             out.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(src,out)
+        # This index is derived from the master, never copied from an independent
+        # authoring catalog. It is outside the historical data-asset inventory.
+        with closing(audit.connect_readonly(master)) as db:
+            out = stage / dictionary.INDEX_PATH
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(dictionary.render(db))
         audit.require((stage/"index.html").exists(),"Missing browser shell")
         audit.require(not dest.exists(),f"Destination appeared: {dest}")
         stage.rename(dest)
@@ -347,7 +354,9 @@ def verify_generated(candidate,generated):
         plan = roots["data/reading-plan.js"]["READING_PLAN_52"]
         audit.require(src.execute("SELECT * FROM reading_assignment ORDER BY week,weekday").fetchall()
                       == audit.reading_rows(plan,decoded["aliases"],canonical),"Reading schedule changed")
-    print("All 441 generated assets match the audit's decoded content and source credits.")
+        audit.require((generated/dictionary.INDEX_PATH).read_bytes() == dictionary.render(src),
+                      "Derived dictionary search index differs from canonical records")
+    print(f"All {len(paths)} generated assets match the audit's decoded content and source credits.")
 
 
 def main():

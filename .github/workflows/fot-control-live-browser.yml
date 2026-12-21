@@ -1,0 +1,28 @@
+name: FOT Presentation Live browser review
+on:
+  push:
+    branches:
+      - chatgpt/fot-v132-media-player
+    paths:
+      - 'js/fot-control-center.js'
+      - 'js/fot-service-schedule.js'
+      - 'fot-live.html'
+      - 'tests/fot-control-live-browser.mjs'
+      - '.github/workflows/fot-control-live-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Operator to Live window browser test
+        run: node tests/fot-control-live-browser.mjs

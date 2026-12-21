@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+const read = p => fs.readFileSync(new URL('../'+p, import.meta.url), 'utf8');
+const A = new Function('document', read('data/books.js')+'\n'+read('js/words.js')+';return {strongNo,strongLanguage,strongHtml,dictionaryNormalize,dictionaryMatches,dictionaryPage,verseAt,usedAt,wordLanguageCode,dictionaryRoute};')({addEventListener(){}});
+let index;
+vm.runInNewContext(read('js/generated/dictionary-index.js'), {BE_DICTIONARY_INDEX: rows => index = rows});
+const canonical = new Map();
+for (const file of fs.readdirSync(new URL('../data/strongs/',import.meta.url)).filter(f=>/^[HG]\d+\.js$/.test(f))) {
+  vm.runInNewContext(read('data/strongs/'+file), {BE_STRONG(key,data){for(const [n,e]of Object.entries(data)){assert.ok(!canonical.has(key[0]+n)); canonical.set(key[0]+n,e);}}});
+}
+test('all 14,197 entries have deterministic derived search metadata and verified source language', () => {
+  assert.equal(index.length,14197); assert.equal(canonical.size,14197);
+  assert.equal(new Set(index.map(r=>r[0])).size,14197);
+  const counts = {};
+  for (const row of index) {
+    const e=canonical.get(row[0]); assert.ok(e,row[0]);
+    assert.equal(row[1],e[0]); assert.equal(row[2],e[1]);
+    const text=[...e.slice(0,5),...e[5].map(r=>r[1]),...e[6].map(r=>r[0])].join('\n');
+    assert.equal(row[6],A.dictionaryNormalize(text),row[0]);
+    assert.equal(row[5],A.strongLanguage({n:row[0],def:e[4]}));
+    counts[row[5]]=(counts[row[5]]||0)+1;
+  }
+  assert.deepEqual(counts,{Hebrew:8001,Aramaic:673,Greek:5523});
+  for(const [id,lang]of [['H2','Aramaic'],['H192','Hebrew'],['H3734','Hebrew'],['H6211','Hebrew'],['G5','Greek']])assert.equal(index.find(r=>r[0]===id)[5],lang);
+});
+test('numbering gaps are explicit and no entries are invented',()=>{
+  const missing=[];
+  for(let n=1;n<=5624;n++)if(!canonical.has('G'+n))missing.push(n);
+  assert.deepEqual(missing,[2717,...Array.from({length:100},(_,i)=>3203+i)]);
+  for(let n=1;n<=8674;n++)assert.ok(canonical.has('H'+n));
+  for(const [q,id]of [['H000430','H430'],['g0026','G26'],['h 0002','H2']]){
+    assert.equal(A.strongNo(q),id);
+    assert.equal(A.dictionaryPage(index,q,'all',1).rows[0][0],id);
+  }
+  assert.equal(A.dictionaryPage(index,'G2717','all',1).total,0);
+  assert.deepEqual(Array.from(A.dictionaryPage(index,'00026','all',1).rows,r=>r[0]),['H26','G26']);
+});
+test('original words, transliteration, full definitions and all KJV translated words are searchable',()=>{
+  for(const id of ['H430','H2','G3056']){
+    const row=index.find(r=>r[0]===id), e=canonical.get(id);
+    for(const q of [e[0],e[1],e[4].slice(8,60),...e[5].map(r=>r[1]).slice(-1),...e[6].map(r=>r[0]).slice(-1)])assert.ok(A.dictionaryMatches(row,q,'all'),id+' '+q);
+    assert.ok(A.dictionaryMatches(row,A.dictionaryNormalize(e[0]),'all'));
+  }
+  assert.equal(A.dictionaryPage(index,'H2','hebrew',1).total,0);
+  assert.equal(A.dictionaryPage(index,'H2','aramaic',1).total,1);
+});
+test('pagination renders consecutive 50-record slices and clamps invalid pages',()=>{
+  const first=A.dictionaryPage(index,'','all',1),next=A.dictionaryPage(index,'','all',2),last=A.dictionaryPage(index,'','all',999999);
+  assert.equal(first.rows.length,50); assert.equal(next.rows.length,50); assert.equal(first.pages,284);
+  assert.equal(first.total,14197);assert.equal(next.rows[0][0],index[50][0]);assert.equal(last.rows.length,47);
+  assert.equal(A.dictionaryPage(index,'','all',-1).page,1);
+  assert.equal(A.dictionaryPage(index,'','all','NaN').page,1);
+  assert.equal(A.dictionaryPage(index,'zzzzzzzzzz','all',3).rows.length,0);
+  assert.equal(A.dictionaryRoute('grace','aramaic'),'#/words/find/grace/aramaic/1');
+});
+test('all Scripture connections resolve to valid canonical coordinates',()=>{
+  const books=new Function(read('data/books.js')+';return BIBLE_BOOKS;')();let count=0;
+  for(const [id,e]of canonical){
+    for(const ref of A.usedAt({at:e[7]})){assert.ok(books[ref.b-1]?.counts[ref.c-1]>=ref.v && ref.v>0,id);count++;}
+  }
+  assert.equal(count,313455);
+});
+test('complete index stays outside startup and no frozen content changes are needed',()=>{
+  assert.ok(!read('index.html').includes('js/generated/dictionary-index.js'));
+  assert.ok(!read('js/main.js').includes('loadDictionaryIndex'));
+  assert.match(read('js/words.js'),/script\.src = 'js\/generated\/dictionary-index\.js\?v='/);
+  assert.match(read('js/words.js'),/refLink\(r\)/);
+  assert.match(read('js/words.js'),/webster\(query\)/);
+});
+test('Hymnal, Presentation and all canonical Bible and dictionary content remain byte-for-byte v134',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
+  const frozen=['data','db','js/bible.js','js/presentation.js','css/presentation.css','js/fot-control-center.js','js/fot-hymnal-app.js','js/fot-hymnal.js','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js','js/fot-service-schedule.js'];
+  assert.equal(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim(),'');
+});
