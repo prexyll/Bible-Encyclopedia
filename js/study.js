@@ -34,10 +34,12 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew and Greek'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = 'term', id, at]) {
+  // Keep the legacy Study route working while displaying the complete dictionary.
+  if (tab === 'word') return viewWords(el, []);
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
   const tabs = `<nav class="seg wrap" aria-label="Study">${STUDY.map(([k, n]) => `<a href="#/study/${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`, page = h => LessonView.mount(el, h, tabs);
   const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;
