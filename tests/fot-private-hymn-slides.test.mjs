@@ -22,7 +22,7 @@ test('numbered stanzas and explicit chorus labels preserve original source text'
  vm.runInContext(read('js/fot-private-hymn-slides.js')+';globalThis.adapter=FOTPrivateHymnSlides;',context);
  const raw='1. First stanza\nSecond line\n\nCoro:\nSing together\n\n2. Second stanza\nLast line\n\nUnmarked text';
  const deck=context.adapter.build({language:'ceb',number:'254',title:'Sample',raw_body:raw});
- assert.deepEqual(deck.slides.slice(1).map(x=>x.title),['Stanza 1','Chorus / Refrain','Stanza 2','Part 4']);
+ assert.deepEqual(Array.from(deck.slides.slice(1),x=>x.title),['Stanza 1','Chorus / Refrain','Stanza 2','Part 4']);
  assert.match(deck.slides[2].html,/Coro:\nSing together/);
  assert.match(deck.slides[3].html,/2\. Second stanza\nLast line/);
 });
