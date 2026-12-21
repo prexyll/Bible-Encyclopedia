@@ -15,6 +15,8 @@ try{
   const fixture=[{language:'ceb',number:'1',title:'Local test hymn',
     raw_body:'First line\nSecond line\n\nNext stanza\nLast line'}];
   const envelope=await page.evaluate(async fixture=>FOTHymnCrypto.encrypt(Array.from({length:254},(_,i)=>({language:'ceb',number:String(i+1),title:i===0?'Local test hymn':'Test hymn '+(i+1),raw_body:i===0?fixture[0].raw_body:'Test stanza'})),'correct horse battery staple'),fixture);
+  // Simulate a disconnected church computer after loading the local app.
+  await page.context().setOffline(true);
   await page.locator('input[type=file]').setInputFiles({
     name:'encrypted-hymns.json',mimeType:'application/json',
     buffer:Buffer.from(JSON.stringify(envelope),'utf8')
@@ -47,5 +49,5 @@ try{
   await page.getByText('Cebuano hymns locked when this tab was hidden.').waitFor();
   assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
   assert.deepEqual(errors,[]);
-  console.log('PASS local hymn import, English starter, shared presentation and preserved stanza line breaks');
+  console.log('PASS offline encrypted hymn unlock, wrong password, relock, and shared presentation');
 }finally{await browser.close();}
