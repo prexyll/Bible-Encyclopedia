@@ -75,7 +75,7 @@ test('feast dates use existing fixed calendar records and leap-year Purim',()=>{
 });
 test('calculators are reachable from Calendar and lessons, lazy and offline',()=>{
   const html=read('index.html'),core=read('js/core.js'),main=read('js/main.js'),sw=read('sw.js');
-  assert.match(html,/<template id="later">[\s\S]*js\/calendar-tools\.js\?v=138/);
+  assert.match(html,/<template id="later">[\s\S]*js\/calendar-tools\.js\?v=139/);
   assert.match(core,/calendarTools: \['js\/calendar-tools\.js'\]/);
   assert.match(main,/'calendar-tools': \(\) => \['calendarTools'\]/);
   assert.match(read('js/study.js'),/href="#\/calendar-tools"/);
@@ -90,4 +90,13 @@ test('fixed Hebrew day/year agrees with independent Intl calculations across 190
     const calculated=c('gregorian',y,m,15).hebrew;
     assert.ok(calculated.startsWith(parts.day+' ')&&calculated.endsWith(' '+parts.year+' AM'),y+'-'+m);
   }
+});
+
+test('direct Jewish hour converter gives modern AM/PM and distinguishes noon and midnight',()=>{
+  assert.deepEqual(tools.equivalentHour('06:00','18:00',9),{label:'9th hour',approximate:'3:00 PM',start:'2:00 PM',end:'3:00 PM'});
+  assert.equal(tools.equivalentHour('06:00','18:00',3).approximate,'9:00 AM');
+  assert.equal(tools.equivalentHour('06:00','18:00',6).approximate,'12:00 PM');
+  assert.equal(tools.equivalentHour('05:00','19:00',9).approximate,'3:30 PM');
+  assert.equal(tools.ampm('00:00 (+1 day)'),'12:00 AM (+1 day)');
+  assert.throws(()=>tools.equivalentHour('06:00','18:00',0));
 });

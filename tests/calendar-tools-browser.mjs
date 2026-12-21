@@ -20,7 +20,10 @@ try{
   assert.match(await page.locator('#ct-date-result').innerText(),/14 October AD 1582/);
   await page.locator('a[href="#/calendar-tools/hours"]').click();
   assert.equal(await page.locator('#ct-hours-result tbody tr').count(),16);
-  assert.match(await page.locator('#ct-hours-result').innerText(),/09:00/);
+  assert.match(await page.locator('#ct-hours-result .big').innerText(),/3:00 PM/);
+  await page.locator('#ct-hours [name=hour]').selectOption('3');
+  assert.match(await page.locator('#ct-hours-result .big').innerText(),/9:00 AM/);
+  await page.locator('#ct-hours [name=hour]').selectOption('9');
   await fs.mkdir(output,{recursive:true});await page.screenshot({path:path.join(output,'phase8b-hours-desktop.png')});
   await page.locator('#ct-hours [name=scheme]').selectOption('3');
   assert.equal(await page.locator('#ct-hours-result tbody tr').count(),15);

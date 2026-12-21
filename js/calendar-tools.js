@@ -58,6 +58,19 @@ const FOTCalendarTools = (() => {
     const rounded=Math.round(value), day=Math.floor(rounded/1440), n=((rounded%1440)+1440)%1440;
     return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(day?' (+1 day)':'');
   }
+  // Preserve the calculation engine's 24-hour format; show a familiar 12-hour clock in the UI.
+  function ampm(value) {
+    const match=/^(\d{2}):(\d{2})( \(\+1 day\))?$/.exec(value);
+    if (!match) throw Error('Invalid clock time.');
+    const hour=Number(match[1]), minute=match[2];
+    return (hour%12||12)+':'+minute+' '+(hour<12?'AM':'PM')+(match[3]||'');
+  }
+  const ordinal=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
+  function equivalentHour(sunrise,sunset,value) {
+    const hour=integer(value,1,12,'Jewish daylight hour');
+    const interval=timekeeping(sunrise,sunset).hours[hour-1];
+    return {label:ordinal(hour)+' hour',approximate:ampm(interval.end),start:ampm(interval.start),end:ampm(interval.end)};
+  }
   function timekeeping(sunrise,sunset,scheme='4') {
     const rise=minutes(sunrise),set=minutes(sunset);
     if(set<=rise) throw Error('Sunset must be later than sunrise on the same day.');
@@ -80,7 +93,7 @@ const FOTCalendarTools = (() => {
     const y=integer(value,5661,5860,'Hebrew year');
     return Cal.feastsOf(y).sort((a,b)=>a.jdn-b.jdn).map(f=>({name:f.name,date:labelDate(Cal.jdnToGreg(f.jdn)),weekday:days[Cal.weekday(f.jdn)],hebrew:f.hd+' '+f.hm,days:f.days,lev:f.lev}));
   }
-  return {convert,yearSpan,shiftYear,timekeeping,duration,feastDates,months,year,clock};
+  return {convert,yearSpan,shiftYear,timekeeping,duration,feastDates,months,year,clock,ampm,equivalentHour,ordinal};
 })();
 
 function viewCalendarTools(el,[requested='date']) {
@@ -101,7 +114,7 @@ function viewCalendarTools(el,[requested='date']) {
   if(active==='date')body='<h2>Calendar date conversion</h2><p class="hint">Select proleptic Julian or Gregorian rules explicitly, even before their historical adoption. Hebrew results use the modern fixed calendar only (1900–2100); Hebrew dates begin the previous evening at sunset.</p>'+
     form('ct-date',select('calendar','Input calendar',[['gregorian','Gregorian'],['julian','Julian'],['hebrew','Hebrew (fixed)']])+num('y','Year',defaultYear,1,9999)+era('era')+select('m','Month',FOTCalendarTools.months.map((x,i)=>[i+1,x]))+num('d','Day',now.getDate(),1,31)+button)+link(18,'Study calendar calculations');
   if(active==='hours')body='<h2>Daylight hours and night watches</h2><p class="hint">Choose sunrise and sunset for your example. Twelve seasonal daylight hours are shown as intervals; the end of the third, sixth and ninth hours is a useful approximate teaching convention. Night watches divide the night separately. The next sunrise is assumed to be at the same clock time.</p>'+
-    form('ct-hours','<label>Sunrise<input name="rise" type="time" value="06:00" required></label><label>Sunset<input name="set" type="time" value="18:00" required></label>'+select('scheme','Night watch arrangement',[['4','Four watches (Mark 13:35)'],['3','Three watches (Old Testament illustration)']])+button)+link(14,'Study Jewish hours')+link(15,'Study Jewish night watches')+link(16,'Study Roman timekeeping');
+    form('ct-hours','<label>Sunrise<input name="rise" type="time" value="06:00" required></label><label>Sunset<input name="set" type="time" value="18:00" required></label>'+select('hour','Jewish daylight hour',Array.from({length:12},(_,i)=>[i+1,FOTCalendarTools.ordinal(i+1)+' hour']))+select('scheme','Night watch arrangement',[['4','Four watches (Mark 13:35)'],['3','Three watches (Old Testament illustration)']])+button)+link(14,'Study Jewish hours')+link(15,'Study Jewish night watches')+link(16,'Study Roman timekeeping');
   if(active==='era')body='<h2>Count years across BC and AD</h2><p class="hint">There is no historical year zero. This compares year numbers, not exact elapsed dates. It does not establish a date for any Bible event.</p>'+
     form('ct-span',num('a','From year',444,1,9999)+era('ae','BC')+num('b','To year',33,1,9999)+era('be')+button)+
     '<h2>Add or subtract years</h2>'+form('ct-shift',num('y','Start year',1,1,9999)+era('era','BC')+num('offset','Signed year offset',1,-9999,9999)+button)+link(18,'Study calendar calculations');
@@ -142,10 +155,13 @@ function viewCalendarTools(el,[requested='date']) {
     fields.y.addEventListener('input',()=>{if(fields.calendar.value==='hebrew'){refreshMonths();b.run();}});
     b.run();
   }
-  if(active==='hours')bind('ct-hours',v=>{const a=FOTCalendarTools.timekeeping(v.rise,v.set,v.scheme);
-    const rows=x=>x.map(o=>[o.name,o.start,o.end]);
-    return '<h3>Daylight hours · '+fmt(a.hourLength)+' minutes each</h3>'+table(['Hour','Starts','Ends'],rows(a.hours))+
+  if(active==='hours'){
+    el.querySelector('#ct-hours [name=hour]').value='9';
+    bind('ct-hours',v=>{const a=FOTCalendarTools.timekeeping(v.rise,v.set,v.scheme), h=FOTCalendarTools.equivalentHour(v.rise,v.set,v.hour);
+    const rows=x=>x.map(o=>[o.name,FOTCalendarTools.ampm(o.start),FOTCalendarTools.ampm(o.end)]);
+    return '<section class="today"><p>'+esc(h.label)+' (approximate modern time)</p><p class="big">'+esc(h.approximate)+'</p><p class="hint">Daylight interval: '+esc(h.start)+' – '+esc(h.end)+'. The displayed equivalent uses the end of the numbered hour.</p></section><h3>Daylight hours · '+fmt(a.hourLength)+' minutes each</h3>'+table(['Hour','Starts','Ends'],rows(a.hours))+
       '<h3>Night watches · '+fmt(a.watchLength)+' minutes each</h3>'+table(['Watch','Starts','Ends'],rows(a.watches))+'<p class="hint">Clock values are rounded to the nearest minute; historical times were approximate.</p>';});
+  }
   if(active==='era'){
     bind('ct-span',v=>{const r=FOTCalendarTools.yearSpan(v.a,v.ae,v.b,v.be);return dl([['From',r.start],['To',r.end],['Year difference',r.difference],['Direction',r.direction]]);});
     bind('ct-shift',v=>dl([['Result',FOTCalendarTools.shiftYear(v.y,v.era,v.offset)]]));
