@@ -1,3 +1,7 @@
+# Owner-confirmed continuation after current system work — 2026-12-21
+
+The owner reconfirmed the original post-calendar content roadmap. **Next after current Codex development, fixes, testing and owner approval: Phase 7 — Complete Hebrew, Greek and Aramaic Dictionary**, then Phases 8–14 in their original order. See [FOT_CONTENT_ROADMAP.md](FOT_CONTENT_ROADMAP.md) for the ordered checklist and full detailed scope. Phase 6 is complete; Phases 7–13 remain pending and Phase 14 is ongoing. Use the verified SQLite structure and shared teaching/presentation engines, Fundamental Baptist doctrine and KJV. Do not interrupt current system work or begin content implementation in this documentation change. Preserve older development records below.
+
 # FOT shared presentation engine review — increment 5 (2026-12-21)
 
 Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
