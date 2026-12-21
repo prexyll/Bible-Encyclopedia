@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-globalThis.crypto=webcrypto;
+if (!globalThis.crypto?.subtle) Object.defineProperty(globalThis,'crypto',{value:webcrypto,configurable:true});
 const crypto=require('../js/fot-hymn-crypto.js');
 const records=Array.from({length:254},(_,i)=>({language:'ceb',number:String(i+1),title:'Sample '+(i+1),raw_body:'Private text '+(i+1)}));
 test('encrypted hymnal round trips without plaintext leakage',async()=>{
