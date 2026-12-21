@@ -6,11 +6,12 @@ import argparse
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 
 def export(db_path: Path, output: Path):
     if not db_path.is_file() or output.exists():
         raise ValueError("Database missing or export destination already exists")
-    with sqlite3.connect(f"file:{db_path.resolve().as_posix()}?mode=ro",uri=True) as db:
+    with closing(sqlite3.connect(f"file:{db_path.resolve().as_posix()}?mode=ro",uri=True)) as db:
         if db.execute("PRAGMA user_version").fetchone()[0] != 3:
             raise ValueError("Expected FOT schema v3")
         records=[]

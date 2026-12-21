@@ -7,11 +7,12 @@ import argparse
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 
 def export_private(database: Path, output: Path):
     if not database.is_file() or output.exists():
         raise ValueError("Missing database or destination already exists")
-    with sqlite3.connect(f"file:{database.resolve().as_posix()}?mode=ro",uri=True) as db:
+    with closing(sqlite3.connect(f"file:{database.resolve().as_posix()}?mode=ro",uri=True)) as db:
         if db.execute("PRAGMA user_version").fetchone()[0]!=3:
             raise ValueError("Expected schema-v3 database")
         rows=db.execute("""SELECT h.language,h.number,h.title,h.rights,

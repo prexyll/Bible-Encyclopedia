@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +14,7 @@ class PrivateExportTests(unittest.TestCase):
     def test_private_sqlite_roundtrip_all_254_original_texts(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp); dbfile=base/"candidate.sqlite"; source=base/"source.json"; result=base/"export.json"
-            with sqlite3.connect(dbfile) as db:
+            with closing(sqlite3.connect(dbfile)) as db, db:
                 db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text(encoding="utf-8"))
                 db.execute("PRAGMA user_version=3")
             originals=[{"language":"ceb","number":str(i),"title":f"Title {i}",

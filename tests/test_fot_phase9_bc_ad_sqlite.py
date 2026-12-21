@@ -31,7 +31,7 @@ class Phase9Tests(unittest.TestCase):
                 self.assertEqual(db.execute("PRAGMA integrity_check").fetchall(),[("ok",)])
                 self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(),[])
                 self.assertEqual(db.execute("SELECT count(*) FROM bc_ad_lesson").fetchone(),(9,))
-                self.assertEqual(phase9.render(db),(ROOT/"data/bc-ad-lessons.js").read_bytes())
+                self.assertEqual(phase9.render(db),(ROOT/"data/bc-ad-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
             with self.assertRaises(ValueError): phase9.migrate(src,dest)
 
     def test_wrong_version_leaves_no_output(self):

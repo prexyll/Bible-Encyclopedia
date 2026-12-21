@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,7 @@ class PrivateCebuanoImportTests(unittest.TestCase):
     def test_254_records_preserved_and_public_export_excludes_private_lyrics(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp); dbfile=base/"candidate.sqlite"; source=base/"private.json"
-            with sqlite3.connect(dbfile) as db:
+            with closing(sqlite3.connect(dbfile)) as db, db:
                 db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text())
                 db.execute("PRAGMA user_version=3")
             records=[{"language":"ceb","number":str(i),"title":f"Hymn {i}",
@@ -21,7 +22,7 @@ class PrivateCebuanoImportTests(unittest.TestCase):
             source.write_text(json.dumps(records),encoding="utf-8")
             self.assertEqual(import_private(dbfile,source),254)
             self.assertEqual(import_private(dbfile,source),254)
-            with sqlite3.connect(dbfile) as db:
+            with closing(sqlite3.connect(dbfile)) as db, db:
                 self.assertEqual(db.execute("SELECT count(*) FROM hymn WHERE language='ceb'").fetchone()[0],254)
                 self.assertEqual(db.execute("SELECT count(*) FROM hymn_part").fetchone()[0],0)
                 self.assertEqual(db.execute("SELECT raw_body FROM hymn_private_source WHERE number='254'").fetchone()[0],"Verse 254\nChorus 254")
@@ -34,7 +35,7 @@ class PrivateCebuanoImportTests(unittest.TestCase):
     def test_rejects_missing_number(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);dbfile=base/"candidate.sqlite";source=base/"bad.json"
-            with sqlite3.connect(dbfile) as db:
+            with closing(sqlite3.connect(dbfile)) as db, db:
                 db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text())
                 db.execute("PRAGMA user_version=3")
             source.write_text(json.dumps([{"language":"ceb","number":"1","title":"A","raw_body":"Text"}]*254))
