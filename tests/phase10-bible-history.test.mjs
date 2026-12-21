@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=JSON.parse(read('data/bible-history-lessons.js').split('const FOT_BIBLE_HISTORY_LESSONS = ')[1].trim().slice(0,-1));
+test('fourteen SQL-generated lessons have sources, KJV references, sections and charts',()=>{
+  assert.deepEqual(data.map(x=>x.id),Array.from({length:14},(_,i)=>i+1));
+  const books=JSON.parse(read('data/books.js').split('=')[1].trim().slice(0,-1));
+  for(const lesson of data){
+    assert.ok(lesson.sections.length>=3 && lesson.chart.length>=2 && lesson.sources.length>=1);
+    for(const r of lesson.refs){
+      const m=r.match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);
+      assert.ok(m,r);
+      const b=books.find(b=>b.KJV===m[1]);
+      assert.ok(b && +m[3]>0 && +(m[4]||m[3])<=b.counts[+m[2]-1],r);
+    }
+  }
+});
+test('overview and details render with KJV, static charts, sources and next/previous links',()=>{
+  const ctx=vm.createContext({FOT_BIBLE_HISTORY_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,LessonView:{passages:(r,o)=>{assert.equal(o.edition,'KJV');return r.join(';')}},fillVerses:()=>{}});
+  vm.runInContext(read('js/bible-history-lessons.js'),ctx);
+  const el={};ctx.viewBibleHistoryLessons(el,[]);
+  function assertStaticChart(html, rows){
+    const chart=html.match(/<table class="bible-history-chart"[\s\S]*?<\/table>/)?.[0];
+    assert.ok(chart);
+    assert.equal((chart.match(/<th scope="row"/g)||[]).length,rows.length);
+    assert.doesNotMatch(chart,/<a\b|<button\b|class="cards?"|tabindex=|onclick=|cursor:pointer/);
+    assert.doesNotMatch(chart,/background:|border-radius:/);
+  }
+  assertStaticChart(el.innerHTML,data[12].chart);
+  for(let i=1;i<=14;i++)assert.ok(el.innerHTML.includes('#/bible-history/'+i+'"'));
+  for(let i=1;i<=14;i++){
+    ctx.viewBibleHistoryLessons(el,[String(i)]);
+    assertStaticChart(el.innerHTML,data[i-1].chart);
+    assert.ok(el.innerHTML.includes(data[i-1].title));
+    assert.ok(el.innerHTML.includes('KJV study passages'));
+    assert.ok(el.innerHTML.includes('Historical sources'));
+
+  }
+});
+test('Study menu and offline assets are wired',()=>{
+  assert.match(read('js/study.js'),/\['bible-history', 'History of the Bible'\]/);
+  assert.match(read('js/main.js'),/p\[1\] === 'bible-history' \? \['bibleHistory'\]/);
+  assert.match(read('js/core.js'),/bibleHistory: \['data\/bible-history-lessons.js', 'js\/bible-history-lessons.js'\]/);
+  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bible-history-lessons.js\?v=142[\s\S]*js\/bible-history-lessons.js\?v=142/);
+  assert.equal(read('sw.js').match(/'bible-history-lessons'/g).length,2);
+});

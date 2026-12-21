@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 const base='9a12a3e99fdaada99312a2bae87cc6dbe14b96f6';
 test('v99 data, prophecy system, artwork, typography and palettes are preserved (lesson markup checked separately)',()=>{
   const changed=execFileSync('git',['diff','--name-only',base,'--','db','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).sort();
-  assert.deepEqual(changed,['data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'].sort());
+  assert.deepEqual(changed,['data/bible-history-lessons.js','data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'].sort());
   // The owner-authorized theology refactor is tested against exact v128 output for all lessons in lesson-renderer-parity.test.mjs.
   for(const f of ['js/timeline.js','js/prophecy.js','js/art.js','js/scenes.js','css/themes.css'])
     assert.equal(fs.readFileSync(f,'utf8').replaceAll('\r\n','\n'),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}).replaceAll('\r\n','\n'),f);

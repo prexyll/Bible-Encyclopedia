@@ -66,13 +66,16 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in (2, 3, 4), "Expected FOT schema-v2, v3 or v4 master")
+    audit.require(version in (2, 3, 4, 5), "Expected FOT schema-v2 through v5 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
-    if version == 4:
+    if version >= 4:
         from fot_phase9_bc_ad_sqlite import validate as validate_bc_ad
         validate_bc_ad(db)
+    if version == 5:
+        from fot_phase10_bible_history_sqlite import validate as validate_bible_history
+        validate_bible_history(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -318,10 +321,16 @@ def export(master,dest,root):
                 out.parent.mkdir(parents=True,exist_ok=True)
                 out.write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
-            if version == 4:
+            if version >= 4:
                 from fot_phase9_bc_ad_sqlite import render as render_bc_ad
                 raw = render_bc_ad(db)
                 path = "data/bc-ad-lessons.js"
+                (stage/path).write_bytes(raw)
+                manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version == 5:
+                from fot_phase10_bible_history_sqlite import render as render_bible_history
+                raw = render_bible_history(db)
+                path = "data/bible-history-lessons.js"
                 (stage/path).write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
