@@ -1,3 +1,7 @@
+# FOT v132 media and hymnal review — 2026-12-21
+
+The media player, isolated preview, catalog validation, and multilingual hymnal metadata/rights gate are on `chatgpt/fot-v132-media-player`. GitHub CI passed at `86e69812`. See `FOT_MEDIA_PLAYER_REVIEW.md` and `FOT_HYMNAL_ROADMAP.md`. The owner's existing Bisaya hymnal is awaiting source upload and copyright review; do not import lyrics yet. Next: separate SQLite v3 candidate migration and round-trip tests, then owner browser review. Preserve 340 KiB startup budget, file://, existing Bible content, and no merge/deployment before approval.
+
 # FOT shared presentation engine review — increment 5 (2026-12-21)
 
 Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
