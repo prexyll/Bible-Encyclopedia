@@ -14,7 +14,7 @@ function viewFOTHymnal(el) {
   const privateSelect=document.createElement('select');privateSelect.setAttribute('aria-label','Choose private hymn');
   const privatePresent=document.createElement('button');privatePresent.type='button';privatePresent.textContent='Present selected private hymn';
   privateSection.append(privateTitle,privateSelect,privatePresent);privateSection.hidden=true;
-  page.append(heading,manual,note,input,password,unlock,lock,status,stage,privateSection);el.append(page);
+  page.append(heading,manual,note,input,password,unlock,lock,status,stage,privateSection);el.replaceChildren(page);
   const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
   let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false,launchRevision=0;
   const show=records=>{mounted?.dispose();mounted=FOTHymnalView.mount(stage,records);};
