@@ -12,8 +12,9 @@ test('private hymn uses shared slide model and preserves original line breaks',(
  const record={language:'ceb',number:'12',title:'Sample',raw_body:'Line 1\nLine 2\n\nRefrain\nLine 4'};
  const deck=context.adapter.build(record);
  assert.equal(deck.partCount,2);
- assert.equal(deck.slides[1].body,'Line 1\nLine 2');
- assert.equal(deck.slides[2].body,'Refrain\nLine 4');
+ assert.match(deck.slides[1].html,/white-space:pre-wrap/);
+ assert.match(deck.slides[1].html,/Line 1\nLine 2/);
+ assert.match(deck.slides[2].html,/Refrain\nLine 4/);
  assert.equal(context.adapter.build({...record,number:'255'}),null);
 });
 test('private hymn presentation is user initiated and loaded lazily',()=>{
