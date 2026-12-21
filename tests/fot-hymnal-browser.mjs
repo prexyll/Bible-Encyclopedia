@@ -31,8 +31,14 @@ try{
   assert.match(await paper.innerText(),/First line\nSecond line/);
   await page.locator('[data-present-next]').click();
   assert.match(await paper.innerText(),/Next stanza\nLast line/);
-  await page.locator('[data-present-close]').click();
+  await page.getByRole('button',{name:'Lock Cebuano'}).click();
   assert.ok(await page.locator('#presentation-overlay').isHidden());
+  assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
+  assert.ok(await page.locator('button').filter({hasText:'Present selected private hymn'}).isHidden());
+  await page.locator('input[type=password]').fill('incorrect password value');
+  await page.getByRole('button',{name:'Unlock Cebuano'}).click();
+  await page.getByText(/Unlock failed:/).waitFor();
+  assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
   assert.deepEqual(errors,[]);
   console.log('PASS local hymn import, English starter, shared presentation and preserved stanza line breaks');
 }finally{await browser.close();}
