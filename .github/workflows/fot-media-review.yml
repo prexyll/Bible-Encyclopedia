@@ -25,3 +25,6 @@ jobs:
 
       - name: SQLite v3 candidate schema checks
         run: python3 -m unittest discover -s tests -p 'test_fot_schema_v3.py' && python3 -m unittest discover -s tests -p 'test_fot_v3_candidate.py' && python3 -m unittest discover -s tests -p 'test_fot_english_hymn_sqlite.py' && python3 -m unittest discover -s tests -p 'test_fot_hymn_export.py' && python3 -m unittest discover -s tests -p 'test_fot_private_cebuano_import.py' && python3 -m unittest discover -s tests -p 'test_fot_private_hymn_export.py' && python3 -m unittest discover -s tests -p 'test_fot_public_asset_guard.py'
+
+      - name: Reject accidental private Hymnal files in public app tree
+        run: python3 tools/fot_public_asset_guard.py --public-root data
