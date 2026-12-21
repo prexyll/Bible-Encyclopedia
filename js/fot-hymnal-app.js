@@ -2,7 +2,7 @@
 function viewFOTHymnal(el) {
   const page=document.createElement('div');page.className='page';
   const heading=document.createElement('h1');heading.textContent='Hymnal · English / Bisaya';
-  const note=document.createElement('p');note.textContent='English titles are public. Cebuano lyrics require your encrypted hymnal file and password. No files are uploaded.';
+  const note=document.createElement('p');note.textContent='English titles are public. Cebuano lyrics require your password. The app can read a published encrypted package, or you can select your own encrypted file. No password is uploaded.';
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label','Choose encrypted Cebuano hymnal');
   const password=document.createElement('input');password.type='password';password.autocomplete='off';password.placeholder='Hymnal password';password.setAttribute('aria-label','Cebuano hymnal password');
   const unlock=document.createElement('button');unlock.type='button';unlock.textContent='Unlock Cebuano';
@@ -25,15 +25,26 @@ function viewFOTHymnal(el) {
     password.value='';lock.disabled=true;show(english);
   };
   show(english);
-  status.textContent='Cebuano lyrics locked. Choose an encrypted package to unlock.';
+  status.textContent='Cebuano lyrics locked. Enter password for hosted encrypted package, or choose a local encrypted file.';
   unlock.onclick=async()=>{
     const file=input.files?.[0],attempt=++revision;
-    if(!file||file.size>10*1024*1024){status.textContent='Choose an encrypted file under 10 MB.';return;}
+    if(file&&file.size>10*1024*1024){status.textContent='Encrypted file exceeds 10 MB.';return;}
     const secret=password.value;password.value='';
     if(!secret){status.textContent='Enter your password.';return;}
     unlock.disabled=true;
     try{
-      const envelope=JSON.parse(await file.text());
+      let payload;
+      if(file){payload=await file.text();}
+      else {
+        // Optional encrypted-only static asset. A missing file is not an error until unlock is requested.
+        const response=await fetch('data/private/fot-cebuano-encrypted.json',{cache:'no-store'});
+        if(!response.ok)throw Error('No hosted encrypted package yet. Choose your encrypted file instead.');
+        const size=Number(response.headers.get('content-length')||0);
+        if(size>10*1024*1024)throw Error('Hosted encrypted package is too large.');
+        payload=await response.text();
+        if(payload.length>10*1024*1024)throw Error('Hosted encrypted package is too large.');
+      }
+      const envelope=JSON.parse(payload);
       if(!envelope||envelope.format!=='fot-ceb-hymns')throw Error('An encrypted hymnal package is required.');
       const records=await FOTHymnCrypto.decrypt(envelope,secret);
       if(disposed||attempt!==revision)return;
