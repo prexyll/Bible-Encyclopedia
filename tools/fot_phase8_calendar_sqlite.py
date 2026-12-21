@@ -59,19 +59,24 @@ def migrate(source, destination, data):
                 raise ValueError("Candidate foreign key check failed")
     print("New Phase 8 SQLite candidate created:",destination)
 
+def render(db):
+    """Deterministic browser asset derived only from normalized SQLite rows."""
+    if db.execute("PRAGMA user_version").fetchone()[0] != 3:
+        raise ValueError("Expected Phase 8 schema-v3 candidate")
+    rows=[]
+    for ident,title,hist,bible in db.execute("SELECT * FROM calendar_lesson ORDER BY id"):
+        refs=[r for r, in db.execute("SELECT reference FROM calendar_lesson_reference WHERE lesson_id=? ORDER BY ordinal",(ident,))]
+        rows.append(dict(id=ident,title=title,history=hist,bible=bible,refs="; ".join(refs)))
+    if [x["id"] for x in rows]!=list(range(1,20)):
+        raise ValueError("Incomplete Phase 8 candidate")
+    return ("/* Generated from Foundation of Truth Phase 8 SQLite candidate. */\\nconst FOT_CALENDAR_LESSONS = "
+            +json.dumps(rows,ensure_ascii=False,indent=2)+";\\n").encode("utf-8")
+
 def export(db_path,destination):
     with closing(sqlite3.connect(f"file:{db_path.resolve().as_posix()}?mode=ro",uri=True)) as db:
-        if db.execute("PRAGMA user_version").fetchone()[0]!=3:
-            raise ValueError("Expected Phase 8 candidate schema v3")
-        rows=[]
-        for ident,title,hist,bible in db.execute("SELECT * FROM calendar_lesson ORDER BY id"):
-            refs=[r for r, in db.execute("SELECT reference FROM calendar_lesson_reference WHERE lesson_id=? ORDER BY ordinal",(ident,))]
-            rows.append(dict(id=ident,title=title,history=hist,bible=bible,refs="; ".join(refs)))
-        if [x["id"] for x in rows]!=list(range(1,20)):
-            raise ValueError("Incomplete Phase 8 candidate")
-    output="/* Generated from Foundation of Truth Phase 8 SQLite candidate. */\nconst FOT_CALENDAR_LESSONS = "+json.dumps(rows,ensure_ascii=False,indent=2)+";\n"
+        output=render(db)
     destination.parent.mkdir(parents=True,exist_ok=True)
-    destination.write_text(output,encoding="utf-8")
+    destination.write_bytes(output)
     print("Generated:",destination)
 
 if __name__=="__main__":
