@@ -46,8 +46,9 @@ function watchForUpdates() {
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
   setInterval(refreshIfReady, 3000, false);
   return sw.register('sw.js').then(reg => {
-    let last = Date.now(); // look again when the app comes back to the screen, and every 30 minutes
-    const look = wait => { if (!document.hidden && Date.now() - last > wait) { last = Date.now(); reg.update().catch(() => {}); } };
+    let last = 0; // check immediately on every launch, then periodically while open
+    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); reg.update().catch(() => {}); } };
+    look(0); // do not leave a newly opened tab on an older offline shell
     document.addEventListener('visibilitychange', () => { refreshIfReady(); look(60000); });
     setInterval(look, 60000, 1800000);
   }).catch(() => {});
