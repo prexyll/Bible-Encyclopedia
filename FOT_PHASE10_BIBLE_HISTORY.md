@@ -1,4 +1,4 @@
-# Phase 10 — History of the Bible (v144)
+# Phase 10 — History of the Bible (v145)
 
 Fourteen original lessons in the Study menu, covering the full Phase 10 roadmap:
 writing, languages, ancient manuscripts, scrolls and codices, canon, inspiration and
@@ -23,3 +23,5 @@ Test in a separate review worktree; no main merge or website update without owne
 
 ## Navigation refinement
 Study opens a full-width category menu. Study and Calendar pages use the available viewport width, including desktop teaching mode. Every lesson detail has a consistent right-hand Back to its own lesson list. Category indexes return to Study (calendar lessons to Calendar). The approved lesson content and SQLite schema are unchanged.
+
+Standard navigation/action buttons use compact shared sizing. Study and Calendar menus wrap instead of stretching every button. Reading controls use the shared style; specialized controls retain their functional sizing.

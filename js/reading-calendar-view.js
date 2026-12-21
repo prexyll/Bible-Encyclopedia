@@ -45,13 +45,13 @@ function viewReadingCalendar(el,[date]){
   const all=Array.from({length:assignment.to-assignment.from+1},(_,i)=>assignment.from+i);
   el.innerHTML='<div class="page reading-calendar">'+LessonView.crumb('#/study','Study')+'<h1>52-Week Bible Reading Calendar</h1>'+
     '<p class="lead">Public reading plan · January 1 annual reset · KJV</p>'+
-    '<div class="reading-controls"><button id="reading-prev">Previous Day</button><button id="reading-today">Today</button><button id="reading-next">Next Day</button>'+
+    '<div class="reading-controls"><button class="btn" id="reading-prev">Previous Day</button><button class="btn" id="reading-today">Today</button><button class="btn" id="reading-next">Next Day</button>'+
     '<label>Select date <input id="reading-date" type="date" value="'+readingIso(selected)+'"></label></div>'+
     '<h2>'+selected.category+' · Week '+selected.week+'</h2><p><strong>'+readingIso(selected)+'</strong></p>'+
     (selected.extra?'<p class="hint">Extra year-end day: Week 52 reading repeated. The original plan contains 364 assignments.</p>':'')+
     '<p class="reading-assignment">'+esc(assignment.label)+'</p>'+ 
     '<h2>Week '+selected.week+' · Sunday to Saturday</h2>'+readingWeekMarkup(selected.week,selected.year,readingIso(selected))+
-    '<button id="reading-open">Read all assigned chapters</button> <button id="reading-all-weeks" type="button">Show all 52 weeks</button>'+
+    '<button class="btn" id="reading-open">Read all assigned chapters</button> <button class="btn" id="reading-all-weeks" type="button">Show all 52 weeks</button>'+
     '<div id="reading-scripture" aria-live="polite"></div><div id="reading-weeks" hidden></div>'+
     '<p class="hint">52 Week Bible Reading Plan © Michael Coley (1995–2009). Used with permission. Source: Bible-Reading.com.</p></div>';
   el.querySelector('#reading-prev').onclick=()=>location.hash='#/reading/'+readingIso(readingMove(selected,-1));

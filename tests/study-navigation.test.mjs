@@ -29,7 +29,11 @@ test('term detail uses category Back; term list uses Study Back; no duplicate ta
 });
 test('full-width Study and Calendar layout remains available in desktop teaching mode',()=>{
  const css=read('css/app.css'), teaching=read('css/teaching.css');
- assert.match(css,/\.study-menu\{display:grid;grid-template-columns:repeat\(auto-fit/);
+ assert.match(css,/\.study-menu\{display:flex;flex-wrap:wrap/);
+ const buttonRule=css.match(/\.btn\{[^}]+\}/)[0];
+ assert.match(buttonRule,/min-height:40px;padding:7px 12px;font:400 \.9rem/);
+ const menuRule=css.match(/\.study-menu \.btn\{[^}]+\}/)[0];
+ assert.doesNotMatch(menuRule,/(?:\{|;)width:100%|min-height:64px|font-weight:600|padding:14px/);
  assert.match(css,/\.page \.lesson-back\{display:flex;justify-content:flex-end/);
  assert.match(css,/body:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
  assert.match(teaching,/body\.teaching:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
