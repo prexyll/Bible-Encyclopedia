@@ -67,3 +67,12 @@ Owner: Prexyll. Read PLAN.md before working.
 - Current increment retains existing browser behavior. Do not run the old destructive builder to update the candidate; keep all future service/EXE features scoped separately.
 
 - For structured master export, also read FOT_MASTER_EXPORT.md. Retain the v1 audit database separately. Never regenerate or deploy in-place before owner review; test the separate generated browser app directly.
+
+## Permanent SQLite-first content authority (owner approved, 2026-12-21)
+- SQLite is the single authoritative source for all Foundation of Truth lessons, theology, calendar lessons, history, church history, prophecy narratives and their structured references/source citations.
+- JavaScript data assets for the offline browser are deterministic generated exports only; never manually maintain a parallel lesson or history dataset.
+- New lesson/history content must enter the SQLite master through validated, versioned migrations and be exported through the normal build pipeline. Preserve source provenance, copyright/rights, original KJV references, stable IDs, links and ordering.
+- Migrate legacy text/JS-authored content progressively with lossless parity tests. Do not delete or overwrite historical source assets until independently verified and owner approved.
+- Keep the static portable file:// app, offline caching, startup budget and existing Hymnal/Presentation unchanged. SQLite is the build-time authority; a runtime SQLite dependency is not required for browser users.
+- Make a backup and validate schema, foreign keys, record counts, deterministic exports, Scripture coordinates, historical sources and regressions before promoting a migration. Never overwrite the existing master in place.
+- Phase 8's standalone SQLite candidate tooling is transitional, not proof that the central schema-v2 exporter is already integrated. Do not merge until end-to-end master-to-browser generation and testing are complete.
