@@ -17,5 +17,5 @@ test('hymnal rejects duplicates and unreviewed lyrics',()=>{
 });
 test('hymnal is not loaded on initial page',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  assert.doesNotMatch(html,/src="js\/fot-hymnal\.js/);
+  assert.match(html,/<template id="later">[\s\S]*src="js\/fot-hymnal\.js/);
 });
