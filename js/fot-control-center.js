@@ -14,13 +14,17 @@ function viewFOTControlCenter(target){
  for(const [code,label] of [['en','English'],['tl','Tagalog'],['ceb','Cebuano']]){
    const option=document.createElement('option');option.value=code;option.textContent=label;language.append(option);
  }
+ const samples=document.createElement('select');samples.setAttribute('aria-label','Sample public-domain hymn titles');
+ for(const [value,label] of [['','Choose a sample hymn title'],['Amazing Grace','Amazing Grace'],['Holy, Holy, Holy','Holy, Holy, Holy']]){const option=document.createElement('option');option.value=value;option.textContent=label;samples.append(option);}
+ const sampleNote=document.createElement('p');sampleNote.textContent='Sample titles only. Type or paste text you are permitted to present; no lyrics are bundled.';
  const title=document.createElement('input');title.placeholder='Title';title.setAttribute('aria-label','Content title');
  const body=document.createElement('textarea');body.rows=6;body.placeholder='Type or paste text here';body.setAttribute('aria-label','Manual content text');
  const ref=document.createElement('input');ref.placeholder='Bible reference (e.g. John 3:16)';ref.setAttribute('aria-label','Bible reference');
  const add=document.createElement('button');add.type='button';add.textContent='Insert into schedule';
  const notice=document.createElement('p');notice.setAttribute('role','status');
  const fields=document.createElement('div');fields.className='fot-operator-fields';
- fields.append(search,language,title,ref,body,add,notice);
+ fields.append(search,language,samples,sampleNote,title,ref,body,add,notice);
+ samples.onchange=()=>{if(samples.value){title.value=samples.value;body.value='';}};
  library.append(tabs,fields);
  heading(preview,'Selection Preview');
  const previewText=document.createElement('div');previewText.className='fot-operator-preview';previewText.setAttribute('aria-live','polite');
@@ -53,7 +57,7 @@ function viewFOTControlCenter(target){
  };
  const setTab=type=>{
    active=type;for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===type));
-   ref.hidden=type!=='bible';body.hidden=type==='bible';
+   ref.hidden=type!=='bible';body.hidden=type==='bible';samples.hidden=type!=='manual-hymn';sampleNote.hidden=type!=='manual-hymn';
    notice.textContent=type==='manual-hymn'?'Enter hymn lyrics manually. No hymnal database is loaded.':type==='bible'?'Enter a Bible reference. Verse retrieval and range selection are coming next.':'Catalog browsing for this tab is not connected yet; you may enter a draft item.';
    renderPreview();
  };
