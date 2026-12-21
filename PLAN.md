@@ -1,3 +1,7 @@
+# FOT shared presentation engine review — increment 5 (2026-12-21)
+
+Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
+
 # FOT shared lesson renderer review — increment 4 (2026-12-21)
 
 Extract common lesson and Scripture rendering into LessonView; retain exact v128 output and all existing teaching/presentation behavior. See [FOT_LESSON_RENDERER.md](FOT_LESSON_RENDERER.md). Version v129 review only. Preserve all historical data/prophecy/artwork gates, add all-record HTML parity and direct-file browser regression. No content writing, no main merge/deployment.
@@ -1078,3 +1082,4 @@ Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; pus
 ## PDF content expansion — paused by owner (2026-12-20)
 
 See [PDF_CONTENT_PROGRESS.md](PDF_CONTENT_PROGRESS.md) for the complete handoff, 228-note inventory, all four PDF sources, completed survey and lesson changes, and remaining review tasks. Resume on chatgpt/encyclopedia-content-expansion. Review all source pages systematically, consolidate overlaps, validate and translate before release. Study Notes belong in the existing verse information panel with Show/Hide, collapsed by default. Keep Codex application development separate. No merge or deployment without owner approval.
+

@@ -1,3 +1,7 @@
+# Current shared presentation engine review (2026-12-21)
+
+Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
+
 # Current shared lesson renderer review (2026-12-21)
 
 Increment 4 extracts common Scripture, lesson point, heading, navigation and study shell rendering without redesign. See FOT_LESSON_RENDERER.md. Increment 3 v128 passed both full teaching browser gates at 29a7dc3. SQLite remains a review candidate; future authoring and presentation/identity work remains separate. No production merge.
@@ -85,3 +89,4 @@ Owner-requested permanent roadmap extension. Future development only: do not imp
 - Integrate the Media Library and Multimedia Presentation Engine with the shared Presentation Engine, Visual Slide Editor, Service Planner, Navigation and dual-screen state. Reuse common slide/layer models, transport controls and preview/live transitions rather than creating independent presentation systems.
 
 Future acceptance planning must cover supported local formats/codecs, browser autoplay/fullscreen rules, provider limitations, seek/loop synchronization, audio ownership, background/text layering, offline playback, missing media, portable package round-trips and projector reconnect/resync. Verify current provider requirements during implementation. No new media runtime, library, schema or player is implemented by this documentation change.
+
