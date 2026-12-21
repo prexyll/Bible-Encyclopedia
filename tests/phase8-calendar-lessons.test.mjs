@@ -16,7 +16,7 @@ test('Phase 8 KJV references use valid canonical chapter and verse coordinates',
   const refs=lessons.flatMap(x=>x.refs.split(';').map(s=>s.trim()));
   assert.ok(refs.length>=19);
   for(const ref of refs){
-    const m=ref.match(/^(.+?)\\s+(\\d+):(\\d+)(?:-(\\d+)(?::(\\d+))?)?$/);
+    const m=ref.match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+)(?::(\d+))?)?$/);
     assert.ok(m,'Unparseable reference: '+ref);
     const name=m[1].toLowerCase()==='psalm'?'psalms':m[1].toLowerCase();
     const index=names.indexOf(name);
@@ -31,9 +31,9 @@ test('Phase 8 KJV references use valid canonical chapter and verse coordinates',
 });
 test('Phase 8 content loads on demand and leaves calculators for later',()=>{
   const html=read('index.html'),main=read('js/main.js'),core=read('js/core.js');
-  assert.match(html,/<template id="later">[\\s\\S]*data\\/calendar-lessons\\.js/);
-  assert.match(core,/calendarLessons: \\['data\\/calendar-lessons\\.js', 'js\\/calendar-lessons\\.js'\\]/);
-  assert.match(main,/'calendar-lessons': \\(\\) => \\['calendarLessons'\\]/);
-  assert.match(main,/'calendar-lessons': \\(el, p\\) => viewCalendarLessons\\(el, p\\)/);
+  assert.match(html,/<template id="later">[\s\S]*data\/calendar-lessons\.js/);
+  assert.match(core,/calendarLessons: \['data\/calendar-lessons\.js', 'js\/calendar-lessons\.js'\]/);
+  assert.match(main,/'calendar-lessons': \(\) => \['calendarLessons'\]/);
+  assert.match(main,/'calendar-lessons': \(el, p\) => viewCalendarLessons\(el, p\)/);
   assert.ok(!read('js/calendar-lessons.js').includes('new Date('));
 });
