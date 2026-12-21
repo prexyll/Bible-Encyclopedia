@@ -8,7 +8,7 @@ function viewCalendar(el) {
   const n = new Date(), now = Cal.gregToJdn(n.getFullYear(), n.getMonth() + 1, n.getDate()), up = Cal.upcoming(now), H = Cal.jdnToHeb(now); calYear ??= H.y;
   const fr = f => `<li><b>${f.name}</b><span>${dmy(Cal.jdnToGreg(f.jdn))}, ${WD[Cal.weekday(f.jdn)]}</span><span class="hint">${f.hd} ${f.hm}${f.days > 1 ? `, ${f.days} days` : ''}${f.lev ? '' : ', not in Leviticus 23'}</span><p>${esc(f.meaning)}. ${refLinks(f.refs)}</p></li>`;
   const away = up[0].jdn - now;
-  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><p><a class="btn main" href="#/calendar-lessons">Calendars and Biblical Timekeeping — 19 Lessons</a></p><p><a class="btn" href="#/calendar-tools">Biblical Timekeeping Calculators</a></p><p><a class="btn" href="#/reading">Today's Bible Reading — Open the 52-Week Plan</a></p>
+  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><p><a class="btn main" href="#/calendar-lessons">Calendars and Biblical Timekeeping — 19 Lessons</a></p><p><a class="btn" href="#/bc-ad">History of BC and AD — 9 Lessons</a></p><p><a class="btn" href="#/calendar-tools">Biblical Timekeeping Calculators</a></p><p><a class="btn" href="#/reading">Today's Bible Reading — Open the 52-Week Plan</a></p>
     <section class="today"><p>${t('today')}: ${WD[Cal.weekday(now)]}, ${dmy(Cal.jdnToGreg(now))}</p><p class="big">${heb(now)}</p><p class="hint">The Jewish day begins at sunset, so after sunset it is already ${heb(now + 1)}.</p>
     <p><b>${up[0].name}</b> ${away > 0 ? `begins in ${away} day${away === 1 ? '' : 's'}` : 'is now'}. Next is ${up[1].name}, in ${up[1].jdn - now} days.</p></section>
     <h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
@@ -34,12 +34,13 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = 'term', id, at]) {
   // Keep the legacy Study route working while displaying the complete dictionary.
   if (tab === 'word') return viewWords(el, []);
+  if (tab === 'bc-ad') return viewBcAdLessons(el, [id]);
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
   const tabs = `<nav class="seg wrap" aria-label="Study">${STUDY.map(([k, n]) => `<a href="#/study/${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`, page = h => LessonView.mount(el, h, tabs);
   const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;

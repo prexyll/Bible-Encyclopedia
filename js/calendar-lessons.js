@@ -2,7 +2,7 @@
 function viewCalendarLessons(el, [id = '']) {
   const lessons = FOT_CALENDAR_LESSONS;
   const item = lessons.find(x => String(x.id) === String(id));
-  const nav = '<p><a class="btn" href="#/calendar">← Calendar</a> <a class="btn" href="#/calendar-tools">Calculators</a></p>';
+  const nav = '<p><a class="btn" href="#/calendar">← Calendar</a> <a class="btn" href="#/calendar-tools">Calculators</a> <a class="btn" href="#/bc-ad">History of BC and AD</a></p>';
   if (!item) {
     el.innerHTML = '<div class="page"><h1>Calendars and Biblical Timekeeping</h1><p class="lead">19 historical and biblical lessons. Use the calculators to explore calendar and timekeeping examples.</p>'+nav+'<div class="cards">'+lessons.map(x => '<a class="card" href="#/calendar-lessons/'+x.id+'"><b>'+x.id+'. '+esc(x.title)+'</b><span>'+esc(x.refs)+'</span></a>').join('')+'</div></div>';
     return;
