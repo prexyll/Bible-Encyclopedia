@@ -15,10 +15,10 @@ function viewFOTHymnal(el) {
   privateSection.append(privateTitle,privateSelect,privatePresent);privateSection.hidden=true;
   page.append(heading,note,input,password,unlock,lock,status,stage,privateSection);el.append(page);
   const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
-  let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false;
+  let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false,launchRevision=0;
   const show=records=>{mounted?.dispose();mounted=FOTHymnalView.mount(stage,records);};
   const relock=()=>{
-    ++revision;
+    ++revision;++launchRevision;
     if(privatePresentation&&typeof Presentation!=='undefined')Presentation.close();
     privatePresentation=false;privateRecords=[];
     privateSelect.replaceChildren();privateSection.hidden=true;privatePresent.disabled=true;
@@ -66,7 +66,12 @@ function viewFOTHymnal(el) {
     const deck=FOTPrivateHymnSlides.build(record);
     if(!deck){status.textContent='No unlocked hymn text available.';return;}
     if(typeof Presentation==='undefined'){status.textContent='Presentation unavailable.';return;}
-    Presentation.presentDeck(deck).then(ok=>{if(ok)privatePresentation=true;else status.textContent='Presentation requires a supported desktop browser.';});
+    const launch=++launchRevision;
+    privatePresentation=true;
+    Promise.resolve(Presentation.presentDeck(deck)).then(ok=>{
+      if(launch!==launchRevision||disposed){if(ok)Presentation.close();return;}
+      if(!ok){privatePresentation=false;status.textContent='Presentation requires a supported desktop browser.';}
+    }).catch(()=>{if(launch===launchRevision){privatePresentation=false;status.textContent='Could not start presentation.';}});
   };
   lock.onclick=()=>{relock();status.textContent='Cebuano hymns locked.';};
   // Hide/leave requires a new password. The private package itself is never stored.
