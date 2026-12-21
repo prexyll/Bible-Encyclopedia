@@ -34,20 +34,27 @@ function viewChurchHistory(el, [id = '']) {
     const q = search.value.trim().toLocaleLowerCase(), era = filter.value;
     const matches = events.filter(e => (!era || String(e.era) === era) &&
       (!q || [e.title,e.place,e.narrative,e.dateNote].some(v => String(v || '').toLocaleLowerCase().includes(q))));
-    // Proportional chronological positions; do not imply precise event dates.
-    // Empty eras are intentionally shown in the filter but never invent events.
+    // Compact chronological lanes. The horizontal axis is proportional to
+    // approximate dates; labels use staggered rows to avoid overlap.
     if (matches.length) {
       const years = matches.map(e => e.year);
       const lo = Math.min(...years), hi = Math.max(...years), span = Math.max(1, hi - lo);
-      timeline.innerHTML = '<div style="position:relative;min-height:150px;padding:24px 12px 12px;overflow-x:auto">' +
-        '<div style="position:relative;min-width:320px;height:' + Math.max(110, matches.length * 58) + 'px;border-left:2px solid var(--gold)">' +
+      const lanes = Math.min(3, matches.length);
+      const height = 118 + (lanes - 1) * 44;
+      timeline.innerHTML = '<div style="overflow-x:auto;padding:12px 4px">' +
+        '<div style="position:relative;min-width:760px;height:' + height + 'px">' +
+        '<div style="position:absolute;top:12px;left:2%;right:2%;height:2px;background:var(--gold)"></div>' +
         matches.map((e,i) => {
-          const x = 8 + ((e.year - lo) / span) * 84;
-          return '<div style="position:absolute;top:' + (i * 58 + 8) + 'px;left:' + x + '%;max-width:85%;min-width:160px">' +
-            '<a class="btn" style="display:inline-block;white-space:normal;text-align:left" href="#/church-history/' + e.id + '" aria-label="AD ' + e.year + ': ' + esc(e.title) + '">' +
+          const percent = 2 + ((e.year - lo) / span) * 96;
+          const lane = i % lanes, top = 34 + lane * 44;
+          // Keep long labels inside the timeline viewport.
+          const x = Math.max(0, Math.min(100,percent));
+          const left = Math.min(78,Math.max(0,x - 9));
+          return '<div style="position:absolute;top:' + top + 'px;left:' + left + '%;width:22%;min-width:145px">' +
+            '<a class="btn" style="display:block;padding:5px 7px;font-size:12px;line-height:1.3;white-space:normal;text-align:left" href="#/church-history/' + e.id + '" title="' + esc(e.title) + '">' +
             '<b>AD ' + e.year + '</b> · ' + esc(e.title) + '</a></div>';
         }).join('') +
-        '</div><p class="hint">AD ' + lo + ' – AD ' + hi + ' · ' + matches.length + ' events</p></div>';
+        '</div><p class="hint">AD ' + lo + ' – AD ' + hi + ' · ' + matches.length + ' events. Scroll horizontally on narrow screens.</p></div>';
     } else {
       timeline.innerHTML = '<p class="hint">No events in this selection.</p>';
     }
