@@ -203,6 +203,27 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .calendar-tools .form{align-items:end}.calendar-tools .form label{min-width:100px}.calendar-tools table{width:100%}.calendar-tools .result{overflow-wrap:anywhere}.calendar-tools th,.calendar-tools td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 
 /* Study landing and consistent back-to-list navigation. */
-.study-menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:12px 0 18px}.study-menu .btn{flex:0 1 auto;max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}.page .lesson-back{display:flex;justify-content:flex-end;width:100%;margin:0 0 12px;white-space:normal;overflow:visible}.lesson-back .btn{text-align:right;max-width:100%;overflow-wrap:anywhere}
+.page .lesson-back{display:flex;justify-content:flex-end;width:100%;margin:0 0 12px;white-space:normal;overflow:visible}.lesson-back .btn{text-align:right;max-width:100%;overflow-wrap:anywhere}
 /* Use available viewport width for Study, Calendar, and their lesson/library routes. */
 body:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"],[data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}
+
+/* Shared section layout: consistent navigation rows, ordinary compact action buttons. */
+.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start;margin:16px 0 20px;width:100%}
+.section-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.section-panel>h2:first-child{margin:0 0 8px;color:var(--gold);font-weight:600}
+.section-links>.section-link{border-top:1px solid var(--line);align-items:center;flex-wrap:nowrap;gap:12px;padding:12px 4px}
+.section-links>.section-link:first-child{border-top:0}
+.section-link:hover,.section-link:focus-visible{background:var(--p2)}
+.section-link .section-link-copy{display:block;white-space:normal;min-width:0;color:var(--ink);overflow-wrap:anywhere;font-size:inherit}
+.section-link-copy b{display:block;font-weight:600;font-size:1em}
+.section-link-copy small{display:block;color:var(--mut);font-size:.87em;line-height:1.4;margin-top:3px}
+.section-link .section-link-arrow{font-size:1.4em;color:var(--gold);flex:none}
+.calendar-overview,.calendar-workbench{grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr))}
+.calendar-overview{align-items:stretch}
+.calendar-overview nav{display:flex;min-width:0}
+.calendar-overview nav>.section-panel{width:100%}
+.calendar-today .big{margin:.3em 0}
+.calendar-workbench .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:12px}
+.calendar-workbench .result{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+@media(min-width:950px){.lesson-index{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media(max-width:600px){.section-panel{padding:12px 14px}.section-grid{gap:12px}.section-link .section-link-copy{font-size:inherit}}

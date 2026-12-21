@@ -8,13 +8,18 @@ function viewCalendar(el) {
   const n = new Date(), now = Cal.gregToJdn(n.getFullYear(), n.getMonth() + 1, n.getDate()), up = Cal.upcoming(now), H = Cal.jdnToHeb(now); calYear ??= H.y;
   const fr = f => `<li><b>${f.name}</b><span>${dmy(Cal.jdnToGreg(f.jdn))}, ${WD[Cal.weekday(f.jdn)]}</span><span class="hint">${f.hd} ${f.hm}${f.days > 1 ? `, ${f.days} days` : ''}${f.lev ? '' : ', not in Leviticus 23'}</span><p>${esc(f.meaning)}. ${refLinks(f.refs)}</p></li>`;
   const away = up[0].jdn - now;
-  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><nav class="study-menu" aria-label="Calendar"><a class="btn" href="#/calendar-lessons">Calendars and Biblical Timekeeping — 19 Lessons</a><a class="btn" href="#/bc-ad">History of BC and AD — 9 Lessons</a><a class="btn" href="#/calendar-tools">Biblical Timekeeping Calculators</a><a class="btn" href="#/reading">Today's Bible Reading — Open the 52-Week Plan</a></nav>
-    <section class="today"><p>${t('today')}: ${WD[Cal.weekday(now)]}, ${dmy(Cal.jdnToGreg(now))}</p><p class="big">${heb(now)}</p><p class="hint">The Jewish day begins at sunset, so after sunset it is already ${heb(now + 1)}.</p>
-    <p><b>${up[0].name}</b> ${away > 0 ? `begins in ${away} day${away === 1 ? '' : 's'}` : 'is now'}. Next is ${up[1].name}, in ${up[1].jdn - now} days.</p></section>
-    <h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
-    <h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
-    <h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
-    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p>
+  el.innerHTML = `<div class="page"><h1>${t('calendar')}</h1><div class="section-grid calendar-overview">
+    <section class="section-panel today calendar-today"><h2>${t('today')}</h2><p>${WD[Cal.weekday(now)]}, ${dmy(Cal.jdnToGreg(now))}</p><p class="big">${heb(now)}</p><p class="hint">The Jewish day begins at sunset, so after sunset it is already ${heb(now + 1)}.</p><p><b>${up[0].name}</b> ${away > 0 ? `begins in ${away} day${away === 1 ? '' : 's'}` : 'is now'}. Next is ${up[1].name}, in ${up[1].jdn - now} days.</p></section>
+    <nav aria-label="Calendar">${LessonView.linkPanel('Study and tools', [
+      {href:'#/calendar-lessons',label:'Calendars and Biblical Timekeeping',description:'19 lessons'},
+      {href:'#/bc-ad',label:'History of BC and AD',description:'9 lessons'},
+      {href:'#/calendar-tools',label:'Biblical Timekeeping Calculators',description:'Jewish hours, calendar conversions and more'},
+      {href:'#/reading',label:"Today's Bible Reading",description:'52-week reading plan'}
+    ])}</nav></div>
+        <div class="section-grid calendar-workbench"><section class="section-panel"><h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
+    </section><section class="section-panel"><h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
+    </section></div><section class="section-panel"><h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
+    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p></section>
     <details><summary>How exact is this?</summary><p>Jewish dates use today's fixed rules, set about the 4th century AD. Before that, months began when the new moon was seen, so Bible-time dates here can be off by a day or a month. The usual calendar means Julian up to 4 October 1582 and Gregorian from 15 October 1582. There is no year 0: 1 BC is followed by AD 1.</p></details></div>`;
   const conv = () => {
     const f = new FormData($('#conv')), d = +f.get('d'), m = +f.get('m'), y = f.get('e') === 'BC' ? 1 - f.get('y') : +f.get('y'), o = $('#cout'); let c = f.get('c');
@@ -39,7 +44,12 @@ const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'Histo
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = '', id, at]) {
   if (!tab) {
-    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="study-menu" aria-label="Study">${STUDY.map(([k,n]) => `<a class="btn" href="#/study/${k}">${esc(n)}</a>`).join('')}</nav></div>`;
+    const groups = [
+      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons'], ['theo','Bible doctrines']]],
+      ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['gospel','Events in the earthly ministry of Jesus']]],
+      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
+    ];
+    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(([k,description])=>({href:'#/study/'+k,label:STUDY.find(([id])=>id===k)[1],description})))).join('')}</nav></div>`;
     return;
   }
   // Keep the legacy Study route working while displaying the complete dictionary.

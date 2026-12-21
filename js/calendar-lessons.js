@@ -4,7 +4,7 @@ function viewCalendarLessons(el, [id = '']) {
   const item = lessons.find(x => String(x.id) === String(id));
   const nav = '<p><a class="btn" href="#/calendar-tools">Calculators</a> <a class="btn" href="#/bc-ad">History of BC and AD</a></p>';
   if (!item) {
-    el.innerHTML = '<div class="page">'+LessonView.crumb('#/calendar','Calendar')+'<h1>Calendars and Biblical Timekeeping</h1><p class="lead">19 historical and biblical lessons. Use the calculators to explore calendar and timekeeping examples.</p>'+nav+'<div class="cards">'+lessons.map(x => '<a class="card" href="#/calendar-lessons/'+x.id+'"><b>'+x.id+'. '+esc(x.title)+'</b><span>'+esc(x.refs)+'</span></a>').join('')+'</div></div>';
+    el.innerHTML = '<div class="page">'+LessonView.crumb('#/calendar','Calendar')+'<h1>Calendars and Biblical Timekeeping</h1><p class="lead">19 historical and biblical lessons. Use the calculators to explore calendar and timekeeping examples.</p>'+nav+LessonView.linkPanel('Lessons',lessons.map(x=>({href:'#/calendar-lessons/'+x.id,label:x.title,description:x.refs})))+'</div>';
     return;
   }
   const tool=({5:'date',9:'date',10:'date',12:'date',13:'feasts',14:'hours',15:'hours',16:'hours',17:'date',18:'era',19:'duration'})[item.id];

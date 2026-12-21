@@ -6,15 +6,16 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const study=read('js/study.js');
 const fn=study.slice(study.indexOf('const STUDY ='),study.indexOf('const wCard ='));
 const esc=s=>String(s);
+const linkPanel=new Function('esc',read('js/lesson-view.js')+';return LessonView.linkPanel;')(esc);
 const crumb=(href,label)=>'<p class="crumbs lesson-back"><a class="btn" href="'+href+'">Back to '+label+'</a></p>';
 test('Study first opens a dedicated responsive category menu instead of the Terms list',()=>{
- const ctx=vm.createContext({t:s=>s,esc});
+ const ctx=vm.createContext({t:s=>s,esc,LessonView:{linkPanel}});
  vm.runInContext(fn,ctx);
  const el={};
  ctx.viewStudy(el,[]);
- assert.match(el.innerHTML,/<nav class="study-menu" aria-label="Study">/);
+ assert.match(el.innerHTML,/<nav class="section-grid" aria-label="Study">/);
  for(const key of ['term','story','bc-ad','bible-history','word','lesson','reading','gospel','theo','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="btn"/g)||[]).length,10);
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,10);
  assert.doesNotMatch(el.innerHTML,/class="cards"|class="seg wrap"/);
 });
 test('term detail uses category Back; term list uses Study Back; no duplicate tabs',()=>{
@@ -29,15 +30,31 @@ test('term detail uses category Back; term list uses Study Back; no duplicate ta
 });
 test('full-width Study and Calendar layout remains available in desktop teaching mode',()=>{
  const css=read('css/app.css'), teaching=read('css/teaching.css');
- assert.match(css,/\.study-menu\{display:flex;flex-wrap:wrap/);
+ assert.match(css,/\.section-grid\{display:grid;grid-template-columns:repeat\(auto-fit/);
  const buttonRule=css.match(/\.btn\{[^}]+\}/)[0];
  assert.match(buttonRule,/min-height:40px;padding:7px 12px;font:400 \.9rem/);
- const menuRule=css.match(/\.study-menu \.btn\{[^}]+\}/)[0];
- assert.doesNotMatch(menuRule,/(?:\{|;)width:100%|min-height:64px|font-weight:600|padding:14px/);
+ assert.match(css,/\.section-links>\.section-link\{border-top:1px solid var\(--line\)/);
  assert.match(css,/\.page \.lesson-back\{display:flex;justify-content:flex-end/);
  assert.match(css,/body:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
  assert.match(teaching,/body\.teaching:is\(\[data-view="study"\],\[data-view="calendar"\][^\n]*max-width:none;width:100%/);
  assert.doesNotMatch(teaching,/nav\[aria-label=Study\]\{display:none/);
  assert.match(read('js/teaching.js'),/bc-ad\|bible-history/);
- assert.match(study,/class="study-menu" aria-label="Calendar"/);
+ assert.match(study,/<nav aria-label="Calendar"/);
+});
+
+test('Calendar grouped panels retain every action, form and feast control',()=>{
+ const controls=Object.fromEntries(['#conv','#span','#cout','#sout','#hy','#feasts'].map(s=>[s,{}]));
+ const data={d:'21',m:'12',y:'2026',e:'AD',c:'g',a:'444',ae:'BC',b:'33',be:'AD'};
+ const ctx=vm.createContext({t:s=>s,esc,LessonView:{linkPanel},fy:y=>String(y),fromCross:y=>String(y-33),refLinks:()=>'',FormData:class{get(key){return data[key]}},$:s=>controls[s],$$:()=>[]});
+ vm.runInContext(read('js/calendar.js')+'\n'+study.slice(0,study.indexOf('const NAMES =')),ctx);
+ const el={};ctx.viewCalendar(el);
+ for(const route of ['calendar-lessons','bc-ad','calendar-tools','reading'])assert.ok(el.innerHTML.includes('href="#/'+route+'"'));
+ for(const id of ['conv','span','cout','sout','hy','feasts'])assert.equal((el.innerHTML.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+ assert.match(el.innerHTML,/class="section-grid calendar-overview"/);
+ assert.match(el.innerHTML,/class="section-grid calendar-workbench"/);
+ assert.match(controls['#cout'].innerHTML,/Gregorian/);
+ assert.match(controls['#sout'].innerHTML,/476 years/);
+ assert.ok(controls['#feasts'].innerHTML.includes('Purim'));
+ assert.equal(typeof controls['#conv'].oninput,'function');
+ assert.equal(typeof controls['#span'].oninput,'function');
 });

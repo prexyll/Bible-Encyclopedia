@@ -103,3 +103,6 @@ body.teaching #pbody .verse-navigation-actions [data-copy],body.teaching #pbody 
 
 /* Keep Study and Calendar content expanded, including in desktop teaching mode. */
 body.teaching:is([data-view="study"],[data-view="calendar"],[data-view="calendar-lessons"],[data-view="calendar-tools"],[data-view="bc-ad"],[data-view="bible-history"],[data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.page{max-width:none;width:100%}
+
+body.teaching .section-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+body.teaching .section-link .section-link-copy{font-size:inherit}

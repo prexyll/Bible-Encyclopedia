@@ -35,3 +35,12 @@ test('shared mount preserves the approved page shell and starts Scripture loadin
   assert.equal(el.innerHTML,'<div class="page"><nav>Study</nav><h1>Lesson</h1></div>');
   assert.deepEqual(app.filled,[el.innerHTML]);
 });
+
+test('shared category link panel escapes text and renders ordinary clickable rows',()=>{
+ const html=V.linkPanel('Study & tools',[{href:'#/calendar',label:'Calendar <today>',description:'Date & feasts'}]);
+ assert.match(html,/class="section-panel"/);
+ assert.match(html,/class="rowb section-link" href="#\/calendar"/);
+ assert.match(html,/Study &amp; tools/);
+ assert.match(html,/Calendar &lt;today&gt;/);
+ assert.match(html,/Date &amp; feasts/);
+});
