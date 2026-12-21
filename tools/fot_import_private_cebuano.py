@@ -7,6 +7,7 @@ import argparse
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 
 STAGING_SQL = """
 CREATE TABLE IF NOT EXISTS hymn_private_source (
@@ -35,7 +36,7 @@ def import_private(dbfile:Path, jsonfile:Path):
         numbers.append(int(number))
     if sorted(numbers)!=list(range(1,255)):
         raise ValueError("Missing or duplicate hymn number")
-    with sqlite3.connect(f"file:{dbfile.resolve().as_posix()}?mode=rw",uri=True) as db:
+    with closing(sqlite3.connect(f"file:{dbfile.resolve().as_posix()}?mode=rw",uri=True)) as db:
         db.execute("PRAGMA foreign_keys=ON")
         if db.execute("PRAGMA user_version").fetchone()[0]!=3:
             raise ValueError("Expected v3 review candidate")
