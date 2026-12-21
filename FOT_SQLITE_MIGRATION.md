@@ -38,6 +38,8 @@ external modules or old local databases.
 - Complete structured record collections for every root data script, including
   history, prophecy, theology, lessons, notes, Gospel, survey, map and timeline.
   Each record retains its original payload and ordering, not just a title.
+  The optional undefined `COAST.big` values are represented by the explicit
+  `{"$fot_type":"js.undefined"}` marker, distinct from null or missing keys.
 - All published data assets and tracked legacy authoring text/CSV/JSON sources.
 
 The verification command checks SQLite integrity, foreign keys, expected baseline

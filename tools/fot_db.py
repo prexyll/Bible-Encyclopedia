@@ -70,7 +70,8 @@ def require_clean(root):
 def extract_roots(root, paths):
     files = [p for p in paths if re.fullmatch(r"data/[^/]+\.js", p)]
     proc = subprocess.run(["node", str(HERE / "fot_extract.mjs"), str(root), *files],
-                          check=True, capture_output=True, encoding="utf-8")
+                          capture_output=True, encoding="utf-8")
+    require(proc.returncode == 0, f"Root data extraction failed:\n{proc.stderr}")
     return json.loads(proc.stdout)
 
 
