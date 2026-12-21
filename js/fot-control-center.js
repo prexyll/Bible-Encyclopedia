@@ -147,7 +147,7 @@ function viewFOTControlCenter(target){
  controls.forEach(el=>livePanel.append(el));
  top.append(scheduleBox,livePanel);
  bottom.append(library,selection);
- layout.append(top,bottom);page.append(h,description,layout);target.append(page);
+ layout.append(top,bottom);page.append(h,description,layout);target.replaceChildren(page);
  let hymnLanguage='en',active='manual-hymn',entries=[],selected=null,selectedPart=0,wholePreview=false,lookupRevision=0,loadedBible=null,loadedLesson=null,lessonDraft=null,liveWindow=null,liveReady=false;
  const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
  const renderPreview=()=>{
