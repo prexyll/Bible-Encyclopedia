@@ -14,7 +14,7 @@ function viewFOTHymnal(el) {
   const privatePresent=document.createElement('button');privatePresent.type='button';privatePresent.textContent='Present selected private hymn';
   privateSection.append(privateTitle,privateSelect,privatePresent);privateSection.hidden=true;
   const manual=document.createElement('a');manual.href='#/control';manual.textContent='Create Hymn Manually / Import hymn JSON in Presentation Control Center';page.append(manual);
-  page.append(heading,note,input,password,unlock,lock,status,stage,privateSection);el.append(page);
+  page.append(heading,note,input,password,unlock,lock,status,stage,privateSection);el.replaceChildren(page);
   const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
   let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false,launchRevision=0;
   const show=records=>{mounted?.dispose();mounted=FOTHymnalView.mount(stage,records);};
@@ -84,5 +84,5 @@ function viewFOTHymnal(el) {
   const onPageHide=()=>relock();
   window.addEventListener('pagehide',onPageHide);
   input.onchange=()=>{relock();status.textContent='Encrypted file selected. Enter password to unlock.';};
-  return ()=>{disposed=true;document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);relock();mounted?.dispose();};
+  return ()=>{disposed=true;document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);relock();mounted?.dispose();page.remove();};
 }

@@ -66,7 +66,7 @@ function viewFOTControlCenter(target){
  const previewControls=document.createElement('section');heading(previewControls,'Preview controls');previewControls.append(previewButton);
  top.append(scheduleBox,livePanel);top.insertBefore(previewControls,livePanel);
  bottom.append(library,selection);
- layout.append(top,bottom);page.append(h,description,layout);target.append(page);
+ layout.append(top,bottom);page.append(h,description,layout);target.replaceChildren(page);
  let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null,loadedLesson=null,liveWindow=null,liveReady=false;
 
  const makeButton=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b;};

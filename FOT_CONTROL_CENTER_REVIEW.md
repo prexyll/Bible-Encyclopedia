@@ -1,4 +1,4 @@
-# Presentation Control Center — v133 review
+# Presentation Control Center — v133 review; v134 route lifecycle fix
 
 Baseline: `f2ff0c7` on `chatgpt/fot-v132-media-player`. Review worktree and branch: `codex/fot-presentation-control-center`. No merge or deployment authorized.
 
@@ -49,3 +49,7 @@ Open `http://127.0.0.1:8765/#/control`. Static Pages HTTPS also works. Direct `i
 ## Limits requiring owner hardware testing
 
 Real second-display placement and permissions, monitor disconnect, projector video codecs/audio routing, and YouTube provider availability cannot be proved with a single headless browser. Existing Auto Detect / Second Monitor / Single Screen and manual Live fullscreen remain. Service schedules and imported local media are session-only; export hymns before leaving. Saved service packages, a persisted media catalog, SQLite hymn authoring and whole-deck screen pagination are future work. Large text can scroll in Live; select individual parts/verses for congregation readability. Physical-monitor acceptance remains pending; this is a review branch, not a production release.
+
+## v134 owner-reported navigation defect
+
+The owner's localhost screenshot on e094311 showed two stale Hymnal pages above Presentation. Both route views appended to #view instead of replacing it; the Hymnal disposer also retained its outer shell. Use replaceChildren(page) on both mounts and remove the Hymnal shell after relock/disposal. Preserve the encryption and existing control layout. Bump both cache versions to 134. Extend the editor Chromium regression to exercise actual menu and Hymnal-link navigation twice on localhost and direct file, checking exactly one page and no stale Hymnal or control center. Review branch only; owner browser acceptance and full CI are pending for this fix.
