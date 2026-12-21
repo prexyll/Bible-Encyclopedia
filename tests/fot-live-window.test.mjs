@@ -8,6 +8,9 @@ test('Live is separate from Preview and requires explicit operator click',()=>{
  assert.match(control,/live\.onclick=/);
  assert.match(control,/if\(!selected\)/);
  assert.match(control,/getScreenDetails/);
+ assert.match(control,/Reconnect Live/);
+ assert.match(live,/requestFullscreen\(\)/);
+ assert.match(live,/fullscreenchange/);
  assert.match(control,/Single Screen/);
  assert.match(control,/Second Monitor/);
  assert.match(control,/Auto Detect/);
