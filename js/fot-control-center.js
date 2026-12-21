@@ -101,7 +101,7 @@ function viewFOTControlCenter(target){
      button.onclick=()=>{
        // LESSONS contains English source text. Do not mislabel it as a translation.
        language.value='en';loadedLesson=lesson;
-       title.value=lesson[1];selected=FOTServiceSchedule.item({type:'lesson',language:'en',title:lesson[1],body:[lesson[7],...lesson[8].map(p=>p[0]+'\\n'+p[1]+'\\n'+p[2].join('; '))].join('\\n\\n')});
+       title.value=lesson[1];selected=FOTServiceSchedule.item({type:'lesson',language:'en',title:lesson[1],body:[lesson[7],...lesson[8].map(p=>p[0]+'\n'+p[1]+'\n'+p[2].join('; '))].join('\n\n')});
        renderPreview();notice.textContent='English lesson selected. Insert into schedule or Preview.';
      };
      lessonResults.append(button);
