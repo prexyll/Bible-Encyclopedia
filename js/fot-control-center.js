@@ -1,0 +1,74 @@
+// FOT Presentation Control Center: operator-only candidate.
+// The library shell and manual entry are usable; Bible/Lessons/Media adapters are pending.
+function viewFOTControlCenter(target){
+ const page=document.createElement('div');page.className='page fot-control-center';
+ const h=document.createElement('h1');h.textContent='Presentation Control Center';
+ const description=document.createElement('p');description.textContent='Build a service schedule, review content, and prepare slides. Preview and Live are separate future outputs.';
+ const layout=document.createElement('div');layout.className='fot-operator-grid';
+ const library=document.createElement('section'),preview=document.createElement('section'),scheduleBox=document.createElement('section');
+ const heading=(parent,text)=>{const h=document.createElement('h2');h.textContent=text;parent.append(h);};
+ heading(library,'Content Library');
+ const tabs=document.createElement('div');tabs.className='fot-operator-tabs';
+ const search=document.createElement('input');search.type='search';search.placeholder='Search content';search.setAttribute('aria-label','Search content');
+ const language=document.createElement('select');language.setAttribute('aria-label','Content language');
+ for(const [code,label] of [['en','English'],['tl','Tagalog'],['ceb','Cebuano']]){
+   const option=document.createElement('option');option.value=code;option.textContent=label;language.append(option);
+ }
+ const title=document.createElement('input');title.placeholder='Title';title.setAttribute('aria-label','Content title');
+ const body=document.createElement('textarea');body.rows=6;body.placeholder='Type or paste text here';body.setAttribute('aria-label','Manual content text');
+ const ref=document.createElement('input');ref.placeholder='Bible reference (e.g. John 3:16)';ref.setAttribute('aria-label','Bible reference');
+ const add=document.createElement('button');add.type='button';add.textContent='Insert into schedule';
+ const notice=document.createElement('p');notice.setAttribute('role','status');
+ const fields=document.createElement('div');fields.className='fot-operator-fields';
+ fields.append(search,language,title,ref,body,add,notice);
+ library.append(tabs,fields);
+ heading(preview,'Selection Preview');
+ const previewText=document.createElement('div');previewText.className='fot-operator-preview';previewText.setAttribute('aria-live','polite');
+ const previewButton=document.createElement('button');previewButton.type='button';previewButton.textContent='Preview selected';preview.append(previewText,previewButton);
+ heading(scheduleBox,'Service Schedule');
+ const scheduleList=document.createElement('ol');
+ const standby=document.createElement('select');standby.setAttribute('aria-label','Standby screen');
+ for(const [value,label] of [['logo','Logo'],['god-bless','God Bless'],['happy-birthday','Happy Birthday'],['custom','Custom message']]){
+   const opt=document.createElement('option');opt.value=value;opt.textContent=label;standby.append(opt);
+ }
+ const custom=document.createElement('input');custom.placeholder='Custom standby message';custom.setAttribute('aria-label','Custom standby message');
+ const addStandby=document.createElement('button');addStandby.type='button';addStandby.textContent='Add standby';
+ const live=document.createElement('button');live.type='button';live.textContent='Go Live';live.disabled=true;live.title='Independent Live output is not implemented yet';
+ const liveNotice=document.createElement('p');liveNotice.textContent='Live output is not enabled in this review build.';
+ scheduleBox.append(scheduleList,standby,custom,addStandby,live,liveNotice);
+ layout.append(library,preview,scheduleBox);page.append(h,description,layout);target.append(page);
+ let active='manual-hymn',entries=[],selected=null;
+ const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
+ const renderPreview=()=>{previewText.textContent=selected?selected.title+' — '+selected.language+'\n'+(selected.body||selected.ref):'Select or enter content to preview.';};
+ const renderSchedule=()=>{
+   scheduleList.replaceChildren();
+   entries.forEach((entry,i)=>{
+     const li=document.createElement('li'),name=document.createElement('button'),up=document.createElement('button'),down=document.createElement('button'),del=document.createElement('button');
+     name.type='button';name.textContent=entry.title+' ('+entry.language+')';name.onclick=()=>{selected=entry;renderPreview();};
+     up.type='button';up.textContent='↑';up.disabled=i===0;up.onclick=()=>{entries=FOTServiceSchedule.move(entries,i,i-1);renderSchedule();};
+     down.type='button';down.textContent='↓';down.disabled=i===entries.length-1;down.onclick=()=>{entries=FOTServiceSchedule.move(entries,i,i+1);renderSchedule();};
+     del.type='button';del.textContent='Remove';del.onclick=()=>{entries=FOTServiceSchedule.remove(entries,i);if(selected===entry)selected=null;renderSchedule();renderPreview();};
+     li.append(name,up,down,del);scheduleList.append(li);
+   });
+ };
+ const setTab=type=>{
+   active=type;for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===type));
+   ref.hidden=type!=='bible';body.hidden=type==='bible';
+   notice.textContent=type==='manual-hymn'?'Enter hymn lyrics manually. No hymnal database is loaded.':type==='bible'?'Enter a Bible reference. Verse retrieval and range selection are coming next.':'Catalog browsing for this tab is not connected yet; you may enter a draft item.';
+   renderPreview();
+ };
+ for(const [type,label] of labels){
+   const button=document.createElement('button');button.type='button';button.dataset.type=type;button.textContent=label;button.onclick=()=>setTab(type);tabs.append(button);
+ }
+ const draft=()=>({type:active,language:language.value,title:title.value||search.value,body:body.value,ref:ref.value});
+ const pick=()=>{
+   try{return FOTServiceSchedule.item(draft());}catch(e){notice.textContent=e.message;return null;}
+ };
+ add.onclick=()=>{const item=pick();if(!item)return;entries=FOTServiceSchedule.insert(entries,item);selected=item;renderSchedule();renderPreview();notice.textContent='Inserted into schedule in '+item.language+'.';};
+ previewButton.onclick=()=>{const item=pick();if(item){selected=item;renderPreview();}};
+ addStandby.onclick=()=>{
+   try{const s=FOTServiceSchedule.standby(standby.value,custom.value);const item={type:'standby',language:language.value,title:s.kind==='custom'?s.message:standby.options[standby.selectedIndex].text,body:s.message};entries=FOTServiceSchedule.insert(entries,item);renderSchedule();notice.textContent='Standby added.';}catch(e){notice.textContent=e.message;}
+ };
+ setTab('manual-hymn');renderPreview();
+ return ()=>{page.remove();};
+}
