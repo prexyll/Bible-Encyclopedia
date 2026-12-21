@@ -69,8 +69,8 @@ def render(db):
         rows.append(dict(id=ident,title=title,history=hist,bible=bible,refs="; ".join(refs)))
     if [x["id"] for x in rows]!=list(range(1,20)):
         raise ValueError("Incomplete Phase 8 candidate")
-    return ("/* Generated from Foundation of Truth Phase 8 SQLite candidate. */\\nconst FOT_CALENDAR_LESSONS = "
-            +json.dumps(rows,ensure_ascii=False,indent=2)+";\\n").encode("utf-8")
+    return ("/* Generated from Foundation of Truth Phase 8 SQLite candidate. */\nconst FOT_CALENDAR_LESSONS = "
+            +json.dumps(rows,ensure_ascii=False,indent=2)+";\n").encode("utf-8")
 
 def export(db_path,destination):
     with closing(sqlite3.connect(f"file:{db_path.resolve().as_posix()}?mode=ro",uri=True)) as db:
