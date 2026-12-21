@@ -1,5 +1,9 @@
 # Owner-confirmed continuation after current system work — 2026-12-21
 
+## Owner scope update — pause Hymnal and Presentation after current Codex work
+
+After Codex finishes the currently assigned fixes and testing, leave Hymnal and Presentation at their resulting working state. Preserve both modules and existing functionality; do not redesign, expand or add features to either as part of the next content phases. Resume Phase 7 (dictionary), then Phases 8–14 in order. Existing shared presentation functionality may be used by new lessons without extending its engine. Further hymnal, service planner, presentation editor, multimedia and dual-screen development require a separate future owner instruction. This update does not interrupt the ongoing Codex task or authorize a merge/deployment.
+
 The owner reconfirmed the original post-calendar content roadmap. **Next after current Codex development, fixes, testing and owner approval: Phase 7 — Complete Hebrew, Greek and Aramaic Dictionary**, then Phases 8–14 in their original order. See [FOT_CONTENT_ROADMAP.md](FOT_CONTENT_ROADMAP.md) for the ordered checklist and full detailed scope. Phase 6 is complete; Phases 7–13 remain pending and Phase 14 is ongoing. Use the verified SQLite structure and shared teaching/presentation engines, Fundamental Baptist doctrine and KJV. Do not interrupt current system work or begin content implementation in this documentation change. Preserve older development records below.
 
 # Current shared presentation engine review (2026-12-21)

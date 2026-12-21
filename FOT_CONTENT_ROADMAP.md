@@ -1,5 +1,9 @@
 # Owner-confirmed content continuation — 2026-12-21
 
+## Owner scope update — pause Hymnal and Presentation after current Codex work
+
+After Codex finishes the currently assigned fixes and testing, leave Hymnal and Presentation at their resulting working state. Preserve both modules and existing functionality; do not redesign, expand or add features to either as part of the next content phases. Resume Phase 7 (dictionary), then Phases 8–14 in order. Existing shared presentation functionality may be used by new lessons without extending its engine. Further hymnal, service planner, presentation editor, multimedia and dual-screen development require a separate future owner instruction. This update does not interrupt the ongoing Codex task or authorize a merge/deployment.
+
 After Codex finishes the current Foundation of Truth system development, fixes and testing, resume the original content roadmap after Phase 6. The owner confirmed this order on 2026-12-21. This is a permanent handoff, not authorization to interrupt the current system work or automatically merge/deploy.
 
 | Phase | Scope | Status |
