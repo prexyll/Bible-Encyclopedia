@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ class HymnExportTests(unittest.TestCase):
     def test_export_deterministic_and_unreviewed_lyrics_absent(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);dbfile=root/"v3.sqlite"
-            with sqlite3.connect(dbfile) as db:
+            with closing(sqlite3.connect(dbfile)) as db, db:
                 db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text(encoding="utf-8"))
                 db.execute("PRAGMA user_version=3")
                 db.execute("INSERT INTO hymn(language,number,title) VALUES ('ceb','1','Unreviewed')")
