@@ -5,6 +5,8 @@ function viewFOTControlCenter(target){
  const h=document.createElement('h1');h.textContent='Presentation Control Center';
  const description=document.createElement('p');description.textContent='Build a service schedule, review content, and prepare slides. Preview and Live are separate future outputs.';
  const layout=document.createElement('div');layout.className='fot-operator-grid';
+ const top=document.createElement('div');top.className='fot-operator-top';
+ const bottom=document.createElement('div');bottom.className='fot-operator-bottom';
  const library=document.createElement('section'),preview=document.createElement('section'),scheduleBox=document.createElement('section');
  const heading=(parent,text)=>{const h=document.createElement('h2');h.textContent=text;parent.append(h);};
  heading(library,'Content Library');
@@ -49,7 +51,19 @@ function viewFOTControlCenter(target){
  const clearLive=document.createElement('button');clearLive.type='button';clearLive.textContent='Clear Live';
  const liveNotice=document.createElement('p');liveNotice.setAttribute('role','status');liveNotice.textContent='Open Live Window before going live.';
  scheduleBox.append(scheduleList,standby,custom,addStandby,mode,openLive,reconnect,live,clearLive,liveNotice);
- layout.append(library,preview,scheduleBox);page.append(h,description,layout);target.append(page);
+ const livePanel=document.createElement('section');livePanel.className='fot-operator-live';
+ const liveHeading=document.createElement('h2');liveHeading.textContent='Live Output';
+ livePanel.append(liveHeading);
+ // Schedule and live controls are above the library; selection is beside search results.
+ const selection=document.createElement('section');selection.className='fot-operator-selection';
+ const selectionHeading=document.createElement('h2');selectionHeading.textContent='Selected Content';
+ selection.append(selectionHeading,previewText,previewButton);
+ preview.remove();
+ const controls=[mode,openLive,reconnect,live,clearLive,liveNotice];
+ controls.forEach(el=>livePanel.append(el));
+ top.append(scheduleBox,livePanel);
+ bottom.append(library,selection);
+ layout.append(top,bottom);page.append(h,description,layout);target.append(page);
  let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null,liveWindow=null,liveReady=false;
  const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
  const renderPreview=()=>{previewText.textContent=selected?selected.title+' — '+selected.language+'\n'+(selected.body||selected.ref):'Select or enter content to preview.';};
