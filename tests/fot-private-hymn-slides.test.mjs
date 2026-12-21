@@ -21,7 +21,8 @@ test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
  assert.match(app,/privatePresent\.onclick=/);
  assert.match(app,/Presentation\.presentDeck\(deck\)/);
- assert.match(app,/privateRecords=raw\.filter/);
+ assert.match(app,/FOTHymnCrypto\.decrypt\(envelope,secret\)/);
+ assert.match(app,/lock\.onclick=/);
  const before=read('index.html').split('<template id="later">')[0];
  assert.doesNotMatch(before,/fot-private-hymn-slides/);
 });
