@@ -1,3 +1,7 @@
+# Presentation Control Center v133 — review update (2026-12-21)
+
+The attached owner development task reopens manual structured Hymnal editing while retaining JSON import and existing encryption. This supersedes the historical manual-only/paused-editor scope below for this review increment. Implemented on separate `codex/fot-presentation-control-center` worktree: top Schedule/Preview/Live, bottom library/selection, explicit ordered hymn parts with repeats and import/export, Bible chapters/ranges/Select All, lesson section selection, and local/YouTube media Preview/Live. No content database changes, private collection publication, merge or deployment. See [FOT_CONTROL_CENTER_REVIEW.md](FOT_CONTROL_CENTER_REVIEW.md) for tests, Windows commands, session-only storage and physical-monitor limitations.
+
 # Presentation display routing — owner requirement (2026-12-21)
 
 The Presentation Control Center must support dual-monitor worship projection. On supported desktop browsers, detect secondary displays when permissions are granted, and offer an operator-initiated separate Live browser window with placement/fullscreen on the secondary display where supported. Browser window-management APIs, popup blocking and permissions vary: do not promise silent automatic positioning without permission. Keep operator controls and private preview on Monitor 1; only Live output on Monitor 2. Provide explicit Auto Detect / Second Monitor / Single Screen choices, plus a manual Move/Fullscreen fallback. Support single-monitor presentation without a second display. Preview and Live must be independent; editing Preview must not change Live until Go Live. Closing/disconnecting the secondary display must not expose private operator controls. Preserve performance and offline compatibility. No merge without owner review.
@@ -1093,13 +1097,15 @@ Not built yet. Owner wants both dates, merged into one row.
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
 - All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.
 
-## v99: approved baseline restoration (owner scope, 2026-12-20)
-
-Restore the application from approved v87 (`a167aecc82943155b3c226380569873f5ce9cb19`). Retain only five global themes with saved preferences, the Back button at the right of the lesson header, removal of My Notes, and removal of Bookmarks. Keep all original prophecy rendering/layout/navigation unchanged. Preserve all 285 lessons, Scripture, word studies, illustrations, typography, languages and doctrine. No accounts or login. No additional features from the future roadmap.
-
-Work remains in the separate worktree on `codex/theme-and-prophecy-upgrade`; push only that branch. No merge to main without owner testing and approval. Verification and static/offline details are in THEME_PROPHECY_DEVELOPMENT.md and PERFORMANCE_RESULTS.md. Earlier notes about origin labels, grouping or floating lists no longer describe current behavior.
-
-## PDF content expansion — paused by owner (2026-12-20)
-
-See [PDF_CONTENT_PROGRESS.md](PDF_CONTENT_PROGRESS.md) for the complete handoff, 228-note inventory, all four PDF sources, completed survey and lesson changes, and remaining review tasks. Resume on chatgpt/encyclopedia-content-expansion. Review all source pages systematically, consolidate overlaps, validate and translate before release. Study Notes belong in the existing verse information panel with Show/Hide, collapsed by default. Keep Codex application development separate. No merge or deployment without owner approval.
-
+#…10848 tokens truncated…r') && !target?.matches(':hover')) hide();
+       }, 250);
+     }
+   });
+   document.addEventListener('click',hide,true);
+   document.addEventListener('scroll',hide,true);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+   if (typeof window !== 'undefined') {
+     window.addEventListener('hashchange',hide);
+     window.addEventListener('resize',hide);
+   }
+ })();

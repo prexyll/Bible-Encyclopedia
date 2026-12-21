@@ -14,7 +14,7 @@ const FOTServiceSchedule = (() => {
       throw Error('Manually entered hymn text is required.');
     if(input.type==='bible'&&!ref)
       throw Error('Bible reference required.');
-    return Object.freeze({type:input.type,language:input.language,title,body,ref});
+    const extra={};if(input.hymn)extra.hymn=FOTHymnEditor.normalize(input.hymn);if(input.media){const m=input.media;if(!m.local&&!FOTMedia.validate(m).ok)throw Error('Invalid media');if(m.local&&(!['image','video','audio'].includes(m.type)||!String(m.source).startsWith('blob:')))throw Error('Invalid local media');extra.media=Object.freeze({...m});}return Object.freeze({type:input.type,language:input.language,title,body,ref,...extra});
   }
   function insert(schedule,input,at=schedule.length){
     if(!Array.isArray(schedule)||!Number.isInteger(at)||at<0||at>schedule.length)

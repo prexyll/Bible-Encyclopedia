@@ -7,7 +7,7 @@ test('isolated preview loads player in dependency order without changing app she
   assert.ok(page.indexOf('src="js/fot-media.js"') < page.indexOf('src="js/fot-media-player.js"'));
   assert.match(page,/FOTMediaPlayer\.create\(item\)/);
   assert.match(page,/active\.dispose\(\)/);
-  assert.doesNotMatch(read('index.html'),/media-review\.html|fot-media-player\.js/);
+  assert.doesNotMatch(read('index.html').split('<template id="later">')[0],/media-review\.html|fot-media-player\.js/);
 });
 test('baseline test retains an active inventory assertion',()=>{
   const source=read('tests/baseline-restoration.test.mjs');

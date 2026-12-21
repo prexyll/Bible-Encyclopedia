@@ -13,6 +13,7 @@ function viewFOTHymnal(el) {
   const privateSelect=document.createElement('select');privateSelect.setAttribute('aria-label','Choose private hymn');
   const privatePresent=document.createElement('button');privatePresent.type='button';privatePresent.textContent='Present selected private hymn';
   privateSection.append(privateTitle,privateSelect,privatePresent);privateSection.hidden=true;
+  const manual=document.createElement('a');manual.href='#/control';manual.textContent='Create Hymn Manually / Import hymn JSON in Presentation Control Center';page.append(manual);
   page.append(heading,note,input,password,unlock,lock,status,stage,privateSection);el.append(page);
   const english=typeof FOT_ENGLISH_HYMNS!=='undefined'?FOT_ENGLISH_HYMNS:[];
   let mounted=null,privateRecords=[],revision=0,privatePresentation=false,disposed=false,launchRevision=0;
