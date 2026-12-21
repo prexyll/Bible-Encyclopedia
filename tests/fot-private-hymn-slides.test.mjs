@@ -25,6 +25,8 @@ test('numbered stanzas and explicit chorus labels preserve original source text'
  assert.deepEqual(Array.from(deck.slides.slice(1),x=>x.title),['Stanza 1','Chorus / Refrain','Stanza 2','Part 4']);
  assert.match(deck.slides[2].html,/Coro:\nSing together/);
  assert.match(deck.slides[3].html,/2\. Second stanza\nLast line/);
+ assert.equal(deck.warnings.length,1);
+ assert.equal(deck.warnings[0].part,4);
 });
 test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
