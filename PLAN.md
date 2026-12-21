@@ -1,3 +1,7 @@
+# Owner-protected Cebuano Hymnal — 2026-12-21
+
+Require password-unlocked, authenticated encryption of the owner's 254 private Cebuano hymn texts for online HTTPS and offline desktop operation. Never publish plaintext lyrics, passwords, or keys in GitHub Pages/repository, even behind a UI lock. Locking must clear active decrypted lyrics and projection; encrypted package may be cached for offline use. Implement only after review of `FOT_PROTECTED_HYMNAL_SECURITY.md`, browser compatibility, cryptographic test vectors and owner acceptance. English public-domain hymns remain independently accessible. Password recovery and device revocation are not promised without separate design.
+
 # Permanent Hymnal SQLite authority — 2026-12-21
 
 Both English and Cebuano/Bisaya hymn collections must be persisted in the FOT SQLite content master, with original hymn numbers, language, stanza/chorus ordering, provenance, and rights metadata. Public browser builds receive deterministic lazy exports only; do not use JS catalogs as independent authoring authorities. The owner's 254 Cebuano lyrics remain private pending redistribution rights. English starter titles are metadata only until verified original lyrics are imported. Shared Presentation Engine consumes approved hymn records through one adapter. No merge/deployment without owner review.
