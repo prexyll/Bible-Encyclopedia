@@ -20,10 +20,12 @@ function viewFOTControlCenter(target){
  const title=document.createElement('input');title.placeholder='Title';title.setAttribute('aria-label','Content title');
  const body=document.createElement('textarea');body.rows=6;body.placeholder='Type or paste text here';body.setAttribute('aria-label','Manual content text');
  const ref=document.createElement('input');ref.placeholder='Bible reference (e.g. John 3:16)';ref.setAttribute('aria-label','Bible reference');
+ const findVerses=document.createElement('button');findVerses.type='button';findVerses.textContent='Load Bible verses';
+ const verseResults=document.createElement('div');verseResults.setAttribute('aria-label','Bible verse results');
  const add=document.createElement('button');add.type='button';add.textContent='Insert into schedule';
  const notice=document.createElement('p');notice.setAttribute('role','status');
  const fields=document.createElement('div');fields.className='fot-operator-fields';
- fields.append(search,language,samples,sampleNote,title,ref,body,add,notice);
+ fields.append(search,language,samples,sampleNote,title,ref,findVerses,verseResults,body,add,notice);
  samples.onchange=()=>{if(samples.value){title.value=samples.value;body.value='';}};
  library.append(tabs,fields);
  heading(preview,'Selection Preview');
@@ -41,7 +43,7 @@ function viewFOTControlCenter(target){
  const liveNotice=document.createElement('p');liveNotice.textContent='Live output is not enabled in this review build.';
  scheduleBox.append(scheduleList,standby,custom,addStandby,live,liveNotice);
  layout.append(library,preview,scheduleBox);page.append(h,description,layout);target.append(page);
- let active='manual-hymn',entries=[],selected=null;
+ let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null;
  const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
  const renderPreview=()=>{previewText.textContent=selected?selected.title+' — '+selected.language+'\n'+(selected.body||selected.ref):'Select or enter content to preview.';};
  const renderSchedule=()=>{
@@ -57,16 +59,47 @@ function viewFOTControlCenter(target){
  };
  const setTab=type=>{
    active=type;for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===type));
-   ref.hidden=type!=='bible';body.hidden=type==='bible';samples.hidden=type!=='manual-hymn';sampleNote.hidden=type!=='manual-hymn';
+   ++lookupRevision;loadedBible=null;verseResults.replaceChildren();
+   ref.hidden=type!=='bible';findVerses.hidden=type!=='bible';verseResults.hidden=type!=='bible';body.hidden=type==='bible';samples.hidden=type!=='manual-hymn';sampleNote.hidden=type!=='manual-hymn';
    notice.textContent=type==='manual-hymn'?'Enter hymn lyrics manually. No hymnal database is loaded.':type==='bible'?'Enter a Bible reference. Verse retrieval and range selection are coming next.':'Catalog browsing for this tab is not connected yet; you may enter a draft item.';
    renderPreview();
  };
  for(const [type,label] of labels){
    const button=document.createElement('button');button.type='button';button.dataset.type=type;button.textContent=label;button.onclick=()=>setTab(type);tabs.append(button);
  }
- const draft=()=>({type:active,language:language.value,title:title.value||search.value,body:body.value,ref:ref.value});
+ const draft=()=>({type:active,language:language.value,title:active==='bible'?(loadedBible?.title||title.value||ref.value):(title.value||search.value),body:active==='bible'?(loadedBible?.body||''):body.value,ref:ref.value});
+ findVerses.onclick=async()=>{
+   const revision=++lookupRevision;loadedBible=null;verseResults.replaceChildren();
+   const parsed=parseRef(ref.value);if(!parsed||!parsed.v||parsed.c2!==parsed.c||parsed.v2<parsed.v||parsed.v2-parsed.v>49){notice.textContent='Enter a valid single-chapter range of up to 50 verses (example: John 3:16-20).';return;}
+   const edition={en:'KJV',tl:'ADB',ceb:'BUGNA'}[language.value];
+   notice.textContent='Loading '+edition+' Scripture…';
+   try{
+     const book=await loadBook(edition,parsed.b);if(revision!==lookupRevision||active!=='bible')return;
+     const verses=book[parsed.c-1]||[];
+     const selected=[];
+     for(let v=parsed.v;v<=parsed.v2;v++){
+       if(typeof verses[v-1]!=='string'||!verses[v-1])throw Error('Selected Scripture verse is unavailable.');
+       selected.push({verse:v,text:verses[v-1]});
+     }
+     const bookTitle=bookName(parsed.b),heading=bookTitle+' '+parsed.c+':'+parsed.v+(parsed.v2>parsed.v?'-'+parsed.v2:'');
+     for(const entry of selected){
+       const label=document.createElement('label'),check=document.createElement('input'),span=document.createElement('span');
+       check.type='checkbox';check.checked=true;check.value=String(entry.verse);span.textContent=entry.verse+' '+entry.text;label.append(check,span);verseResults.append(label);
+     }
+     loadedBible={title:heading,bookTitle,chapter:parsed.c,verses:selected,edition,language:language.value,request:ref.value.trim()};
+     title.value=heading;notice.textContent=selected.length+' verses loaded. Select the verses to insert.';
+   }catch(e){if(revision===lookupRevision)notice.textContent='Unable to load verses: '+e.message;}
+ };
+ const selectedBible=()=>{
+   if(!loadedBible||loadedBible.language!==language.value||loadedBible.title!==title.value||ref.value.trim()!==loadedBible.request)return null;
+   const checked=new Set([...verseResults.querySelectorAll('input:checked')].map(x=>Number(x.value)));
+   const verses=loadedBible.verses.filter(x=>checked.has(x.verse));if(!verses.length)return null;
+   return {type:'bible',language:loadedBible.language,title:loadedBible.title,ref:loadedBible.title,body:verses.map(x=>x.verse+' '+x.text).join('\n')};
+ };
+ language.onchange=()=>{++lookupRevision;loadedBible=null;verseResults.replaceChildren();if(active==='bible')notice.textContent='Language changed. Reload verses before inserting.';};
+ ref.oninput=()=>{++lookupRevision;loadedBible=null;verseResults.replaceChildren();};
  const pick=()=>{
-   try{return FOTServiceSchedule.item(draft());}catch(e){notice.textContent=e.message;return null;}
+   try{if(active==='bible'&&!selectedBible())throw Error('Load and select Bible verses first.');return FOTServiceSchedule.item(active==='bible'?selectedBible():draft());}catch(e){notice.textContent=e.message;return null;}
  };
  add.onclick=()=>{const item=pick();if(!item)return;entries=FOTServiceSchedule.insert(entries,item);selected=item;renderSchedule();renderPreview();notice.textContent='Inserted into schedule in '+item.language+'.';};
  previewButton.onclick=()=>{const item=pick();if(item){selected=item;renderPreview();}};
