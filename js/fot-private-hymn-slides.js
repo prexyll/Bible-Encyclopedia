@@ -6,13 +6,17 @@ const FOTPrivateHymnSlides = (() => {
         typeof record.title !== 'string' || !record.title.trim() ||
         typeof record.raw_body !== 'string' || !record.raw_body.trim()) return null;
     const title = String(record.number) + ' · ' + record.title.trim();
-    // Blank lines are the only trusted boundaries; do not silently interpret refrains.
+    // Blank lines preserve source order; label only explicit stanza/refrain markers.
     const blocks = record.raw_body.replace(/\r\n?/g,'\n').split(/\n\s*\n/).filter(x=>x.trim());
     const slides=[PresentationSlides.opening('title',title,'private-hymn-title')];
     for(let i=0;i<blocks.length;i++){
       const body=blocks[i].trim();
       const safe=body.replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
-      slides.push({title:'Part '+(i+1),html:'<p style="white-space:pre-wrap">'+safe+'</p>',kind:'point',sourceId:'private-hymn-part-'+i,chunk:0});
+      const first=body.split('\n')[0].trim();
+      const stanza=/^(\d{1,2})\s*[.)]\s+/.exec(first);
+      const chorus=/^(?:coro|chorus|refrain)(?:\s*\([^\n]*\))?\s*:/i.test(first);
+      const label=stanza?'Stanza '+stanza[1]:chorus?'Chorus / Refrain':'Part '+(i+1);
+      slides.push({title:label,html:'<p style="white-space:pre-wrap">'+safe+'</p>',kind:'point',sourceId:'private-hymn-part-'+i,chunk:0});
     }
     return {title,slides,partCount:blocks.length};
   }
