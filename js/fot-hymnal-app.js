@@ -66,7 +66,8 @@ function viewFOTHymnal(el) {
     const deck=FOTPrivateHymnSlides.build(record);
     if(deck)deck.onLock=()=>{relock();status.textContent='Cebuano hymns locked.';};
     if(!deck){status.textContent='No unlocked hymn text available.';return;}
-    if(deck.warnings?.length)status.textContent='Presenting hymn with '+deck.warnings.length+' unclassified part(s); original text preserved.';
+    if(deck.performanceNotes?.length)status.textContent='Performance instruction(s) in hymn: '+deck.performanceNotes.map(n=>n.instruction).join('; ')+'. Review before presenting.';
+    else if(deck.warnings?.length)status.textContent='Presenting hymn with '+deck.warnings.length+' unclassified part(s); original text preserved.';
     if(typeof Presentation==='undefined'){status.textContent='Presentation unavailable.';return;}
     const launch=++launchRevision;
     privatePresentation=true;
