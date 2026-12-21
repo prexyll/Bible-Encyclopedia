@@ -47,3 +47,13 @@
 .fot-operator-grid label input[type="checkbox"]{width:auto;flex:none}
 @media(max-width:1200px){.fot-operator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fot-operator-grid>section:last-child{grid-column:1/-1}}
 @media(max-width:700px){.fot-operator-grid{grid-template-columns:minmax(0,1fr)}.fot-operator-grid>section:last-child{grid-column:auto}}
+
+/* Owner-approved hierarchy: top service schedule + Live, bottom content library + selected content. */
+.fot-operator-grid{display:flex;flex-direction:column;gap:16px}
+.fot-operator-top,.fot-operator-bottom{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fot-operator-top>section,.fot-operator-bottom>section{min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:16px}
+.fot-operator-bottom>.fot-operator-selection{min-height:280px}
+.fot-operator-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fot-operator-live h2,.fot-operator-live [role="status"]{width:100%}
+.fot-operator-live select,.fot-operator-live input{max-width:240px}
+@media(max-width:700px){.fot-operator-top,.fot-operator-bottom{grid-template-columns:minmax(0,1fr)}}
