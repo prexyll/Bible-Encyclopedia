@@ -85,7 +85,7 @@ function viewStudy(el, [tab = '', id, at]) {
     return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1>
       <p class="meta">${esc(lesson.subtitle)} · KJV Bible study</p>
       <p class="lead">A practical gospel-sharing outline: Sin, Death, Judgment, Hell, Heaven, and how to respond to Jesus Christ.</p>
-      ${lesson.sections.map((s,i)=>LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null,edition:'KJV'}))).join('')}
+      ${lesson.sections.map((s,i)=>LessonView.point({number:i+1,title:s.title,text:s.title==='Sin' ? '<strong>Sins of Commission — Doing what God forbids</strong><p>'+esc(s.explanation.split('(1) Sins of commission — ')[1].split('(2) Sins of omission — ')[0])+'</p><strong>Sins of Omission — Failing to do what God commands</strong><p>'+esc(s.explanation.split('(2) Sins of omission — ')[1])+'</p>' : esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null,edition:'KJV'}))).join('')}
       <p class="hint">Based on the supplied Five Things teaching outline. Scripture references are displayed from the KJV. Some references in the source notes require editorial checking.</p>`);
   }
   if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
