@@ -166,7 +166,9 @@ const FOTVisuals = (() => {
 .fot-gallery>a{display:block;content-visibility:auto;contain-intrinsic-size:auto 190px;text-decoration:none;color:var(--ink)}
 .fot-gallery svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 .fot-gallery span{display:block;padding:4px 2px}
-#presentation-paper .fot-visual-cap{display:none!important}`;
+#presentation-paper .fot-visual-cap{display:none!important}
+.fot-visual-slide .lb{font-family:var(--fot-font);font-weight:700;fill:#fffdf4;stroke:#1b1f14;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.fot-visual-slide .lb.dk{fill:#2a2f1d;stroke:#fff6dc}`;
     document.head.append(style);
   }
   return Object.freeze({ svg, figure, section, page, linked, get: byId, all: data });

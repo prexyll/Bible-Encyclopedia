@@ -7,11 +7,18 @@ const FOTContent = (() => {
   // ---------- lesson catalogue ----------
   function catalog() {
     const out = [];
-    const add = (group, id, title, make) => out.push({ group, id, title, make });
+    // A lesson's drawings are offered as extra sections, so the operator can preview and send them.
+    const drawings = id => {
+      if (typeof FOTVisuals === 'undefined') return [];
+      const [, kind, key] = id.match(/^(lesson|theology):(.+)$/) || (id === 'daniel' ? [0, 'lesson', 'daniel'] : id === 'gospel:five' ? [0, 'lesson', 'five-things'] : []);
+      return kind ? FOTVisuals.linked(kind === 'lesson' ? 'lesson' : 'theology', key).map(v => ({ heading: 'Drawing: ' + v.title, text: '', refs: [], visual: v.id })) : [];
+    };
+    const add = (group, id, title, make) => out.push({ group, id, title, make: () => { const doc = make(); doc.sections.push(...drawings(id)); return doc; } });
     for (const l of typeof LESSONS !== 'undefined' ? LESSONS : []) add('Bible lessons', 'lesson:' + l[0], l[0] + '. ' + l[1], () => ({
       title: l[1],
       sections: [{ heading: l[1], text: l[7], refs: [] }, ...l[8].map(p => ({
-        heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — '))].join('\n'), refs: p[2] || [] }))],
+        heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — '))].join('\n'), refs: p[2] || [],
+        ...(p[3]?.length ? { intro: p[1], rows: p[3] } : {}) }))],
     }));
     for (const r of typeof THEOLOGY !== 'undefined' ? THEOLOGY : []) add('Theology', 'theology:' + r.n, r.n + '. ' + r.t, () => ({
       title: r.t,
@@ -116,6 +123,16 @@ const FOTContent = (() => {
     return FOTSlides.paginate(result.body.text).map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
   }
 
+  // The drawing uses the operator's colour theme on the live screen too.
+  function themeColors() {
+    if (typeof document === 'undefined' || typeof getComputedStyle !== 'function' || !document.documentElement) return undefined;
+    const css = getComputedStyle(document.documentElement);
+    return Object.fromEntries(['bg', 'panel', 'p2', 'ink', 'mut', 'gold', 'line'].map(k => [k, css.getPropertyValue('--' + k).trim()]));
+  }
+  // Six table rows to a slide; the first row is the heading and repeats.
+  const tableSlides = (heading, [head, ...rows], footer) => Array.from({ length: Math.ceil(rows.length / 6) }, (_, i) =>
+    ({ kind: 'table', heading, rows: [head, ...rows.slice(i * 6, i * 6 + 6)], footer, lang: 'en' }));
+
   // request: {type, ...source reference}. ctx: {hymn(collection,number), media(id)}
   // A background choice {id, mediaId?, overlay?} becomes what the renderer draws. Photos stay on this computer.
   async function background(choice, ctx = {}) {
@@ -139,8 +156,12 @@ const FOTContent = (() => {
       const chosen = request.sections ? doc.sections.filter((_, i) => request.sections.includes(i)) : doc.sections;
       if (!chosen.length) throw Error('Select at least one lesson section.');
       for (const s of chosen) {
+        if (s.visual) { slides.push({ kind: 'visual', heading: '', visual: s.visual, colors: themeColors(), footer: title.text, lang: 'en' }); continue; }
         const heading = await translated(s.heading, lang, 'en', statuses);
-        if (s.text) slides.push(...textSlides(heading, { body: await translated(s.text, lang, 'en', statuses) }, lang, { body: s.text, from: 'en' }, title.text));
+        // In English a table is shown as a table; other languages keep the translated lines.
+        const table = lang === 'en' && s.rows, words = table ? s.intro : s.text;
+        if (words) slides.push(...textSlides(heading, { body: await translated(words, lang, 'en', statuses) }, lang, { body: words, from: 'en' }, title.text));
+        if (table) slides.push(...tableSlides(heading.text, s.rows, title.text));
         for (const text of s.refs) {
           const ref = parseRef(text);
           if (ref?.b && ref.c) slides.push(...await scripture(ref, lang));

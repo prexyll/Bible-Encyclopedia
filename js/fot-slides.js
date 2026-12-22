@@ -1,6 +1,7 @@
 // Shared 16:9 slide renderer: Preview, Live Output and fot-live.html all draw with this file,
 // on the same 1280×720 canvas, so the operator sees exactly what the congregation sees.
 // Text is only ever set with textContent. Scripture and hymn text is marked translate="no".
+// A drawing slide carries only its number; js/visuals.js draws it from the data shipped with the app.
 const FOTSlides = (() => {
   const WIDTH = 1280, HEIGHT = 720, CHARS = 46, LINES = 8;
 
@@ -137,7 +138,14 @@ const FOTSlides = (() => {
       if (!slide) return;
       main.classList.add('fot-kind-' + slide.kind);
       main.lang = slide.lang === 'tl' ? 'fil' : slide.lang || 'en';
-      main.translate = !(slide.kind === 'scripture' || slide.kind === 'hymn');
+      main.translate = !(slide.kind === 'scripture' || slide.kind === 'hymn' || slide.kind === 'visual');
+      if (slide.kind === 'visual') {
+        const holder = el('div', 'fot-visual-slide');
+        for (const [name, value] of Object.entries(slide.colors || {})) if (/^#[0-9a-f]{3,8}$/i.test(value)) holder.style.setProperty('--' + name, value);
+        holder.innerHTML = typeof FOTVisuals === 'undefined' ? '' : FOTVisuals.svg(slide.visual);
+        holder.querySelectorAll?.('a').forEach(a => a.replaceWith(...a.childNodes)); // nothing is clickable for the congregation
+        main.append(holder); return;
+      }
       if (slide.kind === 'photo') { const img = el('img', 'fot-media-fill'); img.src = source(slide); img.alt = slide.heading || ''; main.append(img); return; }
       if (slide.kind === 'video' || slide.kind === 'audio') {
         media = el(slide.kind, 'fot-media-fill'); media.src = source(slide); media.controls = true; media.muted = muted;
@@ -152,11 +160,19 @@ const FOTSlides = (() => {
       }
       if (slide.heading) main.append(el(slide.kind === 'title' ? 'h1' : 'h2', 'fot-heading', slide.heading));
       if (slide.body) main.append(slide.numbers ? numbered(slide) : el('div', 'fot-body', slide.body));
+      if (slide.rows) {
+        const table = el('table', 'fot-table');
+        slide.rows.forEach((cells, i) => { const tr = el('tr'); tr.append(...cells.map(cell => el(i ? 'td' : 'th', '', cell))); table.append(tr); });
+        main.append(table);
+      }
       if (slide.footer) main.append(el('p', 'fot-footer', slide.footer));
       fit();
     }
     // Pagination should make this unnecessary; it only guards against clipped words.
     function fit() {
+      const table = main.querySelector?.('.fot-table');
+      // A long table gets smaller letters; no row is cut off.
+      if (table?.clientHeight) { table.style.fontSize = ''; for (let size = 32; size > 18 && main.scrollHeight > main.clientHeight + 1; size -= 2) table.style.fontSize = size - 2 + 'px'; }
       const body = main.querySelector?.('.fot-body');
       if (!body || !body.clientHeight) return;
       body.style.fontSize = '';
