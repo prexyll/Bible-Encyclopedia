@@ -41,6 +41,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v164';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -109,8 +110,13 @@ function loadFOTFonts() {
   Promise.all([document.fonts.load('400 17px "FOT Sans"'), document.fonts.load('700 17px "FOT Sans"')]).then(activate, activate);
 }
 // After the first page: get the large files quietly, then save the app for offline use.
-const afterFirstPage = () => { loadFOTFonts(); return loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading'])).catch(() => {}).then(() => {
-  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+const afterFirstPage = () => {
+  loadFOTFonts();
+  // Optional content must never block the update check.
+  loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading'])).catch(() => {});
+};
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // Register as soon as the app scripts have loaded, independently of later content.
   watchForUpdates();
-}); };
+}
 if (document.readyState === 'complete') setTimeout(afterFirstPage, 300); else addEventListener('load', () => setTimeout(afterFirstPage, 300));
