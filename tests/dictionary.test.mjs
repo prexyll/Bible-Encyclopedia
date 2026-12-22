@@ -104,6 +104,14 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
     }
     // v174: the owner asked for the chapter's Bible Study Notes in the Bible reader. Remove only this exact addition.
     if(file==='js/bible.js'){const added='${chapterNotes(b, c)}';assert.equal(current.split(added).length,2,'Approved addition changed');current=current.replace(added,'');}
+    // v181 (owner request 2026-12-22) shortens the Connection Map header. The map drawing code itself stays frozen.
+    if(file==='js/bible.js'){
+      const old=approved.replaceAll('\r\n','\n'), part=(s,from,to)=>s.slice(s.indexOf(from),to?s.indexOf(to,s.indexOf(from)):undefined);
+      assert.equal(current.split('// ---------- Connection maps')[0],old.split('// ---------- Connection maps')[0],file);
+      for(const [from,to]of [['const near =','function viewLinks'],["  const draw = () => {",'const bookLinks ='],['const bookLinks =','  el.innerHTML'],["  const cv = $('#web')"]])
+        assert.equal(part(current,from,to),part(old,from,to),'map code changed: '+from);
+      continue;
+    }
     assert.equal(current,approved.replaceAll('\r\n','\n'),file);
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.

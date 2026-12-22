@@ -66,9 +66,16 @@ function viewSearch(el, [q = '']) {
 
 // ---------- Connection maps ----------
 let trail = [], mapToken = 0;
+// The verse box of both map pages. A chosen verse stays in it, with a × that returns to the examples.
+const jumpForm = value => `<form class="bbar mapbar" id="jump"><span class="jq"><input id="jq" aria-label="Verse" placeholder="Type a verse, like Daniel 9:24" value="${esc(value)}">${value ? '<button type="button" id="jx" aria-label="Clear verse" title="Clear">×</button>' : ''}</span><button class="btn main">${t('map')}</button></form>`;
+function wireJump() {
+  $('#jump').onsubmit = e => { e.preventDefault(); const r = parseRef($('#jq').value); if (r?.v) location.hash = `#/links/${r.b}/${r.c}/${r.v}`; else toast('Type a book, chapter and verse, like John 3:16'); };
+  if ($('#jx')) $('#jx').onclick = () => { location.hash = '#/links'; };
+}
 const near = (b, c, v) => { const n = BIBLE_BOOKS[b - 1].counts[c - 1], a = []; for (let i = 1; i <= n && a.length < 6; i++) for (const x of [v - i, v + i]) if (x > 0 && x <= n && (crossOut(b, c, x).length || crossBack(b, c, x).length)) a.push(x); return a.sort((p, q) => p - q).map(x => `<a class="chip" href="#/links/${b}/${c}/${x}">${esc(refName({ b, c, v: x, c2: c, v2: x }))}</a>`).join('') || 'None in this chapter.'; };
 function viewLinks(el, [b, c, v]) {
   b = +b; c = +c; v = +v;
+  loadStyle('links-map');
   if (!(BIBLE_BOOKS[b - 1]?.counts[c - 1] >= v && v > 0)) return linkOverview(el);
   const token = ++mapToken; let off = null;
   if (!tskCache[b]) el.innerHTML = `<div class="page"><p>${t('loading')}</p></div>`;
@@ -82,17 +89,18 @@ function verseMap(el, b, c, v, A) {
   trail = trail.includes(k) ? trail.slice(0, trail.indexOf(k) + 1) : [...trail.slice(-7), k];
   const out = short ? crossOut(b, c, v) : A.out, back = short ? crossBack(b, c, v) : A.back, side = [...propheciesAt(b, c, v).map(p => ({ t: pTitle(p), h: `#/prophecy/${p.id}`, c: 'pr' })), ...termsAt(b, c, v).map(x => ({ t: x.t, h: `#/study/term/${slug(x.t)}`, c: 'tm' })), ...lessonsAt(b, c, v).map(l => ({ t: `${l[0]}. ${l[1]}`, h: `#/study/lesson/${l[0]}`, c: 'ls' })), ...theoAt(b, c, v).map(r => ({ t: `Theology ${r.n}. ${r.t}`, h: `#/study/theo/${r.n}`, c: 'ls' }))].slice(0, 10);
   const url = r => `#/links/${r.b}/${r.c}/${r.v}`;
-  el.innerHTML = `<div class="page wide"><p><button class="btn" type="button" id="connection-back">← Back</button></p><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>
-    <h1>${esc(refName(me))}</h1><div class="lead" data-verse="${refData(me)}"></div>
-    <div class="seg wrap" id="lmode" role="group" aria-label="Which links"><button data-m="all" aria-pressed="${!short}">All links</button><button data-m="main" aria-pressed="${short}" ${any ? '' : 'disabled'}>MySword only</button></div>
+  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1>${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p></div>
+    ${jumpForm(refName(me))}<div class="lead" data-verse="${refData(me)}"></div>
+    <div class="mapctl"><div class="seg wrap" id="lmode" role="group" aria-label="Which links"><button data-m="all" aria-pressed="${!short}">All links</button><button data-m="main" aria-pressed="${short}" ${any ? '' : 'disabled'}>MySword only</button></div>
+    <div class="legend"><span><i style="background:#e0bd58"></i>Old Testament</span><span><i style="background:#7fb3d0"></i>New Testament</span><span><i style="background:#e08a7c"></i>Prophecy drawing</span><span><i style="background:#b6cf86"></i>Term or lesson</span></div></div>
     ${A.part ? '<p class="hint">The larger link set could not be loaded, so only MySword links are shown.</p>' : ''}
-    <div class="legend"><span><i style="background:#e0bd58"></i>Old Testament</span><span><i style="background:#7fb3d0"></i>New Testament</span><span><i style="background:#e08a7c"></i>Prophecy drawing</span><span><i style="background:#b6cf86"></i>Term or lesson</span></div>
     <div id="map"></div>${out.length > 18 || back.length > 16 ? '<p class="hint">The map shows the strongest links: those also in MySword, or that point both ways. All are listed below.</p>' : ''}${!out.length && !back.length ? `<p>This verse has no cross references. These verses near it have some:</p><p>${near(b, c, v)}</p>` : ''}
     ${!short && A.groups.length ? `<h2>Links by the words of the verse</h2>${groupHtml(A.groups, url)}` : ''}
     <div class="two">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class="xl">${a.slice(0, 25).map(r => `<li><a class="ref" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a><div data-verse="${refData(r)}"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class="tg">${a.slice(25).map(r => `<a class="ref" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>
     <div class="row"><a class="btn" href="${refUrl(me)}">${t('openBible')}</a></div></div>`;
   el.querySelector("#connection-back").onclick=()=>{ if(history.length>1)history.back();else location.hash="#/gospel"; };
   fillVerses(el);
+  wireJump();
   let stop = () => {};
   $('#lmode').onclick = e => { const m = e.target.dataset.m; if (m) { store.set('be-links', m); stop(); stop = verseMap(el, b, c, v, A); } };
   const box = $('#map');
@@ -118,11 +126,11 @@ const bookLinks = (() => { let m; return () => m ||= Object.entries(MYSWORD_XREF
 function linkOverview(el) {
   const total = bookLinks().length, starts = new Float64Array(67), vn = BIBLE_BOOKS.map(b => b.counts.reduce((a, x) => a + x, 0)); vn.forEach((n, i) => starts[i + 1] = starts[i] + n);
   const pre = BIBLE_BOOKS.map(b => { let s = 0; return b.counts.map(x => (s += x) - x); }), pos = r => starts[r.b - 1] + pre[r.b - 1][r.c - 1] + r.v;
-  el.innerHTML = `<div class="page wide"><h1>How the whole Bible connects</h1><p class="lead">Each curve joins a verse to a verse it refers to: ${total.toLocaleString()} MySword links. Gold starts in the Old Testament and blue starts in the New. Open a verse to see its links from the larger Treasury of Scripture Knowledge too.</p>
-    <form class="bbar" id="jump"><input id="jq" aria-label="Verse" placeholder="Type a verse, like Daniel 9:24"><button class="btn main">${t('map')}</button></form>
+  el.innerHTML = `<div class="page wide mappage"><h1>How the whole Bible connects</h1><p class="lead">Each curve joins a verse to a verse it refers to: ${total.toLocaleString()} MySword links. Gold starts in the Old Testament and blue starts in the New. Open a verse to see its links from the larger Treasury of Scripture Knowledge too.</p>
+    ${jumpForm('')}
     <div class="row">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class="chip" href="#/links/${r.b}/${r.c}/${r.v}">${esc(refName(r))}</a>`; }).join('')}</div>
     <canvas id="web" aria-label="Arcs joining Bible books" role="img"></canvas><div id="winfo"></div><h2>Show one book's links</h2><button class="btn" id="wall">Show all books</button><div id="wb">${bookGrid('button', id => `data-b="${id}"`)}</div></div>`;
-  $('#jump').onsubmit = e => { e.preventDefault(); const r = parseRef($('#jq').value); if (r?.v) location.hash = `#/links/${r.b}/${r.c}/${r.v}`; else toast('Type a book, chapter and verse, like John 3:16'); };
+  wireJump();
   const cv = $('#web'), g = cv.getContext('2d'), links = bookLinks(); let W = 0, H = 0, sel = 0, raf = 0;
   const X = p => 6 + p / starts[66] * (W - 12);
   const arc = (l, a) => { const x1 = X(pos(l.f)), x2 = X(pos(l.g)), m = (x1 + x2) / 2, r = Math.abs(x2 - x1) / 2; g.strokeStyle = l.f.b < 40 ? `rgba(224,189,88,${a})` : `rgba(127,179,208,${a})`; g.beginPath(); g.ellipse(m, H - 26, r, Math.min(r * .95, H - 34), 0, Math.PI, 0); g.stroke(); };
