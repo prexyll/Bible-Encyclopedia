@@ -68,6 +68,18 @@ function viewStudy(el, [tab = '', id, at]) {
       ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is the Fundamental Baptist view.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
     return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
+  if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
+    const lesson = FOT_DANIEL_LESSON;
+    const sections = lesson.sections.map(s => LessonView.point({
+      title:s.heading, text:esc(s.explanation), refs:s.refs.split(';').map(r=>r.trim()).filter(Boolean),
+      number:s.ordinal
+    }, refs => LessonView.passages(refs, {max:null,edition:'KJV'}))).join('');
+    const timeline = '<h2>Complete chronological chart</h2><ol class="daniel-lesson-timeline">'+
+      lesson.timeline.map(x=>'<li><strong>'+esc(x.label)+'</strong><span>'+esc(x.chronology)+'</span><small>'+esc(x.kjv_references || x.refs)+'</small></li>').join('')+'</ol>';
+    return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1><p class="meta">Daniel 9:24–27 · Bible Prophecy · Complete Study</p>
+      <p class="lead">${esc(lesson.summary)}</p><p><a class="btn main" href="#/prophecy/weeks">Daniel 9 prophecy drawing</a> <a class="btn" href="#/calendar-tools/daniel">Seventy Weeks calculator</a></p>
+      ${sections}${timeline}<div class="viewbox"><h2>Chronology and interpretation notes</h2><p>${esc(lesson.notes)}</p></div>`);
+  }
   if (tab === 'reading') { viewReadingCalendar(el, [id]); return; }
   if (tab === 'gospel') { viewGospelHarmony(el); return; }
   if (tab === 'theo') { const r = theoById(id); if (r) return page(theoLesson(r, quotes)); listPage(theoIndex()); theoFilter(el); return; }
@@ -82,7 +94,7 @@ function viewStudy(el, [tab = '', id, at]) {
       ${lessonPoints(l, quotes)}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
       ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];
-    listPage(`<h1>${t('lessons')}</h1><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
+    listPage(`<h1>${t('lessons')}</h1><p><a class="rowb" href="#/study/lesson/daniel-9-seventy-weeks"><b>Daniel's Seventy Weeks: From Jerusalem's Restoration to Messiah Cut Off</b><span>Complete 11-section KJV study and timeline</span></a></p><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
     $('#lf').oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); }; return;
   }
   if (tab === 'story') {
