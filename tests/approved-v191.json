@@ -9,12 +9,16 @@
    "    let heading=title;\n    const container=page;\n    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2')];\n    for(const el of sections){\n"
   ],
   [
+   "      if(el.closest('.quote')&&el!==el.closest('.quote'))continue;\n      if(graphics&&el.matches(graphics)){draw(el);continue;} // first: a diagram may also be a lesson section\n      if(el.closest('.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;\n",
+   "      if(el.closest('.quote')&&el!==el.closest('.quote'))continue;\n      if(el.closest('.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;\n"
+  ],
+  [
    "        for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));\n        if(graphics)el.querySelectorAll(graphics).forEach(draw);\n        // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.\n",
    "        for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));\n        // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.\n"
   ],
   [
-   "        await scripture(el);\n      }else if(graphics&&el.matches(graphics)){\n        draw(el);\n      }else if(el.matches('p')){\n",
-   "        await scripture(el);\n      }else if(el.matches('p')){\n"
+   "      }else if(el.matches('p')){\n        if(el.closest('.quote,.lpt,.wcard,.mis,figure'))continue; // a drawing's caption is part of its slide\n        emit(heading,textOnly(el));\n",
+   "      }else if(el.matches('p')){\n        if(el.closest('.quote,.lpt,.wcard,.mis'))continue;\n        emit(heading,textOnly(el));\n"
   ],
   [
    "  }\n  const body=(slide,heading)=>'<div class=\"presentation-lesson-title\">'+esc(heading)+'</div>'+\n    '<h2 class=\"presentation-topic\">'+esc(slide.title)+'</h2><div class=\"presentation-body\">'+slide.html+'</div>';\n  // Measures a table slide on the real page, then puts the page back. No frame is painted in between.\n  function fits(slide,heading){\n    const keep=paper.innerHTML;paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,heading);\n    const ok=paper.scrollHeight<=paper.clientHeight+1;\n    paper.innerHTML=keep;delete paper.dataset.kind;return ok;\n  }\n  // A single row that is still too tall gets smaller letters; it is never cut off.\n  function shrink(){\n    const box=paper.querySelector('.presentation-body');if(!box||paper.dataset.kind!=='table')return;\n    box.style.fontSize='';\n    for(let size=parseFloat(getComputedStyle(box).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>18;)box.style.fontSize=(size-=2)+'px';\n  }\n  function show(){\n",

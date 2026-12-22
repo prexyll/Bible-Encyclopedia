@@ -129,7 +129,7 @@ const FOTVisuals = (() => {
     const v = byId(id);
     if (!v) return '';
     const note = wrap(v.note || '', 900, 15), label = v.label || '';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(v.title)}" font-family="inherit">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(v.title)}" font-family="inherit"><desc>${e(label)}. ${e(v.note || '')}</desc>
       <rect width="${W}" height="${H}" rx="14" fill="var(--bg)"/>${block(20, 8, 920, 52, { title: v.title, size: 27, color: 'var(--gold)' })}
       ${LAYOUT[v.type](v)}
       ${text(480, 501, label, 15, { bold: true, fill: 'var(--gold)' })}${note.slice(0, 2).map((l, i) => text(480, 518 + i * 16, l, note.length > 1 ? 13.5 : 15, { fill: 'var(--mut)' })).join('')}</svg>`;
@@ -138,7 +138,7 @@ const FOTVisuals = (() => {
     const v = byId(id);
     if (!v) return '';
     const links = typeof refLinks === 'function' ? refLinks(v.all.join('; ')) : e(v.all.join('; '));
-    return `<figure class="fot-visual" data-visual="${v.id}">${svg(v.id)}<figcaption class="fot-visual-cap"><p class="hint">${e(v.label)}. ${e(v.note || '')}</p><p>${links}</p><p><a class="chip" href="#/study/visuals/${v.id}">Open this drawing</a></p></figcaption></figure>`;
+    return `<figure class="fot-visual" data-visual="${v.id}">${svg(v.id)}<figcaption class="fot-visual-cap"><p>${links}</p><p><a class="chip" href="#/study/visuals/${v.id}">Open this drawing</a></p></figcaption></figure>`;
   }
   // kind: "lesson" or "theology"; key: its number (or daniel, five-things).
   const linked = (kind, key) => data().filter(v => (v[kind] || []).map(String).includes(String(key)));
@@ -159,7 +159,7 @@ const FOTVisuals = (() => {
     const style = document.createElement('style');
     style.textContent = `
 .fot-visual{margin:0 0 1.5rem}
-.fot-visual>svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.fot-visual>svg{display:block;width:100%;height:auto;max-height:calc(100vh - 40px);border:1px solid var(--line);border-radius:14px}
 .fot-visual a.ref:hover text,.fot-visual a.ref:focus text{text-decoration:underline}
 @media(max-width:700px){.fot-visual{overflow-x:auto}.fot-visual>svg{min-width:680px}.fot-visual-cap{position:sticky;left:0}}
 .fot-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}

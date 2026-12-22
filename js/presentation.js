@@ -96,6 +96,7 @@ const Presentation = (() => {
     for(const el of sections){
       if(el.closest('.lpt')&&el!==el.closest('.lpt'))continue;
       if(el.closest('.quote')&&el!==el.closest('.quote'))continue;
+      if(graphics&&el.matches(graphics)){draw(el);continue;} // first: a diagram may also be a lesson section
       if(el.closest('.row.between,.crumbs,nav,.filters,.controls,.bbar'))continue;
       if(el.closest('.wcard,.mis')&&el!==el.closest('.wcard,.mis'))continue;
       if(el.matches('h2')){
@@ -127,10 +128,8 @@ const Presentation = (() => {
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
       }else if(el.matches('.quote')){
         await scripture(el);
-      }else if(graphics&&el.matches(graphics)){
-        draw(el);
       }else if(el.matches('p')){
-        if(el.closest('.quote,.lpt,.wcard,.mis'))continue;
+        if(el.closest('.quote,.lpt,.wcard,.mis,figure'))continue; // a drawing's caption is part of its slide
         emit(heading,textOnly(el));
       }
     }
