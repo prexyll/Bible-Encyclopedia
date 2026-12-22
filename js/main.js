@@ -51,6 +51,7 @@ function watchForUpdates() {
     const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); reg.update().catch(() => {}); } };
     look(0); // do not leave a newly opened tab on an older offline shell
     document.addEventListener('visibilitychange', () => { refreshIfReady(); look(60000); });
+    addEventListener('online', () => look(0));
     setInterval(look, 60000, 1800000);
   }).catch(() => {});
 }
