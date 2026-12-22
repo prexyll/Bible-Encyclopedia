@@ -1,3 +1,10 @@
+# Visual teaching and Bible atlas audit - research only (2026-12-22)
+
+Branch `claude/fot-visual-audit`, from v190 `25317de`. Report: `FOT_VISUAL_AUDIT.md` (section 11 is the map redesign proposal).
+- Nothing is implemented or approved. Do not add graphics or restyle maps until the owner picks a phase.
+- Order proposed: figures in Presentation and Teaching Mode, high-priority diagrams, map accuracy and labels, atlas style, new maps, the rest.
+- Limits: no new first-page bytes (314 of 340 KB used), lazy loading, offline, no map tiles or libraries.
+
 # Era names, Study group and Calendar converter - v190 review (2026-12-22)
 
 Branch `claude/fot-rightly-divided`. For owner review; do not merge or deploy without approval.
