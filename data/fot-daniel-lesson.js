@@ -2,7 +2,7 @@
 const FOT_DANIEL_LESSON = {
   "id": "daniel-9-seventy-weeks",
   "title": "Daniel 9: The Seventy Weeks — Messiah Cut Off",
-  "doctrine": "Fundamental Baptist; premillennial, pretribulational, dispensational; KJV",
+  "doctrine": "Biblical Truth — Rightly Divided; premillennial, pretribulational, dispensational; KJV",
   "summary": "The prophecy concerns Israel and Jerusalem. The first seven and sixty-two weeks lead to Messiah; Daniel 9:26 places His cutting off after the sixty-nine weeks. The city and sanctuary are subsequently destroyed. The seventieth week is understood as future.",
   "notes": "Scripture is authoritative. 444 BC and AD 33 are selected historical/interpretive anchors, not dates expressly supplied by Daniel. 458 and 445 BC are alternative decree proposals. A 360-day prophetic year is a model, not a demonstrated historical calendar. Dionysius Exiguus developed AD numbering centuries later; Jesus may have been born around 6–4 BC. Do not subtract four years twice. No year zero. No date setting for future events.",
   "sections": [

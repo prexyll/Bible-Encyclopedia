@@ -69,7 +69,7 @@ const FOT_COMPARATIVE = {
    "evaluation": true
   },
   "baptist": {
-   "label": "Fundamental Baptist evaluation",
+   "label": "Biblical Truth — Rightly Divided",
    "evaluation": true
   },
   "apply": {
@@ -97,7 +97,7 @@ const FOT_COMPARATIVE = {
   {
    "section": 5,
    "heading": "Apostolic signs and the sign gifts",
-   "body": "These verses plainly say that signs marked the apostles and that God bore witness to the first hearers with miracles. They also give rules for tongues: two or three at most, in turn, and with an interpreter. The Fundamental Baptist interpretation is that these sign gifts confirmed the message until the New Testament was complete and then ceased. Other Christians read 1 Corinthians 13:8-10 as pointing to the return of Christ. Baptists still pray for the sick and believe that God heals as He wills; they reject the claim that a man today holds apostolic power to work miracles.",
+   "body": "These verses plainly say that signs marked the apostles and that God bore witness to the first hearers with miracles. They also give rules for tongues: two or three at most, in turn, and with an interpreter. Biblical Truth — Rightly Divided concludes that these sign gifts confirmed the message until the New Testament was complete and then ceased. Other Christians read 1 Corinthians 13:8-10 as pointing to the return of Christ. This study still affirms praying for the sick and believe that God heals as He wills; they reject the claim that a man today holds apostolic power to work miracles.",
    "basis": "baptist",
    "sources": [],
    "refs": [
@@ -123,7 +123,7 @@ const FOT_COMPARATIVE = {
   },
   {
    "section": 6,
-   "heading": "Where the Bible gives a principle and Baptists make an application",
+   "heading": "Where the Bible gives a principle and this study makes an application",
    "body": "The KJV does not name a modern musical style and forbid it, and it does not forbid instruments. Repetition is not sin in itself: Psalm 136 repeats one line in all 26 verses. Many Fundamental Baptist churches choose hymns and conservative music because they want clear doctrine, reverence, congregational singing and a sound that does not draw attention to the performer. That is an application of Bible principles, not a direct command about a style. The first test of any song is whether its words are true.",
    "basis": "apply",
    "sources": [],
@@ -720,7 +720,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Two hopes: heaven and earth",
-     "body": "Witnesses teach that exactly 144,000 people will live in heaven and rule with Christ. Everyone else who is faithful hopes for everlasting life on a paradise earth. The Baptist view is that the 144,000 in Revelation 7 are what the text says: servants of God from the twelve tribes of Israel in the Tribulation.",
+     "body": "Witnesses teach that exactly 144,000 people will live in heaven and rule with Christ. Everyone else who is faithful hopes for everlasting life on a paradise earth. Biblical Truth — Rightly Divided concludes that the 144,000 in Revelation 7 are what the text says: servants of God from the twelve tribes of Israel in the Tribulation.",
      "basis": "official",
      "sources": [
       1,
@@ -807,7 +807,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 3,
      "heading": "Blood",
-     "body": "Witnesses refuse transfusions of whole blood and its main parts, even when life is in danger. They base this on Bible commands about blood. Many accept other medical care and surgery without blood. Baptists understand the commands to forbid eating blood, not giving it to save a life. This is a doctrinal comparison, not medical advice.",
+     "body": "Witnesses refuse transfusions of whole blood and its main parts, even when life is in danger. They base this on Bible commands about blood. Many accept other medical care and surgery without blood. This study understands the commands to forbid eating blood, not giving it to save a life. This is a doctrinal comparison, not medical advice.",
      "basis": "official",
      "sources": [
       1,
@@ -821,7 +821,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 5,
      "heading": "Miraculous gifts",
-     "body": "Witnesses do not practise tongues, miraculous healing or new prophecy in their meetings. They teach that such gifts ended after the apostles. On this one point their practice is close to the Baptist position.",
+     "body": "Witnesses do not practise tongues, miraculous healing or new prophecy in their meetings. They teach that such gifts ended after the apostles. On this one point their practice is close to the Biblical Truth — Rightly Divided.",
      "basis": "official",
      "sources": [
       5
@@ -831,7 +831,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 5,
      "heading": "Prophetic dates",
-     "body": "The movement has tied events to dates. Russell expected the end of the Gentile times in 1914. The Watchtower itself says that many Bible Students expected the earthly Paradise to be restored in 1925. The organization's own history says that there was disappointment in 1975, when expectations about the start of the Millennium failed, and that some people left. The organization says that it does not claim to be an inspired prophet and that its understanding has grown. A Baptist answer is that God told us not to set the time at all.",
+     "body": "The movement has tied events to dates. Russell expected the end of the Gentile times in 1914. The Watchtower itself says that many Bible Students expected the earthly Paradise to be restored in 1925. The organization's own history says that there was disappointment in 1975, when expectations about the start of the Millennium failed, and that some people left. The organization says that it does not claim to be an inspired prophet and that its understanding has grown. Biblical Truth — Rightly Divided:  God told us not to set the time at all.",
      "basis": "historical",
      "sources": [
       4,
@@ -908,7 +908,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "The cross and the resurrection",
-     "body": "Witnesses teach that Jesus died as a ransom on an upright stake, not on a cross. They teach that He was raised as a spirit, not in the body that died. Baptists believe that the same body rose, because Jesus showed His hands and feet and said that a spirit has not flesh and bones.",
+     "body": "Witnesses teach that Jesus died as a ransom on an upright stake, not on a cross. They teach that He was raised as a spirit, not in the body that died. This study holds that the same body rose, because Jesus showed His hands and feet and said that a spirit has not flesh and bones.",
      "basis": "official",
      "sources": [
       1,
@@ -1302,7 +1302,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Death and judgment",
-     "body": "The INC teaches that the dead are unconscious until the resurrection. At Christ's return His faithful servants are raised first and live in the holy city. The others are raised later and face the second death in the lake of fire. Baptists agree that there is a real judgment. They do not agree that the soul is unconscious.",
+     "body": "The INC teaches that the dead are unconscious until the resurrection. At Christ's return His faithful servants are raised first and live in the holy city. The others are raised later and face the second death in the lake of fire. This study agrees that there is a real judgment. They do not agree that the soul is unconscious.",
      "basis": "official",
      "sources": [
       2,
@@ -1385,7 +1385,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "Order is good, but doctrine comes first",
-     "body": "A Baptist can respect the order and reverence of an INC service. The INC says that it worships Christ, and yet it says that He is not God. Jesus Himself said that worship belongs to God alone. The Son must be honoured even as the Father is honoured. Worship that denies His deity does not meet that test, however orderly it is.",
+     "body": "A Bible believer can respect the order and reverence of an INC service. The INC says that it worships Christ, and yet it says that He is not God. Jesus Himself said that worship belongs to God alone. The Son must be honoured even as the Father is honoured. Worship that denies His deity does not meet that test, however orderly it is.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -1411,7 +1411,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Christ is man, not God",
-     "body": "The INC's official website says plainly that Jesus is not God but a man. It also says that the church worships Him, and it calls Him Son of God, Lord, Saviour, Mediator and a holy man who did not sin. Outside studies add that the INC does not believe that He existed before His birth. Baptists agree that He is truly man, and teach that He is also truly God.",
+     "body": "The INC's official website says plainly that Jesus is not God but a man. It also says that the church worships Him, and it calls Him Son of God, Lord, Saviour, Mediator and a holy man who did not sin. Outside studies add that the INC does not believe that He existed before His birth. This study agrees that He is truly man, and teaches that He is also truly God.",
      "basis": "official",
      "sources": [
       2,
@@ -1487,7 +1487,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "1 Timothy 2:5",
-     "body": "Paul calls the mediator “the man Christ Jesus” (1 Timothy 2:5). Baptists gladly believe that He is man. In the next chapter Paul also says that “God was manifest in the flesh” (1 Timothy 3:16). Both truths belong together.",
+     "body": "Paul calls the mediator “the man Christ Jesus” (1 Timothy 2:5). This study gladly affirms that He is man. In the next chapter Paul also says that “God was manifest in the flesh” (1 Timothy 3:16). Both truths belong together.",
      "basis": "scripture",
      "sources": [],
      "refs": [
@@ -2312,7 +2312,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Baptism",
-     "body": "Only those old enough to believe are baptized, and baptism is by immersion. A candidate must first complete a series of lessons. Baptists agree with immersion and with refusing infant baptism. They do not agree that baptism is where sins are forgiven.",
+     "body": "Only those old enough to believe are baptized, and baptism is by immersion. A candidate must first complete a series of lessons. This study agrees with immersion and with refusing infant baptism. They do not agree that baptism is where sins are forgiven.",
      "basis": "official",
      "sources": [
       2
@@ -2434,7 +2434,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "Prayer that is not for show",
-     "body": "The church avoids showing people praying on its broadcasts, because Jesus warned against praying to be seen. A Baptist may appreciate that concern. Public prayer itself is not forbidden, for the churches in Acts prayed together.",
+     "body": "The church avoids showing people praying on its broadcasts, because Jesus warned against praying to be seen. A Bible believer may appreciate that concern. Public prayer itself is not forbidden, for the churches in Acts prayed together.",
      "basis": "practice",
      "sources": [
       2
@@ -2446,7 +2446,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "God the Father",
-     "body": "MCGI teaches that the Father is the God of Israel and the Creator. Its teachers also say that God is not present in every place and does not know every future choice. Baptists disagree strongly, because Psalm 139 and Isaiah 46 teach that no place and no future event is hidden from God.",
+     "body": "MCGI teaches that the Father is the God of Israel and the Creator. Its teachers also say that God is not present in every place and does not know every future choice. This study disagrees strongly, because Psalm 139 and Isaiah 46 teach that no place and no future event is hidden from God.",
      "basis": "official",
      "sources": [
       2
@@ -2816,7 +2816,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Assurance and falling away",
-     "body": "The church teaches present assurance, but it does not teach that a saved person can never be lost. Fundamental Baptists teach the eternal security of the truly saved.",
+     "body": "The church teaches present assurance, but it does not teach that a saved person can never be lost. This study teaches the eternal security of the truly saved.",
      "basis": "official",
      "sources": [
       2
@@ -2829,7 +2829,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Death, millennium and hell",
-     "body": "Adventists teach that the dead are unconscious until the resurrection, that the saints spend the thousand years in heaven while the earth lies empty, and that the wicked are finally consumed. Baptists teach conscious life after death, the reign of Christ on earth for a thousand years, and everlasting punishment.",
+     "body": "Adventists teach that the dead are unconscious until the resurrection, that the saints spend the thousand years in heaven while the earth lies empty, and that the wicked are finally consumed. This study teaches conscious life after death, the reign of Christ on earth for a thousand years, and everlasting punishment.",
      "basis": "official",
      "sources": [
       2
@@ -2866,7 +2866,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 3,
      "heading": "Health",
-     "body": "Members avoid alcohol, tobacco and the meats called unclean in Leviticus 11. Many are vegetarian, but that is encouraged and not required. The church runs many hospitals. Caring for the body is wise. The Baptist objection is only to making food laws binding on the church.",
+     "body": "Members avoid alcohol, tobacco and the meats called unclean in Leviticus 11. Many are vegetarian, but that is encouraged and not required. The church runs many hospitals. Caring for the body is wise. The objection here is only to making food laws binding on the church.",
      "basis": "official",
      "sources": [
       2
@@ -2915,7 +2915,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 5,
      "heading": "The date 1844",
-     "body": "The interpretation of Daniel 8:14 as 2,300 years ending in 1844 is the foundation of a special doctrine. In the Baptist view, the passage speaks of evenings and mornings when daily sacrifices were stopped in the time of Antiochus, who is a shadow of the coming Antichrist.",
+     "body": "The interpretation of Daniel 8:14 as 2,300 years ending in 1844 is the foundation of a special doctrine. Biblical Truth — Rightly Divided: the passage speaks of evenings and mornings when daily sacrifices were stopped in the time of Antiochus, who is a shadow of the coming Antichrist.",
      "basis": "baptist",
      "sources": [
       2
@@ -2938,7 +2938,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "Points of agreement",
-     "body": "Many Adventists and Baptists share a concern for reverence, modesty and thoughtful words. A Baptist can say so with thanks. Songs about the Sabbath as a duty for the church should be tested by Colossians 2.",
+     "body": "Many Adventists and Baptists share a concern for reverence, modesty and thoughtful words. A Bible believer can say so with thanks. Songs about the Sabbath as a duty for the church should be tested by Colossians 2.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -2962,7 +2962,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Jesus Christ, His cross and resurrection",
-     "body": "The church teaches that Jesus is the eternal Son, fully God and fully man, born of a virgin. He lived without sin, died in our place, and rose bodily. Baptists agree with these statements.",
+     "body": "The church teaches that Jesus is the eternal Son, fully God and fully man, born of a virgin. He lived without sin, died in our place, and rose bodily. This study agrees with these statements.",
      "basis": "official",
      "sources": [
       2
@@ -2974,7 +2974,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Michael",
-     "body": "Adventists commonly understand Michael as a title of Christ. Unlike Jehovah's Witnesses, they do not mean that Christ is a created angel. Baptists usually distinguish Michael, one of the chief princes, from the Lord.",
+     "body": "Adventists commonly understand Michael as a title of Christ. Unlike Jehovah's Witnesses, they do not mean that Christ is a created angel. This study distinguishes Michael, one of the chief princes, from the Lord.",
      "basis": "official",
      "sources": [
       4
@@ -2987,7 +2987,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Scripture and Ellen White",
-     "body": "The church says that the Bible is the standard for all teaching. It also believes that the gift of prophecy was shown in Ellen White's ministry, and that her writings speak with prophetic authority. The Baptist concern is that a second voice with such authority can control how the first is read.",
+     "body": "The church says that the Bible is the standard for all teaching. It also believes that the gift of prophecy was shown in Ellen White's ministry, and that her writings speak with prophetic authority. The concern here is that a second voice with such authority can control how the first is read.",
      "basis": "official",
      "sources": [
       2
@@ -3000,7 +3000,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Colossians 2:16-17",
-     "body": "Paul says, “Let no man therefore judge you in meat, or in drink, or in respect of an holyday, or of the new moon, or of the sabbath days” (Colossians 2:16). Adventists often answer that these are only yearly ceremonial sabbaths. The order of yearly, monthly and weekly days is a common Bible pattern, as in 1 Chronicles 23:31. The Baptist reading therefore includes the weekly Sabbath as a shadow whose body is Christ.",
+     "body": "Paul says, “Let no man therefore judge you in meat, or in drink, or in respect of an holyday, or of the new moon, or of the sabbath days” (Colossians 2:16). Adventists often answer that these are only yearly ceremonial sabbaths. The order of yearly, monthly and weekly days is a common Bible pattern, as in 1 Chronicles 23:31. Biblical Truth — Rightly Divided therefore includes the weekly Sabbath as a shadow whose body is Christ.",
      "basis": "scripture",
      "sources": [],
      "refs": [
@@ -3022,7 +3022,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Is the moral law set aside?",
-     "body": "No. Baptists do not teach freedom to sin. Nine of the Ten Commandments are repeated to the church as duties. The seventh-day Sabbath is not commanded to the church in any New Testament letter.",
+     "body": "No. This study does not teach freedom to sin. Nine of the Ten Commandments are repeated to the church as duties. The seventh-day Sabbath is not commanded to the church in any New Testament letter.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -3419,7 +3419,7 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 6,
-     "heading": "A fair Baptist evaluation",
+     "heading": "Biblical Truth — Rightly Divided",
      "body": "Love for the name of Jesus is good. Loud praise is found in the Psalms. The concern is when long, repeated music is used to produce an experience that people then take as proof of salvation. Paul wanted singing with the spirit and with the understanding also.",
      "basis": "baptist",
      "sources": [],
@@ -3502,7 +3502,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Acts 2:38 in the whole of Acts",
-     "body": "Baptists read “for the remission of sins” (Acts 2:38) in the light of all that Peter preached. In Acts 10 the hearers believed and received the Holy Ghost, and then they were baptized. The order proves that water was not needed for forgiveness.",
+     "body": "This study reads “for the remission of sins” (Acts 2:38) in the light of all that Peter preached. In Acts 10 the hearers believed and received the Holy Ghost, and then they were baptized. The order proves that water was not needed for forgiveness.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -3803,7 +3803,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Security of the believer",
-     "body": "Most classical Pentecostals believe that a saved person can turn away and be lost. Fundamental Baptists teach that God keeps every truly saved person.",
+     "body": "Most classical Pentecostals believe that a saved person can turn away and be lost. This study teaches that God keeps every truly saved person.",
      "basis": "official",
      "sources": [
       1,
@@ -3817,7 +3817,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Last things",
-     "body": "The Assemblies of God teaches the rapture, the visible return of Christ, the millennial reign and final judgment. This is close to Baptist belief.",
+     "body": "The Assemblies of God teaches the rapture, the visible return of Christ, the millennial reign and final judgment. This is close to what this study teaches.",
      "basis": "official",
      "sources": [
       1
@@ -3935,7 +3935,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "God and Christ",
-     "body": "The Assemblies of God and most other Pentecostal bodies confess the Trinity, the deity and virgin birth of Christ, His death in our place and His bodily resurrection. On these truths they agree with Baptists. Oneness Pentecostals are the major exception and have their own lesson.",
+     "body": "The Assemblies of God and most other Pentecostal bodies confess the Trinity, the deity and virgin birth of Christ, His death in our place and His bodily resurrection. On these truths they agree with this study. Oneness Pentecostals are the major exception and have their own lesson.",
      "basis": "official",
      "sources": [
       1
@@ -3961,7 +3961,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Acts describes, letters explain",
-     "body": "In Acts the Spirit came in special ways as the gospel reached Jews, Samaritans, Gentiles and disciples of John. The events are true history. The Baptist interpretation is that they mark a time of transition. The letters, which teach the churches what is normal, never command believers to seek a second baptism.",
+     "body": "In Acts the Spirit came in special ways as the gospel reached Jews, Samaritans, Gentiles and disciples of John. The events are true history. Biblical Truth — Rightly Divided concludes that they mark a time of transition. The letters, which teach the churches what is normal, never command believers to seek a second baptism.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -3974,7 +3974,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "1 Corinthians 12-14",
-     "body": "Paul corrects a gifted church that lacked love and order. He says that gifts differ, that love is greater, and that all must build up the church. He also says “forbid not to speak with tongues” (1 Corinthians 14:39). Baptists understand that command as given while the gift was still present.",
+     "body": "Paul corrects a gifted church that lacked love and order. He says that gifts differ, that love is greater, and that all must build up the church. He also says “forbid not to speak with tongues” (1 Corinthians 14:39). This study understands that command as given while the gift was still present.",
      "basis": "scripture",
      "sources": [],
      "refs": [
@@ -4044,7 +4044,7 @@ const FOT_COMPARATIVE = {
     {
      "teaching": "Tongues continue as a prayer language.",
      "basis": "official",
-     "position": "Tongues in Acts were real languages and a sign to unbelievers. Baptists understand that they ceased.",
+     "position": "Tongues in Acts were real languages and a sign to unbelievers. This study concludes that they ceased.",
      "sources": [
       1
      ],
@@ -4282,7 +4282,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Security",
-     "body": "Evangelicals disagree about whether a saved person can be lost. Baptists of the Fundamental position teach eternal security. Methodists and many Pentecostals do not. Some Calvinistic teachers explain salvation by unconditional election, which this application does not accept.",
+     "body": "Evangelicals disagree about whether a saved person can be lost. This study teaches eternal security. Methodists and many Pentecostals do not. Some Calvinistic teachers explain salvation by unconditional election, which this application does not accept.",
      "basis": "disputed",
      "sources": [
       2
@@ -4317,7 +4317,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 3,
      "heading": "Baptism and the Lord's Supper",
-     "body": "Practice varies. Baptist and many independent churches immerse believers. Some Evangelical Anglicans, Methodists and Presbyterians baptize infants. Baptists reject infant baptism because the New Testament shows faith before baptism.",
+     "body": "Practice varies. Baptist and many independent churches immerse believers. Some Evangelical Anglicans, Methodists and Presbyterians baptize infants. This study rejects infant baptism because the New Testament shows faith before baptism.",
      "basis": "practice",
      "sources": [
       2
@@ -4373,7 +4373,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "Questions to ask about a song",
-     "body": "Is it true? Does it say enough to teach? Can the whole church sing it? Does it lead people to reverence and thanks, or only to a mood? Is the platform serving the church, or is the church watching the platform? Fundamental Baptists usually prefer hymns because so many of them pass these tests. An old song can also fail, and a new song can pass.",
+     "body": "Is it true? Does it say enough to teach? Can the whole church sing it? Does it lead people to reverence and thanks, or only to a mood? Is the platform serving the church, or is the church watching the platform? This study’s usual preference is for hymns because so many of them pass these tests. An old song can also fail, and a new song can pass.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -4385,7 +4385,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Shared core beliefs",
-     "body": "Evangelical statements commonly confess the Trinity, the deity of Christ, His virgin birth, His atoning death, His bodily resurrection and His return. A Fundamental Baptist believes these truths too.",
+     "body": "Evangelical statements commonly confess the Trinity, the deity of Christ, His virgin birth, His atoning death, His bodily resurrection and His return. This study affirms these truths too.",
      "basis": "official",
      "sources": [
       1,
@@ -4422,7 +4422,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Born of water",
-     "body": "Some use “born of water and of the Spirit” (John 3:5) to teach that baptism saves. Verse 6 explains the thought by speaking of two births, of flesh and of Spirit. Baptists differ on whether water means natural birth or the cleansing work of God. They agree that it does not mean that the baptismal pool gives life.",
+     "body": "Some use “born of water and of the Spirit” (John 3:5) to teach that baptism saves. Verse 6 explains the thought by speaking of two births, of flesh and of Spirit. Bible teachers differ on whether water means natural birth or the cleansing work of God. They agree that it does not mean that the baptismal pool gives life.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -5329,7 +5329,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Oaths",
-     "body": "Jesus spoke against careless and tricky swearing. Christians differ about whether all oaths are forbidden, for example in court. The Baptist concern here is a religious oath to keep unknown secrets for a fraternity. A promise to do wrong should be repented of and not obeyed.",
+     "body": "Jesus spoke against careless and tricky swearing. Christians differ about whether all oaths are forbidden, for example in court. The concern here is a religious oath to keep unknown secrets for a fraternity. A promise to do wrong should be repented of and not obeyed.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -5610,7 +5610,7 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "The Baptist answer",
+     "heading": "Biblical Truth — Rightly Divided",
      "body": "Scripture says that a man is justified by faith without the deeds of the law. God counts faith for righteousness to the one who works not but believes. Works follow as fruit. They do not complete the payment.",
      "basis": "baptist",
      "sources": [],
@@ -5623,7 +5623,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Purgatory and assurance",
-     "body": "The Catechism teaches that some who die in God's grace still need cleansing (1030-1032). Members offer Masses for the dead. Trent denied that a person can normally be certain of final salvation. Baptists answer that the blood of Jesus Christ cleanses from all sin, and that the thief was promised paradise that same day.",
+     "body": "The Catechism teaches that some who die in God's grace still need cleansing (1030-1032). Members offer Masses for the dead. Trent denied that a person can normally be certain of final salvation. Biblical Truth — Rightly Divided answers that the blood of Jesus Christ cleanses from all sin, and that the thief was promised paradise that same day.",
      "basis": "official",
      "sources": [
       5
@@ -5659,7 +5659,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 3,
      "heading": "Mass and devotion",
-     "body": "The centre of Catholic worship is the Mass. The Catechism says that Christ is truly and wholly present under the forms of bread and wine (1374), and that the Mass and the cross are one single sacrifice (1367). Baptists understand the Lord's Supper as a remembrance that shows the Lord's death.",
+     "body": "The centre of Catholic worship is the Mass. The Catechism says that Christ is truly and wholly present under the forms of bread and wine (1374), and that the Mass and the cross are one single sacrifice (1367). This study understands the Lord's Supper as a remembrance that shows the Lord's death.",
      "basis": "official",
      "sources": [
       5
@@ -5717,7 +5717,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "What to test",
-     "body": "Many Catholic and Protestant books share hymns such as Holy, Holy, Holy. Other songs pray to Mary or describe the bread as Christ Himself. A Baptist guest may sing what is true and stay silent for the rest, and be polite about it.",
+     "body": "Many Catholic and Protestant books share hymns such as Holy, Holy, Holy. Other songs pray to Mary or describe the bread as Christ Himself. A Bible-believing guest may sing what is true and stay silent for the rest, and be polite about it.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -5728,7 +5728,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "God and Jesus Christ",
-     "body": "The Order has no doctrine of its own. It follows the Roman Catholic Church, which confesses the Trinity, the full deity and humanity of Christ, His virgin birth, His death and His bodily resurrection. Baptists agree on these truths.",
+     "body": "The Order has no doctrine of its own. It follows the Roman Catholic Church, which confesses the Trinity, the full deity and humanity of Christ, His virgin birth, His death and His bodily resurrection. This study agrees on these truths.",
      "basis": "official",
      "sources": [
       5
@@ -5741,7 +5741,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 7,
      "heading": "Scripture and Tradition",
-     "body": "Roman Catholic teaching receives Scripture and Sacred Tradition together, as explained by the bishops with the pope (Catechism 82 and 882). Baptists hold that Scripture alone is the final authority.",
+     "body": "Roman Catholic teaching receives Scripture and Sacred Tradition together, as explained by the bishops with the pope (Catechism 82 and 882). This study holds that Scripture alone is the final authority.",
      "basis": "official",
      "sources": [
       5
@@ -5788,7 +5788,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "Peter and the rock",
-     "body": "Catholic teaching builds the office of the pope on Matthew 16:18. Baptists understand the rock as Christ Himself, whom Peter had just confessed. Peter himself later called Christ the living stone.",
+     "body": "Catholic teaching builds the office of the pope on Matthew 16:18. This study understands the rock as Christ Himself, whom Peter had just confessed. Peter himself later called Christ the living stone.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -6108,7 +6108,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 2,
      "heading": "Judgment, paradise and hell",
-     "body": "Islam teaches the resurrection of the body, a final judgment, paradise and hell. Baptists agree that all will be judged, and teach that the Judge is the risen Lord Jesus.",
+     "body": "Islam teaches the resurrection of the body, a final judgment, paradise and hell. This study agrees that all will be judged, and teaches that the Judge is the risen Lord Jesus.",
      "basis": "official",
      "sources": [
       1,
@@ -6191,7 +6191,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 6,
      "heading": "A difference in worship",
-     "body": "The Bible joins prayer with singing, and Jesus sang a hymn with His disciples. A Baptist may learn from the reverence and regular prayer of Muslims. Christian song has a different reason: we sing because the Redeemer lives.",
+     "body": "The Bible joins prayer with singing, and Jesus sang a hymn with His disciples. A Bible believer may learn from the reverence and regular prayer of Muslims. Christian song has a different reason: we sing because the Redeemer lives.",
      "basis": "baptist",
      "sources": [],
      "refs": [
@@ -6293,7 +6293,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 8,
      "heading": "The Lamb that God provides",
-     "body": "Muslims remember Abraham's sacrifice every year. In Genesis a ram died in the place of the son, and Abraham named the place for the LORD who provides. Baptists see here a picture of Christ. This is a natural bridge to the gospel, though the Quran does not name the son.",
+     "body": "Muslims remember Abraham's sacrifice every year. In Genesis a ram died in the place of the son, and Abraham named the place for the LORD who provides. This study sees here a picture of Christ. This is a natural bridge to the gospel, though the Quran does not name the son.",
      "basis": "baptist",
      "sources": [],
      "refs": [

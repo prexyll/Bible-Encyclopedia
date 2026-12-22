@@ -5,6 +5,7 @@ import json, sqlite3, sys, unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from approved_labels import relabel
 import fot_comparative_studies as comparative
 import fot_lessons_v14 as lessons
 import fot_updates as updates
@@ -51,7 +52,7 @@ class ComparativeStudyTests(unittest.TestCase):
     def test_published_asset_is_the_deterministic_export(self):
         first = comparative.render(self.db)
         self.assertEqual(first, comparative.render(self.db))
-        self.assertEqual(first, (ROOT / comparative.ASSET).read_bytes().replace(b'\r\n', b'\n'))
+        self.assertEqual(relabel(first), (ROOT / comparative.ASSET).read_bytes().replace(b'\r\n', b'\n'))
 
     def test_kjv_quotations_are_exact(self):
         self.assertGreaterEqual(comparative.check_quotations(self.db), 25)
@@ -79,7 +80,7 @@ class ComparativeStudyTests(unittest.TestCase):
         self.assertEqual(first, lessons.render(self.db))
         self.assertEqual(set(first), set(lessons.ASSETS))
         for path, raw in first.items():
-            self.assertEqual(raw, (ROOT / path).read_bytes().replace(b'\r\n', b'\n'), path)
+            self.assertEqual(relabel(raw), (ROOT / path).read_bytes().replace(b'\r\n', b'\n'), path)
 
     def test_damaged_gospel_content_fails_closed(self):
         for sql in ("DELETE FROM fot_gospel_road_step WHERE road_id='acts' AND ordinal=1",

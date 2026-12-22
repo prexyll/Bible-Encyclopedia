@@ -6,7 +6,7 @@ function viewProphecy(el, [id, step]) {
   const list = PROPHECIES.filter(p => (!PF.g || p.group === PF.g) && (!PF.s || p.status === PF.s));
   el.innerHTML = `<div class="page wide"><h1>${t('prophecy')}</h1>
     <nav class="section-panel prophecy-tools" aria-label="${esc(t('endtimes'))}">${LessonView.linkRow({href:'#/end',label:t('endtimes'),description:'View the complete prophetic timeline'})}</nav>
-    <p class="hint">Teaching view: Fundamental Baptist, dispensational. Each page also says where other Christians differ.</p>${langNote()}
+    <p class="hint">Teaching view: Biblical Truth — Rightly Divided, dispensational. Each page also says where other Christians differ.</p>${langNote()}
     <div class="filters"><div class="seg wrap">${btn('g', '', 'All')}${Object.entries(PGROUPS).map(([k, n]) => btn('g', k, n)).join('')}</div>
     <div class="seg wrap">${btn('s', '', 'Any status')}${['fulfilled', 'partly', 'future'].map(k => btn('s', k, t(k))).join('')}</div></div>
     <p class="hint">${list.length} of ${PROPHECIES.length} drawings</p>
@@ -75,7 +75,7 @@ function viewEnd(el) {
   };
   const rx = X(8), cx = X(17);
   el.innerHTML = `<div class="page full"><p class="crumbs"><a href="#/prophecy">${t('prophecy')}</a> <span>›</span></p><h1>${t('endtimes')}</h1>
-    <p class="hint">Order follows the Fundamental Baptist, pretribulation view. Other Christians order some events differently. Future steps have no dates, and spaces are not to scale.</p>${langNote()}${endShort()}
+    <p class="hint">Order follows Biblical Truth — Rightly Divided, a pretribulation view. Other Christians order some events differently. Future steps have no dates, and spaces are not to scale.</p>${langNote()}${endShort()}
     <div class="row">${ZONES.map((z, i) => `<button class="chip" data-z="${i}" style="border-color:${z[3]}">${z[2]}</button>`).join('')}</div>
     <div class="escroll" tabindex="0" role="group" aria-label="End times chart, scrolls sideways"><svg width="${W}" height="600" viewBox="0 0 ${W} 600">
       ${ZONES.map(([a, b, n, c]) => `<rect x="${X(a) - CW / 2}" width="${(b - a) * CW - 4}" height="600" fill="${c}" opacity=".45"/><text x="${X(a) - CW / 2 + 12}" y="28" class="zn">${n}</text>`).join('')}

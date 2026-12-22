@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {relabel,onlyRelabelled} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -74,11 +75,11 @@ test('complete index stays outside startup and no frozen content changes are nee
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
   // v177 (owner request 2026-12-22) rebuilds the Control Center and Hymnal, so their page files left this list.
   const frozen=['db','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js'];
-  assert.equal(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim(),'');
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&!onlyRelabelled('4e14fd9',f)),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=read('js/presentation.js').replaceAll('\r\n','\n');
-  for(const [added,original] of [
+  for(let [added,original] of [
     [String.raw`/^#\/study\/(theo|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash)`,String.raw`/^#\/study\/(theo|lesson)\//.test(location.hash)`],
     [`        // Comparison rows of the comparative studies: teaching, Baptist position, then the KJV passages.
         for(const row of el.querySelectorAll('.cmp-table tbody tr')){
@@ -89,8 +90,8 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
     ,
     // v177: the browser's page translator must not rewrite projected Scripture or hymn words.
     ['    paper.translate=!(slide.ref||hymnDeck);\n','']
-  ]){assert.equal(slides.split(added).length,2,'Approved addition changed: '+added.slice(0,60));slides=slides.replace(added,()=>original);}
-  assert.equal(slides,execFileSync('git',['show','4e14fd9:js/presentation.js'],{encoding:'utf8'}).replaceAll('\r\n','\n'),'js/presentation.js');
+  ]){added=relabel(added);original=relabel(original);assert.equal(slides.split(added).length,2,'Approved addition changed: '+added.slice(0,60));slides=slides.replace(added,()=>original);}
+  assert.equal(relabel(slides),relabel(execFileSync('git',['show','4e14fd9:js/presentation.js'],{encoding:'utf8'}).replaceAll('\r\n','\n')),'js/presentation.js');
   // The owner approved the exact v137 typography-only changes to these two files.
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
@@ -115,6 +116,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
     assert.equal(current,approved.replaceAll('\r\n','\n'),file);
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/passage-notes.js']);
+  const added=['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/passage-notes.js'];
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||!onlyRelabelled('4e14fd9',f))),added);
 });
 

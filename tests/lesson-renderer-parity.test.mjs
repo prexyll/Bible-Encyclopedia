@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {relabel} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -48,13 +49,13 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   for(const lang of ['en','tl','ceb']){
     prior.setLang(lang);current.setLang(lang);
     for(const [tab,ids] of [['lesson',current.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
-      for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),normalizeStudyMenu(prior.study(tab,id)),lang+' '+tab+'/'+id);
+      for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),relabel(normalizeStudyMenu(prior.study(tab,id))),lang+' '+tab+'/'+id);
     }
-    for(let i=0;i<current.gospelCount;i++)assert.equal(current.gospel(i),prior.gospel(i),lang+' Gospel '+(i+1));
+    for(let i=0;i<current.gospelCount;i++)assert.equal(current.gospel(i),relabel(prior.gospel(i)),lang+' Gospel '+(i+1));
     // Owner commit eacf9ae shows the installed version on About. It must be the offline cache version; all other bytes are unchanged.
     const line='<p class="hint">Application version: <strong id="fot-version">v'+fs.readFileSync('sw.js','utf8').match(/be-v(\d+)/)[1]+'</strong></p>',about=current.about();
     assert.equal(about.split(line).length,2,lang+' About version');
-    assert.equal(about.replace(line,''),prior.about(),lang+' About testimony');
+    assert.equal(about.replace(line,''),relabel(prior.about()),lang+' About testimony');
   }
   console.log('Exact HTML parity:',current.lessonIds.length,'Bible lessons,',current.theologyIds.length,'theology lessons,',current.termIds.length,'terms,',current.gospelCount,'Gospel panels and About in three languages');
 });

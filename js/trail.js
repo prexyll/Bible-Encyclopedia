@@ -1,7 +1,6 @@
 // The Baptist trail chart: the groups that Baptist successionist writers trace from the first churches to today.
 // Our own drawing from this app's events. The groups and their order follow J. M. Carroll (1931) and
 // John T. Christian, A History of the Baptists (1922, public domain). Not a copy of Carroll's chart.
-const CHRISTIAN_URL = n => `https://www.reformedreader.org/history/christian/ahob1/ahobc${String(n).padStart(2, '0')}.htm`;
 const CHRISTIAN_CH = ['The New Testament Churches', 'The Ancient Churches', 'The Struggle Against Corruption', 'The Paulician and Bogomil Churches', 'The Albigensian, the Petrobrusian, the Henrician, the Arnoldist, and the Berengarian Churches', 'The Waldensian Churches', 'The Origin of the Anabaptist Churches', 'The Character of the Anabaptists', 'The Reformers Bear Witness of the Baptists', 'The Baptists in the Practice of Dipping', 'Other Baptist Churches in the Practice of Dipping', 'The Practice of Dipping in the Netherlands, Poland, Lithuania, and Transylvania', 'The Peasant Wars and the Kingdom of Münster', 'The British Baptist Churches', 'The Baptists in the Reformation Period in England', 'The Episode of John Smyth', 'Origin of the Particular Baptist Churches', 'A Great Debate on Baptism', 'The Rise and Progress of Baptist Institutions and Customs', 'The Achievements of the English Baptists', 'The Origin of the American Baptist Churches'];
 // [name, about from, about to, where, what they stood for (our words), Christian chapters, events in db/history.csv, colour]
 const TRAIL = [
@@ -50,13 +49,13 @@ function viewTrail(el) {
     <div class="tleg"><span><i class="lg drop"></i>${ceb('Persecuted or killed')}</span><span><i class="lg dot"></i>${ceb('Other event')}</span><span>${ceb('Drawn for this app from its own events; not a copy of any printed chart.')}</span></div>
     <div class="tscroll"><svg class="trailsvg" width="${W}" height="${H + sh}" viewBox="0 0 ${W} ${H + sh}">${o.join('')}</svg></div>
     <h2>${ceb('Read the history')}</h2><p>John T. Christian, <i>A History of the Baptists</i>, vol. 1 (1922). ${ceb('Public domain.')}</p>
-    <ol class="tchs">${CHRISTIAN_CH.map((t, i) => `<li><a href="${CHRISTIAN_URL(i + 1)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol></div>`;
+    <ol class="tchs">${CHRISTIAN_CH.map((t, i) => `<li>${esc(t)}</li>`).join('')}</ol></div>`;
   const open = i => {
     const g = TRAIL[i];
     $$('.tgrp', el).forEach((n, j) => n.classList.toggle('on', i === j));
     openPanel(`<h2>${esc(g[0])}</h2><p class="meta">${ceb('About')} AD ${g[1]} ${ceb('to')} ${g[2] >= 2026 ? ceb('today') : 'AD ' + g[2]} · ${esc(g[3])}</p><p>${esc(g[4])}</p>
       ${g[6].length ? `<h3>${ceb('On the timeline')}</h3>${g[6].map(ev).filter(Boolean).map(e => `<a class="rowb stack" href="#/study/story/baptist/${e.id}"><b>${esc(e.title)}</b><span>${fy(e.year)} · ${esc(e.text)}</span></a>`).join('')}` : ''}
-      <h3>John T. Christian, <i>A History of the Baptists</i></h3>${g[5].map(n => `<a class="btn" href="${CHRISTIAN_URL(n)}" target="_blank" rel="noopener">${ceb('Chapter')} ${n}: ${esc(CHRISTIAN_CH[n - 1])}</a>`).join(' ')}
+      <h3>John T. Christian, <i>A History of the Baptists</i></h3><ul>${g[5].map(n => `<li>${ceb('Chapter')} ${n}: ${esc(CHRISTIAN_CH[n - 1])}</li>`).join('')}</ul>
       <p class="hint">${ceb('A view of history: historians differ on how these groups are linked.')}</p>`);
   };
   el.onclick = e => { const g = e.target.closest('.tgrp'); if (g) open(+g.dataset.g); };

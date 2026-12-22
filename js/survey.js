@@ -8,7 +8,7 @@ function surveyRefs(s, id) {
   return esc(s).replace(/\d+:\d+(?:-(?:\d+:)?\d+)?/g, x => { const r = parseRef(`${bk} ${x}`); return r ? refLink(r, x) : x; });
 }
 function viewSurvey(el, [n]) {
-  const id = Math.min(66, +n || 0), credit = `<p class="hint">These notes come from “Bible Survey, Lecture Notes” by Matthew B. Gage, Baptist Basics University, BaptistBasics.org. Licence: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="noopener" target="_blank">CC BY-NC-SA 3.0</a>. We put them in a list for each book and made the verses into links. The dates are the author's own, so some differ from the dates on our timeline.</p>`;
+  const id = Math.min(66, +n || 0), credit = `<p class="hint">These notes come from “Bible Survey, Lecture Notes” by Matthew B. Gage, Baptist Basics University, BaptistBasics.org. Licence: CC BY-NC-SA 3.0 (creativecommons.org/licenses/by-nc-sa/3.0/). We put them in a list for each book and made the verses into links. The dates are the author's own, so some differ from the dates on our timeline.</p>`;
   if (!id) { el.innerHTML = `<div class="page"><h1>${ceb('Bible survey')}</h1><p class="lead">${ceb('Who wrote each book, when, why, and what is in it.')}</p>${langNote()}${bookGrid('a', i => `href="#/survey/${i}"`, 0)}${credit}</div>`; return; }
   const b = SURVEY[id - 1], pr = prophecyRefs.filter(x => x.refs.some(q => q.r.b === id)).map(x => x.p), nav = (i, t) => i > 0 && i < 67 ? `<a class="btn" href="#/survey/${i}">${t(esc(bookName(i)))}</a>` : '<span></span>';
   const val = (k, v) => /^Key Verse/.test(k) ? surveyRefs(v, id) : linkify(v.replace(/^~/, 'about '));

@@ -4,7 +4,7 @@ const FOT_BIBLE_HISTORY_LESSONS = [
     "id": 1,
     "title": "How the Bible was originally written",
     "summary": "From God’s revelation to written books, long before the printing press.",
-    "application": "The Bible is the final authority. In our Fundamental Baptist understanding, God gave His words through human writers; the writer’s personality and literary form are not a denial of divine inspiration. We distinguish what Scripture tells us from historical reconstruction.",
+    "application": "The Bible is the final authority. Biblical Truth — Rightly Divided: God gave His words through human writers; the writer’s personality and literary form are not a denial of divine inspiration. We distinguish what Scripture tells us from historical reconstruction.",
     "sections": [
       [
         "Writing in the biblical world",
@@ -217,7 +217,7 @@ const FOT_BIBLE_HISTORY_LESSONS = [
     "id": 5,
     "title": "The biblical canon",
     "summary": "Why our Bible contains 39 Old Testament and 27 New Testament books.",
-    "application": "The Fundamental Baptist position recognizes 66 inspired books. The church recognizes the Scriptures God gave; ecclesiastical declarations do not impart inspiration. We acknowledge historical differences in collections without adopting the extra books as doctrinal authority.",
+    "application": "The Biblical Truth — Rightly Divided recognizes 66 inspired books. The church recognizes the Scriptures God gave; ecclesiastical declarations do not impart inspiration. We acknowledge historical differences in collections without adopting the extra books as doctrinal authority.",
     "sections": [
       [
         "Old Testament",

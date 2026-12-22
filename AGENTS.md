@@ -36,7 +36,9 @@ Owner: Prexyll. Read PLAN.md before working.
 - Never put private lesson-folder links in the repo.
 
 ## Doctrine (permanent, for every lesson, theology entry and explanation)
-- Fundamental Baptist, Bible-believing view. The Bible is the final authority for faith, doctrine and practice.
+- Teaching identity: "Biblical Truth — Rightly Divided" (2 Timothy 2:15). Bible-believing; the Bible is the final authority for faith, doctrine and practice.
+- Use that label wherever the app presents its own view (owner, 2026-12-22). Do not use a denominational name as the label or as proof. Keep real Baptist history, churches, people, quotations and citations as they are.
+- No external clickable links on lesson or study pages; keep source titles, authors and dates as plain text.
 - King James Version only for English Scripture quotations.
 - Salvation by grace through faith in Jesus Christ alone, not by works.
 - Eternal security of the truly saved believer.

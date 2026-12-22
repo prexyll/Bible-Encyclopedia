@@ -1,4 +1,4 @@
-// Common terms. Teaching follows the Fundamental Baptist view; "v" says how other Christians differ.
+// Common terms. Teaching follows Biblical Truth — Rightly Divided; "v" says how other Christians differ.
 // t title, d short meaning, x more, r key verses, w Strong's numbers, l lesson numbers, p prophecy id
 const TERMS = [
   { t: 'Angel', d: 'A messenger and servant of God, made by Him.', x: 'Angels are created spirits. They serve God and help those who will be saved. We never worship them.', r: 'Hebrews 1:14; Colossians 1:16; Revelation 22:8-9', l: [94], p: 'angels14' },

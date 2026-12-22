@@ -1,4 +1,4 @@
-# Theology and Bible Doctrines. Our own words, Fundamental Baptist view, King James Bible only.
+# Theology and Bible Doctrines. Our own words, Biblical Truth — Rightly Divided, King James Bible only.
 # Numbers and titles must match db/theology-list.txt. Every lesson needs every part below.
 #   ## 3 Lesson title            number and title from the list
 #   def: ...                     definition of the doctrine
@@ -85,7 +85,7 @@ All scripture, not some parts, is given by inspiration of God. When we read the 
 [F] Holy men moved by the Holy Ghost | 2 Peter 1:20-21
 The Bible did not come by the will of man. God used about forty writers over some 1,500 years, but one Author guided them all.
 [I] Every word | Matthew 4:4; Matthew 5:18
-Man lives by every word that proceeds out of the mouth of God. Jesus said not one jot or tittle shall pass from the law. Inspiration reaches to the words, which Baptists call verbal and plenary inspiration.
+Man lives by every word that proceeds out of the mouth of God. Jesus said not one jot or tittle shall pass from the law. Inspiration reaches to the words, which is called verbal and plenary inspiration.
 [I] The writers knew they spoke for God | 2 Samuel 23:2; 1 Corinthians 14:37
 David said, The Spirit of the LORD spake by me, and his word was in my tongue. Paul said the things he wrote are the commandments of the Lord.
 [A] Not dictation, not mere human genius | 1 Corinthians 2:13; 2 Peter 3:15-16
@@ -116,7 +116,7 @@ The word that Christ spoke will judge people in the last day. The Bible is not a
 Jesus rebuked the Pharisees for making the word of God of none effect through their tradition. No church tradition can stand over Scripture.
 [I] Above leaders and experiences | Galatians 1:8; Acts 17:11
 Even an apostle or an angel must be rejected if he preaches another gospel. Paul's own hearers checked him by the scriptures.
-[A] The Baptist principle of final authority | 2 Timothy 3:16-17; Isaiah 8:20
+[A] The principle of final authority | 2 Timothy 3:16-17; Isaiah 8:20
 Baptists have held that the Bible is the sole and final rule of faith and practice. Church government, ordinances and doctrine must all be shown from Scripture.
 ex: Josiah found the book of the law and the whole nation turned back to God (2 Kings 22:8-13; 2 Kings 23:2-3). The Reformers and the Anabaptists suffered rather than deny what the Bible plainly taught.
 wrong: The church gave us the Bible, so the church is above it. | Psalm 119:89; Ephesians 2:20
@@ -173,7 +173,7 @@ His truth endures to all generations, and His words shall not depart out of the 
 [I] Preserved through copying and the believing churches | Jeremiah 36:27-28; 1 Timothy 3:15
 When King Jehoiakim burned Jeremiah's scroll, God had it written again with all the same words. God used believing people and churches, the pillar and ground of the truth, to copy and keep His word.
 [A] Two views of the text | Psalm 12:6-7; Romans 3:2
-Most modern versions rest on a few old manuscripts that leave out many verses. Bible-believing Baptists hold that God kept His words in the received text that was used by the churches for centuries, and that the King James Bible faithfully gives these words in English.
+Most modern versions rest on a few old manuscripts that leave out many verses. This study holds that God kept His words in the received text that was used by the churches for centuries, and that the King James Bible faithfully gives these words in English.
 ex: The Masoretes counted letters to copy the Old Testament exactly. Thousands of Greek copies agree in the received text. William Tyndale died for translating from these texts, and the King James translators built on his work in 1611.
 wrong: God inspired the originals but left it to scholars to recover them. | Psalm 12:7; Matthew 24:35
 fix: God promised to keep His words, not to make them depend on the latest scholarship.
@@ -615,7 +615,7 @@ The king's heart is in the hand of the LORD. Nebuchadnezzar learned that the mos
 [I] Over evil, without doing evil | Genesis 50:20; Acts 4:27-28; James 1:13
 Men meant evil against Joseph, but God meant it for good. Wicked men crucified Christ, yet they did what God's counsel determined. God tempts no man.
 [A] Sovereignty and human responsibility | Joshua 24:15; Matthew 23:37; 1 Timothy 2:4
-God's sovereignty does not cancel real human choice. He commands all men to repent, wants all to be saved, and holds those who refuse responsible. Most Fundamental Baptists reject the view that God chose some to be lost.
+God's sovereignty does not cancel real human choice. He commands all men to repent, wants all to be saved, and holds those who refuse responsible. Many Bible teachers reject the view that God chose some to be lost.
 ex: God hardened and used Pharaoh, who first hardened his own heart (Exodus 8:15; Exodus 9:12). Esther was brought to the kingdom for such a time as this (Esther 4:14).
 wrong: If God is sovereign, it does not matter what I do. | Philippians 2:12-13; Joshua 24:15
 fix: God works through our obedience and holds us accountable. Choose you this day.
@@ -1107,7 +1107,7 @@ He was tempted in all points like as we are, yet without sin. He faced real temp
 [I] The spotless Lamb | Exodus 12:5; 1 Peter 1:19
 The passover lamb had to be without blemish; Christ is the lamb without blemish and without spot.
 [A] Could He have sinned? | Hebrews 13:8; James 1:13; Hebrews 4:15
-Many Baptist teachers hold that Christ, being God, could not sin, and that His temptation was real because it proved His holiness rather than tested a weakness. Either way, Scripture is clear that He did not sin.
+Many Bible teachers hold that Christ, being God, could not sin, and that His temptation was real because it proved His holiness rather than tested a weakness. Either way, Scripture is clear that He did not sin.
 ex: For thirty years in Nazareth and three years in ministry, under constant attack, no charge of sin could stand.
 wrong: Jesus was sinless only because He had special help. | John 8:29; Hebrews 7:26
 fix: He always did what pleased the Father, holy, harmless, undefiled.
@@ -1188,7 +1188,7 @@ To John's question He answered with the very works Isaiah had foretold of Messia
 [I] Compassion | Matthew 14:14; Mark 1:41
 Again and again He was moved with compassion and healed. His miracles showed the heart of God as well as His power.
 [A] Signs to Israel, not a pattern for all times | 1 Corinthians 1:22; Hebrews 2:3-4; Matthew 12:39
-The Jews require a sign; God confirmed the word with signs. Many Baptists hold that sign miracles marked the ministry of Christ and the apostles and are not the normal pattern for churches today, though God still answers prayer.
+The Jews require a sign; God confirmed the word with signs. Many Bible teachers hold that sign miracles marked the ministry of Christ and the apostles and are not the normal pattern for churches today, though God still answers prayer.
 ex: Water into wine (John 2), the five thousand fed (John 6), the man born blind (John 9), Lazarus raised (John 11).
 wrong: The miracles were tricks or legends. | John 3:2; Acts 2:22
 fix: Even enemies did not deny them; they could not explain them away.
@@ -1296,7 +1296,7 @@ The ram caught for Isaac, the scapegoat bearing Israel's sins away.
 [I] Made a curse for us | Galatians 3:13; 2 Corinthians 5:21
 He became a curse and was made sin for us, so we are made the righteousness of God in Him.
 [A] For all men | 1 Timothy 2:6; Hebrews 2:9; 1 John 2:2
-He gave Himself a ransom for all and tasted death for every man. Fundamental Baptists hold that Christ's death is sufficient for all and offered to all, and effective for those who believe.
+He gave Himself a ransom for all and tasted death for every man. This study holds that Christ's death is sufficient for all and offered to all, and effective for those who believe.
 ex: Barabbas, guilty, went free while Jesus, innocent, died (Mark 15:15). The passover lamb died so the firstborn could live.
 wrong: Christ died only as an example of love. | 1 Peter 2:24; Isaiah 53:5
 fix: He bore our sins. Example is part of it, but payment is the heart.
@@ -1458,7 +1458,7 @@ God gave Christ to be head over all things to the church, so that in all things 
 [I] The chief Shepherd | 1 Peter 5:2-4
 Pastors are under-shepherds who feed the flock willingly and will answer to the chief Shepherd when He appears.
 [A] No earthly head | Matthew 23:8-10; Ephesians 5:23
-Christ is the only head of the church. Baptists reject any human head over churches and hold that each local church answers directly to Him.
+Christ is the only head of the church. This study rejects any human head over churches and holds that each local church answers directly to Him.
 ex: Christ walked among the seven candlesticks and spoke to each church (Revelation 1:13; Revelation 2-3).
 wrong: The pope is the visible head of the church. | Ephesians 5:23; Colossians 1:18
 fix: Christ is the head; no man is given that place.
@@ -1673,7 +1673,7 @@ Believers are born of the Spirit, by the incorruptible seed of the word of God. 
 [I] Through faith | John 1:12-13; 1 John 5:1
 As many as received Him were born of God. Whoever believes is born of God.
 [A] Not baptismal regeneration | Titus 3:5; John 3:5; 1 Peter 1:23
-The washing of regeneration is the Spirit's cleansing, not water baptism. Born of water in John 3 is understood by many Baptists as natural birth or the word, never as baptism saving.
+The washing of regeneration is the Spirit's cleansing, not water baptism. Born of water in John 3 is understood by many Bible teachers as natural birth or the word, never as baptism saving.
 ex: Nicodemus, a religious leader, needed the new birth (John 3). Lydia's heart was opened (Acts 16:14).
 wrong: Baptism makes a person born again. | Titus 3:5; 1 Corinthians 4:15
 fix: Paul begat the Corinthians through the gospel, not by baptizing them.
@@ -1819,7 +1819,7 @@ see: 65, 264, 72
 lessons: Christian Character
 
 ## 67 The Gifts of the Holy Spirit
-def: Spiritual gifts are abilities the Holy Spirit gives to believers for serving and building up the church. Every believer has at least one. Many Baptists hold that the sign gifts, such as tongues and healings, ceased after the apostolic age.
+def: Spiritual gifts are abilities the Holy Spirit gives to believers for serving and building up the church. Every believer has at least one. Many Bible teachers hold that the sign gifts, such as tongues and healings, ceased after the apostolic age.
 main: 1 Corinthians 12:4-11; Romans 12:4-8; 1 Peter 4:10-11
 word: G5486 | 1 Corinthians 12:4 | charisma, a gift of grace. There are diversities of gifts.
 word: G5321 | 1 Corinthians 12:7 | phanerosis, manifestation. Given to every man to profit withal.
@@ -1834,7 +1834,7 @@ Prophesying, ministry, teaching, exhorting, giving, ruling, mercy; and gifted me
 [I] The Spirit decides | 1 Corinthians 12:11
 The Spirit divides to every man severally as He will. We do not choose our gifts; we use the ones He gives.
 [A] Sign gifts ceased | 1 Corinthians 13:8-10; Hebrews 2:3-4; Ephesians 2:20
-Tongues shall cease. Signs confirmed the apostles' message, and the apostles and prophets laid the foundation. Many Fundamental Baptists believe these sign gifts ended when Scripture was complete. Others hold different views; Scripture is our test.
+Tongues shall cease. Signs confirmed the apostles' message, and the apostles and prophets laid the foundation. Many Bible teachers believe these sign gifts ended when Scripture was complete. Others hold different views; Scripture is our test.
 ex: Bezaleel's skill; Philip's daughters prophesied; Paul's healings and later his leaving Trophimus sick (2 Timothy 4:20).
 wrong: Everyone must speak in tongues. | 1 Corinthians 12:29-30
 fix: Paul asks, do all speak with tongues? The expected answer is no. Gifts differ, and no single gift proves a person has the Spirit.
@@ -1939,7 +1939,7 @@ They knew the work was of God and called it devilish, rejecting the clearest lig
 [I] Today the unforgivable state is unbelief | John 3:18; John 3:36
 He that believeth not is condemned already. Anyone who dies refusing Christ is never forgiven; that is the unforgivable state today.
 [A] Can it happen today? | Mark 3:28-30; Matthew 12:28
-Many Baptist teachers hold it was tied to Christ's personal ministry on earth. Either way, no one who comes to Christ will be turned away (John 6:37).
+Many Bible teachers hold it was tied to Christ's personal ministry on earth. Either way, no one who comes to Christ will be turned away (John 6:37).
 ex: The healing of a blind and dumb demoniac that the Pharisees credited to Beelzebub.
 wrong: I sinned badly, so I must have committed the unpardonable sin. | John 6:37; 1 John 1:9
 fix: Him that cometh to me I will in no wise cast out.
@@ -2033,7 +2033,7 @@ see: 73, 75, 81
 lessons: Creation in Six Days
 
 ## 75 The Body, Soul and Spirit
-def: The Bible describes man as a material body joined to an immaterial part called the soul and the spirit. Many Baptist teachers see three parts (body, soul and spirit); others see two (body and soul/spirit). All agree that man is more than his body and that he lives on after death.
+def: The Bible describes man as a material body joined to an immaterial part called the soul and the spirit. Many Bible teachers see three parts (body, soul and spirit); others see two (body and soul/spirit). All agree that man is more than his body and that he lives on after death.
 main: 1 Thessalonians 5:23; Hebrews 4:12; Genesis 2:7
 word: H5315 | Genesis 2:7 | nephesh, soul, living being, self. Man became a living soul.
 word: G5590 | 1 Thessalonians 5:23 | psuche, soul, the life and self of a person.
@@ -2103,7 +2103,7 @@ Before salvation all people are by nature children of wrath. Sin is not only wha
 [I] Still God's image-bearer | James 3:9; Romans 1:20
 Fallen man still bears God's image and still knows enough of God to be without excuse. He is guilty, not helpless in the sense of being blameless.
 [A] Total depravity rightly understood | Romans 3:10-18; John 12:32; Acts 17:30
-Sin has touched every part of man, so he cannot save himself or earn God's favour. Most Fundamental Baptists hold that, under the Spirit's drawing and the word, he can and must respond to the gospel, rejecting the view that he must be regenerated before he can believe.
+Sin has touched every part of man, so he cannot save himself or earn God's favour. Many Bible teachers hold that, under the Spirit's drawing and the word, he can and must respond to the gospel, rejecting the view that he must be regenerated before he can believe.
 ex: Before the flood, every imagination of the thoughts of man's heart was only evil continually (Genesis 6:5). After the flood God said the same of man's heart from his youth (Genesis 8:21); the flood cleaned the earth but not the heart.
 wrong: People are basically good deep down. | Romans 3:10-12; Jeremiah 17:9
 fix: God says there is none that doeth good, no, not one, and the heart is desperately wicked. This is why we need a Saviour, not a self-improvement plan.
@@ -2130,7 +2130,7 @@ Jesus wept over Jerusalem: how often would I have gathered thy children, and ye 
 [I] Every one shall give account | Romans 14:12; Acts 17:30
 God commands all men everywhere to repent, and every one of us shall give account of himself to God. Responsibility follows from God's command.
 [A] Sovereignty and choice together | Philippians 2:12-13; John 6:44; John 12:32
-No man can come except the Father draw him, and Christ said He will draw all men unto Him. Scripture teaches both God's work and man's duty. Baptists refuse to deny either to fit a system.
+No man can come except the Father draw him, and Christ said He will draw all men unto Him. Scripture teaches both God's work and man's duty. This study refuses to deny either to fit a system.
 ex: Elijah challenged Israel at Carmel: How long halt ye between two opinions? (1 Kings 18:21). Felix put off the gospel to a convenient season that never came (Acts 24:25).
 wrong: Man has no real choice; everything is fixed, so preaching makes no difference. | Deuteronomy 30:19; Romans 10:14
 fix: God's repeated calls to choose would be meaningless if choice were not real, and Paul says people cannot believe unless they hear a preacher.
@@ -2425,7 +2425,7 @@ As by the offence of one judgment came upon all men to condemnation, even so by 
 [I] Children of wrath by nature | Ephesians 2:3; Job 14:4
 Who can bring a clean thing out of an unclean? Not one. Every person is by nature a child of wrath until saved.
 [A] Infants and those who cannot understand | 2 Samuel 12:23; Deuteronomy 1:39; Romans 7:9
-Many Baptists hold that those who die before they can understand right and wrong are covered by the work of Christ. David expected to go to his child, and God spoke of little ones which had no knowledge between good and evil.
+Many Bible teachers hold that those who die before they can understand right and wrong are covered by the work of Christ. David expected to go to his child, and God spoke of little ones which had no knowledge between good and evil.
 ex: David, mourning his infant son, said, I shall go to him, but he shall not return to me (2 Samuel 12:23).
 wrong: Babies are born innocent and only become sinners when they choose sin. | Psalm 51:5; Ephesians 2:3
 fix: Scripture says we are shapen in iniquity and children of wrath by nature. The sinful nature is there from birth.
@@ -2884,7 +2884,7 @@ Godly sorrow works repentance to salvation; the sorrow of the world works death.
 [I] Fruit of repentance | Matthew 3:8; Acts 26:20
 Real repentance shows itself in works meet for repentance, but those works are the evidence, not the price.
 [A] Not penance, not reformation first | Acts 26:20; Romans 4:5
-Repentance is a change of mind that leads to a change of life. Baptists reject both penance and the idea that a sinner must clean up before he can be saved; God justifies the ungodly.
+Repentance is a change of mind that leads to a change of life. This study rejects both penance and the idea that a sinner must clean up before he can be saved; God justifies the ungodly.
 ex: Nineveh believed God and turned from evil, and God spared them (Jonah 3). The prodigal son came to himself and returned to his father (Luke 15:17-20).
 wrong: Repentance means I must stop all my sins before God will save me. | Romans 4:5; Romans 5:8
 fix: God saves sinners as they are when they turn to Christ. He then changes their lives.
@@ -3140,7 +3140,7 @@ see: 112, 89, 47
 lessons: Saved by Grace, Not by Works
 
 ## 116 Election and Predestination
-def: Election is God's choosing of people for salvation in Christ; predestination is His determining beforehand that those who believe will be conformed to Christ's image and adopted as sons. Most Fundamental Baptists hold that election is in Christ and according to God's foreknowledge, never cancelling the free offer of the gospel to all.
+def: Election is God's choosing of people for salvation in Christ; predestination is His determining beforehand that those who believe will be conformed to Christ's image and adopted as sons. Many Bible teachers hold that election is in Christ and according to God's foreknowledge, never cancelling the free offer of the gospel to all.
 main: Ephesians 1:4-5; Romans 8:29-30; 1 Peter 1:2
 word: G1588 | 1 Peter 1:2 | eklektos, chosen, elect. Elect according to the foreknowledge of God the Father.
 word: G4309 | Romans 8:29 | proorizo, to mark out beforehand, predestinate. He also did predestinate to be conformed to the image of His Son.
@@ -3156,7 +3156,7 @@ Elect according to the foreknowledge of God the Father. Whom He did foreknow, He
 [I] Through belief of the truth | 2 Thessalonians 2:13
 God chose you to salvation through sanctification of the Spirit and belief of the truth. Election works through the gospel and faith.
 [A] Election and the free offer | 1 Timothy 2:4; 2 Peter 3:9; John 3:16; Revelation 22:17
-God will have all men to be saved and is not willing that any should perish. Fundamental Baptists reject the teaching that God chose some for damnation. Election is a comfort to believers, not a barrier to sinners. Calvinist Baptists hold a different view of election; Scripture is the test.
+God will have all men to be saved and is not willing that any should perish. This study rejects the teaching that God chose some for damnation. Election is a comfort to believers, not a barrier to sinners. Calvinist Baptists hold a different view of election; Scripture is the test.
 ex: Israel was chosen not for its size but because God loved them (Deuteronomy 7:7-8). Jesus chose the twelve, yet Judas, one of them, betrayed Him (John 6:70).
 wrong: If I am not elect, I cannot be saved, so there is no point coming. | Revelation 22:17; John 6:37
 fix: Whosoever will may come, and Christ will in no wise cast out anyone who comes.
@@ -3426,7 +3426,7 @@ Cornelius and his house received the Holy Ghost before being baptized, proving t
 [I] Not part of the gospel | 1 Corinthians 1:17; 1 Corinthians 15:1-4
 Christ sent Paul not to baptize but to preach the gospel. The gospel that saves does not include baptism.
 [A] Hard verses | Acts 2:38; Mark 16:16; 1 Peter 3:21
-In Acts 2:38 many Baptist teachers read be baptized for (because of) the remission of sins; Mark 16:16 condemns not believing, not the unbaptized; Peter calls baptism a figure and the answer of a good conscience, not the putting away of the filth of the flesh.
+In Acts 2:38 many Bible teachers read be baptized for (because of) the remission of sins; Mark 16:16 condemns not believing, not the unbaptized; Peter calls baptism a figure and the answer of a good conscience, not the putting away of the filth of the flesh.
 ex: The thief on the cross was saved without baptism (Luke 23:43). The Philippian jailer believed and was baptized the same night (Acts 16:31-33).
 wrong: You must be baptized to be saved. | Ephesians 2:8-9; Acts 10:47
 fix: Salvation is by grace through faith. Cornelius was saved before baptism.
@@ -3506,7 +3506,7 @@ The same word is used of a town assembly at Ephesus and of Israel in the wildern
 [I] Most often local | Galatians 1:2; Revelation 1:4; Acts 14:23
 The Bible speaks of the churches of Galatia and the seven churches of Asia, each with its own elders. Most uses of church refer to a particular local congregation.
 [A] Local and general sense | Matthew 16:18; Ephesians 3:21; Ephesians 5:25
-Baptists hold that the church Christ built is seen in local assemblies. Some verses speak of the church as an institution or of all the redeemed. Every believer should belong to a local New Testament church.
+This study holds that the church Christ built is seen in local assemblies. Some verses speak of the church as an institution or of all the redeemed. Every believer should belong to a local New Testament church.
 ex: Jesus first spoke of the church at Caesarea Philippi (Matthew 16:18). Within weeks of Pentecost the church at Jerusalem numbered thousands (Acts 2:41; Acts 4:4).
 wrong: The church is a building where Christians meet. | Romans 16:5; 1 Peter 2:5
 fix: The church is people, living stones built into a spiritual house. Buildings are only places where the church meets.
@@ -3531,8 +3531,8 @@ Peter confessed Christ as the Son of God. The church is built on Christ Himself,
 Jesus called, trained and ordained His disciples and gave instructions for church discipline before the cross. About 120 met together before Pentecost.
 [I] Empowered at Pentecost | Acts 2:1-4; Acts 2:41
 The Spirit came upon the assembled disciples, and three thousand saved and baptized were added to them.
-[A] Baptist view of continuity | Matthew 16:18; Ephesians 3:21
-Jesus promised the gates of hell would not prevail. Many Baptists believe churches of the New Testament kind have continued through history, though under many names. This is a historical conviction, held with care, and labelled as the Baptist succession view.
+[A] Biblical Truth — Rightly Divided: continuity | Matthew 16:18; Ephesians 3:21
+Jesus promised the gates of hell would not prevail. Some Bible teachers believe churches of the New Testament kind have continued through history, though under many names. This is a historical conviction, held with care, and labelled as the Baptist succession view.
 ex: The Twelve were called from fishing boats and a tax office (Matthew 4:18-22; Matthew 9:9). The church in Jerusalem continued steadfastly in doctrine, fellowship, breaking of bread and prayers.
 wrong: The church was founded by Peter as the first pope. | 1 Corinthians 3:11; Ephesians 2:20
 fix: Christ is the foundation and chief corner stone. Peter was an apostle and fellow elder (1 Peter 5:1), not the church's foundation.
@@ -3802,7 +3802,7 @@ The whole multitude chose the seven, and it pleased the apostles and elders with
 [I] Discipline by the church | Matthew 18:17; 1 Corinthians 5:4-5
 Tell it unto the church. Paul told the church, when ye are gathered together, to act in discipline.
 [A] Not episcopal or presbyterian | Acts 14:23; 2 Corinthians 8:19
-The word ordained in Acts 14:23 can carry the idea of choosing by show of hands, and churches chose their messengers. Baptists hold congregational government rather than rule by bishops or by a ruling board over churches.
+The word ordained in Acts 14:23 can carry the idea of choosing by show of hands, and churches chose their messengers. This study holds congregational government rather than rule by bishops or by a ruling board over churches.
 ex: The church at Jerusalem chose Matthias and the seven (Acts 1:23-26; Acts 6:5). The church at Antioch sent Barnabas and Saul (Acts 13:3).
 wrong: Bishops or a denominational headquarters should govern local churches. | Matthew 23:8-10; Revelation 2:1
 fix: Christ addresses and governs each church directly. Church government in the New Testament is local.
@@ -3882,7 +3882,7 @@ Buried with Him by baptism and raised to walk in newness of life. Baptism shows 
 [I] In the threefold name | Matthew 28:19
 Baptism is in the name of the Father, and of the Son, and of the Holy Ghost, honouring the whole Trinity.
 [A] Proper administrator and church | Matthew 28:19-20; Acts 2:41; Acts 19:3-5
-Baptists hold that baptism is given to the church, so it should be done by a New Testament church. The disciples at Ephesus were baptized again because their first baptism lacked the right meaning.
+This study holds that baptism is given to the church, so it should be done by a New Testament church. The disciples at Ephesus were baptized again because their first baptism lacked the right meaning.
 ex: Jesus was baptized by John in the Jordan to fulfil all righteousness (Matthew 3:15). The jailer and his house were baptized the same hour of the night they believed (Acts 16:33).
 wrong: Babies should be baptized. | Acts 8:37; Acts 2:41
 fix: In the Bible only those who believed were baptized. Babies cannot believe, so infant baptism is not New Testament baptism.
@@ -3937,7 +3937,7 @@ Eating unworthily brings chastening. Each believer should examine himself and co
 [I] Communion of the body | 1 Corinthians 10:16-17
 The bread pictures our sharing in Christ and our unity: we being many are one bread and one body.
 [A] A memorial, not a sacrifice | Hebrews 10:10-14; Matthew 26:29
-Christ was offered once for all and sat down. Even after the cup Jesus called it this fruit of the vine. Baptists reject transubstantiation and the mass as a repeated sacrifice.
+Christ was offered once for all and sat down. Even after the cup Jesus called it this fruit of the vine. This study rejects transubstantiation and the mass as a repeated sacrifice.
 ex: The Passover memorial pointed to deliverance from Egypt (Exodus 12:14); the Supper points to deliverance by Christ. The Corinthians abused the Supper with selfishness and drunkenness and were chastened (1 Corinthians 11:20-30).
 wrong: The bread and cup become Christ's actual body and blood. | Luke 22:19-20; Matthew 26:29
 fix: Jesus spoke as He spoke of the door and the vine; He called the cup fruit of the vine after blessing it. The elements represent.
@@ -4111,7 +4111,7 @@ see: 152, 257, 155
 lessons: Giving to God
 
 ## 152 Tithes and Offerings
-def: The tithe is a tenth of one's increase given to God; offerings are gifts beyond it. Abraham and Jacob gave a tenth before the law, Israel tithed under the law, and many Baptists teach the tithe as a starting place for the believer's grace giving, with offerings given freely beyond it.
+def: The tithe is a tenth of one's increase given to God; offerings are gifts beyond it. Abraham and Jacob gave a tenth before the law, Israel tithed under the law, and many Bible teachers teach the tithe as a starting place for the believer's grace giving, with offerings given freely beyond it.
 main: Malachi 3:8-10; Genesis 14:18-20; 1 Corinthians 16:2
 word: H4643 | Malachi 3:10 | ma'aser, a tenth part, tithe. Bring ye all the tithes into the storehouse.
 word: G586 | Matthew 23:23 | apodekatoo, to give a tenth, pay tithe. Ye pay tithe of mint and anise.
@@ -4126,7 +4126,7 @@ Israel robbed God in tithes and offerings, and God invited them to prove Him by 
 [I] Jesus and the tithe | Matthew 23:23
 Jesus said the Pharisees should do justice and mercy and not leave the tithe undone.
 [A] Tithe and grace | Hebrews 7:1-10; 2 Corinthians 8:7-9
-Hebrews points to Abraham's tithe to Melchizedek, a type of Christ. Many Baptists see the tithe as a pattern from before the law, while New Testament giving is by grace, which should not do less than the law.
+Hebrews points to Abraham's tithe to Melchizedek, a type of Christ. Many Bible teachers see the tithe as a pattern from before the law, while New Testament giving is by grace, which should not do less than the law.
 ex: The storehouse in Malachi was the temple treasury; many churches see the local church as the place for regular giving. Hezekiah's people brought tithes in abundance (2 Chronicles 31:5).
 wrong: The tithe was only for Israel under the law, so Christians may give little. | Genesis 14:20; 2 Corinthians 8:7
 fix: Tithing came before the law, and grace calls believers to abound in giving.
@@ -5638,7 +5638,7 @@ God scattered Israel among the nations and promised to bring them back to their 
 [I] Looking on Him | Zechariah 12:10; Matthew 23:39
 They shall look upon me whom they have pierced and mourn, and say, Blessed is He that cometh in the name of the Lord.
 [A] Not replaced by the church | Romans 11:1-2; Romans 11:29; Acts 1:6-7
-The gifts and calling of God are without repentance. Jesus did not deny the kingdom would be restored to Israel, only the timing. Replacement theology and covenant theology teach otherwise; dispensational Baptists reject this.
+The gifts and calling of God are without repentance. Jesus did not deny the kingdom would be restored to Israel, only the timing. Replacement theology and covenant theology teach otherwise; dispensational teaching rejects this.
 ex: Israel became a nation again in 1948, which many see as a step toward these prophecies, while setting no dates. Paul longed for his kinsmen to be saved (Romans 9:1-5; Romans 10:1).
 wrong: The church is the new Israel, and God is finished with the Jews. | Romans 11:1-2; Romans 11:29
 fix: God has not cast away His people; His calling is irrevocable.
@@ -5719,7 +5719,7 @@ Satan is shut up so he deceives the nations no more until the thousand years are
 [I] David's throne | Luke 1:32-33; Jeremiah 23:5
 God gives Jesus the throne of His father David, and He reigns over the house of Jacob.
 [A] Premillennial | Revelation 20:4-6; Acts 15:16-17
-Christ returns before the thousand years (premillennial). Amillennialism makes the kingdom spiritual now; postmillennialism expects the world to improve first. Fundamental Baptists hold the premillennial view as the plain reading.
+Christ returns before the thousand years (premillennial). Amillennialism makes the kingdom spiritual now; postmillennialism expects the world to improve first. This study holds the premillennial view as the plain reading.
 ex: The wolf dwells with the lamb, and a little child leads them (Isaiah 11:6). Nations go up yearly to Jerusalem to keep the feast of tabernacles (Zechariah 14:16).
 wrong: The millennium is now, as Christ reigns in heaven. | Revelation 20:1-3; Isaiah 2:4
 fix: Satan is not bound today, and nations still make war. The kingdom is future.
@@ -6124,7 +6124,7 @@ The church, Jew and Gentile in one body, was not made known in other ages.
 [I] Future for both | Romans 11:25-26; 1 Thessalonians 4:17
 The church is caught up; afterward all Israel shall be saved.
 [A] Why it matters | Acts 1:6-7; Romans 11:18-21
-Confusing them leads to taking Israel's land and kingdom promises from her or putting the church under Israel's law. Covenant theology and replacement theology merge them; dispensational Baptists keep them distinct while both are saved through Christ.
+Confusing them leads to taking Israel's land and kingdom promises from her or putting the church under Israel's law. Covenant theology and replacement theology merge them; dispensational teaching keeps them distinct while both are saved through Christ.
 ex: The apostles asked, Lord, wilt thou at this time restore again the kingdom to Israel? Jesus did not deny it (Acts 1:6-7).
 wrong: The church is spiritual Israel and inherits all Israel's promises. | Romans 11:1-2; Romans 11:29
 fix: God has not cast away Israel; His promises to her stand.
@@ -7501,7 +7501,7 @@ God formed man from dust and breathed life; man's flesh is distinct from beasts'
 [I] Death after sin | Romans 5:12; Genesis 1:31
 Death entered by sin, so a good creation did not include millions of years of death before Adam.
 [A] Willingly ignorant | 2 Peter 3:3-6; Romans 1:22-25
-Scoffers deny creation and the flood; men exchange the truth for a lie and worship the creature. Some Christians try to blend evolution with Genesis; Fundamental Baptists hold that this compromises Scripture.
+Scoffers deny creation and the flood; men exchange the truth for a lie and worship the creature. Some Christians try to blend evolution with Genesis; This study holds that this compromises Scripture.
 ex: Jesus said from the beginning of the creation God made them male and female (Mark 10:6), placing man at the beginning, not at the end of long ages.
 wrong: Evolution is proven fact, so Genesis must be myth. | Hebrews 11:3; Job 38:4
 fix: No one observed origins; God, who was there, has told us. Faith rests on His word.

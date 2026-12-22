@@ -1,4 +1,4 @@
-# Bible lessons for this app. Our own words, Fundamental Baptist view, King James Bible.
+# Bible lessons for this app. Our own words, Biblical Truth — Rightly Divided, King James Bible.
 # How to write a lesson:
 #   == topic-key | Topic name        starts a group
 #   # Lesson title                    starts a lesson (numbers are given by order)
@@ -12,7 +12,7 @@
 == bible-god | The Bible and God
 
 # Why We Can Trust the Bible
-The Bible is not a book of human ideas about God. It is God's own word given to man, and Baptists hold it as the only final authority for what we believe and how we live.
+The Bible is not a book of human ideas about God. It is God's own word given to man, and we hold it as the only final authority for what we believe and how we live.
 - God breathed it out | 2 Timothy 3:16; 2 Peter 1:20-21
 All scripture is given by inspiration of God. Holy men wrote as they were moved by the Holy Ghost, so the words they wrote are God's words, not only their thoughts.
 - It is without error | Psalm 19:7; John 17:17; Proverbs 30:5
@@ -58,7 +58,7 @@ God wrote His law in men's hearts, so every person knows right from wrong and se
 The fool says in his heart there is no God. Unbelief is not a lack of evidence but a heart that will not glorify Him.
 
 # Creation in Six Days
-Baptists believe the plain reading of Genesis: God created everything in six literal days, made man in His image, and saw that it was very good.
+The plain reading of Genesis is: God created everything in six literal days, made man in His image, and saw that it was very good.
 - Six real days | Genesis 1:5; Exodus 20:11
 Each day had an evening and a morning. God based the week of work and rest on His own six days of creation, which only makes sense if they were real days.
 - Created by the word of Christ | Colossians 1:16; John 1:3; Hebrews 11:3
@@ -115,7 +115,7 @@ To him that works not, but believes on Him that justifies the ungodly, his faith
 We are created in Christ Jesus unto good works. Good works are the fruit and evidence of salvation, never its root.
 
 # Kept Safe Forever in Christ
-Baptists believe in eternal security: once a person is truly saved, he can never be lost again, because salvation depends on Christ's work, not ours.
+Scripture teaches eternal security, as this study reads it: once a person is truly saved, he can never be lost again, because salvation depends on Christ's work, not ours.
 - Eternal means eternal | John 3:16; John 10:28
 Jesus gives eternal life, and His sheep shall never perish. If it could end, it would not be eternal.
 - Held in two hands | John 10:28-29; Romans 8:38-39
@@ -314,7 +314,7 @@ Baptism is the answer of a good conscience toward God, not the washing away of s
 Peter preached forgiveness through faith. The Holy Ghost came upon the hearers before they received water baptism. Their baptism followed God's saving work.
 
 # The Lord's Supper
-Jesus gave His church a simple memorial meal. Baptists keep it as a remembrance, not as a sacrifice and not as a way of receiving grace.
+Jesus gave His church a simple memorial meal. This study keeps it as a remembrance, not as a sacrifice and not as a way of receiving grace.
 - Given by Jesus | Matthew 26:26-29; 1 Corinthians 11:23-24
 On the night He was betrayed, the Lord took bread and the cup and said, This do in remembrance of me.
 - A memorial, not a sacrifice | 1 Corinthians 11:24-26; Hebrews 10:10-12
@@ -515,7 +515,7 @@ The armies gather at Armageddon. The beast and the false prophet are cast alive 
 They shall look upon me whom they have pierced, and so all Israel shall be saved.
 
 # The Thousand-Year Reign of Christ
-After the Second Coming, Jesus will reign on the earth for a thousand years. Baptists of the dispensational view believe this is a literal kingdom, not only a picture of the church today.
+After the Second Coming, Jesus will reign on the earth for a thousand years. Dispensational teachers believe this is a literal kingdom, not only a picture of the church today.
 - Satan bound | Revelation 20:1-3
 An angel binds Satan and casts him into the bottomless pit for a thousand years, so that he deceives the nations no more.
 - Christ reigns from Jerusalem | Isaiah 2:2-4; Zechariah 14:9
@@ -539,7 +539,7 @@ Many Bible teachers place Ezekiel 38-39 before or during the Tribulation, since 
 The devil is cast into the lake of fire, and the great white throne judgment follows.
 
 # The Seven Dispensations
-Rightly dividing the word of truth, dispensational Baptists see seven ages in which God tests man in different ways. In every age salvation is by grace through faith.
+Rightly dividing the word of truth, dispensational teachers see seven ages in which God tests man in different ways. In every age salvation is by grace through faith.
 - Rightly divide | 2 Timothy 2:15; Ephesians 3:2
 A dispensation is a stewardship, a way God manages His house in a certain age.
 - Innocence to promise | Genesis 2:16-17; Genesis 4:7; Genesis 9:6; Genesis 12:1-3
@@ -894,7 +894,7 @@ Psalms, hymns and spiritual songs teach and admonish, and we make melody in our 
 - For God, not for self | Psalm 96:1-9
 Worship in the beauty of holiness; give unto the LORD the glory due unto His name.
 - Separate from the world | 1 John 2:15-16; Romans 12:2
-Love not the world. Many Baptists avoid styles that come from and promote worldly living.
+Love not the world. Many Bible believers avoid styles that come from and promote worldly living.
 - Test it | 1 Thessalonians 5:21-22
 Prove all things; hold fast that which is good.
 
@@ -907,7 +907,7 @@ Tongues are for a sign, not to them that believe but to them that believe not, a
 - Rules for its use | 1 Corinthians 14:27-28; 1 Corinthians 14:33
 Two or three at most, in turn, with an interpreter, and never in confusion.
 - It would cease | 1 Corinthians 13:8-10; Hebrews 2:3-4
-Tongues shall cease. Many Baptists believe the sign gifts confirmed the apostles' message and ended when the Bible was complete.
+Tongues shall cease. Many Bible teachers believe the sign gifts confirmed the apostles' message and ended when the Bible was complete.
 
 # Testing the Charismatic Movement
 The charismatic movement stresses signs, feelings and new revelations. The Bible calls us to test all of it by the word.
@@ -921,7 +921,7 @@ Many will claim wonderful works in His name, and the Antichrist will come with l
 The Spirit's work is seen in holy living and bold witness.
 
 # Which Bible? The King James Bible
-God promised to preserve His words. In English, Fundamental Baptists use the King James Bible, translated from the received Hebrew and Greek texts.
+God promised to preserve His words. In English, this study uses the King James Bible, translated from the received Hebrew and Greek texts.
 - Preserved words | Psalm 12:6-7; Matthew 24:35
 God's words are pure and He will keep them for ever.
 - Do not add or take away | Proverbs 30:5-6; Revelation 22:18-19
@@ -956,7 +956,7 @@ Do not support those who bring another doctrine of Christ.
 Separation is not hatred. We still warn as brothers and seek to pull others out of the fire.
 
 # Calvinism and the Bible
-Five-point Calvinism teaches that God chose only some to be saved, Christ died only for them, and grace cannot be resisted. Most Fundamental Baptists reject this and believe the gospel is for everyone.
+Five-point Calvinism teaches that God chose only some to be saved, Christ died only for them, and grace cannot be resisted. This study rejects this and believes the gospel is for everyone.
 - God wants all to be saved | 1 Timothy 2:3-4; 2 Peter 3:9
 God will have all men to be saved and is not willing that any should perish.
 - Christ died for all | 1 John 2:2; Hebrews 2:9

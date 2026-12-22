@@ -48,7 +48,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Jerusalem",
       "narrative": "Acts describes believers continuing in apostolic teaching, fellowship, breaking of bread and prayers. It records their gathering and shared care.",
       "evidence": "primary",
-      "application": "Fundamental Baptist application: local church teaching, fellowship and prayer should be governed by Scripture.",
+      "application": "Biblical Truth — Rightly Divided: local church teaching, fellowship and prayer should be governed by Scripture.",
       "sources": [
         {
           "title": "Acts 2:41–47 (KJV)",
@@ -71,7 +71,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Jerusalem",
       "narrative": "Acts records Stephen speaking before the council, his death, and persecution that scattered believers beyond Jerusalem.",
       "evidence": "primary",
-      "application": "Fundamental Baptist application: remain faithful to biblical testimony under opposition.",
+      "application": "Biblical Truth — Rightly Divided: remain faithful to biblical testimony under opposition.",
       "sources": [
         {
           "title": "Acts 7:54–8:4 (KJV)",
@@ -95,7 +95,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Antioch in Syria",
       "narrative": "Acts reports that scattered believers preached in Antioch; Barnabas and Saul taught there, and the disciples were first called Christians in Antioch.",
       "evidence": "primary",
-      "application": "Fundamental Baptist application: evangelism and sustained biblical instruction are central to congregational life.",
+      "application": "Biblical Truth — Rightly Divided: evangelism and sustained biblical instruction are central to congregational life.",
       "sources": [
         {
           "title": "Acts 11:19–26 (KJV)",
@@ -118,7 +118,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Smyrna (modern Izmir, Turkey)",
       "narrative": "The early account known as the Martyrdom of Polycarp describes the bishop of Smyrna refusing to renounce Christ and being executed. The dating and literary details require historical source criticism.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: steadfastness under persecution must be measured by Scripture rather than later traditions.",
+      "application": "Biblical Truth — Rightly Divided: steadfastness under persecution must be measured by Scripture rather than later traditions.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Polycarp",
@@ -141,7 +141,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Nicaea, Bithynia (modern Iznik, Turkey)",
       "narrative": "Emperor Constantine convened bishops at Nicaea in 325 to address controversies including the teaching of Arius. The council formulated a creed concerning the Son and the Father.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: evaluate all doctrinal formulations by Scripture, distinguishing biblical teaching from later ecclesiastical authority.",
+      "application": "Biblical Truth — Rightly Divided: evaluate all doctrinal formulations by Scripture, distinguishing biblical teaching from later ecclesiastical authority.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — First Council of Nicaea",
@@ -164,7 +164,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Hippo Regius, Roman North Africa",
       "narrative": "Augustine became bishop of Hippo and wrote works influential in Latin Christianity. His theological legacy is historically important, but his interpretations are not equivalent to Scripture.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: compare influential historical teachers with the KJV text, especially on church authority and prophecy.",
+      "application": "Biblical Truth — Rightly Divided: compare influential historical teachers with the KJV text, especially on church authority and prophecy.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Saint Augustine",
@@ -187,7 +187,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Rome and Constantinople",
       "narrative": "The events of 1054, including reciprocal excommunications involving papal representatives and the patriarch of Constantinople, became a conventional marker in the gradual division between Eastern and Western Christianity.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: church institutions and their historical divisions must not replace Scripture as the final authority.",
+      "application": "Biblical Truth — Rightly Divided: church institutions and their historical divisions must not replace Scripture as the final authority.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — East-West Schism",
@@ -210,7 +210,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Wittenberg, Saxony",
       "narrative": "Martin Luther circulated the Ninety-Five Theses in 1517, challenging the preaching and practice surrounding indulgences. The episode became a landmark in the Protestant Reformation.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: test teachings and church practices against the Word of God.",
+      "application": "Biblical Truth — Rightly Divided: test teachings and church practices against the Word of God.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Ninety-five Theses",
@@ -233,7 +233,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Zurich, Swiss Confederacy",
       "narrative": "In 1525 reformers associated with Conrad Grebel and others began baptizing professing believers in Zurich. Anabaptist history is related to, but not identical with, later Baptist denominational history.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: study believer baptism from Scripture while distinguishing historically different movements.",
+      "application": "Biblical Truth — Rightly Divided: study believer baptism from Scripture while distinguishing historically different movements.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Anabaptist",
@@ -256,7 +256,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Amsterdam, Dutch Republic",
       "narrative": "John Smyth and an English Separatist congregation in Amsterdam are associated with an early Baptist movement around 1609. Historians distinguish this documented movement from claims of an uninterrupted institutional Baptist succession.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: believer baptism and local church convictions should be defended from Scripture, without presenting disputed succession claims as established history.",
+      "application": "Biblical Truth — Rightly Divided: believer baptism and local church convictions should be defended from Scripture, without presenting disputed succession claims as established history.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Baptist",
@@ -279,7 +279,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "London, England",
       "narrative": "Thomas Helwys returned from Amsterdam and is associated with an early Baptist congregation in England. His writings defended liberty of conscience and challenged coercion in religion.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: liberty of conscience and believer baptism should be defended by biblical argument, not unsupported claims of institutional succession.",
+      "application": "Biblical Truth — Rightly Divided: liberty of conscience and believer baptism should be defended by biblical argument, not unsupported claims of institutional succession.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — Thomas Helwys",
@@ -302,7 +302,7 @@ const FOT_CHURCH_HISTORY = {
       "place": "Bengal, India",
       "narrative": "William Carey arrived in Bengal in 1793 and became associated with the growth of the modern Protestant missionary movement and Bible translation efforts.",
       "evidence": "secondary",
-      "application": "Fundamental Baptist application: the Great Commission calls believers to make disciples and teach the nations.",
+      "application": "Biblical Truth — Rightly Divided: the Great Commission calls believers to make disciples and teach the nations.",
       "sources": [
         {
           "title": "Encyclopaedia Britannica — William Carey",

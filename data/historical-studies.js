@@ -9,7 +9,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Church life",
     "people": "Believers gathered in Jerusalem",
     "date_note": "Approximate AD 30s; Acts does not specify a modern calendar year.",
-    "application": "Fundamental Baptist application: local church teaching, fellowship and prayer should be governed by Scripture. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: local church teaching, fellowship and prayer should be governed by Scripture. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -67,7 +67,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Persecution",
     "people": "Stephen and persecution in Jerusalem",
     "date_note": "Approximate AD 30s; chronology uncertain.",
-    "application": "Fundamental Baptist application: remain faithful to biblical testimony under opposition. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: remain faithful to biblical testimony under opposition. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -127,7 +127,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Mission",
     "people": "Believers preached in Antioch",
     "date_note": "Approximate AD 40s; chronology uncertain.",
-    "application": "Fundamental Baptist application: evangelism and sustained biblical instruction are central to congregational life. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: evangelism and sustained biblical instruction are central to congregational life. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -186,7 +186,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Persecution",
     "people": "Nero; Tacitus",
     "date_note": "AD 64; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -245,7 +245,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Persecution",
     "people": "Polycarp of Smyrna and martyrdom",
     "date_note": "Traditionally dated around AD 155–156; the precise year is debated.",
-    "application": "Fundamental Baptist application: steadfastness under persecution must be measured by Scripture rather than later traditions. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: steadfastness under persecution must be measured by Scripture rather than later traditions. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -304,7 +304,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Persecution",
     "people": "Diocletian",
     "date_note": "AD 303; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -363,7 +363,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Empire",
     "people": "Constantine; Licinius",
     "date_note": "AD 313; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -423,7 +423,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Councils",
     "people": "First Council of Nicaea",
     "date_note": "AD 325.",
-    "application": "Fundamental Baptist application: evaluate all doctrinal formulations by Scripture, distinguishing biblical teaching from later ecclesiastical authority. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: evaluate all doctrinal formulations by Scripture, distinguishing biblical teaching from later ecclesiastical authority. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -482,14 +482,14 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Writers",
     "people": "Augustine becomes bishop at Hippo",
     "date_note": "Approximately AD 395–396.",
-    "application": "Fundamental Baptist application: compare influential historical teachers with the KJV text, especially on church authority and prophecy. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: compare influential historical teachers with the KJV text, especially on church authority and prophecy. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
         "study_id": 10,
         "ordinal": 1,
         "heading": "An influential Latin writer",
-        "body": "Augustine became bishop of Hippo and wrote works influential in Latin Christianity. His theological legacy is historically important, but his interpretations are not equivalent to Scripture. Augustine’s episcopal ministry at Hippo belongs to late Roman North African Christianity. His writings shaped later debates, making him important to church history even where Fundamental Baptist theology disagrees with his conclusions. Historical influence does not establish doctrinal infallibility."
+        "body": "Augustine became bishop of Hippo and wrote works influential in Latin Christianity. His theological legacy is historically important, but his interpretations are not equivalent to Scripture. Augustine’s episcopal ministry at Hippo belongs to late Roman North African Christianity. His writings shaped later debates, making him important to church history even where Biblical Truth — Rightly Divided disagrees with his conclusions. Historical influence does not establish doctrinal infallibility."
       },
       {
         "study_id": 10,
@@ -541,7 +541,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Councils",
     "people": "Marcian; bishops at Chalcedon",
     "date_note": "AD 451; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -600,7 +600,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Religious context",
     "people": "Muhammad",
     "date_note": "AD 622; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -613,7 +613,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 17,
         "ordinal": 2,
         "heading": "Evidence and interpretation",
-        "body": "The date identifies a migration and calendar reference, not the instant when all later Islamic communities or political structures appeared. Describe Muslim beliefs accurately as Muslim beliefs. A Fundamental Baptist application evaluates religious claims through Scripture while requiring respectful treatment of neighbours."
+        "body": "The date identifies a migration and calendar reference, not the instant when all later Islamic communities or political structures appeared. Describe Muslim beliefs accurately as Muslim beliefs. A Biblical Truth — Rightly Divided evaluates religious claims through Scripture while requiring respectful treatment of neighbours."
       },
       {
         "study_id": 17,
@@ -659,7 +659,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Medieval",
     "people": "The East-West Schism",
     "date_note": "AD 1054 is the conventional landmark; separation developed over centuries.",
-    "application": "Fundamental Baptist application: church institutions and their historical divisions must not replace Scripture as the final authority. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: church institutions and their historical divisions must not replace Scripture as the final authority. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -718,7 +718,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Medieval",
     "people": "Urban II; crusaders; eastern Christians",
     "date_note": "AD 1095; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -777,7 +777,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Catholic orders",
     "people": "Francis of Assisi; Innocent III",
     "date_note": "AD 1209; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "book",
     "sections": [
       {
@@ -796,7 +796,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 107,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -844,7 +844,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Catholic orders",
     "people": "Dominic; Honorius III",
     "date_note": "AD 1216; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "book",
     "sections": [
       {
@@ -863,7 +863,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 108,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -911,7 +911,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Catholic orders",
     "people": "Augustinian friars; Alexander IV",
     "date_note": "AD 1256 Grand Union; Philippine mission treated separately.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "book",
     "sections": [
       {
@@ -924,13 +924,13 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 106,
         "ordinal": 2,
         "heading": "Evidence and interpretation",
-        "body": "The order’s name and use of Augustine’s rule do not by themselves prove uninterrupted organizational continuity from late antiquity. Keep the medieval institutional dates distinct from the Philippine arrival in 1565. This lesson describes Catholic history; the Baptist application does not accept religious vows as a means of salvation."
+        "body": "The order’s name and use of Augustine’s rule do not by themselves prove uninterrupted organizational continuity from late antiquity. Keep the medieval institutional dates distinct from the Philippine arrival in 1565. This lesson describes Catholic history; Biblical Truth — Rightly Divided does not accept religious vows as a means of salvation."
       },
       {
         "study_id": 106,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -978,7 +978,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Precolonial",
     "people": "Datus; maritime communities; indigenous religious leaders",
     "date_note": "About AD 1500; survey of the precolonial setting, not a single event.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "book",
     "sections": [
       {
@@ -1052,7 +1052,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Reformation",
     "people": "Martin Luther and the Ninety-Five Theses",
     "date_note": "AD 1517.",
-    "application": "Fundamental Baptist application: test teachings and church practices against the Word of God. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: test teachings and church practices against the Word of God. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -1065,7 +1065,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 6,
         "ordinal": 2,
         "heading": "Evidence and limits",
-        "body": "Separate the documented circulation of the theses from popular dramatic retellings of the episode. Fundamental Baptists evaluate justification and the authority of Scripture biblically while recognizing that agreement with a reformer on one issue does not imply agreement on baptism or church order."
+        "body": "Separate the documented circulation of the theses from popular dramatic retellings of the episode. This study evaluates justification and the authority of Scripture biblically while recognizing that agreement with a reformer on one issue does not imply agreement on baptism or church order."
       },
       {
         "study_id": 6,
@@ -1111,7 +1111,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Exploration",
     "people": "Ferdinand Magellan; Juan Sebastian Elcano",
     "date_note": "AD 1519–1522 expedition; Magellan died in 1521.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -1130,7 +1130,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 105,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -1179,7 +1179,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Jesuits",
     "people": "Ignatius of Loyola; Francis Xavier; Peter Faber",
     "date_note": "AD 1521; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "book",
     "sections": [
       {
@@ -1198,7 +1198,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 101,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -1245,7 +1245,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Spanish encounter",
     "people": "Ferdinand Magellan; Antonio Pigafetta; local islanders",
     "date_note": "March AD 1521; distinguish sighting, anchorage and landing.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "ship",
     "sections": [
       {
@@ -1313,7 +1313,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Disputed claims",
     "people": "Pedro de Valderrama; Antonio Pigafetta; historical review panels",
     "date_note": "31 March AD 1521; Limasawa is the NHCP finding; alternative site claims are disputed.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "book",
     "sections": [
       {
@@ -1379,7 +1379,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Resistance",
     "people": "Lapu-Lapu; Ferdinand Magellan; Mactan warriors",
     "date_note": "27 April AD 1521; later portrayals must be distinguished from evidence.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "ship",
     "sections": [
       {
@@ -1445,7 +1445,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist",
     "people": "Early Anabaptist baptisms in Zurich",
     "date_note": "AD 1525; the movement contained different groups and doctrines.",
-    "application": "Fundamental Baptist application: study believer baptism from Scripture while distinguishing historically different movements. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: study believer baptism from Scripture while distinguishing historically different movements. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -1504,7 +1504,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Jesuits",
     "people": "Ignatius of Loyola; Pope Paul III",
     "date_note": "AD 1540; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "book",
     "sections": [
       {
@@ -1523,7 +1523,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 102,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -1573,7 +1573,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Jesuits",
     "people": "Francis Xavier; Anjiro",
     "date_note": "AD 1542–1552; Japan reached in 1549.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -1592,7 +1592,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 103,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -1648,7 +1648,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Catholic missions",
     "people": "Andres de Urdaneta; Augustinian missionaries; local communities",
     "date_note": "AD 1565; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -1667,7 +1667,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 109,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -1718,7 +1718,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Colonial history",
     "people": "Miguel Lopez de Legazpi; Andres de Urdaneta; Cebu communities",
     "date_note": "AD 1565; chronological reference point.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "ship",
     "sections": [
       {
@@ -1776,7 +1776,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Catholic orders",
     "people": "Augustinians; Franciscans; Dominicans; Jesuits",
     "date_note": "AD 1565–1587; marker at the Franciscan arrival in 1578.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "book",
     "sections": [
       {
@@ -1860,7 +1860,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Jesuits",
     "people": "Jesuit missionaries; Philippine communities",
     "date_note": "AD 1581 arrival; expulsion 1768, return 1859.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "book",
     "sections": [
       {
@@ -1927,7 +1927,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Jesuits",
     "people": "Matteo Ricci; Michele Ruggieri; Francis Xavier",
     "date_note": "AD 1583; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -1946,7 +1946,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 104,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -2002,7 +2002,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist",
     "people": "Early English Baptist congregation in Amsterdam",
     "date_note": "Approximately AD 1609; details of early Baptist origins remain historically debated.",
-    "application": "Fundamental Baptist application: believer baptism and local church convictions should be defended from Scripture, without presenting disputed succession claims as established history. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: believer baptism and local church convictions should be defended from Scripture, without presenting disputed succession claims as established history. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -2061,7 +2061,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist",
     "people": "Thomas Helwys and English Baptist witness",
     "date_note": "Approximately AD 1612.",
-    "application": "Fundamental Baptist application: liberty of conscience and believer baptism should be defended by biblical argument, not unsupported claims of institutional succession. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: liberty of conscience and believer baptism should be defended by biblical argument, not unsupported claims of institutional succession. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -2120,7 +2120,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Protestant missions",
     "people": "Leonhard Dober; David Nitschmann; Moravian communities",
     "date_note": "AD 1732; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -2139,7 +2139,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 110,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -2187,7 +2187,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Revival",
     "people": "Jonathan Edwards; George Whitefield",
     "date_note": "AD 1734; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -2200,7 +2200,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 19,
         "ordinal": 2,
         "heading": "Evidence and interpretation",
-        "body": "Revival is a historical description of intensified religious activity, not a guarantee that every sermon or response was sound. Edwards and Whitefield held Calvinist convictions; this non-Calvinist Baptist application does not adopt their system. Test the message and fruit through Scripture rather than the size or emotion of a gathering."
+        "body": "Revival is a historical description of intensified religious activity, not a guarantee that every sermon or response was sound. Edwards and Whitefield held Calvinist convictions; this non-Calvinist study does not adopt their system. Test the message and fruit through Scripture rather than the size or emotion of a gathering."
       },
       {
         "study_id": 19,
@@ -2246,7 +2246,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Mission",
     "people": "William Carey sails for India",
     "date_note": "AD 1793.",
-    "application": "Fundamental Baptist application: the Great Commission calls believers to make disciples and teach the nations. Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission calls believers to make disciples and teach the nations. Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "assembly",
     "sections": [
       {
@@ -2306,7 +2306,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist missions",
     "people": "William Carey; William Ward; Joshua and Hannah Marshman",
     "date_note": "AD 1793; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "press",
     "sections": [
       {
@@ -2325,7 +2325,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 111,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -2375,7 +2375,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist missions",
     "people": "Adoniram Judson; Ann Hasseltine Judson",
     "date_note": "AD 1813; chronological reference point.",
-    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "application": "Biblical Truth — Rightly Divided: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
     "illustration": "ship",
     "sections": [
       {
@@ -2394,7 +2394,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 112,
         "ordinal": 3,
         "heading": "Study and discussion",
-        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and Biblical Truth — Rightly Divided. Explain one strength to learn from and one claim that requires testing against the KJV in context."
       }
     ],
     "sources": [
@@ -2443,7 +2443,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Colonial history",
     "people": "Emilio Aguinaldo; United States and Philippine forces",
     "date_note": "AD 1898–1899 political transition; war continued beyond its beginning.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "book",
     "sections": [
       {
@@ -2501,7 +2501,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Protestant missions",
     "people": "Presbyterian missionaries; Filipino congregations; other Protestant missions",
     "date_note": "AD 1899; chronological reference point.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "ship",
     "sections": [
       {
@@ -2560,7 +2560,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist missions",
     "people": "Eric Lund; Braulio Manikan; Jaro congregation",
     "date_note": "May AD 1900 arrival; Jaro church dated 1900 in CPU’s account.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "ship",
     "sections": [
       {
@@ -2636,7 +2636,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Fundamentalism",
     "people": "Lyman Stewart; Milton Stewart; essay contributors",
     "date_note": "AD 1910; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "press",
     "sections": [
       {
@@ -2649,7 +2649,7 @@ const FOT_HISTORICAL_STUDIES = [
         "study_id": 20,
         "ordinal": 2,
         "heading": "Evidence and interpretation",
-        "body": "The contributors were not one Baptist denomination, and their essays do not define every later Fundamental Baptist position. Distinguish the publication from the diverse institutions and controversies that followed it. Fundamental Baptist identity in this encyclopedia rests on its stated biblical convictions, not uncritical approval of every historical ally."
+        "body": "The contributors were not one Baptist denomination, and their essays do not define every later Biblical Truth — Rightly Divided. Distinguish the publication from the diverse institutions and controversies that followed it. The teaching identity of this encyclopedia rests on its stated biblical convictions, not uncritical approval of every historical ally."
       },
       {
         "study_id": 20,
@@ -2695,7 +2695,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Mission",
     "people": "Raphael Thomas; Lucy Peabody",
     "date_note": "AD 1927; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "ship",
     "sections": [
       {
@@ -2756,7 +2756,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Independent Baptists",
     "people": "Raphael Thomas; Lucy Peabody; Filipino churches",
     "date_note": "AD 1927; chronological reference point.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "assembly",
     "sections": [
       {
@@ -2816,7 +2816,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Baptist",
     "people": "G. Beauchamp Vick; J. Frank Norris",
     "date_note": "AD 1950; a period marker, not a date for every development.",
-    "application": "Fundamental Baptist application: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
+    "application": "Biblical Truth — Rightly Divided: Scripture is the final authority. Salvation is by grace through faith in Christ, not inherited church membership or religious works. Historical examples must be tested by the KJV in context.",
     "illustration": "book",
     "sections": [
       {
@@ -2875,7 +2875,7 @@ const FOT_HISTORICAL_STUDIES = [
     "category": "Fundamental Baptists",
     "people": "Filipino pastors and congregations; BBFI missionaries",
     "date_note": "AD 1950s and later; survey marker at 1950, not a founding date for every church.",
-    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "application": "Biblical Truth — Rightly Divided: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
     "illustration": "assembly",
     "sections": [
       {

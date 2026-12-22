@@ -56,7 +56,7 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
     await page.goto(base+'#/study/comparative/jehovahs-witnesses');await page.locator('#present-launch').click();
     await page.waitForFunction(()=>/^1 \/ \d+$/.test(document.querySelector('#presentation-count').textContent),null,{timeout:60000});
     slides=+(await page.locator('#presentation-count').textContent()).split('/')[1];assert.ok(slides>80);
-    let seen=0;for(let i=1;i<slides;i++){await page.locator('[data-present-next]').click();const t=await page.locator('#presentation-paper').innerText();if(/Their teaching|Fundamental Baptist position/i.test(t)&&++seen===1)await page.screenshot({path:`${output}/desktop-presentation.png`});}
+    let seen=0;for(let i=1;i<slides;i++){await page.locator('[data-present-next]').click();const t=await page.locator('#presentation-paper').innerText();if(/Their teaching|Biblical Truth — Rightly Divided/i.test(t)&&++seen===1)await page.screenshot({path:`${output}/desktop-presentation.png`});}
     assert.ok(seen>=16,'comparison rows are presented: '+seen);
     await page.locator('[data-present-close]').click();
     await page.locator('#teach-enter').click();await page.waitForTimeout(500);assert.ok(await page.evaluate(()=>document.body.classList.contains('teaching')));await page.screenshot({path:`${output}/desktop-teaching.png`});

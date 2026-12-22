@@ -6,7 +6,7 @@
 # - step title | Bible refs | explanation | when / match | timeline link(s), separated by ";"
 #   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K|E kind" (future part: Rapture, Tribulation, Second Coming, Kingdom, Eternity; no date), "- kind" (no date)
 #   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), age (church-age view), lesson (no timeline point)
-# Years: negative = BC. Teaching view: Fundamental Baptist, dispensational. No dates are set for future events.
+# Years: negative = BC. Teaching view: Biblical Truth — Rightly Divided, dispensational. No dates are set for future events.
 
 @ seed | messiah | partly | -4004 | 33 | 2,88
 key: Genesis 3:15 | Hebrews 2:14

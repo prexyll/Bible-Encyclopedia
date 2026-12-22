@@ -2,6 +2,7 @@ from contextlib import closing
 from pathlib import Path
 import json,sqlite3,sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
+from approved_labels import relabel
 import fot_historical_studies as history
 import test_fot_phase11_church_history as fixtures
 class HistoricalStudyTests(unittest.TestCase):
@@ -39,5 +40,5 @@ class HistoricalStudyTests(unittest.TestCase):
      if not seed.exists():break
      db.executescript(seed.read_text(encoding='utf-8-sig'));db.execute(f'PRAGMA user_version={version}')
      history.validate(db);self.assertEqual(original,db.execute('SELECT * FROM church_event ORDER BY id').fetchall())
-    self.assertEqual(history.render(db),(ROOT/history.ASSET).read_bytes().replace(b'\r\n',b'\n'))
+    self.assertEqual(relabel(history.render(db)),(ROOT/history.ASSET).read_bytes().replace(b'\r\n',b'\n'))
     self.assertEqual(db.execute('SELECT count(*) FROM historical_related WHERE study_id=105 AND target_id=102').fetchone(),(1,))

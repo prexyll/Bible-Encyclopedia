@@ -45,11 +45,11 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
       '</p><p><b>Period:</b> ' + esc(era?.title || '') + ' · <b>Place:</b> ' + esc(item.place || 'Not established') +
       '</p>' + richLesson(item) +
       '<p class="hint">Evidence classification: ' + esc(item.evidence) + '. Dates may be approximate.</p>' +
-      '<h2>Fundamental Baptist application</h2><p>' + esc(item.application) + '</p>' +
+      '<h2>Biblical Truth — Rightly Divided</h2><p>' + esc(item.application) + '</p>' +
       relatedLinks(item) +
       '<h2>KJV Scripture</h2>' + LessonView.passages(item.refs.map(parseRef).filter(Boolean),{max:null,edition:'KJV'}) +
-      '<h2>Sources</h2><ul>' + item.sources.map(s => '<li><a target="_blank" rel="noopener noreferrer" href="' +
-      esc(s.url) + '">' + esc(s.title) + '</a> <span class="hint">(' + esc(s.type||s.kind) + ')</span></li>').join('') +
+      '<h2>Sources</h2><ul>' + item.sources.map(s => '<li>' +
+      esc(s.title) + ' <span class="hint">(' + esc(s.type||s.kind) + ')</span></li>').join('') +
       '</ul><nav class="row">' + (index ? '<a class="btn" href="'+root+'/'+events[index-1].id+'">← Previous</a>' : '') +
       (index < events.length-1 ? '<a class="btn" href="'+root+'/'+events[index+1].id+'">Next →</a>' : '') +
       '</nav></div>';
@@ -90,9 +90,9 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
     const era = eras.find(e => e.id === item.era);
     detail.innerHTML = '<h2>'+esc(item.title)+'</h2><p class="hint">'+yearText(item.year)+' · '+esc(era?.title || '')+' · '+esc(item.place || 'Location not established')+'</p>' +
       '<p>'+esc(item.narrative)+'</p><p class="hint">'+esc(item.dateNote)+' · Evidence: '+esc(item.evidence)+'</p>' +
-      '<h3>Historical sources</h3><ul>'+item.sources.map(s => '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.type||s.kind)+')</li>').join('')+'</ul>' +
+      '<h3>Historical sources</h3><ul>'+item.sources.map(s => '<li>'+esc(s.title)+' ('+esc(s.type||s.kind)+')</li>').join('')+'</ul>' +
       '<h3>KJV study connections</h3><p>'+item.refs.map(r => '<a class="chip" href="#/search/'+encodeURIComponent(r)+'">'+esc(r)+'</a>').join(' ')+'</p>' +
-      '<h3>Fundamental Baptist application</h3><p>'+esc(item.application)+'</p>' +
+      '<h3>Biblical Truth — Rightly Divided</h3><p>'+esc(item.application)+'</p>' +
       relatedLinks(item) +
       '<p><a class="btn" href="'+root+'/'+item.id+'">Open full study →</a></p>';
   }

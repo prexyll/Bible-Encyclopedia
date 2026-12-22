@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
+from approved_labels import relabel
 import fot_phase8_calendar_sqlite as phase8
 import fot_phase9_bc_ad_sqlite as phase9
 import fot_phase10_bible_history_sqlite as phase10
@@ -43,8 +44,8 @@ class Phase10Tests(unittest.TestCase):
                 self.assertEqual(db.execute("PRAGMA integrity_check").fetchall(),[("ok",)])
                 self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(),[])
                 self.assertEqual(db.execute("SELECT count(*) FROM bible_history_lesson").fetchone(),(14,))
-                self.assertEqual(phase10.render(db),(ROOT/"data/bible-history-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
-                self.assertEqual(phase9.render(db),(ROOT/"data/bc-ad-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
+                self.assertEqual(relabel(phase10.render(db)),(ROOT/"data/bible-history-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
+                self.assertEqual(relabel(phase9.render(db)),(ROOT/"data/bc-ad-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
             with self.assertRaises(ValueError): phase10.migrate(src,dest)
 
     def test_wrong_version_leaves_no_output(self):

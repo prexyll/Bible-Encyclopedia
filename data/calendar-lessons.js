@@ -131,6 +131,6 @@ const FOT_CALENDAR_LESSONS = [
     "title": "Biblical and Prophetic Chronology",
     "refs": "Daniel 9:24-27; Luke 3:1-3; Acts 1:7",
     "history": "Biblical chronology combines reigns, genealogies, festival references, and external historical anchors. Some dates are well established; others depend on debated synchronisms or interpretation.",
-    "bible": "The app teaches a Fundamental Baptist premillennial, pretribulational view while identifying interpretive conclusions. Acts 1:7 cautions against claiming knowledge of future dates that Scripture has not revealed."
+    "bible": "The app teaches, as Biblical Truth — Rightly Divided, a premillennial, pretribulational view while identifying interpretive conclusions. Acts 1:7 cautions against claiming knowledge of future dates that Scripture has not revealed."
   }
 ];

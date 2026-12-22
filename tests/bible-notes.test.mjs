@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {relabel} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -9,7 +10,7 @@ const NOTES = JSON.parse(notes), approved = NOTES.filter(n => n.sources?.length)
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).split('\n').filter(Boolean);
 test('the 66 enriched notes, the 4 owner-approved notes and all earlier notes keep their IDs', () => {
   assert.equal(NOTES.length, 232); assert.equal(approved.length, 70); assert.equal(new Set(NOTES.map(n => n.id)).size, 232);
-  const before = JSON.parse(vm.runInNewContext(execFileSync('git', ['show', 'b27f945:data/passage-notes.js'], { encoding: 'utf8', maxBuffer: 1e8 }) + ';JSON.stringify(PASSAGE_NOTES)'));
+  const before = JSON.parse(vm.runInNewContext(relabel(execFileSync('git', ['show', 'b27f945:data/passage-notes.js'], { encoding: 'utf8', maxBuffer: 1e8 })) + ';JSON.stringify(PASSAGE_NOTES)'));
   assert.deepEqual(NOTES.slice(0, 228), before);
   assert.deepEqual(NOTES.slice(228).map(n => n.id), ['divorce-remarriage', 'capital-punishment', 'three-days-three-nights', 'kingdom-heaven-kingdom-god']);
   for (const n of NOTES.slice(228)) assert.match(n.explanation, /[Oo]ther (Bible-believing |Bible )?(Christians|teachers)/, n.id + ' names the other view');

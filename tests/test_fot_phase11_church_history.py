@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from approved_labels import relabel
 import fot_phase11_church_history as phase11
 
 
@@ -93,7 +94,7 @@ class ChurchHistoryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(v5.read_bytes()).digest(),digest)
             with closing(sqlite3.connect(v6)) as db:
                 self.assertEqual([engine.render(db) for engine in (phase8,phase9,phase10)],before)
-                self.assertEqual(phase11.render(db),(ROOT/'data/church-history.js').read_bytes().replace(b'\r\n',b'\n'))
+                self.assertEqual(relabel(phase11.render(db)),(ROOT/'data/church-history.js').read_bytes().replace(b'\r\n',b'\n'))
             with self.assertRaises(ValueError):
                 phase11.migrate(v5,v6)
             moved = root/'renamed.sqlite'

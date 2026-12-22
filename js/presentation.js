@@ -103,7 +103,7 @@ const Presentation = (() => {
         const h=textOnly(el.querySelector('h2,h3')||el);
         if(h){heading=h;result.push(PresentationSlides.opening('section',h,source()));}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
-        // Comparison rows of the comparative studies: teaching, Baptist position, then the KJV passages.
+        // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.
         for(const row of el.querySelectorAll('.cmp-table tbody tr')){
           for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
           await scripture(row);
