@@ -133,9 +133,9 @@ const FOTShow = (() => {
     live.index = next; live.screen = 'slide';
     changed();
   }
-  function standby(kind, message = '', lang = 'en') {
+  function standby(kind, message = '', lang = 'en', background) {
     FOTServiceSchedule.standby(kind, message || (kind === 'custom' ? '' : 'x'));
-    live.standby = { kind, message, lang }; live.screen = 'slide';
+    live.standby = { kind, message, lang, ...(background ? { background } : {}) }; live.screen = 'slide';
     changed();
   }
   const black = () => { live.screen = live.screen === 'black' ? 'slide' : 'black'; changed(); };

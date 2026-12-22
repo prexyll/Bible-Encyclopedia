@@ -26,6 +26,11 @@ const FOTSlides = (() => {
     return pages;
   }
 
+  // Original backgrounds drawn in css/fot-stage.css. "light" ones use dark letters.
+  const BACKGROUNDS = Object.freeze([['classic', 'Classic Dark'], ['olive', 'Olive'], ['parchment', 'Parchment / Cream'], ['sky', 'Sky'],
+    ['dawn', 'Gradient: Dawn'], ['deep', 'Gradient: Deep Blue'], ['forest', 'Gradient: Forest'],
+    ['cross', 'Graphic: Cross and Light'], ['hills', 'Graphic: Hills'], ['vine', 'Graphic: Vine Corners']]);
+
   const standbyText = { 'logo': 'Foundation of Truth', 'god-bless': 'God Bless', 'happy-birthday': 'Happy Birthday' };
 
   function create(box, { muted = true, doc = document } = {}) {
@@ -39,7 +44,8 @@ const FOTSlides = (() => {
       const s = Math.min(box.clientWidth / WIDTH, box.clientHeight / HEIGHT) || 0;
       canvas.style.transform = `translate(${(box.clientWidth - WIDTH * s) / 2}px,${(box.clientHeight - HEIGHT * s) / 2}px) scale(${s})`;
     };
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(scale) : null;
+    // Sizing again on resize also covers a style sheet or font that arrives after the first draw.
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { scale(); fit(); }) : null;
     observer?.observe(box); scale();
 
     function release() {
@@ -50,8 +56,19 @@ const FOTSlides = (() => {
       if (slide.blob) { const u = URL.createObjectURL(slide.blob); urls.push(u); return u; }
       return slide.url || '';
     }
+    function paint(behind) {
+      canvas.querySelectorAll('.fot-photo-bg').forEach(n => n.remove());
+      const id = behind?.id === 'photo' && behind.blob ? 'photo' : BACKGROUNDS.some(b => b[0] === behind?.id) ? behind.id : 'classic';
+      canvas.dataset.bg = id;
+      canvas.dataset.overlay = id === 'photo' ? behind.overlay : '';
+      if (id !== 'photo') return;
+      // The photo fills the 16:9 slide and is cropped, never stretched; a shade keeps the words readable.
+      const layer = el('div', 'fot-photo-bg'), img = el('img');
+      img.src = source(behind); img.alt = ''; layer.append(img); canvas.prepend(layer);
+    }
     function draw(slide, standby) {
       release(); main.replaceChildren(); main.className = 'fot-main';
+      paint((standby || slide)?.background);
       if (standby) {
         main.classList.add('fot-standby', 'fot-standby-' + standby.kind);
         if (standby.kind === 'logo') { const img = el('img', 'fot-logo'); img.src = 'icon.svg'; img.alt = ''; main.append(img); }
@@ -84,10 +101,16 @@ const FOTSlides = (() => {
       const body = main.querySelector?.('.fot-body');
       if (!body || !body.clientHeight) return;
       body.style.fontSize = '';
-      for (let size = 44; size >= 28 && body.scrollHeight > body.clientHeight + 1; size -= 2) body.style.fontSize = size + 'px';
+      // Hymns also shrink a little so that a long lyric line stays on one line.
+      const hymn = main.classList.contains('fot-kind-hymn');
+      const tooWide = () => { body.style.whiteSpace = 'pre'; const wide = body.scrollWidth > body.clientWidth + 1; body.style.whiteSpace = ''; return wide; };
+      for (let size = 44; size >= 28 && (body.scrollHeight > body.clientHeight + 1 || (hymn && size >= 34 && tooWide())); size -= 2) body.style.fontSize = size + 'px';
     }
+    // Blobs cannot be compared as text, so a short signature stands in for them.
+    const signature = item => item && { ...item, blob: item.blob ? item.blob.size + item.blob.type + (item.mediaId || '') : null,
+      background: item.background && { ...item.background, blob: item.background.blob ? item.background.blob.size + (item.background.mediaId || '') : null } };
     function set({ screen = 'slide', slide = null, standby = null, alert: note = null } = {}) {
-      const key = JSON.stringify([standby, slide && { ...slide, blob: slide.blob ? slide.blob.size + slide.blob.type + (slide.mediaId || '') : null }]);
+      const key = JSON.stringify([signature(standby), signature(slide)]);
       if (key !== mainKey) { mainKey = key; draw(slide, standby); }
       black.hidden = screen !== 'black';
       if (screen === 'black') media?.pause?.();
@@ -104,6 +127,6 @@ const FOTSlides = (() => {
     }
     return { set, toggleMedia, scale, dispose() { observer?.disconnect(); release(); box.replaceChildren(); } };
   }
-  return Object.freeze({ paginate, create, WIDTH, HEIGHT, CHARS, LINES });
+  return Object.freeze({ paginate, create, BACKGROUNDS, WIDTH, HEIGHT, CHARS, LINES });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTSlides;

@@ -91,7 +91,8 @@ const FOTContent = (() => {
     let verse = 0;
     for (const part of hymnParts(hymn)) {
       const label = part.label || (part.kind === 'chorus' ? 'Chorus' : part.kind === 'other' ? '' : 'Verse ' + (++verse));
-      for (const page of FOTSlides.paginate(part.text)) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
+      // A verse stays on one slide unless it is genuinely too long; the renderer sizes the letters to fit.
+      for (const page of FOTSlides.paginate(part.text, { chars: 64, lines: 12 })) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
     }
     return slides;
   }
@@ -121,11 +122,19 @@ const FOTContent = (() => {
   }
 
   // request: {type, ...source reference}. ctx: {hymn(collection,number), media(id)}
+  // A background choice {id, mediaId?, overlay?} becomes what the renderer draws. Photos stay on this computer.
+  async function background(choice, ctx = {}) {
+    if (!choice || choice.id !== 'photo') return { id: choice?.id || 'classic' };
+    const blob = await ctx.media?.(choice.mediaId);
+    return blob ? { id: 'photo', overlay: choice.overlay === 'light' ? 'light' : 'dark', blob, mediaId: choice.mediaId } : { id: 'classic', missing: true };
+  }
+
   async function build(request, lang, ctx = {}) {
     const statuses = [];
     let slides = [];
     const from = request.from || 'en';
-    if (request.type === 'bible') slides = await scripture(request.ref, lang, request.verses);
+    // A chosen edition is used as it is; otherwise the language picks one. Scripture is never translated.
+    if (request.type === 'bible') slides = await scripture(request.ref, Object.keys(EDITION).find(k => EDITION[k] === request.edition) || lang, request.verses);
     else if (request.type === 'lesson') {
       const entry = lesson(request.id);
       if (!entry) throw Error('This lesson is no longer available.');
@@ -159,8 +168,14 @@ const FOTContent = (() => {
         slides = [{ kind: request.kind || 'photo', heading: request.title, blob, mediaId: request.mediaId, lang }];
       }
     } else throw Error('Unknown content.');
-    return { slides, status: FOTTranslate.worst(statuses) };
+    let warning = '';
+    if (request.background) {
+      const behind = await background(request.background, ctx);
+      if (behind.missing) warning = 'The background photo is not stored on this computer any more. Classic Dark is used.';
+      slides = slides.map(s => ['photo', 'video', 'audio', 'youtube'].includes(s.kind) ? s : { ...s, background: behind });
+    }
+    return { slides, status: FOTTranslate.worst(statuses), warning };
   }
-  return Object.freeze({ catalog, lesson, scripture, hymnSlides, hymnParts, privateHymn, build, EDITION });
+  return Object.freeze({ catalog, lesson, scripture, hymnSlides, hymnParts, privateHymn, background, build, EDITION });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTContent;

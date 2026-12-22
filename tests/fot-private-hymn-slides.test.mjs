@@ -50,14 +50,11 @@ test('special chorus instructions are retained without automatic rearrangement',
  assert.equal(deck.slides[2].title,'Stanza 1');
  assert.match(deck.slides[1].html,/Sing first/);
 });
-test('private hymn presentation is user initiated and loaded lazily',()=>{
- const app=read('js/fot-hymnal-app.js');
- assert.match(app,/button\('Present Hymn'|mounted = FOTHymnalView\.mount\(stage, [^\n]*present \}\)/);
- assert.match(app,/Presentation\.presentDeck\(deck\)/);
- assert.match(app,/\+\+launchRevision/);
- assert.match(app,/if \(privatePresentation && typeof Presentation/);
- assert.match(app,/deck\.onLock = \(\) => vault\.lock\('user'\)/);
+test('private hymns are presented only through the Control Center, on the operator click',()=>{
+ const app=read('js/fot-hymnal-app.js'),control=read('js/fot-control-center.js');
+ assert.doesNotMatch(app,/presentDeck|Present Hymn/);
  assert.match(app,/vault\.lock\('leave'\)/);
+ assert.match(control,/FOTShow\.dropPrivate\(\)/);
  const before=read('index.html').split('<template id="later">')[0];
  assert.doesNotMatch(before,/fot-private-hymn-slides/);
 });

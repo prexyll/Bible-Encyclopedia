@@ -53,12 +53,14 @@ body[data-view=control] #view{overflow:hidden}
 .fot-sections label,.fot-verses label{display:flex;gap:7px;align-items:flex-start;padding:2px 0}
 .fot-sections input,.fot-verses input{width:auto;flex:none;margin-top:3px}
 .fot-bible-form{display:flex;flex-wrap:wrap;gap:5px;flex:none}
-.fot-bible-form>.fot-combo{width:88px}.fot-bible-form>.fot-combo:first-child{width:180px}
-.fot-bible-form>input{flex:1;min-width:220px}
+.fot-bible-form>.fot-combo{width:76px}.fot-bible-form>.fot-editions+.fot-combo{width:170px}
+.fot-editions{display:flex;gap:4px}
+.fot-cc .fot-editions button{font-weight:700;min-width:64px}
+.fot-cc .fot-editions button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
 .fot-verses{flex:1;min-height:60px}
 .fot-combo{position:relative}
 .fot-combo input{width:100%}
-.fot-combo-list{position:absolute;z-index:20;left:0;min-width:100%;bottom:100%;max-height:230px;overflow:auto;background:var(--bg);border:1px solid var(--gold);border-radius:5px}
+.fot-combo-list{position:fixed;z-index:60;overflow:auto;background:var(--bg);border:1px solid var(--gold);border-radius:5px}
 .fot-combo-list div{padding:4px 10px;cursor:pointer;white-space:nowrap}
 .fot-combo-list [aria-selected=true]{background:var(--p2)}
 .fot-library-body[data-tab=text]>textarea{flex:1;min-height:60px;resize:none}
@@ -75,3 +77,12 @@ body[data-view=control] #view{overflow:hidden}
   .fot-library-body:is([data-tab=lesson],[data-tab=hymn]){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 }
 .fot-live-panel>.fot-row>input{min-width:140px}
+.fot-cc input.fot-bible-search{flex:none;width:100%;border-color:var(--gold)}
+.fot-search-results{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.fot-cc .fot-hit{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:1px;text-align:left}
+.fot-cc .fot-hit[aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.fot-hit-top{display:flex;justify-content:space-between;gap:10px}
+.fot-hit-top small{opacity:.85}
+.fot-hit-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.fot-cc select.fot-background{margin-left:auto;width:auto;padding-block:2px}
+.fot-preview .fot-badge{margin-left:0}

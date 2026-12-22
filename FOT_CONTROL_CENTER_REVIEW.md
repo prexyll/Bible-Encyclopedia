@@ -53,3 +53,12 @@ Real second-display placement and permissions, monitor disconnect, projector vid
 ## v134 owner-reported navigation defect
 
 The owner's localhost screenshot on e094311 showed two stale Hymnal pages above Presentation. Both route views appended to #view instead of replacing it; the Hymnal disposer also retained its outer shell. Use replaceChildren(page) on both mounts and remove the Hymnal shell after relock/disposal. Preserve the encryption and existing control layout. Bump both cache versions to 134. Extend the editor Chromium regression to exercise actual menu and Hymnal-link navigation twice on localhost and direct file, checking exactly one page and no stale Hymnal or control center. Review branch only; owner browser acceptance and full CI are pending for this fix.
+
+## v178: Bible search, translation buttons, backgrounds, hymn lines (branch claude/fot-smart-bible-search)
+
+- One search box for references, abbreviations, ranges and words in KJV, Ang Dating Biblia and Bugna (`js/fot-bible-search.js`). It works offline; the word index is built on the first word search.
+- KJV / Tagalog / Cebuano buttons change the Preview edition and keep the reference. Live changes only on Go Live.
+- A background choice (colors, gradients, original drawings, the operator's own photo) is saved with each schedule item.
+- Hymn slides keep every stored lyric line, centred, one verse or chorus per slide.
+- The regular Hymnal page is for reading and searching. Present hymns from Presentation → Content Library → Hymnal. This replaces the Present Hymn button described in older notes.
+- Checks: `node tests/fot-presentation-browser.mjs` and `node tests/fot-hymn-verify-browser.mjs` (both need Chrome).

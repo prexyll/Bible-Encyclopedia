@@ -20,15 +20,24 @@ function fotCombo(label, options, onPick) {
   function open(all) {
     const q = all ? '' : input.value.trim().toLowerCase();
     const every = options();
-    shown = every.filter(o => !q || o.label.toLowerCase().startsWith(q));
-    if (q) shown = shown.concat(every.filter(o => !shown.includes(o) && o.label.toLowerCase().includes(q)));
+    const names = o => [o.label, ...(o.keys || [])].map(x => x.toLowerCase());
+    shown = every.filter(o => !q || names(o).some(n => n.startsWith(q)));
+    if (q) shown = shown.concat(every.filter(o => !shown.includes(o) && names(o).some(n => n.includes(q))));
     list.replaceChildren(...shown.map(o => {
       const el = document.createElement('div'); el.setAttribute('role', 'option'); el.textContent = o.label;
       el.onmousedown = e => { e.preventDefault(); pick(o); };
       return el;
     }));
     active = shown.length ? 0 : -1;
-    list.hidden = !shown.length; input.setAttribute('aria-expanded', String(!list.hidden)); mark();
+    list.hidden = !shown.length; input.setAttribute('aria-expanded', String(!list.hidden));
+    if (!list.hidden) {
+      // Fixed to the window, so the scrolling Library panel cannot cut the list off.
+      const at = input.getBoundingClientRect(), below = window.innerHeight - at.bottom - 8, above = at.top - 8, up = above > below;
+      list.style.left = at.left + 'px'; list.style.minWidth = at.width + 'px';
+      list.style.maxHeight = Math.min(260, up ? above : below) + 'px';
+      list.style.top = up ? '' : at.bottom + 'px'; list.style.bottom = up ? window.innerHeight - at.top + 'px' : '';
+    }
+    mark();
   }
   input.onfocus = () => { input.select(); open(true); };
   input.oninput = () => open(false);
@@ -40,13 +49,18 @@ function fotCombo(label, options, onPick) {
       active = Math.max(0, Math.min(shown.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); mark();
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      const exact = options().find(o => o.label.toLowerCase() === input.value.trim().toLowerCase());
+      const typed = input.value.trim().toLowerCase();
+      const exact = options().find(o => [o.label, ...(o.keys || [])].some(n => n.toLowerCase() === typed));
       pick(exact || (list.hidden ? null : shown[active]));
     } else if (e.key === 'Escape') close();
   };
   box.append(input, list);
   return { element: box, input, set(text) { input.value = text; }, value: () => input.value.trim() };
 }
+
+// The word index is kept while the app is open, so it is built only once.
+let fotIndex = null;
+const fotBibleIndex = () => fotIndex ||= FOTBibleSearch.create({ load: loadBook, books: BIBLE_BOOKS, parse: parseRef });
 
 function viewFOTControlCenter(target) {
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -82,7 +96,39 @@ function viewFOTControlCenter(target) {
   const isPrivate = request => request?.type === 'hymn' && request.collection === 'ceb' && !request.hymn;
 
   // ---------- Preview ----------
-  const previewStatus = el('span', 'fot-badge'); previewHead.append(previewStatus);
+  const background = choose('Slide background', [...FOTSlides.BACKGROUNDS, ['photo-dark', 'My photo, dark shade'], ['photo-light', 'My photo, light shade'], ['choose', 'Choose my photo…']]);
+  background.className = 'fot-background';
+  const photoFile = field('input', 'Choose a background photo', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', hidden: true });
+  const chosenBackground = () => FOTControlMemory.background ||= (() => { try { return JSON.parse(localStorage.getItem('fot-background')) || { id: 'classic' }; } catch { return { id: 'classic' }; } })();
+  function keepBackground(choice) {
+    FOTControlMemory.background = choice;
+    try { localStorage.setItem('fot-background', JSON.stringify(choice)); } catch { /* kept for this session only */ }
+    showBackground();
+  }
+  function showBackground() {
+    const choice = chosenBackground();
+    background.value = choice.id === 'photo' ? 'photo-' + (choice.overlay || 'dark') : choice.id;
+    for (const o of background.options) if (o.value.startsWith('photo-')) o.disabled = !choice.mediaId;
+  }
+  // Only Preview changes; Live keeps what was sent until the next Go Live.
+  function useBackground(choice) {
+    keepBackground(choice);
+    if (preview) show({ ...preview.request, background: choice }, preview.title, { index: preview.index });
+  }
+  background.onchange = () => {
+    const value = background.value, choice = chosenBackground();
+    if (value === 'choose') { showBackground(); return photoFile.click(); }
+    useBackground(value.startsWith('photo-') ? { id: 'photo', mediaId: choice.mediaId, overlay: value.slice(6) } : { id: value, ...(choice.mediaId ? { mediaId: choice.mediaId } : {}) });
+  };
+  photoFile.onchange = async () => {
+    const file = photoFile.files[0]; photoFile.value = '';
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return say('Choose a photo (PNG, JPG, WebP or GIF).');
+    if (file.size > 25 * 1024 * 1024) return say('That photo is too large.');
+    useBackground({ id: 'photo', mediaId: await FOTShow.media.put(file), overlay: 'dark' });
+  };
+  const previewStatus = el('span', 'fot-badge'); previewHead.append(background, photoFile, previewStatus);
+  showBackground();
   const previewFrame = el('div', 'fot-frame'), previewStage = el('div'); previewFrame.append(previewStage);
   const previewScreen = FOTSlides.create(previewStage);
   const previewCount = el('output', 'fot-count', '0 / 0');
@@ -121,8 +167,11 @@ function viewFOTControlCenter(target) {
     addButton.disabled = goButton.disabled = true;
     previewStatus.textContent = 'Preparing…';
     try {
+      request = { ...request, background: request.background || chosenBackground() };
       const built = await FOTContent.build(request, lang.value, context);
       if (revision !== building) return false;
+      keepBackground(request.background);
+      if (built.warning) message = built.warning;
       preview = { request, title, slides: built.slides, status: built.status, index: Math.min(index, built.slides.length - 1) };
       FOTControlMemory.preview = { request, title, index: preview.index, editing };
       drawPreview(); say(message);
@@ -175,7 +224,7 @@ function viewFOTControlCenter(target) {
     list.replaceChildren(...items.map((item, i) => {
       const li = el('li'); if (item.id === editing) li.className = 'fot-editing';
       const open = button('', () => select(item), 'fot-item');
-      open.append(el('b', '', itemName(item)), el('small', '', `${TYPE[item.type]} · ${item.language.toUpperCase()}`));
+      open.append(el('b', '', itemName(item)), el('small', '', `${TYPE[item.type]} · ${item.data?.edition || item.language.toUpperCase()}`));
       const up = button('↑', () => FOTShow.move(i, i - 1)), down = button('↓', () => FOTShow.move(i, i + 1));
       up.title = 'Move up'; down.title = 'Move down'; up.disabled = i === 0; down.disabled = i === items.length - 1;
       const edit = button('Edit', () => editItem(item));
@@ -193,16 +242,22 @@ function viewFOTControlCenter(target) {
   function select(item) {
     if (!item.data) return say('This older item has no source to preview.');
     stopEditing();
-    lang.value = item.language; FOTControlMemory.lang = lang.value;
-    show(item.data, itemName(item));
+    // A Bible item keeps its own edition; only other content sets the content language.
+    if (item.data.type !== 'bible') { lang.value = item.language; FOTControlMemory.lang = lang.value; }
+    const data = { background: { id: 'classic' }, ...item.data };
+    if (data.type === 'bible') picked.edition = data.edition || FOTContent.EDITION[item.language];
+    show(data, itemName(item));
     if (tab === 'hymn') renderTab();
+    if (tab === 'bible') { const b = body.querySelector('.fot-editions'); if (b) for (const x of b.children) x.setAttribute('aria-pressed', String(x.dataset.edition === picked.edition)); }
   }
   function stopEditing() { if (!editing) return; editing = null; renderSchedule(); drawPreview(); }
   function editItem(item) {
     if (!item.data) return say('This older item cannot be edited.');
     editing = item.id;
-    lang.value = item.language; FOTControlMemory.lang = lang.value;
-    const data = item.data;
+    // A Bible item keeps its own edition; only other content sets the content language.
+    if (item.data.type !== 'bible') { lang.value = item.language; FOTControlMemory.lang = lang.value; }
+    const data = { background: { id: 'classic' }, ...item.data };
+    if (data.type === 'bible') data.edition ||= FOTContent.EDITION[item.language];
     setTab({ bible: 'bible', lesson: 'lesson', hymn: 'hymn', text: 'text', photo: 'photo', media: 'media' }[data.type], data);
     show(data, itemName(item), { message: 'Editing a schedule item. Change it, check Preview, then Update.' });
     renderSchedule();
@@ -212,7 +267,8 @@ function viewFOTControlCenter(target) {
     try {
       const data = preview.request, manual = Boolean(data.hymn);
       const item = {
-        type: manual ? 'manual-hymn' : data.type, language: data.type === 'hymn' ? (data.collection || data.hymn?.language || 'en') : lang.value,
+        type: manual ? 'manual-hymn' : data.type,
+        language: data.type === 'hymn' ? (data.collection || data.hymn?.language || 'en') : data.type === 'bible' ? editionLanguage(data.edition) : lang.value,
         title: (isPrivate(data) ? 'Cebuano hymn #' + data.number : preview.title).slice(0, 200), data,
         ref: data.type === 'bible' ? preview.title : '', body: manual ? data.hymn.parts.map(p => p.text).join('\n\n') : '',
         ...(manual ? { hymn: data.hymn } : {}),
@@ -234,7 +290,7 @@ function viewFOTControlCenter(target) {
   const standby = (kind, phrase) => async () => {
     const language = lang.value;
     const message = phrase ? (await FOTTranslate.translate(phrase, language)).text : '';
-    FOTShow.standby(kind, message, language);
+    FOTShow.standby(kind, message, language, await FOTContent.background(chosenBackground(), context));
   };
   const customText = field('input', 'Custom standby message', { maxLength: 500 });
   const alertText = field('input', 'Announcement for the lower third', { maxLength: 300 });
@@ -251,7 +307,7 @@ function viewFOTControlCenter(target) {
   const custom = button('Custom Standby', attempt(async () => {
     const text = customText.value.trim(), language = lang.value;
     if (!text) return say('Type the standby message first.');
-    FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language);
+    FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language, await FOTContent.background(chosenBackground(), context));
   }));
   liveBox.append(liveFrame,
     row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
@@ -295,34 +351,118 @@ function viewFOTControlCenter(target) {
     ({ bible: bibleTab, hymn: hymnTab, lesson: lessonTab, text: textTab, photo: photoTab, media: mediaTab })[tab](data);
   }
 
-  // Bible: typeable book, chapter and verses, plus a quick reference box for longer ranges.
+  // Bible: one search box over KJV, Ang Dating Biblia and Bugna, three edition buttons,
+  // and typeable book, chapter and verse boxes as the other way to choose.
   const picked = FOTControlMemory.bible ||= { b: 43, c: 3, from: 16, to: 16 };
+  const BUTTONS = [['KJV', 'KJV'], ['ADB', 'Tagalog'], ['BUGNA', 'Cebuano']];
+  const editionLanguage = edition => Object.keys(FOTContent.EDITION).find(k => FOTContent.EDITION[k] === edition) || 'en';
+  const passageTitle = (ref, edition) => `${bookName(ref.b, edition)} ${ref.c}${ref.v ? ':' + ref.v : ''}${ref.c2 !== ref.c ? `-${ref.c2}:${ref.v2}` : ref.v2 > ref.v ? '-' + ref.v2 : ''}`;
   function bibleTab(data) {
-    if (data) Object.assign(picked, { b: data.ref.b, c: data.ref.c, from: data.ref.v, to: data.ref.c2 === data.ref.c ? data.ref.v2 : 0, c2: data.ref.c2, v2: data.ref.v2 });
-    const edition = () => FOTContent.EDITION[lang.value];
+    picked.edition ||= FOTContent.EDITION[lang.value];
+    if (data) Object.assign(picked, { b: data.ref.b, c: data.ref.c, from: data.ref.v, to: data.ref.c2 === data.ref.c ? data.ref.v2 : 0, c2: data.ref.c2, v2: data.ref.v2, edition: data.edition || picked.edition });
     const counts = () => BIBLE_BOOKS[picked.b - 1].counts;
     const numbers = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => ({ value: from + i, label: String(from + i) }));
     const verses = el('div', 'fot-verses');
-    const book = fotCombo('Bible book', () => BIBLE_BOOKS.map(x => ({ value: x.id, label: x[edition()] })), id => { Object.assign(picked, { b: id, c: 1, from: 0, to: 0 }); fill(); chapter.input.focus(); });
+
+    // ----- search box -----
+    const search = field('input', 'Search the Bible: John 3:16, Jn 3:16, Psalm 23, or any words in English, Tagalog or Cebuano', { type: 'search', autocomplete: 'off', value: FOTControlMemory.bibleQuery || '' });
+    search.className = 'fot-bible-search'; search.setAttribute('role', 'combobox'); search.setAttribute('aria-controls', 'fot-bible-results'); search.setAttribute('aria-expanded', 'false');
+    const results = el('div', 'fot-search-results'); results.id = 'fot-bible-results'; results.setAttribute('role', 'listbox'); results.hidden = true;
+    const state = el('p', 'fot-hint'); state.setAttribute('role', 'status'); state.hidden = true;
+    let found = [], active = -1, timer = 0, run = 0;
+    const showResults = open => { results.hidden = !open; verses.hidden = open; search.setAttribute('aria-expanded', String(open)); };
+    const progress = text => { state.textContent = text || ''; state.hidden = !text; };
+    const mark = () => [...results.children].forEach((row, i) => {
+      row.setAttribute('aria-selected', String(i === active));
+      if (i === active) { row.scrollIntoView({ block: 'nearest' }); search.setAttribute('aria-activedescendant', row.id); }
+    });
+    const KIND = { reference: 'Reference', phrase: 'Exact words', words: 'All words', close: 'Close match' };
+    function render() {
+      results.replaceChildren(...found.map((hit, i) => {
+        const row = button('', () => choose(hit), 'fot-hit'); row.id = 'fot-hit-' + i; row.setAttribute('role', 'option');
+        const top = el('span', 'fot-hit-top');
+        top.append(el('b', '', passageTitle(hit.ref, picked.edition)),
+          el('small', '', [hit.editions.map(e => BUTTONS.find(x => x[0] === e)[1]).join(', '), KIND[hit.type], hit.corrected ? 'spelling corrected' : ''].filter(Boolean).join(' · ')));
+        const words = el('span', 'fot-hit-text', hit.excerpt); words.translate = false;
+        row.append(top, words); return row;
+      }));
+      active = found.length ? 0 : -1; showResults(true); mark();
+    }
+    async function lookup() {
+      const query = search.value.trim(), revision = ++run;
+      FOTControlMemory.bibleQuery = search.value;
+      if (query.length < 2) { found = []; progress(''); return showResults(false); }
+      try {
+        const index = fotBibleIndex();
+        if (!FOTBibleSearch.reference(query, { parse: parseRef, books: BIBLE_BOOKS }) && !index.ready) {
+          progress('Preparing word search for the first time…');
+          await index.prepare(part => { if (revision === run) progress(`Preparing word search for the first time… ${Math.round(part * 100)}%`); });
+          if (revision !== run) return;
+        }
+        const hits = await index.search(query, { prefer: picked.edition });
+        if (revision !== run) return;
+        found = hits; render();
+        progress(found.length ? '' : query.length < 3 ? 'Keep typing…' : 'No verse found. Try fewer words or another spelling.');
+      } catch (error) { if (revision === run) progress('Search could not run: ' + error.message); }
+    }
+    function choose(hit) {
+      if (!hit) return;
+      clearTimeout(timer); ++run; progress(''); showResults(false);
+      const ref = hit.ref;
+      Object.assign(picked, { b: ref.b, c: ref.c, from: ref.v, to: ref.c2 === ref.c ? ref.v2 : 0, c2: ref.c2, v2: ref.v2 });
+      fill(); load({}, ref);
+    }
+    search.oninput = () => { clearTimeout(timer); ++run; found = []; timer = setTimeout(lookup, 150); };
+    search.onfocus = () => { if (found.length && search.value.trim()) showResults(true); };
+    search.onkeydown = async e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!found.length) return;
+        showResults(true); active = Math.max(0, Math.min(found.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); mark();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!found.length) { clearTimeout(timer); await lookup(); }
+        choose(found[active]);
+      } else if (e.key === 'Escape') { showResults(false); }
+    };
+
+    // ----- the three editions -----
+    const editions = el('div', 'fot-editions'); editions.setAttribute('role', 'group'); editions.setAttribute('aria-label', 'Bible translation');
+    for (const [code, label] of BUTTONS) {
+      const b = button(label, () => useEdition(code)); b.dataset.edition = code; editions.append(b);
+    }
+    const pressed = () => [...editions.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.edition === picked.edition)));
+    function useEdition(code) {
+      picked.edition = code; pressed(); fill(); if (found.length) { const keep = !results.hidden; render(); showResults(keep); }
+      // Same reference and verses; only the edition changes. Live is not touched.
+      const request = preview?.request.type === 'bible' ? preview.request : null;
+      if (request) load(request.verses ? { verses: request.verses } : {}, request.ref, preview.index);
+      else load(picked.c2 ? {} : null, current());
+    }
+
+    // ----- boxes -----
+    const names = book => [...BUTTONS.map(([e]) => book[e]), CODES[book.id - 1]];
+    const book = fotCombo('Bible book', () => BIBLE_BOOKS.map(x => ({ value: x.id, label: x[picked.edition], keys: names(x) })), id => { Object.assign(picked, { b: id, c: 1, from: 0, to: 0 }); fill(); chapter.input.focus(); });
     const chapter = fotCombo('Chapter', () => numbers(1, counts().length), c => { Object.assign(picked, { c, from: 0, to: 0 }); fill(); load(); first.input.focus(); });
     const first = fotCombo('From verse', () => numbers(1, counts()[picked.c - 1]), v => { picked.from = v; if (!picked.to || picked.to < v) picked.to = v; fill(); load(); last.input.focus(); });
     const last = fotCombo('To verse', () => numbers(picked.from || 1, counts()[picked.c - 1]), v => { picked.to = v; picked.from ||= 1; fill(); load(); });
-    const reference = field('input', 'Or type a reference, e.g. John 3:16-4:2 or Awit 23');
     function fill() {
-      book.set(BIBLE_BOOKS[picked.b - 1][edition()]); chapter.set(String(picked.c));
+      book.set(BIBLE_BOOKS[picked.b - 1][picked.edition]); chapter.set(String(picked.c));
       first.set(picked.from ? String(picked.from) : ''); last.set(picked.from ? String(picked.to || picked.from) : '');
     }
     const current = () => picked.c2 && picked.c2 !== picked.c ? { b: picked.b, c: picked.c, v: picked.from, c2: picked.c2, v2: picked.v2 }
       : { b: picked.b, c: picked.c, v: picked.from || 0, c2: picked.c, v2: picked.from ? picked.to || picked.from : 0 };
-    async function load(keep, ref) {
+    async function load(keep, ref, index = 0) {
       // A choice from the boxes ends an earlier typed range before the passage is worked out.
       if (!keep) picked.c2 = 0;
       ref ||= current();
-      const title = `${bookName(ref.b, edition())} ${ref.c}${ref.v ? ':' + ref.v : ''}${ref.c2 !== ref.c ? `-${ref.c2}:${ref.v2}` : ref.v2 > ref.v ? '-' + ref.v2 : ''}`;
-      const request = { type: 'bible', ref, ...(keep?.verses ? { verses: keep.verses } : {}) };
-      if (!await show(request, title)) return verses.replaceChildren();
+      const edition = picked.edition, title = passageTitle(ref, edition);
+      const request = { type: 'bible', ref, edition, ...(keep?.verses ? { verses: keep.verses } : {}) };
+      if (!await show(request, title, { index })) return verses.replaceChildren();
+      // Have the other two editions ready, so the buttons switch at once.
+      for (const [other] of BUTTONS) loadBook(other, ref.b).catch(() => {});
       try {
-        const loaded = await loadBook(edition(), ref.b), boxes = [];
+        const loaded = await loadBook(edition, ref.b), boxes = [];
         for (let c = ref.c; c <= ref.c2; c++) {
           const from = c === ref.c ? ref.v || 1 : 1, to = c === ref.c2 ? ref.v2 || loaded[c - 1].length : loaded[c - 1].length;
           for (let v = from; v <= to; v++) {
@@ -330,30 +470,22 @@ function viewFOTControlCenter(target) {
             check.checked = !keep?.verses || keep.verses.includes(c * 1000 + v);
             check.onchange = () => {
               const chosen = boxes.filter(x => x.checked).map(x => Number(x.value));
-              show({ type: 'bible', ref, ...(chosen.length === boxes.length ? {} : { verses: chosen }) }, title);
+              show({ type: 'bible', ref, edition, ...(chosen.length === boxes.length ? {} : { verses: chosen }) }, title);
             };
-            boxes.push(check);
-            label.append(check, el('span', '', `${c}:${v} ${loaded[c - 1][v - 1]}`)); verses.append(label);
+            const words = el('span', '', `${c}:${v} ${loaded[c - 1][v - 1]}`); words.translate = false;
+            boxes.push(check); label.append(check, words); verses.append(label);
           }
         }
         verses.replaceChildren(...boxes.map(b => b.parentElement));
       } catch (error) { say(error.message); }
     }
-    reference.onkeydown = e => { if (e.key === 'Enter') useReference(); };
-    function useReference() {
-      const text = reference.value.trim();
-      const ref = parseRef(text) || (bookId(text) ? parseRef(text + ' 1') : null);
-      if (!ref || (ref.c2 === ref.c && ref.v && ref.v2 < ref.v)) return say('Type a valid reference, e.g. John 3 or John 3:16-4:2.');
-      Object.assign(picked, { b: ref.b, c: ref.c, from: ref.v, to: ref.c2 === ref.c ? ref.v2 : 0, c2: ref.c2, v2: ref.v2 });
-      fill(); load({}, ref);
-    }
     const form = el('div', 'fot-bible-form');
-    form.append(book.element, chapter.element, first.element, last.element,
-      button('Whole chapter', () => { Object.assign(picked, { from: 0, to: 0 }); fill(); load(); }),
-      reference, button('Load reference', useReference));
-    body.append(form, verses);
-    fill();
-    load(data || (picked.c2 ? {} : null), data ? data.ref : current());
+    form.append(editions, book.element, chapter.element, first.element, last.element,
+      button('Whole chapter', () => { Object.assign(picked, { from: 0, to: 0 }); fill(); load(); }));
+    body.append(search, form, state, results, verses);
+    pressed(); fill();
+    const before = data ? data.verses : preview?.request.type === 'bible' ? preview.request.verses : undefined;
+    load(before ? { verses: before } : data || picked.c2 ? {} : null, data ? data.ref : current(), data ? preview?.index || 0 : 0);
   }
 
   // Lessons: one searchable list for every lesson type, with a section checklist.
@@ -509,10 +641,15 @@ function viewFOTControlCenter(target) {
   // ---------- language, keyboard and updates ----------
   lang.onchange = () => {
     FOTControlMemory.lang = lang.value;
+    picked.edition = FOTContent.EDITION[lang.value];
+    if (tab === 'bible' && preview?.request.type === 'bible') preview.request = { ...preview.request, edition: picked.edition };
     // Only Preview follows the language. A hymn keeps its own words.
     if (preview && preview.request.type !== 'hymn') {
-      const request = preview.request;
-      const title = request.type === 'bible' ? preview.title.replace(/^.*?(?= \d)/, bookName(request.ref.b, FOTContent.EDITION[lang.value])) : preview.title;
+      let { request, title } = preview;
+      if (request.type === 'bible') {
+        request = { ...request, edition: FOTContent.EDITION[lang.value] };
+        title = passageTitle(request.ref, request.edition);
+      }
       if (tab !== 'bible') show(request, title, { index: preview.index });
     }
     if (tab === 'bible') renderTab(preview?.request.type === 'bible' ? preview.request : undefined);

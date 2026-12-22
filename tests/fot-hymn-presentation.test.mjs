@@ -7,7 +7,9 @@ test('hymnal reuses shared presentation session',()=>{
  assert.match(presentation,/async function presentDeck\(deck\)/);
  assert.match(presentation,/if\(hymnLock&&!keep\)\{hymnDeck=null;slides=\[\];anchor=null;lessonTitle='';hymnLock=null;\}/);
  assert.match(presentation,/return \{open,close,presentGospelEvent,presentDeck\}/);
- assert.match(read('js/fot-hymnal-app.js'),/Presentation\.presentDeck\(deck\)/);
+ // Owner request 2026-12-22: the Hymnal page only reads; hymns are presented from the Control Center.
+ assert.doesNotMatch(read('js/fot-hymnal-app.js')+read('js/fot-hymnal-view.js'),/Present Hymn|presentDeck/);
+ assert.match(read('js/fot-control-center.js'),/type: 'hymn', collection/);
  assert.doesNotMatch(read('index.html').split('<template id="later">')[0],/fot-hymn-slides/);
 });
 test('hymn slides are rights-gated',()=>{

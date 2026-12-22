@@ -188,3 +188,20 @@ test('the four areas share one screen and only lists scroll', () => {
   assert.match(css, /@media\(max-width:900px\)/);
   assert.doesNotMatch(read('css/presentation.css'), /\.fot-operator/);
 });
+
+test('hymn lyric lines, labels and sung order survive every slide adapter', async () => {
+  const { FOTContent } = app();
+  const verse = 'Amazing grace! how sweet the sound,\nThat saved a wretch like me!\nI once was lost, but now am found,\nWas blind, but now I see.';
+  const hymn = { language: 'en', number: 'E001', title: 'T', parts: [['v', verse], ['c', 'Line one;\nLine two.']], order: [0, 1, 1] };
+  const built = await FOTContent.build({ type: 'hymn', collection: 'en', number: 'E001' }, 'en', { hymn: () => hymn });
+  assert.deepEqual(Array.from(built.slides.slice(1), s => [s.heading, s.body]),
+    [['Verse 1', verse], ['Chorus', 'Line one;\nLine two.'], ['Chorus', 'Line one;\nLine two.']]);
+  // A ten-line verse is still one slide.
+  const long = Array.from({ length: 10 }, (_, i) => 'Line ' + i).join('\n');
+  const one = await FOTContent.build({ type: 'hymn', hymn: { ...hymn, parts: [['v', long]], order: [0] } }, 'en');
+  assert.equal(one.slides.length, 2);
+  assert.equal(one.slides[1].body, long);
+  // The one slide renderer keeps the breaks, centres each line and serves Preview, Live and the projector.
+  assert.match(read('css/fot-stage.css'), /\.fot-body\{[^}]*white-space:pre-wrap/);
+  assert.match(read('css/fot-stage.css'), /\.fot-canvas\{[^}]*text-align:center/);
+});

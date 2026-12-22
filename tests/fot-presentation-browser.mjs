@@ -64,11 +64,74 @@ try {
   for (const lang of ['tl', 'ceb', 'en']) await run(`set(q('.fot-lang select'),'${lang}','change'); await wait(500); if (!preview()) throw Error('lesson preview lost')`);
   assert.equal(await run(`return live()`), logo, 'selecting and switching language left Live alone');
 
-  // Bible: typed reference, three editions, typeable boxes, bad input.
-  await run(`q('.fot-tabs [data-tab=bible]').click(); set(q('.fot-bible-form>input'),'Psalm 23'); btn('Load reference').click(); await until(() => preview().includes('Psalms 23'))`);
-  for (const [lang, edition] of [['tl', 'ADB'], ['ceb', 'BUGNA'], ['en', 'KJV']]) await run(`set(q('.fot-lang select'),'${lang}','change'); await until(() => preview().includes('${edition}'))`);
-  await run(`set(q('.fot-bible-form>input'),'John 99'); btn('Load reference').click(); await until(() => text('.fot-note').includes('valid reference'))`);
-  await run(`const boxes=all('.fot-combo input'); const type=(el,v)=>{el.focus(); set(el,v); el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}; type(boxes[0],'rom'); type(boxes[1],'8'); await until(() => preview().includes('Romans 8')); type(boxes[2],'28'); await until(() => preview().includes('Romans 8:28'))`);
+  // ---------- Smart Bible Search ----------
+  await run(`q('.fot-tabs [data-tab=bible]').click(); await wait(300);
+    window.find = async (words, expect) => { const s=q('.fot-bible-search'); s.focus(); q('.fot-search-results').replaceChildren(); q('.fot-search-results').hidden=true; set(s, words); await until(() => !q('.fot-search-results').hidden && text('.fot-hit').includes(expect)); };
+    window.enter = () => q('.fot-bible-search').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+    window.edition = name => all('.fot-editions button').find(b => b.textContent === name).click();
+    window.title = () => text('.fot-preview .fot-heading'); 1`);
+  const timing = {};
+  const search = async (name, words, expect) => { timing[name] = await run(`const t=performance.now(); await find(${JSON.stringify(words)}, ${JSON.stringify(expect)}); return Math.round(performance.now()-t)`); };
+  for (const [words, expect] of [['John 3:16', 'John 3:16'], ['Jn 3:16', 'John 3:16'], ['Gen 1', 'Genesis 1'], ['Rom 8:28', 'Romans 8:28'], ['John 3:16-18', 'John 3:16-18'], ['Psalm 23', 'Psalms 23'], ['Awit 23', 'Psalms 23'], ['Jhon 3:16', 'John 3:16']])
+    await search(words, words, expect);
+  await search('first word search (builds index)', 'for god so loved', 'John 3:16');
+  await search('English', 'god loved the world gave son', 'John 3:16');
+  await search('Tagalog', 'ang panginoon ay aking pastor', 'Psalms 23:1');
+  await search('Cebuano', 'gihigugma sa Dios ang kalibutan', 'John 3:16');
+  await search('misspelled', 'for god so loved the wrold', 'John 3:16');
+  await search('partial', 'the lord is my sheph', 'Psalms 23:1');
+  assert.match(await run(`return text('.fot-hit')`), /KJV|Exact/);
+  assert.equal(await run(`return new Set(all('.fot-hit b').map(x=>x.textContent)).size === all('.fot-hit').length`), true, 'one result per verse');
+  // Arrow keys move, Enter loads Preview, Live stays.
+  await search('keys', 'jesus wept', 'John 11:35');
+  await run(`enter(); await until(() => title().includes('John 11:35'))`);
+  assert.equal(await run(`return live()`), logo, 'a search result never goes Live');
+  await search('arrow', 'for god so loved', 'John 3:16');
+  await run(`const s=q('.fot-bible-search'); for (const key of ['ArrowDown','ArrowUp']) s.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true})); enter(); await until(() => title().includes('John 3:16'))`);
+
+  // ---------- the three edition buttons ----------
+  await search('range', 'John 3:16-18', 'John 3:16-18'); await run(`enter(); await until(() => title().includes('John 3:16'))`);
+  for (const [button, heading, words] of [['Tagalog', 'Juan 3:16', 'ADB'], ['Cebuano', 'Juan 3:16', 'BUGNA'], ['KJV', 'John 3:16', 'KJV']]) {
+    timing['switch to ' + button] = await run(`const t=performance.now(); edition('${button}'); await until(() => title().includes('${words}') && title().includes('${heading}')); return Math.round(performance.now()-t)`);
+    assert.equal(await run(`return all('.fot-editions button[aria-pressed=true]').map(b=>b.textContent).join()`), button);
+    assert.equal(await run(`return all('.fot-verses label').length`), 3, 'the verse range stays');
+  }
+  // Unticked verses survive an edition switch.
+  await run(`all('.fot-verses input')[1].click(); await wait(300); edition('Tagalog'); await until(() => title().includes('ADB')); await wait(300)`);
+  assert.deepEqual(await run(`return all('.fot-verses input').map(x=>x.checked)`), [true, false, true]);
+  assert.equal(await run(`return live()`), logo);
+
+  // ---------- manual boxes: typeable, any edition's book name, lists not cut off ----------
+  await run(`edition('KJV'); await wait(300); window.boxes=()=>all('.fot-combo input'); window.type=(el,v)=>{el.focus(); set(el,v)}; window.pick=el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))`);
+  await run(`type(boxes()[0],'mga salmo'); const list=boxes()[0].parentElement.querySelector('.fot-combo-list'); const r=list.getBoundingClientRect(); const hit=document.elementFromPoint(r.left+20, r.top+8); if (!list.contains(hit)) throw Error('suggestions are hidden'); pick(boxes()[0]); if (boxes()[0].value!=='Psalms') throw Error(boxes()[0].value)`);
+  await run(`type(boxes()[0],'rom'); pick(boxes()[0]); type(boxes()[1],'8'); pick(boxes()[1]); await until(() => title().includes('Romans 8')); type(boxes()[2],'28'); pick(boxes()[2]); await until(() => title().includes('Romans 8:28'))`);
+
+  // ---------- backgrounds ----------
+  await run(`btn('Go Live').click()`);
+  const liveBg = () => run(`return q('.fot-live-panel .fot-canvas').dataset.bg`);
+  const previewBg = () => run(`return q('.fot-preview .fot-canvas').dataset.bg`);
+  for (const id of ['olive', 'parchment', 'sky', 'dawn', 'deep', 'forest', 'cross', 'hills', 'vine', 'classic']) {
+    await run(`set(q('.fot-background'),'${id}','change'); await until(() => q('.fot-preview .fot-canvas').dataset.bg==='${id}')`);
+    if (id !== 'classic') await page.shot(path.join(out, `background-${id}.png`));
+    assert.equal(await liveBg(), 'classic', 'choosing a background does not change Live');
+  }
+  await page.files('[aria-label="Choose a background photo"]', [path.join(temp, 'photo.png')]);
+  await run(`await until(() => q('.fot-preview .fot-photo-bg img')?.naturalWidth === 640)`);
+  assert.equal(await run(`return getComputedStyle(q('.fot-preview .fot-photo-bg img')).objectFit`), 'cover');
+  await page.shot(path.join(out, 'background-photo-dark.png'));
+  await run(`set(q('.fot-background'),'photo-light','change'); await until(() => q('.fot-preview .fot-canvas').dataset.overlay==='light')`);
+  await page.shot(path.join(out, 'background-photo-light.png'));
+  // Saved with the schedule item: edition and background come back.
+  await run(`set(q('.fot-background'),'parchment','change'); edition('Cebuano'); await until(() => title().includes('BUGNA')); await wait(300); btn('Add to Schedule').click(); set(q('.fot-background'),'classic','change'); edition('KJV'); await until(() => title().includes('KJV'))`);
+  await run(`set(q('[aria-label="Schedule name"]'),'Backgrounds'); btn('Save').click(); btn('Clear').click(); await wait(200); set(q('[aria-label="Saved schedules"]'),'Backgrounds','change'); btn('Open').click(); await wait(200); all('.fot-item').at(-1).click(); await until(() => title().includes('BUGNA'))`);
+  assert.equal(await previewBg(), 'parchment');
+  assert.equal(await run(`return all('.fot-editions button[aria-pressed=true]')[0].textContent`), 'Cebuano');
+  assert.match(await run(`return all('.fot-item').at(-1).innerText`), /Roma/);
+  assert.match(await run(`return all('.fot-item').at(-1).innerText`), /BUGNA/);
+  await run(`btn('Go Live').click()`);
+  assert.equal(await liveBg(), 'parchment');
+  assert.match(await run(`return live()`), /BUGNA/);
+  await run(`set(q('.fot-background'),'classic','change'); await wait(300); btn('Clear').click()`);
 
   // Hymn (never translated), typed text, manual hymn, photo and sound.
   await run(`q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-library-body input[type=search]'),'amazing grace'); q('.fot-result').click(); await until(() => preview().includes('Amazing Grace')); btn('Add to Schedule').click()`);
@@ -83,14 +146,15 @@ try {
   await run(`await until(() => q('.fot-preview img.fot-media-fill')?.naturalWidth === 640); btn('Add to Schedule').click()`);
 
   // Schedule: preview on click, reorder, edit, save, reopen, navigation.
-  assert.equal(await run(`return all('.fot-item').length`), 6);
+  assert.equal(await run(`return all('.fot-item').length`), 5);
+  const onAir = await run(`return live()`);
   await run(`all('.fot-item')[0].click(); await wait(600); all('.fot-item-tools')[0].children[1].click()`);
-  assert.equal(await run(`return live()`), logo, 'schedule clicks left Live alone');
+  assert.equal(await run(`return live()`), onAir, 'schedule clicks left Live alone');
   const order = await run(`return all('.fot-item b').map(x=>x.textContent)`);
   await run(`set(q('[aria-label="Schedule name"]'),'Sunday'); btn('Save').click(); btn('Clear').click(); await wait(200); set(q('[aria-label="Saved schedules"]'),'Sunday','change'); btn('Open').click(); location.hash='#/time'; await wait(600); location.hash='#/control'; await until(() => q('.fot-item'))`);
   assert.deepEqual(await run(`return all('.fot-item b').map(x=>x.textContent)`), order);
   await run(`all('.fot-item-tools')[0].children[2].click(); await until(() => btn('Update schedule item') && !btn('Update schedule item').disabled); btn('Update schedule item').click()`);
-  assert.equal(await run(`return all('.fot-item').length`), 6);
+  assert.equal(await run(`return all('.fot-item').length`), 5);
 
   // Projector window: separate, content only.
   await run(`btn('Open Live Window').click(); await until(() => text('.fot-live-panel .fot-badge').includes('Connected') && !text('.fot-live-panel .fot-badge').includes('Not'))`);
@@ -101,11 +165,34 @@ try {
   let now = await shown();
   assert.match(now.words, /worship service/); assert.equal(now.alert, 'Potluck after the service'); assert.equal(now.controls, false);
   await output.size(1280, 720); await browser.sleep(300); await output.shot(path.join(out, 'live-window.png'));
+  await run(`set(q('.fot-background'),'hills','change'); await until(() => q('.fot-preview .fot-canvas').dataset.bg==='hills')`);
+  assert.equal(await output.eval(`document.querySelector('.fot-canvas').dataset.bg`), 'classic', 'projector keeps its picture until Go Live');
+  await run(`btn('Go Live').click(); await wait(500)`);
+  assert.equal(await output.eval(`document.querySelector('.fot-canvas').dataset.bg`), 'hills');
+  await run(`set(q('.fot-background'),'photo-dark','change'); await until(() => q('.fot-preview .fot-photo-bg')); btn('Go Live').click(); await wait(700)`);
+  assert.equal(await output.eval(`document.querySelector('.fot-photo-bg img')?.naturalWidth`), 640, 'photo background on the projector');
+  await output.shot(path.join(out, 'live-window-photo-background.png'));
+  await run(`set(q('.fot-background'),'classic','change'); await wait(300); btn('Go Live').click(); await wait(300)`);
   await run(`btn('Black Screen').click(); await wait(300)`); assert.equal((await shown()).black, true);
   await run(`btn('Black Screen').click(); btn('Clear Alert').click(); btn('Happy Birthday').click(); await wait(300)`);
   now = await shown(); assert.equal(now.words, 'Happy Birthday'); assert.equal(now.alert, ''); assert.equal(now.black, false);
   await run(`set(q('[aria-label="Custom standby message"]'),'Service starts at 9'); btn('Custom Standby').click(); await wait(300)`);
   assert.equal((await shown()).words, 'Service starts at 9');
+
+  // ---------- hymn lines: Preview, Live, projector window ----------
+  // E018 has long lines; E001 has short ones.
+  const verseOne = number => run(`return (()=>{const h=FOT_ENGLISH_HYMNS.find(x=>x.number==='${number}'); return h.parts[h.order[0]][1]})()`);
+  for (const number of ['E001', 'E018']) {
+    const stored = await verseOne(number);
+    await run(`q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-library-body input[type=search]'),'${number}'); all('.fot-result').find(x=>x.textContent.startsWith('${number} ')).click(); await until(() => preview().includes(${number === 'E001' ? "'Amazing Grace'" : "'All Creatures'"})); q('[title="Next preview slide"]').click(); btn('Go Live').click(); await wait(600)`);
+    const read = `(()=>{const b=document.querySelector(SEL+' .fot-body'); return {text:b.textContent, space:getComputedStyle(b).whiteSpace, align:getComputedStyle(b).textAlign, fits:b.scrollHeight<=b.clientHeight+1}})()`;
+    for (const [where, value] of [['preview', await page.eval(read.replace('SEL', "'.fot-preview'"))], ['live', await page.eval(read.replace('SEL', "'.fot-live-panel'"))], ['projector', await output.eval(read.replace('SEL', "''"))]])
+      assert.deepEqual(value, { text: stored, space: 'pre-wrap', align: 'center', fits: true }, number + ' ' + where);
+    for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720]]) {
+      await output.size(w, h); await browser.sleep(300);
+      await output.shot(path.join(out, `hymn-${number}-projector-${w}x${h}.png`));
+    }
+  }
 
   // Window sizes: nothing scrolls, nothing is clipped.
   await run(`btn('Go Live').click(); q('.fot-tabs [data-tab=bible]').click(); await wait(600)`);
@@ -116,6 +203,19 @@ try {
     await page.shot(path.join(out, `control-${w}x${h}.png`));
   }
 
+  await page.size(1366, 650);
+  for (const theme of [0, 1, 2, 3, 4]) {
+    await run(`all('#theme-menu button')[${theme}].click(); await wait(300)`);
+    await noScroll('theme ' + theme);
+    await page.shot(path.join(out, `control-theme-${theme}.png`));
+  }
+  // Phones stack the four areas and scroll down, never sideways.
+  for (const [name, w, h] of [['portrait', 390, 800], ['landscape', 844, 390]]) {
+    await page.size(w, h, true); await browser.sleep(500);
+    assert.equal(await run(`const v=q('#view'); return v.scrollWidth - v.clientWidth`), 0, name + ' sideways scroll');
+    await page.shot(path.join(out, `control-phone-${name}.png`));
+  }
+
   // ---------- Hymnal ----------
   await page.size(1366, 700);
   await open('#/hymnal');
@@ -123,7 +223,8 @@ try {
   await page.shot(path.join(out, 'hymnal-list.png'));
   await run(`btn('Next page →').click(); if (!text('.fot-hymn-pager').includes('Page 2 of 12')) throw Error('pages'); set(q('.fot-hymn-tools input'),'wretch like me'); if (q('.fot-hymn-count').textContent !== '1 hymn') throw Error('lyric search'); q('.fot-hymn-row').click(); if (all('.fot-hymn-part').length < 3) throw Error('lyrics')`);
   await page.shot(path.join(out, 'hymnal-hymn.png'));
-  await run(`btn('Present Hymn').click(); await until(() => !q('#presentation-overlay').hidden); q('[data-present-next]').click(); if (q('#presentation-paper').translate) throw Error('browser translation allowed'); q('[data-present-close]').click(); btn('Back to hymn list').click()`);
+  assert.deepEqual(await run(`const h=FOT_ENGLISH_HYMNS.find(x=>x.number==='E001'), p=q('.fot-hymn-part p'); return [p.textContent === h.parts[h.order[0]][1], getComputedStyle(p).whiteSpace, !!btn('Present Hymn')]`), [true, 'pre-wrap', false], 'Hymnal page lines, no Present button');
+  await run(`btn('Back to hymn list').click()`);
   for (const theme of [0, 1, 2, 3, 4]) {
     await run(`all('#theme-menu button')[${theme}].click(); await wait(200)`);
     await noScrollAcross();
@@ -136,7 +237,7 @@ try {
   // ---------- private Cebuano collection, with made-up words ----------
   const FOTHymnCrypto = createRequire(import.meta.url)('../js/fot-hymn-crypto.js');
   const pass = crypto.randomBytes(12).toString('hex');
-  const records = Array.from({ length: 254 }, (_, i) => ({ language: 'ceb', number: String(i + 1), title: 'Sulayan ' + (i + 1), raw_body: `1. PRIVATE-MARKER ${i + 1}\n\nCoro:\nkoro sa sulay` }));
+  const records = Array.from({ length: 254 }, (_, i) => ({ language: 'ceb', number: String(i + 1), title: 'Sulayan ' + (i + 1), raw_body: `1. PRIVATE-MARKER ${i + 1}\nikaduhang linya,\nikatulong linya.\n\nCoro:\nkoro sa sulay` }));
   const hosted = JSON.stringify(await FOTHymnCrypto.encrypt(records, pass));
   let requests = 0;
   const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -155,19 +256,32 @@ try {
   assert.equal(requests, 0, 'the package is not fetched before unlock');
   await unlock('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-status').includes('Unlock failed'))`);
   await unlock(pass); await run(`await until(() => btn('Lock Cebuano'))`);
-  await run(`q('.fot-hymn-row').click(); btn('Present Hymn').click(); await until(() => !q('#presentation-overlay').hidden); q('[data-present-lock-hymn]').click(); await until(() => q('#presentation-overlay').hidden)`);
+  await run(`q('.fot-hymn-row').click()`);
+  assert.deepEqual(await run(`const p=q('.fot-hymn-part p'); return [p.textContent, getComputedStyle(p).whiteSpace, !!btn('Present Hymn')]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', false], 'Cebuano lines');
+  await run(`btn('Lock Cebuano').click(); await wait(300)`);
   assert.equal(await run(`return document.body.textContent.includes('PRIVATE-MARKER')`), false, 'locking removes the words');
   const hide = `Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'}); document.dispatchEvent(new Event('visibilitychange')); delete document.visibilityState;`;
   await run(`location.hash='#/control'; await until(() => q('.fot-cc')); localStorage.clear(); q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-lang select'),'ceb','change')`);
-  await unlock(pass); await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); btn('Go Live').click()`);
+  await unlock(pass); await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); q('[title="Next preview slide"]').click(); btn('Go Live').click()`);
+  for (const where of ['.fot-preview', '.fot-live-panel'])
+    assert.deepEqual(await run(`const b=q('${where} .fot-body'); return [b.textContent, getComputedStyle(b).whiteSpace, getComputedStyle(b).textAlign]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', 'center'], 'Cebuano ' + where);
+  // The separate projector window shows the same private lines, and loses them when the hymnal locks.
+  await run(`btn('Open Live Window').click(); await until(() => text('.fot-live-panel .fot-badge').startsWith('●'))`);
+  const privateTarget = (await browser.targets()).find(t => t.url.startsWith('http') && t.url.includes('fot-live.html'));
+  const screen = await browser.attach(privateTarget.targetId);
+  await browser.sleep(400);
+  assert.deepEqual(await screen.eval(`(()=>{const b=document.querySelector('.fot-body'); return [b.textContent, getComputedStyle(b).whiteSpace, getComputedStyle(b).textAlign, /Schedule|Go Live/.test(document.body.innerText)]})()`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', 'center', false], 'Cebuano projector');
   assert.equal(await run(`return /PRIVATE-MARKER|Sulayan/.test(JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href)`), false, 'nothing private is stored');
   await run(`${hide} await wait(300)`);
   assert.equal(await run(`return preview()`), '', 'hiding clears Preview');
   assert.match(await run(`return text('.fot-item')`), /Cebuano hymn #1 \(locked\)/);
   await unlock(pass); await run(`await until(() => btn('Lock Cebuano')); btn('Lock Cebuano').click(); await wait(300)`);
   assert.equal(await run(`return live()`), logo, 'Lock removes the private slide from Live');
+  await browser.sleep(300);
+  assert.equal(await screen.eval(`document.body.textContent.includes('PRIVATE-MARKER')`), false, 'Lock removes the words from the projector');
 
   assert.deepEqual(browser.errors, []);
+  console.log('Timings (ms):', JSON.stringify(timing));
   console.log('PASS Control Center, projector window, Hymnal and private Cebuano checks. Screenshots in screenshots/.');
 } finally {
   server?.close();

@@ -21,7 +21,6 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-hymn-name small{opacity:.75}
 .fot-hymn-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
 .fot-hymn-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.fot-hymnal button.fot-hymn-present{margin-left:auto;background:var(--gold);color:var(--bg);font-weight:700}
 .fot-hymn-meta,.fot-hymn-refs{margin:4px 0}
 .fot-hymn-words{margin:18px 0}
 .fot-hymn-part{margin:0 0 18px}
@@ -29,4 +28,3 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-hymn-part p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15em;line-height:1.55}
 .fot-hymn-chorus{padding-left:18px;border-left:3px solid var(--gold)}
 .fot-hymn-source{margin:14px 0;font-size:.85em;opacity:.85}
-@media(max-width:600px){.fot-hymnal button.fot-hymn-present{margin-left:0;width:100%}}

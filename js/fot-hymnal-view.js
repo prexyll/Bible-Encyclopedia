@@ -31,7 +31,7 @@ const FOTHymnalView = (() => {
       : a.number.localeCompare(b.number, undefined, { numeric: true }));
   }
 
-  function mount(target, hymns, { state = {}, present = null, doc = document } = {}) {
+  function mount(target, hymns, { state = {}, doc = document } = {}) {
     const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const button = (text, action, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = action; return b; };
     const option = (value, text) => { const o = el('option', '', text); o.value = value; return o; };
@@ -94,7 +94,6 @@ const FOTHymnalView = (() => {
       previous.disabled = at <= 0; next.disabled = at < 0 || at >= matches.length - 1;
       bar.append(button('Back to hymn list', () => show(null)), previous, next);
       const parts = lyrics(hymn);
-      if (present && parts.length) bar.append(button('Present Hymn', () => present(hymn), 'fot-hymn-present'));
       const heading = el('h2', '', `${hymn.number} · ${hymn.title}`); heading.tabIndex = -1; heading.translate = false;
       reader.append(bar, heading);
       const meta = [hymn.author, hymn.year || '', hymn.category].filter(Boolean).join(' · ');

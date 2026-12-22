@@ -1,5 +1,6 @@
 // Hymnal page: English and Cebuano collections. Cebuano words are decrypted only in memory,
 // after the owner unlocks them (FOTHymnVault). Nothing is uploaded or stored.
+// This page is for reading and searching; hymns are presented from the Presentation Control Center.
 const FOTHymnalMemory = { tab: 'en', en: {}, ceb: {} };
 
 function viewFOTHymnal(target) {
@@ -11,7 +12,7 @@ function viewFOTHymnal(target) {
   const lockBar = el('div', 'fot-hymn-lock');
   const status = el('p', 'fot-hymn-status'); status.setAttribute('role', 'status');
   const stage = el('div');
-  const manual = el('a', '', 'Create a hymn or import hymn JSON in the Presentation Control Center'); manual.href = '#/control';
+  const manual = el('a', '', 'To project a hymn, or create or import one, open Presentation → Content Library → Hymnal'); manual.href = '#/control';
   page.append(el('h1', '', 'Hymnal'), el('p', 'hint', 'Hymns are shown in their original language and are never translated.'), tabs, lockBar, status, stage, manual);
   target.replaceChildren(page);
 
@@ -21,29 +22,8 @@ function viewFOTHymnal(target) {
     language: 'ceb', number: String(r.number), title: r.title,
     lines: FOTContent.privateHymn(r).parts.map(p => ({ label: p.label, kind: p.kind, text: p.text })),
   }));
-  let mounted = null, privatePresentation = false, disposed = false, launchRevision = 0;
+  let mounted = null;
   const say = text => { status.textContent = text || ''; };
-
-  function launch(deck, isPrivate) {
-    if (typeof Presentation === 'undefined') return say('Presentation is unavailable.');
-    const attempt = ++launchRevision;
-    privatePresentation = isPrivate;
-    Promise.resolve(Presentation.presentDeck(deck)).then(ok => {
-      if (attempt !== launchRevision || disposed) { if (ok) Presentation.close(); return; }
-      if (!ok) { privatePresentation = false; say('Full-screen presenting needs a desktop browser. On a phone, use the Presentation Control Center.'); }
-    }).catch(() => { if (attempt === launchRevision) { privatePresentation = false; say('Could not start the presentation.'); } });
-  }
-  function present(hymn) {
-    if (hymn.language !== 'ceb') {
-      const deck = FOTHymnSlides.build(hymn);
-      return deck ? launch(deck, false) : say('This hymn has no presentable words.');
-    }
-    const deck = FOTPrivateHymnSlides.build(vault.find(hymn.number));
-    if (!deck) return say('No unlocked hymn text available.');
-    deck.onLock = () => vault.lock('user');
-    say(deck.performanceNotes?.length ? 'Performance instruction(s) in this hymn: ' + deck.performanceNotes.map(n => n.instruction).join('; ') + '. Review before presenting.' : '');
-    launch(deck, true);
-  }
 
   function unlockPanel() {
     const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.setAttribute('aria-label', 'Choose encrypted Cebuano hymnal');
@@ -66,7 +46,7 @@ function viewFOTHymnal(target) {
     lockBar.replaceChildren(); lockBar.hidden = tab !== 'ceb';
     if (tab === 'ceb' && !vault.unlocked) return unlockPanel();
     if (tab === 'ceb') lockBar.append(button('Lock Cebuano', () => vault.lock('user'), 'btn'));
-    mounted = FOTHymnalView.mount(stage, tab === 'en' ? english : privateRecords(), { state: FOTHymnalMemory[tab], present });
+    mounted = FOTHymnalView.mount(stage, tab === 'en' ? english : privateRecords(), { state: FOTHymnalMemory[tab] });
   }
   for (const [key, label] of [['en', 'English'], ['ceb', 'Cebuano / Bisaya']]) {
     const b = button(label, () => { FOTHymnalMemory.tab = key; say(''); render(); });
@@ -75,15 +55,12 @@ function viewFOTHymnal(target) {
 
   const stop = vault.subscribe(reason => {
     if (reason !== 'unlock') {
-      // Locking removes private words from the screen and from any running presentation.
-      ++launchRevision;
-      if (privatePresentation && typeof Presentation !== 'undefined') Presentation.close();
-      privatePresentation = false;
+      // Locking removes private words from the screen.
       FOTHymnalMemory.ceb = {};
     }
     render();
     say(reason === 'unlock' ? '254 Cebuano hymns unlocked for this session.' : reason === 'hidden' ? 'Cebuano hymns locked when this tab was hidden.' : 'Cebuano hymns locked.');
   });
   render();
-  return () => { vault.lock('leave'); disposed = true; ++launchRevision; stop(); mounted?.dispose(); page.remove(); };
+  return () => { vault.lock('leave'); stop(); mounted?.dispose(); page.remove(); };
 }
