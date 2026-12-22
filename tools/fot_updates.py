@@ -1,6 +1,6 @@
-"""Schemas v14 to v17: one safe, versioned step at a time.
+"""Schemas v14 to v22: one safe, versioned step at a time.
 
-v14 Daniel 9 and Gospel Sharing; v15 comparative study order and corrections; v16 and v17 PDF pages 43-82 and 83-162.
+v14 Daniel 9 and Gospel Sharing; v15 comparative study order and corrections; v16 to v21 PDF pages; v22 four owner-approved notes.
 Each step backs up the source, writes a new file, and proves that unrelated tables are unchanged.
 """
 from contextlib import closing
@@ -11,16 +11,17 @@ from fot_comparative_studies import require, snapshot
 import fot_lessons_v14 as lessons
 
 HERE = Path(__file__).resolve().parent
-STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',)}
+STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',), 22: ('fot_owner_notes_v22.sql',)}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.
-MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES, 18: PDF_TABLES, 19: PDF_TABLES, 20: PDF_TABLES, 21: PDF_TABLES}
+MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES, 18: PDF_TABLES, 19: PDF_TABLES, 20: PDF_TABLES, 21: PDF_TABLES, 22: ('dataset', 'dataset_record')}
 
 
 def notes_untouched(before, after):
     """A PDF step may change only the explanation and sources of the approved passage notes."""
-    query = ("SELECT * FROM dataset_record WHERE NOT (dataset_name='PASSAGE_NOTES' AND ordinal IN "
+    # From v22 a step may also add new notes; the 228 earlier records and every other dataset stay the same.
+    query = ("SELECT * FROM dataset_record WHERE NOT (dataset_name='PASSAGE_NOTES' AND ordinal>=228) AND NOT (dataset_name='PASSAGE_NOTES' AND ordinal IN "
              "(SELECT target_ordinal FROM changed)) ORDER BY asset_path,dataset_name,ordinal")
     old = set(before.execute('SELECT note_id FROM pdf_note_enrichment'))  # already approved notes must not change again
     ordinals = [(n,) for i, n in after.execute('SELECT note_id,target_ordinal FROM pdf_note_enrichment').fetchall() if (i,) not in old]

@@ -1,9 +1,10 @@
 # Bible Study Notes in the Bible and Lessons - v174 review (2026-12-22)
 
 Branch `claude/fot-bible-study-notes`, from main `b27f945`. For owner review; do not merge or deploy without approval.
-- The approved notes come only from `data/passage-notes.js`, exported from the SQLite master (schema v21). No import, no second copy and no migration.
+- The approved notes come only from `data/passage-notes.js`, exported from the SQLite master (schema v22). No import and no second copy.
+- Schema v22 (`tools/fot_owner_notes_v22.sql`) adds four notes the owner approved: divorce and remarriage, capital punishment, three days and three nights (Wednesday view), and the two kingdom names. Each names the other view.
 - Bible: the verse panel shows its notes, and links to notes on other passages that use the verse. A chapter with notes has a "Bible Study Notes" button that opens the same panel.
-- Study > Lessons > Bible Study Notes: the 66 enriched notes by part of the Bible, with search, book and topic filters and four sort orders. Each note opens in the lesson renderer, so Teaching Mode and Presentation Mode work. Code: `js/bible-notes.js`.
+- Study > Lessons > Bible Study Notes: 70 notes (66 enriched, 4 new) by part of the Bible, with search, book and topic filters and four sort orders. Each note opens in the lesson renderer, so Teaching Mode and Presentation Mode work. Code: `js/bible-notes.js`.
 - Older `#/study/notes` and `#/study/notes/<page>` links open the list.
 
 # Remaining browser-app work - v172 review (2026-12-22)
@@ -13,7 +14,7 @@ Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do no
 - Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 to v20 record PDF pages 43-789 and v21 records pages 1-2.
 - "God's Three Requirements for Heaven" follows Sins of Commission and Omission.
 - The 11 older failing JavaScript tests are resolved. See `FOT_REMAINING_WORK_V167.md`.
-- Phase 14 is complete: all 789 pages of the Bible Notes PDF have been read in full, and each page has a recorded decision. 66 study notes were enriched. Owner decisions that are still open are listed in `PDF_CONTENT_PROGRESS.md`.
+- Phase 14 is complete: all 789 pages of the Bible Notes PDF have been read in full, and each page has a recorded decision. 66 study notes were enriched. The gap idea stays rejected; other owner decisions were settled in v174. See `PDF_CONTENT_PROGRESS.md`.
 - The v171-v173 private import page was removed in v174 at the owner's request. `tools/fot_private_notes.py` stays as the owner's private backup tool; its files must never be committed.
 - Deferred by the owner: Windows EXE, installer, cloud backup, native updates.
 

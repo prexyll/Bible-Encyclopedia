@@ -1,7 +1,9 @@
 # Approved notes shown without an import (v174, 2026-12-22)
 
-The app no longer imports a private file. The 66 enriched notes (of 228 passage notes) open in the Bible and at
+The app no longer imports a private file. The 66 enriched notes and 4 new notes (of 232 passage notes) open in the Bible and at
 Study > Lessons > Bible Study Notes, from the same exported records. The page ledger is unchanged: 789 of 789 pages.
+The four open subjects were settled by the owner and added as notes in schema v22 (table `owner_approved_note`): divorce and
+remarriage, capital punishment, a Wednesday crucifixion, and the two kingdom names. Page decisions keep their original words.
 The complete private text stays only in the owner's own files. Sections below about the import (v171, v173) are historical.
 
 # All private notes placed in the Bible (v173, 2026-12-22)

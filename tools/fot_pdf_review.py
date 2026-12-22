@@ -1,6 +1,16 @@
 """Validate approved PDF-derived enrichments without exposing private source text."""
 import json,re
 
+OWNER_NOTES=[('divorce-remarriage',228),('capital-punishment',229),('three-days-three-nights',230),('kingdom-heaven-kingdom-god',231)]
+
+def check_references(db,note):
+ """Every primary and supporting reference must be a real KJV range."""
+ for ref in [note['primary'],*note['related']]:
+  match=re.fullmatch(r'(.+) (\d+):(\d+)(?:-(\d+))?',ref)
+  if not match:raise ValueError('Unsupported enriched-note reference')
+  name,ch,a,z=match.groups();name='Psalms' if name=='Psalm' else name;a=int(a);z=int(z or a);book=db.execute('SELECT id FROM book WHERE name_kjv=?',(name,)).fetchone()
+  if not book or db.execute('SELECT count(*) FROM canonical_verse WHERE book_id=? AND chapter=? AND verse BETWEEN ? AND ?',(book[0],int(ch),a,z)).fetchone()!=(z-a+1,):raise ValueError('Invalid enriched-note Scripture coordinates')
+
 def validate(db):
  version=db.execute('PRAGMA user_version').fetchone()[0]
  sources=db.execute('SELECT id,page_count FROM pdf_source ORDER BY id').fetchall()
@@ -27,9 +37,14 @@ def validate(db):
   evidence=db.execute('SELECT s.title,s.author,c.first_page,c.last_page FROM pdf_enrichment_source c JOIN pdf_source s ON s.id=c.source_id WHERE note_id=? ORDER BY s.id,c.first_page',(note_id,)).fetchall()
   expected=[{'title':t,'author':a,'pages':str(f) if f==l else f'{f}-{l}'} for t,a,f,l in evidence]
   if not expected or cites!=expected:raise ValueError('PDF enrichment source/page mismatch')
-  # Validate every existing primary and supporting reference used by the enrichment.
-  for ref in [current['primary'],*current['related']]:
-   match=re.fullmatch(r'(.+) (\d+):(\d+)(?:-(\d+))?',ref)
-   if not match:raise ValueError('Unsupported enriched-note reference')
-   name,ch,a,z=match.groups();name='Psalms' if name=='Psalm' else name;a=int(a);z=int(z or a);book=db.execute('SELECT id FROM book WHERE name_kjv=?',(name,)).fetchone()
-   if not book or db.execute('SELECT count(*) FROM canonical_verse WHERE book_id=? AND chapter=? AND verse BETWEEN ? AND ?',(book[0],int(ch),a,z)).fetchone()!=(z-a+1,):raise ValueError('Invalid enriched-note Scripture coordinates')
+  check_references(db,current)
+ if version>=22:
+  # Four subjects that waited for the owner's decision; each new note must match its approval record and source pages.
+  approved=db.execute('SELECT note_id,ordinal FROM owner_approved_note ORDER BY ordinal').fetchall()
+  if approved!=OWNER_NOTES:raise ValueError('Owner-approved note inventory mismatch')
+  if db.execute("SELECT count(*) FROM dataset_record WHERE dataset_name='PASSAGE_NOTES'").fetchone()!=(228+len(OWNER_NOTES),):raise ValueError('Unapproved passage note')
+  for note_id,ordinal in approved:
+   current=json.loads(db.execute("SELECT payload FROM dataset_record WHERE asset_path='data/passage-notes.js' AND dataset_name='PASSAGE_NOTES' AND ordinal=?",(ordinal,)).fetchone()[0])
+   evidence=db.execute('SELECT s.title,s.author,c.first_page,c.last_page FROM owner_note_source c JOIN pdf_source s ON s.id=c.source_id WHERE note_id=? ORDER BY s.id,c.first_page',(note_id,)).fetchall()
+   if current['id']!=note_id or not evidence or current['sources']!=[{'title':t,'author':a,'pages':str(f) if f==l else f'{f}-{l}'} for t,a,f,l in evidence]:raise ValueError('Owner-approved note source mismatch')
+   check_references(db,current)

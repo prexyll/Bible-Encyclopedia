@@ -9,12 +9,12 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
   // Study > Lessons > Bible Study Notes
   await page.goto(base+'#/study');assert.equal(await page.locator('#view a[href*="study/notes"]').count(),0,'one entry, inside Lessons');
   await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(7).waitFor();
-  assert.equal((await page.locator('#lesson-notes li span').allTextContents()).slice(1).reduce((a,x)=>a+parseInt(x),0),66);await fits('Lessons');await shot('lessons');
+  assert.equal((await page.locator('#lesson-notes li span').allTextContents()).slice(1).reduce((a,x)=>a+parseInt(x),0),70);await fits('Lessons');await shot('lessons');
   await page.locator('#lf').fill('widow');assert.equal(await page.locator('#lesson-notes li:visible').count(),1);await page.locator('#lf').fill('');
-  await page.locator('#lesson-notes a[href="#/study/notes"]').last().click();await page.getByText('Showing 1–20 of 66 notes').waitFor();await fits('List');await shot('list');
+  await page.locator('#lesson-notes a[href="#/study/notes"]').last().click();await page.getByText('Showing 1–20 of 70 notes').waitFor();await fits('List');await shot('list');
   // Every approved note is listed once, in every order.
   for(const order of ['bible','topic','asc','desc']){await page.locator('#bn-sort').selectOption(order);const seen=[];for(;;){seen.push(...await page.locator('#bn-results .rowb').evaluateAll(a=>a.map(x=>x.hash)));const next=page.locator('#bn-pages [data-page="1"]');if(await next.isDisabled())break;await next.click();}
-    assert.equal(seen.length,66);assert.equal(new Set(seen).size,66);if(order==='asc'){const t=await page.evaluate(()=>PASSAGE_NOTES.filter(n=>n.sources?.length).map(n=>n.title).sort((a,b)=>a.localeCompare(b)).at(-1));assert.equal(await page.locator('#bn-results .rowb b').last().innerText(),t);}}
+    assert.equal(seen.length,70);assert.equal(new Set(seen).size,70);if(order==='asc'){const t=await page.evaluate(()=>PASSAGE_NOTES.filter(n=>n.sources?.length).map(n=>n.title).sort((a,b)=>a.localeCompare(b)).at(-1));assert.equal(await page.locator('#bn-results .rowb b').last().innerText(),t);}}
   await page.locator('#bn-sort').selectOption('bible');await page.locator('#bn-book').selectOption({label:'Psalms'});await page.getByText('of 4 notes').waitFor();await page.locator('#bn-book').selectOption('');
   await page.locator('#bn-topic').selectOption('Prayer');await page.getByText('of 4 notes').waitFor();await page.locator('#bn-search').fill('daniel');await page.getByText('of 1 note').waitFor();
   await page.locator('#bn-results .rowb').click();await page.getByRole('heading',{level:1,name:'Daniel\'s steadfast prayer'}).waitFor();
