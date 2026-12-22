@@ -2,7 +2,7 @@
 body[data-view=control] #view{overflow:hidden}
 .fot-cc{height:100%;box-sizing:border-box;display:grid;gap:8px;padding:8px;min-height:0;font-size:14px;
   grid-template-columns:minmax(230px,.8fr) minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1.8fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1.55fr) minmax(0,1fr);
   grid-template-areas:"bar bar bar" "schedule preview live" "schedule library library"}
 .fot-cc *{box-sizing:border-box}
 .fot-cc [hidden]{display:none!important}
@@ -95,16 +95,10 @@ body[data-view=control] #view{overflow:hidden}
 .fot-dot{width:10px;height:10px;border-radius:50%;background:#e5372b;animation:fot-blink 1.2s steps(2,start) infinite}
 @keyframes fot-blink{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.fot-dot{animation:none}}
-.fot-live-panel .fot-panel-head{gap:4px 6px}
-.fot-live-panel .fot-panel-head select{margin-left:auto;width:96px}
-.fot-live-panel .fot-panel-head button{white-space:nowrap}
-.fot-live-panel .fot-panel-head{flex-wrap:nowrap}
-.fot-live-panel .fot-panel-head :is(select,button){font-size:.82rem;padding:2px 6px;min-width:0}
-.fot-live-panel .fot-panel-head select{width:78px}
-.fot-live-panel .fot-count{min-width:34px}
-.fot-cc .fot-live-panel>.fot-row button:not(.fot-nav){padding-inline:6px}
-.fot-cc .fot-live-panel button.fot-nav{min-width:46px}
-/* Laptop screens: the top row is a little taller, so the Live picture can be nearly as large as Preview. */
-@media(max-height:760px) and (min-width:901px){.fot-cc{grid-template-rows:auto minmax(0,2.2fr) minmax(0,1fr)}.fot-cc .fot-live-panel>.fot-row{gap:3px}.fot-cc .fot-live-panel>.fot-row button:not(.fot-nav){font-size:.92em;padding-inline:4px}}
-/* Narrower windows: the Live heading wraps instead of widening the page. */
-@media(max-width:1250px){.fot-live-panel .fot-panel-head{flex-wrap:wrap}.fot-live-panel .fot-panel-head select{margin-left:0}}
+/* The Live controls stay in their four approved rows, made compact so the picture can be larger. */
+.fot-live-panel{overflow:auto}
+.fot-cc .fot-live-panel>.fot-row{gap:3px}
+.fot-cc .fot-live-panel>.fot-row :is(input,select,button:not(.fot-nav)){font-size:.85rem;line-height:1.2;padding:2px 5px}
+.fot-cc .fot-live-panel button.fot-nav{min-width:44px;min-height:30px}
+.fot-live-panel .fot-count{min-width:32px}
+@media(max-height:760px) and (min-width:901px){.fot-cc .fot-preview button.fot-nav{min-height:26px;padding-block:1px}}

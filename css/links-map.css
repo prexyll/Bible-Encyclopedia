@@ -1,15 +1,17 @@
 /* Connection Map: a short header, so the drawing starts higher. */
-.page.mappage{padding-top:8px}
-.mappage h1{font-size:1.3rem;margin:0}
-.mappage .lead{font-size:.95rem;margin:2px 0}
+.page.mappage{padding-top:6px}
+.mappage h1{font-size:1.2rem;margin:0}
+.mappage .lead{font-size:.88rem;line-height:1.35;margin:2px 0}
 .mappage .lead p{margin:2px 0}
-.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 .maphead .crumbs{font-size:.9rem}
-.bbar.mapbar{flex-wrap:nowrap;margin:6px 0}
-.mapbar .jq{position:relative;display:flex;flex:1;min-width:0}
-.mapbar #jq{flex:1;min-width:0;min-height:44px}
-.mapbar #jq:not(:last-child){padding-right:46px}
-#jx{position:absolute;top:0;bottom:0;right:0;width:44px;background:none;border:0;color:var(--mut);font-size:1.5rem;cursor:pointer}
-.mapbar>.btn{flex:none;white-space:nowrap}
-.mapctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
-.mappage .mapctl>*,.mappage>.row{margin:4px 0}
+.bbar.mapbar{flex-wrap:nowrap;margin:2px 0}
+.mapbar .jq{position:relative;display:flex;flex:0 0 400px;min-width:0}
+.mapbar #jq{flex:1;width:100%;min-width:0;min-height:40px;padding-block:6px}
+.mapbar #jq:not(:last-child){padding-right:44px}
+#jx{position:absolute;top:0;bottom:0;right:0;width:42px;background:none;border:0;color:var(--mut);font-size:1.5rem;cursor:pointer}
+.mapbar>.btn{flex:none;white-space:nowrap;min-height:40px}
+.mapctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px}
+.mappage .mapctl>*{margin:2px 0}
+.mappage #web{margin-top:2px}
+@media(max-width:699px){.bbar.mapbar{width:100%}.mapbar .jq{flex:1 1 auto}}

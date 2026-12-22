@@ -89,8 +89,8 @@ function verseMap(el, b, c, v, A) {
   trail = trail.includes(k) ? trail.slice(0, trail.indexOf(k) + 1) : [...trail.slice(-7), k];
   const out = short ? crossOut(b, c, v) : A.out, back = short ? crossBack(b, c, v) : A.back, side = [...propheciesAt(b, c, v).map(p => ({ t: pTitle(p), h: `#/prophecy/${p.id}`, c: 'pr' })), ...termsAt(b, c, v).map(x => ({ t: x.t, h: `#/study/term/${slug(x.t)}`, c: 'tm' })), ...lessonsAt(b, c, v).map(l => ({ t: `${l[0]}. ${l[1]}`, h: `#/study/lesson/${l[0]}`, c: 'ls' })), ...theoAt(b, c, v).map(r => ({ t: `Theology ${r.n}. ${r.t}`, h: `#/study/theo/${r.n}`, c: 'ls' }))].slice(0, 10);
   const url = r => `#/links/${r.b}/${r.c}/${r.v}`;
-  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1>${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p></div>
-    ${jumpForm(refName(me))}<div class="lead" data-verse="${refData(me)}"></div>
+  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1>${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>
+    <div class="lead" data-verse="${refData(me)}"></div>
     <div class="mapctl"><div class="seg wrap" id="lmode" role="group" aria-label="Which links"><button data-m="all" aria-pressed="${!short}">All links</button><button data-m="main" aria-pressed="${short}" ${any ? '' : 'disabled'}>MySword only</button></div>
     <div class="legend"><span><i style="background:#e0bd58"></i>Old Testament</span><span><i style="background:#7fb3d0"></i>New Testament</span><span><i style="background:#e08a7c"></i>Prophecy drawing</span><span><i style="background:#b6cf86"></i>Term or lesson</span></div></div>
     ${A.part ? '<p class="hint">The larger link set could not be loaded, so only MySword links are shown.</p>' : ''}
@@ -126,10 +126,10 @@ const bookLinks = (() => { let m; return () => m ||= Object.entries(MYSWORD_XREF
 function linkOverview(el) {
   const total = bookLinks().length, starts = new Float64Array(67), vn = BIBLE_BOOKS.map(b => b.counts.reduce((a, x) => a + x, 0)); vn.forEach((n, i) => starts[i + 1] = starts[i] + n);
   const pre = BIBLE_BOOKS.map(b => { let s = 0; return b.counts.map(x => (s += x) - x); }), pos = r => starts[r.b - 1] + pre[r.b - 1][r.c - 1] + r.v;
-  el.innerHTML = `<div class="page wide mappage"><h1>How the whole Bible connects</h1><p class="lead">Each curve joins a verse to a verse it refers to: ${total.toLocaleString()} MySword links. Gold starts in the Old Testament and blue starts in the New. Open a verse to see its links from the larger Treasury of Scripture Knowledge too.</p>
-    ${jumpForm('')}
+  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><h1>How the whole Bible connects</h1>${jumpForm('')}</div><p class="lead">Each curve joins a verse to a verse it refers to: ${total.toLocaleString()} MySword links. Gold starts in the Old Testament and blue starts in the New. Open a verse to see its links from the larger Treasury of Scripture Knowledge too.</p>
+    <canvas id="web" aria-label="Arcs joining Bible books" role="img"></canvas>
     <div class="row">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class="chip" href="#/links/${r.b}/${r.c}/${r.v}">${esc(refName(r))}</a>`; }).join('')}</div>
-    <canvas id="web" aria-label="Arcs joining Bible books" role="img"></canvas><div id="winfo"></div><h2>Show one book's links</h2><button class="btn" id="wall">Show all books</button><div id="wb">${bookGrid('button', id => `data-b="${id}"`)}</div></div>`;
+    <div id="winfo"></div><h2>Show one book's links</h2><button class="btn" id="wall">Show all books</button><div id="wb">${bookGrid('button', id => `data-b="${id}"`)}</div></div>`;
   wireJump();
   const cv = $('#web'), g = cv.getContext('2d'), links = bookLinks(); let W = 0, H = 0, sel = 0, raf = 0;
   const X = p => 6 + p / starts[66] * (W - 12);

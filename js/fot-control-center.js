@@ -312,12 +312,11 @@ function viewFOTControlCenter(target) {
     FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language, await FOTContent.background(chosenBackground(), context));
   }));
   livePrev.classList.add('fot-nav'); liveNext.classList.add('fot-nav');
-  // The window controls share the panel heading, which leaves more height for the Live picture.
-  liveHead.append(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect()));
   liveBox.append(liveFrame,
     row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
     row(customText, custom),
-    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())));
+    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())),
+    row(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect())));
   function renderLive() {
     const live = FOTShow.live, view = FOTShow.view();
     liveScreen.set(view);

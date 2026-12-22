@@ -23,6 +23,9 @@ try {
     await page.size(w, h, !!mobile);
     await open('#/links');
     assert.deepEqual(await state(), { samples: 7, value: '', clear: false }, name + ' no selection');
+    // The samples come after the whole drawing, and the search box stays short on a computer.
+    const place = await page.eval(`(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(); return { below: r('#view .row a.chip').top >= r('#web').bottom, box: Math.round(r('#jq').width), beside: Math.abs(r('#jq').top - r('#jump>.btn').top) < 6 }})()`);
+    assert.deepEqual([place.below, place.beside, mobile ? true : place.box >= 350 && place.box <= 450], [true, true, true], name + ' start ' + JSON.stringify(place));
     await page.shot(path.join(out, `map-${name}-start.png`));
     // Choosing a sample or typing a verse hides the samples and keeps the verse in the box.
     await page.eval(`document.querySelector('#jq').value = 'jn 3:16'; document.querySelector('#jump').requestSubmit(); 1`); await browser.sleep(1500);

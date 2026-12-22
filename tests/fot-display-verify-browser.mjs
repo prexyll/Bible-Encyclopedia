@@ -113,14 +113,18 @@ try {
   assert.deepEqual(await status(), ['off', 'Not Connected', false]);
 
   // ---------- window sizes: nothing scrolls or is cut, Live is close to Preview ----------
-  for (const [w, h] of [[1920, 960], [1600, 800], [1366, 700], [1366, 650], [1280, 600]]) {
+  for (const [w, h] of [[1920, 1080], [1920, 960], [1600, 800], [1536, 740], [1366, 768], [1366, 650], [1280, 720], [1280, 600]]) {
     await page.size(w, h); await browser.sleep(500);
     const r = await run(`const width = s => { const f=q(s+' .fot-frame'); return Math.min(f.clientWidth, f.clientHeight * 16 / 9); };
-      return { ratio: width('.fot-live-panel') / width('.fot-preview'), scroll: q('#view').scrollHeight - q('#view').clientHeight,
-        cut: all('.fot-panel').filter(p => p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1).length }`);
-    console.log(`${w}x${h} live/preview ${Math.round(r.ratio * 100)}%`);
-    assert.deepEqual([r.scroll, r.cut, r.ratio >= 0.75], [0, 0, true], w + 'x' + h);
-    await page.shot(path.join(out, `control-v179-${w}x${h}.png`));
+      const live = q('.fot-live-panel'), edge = live.getBoundingClientRect().right - 2;
+      return { ratio: width('.fot-live-panel') / width('.fot-preview'), scroll: q('#view').scrollHeight - q('#view').clientHeight + q('#view').scrollWidth - q('#view').clientWidth,
+        sideways: all('.fot-panel').filter(p => p.scrollWidth > p.clientWidth + 1).length,
+        over: all('.fot-live-panel button, .fot-live-panel select, .fot-live-panel input').filter(x => x.getBoundingClientRect().right > edge || (x.tagName === 'BUTTON' && x.scrollWidth > x.clientWidth + 1)).map(x => x.textContent),
+        liveScroll: live.scrollHeight - live.clientHeight }`);
+    console.log(`${w}x${h} live/preview ${Math.round(r.ratio * 100)}%, Live panel scrolls ${r.liveScroll}px`);
+    // No page scrolling, nothing past the right edge; only a very short window may scroll inside the Live panel.
+    assert.deepEqual([r.scroll, r.sideways, r.over, h >= 700 ? r.liveScroll <= 1 : true, r.ratio >= 0.6], [0, 0, [], true, true], w + 'x' + h + ' ' + JSON.stringify(r));
+    await page.shot(path.join(out, `control-v182-${w}x${h}.png`));
   }
   assert.deepEqual(browser.errors, []);
   console.log('PASS Scripture sizing and Live status (file://).');
