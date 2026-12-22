@@ -26,7 +26,7 @@
 :root:not([data-theme=classic]) .chap:not(.on) rect{fill:var(--p2)}
 :root:not([data-theme=classic]) #chart .chap:not(.on) text{fill:var(--ink)}
 :root:not([data-theme=classic]) #stage .era .en{fill:#f6efdb}
-:root:not([data-theme=classic]) #ticks .cx,:root:not([data-theme=classic]) .crossline{fill:var(--gold);stroke:var(--gold)}
+:root:not([data-theme=classic]) #stage #ticks .cx{fill:var(--ink);stroke:none}:root:not([data-theme=classic]) .crossline{fill:var(--gold);stroke:var(--gold)}
 :root:not([data-theme=classic]) .lcols h2{background:var(--p2)}
 :root:not([data-theme=classic]) .lcols small{color:var(--mut)}
 

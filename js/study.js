@@ -18,7 +18,7 @@ function viewCalendar(el) {
     ])}</nav></div>
         <div class="section-grid calendar-workbench"><section class="section-panel"><h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
     </section><section class="section-panel"><h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
-    </section></div><section class="section-panel"><h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
+    </section></div><section class="section-panel" id="cal-hours"></section><section class="section-panel"><h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
     <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p></section>
     <details><summary>How exact is this?</summary><p>Jewish dates use today's fixed rules, set about the 4th century AD. Before that, months began when the new moon was seen, so Bible-time dates here can be off by a day or a month. The usual calendar means Julian up to 4 October 1582 and Gregorian from 15 October 1582. There is no year 0: 1 BC is followed by AD 1.</p></details></div>`;
   const conv = () => {
@@ -35,6 +35,7 @@ function viewCalendar(el) {
   $('#conv').oninput = conv; $('#span').oninput = span; $('#conv').onsubmit = $('#span').onsubmit = e => e.preventDefault();
   $$('[data-y]', el).forEach(b => b.onclick = () => { calYear = Math.max(3762, calYear + +b.dataset.y); feasts(); });
   conv(); span(); feasts();
+  if (typeof viewCalendarTools === 'function') viewCalendarTools($('#cal-hours'), ['hours'], true);
 }
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
@@ -47,9 +48,11 @@ function viewStudy(el, [tab = '', id, at]) {
     const groups = [
       ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and Bible study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible']]],
       ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
-      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
+      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]],
+      // Links to the existing calculators and calendar lessons; nothing is copied.
+      ['Calendars and Biblical Time', [{href:'#/calendar-tools/hours',label:'Jewish Hours and Watches Converter',description:'Hours of the day and watches of the night'}, {href:'#/calendar-tools',label:'Biblical Timekeeping Calculators',description:'Dates, time periods, feasts and Daniel’s 70 Weeks'}, {href:'#/calendar-lessons',label:'Calendar History and Systems',description:'19 lessons'}]]
     ];
-    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(([k,description])=>({href:'#/study/'+k,label:STUDY.find(([id])=>id===k)[1],description})))).join('')}</nav></div>`;
+    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(x=>x.href ? x : {href:'#/study/'+x[0],label:STUDY.find(([id])=>id===x[0])[1],description:x[1]}))).join('')}</nav></div>`;
     return;
   }
   // Keep the legacy Study route working while displaying the complete dictionary.
@@ -202,7 +205,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v189</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v190</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

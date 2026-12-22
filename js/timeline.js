@@ -282,7 +282,7 @@ function viewTime(el) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
     if (key !== headKey) { // pictures are built once, then only moved
       headKey = key;
-      head.innerHTML = PHASES.map((f, i) => `<g class="era" data-era="${i}" role="button" tabindex="0" aria-label="Zoom to ${esc(f[0])}"><rect class="eb" fill="${ERA_BG[i]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${ERA_ART[i]}</svg><rect class="shade"/><text class="en"></text></g>`).join('') + '<g id="ticks"></g>';
+      head.innerHTML = PHASES.map((f, i) => `<g class="era" data-era="${i}" role="button" tabindex="0" aria-label="Zoom to ${esc(f[0])}"><title>${esc(f[0])}</title><rect class="eb" fill="${ERA_BG[i]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${ERA_ART[i]}</svg><rect class="shade"/><text class="en"></text></g>`).join('') + '<g id="ticks"></g>';
     }
     $$('.era', head).forEach((g, i) => {
       const a = X(PHASES[i][1]), b = X(PHASES[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
@@ -290,7 +290,7 @@ function viewTime(el) {
       const s = $('svg', g), vw = vb - va; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 1.6 + 1 ? 'xMidYMid meet' : 'xMidYMax slice');
       const bg = $('.eb', g); bg.setAttribute('x', va); bg.setAttribute('width', vw); bg.setAttribute('height', EH);
       const r = $('.shade', g); r.setAttribute('x', va); r.setAttribute('width', Math.max(0, vw - 1)); r.setAttribute('height', EH);
-      const tx = $('.en', g), key = ERA_KEYS[i], fs = (vw - 10) / (key.length * .68), name = vw > f_w(PHASES[i][0]) ? PHASES[i][0] : vw > f_w(key) || fs > 9 ? key : ''; tx.textContent = name; tx.style.fontSize = name === key && vw <= f_w(key) ? fs + 'px' : ''; tx.setAttribute('x', va + 6); tx.setAttribute('y', EH - 8);
+      eraLabel($('.en', g), i, va, vw, EH);
     });
     const tk = [], last = { x: G - 60 }, step = TL.scale === 'true' ? [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1].filter(s => s * TL.k > 66).at(-1) || 1000 : 0;
     const put = y => { const x = X(y); if (x >= G && x < W - 40 && x - last.x > 58 && Math.abs(x - cx) > 62 && (x < X(2026) - 60 || W - X(2026) < 80)) { tk.push(`<line x1="${x}" x2="${x}" y1="${EH}" y2="${EH + 6}"/><text x="${x + 3}" y="${EH + 17}">${y > 2026 ? '' : fy(y)}</text>`); last.x = x; } };
@@ -313,6 +313,26 @@ function viewTime(el) {
     return `<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
   }
   const f_w = s => s.length * 8 + 10;
+  // Every era shows its name inside its own width: on one line, on more lines, smaller, the short name,
+  // or upright. Only a sliver is left to the hover or tap label.
+  const eraFit = {};
+  function eraName(i, vw, EH) {
+    const room = vw - 8, wide = (s, size) => s.length * size * .6, fits = (lines, size) => lines.every(s => wide(s, size) <= room) && lines.length * (size + 2) + 4 <= EH;
+    const wrap = (s, size) => s.split(' ').reduce((l, w) => { if (l.length && wide(l.at(-1) + ' ' + w, size) <= room) l[l.length - 1] += ' ' + w; else l.push(w); return l; }, []);
+    const full = PHASES[i][0], key = ERA_KEYS[i];
+    for (const [name, sizes] of [[full, [13.5, 12, 11]], [key, [13.5, 12, 11, 10, 9]]]) for (const size of sizes) { const lines = wrap(name, size); if (fits(lines, size)) return { lines, size }; }
+    for (const size of [11, 10, 9, 8]) if (vw >= size + 3) for (const name of [full, key]) if (wide(name, size) <= EH - 6) return { lines: [name], size, up: true };
+    for (const size of [10, 9, 8]) { const n = Math.floor(room / (size * .6)) - 1; if (n >= 3) { const lines = key.match(new RegExp(`.{1,${n}}`, 'g')).map((s, k, all) => k < all.length - 1 ? s + '-' : s); if (lines.length * (size + 2) + 4 <= EH) return { lines, size }; } }
+    return null;
+  }
+  function eraLabel(tx, i, va, vw, EH) {
+    const id = [i, Math.round(vw), EH].join(), n = id in eraFit ? eraFit[id] : (eraFit[id] = eraName(i, vw, EH));
+    if (!n) { tx.textContent = ''; return; }
+    tx.style.fontSize = n.size + 'px'; tx.style.strokeWidth = n.size < 12 ? '3px' : '';
+    if (n.up) { tx.textContent = n.lines[0]; tx.setAttribute('transform', `translate(${va + vw / 2 + n.size * .35} ${EH - 4}) rotate(-90)`); tx.setAttribute('x', 0); tx.setAttribute('y', 0); return; }
+    tx.removeAttribute('transform'); tx.setAttribute('x', va + 4); tx.setAttribute('y', EH - 7 - (n.lines.length - 1) * (n.size + 2));
+    tx.innerHTML = n.lines.map((s, k) => `<tspan x="${va + 4}" dy="${k ? n.size + 2 : 0}">${esc(s)}</tspan>`).join('');
+  }
   function paintMini() {
     const w = mini.clientWidth, m = u => u / SPAN * w;
     mini.innerHTML = PHASES.map((f, i) => `<rect x="${m(toU(f[1]))}" width="${m(toU(f[2])) - m(toU(f[1])) - 1}" height="22" fill="${i >= FUT ? '#c9a94e' : i % 2 ? '#55603f' : '#414a30'}"/>`).join('') +

@@ -15,7 +15,9 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid" aria-label="Study">/);
  for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','reading','gospel','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,15);
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,18);
+ for(const route of ['calendar-tools/hours','calendar-tools','calendar-lessons']) assert.ok(el.innerHTML.includes('href="#/'+route+'"'),route);
+ assert.match(el.innerHTML,/Calendars and Biblical Time<\/h2>/);
  assert.doesNotMatch(el.innerHTML,/study\/notes"/); // Bible Study Notes open from Lessons only
  assert.doesNotMatch(el.innerHTML,/class="cards"|class="seg wrap"/);
 });

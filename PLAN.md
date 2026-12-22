@@ -1,3 +1,10 @@
+# Era names, Study group and Calendar converter - v190 review (2026-12-22)
+
+Branch `claude/fot-rightly-divided`. For owner review; do not merge or deploy without approval.
+- Timeline: every era picture is named inside its own width (more lines, smaller, short name or upright). Slivers under about 20 pixels keep a hover or tap name. Light themes show the date line clearly.
+- Study: a fourth group, Calendars and Biblical Time, links to the existing calculators and calendar lessons.
+- Calendar: the existing Jewish hours and watches converter also appears on the Calendar page.
+
 # Testing fixes - v189 review (2026-12-22)
 
 Branch `claude/fot-rightly-divided`. For owner review; do not merge or deploy without approval.

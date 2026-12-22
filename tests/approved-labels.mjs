@@ -20,7 +20,7 @@ export const eden = (file, source) => {
   if (source.split(now).length !== 2) throw new Error('Approved Eden change missing in ' + file);
   return source.replace(now, () => before);
 };
-// Owner request 2026-12-22 (v189): whole names on the angel, Satan and demon bars, whole era drawings,
+// Owner requests 2026-12-22 (v189-v190): whole names on the angel, Satan and demon bars and every era, whole era drawings,
 // and King James results when a Tagalog or Cebuano verse search finds nothing. Put the v188 lines back; all other code must match.
 const V189 = JSON.parse(fs.readFileSync(new URL('./approved-v189.json', import.meta.url), 'utf8'));
 export const beforeV189 = (file, source) => (V189[file] || []).reduce((text, [now, before]) => {

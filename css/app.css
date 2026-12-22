@@ -226,6 +226,11 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .calendar-overview{align-items:stretch}
 .calendar-overview nav{display:flex;min-width:0}
 .calendar-overview nav>.section-panel{width:100%}
+/* The hours converter on the Calendar page: hours and watches side by side on wide screens. */
+#cal-hours .escroll table{width:100%}
+@media(min-width:900px){#cal-hours .result{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}#cal-hours .result>*{grid-column:1/-1}#cal-hours .result>h3:first-of-type{grid-area:2/1}#cal-hours .result>h3:last-of-type{grid-area:2/2}#cal-hours .result>.escroll:first-of-type{grid-area:3/1}#cal-hours .result>.escroll:last-of-type{grid-area:3/2}}
+/* Four Study groups sit two by two on wide screens, so none is left alone. */
+@media(min-width:916px){nav.section-grid[aria-label=Study]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .calendar-today .big{margin:.3em 0}
 .calendar-workbench .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:12px}
 .calendar-workbench .result{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}

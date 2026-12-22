@@ -112,7 +112,8 @@ const FOTCalendarTools = (() => {
   return {convert,yearSpan,shiftYear,timekeeping,duration,feastDates,months,year,clock,ampm,equivalentHour,ordinal,danielWeeks};
 })();
 
-function viewCalendarTools(el,[requested='date']) {
+// embedded: only the chosen calculator, for the Calendar page, so there is one converter and one set of sums.
+function viewCalendarTools(el,[requested='date'],embedded=false) {
   const tabs=[['date','Date converter'],['hours','Hours & watches'],['era','BC / AD'],['duration','Time periods'],['feasts','Feast dates'],['daniel','Daniel’s 70 Weeks']];
   const active=tabs.some(t=>t[0]===requested)?requested:'date';
   const num=(name,label,value,min,max,step=1)=>'<label>'+label+'<input name="'+name+'" type="number" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required></label>';
@@ -141,7 +142,7 @@ function viewCalendarTools(el,[requested='date']) {
   if(active==='daniel')body='<h2>Daniel 9:24–27 — Seventy Weeks</h2><p class="hint">Compare common proposed starting years. Enter a civil month and day to make the calculation explicit. The historical decree dates and interpretations are debated. The 360-day model is a prophetic-year convention; the solar model uses 365.2425 days. Neither model establishes a future event date.</p>'+
     form('ct-daniel',select('start','Proposed decree year',[['458','458 BC'],['445','445 BC'],['444','444 BC']])+num('month','Month',3,1,12)+num('day','Day',14,1,31)+select('model','Year length',[['360','360 days (prophetic model)'],['solar','365.2425 days (average solar)']])+button)+
     '<p><a class="btn" href="#/prophecy/weeks">Read Daniel 9 prophecy and its Scripture references</a></p>';
-  el.innerHTML='<div class="page calendar-tools"><p><a class="btn" href="#/calendar">← Calendar</a> <a class="btn" href="#/calendar-lessons">19 lessons</a></p><h1>Biblical Timekeeping Calculators</h1><nav class="seg wrap" aria-label="Calculators">'+tabs.map(([id,title])=>'<a href="#/calendar-tools/'+id+'"'+(id===active?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+body+'</div>';
+  el.innerHTML=embedded ? body.replace('<h2>Daylight hours and night watches</h2>','<h2>Jewish Hours and Watches Converter</h2><p>Jewish daytime hours were twelve equal parts of the daylight, so their length varied with sunrise and sunset. Modern clock times here are approximate. Read: '+refLinks('Mark 15:25; Matthew 20:3; Acts 3:1')+'</p>') : '<div class="page calendar-tools"><p><a class="btn" href="#/calendar">← Calendar</a> <a class="btn" href="#/calendar-lessons">19 lessons</a></p><h1>Biblical Timekeeping Calculators</h1><nav class="seg wrap" aria-label="Calculators">'+tabs.map(([id,title])=>'<a href="#/calendar-tools/'+id+'"'+(id===active?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+body+'</div>';
   const bind=(id,calculate)=>{
     const f=el.querySelector('#'+id);if(!f)return;
     const output=el.querySelector('#'+id+'-result');
