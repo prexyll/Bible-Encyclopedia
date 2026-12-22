@@ -69,6 +69,12 @@ function viewStudy(el, [tab = '', id, at]) {
     return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
   if (tab === 'gospel-roads') {
+    if(id==='three-standards') {
+      const lesson=FOT_GOSPEL_STANDARDS;
+      return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.intro)}</p>
+      ${lesson.sections.map(s=>`<section class="lpt"><h2>${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null,edition:'KJV'})}</section>`).join('')}
+      <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
+    }
     const road=FOT_GOSPEL_ROADS.find(r=>r.id===id);
     if (road) return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(road.title)}</h1>
       <p class="lead">${esc(road.description)}</p>
@@ -77,8 +83,12 @@ function viewStudy(el, [tab = '', id, at]) {
       <p class="hint">All paths explain the same Gospel of salvation by grace through faith in Jesus Christ. This outline is a teaching method, not a separate plan of salvation.</p>
       <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
     return listPage(`<h1>How to Share the Gospel</h1><p class="lead">Choose a Bible-based teaching path. Every road uses KJV Scripture and leads to the same Gospel of Jesus Christ.</p>
-      <div class="section-grid">${FOT_GOSPEL_ROADS.map(r=>LessonView.linkPanel(r.title,[{href:'#/study/gospel-roads/'+r.id,label:'Open complete Scripture road',description:r.description}])).join('')}</div>
-      ${LessonView.linkPanel('Additional Gospel study',[{href:'#/study/lesson/five-things-to-know-to-be-saved',label:'Five Things People Need to Know to Be Saved',description:'Sin, Death, Judgment, Hell, Heaven and how to respond'}])}`);
+      ${LessonView.linkPanel('Start here: Gospel foundations',[
+        {href:'#/study/lesson/five-things-to-know-to-be-saved',label:'1. Five Things People Need to Know to Be Saved',description:'Sin, Death, Judgment, Hell, Heaven and how to respond'},
+        {href:'#/study/gospel-roads/three-standards',label:'2. Three Standards of God',description:'Perfect righteousness, complete obedience, sinless perfection—and salvation by grace'}
+      ])}
+      <h2>Seven Scripture-based Gospel Roads</h2>
+      <div class="section-grid">${FOT_GOSPEL_ROADS.map(r=>LessonView.linkPanel(r.title,[{href:'#/study/gospel-roads/'+r.id,label:'Open complete Scripture road',description:r.description}])).join('')}</div>`);
   }
   if (tab === 'lesson' && id === 'five-things-to-know-to-be-saved') {
     const lesson=FOT_GOSPEL_FIVE_THINGS;
