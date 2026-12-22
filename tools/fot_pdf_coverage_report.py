@@ -52,7 +52,7 @@ def report(database,output):
  data=[[para(c) for c in ['Source','Pages','Full review','Screened','Pending']]]
  for source_id,filename,title,author,pages,seen in rows:data.append([para(filename+'\nAuthor: '+(author or 'not established')),para(pages),para(sum(1 for sid,p in fully if sid==source_id)),para(seen),para(pages-seen-sum(1 for sid,p in fully if sid==source_id))])
  table=Table(data,colWidths=[270,42,56,54,54],repeatRows=1);table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8e6df')),('BOTTOMPADDING',(0,0),(-1,-1),9),('TOPPADDING',(0,0),(-1,-1),9),('LINEBELOW',(0,0),(-1,-1),.4,colors.HexColor('#cccccc'))]));story +=[table,PageBreak(),para(str(len(enrich))+' existing notes enriched','Heading1')]
- for ident,ref,citations in details:story +=[para(ident+' - '+ref,'Heading2'),para(citations),Spacer(1,5)]
+ for ident,ref,citations in details:story +=[KeepTogether([para(ident+' - '+ref,'Heading2'),para(citations),Spacer(1,5)])]
  story +=[KeepTogether([para(sections[-1][0],'Heading1'),para(sections[-1][1])])]
  def footer(canvas,doc):canvas.setFont(fontname,8);canvas.drawString(42,24,'FOT source coverage - no private source text included');canvas.drawRightString(A4[0]-42,24,str(doc.page))
  SimpleDocTemplate(str(output/'PDF-coverage-report.pdf'),pagesize=A4,rightMargin=42,leftMargin=42,topMargin=40,bottomMargin=42).build(story,onFirstPage=footer,onLaterPages=footer)

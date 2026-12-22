@@ -45,6 +45,6 @@ test('Study and Calendar entry points and offline assets are wired',()=>{
   assert.match(read('js/study.js'),/href:'#\/bc-ad'/);
   assert.match(read('js/main.js'),/p\[1\] === 'bc-ad' \? \['bcAd'\]/);
   assert.match(read('js/core.js'),/bcAd: \['data\/bc-ad-lessons.js', 'js\/bc-ad-lessons.js'\]/);
-  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bc-ad-lessons.js\?v=154[\s\S]*js\/bc-ad-lessons.js\?v=154/);
+  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bc-ad-lessons.js\?v=155[\s\S]*js\/bc-ad-lessons.js\?v=155/);
   assert.equal(read('sw.js').match(/'bc-ad-lessons'/g).length,2);
 });

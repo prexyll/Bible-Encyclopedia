@@ -1,3 +1,14 @@
+# PDF full-review continuation - batch 2 (v155)
+
+Completed Bible Notes PDF pages 23-42 in full; combined with committed batch 1,
+40 pages (3-42) are fully reviewed. 65 earlier screened pages remain separate.
+747 requested pages remain (43-789); do not claim the full task complete.
+One existing meditation note enriched via backed-up schema-v12 master. Four
+non-duplicate note enrichments across the two batches. 149 JS / 55 Python tests,
+offline browser checks and 448-asset master/export parity passed. Individual page
+decisions are recorded in SQLite and the output review report. Resume page 43.
+No merge, push or deployment; existing content phases remain implemented.
+
 # PDF full-review continuation - batch 1 (v154)
 
 Completed full reading and page-level assessment of Bible Notes PDF pages 3-22.

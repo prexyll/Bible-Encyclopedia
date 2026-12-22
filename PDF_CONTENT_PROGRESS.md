@@ -1,3 +1,38 @@
+# Fully reviewed PDF batch 2 - pages 23-42 (v155, 2026-12-22)
+
+Every page in Bible Notes PDF positions 23-42 was read in full. The two-column
+comparison on page 39 was also rendered and inspected. Each page has its own
+topic, overlap matches, reference checks and reasoned accept/reject disposition
+in the schema-v12 master. Source PDF and per-page extraction hashes were verified.
+
+CUMULATIVE FULL REVIEW in this continuation: 40 pages, Bible Notes 3-42.
+PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
+REMAINING from the requested 787: 747 pages, Bible Notes PDF pages 43-789.
+The complete source-review request is not finished. Resume at page 43.
+
+Batch 1 commit: 13c8a8c. Batch 2 enriches the existing scripture-meditation note
+from PDF 23-27, with original wording and the correct distinction between Psalm
+119:11 and 119:16. Existing interpretation, redemption, church, salvation and
+family lessons cover the other usable subjects, so no duplicate lesson was added.
+Four notes were enriched across these two batches (fourteen PDF-enriched notes
+cumulatively, including the ten preceding this continuation).
+
+Rejected or qualified material includes blanket claims about translations and
+salvation, medical/paternity speculation, unverifiable historical/statistical
+claims, confusing the deity/incarnation of Christ with regeneration, harmful
+parenting generalizations and unproved prophetic identities. Corrected or flagged
+citations include 1 Corinthians 5:45, Matthew 19:29-34, Mark 10:55, Revelation
+20:16, Exodus 23:38 and Job 41:44. Corrections are editorial, not silently attributed
+to the source. Supporting KJV passages were read in context before enrichment.
+
+149 JavaScript and 55 Python tests passed. All 448 generated assets match the
+new backed-up master; integrity and foreign keys pass. All fourteen cumulative
+notes and citations passed offline desktop/portrait/landscape browser checks;
+the new meditation-note layout was inspected. The prior application, canonical
+Scripture, IDs, existing 285 theology lessons and application design are preserved.
+Private inventory now counts only fully_reviewed pages as reviewed; the watcher
+was restarted on the current master. No push, merge or deployment.
+
 # Fully reviewed PDF batch 1 - pages 3-22 (v154, 2026-12-22)
 
 Every page in Bible Notes PDF positions 3-22 was read in full. Pages 3, 18 and 22
