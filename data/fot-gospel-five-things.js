@@ -1,0 +1,39 @@
+/* Generated projection of tools/fot_gospel_five_things.sql; SQLite migration is the content source. */
+const FOT_GOSPEL_FIVE_THINGS = {
+  "id": "five-things-to-know-to-be-saved",
+  "title": "Five Things People Need to Know to Be Saved",
+  "subtitle": "How to Share the Gospel",
+  "source": "5 Things People need to know.pdf (user-supplied teaching outline)",
+  "sections": [
+    {
+      "title": "Sin",
+      "explanation": "Sin includes doing what God forbids and failing to do what God commands. Every person needs God's mercy; no one can earn salvation by keeping the law.",
+      "refs": "Romans 3:23; James 2:10; James 4:17; Galatians 5:19-21; 1 Corinthians 6:9-10"
+    },
+    {
+      "title": "Death",
+      "explanation": "The notes distinguish spirit, soul, and body, and connect sin with death. Explain physical death and spiritual separation carefully, without confusing the Bible's uses of the word death.",
+      "refs": "Romans 6:23; Genesis 2:17; Genesis 3:19; 1 Thessalonians 5:23; Ezekiel 18:4; Daniel 12:2"
+    },
+    {
+      "title": "Judgment",
+      "explanation": "God will judge righteously. Scripture speaks of accountability before God, the judgment of unbelievers, and the judgment seat of Christ for believers; these must not be treated as identical.",
+      "refs": "Hebrews 9:27; John 3:18; John 12:48; Acts 17:31; Revelation 20:12"
+    },
+    {
+      "title": "Hell",
+      "explanation": "The notes warn of final judgment and the lake of fire. Present these warnings seriously, while emphasizing that salvation is God's gift through Jesus Christ and not something people can achieve themselves.",
+      "refs": "Mark 9:43-48; Matthew 10:28; Revelation 20:15; Revelation 21:8; 2 Thessalonians 1:8"
+    },
+    {
+      "title": "Heaven",
+      "explanation": "God promises eternal life and a future without death, sorrow, crying, or pain. Heaven is not earned by good works; eternal life is received through Christ.",
+      "refs": "John 3:16; Revelation 21:4; Revelation 21:27; 1 Corinthians 2:9; 2 Corinthians 5:1"
+    },
+    {
+      "title": "How to Respond to the Gospel",
+      "explanation": "Explain Christ's death for our sins, burial, and resurrection. Call the listener to believe on the Lord Jesus Christ. A prayer may express faith, but repeating particular words does not save apart from trusting Christ.",
+      "refs": "1 Corinthians 15:1-4; Romans 5:8; Acts 16:30-31; Romans 10:9-13; Ephesians 2:8-9"
+    }
+  ]
+};
