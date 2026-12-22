@@ -67,7 +67,8 @@ test('complete index stays outside startup and no frozen content changes are nee
   assert.ok(!read('index.html').includes('js/generated/dictionary-index.js'));
   assert.ok(!read('js/main.js').includes('loadDictionaryIndex'));
   assert.match(read('js/words.js'),/script\.src = 'js\/generated\/dictionary-index\.js\?v='/);
-  assert.match(read('js/words.js'),/refLink\(r\)/);
+  assert.match(read('js/word-verses.js'),/refLink\(ref\)/);
+  assert.match(read('js/words.js'),/WordVerses\.show/);
   assert.match(read('js/words.js'),/webster\(query\)/);
 });
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{

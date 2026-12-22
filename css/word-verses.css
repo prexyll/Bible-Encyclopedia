@@ -1,0 +1,14 @@
+/* Strong's Dictionary: current verse and occurrences. */
+.wv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+.wv-head h2,.wv-head h3{margin:.6em 0 .3em}
+.wv-current{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:4px 14px;margin:12px 0}
+.wv-current h2{margin:.5em 0 0}
+.wv-modes{display:inline-flex;gap:4px}
+.wv-modes .btn[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.wv-list li{cursor:pointer;border-left:3px solid transparent;padding-left:8px}
+.wv-list li[aria-current=true]{border-left-color:var(--gold);background:var(--panel)}
+.wv-list p,.wv-current p{margin:.3em 0;line-height:1.95}
+.wv-pick{background:none;border:0;padding:2px 0;min-height:32px;font:inherit;font-weight:700;cursor:pointer}
+.sn-hit,mark.sn-hit{background:#f4dd94;color:#17110a;border-radius:3px;padding:0 2px;font-weight:700}
+.sn.sn-hit:hover,.sn.sn-hit:focus-visible{background:#ffe9a8;color:#17110a}
+.sn.sn-hit sub{color:#5a3d00}

@@ -62,9 +62,8 @@ function viewWordDetail(el, [a = '']) {
   const R = $('#wr'), fail = () => { if (live) R.innerHTML = '<p>The dictionary could not be loaded. Open it once while you are online.</p>'; };
   strongEntry(n).then(e => {
     if (!live) return; if (!e) { R.innerHTML = `<p>${n} has no entry in Strong's dictionary. Hebrew goes from H1 to H8674, Greek from G1 to G5624.</p>`; return; }
-    const at = usedAt(e); let shown = 0; R.innerHTML = `${strongHtml(e, true)}<h2>${at.length.toLocaleString('en')} verses with this word</h2><ul class="xl" id="wl"></ul><button class="btn" id="wm">Show more</button>`;
-    const more = () => { const li = document.createElement('div'); li.innerHTML = at.slice(shown, shown += 30).map(r => `<li>${refLink(r)}<div data-verse="${refData(r)}"></div></li>`).join(''); const add = [...li.children]; $('#wl').append(...add); add.forEach(fillVerses); $('#wm').hidden = shown >= at.length; };
-    $('#wm').onclick = more; more();
+    const at = usedAt(e); R.innerHTML = `${strongHtml(e, true)}<div id="wv"><p>${t('loading')}</p></div>`;
+    return loadLater(['wordVerses']).then(() => { if (live) WordVerses.show($('#wv'), e, at); });
   }).catch(fail);
   return () => { live = false; };
 }
