@@ -7,11 +7,12 @@ const kmOf = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) *
 const kmText = k => `${(k < 20 ? Math.max(1, Math.round(k)) : k < 1000 ? Math.round(k / 5) * 5 : Math.round(k / 10) * 10).toLocaleString('en')} km`;
 const MAP_CAM = { x: 35, y: 0, k: 20 };
 const mercY = lat => -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI;
-function viewMap(el, [tab, id]) {
-  const hist = tab === 'history', list = hist ? mapHistory() : MAP_EVENTS.map((e, i) => ({ ...e, id: String(i + 1), t: ceb2(e) }));
+function viewMap(el, [tab, id], options = {}) {
+  const mapPlace = s => options.places?.[s] || PLACES[PLACE_SAME[s] || s];
+  const hist = tab === 'history', list = options.events || (hist ? mapHistory() : MAP_EVENTS.map((e, i) => ({ ...e, id: String(i + 1), t: ceb2(e) })));
   let cur = Math.max(0, list.findIndex(e => e.id === id)), W = 0, H = 0, raf = 0, anim = 0;
-  const head = e => hist ? PHASES[e.g][0] : `${e.g + 1}. ${BSTORY[e.g].t}`;
-  el.innerHTML = `<div class="mapp"><h1>${ceb('Bible map')}</h1>
+  const head = e => options.title || (hist ? PHASES[e.g][0] : `${e.g + 1}. ${BSTORY[e.g].t}`);
+  el.innerHTML = `<div class="mapp"><h1>${esc(options.title || ceb('Bible map'))}</h1>
     <div class="mtop"><div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a></div>
       <select id="msel" aria-label="Choose an event">${[...new Set(list.map(e => e.g))].map(g => `<optgroup label="${esc(head(list.find(e => e.g === g)))}">${list.map((e, i) => e.g === g ? `<option value="${i}">${esc(e.t)} (${esc(e.y)})</option>` : '').join('')}</optgroup>`).join('')}</select></div>
     <div class="mgrid"><div class="mbox"><svg id="msvg" role="img" aria-label="Map"></svg><div class="seg mzoom"><button id="mo" aria-label="Zoom out">−</button><button id="mi" aria-label="Zoom in">+</button></div></div>
@@ -62,7 +63,7 @@ function viewMap(el, [tab, id]) {
   }
   function show(i, ms) {
     cur = i; const e = list[i], P = places(e), legs = e.j ? P.slice(1).map((b, n) => kmOf(P[n], b)) : []; $('#msel', el).value = i;
-    history.replaceState(null, '', `#/map/${hist ? 'history' : 'bible'}/${e.id}`);
+    if (!options.events) history.replaceState(null, '', `#/map/${hist ? 'history' : 'bible'}/${e.id}`);
     info.innerHTML = `<div class="row between"><button class="btn" data-go="${i - 1}" ${i ? '' : 'disabled'}>‹ ${t('prev')}</button><span class="hint">${i + 1} / ${list.length}</span><button class="btn main" data-go="${i + 1}" ${i < list.length - 1 ? '' : 'disabled'}>${t('next')} ›</button></div>
       <p class="meta">${esc(head(e))}</p><h2>${esc(e.t)}</h2><p class="my">${esc(e.y)}</p><p>${linkify(e.x)}</p>
       ${P.length ? `<ol class="mpl">${P.map(p => `<li>${p.i && legs.length ? `<p class="leg">↓ ${ceb('about')} ${kmText(legs[p.i - 1])}</p>` : ''}<button data-p="${p.i}"><b>${esc(p.n)}</b><span><i>${ceb('Today')}:</i> ${esc([p.now, p.near, p.land !== 'region' && p.land !== p.now && p.land].filter(Boolean).join(', '))}</span><em class="${p.sure}">${SURE[p.sure]}</em></button></li>`).join('')}</ol>${legs.length ? `<p class="mtot"><b>${ceb('Whole journey')}: ${ceb('about')} ${kmText(legs.reduce((a, b) => a + b, 0))}</b><br><span class="hint">Measured in a straight line from place to place. The real way by road or sea was longer.${P.some(p => p.sure === 'debated') ? ' One place or more is not certain, so the km is not certain.' : ''}</span></p>` : ''}` : ''}

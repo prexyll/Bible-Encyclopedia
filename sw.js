@@ -1,9 +1,9 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v149';
+const V = 'be-v150';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'manifest.webmanifest',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css', 'css/reading-calendar.css',
-  ...['church-history','bible-history-lessons','bc-ad-lessons','calendar-lessons','fot-english-hymns','books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
+  ...['historical-studies','church-history','bible-history-lessons','bc-ad-lessons','calendar-lessons','fot-english-hymns','books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','lessons','passage-notes','theology','strongs','xrefs'].map(f => `data/${f}.js`),
   ...['church-history','bible-history-lessons','bc-ad-lessons','calendar-tools','calendar-lessons','themes','reading-calendar','reading-calendar-view','art','scenes','stories','calendar','core','lesson-view','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony','fot-hymnal','fot-hymn-slides','fot-private-hymn-slides','fot-hymn-crypto','fot-hymnal-view','fot-hymnal-app','fot-service-schedule','fot-hymn-editor','fot-media','fot-media-player','fot-control-center'].map(f => `js/${f}.js`)];
 const N = V.slice(4);
 // Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.

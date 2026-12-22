@@ -1,3 +1,20 @@
+# Phase 11 content completion — v150 review (2026-12-22)
+
+Completed the finite Phase 11 curriculum: 22 sourced three-section studies covering
+apostolic churches, Roman persecution, councils, Constantine, medieval Christianity,
+Islam, Schism, Crusades, Reformation, Baptists, revivals, missions and modern
+Fundamental Baptist institutions. The existing 12 schema-v6 events remain unchanged.
+Schema-v7 adds structured study sections, KJV references, attributed sources,
+regional map locations and teaching illustrations. Shared Church History controls
+now provide category, period, chronological/alphabetical sorting and pagination;
+shared LessonView and the existing interactive map engine render details.
+149 JS regressions and all Python regressions passed; every lesson and map was
+checked offline via file:// in Chrome at desktop and both phone orientations.
+The desktop screenshot was inspected. Symbolic illustrations are labelled, dates
+are qualified and institutional histories are attributed. This is a bounded survey,
+not a claim to exhaust two millennia of history. Next: authorized Phases 12 and 13.
+No push, main merge or deployment. Latest owner continuation remains active.
+
 # Content continuation — verified export repair (2026-12-22)
 
 Current owner request authorizes sequential remaining content phases. Work is on
@@ -19,7 +36,7 @@ illustrations and expanded connected lessons remain; then implement Phases 12
 and 13 via validated new SQLite migrations. Phase 14 remains ongoing. Do not
 claim the complete owner development request has been fulfilled.
 
-# Phase 7 dictionary â€” current local review (2026-12-21)
+# Phase 7 dictionary — current local review (2026-12-21)
 
 Owner authorized Phase 7 on `codex/fot-phase7-dictionary`, based on approved v134
 `4e14fd9`. First corrected SQLite validation to support exact 441/442 inventories,
@@ -30,71 +47,71 @@ Hymnal, Presentation and canonical Bible/dictionary content remain unchanged.
 See FOT_PHASE7_DICTIONARY.md and FOT_CONTENT_ROADMAP.md for evidence, tests and
 remaining Windows baseline SQLite errors. No push, merge or deployment.
 
-# Presentation Control Center v133 â€” review update (2026-12-21)
+# Presentation Control Center v133 — review update (2026-12-21)
 
 The attached owner development task reopens manual structured Hymnal editing while retaining JSON import and existing encryption. This supersedes the historical manual-only/paused-editor scope below for this review increment. Implemented on separate `codex/fot-presentation-control-center` worktree: top Schedule/Preview/Live, bottom library/selection, explicit ordered hymn parts with repeats and import/export, Bible chapters/ranges/Select All, lesson section selection, and local/YouTube media Preview/Live. No content database changes, private collection publication, merge or deployment. See [FOT_CONTROL_CENTER_REVIEW.md](FOT_CONTROL_CENTER_REVIEW.md) for tests, Windows commands, session-only storage and physical-monitor limitations.
 
-# Presentation display routing â€” owner requirement (2026-12-21)
+# Presentation display routing — owner requirement (2026-12-21)
 
 The Presentation Control Center must support dual-monitor worship projection. On supported desktop browsers, detect secondary displays when permissions are granted, and offer an operator-initiated separate Live browser window with placement/fullscreen on the secondary display where supported. Browser window-management APIs, popup blocking and permissions vary: do not promise silent automatic positioning without permission. Keep operator controls and private preview on Monitor 1; only Live output on Monitor 2. Provide explicit Auto Detect / Second Monitor / Single Screen choices, plus a manual Move/Fullscreen fallback. Support single-monitor presentation without a second display. Preview and Live must be independent; editing Preview must not change Live until Go Live. Closing/disconnecting the secondary display must not expose private operator controls. Preserve performance and offline compatibility. No merge without owner review.
 
-# Owner decision â€” Presentation first; Hymnal lyrics paused (2026-12-21)
+# Owner decision — Presentation first; Hymnal lyrics paused (2026-12-21)
 
 ACTIVE SCOPE: Build the Foundation of Truth Presentation Control Center: Bible selection by reference and range, Lessons, Media, service schedule, separate Preview and Live, language fixed at insertion, and selectable standby screens (logo, God Bless, Happy Birthday, custom message). Hymnal is now **manual text entry or paste only when needed**. No further hymn lyric imports, English/Cebuano catalog expansion, SQLite hymn migration, automatic chorus parsing, or encrypted-hymnal development in the active phase. Existing experimental v132 Hymnal code is retained on the review branch only, not promoted as the new product requirement. Earlier Hymnal roadmap sections below are HISTORICAL/DEFERRED and superseded by this decision. Do not merge or deploy without owner approval.
 
-# Owner-protected Cebuano Hymnal â€” 2026-12-21
+# Owner-protected Cebuano Hymnal — 2026-12-21
 
 Require password-unlocked, authenticated encryption of the owner's 254 private Cebuano hymn texts for online HTTPS and offline desktop operation. Never publish plaintext lyrics, passwords, or keys in GitHub Pages/repository, even behind a UI lock. Locking must clear active decrypted lyrics and projection; encrypted package may be cached for offline use. Implement only after review of `FOT_PROTECTED_HYMNAL_SECURITY.md`, browser compatibility, cryptographic test vectors and owner acceptance. English public-domain hymns remain independently accessible. Password recovery and device revocation are not promised without separate design.
 
-# Permanent Hymnal SQLite authority â€” 2026-12-21
+# Permanent Hymnal SQLite authority — 2026-12-21
 
 Both English and Cebuano/Bisaya hymn collections must be persisted in the FOT SQLite content master, with original hymn numbers, language, stanza/chorus ordering, provenance, and rights metadata. Public browser builds receive deterministic lazy exports only; do not use JS catalogs as independent authoring authorities. The owner's 254 Cebuano lyrics remain private pending redistribution rights. English starter titles are metadata only until verified original lyrics are imported. Shared Presentation Engine consumes approved hymn records through one adapter. No merge/deployment without owner review.
 
-# FOT v132 media and hymnal review â€” 2026-12-21
+# FOT v132 media and hymnal review — 2026-12-21
 
 The media player, isolated preview, catalog validation, and multilingual hymnal metadata/rights gate are on `chatgpt/fot-v132-media-player`. GitHub CI passed at `86e69812`. See `FOT_MEDIA_PLAYER_REVIEW.md` and `FOT_HYMNAL_ROADMAP.md`. The owner's existing Bisaya hymnal is awaiting source upload and copyright review; do not import lyrics yet. Next: separate SQLite v3 candidate migration and round-trip tests, then owner browser review. Preserve 340 KiB startup budget, file://, existing Bible content, and no merge/deployment before approval.
 
-# FOT shared presentation engine review â€” increment 5 (2026-12-21)
+# FOT shared presentation engine review — increment 5 (2026-12-21)
 
 Version v130 review: centralize the existing lesson, theology and Gospel presentation paths into one slide model and session controller. Preserve v129 content, layout, shared teaching engine, static browser export and database. See [FOT_PRESENTATION_ENGINE.md](FOT_PRESENTATION_ENGINE.md). Original and generated app regression gates and owner local testing are required before promotion. Future dual-screen, hymnal, service planning, multimedia and Windows packaging remain separate. No production merge or deployment.
 
-# FOT shared lesson renderer review â€” increment 4 (2026-12-21)
+# FOT shared lesson renderer review — increment 4 (2026-12-21)
 
 Extract common lesson and Scripture rendering into LessonView; retain exact v128 output and all existing teaching/presentation behavior. See [FOT_LESSON_RENDERER.md](FOT_LESSON_RENDERER.md). Version v129 review only. Preserve all historical data/prophecy/artwork gates, add all-record HTML parity and direct-file browser regression. No content writing, no main merge/deployment.
 
-# FOT shared teaching navigation review â€” increment 3 (2026-12-21)
+# FOT shared teaching navigation review — increment 3 (2026-12-21)
 
 Address the exact-position Back/Return defect reproduced on original v127 and the SQLite-generated app. See [FOT_TEACHING_NAVIGATION.md](FOT_TEACHING_NAVIGATION.md). Review version v128 on the existing SQLite review branch; preserve all content and existing layout. Both full browser gates and owner local testing must pass before any production promotion. No main merge or deployment.
 
-# FOT SQLite master export review â€” increment 2 (2026-12-21)
+# FOT SQLite master export review — increment 2 (2026-12-21)
 
 Owner approved proceeding with structured SQLite export. Build the compact schema-v2 master from the verified v1 audit, generate all browser data from structured records, and compare decoded content/credits and browser behavior before promotion. See [FOT_MASTER_EXPORT.md](FOT_MASTER_EXPORT.md). Use separate review branch `chatgpt/fot-sqlite-master-export`; main v127 and both original databases stay unchanged. No deployment. Shared teaching/presentation engine extraction and identity rendering remain separate follow-up work.
 
-# Foundation of Truth migration review â€” 2026-12-21
+# Foundation of Truth migration review — 2026-12-21
 
 Owner approved Phase 6 v127 and its integration is merged on main. Begin the separately reviewed SQLite migration increment on `chatgpt/fot-sqlite-foundation`. Read [FOT_ROADMAP.md](FOT_ROADMAP.md), [FOT_ARCHITECTURE_STUDY.md](FOT_ARCHITECTURE_STUDY.md) (historical study), and [FOT_SQLITE_MIGRATION.md](FOT_SQLITE_MIGRATION.md). In this increment, build a new candidate from the approved published content and demonstrate exact export/record parity, without changing browser runtime or overwriting the legacy DB. Promotion to sole relational authority, shared engine changes, identity rendering and future features are separate review steps. No main merge before owner tests and explicitly approves.
 
-# Phase 6 integration review â€” v127 (2026-12-21)
+# Phase 6 integration review — v127 (2026-12-21)
 
 Phase 6 uses the owner-approved January 1 annual reset, original 364 assignments, actual weekday categories, selected week and full 52-week schedule, continuous KJV reading and existing desktop teaching mode. This review integrates the approved calendar with main's deferred loading, offline cache and auto-refresh improvements. Calendar scripts load on demand or after the first page; the small stylesheet stays in the shell. Keep the 340 KB first-page limit and the two matching version numbers. This integration is on `chatgpt/phase6-main-integration`; run all regressions and owner local testing before merging. The FOT identity, SQLite architecture migration, and future presentation/hymnal/multimedia work remain separate from this review.
 
-# Current permanent development roadmap â€” owner approved 2026-12-20
+# Current permanent development roadmap — owner approved 2026-12-20
 
-This section supersedes older phase numbering and historical notes about personal features. Phase 1 is complete at approved v99 (`9a12a3e99fdaada99312a2bae87cc6dbe14b96f6`). Implement only Phases 2 and 3 on `codex/fullscreen-teaching-mode`, in a separate worktree from latest main. Phases 4â€“13 remain pending; Phase 14 remains ongoing. Do not merge or deploy this development branch. Stop for owner local testing and explicit approval after delivery.
+This section supersedes older phase numbering and historical notes about personal features. Phase 1 is complete at approved v99 (`9a12a3e99fdaada99312a2bae87cc6dbe14b96f6`). Implement only Phases 2 and 3 on `codex/fullscreen-teaching-mode`, in a separate worktree from latest main. Phases 4–13 remain pending; Phase 14 remains ongoing. Do not merge or deploy this development branch. Stop for owner local testing and explicit approval after delivery.
 
-## Current implementation record â€” v100 review branch
+## Current implementation record — v100 review branch
 
-Phases 2 and 3, including desktop-only full-screen/toolbar, independent 24â€“64 pt teaching text (32 pt default), five reading modes, measured continuations, temporary Return to Lesson and complete navigation, are implemented for owner testing. Mobile remains the v99 responsive application with teaching entry hidden and blocked. Phase 4 automatic presentation remains pending and desktop-only; Phases 5â€“13 remain pending and Phase 14 remains ongoing. No new lesson/dictionary/history content was authored in this phase. See TEACHING_MODE.md and TEACHING_RESULTS.md for usage, all changed files, verification, screenshots, performance and limits. Do not merge or deploy this branch; stop and wait for owner testing and explicit approval after delivery.
+Phases 2 and 3, including desktop-only full-screen/toolbar, independent 24–64 pt teaching text (32 pt default), five reading modes, measured continuations, temporary Return to Lesson and complete navigation, are implemented for owner testing. Mobile remains the v99 responsive application with teaching entry hidden and blocked. Phase 4 automatic presentation remains pending and desktop-only; Phases 5–13 remain pending and Phase 14 remains ongoing. No new lesson/dictionary/history content was authored in this phase. See TEACHING_MODE.md and TEACHING_RESULTS.md for usage, all changed files, verification, screenshots, performance and limits. Do not merge or deploy this branch; stop and wait for owner testing and explicit approval after delivery.
 
-## Latest owner scope â€” desktop teaching only (2026-12-20)
+## Latest owner scope — desktop teaching only (2026-12-20)
 
 This scope update overrides earlier requirements for mobile teaching layouts. Full-screen teaching, teaching zoom, the floating toolbar, default 32 pt adjustable Scripture reading and the future automatic presentation feature are **desktop/laptop only**, for computers connected to projectors or large TV screens. Hide and disable these controls on mobile. Keep existing mobile responsive layout, fonts, navigation, Bible reading and lesson browsing unchanged. Do not build separate mobile presentation layouts. Mobile testing is compatibility/regression testing only. Focus current development on completing desktop Phases 2 and 3; automatic presentation remains pending. Push only the current development branch and do not merge into main without owner local testing and approval.
 
-## Additional owner requirements â€” current Phases 2 and 3 (2026-12-20)
+## Additional owner requirements — current Phases 2 and 3 (2026-12-20)
 
 These requirements extend the current full-screen teaching work; screen-based reading is part of Phase 2, not the future automatic presentation/slideshow phase.
 
-- Default teaching text is **32 pt = 42.6667 CSS px**. Provide an adjustable **24â€“64 pt** size, independent from graphical zoom. Never automatically shrink below the selected teaching size. Preserve the selected size while navigating. Normal website typography remains unchanged outside teaching mode.
+- Default teaching text is **32 pt = 42.6667 CSS px**. Provide an adjustable **24–64 pt** size, independent from graphical zoom. Never automatically shrink below the selected teaching size. Preserve the selected size while navigating. Normal website typography remains unchanged outside teaching mode.
 - Reading modes: whole chapter with continuous scrolling; one verse at a time; a group of verses fitting the visible screen; one lesson section/teaching point at a time; selected text only. Calculate capacity from actual available width/height and selected size. Divide long content into consecutive screen-sized pages. Do not cut off text or omit Scripture. Keep verses/paragraphs together when they fit; oversized individual verses/paragraphs need readable continuations.
 - Provide Previous/Next reading screen, arrow-key and Page Up/Page Down navigation, and standard keyboard-based presentation-remote support. Show chapter/context, current verse range and screen number. Recalculate for font or viewport changes, preserving the current text position. Support all five themes and EN/TL/CEB, offline use, native full-screen/fallback and mouse/keyboard/touch. Preserve independent graphical zoom for timelines, maps and illustrations.
 - Complete floating navigation: Back, Forward, Bible, Timeline, Prophecy, Maps, Theology, Lessons, Hebrew/Greek/Aramaic Dictionary, Illustrations, Calendar, Return to Lesson. Link to the existing dictionary now; do not implement the Phase 7 dictionary expansion or claim new Aramaic data.
@@ -104,45 +121,45 @@ These requirements extend the current full-screen teaching work; screen-based re
 
 The complete owner requirements below are retained verbatim as the permanent specification. The historical plan and completed records follow, unchanged.
 
-TASK 1 â€” PERMANENT DEVELOPMENT ROADMAP
+TASK 1 — PERMANENT DEVELOPMENT ROADMAP
 ==================================================
 
 Update PLAN.md with the complete development roadmap below. Preserve existing useful instructions and completed development records.
 
-Phase 1: Five themes, original prophecy restoration, right-side Back button, removal of My Notes and Bookmarks â€” COMPLETED.
+Phase 1: Five themes, original prophecy restoration, right-side Back button, removal of My Notes and Bookmarks — COMPLETED.
 
-Phase 2: Universal Full-screen View and Zoom â€” IMPLEMENT NOW.
+Phase 2: Universal Full-screen View and Zoom — IMPLEMENT NOW.
 
-Phase 3: Floating Teaching Toolbar and Return to Lesson â€” IMPLEMENT NOW.
+Phase 3: Floating Teaching Toolbar and Return to Lesson — IMPLEMENT NOW.
 
-Phase 4: Automatic Presentation and Slideshow Mode â€” PENDING.
+Phase 4: Automatic Presentation and Slideshow Mode — PENDING.
 
-Phase 5: Complete Chronology of the Four Gospels â€” PENDING.
+Phase 5: Complete Chronology of the Four Gospels — PENDING.
 
-Phase 6: Public 52-week Bible Reading Calendar â€” PENDING.
+Phase 6: Public 52-week Bible Reading Calendar — PENDING.
 
-Phase 7: Complete Hebrew, Greek and Aramaic Dictionary â€” PENDING.
+Phase 7: Complete Hebrew, Greek and Aramaic Dictionary — PENDING.
 
-Phase 8: Calendars and Biblical Timekeeping Lessons â€” PENDING.
+Phase 8: Calendars and Biblical Timekeeping Lessons — PENDING.
 
-Phase 9: History of BC and AD â€” PENDING.
+Phase 9: History of BC and AD — PENDING.
 
-Phase 10: Bible History, Chapters and Verses â€” PENDING.
+Phase 10: Bible History, Chapters and Verses — PENDING.
 
-Phase 11: Church History and Interactive Timeline â€” PENDING.
+Phase 11: Church History and Interactive Timeline — PENDING.
 
-Phase 12: Jesuits and Christian Missionary History â€” PENDING.
+Phase 12: Jesuits and Christian Missionary History — PENDING.
 
-Phase 13: Christianity and Baptist History in the Philippines â€” PENDING.
+Phase 13: Christianity and Baptist History in the Philippines — PENDING.
 
-Phase 14: Continuous Expansion of Lessons and Illustrations â€” ONGOING.
+Phase 14: Continuous Expansion of Lessons and Illustrations — ONGOING.
 
 Record all detailed requirements below in PLAN.md so future Codex and Claude development sessions will not forget them.
 
 Implement only phases 2 and 3 during this development.
 
 ==================================================
-TASK 2 â€” UNIVERSAL FULL-SCREEN VIEW
+TASK 2 — UNIVERSAL FULL-SCREEN VIEW
 ==================================================
 
 Create a universal full-screen feature for church teaching, Bible studies, classrooms, projectors and televisions.
@@ -183,7 +200,7 @@ Requirements:
 15. Maintain good performance.
 
 ==================================================
-TASK 3 â€” FLOATING TEACHING TOOLBAR
+TASK 3 — FLOATING TEACHING TOOLBAR
 ==================================================
 
 Create a compact floating toolbar for full-screen teaching.
@@ -218,7 +235,7 @@ Requirements:
 9. Use compact, consistent icons and accessible labels.
 10. Preserve the approved v99 visual design.
 
-RETURN TO LESSON â€” VERY IMPORTANT
+RETURN TO LESSON — VERY IMPORTANT
 
 Example:
 
@@ -246,10 +263,10 @@ Design the navigation architecture so future automatic presentation mode can als
 Do not introduce login, accounts, My Notes, Bookmarks or personal tracking.
 
 ==================================================
-FUTURE PHASES â€” RECORD IN PLAN.MD ONLY
+FUTURE PHASES — RECORD IN PLAN.MD ONLY
 ==================================================
 
-PHASE 4 â€” AUTOMATIC PRESENTATION MODE
+PHASE 4 — AUTOMATIC PRESENTATION MODE
 
 Automatically convert structured lessons into presentation slides.
 
@@ -269,7 +286,7 @@ Requirements:
 - English, Tagalog and Cebuano support.
 - Offline compatibility.
 
-PHASE 5 â€” CHRONOLOGY OF THE FOUR GOSPELS
+PHASE 5 — CHRONOLOGY OF THE FOUR GOSPELS
 
 Develop complete chronological lessons covering Jesus Christ's earthly ministry from birth to ascension.
 
@@ -293,19 +310,19 @@ Include:
 
 The owner already has an ongoing chronological Gospel study. Integrate the existing lessons when supplied.
 
-PHASE 6 â€” PUBLIC BIBLE READING CALENDAR
+PHASE 6 — PUBLIC BIBLE READING CALENDAR
 
 Use the owner's supplied 52-week Bible Reading Plan exactly, subject to confirming republication permission.
 
 Weekly categories:
 
-Sunday â€” Epistles
-Monday â€” Law
-Tuesday â€” History
-Wednesday â€” Psalms
-Thursday â€” Poetry
-Friday â€” Prophecy
-Saturday â€” Gospels
+Sunday — Epistles
+Monday — Law
+Tuesday — History
+Wednesday — Psalms
+Thursday — Poetry
+Friday — Prophecy
+Saturday — Gospels
 
 Requirements:
 
@@ -327,9 +344,9 @@ No personal reading progress.
 No completion checkboxes.
 No login or accounts.
 
-The annual calendar boundary rule is January 1. Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sundayâ€“Saturday reading categories. Original 52-week PDF has been located in the owner's Library. Owner confirmed permission to reproduce its schedule publicly on 2026-12-20. The source credits Michael Coley (1995â€“2009) and says Used With Permission; retain visible attribution and source URL. Preserve the exact 52-by-7 reading assignments.
+The annual calendar boundary rule is January 1. Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library. Owner confirmed permission to reproduce its schedule publicly on 2026-12-20. The source credits Michael Coley (1995–2009) and says Used With Permission; retain visible attribution and source URL. Preserve the exact 52-by-7 reading assignments.
 
-PHASE 7 â€” COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
+PHASE 7 — COMPLETE HEBREW, GREEK AND ARAMAIC DICTIONARY
 
 The existing Hebrew and Greek words section currently displays only 29 selected words.
 
@@ -367,7 +384,7 @@ Do not render thousands of entries simultaneously.
 ## Owner-approved permanent content storage rule (2026-12-21)
 All new lessons, theology and historical content must be authored in one versioned SQLite master and exported as deterministic JavaScript assets for the offline portable browser. No independently maintained JS lesson/history sources. Existing legacy sources migrate losslessly with stable IDs, references, provenance, backups and parity checks. Phase 8 must integrate into the normal SQLite exporter before merge; interactive calculators remain a later increment.
 
-PHASE 8 â€” CALENDARS AND BIBLICAL TIMEKEEPING
+PHASE 8 — CALENDARS AND BIBLICAL TIMEKEEPING
 
 Create comprehensive lessons covering:
 
@@ -397,7 +414,7 @@ Include Julius Caesar, Sosigenes, Pope Gregory XIII, Hillel II and Caliph Umar w
 
 Distinguish historical evidence from traditional attribution.
 
-PHASE 9 â€” HISTORY OF BC AND AD
+PHASE 9 — HISTORY OF BC AND AD
 
 Create lessons covering:
 
@@ -413,7 +430,7 @@ Create lessons covering:
 
 Include illustrations and chronological charts.
 
-PHASE 10 â€” HISTORY OF THE BIBLE
+PHASE 10 — HISTORY OF THE BIBLE
 
 Create comprehensive lessons covering:
 
@@ -445,7 +462,7 @@ Include important historical figures:
 
 Explain that modern chapter and verse numbering was added later as a reference aid and was not part of the original inspired manuscripts.
 
-PHASE 11 â€” CHURCH HISTORY AND INTERACTIVE TIMELINE
+PHASE 11 — CHURCH HISTORY AND INTERACTIVE TIMELINE
 
 Create a comprehensive interactive Church History Timeline from the apostolic period to modern Christianity.
 
@@ -483,7 +500,7 @@ Each event should be clickable and include:
 
 Keep this distinct from the original biblical prophecy timeline.
 
-PHASE 12 â€” JESUITS AND CHRISTIAN MISSIONARY HISTORY
+PHASE 12 — JESUITS AND CHRISTIAN MISSIONARY HISTORY
 
 Include:
 
@@ -505,7 +522,7 @@ Include dates, maps, missionary journeys, historical illustrations and connectio
 
 Clearly distinguish explorers, missionaries and religious orders. Do not incorrectly classify Ferdinand Magellan as a Jesuit.
 
-PHASE 13 â€” CHRISTIANITY IN THE PHILIPPINES
+PHASE 13 — CHRISTIANITY IN THE PHILIPPINES
 
 Include:
 
@@ -525,7 +542,7 @@ Include historical maps, timelines, important people and illustrations.
 
 Distinguish documented historical facts from traditions and disputed claims.
 
-PHASE 14 â€” CONTINUOUS ENCYCLOPEDIA EXPANSION
+PHASE 14 — CONTINUOUS ENCYCLOPEDIA EXPANSION
 
 Continue adding:
 
@@ -567,7 +584,7 @@ Do not unnecessarily change:
 
 Preserve all five themes:
 
-1. Olive and Parchment â€” default.
+1. Olive and Parchment — default.
 2. Classic Dark.
 3. Navy and Antique Gold.
 4. Burgundy and Ivory.
@@ -669,7 +686,7 @@ After completing these tasks, stop and wait for owner testing and approval.
 
 # Historical plan and completed development records
 
-# Bible Encyclopedia App â€” Plan v1
+# Bible Encyclopedia App — Plan v1
 Date: 2026-12-17
 Owner: Prexyll
 
@@ -692,7 +709,7 @@ Tap any point. Animated lines show what connects to it.
   "years after the cross".
 - App default chronology (Prexyll, 2026-12-17):
   Jesus born about 4 BC (range shown: 6-4 BC, before Herod
-  died in 4 BC â€” NOT AD 4), died AD 33.
+  died in 4 BC — NOT AD 4), died AD 33.
   Honest label: death year debated, AD 30 is the other main
   candidate; user can switch AD 30 / AD 33 view and all
   "before/after cross" counts update.
@@ -766,7 +783,7 @@ Tap any point. Animated lines show what connects to it.
   "about" dates with reason.
 - Today view: today's Jewish date, next feast, countdown.
 
-### 8. History After the Bible â€” Prophecy in All Eras
+### 8. History After the Bible — Prophecy in All Eras
 (Prexyll addition, 2026-12-17)
 History that is NOT written in the Bible, but happened after,
 and connects to prophecy. Same timeline, extra layers the
@@ -807,7 +824,7 @@ Era chain (sample spine, expand later):
   Bible societies, Dead Sea Scrolls found AD 1947,
   Israel AD 1948, world wars, persecution today,
   Bible in phones / internet. Revelation future = no date set.
-- Martyrs view: filter timeline to martyrs only â€” name, date,
+- Martyrs view: filter timeline to martyrs only — name, date,
   place, who killed them, why, source. Respectful design,
   no graphic pictures.
 
@@ -828,7 +845,7 @@ family-of, ruled, happened-at, means, related-to.
 This one design powers timeline + map + dictionary + terms.
 No separate apps. One brain, many views.
 
-## Design â€” Full View Web App (Prexyll, 2026-12-17)
+## Design — Full View Web App (Prexyll, 2026-12-17)
 - FULL VIEW: first screen fills the whole screen. No small
   boxes, no boring list. One big animated timeline scene:
   Genesis on the far left, Cross glowing at center,
@@ -842,11 +859,11 @@ No separate apps. One brain, many views.
   specific timeline (smooth animation, not a page jump).
   Inside that era: its own smaller timeline with events.
 - Inside each era/event, three panels slide in:
-  1. BIBLE â€” verses, books, people, cross references,
+  1. BIBLE — verses, books, people, cross references,
      Strong's words for that era.
-  2. HISTORY â€” what happened in the world/Jewish/church
+  2. HISTORY — what happened in the world/Jewish/church
      history at that time, with dates and sources.
-  3. PROPHECY â€” prophecy verse -> symbol -> historical
+  3. PROPHECY — prophecy verse -> symbol -> historical
      match, animated connecting lines, view label.
 - Click an event inside -> zoom one level deeper:
   event page with animated graphic scene (example: Daniel
@@ -871,7 +888,7 @@ as colored parallel streams below, ruler = color change,
 split = revolt/division, merge = conquest, red crosses =
 persecution, red circles = councils. Read straight down a
 year column = everything happening at the same time.
-OUR VERSION: same idea, but modern interactive app â€”
+OUR VERSION: same idea, but modern interactive app —
 cleaner (not crowded), animated flowing streams, zoom,
 every stream/event/picture CLICKABLE, click opens a deep
 LESSON inside: Bible verses + history + prophecy match +
@@ -911,7 +928,7 @@ Written dates labelled approx./debated where scholars differ.
 9. My notes / bookmarks / saved maps
 
 ## Build order (do not build all at once)
-### Phase 1 â€” Prototype (first test for Prexyll)
+### Phase 1 — Prototype (first test for Prexyll)
 - Animated timeline Genesis -> Revelation (main eras/events)
 - Animated connection map (sample: Daniel 2, John 1:1, Trinity)
 - Term page sample: Trinity
@@ -923,19 +940,19 @@ Written dates labelled approx./debated where scholars differ.
   AD 1517 Reformation, each with its prophecy-connection card.
 Goal: Prexyll sees and feels the design. Fix design early.
 
-### Phase 2 â€” Real data core
+### Phase 2 — Real data core
 - Import public-domain Bible text (WEB / KJV).
 - Import Strong's Hebrew/Greek.
 - Import cross references (OpenBible.info, CC BY, credit shown).
 - Build event/person/place database for timeline.
 - Search everything from one search box.
 
-### Phase 3 â€” Prophecy + History
+### Phase 3 — Prophecy + History
 - Daniel and Revelation match cards with sources and views.
 - Jewish/world event layers on timeline.
 - Calendar converter + feast calculator.
 
-### Phase 4 â€” Polish and release
+### Phase 4 — Polish and release
 - Offline mode (works without internet, like Bible Doodle).
 - Cebuano / Tagalog / English simple explanations.
 - Notes, bookmarks, share a map as picture.
@@ -957,10 +974,10 @@ Goal: Prexyll sees and feels the design. Fix design early.
   the lesson source inside each lesson.
 
 ## Data sources (legal, free)
-- Bible text: World English Bible / KJV â€” public domain.
+- Bible text: World English Bible / KJV — public domain.
 - Strong's: public domain dictionaries via OpenScriptures.
-- Cross references: OpenBible.info â€” CC BY (show credit).
-- People/places: Theographic / OpenBible geocoding â€” CC BY-SA/BY.
+- Cross references: OpenBible.info — CC BY (show credit).
+- People/places: Theographic / OpenBible geocoding — CC BY-SA/BY.
 - Always keep a Credits page. Never copy paid translations
   (NIV, ESV, etc.) or paid dictionary text.
 
@@ -1089,7 +1106,7 @@ Not built yet. Owner wants both dates, merged into one row.
   the bar end to the pen (Genesis: Joseph -> Moses 1446 BC).
   If written during the events (most prophets, letters), the
   pen sits on the bar.
-- Chip text: "Genesis Â· events 4004-1805 BC Â· written ~1446 BC".
+- Chip text: "Genesis · events 4004-1805 BC · written ~1446 BC".
 - Story bars (1-14) stay on top; each book sits under its
   story bar by event time, lanes stacked so none overlap.
 - Books with no clear event span (Proverbs, Psalms, letters):
@@ -1132,7 +1149,7 @@ Not built yet. Owner wants both dates, merged into one row.
 - Doctrine rules: AGENTS.md "Doctrine". Fundamental Baptist, KJV, our own words.
 - All 285 written (2026-12-20). To edit: change db/theology.txt, run the build, fix what it reports, raise ?v= and be-v, run tests.
 
-#â€¦10848 tokens truncatedâ€¦r') && !target?.matches(':hover')) hide();
+#…10848 tokens truncated…r') && !target?.matches(':hover')) hide();
        }, 250);
      }
    });

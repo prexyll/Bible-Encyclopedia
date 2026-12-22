@@ -11,7 +11,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { 'church-history': () => ['churchHistory'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'church-history' ? ['churchHistory'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;

@@ -46,7 +46,7 @@ test('Study menu and offline assets are wired',()=>{
   assert.match(read('js/study.js'),/\['bible-history', 'History of the Bible'\]/);
   assert.match(read('js/main.js'),/p\[1\] === 'bible-history' \? \['bibleHistory'\]/);
   assert.match(read('js/core.js'),/bibleHistory: \['data\/bible-history-lessons.js', 'js\/bible-history-lessons.js'\]/);
-  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bible-history-lessons.js\?v=149[\s\S]*js\/bible-history-lessons.js\?v=149/);
+  assert.match(read('index.html'),/<template id="later">[\s\S]*data\/bible-history-lessons.js\?v=150[\s\S]*js\/bible-history-lessons.js\?v=150/);
   assert.equal(read('sw.js').match(/'bible-history-lessons'/g).length,2);
 });
 
