@@ -43,10 +43,12 @@ const LG = LESSON_TOPICS;
 const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['comparative', 'Comparative Religion and Doctrinal Studies'], ['gospel-roads', 'How to Share the Gospel'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
+// Teaching drawings for a lesson, when that group is loaded.
+const drawings = (kind, key) => typeof FOTVisuals === 'undefined' ? '' : FOTVisuals.section(kind, key);
 function viewStudy(el, [tab = '', id, at]) {
   if (!tab) {
     const groups = [
-      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and Bible study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible']]],
+      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and Bible study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], {href:'#/study/visuals',label:'Bible drawings',description:'77 teaching drawings with Scripture references'}]],
       ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
       ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]],
       // Links to the existing calculators and calendar lessons; nothing is copied.
@@ -67,6 +69,7 @@ function viewStudy(el, [tab = '', id, at]) {
   if (tab === 'philippine-history') return viewChurchHistory(el, [id],13);
   if (tab === 'missionary-history') return viewChurchHistory(el, [id],12);
   if (tab === 'church-history') return viewChurchHistory(el, [id]);
+  if (tab === 'visuals') { LessonView.mount(el, FOTVisuals.page(id)); return; }
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
   const page = h => LessonView.mount(el, h), listPage = h => LessonView.mount(el, h, LessonView.crumb('#/study', 'Study'));
   const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;
@@ -104,6 +107,7 @@ function viewStudy(el, [tab = '', id, at]) {
       <p class="meta">${esc(lesson.subtitle)} · KJV Bible study</p>
       <p class="lead">A practical gospel-sharing outline: Sin, Death, Judgment, Hell, Heaven, and how to respond to Jesus Christ.</p>
       ${lesson.sections.map((s,i)=>s.title==='Sin' ? `<section class="lpt"><h2>${i+1}. Sin</h2>${lesson.sinTypes.map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.explanation)}</p>${passages(x.refs)}`).join('')}</section>${lesson.requirements.map((x,n)=>`<section class="lpt"${n?'':' id="three-requirements"'}><${n?'h3':'h2'}>${esc(x.title)}</${n?'h3':'h2'}><p>${esc(x.explanation)}</p>${x.refs?passages(x.refs):''}</section>`).join('')}` : LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null,edition:'KJV'}))).join('')}
+      ${drawings('lesson', 'five-things')}
       <p class="hint">Based on the supplied Five Things teaching outline. Scripture references are displayed from the KJV. Some references in the source notes require editorial checking.</p>`);
   }
   if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
@@ -116,7 +120,7 @@ function viewStudy(el, [tab = '', id, at]) {
       lesson.timeline.map(x=>'<li><strong>'+esc(x.label)+'</strong><span>'+esc(x.chronology)+'</span><small>'+esc(x.kjv_references || x.refs)+'</small></li>').join('')+'</ol>';
     return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1><p class="meta">Daniel 9:24–27 · Bible Prophecy · Complete Study</p>
       <p class="lead">${esc(lesson.summary)}</p><p><a class="btn main" href="#/prophecy/weeks">Daniel 9 prophecy drawing</a> <a class="btn" href="#/calendar-tools/daniel">Seventy Weeks calculator</a></p>
-      ${sections}${timeline}<div class="viewbox"><h2>Chronology and interpretation notes</h2><p>${esc(lesson.notes)}</p></div>`);
+      ${sections}${timeline}${drawings('lesson', 'daniel')}<div class="viewbox"><h2>Chronology and interpretation notes</h2><p>${esc(lesson.notes)}</p></div>`);
   }
   if (tab === 'reading') { viewReadingCalendar(el, [id]); return; }
   if (tab === 'gospel') { viewGospelHarmony(el); return; }
@@ -129,7 +133,7 @@ function viewStudy(el, [tab = '', id, at]) {
   if (tab === 'lesson') {
     const l = LESSONS.find(y => y[0] === +id);
     if (l) { const ps = PROPHECIES.filter(p => p.lessons?.includes(l[0])), i = LESSONS.indexOf(l); return page(`${crumb}${LessonView.heading(l[0], l[1], LG[l[2]] || l[2])}<p class="lead">${linkify(l[7] || '')}</p>
-      ${lessonPoints(l, l[0] > 102 ? (refs, o) => quotes(refs, {...o, max: 200}) : quotes)}${typeof lessonExtra === 'function' ? lessonExtra(l) : ''}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
+      ${lessonPoints(l, l[0] > 102 ? (refs, o) => quotes(refs, {...o, max: 200}) : quotes)}${drawings('lesson', l[0])}${typeof lessonExtra === 'function' ? lessonExtra(l) : ''}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
       ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];
     listPage(`<h1>${t('lessons')}</h1><p><a class="rowb" href="#/study/lesson/five-things-to-know-to-be-saved"><b>How to Share the Gospel: Five Things People Need to Know to Be Saved</b><span>Sin, Death, Judgment, Hell, Heaven · KJV study</span></a></p><p><a class="rowb" href="#/study/lesson/daniel-9-seventy-weeks"><b>Daniel's Seventy Weeks: From Jerusalem's Restoration to Messiah Cut Off</b><span>Complete 11-section KJV study and timeline</span></a></p><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll"><section id="lesson-notes"><h2><a href="#/study/lesson/bible-notes">Bible Study Notes</a></h2><ul class="plain"><li data-t="bible study notes"><a class="rowb" href="#/study/lesson/bible-notes"><b>Open all Bible study notes</b><span>By Bible book and topic</span></a></li></ul></section>${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
@@ -205,7 +209,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v190</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v191</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

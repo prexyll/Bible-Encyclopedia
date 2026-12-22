@@ -1,0 +1,898 @@
+# Teaching drawings. Our own words. Format: see tools/fot_visuals.py. Run it after editing.
+== 1 | rightly-dividing | art | Rightly Dividing the Word of Truth
+art: rightly
+label: Teaching diagram. Biblical Truth — Rightly Divided, a dispensational view
+note: All Scripture is for us, but not every command was given to us. In every age salvation is by God's grace.
+lesson: 103 104
+theology: 13
+- Study to shew thyself approved | Divide the word of truth rightly | 2 Timothy 2:15
+- The Jews | Israel: covenants, law, land and kingdom promises | Romans 9:4-5; 1 Corinthians 10:32
+- The Gentiles | The nations: called to the one true God; in Christ brought near | Ephesians 2:11-13; 1 Corinthians 10:32
+- The Church of God | Saved Jews and Gentiles in one body | Ephesians 3:6; 1 Corinthians 10:32
+- All written for our learning | Every passage teaches us, even when it was spoken to others | Romans 15:4; 1 Corinthians 10:11
+== 2 | author-audience-context | flow | Author, Audience and Context
+label: Study method
+note: Ask these in order before deciding what a verse means for you.
+lesson: 104 105
+theology: 12
+- Who is speaking? | God, a prophet, an apostle, a friend of Job or the devil | 2 Peter 1:21; Job 42:7
+- To whom? | Israel, a church, one person or the nations | 1 Corinthians 10:32
+- When? | Before the law, under the law, after the cross or in the future | Hebrews 1:1-2
+- What is around it? | Read the whole chapter and book | Nehemiah 8:8
+- What does it say? | Take the plain sense; notice figures of speech | Proverbs 8:8-9
+- What is for me? | Truth to believe, a promise, a warning or an example | Romans 15:4; James 1:22
+== 3 | israel-and-church | table | Israel and the Church
+cols: | Israel | The Church
+label: Interpretation: Israel and the Church are distinct (dispensational)
+note: Believers in both are saved by grace through faith. Others hold that the Church replaces or continues Israel.
+lesson: 46 104
+theology: 226 208
+- Beginning | Promised in Abraham; a nation at Sinai | Built by Christ; seen from Pentecost on
+- Who belongs | A people by birth, with proselytes | All who trust Christ, Jew or Gentile
+- Promises | Land, throne and national restoration | A heavenly calling in Christ
+- Now | Blindness in part, for a time | One body preaching the gospel
+- Scripture | Genesis 12:1-3; Romans 11:25-29 | Matthew 16:18; Ephesians 3:4-6
+== 4 | law-and-grace | table | Law and Grace
+cols: | The Law | Grace in Christ
+label: Bible text with teaching summary
+note: The law is holy and good. It was never a way for a sinner to earn salvation.
+lesson: 9 104
+theology: 227 127
+- Given by | Moses | Jesus Christ
+- It says | Do and live | It is finished; believe
+- It does | Shows sin and stops every mouth | Justifies freely the one who believes
+- Its end | Schoolmaster to bring us to Christ | Teaches us to live soberly and godly
+- Scripture | John 1:17; Romans 3:19-20; Galatians 3:24 | John 19:30; Romans 3:24; Titus 2:11-12
+== 5 | dispensations | line | The Seven Dispensations
+label: Interpretation: dispensational outline. Scripture does not number seven
+note: No length is given for Innocence and no date for the Kingdom. People are saved by grace through faith in every one.
+lesson: 45 104
+theology: 218 219 224
+- Eden | Innocence | One command | Genesis 2:16-17 | past
+- Fall to Flood | Conscience | Know good and evil | Genesis 3:22 | past
+- After the Flood | Human Government | Rule justly | Genesis 9:6 | past
+- Abraham | Promise | Land, seed, blessing | Genesis 12:1-3 | past
+- Sinai to Cross | Law | Obey God's law | Exodus 19:5-8 | past
+- Now | Grace | Believe on Christ | Acts 16:31 | present
+- To come | Kingdom | Christ reigns | Revelation 20:4-6 | future
+== 6 | covenants | cards | The Bible Covenants
+label: Teaching summary. Several names are theological; Scripture does not call every one a covenant
+note: A covenant is a solemn promise or agreement. Some depend only on God, others also call for obedience.
+theology: 228 229 230 231 232 233 234 235
+- Edenic | Dominion and one command | Genesis 1:28; Genesis 2:16-17
+- Adamic | Curse, and the promised Seed | Genesis 3:15-19
+- Noahic | No more flood; the rainbow | Genesis 9:11-13
+- Abrahamic | Seed, land and blessing to all | Genesis 12:1-3; Genesis 15:18
+- Mosaic | The law given to Israel | Exodus 19:5; Exodus 24:7-8
+- Land | Israel gathered back to the land | Deuteronomy 30:3-5
+- Davidic | A house, throne and kingdom | 2 Samuel 7:12-16
+- New | Sins forgiven, the law in the heart | Jeremiah 31:31-34; Luke 22:20
+== 7 | prophecy-fulfilment | table | Prophecy and Fulfilment
+cols: Spoken beforehand | Where foretold | Where fulfilled
+label: Bible text
+note: Each of these is stated as fulfilled in the New Testament.
+lesson: 2 88
+theology: 39
+- Born of a virgin | Isaiah 7:14 | Matthew 1:22-23
+- Born in Bethlehem | Micah 5:2 | Matthew 2:4-6
+- King riding on an ass | Zechariah 9:9 | Matthew 21:4-5
+- Wounded for our sins | Isaiah 53:5 | 1 Peter 2:24
+- Garments parted | Psalm 22:18 | John 19:23-24
+- Raised from the dead | Psalm 16:10 | Acts 2:27-31
+== 8 | scripture-interprets-scripture | table | Scripture Interpreting Scripture
+cols: Question | The passage | The Bible's own answer
+label: Bible text
+note: Let a clear passage explain a harder one. Do not build a doctrine on one unclear verse.
+lesson: 104 118
+theology: 10 12
+- Who is the serpent? | Genesis 3:1 | Revelation 12:9
+- What are the seven stars? | Revelation 1:16 | Revelation 1:20
+- Who is the lamb of Isaiah 53? | Isaiah 53:7 | Acts 8:32-35
+- What is the seed? | Genesis 22:18 | Galatians 3:16
+- Who is the sower's seed? | Luke 8:5 | Luke 8:11
+== 9 | creation-days | flow | The Creation Week
+label: Bible text
+note: This app reads the days as six literal days. Other readings exist.
+lesson: 5
+theology: 32
+- Day 1 | Light divided from darkness | Genesis 1:3-5
+- Day 2 | The firmament divides the waters | Genesis 1:6-8
+- Day 3 | Dry land, seas and plants | Genesis 1:9-13
+- Day 4 | Sun, moon and stars | Genesis 1:14-19
+- Day 5 | Sea creatures and birds | Genesis 1:20-23
+- Day 6 | Beasts, then man and woman | Genesis 1:24-31
+- Day 7 | God rested and blessed the day | Genesis 2:1-3
+== 10 | eden-layout | art | The Garden of Eden
+art: eden
+label: Illustration only. Not a map: positions and river courses are not known
+note: Two of the river names are known today, but the place of Eden is not. The Flood may have changed the land.
+lesson: 109
+theology: 80 81
+- Pison: land of Havilah | Genesis 2:11-12
+- Gihon: land of Ethiopia | Genesis 2:13
+- Hiddekel | Genesis 2:14
+- Euphrates | Genesis 2:14
+- Tree of life | Genesis 2:9
+- Tree of knowledge | Genesis 2:17
+- East: cherubims and flaming sword | Genesis 3:24
+- A river went out of Eden | Genesis 2:10
+== 11 | adam-family | tree | The Family of Adam and Eve
+width: 172
+label: Bible text. Scripture names only some of the children
+note: Adam lived 930 years and had sons and daughters. The order of those not named is not told.
+lesson: 109
+theology: 73
+links: adam-cain adam-abel adam-seth adam-more cain-enoch enoch-line line-lamech seth-enos enos-noah
+refs: Genesis 4:1-2; Genesis 4:17-26; Genesis 5:3-6
+- adam | 480 | 110 | Adam and Eve | Genesis 3:20
+- cain | 130 | 208 | Cain | the first son
+- abel | 350 | 208 | Abel | slain by Cain
+- seth | 620 | 208 | Seth | given in Abel's place
+- more | 840 | 208 | Sons and daughters | not named
+- enoch | 130 | 292 | Enoch | son of Cain
+- line | 130 | 372 | Irad to Methusael | Genesis 4:18
+- lamech | 130 | 450 | Lamech | father of Jabal, Jubal, Tubalcain
+- enos | 620 | 292 | Enos | son of Seth
+- noah | 620 | 450 | Down to Noah | Genesis 5
+== 12 | cains-wife | flow | Where Did Cain Get His Wife?
+label: Scripture does not name her. That she was a near relative is an inference from Genesis 3:20 and 5:4
+note: God forbade such marriages later, in the law of Moses.
+lesson: 109
+- One first pair | All people come from Adam; Eve is the mother of all living | Genesis 3:20; Acts 17:26
+- Many children | Adam had sons and daughters besides those named | Genesis 5:4
+- Cain's wife | She is mentioned, not named. She was a sister or later relative | Genesis 4:17
+- Early marriage | Even Abraham married his half-sister | Genesis 20:12
+- Later forbidden | The law of Moses forbids near-kin marriage | Leviticus 18:9
+== 13 | cain-and-abel | table | Cain and Abel
+cols: | Cain | Abel
+label: Bible text
+note: The New Testament says Abel's offering was by faith.
+theology: 79 90
+- Work | Tiller of the ground | Keeper of sheep
+- Offering | Fruit of the ground | Firstlings of his flock
+- God's answer | Not respected | Respected
+- Character | His works were evil | Righteous, by faith
+- End | A fugitive, with a mark | Slain by his brother
+- Scripture | Genesis 4:3-15; 1 John 3:12 | Genesis 4:4-8; Hebrews 11:4
+== 14 | adam-to-noah | table | The Generations from Adam to Noah
+cols: Name | Age at the son's birth | Years lived | Genesis
+label: Bible text (King James numbers)
+note: Enoch did not die: God took him. Dates counted from these ages differ between Bible texts.
+theology: 73
+- Adam | 130 (Seth) | 930 | Genesis 5:3-5
+- Seth | 105 (Enos) | 912 | Genesis 5:6-8
+- Enos | 90 (Cainan) | 905 | Genesis 5:9-11
+- Cainan | 70 (Mahalaleel) | 910 | Genesis 5:12-14
+- Mahalaleel | 65 (Jared) | 895 | Genesis 5:15-17
+- Jared | 162 (Enoch) | 962 | Genesis 5:18-20
+- Enoch | 65 (Methuselah) | 365 | Genesis 5:21-24
+- Methuselah | 187 (Lamech) | 969 | Genesis 5:25-27
+- Lamech | 182 (Noah) | 777 | Genesis 5:28-31
+- Noah | 500 (first of three) | 950 | Genesis 5:32; Genesis 9:29
+== 15 | noahs-ark | art | Noah's Ark
+art: ark
+label: Schematic. Scripture gives the sizes, stories, window and door, not the outline
+note: A cubit was about the length of the forearm, roughly 18 inches or more.
+lesson: 91
+theology: 98
+- Gopher wood | Rooms within, pitched inside and out | Genesis 6:14
+- Window and door | A window above and a door in the side | Genesis 6:16; Genesis 8:6
+- Who was saved | Noah and seven others | 1 Peter 3:20
+- The animals | Two of every kind; clean beasts by sevens | Genesis 7:2-3
+== 16 | flood-chronology | line | The Flood, Day by Day
+label: Bible text. Dates are in Noah's age
+note: Noah was in the ark a little over a year.
+lesson: 91
+- Year 600, 2nd month, 17th day | The flood begins | Rain forty days and nights | Genesis 7:11-12 | past
+- 150 days | Waters prevail | Then they begin to fall | Genesis 7:24; Genesis 8:3 | past
+- 7th month, 17th day | The ark rests | Upon the mountains of Ararat | Genesis 8:4 | past
+- 10th month, 1st day | Tops seen | The mountain tops appear | Genesis 8:5 | past
+- After 40 days | Raven and dove | The dove brings an olive leaf | Genesis 8:6-12 | past
+- Year 601, 1st month, 1st day | Waters dried up | Noah removes the covering | Genesis 8:13 | past
+- 2nd month, 27th day | Earth dried | God calls them out | Genesis 8:14-16 | past
+== 17 | babel | flow | The Tower of Babel and the Scattering
+label: Bible text
+note: Genesis 10 lists the families of the nations that came from Noah's three sons.
+lesson: 91
+theology: 221
+- One language | The whole earth had one speech | Genesis 11:1
+- A plain in Shinar | They settle together | Genesis 11:2
+- City and tower | "Let us make us a name" | Genesis 11:3-4
+- The LORD came down | He saw what they built | Genesis 11:5-6
+- Language confounded | They could not understand each other | Genesis 11:7
+- Scattered abroad | The building stops | Genesis 11:8-9
+== 18 | abraham-family | tree | Abraham's Family
+width: 190
+label: Bible text
+note: Sarah bore Isaac. The promise passes through Isaac and Jacob, whose twelve sons head the tribes of Israel.
+theology: 231
+links: terah-abram terah-nahor terah-haran haran-lot abram-ishmael abram-isaac abram-six isaac-esau isaac-jacob jacob-sons
+refs: Genesis 11:26-31; Genesis 16:15; Genesis 21:2-3; Genesis 25:1-6; Genesis 25:24-26; Genesis 35:22-26
+- terah | 480 | 108 | Terah | father of three
+- nahor | 140 | 196 | Nahor | Genesis 11:26
+- abram | 480 | 196 | Abraham | husband of Sarah
+- haran | 820 | 196 | Haran | died in Ur
+- ishmael | 240 | 288 | Ishmael | son of Hagar
+- isaac | 450 | 288 | Isaac | son of Sarah
+- six | 660 | 288 | Six sons | of Keturah
+- lot | 855 | 288 | Lot | son of Haran
+- esau | 340 | 376 | Esau | Edom
+- jacob | 560 | 376 | Jacob | named Israel
+- sons | 560 | 452 | Twelve sons | the tribes
+== 19 | gospel-message | flow | The Gospel Message
+label: Bible text
+note: The gospel is what Christ has done. It is received by faith, not earned.
+lesson: 6 five-things
+theology: 103 101
+- God is holy | He made us and will judge sin | Romans 1:18; 1 Peter 1:16
+- All have sinned | No one is good enough | Romans 3:23
+- Sin's wages | Death, and after it judgment | Romans 6:23; Hebrews 9:27
+- Christ died and rose | For our sins, according to the scriptures | 1 Corinthians 15:3-4
+- Repent and believe | Trust Christ alone, not works | Acts 20:21; Ephesians 2:8-9
+- Call on the Lord | Whosoever shall call shall be saved | Romans 10:13
+- Eternal life | A present gift with a sure hope | John 3:16; John 5:24
+== 20 | romans-road | flow | The Romans Road
+label: Bible text
+note: Read each verse aloud with the person and ask them what it says.
+lesson: 95 18
+theology: 102
+- All have sinned | Everyone needs God's salvation | Romans 3:10; Romans 3:23
+- The penalty | Death is the wage; life is God's gift | Romans 6:23
+- Christ died | While we were yet sinners | Romans 5:8
+- Believe and confess | From the heart | Romans 10:9-10
+- Call on Him | He will save | Romans 10:13
+== 21 | five-things | flow | Five Things People Need to Know
+label: Bible text with teaching summary
+note: Then invite the person to respond to Jesus Christ by faith.
+lesson: five-things 16
+theology: 153 271
+- 1. Sin | All have sinned against God | Romans 3:23
+- 2. Death | Sin brought death | Romans 6:23; Genesis 2:17
+- 3. Judgment | After death, the judgment | Hebrews 9:27
+- 4. Hell | A real place of punishment | Revelation 20:15
+- 5. Heaven | God's gift through His Son | John 3:16; Revelation 21:27
+- Respond | Believe on the Lord Jesus Christ | Acts 16:30-31; Romans 10:9-13
+== 22 | three-requirements | table | God's Three Requirements for Heaven
+cols: God requires | We cannot give it | Christ provides it
+label: Teaching outline
+note: Salvation is received by faith, not by works.
+lesson: five-things
+theology: 102 115
+- Perfect righteousness | Romans 3:10 | 2 Corinthians 5:21
+- Perfect justice for sin | James 2:10 | Romans 3:26
+- Eternal life | Romans 6:23 | John 10:28
+- Received by faith | Titus 3:5 | Ephesians 2:8-9
+== 23 | death-burial-resurrection | flow | Christ Died, Was Buried and Rose Again
+label: Bible text
+note: This is the gospel that Paul preached and that saves.
+lesson: 6 93
+theology: 47 49 50
+- He died for our sins | According to the scriptures | 1 Corinthians 15:3; Isaiah 53:5
+- He was buried | In a new tomb | 1 Corinthians 15:4; Matthew 27:59-60
+- He rose the third day | According to the scriptures | 1 Corinthians 15:4; Matthew 28:6
+- He was seen | By Peter, the twelve, over five hundred, James and Paul | 1 Corinthians 15:5-8
+- For our justification | Delivered for our offences, raised again | Romans 4:25
+== 24 | grace-through-faith | flow | Saved by Grace Through Faith
+label: Bible text
+note: Good works follow salvation. They do not buy it or keep it.
+lesson: 9 8
+theology: 104 105 123
+- Grace | God's kindness we do not deserve | Romans 3:24
+- Through faith | Trusting Christ, not ourselves | Ephesians 2:8; Romans 4:5
+- Not of works | So that no one can boast | Ephesians 2:9; Titus 3:5
+- Then good works | We are created in Christ to walk in them | Ephesians 2:10; James 2:18
+== 25 | infant-salvation | flow | David's Child and Little Ones
+label: Inference. No verse states a rule for infants who die
+note: We may rest in God's justice and mercy, and in Christ who died for all.
+lesson: 110
+- David's child dies | David washed, worshipped and ate | 2 Samuel 12:18-20
+- David's hope | "I shall go to him, but he shall not return to me" | 2 Samuel 12:23
+- Not yet knowing | God spoke of children with no knowledge of good and evil | Deuteronomy 1:39
+- Jesus and children | Of such is the kingdom of heaven | Matthew 19:14
+- Christ's work | His righteousness answers Adam's fall | Romans 5:18
+- The Judge | Shall not the Judge of all the earth do right? | Genesis 18:25
+== 26 | body-soul-spirit | art | Spirit, Soul and Body
+art: bodysoul
+label: Teaching diagram. Christians differ on how soul and spirit are distinct
+note: The rings show parts of one person, not three persons or places.
+theology: 75 74
+- Body | Formed of the dust; the outward man | Genesis 2:7; 2 Corinthians 4:16
+- Soul | The living self that thinks, feels and chooses | Genesis 2:7; Matthew 10:28
+- Spirit | By which man knows the things of man and worships God | 1 Thessalonians 5:23; 1 Corinthians 2:11
+== 27 | death-intermediate-state | flow | Death and What Follows
+label: Interpretation: the soul is conscious between death and resurrection
+note: "Sleep" in Scripture describes the body that will wake. Some teach that the soul sleeps.
+lesson: 75 111
+theology: 192 193 194
+- Physical death | The body returns to dust; the spirit to God | Ecclesiastes 12:7
+- The believer | Absent from the body, present with the Lord | 2 Corinthians 5:8; Philippians 1:23
+- The unbeliever | In torment, awaiting judgment | Luke 16:22-24
+- The body | "Sleeps" in the grave | 1 Thessalonians 4:13-14
+- Resurrection | The body is raised | 1 Corinthians 15:51-53
+== 28 | resurrection-eternal-life | table | Resurrection and Eternal Destiny
+cols: | Believers | Unbelievers
+label: Interpretation: premillennial order of the resurrections
+note: Everyone will be raised. The destiny is settled by faith in Christ during this life.
+lesson: 13 14
+theology: 197 120 214
+- Raised to | Life | Damnation
+- When | Before the thousand years | After the thousand years
+- Judged at | The judgment seat of Christ, for reward | The great white throne
+- For ever | With the Lord | The lake of fire
+- Scripture | 1 Thessalonians 4:16-17; 2 Corinthians 5:10 | Revelation 20:5; Revelation 20:11-15
+== 29 | satan-origin-fall | flow | Satan's Origin and Fall
+label: Traditional interpretation. Isaiah 14 and Ezekiel 28 speak first to the kings of Babylon and Tyre
+note: God made all things good. Satan is a created being, not God's equal. Scripture gives no date for his fall.
+lesson: 108
+theology: 170 171
+- Created | All things, seen and unseen, were created by the Son | Colossians 1:16
+- Perfect at first | "Thou wast perfect in thy ways" | Ezekiel 28:15
+- Pride | Lifted up with pride, he fell into condemnation | 1 Timothy 3:6
+- "I will" | Five boasts against God | Isaiah 14:12-15
+- Cast down | "I beheld Satan as lightning fall from heaven" | Luke 10:18
+== 30 | satan-in-eden | flow | The Serpent in Eden
+label: Bible text. Revelation 12:9 names the old serpent as Satan
+note: His method: question God's word, deny it, then offer something better.
+lesson: 63 108
+theology: 177 175
+- He questions | "Yea, hath God said?" | Genesis 3:1
+- He denies | "Ye shall not surely die" | Genesis 3:4
+- He offers | "Ye shall be as gods" | Genesis 3:5
+- They eat | Sin enters the world | Genesis 3:6; Romans 5:12
+- God promises | The seed of the woman will bruise his head | Genesis 3:15
+== 31 | satan-in-job | flow | Satan in the Book of Job
+label: Bible text
+note: Satan could go no further than God allowed.
+lesson: 108
+theology: 176 178
+- He accuses | "Doth Job fear God for nought?" | Job 1:9-11
+- A limit is set | All Job has, but not himself | Job 1:12
+- First trial | Goods and children are lost; Job worships | Job 1:13-22
+- He accuses again | "Touch his bone and his flesh" | Job 2:4-5
+- Second limit | His body, but not his life | Job 2:6-7
+- The end | The LORD blessed Job more than at first | Job 42:10-12
+== 32 | temptation-of-jesus | table | The Temptation of Jesus
+cols: The temptation | Jesus answered from | Where
+label: Bible text, in Matthew's order
+note: Jesus did not sin. He answered each time with the written word.
+lesson: 63 93
+theology: 44 40
+- Turn stones to bread | Deuteronomy 8:3 | Matthew 4:3-4
+- Cast yourself from the pinnacle | Deuteronomy 6:16 | Matthew 4:5-7
+- Worship me for the kingdoms | Deuteronomy 6:13 | Matthew 4:8-10
+- He is tempted as we are, without sin | Deuteronomy 10:20 | Hebrews 4:15
+== 33 | armour-of-god | art | The Whole Armour of God
+art: armor
+label: Bible text. The figure is a simple illustration, not a historical uniform
+note: Put it all on, stand, and pray always.
+lesson: 63
+theology: 188 187
+- Belt | Loins girt about with truth | Ephesians 6:14
+- Breastplate | Of righteousness | Ephesians 6:14
+- Shoes | The preparation of the gospel of peace | Ephesians 6:15
+- Shield | Of faith, to quench the fiery darts | Ephesians 6:16
+- Helmet | Of salvation | Ephesians 6:17
+- Sword | Of the Spirit, the word of God | Ephesians 6:17
+- Prayer | Praying always, and watching | Ephesians 6:18
+== 34 | satan-present | cards | Satan's Present Activity
+label: Bible text
+note: Be sober and watchful. He is a defeated enemy, and greater is He that is in you.
+lesson: 63 108
+theology: 174 189
+- Seeks to devour | As a roaring lion | 1 Peter 5:8
+- Blinds minds | Lest the gospel shine to them | 2 Corinthians 4:4
+- Disguises himself | As an angel of light | 2 Corinthians 11:14
+- Snatches the word | From the careless heart | Matthew 13:19
+- Accuses | The brethren, day and night | Revelation 12:10
+- Resist him | Submit to God and he will flee | James 4:7
+== 35 | satan-future | flow | Satan's Future Activity
+label: Interpretation: these events are future (premillennial)
+note: No dates are given or set.
+lesson: 108
+theology: 204 205
+- War in heaven | Michael and his angels fight | Revelation 12:7-8
+- Cast to earth | He comes down with great wrath | Revelation 12:9; Revelation 12:12
+- Persecutes | He turns against the woman and her seed | Revelation 12:13-17
+- Gives power | To the beast | Revelation 13:2
+- Gathers kings | To the battle of that great day | Revelation 16:13-16
+== 36 | satan-bound | flow | Satan Bound for a Thousand Years
+label: Interpretation: a literal future kingdom (premillennial). Others read it as present
+note: The Bible gives no date for the thousand years.
+lesson: 43 108
+theology: 211
+- An angel comes down | With a key and a great chain | Revelation 20:1
+- Satan is bound | For a thousand years | Revelation 20:2
+- Shut up and sealed | That he should deceive the nations no more | Revelation 20:3
+- Christ reigns | With His saints | Revelation 20:4-6
+- Loosed a little season | After the thousand years | Revelation 20:7
+== 37 | satan-final-judgment | flow | Satan's Final Judgment
+label: Bible text; premillennial order
+note: The lake of fire was prepared for the devil and his angels.
+lesson: 108
+theology: 180 212
+- Loosed | Out of his prison | Revelation 20:7
+- Deceives | The nations are gathered to battle | Revelation 20:8
+- Fire from God | Devours them | Revelation 20:9
+- Lake of fire | Tormented for ever | Revelation 20:10
+- Prepared for him | Everlasting fire | Matthew 25:41
+== 38 | genealogy-of-jesus | tree | The Genealogy of Jesus Christ
+width: 190
+label: Bible text. That Luke gives Mary's line is a common interpretation, not stated
+note: Both lists run through David. The dashed link marks "as was supposed": Joseph was not His father by birth.
+lesson: 88 93
+theology: 37 39
+links: abraham-david david-solomon david-nathan solomon-joseph nathan-heli joseph~jesus heli~jesus
+refs: Matthew 1:1-17; Luke 3:23-38; Luke 1:32-35
+- abraham | 480 | 104 | Abraham | Matthew 1:2
+- david | 480 | 192 | David | the king
+- solomon | 250 | 280 | Solomon | royal line (Matthew)
+- nathan | 710 | 280 | Nathan | line in Luke
+- joseph | 250 | 368 | Joseph | son of Jacob
+- heli | 710 | 368 | Heli | Luke 3:23
+- jesus | 480 | 452 | Jesus Christ | born of Mary
+== 39 | birth-early-life | flow | The Birth and Childhood of Jesus
+label: Bible text. The order of some events is inferred
+note: About 6 to 4 BC. Scripture does not give the month or day of His birth.
+lesson: 93
+theology: 36 37
+- Announced | Gabriel visits Mary | Luke 1:26-38
+- Born in Bethlehem | Laid in a manger | Luke 2:4-7
+- Shepherds | Told by angels | Luke 2:8-20
+- Presented | At the temple in Jerusalem | Luke 2:22-38
+- Wise men | They come with gifts | Matthew 2:1-12
+- Egypt | Fleeing from Herod | Matthew 2:13-15
+- Nazareth | He grows there | Matthew 2:19-23
+- At twelve | Among the teachers in the temple | Luke 2:41-52
+== 40 | baptism-and-temptation | flow | Baptism and Temptation of Christ
+label: Bible text
+note: The Father, Son and Holy Spirit are all seen at the baptism.
+lesson: 93 26
+theology: 44 28
+- John preaches | Repentance in the wilderness | Matthew 3:1-6
+- Jesus is baptized | By John in Jordan | Matthew 3:13-15
+- The Spirit descends | Like a dove | Matthew 3:16
+- The Father speaks | "This is my beloved Son" | Matthew 3:17
+- Led to be tempted | Forty days in the wilderness | Matthew 4:1-2
+- Victory | By the written word | Matthew 4:3-11
+== 41 | twelve-apostles | cards | The Twelve Apostles
+label: Bible text, Matthew's list
+note: Matthias was later numbered with the eleven in place of Judas.
+lesson: 93
+theology: 41
+- Simon Peter | Fisherman | Matthew 4:18; Matthew 10:2
+- Andrew | Peter's brother | John 1:40
+- James | Son of Zebedee | Matthew 4:21
+- John | James's brother | Matthew 10:2
+- Philip | Of Bethsaida | John 1:43-44
+- Bartholomew | Listed with Philip | Matthew 10:3
+- Thomas | Doubted, then believed | John 20:28
+- Matthew | The publican | Matthew 9:9
+- James | Son of Alphaeus | Matthew 10:3
+- Lebbaeus Thaddaeus | Named in the list | Matthew 10:3
+- Simon | The Canaanite | Matthew 10:4
+- Judas Iscariot | Who betrayed Him | Matthew 10:4; Acts 1:26
+== 42 | miracles-of-jesus | cards | Major Miracles of Jesus
+label: Bible text. A selection, not all of them
+note: These signs were written that we might believe that Jesus is the Christ.
+refs: John 20:30-31
+lesson: 93
+theology: 43
+- Water to wine | At Cana | John 2:1-11
+- Nobleman's son | Healed from afar | John 4:46-54
+- Draught of fishes | Peter follows | Luke 5:4-11
+- A leper cleansed | By His touch | Mark 1:40-42
+- A paralytic | Forgiven and healed | Mark 2:3-12
+- Storm stilled | Wind and sea obey | Mark 4:35-41
+- Legion cast out | At Gadara | Mark 5:1-20
+- Jairus's daughter | Raised | Mark 5:35-42
+- Five thousand fed | Five loaves, two fishes | John 6:5-14
+- Walking on the sea | By night | Matthew 14:22-33
+- A man born blind | Receives sight | John 9:1-7
+- Lazarus | Raised after four days | John 11:38-44
+== 43 | parables-of-jesus | cards | Parables of Jesus
+label: Bible text. A selection
+note: Read each parable for its main point and the explanation Scripture gives.
+lesson: 92
+theology: 42
+- The sower | Hearing the word | Matthew 13:3-23
+- Wheat and tares | Together until harvest | Matthew 13:24-30
+- Mustard seed | Small beginning | Matthew 13:31-32
+- Pearl of great price | Its great worth | Matthew 13:45-46
+- Unmerciful servant | Forgive as forgiven | Matthew 18:23-35
+- Good Samaritan | Who is my neighbour | Luke 10:30-37
+- Rich fool | Rich toward God | Luke 12:16-21
+- Lost sheep | Joy over one sinner | Luke 15:3-7
+- Prodigal son | The father's welcome | Luke 15:11-32
+- Pharisee and publican | God be merciful to me | Luke 18:9-14
+- Ten virgins | Be ready | Matthew 25:1-13
+- The talents | Faithful service | Matthew 25:14-30
+== 44 | last-supper | flow | The Last Supper
+label: Bible text, gathered from the four Gospels
+note: The exact order of some sayings is inferred when the accounts are set side by side.
+lesson: 27 93
+theology: 145
+- The room prepared | For the passover | Luke 22:7-13
+- Feet washed | An example of humble service | John 13:4-15
+- Betrayer named | Judas goes out into the night | John 13:21-30
+- The bread | "This is my body" | Luke 22:19
+- The cup | The new testament in His blood | Luke 22:20
+- A new commandment | Love one another | John 13:34-35
+- A hymn | Then to the mount of Olives | Matthew 26:30
+== 45 | crucifixion-chronology | line | The Day of the Crucifixion
+label: Bible text. The weekday and John 19:14's "sixth hour" are explained in different ways
+note: Hours are counted Mark's way, from about sunrise.
+lesson: 93
+theology: 46 47
+- Night | Arrest | In Gethsemane | Matthew 26:36-56 | past
+- Night | Council | Before the high priest | Matthew 26:57-68 | past
+- Early | Pilate | Condemned to die | John 18:28; Matthew 27:1-26 | past
+- Third hour | Crucified | At Golgotha | Mark 15:22-25 | past
+- Sixth hour | Darkness | Until the ninth hour | Mark 15:33 | past
+- Ninth hour | He died | The veil is rent | Mark 15:34-38 | past
+- Evening | Buried | Before the sabbath | Mark 15:42-46 | past
+== 46 | resurrection-appearances | cards | Appearances of the Risen Christ
+label: Bible text. The order of some appearances is inferred
+note: He showed Himself alive by many infallible proofs, forty days.
+refs: Acts 1:3
+lesson: 93
+theology: 50 279
+- Mary Magdalene | At the tomb | John 20:11-18
+- The other women | On the way | Matthew 28:9-10
+- Two disciples | Road to Emmaus | Luke 24:13-32
+- Peter | The same day | Luke 24:34
+- The disciples | Thomas absent | John 20:19-23
+- With Thomas | Eight days later | John 20:26-29
+- Seven disciples | By the sea of Tiberias | John 21:1-14
+- The eleven | A mountain in Galilee | Matthew 28:16-20
+- Over five hundred | At once | 1 Corinthians 15:6
+- James | His brother in the Lord's family | 1 Corinthians 15:7
+- At Olivet | Before He ascended | Acts 1:4-9
+- Paul | Last of all | 1 Corinthians 15:8
+== 47 | ascension-return | flow | The Ascension and the Promised Return
+label: Bible text. That the Rapture comes before the Return to earth is interpretation
+note: This same Jesus shall so come in like manner.
+lesson: 42 93
+theology: 51 52 54
+- Commission | Witnesses to the uttermost part | Acts 1:8
+- Taken up | A cloud received Him | Acts 1:9
+- The promise | He will come in like manner | Acts 1:11
+- Seated | At the right hand of the Majesty | Hebrews 1:3
+- Interceding | He ever liveth for us | Hebrews 7:25
+- Returning | His feet shall stand on the mount of Olives | Zechariah 14:4
+== 48 | baptists-acronym | cards | B.A.P.T.I.S.T.S.
+label: Teaching acronym. A memory aid, not a Bible list
+note: Keep what Scripture teaches about each point; study every verse in its context.
+refs: 1 Thessalonians 5:21
+lesson: 120 24
+theology: 158
+- B Biblical Authority | Scripture is enough | 2 Timothy 3:16-17
+- A Autonomy | Each church under Christ | Colossians 1:18
+- P Priesthood | Of all believers | 1 Peter 2:9
+- T Two Ordinances | Baptism and the Supper | Matthew 28:19; 1 Corinthians 11:23-26
+- I Individual Soul Liberty | Each answers to God | Romans 14:12
+- S Saved Membership | Saved, then baptized | Acts 2:41
+- T Two Offices | Pastor and deacon | Philippians 1:1
+- S Separation | Of church and state | Matthew 22:21
+== 49 | church-leadership | tree | Leadership in a New Testament Church
+width: 250
+label: Teaching summary. Churches differ on the number and role of elders
+note: Christ is the head. Leaders serve and are examples, not lords.
+lesson: 24 35
+theology: 138 139 140
+links: christ-pastor pastor-deacons deacons-members
+refs: Ephesians 4:11-12; 1 Peter 5:1-4; Acts 6:3-6
+- christ | 480 | 116 | Christ the Head | Colossians 1:18
+- pastor | 480 | 220 | Pastor (bishop, elder) | 1 Timothy 3:1-7
+- deacons | 480 | 324 | Deacons | 1 Timothy 3:8-13
+- members | 480 | 428 | Every member serving | Ephesians 4:16
+== 50 | baptism-immersion | art | Baptism by Immersion
+art: baptism
+label: Teaching view: believers are baptized by immersion. Other churches practise differently
+note: Baptism follows salvation and pictures it. It does not save.
+refs: Ephesians 2:8-9; Acts 8:36-39
+lesson: 26 74
+theology: 143 144 126
+- He has believed | One who has trusted Christ comes to be baptized | Acts 2:41
+- Buried with Him | Under the water: His death and burial | Romans 6:3-4
+- Raised to walk | In newness of life | Colossians 2:12
+== 51 | lords-supper | cards | The Lord's Supper
+label: Teaching view: a memorial, not a repeated sacrifice. Others teach a change in the bread and cup
+note: Come remembering, examining yourself, and looking for His return.
+lesson: 27
+theology: 145
+- The bread | His body given for us | 1 Corinthians 11:23-24
+- The cup | The new testament in His blood | 1 Corinthians 11:25
+- Remember | "In remembrance of me" | 1 Corinthians 11:25
+- Proclaim | His death till He come | 1 Corinthians 11:26
+- Examine | Let a man examine himself | 1 Corinthians 11:28
+- Once offered | His sacrifice is not repeated | Hebrews 10:10
+== 52 | membership-fellowship | cards | Church Membership and Fellowship
+label: Bible text with teaching summary
+note: Believers are joined to one another, not only to a building or a name.
+lesson: 25 31
+theology: 137 150
+- Saved and baptized | Then added | Acts 2:41; Acts 2:47
+- Steadfast | Doctrine, fellowship, bread, prayers | Acts 2:42
+- Assembling | Forsake it not | Hebrews 10:24-25
+- One body | Every member needed | 1 Corinthians 12:12-27
+- Burden bearing | Fulfil the law of Christ | Galatians 6:2
+- Care and correction | Go to your brother | Matthew 18:15-17
+== 53 | spiritual-gifts | table | Spiritual Gifts
+cols: List | Gifts named | Purpose given there
+label: Bible text. Which gifts continue today is debated
+note: Gifts are given by the Spirit as He wills, to profit the body, and are used in love.
+lesson: 35
+theology: 67
+- Romans 12:6-8 | Prophecy, ministry, teaching, exhortation, giving, ruling, mercy | Romans 12:4-5
+- 1 Corinthians 12:8-10 | Wisdom, knowledge, faith, healing, miracles, prophecy, discerning, tongues | 1 Corinthians 12:7
+- 1 Corinthians 12:28 | Apostles, prophets, teachers, miracles, healings, helps, governments | 1 Corinthians 12:25
+- Ephesians 4:11 | Apostles, prophets, evangelists, pastors and teachers | Ephesians 4:12
+== 54 | apostolic-signs | line | Signs in the New Testament
+label: The events are Bible text. That sign gifts ceased with the apostles is interpretation
+note: Signs confirmed the word as it was first preached.
+lesson: 116
+theology: 67
+- Commission | Signs promised | Following them that believe | Mark 16:17-20 | past
+- Pentecost | Tongues | Jews hear their own languages | Acts 2:1-11 | past
+- Jerusalem | Healings | By the apostles' hands | Acts 5:12-16 | past
+- Samaria | Miracles | Philip preaches Christ | Acts 8:6-7 | past
+- Ephesus | Special miracles | By Paul's hands | Acts 19:11-12 | past
+- Looking back | Confirmed | By them that heard Him | Hebrews 2:3-4 | past
+- Later | Sickness remains | Trophimus left sick | 2 Timothy 4:20 | past
+== 55 | tongues-and-languages | table | Tongues in the New Testament
+cols: Where | What happened | Scripture
+label: Bible text. The view that tongues were real human languages is followed here
+note: At Pentecost the hearers named their own languages. Paul requires interpretation and order.
+lesson: 117 77
+theology: 67 64
+- Jerusalem | Men from many nations heard in their own tongue | Acts 2:4-11
+- Caesarea | Gentiles spoke with tongues and magnified God | Acts 10:44-46
+- Ephesus | Disciples of John spoke and prophesied | Acts 19:1-6
+- Corinth | Order: at most three, one at a time, with an interpreter | 1 Corinthians 14:27-28
+- Purpose | A sign to them that believe not | 1 Corinthians 14:22
+== 56 | tulip | table | TULIP: Calvinism Compared
+cols: Point | Calvinists teach | This study holds
+label: Comparison. Weigh each point from the passages, not the name
+note: Calvinists are brothers who differ. Their view is stated first, with verses they offer.
+lesson: 113 82
+theology: 116 121
+- Total Depravity | Sin reaches every part; faith needs God's renewing first | Man cannot save himself, yet hears, is convicted, and may believe
+- Unconditional Election | God chose persons, not for foreseen faith | Election in Christ, according to foreknowledge
+- Limited Atonement | Christ died to save the elect | Christ died for the whole world
+- Irresistible Grace | The inward call surely brings the elect | Grace draws, and can be resisted
+- Perseverance | The regenerate are kept and continue | Eternal security of every believer
+- Verses | Ephesians 2:1-3; Ephesians 1:4-5; John 10:11 | 1 John 2:2; Acts 7:51; John 5:24
+== 57 | election-foreknowledge | flow | Election and Foreknowledge
+label: Interpretation. Christians differ on how these fit together
+note: Scripture teaches both God's choosing and man's duty to believe.
+lesson: 114
+theology: 116 117
+- Foreknowledge | Elect according to the foreknowledge of God | 1 Peter 1:2
+- In Christ | Chosen in Him | Ephesians 1:4
+- Predestinated | To be conformed to His Son | Romans 8:29-30
+- God's desire | Will have all men to be saved | 1 Timothy 2:3-4
+- Whosoever | Believeth shall not perish | John 3:16
+- Come | Whosoever will, let him take | Revelation 22:17
+== 58 | tabernacle-complete | art | The Way In: the Tabernacle and Its Furniture
+art: tabernacle
+label: Schematic. Order from the gate inward; not to scale
+note: The court was 100 by 50 cubits. The pictures show the items simply, not as exact copies.
+refs: Exodus 27:18
+lesson: 129
+theology: 146
+- Gate | One way in, on the east | Exodus 27:16
+- Altar | Burnt offering | Exodus 27:1-8
+- Laver | Washing | Exodus 30:18-21
+- Table | Shewbread | Exodus 25:23-30
+- Lampstand | Seven lamps | Exodus 25:31-37
+- Incense altar | Before the veil | Exodus 30:1-8
+- Veil | Divides the holy from the most holy | Exodus 26:31-33
+- Ark | With the mercy seat | Exodus 25:10-22
+== 59 | outer-court | art | The Outer Court
+art: furniture
+keys: gate altar laver
+label: Schematic drawing
+note: Here the sinner came with a sacrifice and the priests washed before serving.
+lesson: 129
+- The gate | Hanging of blue, purple, scarlet and fine linen | Exodus 27:16
+- Altar of burnt offering | Wood overlaid with brass, with four horns | Exodus 27:1-8
+- The laver | Of brass, between the altar and the tent | Exodus 30:18-21
+== 60 | holy-place | art | The Holy Place
+art: furniture
+keys: table lampstand incense
+label: Schematic drawing
+note: Only the priests entered. The table stood north and the lampstand south.
+refs: Exodus 26:35
+lesson: 129
+- Table of shewbread | Twelve cakes before the LORD | Leviticus 24:5-8
+- Lampstand | One piece of pure gold, seven lamps | Exodus 25:31-37
+- Altar of incense | Sweet incense morning and evening | Exodus 30:7-8
+== 61 | most-holy-place | art | The Most Holy Place
+art: furniture
+keys: veil ark
+label: Schematic drawing. The exact form of the cherubim is not described
+note: Only the high priest entered, once a year, with blood.
+refs: Hebrews 9:7
+lesson: 129
+- The veil | Blue, purple, scarlet and fine linen with cherubims | Exodus 26:31-33
+- Ark and mercy seat | The testimony inside; cherubims above; God met Moses there | Exodus 25:16-22; Hebrews 9:4-5
+== 62 | day-of-atonement | flow | The High Priest on the Day of Atonement
+label: Bible text
+note: It was done once a year. Christ entered once for all.
+refs: Hebrews 9:12
+lesson: 129 100
+theology: 109 110
+- Washes | And puts on holy linen | Leviticus 16:4
+- For himself | A bullock for his own sin | Leviticus 16:6; Leviticus 16:11
+- Incense | A cloud covers the mercy seat | Leviticus 16:12-13
+- Two goats | Lots are cast | Leviticus 16:7-10
+- Blood within | Sprinkled on the mercy seat | Leviticus 16:14-15
+- Scapegoat | Sins confessed; it is sent away | Leviticus 16:20-22
+- Once a year | An everlasting statute for Israel | Leviticus 16:34
+== 63 | tabernacle-christ | table | The Tabernacle and Christ
+cols: In the tabernacle | In Christ | Scripture
+label: Hebrews 9 teaches the fulfilment. Some item-by-item matches are traditional teaching
+note: The tabernacle was a figure; Christ is the substance.
+refs: Hebrews 9:8-12
+lesson: 129
+theology: 45
+- One gate | He is the door | John 10:9
+- Altar and sacrifice | Offered once for all | Hebrews 10:10
+- Laver | The washing of regeneration | Titus 3:5
+- Lampstand | The light of the world | John 8:12
+- Shewbread | The bread of life | John 6:35
+- Incense | He ever liveth to intercede | Hebrews 7:25
+- Veil | A new and living way | Hebrews 10:19-20
+- Mercy seat | Set forth as a propitiation | Romans 3:25
+== 64 | psalms-hymns-songs | table | Psalms, Hymns and Spiritual Songs
+cols: Word | A common description | Note
+label: Teaching distinction. Scripture does not sharply define the three
+note: All are to teach, admonish and give thanks to the Lord from the heart.
+refs: Ephesians 5:19; Colossians 3:16
+lesson: 76 123
+theology: 146
+- Psalms | Songs from the book of Psalms | Luke 20:42
+- Hymns | Songs of praise to God and Christ | Matthew 26:30
+- Spiritual songs | Songs of spiritual experience and truth | Revelation 5:9
+== 65 | bible-instruments | art | Instruments Named in the Bible
+art: instruments
+label: Illustrative shapes. The ancient forms are not exactly known
+note: Churches differ on using instruments today.
+lesson: 76 125
+theology: 146
+- Harp | Jubal's line; David played | Genesis 4:21; 1 Samuel 16:23
+- Psaltery | A stringed instrument | Psalm 33:2; Psalm 150:3
+- Trumpet | For calling and feasts | Numbers 10:2; Psalm 150:3
+- Timbrel | A hand drum | Exodus 15:20; Psalm 150:4
+- Cymbals | Loud and high sounding | Psalm 150:5; 1 Chronicles 15:19
+- Pipe | A wind instrument | 1 Samuel 10:5; Psalm 150:4
+== 66 | praise-and-worship | table | Praise and Worship
+cols: | Praise | Worship
+label: Teaching distinction. The two overlap in Scripture
+note: Worship is bowing the heart and life to God; praise speaks of His worth and works.
+lesson: 127
+theology: 146
+- Chief idea | Speaking well of God | Bowing before God
+- Often heard as | Thanks, singing, telling His works | Reverence, surrender, obedience
+- How | With the fruit of the lips | In spirit and in truth
+- Scripture | Psalm 150:6; Hebrews 13:15 | Psalm 95:6; John 4:23-24; Romans 12:1
+== 67 | congregational-singing | cards | Congregational Singing
+label: Bible text
+note: Singing is for the whole church, with understanding and grace in the heart.
+lesson: 122 76
+theology: 146
+- Teach one another | With the word dwelling richly | Colossians 3:16
+- From the heart | Making melody to the Lord | Ephesians 5:19
+- With understanding | Spirit and mind together | 1 Corinthians 14:15
+- With joy | Come before the LORD | Psalm 95:1-2
+- In trouble | Paul and Silas at midnight | Acts 16:25
+- With the Lord | They sang an hymn | Matthew 26:30
+== 68 | seventy-weeks | scene | Daniel's Seventy Weeks
+scene: weeks
+label: Interpretation: a gap before the last week (dispensational). Other views exist
+note: The 444 BC starting date and AD 33 follow one common calculation.
+lesson: 41 daniel
+theology: 203
+- Seventy weeks | Determined upon Daniel's people and holy city | Daniel 9:24
+- 7 and 62 weeks | From the commandment unto Messiah | Daniel 9:25
+- Cut off | Messiah, but not for himself | Daniel 9:26
+- One week | A covenant broken in the midst | Daniel 9:27
+== 69 | four-kingdoms | scene | Daniel's Four Kingdoms
+scene: statue
+label: Daniel names Babylon, Media-Persia and Greece. That the fourth is Rome is interpretation
+note: The stone is God's kingdom, which shall never be destroyed.
+lesson: 41
+theology: 191
+- Gold | Babylon | Daniel 2:37-38
+- Silver | Media and Persia | Daniel 5:28; Daniel 8:20
+- Brass | Greece | Daniel 2:39; Daniel 8:21
+- Iron and clay | The fourth kingdom | Daniel 2:40-43
+- The stone | The kingdom of God | Daniel 2:44-45
+== 70 | rapture | scene | The Rapture
+scene: rapture
+label: Dispensational interpretation: before the Tribulation. Others place it differently
+note: No one knows the day. Comfort one another with these words.
+refs: 1 Thessalonians 4:18
+lesson: 38
+theology: 198 199
+- The Lord descends | With a shout and the trump of God | 1 Thessalonians 4:16
+- The dead rise | The dead in Christ first | 1 Thessalonians 4:16
+- Caught up | To meet the Lord in the air | 1 Thessalonians 4:17
+- Changed | In the twinkling of an eye | 1 Corinthians 15:51-52
+== 71 | tribulation-chronology | line | The Tribulation in Order
+label: Dispensational interpretation of the order. No dates are set
+note: The seals, trumpets and vials may overlap; teachers arrange them differently.
+lesson: 40
+theology: 204
+- Beginning | Covenant | For one week | Daniel 9:27 | future
+- First half | Seals | Opened by the Lamb | Revelation 6:1-8 | future
+- Midst | Abomination | Sacrifice made to cease | Daniel 9:27; Matthew 24:15 | future
+- Second half | Great tribulation | Such as never was | Matthew 24:21 | future
+- Judgments | Trumpets and vials | God's wrath | Revelation 8:6; Revelation 16:1 | future
+- End | Armageddon | Kings gathered | Revelation 16:14-16 | future
+- After | Christ appears | In power and glory | Matthew 24:29-30 | future
+== 72 | antichrist | flow | The Antichrist
+label: Interpretation: a future person (futurist). Other views exist
+note: We do not name any living person.
+refs: 1 John 2:18
+lesson: 40
+theology: 205 206 207
+- Revealed | The man of sin | 2 Thessalonians 2:3-4
+- Covenant | Confirmed for one week | Daniel 9:27
+- The beast | Given power and authority | Revelation 13:1-8
+- False prophet | Makes the earth worship him | Revelation 13:11-15
+- The mark | Required to buy or sell | Revelation 13:16-18
+- Destroyed | At Christ's coming | 2 Thessalonians 2:8; Revelation 19:20
+== 73 | second-coming | scene | The Second Coming
+scene: coming
+label: Bible text; that it follows the Tribulation and precedes the kingdom is premillennial teaching
+note: Every eye shall see Him.
+lesson: 42
+theology: 210 209
+- He comes | With power and great glory | Matthew 24:30
+- With His saints | The armies of heaven follow | Revelation 19:14; Jude 1:14
+- Every eye | Shall see Him | Revelation 1:7
+- Judgment | On the beast and the armies | Revelation 19:19-21
+== 74 | millennial-kingdom | scene | The Millennial Kingdom
+scene: millennium
+label: Interpretation: a literal kingdom (premillennial). Others read it as present
+note: A thousand years are named; no date is given.
+lesson: 43
+theology: 211 225
+- A thousand years | Saints reign with Christ | Revelation 20:4-6
+- Satan bound | He deceives no more | Revelation 20:1-3
+- Peace | Nations learn war no more | Isaiah 2:4
+- From Jerusalem | The LORD shall be king over all | Zechariah 14:9
+== 75 | great-white-throne | scene | The Great White Throne Judgment
+scene: whitethrone
+label: Bible text
+note: Whoever trusts Christ now will not come into condemnation.
+refs: John 5:24
+lesson: 14 43
+theology: 213
+- The throne | Earth and heaven flee away | Revelation 20:11
+- Books opened | The dead judged by their works | Revelation 20:12
+- All raised | Sea, death and hell give up the dead | Revelation 20:13
+- Second death | Not found in the book of life | Revelation 20:14-15
+== 76 | new-heaven-earth | scene | The New Heaven and the New Earth
+scene: newjerusalem
+label: Bible text
+note: God Himself will be with His people.
+lesson: 13
+theology: 215 216 217
+- All things new | The first heaven and earth passed away | Revelation 21:1
+- The holy city | New Jerusalem comes down | Revelation 21:2
+- No more death | Nor sorrow, crying or pain | Revelation 21:4
+- River and tree | Of life, for ever | Revelation 22:1-5
+== 77 | prophetic-overview | line | The Prophetic Overview
+label: Dispensational, premillennial, pretribulational outline. No date is set
+note: The order is an interpretation; the lengths of time named are seven years and a thousand years.
+lesson: 37
+theology: 191 236
+- Now | Church age | Gospel to all nations | Matthew 28:19-20 | present
+- Next | Rapture | Believers caught up | 1 Thessalonians 4:16-17 | future
+- 7 years | Tribulation | Jacob's trouble | Jeremiah 30:7 | future
+- Then | Return | Christ comes in glory | Revelation 19:11-16 | future
+- 1,000 years | Kingdom | Christ reigns | Revelation 20:4-6 | future
+- After | Judgment | The great white throne | Revelation 20:11-15 | future
+- Forever | New creation | God with His people | Revelation 21:1-4 | future

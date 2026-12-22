@@ -1,0 +1,36 @@
+{
+ "js/presentation.js": [
+  [
+   "  const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();\n  const isLesson=()=>/^#\\/study\\/(theo|visuals|lesson(?!\\/comparative|\\/bible-notes(?:\\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\\//.test(location.hash)||/^#\\/study\\/(?:lesson\\/)?comparative\\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);\n  const stop=()=>{clearInterval(timer);timer=0;};\n",
+   "  const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();\n  const isLesson=()=>/^#\\/study\\/(theo|lesson(?!\\/comparative|\\/bible-notes(?:\\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\\//.test(location.hash)||/^#\\/study\\/(?:lesson\\/)?comparative\\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);\n  const stop=()=>{clearInterval(timer);timer=0;};\n"
+  ],
+  [
+   "    let heading=title;\n    const graphics=typeof LessonFigures!=='undefined'?LessonFigures.selector:'';\n    const draw=el=>result.push(...LessonFigures.slides(el,heading,source(),slide=>fits(slide,title)));\n    const container=page;\n    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2'+(graphics&&','+graphics))];\n    for(const el of sections){\n",
+   "    let heading=title;\n    const container=page;\n    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2')];\n    for(const el of sections){\n"
+  ],
+  [
+   "        for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));\n        if(graphics)el.querySelectorAll(graphics).forEach(draw);\n        // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.\n",
+   "        for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));\n        // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.\n"
+  ],
+  [
+   "        await scripture(el);\n      }else if(graphics&&el.matches(graphics)){\n        draw(el);\n      }else if(el.matches('p')){\n",
+   "        await scripture(el);\n      }else if(el.matches('p')){\n"
+  ],
+  [
+   "  }\n  const body=(slide,heading)=>'<div class=\"presentation-lesson-title\">'+esc(heading)+'</div>'+\n    '<h2 class=\"presentation-topic\">'+esc(slide.title)+'</h2><div class=\"presentation-body\">'+slide.html+'</div>';\n  // Measures a table slide on the real page, then puts the page back. No frame is painted in between.\n  function fits(slide,heading){\n    const keep=paper.innerHTML;paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,heading);\n    const ok=paper.scrollHeight<=paper.clientHeight+1;\n    paper.innerHTML=keep;delete paper.dataset.kind;return ok;\n  }\n  // A single row that is still too tall gets smaller letters; it is never cut off.\n  function shrink(){\n    const box=paper.querySelector('.presentation-body');if(!box||paper.dataset.kind!=='table')return;\n    box.style.fontSize='';\n    for(let size=parseFloat(getComputedStyle(box).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>18;)box.style.fontSize=(size-=2)+'px';\n  }\n  function show(){\n",
+   "  }\n  function show(){\n"
+  ],
+  [
+   "    paper.classList.toggle('presentation-opening',opening);\n    paper.dataset.kind=slide.kind;\n    paper.innerHTML=opening\n      ? '<div class=\"presentation-centered\"><h1>'+esc(slide.title)+'</h1></div>'\n      : body(slide,lessonTitle);\n    shrink();\n    paper.translate=!(slide.ref||hymnDeck);\n",
+   "    paper.classList.toggle('presentation-opening',opening);\n    paper.innerHTML=opening\n      ? '<div class=\"presentation-centered\"><h1>'+esc(slide.title)+'</h1></div>'\n      : '<div class=\"presentation-lesson-title\">'+esc(lessonTitle)+'</div>'+\n        '<h2 class=\"presentation-topic\">'+esc(slide.title)+'</h2><div class=\"presentation-body\">'+slide.html+'</div>';\n    paper.translate=!(slide.ref||hymnDeck);\n"
+  ],
+  [
+   "  function preparing(message){\n    loading=true;stop();delete paper.dataset.kind;paper.textContent=message;label.textContent='';\n    paper.classList.remove('presentation-opening');\n",
+   "  function preparing(message){\n    loading=true;stop();paper.textContent=message;label.textContent='';\n    paper.classList.remove('presentation-opening');\n"
+  ],
+  [
+   "    document.body.append(back);\n    addEventListener('resize',()=>{if(visible()&&!loading)shrink();});\n    root.onclick=e=>{\n      const a=e.target.closest('a[href^=\"#\"]');\n      if(a){e.preventDefault();e.stopPropagation();if(a.dataset.tl)TL.goto=a.dataset.tl;close(true);location.hash=a.getAttribute('href');return;}\n      const b=e.target.closest('button');if(!b)return;\n",
+   "    document.body.append(back);\n    root.onclick=e=>{\n      const b=e.target.closest('button');if(!b)return;\n"
+  ]
+ ]
+}

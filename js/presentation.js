@@ -69,7 +69,7 @@ const PresentationSlides = (() => {
 const Presentation = (() => {
   let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
-  const isLesson=()=>/^#\/study\/(theo|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);
+  const isLesson=()=>/^#\/study\/(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
   const textOnly=el=>el.textContent.replace(/\s+/g,' ').trim();
@@ -89,8 +89,10 @@ const Presentation = (() => {
     };
     // Walk semantic sections once. Never collect nested headings and paragraphs twice.
     let heading=title;
+    const graphics=typeof LessonFigures!=='undefined'?LessonFigures.selector:'';
+    const draw=el=>result.push(...LessonFigures.slides(el,heading,source(),slide=>fits(slide,title)));
     const container=page;
-    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2')];
+    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2'+(graphics&&','+graphics))];
     for(const el of sections){
       if(el.closest('.lpt')&&el!==el.closest('.lpt'))continue;
       if(el.closest('.quote')&&el!==el.closest('.quote'))continue;
@@ -103,6 +105,7 @@ const Presentation = (() => {
         const h=textOnly(el.querySelector('h2,h3')||el);
         if(h){heading=h;result.push(PresentationSlides.opening('section',h,source()));}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
+        if(graphics)el.querySelectorAll(graphics).forEach(draw);
         // Comparison rows of the comparative studies: teaching, Biblical Truth — Rightly Divided, then the KJV passages.
         for(const row of el.querySelectorAll('.cmp-table tbody tr')){
           for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
@@ -124,6 +127,8 @@ const Presentation = (() => {
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
       }else if(el.matches('.quote')){
         await scripture(el);
+      }else if(graphics&&el.matches(graphics)){
+        draw(el);
       }else if(el.matches('p')){
         if(el.closest('.quote,.lpt,.wcard,.mis'))continue;
         emit(heading,textOnly(el));
@@ -143,15 +148,30 @@ const Presentation = (() => {
     }
     return {title:'Chronological Gospel Harmony',slides:nextSlides};
   }
+  const body=(slide,heading)=>'<div class="presentation-lesson-title">'+esc(heading)+'</div>'+
+    '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
+  // Measures a table slide on the real page, then puts the page back. No frame is painted in between.
+  function fits(slide,heading){
+    const keep=paper.innerHTML;paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,heading);
+    const ok=paper.scrollHeight<=paper.clientHeight+1;
+    paper.innerHTML=keep;delete paper.dataset.kind;return ok;
+  }
+  // A single row that is still too tall gets smaller letters; it is never cut off.
+  function shrink(){
+    const box=paper.querySelector('.presentation-body');if(!box||paper.dataset.kind!=='table')return;
+    box.style.fontSize='';
+    for(let size=parseFloat(getComputedStyle(box).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>18;)box.style.fontSize=(size-=2)+'px';
+  }
   function show(){
     if(loading||!slides.length)return;
     const slide=slides[index];
     const opening=slide.kind==='title'||slide.kind==='section';
     paper.classList.toggle('presentation-opening',opening);
+    paper.dataset.kind=slide.kind;
     paper.innerHTML=opening
       ? '<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1></div>'
-      : '<div class="presentation-lesson-title">'+esc(lessonTitle)+'</div>'+
-        '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
+      : body(slide,lessonTitle);
+    shrink();
     paper.translate=!(slide.ref||hymnDeck);
     paper.scrollTop=0;
     label.textContent=(index+1)+' / '+slides.length;
@@ -176,7 +196,7 @@ const Presentation = (() => {
     document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);
   }
   function preparing(message){
-    loading=true;stop();paper.textContent=message;label.textContent='';
+    loading=true;stop();delete paper.dataset.kind;paper.textContent=message;label.textContent='';
     paper.classList.remove('presentation-opening');
     for(const action of ['prev','next','play'])root.querySelector('[data-present-'+action+']').disabled=true;
     root.querySelector('[data-present-play]').textContent='Play';
@@ -245,7 +265,10 @@ const Presentation = (() => {
     const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
     const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');show();};
     document.body.append(back);
+    addEventListener('resize',()=>{if(visible()&&!loading)shrink();});
     root.onclick=e=>{
+      const a=e.target.closest('a[href^="#"]');
+      if(a){e.preventDefault();e.stopPropagation();if(a.dataset.tl)TL.goto=a.dataset.tl;close(true);location.hash=a.getAttribute('href');return;}
       const b=e.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-present-lock-hymn')){const lock=hymnLock;close();hymnLock=null;hymnDeck=null;lock?.();return;}
       if(b.hasAttribute('data-present-close'))close();

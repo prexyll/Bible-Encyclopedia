@@ -48,7 +48,8 @@ const TeachingReader = (() => {
   }
   function fragment(node,start,end){
     const clone=node.cloneNode(false);if(clone.nodeType!==1)return node.cloneNode(true);
-    if(node.tagName==='SVG')return node.cloneNode(true);
+    if(node.localName==='svg')return node.cloneNode(true);
+    if(node.localName==='table'&&typeof LessonFigures!=='undefined')return LessonFigures.tableRows(node,start,end);
     const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),texts=[];let text;while(text=walker.nextNode())texts.push(text);
     if(!texts.length)return node.cloneNode(true);
     const range=document.createRange();
@@ -118,20 +119,21 @@ const TeachingReader = (() => {
       const block=blocks[i],length=block.node.textContent.length;
       if((mode==='verse'||mode==='section'&&group!==null&&group!==block.section)&&parts.length)flush();group=block.section;
       let start=0;
-      if(!length||block.node.tagName==='SVG'||block.node.tagName==='IMG'){const graphic=copy(block);graphic.style.maxHeight=height+'px';graphic.style.maxWidth='100%';measure.append(graphic);if(!fits()&&parts.length){graphic.remove();flush();measure.append(graphic);}parts.push({anchor:{block:i,start:0,key:block.key},end:length});continue;}
+      const table=block.node.localName==='table'&&typeof LessonFigures!=='undefined';
+      if(!length||block.node.localName==='svg'||block.node.localName==='img'){const graphic=copy(block);graphic.style.maxHeight=height+'px';graphic.style.maxWidth='100%';measure.append(graphic);if(!fits()&&parts.length){graphic.remove();flush();measure.append(graphic);}parts.push({anchor:{block:i,start:0,key:block.key},end:length});continue;}
       while(start<length){
         let whole=copy(block,start,length);measure.append(whole);
         if(fits()){parts.push({anchor:{block:i,start,key:block.key},end:length});break;}
         whole.remove();
         const alone=copy(block,start,length);const saved=[...measure.childNodes];measure.replaceChildren(alone);const wholeFitsAlone=fits();measure.replaceChildren(...saved);
         if(parts.length&&wholeFitsAlone){flush();continue;}
-        let ends=[...block.node.textContent.slice(start).matchAll(/\S+\s*|\s+/gu)].map(m=>start+m.index+m[0].length);
+        let ends=table?LessonFigures.rowEnds(block.node).filter(e=>e>start):[...block.node.textContent.slice(start).matchAll(/\S+\s*|\s+/gu)].map(m=>start+m.index+m[0].length);
         if(!ends.length)ends=[length];
         let lo=0,hi=ends.length-1,best=-1;
         while(lo<=hi){const mid=(lo+hi)>>1,test=copy(block,start,ends[mid]);measure.append(test);const yes=fits();test.remove();if(yes){best=mid;lo=mid+1;}else hi=mid-1;}
         if(best<0&&parts.length){flush();continue;}
         let end=best>=0?ends[best]:ends[0];
-        if(best<0&&end-start>1){
+        if(best<0&&end-start>1&&!table){
           // A word can itself wrap across several lines. Split at Unicode character boundaries.
           const cuts=[];let at=start;for(const part of (typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(block.node.textContent.slice(start,end))].map(s=>s.segment):Array.from(block.node.textContent.slice(start,end)))){at+=part.length;cuts.push(at);}
           lo=0;hi=cuts.length-1;let cut=-1;while(lo<=hi){const mid=(lo+hi)>>1,test=copy(block,start,cuts[mid]);measure.append(test);const yes=fits();test.remove();if(yes){cut=mid;lo=mid+1;}else hi=mid-1;}

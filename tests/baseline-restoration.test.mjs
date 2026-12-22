@@ -15,6 +15,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/survey.js','js/trail.js',
   // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.
   'db/curriculum.txt','data/curriculum-lessons.js','js/curriculum.js',
+  // v191 (owner request 2026-12-22): teaching drawings, and diagrams on slides.
+  'js/lesson-figures.js','js/visuals.js','js/visual-art.js','data/visuals.js','db/visuals.txt',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.

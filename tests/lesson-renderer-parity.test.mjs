@@ -46,6 +46,10 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   // to its original equivalent; all lesson content remains byte-for-byte compared.
   // Lessons 103 and up add only these to the earlier 102: related-study links, and a Next button on lesson 102.
   const normalizeStudyMenu = html => html
+    // Art numbers its gradients in drawing order, so a scene reused in a drawing shifts later numbers.
+    .replace(/(id="|url\(#)([a-z])\d+/g, '$1$2')
+    // v191 (owner request 2026-12-22): teaching drawings are added to lesson pages; all earlier HTML must still match.
+    .replace(/<section class="fot-visuals">[\s\S]*?<\/section>/g, '')
     .replace(/<h2>Related study<\/h2><div class="row">[\s\S]*?<\/div>/, '')
     .replace(/<a class="btn" href="#\/study\/lesson\/103">[^<]*<\/a>/, '')
     .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')

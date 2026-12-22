@@ -33,7 +33,7 @@ function theoLesson(r, quotes = LessonView.passages) {
     <h2>Old Testament references</h2><div>${refChips(r.ot)}</div><h2>New Testament references</h2><div>${refChips(r.nt)}</div>
     <h2>Bible examples and history</h2><p>${linkify(r.ex)}</p>
     <h2>Common misunderstandings</h2>${r.x.map(x => `<div class="mis"><p><b>Wrong:</b> ${linkify(x[0])}</p><p><b>The Bible:</b> ${linkify(x[1])}</p>${quotes(x[2].map(parseRef).filter(Boolean))}</div>`).join('')}
-    <h2>Practical application</h2><p>${linkify(r.app)}</p><h2>Conclusion</h2><p class="lead">${linkify(r.end)}</p>
+    ${typeof FOTVisuals !== 'undefined' ? FOTVisuals.section('theology', r.n) : ''}<h2>Practical application</h2><p>${linkify(r.app)}</p><h2>Conclusion</h2><p class="lead">${linkify(r.end)}</p>
     <h2>Related</h2>${see.map(theoChip).join('')}${soon ? `<span class="hint"> ${soon} more coming</span>` : ''}${les.length ? `<div>${les.map(lChip).join('')}</div>` : ''}
     ${LessonView.navigation(prev && {href:'#/study/theo/'+prev.n,label:'← '+prev.n}, next && {href:'#/study/theo/'+next.n,label:next.n+' →'})}`;
 }

@@ -13,7 +13,7 @@ const Teaching = (() => {
   const view = () => document.getElementById('view');
   const hash = () => location.hash || '#/time';
   const text = i => (labels[LANG] || labels.en)[i];
-  const isLesson = h => /^#\/study\/(theo|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$)|story|term|name)\/[^/]+/.test(h) || /^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(h) || /^#\/(?:study\/)?(?:bc-ad|bible-history)\/\d+$/.test(h) || /^#\/calendar-lessons\/\d+$/.test(h);
+  const isLesson = h => /^#\/study\/(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$)|story|term|name)\/[^/]+/.test(h) || /^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(h) || /^#\/(?:study\/)?(?:bc-ad|bible-history)\/\d+$/.test(h) || /^#\/calendar-lessons\/\d+$/.test(h);
   const nativeZoom = () => document.body.dataset.view === 'time' ? ['zi','zo','zr'] : document.body.dataset.view === 'map' ? ['mi','mo',null] : null;
   function pathOf(el) {
     if (el.id) return '#' + CSS.escape(el.id);
