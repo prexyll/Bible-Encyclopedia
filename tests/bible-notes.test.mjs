@@ -20,6 +20,9 @@ test('the Bible reader and Lessons read the same records; no page asks for a fil
   assert.ok(read('index.html').split('<template id="later">')[1].includes('js/bible-notes.js')); assert.match(read('sw.js'), /'bible-notes'/);
   for (const n of approved) assert.ok(!page.includes(n.explanation.slice(0, 40)), 'no second copy of ' + n.id);
   assert.doesNotMatch(page, /type="file"|indexedDB|localStorage|fetch\(/);
+  const study = read('js/study.js');
+  assert.doesNotMatch(study, /\['notes',|#\/study\/notes/, 'no Bible Notes page or menu entry beside Lessons');
+  assert.match(study, /tab === 'notes'\) \{ location\.replace\('#\/study\/lesson\/bible-notes'\)/, 'old links open Lessons');
   for (const f of git('ls-files', 'js', 'index.html', 'sw.js')) assert.doesNotMatch(read(f), /PrivateNotes|private-notes|Private-Bible-Notes/, f);
 });
 test('private notes files never enter the repository', () => {

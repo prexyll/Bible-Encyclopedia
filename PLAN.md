@@ -5,7 +5,7 @@ Branch `claude/fot-bible-study-notes`, from main `b27f945`. For owner review; do
 - Schema v22 (`tools/fot_owner_notes_v22.sql`) adds four notes the owner approved: divorce and remarriage, capital punishment, three days and three nights (Wednesday view), and the two kingdom names. Each names the other view.
 - Bible: the verse panel shows its notes, and links to notes on other passages that use the verse. A chapter with notes has a "Bible Study Notes" button that opens the same panel.
 - Study > Lessons > Bible Study Notes: 70 notes (66 enriched, 4 new) by part of the Bible, with search, book and topic filters and four sort orders. Each note opens in the lesson renderer, so Teaching Mode and Presentation Mode work. Code: `js/bible-notes.js`.
-- Older `#/study/notes` and `#/study/notes/<page>` links open the list.
+- There is no separate Study > Bible Notes page. The list is part of Lessons at `#/study/lesson/bible-notes[/part or note]`; older `#/study/notes...` links forward there.
 
 # Remaining browser-app work - v172 review (2026-12-22)
 

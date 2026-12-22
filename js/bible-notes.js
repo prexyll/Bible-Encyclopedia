@@ -1,6 +1,6 @@
 // Bible Study Notes inside Lessons. The Bible reader and these pages show the same PASSAGE_NOTES records; nothing is copied.
 const BibleNotes = (() => {
-  const HOME = '#/study/notes', SIZE = 20;
+  const HOME = '#/study/lesson/bible-notes', SIZE = 20;
   const PARTS = [['law', 'The Law', 1, 5], ['history', 'Old Testament history', 6, 17], ['wisdom', 'Poetry and wisdom', 18, 22], ['prophets', 'The Prophets', 23, 39], ['gospels', 'The Gospels and Acts', 40, 44], ['letters', 'The Letters', 45, 65], ['revelation', 'Revelation', 66, 66]];
   const count = n => n + (n === 1 ? ' note' : ' notes');
   let list = null;
@@ -18,7 +18,6 @@ const BibleNotes = (() => {
   function view(el, [id = '']) {
     const part = PARTS.find(p => p[0] === id);
     if (part) { el.innerHTML = `<div class="page wide">${LessonView.crumb(HOME, 'Bible Study Notes')}<h1>Bible Study Notes: ${esc(part[1])}</h1><p class="lead">${count(inPart(part).length)}, in Bible order.</p>${byBook(inPart(part))}</div>`; return; }
-    if (id) { location.replace(HOME); return; } // older page links
     const books = [...new Set(all().map(x => x.at.b))], topics = [...new Set(all().map(x => x.n.topic))].sort((a, b) => a.localeCompare(b));
     el.innerHTML = `<div class="page wide">${LessonView.crumb('#/study/lesson', 'Lessons')}<h1>Bible Study Notes</h1>
       <p class="lead">${all().length} short notes explain Bible passages. The same notes open in the Bible when you tap a verse.</p>
@@ -51,6 +50,8 @@ const BibleNotes = (() => {
     pages.addEventListener('click', e => { const b = e.target.closest('button[data-page]'); if (!b || b.disabled) return; page += +b.dataset.page; draw(); status.scrollIntoView({ block: 'nearest' }); });
     draw();
   }
+  // #/study/lesson/bible-notes[/part of the Bible or note]
+  const open = (el, id = '') => !id || PARTS.some(p => p[0] === id) ? view(el, [id]) : note(el, id);
   // One note, drawn with the shared lesson parts, so Teaching Mode and Presentation Mode read it like every lesson.
   function note(el, id) {
     const n = PASSAGE_NOTES.find(x => x.id === id); if (!n) { location.replace(HOME); return; }
@@ -60,5 +61,5 @@ const BibleNotes = (() => {
       ${noteSources(n)}<nav class="row" aria-label="Open in the Bible"><a class="btn" href="${refUrl(at)}">Open ${esc(refName(at))} in the Bible</a></nav>
       ${i < 0 ? '' : LessonView.navigation(step(all()[i - 1], '← ' + t('prev')), step(all()[i + 1], t('next') + ' →'))}`, LessonView.crumb(HOME, 'Bible Study Notes'));
   }
-  return Object.freeze({ view, note, lessonRows });
+  return Object.freeze({ open, lessonRows });
 })();

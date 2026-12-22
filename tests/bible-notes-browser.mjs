@@ -11,7 +11,7 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
   await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(7).waitFor();
   assert.equal((await page.locator('#lesson-notes li span').allTextContents()).slice(1).reduce((a,x)=>a+parseInt(x),0),70);await fits('Lessons');await shot('lessons');
   await page.locator('#lf').fill('widow');assert.equal(await page.locator('#lesson-notes li:visible').count(),1);await page.locator('#lf').fill('');
-  await page.locator('#lesson-notes a[href="#/study/notes"]').last().click();await page.getByText('Showing 1–20 of 70 notes').waitFor();await fits('List');await shot('list');
+  await page.locator('#lesson-notes a[href="#/study/lesson/bible-notes"]').last().click();await page.getByText('Showing 1–20 of 70 notes').waitFor();await fits('List');await shot('list');
   // Every approved note is listed once, in every order.
   for(const order of ['bible','topic','asc','desc']){await page.locator('#bn-sort').selectOption(order);const seen=[];for(;;){seen.push(...await page.locator('#bn-results .rowb').evaluateAll(a=>a.map(x=>x.hash)));const next=page.locator('#bn-pages [data-page="1"]');if(await next.isDisabled())break;await next.click();}
     assert.equal(seen.length,70);assert.equal(new Set(seen).size,70);if(order==='asc'){const t=await page.evaluate(()=>PASSAGE_NOTES.filter(n=>n.sources?.length).map(n=>n.title).sort((a,b)=>a.localeCompare(b)).at(-1));assert.equal(await page.locator('#bn-results .rowb b').last().innerText(),t);}}
@@ -20,8 +20,8 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
   await page.locator('#bn-results .rowb').click();await page.getByRole('heading',{level:1,name:'Daniel\'s steadfast prayer'}).waitFor();
   await page.locator('#back').click();await page.getByText('of 1 note').waitFor();assert.equal(await page.locator('#bn-search').inputValue(),'daniel','Back keeps the search');
   // Older links stay alive and no page asks for a file.
-  for(const old of ['#/study/notes/345','#/study/lesson/bible-notes','#/study/lesson/bible-notes/none']){await page.goto(base+old);await page.waitForFunction(()=>location.hash==='#/study/notes');assert.equal(await page.locator('input[type=file]').count(),0);}
-  await page.goto(base+'#/study/notes/gospels');await page.getByRole('heading',{level:1,name:'Bible Study Notes: The Gospels and Acts'}).waitFor();
+  for(const old of ['#/study/notes','#/study/notes/345','#/study/notes/gospels','#/study/lesson/bible-notes/none']){await page.goto(base+old);await page.waitForFunction(()=>location.hash==='#/study/lesson/bible-notes');assert.equal(await page.locator('input[type=file]').count(),0);}
+  await page.goto(base+'#/study/lesson/bible-notes/gospels');await page.getByRole('heading',{level:1,name:'Bible Study Notes: The Gospels and Acts'}).waitFor();
   // Every note opens with its full KJV passages, and the Bible shows it at its verse.
   const notes=await page.evaluate(()=>PASSAGE_NOTES.map(n=>({id:n.id,title:n.title,primary:n.primary,refs:[n.primary,...n.related].map(x=>refData(parseRef(x))),at:parseRef(n.primary),approved:!!n.sources?.length})));
   for(const n of notes.filter(n=>n.approved||name==='desktop')){
@@ -44,7 +44,7 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
     await page.goto(base+'#/study/lesson/bible-notes/prodigal-return');await page.locator('#present-launch').click();await page.waitForTimeout(1200);await shot('presentation');
     assert.ok(await page.evaluate(()=>document.body.classList.contains('presenting')));for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.body.classList.contains('presenting'));
     await page.locator('#teach-enter').click();await page.waitForFunction(()=>document.body.classList.contains('teaching'));await shot('teaching');assert.match(await page.locator('#view h1').innerText(),/The returning son/);
-    await page.goto(base+'#/study/notes');assert.equal(await page.locator('#present-launch:visible').count(),0,'a list has no slides');
+    for(const list of ['','/letters']){await page.goto(base+'#/study/lesson/bible-notes'+list);await page.locator('#view h1').waitFor();await page.waitForTimeout(300);assert.equal(await page.locator('#present-launch:visible').count(),0,'a list has no slides');}
   }
   assert.deepEqual(errors,[]);results.push(name);await context.close();
 }}finally{await browser.close();}

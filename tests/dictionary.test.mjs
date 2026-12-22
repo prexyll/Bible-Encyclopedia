@@ -77,7 +77,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=read('js/presentation.js').replaceAll('\r\n','\n');
   for(const [added,original] of [
-    [String.raw`/^#\/study\/(theo|lesson(?!\/comparative))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash)`,String.raw`/^#\/study\/(theo|lesson)\//.test(location.hash)`],
+    [String.raw`/^#\/study\/(theo|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|prophets|gospels|letters|revelation))?$))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash)`,String.raw`/^#\/study\/(theo|lesson)\//.test(location.hash)`],
     [`        // Comparison rows of the comparative studies: teaching, Baptist position, then the KJV passages.
         for(const row of el.querySelectorAll('.cmp-table tbody tr')){
           for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
