@@ -1,8 +1,12 @@
-// The verses of one Strong's number: a current verse, the full occurrence list, KJV or KJV+ in each.
+// The verses of one Strong's number: a current verse, the full occurrence list, four editions in each.
+// The list always comes from the KJV+ number tags; Tagalog and Cebuano show the same references.
 // Highlighting follows the number tags in the KJV+ data, never the English spelling. Data is only read.
 const WordVerses = (() => {
   const memory = {};                       // per number: what was open, kept while moving around the app
   const STEP = 30;
+  // [value, button, Bible files]. Only KJV text carries Strong's numbers.
+  const EDITIONS_SHOWN = [['kjv', 'KJV', 'KJV'], ['plus', 'KJV+', 'KJV'], ['adb', 'Tagalog', 'ADB'], ['bugna', 'Cebuano', 'BUGNA']];
+  const NOTE = "Tagalog and Cebuano have no Strong's numbers, so no word is highlighted.";
 
   // Only letters are counted, so the same positions fit the KJV text even where it differs in
   // apostrophes, hyphens (Beth-el), brackets or spacing.
@@ -39,21 +43,26 @@ const WordVerses = (() => {
     return html + (open ? '</mark>' : '');
   }
 
+  // A later choice wins: a slow book never overwrites what was chosen after it.
   async function fill(box, ref, mode, n) {
-    const testament = ref.b < 40 ? 'H' : 'G';
+    const testament = ref.b < 40 ? 'H' : 'G', edition = EDITIONS_SHOWN.find(e => e[0] === mode) || EDITIONS_SHOWN[1], tagged = edition[2] === 'KJV';
+    box.dataset.want = mode;
     try {
-      const [plusBook, kjvBook] = await Promise.all([loadPlus(ref.b), loadBook('KJV', ref.b)]);
-      const plus = plusBook[ref.c - 1]?.[ref.v - 1] || '', text = kjvBook[ref.c - 1]?.[ref.v - 1] || '';
-      box.className = mode === 'plus' ? 'plus' : 'kjv';
+      // A Bible edition and the KJV+ book load only when a verse of that book is shown in them.
+      const [plusBook, book] = await Promise.all([tagged ? loadPlus(ref.b) : null, loadBook(edition[2], ref.b)]);
+      if (box.dataset.want !== mode) return;
+      const plus = plusBook?.[ref.c - 1]?.[ref.v - 1] || '', text = book[ref.c - 1]?.[ref.v - 1] || '';
+      box.className = 'wv-' + mode + (mode === 'plus' ? ' plus' : '');
+      box.lang = mode === 'adb' ? 'fil' : mode === 'bugna' ? 'ceb' : 'en';
       if (mode === 'plus') {
         box.innerHTML = plusHtml(plus, testament);
         for (const a of box.querySelectorAll('.sn')) if (a.dataset.s.split(',').includes(n)) a.classList.add('sn-hit');
-      } else {
+      } else if (tagged) {
         const html = kjvHtml(text, plus, n, testament);
         const why = html.includes('<mark') ? '' : marked(plus, n, testament).ranges.length ? 'Not marked in this text. Choose KJV+ to see the word.' : 'No English word of its own in this verse.';
         box.innerHTML = html + (why ? ` <span class="hint">(${why})</span>` : '');
-      }
-    } catch { box.innerHTML = '<span class="hint">This Bible text could not be loaded.</span>'; }
+      } else box.innerHTML = text ? esc(text) : '<span class="hint">This edition has no text for this reference.</span>';
+    } catch { if (box.dataset.want === mode) box.innerHTML = '<span class="hint">This Bible text could not be loaded.</span>'; }
   }
 
   function show(root, entry, refs) {
@@ -62,14 +71,18 @@ const WordVerses = (() => {
     const n = entry.n, state = memory[n] ||= { current: 0, currentMode: 'plus', listMode: 'plus', shown: STEP };
     const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
     const button = (text, action) => { const b = make('button', 'btn', text); b.type = 'button'; b.onclick = action; return b; };
-    // Two buttons, KJV and KJV+, for one part of the page.
+    // Four edition buttons for one part of the page. Choosing one never changes the reference.
     const modes = (label, key, changed) => {
       const group = make('span', 'wv-modes'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', label);
-      const both = [['kjv', 'KJV'], ['plus', 'KJV+']].map(([value, text]) => {
+      const both = EDITIONS_SHOWN.map(([value, text]) => {
         const b = button(text, () => { state[key] = value; paint(); changed(); }); b.dataset.mode = value; return b;
       });
       const paint = () => both.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state[key])));
-      paint(); group.append(...both); return group;
+      const note = make('span', 'hint wv-note', NOTE);
+      const tell = () => { note.hidden = state[key] !== 'adb' && state[key] !== 'bugna'; };
+      paint(); tell(); group.append(...both);
+      group.addEventListener('click', tell);
+      const holder = make('div', 'wv-choose'); holder.append(group, note); return holder;
     };
 
     const current = make('section', 'wv-current'), currentHead = make('div', 'wv-head'), title = make('h3'), currentText = make('p');
