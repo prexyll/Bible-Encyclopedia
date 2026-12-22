@@ -257,3 +257,9 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .daniel-history-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:18px 0}
 .daniel-history-timeline>div{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 12px;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;background:var(--p2);min-height:95px}
 .daniel-history-timeline b{font-size:1.1em}.daniel-history-timeline span{font-size:.85em;line-height:1.4}
+
+/* SQLite-derived Daniel 9 complete study timeline */
+.daniel-lesson-timeline{list-style:none;counter-reset:daniel;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;padding:0;margin:18px 0}
+.daniel-lesson-timeline li{counter-increment:daniel;border:1px solid var(--line);border-top:4px solid var(--gold);background:var(--p2);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.daniel-lesson-timeline li:before{content:counter(daniel);font-weight:700;color:var(--gold)}
+.daniel-lesson-timeline span{line-height:1.45}.daniel-lesson-timeline small{color:var(--mut);line-height:1.4}
