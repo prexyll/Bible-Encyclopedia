@@ -96,7 +96,42 @@ function viewStudy(el, [tab = '', id, at]) {
   }
   const x = NAMES.find(y => y.n === id), goEv = () => $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
   if (x) { const ps = [...new Set(x.ev.map(e => e.prophecy).filter(Boolean))].map(pById).filter(Boolean); page(`${crumb}<h1>${esc(x.n)}</h1><h2>On the timeline</h2><ul class="plain">${x.ev.sort((a, b) => a.year - b.year).map(e => `<li><a class="rowb" href="#/time" data-ev="${e.id}"><b>${esc(e.title)}</b><span>${fy(astro(e.year))}</span></a><p>${esc(e.text)} ${refLinks(e.refs)}</p></li>`).join('')}</ul>${ps.length ? `<h2>${t('prophecy')}</h2><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}<p><a class="btn" href="#/search/${encodeURIComponent(x.n)}">Search the Bible for ${esc(x.n)}</a></p>`); return goEv(); }
-  listPage(`<h1>People and places</h1>${[['person', 'People'], ['place', 'Places']].map(([k, h]) => `<h2>${h}</h2>${NAMES.filter(y => y.k === k).map(y => `<a class="chip" href="#/study/name/${encodeURIComponent(y.n)}">${esc(y.n)}</a>`).join('')}`).join('')}`);
+  // Keep the source directory intact; filtering and paging only change what is displayed.
+  listPage(`<h1>People and places</h1><p class="hint">Find people and locations connected to the historical timeline.</p>
+    <section class="section-panel name-directory" aria-label="People and places directory">
+      <div class="name-controls">
+        <label>Search<input id="name-search" type="search" placeholder="Search a person or place" autocomplete="off"></label>
+        <label>Show<select id="name-type"><option value="all">All entries</option><option value="person">People</option><option value="place">Places</option></select></label>
+        <label>Sort<select id="name-sort"><option value="asc">Name A–Z</option><option value="desc">Name Z–A</option></select></label>
+      </div>
+      <p id="name-count" class="hint" role="status" aria-live="polite"></p>
+      <div id="name-results"></div>
+      <nav id="name-pages" class="name-pages" aria-label="Directory pages"></nav>
+    </section>`);
+  const search = $('#name-search', el), type = $('#name-type', el), sort = $('#name-sort', el);
+  const results = $('#name-results', el), pages = $('#name-pages', el), count = $('#name-count', el);
+  let current = 1;
+  const pageSize = 30;
+  const render = () => {
+    const q = search.value.trim().toLocaleLowerCase();
+    const entries = NAMES.filter(y => (type.value === 'all' || y.k === type.value) && y.n.toLocaleLowerCase().includes(q));
+    if (sort.value === 'desc') entries.reverse();
+    const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
+    current = Math.min(current, totalPages);
+    const first = (current - 1) * pageSize;
+    count.textContent = entries.length ? `Showing ${first + 1}–${Math.min(first + pageSize, entries.length)} of ${entries.length} entries` : 'No matching entries';
+    results.innerHTML = entries.length ? `<div class="name-grid">${entries.slice(first, first + pageSize).map(y => `<a class="name-entry" href="#/study/name/${encodeURIComponent(y.n)}"><span>${esc(y.n)}</span><small>${y.k === 'person' ? 'Person' : 'Place'}</small></a>`).join('')}</div>` : '<p class="hint">Try another name or choose All entries.</p>';
+    pages.innerHTML = entries.length > pageSize ? `<button type="button" class="btn" data-page="prev" ${current === 1 ? 'disabled' : ''}>Previous</button><span>Page ${current} of ${totalPages}</span><button type="button" class="btn" data-page="next" ${current === totalPages ? 'disabled' : ''}>Next</button>` : '';
+  };
+  for (const control of [search, type, sort]) control.addEventListener(control === search ? 'input' : 'change', () => { current = 1; render(); });
+  pages.addEventListener('click', event => {
+    const button = event.target.closest('button[data-page]');
+    if (!button || button.disabled) return;
+    current += button.dataset.page === 'next' ? 1 : -1;
+    render();
+    count.scrollIntoView({block:'nearest'});
+  });
+  render();
 }
 const wCard = s => `<div class="word"><b lang="${s[0][0] === 'H' ? 'he' : 'el'}">${esc(s[1])}</b><span>${esc(s[2])}</span><a href="#/words/${s[0]}">${s[0]}</a><p>${esc(s[4])}</p></div>`;
 
