@@ -34,7 +34,7 @@ const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];
 const ERA_ART = (() => {
   const A = Art, sc = (sky, y, inner, g) => A.sky(sky) + A.ground(y, g?.[0], g?.[1]) + inner, r = [];
-  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.red }) + A.palm(560, 420, 2)));
+  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.purple }) + A.palm(560, 420, 2)));
   r.push(() => sc('dusk', 370, A.mountain(400, 390, 420, 290, '#8b6f4c') + A.glow(400, 100, 90) + A.palm(680, 430, 1.6), ['#c7a765', '#9a7b45']));
   r.push(() => sc('day', 380, A.temple(400, 400, 2.2) + A.crown(400, 60, 1.2)));
   r.push(() => sc('dusk', 380, A.city(400, 400, 2.4, '#5d7fb0', '#44639a') + A.lion(130, 430, 1.1)));

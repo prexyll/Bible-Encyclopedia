@@ -38,14 +38,15 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   assert.deepEqual(current.theologyIds,prior.theologyIds);
   assert.deepEqual(current.termIds,prior.termIds);
   assert.equal(current.gospelCount,prior.gospelCount);
-  assert.equal(current.lessonIds.length,113);
+  assert.equal(current.lessonIds.length,129);
   assert.equal(current.theologyIds.length,285);
   assert.equal(current.gospelCount,304);
   // Owner-approved Study landing and right-hand Back control change navigation only.
   // Strip only the historical Study tab bar and normalize the new Back markup
   // to its original equivalent; all lesson content remains byte-for-byte compared.
-  // Lesson 102 was the last lesson; it now has a Next button to lesson 103.
+  // Lessons 103 and up add only these to the earlier 102: related-study links, and a Next button on lesson 102.
   const normalizeStudyMenu = html => html
+    .replace(/<h2>Related study<\/h2><div class="row">[\s\S]*?<\/div>/, '')
     .replace(/<a class="btn" href="#\/study\/lesson\/103">[^<]*<\/a>/, '')
     .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')
     .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');

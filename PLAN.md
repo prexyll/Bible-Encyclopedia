@@ -1,3 +1,11 @@
+# Curriculum lessons 103-129 - v188 review (2026-12-22)
+
+Branch `claude/fot-rightly-divided`, on top of the unmerged `claude/fot-smart-bible-search`. For owner review; do not merge or deploy without approval.
+- Nine new Lessons groups. 103-118 are the 16 studies (rightly dividing, Satan, Cain, infants, soul sleep, Calvinism, sign gifts, sound doctrine); 119-129 are Why Baptist and Biblical Music.
+- Schema v26: these lessons load after the first page (`data/curriculum-lessons.js`, `js/curriculum.js`). Lessons 1-102 are unchanged.
+- The Satan lesson has a ten-step timeline that opens the existing main timeline. No new dates.
+- The two Eden drawings show plain purple fruit, not an apple-red one.
+
 # Combined release v176 (2026-12-22, owner approved)
 
 Branch `claude/fot-release-v176` joins the three reviews below: Bible Study Notes inside the Bible and Lessons, clear prophecy lines in all five themes, and Comparative Studies as their own Study category.

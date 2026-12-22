@@ -11,7 +11,7 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
   const fits=async what=>assert.ok(await page.evaluate(()=>{const v=document.querySelector('#view');return v.scrollWidth<=v.clientWidth+1;}),what+' is too wide on '+name);
   await page.goto(base+'#/study');assert.equal(await page.locator('#view a[href*="comparative"]').count(),1);await fits('Study');await page.screenshot({path:`${output}/${name}-menu.png`,fullPage:true});
   await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(7).waitFor();
-  assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'not repeated in Lessons');assert.equal(await page.locator('#ll li a[href^="#/study/lesson/"]:not([href*="bible-notes"])').count(),113,'every Bible lesson stays');
+  assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'not repeated in Lessons');assert.equal(await page.locator('#ll li a[href^="#/study/lesson/"]:not([href*="bible-notes"])').count(),129,'every Bible lesson stays');
   await fits('Lessons');await page.screenshot({path:`${output}/${name}-lessons.png`});
   await page.locator('.lesson-back a').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
   assert.match(await page.locator('.lesson-back').innerText(),/Back to Study/);

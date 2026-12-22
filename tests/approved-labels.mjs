@@ -11,9 +11,12 @@ export const onlyRelabelled = (commit, file) => {
     return lf(fs.readFileSync(file, 'utf8')) === relabel(lf(old));
   } catch { return false; }
 };
-// Owner request 2026-12-22: two lesson groups were added after the 102 earlier lessons, which stay as they were.
-export const onlyAppended = (commit, file) => {
-  const old = execFileSync('git', ['show', commit + ':' + file], {encoding: 'utf8', maxBuffer: 1e8});
-  const before = relabel(lf(old)).trimEnd(), now = lf(fs.readFileSync(file, 'utf8'));
-  return now.startsWith(before) && now.slice(before.length).trimStart().startsWith('== why-baptist |');
+// Owner request 2026-12-22: Genesis does not name the forbidden fruit, so the two Eden drawings show it purple, not apple-red.
+// Put the earlier colour back; all other code must match the baseline.
+export const eden = (file, source) => {
+  const changes = {'js/scenes.js': ['{ fruit: C.purple }), serpent', '{ fruit: C.red }), serpent'], 'js/timeline.js': ['fruit: A.C.purple }) + A.palm', 'fruit: A.C.red }) + A.palm']};
+  if (!changes[file]) return source;
+  const [now, before] = changes[file];
+  if (source.split(now).length !== 2) throw new Error('Approved Eden change missing in ' + file);
+  return source.replace(now, () => before);
 };

@@ -22,6 +22,7 @@ function viewComparative(el, [slugId = '']) {
   el.innerHTML = `<div class="page wide">${LessonView.crumb('#/study', 'Study')}<h1>Comparative Religion and Doctrinal Studies</h1>
     <p class="lead">${D.studies.length} studies compare what others teach with the King James Bible, from the standpoint of Biblical Truth — Rightly Divided. They are not all cults. Each study says whether the subject is a religion, denomination, movement, ideology, fraternal organization or worldview.</p>
     <nav aria-label="Study groups">${LessonView.linkPanel('Study groups', D.categories.map(comparativeRow))}</nav>
+    ${typeof CURRICULUM === 'undefined' ? '' : LessonView.linkPanel('Doctrinal studies: Calvinism and Reformed Theology', CURRICULUM.filter(l => l[2] === 'calvinism').map(l => ({ href: '#/study/lesson/' + l[0], label: l[1] })))}
     <section class="section-panel name-directory" aria-label="Find a comparative study"><div class="name-controls">
       <label>Search<input id="cmp-search" type="search" placeholder="Name, person or teaching" autocomplete="off"></label>
       <label>Category<select id="cmp-category"><option value="">All categories</option>${D.categories.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></label>

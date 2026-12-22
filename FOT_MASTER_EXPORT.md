@@ -105,3 +105,9 @@ remain next steps; the audit is not deleted just because an export passed.
     python fot_updates.py --master ../work/v24.sqlite --output ../work/v25.sqlite   # lessons 103-113
 
 `fot_master.py verify` reports a difference in `data/fot-english-hymns.js` from v23 on; compare with `fot_semantic_parity.mjs` instead.
+
+## Schema v26 (v188 review)
+
+    python fot_updates.py --master ../work/v25.sqlite --output ../work/v26.sqlite   # curriculum tables, lessons 103-129
+
+Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to `data/curriculum-lessons.js`, which loads after the first page. To change them: edit `db/curriculum.txt`, run `tools/build-data.py`, run `tools/fot_curriculum.py` (writes `fot_curriculum_v26.sql`; after v26 is released, write a new schema step instead).

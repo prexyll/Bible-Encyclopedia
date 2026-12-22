@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 26), "Expected FOT schema-v2 through v25 master")
+    audit.require(version in range(2, 27), "Expected FOT schema-v2 through v26 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -91,6 +91,9 @@ def validate(db, baseline=False):
     if version >= 14:
         from fot_lessons_v14 import validate as validate_lessons
         validate_lessons(db)
+    if version >= 26:
+        from fot_curriculum import validate as validate_curriculum
+        validate_curriculum(db)
     if version >= 23:
         from fot_english_hymnal import validate as validate_hymnal
         validate_hymnal(db)
@@ -379,6 +382,11 @@ def export(master,dest,root):
                 for path, raw in render_lessons(db).items():
                     (stage/path).write_bytes(raw)
                     manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 26:
+                from fot_curriculum import render as render_curriculum, ASSET as curriculum_asset
+                raw = render_curriculum(db)
+                (stage/curriculum_asset).write_bytes(raw)
+                manifest["assets"].append({"path":curriculum_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.

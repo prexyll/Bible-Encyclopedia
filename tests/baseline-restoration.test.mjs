@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import test from 'node:test';
-import {relabel,onlyRelabelled} from './approved-labels.mjs';
+import {eden,relabel,onlyRelabelled} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base='a167aecc82943155b3c226380569873f5ce9cb19';
@@ -13,14 +13,17 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/fot-slides.js','js/fot-translate.js','js/fot-content.js','js/fot-hymn-vault.js','js/fot-show.js','js/fot-bible-search.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json',
   // Owner request 2026-12-22: source links became plain text.
   'js/survey.js','js/trail.js',
-  // Lessons 103-113: the tabernacle drawing and related-study links.
-  'js/lesson-extras.js'];
+  // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.
+  'db/curriculum.txt','data/curriculum-lessons.js','js/curriculum.js',
+  // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
+  'js/scenes.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
-    const source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
+    let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
+    source=eden(f,source);
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

@@ -23,6 +23,8 @@ import sqlite3
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root / "tools"))
+import fot_curriculum
 db = sqlite3.connect(f"file:{pathlib.Path(sys.argv[1]).resolve().as_posix()}?mode=ro", uri=True)
 meta = json.loads(db.execute("select json from metadata").fetchone()[0])
 
@@ -69,18 +71,18 @@ def need(ok, message):
         raise SystemExit(message)
 
 
-def build_lessons():
-    """db/lessons.txt -> data/lessons.js. Numbers follow the order in the file."""
+def build_lessons(source="db/lessons.txt", first=1):
+    """db/lessons.txt -> data/lessons.js, db/curriculum.txt -> data/curriculum-lessons.js. Numbers follow file order."""
     topics, rows, cur, pt, topic = {}, [], None, None, None
-    for i, raw in enumerate((root / "db/lessons.txt").read_text(encoding="utf-8").splitlines(), 1):
-        line, where = raw.strip(), f"db/lessons.txt line {i}"
+    for i, raw in enumerate((root / source).read_text(encoding="utf-8").splitlines(), 1):
+        line, where = raw.strip(), f"{source} line {i}"
         if not line or line.startswith("# ") and not topics:
             continue
         if line.startswith("== "):
             key, name = (x.strip() for x in line[3:].split("|"))
             topics[key], topic = name, key
         elif line.startswith("# "):
-            cur = [len(rows) + 1, line[2:].strip(), topic, 0, 0, [], [], "", []]
+            cur = [len(rows) + first, line[2:].strip(), topic, 0, 0, [], [], "", []]
             rows.append(cur); pt = None
         elif line.startswith("- "):
             head, _, refs = line[2:].partition("|")
@@ -101,6 +103,10 @@ def build_lessons():
         r[5] = list(dict.fromkeys(re.fullmatch(r"(.+?) \d+:.*", x)[1] for x in refs))
     titles = [r[1] for r in rows]
     need(len(set(titles)) == len(titles), "two lessons have the same title")
+    if first > 1:
+        (root / fot_curriculum.ASSET).write_bytes(fot_curriculum.render_js(topics, rows))
+        print(f"curriculum      {len(rows)}")
+        return
     by = {}
     for r in rows:
         for x in r[6]:
@@ -206,6 +212,7 @@ def build_theology():
 
 
 build_lessons()
+build_lessons("db/curriculum.txt", fot_curriculum.FIRST)
 build_theology()
 
 
