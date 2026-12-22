@@ -68,6 +68,14 @@ function viewStudy(el, [tab = '', id, at]) {
       ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is the Fundamental Baptist view.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
     return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
+  if (tab === 'lesson' && id === 'five-things-to-know-to-be-saved') {
+    const lesson=FOT_GOSPEL_FIVE_THINGS;
+    return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1>
+      <p class="meta">${esc(lesson.subtitle)} · KJV Bible study</p>
+      <p class="lead">A practical gospel-sharing outline: Sin, Death, Judgment, Hell, Heaven, and how to respond to Jesus Christ.</p>
+      ${lesson.sections.map((s,i)=>LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null,edition:'KJV'}))).join('')}
+      <p class="hint">Based on the supplied Five Things teaching outline. Scripture references are displayed from the KJV. Some references in the source notes require editorial checking.</p>`);
+  }
   if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
     const lesson = FOT_DANIEL_LESSON;
     const sections = lesson.sections.map(s => LessonView.point({
@@ -94,7 +102,7 @@ function viewStudy(el, [tab = '', id, at]) {
       ${lessonPoints(l, quotes)}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
       ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];
-    listPage(`<h1>${t('lessons')}</h1><p><a class="rowb" href="#/study/lesson/daniel-9-seventy-weeks"><b>Daniel's Seventy Weeks: From Jerusalem's Restoration to Messiah Cut Off</b><span>Complete 11-section KJV study and timeline</span></a></p><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
+    listPage(`<h1>${t('lessons')}</h1><p><a class="rowb" href="#/study/lesson/five-things-to-know-to-be-saved"><b>How to Share the Gospel: Five Things People Need to Know to Be Saved</b><span>Sin, Death, Judgment, Hell, Heaven · KJV study</span></a></p><p><a class="rowb" href="#/study/lesson/daniel-9-seventy-weeks"><b>Daniel's Seventy Weeks: From Jerusalem's Restoration to Messiah Cut Off</b><span>Complete 11-section KJV study and timeline</span></a></p><p class="hint">${LESSONS.length} short Bible lessons written for this app, each with its key verses from the King James Bible.</p><input id="lf" type="search" placeholder="Filter lessons" aria-label="Filter lessons"><div id="ll">${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>`).join('')}</ul></section>`).join('')}</div>`);
     $('#lf').oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); }; return;
   }
   if (tab === 'story') {
