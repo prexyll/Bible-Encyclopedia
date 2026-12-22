@@ -4,7 +4,7 @@ const T0 = -4003, T1 = 2118, SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
 const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
-const GCOL = { messiah: '#f4dd94', nations: '#e88a35', daniel: '#7fb3d0', church: '#b6cf86', revelation: '#e08a7c', end: '#c9a4dc' };
+const GCOL = { messiah: 'var(--pr-messiah)', nations: 'var(--pr-nations)', daniel: 'var(--pr-daniel)', church: 'var(--pr-church)', revelation: 'var(--pr-revelation)', end: 'var(--pr-end)' };
 const toU = (y, s = TL.scale) => {
   if (s === 'true') return y - T0;
   const w = SPAN / PHASES.length; let i = PHASES.findIndex(p => y < p[2]); if (i < 0) i = PHASES.length - 1;
@@ -172,7 +172,7 @@ function viewTime(el) {
     // straight lines down from the chosen prophecy or book: where it begins and where it ends
     const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];
     const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(linkYear))].filter(y => y != null))] : bq ? [...new Set(bq)].map(astro) : [];
-    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : '#f4dd94'}"/>`); }
+    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq ? GCOL[pq.group] : 'var(--pr-messiah)'}"/>`); }
     lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
     for (const L of lay.lanes) {
       o.push(`<g transform="translate(0 ${L.y})">`);
@@ -180,7 +180,7 @@ function viewTime(el) {
         const BASE = L.h + 5; // the ends sit on the edge of the Bible row below
         // A line never leaves the screen without an end: at the edge it lands on an arrow.
         const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };
-        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="${BASE}" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="${BASE}" r="5" fill="${kind === 'done' ? col : '#232a1a'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
+        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class="tip" d="M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z" style="fill:${col}"/>` : kind === 'start' ? `<circle cx="${X}" cy="${BASE}" r="3" fill="${col}"/>` : `<circle cx="${X}" cy="${BASE}" r="5" fill="${kind === 'done' ? col : 'var(--pr-hole)'}" stroke="${col}" stroke-width="2"/>${kind === 'part' ? `<path class="tip" d="M${X},109 a5,5 0 0 0 0,10 z" style="fill:${col}"/>` : ''}`; };
         const on = L.arcs.find(e => e.q.id === TL.sel);
         for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {
           const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = c != null; // the part still to come is always shown, dashed if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;
@@ -431,7 +431,7 @@ function viewTime(el) {
   return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
 }
 // Where each prophecy step lands on the timeline (from the links in db/prophecies.txt).
-const LINK_COL = { fulfil: '#f4dd94', part: '#b6cf86', shadow: '#e88a35', age: '#c9a4dc', future: '#7fb3d0', given: '#f6efdb', lesson: '#8c9672' };
+const LINK_COL = { fulfil: 'var(--pr-messiah)', part: 'var(--pr-church)', shadow: 'var(--pr-nations)', age: 'var(--pr-end)', future: 'var(--pr-daniel)', given: 'var(--pr-given)', lesson: 'var(--pr-lesson)' };
 const LINK_NAME = { given: 'The type or promise', fulfil: 'Fulfilled', part: 'Fulfilled in part', shadow: 'A shadow only, not the fulfilment', age: 'Church-age view', lesson: 'A lesson for us, no date', future: 'Still to come' };
 const linkKind = a => a.f != null && a.k === 'fulfil' ? 'future' : a.k;
 const linkYear = a => a.f != null ? (PHASES[FUT + a.f][1] + PHASES[FUT + a.f][2]) / 2 : a.y == null ? null : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);

@@ -1,3 +1,10 @@
+# Prophecy lines in light themes - v174 review (2026-12-22)
+
+Branch `claude/fot-prophecy-light-themes`, from main `b27f945`. For owner review; do not merge or deploy without approval.
+- The six category colours, step colours and line strength are theme variables (`--pr-*` in `js/themes.js`). Classic Dark keeps the original values; the four light themes use a deeper shade of the same hue. New chart lines must use these variables.
+- The End Times chart uses them too. Its main river line was invisible in every theme because the Baptist trail style overrode it; it is drawn again.
+- No change to chart shape, line width, dates, events, references or views. Tests: `prophecy-lines.test.mjs`, `prophecy-lines-browser.mjs`.
+
 # Remaining browser-app work - v172 review (2026-12-22)
 
 Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do not merge or deploy without approval.
