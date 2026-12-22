@@ -102,3 +102,13 @@ body[data-view=control] #view{overflow:hidden}
 .fot-cc .fot-live-panel button.fot-nav{min-width:44px;min-height:30px}
 .fot-live-panel .fot-count{min-width:32px}
 @media(max-height:760px) and (min-width:901px){.fot-cc .fot-preview button.fot-nav{min-height:26px;padding-block:1px}}
+/* Live Output is what the congregation sees: always framed in red. Nothing here changes a size.
+   The frame says which panel this is; only the status word and the blinking dot say it is on air. */
+.fot-cc .fot-live-panel{border-color:#e5372b;box-shadow:inset 0 0 0 1px #e5372b}
+.fot-live-panel .fot-panel-head h2{background:#c62d22;color:#fff;border-radius:4px;padding:0 9px;text-transform:uppercase;letter-spacing:.05em}
+.fot-live-panel .fot-frame>.fot-stage{outline:2px solid transparent;outline-offset:-2px}
+.fot-live-panel:has(.fot-status[data-state=live]){box-shadow:inset 0 0 0 2px #e5372b,0 0 12px rgba(229,55,43,.75)}
+.fot-status[data-state=live]{background:#c62d22;color:#fff;border-radius:999px;padding:0 10px;letter-spacing:.08em}
+.fot-status[data-state=live] .fot-dot{background:#fff}
+/* Narrower computer screens: keep Previous, Next and the standby buttons on one line. */
+@media(min-width:901px) and (max-width:1320px){.fot-cc .fot-live-panel>.fot-row:first-of-type{gap:2px}.fot-cc .fot-live-panel button.fot-nav{min-width:38px}.fot-live-panel .fot-count{min-width:26px}.fot-cc .fot-live-panel>.fot-row:first-of-type button:not(.fot-nav){padding-inline:3px;font-size:.8rem}}
