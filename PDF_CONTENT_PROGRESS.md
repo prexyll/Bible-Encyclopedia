@@ -1,3 +1,9 @@
+# Approved notes shown without an import (v174, 2026-12-22)
+
+The app no longer imports a private file. The 66 enriched notes (of 228 passage notes) open in the Bible and at
+Study > Lessons > Bible Study Notes, from the same exported records. The page ledger is unchanged: 789 of 789 pages.
+The complete private text stays only in the owner's own files. Sections below about the import (v171, v173) are historical.
+
 # All private notes placed in the Bible (v173, 2026-12-22)
 
 The owner asked for all notes in SQLite and in the Bible at their verse, chapter or book. `tools/fot_private_notes.py` now writes

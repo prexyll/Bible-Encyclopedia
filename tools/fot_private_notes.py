@@ -1,9 +1,9 @@
-"""Build the owner's private Bible Notes import file from his own PDF.
+"""Build the owner's private Bible Notes backup from his own PDF. The app does not read these files (since v174).
 
 The result holds the complete text, so it must stay outside Git and outside the public app.
 Every page is checked word by word against the PDF. Pages with drawings also carry a page picture.
-SQLite is the source: a private copy of the master receives the notes in its own tables, and the import file for the
-browser is generated from that private SQLite file. The public master is only read.
+SQLite is the source: a private copy of the master receives the notes in its own tables, and the JSON
+file is generated from that private SQLite file. The public master is only read.
 
     python tools/fot_private_notes.py --pdf NOTES.pdf --master work/v21.sqlite \\
         --sqlite /private/FOT-Private-Bible-Notes-Master.sqlite --output /private/FOT-Private-Bible-Notes.json

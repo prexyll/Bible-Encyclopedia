@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const notes = vm.runInNewContext(read('data/passage-notes.js') + ';JSON.stringify(PASSAGE_NOTES)');
+const NOTES = JSON.parse(notes), approved = NOTES.filter(n => n.sources?.length);
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).split('\n').filter(Boolean);
+test('the 66 approved notes and all earlier notes keep their IDs', () => {
+  assert.equal(NOTES.length, 228); assert.equal(approved.length, 66); assert.equal(new Set(NOTES.map(n => n.id)).size, 228);
+  const before = JSON.parse(vm.runInNewContext(execFileSync('git', ['show', 'b27f945:data/passage-notes.js'], { encoding: 'utf8', maxBuffer: 1e8 }) + ';JSON.stringify(PASSAGE_NOTES)'));
+  assert.deepEqual(NOTES, before);
+});
+test('the Bible reader and Lessons read the same records; no page asks for a file', () => {
+  const page = read('js/bible-notes.js'), core = read('js/core.js');
+  assert.match(core, /bibleNotes: \['js\/bible-notes\.js'\]/); assert.match(core, /const noteUrl = n => '#\/study\/lesson\/bible-notes\/' \+ n\.id/);
+  assert.ok(read('index.html').split('<template id="later">')[1].includes('js/bible-notes.js')); assert.match(read('sw.js'), /'bible-notes'/);
+  for (const n of approved) assert.ok(!page.includes(n.explanation.slice(0, 40)), 'no second copy of ' + n.id);
+  assert.doesNotMatch(page, /type="file"|indexedDB|localStorage|fetch\(/);
+  for (const f of git('ls-files', 'js', 'index.html', 'sw.js')) assert.doesNotMatch(read(f), /PrivateNotes|private-notes|Private-Bible-Notes/, f);
+});
+test('private notes files never enter the repository', () => {
+  assert.match(read('.gitignore'), /\*Private-Bible-Notes\*/);
+  const files = git('ls-files', '--cached', '--others', '--exclude-standard');
+  assert.deepEqual(files.filter(f => /private-bible-notes|\.pdf$|\.sqlite$/i.test(f)), []);
+  for (const f of files.filter(f => f.endsWith('.json') && fs.existsSync(new URL('../' + f, import.meta.url)))) assert.doesNotMatch(read(f).slice(0, 200), /fot-private-notes/, f);
+});

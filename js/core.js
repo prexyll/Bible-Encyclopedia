@@ -104,7 +104,7 @@ const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); r
 
 // ---------- Large files loaded after the first page (SPEED.md) ----------
 // The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
-const LATER = { privateNotes: ['js/private-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-control-center.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
+const LATER = { bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-control-center.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
 const laterDone = new Set(), laterWait = {};
 function loadLaterFile(f) {
   return laterWait[f] ||= new Promise((ok, bad) => {
@@ -221,12 +221,22 @@ function versePanel(r) {
   if (laterReady(['links'])) return versePanelNow(r);
   toast(t('loading')); loadLater(['links']).then(show, show);
 }
+// Bible Study Notes: one set of records for this panel, the chapter button and Lessons (js/bible-notes.js).
+const noteTitle = () => ({en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG]);
+const noteUrl = n => '#/study/lesson/bible-notes/' + n.id;
+const noteSources = n => (n.sources||[]).length ? `<p class="hint">Source studies: ${n.sources.map(s=>`${esc(s.title)}${s.author ? ` — ${esc(s.author)}` : " — author not established"}, PDF pp. ${esc(s.pages)}`).join("; ")}. Original explanation checked against the linked KJV passages.</p>` : "";
+// The notes of a verse, or of a whole chapter when there is no verse; then the notes that only use the verse.
+function notesAt(r) {
+  const all = typeof PASSAGE_NOTES === 'undefined' ? [] : PASSAGE_NOTES, hit = s => { const x = parseRef(s); return x && (r.v ? covers(x, r.b, r.c, r.v) : x.b === r.b && x.c <= r.c && x.c2 >= r.c); };
+  const own = all.filter(n => hit(n.primary)).sort((a, b) => parseRef(a.primary).v - parseRef(b.primary).v);
+  return [own, r.v ? all.filter(n => !own.includes(n) && n.related.some(hit)) : []];
+}
+const chapterNotes = (b, c) => { const n = notesAt({ b, c, v: 0 })[0].length; return n ? `<p><button type="button" class="btn" data-ref="${b}.${c}.0.${c}.0">${noteTitle()} (${n})</button></p>` : ''; };
 function versePanelNow(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
   const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
-  const notes = (typeof PASSAGE_NOTES === 'undefined' ? [] : PASSAGE_NOTES).filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
-  const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
-  const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p>${(n.sources||[]).length ? `<p class="hint">Source studies: ${n.sources.map(s=>`${esc(s.title)}${s.author ? ` — ${esc(s.author)}` : " — author not established"}, PDF pp. ${esc(s.pages)}`).join("; ")}. Original explanation checked against the linked KJV passages.</p>` : ""}<p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
+  const [notes, using] = notesAt(r);
+  const noteHtml = notes.length || using.length ? langNote() + notes.map(n => `<article><h3><a href="${noteUrl(n)}">${esc(n.title)}</a></h3>${r.v ? '' : `<p class="tg">${refLink(parseRef(n.primary))}</p>`}<p>${esc(n.explanation)}</p>${noteSources(n)}<p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") + (using.length ? `<p>Notes on other passages that use this verse:</p><p>${using.map(n => `<a class="chip" href="${noteUrl(n)}">${esc(n.title)}</a>`).join('')}</p>` : '') : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;
@@ -234,9 +244,8 @@ function versePanelNow(r) {
   openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
     <div class="row verse-navigation-actions"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
-    ${list(`${noteTitle} (${notes.length})`, noteHtml)}
+    ${list(`${noteTitle()} (${notes.length + using.length})`, noteHtml)}
     ${list(`${t("lessons")} (${ls.length})`, ls.map(lChip).join(""))}
-    ${r.v ? '<section id="pnotes"></section>' : ''}
     ${one ? '<div id="pplus"></div>' : ''}
     ${list(t('prophecy'), pr.map(pChip).join(''))}
     ${list(`${t('related')} (${out.length})`, out.length ? `<ul class="xl">${rows(out)}</ul>` : '')}
@@ -245,11 +254,8 @@ function versePanelNow(r) {
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
     `);
   if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
-  if (r.v) ownNotes('verse', $('#pnotes'), r);
   if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
-// The owner's private notes beside the Bible. Nothing is loaded when this browser has no notes.
-const ownNotes = (kind, ...at) => { if (store.get('fot-private-notes')) loadLater(['privateNotes']).then(() => PrivateNotes[kind](...at)).catch(() => {}); };
 async function copyRef(r) {
   const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
   try { await navigator.clipboard.writeText(text); toast('Copied'); }
