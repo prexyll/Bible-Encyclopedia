@@ -12,7 +12,7 @@ def validate(db):
  if version>=11:
   from fot_pdf_batches import validate as validate_batches
   validate_batches(db)
- expected_enrichments=39 if version>=19 else 34 if version>=18 else 28 if version>=17 else 24 if version>=16 else 14 if version>=12 else 13 if version>=11 else 10
+ expected_enrichments=66 if version>=21 else 66 if version>=20 else 39 if version>=19 else 34 if version>=18 else 28 if version>=17 else 24 if version>=16 else 14 if version>=12 else 13 if version>=11 else 10
  if db.execute('SELECT count(*) FROM pdf_note_enrichment').fetchone()!=(expected_enrichments,):raise ValueError('PDF enrichment inventory mismatch')
  page_approved='p.status="screened"' if version<11 else '(p.status="screened" OR p.fully_reviewed=1)'
  if db.execute('SELECT 1 FROM pdf_enrichment_source c JOIN pdf_source s ON s.id=c.source_id WHERE c.last_page>s.page_count OR (SELECT count(*) FROM pdf_page_review p WHERE p.source_id=c.source_id AND p.page BETWEEN c.first_page AND c.last_page AND '+page_approved+')<>c.last_page-c.first_page+1').fetchone():raise ValueError('Unreviewed PDF source pages')

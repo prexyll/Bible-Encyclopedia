@@ -3,7 +3,7 @@
 The result holds the complete text, so it must stay outside Git and outside the public app.
 Every page is checked word by word against the PDF. Pages with drawings also carry a page picture.
 
-    python tools/fot_private_notes.py --pdf NOTES.pdf --master work/v19.sqlite --output /private/FOT-Private-Bible-Notes.json
+    python tools/fot_private_notes.py --pdf NOTES.pdf --master work/v21.sqlite --output /private/FOT-Private-Bible-Notes.json
 """
 from collections import Counter
 from contextlib import closing

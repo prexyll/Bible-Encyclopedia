@@ -1,10 +1,31 @@
+# Bible Notes PDF review COMPLETE - pages 323-789 and 1-2 (v172, 2026-12-22)
+
+All 789 pages have been read in full from the text layer of the checksum-verified file. All pages with drawings or tables
+from page 323 on were also inspected as images. Decisions are in `tools/fot_pdf_v20.sql` (323-789) and
+`tools/fot_pdf_v21.sql` (1-2): Accepted / Rejected / Uncertain for each page. The main references of each page are recorded,
+together with the wrong references that were found; long verse lists were not copied reference by reference.
+
+CUMULATIVE FULL REVIEW: 789 of 789 pages. REMAINING: 0.
+The older screening of the other PDF sources (63 pages) is unchanged and is not a full review.
+
+Twenty-seven notes were enriched in this batch (66 in total). Most of the material repeats topics that the app already has.
+
+Rejected in this batch: racist teaching (the curse of Ham, "mixed" families, skin colour as a sign of sin), hatred of Jewish
+people, Cain or Judas as natural children of Satan, two ways of salvation, loss of salvation in other ages, Christ suffering
+in hell for three days, a ruined earth before Genesis 1:2, date setting, the forbidden fruit as a grape, blood theories,
+lists of "X words", number meanings as doctrine, insults about women and other groups, and political claims.
+
+Open owner decisions: the gap idea (creation in six days is kept); divorce and remarriage (pages 66, 658); kingdom of God and
+kingdom of heaven (153, 632); capital punishment (151, 532, 551); a Wednesday crucifixion (241, 376, 408, 542).
+Possible later short lessons: Zacchaeus (346), four friends (421), Peter in the storm (457), Jairus (489), worship (555),
+Bartimaeus (738), She did what she could (724), The True God (751), a chart of the judgments (397).
+
 # Complete private Bible Notes page (v171, 2026-12-22)
 
 The owner asked for all of the PDF in Bible Notes with nothing removed. The complete text of 789 pages, 290 topics and
 pictures of 108 pages with drawings or tables are in a private import file made by `tools/fot_private_notes.py`.
 The tool checks every page's text against the PDF. The file is not in this public repository and is ignored by Git.
-Reviewed pages show their Accepted / Rejected / Uncertain record; the other pages say that they are not reviewed yet.
-This does not change the review count: pages 323-789 still need a doctrinal review before anything enters the lessons.
+Each page shows its Accepted / Rejected / Uncertain record. The review was finished in v172 (see above).
 
 # Fully reviewed PDF batch 6 - pages 243-322 (v170, 2026-12-22)
 
@@ -14,7 +35,7 @@ Decisions are in `tools/fot_pdf_v19.sql` (Accepted / Rejected / Uncertain for ea
 
 CUMULATIVE FULL REVIEW in this continuation: 320 pages, Bible Notes 3-322.
 PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
-REMAINING from the requested 787: 467 pages, Bible Notes PDF pages 323-789. Resume at page 323.
+REMAINING from the requested 787: 467 pages, Bible Notes PDF pages 323-789. (Finished later in v172.)
 
 Five notes were enriched (39 in total): Christ's surety and intercession, sound doctrine, assurance, faithful stewards and
 imputation. Rejected: salvation by works in the Tribulation or Millennium (pages 246, 263, 274, 281), wording that makes

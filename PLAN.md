@@ -1,11 +1,11 @@
-# Remaining browser-app work - v171 review (2026-12-22)
+# Remaining browser-app work - v172 review (2026-12-22)
 
 Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do not merge or deploy without approval.
 - Comparative studies open from Study > Lessons only. Routes: `#/study/lesson/comparative[/group or study]`. Older `#/study/comparative/...` links still work.
-- Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 to v19 record PDF pages 43-322.
+- Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 to v20 record PDF pages 43-789 and v21 records pages 1-2.
 - "God's Three Requirements for Heaven" follows Sins of Commission and Omission.
 - The 11 older failing JavaScript tests are resolved. See `FOT_REMAINING_WORK_V167.md`.
-- Phase 14 is NOT complete: 467 pages remain (323-789). Resume at page 323.
+- Phase 14 is complete: all 789 pages of the Bible Notes PDF have been read in full, and each page has a recorded decision. 66 study notes were enriched. Owner decisions that are still open are listed in `PDF_CONTENT_PROGRESS.md`.
 - Complete private Bible Notes (all 789 pages) open at Study > Bible Notes after the owner imports his own file. Build it with `tools/fot_private_notes.py`; never commit it.
 - Deferred by the owner: Windows EXE, installer, cloud backup, native updates.
 
