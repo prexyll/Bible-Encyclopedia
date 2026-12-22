@@ -17,7 +17,7 @@ class PrivatePdfTests(unittest.TestCase):
    write('first.pdf',2);result=sources.inventory(root)
    self.assertEqual(len(result['documents']),1);self.assertEqual(result['documents'][0]['pages'],2)
    self.assertEqual(sources.inventory(root)['new_or_changed'],[])
-   with closing(sqlite3.connect(root/'.fot-review/coverage.sqlite')) as db,db:db.execute("UPDATE page SET review='screened'")
+   with closing(sqlite3.connect(root/'.fot-review/coverage.sqlite')) as db,db:db.execute("UPDATE page SET review='fully_reviewed'")
    self.assertEqual(sources.inventory(root)['documents'][0]['reviewed'],2)
    write('second.pdf',1);self.assertEqual(len(sources.inventory(root)['documents']),2)
    write('first.pdf',3);r=sources.inventory(root);self.assertEqual(r['documents'][0]['reviewed'],0)
@@ -34,3 +34,20 @@ class PrivatePdfTests(unittest.TestCase):
     review.validate(db)
     db.execute('UPDATE pdf_enrichment_source SET last_page=788 WHERE note_id=\'cornelius-faith\'')
     with self.assertRaises(ValueError):review.validate(db)
+
+ def test_full_review_requires_individual_page_decisions(self):
+  import fot_pdf_batches
+  with tempfile.TemporaryDirectory() as folder:
+   path=Path(folder)/'batch.sqlite';fixtures.HistoricalStudyTests().fixture(path)
+   with closing(sqlite3.connect(path)) as db:
+    db.execute('CREATE TABLE dataset_record(asset_path TEXT,dataset_name TEXT,ordinal INTEGER,record_key TEXT,payload TEXT)')
+    sql=(ROOT/'tools/fot_history_v10.sql').read_text(encoding='utf-8-sig');db.executescript(sql)
+    for ordinal,raw in db.execute('SELECT target_ordinal,original_payload FROM pdf_note_enrichment').fetchall():db.execute("INSERT INTO dataset_record VALUES('data/passage-notes.js','PASSAGE_NOTES',?,?,?)",(ordinal,str(ordinal),raw))
+    # Insert topic identity stubs only; canonical reference checks use the real 66-book fixture.
+    import re
+    batch=(ROOT/'tools/fot_history_v11.sql').read_text(encoding='utf-8')
+    for dataset,key in set(re.findall(r'(LESSONS|THEOLOGY|PASSAGE_NOTES):(\d+)',batch)):
+     if not db.execute('SELECT 1 FROM dataset_record WHERE dataset_name=? AND record_key=?',(dataset,key)).fetchone():db.execute("INSERT INTO dataset_record VALUES('fixture',?,?,?,'{}')",(dataset,int(key),key))
+    db.executescript(batch);fot_pdf_batches.validate(db)
+    db.execute('DELETE FROM pdf_page_assessment WHERE source_id=1 AND page=3')
+    with self.assertRaises(ValueError):fot_pdf_batches.validate(db)

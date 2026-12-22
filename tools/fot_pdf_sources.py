@@ -56,7 +56,7 @@ def inventory(root,master=None):
     text=page.extract_text() or ''
     db.execute('INSERT INTO page(document_sha,number,text,reference_candidates,topic_candidates) VALUES(?,?,?,?,?)',(digest,number,text,json.dumps(refs(text)),json.dumps(candidates(text,topics),ensure_ascii=False)))
    changed.append(path.name)
-  records=[dict(zip(('filename','title','author','pages','reviewed'),row)) for row in db.execute("SELECT d.filename,d.title,d.author,d.page_count,(SELECT count(*) FROM page p WHERE p.document_sha=d.sha256 AND p.review<>'pending') FROM document d WHERE active=1 ORDER BY filename")]
+  records=[dict(zip(('filename','title','author','pages','reviewed'),row)) for row in db.execute("SELECT d.filename,d.title,d.author,d.page_count,(SELECT count(*) FROM page p WHERE p.document_sha=d.sha256 AND p.review='fully_reviewed') FROM document d WHERE active=1 ORDER BY filename")]
  report={'private_root':str(root),'documents':records,'new_or_changed':changed,'note':'Extraction and topic matches do not constitute doctrinal approval or completed page review.'}
  (review/'inventory.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  return report

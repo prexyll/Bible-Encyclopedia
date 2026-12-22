@@ -5,7 +5,7 @@ from pathlib import Path
 import argparse,hashlib,json,os,sqlite3,tempfile
 HERE=Path(__file__).resolve().parent
 ASSET='data/historical-studies.js'
-COUNTS={7:{11:22},8:{11:22,12:12},9:{11:22,12:12,13:12},10:{11:22,12:12,13:12}}
+COUNTS={7:{11:22},8:{11:22,12:12},9:{11:22,12:12,13:12},10:{11:22,12:12,13:12},11:{11:22,12:12,13:12}}
 SCHEMA='''
 CREATE TABLE historical_study(id INTEGER PRIMARY KEY,module INTEGER NOT NULL CHECK(module BETWEEN 11 AND 14),title TEXT NOT NULL,year INTEGER NOT NULL CHECK(year<>0),era INTEGER NOT NULL REFERENCES church_era(id),category TEXT NOT NULL,people TEXT NOT NULL,date_note TEXT NOT NULL,application TEXT NOT NULL,illustration TEXT NOT NULL);
 CREATE TABLE historical_section(study_id INTEGER REFERENCES historical_study(id),ordinal INTEGER CHECK(ordinal>0),heading TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(study_id,ordinal));

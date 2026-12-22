@@ -1,3 +1,31 @@
+# Fully reviewed PDF batch 1 - pages 3-22 (v154, 2026-12-22)
+
+Every page in Bible Notes PDF positions 3-22 was read in full. Pages 3, 18 and 22
+were additionally rendered and inspected, including every row of the tentative
+baptism chart. Individual topic, existing-content match, reference-check and
+accept/reject decisions are in schema-v11 pdf_page_assessment. The assessment
+stores a hash of each privately extracted page; no source text is published.
+
+FULL REVIEW: 20 pages (Bible Notes 3-22). PRIOR SCREENING: 65 pages, retained as
+screened and not promoted to fully reviewed. REMAINING from the requested 787:
+767 pages, Bible Notes 23-789. Extraction does not count as review.
+
+Three matching existing notes were enriched: obedience-sacrifice (PDF 11-12),
+balaam-warning (PDF 12), civil-authority (PDF 19-20). Existing interpretation,
+baptism, angels, church and prophecy lessons already cover the other usable
+subjects; no verified gap justified a duplicate new lesson. Rejected claims
+include racial-curse/parentage reasoning, invented numerology and identities,
+Christ becoming sinful, unsupported constitutional/denominational claims, and
+conflicting baptism chronology. Reference corrections and unresolved source
+errors are recorded explicitly rather than silently imported.
+
+The v10 master remains unchanged. Backed-up migration 11 adds a separate full-review
+flag and page assessments, preserving the earlier screened statuses. All 149 JS
+and 55 Python tests pass; 448 exported assets match the v11 master. Thirteen total
+PDF-enriched notes/citations passed offline desktop/portrait/landscape browser
+checks, and the actual desktop layout was inspected. Browser/cache version v154.
+Next sequential batch begins at PDF page 23. No push, merge or deployment.
+
 # Phase 14 PDF integration - active 2026-12-22
 
 Owner reopened this task. Permanent private source directory is configured by

@@ -1,3 +1,13 @@
+# PDF full-review continuation - batch 1 (v154)
+
+Completed full reading and page-level assessment of Bible Notes PDF pages 3-22.
+Three existing notes enriched through new backed-up schema-v11 master; 149 JS,
+55 Python and offline browser checks passed; 448-asset export parity verified.
+Full review 20, prior screened 65, remaining requested pages 767 (23-789). Do not
+count the prior screened pages as fully reviewed. See PDF_CONTENT_PROGRESS.md.
+Continue sequentially; no duplicate lesson was warranted by this batch. No merge
+or deployment. Earlier phase/status records below are historical.
+
 # Phase 14 private PDF integration - v153 ongoing (2026-12-22)
 
 Finite content Phases 11-13 are implemented in commits 34358e0, d61be0c and
