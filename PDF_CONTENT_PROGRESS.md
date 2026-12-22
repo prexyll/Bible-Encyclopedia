@@ -1,3 +1,21 @@
+# Fully reviewed PDF batch 4 - pages 83-162 (v168, 2026-12-22)
+
+Every page from 83 to 162 was read in full from the text layer of the checksum-verified file. The drawings on
+pages 86, 97, 119, 120 and 156 were also inspected as images.
+Decisions are in `tools/fot_pdf_v17.sql` (Accepted / Rejected / Uncertain for each page).
+
+CUMULATIVE FULL REVIEW in this continuation: 160 pages, Bible Notes 3-162.
+PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
+REMAINING from the requested 787: 627 pages, Bible Notes PDF pages 163-789. Resume at page 163.
+
+Four notes were enriched (28 in total): watchman, false witness, Daniel's prayer, and prayer and peace.
+Race-based statements (pages 98, 110, 112, 121, 127, 154), wording that makes Christ a sinner (pages 136, 138), modalist
+wording (page 103) and unsourced political claims (pages 123, 124, 132) were rejected with reasons.
+
+Possible later lessons: care of widows (page 68), Jehoshaphat (pages 134-135), a chart of the judgments (page 148).
+Owner decisions: the gap idea (pages 60, 85, 98, 158); the strict difference between the kingdom of God and the
+kingdom of heaven (page 153); capital punishment (page 151).
+
 # Fully reviewed PDF batch 3 - pages 43-82 (v167, 2026-12-22)
 
 Every page from 43 to 82 was read in full. The file checksum matches the edition reviewed before

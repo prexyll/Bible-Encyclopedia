@@ -3,7 +3,7 @@ import json,re
 
 def validate(db):
  batches=db.execute('SELECT version,source_id,first_page,last_page FROM pdf_review_batch ORDER BY version').fetchall()
- expected_batches=[(11,1,3,22)]+([(12,1,23,42)] if db.execute('PRAGMA user_version').fetchone()[0]>=12 else [])+([(16,1,43,82)] if db.execute('PRAGMA user_version').fetchone()[0]>=16 else [])
+ expected_batches=[(11,1,3,22)]+([(12,1,23,42)] if db.execute('PRAGMA user_version').fetchone()[0]>=12 else [])+([(16,1,43,82)] if db.execute('PRAGMA user_version').fetchone()[0]>=16 else [])+([(17,1,83,162)] if db.execute('PRAGMA user_version').fetchone()[0]>=17 else [])
  if batches!=expected_batches:raise ValueError('Unexpected approved PDF review batch inventory')
  expected={(sid,p) for _,sid,a,z in batches for p in range(a,z+1)}
  actual=set(db.execute('SELECT source_id,page FROM pdf_page_assessment'))

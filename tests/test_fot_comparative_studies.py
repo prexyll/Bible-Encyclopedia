@@ -102,7 +102,7 @@ class ComparativeStudyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             comparative.migrate(ROOT / 'tools/fot_comparative_v13.sql', ROOT / 'tools/fot_comparative_v13.sql')
         with self.assertRaises(ValueError):
-            updates.migrate(ROOT / 'tools/fot_pdf_v16.sql', ROOT / 'tools/fot_pdf_v16.sql')
+            updates.migrate(ROOT / 'tools/fot_pdf_v17.sql', ROOT / 'tools/fot_pdf_v17.sql')
 
 
 if __name__ == '__main__':
