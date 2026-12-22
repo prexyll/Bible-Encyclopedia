@@ -1,3 +1,12 @@
+# All private notes placed in the Bible (v173, 2026-12-22)
+
+The owner asked for all notes in SQLite and in the Bible at their verse, chapter or book. `tools/fot_private_notes.py` now writes
+the complete notes to a private SQLite copy of the master and records about 12,500 places in `private_note_reference`:
+references written in the notes, the checked references of each page review, and book topics. Verse 0 is a whole chapter and
+chapter 0 is a whole book. Written references that do not exist in the KJV stay as plain text. Page 17 names no verse, so it
+stays with the verses of page 16, which it continues. The build stops if any page has no place.
+The private SQLite file and the import file must never be committed.
+
 # Bible Notes PDF review COMPLETE - pages 323-789 and 1-2 (v172, 2026-12-22)
 
 All 789 pages have been read in full from the text layer of the checksum-verified file. All pages with drawings or tables

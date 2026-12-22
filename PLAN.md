@@ -7,6 +7,7 @@ Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do no
 - The 11 older failing JavaScript tests are resolved. See `FOT_REMAINING_WORK_V167.md`.
 - Phase 14 is complete: all 789 pages of the Bible Notes PDF have been read in full, and each page has a recorded decision. 66 study notes were enriched. Owner decisions that are still open are listed in `PDF_CONTENT_PROGRESS.md`.
 - Complete private Bible Notes (all 789 pages) open at Study > Bible Notes after the owner imports his own file. Build it with `tools/fot_private_notes.py`; never commit it.
+- v173: the private notes also stand in the Bible (under each chapter, in the verse panel, and as ✎ counts on verses). The full notes and their Bible places live in a private SQLite copy of the master (`private_note_*` tables); the import file is generated from it. Every one of the 789 pages has a place.
 - Deferred by the owner: Windows EXE, installer, cloud backup, native updates.
 
 # Comparative Religion and Doctrinal Studies - v166 review (2026-12-22)

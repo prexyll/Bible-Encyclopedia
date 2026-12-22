@@ -90,7 +90,10 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    assert.equal(read(file).replaceAll('\r\n','\n'),approved.replaceAll('\r\n','\n'),file);
+    let current=read(file).replaceAll('\r\n','\n');
+    // v173: the owner asked for his private notes in the Bible. Remove only these two exact additions.
+    if(file==='js/bible.js')for(const added of [`<section id="pn-chapter"></section>`,`    ownNotes('chapter', $('#pn-chapter'), b, c);\n`]){assert.equal(current.split(added).length,2,'Approved addition changed: '+added);current=current.replace(added,'');}
+    assert.equal(current,approved.replaceAll('\r\n','\n'),file);
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/passage-notes.js']);

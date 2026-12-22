@@ -269,3 +269,4 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 @media(max-width:600px){.page>p>.rowb{display:block}.page>p>.rowb span{display:block;white-space:normal}}
 /* Private Bible Notes keep the indents of the original page. */
 .pn-line{margin:.25em 0;padding-left:calc(var(--in)*1.6em);white-space:pre-wrap;overflow-wrap:anywhere}.pn-image{display:block;max-width:100%;height:auto;background:#fff}@media(max-width:600px){.pn-line{padding-left:calc(var(--in)*.8em)}}
+.pn-note{border-top:1px solid var(--line);padding:.5em 0}.pn-note h4{margin:.3em 0}.pn-part>summary{cursor:pointer;padding:10px 0;font-weight:600}

@@ -236,6 +236,7 @@ function versePanelNow(r) {
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
     ${list(`${noteTitle} (${notes.length})`, noteHtml)}
     ${list(`${t("lessons")} (${ls.length})`, ls.map(lChip).join(""))}
+    ${r.v ? '<section id="pnotes"></section>' : ''}
     ${one ? '<div id="pplus"></div>' : ''}
     ${list(t('prophecy'), pr.map(pChip).join(''))}
     ${list(`${t('related')} (${out.length})`, out.length ? `<ul class="xl">${rows(out)}</ul>` : '')}
@@ -244,8 +245,11 @@ function versePanelNow(r) {
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
     `);
   if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
+  if (r.v) ownNotes('verse', $('#pnotes'), r);
   if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
+// The owner's private notes beside the Bible. Nothing is loaded when this browser has no notes.
+const ownNotes = (kind, ...at) => { if (store.get('fot-private-notes')) loadLater(['privateNotes']).then(() => PrivateNotes[kind](...at)).catch(() => {}); };
 async function copyRef(r) {
   const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
   try { await navigator.clipboard.writeText(text); toast('Copied'); }
