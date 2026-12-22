@@ -1,3 +1,17 @@
+# Phase 13 completion — v152 review (2026-12-22)
+
+Twelve sourced lessons cover the precolonial setting, 1521 arrival, the recorded
+Easter Sunday Mass and disputed claims, Mactan, Spanish colonization, missionary
+orders and Jesuits, American colonial rule, Protestant arrivals, early Philippine
+Baptists, independent Baptists and later Fundamental Baptist missionary work.
+The NHCP Limasawa finding is attributed and distinguished from a claim that no
+Mass occurred earlier. Magellan is not classified as a Jesuit. Local participation,
+including Braulio Manikan, is retained. Schema-v9 adds these lessons and links to
+Phases 11 and 12. All 46 history lessons and maps passed offline desktop and both
+phone orientations; 149 JS and 52 Python regressions passed. The actual desktop
+layout was inspected. Next: Phase 14 private-PDF review and enrichment; ongoing,
+with full-page extraction distinct from completed editorial review.
+
 # Phase 12 completion — v151 review (2026-12-22)
 
 Twelve complete sourced missionary studies now cover Ignatius, the Society of

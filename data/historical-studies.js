@@ -831,7 +831,8 @@ const FOT_HISTORICAL_STUDIES = [
       "Mark 10:42-45"
     ],
     "related": [
-      109
+      109,
+      206
     ]
   },
   {
@@ -897,7 +898,8 @@ const FOT_HISTORICAL_STUDIES = [
       "2 Timothy 2:15"
     ],
     "related": [
-      109
+      109,
+      206
     ]
   },
   {
@@ -963,7 +965,82 @@ const FOT_HISTORICAL_STUDIES = [
       "Ephesians 2:8-10"
     ],
     "related": [
-      109
+      109,
+      206
+    ]
+  },
+  {
+    "id": 201,
+    "module": 13,
+    "title": "Before Spanish colonization: peoples, trade and religion",
+    "year": 1500,
+    "era": 3,
+    "category": "Precolonial",
+    "people": "Datus; maritime communities; indigenous religious leaders",
+    "date_note": "About AD 1500; survey of the precolonial setting, not a single event.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 201,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Before Spanish colonization, the archipelago contained diverse communities connected by trade and regional relationships. Indigenous religious practices varied, and Islam was present before Magellan’s arrival. The people living there already possessed social organization, languages and histories; European arrival did not begin Philippine history."
+      },
+      {
+        "study_id": 201,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The year 1500 is a teaching marker for the precolonial setting, not the founding date of the Philippines. Avoid describing all islands as one unified kingdom or one religion. Modern national identity should not be projected backward onto every community. The map identifies regions, not precolonial political borders."
+      },
+      {
+        "study_id": 201,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 201,
+        "ordinal": 1,
+        "title": "University of Michigan — Philippine Historical Overview",
+        "url": "https://philippines.michiganintheworld.history.lsa.umich.edu/s/exhibit/page/the-philippines-historical-overview",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 201,
+        "ordinal": 1,
+        "name": "Panay",
+        "lat": 11.2,
+        "lon": 122.5,
+        "certainty": "region"
+      },
+      {
+        "study_id": 201,
+        "ordinal": 2,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      },
+      {
+        "study_id": 201,
+        "ordinal": 3,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 17:24-27"
+    ],
+    "related": [
+      202
     ]
   },
   {
@@ -1088,7 +1165,9 @@ const FOT_HISTORICAL_STUDIES = [
       "John 18:36"
     ],
     "related": [
-      102
+      102,
+      202,
+      204
     ]
   },
   {
@@ -1155,6 +1234,206 @@ const FOT_HISTORICAL_STUDIES = [
     ],
     "related": [
       102
+    ]
+  },
+  {
+    "id": 202,
+    "module": 13,
+    "title": "Magellan’s arrival in the archipelago, 1521",
+    "year": 1521,
+    "era": 4,
+    "category": "Spanish encounter",
+    "people": "Ferdinand Magellan; Antonio Pigafetta; local islanders",
+    "date_note": "March AD 1521; distinguish sighting, anchorage and landing.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 202,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Magellan-Elcano expedition reached the Samar region in March 1521 and stayed at Homonhon. The encounter brought the expedition into contact with communities already connected to a maritime world. The event should be described as an arrival and encounter rather than the discovery of uninhabited land."
+      },
+      {
+        "study_id": 202,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Commemorative accounts distinguish the sighting of islands, anchoring and going ashore; these are not necessarily the same event or date. This lesson uses March 1521 without flattening those distinctions. Magellan was a navigator serving Spain, not a Jesuit, and his visit was not the permanent colonization established in 1565."
+      },
+      {
+        "study_id": 202,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 202,
+        "ordinal": 1,
+        "title": "NQC — Magellan and Lapu-Lapu",
+        "url": "https://www.nqc.gov.ph/en/resources/magellan-and-lapu-lapu/",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 202,
+        "ordinal": 1,
+        "name": "Homonhon",
+        "lat": 10.75,
+        "lon": 125.72,
+        "certainty": "region"
+      },
+      {
+        "study_id": 202,
+        "ordinal": 2,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 17:26"
+    ],
+    "related": [
+      105,
+      201,
+      203
+    ]
+  },
+  {
+    "id": 203,
+    "module": 13,
+    "title": "The 1521 Easter Sunday Mass and disputed site claims",
+    "year": 1521,
+    "era": 4,
+    "category": "Disputed claims",
+    "people": "Pedro de Valderrama; Antonio Pigafetta; historical review panels",
+    "date_note": "31 March AD 1521; Limasawa is the NHCP finding; alternative site claims are disputed.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 203,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The National Historical Commission’s review panels identify Limasawa with the recorded Easter Sunday Mass of 31 March 1521. The National Quincentennial Committee explains this finding and the competing Butuan claim through its discussion of documentary evidence. The official conclusion should be identified as a historical finding, not as a verse of Scripture."
+      },
+      {
+        "study_id": 203,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The phrase first Mass can suggest more than the surviving evidence demonstrates. The NQC uses Easter Sunday Mass to avoid pre-empting claims about earlier celebrations. Distinguish the recorded 1521 event, disputed identification of sites and unverified earlier traditions. No Catholic doctrinal claim follows automatically from deciding where the event occurred."
+      },
+      {
+        "study_id": 203,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 203,
+        "ordinal": 1,
+        "title": "National Quincentennial Committee — Ending the Limasawa Controversy",
+        "url": "https://www.nqc.gov.ph/en/resources/ending-the-limasawa-controversy/",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      },
+      {
+        "study_id": 203,
+        "ordinal": 2,
+        "title": "NHCP — First Mass marker at Limasawa",
+        "url": "https://philhistoricsites.nhcp.gov.ph/registry_database/first-mass-in-the-philippines/",
+        "kind": "primary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 203,
+        "ordinal": 1,
+        "name": "Limasawa",
+        "lat": 9.93,
+        "lon": 125.08,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 17:11"
+    ],
+    "related": [
+      202
+    ]
+  },
+  {
+    "id": 204,
+    "module": 13,
+    "title": "Lapu-Lapu and the Battle of Mactan",
+    "year": 1521,
+    "era": 4,
+    "category": "Resistance",
+    "people": "Lapu-Lapu; Ferdinand Magellan; Mactan warriors",
+    "date_note": "27 April AD 1521; later portrayals must be distinguished from evidence.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 204,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "On 27 April 1521, warriors led by Lapu-Lapu defeated the expeditionary force led by Magellan at Mactan. Magellan died in the encounter. The episode demonstrates local resistance and agency rather than a simple narrative in which Europeans alone directed events."
+      },
+      {
+        "study_id": 204,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Lapu-Lapu’s victory must be distinguished from later patriotic art, imagined speeches and unsupported details about his personal life. Do not infer that he was a Christian or a Baptist, or that the battle settled later church history. The local-government account provides a commemorative historical summary, while the theological application is separate."
+      },
+      {
+        "study_id": 204,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 204,
+        "ordinal": 1,
+        "title": "Lapu-Lapu City — About the City",
+        "url": "https://lapulapucitygov.ph/about",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 204,
+        "ordinal": 1,
+        "name": "Mactan",
+        "lat": 10.31,
+        "lon": 123.97,
+        "certainty": "region"
+      },
+      {
+        "study_id": 204,
+        "ordinal": 2,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Romans 12:18"
+    ],
+    "related": [
+      105
     ]
   },
   {
@@ -1281,7 +1560,8 @@ const FOT_HISTORICAL_STUDIES = [
     "related": [
       101,
       103,
-      105
+      105,
+      207
     ]
   },
   {
@@ -1425,7 +1705,217 @@ const FOT_HISTORICAL_STUDIES = [
       15,
       106,
       107,
+      108,
+      205
+    ]
+  },
+  {
+    "id": 205,
+    "module": 13,
+    "title": "Spanish colonization and the mission setting",
+    "year": 1565,
+    "era": 4,
+    "category": "Colonial history",
+    "people": "Miguel Lopez de Legazpi; Andres de Urdaneta; Cebu communities",
+    "date_note": "AD 1565; chronological reference point.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 205,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Legazpi’s expedition established Spanish settlement in Cebu in 1565, distinct from Magellan’s brief visit in 1521. Augustinian missionaries accompanied the expedition. Religious activity and colonial government became closely associated, but they should still be examined as different kinds of authority and action."
+      },
+      {
+        "study_id": 205,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "A mission order’s institutional account highlights its contribution; it does not supply every local perspective on colonization. Neither imperial possession nor formal religious adherence proves personal conversion. Read this episode alongside the precolonial and Mactan lessons so local communities are not erased from the history."
+      },
+      {
+        "study_id": 205,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 205,
+        "ordinal": 1,
+        "title": "Basilica Minore del Santo Nino — Augustinians in the Philippines",
+        "url": "https://santoninodecebubasilica.org/the-caretakers/augustinians-in-the-philippines/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 205,
+        "ordinal": 1,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "John 18:36"
+    ],
+    "related": [
+      109
+    ]
+  },
+  {
+    "id": 206,
+    "module": 13,
+    "title": "Catholic missionary orders in the Philippines",
+    "year": 1578,
+    "era": 4,
+    "category": "Catholic orders",
+    "people": "Augustinians; Franciscans; Dominicans; Jesuits",
+    "date_note": "AD 1565–1587; marker at the Franciscan arrival in 1578.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 206,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The major orders arrived in distinct waves: Augustinians in 1565, Franciscans in 1578, Jesuits in 1581 and Dominicans in 1587. These dates describe Philippine missions, not the founding dates of the orders. Teaching, language work and religious organization were among their activities."
+      },
+      {
+        "study_id": 206,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Some older summaries give a different year for the Franciscan arrival; this lesson follows the Franciscan custody’s 1578 account. Keep each order distinct rather than calling all friars Jesuits. Institutional accounts can establish an organization’s account of its dates without settling every assessment of its effects."
+      },
+      {
+        "study_id": 206,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 206,
+        "ordinal": 1,
+        "title": "Franciscan custody — Arrival in Manila",
+        "url": "https://ofm-eac.org/custody-of-st-francis-of-assisi",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      },
+      {
+        "study_id": 206,
+        "ordinal": 2,
+        "title": "UST — Order of Preachers history and mission",
+        "url": "https://www.ust.edu.ph/on-first-episode-of-in-depth-master-of-the-order-reflects-on-st-dominic-orders-mission-history/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      },
+      {
+        "study_id": 206,
+        "ordinal": 3,
+        "title": "Augustinian Recollects — From Birth to Bohol",
+        "url": "https://recoletos.ph/2018/08/16/the-augustinian-recollects-in-the-philippines-from-birth-to-bohol/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 206,
+        "ordinal": 1,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      },
+      {
+        "study_id": 206,
+        "ordinal": 2,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 17:11"
+    ],
+    "related": [
+      106,
+      107,
       108
+    ]
+  },
+  {
+    "id": 207,
+    "module": 13,
+    "title": "Jesuit mission and education in the Philippines",
+    "year": 1581,
+    "era": 4,
+    "category": "Jesuits",
+    "people": "Jesuit missionaries; Philippine communities",
+    "date_note": "AD 1581 arrival; expulsion 1768, return 1859.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 207,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The first Jesuits arrived in the Philippines in 1581. Their later history included expulsion in 1768 and return in 1859. Education and missionary work are part of this institutional story, but the periods before and after the return should not be treated as uninterrupted activity."
+      },
+      {
+        "study_id": 207,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The linked Ateneo institutional and scholarly accounts describe this Jesuit history. They do not make Magellan a Jesuit or place the Society in the Philippines in 1521. Distinguish the history of an educational institution from the biblical authority used to evaluate its doctrine."
+      },
+      {
+        "study_id": 207,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 207,
+        "ordinal": 1,
+        "title": "Ateneo University Press — Jesuits in the Philippines 1581–1768",
+        "url": "https://unipress.ateneo.edu/product/jesuits-philippines-1581-1768",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      },
+      {
+        "study_id": 207,
+        "ordinal": 2,
+        "title": "Ateneo de Zamboanga — Return of the Jesuits",
+        "url": "https://adzu.edu.ph/adzu-celebrates-150-years-of-the-return-of-the-jesuits/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 207,
+        "ordinal": 1,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "2 Timothy 3:16-17"
+    ],
+    "related": [
+      102,
+      104
     ]
   },
   {
@@ -1499,7 +1989,8 @@ const FOT_HISTORICAL_STUDIES = [
       "1 Corinthians 9:19-23"
     ],
     "related": [
-      103
+      103,
+      207
     ]
   },
   {
@@ -1683,7 +2174,8 @@ const FOT_HISTORICAL_STUDIES = [
       "Acts 10:34-35"
     ],
     "related": [
-      111
+      111,
+      209
     ]
   },
   {
@@ -1870,7 +2362,8 @@ const FOT_HISTORICAL_STUDIES = [
     "related": [
       8,
       110,
-      112
+      112,
+      210
     ]
   },
   {
@@ -1937,7 +2430,201 @@ const FOT_HISTORICAL_STUDIES = [
     ],
     "related": [
       21,
-      111
+      111,
+      210
+    ]
+  },
+  {
+    "id": 208,
+    "module": 13,
+    "title": "American colonial rule and a changing religious setting",
+    "year": 1898,
+    "era": 5,
+    "category": "Colonial history",
+    "people": "Emilio Aguinaldo; United States and Philippine forces",
+    "date_note": "AD 1898–1899 political transition; war continued beyond its beginning.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 208,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The transfer of Spain’s claim to the United States in 1898 did not deliver the independence sought by Filipino revolutionaries. The Philippine-American War followed in 1899. Protestant mission expansion must be placed within this contested political setting, rather than narrated as if the change of colonial power was universally welcomed."
+      },
+      {
+        "study_id": 208,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Government proclamations, military records and local historical interpretation answer different questions. Do not equate the political policies of a colonial state with the gospel. Religious opportunity and colonial violence can coexist in the record; a responsible church history distinguishes both from the motives and actions of individual believers."
+      },
+      {
+        "study_id": 208,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 208,
+        "ordinal": 1,
+        "title": "NCCA — The Philippine-American War 1899–1902",
+        "url": "https://ncca.gov.ph/about-ncca-3/subcommissions/subcommission-on-cultural-heritagesch/historical-research/the-philippine-american-war-1899-1902/",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 208,
+        "ordinal": 1,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Romans 13:1-7"
+    ],
+    "related": [
+      209
+    ]
+  },
+  {
+    "id": 209,
+    "module": 13,
+    "title": "The arrival of Protestant missionary organizations",
+    "year": 1899,
+    "era": 5,
+    "category": "Protestant missions",
+    "people": "Presbyterian missionaries; Filipino congregations; other Protestant missions",
+    "date_note": "AD 1899; chronological reference point.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 209,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Presbyterian archival guidance dates the arrival of missionaries to April 1899 and the organization of a Filipino church to January 1900. It also describes cooperation among several Protestant organizations in 1901. These are identifiable institutional episodes within a wider religious transition."
+      },
+      {
+        "study_id": 209,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Do not treat this Presbyterian chronology as the starting date of every Protestant contact or as the history of all Baptist congregations. The archival guide describes the scope of particular records, not the personal faith of every participant. Filipino churches and workers must be included alongside foreign mission boards."
+      },
+      {
+        "study_id": 209,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 209,
+        "ordinal": 1,
+        "title": "Presbyterian Historical Society — Philippine Mission archive guide",
+        "url": "https://pcusa.org/ko/historical-society/collections/research-tools/guides-archival-collections/rg-85",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 209,
+        "ordinal": 1,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 14:21-23"
+    ],
+    "related": [
+      110,
+      208
+    ]
+  },
+  {
+    "id": 210,
+    "module": 13,
+    "title": "Early Philippine Baptists: Lund, Manikan and Jaro",
+    "year": 1900,
+    "era": 5,
+    "category": "Baptist missions",
+    "people": "Eric Lund; Braulio Manikan; Jaro congregation",
+    "date_note": "May AD 1900 arrival; Jaro church dated 1900 in CPU’s account.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 210,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Central Philippine University’s historical account connects Eric Lund and Braulio Manikan with mission preparation and their arrival in Iloilo in May 1900. It dates Jaro Evangelical Church to 1900. This account makes Filipino participation and language work visible alongside the mission organization."
+      },
+      {
+        "study_id": 210,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The institutional history describes an important Baptist stream; it does not establish that every later Baptist congregation has identical origins or doctrine. The role of Manikan must not disappear behind a foreign-missionary narrative. Use precise source attribution when discussing first-congregation claims rather than making an unsupported universal assertion."
+      },
+      {
+        "study_id": 210,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 210,
+        "ordinal": 1,
+        "title": "Central Philippine University — History",
+        "url": "https://cpu.edu.ph/about-us/history/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 210,
+        "ordinal": 1,
+        "name": "Aklan",
+        "lat": 11.7,
+        "lon": 122.36,
+        "certainty": "region"
+      },
+      {
+        "study_id": 210,
+        "ordinal": 2,
+        "name": "Barcelona",
+        "lat": 41.39,
+        "lon": 2.17,
+        "certainty": "region"
+      },
+      {
+        "study_id": 210,
+        "ordinal": 3,
+        "name": "Jaro",
+        "lat": 10.72,
+        "lon": 122.56,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 13:1-3"
+    ],
+    "related": [
+      111,
+      112,
+      211
     ]
   },
   {
@@ -2056,7 +2743,68 @@ const FOT_HISTORICAL_STUDIES = [
     "related": [
       20,
       22,
-      112
+      112,
+      211
+    ]
+  },
+  {
+    "id": 211,
+    "module": 13,
+    "title": "Independent Baptist missions and Philippine ministry",
+    "year": 1927,
+    "era": 5,
+    "category": "Independent Baptists",
+    "people": "Raphael Thomas; Lucy Peabody; Filipino churches",
+    "date_note": "AD 1927; chronological reference point.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "assembly",
+    "sections": [
+      {
+        "study_id": 211,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "ABWE traces its beginning to 1927 and connects its early Baptist mission work with the Philippines. Its account links evangelism and medical work with the formation of a new mission organization. The episode is one institutional stream in a much wider Philippine Baptist story."
+      },
+      {
+        "study_id": 211,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "An agency’s own history is an attributed account, not an independent verdict on every disagreement with earlier mission leadership. Independence is a question of local church government, not the absence of all cooperation. Distinguish the agency, sending congregations and Philippine churches rather than collapsing them into one institution."
+      },
+      {
+        "study_id": 211,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 211,
+        "ordinal": 1,
+        "title": "ABWE — Our History",
+        "url": "https://abwe.org/our-history/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 211,
+        "ordinal": 1,
+        "name": "Iloilo",
+        "lat": 10.72,
+        "lon": 122.56,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 14:23"
+    ],
+    "related": [
+      21,
+      210,
+      212
     ]
   },
   {
@@ -2114,7 +2862,75 @@ const FOT_HISTORICAL_STUDIES = [
       "Acts 14:21-23"
     ],
     "related": [
-      21
+      21,
+      212
+    ]
+  },
+  {
+    "id": 212,
+    "module": 13,
+    "title": "Fundamental Baptist churches and later missionary work",
+    "year": 1950,
+    "era": 5,
+    "category": "Fundamental Baptists",
+    "people": "Filipino pastors and congregations; BBFI missionaries",
+    "date_note": "AD 1950s and later; survey marker at 1950, not a founding date for every church.",
+    "application": "Fundamental Baptist application: assess every religious tradition by the KJV in context. Salvation is through faith in Christ alone; baptism follows faith and is not a means of earning salvation. Civil power, nationality and inherited church affiliation do not establish a person’s standing before God.",
+    "illustration": "assembly",
+    "sections": [
+      {
+        "study_id": 212,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Baptist Bible Tribune describes BBFI-related missionary work in the Philippines from the fellowship’s early years, including workers approved during the 1950s. This provides a documented example of later independent Baptist cooperation. It should be studied alongside earlier Baptist work, not presented as its replacement."
+      },
+      {
+        "study_id": 212,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "A fellowship publication represents its own constituency and period. It cannot establish the history of every independent or Fundamental Baptist church in the country. Distinguish doctrinal convictions, local church histories and mission-board affiliations; verify a congregation’s records before assigning founders or an exact date not established here."
+      },
+      {
+        "study_id": 212,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Locate the places on the map and compare this event with the missionary and church-history timelines. Separate the historical source’s claims from later traditions and from biblical application. Explain how local people participated, identify any uncertainty, and describe one question that further primary evidence could answer."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 212,
+        "ordinal": 1,
+        "title": "Baptist Bible Tribune — Philippines",
+        "url": "https://www.tribune.org/philippines/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 212,
+        "ordinal": 1,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      },
+      {
+        "study_id": 212,
+        "ordinal": 2,
+        "name": "Iloilo",
+        "lat": 10.72,
+        "lon": 122.56,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "2 Timothy 2:1-2"
+    ],
+    "related": [
+      22,
+      211
     ]
   }
 ];

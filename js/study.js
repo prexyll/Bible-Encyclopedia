@@ -39,14 +39,14 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = '', id, at]) {
   if (!tab) {
     const groups = [
       ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons'], ['theo','Bible doctrines']]],
-      ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['gospel','Events in the earthly ministry of Jesus']]],
+      ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
       ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
     ];
     el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(([k,description])=>({href:'#/study/'+k,label:STUDY.find(([id])=>id===k)[1],description})))).join('')}</nav></div>`;
@@ -56,6 +56,7 @@ function viewStudy(el, [tab = '', id, at]) {
   if (tab === 'word') return viewWords(el, []);
   if (tab === 'bc-ad') return viewBcAdLessons(el, [id]);
   if (tab === 'bible-history') return viewBibleHistoryLessons(el, [id]);
+  if (tab === 'philippine-history') return viewChurchHistory(el, [id],13);
   if (tab === 'missionary-history') return viewChurchHistory(el, [id],12);
   if (tab === 'church-history') return viewChurchHistory(el, [id]);
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
