@@ -42,9 +42,9 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 #stage{flex:1;min-height:0;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#stage:active{cursor:grabbing}#stage:focus-visible{outline-offset:-3px}#head{flex:none;display:block;touch-action:none}#rows{touch-action:pan-y;flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;background:#252c1c}#rows svg{display:block}
 #stage text{font-size:13px;fill:var(--ink)}.gut{fill:#2a3120}#stage .ln{font-size:12.5px;fill:var(--mut)}
 .era{cursor:zoom-in}.era .shade{fill:#10140b;opacity:.28;transition:opacity .15s}.era:hover .shade,.era:focus .shade{opacity:0}#stage .en{font-weight:700;font-size:13.5px;paint-order:stroke;stroke:#10140b;stroke-width:4px;stroke-linejoin:round}#ticks line{stroke:var(--mut)}#stage #ticks text{font-size:12px;fill:var(--mut)}#stage #ticks .cx{fill:#f4dd94;font-weight:700}
-.guide{stroke-width:2;stroke-dasharray:7 4;opacity:.95}.crossline{stroke:#f4dd94;stroke-width:2;opacity:.75}.readline{stroke:#fff;stroke-width:1.5;stroke-dasharray:3 3}
+.guide{stroke-width:2;stroke-dasharray:7 4;opacity:.95}.crossline{stroke:#f4dd94;stroke-width:2;opacity:.75}.readline{stroke:var(--pr-read);stroke-width:1.5;stroke-dasharray:3 3}
 .ev,.more,.bar,.arc{cursor:pointer}.ev rect{fill:#2f3723;stroke:var(--c);stroke-width:1.2}.ev:hover rect,.ev:focus rect,.ev.on rect{fill:var(--c)}#stage .ev:hover text,#stage .ev:focus text,#stage .ev.on text{fill:#1e2417}.more rect{fill:#55603f}.more:hover rect{fill:var(--gold)}#stage .more:hover text{fill:#1e2417}.bar:hover rect{filter:brightness(1.15)}
-.arc.dim{opacity:.28}.arc .tip{stroke:none;opacity:1}.endt rect{fill:#2f3723;stroke:#8c9672;stroke-width:1.2}.endt text{font-size:12px}.endt[data-act]{cursor:pointer}.endt[data-act]:hover rect,.endt[data-act]:focus rect{stroke:var(--gold)}.arc path{fill:none;stroke-width:1.5;opacity:.65}.arc .hit{stroke:transparent;stroke-width:12;opacity:1;pointer-events:stroke}.arc:hover path:not(.hit):not(.tip),.arc.on path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
+.arc.dim{opacity:var(--pr-dim)}.arc .tip{stroke:none;opacity:1}.endt rect{fill:#2f3723;stroke:#8c9672;stroke-width:1.2}.endt text{font-size:12px}.endt[data-act]{cursor:pointer}.endt[data-act]:hover rect,.endt[data-act]:focus rect{stroke:var(--gold)}.arc path{fill:none;stroke-width:1.5;opacity:var(--pr-line)}.arc .hit{stroke:transparent;stroke-width:12;opacity:1;pointer-events:stroke}.arc:hover path:not(.hit):not(.tip),.arc.on path:not(.hit):not(.tip){stroke-width:3.5;opacity:1}
 #mini{height:22px;width:100%;flex:none;cursor:pointer;touch-action:none;background:var(--panel)}#mini .win{fill:#fff;fill-opacity:.2;stroke:#fff}#mini .cxm{fill:#fff3c4}
 /* drawings */
 .lb{font-family:var(--fot-font);font-weight:700;fill:#fffdf4;stroke:#1b1f14;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.lb.dk{fill:#2a2f1d;stroke:#fff6dc}
@@ -56,7 +56,7 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.draw .spin{animation:spin 70s linear infinite}.draw .tw{animation:fade 3s ease-in-out infinite}.draw .tw:nth-child(3n){animation-delay:1.1s}.draw .wave{animation:wave 5s ease-in-out infinite}.draw .fk{animation:flick .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.draw .wing{animation:flap 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}.draw .rise{animation:float 4s ease-in-out infinite}.draw .dash{animation:dash 1.6s linear infinite}.draw .pour{animation:pour 1.8s infinite}.draw .strike{animation:pulse 1.6s infinite;transform-box:fill-box;transform-origin:50% 50%}
 .lk{stroke-dasharray:1;animation:grow .7s ease-out backwards}.nd,.hub{animation:show .35s backwards}}
 @keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes show{from{opacity:0}}
-.escroll{overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}.ecard{cursor:pointer}.ecard>rect{fill:#222918;stroke:var(--line)}.ecard:hover>rect,.ecard.on>rect,.ecard:focus>rect{stroke:#f4dd94;stroke-width:3}.ecard:focus{outline:none}.stem{stroke:var(--mut)}.et,.ew,.en2,.now2{text-anchor:middle;fill:var(--ink);font-size:15px;font-weight:700}.ew{font-size:12px;font-weight:400;fill:var(--mut)}.zn{fill:var(--ink);font-size:16px;font-weight:700}.river{stroke:#7fb3d0;stroke-width:8}.trib{stroke:#e08a7c;stroke-width:10}.heaven{fill:none;stroke:#f4dd94;stroke-width:3;stroke-dasharray:8 6}.past{fill:#b6cf86}.fut{fill:#8fc3de}.en2,.now2{fill:#1e2417;font-size:13px}
+.escroll{overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}.ecard{cursor:pointer}.ecard>rect{fill:#222918;stroke:var(--line)}.ecard:hover>rect,.ecard.on>rect,.ecard:focus>rect{stroke:var(--pr-messiah);stroke-width:3}.ecard:focus{outline:none}.stem{stroke:var(--mut)}.et,.ew,.en2,.now2{text-anchor:middle;fill:var(--ink);font-size:15px;font-weight:700}.ew{font-size:12px;font-weight:400;fill:var(--mut)}.zn{fill:var(--ink);font-size:16px;font-weight:700}.escroll .river{stroke:var(--pr-river);stroke-width:8}.trib{stroke:var(--pr-trib);stroke-width:10}.heaven{fill:none;stroke:var(--pr-heaven);stroke-width:3;stroke-dasharray:8 6}.past{fill:#b6cf86}.fut{fill:#8fc3de}:root:not([data-theme=classic]) .ecard .past{stroke:var(--pr-church);stroke-width:2}:root:not([data-theme=classic]) .ecard .fut{stroke:var(--pr-river);stroke-width:2}.en2,.now2{fill:#1e2417;font-size:13px}
 /* bible, links, study */
 .bbar select,.bbar input{width:auto}.bbar label select{margin-left:8px}#text .vrow{display:block;width:100%;background:none;border:0;border-left:3px solid transparent;text-align:left;padding:6px 10px;font-size:1.1rem;line-height:1.65}#text .vrow:hover{background:var(--panel)}#text .target{background:var(--p2)}.xn,.pn{color:var(--mut);font-size:.72rem;margin-left:7px}.pn{color:var(--red)}
 #text.cmp .vrow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:1rem;border-top:1px solid var(--line)}#text .chead:hover{background:none}
@@ -148,7 +148,7 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .bk:hover .fr,.bk:focus .fr{stroke-width:2.4}.bk:focus{outline:none}.bk.on .tb{opacity:1}.bk.on .fr{stroke:#f6efdb;stroke-width:2.4}.bk.on .pen{fill:#e8806f}
 .bk.same .fr{fill:#8e2f2a}.bk.same .tb{opacity:.7}#chart .bk.same .yr{fill:#fff}
 /* prophecy steps on the timeline */
-.lk{fill:none;stroke-width:2.4;pointer-events:none}circle.lk{fill:#232a1a}.lkd{pointer-events:none;stroke:#1e2417;stroke-width:1}
+.lk{fill:none;stroke-width:2.4;pointer-events:none}circle.lk{fill:var(--pr-hole)}.lkd{pointer-events:none;stroke:#1e2417;stroke-width:1}
 .lks li{display:grid;grid-template-columns:12px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14}.lks i{width:12px;height:12px;border-radius:50%;margin-top:5px}.lks b{display:block}.lks span{display:block;font-size:.9em;color:var(--mut)}.lks .chip{margin-top:4px}
 .lkdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 /* each row stands apart: a soft band on every other row and a thin line between rows */
@@ -160,18 +160,18 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 .bbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;margin:0 0 .5em;box-shadow:0 6px 8px -6px #0008}
 .ebar{flex-wrap:wrap}.ebar button{white-space:nowrap}
 @media (max-width:640px){.ebar{flex:1 1 100%;max-width:100%}.ebar button{flex:1 1 auto;padding:7px 6px;font-size:14px}.bbar{gap:6px}}
-.arc path.tl{opacity:.38}
+.arc path.tl{opacity:var(--pr-tail)}
 .rowb.stack{display:block;width:100%}.rowb.stack b{display:block;margin-bottom:3px}.rowb.stack span{display:block;font-size:.92em;color:var(--mut);white-space:normal}
 
 /* the Tribulation events: first half, middle, second half */
-.ev.tr rect{fill:#2f3723;stroke:#e08a7c;stroke-width:1.2}.ev.tr.h1 rect{stroke:#f4dd94;stroke-width:2}.ev.tr.h2 rect{stroke:#c9a4dc}.ev.tr:hover rect,.ev.tr.on rect{fill:#e08a7c}#stage .ev.tr:hover text,#stage .ev.tr.on text{fill:#1e2417}
-.ev.trz rect{fill:#7a3b2c;stroke:#f4dd94}.ev.trz text{font-weight:700}.trmid{stroke:#f4dd94;stroke-width:2;stroke-dasharray:6 4;opacity:.8}.trmidt{fill:#f4dd94;font-size:12px;font-weight:700}
+.ev.tr rect{fill:#2f3723;stroke:var(--pr-revelation);stroke-width:1.2}.ev.tr.h1 rect{stroke:var(--pr-messiah);stroke-width:2}.ev.tr.h2 rect{stroke:var(--pr-end)}.ev.tr:hover rect,.ev.tr.on rect{fill:#e08a7c}#stage .ev.tr:hover text,#stage .ev.tr.on text{fill:#1e2417}
+.ev.trz rect{fill:#7a3b2c;stroke:#f4dd94}.ev.trz text{font-weight:700}.trmid{stroke:var(--pr-messiah);stroke-width:2;stroke-dasharray:6 4;opacity:.8}.trmidt{fill:var(--pr-messiah);font-size:12px;font-weight:700}
 .trh rect{fill:#e08a7c}.trh.h1 rect{fill:#f4dd94}.trh.h2 rect{fill:#c9a4dc}#chart .trh text{fill:#1e2417;font-weight:700;font-size:13px}
-.ev.tr.etn rect{stroke:#f4dd94;stroke-width:1.6}.ev.tr.etn:hover rect,.ev.tr.etn.on rect{fill:#f4dd94}
+.ev.tr.etn rect{stroke:var(--pr-messiah);stroke-width:1.6}.ev.tr.etn:hover rect,.ev.tr.etn.on rect{fill:#f4dd94}
 /* the Tribulation as overlapping stairs: each judgment keeps going while the next one starts */
 .trb{cursor:pointer}.trb .hit{fill:transparent}.trb .tl{fill:#e08a7c}.trb.tp .tl{fill:#e8b04a}.trb.bw .tl{fill:#c9a4dc}.trb.ot .tl{fill:#8fa79a}
 #chart .trb text{fill:#f6efdb;font-weight:700;font-size:13px;paint-order:stroke;stroke:#1e2417;stroke-width:3px;stroke-linejoin:round}.trb:hover .tb,.trb.on .tb{filter:brightness(1.25)}.trb.on .tl{fill:#fff}
-.tryr{stroke:#f6efdb;stroke-width:1;stroke-dasharray:2 5;opacity:.28}.tryrt{fill:#cfc7ad;font-size:11px}
+.tryr{stroke:var(--pr-given);stroke-width:1;stroke-dasharray:2 5;opacity:var(--pr-dim)}.tryrt{fill:#cfc7ad;font-size:11px}:root:not([data-theme=classic]) #chart .tryrt{fill:var(--mut)}
 /* the Baptist trail chart */
 .trailp .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#1d2316;margin:10px 0 18px}.trailsvg{display:block}
 .river{fill:none;stroke:url(#riv);stroke-width:10;stroke-linecap:round;opacity:.9}.rivt{fill:#f4dd94;font-size:13px;font-weight:700}

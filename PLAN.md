@@ -1,3 +1,9 @@
+# Combined release v176 (2026-12-22, owner approved)
+
+Branch `claude/fot-release-v176` joins the three reviews below: Bible Study Notes inside the Bible and Lessons, clear prophecy lines in all five themes, and Comparative Studies as their own Study category.
+- Fixed: on a sideways phone, a tap on a prophecy line at the right could open the drawing page. The panel opened under the finger and received the same tap. The timeline now ends a handled tap itself (`touchend` in `js/timeline.js`).
+- Windows EXE and cloud backup stay deferred.
+
 # Comparative Studies as their own Study category - v175 review (2026-12-22)
 
 Branch `claude/fot-comparative-category`, on top of `claude/fot-bible-study-notes`. For owner review; do not merge or deploy without approval.
@@ -12,6 +18,14 @@ Branch `claude/fot-bible-study-notes`, from main `b27f945`. For owner review; do
 - Bible: the verse panel shows its notes, and links to notes on other passages that use the verse. A chapter with notes has a "Bible Study Notes" button that opens the same panel.
 - Study > Lessons > Bible Study Notes: 70 notes (66 enriched, 4 new) by part of the Bible, with search, book and topic filters and four sort orders. Each note opens in the lesson renderer, so Teaching Mode and Presentation Mode work. Code: `js/bible-notes.js`.
 - There is no separate Study > Bible Notes page. The list is part of Lessons at `#/study/lesson/bible-notes[/part or note]`; older `#/study/notes...` links forward there.
+
+# Prophecy lines in light themes - v174 review (2026-12-22)
+
+Branch `claude/fot-prophecy-light-themes`, from main `b27f945`. For owner review; do not merge or deploy without approval.
+- The six category colours, step colours and line strength are theme variables (`--pr-*` in `js/themes.js`). Classic Dark keeps the original values; the four light themes use a deeper shade of the same hue. New chart lines must use these variables.
+- The End Times chart uses them too. Its main river line was invisible in every theme because the Baptist trail style overrode it; it is drawn again.
+- No change to chart shape, line width, dates, events, references or views. Tests: `prophecy-lines.test.mjs`, `prophecy-lines-browser.mjs`.
+
 
 # Remaining browser-app work - v172 review (2026-12-22)
 

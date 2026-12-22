@@ -10,6 +10,15 @@ test('v99 data, prophecy system, artwork, typography and palettes are preserved 
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     const source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
+    // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
+    if(f==='js/timeline.js'){
+      const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};
+      assert.equal(source.match(/var\(--pr-/g).length,15);
+      let code=source.replace(/var\(--pr-(\w+)\)/g,(_,name)=>original[name]);
+      // Owner request 2026-12-22: a handled tap must not also click the panel that opens under the finger. Remove only these exact lines.
+      for(const [added,before] of [[', tapped = false;\n',';\n'],["    tapped = e.pointerType === 'touch';\n",''],["  // The tap is done. Without this the browser also sends a click, and it lands on the panel that just opened under the finger.\n  stage.addEventListener('touchend', e => { if (tapped && e.cancelable) e.preventDefault(); tapped = false; });\n",'']]){assert.equal(code.split(added).length,2,added);code=code.replace(added,()=>before);}
+      return code;
+    }
     if(f!=='js/prophecy.js')return source;
     const nav='<h1>${t(\'prophecy\')}</h1>\n    <nav class="section-panel prophecy-tools" aria-label="${esc(t(\'endtimes\'))}">${LessonView.linkRow({href:\'#/end\',label:t(\'endtimes\'),description:\'View the complete prophetic timeline\'})}</nav>';
     assert.ok(source.includes(nav));

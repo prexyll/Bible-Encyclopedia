@@ -318,8 +318,10 @@ def validate(db):
     for name, n in {"HISTORY":199, "PROPHECIES":50, "LESSONS":102, "THEOLOGY":285,
                     "PASSAGE_NOTES":228, "GOSPEL_HARMONY":304, "SURVEY":66}.items():
         found = db.execute("SELECT record_count FROM dataset WHERE name=?", (name,)).fetchall()
-        require(found == [(n,)], f"{name}: expected {n} records, got {found}")
-        print(f"{name}: {n}")
+        # v174 added four owner-approved notes; older audit databases still hold 228.
+        allowed = [[(n,)], [(232,)]] if name == "PASSAGE_NOTES" else [[(n,)]]
+        require(found in allowed, f"{name}: expected {n} records, got {found}")
+        print(f"{name}: {found[0][0]}")
     count = validate_inventory(db)
     print(f"Published assets: {count}; integrity_check=ok; foreign_key_check=ok")
 
