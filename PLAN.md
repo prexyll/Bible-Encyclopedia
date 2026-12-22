@@ -1,3 +1,10 @@
+# Testing fixes - v189 review (2026-12-22)
+
+Branch `claude/fot-rightly-divided`. For owner review; do not merge or deploy without approval.
+- Comparative Religion: search, category and sort sit directly under the introduction.
+- Search: a Tagalog or Cebuano verse search with no result shows King James results and says so; the search bar stays in full-screen view on a search page and is wider on middle-size windows.
+- Timeline: angel, Satan and demon bars show their whole names (the coloured strip still marks only their years); era pictures are no longer cut off at the top.
+
 # Curriculum lessons 103-129 - v188 review (2026-12-22)
 
 Branch `claude/fot-rightly-divided`, on top of the unmerged `claude/fot-smart-bible-search`. For owner review; do not merge or deploy without approval.

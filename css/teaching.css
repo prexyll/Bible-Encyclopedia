@@ -1,6 +1,8 @@
 /* All font/layout changes below are restricted to explicit teaching mode. */
 #teach-enter{flex:none;order:1;border:1px solid var(--line);border-radius:6px;background:var(--p2);color:var(--ink);padding:5px 10px;font-size:20px;line-height:1.2;min-height:36px}
 body.teaching #top,body.teaching #nav{display:none}
+/* A search page keeps the search bar in full-screen view. */
+body.teaching[data-view="search"] #top{display:flex}
 body.teaching #body{margin-bottom:0}
 /* Teaching owns the saved scroll position across routes and layout changes. */
 body.teaching #view{scroll-padding-block:12px 70px;overflow-anchor:none}

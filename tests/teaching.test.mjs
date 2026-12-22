@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {eden,relabel,onlyRelabelled} from './approved-labels.mjs';
+import {beforeV189,eden,relabel,onlyRelabelled} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -12,7 +12,7 @@ test('v99 data, prophecy system, artwork, typography and palettes are preserved 
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,source);
+    source=eden(f,beforeV189(f,source));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

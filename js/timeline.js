@@ -79,6 +79,7 @@ function viewTime(el) {
     return { placed, extra, rows: ends.length };
   }
   const TW = s => s.length * 6.7 + 20;
+  const wrapName = (t, room) => t.split(' ').reduce((lines, w) => { const next = lines.length ? lines.at(-1) + ' ' + w : w; if (!lines.length || TW(next) > room) lines.push(w); else lines[lines.length - 1] = next; return lines; }, []);
   const tribTill = e => /^(Seal|Trumpet|Bowl) |^Covenant with|^The beast rules|^The mark|^Israel flees|^The Great Tribulation/.test(e[1]) ? 'e' : /^Two witnesses prophesy|^144,000/.test(e[1]) ? 'm' : '';
   function layout() {
     const k = TL.k, p = y => toU(y) * k, out = { lanes: [] }; let y = 8;
@@ -153,7 +154,14 @@ function viewTime(el) {
     const spirit = ['angels', 'satan', 'demons'];
     const streams = unseen => { // all nations share one row, and so do angels, Satan and demons: each bar takes the first free line
       if (off.has(unseen ? 'spirit' : 'nations')) return;
-      const ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && spirit.includes(o.s[0]) === unseen).sort((m, n) => m.s[1] - n.s[1]).map(({ s, i }) => { const a = p(s[1]), b = p(s[2]); let r = ends.findIndex(e => e + 2 <= a); if (r < 0) r = ends.length; ends[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; });
+      const room = Math.max(160, W - G - 8), ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && spirit.includes(o.s[0]) === unseen).sort((m, n) => m.s[1] - n.s[1]).map(({ s, i }) => {
+        const a = p(s[1]), b = p(s[2]), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0, n = lines?.length || 1, e = Math.max(b, a + tw);
+        let r = 0; while ([...Array(n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > a)) r++;
+        for (let k = 0; k < n; k++) ends[r + k] = e;
+        return { i, r, a, b, e, tw, lines, n, t: s[3], c: s[4] };
+      });
+      // Where the neighbours in the same row end and begin, so a sliding name never covers them.
+      for (const x of bars) { const same = bars.filter(y => y !== x && y.r < x.r + x.n && x.r < y.r + y.n); x.pe = Math.max(-Infinity, ...same.filter(y => y.a < x.a).map(y => y.e)); x.ns = Math.min(Infinity, ...same.filter(y => y.a > x.a).map(y => y.a)); }
       lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, ends.length * 25 - 1, { bars });
     };
     // The nations stand beside the Bible events, because prophecy speaks about them. Later history follows below.
@@ -253,20 +261,22 @@ function viewTime(el) {
           o.push(`<g class="bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}" data-act="${c.act}" transform="translate(0 ${y})" tabindex="${A > G ? 0 : -1}" role="button" aria-label="${esc(bookName(c.i + 1))}: tells about ${esc(chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] }))}, written about ${bookYear(c.wy)}"><title>${esc(bookName(c.i + 1))}: the story ${c.i === 65 ? fy(BOOK_STORY[65][0]) + ' → ' + ceb('the Kingdom') : chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] })}; written about ${bookYear(c.wy)}</title><rect class="hit" x="${c.x - sx}" width="${c.e - c.x}" height="23"/><rect class="fr" x="${A}" width="${F - A}" height="23" rx="4"/><rect class="tb" x="${A}" width="${Math.max(5, B - A)}" height="23" rx="4"/>${dl}${inF ? `<path class="pen" d="M${P},18 l4.5,6 h-9z"/>` : `<path class="pen" d="M${P},3 l5,6 -5,14 -5,-14z"/>`}${T + 20 < F || A >= G ? `<text x="${T}" y="16"><tspan class="sn">${esc(c.s)}</tspan>${c.yr ? `<tspan class="yr" dx="6">${c.yr}</tspan>` : ''}</text>` : ''}</g>`);
         }
       }
-      if (L.bars) for (const b of L.bars) if (vis(b.a, b.b)) {
+      if (L.bars) for (const b of L.bars) if (vis(b.a, b.e)) {
+        if (b.lines) { o.push(namedBar(b, sx)); continue; }
         const a = Math.max(G, b.a - sx), e = Math.min(W, b.b - sx), w = e - a, n = Math.floor((w - 12) / 6.6), s = STREAMS[b.i];
         o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
       }
       o.push('</g>');
     }
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
-    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
+    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.id === 'st-spirit' ? L.name.split(' ').map((w, i) => `<tspan x="8" dy="${i ? 14 : 0}">${w}</tspan>`).join('') : W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs>${[['sl', '#e08a7c'], ['tp', '#e8b04a'], ['bw', '#c9a4dc'], ['ot', '#8fa79a']].map(([g, c]) => `<linearGradient id="tg-${g}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".35" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity=".08"/></linearGradient>`).join('')}<pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });
     paintHead(cx); paintMini(); crumbs(); paintSides();
   }
-  const eraHeight = () => innerHeight < 600 ? 44 : 84;
+  // 800 × 500 pictures: tall enough for an ordinary era's whole drawing, so nothing is cut off at the top.
+  const eraHeight = () => innerHeight < 600 ? 44 : W < 700 ? 84 : 119;
   let headKey = '';
   function paintHead(cx) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
@@ -277,7 +287,7 @@ function viewTime(el) {
     $$('.era', head).forEach((g, i) => {
       const a = X(PHASES[i][1]), b = X(PHASES[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
       g.style.display = show ? '' : 'none'; if (!show) return;
-      const s = $('svg', g), vw = vb - va; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 2.4 ? 'xMidYMid meet' : 'xMidYMax slice');
+      const s = $('svg', g), vw = vb - va; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 1.6 + 1 ? 'xMidYMid meet' : 'xMidYMax slice');
       const bg = $('.eb', g); bg.setAttribute('x', va); bg.setAttribute('width', vw); bg.setAttribute('height', EH);
       const r = $('.shade', g); r.setAttribute('x', va); r.setAttribute('width', Math.max(0, vw - 1)); r.setAttribute('height', EH);
       const tx = $('.en', g), key = ERA_KEYS[i], fs = (vw - 10) / (key.length * .68), name = vw > f_w(PHASES[i][0]) ? PHASES[i][0] : vw > f_w(key) || fs > 9 ? key : ''; tx.textContent = name; tx.style.fontSize = name === key && vw <= f_w(key) ? fs + 'px' : ''; tx.setAttribute('x', va + 6); tx.setAttribute('y', EH - 8);
@@ -291,6 +301,16 @@ function viewTime(el) {
     else ENDS.forEach((e, i) => { const fx = X(PHASES[FUT + i][1]); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i])}</text>`); });
     tk.push(`<rect width="${G}" height="${H}" class="gut"/>`);
     $('#ticks').innerHTML = tk.join('');
+  }
+  // A bar that shows its whole name. The colour still marks only its own years.
+  function namedBar(b, sx) {
+    const s = STREAMS[b.i], A = b.a - sx, B = b.b - sx, y = b.r * 25, h = b.n * 25 - 3, from = Math.max(A, G), w = Math.max(2, Math.min(W, B) - from);
+    let x = Math.max(A, Math.min(from, b.ns - sx - b.tw - 2));
+    if (x + b.tw > W) x = Math.max(b.pe - sx + 2, W - b.tw - 2);
+    const inside = x >= from && x + b.tw - 14 <= from + w, ink = inside ? inkOn(b.c) : 'var(--ink)';
+    const box = inside ? `<rect x="${from}" y="${y}" width="${w}" height="${h}" fill="${b.c}"/>`
+      : `<rect x="${x}" y="${y}" width="${Math.max(b.tw, from + w - x)}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)"/><rect x="${from}" y="${y + h - 4}" width="${w}" height="4" fill="${b.c}"/>`;
+    return `<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
   }
   const f_w = s => s.length * 8 + 10;
   function paintMini() {

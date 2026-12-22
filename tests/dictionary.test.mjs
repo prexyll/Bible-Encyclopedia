@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {relabel,onlyRelabelled} from './approved-labels.mjs';
+import {beforeV189,relabel,onlyRelabelled} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -96,7 +96,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    let current=read(file).replaceAll('\r\n','\n');
+    let current=beforeV189(file,read(file).replaceAll('\r\n','\n'));
     // v177 replaced the old operator-workspace rules (the last block of the file) with css/fot-control.css.
     // Everything before that block must still equal the approved typography.
     if(file==='css/presentation.css'){
