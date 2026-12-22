@@ -33,22 +33,25 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   // that historical proof and replace this one file's gate with stricter output parity.
   assert.equal(old(baseline,'js/theology.js'),old(approvedV99,'js/theology.js'),'v128 theology was not the approved v99 renderer');
   const prior=app(true),current=app();
-  assert.deepEqual(current.lessonIds,prior.lessonIds);
+  prior.lessonIds.length=102;
+  assert.deepEqual(current.lessonIds.slice(0,102),prior.lessonIds);
   assert.deepEqual(current.theologyIds,prior.theologyIds);
   assert.deepEqual(current.termIds,prior.termIds);
   assert.equal(current.gospelCount,prior.gospelCount);
-  assert.equal(current.lessonIds.length,102);
+  assert.equal(current.lessonIds.length,113);
   assert.equal(current.theologyIds.length,285);
   assert.equal(current.gospelCount,304);
   // Owner-approved Study landing and right-hand Back control change navigation only.
   // Strip only the historical Study tab bar and normalize the new Back markup
   // to its original equivalent; all lesson content remains byte-for-byte compared.
+  // Lesson 102 was the last lesson; it now has a Next button to lesson 103.
   const normalizeStudyMenu = html => html
+    .replace(/<a class="btn" href="#\/study\/lesson\/103">[^<]*<\/a>/, '')
     .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')
     .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');
   for(const lang of ['en','tl','ceb']){
     prior.setLang(lang);current.setLang(lang);
-    for(const [tab,ids] of [['lesson',current.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
+    for(const [tab,ids] of [['lesson',prior.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
       for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),relabel(normalizeStudyMenu(prior.study(tab,id))),lang+' '+tab+'/'+id);
     }
     for(let i=0;i<current.gospelCount;i++)assert.equal(current.gospel(i),relabel(prior.gospel(i)),lang+' Gospel '+(i+1));

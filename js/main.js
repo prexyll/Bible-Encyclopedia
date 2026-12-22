@@ -1,5 +1,5 @@
 // Routes: #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: viewSurvey, lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
+const ROUTES = { 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
 const NAV = ['time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'hymnal', 'control', 'about'];
 let leave = null;
 // Back button: remembers the pages visited in this app, so it never leaves the app.
@@ -11,7 +11,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['links', 'theology', 'comparative', 'hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['links', 'theology', 'comparative', 'hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;
@@ -41,7 +41,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v186';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v187';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -128,7 +128,7 @@ function loadFOTFonts() {
 const afterFirstPage = () => {
   loadFOTFonts();
   // Optional content must never block the update check.
-  loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading'])).catch(() => {});
+  loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey'])).catch(() => {});
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   // Register as soon as the app scripts have loaded, independently of later content.

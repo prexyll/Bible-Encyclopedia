@@ -98,3 +98,10 @@ version v127 is retained in the local review shell; before public deployment,
 allocate a fresh coordinated cache/asset version and approve the generated release.
 An editor or controlled authoring transaction and dependency-index regeneration
 remain next steps; the audit is not deleted just because an export passed.
+
+## Schemas v24 and v25 (v186-v187 review)
+
+    python fot_updates.py --master ../work/v23.sqlite --output ../work/v24.sqlite   # "Biblical Truth — Rightly Divided" label
+    python fot_updates.py --master ../work/v24.sqlite --output ../work/v25.sqlite   # lessons 103-113
+
+`fot_master.py verify` reports a difference in `data/fot-english-hymns.js` from v23 on; compare with `fot_semantic_parity.mjs` instead.

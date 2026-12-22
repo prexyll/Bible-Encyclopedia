@@ -12,7 +12,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v177 (owner request 2026-12-22): shared slide, translation, content, hymn-lock and service modules.
   'js/fot-slides.js','js/fot-translate.js','js/fot-content.js','js/fot-hymn-vault.js','js/fot-show.js','js/fot-bible-search.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json',
   // Owner request 2026-12-22: source links became plain text.
-  'js/survey.js','js/trail.js'];
+  'js/survey.js','js/trail.js',
+  // Lessons 103-113: the tabernacle drawing and related-study links.
+  'js/lesson-extras.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());

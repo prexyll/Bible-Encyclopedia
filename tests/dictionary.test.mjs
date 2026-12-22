@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {relabel,onlyRelabelled} from './approved-labels.mjs';
+import {relabel,onlyRelabelled,onlyAppended} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -75,7 +75,7 @@ test('complete index stays outside startup and no frozen content changes are nee
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
   // v177 (owner request 2026-12-22) rebuilds the Control Center and Hymnal, so their page files left this list.
   const frozen=['db','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js'];
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&!onlyRelabelled('4e14fd9',f)),[]);
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&!onlyRelabelled('4e14fd9',f)&&!(f==='db/lessons.txt'&&onlyAppended('4e14fd9',f))),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=read('js/presentation.js').replaceAll('\r\n','\n');
@@ -117,6 +117,8 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
   const added=['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/passage-notes.js'];
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||!onlyRelabelled('4e14fd9',f))),added);
+  const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
+  assert.deepEqual(lessonRows(read('data/lessons.js')).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f))),added);
 });
 

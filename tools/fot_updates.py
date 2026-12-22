@@ -1,6 +1,6 @@
 """Schemas v14 to v22: one safe, versioned step at a time.
 
-v14 Daniel 9 and Gospel Sharing; v15 comparative study order and corrections; v16 to v21 PDF pages; v22 four owner-approved notes; v23 public-domain English Hymnal; v24 doctrinal label wording.
+v14 Daniel 9 and Gospel Sharing; v15 comparative study order and corrections; v16 to v21 PDF pages; v22 four owner-approved notes; v23 public-domain English Hymnal; v24 doctrinal label wording; v25 Why Baptist and music lessons.
 Each step backs up the source, writes a new file, and proves that unrelated tables are unchanged.
 """
 from contextlib import closing
@@ -11,12 +11,12 @@ from fot_comparative_studies import require, snapshot
 import fot_lessons_v14 as lessons
 
 HERE = Path(__file__).resolve().parent
-STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',), 22: ('fot_owner_notes_v22.sql',), 23: ('fot_english_hymnal_v23.sql',), 24: ('fot_labels_v24.sql',)}
+STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',), 22: ('fot_owner_notes_v22.sql',), 23: ('fot_english_hymnal_v23.sql',), 24: ('fot_labels_v24.sql',), 25: ('fot_lessons_v25.sql',)}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.
 MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES, 18: PDF_TABLES, 19: PDF_TABLES, 20: PDF_TABLES, 21: PDF_TABLES, 22: ('dataset', 'dataset_record'), 23: (),
-              24: ('source_asset', 'dataset_record', 'calendar_lesson', 'bible_history_lesson', 'church_event', 'historical_', 'pdf_note_enrichment', 'comparative_', 'daniel_seventy_weeks_lesson')}
+              24: ('source_asset', 'dataset_record', 'calendar_lesson', 'bible_history_lesson', 'church_event', 'historical_', 'pdf_note_enrichment', 'comparative_', 'daniel_seventy_weeks_lesson'), 25: ('dataset', 'dataset_record')}
 
 
 def notes_untouched(before, after):
@@ -65,7 +65,7 @@ def migrate(source, destination):
                 changed = [t for t, digest in before.items() if after.get(t) != digest]
                 allowed = MAY_CHANGE[version]
                 require(all(t.startswith(allowed) if allowed else False for t in changed), f'An unrelated table changed: {changed}')
-                require(version < 16 or version == 24 or notes_untouched(original, target), 'A note outside the approved list changed')
+                require(version < 16 or version >= 24 or notes_untouched(original, target), 'A note outside the approved list changed')
                 checksum = hashlib.sha256(b''.join((HERE / s).read_bytes() for s in STEPS[version])).hexdigest()
                 target.execute('INSERT INTO schema_migration VALUES(?,?,?)', (version, checksum, datetime.now(timezone.utc).isoformat()))
                 target.commit()

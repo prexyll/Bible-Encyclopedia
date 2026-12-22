@@ -11,3 +11,9 @@ export const onlyRelabelled = (commit, file) => {
     return lf(fs.readFileSync(file, 'utf8')) === relabel(lf(old));
   } catch { return false; }
 };
+// Owner request 2026-12-22: two lesson groups were added after the 102 earlier lessons, which stay as they were.
+export const onlyAppended = (commit, file) => {
+  const old = execFileSync('git', ['show', commit + ':' + file], {encoding: 'utf8', maxBuffer: 1e8});
+  const before = relabel(lf(old)).trimEnd(), now = lf(fs.readFileSync(file, 'utf8'));
+  return now.startsWith(before) && now.slice(before.length).trimStart().startsWith('== why-baptist |');
+};
