@@ -1,4 +1,4 @@
-/* Browser projection of tools/fot_gospel_roads.sql. SQLite migration is the content source. */
+/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */
 const FOT_GOSPEL_ROADS = [
   {
     "id": "romans",

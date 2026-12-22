@@ -2,16 +2,22 @@ import assert from 'node:assert/strict';
 import {chromium,launchOptions,serve,fileURL,root} from './browser-support.mjs';
 const host=await serve(root),browser=await chromium.launch(launchOptions);const errors=[];
 // A direct deep-link alone cannot detect stale route pages; use the actual navigation links.
+// Below 1460px the menu keeps some pages under More. Both ways must reach Hymnal and Presentation.
+async function openMenu(page,name){
+ const link=page.locator('#nav [data-to="'+name+'"]');
+ if(await link.isVisible())return link.click();
+ await page.locator('#nav [data-to="more"]').click();await page.locator('#view a.card[href="#/'+name+'"]').click();
+}
 async function verifyMenuSwitching(page,url){
  await page.goto(url+'#/time');
  for(let i=0;i<2;i++){
-  await page.locator('#nav [data-to="hymnal"]').click();
+  await openMenu(page,'hymnal');
   await page.getByRole('heading',{name:'Hymnal · English / Bisaya',exact:true}).waitFor();
   assert.equal(await page.locator('#view > .page').count(),1,'Hymnal must replace the prior page');
   assert.equal(await page.locator('#view .fot-hymnal-view').count(),1,'exactly one catalog');
   assert.equal(await page.locator('#view .fot-control-center').count(),0);
   if(i===0)await page.getByRole('link',{name:'Create Hymn Manually / Import hymn JSON in Presentation Control Center',exact:true}).click();
-  else await page.locator('#nav [data-to="control"]').click();
+  else await openMenu(page,'control');
   await page.getByRole('heading',{name:'Presentation Control Center',exact:true}).waitFor();
   assert.equal(await page.locator('#view > .page').count(),1,'Presentation must replace the prior page');
   assert.equal(await page.locator('#view .fot-hymnal-view').count(),0);
@@ -20,7 +26,7 @@ async function verifyMenuSwitching(page,url){
 }
 
 try{
- const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await verifyMenuSwitching(p,host.url);
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.setViewportSize({width:1600,height:1000});await verifyMenuSwitching(p,host.url);assert.ok(await p.locator('#nav [data-to="control"]').isVisible());await p.setViewportSize({width:1366,height:768});await verifyMenuSwitching(p,host.url);await p.setViewportSize({width:1440,height:1000});
  await p.getByRole('button',{name:'Create Hymn Manually',exact:true}).click();await p.getByLabel('Content title',{exact:true}).fill('Service test hymn');await p.getByLabel('Content language',{exact:true}).selectOption('ceb');await p.getByRole('button',{name:'Add Verse',exact:true}).click();await p.getByLabel('verse 1',{exact:true}).fill('First test stanza');await p.getByRole('button',{name:'Add Chorus',exact:true}).click();await p.getByLabel('chorus 2',{exact:true}).fill('Test response');await p.getByRole('button',{name:'Repeat this part',exact:true}).last().click();await p.getByRole('button',{name:'Move up',exact:true}).last().click();await p.getByRole('button',{name:'Preview selected',exact:true}).click();assert.match(await p.locator('.fot-operator-preview').innerText(),/First test stanza[\s\S]*Test response/);await p.getByRole('button',{name:'Insert into schedule',exact:true}).click();assert.match(await p.locator('.fot-control-center ol').innerText(),/Service test hymn \(ceb\)/);
  await p.getByRole('button',{name:'Add Verse',exact:true}).scrollIntoViewIfNeeded();await p.screenshot({path:process.env.VERIFY_OUTPUT+'/hymnal-editor.png'});
  await p.getByLabel('Selected hymn part',{exact:true}).selectOption('1');assert.doesNotMatch(await p.locator('.fot-operator-preview').innerText(),/First test stanza/);

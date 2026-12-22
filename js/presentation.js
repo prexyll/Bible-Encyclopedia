@@ -69,7 +69,7 @@ const PresentationSlides = (() => {
 const Presentation = (() => {
   let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
-  const isLesson=()=>/^#\/study\/(theo|lesson|comparative)\//.test(location.hash);
+  const isLesson=()=>/^#\/study\/(theo|lesson(?!\/comparative))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
   const textOnly=el=>el.textContent.replace(/\s+/g,' ').trim();

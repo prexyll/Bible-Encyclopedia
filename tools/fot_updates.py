@@ -1,0 +1,84 @@
+"""Schemas v14 to v16: one safe, versioned step at a time.
+
+v14 Daniel 9 and Gospel Sharing; v15 comparative study order and corrections; v16 PDF pages 43-82.
+Each step backs up the source, writes a new file, and proves that unrelated tables are unchanged.
+"""
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+import argparse, hashlib, os, shutil, sqlite3, tempfile
+from fot_comparative_studies import require, snapshot
+import fot_lessons_v14 as lessons
+
+HERE = Path(__file__).resolve().parent
+STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',)}
+LATEST = max(STEPS)
+# The only existing tables that a step may change.
+MAY_CHANGE = {14: (), 15: ('comparative_',), 16: ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')}
+
+
+def notes_untouched(before, after):
+    """v16 may change only the explanation and sources of the approved passage notes."""
+    query = ("SELECT * FROM dataset_record WHERE NOT (dataset_name='PASSAGE_NOTES' AND ordinal IN "
+             "(SELECT target_ordinal FROM changed)) ORDER BY asset_path,dataset_name,ordinal")
+    ordinals = after.execute('SELECT target_ordinal FROM pdf_note_enrichment').fetchall()
+    results = []
+    for db in (before, after):
+        db.execute('CREATE TEMP TABLE changed(target_ordinal INTEGER)')
+        db.executemany('INSERT INTO changed VALUES(?)', ordinals)
+        digest = hashlib.sha256()
+        for row in db.execute(query):
+            digest.update(repr(row).encode('utf-8'))
+        results.append(digest.hexdigest())
+        db.execute('DROP TABLE changed')
+    return results[0] == results[1]
+
+
+def migrate(source, destination):
+    from fot_master import validate as validate_master
+    source, destination = Path(source).resolve(), Path(destination).resolve()
+    require(source.is_file() and not destination.exists() and source != destination and destination.name != 'encyclopedia.sqlite',
+            'Source must exist and destination must be new')
+    with closing(sqlite3.connect(source.as_uri() + '?mode=ro', uri=True)) as original:
+        version = original.execute('PRAGMA user_version').fetchone()[0] + 1
+        require(version in STEPS, f'No update step starts from schema v{version - 1}')
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with source.open('rb') as src, destination.with_suffix('.source-backup.sqlite').open('xb') as dst:
+            shutil.copyfileobj(src, dst)
+        fd, name = tempfile.mkstemp(prefix='.fot-update-', suffix='.sqlite', dir=destination.parent)
+        os.close(fd)
+        temporary = Path(name)
+        try:
+            with closing(sqlite3.connect(temporary)) as target:
+                validate_master(original)
+                before = snapshot(original)
+                original.backup(target)
+                target.execute('PRAGMA foreign_keys=ON')
+                for script in STEPS[version]:
+                    target.executescript((HERE / script).read_text(encoding='utf-8'))
+                target.execute(f'PRAGMA user_version={version}')
+                after = snapshot(target)
+                changed = [t for t, digest in before.items() if after.get(t) != digest]
+                allowed = MAY_CHANGE[version]
+                require(all(t.startswith(allowed) if allowed else False for t in changed), f'An unrelated table changed: {changed}')
+                require(version != 16 or notes_untouched(original, target), 'A note outside the approved list changed')
+                checksum = hashlib.sha256(b''.join((HERE / s).read_bytes() for s in STEPS[version])).hexdigest()
+                target.execute('INSERT INTO schema_migration VALUES(?,?,?)', (version, checksum, datetime.now(timezone.utc).isoformat()))
+                target.commit()
+                validate_master(target)
+            if os.name == 'nt':
+                os.rename(temporary, destination)
+            else:
+                os.link(temporary, destination)
+        finally:
+            temporary.unlink(missing_ok=True)
+    print(f'Schema v{version}: {destination}. Changed: {", ".join(changed) or "none"}; unchanged tables: {len(before) - len(changed)}; new tables: {len(after) - len(before)}')
+    return destination
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--master', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    migrate(args.master, args.output)

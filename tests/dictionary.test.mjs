@@ -71,8 +71,21 @@ test('complete index stays outside startup and no frozen content changes are nee
   assert.match(read('js/words.js'),/webster\(query\)/);
 });
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
-  const frozen=['db','js/presentation.js','js/fot-control-center.js','js/fot-hymnal-app.js','js/fot-hymnal.js','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js','js/fot-service-schedule.js'];
+  const frozen=['db','js/fot-control-center.js','js/fot-hymnal-app.js','js/fot-hymnal.js','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js','js/fot-service-schedule.js'];
   assert.equal(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim(),'');
+  // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
+  // their table rows. Remove only those exact lines; everything else must equal the frozen file.
+  let slides=read('js/presentation.js').replaceAll('\r\n','\n');
+  for(const [added,original] of [
+    [String.raw`/^#\/study\/(theo|lesson(?!\/comparative))\//.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash)`,String.raw`/^#\/study\/(theo|lesson)\//.test(location.hash)`],
+    [`        // Comparison rows of the comparative studies: teaching, Baptist position, then the KJV passages.
+        for(const row of el.querySelectorAll('.cmp-table tbody tr')){
+          for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
+          await scripture(row);
+        }
+`,'']
+  ]){assert.equal(slides.split(added).length,2,'Approved addition changed: '+added.slice(0,60));slides=slides.replace(added,()=>original);}
+  assert.equal(slides,execFileSync('git',['show','4e14fd9:js/presentation.js'],{encoding:'utf8'}).replaceAll('\r\n','\n'),'js/presentation.js');
   // The owner approved the exact v137 typography-only changes to these two files.
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
@@ -80,6 +93,6 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
     assert.equal(read(file).replaceAll('\r\n','\n'),approved.replaceAll('\r\n','\n'),file);
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/historical-studies.js','data/passage-notes.js']);
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(Boolean),['data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/passage-notes.js']);
 });
 

@@ -10,7 +10,7 @@ test('Church History route, Study entry and offline scripts are connected',()=>{
   assert.match(study,/\['church-history', 'Church History'\]/);
   assert.match(main,/'church-history': \(el,p\) => viewChurchHistory\(el,p\)/);
   assert.match(core,/churchHistory: \['data\/church-history.js', 'js\/church-history.js'\]/);
-  assert.match(html,/<template id="later">[\s\S]*data\/church-history.js\?v=155[\s\S]*js\/church-history.js\?v=155/);
+  assert.match(html,new RegExp(String.raw`<template id="later">[\s\S]*data\/church-history.js\?v=155[\s\S]*js\/church-history.js\?v=155`.replaceAll('v=155','v='+read('sw.js').match(/be-v(\d+)/)[1])));
   assert.equal((sw.match(/'church-history'/g)||[]).length,2);
 });
 

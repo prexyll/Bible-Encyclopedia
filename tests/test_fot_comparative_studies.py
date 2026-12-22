@@ -1,4 +1,4 @@
-"""Schema v13: validation fails closed, export is deterministic, and the published asset matches the SQL."""
+"""Schemas v13 to v15: validation fails closed, export is deterministic, and the published asset matches the SQL."""
 from contextlib import closing
 from pathlib import Path
 import json, sqlite3, sys, unittest
@@ -6,6 +6,8 @@ import json, sqlite3, sys, unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import fot_comparative_studies as comparative
+import fot_lessons_v14 as lessons
+import fot_updates as updates
 
 
 def fixture():
@@ -24,7 +26,16 @@ def fixture():
     db.commit()  # the pragma is ignored inside a transaction
     db.execute('PRAGMA foreign_keys=ON')
     comparative.apply(db)
+    comparative.validate(db)  # the earlier order is still a valid v13 master
+    before = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in ('comparative_point', 'comparative_comparison', 'comparative_source')}
+    lessons.apply(db)
+    db.execute('PRAGMA user_version=14')
+    db.executescript((ROOT / 'tools/fot_comparative_v15.sql').read_text(encoding='utf-8'))
+    db.execute('PRAGMA user_version=15')
     db.commit()
+    after = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in before}
+    assert after['comparative_point'] == before['comparative_point'] and after['comparative_comparison'] == before['comparative_comparison'] == 94
+    assert before['comparative_source'] == 88 < after['comparative_source']
     return db
 
 
@@ -52,7 +63,9 @@ class ComparativeStudyTests(unittest.TestCase):
                     "UPDATE comparative_point SET body='placeholder' WHERE id=20",
                     "UPDATE comparative_source SET published='' WHERE study_id=3 AND ordinal=1",
                     "UPDATE comparative_study SET category_id='organizations' WHERE slug='islam'",
-                    "DELETE FROM comparative_point_reference WHERE point_id=(SELECT id FROM comparative_point WHERE study_id IS NULL AND section=7 AND ordinal=1)",
+                    "DELETE FROM comparative_point_reference WHERE point_id=(SELECT id FROM comparative_point WHERE study_id IS NULL AND section=6 AND ordinal=1)",
+                    "DELETE FROM comparative_source_check WHERE study_id=3 AND source_ordinal=1",
+                    "UPDATE comparative_section SET title='Miracles' WHERE number=5",
                     "UPDATE comparative_point SET body=replace(body,'before me there was no God formed','before me there was no god made') WHERE body LIKE '%before me there was no God formed%'"):
             with self.subTest(sql=sql):
                 self.assertGreater(self.db.execute(sql).rowcount, 0)
@@ -60,6 +73,25 @@ class ComparativeStudyTests(unittest.TestCase):
                     comparative.validate(self.db)
                 self.db.rollback()
         comparative.validate(self.db)
+
+    def test_daniel_and_gospel_assets_are_exports_of_the_master(self):
+        first = lessons.render(self.db)
+        self.assertEqual(first, lessons.render(self.db))
+        self.assertEqual(set(first), set(lessons.ASSETS))
+        for path, raw in first.items():
+            self.assertEqual(raw, (ROOT / path).read_bytes().replace(b'\r\n', b'\n'), path)
+
+    def test_damaged_gospel_content_fails_closed(self):
+        for sql in ("DELETE FROM fot_gospel_road_step WHERE road_id='acts' AND ordinal=1",
+                    "UPDATE fot_gospel_sharing_part SET kjv_references='Romans 3:99' WHERE ordinal=3 AND part_group='requirements'",
+                    "UPDATE fot_gospel_sharing_section SET title='Other' WHERE ordinal=1",
+                    "DELETE FROM daniel_seventy_weeks_timeline WHERE ordinal=7"):
+            with self.subTest(sql=sql):
+                self.assertGreater(self.db.execute(sql).rowcount, 0)
+                with self.assertRaises(ValueError):
+                    lessons.validate(self.db)
+                self.db.rollback()
+        lessons.validate(self.db)
 
     def test_invalid_scripture_coordinates_are_refused(self):
         with self.assertRaises(sqlite3.IntegrityError):
@@ -69,6 +101,8 @@ class ComparativeStudyTests(unittest.TestCase):
     def test_migration_never_overwrites(self):
         with self.assertRaises(ValueError):
             comparative.migrate(ROOT / 'tools/fot_comparative_v13.sql', ROOT / 'tools/fot_comparative_v13.sql')
+        with self.assertRaises(ValueError):
+            updates.migrate(ROOT / 'tools/fot_pdf_v16.sql', ROOT / 'tools/fot_pdf_v16.sql')
 
 
 if __name__ == '__main__':

@@ -7,12 +7,14 @@ const D = load('data/comparative-studies.js', 'FOT_COMPARATIVE');
 const slugs = ['mormonism', 'jehovahs-witnesses', 'iglesia-ni-cristo', 'kingdom-of-jesus-christ', 'mcgi-ang-dating-daan', 'seventh-day-adventist', 'oneness-pentecostalism', 'pentecostal-charismatic', 'born-again-evangelical', 'communism-marxism', 'freemasonry', 'knights-of-columbus', 'islam', 'atheism-agnosticism'];
 test('all fourteen studies are present in order, each with nine sections', () => {
   assert.deepEqual(D.studies.map(s => s.slug), slugs);
-  assert.equal(D.sections.length, 9);
-  for (const s of D.studies) for (let n = 1; n <= 9; n++) assert.ok(n === 5 ? s.comparison.length >= 6 : s.points.filter(p => p.section === n).length >= 2, `${s.slug} section ${n}`);
+  assert.deepEqual(D.sections, ['Founder and History', 'Salvation', 'Worship Style', 'Major Doctrinal Errors', 'Miracle Practices', 'Music and Biblical Worship', 'Beliefs About God and Jesus Christ', 'Biblical Evaluation', 'How to Share the Gospel']);
+  assert.equal(D.comparisonSection, 4); assert.equal(D.studies.flatMap(s => s.comparison).length, 94);
+  for (const s of D.studies) for (let n = 1; n <= 9; n++) assert.ok(n === D.comparisonSection ? s.comparison.length >= 6 : s.points.filter(p => p.section === n).length >= 2, `${s.slug} section ${n}`);
 });
 test('categories separate religions, movements, ideologies, fraternal organizations and worldviews', () => {
   const count = Object.fromEntries(D.categories.map(c => [c.id, D.studies.filter(s => s.category === c.id).length]));
   assert.deepEqual(count, { organizations: 5, movements: 4, ideologies: 1, fraternal: 2, worldviews: 2 });
+  assert.deepEqual(D.categories.map(c => c.title), ['Religious Organizations', 'Christian Movements and Denominations', 'Ideologies', 'Fraternal Organizations', 'World Religions and Worldviews']);
   for (const s of D.studies) assert.doesNotMatch(s.classification, /\bcult\b/i, s.slug);
 });
 test('every Scripture reference exists in the KJV data', () => {
@@ -32,6 +34,8 @@ test('official teachings and allegations are always attributed to a listed sourc
     }
     for (const x of s.sources) assert.ok(x.title && x.publisher && x.published && (!x.url || x.url.startsWith('https://')), s.slug);
   }
+  // A source that has no link was not opened, and the page says so.
+  for (const s of D.studies) for (const x of s.sources) assert.ok(['opened', 'excerpt', 'not-opened'].includes(x.check) && (x.url || x.check === 'not-opened'), `${s.slug}: ${x.title}`);
   const legal = D.studies.flatMap(s => s.points.filter(p => p.basis === 'allegation').map(p => s.slug));
   assert.deepEqual(legal, ['kingdom-of-jesus-christ']);
 });
@@ -48,7 +52,15 @@ test('the short lessons lead to the matching full study', () => {
   for (const [id, slug] of Object.entries(map)) assert.ok(D.studies.find(s => s.slug === slug).links.some(l => l.kind === 'lesson' && l.target === id), `${id} ${slug}`);
 });
 test('Study entry, lazy loading, offline cache, teaching and presentation are connected', () => {
-  assert.match(read('js/study.js'), /\['comparative', 'Comparative Religion and Doctrinal Studies'\]/);
+  const study = read('js/study.js');
+  assert.doesNotMatch(study.match(/const STUDY = .*/)[0], /comparative/); // the only entry is inside Lessons
+  assert.match(study, /<section id="lesson-comparative"><h2><a href="#\/study\/lesson\/comparative">Comparative Religion and Doctrinal Studies/);
+  assert.match(study, /tab === 'comparative'\) return viewComparative\(el, \[id\]\)/); // older direct links
+  for (const f of ['js/teaching.js', 'js/presentation.js']) {
+    const rx = eval(read(f).match(/\/\^#\\\/study\\\/\(\?:lesson\\\/\)\?comparative.*?\[\^\/\]\+\//)[0]);
+    for (const s of slugs) assert.ok(rx.test('#/study/lesson/comparative/' + s) && rx.test('#/study/comparative/' + s), s);
+    for (const c of D.categories) assert.ok(!rx.test('#/study/lesson/comparative/' + c.id), c.id);
+  }
   assert.match(read('js/core.js'), /comparative: \['data\/comparative-studies\.js', 'js\/comparative-studies\.js'\]/);
   const later = read('index.html').match(/<template id="later">([\s\S]*?)<\/template>/)[1];
   for (const f of ['data/comparative-studies.js', 'js/comparative-studies.js']) assert.ok(later.includes(f));

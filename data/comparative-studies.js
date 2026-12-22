@@ -1,5 +1,6 @@
-/* Generated from the Foundation of Truth SQLite master, schema v13. Do not edit. */
+/* Generated from the Foundation of Truth SQLite master, schema v15. Do not edit. */
 const FOT_COMPARATIVE = {
+ "comparisonSection": 4,
  "categories": [
   {
    "id": "organizations",
@@ -28,13 +29,13 @@ const FOT_COMPARATIVE = {
   }
  ],
  "sections": [
-  "Identity and History",
-  "Beliefs About God and Jesus Christ",
+  "Founder and History",
   "Salvation",
-  "Worship Practices",
-  "Major Doctrinal Differences",
-  "Miracles and Spiritual Practices",
+  "Worship Style",
+  "Major Doctrinal Errors",
+  "Miracle Practices",
   "Music and Biblical Worship",
+  "Beliefs About God and Jesus Christ",
   "Biblical Evaluation",
   "How to Share the Gospel"
  ],
@@ -74,11 +75,15 @@ const FOT_COMPARATIVE = {
   "apply": {
    "label": "Practical application",
    "evaluation": true
+  },
+  "na": {
+   "label": "Does not apply to this subject",
+   "evaluation": false
   }
  },
  "shared": [
   {
-   "section": 6,
+   "section": 5,
    "heading": "Test every sign by Scripture",
    "body": "God commands believers to test spirits and teachers. A wonder does not prove a doctrine, because Scripture warns that a sign can come with a false message. The first question is always whether the teaching agrees with the written word of God, and above all whether it confesses the true Christ and the true gospel.",
    "basis": "baptist",
@@ -90,7 +95,7 @@ const FOT_COMPARATIVE = {
    ]
   },
   {
-   "section": 6,
+   "section": 5,
    "heading": "Apostolic signs and the sign gifts",
    "body": "These verses plainly say that signs marked the apostles and that God bore witness to the first hearers with miracles. They also give rules for tongues: two or three at most, in turn, and with an interpreter. The Fundamental Baptist interpretation is that these sign gifts confirmed the message until the New Testament was complete and then ceased. Other Christians read 1 Corinthians 13:8-10 as pointing to the return of Christ. Baptists still pray for the sick and believe that God heals as He wills; they reject the claim that a man today holds apostolic power to work miracles.",
    "basis": "baptist",
@@ -103,7 +108,7 @@ const FOT_COMPARATIVE = {
    ]
   },
   {
-   "section": 7,
+   "section": 6,
    "heading": "What Scripture teaches about worship music",
    "body": "Colossians 3:16 and Ephesians 5:19 join singing with the word of Christ, teaching, thankfulness and a heart turned to the Lord. Psalm 150 names trumpets, psaltery, harp, timbrel, stringed instruments, organs and cymbals in the praise of God. John 4:24 requires worship in spirit and in truth. 1 Corinthians 14:40 calls for decency and order in the meeting of the church.",
    "basis": "scripture",
@@ -117,7 +122,7 @@ const FOT_COMPARATIVE = {
    ]
   },
   {
-   "section": 7,
+   "section": 6,
    "heading": "Where the Bible gives a principle and Baptists make an application",
    "body": "The KJV does not name a modern musical style and forbid it, and it does not forbid instruments. Repetition is not sin in itself: Psalm 136 repeats one line in all 26 verses. Many Fundamental Baptist churches choose hymns and conservative music because they want clear doctrine, reverence, congregational singing and a sound that does not draw attention to the performer. That is an application of Bible principles, not a direct command about a style. The first test of any song is whether its words are true.",
    "basis": "apply",
@@ -210,60 +215,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "The Godhead",
-     "body": "The church teaches three separate personages: the Father, the Son and the Holy Ghost. They are one in purpose, not one in being. Doctrine and Covenants 130:22 says that the Father and the Son have bodies of flesh and bones. The church does not accept the historic doctrine of the Trinity.",
-     "basis": "official",
-     "sources": [
-      2,
-      5
-     ],
-     "refs": [
-      "Deuteronomy 6:4",
-      "John 4:24"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "God the Father and human destiny",
-     "body": "The church teaches that all people are spirit children of heavenly parents and can become like God. Its manual quotes Joseph Smith saying that God was once a man. Church writers differ on how much can be said about God's past, but the hope of exaltation is official teaching.",
-     "basis": "official",
-     "sources": [
-      3,
-      6
-     ],
-     "refs": [
-      "Isaiah 43:10",
-      "Psalms 90:2"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ, the cross and the resurrection",
-     "body": "Latter-day Saints honour Jesus as Saviour, Redeemer and the Son of God. They teach that He suffered in Gethsemane and on the cross, died, and rose with a body. They also teach that He is the firstborn spirit child of the Father. That is not the biblical teaching that the Son is eternally God.",
-     "basis": "official",
-     "sources": [
-      4,
-      5
-     ],
-     "refs": []
-    },
-    {
-     "section": 2,
-     "heading": "Scripture and living prophets",
-     "body": "The church accepts four books: the Bible, the Book of Mormon, the Doctrine and Covenants, and the Pearl of Great Price. Its eighth Article of Faith accepts the Bible as far as it is translated correctly. The president of the church is received as a prophet who can give new revelation.",
-     "basis": "official",
-     "sources": [
-      1,
-      2,
-      5
-     ],
-     "refs": [
-      "Jude 1:3",
-      "Galatians 1:8"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Salvation has more than one meaning",
      "body": "The church teaches that Christ's atonement brings resurrection to everyone. Doctrine and Covenants 76 describes three kingdoms of glory: celestial, terrestrial and telestial. Very few are finally cast out. Exaltation, the highest place, is life with God as eternal families.",
      "basis": "official",
@@ -274,7 +225,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Grace, obedience and ordinances",
      "body": "Church teaching says that salvation is possible only through Jesus Christ. It also requires faith, repentance, baptism by the church's priesthood, the laying on of hands for the Holy Ghost, temple covenants, and enduring to the end. The Book of Mormon says that we are saved by grace ‘after all we can do’ (2 Nephi 25:23). Some Latter-day Saint teachers now stress grace more strongly, but ordinances and covenants remain necessary for exaltation.",
      "basis": "official",
@@ -288,7 +239,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance",
      "body": "A faithful Latter-day Saint may hope for exaltation but normally cannot say that it is already his. The Bible invites the believer to know that he has eternal life, because the life is in the Son and not in a record of kept covenants.",
      "basis": "baptist",
@@ -299,7 +250,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "The dead and the world to come",
      "body": "Members are baptized in temples on behalf of the dead, who may accept or refuse the ordinance in the spirit world. Hebrews 9:27 places judgment after death, and Luke 16:26 describes a great gulf that is fixed. Neither passage speaks of a second opportunity.",
      "basis": "official",
@@ -314,7 +265,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Sunday worship",
      "body": "Local congregations are called wards. The Sunday sacrament meeting has hymns, prayers, talks by members, and the sacrament of bread and water. Classes follow. One Sunday each month is normally a fast and testimony meeting.",
      "basis": "practice",
@@ -325,7 +276,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Priesthood and leadership",
      "body": "Worthy male members are ordained to the Aaronic and Melchizedek priesthoods. A First Presidency and a Quorum of the Twelve Apostles lead the whole church. Local bishops serve without pay. Since 1978 the priesthood has been open to worthy men of every race.",
      "basis": "official",
@@ -338,7 +289,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Temple ordinances",
      "body": "Temples are not used for Sunday meetings. Only members with a recommend may enter after dedication. The ordinances include the endowment, marriage for eternity, and baptism for the dead. Members promise not to reveal some parts of the endowment, so this lesson describes only what the church itself publishes.",
      "basis": "official",
@@ -352,7 +303,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Daily life",
      "body": "Members give tithes, avoid alcohol, tobacco, coffee and tea under the Word of Wisdom, hold family home evening, and send many young missionaries. Their honesty and family care are often worthy of respect. Good conduct, however, is not the ground of peace with God.",
      "basis": "practice",
@@ -362,7 +313,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "What the church claims",
      "body": "The seventh Article of Faith affirms tongues, prophecy, revelation, visions, healing and interpretation of tongues. In practice, tongues in meetings are rare today, and members often describe missionary language learning as that gift. Elders anoint the sick with consecrated oil and lay on hands.",
      "basis": "official",
@@ -374,7 +325,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Claims about visions and apostles",
      "body": "The whole movement stands on claimed visions: the First Vision, the visits of Moroni, and the return of ancient apostles to restore priesthood power. These are statements of faith. They have not been independently established. Paul warned the Galatians to refuse another gospel even if an angel brings it.",
      "basis": "historical",
@@ -387,7 +338,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Hymns, choirs and instruments",
      "body": "Congregations sing from an official hymnbook, usually with organ or piano. A new hymn collection has been released in stages since 2024. The Tabernacle Choir at Temple Square is known around the world. Sacrament meetings are normally quiet and are not built around a band.",
      "basis": "practice",
@@ -395,13 +346,67 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Listen to the doctrine",
      "body": "Many hymns are shared with Protestants, so a visitor may feel at home. Others teach the restoration, living prophets or heavenly parents. A beautiful melody and an orderly service do not make the words true. Compare the doctrine of each hymn with Scripture.",
      "basis": "baptist",
      "sources": [],
      "refs": [
       "Colossians 3:16"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Godhead",
+     "body": "The church teaches three separate personages: the Father, the Son and the Holy Ghost. They are one in purpose, not one in being. Doctrine and Covenants 130:22 says that the Father and the Son have bodies of flesh and bones. The church does not accept the historic doctrine of the Trinity.",
+     "basis": "official",
+     "sources": [
+      2,
+      5
+     ],
+     "refs": [
+      "Deuteronomy 6:4",
+      "John 4:24"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "God the Father and human destiny",
+     "body": "The church teaches that all people are spirit children of heavenly parents and can become like God. Its manual quotes Joseph Smith saying that God was once a man. Church writers differ on how much can be said about God's past, but the hope of exaltation is official teaching.",
+     "basis": "official",
+     "sources": [
+      3,
+      6
+     ],
+     "refs": [
+      "Isaiah 43:10",
+      "Psalms 90:2"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ, the cross and the resurrection",
+     "body": "Latter-day Saints honour Jesus as Saviour, Redeemer and the Son of God. They teach that He suffered in Gethsemane and on the cross, died, and rose with a body. They also teach that He is the firstborn spirit child of the Father. That is not the biblical teaching that the Son is eternally God.",
+     "basis": "official",
+     "sources": [
+      4,
+      5
+     ],
+     "refs": []
+    },
+    {
+     "section": 7,
+     "heading": "Scripture and living prophets",
+     "body": "The church accepts four books: the Bible, the Book of Mormon, the Doctrine and Covenants, and the Pearl of Great Price. Its eighth Article of Faith accepts the Bible as far as it is translated correctly. The president of the church is received as a prophet who can give new revelation.",
+     "basis": "official",
+     "sources": [
+      1,
+      2,
+      5
+     ],
+     "refs": [
+      "Jude 1:3",
+      "Galatians 1:8"
      ]
     },
     {
@@ -556,49 +561,56 @@ const FOT_COMPARATIVE = {
      "title": "The Book of Mormon (2 Nephi 25:23; title page and witnesses)",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "First published 1830",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "Doctrine and Covenants, sections 20, 76, 84, 89, 128, 130 and 132",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "Current edition 2013",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "official",
      "title": "Becoming Like God (Gospel Topics Essays)",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "Essay published 2014",
-     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/becoming-like-god?lang=eng"
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/becoming-like-god?lang=eng",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "General Handbook: Serving in The Church of Jesus Christ of Latter-day Saints (chapter 1 linked)",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "2024",
-     "url": "https://www.churchofjesuschrist.org/study/manual/general-handbook/1-work-of-salvation-and-exaltation?lang=eng"
+     "url": "https://www.churchofjesuschrist.org/study/manual/general-handbook/1-work-of-salvation-and-exaltation?lang=eng",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "Basic Doctrinal Principles",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "Online manual",
-     "url": "https://www.churchofjesuschrist.org/study/youth/learn/guidebook/doctrinal"
+     "url": "https://www.churchofjesuschrist.org/study/youth/learn/guidebook/doctrinal",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "Gospel Principles, chapter 47: Exaltation",
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "2011",
-     "url": "https://www.churchofjesuschrist.org/manual/gospel-principles/chapter-47-exaltation"
+     "url": "https://www.churchofjesuschrist.org/manual/gospel-principles/chapter-47-exaltation",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Exaltation (Mormonism)",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Exaltation_(Mormonism)"
+     "url": "https://en.wikipedia.org/wiki/Exaltation_(Mormonism)",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -693,73 +705,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "Jehovah alone is Almighty God",
-     "body": "Witnesses teach that Jehovah, the Father, is the only true God. They honour the divine name and reject the Trinity as unscriptural.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "John 1:1"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ",
-     "body": "Witnesses follow Jesus as Saviour and Son of God, but say that He is not Almighty God. They teach that God created Him first, that He is Michael the archangel, and that He lived on earth as a perfect man. The New World Translation renders the end of John 1:1 ‘the Word was a god’.",
-     "basis": "official",
-     "sources": [
-      1,
-      5
-     ],
-     "refs": [
-      "John 20:28",
-      "Colossians 2:9"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Holy Spirit",
-     "body": "Witnesses describe the holy spirit, without capital letters, as God's active force and not as a person.",
-     "basis": "official",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "Acts 5:3-4",
-      "Acts 13:2"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The cross and the resurrection",
-     "body": "Witnesses teach that Jesus died as a ransom on an upright stake, not on a cross. They teach that He was raised as a spirit, not in the body that died. Baptists believe that the same body rose, because Jesus showed His hands and feet and said that a spirit has not flesh and bones.",
-     "basis": "official",
-     "sources": [
-      1,
-      5
-     ],
-     "refs": [
-      "Luke 24:39",
-      "John 2:19-21"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Authority",
-     "body": "Witnesses accept the 66 books and speak highly of Bible reading. In practice, the Governing Body's explanations decide the meaning. The translators of the New World Translation chose to stay anonymous. The translation places the name Jehovah in the New Testament 237 times, though no known Greek New Testament manuscript contains the Hebrew name in those places.",
-     "basis": "official",
-     "sources": [
-      1,
-      3
-     ],
-     "refs": [
-      "Acts 17:11"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "How a person is saved",
      "body": "The official website says that salvation comes through Jesus' ransom and cannot be earned. It also says that a person must have faith, change his life and be baptized, and that works prove faith. In practice, loyalty to the organization and faithful preaching are treated as part of the path to survival at Armageddon.",
      "basis": "official",
@@ -773,7 +718,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Two hopes: heaven and earth",
      "body": "Witnesses teach that exactly 144,000 people will live in heaven and rule with Christ. Everyone else who is faithful hopes for everlasting life on a paradise earth. The Baptist view is that the 144,000 in Revelation 7 are what the text says: servants of God from the twelve tribes of Israel in the Tribulation.",
      "basis": "official",
@@ -787,7 +732,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Death and hell",
      "body": "Witnesses teach that the dead no longer exist until the resurrection, and that the wicked are destroyed and not punished for ever. Jesus spoke of everlasting punishment with the same word that He used for life eternal.",
      "basis": "official",
@@ -801,7 +746,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance",
      "body": "Most Witnesses do not claim that they now have eternal life. They hope to be found faithful. John wrote so that believers may know that they have eternal life.",
      "basis": "baptist",
@@ -812,7 +757,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Meetings",
      "body": "Two meetings are held each week, one midweek and one at the weekend. They include songs, prayers, Bible talks, training for ministry, and a question-and-answer study of The Watchtower. No collection is taken, and there is no tithe. Donations are voluntary.",
      "basis": "practice",
@@ -823,7 +768,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "The Memorial",
      "body": "Once a year Witnesses keep the Memorial of Christ's death. Only those who say that they belong to the 144,000 take the bread and wine. Most people present pass them on without eating or drinking. Jesus said to His disciples, “Drink ye all of it” (Matthew 26:27).",
      "basis": "official",
@@ -836,7 +781,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Baptism and discipline",
      "body": "Baptism is by immersion after study. A member who seriously breaks the rules and does not repent may be removed from the congregation, and other members limit contact with him. Former members and human-rights groups have criticized this practice. The organization defends it as loving Bible discipline.",
      "basis": "official",
@@ -847,7 +792,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Holidays, war and nation",
      "body": "Witnesses do not keep Christmas, Easter or birthdays. They do not vote, salute a flag or serve in the military. They suffered greatly for this in Nazi Germany and in other countries, and that courage should be spoken of with respect.",
      "basis": "official",
@@ -860,7 +805,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Blood",
      "body": "Witnesses refuse transfusions of whole blood and its main parts, even when life is in danger. They base this on Bible commands about blood. Many accept other medical care and surgery without blood. Baptists understand the commands to forbid eating blood, not giving it to save a life. This is a doctrinal comparison, not medical advice.",
      "basis": "official",
@@ -874,7 +819,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Miraculous gifts",
      "body": "Witnesses do not practise tongues, miraculous healing or new prophecy in their meetings. They teach that such gifts ended after the apostles. On this one point their practice is close to the Baptist position.",
      "basis": "official",
@@ -884,13 +829,15 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Prophetic dates",
-     "body": "The movement has tied events to dates. Russell expected the end of the Gentile times in 1914. Rutherford expected ancient patriarchs to return in 1925. Many Witnesses expected great changes in 1975, after their publications had pointed to that year. The organization says that it has never claimed to be an inspired prophet and that its understanding has grown. A Baptist answer is that God told us not to set the time at all.",
+     "body": "The movement has tied events to dates. Russell expected the end of the Gentile times in 1914. The Watchtower itself says that many Bible Students expected the earthly Paradise to be restored in 1925. The organization's own history says that there was disappointment in 1975, when expectations about the start of the Millennium failed, and that some people left. The organization says that it does not claim to be an inspired prophet and that its understanding has grown. A Baptist answer is that God told us not to set the time at all.",
      "basis": "historical",
      "sources": [
       4,
-      6
+      6,
+      7,
+      8
      ],
      "refs": [
       "Deuteronomy 18:21-22",
@@ -898,7 +845,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Songs and instruments",
      "body": "Witnesses use their own songbook of Kingdom songs, usually sung to recorded or piano accompaniment. They have no robed choirs and no worship band. Meetings are calm, planned and centred on teaching.",
      "basis": "practice",
@@ -908,7 +855,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Listen to the doctrine",
      "body": "The songs praise Jehovah and thank Him for His Son, but they do not give the Son the worship due to God. In Revelation 5 every creature gives the same blessing, honour, glory and power to Him who sits on the throne and to the Lamb.",
      "basis": "baptist",
@@ -916,6 +863,73 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Revelation 5:11-14",
       "Philippians 2:10-11"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jehovah alone is Almighty God",
+     "body": "Witnesses teach that Jehovah, the Father, is the only true God. They honour the divine name and reject the Trinity as unscriptural.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "John 1:1"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ",
+     "body": "Witnesses follow Jesus as Saviour and Son of God, but say that He is not Almighty God. They teach that God created Him first, that He is Michael the archangel, and that He lived on earth as a perfect man. The New World Translation renders the end of John 1:1 ‘the Word was a god’.",
+     "basis": "official",
+     "sources": [
+      1,
+      5
+     ],
+     "refs": [
+      "John 20:28",
+      "Colossians 2:9"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Holy Spirit",
+     "body": "Witnesses describe the holy spirit, without capital letters, as God's active force and not as a person.",
+     "basis": "official",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "Acts 5:3-4",
+      "Acts 13:2"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The cross and the resurrection",
+     "body": "Witnesses teach that Jesus died as a ransom on an upright stake, not on a cross. They teach that He was raised as a spirit, not in the body that died. Baptists believe that the same body rose, because Jesus showed His hands and feet and said that a spirit has not flesh and bones.",
+     "basis": "official",
+     "sources": [
+      1,
+      5
+     ],
+     "refs": [
+      "Luke 24:39",
+      "John 2:19-21"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Authority",
+     "body": "Witnesses accept the 66 books and speak highly of Bible reading. In practice, the Governing Body's explanations decide the meaning. The translators of the New World Translation chose to stay anonymous. The translation places the name Jehovah in the New Testament 237 times, though no known Greek New Testament manuscript contains the Hebrew name in those places.",
+     "basis": "official",
+     "sources": [
+      1,
+      3
+     ],
+     "refs": [
+      "Acts 17:11"
      ]
     },
     {
@@ -1080,42 +1094,64 @@ const FOT_COMPARATIVE = {
      "title": "What Do Jehovah's Witnesses Believe?",
      "publisher": "JW.org",
      "published": "Online FAQ, consulted December 2026",
-     "url": "https://www.jw.org/en/jehovahs-witnesses/faq/jehovah-witness-beliefs/"
+     "url": "https://www.jw.org/en/jehovahs-witnesses/faq/jehovah-witness-beliefs/",
+     "check": "opened"
     },
     {
      "kind": "official",
      "title": "Frequently Asked Questions About Jehovah's Witnesses",
      "publisher": "JW.org",
      "published": "Consulted December 2026",
-     "url": "https://www.jw.org/en/jehovahs-witnesses/faq/"
+     "url": "https://www.jw.org/en/jehovahs-witnesses/faq/",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "New World Translation of the Holy Scriptures",
      "publisher": "Watch Tower Bible and Tract Society",
      "published": "New Testament 1950; complete 1961; revised 2013",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "Charles T. Russell, The Time Is at Hand (Studies in the Scriptures, vol. 2)",
      "publisher": "Watch Tower Bible and Tract Society",
      "published": "1889",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "independent",
      "title": "Jehovah's Witnesses: basic beliefs",
      "publisher": "RE:ONLINE",
      "published": "Consulted December 2026",
-     "url": "https://www.reonline.org.uk/religion-worldview/jehovahs-witnesses/jehovahs-witnesses-table-of-contents/belief-teachings-wisdom-authority/basic-beliefs/"
+     "url": "https://www.reonline.org.uk/religion-worldview/jehovahs-witnesses/jehovahs-witnesses-table-of-contents/belief-teachings-wisdom-authority/basic-beliefs/",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Jehovah's Witnesses: In depth (PDF)",
      "publisher": "RE:ONLINE",
      "published": "2025",
-     "url": "https://www.reonline.org.uk/wp-content/uploads/2025/12/Jehovahs-witnesses-In-depth.pdf"
+     "url": "https://www.reonline.org.uk/wp-content/uploads/2025/12/Jehovahs-witnesses-In-depth.pdf",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "Jehovah's Witnesses—Proclaimers of God's Kingdom, chapter 28: Testing and Sifting From Within",
+     "publisher": "Watch Tower Bible and Tract Society",
+     "published": "1993",
+     "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1101993039",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "1925—One Hundred Years Ago (The Watchtower, study edition)",
+     "publisher": "JW.org",
+     "published": "October 2025",
+     "url": "https://www.jw.org/en/library/magazines/watchtower-study-october-2025/1925-%E2%80%8BOne-Hundred-Years-Ago/",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -1174,7 +1210,7 @@ const FOT_COMPARATIVE = {
    "classification": "Religion (nontrinitarian, Philippine Restorationist church)",
    "names": "Iglesia ni Cristo; INC; Church of Christ. It is not related to the American Churches of Christ.",
    "founder": "Felix Y. Manalo (1886-1963)",
-   "origin": "Registered 27 July 1914, Manila area, Philippines",
+   "origin": "Registered in July 1914, Manila area, Philippines (27 July in the church's own history; 13 July in some records)",
    "summary": "The largest independent church born in the Philippines. It teaches that the Father alone is God, that Christ is man, and that Felix Manalo was God's last messenger.",
    "points": [
     {
@@ -1190,13 +1226,13 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 1,
-     "heading": "The date 27 July 1914",
-     "body": "Manalo registered the church with the government on 27 July 1914. The group already met before that date. The INC says that Christ founded its church and that Manalo was only the messenger who brought it back. It connects its registration with the start of the First World War as a sign of the last days.",
-     "basis": "fact",
+     "heading": "The date of registration in July 1914",
+     "body": "The INC's official history says that the church was registered on 27 July 1914, and members keep that anniversary. Some references cite the first articles of incorporation and give 13 July 1914. The first members were baptized earlier, on 25 December 1913. The INC says that Christ founded its church and that Manalo was the messenger who preached it in the last days. It connects its registration with the start of the First World War as a sign of those days.",
+     "basis": "disputed",
      "sources": [
       1,
       3,
-      4
+      7
      ],
      "refs": []
     },
@@ -1214,7 +1250,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 1,
      "heading": "Leaders and growth",
-     "body": "Felix Manalo died in 1963. His son Eraño Manalo led the church until his death in 2009, and Eduardo V. Manalo has led it since then. Its central office and large temple are in Quezon City. It has congregations in many countries. Its unity is strong, and it does not recognize any branch outside the central administration.",
+     "body": "Felix Manalo died on 12 April 1963. His son Eraño Manalo led the church until his death on 31 August 2009, and Eduardo V. Manalo has led it since then. Its central office and large temple are in Quezon City. It has congregations in many countries. Its unity is strong, and it does not recognize any branch outside the central administration.",
      "basis": "fact",
      "sources": [
       2,
@@ -1224,74 +1260,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "The Father alone is God",
-     "body": "The INC teaches that the Father is the only true God. It rejects the Trinity and says that the doctrine was made by church councils long after the apostles.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "John 17:3",
-      "1 Corinthians 8:6"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Christ is man, not God",
-     "body": "The INC honours Jesus as Son of God, Lord, Saviour and head of the church. It teaches that He is a sinless man by nature, not God, and that He did not exist before His birth except in God's plan.",
-     "basis": "official",
-     "sources": [
-      2,
-      5
-     ],
-     "refs": [
-      "John 1:1",
-      "John 8:58"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Holy Spirit",
-     "body": "The Spirit is taught to be a power sent by God to help His messengers and His church. He is not taught to be God.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "John 14:26",
-      "Acts 5:3-4"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Crucifixion and resurrection",
-     "body": "The INC believes that Christ died, rose again and will return on the day of judgment. The disagreement is about who He is and who receives the benefit of His death.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "Romans 1:4"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Bible and messenger",
-     "body": "The INC says that the Bible is its only basis of faith. It also teaches that only messengers sent by God can explain the Bible with authority. So the lesson prepared by the administration governs what is taught in every congregation.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "Acts 17:11",
-      "2 Timothy 3:15-17"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Salvation through the church",
      "body": "The INC teaches that Christ will save the church, which is His body, and that the INC is that church. A person must therefore hear its teaching, believe, be baptized in it, and stay in it.",
      "basis": "official",
@@ -1306,7 +1274,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Baptism and membership",
      "body": "Baptism is by immersion after a course of lessons and a time of testing. It is taught as necessary for salvation, and a baptism given by another church is not accepted.",
      "basis": "official",
@@ -1319,7 +1287,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Continuing faithfulness",
      "body": "A member must attend worship, obey the administration and live by its rules. A person removed from the church is understood to have lost his hope of salvation unless he returns.",
      "basis": "official",
@@ -1332,9 +1300,9 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Death and judgment",
-     "body": "The INC teaches that the dead sleep until the resurrection at Christ's return. The faithful will live in the holy city, and the wicked will go to the lake of fire. Baptists agree that there is a real judgment. They do not agree that the soul is unconscious.",
+     "body": "The INC teaches that the dead are unconscious until the resurrection. At Christ's return His faithful servants are raised first and live in the holy city. The others are raised later and face the second death in the lake of fire. Baptists agree that there is a real judgment. They do not agree that the soul is unconscious.",
      "basis": "official",
      "sources": [
       2,
@@ -1346,18 +1314,19 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Worship service",
-     "body": "Members must attend two services each week, normally one midweek and one at the weekend. A minister gives a lesson by asking questions and reading Bible verses as the answers. The same lesson is used throughout the church in a given week. Men and women usually sit on separate sides.",
+     "body": "The church's website describes a solemn gathering, usually held twice a week, with hymn singing, prayers, a voluntary offering and the study of God's words. Attendance is a duty for members. A minister gives a lesson by asking questions and reading Bible verses as the answers. The same lesson is used throughout the church in a given week. Men and women usually sit on separate sides.",
      "basis": "practice",
      "sources": [
       2,
-      3
+      3,
+      9
      ],
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Offerings and Holy Supper",
      "body": "Offerings are given at worship, and there is a yearly thanksgiving. The Holy Supper is held once a year for baptized members.",
      "basis": "practice",
@@ -1367,7 +1336,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Authority and unity",
      "body": "The Executive Minister and the central administration have final authority. Members do not marry outside the church and do not join labour unions. The church also asks its members to vote as one, which makes its support valued in Philippine elections. The INC explains this as Bible unity. Critics say that it gives leaders too much control.",
      "basis": "official",
@@ -1380,20 +1349,17 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Healing and tongues",
-     "body": "The INC does not practise tongues, public healing campaigns or new prophecy in its services. Ministers do pray for the sick and anoint them with oil. Do not credit the group with Pentecostal practices that it does not teach.",
+     "body": "The sources checked for this lesson do not describe tongues, public healing campaigns or new prophecy as INC practices. Ministers are commonly reported to pray for the sick and anoint them with oil. Do not credit the group with Pentecostal practices that it does not teach.",
      "basis": "practice",
-     "sources": [
-      2,
-      3
-     ],
+     "sources": [],
      "refs": [
       "James 5:14-16"
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "The claim of a messenger",
      "body": "Its main supernatural claim is that God chose Felix Manalo and that prophecy speaks of him. That is a doctrine of the church, not an independently proved fact. Hebrews 1 says that God has spoken in these last days by His Son.",
      "basis": "official",
@@ -1407,9 +1373,9 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Choir and hymns",
-     "body": "A trained choir in robes leads the hymns, most often with an organ. Many hymns are written within the church. Services are formal, quiet and exact, with no band and no spontaneous singing.",
+     "body": "A choir leads the hymns from a loft in front of the congregation. The first INC hymnbook was published in 1937, and the church now has more than 500 hymns, many written by its own members. Services are formal, quiet and exact, with no spontaneous singing.",
      "basis": "practice",
      "sources": [
       3
@@ -1417,14 +1383,84 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Order is good, but doctrine comes first",
-     "body": "A Baptist can respect the order and reverence of an INC service. Yet the Son must be honoured even as the Father is honoured. Worship that denies the deity of Christ does not meet that test, however orderly it is.",
+     "body": "A Baptist can respect the order and reverence of an INC service. The INC says that it worships Christ, and yet it says that He is not God. Jesus Himself said that worship belongs to God alone. The Son must be honoured even as the Father is honoured. Worship that denies His deity does not meet that test, however orderly it is.",
      "basis": "baptist",
      "sources": [],
      "refs": [
+      "Matthew 4:10",
       "John 4:23-24",
       "John 5:23"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Father alone is God",
+     "body": "The INC teaches that the Father is the only true God. It rejects the Trinity and says that the doctrine was made by church councils long after the apostles.",
+     "basis": "official",
+     "sources": [
+      2,
+      3
+     ],
+     "refs": [
+      "John 17:3",
+      "1 Corinthians 8:6"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Christ is man, not God",
+     "body": "The INC's official website says plainly that Jesus is not God but a man. It also says that the church worships Him, and it calls Him Son of God, Lord, Saviour, Mediator and a holy man who did not sin. Outside studies add that the INC does not believe that He existed before His birth. Baptists agree that He is truly man, and teach that He is also truly God.",
+     "basis": "official",
+     "sources": [
+      2,
+      5,
+      8
+     ],
+     "refs": [
+      "John 1:1",
+      "John 8:58"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Holy Spirit",
+     "body": "The Spirit is taught to be a power sent by God to help His messengers and His church. He is not taught to be God.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "John 14:26",
+      "Acts 5:3-4"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Crucifixion and resurrection",
+     "body": "The INC believes that Christ died, rose again and will return on the day of judgment. The disagreement is about who He is and who receives the benefit of His death.",
+     "basis": "official",
+     "sources": [
+      2,
+      3
+     ],
+     "refs": [
+      "Romans 1:4"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Bible and messenger",
+     "body": "The INC says that the Bible is its only basis of faith. It also teaches that only messengers sent by God can explain the Bible with authority. So the lesson prepared by the administration governs what is taught in every congregation.",
+     "basis": "official",
+     "sources": [
+      2,
+      3
+     ],
+     "refs": [
+      "Acts 17:11",
+      "2 Timothy 3:15-17"
      ]
     },
     {
@@ -1580,42 +1616,72 @@ const FOT_COMPARATIVE = {
      "title": "Iglesia ni Cristo (research starter)",
      "publisher": "EBSCO",
      "published": "Consulted December 2026",
-     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/iglesia-ni-cristo"
+     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/iglesia-ni-cristo",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Anne C. Harper, Iglesia ni Cristo profile (a critical evangelical study)",
      "publisher": "Watchman Fellowship",
      "published": "Consulted December 2026",
-     "url": "https://www.watchman.org/profiles/pdf/iglesianicristoprofile.pdf"
+     "url": "https://www.watchman.org/profiles/pdf/iglesianicristoprofile.pdf",
+     "check": "opened"
     },
     {
      "kind": "reference",
      "title": "Iglesia ni Cristo",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Iglesia_ni_Cristo"
+     "url": "https://en.wikipedia.org/wiki/Iglesia_ni_Cristo",
+     "check": "opened"
     },
     {
      "kind": "reference",
      "title": "Felix Manalo",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Felix_Manalo"
+     "url": "https://en.wikipedia.org/wiki/Felix_Manalo",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "Eraño G. Manalo, Fundamental Beliefs of the Iglesia ni Cristo (cited through sources 2 and 3)",
      "publisher": "Iglesia ni Cristo",
      "published": "1989",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "critical",
      "title": "Iglesia ni Cristo (a Roman Catholic critique)",
      "publisher": "Catholic Answers",
      "published": "Consulted December 2026",
-     "url": "https://www.catholic.com/tract/iglesia-ni-cristo"
+     "url": "https://www.catholic.com/tract/iglesia-ni-cristo",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "History",
+     "publisher": "Iglesia Ni Cristo (Church Of Christ)",
+     "published": "Consulted December 2026",
+     "url": "https://iglesianicristo.net/history/",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "The Lord Jesus Christ",
+     "publisher": "Iglesia Ni Cristo (Church Of Christ)",
+     "published": "Consulted December 2026",
+     "url": "https://iglesianicristo.net/beliefs/the-lord-jesus-christ/",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "Worship",
+     "publisher": "Iglesia Ni Cristo (Church Of Christ)",
+     "published": "Consulted December 2026",
+     "url": "https://iglesianicristo.net/worship/",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -1691,7 +1757,7 @@ const FOT_COMPARATIVE = {
     {
      "section": 1,
      "heading": "How the church explains its beginning",
-     "body": "The church says that God led Quiboloy by dreams and revelations, and later declared him to the world as the Appointed Son. It keeps yearly celebrations of that declaration.",
+     "body": "The church says that God led Quiboloy by dreams and revelations, and that he passed through five years of spiritual training on a mountain. It says that the Father declared him to the world as the Appointed Son on 13 September 2003. It keeps yearly celebrations of that declaration.",
      "basis": "official",
      "sources": [
       2,
@@ -1712,73 +1778,17 @@ const FOT_COMPARATIVE = {
     {
      "section": 1,
      "heading": "Present condition",
-     "body": "Quiboloy has been in custody in the Philippines since September 2024. Other officers now carry out daily leadership. Section 4 deals with the legal cases.",
+     "body": "Quiboloy has been in custody in the Philippines since September 2024. Other officers now carry out daily leadership. The section on worship and organization explains the legal cases.",
      "basis": "fact",
      "sources": [
       4,
-      6
+      6,
+      10
      ],
      "refs": []
     },
     {
      "section": 2,
-     "heading": "The Father and the Son",
-     "body": "The church uses the name of Jesus and speaks of the Almighty Father. It does not teach the Trinity. It presents the Father as working today through an Appointed Son, who is Quiboloy.",
-     "basis": "official",
-     "sources": [
-      1,
-      2,
-      3
-     ],
-     "refs": [
-      "Hebrews 1:1-3",
-      "Matthew 3:17"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ and the Appointed Son",
-     "body": "The church teaches that God first sent His Begotten Son, Jesus, to save man from sin. It then calls Quiboloy the firstborn in obedience to the Father's will and the model of salvation for others to follow. This gives a present-day man a place that the New Testament gives only to Christ.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "John 3:16",
-      "Acts 4:12"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The serpent seed",
-     "body": "Church teaching says that all people carry the serpent seed, which means a spirit of disobedience to the Father. Quiboloy is said to be the first who fully overcame it. The Bible says that sin entered by Adam's disobedience, and that only Jesus Christ is without sin.",
-     "basis": "official",
-     "sources": [
-      1,
-      3
-     ],
-     "refs": [
-      "Romans 5:12",
-      "Genesis 3:6"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Scripture and revelation",
-     "body": "Its messages quote the Bible. But the messages and revelations of the Appointed Son control how it is understood.",
-     "basis": "official",
-     "sources": [
-      1,
-      2
-     ],
-     "refs": [
-      "Galatians 1:11-12",
-      "Jude 1:3"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Repentance and obedience",
      "body": "The church teaches that a person must repent, give up the serpent seed, and obey the Father's will as shown by the Appointed Son. The church's own message says that obedience is the spirit of salvation.",
      "basis": "official",
@@ -1793,7 +1803,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "The place of the church and its leader",
      "body": "Salvation is taught to be found within the Kingdom and through recognition of the Appointed Son. This adds a second person to the way of salvation. Paul names one mediator, and He is Jesus.",
      "basis": "official",
@@ -1807,7 +1817,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance and judgment",
      "body": "If salvation depends on perfect surrender of the will, no honest person can be sure of it. The believer's peace rests on the obedience and blood of Christ, not on his own success in obeying.",
      "basis": "baptist",
@@ -1818,15 +1828,18 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Services and life together",
-     "body": "Members are called Kingdom citizens. Services include singing, testimonies, offerings and long messages, often sent out by the church's own media. Some members give themselves to full-time work for the church.",
+     "body": "The church's website mentions praise and thanksgiving nights, baptism rites and youth events. Members are called Kingdom citizens. Some members give themselves to full-time work for the church. No complete official order of service was found for this lesson.",
      "basis": "practice",
-     "sources": [],
+     "sources": [
+      2,
+      4
+     ],
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Leadership",
      "body": "Authority is centred in one man. The New Testament gives a different picture: qualified pastors in local churches who may not act as lords over God's heritage.",
      "basis": "official",
@@ -1840,20 +1853,23 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Allegations and legal proceedings",
-     "body": "These are not doctrines, and they must not be told as proved facts. In 2021 a United States grand jury charged Quiboloy and others with offences that include sex trafficking of children, trafficking by force, fraud and coercion, and cash smuggling. The United States placed sanctions on him in December 2022. He surrendered to Philippine authorities in September 2024 and is on trial there for human trafficking and child abuse. He has pleaded not guilty, and the church says that he is being persecuted. In August 2026 the Philippine government confirmed that the United States had asked for his extradition. The sources checked for this lesson report no final verdict. Check current news before you teach this part.",
+     "body": "These are not doctrines, and charges are not proof of guilt. In 2021 a United States grand jury charged Quiboloy and others with offences that include sex trafficking of children, trafficking by force, fraud and coercion, and cash smuggling. The United States placed sanctions on him in December 2022. In the Philippines he is held without bail in Pasig City Jail. He is on trial there for qualified human trafficking, and a Quezon City court has child and sexual abuse cases against him. He has pleaded not guilty, and the church says that he is being persecuted. On 9 November 2026 the Philippine government filed a petition for his extradition to the United States. On 12 November a Makati court issued an extradition arrest warrant. The court must still hear that petition. No verdict was found in the reports checked on 22 December 2026. Check current news before you teach this part.",
      "basis": "allegation",
      "sources": [
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ],
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "How to speak about it",
      "body": "Do not make jokes about people who may have been harmed. Do not treat ordinary members as guilty. The doctrine can be tested by Scripture whatever a court decides.",
      "basis": "apply",
@@ -1866,7 +1882,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "What is claimed",
      "body": "The church's central supernatural claims concern dreams, a divine voice, and the declaration of the sonship. Followers also tell of answered prayer and healing. These are testimonies of the group and have not been independently established.",
      "basis": "official",
@@ -1881,7 +1897,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Christ's own warning",
      "body": "Jesus said that many would come in His name and that false Christs would show great signs. The passage looks forward to the last days and also gives a rule for every age: do not follow a man who claims a place that belongs to Christ.",
      "basis": "scripture",
@@ -1892,15 +1908,17 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Music in the church",
-     "body": "Programmes shown by the church's own media have included choirs, bands and original songs. This lesson makes no claim about every local service.",
+     "body": "The church's website speaks of praise and thanksgiving nights, and programmes shown by its own media have included choirs, bands and original songs. This lesson makes no claim about every local service.",
      "basis": "practice",
-     "sources": [],
+     "sources": [
+      2
+     ],
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Who receives the praise?",
      "body": "The style of music is not the main question. The LORD says, “my glory will I not give to another” (Isaiah 42:8). Praise that lifts a living man to the place of the Son fails the test of truth, whether the music is a hymn or a modern song.",
      "basis": "baptist",
@@ -1908,6 +1926,63 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Isaiah 42:8",
       "Revelation 5:12"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Father and the Son",
+     "body": "The church uses the name of Jesus and speaks of the Almighty Father. It does not teach the Trinity. It presents the Father as working today through an Appointed Son, who is Quiboloy, and says that apart from the Son there can be no true salvation.",
+     "basis": "official",
+     "sources": [
+      1,
+      2
+     ],
+     "refs": [
+      "Hebrews 1:1-3",
+      "Matthew 3:17"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ and the Appointed Son",
+     "body": "The church teaches that God first sent His Begotten Son, Jesus, to redeem what Adam lost. Its website says that this Sonship ended when His work was finished, and that Jesus is now known as the Almighty Father and no longer as the Begotten Son. It then calls Quiboloy the firstborn Son in obedience to the Father's will and the model of salvation for others. The Bible says that Jesus is still the Son, at the right hand of the Father, and the same for ever.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "Hebrews 1:1-3",
+      "Hebrews 13:8",
+      "John 3:16",
+      "1 John 2:22-23"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The serpent seed",
+     "body": "Church teaching says that all people carry the serpent seed, which means a spirit of disobedience to the Father. Quiboloy is said to be the first who fully overcame it. The Bible says that sin entered by Adam's disobedience, and that only Jesus Christ is without sin.",
+     "basis": "official",
+     "sources": [
+      1,
+      3
+     ],
+     "refs": [
+      "Romans 5:12",
+      "Genesis 3:6"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Scripture and revelation",
+     "body": "Its messages quote the Bible. But the messages and revelations of the Appointed Son control how it is understood.",
+     "basis": "official",
+     "sources": [
+      1,
+      2
+     ],
+     "refs": [
+      "Galatians 1:11-12",
+      "Jude 1:3"
      ]
     },
     {
@@ -2006,15 +2081,18 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "teaching": "The Trinity is not accepted.",
+     "teaching": "The Trinity is not accepted. Jesus is now called the Almighty Father and no longer the Begotten Son.",
      "basis": "official",
-     "position": "Father, Son and Holy Ghost are one God.",
+     "position": "Father, Son and Holy Ghost are one God. Jesus is the Son of God for ever, seated at the right hand of the Father.",
      "sources": [
+      2,
       4
      ],
      "refs": [
       "Matthew 28:19",
-      "1 John 5:7"
+      "1 John 5:7",
+      "Hebrews 1:3",
+      "Hebrews 13:8"
      ]
     },
     {
@@ -2050,49 +2128,80 @@ const FOT_COMPARATIVE = {
      "title": "Message of the Appointed Son",
      "publisher": "kingdomofjesuschrist.org",
      "published": "2024",
-     "url": "https://kingdomofjesuschrist.org/message-of-the-appointed-son/"
+     "url": "https://kingdomofjesuschrist.org/message-of-the-appointed-son/",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "20 Years of Celebrating the Declaration of the Sonship to the World",
      "publisher": "kingdomofjesuschrist.org",
      "published": "Consulted December 2026",
-     "url": "https://kingdomofjesuschrist.org/declaration-of-the-sonship-to-the-world/"
+     "url": "https://kingdomofjesuschrist.org/declaration-of-the-sonship-to-the-world/",
+     "check": "opened"
     },
     {
      "kind": "independent",
      "title": "Kingdom of Jesus Christ",
      "publisher": "World Religions and Spirituality Project",
      "published": "13 July 2025",
-     "url": "https://wrldrels.org/2025/07/13/kingdom-of-jesus-christ/"
+     "url": "https://wrldrels.org/2025/07/13/kingdom-of-jesus-christ/",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Kingdom of Jesus Christ (church)",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Jesus_Christ_(church)"
+     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Jesus_Christ_(church)",
+     "check": "opened"
     },
     {
      "kind": "news",
      "title": "Who is Apollo Carreon Quiboloy, the pastor on the FBI Most Wanted List?",
      "publisher": "NPR",
      "published": "9 September 2024",
-     "url": "https://www.npr.org/2024/09/09/nx-s1-5106397/apollo-carreon-quiboloy-pastor-philippines-fbi-most-wanted-list"
+     "url": "https://www.npr.org/2024/09/09/nx-s1-5106397/apollo-carreon-quiboloy-pastor-philippines-fbi-most-wanted-list",
+     "check": "excerpt"
     },
     {
      "kind": "news",
      "title": "US seeks extradition of Filipino church leader accused of fraud, sex crimes",
      "publisher": "Al Jazeera",
      "published": "6 August 2026",
-     "url": "https://www.aljazeera.com/news/2026/8/6/us-seeks-extradition-of-filipino-church-leader-accused-of-fraud-sex-crimes"
+     "url": "https://www.aljazeera.com/news/2026/8/6/us-seeks-extradition-of-filipino-church-leader-accused-of-fraud-sex-crimes",
+     "check": "excerpt"
     },
     {
      "kind": "news",
      "title": "US seeks extradition of Filipino 'Son of God' pastor",
      "publisher": "NewsNation via Yahoo News",
      "published": "8 August 2026",
-     "url": "https://www.yahoo.com/news/us/articles/us-seeks-extradition-filipino-son-132924179.html"
+     "url": "https://www.yahoo.com/news/us/articles/us-seeks-extradition-filipino-son-132924179.html",
+     "check": "excerpt"
+    },
+    {
+     "kind": "news",
+     "title": "Philippine court orders arrest of jailed, US-wanted celebrity preacher",
+     "publisher": "Al Jazeera",
+     "published": "14 November 2026",
+     "url": "https://www.aljazeera.com/news/2026/11/14/philippine-court-orders-arrest-of-jailed-us-wanted-celebrity-preacher",
+     "check": "excerpt"
+    },
+    {
+     "kind": "news",
+     "title": "Courts have final say on Quiboloy extradition, DOJ says",
+     "publisher": "Daily Tribune (Philippines)",
+     "published": "12 November 2026",
+     "url": "https://tribune.net.ph/2026/11/12/courts-have-final-say-on-quiboloy-extradition-doj-says",
+     "check": "excerpt"
+    },
+    {
+     "kind": "news",
+     "title": "DOJ: Two Quiboloy co-accused remain at large in US extradition case",
+     "publisher": "Daily Tribune (Philippines)",
+     "published": "14 November 2026",
+     "url": "https://tribune.net.ph/2026/11/14/doj-two-quiboloy-co-accused-remain-at-large-in-us-extradition-case",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -2153,18 +2262,19 @@ const FOT_COMPARATIVE = {
     {
      "section": 1,
      "heading": "The parent group",
-     "body": "Nicolas Perez led a group in Bulacan from 1928 and registered it in 1936. Its long Tagalog name speaks of the Church of God in Christ Jesus, the pillar and support of the truth. Soriano was baptized in it in 1964, as a young man of 17.",
+     "body": "Nicolas Perez led a group in Bulacan from 1928 and registered it in 1936. Reference works list its parent body among the groups that separated from the Iglesia ni Cristo in 1928. Its long Tagalog name speaks of the Church of God in Christ Jesus, the pillar and support of the truth. Soriano was baptized in it on 7 April 1964, at the age of 17.",
      "basis": "fact",
      "sources": [
       1,
-      2
+      2,
+      7
      ],
      "refs": []
     },
     {
      "section": 1,
      "heading": "The division",
-     "body": "Perez died in 1975. Levita Gugulan then led the main group, and Soriano and others separated. MCGI presents Soriano as the rightful next leader and says that women may not rule the church. The Gugulan group holds that it is the true continuation. Philippine courts later decided for the Gugulan group in a dispute over the use of the name.",
+     "body": "Perez died in 1975. MCGI says that three groups then formed. Levita Gugulan led the main group, and Soriano and others separated. MCGI presents Soriano as the rightful next leader and says that women may not rule the church. The Gugulan group holds that it is the true continuation. Philippine courts later decided for the Gugulan group in a dispute over the use of the name.",
      "basis": "disputed",
      "sources": [
       1,
@@ -2175,10 +2285,11 @@ const FOT_COMPARATIVE = {
     {
      "section": 1,
      "heading": "Soriano and Razon",
-     "body": "Soriano became the leader in 1977 and was called Presiding Minister, later Overall Servant. The present name was registered in 2004. He spent his last years outside the Philippines and died in February 2021. Daniel Razon, his relative and long-time deputy, then became Overall Servant.",
+     "body": "Soriano's group was registered in 1977. He was called Presiding Minister and later Overall Servant. The present name was registered in 2004. He left the Philippines in 2005; MCGI says that this was because of religious persecution. He died in Brazil on 10 February 2021, which was 11 February in the Philippines. Daniel Razon, his long-time deputy and co-host, then became Overall Servant.",
      "basis": "fact",
      "sources": [
       1,
+      2,
       3,
       4
      ],
@@ -2186,56 +2297,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "God the Father",
-     "body": "MCGI teaches that the Father is the God of Israel and the Creator. Its teachers also say that God is not present in every place and does not know every future choice. Baptists disagree strongly, because Psalm 139 and Isaiah 46 teach that no place and no future event is hidden from God.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "Psalms 139:7-12",
-      "Isaiah 46:9-10"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ",
-     "body": "MCGI calls Christ the only begotten Son and uses the title mighty God from Isaiah 9:6. It teaches that the Father is greater and that the Son is not equal with Him. This is not the same as the INC teaching that Christ is only man, and the two groups have debated the point for years.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "John 10:30",
-      "Colossians 2:9",
-      "Micah 5:2"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Holy Spirit and the Trinity",
-     "body": "The Spirit is described as the Comforter sent by the Father and the Son. The Trinity is rejected as unbiblical.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "2 Corinthians 13:14"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Crucifixion, resurrection and Scripture",
-     "body": "MCGI believes that Christ died for sin and rose again. It accepts only the 66 books of the Bible, and calls the Bible the only basis for serving God. It often compares several translations in its teaching.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": []
-    },
-    {
-     "section": 3,
      "heading": "How salvation is taught",
      "body": "God calls a person, who then hears the teaching, believes, repents and is baptized. Sins are covered by the blood of Christ at baptism. The person must then live by the doctrines and do good works. The church's motto speaks of a people zealous of good works, from Titus 2:14.",
      "basis": "official",
@@ -2249,7 +2310,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Baptism",
      "body": "Only those old enough to believe are baptized, and baptism is by immersion. A candidate must first complete a series of lessons. Baptists agree with immersion and with refusing infant baptism. They do not agree that baptism is where sins are forgiven.",
      "basis": "official",
@@ -2262,18 +2323,21 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Those outside the church",
-     "body": "Soriano often said that God will judge fairly those who never heard the truth. MCGI therefore speaks more carefully about outsiders than some other groups do. It still teaches that the biblical Church of God is the body that a believer must join.",
+     "body": "Reports differ here. A Christian critic writes that MCGI teaches salvation only for members of the church. MCGI speakers are also remembered for saying that God will judge fairly those who never heard the truth. No official written statement was found for this lesson, so ask the person what he was taught. MCGI does teach that a believer must join the biblical Church of God.",
      "basis": "disputed",
-     "sources": [],
+     "sources": [
+      2,
+      8
+     ],
      "refs": [
       "Romans 2:12-16",
       "Acts 4:12"
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance",
      "body": "Teaching that makes final salvation depend on continued obedience leaves a person looking at himself. Jesus promised to lose none of those whom the Father gave Him.",
      "basis": "baptist",
@@ -2284,7 +2348,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "The weekly gatherings",
      "body": "Members attend a prayer meeting, a worship service and a weekly thanksgiving, in person or by broadcast. Talks are long and full of Bible reading. A larger international thanksgiving is held several times a year.",
      "basis": "practice",
@@ -2294,7 +2358,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Bible Exposition and debates",
      "body": "The programme became famous for live answers to questions from the audience, with a reader turning to each verse. Soriano also debated ministers of other groups. His strong words led to complaints and court cases as well as many followers. Quick answers from many verses can help a hearer, but each verse still needs its context.",
      "basis": "practice",
@@ -2309,7 +2373,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Leadership and giving",
      "body": "Authority rests with the Overall Servant and appointed workers. Women do not rule the church. Tithing is not required, and voluntary gifts are received from members only.",
      "basis": "official",
@@ -2322,7 +2386,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Special observances",
      "body": "The church does not keep Christmas and other days that it considers pagan. It remembers the sacrifice of Christ once a year by the Hebrew calendar.",
      "basis": "official",
@@ -2334,7 +2398,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "What MCGI teaches",
      "body": "The sources checked for this lesson do not describe tongues, public healing services or exorcism as regular MCGI practices. The church is known for explanation of verses, not for miracle campaigns. Do not assign such claims to it without proof.",
      "basis": "official",
@@ -2344,7 +2408,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Claims about understanding the Bible",
      "body": "Members speak of a God-given wisdom in their leaders. That is a claim about teaching authority, not a physical miracle. It is tested in the same way: by reading the passage in context.",
      "basis": "disputed",
@@ -2358,15 +2422,17 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Singing",
-     "body": "Gatherings include congregational songs, choirs and Christian songs written by members. The church also supports original gospel songs in its media work. Bands and modern arrangements are used in public events.",
+     "body": "No official description of music in MCGI services was found for this lesson. Daniel Razon is himself a singer and songwriter with several albums, and the church supports original gospel songs in its media work. Visit or ask a member before you describe a local service.",
      "basis": "practice",
-     "sources": [],
+     "sources": [
+      4
+     ],
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Prayer that is not for show",
      "body": "The church avoids showing people praying on its broadcasts, because Jesus warned against praying to be seen. A Baptist may appreciate that concern. Public prayer itself is not forbidden, for the churches in Acts prayed together.",
      "basis": "practice",
@@ -2376,6 +2442,56 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Matthew 6:5-6"
      ]
+    },
+    {
+     "section": 7,
+     "heading": "God the Father",
+     "body": "MCGI teaches that the Father is the God of Israel and the Creator. Its teachers also say that God is not present in every place and does not know every future choice. Baptists disagree strongly, because Psalm 139 and Isaiah 46 teach that no place and no future event is hidden from God.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "Psalms 139:7-12",
+      "Isaiah 46:9-10"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ",
+     "body": "MCGI calls Christ the only begotten Son and uses the title mighty God from Isaiah 9:6. It teaches that the Father is greater and that the Son is not equal with Him. This is not the same as the INC teaching that Christ is only man, and the two groups have debated the point for years.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "John 10:30",
+      "Colossians 2:9",
+      "Micah 5:2"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Holy Spirit and the Trinity",
+     "body": "The Spirit is described as the Comforter sent by the Father and the Son. The Trinity is rejected as unbiblical.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "2 Corinthians 13:14"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Crucifixion, resurrection and Scripture",
+     "body": "MCGI believes that Christ died for sin and rose again. It accepts only the 66 books of the Bible, and calls the Bible the only basis for serving God. It often compares several translations in its teaching.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": []
     },
     {
      "section": 8,
@@ -2515,42 +2631,64 @@ const FOT_COMPARATIVE = {
      "title": "Bro. Eli Soriano",
      "publisher": "MCGI.org",
      "published": "Consulted December 2026",
-     "url": "https://www.mcgi.org/about-bro-eli"
+     "url": "https://www.mcgi.org/about-bro-eli",
+     "check": "opened"
     },
     {
      "kind": "reference",
      "title": "Members Church of God International",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Members_Church_of_God_International"
+     "url": "https://en.wikipedia.org/wiki/Members_Church_of_God_International",
+     "check": "opened"
     },
     {
      "kind": "reference",
      "title": "Eli Soriano",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Eli_Soriano"
+     "url": "https://en.wikipedia.org/wiki/Eli_Soriano",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Daniel Razon",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Daniel_Razon"
+     "url": "https://en.wikipedia.org/wiki/Daniel_Razon",
+     "check": "opened"
     },
     {
      "kind": "reference",
      "title": "Ang Dating Daan",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Ang_Dating_Daan"
+     "url": "https://en.wikipedia.org/wiki/Ang_Dating_Daan",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Conflicts between Iglesia ni Cristo and Members Church of God International",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Conflicts_between_Iglesia_ni_Cristo_and_Members_Church_of_God_International"
+     "url": "https://en.wikipedia.org/wiki/Conflicts_between_Iglesia_ni_Cristo_and_Members_Church_of_God_International",
+     "check": "excerpt"
+    },
+    {
+     "kind": "reference",
+     "title": "Iglesia ni Cristo (list of separations)",
+     "publisher": "Wikipedia",
+     "published": "Consulted December 2026",
+     "url": "https://en.wikipedia.org/wiki/Iglesia_ni_Cristo",
+     "check": "opened"
+    },
+    {
+     "kind": "critical",
+     "title": "Members Church of God International (a Christian critique)",
+     "publisher": "Truth Builders",
+     "published": "7 November 2014",
+     "url": "https://truthbuildersonline.com/2014/11/07/members-church-of-god-international/",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -2649,58 +2787,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "The Trinity is official teaching",
-     "body": "Fundamental Belief 2 confesses one God, Father, Son and Holy Spirit, three coeternal Persons. This must be stated clearly and fairly. Several early leaders did not accept the Trinity, so older books may read differently from the church's present belief.",
-     "basis": "official",
-     "sources": [
-      1,
-      2,
-      3
-     ],
-     "refs": [
-      "Matthew 28:19"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ, His cross and resurrection",
-     "body": "The church teaches that Jesus is the eternal Son, fully God and fully man, born of a virgin. He lived without sin, died in our place, and rose bodily. Baptists agree with these statements.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "1 Corinthians 15:3-4"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Michael",
-     "body": "Adventists commonly understand Michael as a title of Christ. Unlike Jehovah's Witnesses, they do not mean that Christ is a created angel. Baptists usually distinguish Michael, one of the chief princes, from the Lord.",
-     "basis": "official",
-     "sources": [
-      4
-     ],
-     "refs": [
-      "Daniel 10:13",
-      "Jude 1:9"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Scripture and Ellen White",
-     "body": "The church says that the Bible is the standard for all teaching. It also believes that the gift of prophecy was shown in Ellen White's ministry, and that her writings speak with prophetic authority. The Baptist concern is that a second voice with such authority can control how the first is read.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "2 Timothy 3:16-17",
-      "Isaiah 8:20"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "By grace through faith",
      "body": "Fundamental Belief 10 teaches that faith is God's gift of grace, and that sinners are justified through Christ. The church denies that Sabbath keeping earns salvation. Do not say that official Adventism teaches salvation by works.",
      "basis": "official",
@@ -2714,7 +2800,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Where questions remain",
      "body": "Official belief also says that a judgment since 1844 examines the professed people of God, to show who is fit for the kingdom. Many Adventists explain this as good news that Christ defends His people. Others, and many former members, say that it left them unsure. Local teaching differs widely.",
      "basis": "disputed",
@@ -2728,7 +2814,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance and falling away",
      "body": "The church teaches present assurance, but it does not teach that a saved person can never be lost. Fundamental Baptists teach the eternal security of the truly saved.",
      "basis": "official",
@@ -2741,7 +2827,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Death, millennium and hell",
      "body": "Adventists teach that the dead are unconscious until the resurrection, that the saints spend the thousand years in heaven while the earth lies empty, and that the wicked are finally consumed. Baptists teach conscious life after death, the reign of Christ on earth for a thousand years, and everlasting punishment.",
      "basis": "official",
@@ -2754,7 +2840,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Sabbath",
      "body": "The Sabbath is kept from sunset on Friday to sunset on Saturday. Members rest from ordinary work. Saturday morning usually has Sabbath School and a preaching service.",
      "basis": "official",
@@ -2766,7 +2852,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Baptism, supper and foot washing",
      "body": "Baptism is by immersion after personal faith. The Lord's Supper is usually held four times a year. It includes foot washing and is open to all believing Christians.",
      "basis": "official",
@@ -2778,7 +2864,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Health",
      "body": "Members avoid alcohol, tobacco and the meats called unclean in Leviticus 11. Many are vegetarian, but that is encouraged and not required. The church runs many hospitals. Caring for the body is wise. The Baptist objection is only to making food laws binding on the church.",
      "basis": "official",
@@ -2792,7 +2878,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Church government",
      "body": "Local churches belong to conferences, unions and the General Conference. Pastors are paid through the conference. This differs from the independence of a Baptist church.",
      "basis": "practice",
@@ -2802,7 +2888,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Gifts and healing",
      "body": "The church teaches that all spiritual gifts continue, but its worship is not Pentecostal and tongues are uncommon. It prays for the sick and is best known for medical care.",
      "basis": "official",
@@ -2814,7 +2900,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Ellen White's visions",
      "body": "Witnesses described her as unaware of her surroundings during visions. Supporters see a mark of a prophet. Critics have offered natural explanations and have pointed to material that she borrowed from other authors. The church has studied that borrowing and does not accept that it cancels her gift. The facts about her life do not decide the doctrine; Scripture does.",
      "basis": "historical",
@@ -2827,7 +2913,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "The date 1844",
      "body": "The interpretation of Daniel 8:14 as 2,300 years ending in 1844 is the foundation of a special doctrine. In the Baptist view, the passage speaks of evenings and mornings when daily sacrifices were stopped in the time of Antiochus, who is a shadow of the coming Antichrist.",
      "basis": "baptist",
@@ -2840,7 +2926,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Hymns and variety",
      "body": "Adventists have a strong hymn tradition, with choirs, organ and piano, and many of the hymns are shared with Baptists. Some congregations now use contemporary songs and bands. Members disagree about this among themselves.",
      "basis": "practice",
@@ -2850,13 +2936,65 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Points of agreement",
      "body": "Many Adventists and Baptists share a concern for reverence, modesty and thoughtful words. A Baptist can say so with thanks. Songs about the Sabbath as a duty for the church should be tested by Colossians 2.",
      "basis": "baptist",
      "sources": [],
      "refs": [
       "Colossians 3:16"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Trinity is official teaching",
+     "body": "Fundamental Belief 2 confesses one God, Father, Son and Holy Spirit, three coeternal Persons. This must be stated clearly and fairly. Several early leaders did not accept the Trinity, so older books may read differently from the church's present belief.",
+     "basis": "official",
+     "sources": [
+      1,
+      2,
+      3
+     ],
+     "refs": [
+      "Matthew 28:19"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ, His cross and resurrection",
+     "body": "The church teaches that Jesus is the eternal Son, fully God and fully man, born of a virgin. He lived without sin, died in our place, and rose bodily. Baptists agree with these statements.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "1 Corinthians 15:3-4"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Michael",
+     "body": "Adventists commonly understand Michael as a title of Christ. Unlike Jehovah's Witnesses, they do not mean that Christ is a created angel. Baptists usually distinguish Michael, one of the chief princes, from the Lord.",
+     "basis": "official",
+     "sources": [
+      4
+     ],
+     "refs": [
+      "Daniel 10:13",
+      "Jude 1:9"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Scripture and Ellen White",
+     "body": "The church says that the Bible is the standard for all teaching. It also believes that the gift of prophecy was shown in Ellen White's ministry, and that her writings speak with prophetic authority. The Baptist concern is that a second voice with such authority can control how the first is read.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "2 Timothy 3:16-17",
+      "Isaiah 8:20"
      ]
     },
     {
@@ -3014,42 +3152,48 @@ const FOT_COMPARATIVE = {
      "title": "Official Beliefs of the Seventh-day Adventist Church",
      "publisher": "Adventist.org",
      "published": "Consulted December 2026",
-     "url": "https://adventist.org/beliefs/"
+     "url": "https://adventist.org/beliefs/",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "Fundamental Beliefs of Seventh-day Adventists (full text)",
      "publisher": "Sabbath School Net",
      "published": "Consulted December 2026",
-     "url": "https://ssnet.org/about-us/fundamental-beliefs-seventh-day-adventists/"
+     "url": "https://ssnet.org/about-us/fundamental-beliefs-seventh-day-adventists/",
+     "check": "opened"
     },
     {
      "kind": "official",
      "title": "Beliefs",
      "publisher": "North American Division of Seventh-day Adventists",
      "published": "Consulted December 2026",
-     "url": "https://nadadventist.org/beliefs"
+     "url": "https://nadadventist.org/beliefs",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Seventh-day Adventist theology",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_theology"
+     "url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_theology",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Ellen G. White, The Great Controversy",
      "publisher": "Review and Herald / Pacific Press",
      "published": "1888; enlarged 1911",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "official",
      "title": "Seventh-day Adventists Answer Questions on Doctrine",
      "publisher": "Review and Herald",
      "published": "1957",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [
@@ -3146,6 +3290,146 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
+     "heading": "Acts 2:38 as the plan of salvation",
+     "body": "The UPCI describes Bible salvation as repentance, baptism by immersion in the name of Jesus Christ for the remission of sins, and the baptism of the Holy Ghost with the first sign of speaking with tongues.",
+     "basis": "official",
+     "sources": [
+      2,
+      3
+     ],
+     "refs": [
+      "Acts 2:37-41"
+     ]
+    },
+    {
+     "section": 2,
+     "heading": "Not all agree on the details",
+     "body": "Many Oneness teachers say that all three steps make up the new birth. Others in the wider movement believe that a person is forgiven at repentance, and treat baptism and tongues as steps of full obedience. Ask what the person himself believes.",
+     "basis": "disputed",
+     "sources": [
+      4,
+      5
+     ],
+     "refs": []
+    },
+    {
+     "section": 2,
+     "heading": "Assurance",
+     "body": "A sincere person who has not spoken in tongues may live in fear that he is lost. Ephesians 1 says that those who heard the gospel and believed were sealed with the Holy Spirit of promise. Paul's question in 1 Corinthians 12:30 expects the answer that not all speak with tongues.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "Ephesians 1:13-14",
+      "1 Corinthians 12:30"
+     ]
+    },
+    {
+     "section": 2,
+     "heading": "Heaven, hell and holiness",
+     "body": "The UPCI teaches that Jesus will catch away His church, and that a final resurrection and judgment will follow, with eternal life for the righteous and eternal death for the unrighteous. It stresses holiness inside and outside, including dress and conduct. The movement commonly teaches that a saved person can fall away and be lost.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Hebrews 12:14"
+     ]
+    },
+    {
+     "section": 3,
+     "heading": "Worship",
+     "body": "Services are lively, with loud singing, clapping, raised hands, testimonies and long times of prayer at the altar. Preaching calls for repentance, baptism and receiving the Spirit.",
+     "basis": "practice",
+     "sources": [
+      5
+     ],
+     "refs": []
+    },
+    {
+     "section": 3,
+     "heading": "Baptism in Jesus' name",
+     "body": "Baptism is by immersion. The minister names Jesus and does not use the words of Matthew 28:19 as a formula. People baptized elsewhere are usually baptized again.",
+     "basis": "official",
+     "sources": [
+      1,
+      2
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "Acts 8:16"
+     ]
+    },
+    {
+     "section": 3,
+     "heading": "Leaders and conduct",
+     "body": "Pastors have strong influence. Many churches teach uncut hair and skirts for women, and avoid worldly entertainment. Practice differs from one body and one country to another.",
+     "basis": "practice",
+     "sources": [
+      4
+     ],
+     "refs": []
+    },
+    {
+     "section": 5,
+     "heading": "Tongues",
+     "body": "Tongues have a larger place here than in most Pentecostal churches, because they are tied to salvation and not only to power for service. At Pentecost the tongues were languages that visitors understood.",
+     "basis": "official",
+     "sources": [
+      2,
+      3
+     ],
+     "refs": [
+      "Acts 2:4-11",
+      "1 Corinthians 14:22"
+     ]
+    },
+    {
+     "section": 5,
+     "heading": "Healing, prophecy and deliverance",
+     "body": "The churches pray for healing and may give messages in tongues with interpretation, prophecy and prayer against evil spirits. Individual healing reports are testimonies. Each needs evidence before it is repeated as fact.",
+     "basis": "practice",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "James 5:14-15"
+     ]
+    },
+    {
+     "section": 5,
+     "heading": "The first revelation",
+     "body": "The early movement spoke of a revelation of the name of Jesus. A doctrine must stand on what the text says, not on the excitement of the night when it was first preached.",
+     "basis": "historical",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "2 Peter 1:20-21"
+     ]
+    },
+    {
+     "section": 6,
+     "heading": "Lively music",
+     "body": "Choirs, piano, organ, guitars and drums are common. Songs often repeat the name of Jesus and may continue while people pray at the altar. This music has influenced gospel singing far beyond the movement.",
+     "basis": "practice",
+     "sources": [
+      5
+     ],
+     "refs": []
+    },
+    {
+     "section": 6,
+     "heading": "A fair Baptist evaluation",
+     "body": "Love for the name of Jesus is good. Loud praise is found in the Psalms. The concern is when long, repeated music is used to produce an experience that people then take as proof of salvation. Paul wanted singing with the spirit and with the understanding also.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "1 Corinthians 14:15",
+      "1 Corinthians 14:33"
+     ]
+    },
+    {
+     "section": 7,
      "heading": "One God without three persons",
      "body": "The movement teaches that the one God has revealed Himself as Father in creation, in the Son for our redemption, and as Holy Spirit in our hearts. These are roles or manifestations, not three persons.",
      "basis": "official",
@@ -3160,7 +3444,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Modalism",
      "body": "Historians compare this doctrine with ancient modalism, often linked with Sabellius in the third century. Oneness writers accept some likeness. Many of them add that they do not teach a God who is only one mode at a time. State their view in their own words before you compare it.",
      "basis": "disputed",
@@ -3171,7 +3455,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Jesus Christ",
      "body": "Oneness believers strongly teach that Jesus is God manifest in the flesh. They honour His virgin birth, death, blood and bodily resurrection. The disagreement is not about whether Jesus is God. It is about whether the Son is personally distinct from the Father.",
      "basis": "official",
@@ -3185,7 +3469,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Scripture",
      "body": "The Bible is accepted as the infallible word of God. There is no second book of scripture. Many Oneness churches use the KJV.",
      "basis": "official",
@@ -3193,147 +3477,6 @@ const FOT_COMPARATIVE = {
       2
      ],
      "refs": []
-    },
-    {
-     "section": 3,
-     "heading": "Acts 2:38 as the plan of salvation",
-     "body": "The UPCI describes Bible salvation as repentance, baptism by immersion in the name of Jesus Christ for the remission of sins, and the baptism of the Holy Ghost with the first sign of speaking with tongues.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "Acts 2:37-41"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "Not all agree on the details",
-     "body": "Many Oneness teachers say that all three steps make up the new birth. Others in the wider movement believe that a person is forgiven at repentance, and treat baptism and tongues as steps of full obedience. Ask what the person himself believes.",
-     "basis": "disputed",
-     "sources": [
-      4,
-      5
-     ],
-     "refs": []
-    },
-    {
-     "section": 3,
-     "heading": "Assurance",
-     "body": "A sincere person who has not spoken in tongues may live in fear that he is lost. Ephesians 1 says that those who heard the gospel and believed were sealed with the Holy Spirit of promise. Paul's question in 1 Corinthians 12:30 expects the answer that not all speak with tongues.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "Ephesians 1:13-14",
-      "1 Corinthians 12:30"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "Heaven, hell and holiness",
-     "body": "The movement teaches heaven, hell, the rapture and a coming judgment. It also stresses holiness in dress and conduct. It commonly teaches that a saved person can fall away and be lost.",
-     "basis": "official",
-     "sources": [
-      1,
-      2
-     ],
-     "refs": [
-      "Hebrews 12:14"
-     ]
-    },
-    {
-     "section": 4,
-     "heading": "Worship",
-     "body": "Services are lively, with loud singing, clapping, raised hands, testimonies and long times of prayer at the altar. Preaching calls for repentance, baptism and receiving the Spirit.",
-     "basis": "practice",
-     "sources": [
-      5
-     ],
-     "refs": []
-    },
-    {
-     "section": 4,
-     "heading": "Baptism in Jesus' name",
-     "body": "Baptism is by immersion. The minister names Jesus and does not use the words of Matthew 28:19 as a formula. People baptized elsewhere are usually baptized again.",
-     "basis": "official",
-     "sources": [
-      1,
-      2
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "Acts 8:16"
-     ]
-    },
-    {
-     "section": 4,
-     "heading": "Leaders and conduct",
-     "body": "Pastors have strong influence. Many churches teach uncut hair and skirts for women, and avoid worldly entertainment. Practice differs from one body and one country to another.",
-     "basis": "practice",
-     "sources": [
-      4
-     ],
-     "refs": []
-    },
-    {
-     "section": 6,
-     "heading": "Tongues",
-     "body": "Tongues have a larger place here than in most Pentecostal churches, because they are tied to salvation and not only to power for service. At Pentecost the tongues were languages that visitors understood.",
-     "basis": "official",
-     "sources": [
-      2,
-      3
-     ],
-     "refs": [
-      "Acts 2:4-11",
-      "1 Corinthians 14:22"
-     ]
-    },
-    {
-     "section": 6,
-     "heading": "Healing, prophecy and deliverance",
-     "body": "The churches pray for healing and may give messages in tongues with interpretation, prophecy and prayer against evil spirits. Individual healing reports are testimonies. Each needs evidence before it is repeated as fact.",
-     "basis": "practice",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "James 5:14-15"
-     ]
-    },
-    {
-     "section": 6,
-     "heading": "The first revelation",
-     "body": "The early movement spoke of a revelation of the name of Jesus. A doctrine must stand on what the text says, not on the excitement of the night when it was first preached.",
-     "basis": "historical",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "2 Peter 1:20-21"
-     ]
-    },
-    {
-     "section": 7,
-     "heading": "Lively music",
-     "body": "Choirs, piano, organ, guitars and drums are common. Songs often repeat the name of Jesus and may continue while people pray at the altar. This music has influenced gospel singing far beyond the movement.",
-     "basis": "practice",
-     "sources": [
-      5
-     ],
-     "refs": []
-    },
-    {
-     "section": 7,
-     "heading": "A fair Baptist evaluation",
-     "body": "Love for the name of Jesus is good. Loud praise is found in the Psalms. The concern is when long, repeated music is used to produce an experience that people then take as proof of salvation. Paul wanted singing with the spirit and with the understanding also.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "1 Corinthians 14:15",
-      "1 Corinthians 14:33"
-     ]
     },
     {
      "section": 8,
@@ -3476,50 +3619,57 @@ const FOT_COMPARATIVE = {
      "kind": "official",
      "title": "Our Beliefs",
      "publisher": "United Pentecostal Church International",
-     "published": "Consulted through sources 2 and 3",
-     "url": "https://www.upci.org/about/our-beliefs"
+     "published": "Consulted December 2026",
+     "url": "https://www.upci.org/about/our-beliefs",
+     "check": "opened"
     },
     {
      "kind": "independent",
      "title": "United Pentecostal Church International (denominations guide)",
      "publisher": "Louisville Presbyterian Theological Seminary Library",
      "published": "Consulted December 2026",
-     "url": "https://lpts.libguides.com/denominations/upci"
+     "url": "https://lpts.libguides.com/denominations/upci",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "Our Beliefs (UPCI statement on a member church's site)",
      "publisher": "Acts UPC",
      "published": "Consulted December 2026",
-     "url": "https://actsupc.churchtrac.com/card/20"
+     "url": "https://actsupc.churchtrac.com/card/20",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "United Pentecostal Church International",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/United_Pentecostal_Church_International"
+     "url": "https://en.wikipedia.org/wiki/United_Pentecostal_Church_International",
+     "check": "excerpt"
     },
     {
      "kind": "critical",
      "title": "Tal Davis, Oneness Pentecostalism (a Baptist evaluation)",
      "publisher": "North American Mission Board",
      "published": "Consulted December 2026",
-     "url": "https://www.namb.net/article/oneness-pentecostalism/"
+     "url": "https://www.namb.net/article/oneness-pentecostalism/",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "David K. Bernard, The Oneness of God",
      "publisher": "Word Aflame Press",
      "published": "1983",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "official",
      "title": "One God, One Church, One Mission",
      "publisher": "Apostolic.edu",
      "published": "Consulted December 2026",
-     "url": "https://www.apostolic.edu/one-god-one-church-one-mission-newsletter-4-10"
+     "url": "https://www.apostolic.edu/one-god-one-church-one-mission-newsletter-4-10",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -3626,32 +3776,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "God and Christ",
-     "body": "The Assemblies of God and most other Pentecostal bodies confess the Trinity, the deity and virgin birth of Christ, His death in our place and His bodily resurrection. On these truths they agree with Baptists. Oneness Pentecostals are the major exception and have their own lesson.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "John 1:1"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Scripture",
-     "body": "Official statements call the Bible inspired and the rule of faith. The practical question is what happens when someone says, ‘The Lord told me.’ A responsible Pentecostal church tests that by Scripture. In some charismatic settings the new word has more weight than the written word.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "2 Peter 1:19-21",
-      "2 Timothy 3:16-17"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Grace through faith",
      "body": "The Assemblies of God teaches salvation through repentance toward God and faith in Jesus Christ. It does not teach that tongues are needed to be saved. Many Pentecostals are truly trusting Christ alone, and it is wrong to say otherwise.",
      "basis": "official",
@@ -3663,7 +3787,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Spirit baptism as a second experience",
      "body": "Classical Pentecostals teach that baptism in the Holy Spirit comes after conversion, gives power for service, and is first shown by speaking in tongues. Many Charismatics do not insist on tongues as the only first sign.",
      "basis": "official",
@@ -3677,7 +3801,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Security of the believer",
      "body": "Most classical Pentecostals believe that a saved person can turn away and be lost. Fundamental Baptists teach that God keeps every truly saved person.",
      "basis": "official",
@@ -3691,7 +3815,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Last things",
      "body": "The Assemblies of God teaches the rapture, the visible return of Christ, the millennial reign and final judgment. This is close to Baptist belief.",
      "basis": "official",
@@ -3703,7 +3827,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Meetings",
      "body": "Services usually have extended singing, open prayer, testimonies, preaching and an altar time. Some Pentecostal churches are quiet and carefully ordered. Some charismatic meetings are very free. Visit before you describe a church.",
      "basis": "practice",
@@ -3713,7 +3837,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Ordinances and leaders",
      "body": "Believer's baptism by immersion and the Lord's Supper are the normal ordinances in classical bodies. Many ordain women. Some newer networks recognize living apostles and prophets with authority over churches.",
      "basis": "official",
@@ -3726,7 +3850,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Prosperity teaching",
      "body": "Prosperity preachers say that faith and giving will bring health and wealth. This is not the official teaching of all Pentecostals. The Assemblies of God issued a paper in 1980 that warned against the extremes of positive confession. Paul warned about men who suppose that gain is godliness.",
      "basis": "disputed",
@@ -3739,7 +3863,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Tongues and interpretation",
      "body": "Even those who believe that tongues continue should obey the limits in 1 Corinthians 14: no more than three, one at a time, and silence if there is no interpreter. A whole crowd speaking at once does not follow the passage.",
      "basis": "baptist",
@@ -3750,7 +3874,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Healing",
      "body": "Pray for the sick with confidence that God can heal. Never tell a sick person that he is ill because he lacks faith, and never tell him to stop medical care. Paul prayed three times and God gave him grace instead of removal. Public healing claims should be checked before they are repeated.",
      "basis": "baptist",
@@ -3762,7 +3886,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Prophecy, visions and falling",
      "body": "Some churches have personal prophecies, visions, and people falling when touched. Scripture never commands a church to seek falling. Paul says that the spirits of the prophets are subject to the prophets, and temperance is a fruit of the Spirit.",
      "basis": "practice",
@@ -3775,7 +3899,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Deliverance",
      "body": "Demons are real, and Jesus cast them out. The New Testament letters do not tell churches to blame demons for every sin or illness. They tell believers to repent, resist the devil and put on the armour of God. A mentally ill person needs care, not a public show.",
      "basis": "baptist",
@@ -3787,7 +3911,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Contemporary worship",
      "body": "Pentecostal and charismatic churches have produced much of the modern worship music now used worldwide. Many meetings use a band, lights, screens and long sets of songs. Other Pentecostal churches still sing mostly hymns.",
      "basis": "practice",
@@ -3797,7 +3921,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Repetition, emotion and performance",
      "body": "Emotion is not wrong. The Psalms are full of joy and tears. Repetition is not always vain. The danger is when music is used to move a crowd until feeling is taken for the work of the Spirit, or when the platform becomes a stage. Ask what the words teach, who receives the attention, and whether the people are singing with understanding.",
      "basis": "baptist",
@@ -3806,6 +3930,32 @@ const FOT_COMPARATIVE = {
       "Psalms 136:1-3",
       "Matthew 6:7",
       "1 Corinthians 14:15"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "God and Christ",
+     "body": "The Assemblies of God and most other Pentecostal bodies confess the Trinity, the deity and virgin birth of Christ, His death in our place and His bodily resurrection. On these truths they agree with Baptists. Oneness Pentecostals are the major exception and have their own lesson.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "John 1:1"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Scripture",
+     "body": "Official statements call the Bible inspired and the rule of faith. The practical question is what happens when someone says, ‘The Lord told me.’ A responsible Pentecostal church tests that by Scripture. In some charismatic settings the new word has more weight than the written word.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "2 Peter 1:19-21",
+      "2 Timothy 3:16-17"
      ]
     },
     {
@@ -3960,42 +4110,48 @@ const FOT_COMPARATIVE = {
      "title": "Statement of Fundamental Truths (PDF)",
      "publisher": "General Council of the Assemblies of God",
      "published": "Adopted 1916, later revised",
-     "url": "https://www.creeds.net/Misc/AOGtruths.pdf"
+     "url": "https://www.creeds.net/Misc/AOGtruths.pdf",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Assemblies of God",
      "publisher": "Encyclopedia.com",
      "published": "Consulted December 2026",
-     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/assemblies-god"
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/assemblies-god",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "All You Need to Know About the Assemblies of God",
      "publisher": "Christianity Today",
      "published": "September 2008",
-     "url": "https://www.christianitytoday.com/2008/09/all-you-need-to-know-about-assemblies-of-god"
+     "url": "https://www.christianitytoday.com/2008/09/all-you-need-to-know-about-assemblies-of-god",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Dennis Bennett (priest)",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Dennis_Bennett_(priest)"
+     "url": "https://en.wikipedia.org/wiki/Dennis_Bennett_(priest)",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "AG History, Missions and Governance (course)",
      "publisher": "University of Valley Forge",
      "published": "2024",
-     "url": "https://valleyforge.edu/wp-content/uploads/2024/04/ag-history-missions-and-governance-condensed-course-1.pdf"
+     "url": "https://valleyforge.edu/wp-content/uploads/2024/04/ag-history-missions-and-governance-condensed-course-1.pdf",
+     "check": "excerpt"
     },
     {
      "kind": "official",
      "title": "The Believer and Positive Confession (position paper)",
      "publisher": "General Council of the Assemblies of God",
      "published": "1980",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [
@@ -4100,33 +4256,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "Shared core beliefs",
-     "body": "Evangelical statements commonly confess the Trinity, the deity of Christ, His virgin birth, His atoning death, His bodily resurrection and His return. A Fundamental Baptist believes these truths too.",
-     "basis": "official",
-     "sources": [
-      1,
-      4
-     ],
-     "refs": [
-      "1 Corinthians 15:3-4"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Authority of Scripture",
-     "body": "Evangelicals call the Bible inspired and authoritative. They differ over inerrancy, Bible translations, creation and new revelation. This application holds to the King James Version in English. Many Evangelicals use modern versions.",
-     "basis": "official",
-     "sources": [
-      1,
-      6
-     ],
-     "refs": [
-      "Psalms 12:6-7",
-      "2 Timothy 3:16"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "By grace through faith",
      "body": "Evangelical teaching is that a sinner is saved by grace through faith in Christ. This is the gospel. It is not a point on which to accuse the whole movement.",
      "basis": "official",
@@ -4139,7 +4268,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "A decision without conversion",
      "body": "The danger is shallow practice. Someone may repeat a prayer, raise a hand or join a group and yet never trust Christ. Another may trust the prayer itself. The question is not whether he can name a date, but whether he is trusting the risen Saviour now.",
      "basis": "baptist",
@@ -4151,7 +4280,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Security",
      "body": "Evangelicals disagree about whether a saved person can be lost. Baptists of the Fundamental position teach eternal security. Methodists and many Pentecostals do not. Some Calvinistic teachers explain salvation by unconditional election, which this application does not accept.",
      "basis": "disputed",
@@ -4164,7 +4293,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Last things",
      "body": "Heaven, hell, resurrection and the return of Christ are normal Evangelical beliefs. Views on the rapture and the millennium differ. A growing number of teachers deny endless punishment.",
      "basis": "practice",
@@ -4176,7 +4305,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Worship and preaching",
      "body": "Most services include singing, prayer, an offering and a sermon. Preaching may explain Scripture verse by verse, or it may become a short talk about success and family life. The strength of a church is not seen in its building or crowd but in its faithfulness to the word.",
      "basis": "practice",
@@ -4186,7 +4315,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Baptism and the Lord's Supper",
      "body": "Practice varies. Baptist and many independent churches immerse believers. Some Evangelical Anglicans, Methodists and Presbyterians baptize infants. Baptists reject infant baptism because the New Testament shows faith before baptism.",
      "basis": "practice",
@@ -4199,7 +4328,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Leadership and accountability",
      "body": "There is no single head of all Evangelical churches. That protects local freedom, but it can also leave a strong leader without correction. Look for qualified pastors, open finances and members who are free to ask questions.",
      "basis": "practice",
@@ -4210,7 +4339,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Different answers inside one movement",
      "body": "Some Evangelicals believe that sign gifts have ceased. Some are open but careful. Others are fully charismatic. Never describe tongues or healing crusades as beliefs of every born-again church. See the lesson on Pentecostal and Charismatic churches for a fuller evaluation.",
      "basis": "disputed",
@@ -4220,7 +4349,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "The greatest work of the Spirit",
      "body": "The new birth is itself supernatural. God gives life to a person dead in sins. No camera can record it, but its fruit can be seen. This matters more than any claimed vision.",
      "basis": "baptist",
@@ -4232,7 +4361,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "From hymns to modern songs",
      "body": "The Evangelical revival gave the church hymns by Charles Wesley, John Newton and many others. Later came gospel songs and choruses, and then contemporary worship bands. Many churches now mix several kinds.",
      "basis": "practice",
@@ -4242,7 +4371,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Questions to ask about a song",
      "body": "Is it true? Does it say enough to teach? Can the whole church sing it? Does it lead people to reverence and thanks, or only to a mood? Is the platform serving the church, or is the church watching the platform? Fundamental Baptists usually prefer hymns because so many of them pass these tests. An old song can also fail, and a new song can pass.",
      "basis": "baptist",
@@ -4251,6 +4380,33 @@ const FOT_COMPARATIVE = {
       "Colossians 3:16",
       "1 Corinthians 14:15",
       "Hebrews 12:28-29"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Shared core beliefs",
+     "body": "Evangelical statements commonly confess the Trinity, the deity of Christ, His virgin birth, His atoning death, His bodily resurrection and His return. A Fundamental Baptist believes these truths too.",
+     "basis": "official",
+     "sources": [
+      1,
+      4
+     ],
+     "refs": [
+      "1 Corinthians 15:3-4"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Authority of Scripture",
+     "body": "Evangelicals call the Bible inspired and authoritative. They differ over inerrancy, Bible translations, creation and new revelation. This application holds to the King James Version in English. Many Evangelicals use modern versions.",
+     "basis": "official",
+     "sources": [
+      1,
+      6
+     ],
+     "refs": [
+      "Psalms 12:6-7",
+      "2 Timothy 3:16"
      ]
     },
     {
@@ -4383,42 +4539,48 @@ const FOT_COMPARATIVE = {
      "title": "What Is an Evangelical?",
      "publisher": "National Association of Evangelicals",
      "published": "Consulted December 2026",
-     "url": "https://www.nae.org/what-is-an-evangelical/"
+     "url": "https://www.nae.org/what-is-an-evangelical/",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Evangelical Theology",
      "publisher": "St Andrews Encyclopaedia of Theology",
      "published": "Consulted December 2026",
-     "url": "https://www.saet.ac.uk/Christianity/EvangelicalTheology"
+     "url": "https://www.saet.ac.uk/Christianity/EvangelicalTheology",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Timothy Larsen, Defining and Locating Evangelicalism (excerpt)",
      "publisher": "Cambridge University Press",
      "published": "2007",
-     "url": "https://assets.cambridge.org/97805218/46981/excerpt/9780521846981_excerpt.htm"
+     "url": "https://assets.cambridge.org/97805218/46981/excerpt/9780521846981_excerpt.htm",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Defining \"Evangelical\"",
      "publisher": "Christianity Today",
      "published": "February 2016",
-     "url": "https://www.christianitytoday.com/2016/02/defining-evangelical/"
+     "url": "https://www.christianitytoday.com/2016/02/defining-evangelical/",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "David W. Bebbington, Evangelicalism in Modern Britain",
      "publisher": "Unwin Hyman",
      "published": "1989",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "The Lausanne Covenant",
      "publisher": "International Congress on World Evangelization",
      "published": "1974",
-     "url": null
+     "url": "https://lausanne.org/statement/lausanne-covenant",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -4515,6 +4677,135 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
+     "heading": "The problem and the hope",
+     "body": "In Marxism the great problem is class exploitation. The answer is that workers take power, end private ownership of the means of production, and at last live in a society without classes. This is hope inside history, with no forgiveness and no life after death.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Jeremiah 17:9",
+      "Mark 7:20-23"
+     ]
+    },
+    {
+     "section": 2,
+     "heading": "What the Bible says about the problem",
+     "body": "Exploitation is real sin, and James warns rich men who hold back wages. But the root is deeper than property. Adam sinned in a garden where there was no employer. Both rich and poor need a new heart.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "James 5:1-6",
+      "Romans 3:23",
+      "Romans 5:12"
+     ]
+    },
+    {
+     "section": 2,
+     "heading": "Death and judgment",
+     "body": "A purely material system gives no final justice to the dead who were wronged. Scripture says that God has appointed a day in which He will judge the world in righteousness by Jesus Christ.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "Hebrews 9:27",
+      "Ecclesiastes 12:13-14",
+      "Acts 17:30-31"
+     ]
+    },
+    {
+     "section": 2,
+     "heading": "Ephesians 2:8-9 and the self-made new man",
+     "body": "Some communist leaders spoke of creating a new man by education and struggle. The gospel says that a person becomes a new creature in Christ, by grace, and is then made ready for good works, including care for the poor.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "Ephesians 2:8-10",
+      "2 Corinthians 5:17"
+     ]
+    },
+    {
+     "section": 3,
+     "heading": "No worship service, but public ritual",
+     "body": "Marxism is not a church. It has no sacraments or prayer. Several communist states did use mass parades, portraits, pledges and the honoured bodies of dead leaders. Observers have compared these with religious devotion. That is a comparison, not an official teaching.",
+     "basis": "na",
+     "sources": [
+      6
+     ],
+     "refs": [
+      "Exodus 20:3-5"
+     ]
+    },
+    {
+     "section": 3,
+     "heading": "Treatment of churches",
+     "body": "Religious freedom has been very different from place to place. The Soviet state closed and destroyed many churches and imprisoned and killed believers. Albania declared itself an atheist state in 1967. China closed all churches in the Cultural Revolution, later allowed registered churches, and still limits unregistered ones. In other places churches have worked under restrictions.",
+     "basis": "historical",
+     "sources": [
+      6
+     ],
+     "refs": [
+      "Acts 4:18-20",
+      "Acts 5:29"
+     ]
+    },
+    {
+     "section": 3,
+     "heading": "The human cost",
+     "body": "Famine, forced labour and executions under Stalin, Mao, Pol Pot and others killed many millions. Historians argue about the exact totals and about how much is due to the ideology, to individual rulers, or to war. The fact of mass suffering is well established. The disputed totals should not be quoted as exact.",
+     "basis": "disputed",
+     "sources": [
+      6
+     ],
+     "refs": [
+      "Exodus 20:13",
+      "Proverbs 6:16-17"
+     ]
+    },
+    {
+     "section": 5,
+     "heading": "No miracle claims",
+     "body": "Marxism denies the supernatural. It has no healing, tongues or prophecy, and none should be assigned to it. Some personality cults told wonderful stories about leaders. These were propaganda and not part of Marx's theory.",
+     "basis": "na",
+     "sources": [
+      2
+     ],
+     "refs": []
+    },
+    {
+     "section": 5,
+     "heading": "Predictions",
+     "body": "Marx expected the most advanced industrial countries to move to socialism. The main revolutions came first in poorer farming countries. Defenders answer that his work described tendencies and not dates. Christians should note that no human theory can declare the end from the beginning.",
+     "basis": "disputed",
+     "sources": [
+      1,
+      4
+     ],
+     "refs": [
+      "Isaiah 46:9-10",
+      "James 4:13-15"
+     ]
+    },
+    {
+     "section": 6,
+     "heading": "Songs of the movement",
+     "body": "The Internationale, with French words from 1871 and music from 1888, became the best-known communist song. Communist states sponsored large choirs and orchestras. Some limited church music, and believers in many places sang hymns quietly in homes and prisons.",
+     "basis": "historical",
+     "sources": [],
+     "refs": []
+    },
+    {
+     "section": 6,
+     "heading": "What this teaches a church",
+     "body": "Songs shape loyalty, whether they praise a party or the Lord. That is one more reason to choose true words. Paul and Silas sang praises at midnight in prison, and no government could stop their worship.",
+     "basis": "baptist",
+     "sources": [],
+     "refs": [
+      "Acts 16:25",
+      "Psalms 137:4"
+     ]
+    },
+    {
+     "section": 7,
      "heading": "God and religion",
      "body": "Marx was an atheist. In 1844 he called religion ‘the opium of the people’. In the same paragraph he also called it the sigh of the oppressed creature. He thought that people turn to religion to ease pain, and that a changed society would no longer need it. Lenin spoke against religion more sharply.",
      "basis": "official",
@@ -4528,7 +4819,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Materialism",
      "body": "Marx taught that the way people produce and own things shapes law, politics, morals and belief. Later followers called this historical materialism. The Bible agrees that greed and hunger influence people. It does not agree that man is only matter or that thought is only a product of economics.",
      "basis": "official",
@@ -4543,7 +4834,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Jesus Christ",
      "body": "Marxism has no doctrine of Christ. Some followers treat Him as a myth and others as a friend of the poor. Some liberation theologians used Marxist analysis of class together with Christian language. Jesus cared for the poor, but He refused to be made a political king and called men to repent and believe the gospel.",
      "basis": "disputed",
@@ -4556,7 +4847,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 2,
+     "section": 7,
      "heading": "Authority",
      "body": "Marxism claims no inspired scripture. In practice, some parties treated the writings of Marx, Lenin or Mao as final, and punished people who questioned them.",
      "basis": "official",
@@ -4567,135 +4858,6 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Psalms 119:89",
       "Isaiah 40:8"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "The problem and the hope",
-     "body": "In Marxism the great problem is class exploitation. The answer is that workers take power, end private ownership of the means of production, and at last live in a society without classes. This is hope inside history, with no forgiveness and no life after death.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Jeremiah 17:9",
-      "Mark 7:20-23"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "What the Bible says about the problem",
-     "body": "Exploitation is real sin, and James warns rich men who hold back wages. But the root is deeper than property. Adam sinned in a garden where there was no employer. Both rich and poor need a new heart.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "James 5:1-6",
-      "Romans 3:23",
-      "Romans 5:12"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "Death and judgment",
-     "body": "A purely material system gives no final justice to the dead who were wronged. Scripture says that God has appointed a day in which He will judge the world in righteousness by Jesus Christ.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "Hebrews 9:27",
-      "Ecclesiastes 12:13-14",
-      "Acts 17:30-31"
-     ]
-    },
-    {
-     "section": 3,
-     "heading": "Ephesians 2:8-9 and the self-made new man",
-     "body": "Some communist leaders spoke of creating a new man by education and struggle. The gospel says that a person becomes a new creature in Christ, by grace, and is then made ready for good works, including care for the poor.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "Ephesians 2:8-10",
-      "2 Corinthians 5:17"
-     ]
-    },
-    {
-     "section": 4,
-     "heading": "No worship service, but public ritual",
-     "body": "Marxism is not a church. It has no sacraments or prayer. Several communist states did use mass parades, portraits, pledges and the honoured bodies of dead leaders. Observers have compared these with religious devotion. That is a comparison, not an official teaching.",
-     "basis": "historical",
-     "sources": [
-      6
-     ],
-     "refs": [
-      "Exodus 20:3-5"
-     ]
-    },
-    {
-     "section": 4,
-     "heading": "Treatment of churches",
-     "body": "Religious freedom has been very different from place to place. The Soviet state closed and destroyed many churches and imprisoned and killed believers. Albania declared itself an atheist state in 1967. China closed all churches in the Cultural Revolution, later allowed registered churches, and still limits unregistered ones. In other places churches have worked under restrictions.",
-     "basis": "historical",
-     "sources": [
-      6
-     ],
-     "refs": [
-      "Acts 4:18-20",
-      "Acts 5:29"
-     ]
-    },
-    {
-     "section": 4,
-     "heading": "The human cost",
-     "body": "Famine, forced labour and executions under Stalin, Mao, Pol Pot and others killed many millions. Historians argue about the exact totals and about how much is due to the ideology, to individual rulers, or to war. The fact of mass suffering is well established. The disputed totals should not be quoted as exact.",
-     "basis": "disputed",
-     "sources": [
-      6
-     ],
-     "refs": [
-      "Exodus 20:13",
-      "Proverbs 6:16-17"
-     ]
-    },
-    {
-     "section": 6,
-     "heading": "No miracle claims",
-     "body": "Marxism denies the supernatural. It has no healing, tongues or prophecy, and none should be assigned to it. Some personality cults told wonderful stories about leaders. These were propaganda and not part of Marx's theory.",
-     "basis": "fact",
-     "sources": [
-      2
-     ],
-     "refs": []
-    },
-    {
-     "section": 6,
-     "heading": "Predictions",
-     "body": "Marx expected the most advanced industrial countries to move to socialism. The main revolutions came first in poorer farming countries. Defenders answer that his work described tendencies and not dates. Christians should note that no human theory can declare the end from the beginning.",
-     "basis": "disputed",
-     "sources": [
-      1,
-      4
-     ],
-     "refs": [
-      "Isaiah 46:9-10",
-      "James 4:13-15"
-     ]
-    },
-    {
-     "section": 7,
-     "heading": "Songs of the movement",
-     "body": "The Internationale, with French words from 1871 and music from 1888, became the best-known communist song. Communist states sponsored large choirs and orchestras. Some limited church music, and believers in many places sang hymns quietly in homes and prisons.",
-     "basis": "historical",
-     "sources": [],
-     "refs": []
-    },
-    {
-     "section": 7,
-     "heading": "What this teaches a church",
-     "body": "Songs shape loyalty, whether they praise a party or the Lord. That is one more reason to choose true words. Paul and Silas sang praises at midnight in prison, and no government could stop their worship.",
-     "basis": "baptist",
-     "sources": [],
-     "refs": [
-      "Acts 16:25",
-      "Psalms 137:4"
      ]
     },
     {
@@ -4856,42 +5018,48 @@ const FOT_COMPARATIVE = {
      "title": "Karl Marx and Friedrich Engels, Manifesto of the Communist Party (PDF)",
      "publisher": "Marxists Internet Archive; English translation of 1888",
      "published": "February 1848",
-     "url": "https://www.marxists.org/archive/marx/works/download/pdf/Manifesto.pdf"
+     "url": "https://www.marxists.org/archive/marx/works/download/pdf/Manifesto.pdf",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Karl Marx, Selected Works, including the Introduction to the Critique of Hegel's Philosophy of Right",
      "publisher": "Marxists Internet Archive",
      "published": "Introduction published February 1844",
-     "url": "https://www.marxists.org/archive/marx/works/download/doc/selected-works.doc"
+     "url": "https://www.marxists.org/archive/marx/works/download/doc/selected-works.doc",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "The Communist Manifesto",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://www.wikipedia.org/wiki/Communist_Manifesto"
+     "url": "https://www.wikipedia.org/wiki/Communist_Manifesto",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Karl Marx, Capital, volume 1",
      "publisher": "Otto Meissner, Hamburg",
      "published": "1867",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "V. I. Lenin, Socialism and Religion",
      "publisher": "Novaya Zhizn",
      "published": "December 1905",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "independent",
      "title": "Stéphane Courtois and others, The Black Book of Communism",
      "publisher": "Harvard University Press",
      "published": "French 1997; English 1999",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [
@@ -4986,45 +5154,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "A Supreme Being",
-     "body": "Regular lodges require each member to believe in a Supreme Being, often called the Great Architect of the Universe. The lodge does not define who He is. A Christian, a Jew and a Muslim may stand together, and each fills the title with his own belief.",
-     "basis": "official",
-     "sources": [
-      1,
-      2
-     ],
-     "refs": [
-      "Exodus 20:3",
-      "John 14:6"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus Christ",
-     "body": "The three basic degrees teach nothing official about the deity, cross or resurrection of Christ. Members are free to believe in Him privately. Some additional bodies, such as the Knights Templar, ask for a Christian profession.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Philippians 2:9-11",
-      "Matthew 10:32-33"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Bible in the lodge",
-     "body": "An open Volume of the Sacred Law must be present. In mostly Christian lands this is usually the Bible. Other scriptures may be used for members of other faiths. The Bible is therefore honoured as a symbol, but not confessed as the only word of God.",
-     "basis": "official",
-     "sources": [
-      2
-     ],
-     "refs": [
-      "Psalms 119:105"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Does the lodge teach salvation?",
      "body": "Masonic authorities say that Freemasonry is not a religion and offers no salvation. Critics answer that its rituals speak of light, a perfected life and a lodge above. Many Masons take this language as moral symbolism. Others do hope that a good life will bring them to God. State the official answer first, and then explain the concern.",
      "basis": "disputed",
@@ -5038,7 +5167,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Morals and good works",
      "body": "The lodge aims to make good men better. The gospel says that good men also need a Saviour. Honesty and charity are right, but they cannot take away one sin.",
      "basis": "baptist",
@@ -5049,7 +5178,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Death and judgment",
      "body": "Masonic funeral services speak hopefully of a member's future without saying that faith in Christ is needed. That silence can give false comfort to a man who has never been saved.",
      "basis": "baptist",
@@ -5060,7 +5189,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Lodge meetings",
      "body": "A lodge meets for business, ritual and fellowship. It has a Worshipful Master, Wardens and other officers. Worshipful is an old English title of honour, still used for some mayors, and does not mean that the man is worshipped. Discussion of party politics and of religion is normally not allowed.",
      "basis": "practice",
@@ -5071,7 +5200,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "The three degrees",
      "body": "Craft Masonry has three degrees: Entered Apprentice, Fellow Craft and Master Mason. The third uses the story of Hiram Abiff, the builder, who dies rather than give up a secret. The Bible mentions Hiram the craftsman but tells nothing of such a death. Other bodies, such as the Scottish Rite with its numbered degrees and the York Rite, add further ceremonies. They are not higher in rank than the Master Mason in the basic lodge.",
      "basis": "official",
@@ -5082,7 +5211,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Obligations",
      "body": "A candidate makes solemn promises on the sacred book of his faith, including promises of secrecy. Older English and American forms contained descriptions of violent penalties. Masons say that these were always symbolic. The United Grand Lodge of England removed them from the obligations in 1986. Rituals have long been available in print, so the lodge is better described as private than unknown.",
      "basis": "official",
@@ -5095,7 +5224,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Symbols and charity",
      "body": "The square, compasses, level and apron are used to teach upright conduct, self-control and equality. Masonic bodies support hospitals, schools and disaster relief. Good works done by Masons should be acknowledged honestly.",
      "basis": "fact",
@@ -5105,17 +5234,17 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "No miracles in the basic lodge",
      "body": "Regular Craft Masonry teaches no tongues, healing, prophecy or exorcism. Some individual Masons in history were interested in occult ideas and wrote about them. Their books are private opinions and do not bind the lodges.",
-     "basis": "fact",
+     "basis": "na",
      "sources": [
       1
      ],
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Conspiracy theories",
      "body": "Claims that Masons secretly rule the world, or knowingly worship Satan, are not supported by reliable evidence. In the 1890s Leo Taxil published shocking stories about devil worship in lodges, and in 1897 he confessed publicly that he had made them up. Some people still repeat them. The ninth commandment forbids false witness, even against people with whom we disagree.",
      "basis": "disputed",
@@ -5128,7 +5257,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Masonic music",
      "body": "Songs were printed with the Constitutions of 1723. Mozart was a Mason and wrote music for lodge use. Some lodges use an organ or sing an opening ode and hymns with general words about God.",
      "basis": "historical",
@@ -5138,7 +5267,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "The missing name",
      "body": "Hymns or prayers in a mixed lodge may avoid the name of Jesus so that no one is offended. A believer should ask whether he can offer worship with that name left out, since he is told to do all in the name of the Lord Jesus.",
      "basis": "baptist",
@@ -5146,6 +5275,45 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Acts 4:12",
       "Colossians 3:17"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "A Supreme Being",
+     "body": "Regular lodges require each member to believe in a Supreme Being, often called the Great Architect of the Universe. The lodge does not define who He is. A Christian, a Jew and a Muslim may stand together, and each fills the title with his own belief.",
+     "basis": "official",
+     "sources": [
+      1,
+      2
+     ],
+     "refs": [
+      "Exodus 20:3",
+      "John 14:6"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus Christ",
+     "body": "The three basic degrees teach nothing official about the deity, cross or resurrection of Christ. Members are free to believe in Him privately. Some additional bodies, such as the Knights Templar, ask for a Christian profession.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Philippians 2:9-11",
+      "Matthew 10:32-33"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Bible in the lodge",
+     "body": "An open Volume of the Sacred Law must be present. In mostly Christian lands this is usually the Bible. Other scriptures may be used for members of other faiths. The Bible is therefore honoured as a symbol, but not confessed as the only word of God.",
+     "basis": "official",
+     "sources": [
+      2
+     ],
+     "refs": [
+      "Psalms 119:105"
      ]
     },
     {
@@ -5284,42 +5452,48 @@ const FOT_COMPARATIVE = {
      "title": "Freemasonry",
      "publisher": "Harvard Divinity School, Center for the Study of World Religions",
      "published": "3 August 2026",
-     "url": "https://cswr.hds.harvard.edu/news/2026/08/03/freemasonry"
+     "url": "https://cswr.hds.harvard.edu/news/2026/08/03/freemasonry",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "United Grand Lodge of England",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/United_Grand_Lodge_of_England"
+     "url": "https://en.wikipedia.org/wiki/United_Grand_Lodge_of_England",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Premier Grand Lodge of England",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Premier_Grand_Lodge_of_England"
+     "url": "https://en.wikipedia.org/wiki/Premier_Grand_Lodge_of_England",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Ric Berman, 1717 and All That (PDF)",
      "publisher": "Quatuor Coronati Lodge",
      "published": "2018",
-     "url": "https://www.quatuorcoronati.com/wp-content/uploads/2018/01/1717-and-All-That-Berman.pdf"
+     "url": "https://www.quatuorcoronati.com/wp-content/uploads/2018/01/1717-and-All-That-Berman.pdf",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Freemasonry",
      "publisher": "Encyclopaedia Britannica, 11th edition, on Wikisource",
      "published": "1911",
-     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Freemasonry"
+     "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Freemasonry",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "James Anderson, The Constitutions of the Free-Masons",
      "publisher": "London",
      "published": "1723",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [
@@ -5419,51 +5593,15 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "God and Jesus Christ",
-     "body": "The Order has no doctrine of its own. It follows the Roman Catholic Church, which confesses the Trinity, the full deity and humanity of Christ, His virgin birth, His death and His bodily resurrection. Baptists agree on these truths.",
-     "basis": "official",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "John 1:14"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Scripture and Tradition",
-     "body": "Roman Catholic teaching receives Scripture and Sacred Tradition together, as explained by the bishops with the pope (Catechism 82 and 882). Baptists hold that Scripture alone is the final authority.",
-     "basis": "official",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "2 Timothy 3:16-17",
-      "Mark 7:7-13"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Mary and the saints",
-     "body": "The Catechism gives Mary titles such as Advocate and Mediatrix, and says that this takes nothing away from Christ (969-970). The Order encourages the rosary. The Bible honours Mary as blessed among women, but it never tells us to pray to her.",
-     "basis": "official",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "1 Timothy 2:5",
-      "Luke 1:46-47"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Grace and sacraments",
-     "body": "Roman Catholic teaching says that no one can earn the first grace of forgiveness (Catechism 2010). Do not say that it teaches salvation by works without grace. It does teach that the sacraments are necessary for believers (1129), that baptism is necessary (1257), and that a person who has grace can then merit more grace and eternal life. The Council of Trent rejected justification by faith alone.",
+     "body": "Roman Catholic teaching says that no one can earn the first grace of forgiveness (Catechism 2010). Do not say that it teaches salvation by works without grace. It does teach that the sacraments are necessary for believers (1129). It says that baptism is necessary for those who have heard the gospel and can ask for it (1257), and it also speaks of some who are saved without baptism because they sought God sincerely (1281). It says that a person who has grace can then merit more grace and eternal life. The Council of Trent rejected justification by faith alone.",
      "basis": "official",
      "sources": [
       5,
-      6
+      6,
+      7,
+      8,
+      9
      ],
      "refs": [
       "Ephesians 2:8-9",
@@ -5471,7 +5609,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "The Baptist answer",
      "body": "Scripture says that a man is justified by faith without the deeds of the law. God counts faith for righteousness to the one who works not but believes. Works follow as fruit. They do not complete the payment.",
      "basis": "baptist",
@@ -5483,7 +5621,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Purgatory and assurance",
      "body": "The Catechism teaches that some who die in God's grace still need cleansing (1030-1032). Members offer Masses for the dead. Trent denied that a person can normally be certain of final salvation. Baptists answer that the blood of Jesus Christ cleanses from all sin, and that the thief was promised paradise that same day.",
      "basis": "official",
@@ -5497,7 +5635,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Councils, degrees and leaders",
      "body": "A local group is called a council and is led by a Grand Knight. The four principles are charity, unity, fraternity and patriotism. The first three are linked with the first three degrees. In 2020 the Order combined them in one ceremony that families and friends may attend. The Fourth Degree, first given in 1900, honours patriotism.",
      "basis": "official",
@@ -5509,7 +5647,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Fraternal promises",
      "body": "Members promise loyalty to the church, to one another and to the good of their country. A false and violent oath, said to be sworn by Knights, was printed by opponents in the early 1900s. It was exposed as a forgery. Do not repeat it.",
      "basis": "practice",
@@ -5519,7 +5657,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Mass and devotion",
      "body": "The centre of Catholic worship is the Mass. The Catechism says that Christ is truly and wholly present under the forms of bread and wine (1374), and that the Mass and the cross are one single sacrifice (1367). Baptists understand the Lord's Supper as a remembrance that shows the Lord's death.",
      "basis": "official",
@@ -5532,7 +5670,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Charity",
      "body": "Knights give large sums and many hours to the poor, disabled people, disaster victims and pregnant women in need. They also run an insurance programme for members. This kindness is real and deserves honest thanks.",
      "basis": "fact",
@@ -5546,7 +5684,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Miracles in Catholic teaching",
      "body": "The Knights themselves are not a healing movement. As Catholics, they accept that miracles can happen, and that the church may investigate them. McGivney was beatified after the church approved a report of the healing of an unborn child. That is an official church judgment, not a finding that this lesson can prove or disprove.",
      "basis": "official",
@@ -5559,7 +5697,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Charismatic Catholics",
      "body": "Some Knights also belong to Catholic charismatic groups that practise tongues or healing prayer. That is a separate movement and not a rule of the Order. Exorcism in the Catholic Church is reserved to a priest with the bishop's permission.",
      "basis": "practice",
@@ -5567,7 +5705,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Catholic worship music",
      "body": "Music at a Knights' Mass is the music of the local parish. It may be Gregorian chant, choir and organ, hymns, or modern songs with guitars. Council meetings may have a hymn or a patriotic song.",
      "basis": "practice",
@@ -5577,7 +5715,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "What to test",
      "body": "Many Catholic and Protestant books share hymns such as Holy, Holy, Holy. Other songs pray to Mary or describe the bread as Christ Himself. A Baptist guest may sing what is true and stay silent for the rest, and be polite about it.",
      "basis": "baptist",
@@ -5585,6 +5723,45 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Colossians 3:16",
       "Hebrews 13:15"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "God and Jesus Christ",
+     "body": "The Order has no doctrine of its own. It follows the Roman Catholic Church, which confesses the Trinity, the full deity and humanity of Christ, His virgin birth, His death and His bodily resurrection. Baptists agree on these truths.",
+     "basis": "official",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "John 1:14"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Scripture and Tradition",
+     "body": "Roman Catholic teaching receives Scripture and Sacred Tradition together, as explained by the bishops with the pope (Catechism 82 and 882). Baptists hold that Scripture alone is the final authority.",
+     "basis": "official",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "2 Timothy 3:16-17",
+      "Mark 7:7-13"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Mary and the saints",
+     "body": "The Catechism gives Mary titles such as Advocate and Mediatrix, and says that this takes nothing away from Christ (969-970). The Order encourages the rosary. The Bible honours Mary as blessed among women, but it never tells us to pray to her.",
+     "basis": "official",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "1 Timothy 2:5",
+      "Luke 1:46-47"
      ]
     },
     {
@@ -5738,42 +5915,72 @@ const FOT_COMPARATIVE = {
      "title": "The History of the Knights of Columbus",
      "publisher": "KofC.org",
      "published": "Consulted December 2026",
-     "url": "https://www.kofc.org/who-we-are/our-history/"
+     "url": "https://www.kofc.org/who-we-are/our-history/",
+     "check": "excerpt"
     },
     {
      "kind": "reference",
      "title": "Knights of Columbus",
      "publisher": "Wikipedia",
      "published": "Consulted December 2026",
-     "url": "https://en.wikipedia.org/wiki/Knights_of_Columbus"
+     "url": "https://en.wikipedia.org/wiki/Knights_of_Columbus",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Knights of Columbus in Canada",
      "publisher": "The Canadian Encyclopedia",
      "published": "Consulted December 2026",
-     "url": "https://www.thecanadianencyclopedia.ca/en/article/knights-of-colombus-in-canada"
+     "url": "https://www.thecanadianencyclopedia.ca/en/article/knights-of-colombus-in-canada",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Knights of Columbus",
      "publisher": "Encyclopedia.com",
      "published": "Consulted December 2026",
-     "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/knights-columbus"
+     "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/knights-columbus",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Catechism of the Catholic Church, paragraphs 82, 882, 969-971, 1030-1032, 1129, 1257, 1367, 1374, 2010",
      "publisher": "Libreria Editrice Vaticana",
      "published": "2nd edition 1997",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "Council of Trent, Session 6, Decree on Justification",
      "publisher": "Roman Catholic Church",
      "published": "1547",
-     "url": null
+     "url": null,
+     "check": "not-opened"
+    },
+    {
+     "kind": "official",
+     "title": "Catechism of the Catholic Church, The Sacraments of Salvation (1127-1129)",
+     "publisher": "The Holy See",
+     "published": "Consulted December 2026",
+     "url": "https://www.vatican.va/archive/ENG0015/__P33.HTM",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "Catechism of the Catholic Church, The Necessity of Baptism (1257)",
+     "publisher": "United States Conference of Catholic Bishops",
+     "published": "Consulted December 2026",
+     "url": "https://usccb.org/sites/default/files/flipbooks/catechism/322",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "Catechism of the Catholic Church, Baptism in brief (1275-1284)",
+     "publisher": "The Holy See",
+     "published": "Consulted December 2026",
+     "url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/in_brief.html",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -5875,75 +6082,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "Tawhid",
-     "body": "Tawhid means that God is absolutely one. Surah 112 says that He does not beget and is not begotten. To give God a partner is the great sin, called shirk. Christians also believe in one God. The question is how God has made Himself known.",
-     "basis": "official",
-     "sources": [
-      1,
-      2
-     ],
-     "refs": [
-      "Deuteronomy 6:4",
-      "Mark 12:29"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Trinity",
-     "body": "The Quran tells Christians not to say three (4:171). Many Muslims think that the Trinity means three gods, or God, Mary and Jesus (compare 5:116). Christians reject both of those ideas. Explain what the Bible teaches before you defend it.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Matthew 28:19",
-      "2 Corinthians 13:14"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus in Islam",
-     "body": "Muslims call Him Isa. The Quran says that He was born of the virgin Mary, did miracles by God's permission, and is called Messiah and a word from God. It denies that He is God or the Son of God. Muslims expect Him to return before the last day.",
-     "basis": "official",
-     "sources": [
-      1,
-      5
-     ],
-     "refs": [
-      "John 1:1",
-      "John 20:31"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The crucifixion and resurrection",
-     "body": "Surah 4:157 says that the Jews did not kill or crucify Jesus, but that it was made to appear so. Most Muslims believe that God raised Him to heaven alive and that another was made to look like Him. Some Muslim scholars have offered other explanations. The Gospels, written in the first century, say that He died, was buried and rose, and that many saw Him.",
-     "basis": "official",
-     "sources": [
-      1,
-      4
-     ],
-     "refs": [
-      "1 Corinthians 15:3-8",
-      "Mark 15:37-39"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "The Bible",
-     "body": "The Quran speaks with respect of the Torah, the Psalms and the Gospel. Most Muslims believe that the present Bible has been changed. The Dead Sea Scrolls and early New Testament copies are older than Muhammad and show no lost Islamic gospel.",
-     "basis": "official",
-     "sources": [
-      1,
-      4
-     ],
-     "refs": [
-      "Matthew 5:18",
-      "1 Peter 1:24-25"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "Faith and deeds",
      "body": "Islam does not teach inherited sin. Man is weak and needs guidance. A person must believe, repent and do good. On the last day deeds are weighed (23:102-103). God is called merciful, and He may forgive all sins (39:53). So do not say that Islam knows nothing of mercy. The difference is that Islam offers no atoning Saviour.",
      "basis": "official",
@@ -5957,7 +6095,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Assurance",
      "body": "Many Muslims say, ‘If God wills,’ when they are asked about paradise. They think that it is proud to claim certainty. Christian assurance is not pride. It rests on the promise of God and the finished work of His Son.",
      "basis": "baptist",
@@ -5968,7 +6106,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Judgment, paradise and hell",
      "body": "Islam teaches the resurrection of the body, a final judgment, paradise and hell. Baptists agree that all will be judged, and teach that the Judge is the risen Lord Jesus.",
      "basis": "official",
@@ -5983,7 +6121,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "The Five Pillars",
      "body": "The first is the confession that there is no god but God and that Muhammad is His messenger. The second is prayer five times a day toward Mecca. The third is giving a fixed part of wealth to the needy. The fourth is fasting by day in the month of Ramadan. The fifth is pilgrimage to Mecca once in life for those who are able.",
      "basis": "official",
@@ -5994,7 +6132,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Friday prayer and the mosque",
      "body": "Men, and in many places women, gather on Friday for prayer and a sermon. Worshippers wash, remove their shoes, stand in rows and bow. The leader of prayer is called an imam. In Shia Islam the same word also has a much higher meaning, for the chosen leaders of the past. Islam has no priest who offers sacrifice.",
      "basis": "practice",
@@ -6004,7 +6142,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Festivals and law",
      "body": "Eid al-Fitr ends the fast of Ramadan. Eid al-Adha remembers Abraham's willingness to offer his son. Islamic law, or sharia, is explained by different schools and applied very differently from country to country. Only a small minority support violence against civilians, and most Muslims reject it.",
      "basis": "official",
@@ -6014,7 +6152,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "The Quran as the chief miracle",
      "body": "Muslims say that the great miracle of Muhammad is the Quran itself. Hadith reports add other wonders. The Night Journey is honoured by all, though some scholars take it as a vision. These are claims of faith and cannot be tested by historical method alone.",
      "basis": "official",
@@ -6027,7 +6165,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Healing, dreams and evil spirits",
      "body": "Muslims pray for healing and may recite the Quran over the sick. Many believe in jinn, or spirits, and some seek a healer. Folk practices such as charms are rejected by stricter teachers. Islam has no Christian gift of tongues. Some former Muslims say that a dream led them to seek Jesus. Rejoice when a person opens the Bible, but rest the gospel on Scripture and not on a dream.",
      "basis": "practice",
@@ -6041,7 +6179,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Recitation and music",
      "body": "The call to prayer and the recitation of the Quran are chanted with great skill, but Muslims do not usually call them music. Mosque prayer has no choir and no instruments. Muslim scholars disagree about music outside worship. Some forbid most instruments and others allow them. Religious songs called nasheed are popular.",
      "basis": "practice",
@@ -6051,7 +6189,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "A difference in worship",
      "body": "The Bible joins prayer with singing, and Jesus sang a hymn with His disciples. A Baptist may learn from the reverence and regular prayer of Muslims. Christian song has a different reason: we sing because the Redeemer lives.",
      "basis": "baptist",
@@ -6059,6 +6197,75 @@ const FOT_COMPARATIVE = {
      "refs": [
       "Psalms 150:1-6",
       "Mark 14:26"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Tawhid",
+     "body": "Tawhid means that God is absolutely one. Surah 112 says that He does not beget and is not begotten. To give God a partner is the great sin, called shirk. Christians also believe in one God. The question is how God has made Himself known.",
+     "basis": "official",
+     "sources": [
+      1,
+      2
+     ],
+     "refs": [
+      "Deuteronomy 6:4",
+      "Mark 12:29"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Trinity",
+     "body": "The Quran tells Christians not to say three (4:171). Many Muslims think that the Trinity means three gods, or God, Mary and Jesus (compare 5:116). Christians reject both of those ideas. Explain what the Bible teaches before you defend it.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Matthew 28:19",
+      "2 Corinthians 13:14"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus in Islam",
+     "body": "Muslims call Him Isa. The Quran says that He was born of the virgin Mary, did miracles by God's permission, and is called Messiah and a word from God. It denies that He is God or the Son of God. Muslims expect Him to return before the last day.",
+     "basis": "official",
+     "sources": [
+      1,
+      5
+     ],
+     "refs": [
+      "John 1:1",
+      "John 20:31"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The crucifixion and resurrection",
+     "body": "Surah 4:157 says that the Jews did not kill or crucify Jesus, but that it was made to appear so. Most Muslims believe that God raised Him to heaven alive and that another was made to look like Him. Some Muslim scholars have offered other explanations. The Gospels, written in the first century, say that He died, was buried and rose, and that many saw Him.",
+     "basis": "official",
+     "sources": [
+      1,
+      4
+     ],
+     "refs": [
+      "1 Corinthians 15:3-8",
+      "Mark 15:37-39"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "The Bible",
+     "body": "The Quran speaks with respect of the Torah, the Psalms and the Gospel. Most Muslims believe that the present Bible has been changed. The Dead Sea Scrolls and early New Testament copies are older than Muhammad and show no lost Islamic gospel.",
+     "basis": "official",
+     "sources": [
+      1,
+      4
+     ],
+     "refs": [
+      "Matthew 5:18",
+      "1 Peter 1:24-25"
      ]
     },
     {
@@ -6229,49 +6436,56 @@ const FOT_COMPARATIVE = {
      "title": "The Quran, surahs 2:177, 3:45-49, 4:157-158, 4:171, 5:46, 5:72-75, 19:16-35, 23:102-103, 39:53 and 112",
      "publisher": "Arabic text with many English translations",
      "published": "Seventh century",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "independent",
      "title": "Islam (research starter)",
      "publisher": "EBSCO",
      "published": "Consulted December 2026",
-     "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/islam"
+     "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/islam",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Islam",
      "publisher": "History.com",
      "published": "Consulted December 2026",
-     "url": "https://www.history.com/topics/middle-east/islam"
+     "url": "https://www.history.com/topics/middle-east/islam",
+     "check": "excerpt"
     },
     {
      "kind": "critical",
      "title": "What Is Islam? (a Christian field guide)",
      "publisher": "Ligonier Ministries",
      "published": "Consulted December 2026",
-     "url": "https://learn.ligonier.org/articles/field-guide-on-false-teaching-islam"
+     "url": "https://learn.ligonier.org/articles/field-guide-on-false-teaching-islam",
+     "check": "excerpt"
     },
     {
      "kind": "critical",
      "title": "Islam overview (a Baptist mission source)",
      "publisher": "International Mission Board",
      "published": "Consulted December 2026",
-     "url": "https://www.imb.org/?p=93463"
+     "url": "https://www.imb.org/?p=93463",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Sahih al-Bukhari and Sahih Muslim (Sunni hadith collections)",
      "publisher": "Various editions and translations",
      "published": "Compiled in the ninth century",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "Ibn Ishaq, Life of Muhammad, in the edition of Ibn Hisham",
      "publisher": "Various editions and translations",
      "published": "Eighth and ninth centuries",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [
@@ -6383,59 +6597,6 @@ const FOT_COMPARATIVE = {
     },
     {
      "section": 2,
-     "heading": "God",
-     "body": "The atheist says that there is not enough evidence for God, or that there is evidence against Him, such as suffering. The agnostic holds back judgment. Scripture says that God has shown His eternal power through the things that are made, so that people are without excuse.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Romans 1:19-20",
-      "Psalms 19:1-4"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Materialism and naturalism",
-     "body": "Materialism says that everything is matter and energy. Naturalism says that nature is all there is and that science is the best way to know it. Many scientists study nature by natural causes and yet believe in God. A method for the laboratory is not the same as a proof that nothing else exists.",
-     "basis": "official",
-     "sources": [
-      1
-     ],
-     "refs": [
-      "Colossians 1:16-17",
-      "Hebrews 11:3"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Jesus and the resurrection",
-     "body": "Most historians, including many who do not believe, accept that Jesus lived and was crucified under Pontius Pilate. A few writers say that He never existed, but that is a minority view. Atheists explain the resurrection reports in other ways, such as visions or legend. Paul gave a list of witnesses and staked everything on the event.",
-     "basis": "disputed",
-     "sources": [
-      5
-     ],
-     "refs": [
-      "1 Corinthians 15:3-8",
-      "Acts 26:24-26"
-     ]
-    },
-    {
-     "section": 2,
-     "heading": "Authority",
-     "body": "There is no atheist scripture. Reason, evidence and human experience are the normal authorities. The Bible does not despise reason. It says that the fear of the LORD is the beginning of knowledge.",
-     "basis": "official",
-     "sources": [
-      3,
-      4
-     ],
-     "refs": [
-      "Psalms 36:9",
-      "Proverbs 1:7"
-     ]
-    },
-    {
-     "section": 3,
      "heading": "No salvation is needed or possible",
      "body": "If there is no God, then sin against God, forgiveness and eternal life have no meaning. Humanists speak instead about human progress, care and freedom.",
      "basis": "official",
@@ -6449,7 +6610,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Purpose",
      "body": "Many atheists say that people make their own meaning in love, work and service. They may live sincere and generous lives. The Christian asks whether chosen meaning can rest on a universe that has no purpose of its own.",
      "basis": "official",
@@ -6462,7 +6623,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Death and judgment",
      "body": "Most atheists believe that death ends personal existence. An agnostic may leave the question open. Scripture says that it is appointed to men once to die, and after this the judgment.",
      "basis": "official",
@@ -6476,7 +6637,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 3,
+     "section": 2,
      "heading": "Ephesians 2:8-9",
      "body": "Faith is not believing without any reason. It is trust in the God who has spoken and acted. Christians did not reason their way up to heaven by greater intelligence. They were saved by grace, and so they have no ground for pride toward an atheist.",
      "basis": "baptist",
@@ -6487,10 +6648,10 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "No common worship",
      "body": "Atheism has no worship, sacraments or clergy. Some groups hold weekly gatherings with talks and songs, humanist weddings or funerals. These are choices of particular groups, not duties of atheism.",
-     "basis": "fact",
+     "basis": "na",
      "sources": [
       1,
       4
@@ -6498,7 +6659,7 @@ const FOT_COMPARATIVE = {
      "refs": []
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "Organizations and public life",
      "body": "Atheist and humanist societies publish, teach, give to charity and defend the separation of religion and government. Baptists have also defended liberty of conscience. An atheist should be free to disagree, and a believer should be free to preach.",
      "basis": "practice",
@@ -6510,7 +6671,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 4,
+     "section": 3,
      "heading": "When atheism was forced",
      "body": "Some communist governments made atheism a state policy and persecuted believers. It is not fair to blame every atheist for that. In the same way, crimes done in the name of Christ do not define the Saviour. See the lesson on Communism.",
      "basis": "historical",
@@ -6520,10 +6681,10 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
-     "heading": "Miracles denied",
+     "section": 5,
+     "heading": "No miracle practices; miracles are denied",
      "body": "Atheists do not practise healing, tongues or prophecy. Hume argued that it is always more likely that a report is mistaken than that a miracle happened. A reply is that this reasoning assumes how often God acts before looking at the case. If God exists, a miracle is possible, and each report must be tested by its evidence.",
-     "basis": "official",
+     "basis": "na",
      "sources": [
       6
      ],
@@ -6533,7 +6694,7 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 6,
+     "section": 5,
      "heading": "Be honest about false claims",
      "body": "Many people lost respect for faith because of fake healings and failed predictions. Admit this. Christians should be the first to reject a false miracle, because we serve the God of truth.",
      "basis": "baptist",
@@ -6544,15 +6705,15 @@ const FOT_COMPARATIVE = {
      ]
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Music without worship",
      "body": "There is no atheist hymnbook. Many atheists love sacred music for its beauty, and some have sung in church choirs. Some humanist gatherings sing popular songs about hope and friendship.",
-     "basis": "practice",
+     "basis": "na",
      "sources": [],
      "refs": []
     },
     {
-     "section": 7,
+     "section": 6,
      "heading": "Beauty as a doorway",
      "body": "Beauty does not force anyone to believe. It can still raise a good question: why do we receive beauty as a gift, and whom shall we thank? In church, do not depend on music to move an unbeliever. Let the words of the song give him the truth.",
      "basis": "baptist",
@@ -6561,6 +6722,59 @@ const FOT_COMPARATIVE = {
       "Psalms 33:1-3",
       "James 1:17",
       "Ecclesiastes 3:11"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "God",
+     "body": "The atheist says that there is not enough evidence for God, or that there is evidence against Him, such as suffering. The agnostic holds back judgment. Scripture says that God has shown His eternal power through the things that are made, so that people are without excuse.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Romans 1:19-20",
+      "Psalms 19:1-4"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Materialism and naturalism",
+     "body": "Materialism says that everything is matter and energy. Naturalism says that nature is all there is and that science is the best way to know it. Many scientists study nature by natural causes and yet believe in God. A method for the laboratory is not the same as a proof that nothing else exists.",
+     "basis": "official",
+     "sources": [
+      1
+     ],
+     "refs": [
+      "Colossians 1:16-17",
+      "Hebrews 11:3"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Jesus and the resurrection",
+     "body": "Most historians, including many who do not believe, accept that Jesus lived and was crucified under Pontius Pilate. A few writers say that He never existed, but that is a minority view. Atheists explain the resurrection reports in other ways, such as visions or legend. Paul gave a list of witnesses and staked everything on the event.",
+     "basis": "disputed",
+     "sources": [
+      5
+     ],
+     "refs": [
+      "1 Corinthians 15:3-8",
+      "Acts 26:24-26"
+     ]
+    },
+    {
+     "section": 7,
+     "heading": "Authority",
+     "body": "There is no atheist scripture. Reason, evidence and human experience are the normal authorities. The Bible does not despise reason. It says that the fear of the LORD is the beginning of knowledge.",
+     "basis": "official",
+     "sources": [
+      3,
+      4
+     ],
+     "refs": [
+      "Psalms 36:9",
+      "Proverbs 1:7"
      ]
     },
     {
@@ -6715,42 +6929,48 @@ const FOT_COMPARATIVE = {
      "title": "J. J. C. Smart, Atheism and Agnosticism",
      "publisher": "Stanford Encyclopedia of Philosophy",
      "published": "Archived Summer 2013",
-     "url": "https://plato.stanford.edu/archives/sum2013/entries/atheism-agnosticism"
+     "url": "https://plato.stanford.edu/archives/sum2013/entries/atheism-agnosticism",
+     "check": "excerpt"
     },
     {
      "kind": "independent",
      "title": "Atheism and Agnosticism (archived Winter 2015 edition)",
      "publisher": "Stanford Encyclopedia of Philosophy",
      "published": "2015",
-     "url": "https://plato.stanford.edu/archives/win2015/entries/atheism-agnosticism/"
+     "url": "https://plato.stanford.edu/archives/win2015/entries/atheism-agnosticism/",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "T. H. Huxley, Agnosticism, in Collected Essays, vol. 5",
      "publisher": "Macmillan",
      "published": "Essay 1889",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "Humanism and Its Aspirations: Humanist Manifesto III",
      "publisher": "American Humanist Association",
      "published": "2003",
-     "url": null
+     "url": "https://americanhumanist.org/what-is-humanism/manifesto3/",
+     "check": "excerpt"
     },
     {
      "kind": "primary",
      "title": "Bertrand Russell, Why I Am Not a Christian",
      "publisher": "Watts and Co.",
      "published": "1927",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     },
     {
      "kind": "primary",
      "title": "David Hume, Dialogues Concerning Natural Religion",
      "publisher": "London",
      "published": "1779",
-     "url": null
+     "url": null,
+     "check": "not-opened"
     }
    ],
    "links": [

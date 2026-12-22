@@ -1,3 +1,16 @@
+## Schemas v14 to v16 (v167 review)
+
+    cd tools
+    python fot_updates.py --master ../work/v13.sqlite --output ../work/v14.sqlite   # Daniel 9 and Gospel Sharing
+    python fot_updates.py --master ../work/v14.sqlite --output ../work/v15.sqlite   # comparative order and corrections
+    python fot_updates.py --master ../work/v15.sqlite --output ../work/v16.sqlite   # PDF pages 43-82
+    python fot_master.py export --database ../work/v16.sqlite --output ../work/app
+    python fot_master.py verify --database ../work/v16.sqlite --generated ../work/app
+    node fot_semantic_parity.mjs ../work/app ..
+
+Each step makes a backup, writes a new file and fails if an unrelated table changes. The last command compares the
+decoded content of all 452 published data files with the master and lists any file that would be lost or changed.
+
 # Foundation of Truth — SQLite migration increment 2
 
 ## v134 inventory correction — local review

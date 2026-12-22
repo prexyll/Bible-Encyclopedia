@@ -1,3 +1,22 @@
+# Fully reviewed PDF batch 3 - pages 43-82 (v167, 2026-12-22)
+
+Every page from 43 to 82 was read in full. The file checksum matches the edition reviewed before
+(`dcfd9817...`). Pages 43-62 were also seen as page images. Pages 63-82 were read from the text layer.
+Each page has topics, existing matches, KJV reference checks and an Accepted / Rejected / Uncertain
+decision in the schema-v16 master (`tools/fot_pdf_v16.sql`). The private source text is not stored.
+
+CUMULATIVE FULL REVIEW in this continuation: 80 pages, Bible Notes 3-82.
+PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
+REMAINING from the requested 787: 707 pages, Bible Notes PDF pages 83-789. Resume at page 83.
+
+Ten existing notes were enriched (24 in total). No new lesson was needed. Race-based statements on pages 44,
+62, 63, 76 and 80 were rejected with KJV reasons (Acts 17:26; Galatians 3:28).
+
+Owner decisions needed before any teaching is added:
+- page 60: a gap between Genesis 1:1 and 1:2 (the app teaches six-day creation);
+- page 66: remarriage after divorce;
+- page 79: whether Tribulation saints can lose salvation (the app does not teach this).
+
 # Fully reviewed PDF batch 2 - pages 23-42 (v155, 2026-12-22)
 
 Every page in Bible Notes PDF positions 23-42 was read in full. The two-column

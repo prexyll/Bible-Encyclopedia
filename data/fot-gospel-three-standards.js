@@ -1,4 +1,4 @@
-/* Browser projection of SQLite migration tools/fot_gospel_three_standards.sql. */
+/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */
 const FOT_GOSPEL_STANDARDS = {
   "title": "Three Standards of God: Why Everyone Needs Salvation",
   "intro": "Three related biblical teaching points—not three separate ways to earn salvation. God's standard exposes our sin and points us to righteousness received through faith in Christ.",

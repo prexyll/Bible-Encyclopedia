@@ -1,0 +1,17 @@
+-- Schema v14, part 2: Gospel Sharing content that existed only in page code, and the approved
+-- God's Three Requirements for Heaven. Existing sections, IDs, text, references and order are unchanged.
+CREATE TABLE fot_gospel_standard_lesson(id TEXT PRIMARY KEY, title TEXT NOT NULL, intro TEXT NOT NULL);
+INSERT INTO fot_gospel_standard_lesson VALUES('three-standards','Three Standards of God: Why Everyone Needs Salvation','Three related biblical teaching points—not three separate ways to earn salvation. God''s standard exposes our sin and points us to righteousness received through faith in Christ.');
+-- 'sin-types' is shown inside the Sin section. 'requirements' follows directly after it, before Death.
+CREATE TABLE fot_gospel_sharing_part(
+  lesson_id TEXT NOT NULL, section_ordinal INTEGER NOT NULL, part_group TEXT NOT NULL CHECK(part_group IN ('sin-types','requirements')),
+  ordinal INTEGER NOT NULL CHECK(ordinal>0), title TEXT NOT NULL, explanation TEXT NOT NULL, kjv_references TEXT NOT NULL,
+  PRIMARY KEY(lesson_id,part_group,ordinal), FOREIGN KEY(lesson_id,section_ordinal) REFERENCES fot_gospel_sharing_section(lesson_id,ordinal));
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'sin-types',1,'A. Sins of Commission — Doing what God forbids','Sin includes doing what God forbids.','Galatians 5:19-21; 1 Corinthians 6:9-10; Revelation 21:8; Romans 1:18-31');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'sin-types',2,'B. Sins of Omission — Failing to do what God commands','Sin also includes failing to do what God commands. Both kinds of sin show our need for God''s mercy; salvation cannot be earned by keeping the law.','James 4:17; James 2:10; Matthew 22:37-39; 1 Peter 1:15-16; Romans 3:23');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',1,'God''s Three Requirements for Heaven','These are not three works that a sinner must do. They show what God''s holiness requires, and what Jesus Christ alone has provided.','');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',2,'1. Perfect Righteousness','God is perfectly righteous. We have sinned, so we need a righteousness that is not our own. God gives it to us in Christ.','2 Corinthians 5:21');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',3,'2. Perfect Justice','God cannot ignore sin. At the cross He judged sin justly, and so He can justify the one who believes in Jesus.','Romans 3:26');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',4,'3. Eternal Life','Sin earns death. Eternal life cannot be earned. It is the gift of God through Jesus Christ our Lord.','Romans 6:23');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',5,'Jesus Christ Fulfilled All Three','Jesus Christ lived a perfectly righteous, sinless life. Through His sacrificial death, He satisfied God''s justice. Through His resurrection, He conquered death and gives eternal life to those who believe in Him. God the Father is fully pleased with His Son.','Matthew 3:17');
+INSERT INTO fot_gospel_sharing_part VALUES('five-things-to-know-to-be-saved',1,'requirements',6,'Salvation Is Received by Faith','No one can earn heaven by personal goodness or works. Jesus Christ alone accomplished what sinners cannot. Salvation is received by grace through faith in Him.','Ephesians 2:8-9');

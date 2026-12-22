@@ -54,7 +54,6 @@ function viewSearch(el, [q = '']) {
   $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
   $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; viewSearch.stop?.(); viewSearch(el, [q]); } };
   let live = true; viewSearch.stop = () => { live = false; };
-  loadLater(['comparative']).then(() => { if (live) comparativeSearch(el, q); }).catch(() => {});
   (async () => {
     const ed = ED(), ids = BIBLE_BOOKS.map(b => b.id).filter(i => SR.range === 'all' || (SR.range === 'ot') === (i < 40));
     const bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))); if (!live) return;

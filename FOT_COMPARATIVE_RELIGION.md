@@ -1,3 +1,12 @@
+# Update in v167
+
+- Entry: Study > Lessons > Comparative Religion and Doctrinal Studies, with five groups. The separate Study entry was removed.
+- Section order: Founder and History; Salvation; Worship Style; Major Doctrinal Errors (with the comparison table); Miracle Practices; Music and Biblical Worship; Beliefs About God and Jesus Christ; Biblical Evaluation; How to Share the Gospel.
+- `tools/fot_comparative_v15.sql` keeps all IDs, 94 comparison rows and 88 original sources, and adds 13 sources.
+- Each source shows its check status: 11 opened in full, 68 checked from a published extract only, 22 not opened for this edition. Those 90 still need a full reading by a person.
+- KOJC legal information is dated: charges are not proof of guilt, and no verdict was found as of 22 December 2026. Check it again before teaching.
+- Sections that do not fit a subject (for example, miracles in Communism) are labelled as not applying.
+
 # Comparative Religion and Doctrinal Studies (v166 review)
 
 Branch `claude/comparative-religion-studies`, based on main `adbb0c5`. Not merged. Owner review is needed.
@@ -40,4 +49,3 @@ Each paragraph is marked: documented history, official teaching, common or local
 
 ## Tests
 - `tests/comparative-studies.test.mjs`, `tests/test_fot_comparative_studies.py`, `tests/comparative-browser.mjs`.
-- 11 older JavaScript tests already fail on main `adbb0c5`. The same 11 fail here. They expect older version numbers, an older file list or older text. They were not changed.

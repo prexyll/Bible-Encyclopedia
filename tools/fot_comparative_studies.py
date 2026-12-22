@@ -23,6 +23,18 @@ REQUIRED = {6: ('1 Corinthians 13:8-10', '1 Corinthians 14:27-33', '2 Corinthian
             9: ('Romans 3:23', 'Romans 6:23', 'Romans 5:8', 'Romans 10:9-13', 'Ephesians 2:8-9')}
 
 
+# v15 puts salvation and worship first (owner-approved order). Shared Scripture moves with its section.
+ORDER_V15 = ('Founder and History', 'Salvation', 'Worship Style', 'Major Doctrinal Errors', 'Miracle Practices',
+             'Music and Biblical Worship', 'Beliefs About God and Jesus Christ', 'Biblical Evaluation', 'How to Share the Gospel')
+
+
+def layout(db):
+    """(comparison section, required shared Scripture by section) for this schema version."""
+    if db.execute('PRAGMA user_version').fetchone()[0] < 15:
+        return 5, REQUIRED
+    return 4, {5: REQUIRED[6], 6: REQUIRED[7], 9: REQUIRED[9]}
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -80,12 +92,18 @@ def validate(db):
     require(dict(db.execute('SELECT category_id,count(*) FROM comparative_study GROUP BY category_id')) == CATEGORY_COUNTS, 'Category inventory mismatch')
     require(contiguous(db.execute('SELECT number FROM comparative_section ORDER BY number').fetchall())
             and db.execute('SELECT count(*) FROM comparative_section').fetchone() == (9,), 'Nine sections are required')
+    comparison, required = layout(db)
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 15:
+        require(tuple(t for t, in db.execute('SELECT title FROM comparative_section ORDER BY number')) == ORDER_V15, 'Section order mismatch')
+        require(db.execute('SELECT count(*) FROM comparative_comparison').fetchone() == (94,), 'Comparison rows were lost')
+        require(not db.execute("""SELECT 1 FROM comparative_source s LEFT JOIN comparative_source_check c ON c.study_id=s.study_id AND c.source_ordinal=s.ordinal
+            WHERE c.status IS NULL OR (s.url IS NULL AND c.status<>'not-opened')""").fetchone(), 'Source without an honest check status')
     for ident, slug in db.execute('SELECT id,slug FROM comparative_study').fetchall():
         for section in range(1, 10):
             rows = db.execute('SELECT ordinal FROM comparative_point WHERE study_id=? AND section=? ORDER BY ordinal', (ident, section)).fetchall()
-            if section == 5:
+            if section == comparison:
                 rows = db.execute('SELECT ordinal FROM comparative_comparison WHERE study_id=? ORDER BY ordinal', (ident,)).fetchall()
-            require(contiguous(rows) and len(rows) >= (6 if section == 5 else 2), f'Incomplete section {section}: {slug}')
+            require(contiguous(rows) and len(rows) >= (6 if section == comparison else 2), f'Incomplete section {section}: {slug}')
         for table, minimum in (('comparative_source', 3), ('comparative_link', 3)):
             rows = db.execute(f'SELECT ordinal FROM {table} WHERE study_id=? ORDER BY ordinal', (ident,)).fetchall()
             require(contiguous(rows) and len(rows) >= minimum, f'Incomplete {table}: {slug}')
@@ -111,7 +129,7 @@ def validate(db):
             AND v.verse BETWEEN r.first_verse AND r.last_verse)<>r.last_verse-r.first_verse+1''').fetchone(), 'Invalid Scripture range')
         for ident, in db.execute(f'SELECT DISTINCT {key} FROM {table}').fetchall():
             require(contiguous(db.execute(f'SELECT ordinal FROM {table} WHERE {key}=? ORDER BY ordinal', (ident,)).fetchall()), 'Scripture order gap')
-    for section, refs in REQUIRED.items():
+    for section, refs in required.items():
         found = set()
         for ident, in db.execute('SELECT id FROM comparative_point WHERE study_id IS NULL AND section=?', (section,)).fetchall():
             found.update(reference_labels(db, 'comparative_point_reference', 'point_id', ident))
@@ -134,6 +152,8 @@ def points(db, where, args):
 
 def render(db):
     validate(db)
+    version = db.execute('PRAGMA user_version').fetchone()[0]
+    checks = dict(((i, n), s) for i, n, s in db.execute('SELECT study_id,source_ordinal,status FROM comparative_source_check')) if version >= 15 else {}
     data = {
         'categories': [dict(id=i, title=t, description=d) for i, t, d in db.execute('SELECT id,title,description FROM comparative_category ORDER BY ordinal')],
         'sections': [t for t, in db.execute('SELECT title FROM comparative_section ORDER BY number')],
@@ -147,10 +167,12 @@ def render(db):
                 'refs': reference_labels(db, 'comparative_comparison_reference', 'comparison_id', cid)})
         data['studies'].append({'id': ident, 'slug': slug, 'category': category, 'title': title, 'classification': cls, 'names': names,
             'founder': founder, 'origin': origin, 'summary': summary, 'points': points(db, 'study_id=?', (ident,)), 'comparison': rows,
-            'sources': [dict(kind=k, title=t, publisher=p, published=y, url=u) for k, t, p, y, u in db.execute(
-                'SELECT kind,title,publisher,published,url FROM comparative_source WHERE study_id=? ORDER BY ordinal', (ident,))],
+            'sources': [dict(kind=k, title=t, publisher=p, published=y, url=u, **({'check': checks[ident, o]} if checks else {})) for o, k, t, p, y, u in db.execute(
+                'SELECT ordinal,kind,title,publisher,published,url FROM comparative_source WHERE study_id=? ORDER BY ordinal', (ident,))],
             'links': [dict(kind=k, target=t, label=l) for k, t, l in db.execute('SELECT kind,target,label FROM comparative_link WHERE study_id=? ORDER BY ordinal', (ident,))]})
-    return ('/* Generated from the Foundation of Truth SQLite master, schema v13. Do not edit. */\nconst FOT_COMPARATIVE = '
+    if version >= 15:
+        data = {'comparisonSection': layout(db)[0], **data}
+    return (f'/* Generated from the Foundation of Truth SQLite master, schema v{15 if version >= 15 else 13}. Do not edit. */\nconst FOT_COMPARATIVE = '
             + json.dumps(data, ensure_ascii=False, indent=1) + ';\n').encode('utf-8')
 
 

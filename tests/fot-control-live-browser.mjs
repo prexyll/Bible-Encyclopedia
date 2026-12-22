@@ -40,6 +40,8 @@ try{
  await output.getByText('Standby').waitFor();
  await operator.getByRole('button',{name:'Reconnect Live'}).click();
  await operator.waitForFunction(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent==='Go Live');return b&&!b.disabled;});
+ // Full screen needs the Live window in front, as it is when a person clicks it.
+ await output.bringToFront();
  await output.getByRole('button',{name:'Fullscreen',exact:true}).click();
  await output.waitForFunction(()=>!!document.fullscreenElement);
  await output.getByRole('button',{name:'Exit Fullscreen'}).click();

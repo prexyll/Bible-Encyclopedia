@@ -1,4 +1,4 @@
-/* Generated projection of tools/fot_gospel_five_things.sql; SQLite migration is the content source. */
+/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */
 const FOT_GOSPEL_FIVE_THINGS = {
   "id": "five-things-to-know-to-be-saved",
   "title": "Five Things People Need to Know to Be Saved",
@@ -34,6 +34,50 @@ const FOT_GOSPEL_FIVE_THINGS = {
       "title": "How to Respond to the Gospel",
       "explanation": "Explain Christ's death for our sins, burial, and resurrection. Call the listener to believe on the Lord Jesus Christ. A prayer may express faith, but repeating particular words does not save apart from trusting Christ.",
       "refs": "1 Corinthians 15:1-4; Romans 5:8; Acts 16:30-31; Romans 10:9-13; Ephesians 2:8-9"
+    }
+  ],
+  "sinTypes": [
+    {
+      "title": "A. Sins of Commission — Doing what God forbids",
+      "explanation": "Sin includes doing what God forbids.",
+      "refs": "Galatians 5:19-21; 1 Corinthians 6:9-10; Revelation 21:8; Romans 1:18-31"
+    },
+    {
+      "title": "B. Sins of Omission — Failing to do what God commands",
+      "explanation": "Sin also includes failing to do what God commands. Both kinds of sin show our need for God's mercy; salvation cannot be earned by keeping the law.",
+      "refs": "James 4:17; James 2:10; Matthew 22:37-39; 1 Peter 1:15-16; Romans 3:23"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "God's Three Requirements for Heaven",
+      "explanation": "These are not three works that a sinner must do. They show what God's holiness requires, and what Jesus Christ alone has provided.",
+      "refs": ""
+    },
+    {
+      "title": "1. Perfect Righteousness",
+      "explanation": "God is perfectly righteous. We have sinned, so we need a righteousness that is not our own. God gives it to us in Christ.",
+      "refs": "2 Corinthians 5:21"
+    },
+    {
+      "title": "2. Perfect Justice",
+      "explanation": "God cannot ignore sin. At the cross He judged sin justly, and so He can justify the one who believes in Jesus.",
+      "refs": "Romans 3:26"
+    },
+    {
+      "title": "3. Eternal Life",
+      "explanation": "Sin earns death. Eternal life cannot be earned. It is the gift of God through Jesus Christ our Lord.",
+      "refs": "Romans 6:23"
+    },
+    {
+      "title": "Jesus Christ Fulfilled All Three",
+      "explanation": "Jesus Christ lived a perfectly righteous, sinless life. Through His sacrificial death, He satisfied God's justice. Through His resurrection, He conquered death and gives eternal life to those who believe in Him. God the Father is fully pleased with His Son.",
+      "refs": "Matthew 3:17"
+    },
+    {
+      "title": "Salvation Is Received by Faith",
+      "explanation": "No one can earn heaven by personal goodness or works. Jesus Christ alone accomplished what sinners cannot. Salvation is received by grace through faith in Him.",
+      "refs": "Ephesians 2:8-9"
     }
   ]
 };

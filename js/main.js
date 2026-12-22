@@ -11,7 +11,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'comparative' ? ['comparative'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['control'], hymnal: () => ['hymnal'], about: () => ['links'], bible: () => ['links'], links: () => ['links', 'theology'], search: () => ['theology'], reading: () => ['links', 'reading'], study: p => p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'theo' ? ['theology'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;
@@ -41,7 +41,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v166';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v167';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -59,7 +59,12 @@ function watchForUpdates() {
 const FULL_STUDY = { 78: 'pentecostal-charismatic', 83: 'knights-of-columbus', 84: 'seventh-day-adventist', 85: 'mormonism', 87: 'jehovahs-witnesses', 89: 'islam' };
 function fullStudyLink(v, [, tab, id]) {
   const full = tab === 'lesson' && FULL_STUDY[id], lead = full && $('.page .lead', v);
-  if (lead && !$('.full-study', v)) lead.insertAdjacentHTML('afterend', `<nav class="full-study"><a class="btn main" href="#/study/comparative/${full}">Open the full comparative study</a></nav>`);
+  if (lead && !$('.full-study', v)) lead.insertAdjacentHTML('afterend', `<nav class="full-study"><a class="btn main" href="#/study/lesson/comparative/${full}">Open the full comparative study</a></nav>`);
+}
+// Search also lists comparative studies. The range buttons redraw the page, so the list is added again.
+function comparativeResults(v, q = '') {
+  const page = location.hash, add = () => loadLater(['comparative']).then(() => { if (location.hash === page) comparativeSearch(v, q); }).catch(() => {});
+  add(); v.onclick = e => { if (location.hash !== page) v.onclick = null; else if (e.target.closest('[data-r]')) add(); };
 }
 function route() {
   if (refreshIfReady(true)) return;
@@ -71,12 +76,14 @@ function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });
   const name = ROUTES[parts[0]] ? parts[0] : 'time';
   leave?.(); leave = null;
+  $('#view').onclick = null;
   closePanel();
   document.body.dataset.view = name;
   const v = $('#view');
   v.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   if (!Teaching.restoreLesson(v)) leave = ROUTES[name](v, parts.slice(1)) || null;
   if (name === 'study') fullStudyLink(v, parts);
+  if (name === 'search') comparativeResults(v, parts[1]);
   Teaching.afterRoute();
   if (pageScroll.has(currentPage)) {
     const key = currentPage;

@@ -7,7 +7,19 @@ const root=process.env.APP_ROOT||process.cwd(),output=process.env.COMPARATIVE_SC
 const base=pathToFileURL(root+'/index.html').href,browser=await chromium.launch(launchOptions),results=[];
 try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portrait',390,844,true],['landscape',844,390,true]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,offline:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'#/study');await page.locator('a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
+  await page.goto(base+'#/study');assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'no second entry on Study');
+  await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-comparative li').nth(5).waitFor();
+  assert.deepEqual(await page.locator('#lesson-comparative li span').allTextContents(),['5 groups','5 studies','4 studies','1 study','2 studies','2 studies']);
+  assert.ok(await page.evaluate(()=>{const v=document.querySelector('#view');return v.scrollWidth<=v.clientWidth+1;}),'Lessons page is too wide on '+name);
+  await page.screenshot({path:`${output}/${name}-lessons.png`});
+  await page.locator('#lf').fill('quiboloy');assert.equal(await page.locator('#ll li:visible').count(),1);await page.locator('#lf').fill('');
+  await page.locator('#lesson-comparative a[href$="/ideologies"]').click();await page.waitForFunction(()=>document.querySelector('#view h1')?.textContent==='Ideologies');assert.equal(await page.locator('#view .rowb').count(),1);
+  await page.locator('.lesson-back a').click();await page.locator('#cmp-count').waitFor();
+  assert.deepEqual(await page.locator('nav[aria-label="Study groups"] b').allTextContents(),['Religious Organizations','Christian Movements and Denominations','Ideologies','Fraternal Organizations','World Religions and Worldviews']);
+  await page.locator('.lesson-back a').click();await page.locator('#lf').waitFor();await page.locator('#back').click();await page.locator('#cmp-count').waitFor();
+  // Older direct links open the same pages.
+  await page.goto(base+'#/study/comparative/islam');await page.locator('.cmp-table').waitFor();assert.match(await page.locator('.lesson-back').innerText(),/World Religions/);
+  await page.goto(base+'#/study/comparative');await page.locator('#cmp-count').waitFor();
   assert.equal(await page.locator('#cmp-count').textContent(),'Showing 1–8 of 14 studies');
   await page.screenshot({path:`${output}/${name}-list.png`,fullPage:true});
   await page.locator('#cmp-pages [data-page="1"]').click();assert.equal(await page.locator('#cmp-count').textContent(),'Showing 9–14 of 14 studies');
@@ -20,20 +32,25 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
   await page.locator('#cmp-search').waitFor();assert.equal(await page.locator('#cmp-search').inputValue(),'quiboloy');
   const slugs=await page.evaluate(()=>FOT_COMPARATIVE.studies.map(s=>s.slug));assert.equal(slugs.length,14);
   for(const slug of slugs){
-    await page.goto(base+'#/study/comparative/'+slug);await page.waitForFunction(s=>location.hash.endsWith(s)&&document.querySelector('#view h1')?.textContent===FOT_COMPARATIVE.studies.find(x=>x.slug===s).title,slug);
+    await page.goto(base+'#/study/lesson/comparative/'+slug);await page.waitForFunction(s=>location.hash.endsWith(s)&&document.querySelector('#view h1')?.textContent===FOT_COMPARATIVE.studies.find(x=>x.slug===s).title,slug);
     assert.equal(await page.locator('#view h2[id^=cmp-s]').count(),9,slug);
     await page.waitForFunction(()=>[...document.querySelectorAll('#view [data-verse]')].every(x=>x.textContent.trim()));
     const bad=await page.evaluate(()=>[...document.querySelectorAll('#view [data-verse]')].filter(x=>x.textContent.includes('could not be loaded')).length);assert.equal(bad,0,slug);
     const wide=await page.evaluate(()=>document.querySelector('#view').scrollWidth-document.querySelector('#view').clientWidth);assert.ok(wide<=1,`${slug} is ${wide}px too wide on ${name}`);
   }
-  await page.goto(base+'#/study/comparative/kingdom-of-jesus-christ');await page.locator('.cmp-jump [data-section="5"]').click();await page.waitForTimeout(700);
+  await page.goto(base+'#/study/comparative/kingdom-of-jesus-christ');await page.locator('.cmp-jump [data-section="4"]').click();await page.waitForTimeout(700);
   await page.screenshot({path:`${output}/${name}-table.png`});
   await page.goto(base+'#/study/comparative/islam');await page.waitForTimeout(400);await page.screenshot({path:`${output}/${name}-study.png`});
   await page.goto(base+'#/study/lesson/85');await page.locator('.full-study a').click();await page.waitForFunction(()=>location.hash.endsWith('/mormonism'));
-  await page.goto(base+'#/search/Soriano');await page.locator('a.chip[href="#/study/comparative/mcgi-ang-dating-daan"]').waitFor();
+  await page.goto(base+'#/search/Soriano');await page.locator('a.chip[href="#/study/lesson/comparative/mcgi-ang-dating-daan"]').waitFor();
+  await page.locator('[data-r="nt"]').click();await page.locator('#cmp-found').waitFor();assert.equal(await page.locator('#cmp-found').count(),1);
+  await page.goto(base+'#/study/lesson/five-things-to-know-to-be-saved');await page.locator('#three-requirements').waitFor();
+  await page.waitForFunction(()=>[...document.querySelectorAll('#view [data-verse]')].every(x=>x.textContent.trim()));
+  assert.deepEqual((await page.locator('#view h2').allTextContents()),['1. Sin',"God's Three Requirements for Heaven",'2. Death','3. Judgment','4. Hell','5. Heaven','6. How to Respond to the Gospel']);
+  await page.locator('#three-requirements').scrollIntoViewIfNeeded();await page.screenshot({path:`${output}/${name}-gospel.png`});
   let slides=0;
   if(!mobile){
-    await page.goto(base+'#/study/comparative/jehovahs-witnesses');await page.locator('#present-launch').click();
+    await page.goto(base+'#/study/lesson/comparative/jehovahs-witnesses');await page.locator('#present-launch').click();
     await page.waitForFunction(()=>/^1 \/ \d+$/.test(document.querySelector('#presentation-count').textContent),null,{timeout:60000});
     slides=+(await page.locator('#presentation-count').textContent()).split('/')[1];assert.ok(slides>80);
     let seen=0;for(let i=1;i<slides;i++){await page.locator('[data-present-next]').click();const t=await page.locator('#presentation-paper').innerText();if(/Their teaching|Fundamental Baptist position/i.test(t)&&++seen===1)await page.screenshot({path:`${output}/desktop-presentation.png`});}

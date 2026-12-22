@@ -1,4 +1,4 @@
-/* Generated from SQLite migration source tools/fot_daniel_seventy_weeks.sql. */
+/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */
 const FOT_DANIEL_LESSON = {
   "id": "daniel-9-seventy-weeks",
   "title": "Daniel 9: The Seventy Weeks — Messiah Cut Off",
