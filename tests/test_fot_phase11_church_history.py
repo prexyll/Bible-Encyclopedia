@@ -59,6 +59,47 @@ class ChurchHistoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 phase11.export_browser(path, first)
 
+    def test_rejects_missing_provenance_references_and_rights(self):
+        for statement in (
+            "DELETE FROM church_event_source WHERE event_id=1",
+            "DELETE FROM church_event_reference WHERE event_id=1",
+            "UPDATE church_event_source SET rights_note='' WHERE event_id=1",
+            "DELETE FROM canonical_verse WHERE book_id=40 AND chapter=28 AND verse=19",
+        ):
+            with self.subTest(statement=statement), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "history.sqlite"
+                self.fixture(path)
+                with closing(sqlite3.connect(path)) as db:
+                    db.execute(statement)
+                    db.commit()
+                    with self.assertRaises(ValueError):
+                        phase11.render(db)
+
+    def test_migration_preserves_earlier_phase_exports_and_closes_files(self):
+        from test_fot_phase10_bible_history_sqlite import Phase10Tests
+        import fot_phase8_calendar_sqlite as phase8
+        import fot_phase9_bc_ad_sqlite as phase9
+        import fot_phase10_bible_history_sqlite as phase10
+        import hashlib
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            v4, v5, v6 = (root / name for name in ('v4.sqlite','v5.sqlite','v6.sqlite'))
+            Phase10Tests().fixture(v4)
+            phase10.migrate(v4,v5)
+            digest = hashlib.sha256(v5.read_bytes()).digest()
+            with closing(sqlite3.connect(v5)) as db:
+                before = [engine.render(db) for engine in (phase8,phase9,phase10)]
+            phase11.migrate(v5,v6)
+            self.assertEqual(hashlib.sha256(v5.read_bytes()).digest(),digest)
+            with closing(sqlite3.connect(v6)) as db:
+                self.assertEqual([engine.render(db) for engine in (phase8,phase9,phase10)],before)
+                self.assertEqual(phase11.render(db),(ROOT/'data/church-history.js').read_bytes().replace(b'\r\n',b'\n'))
+            with self.assertRaises(ValueError):
+                phase11.migrate(v5,v6)
+            moved = root/'renamed.sqlite'
+            v6.rename(moved)
+            moved.unlink()
+
 
 if __name__ == "__main__":
     unittest.main()

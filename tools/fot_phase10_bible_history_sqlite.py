@@ -49,8 +49,8 @@ def populate(db):
     db.execute("PRAGMA user_version=5")
 
 def validate(db):
-    if db.execute("PRAGMA user_version").fetchone() != (5,):
-        raise ValueError("Expected schema-v5 master")
+    if db.execute("PRAGMA user_version").fetchone()[0] not in (5,6):
+        raise ValueError("Expected schema-v5 or v6 master")
     if db.execute("SELECT id FROM bible_history_lesson ORDER BY id").fetchall() != [(i,) for i in range(1,15)]:
         raise ValueError("Expected fourteen Bible history lessons")
     for table, minimum in [('bible_history_section',3),('bible_history_reference',1),('bible_history_source',1),('bible_history_chart',2)]:

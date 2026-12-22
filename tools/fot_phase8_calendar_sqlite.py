@@ -31,7 +31,7 @@ def load_source(path):
     if start<0: raise ValueError("Missing Phase 8 lesson data")
     rows=json.loads(raw[start+len(prefix):].strip().removesuffix(";"))
     if len(rows)!=19 or [x["id"] for x in rows]!=list(range(1,20)):
-        raise ValueError("Expected numbered lessons 1–19")
+        raise ValueError("Expected numbered lessons 1â€“19")
     return rows
 
 def migrate(source, destination, data):
@@ -65,8 +65,8 @@ def migrate(source, destination, data):
 
 def render(db):
     """Deterministic browser asset derived only from normalized SQLite rows."""
-    if db.execute("PRAGMA user_version").fetchone()[0] not in (3,4,5):
-        raise ValueError("Expected Phase 8 schema-v3 candidate")
+    if db.execute("PRAGMA user_version").fetchone()[0] not in (3,4,5,6):
+        raise ValueError("Expected Phase 8 schema-v3 through v6 candidate")
     rows=[]
     for ident,title,hist,bible in db.execute("SELECT * FROM calendar_lesson ORDER BY id"):
         refs=[r for r, in db.execute("SELECT reference FROM calendar_lesson_reference WHERE lesson_id=? ORDER BY ordinal",(ident,))]

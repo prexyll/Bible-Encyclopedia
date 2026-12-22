@@ -66,16 +66,19 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in (2, 3, 4, 5), "Expected FOT schema-v2 through v5 master")
+    audit.require(version in (2, 3, 4, 5, 6), "Expected FOT schema-v2 through v6 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
     if version >= 4:
         from fot_phase9_bc_ad_sqlite import validate as validate_bc_ad
         validate_bc_ad(db)
-    if version == 5:
+    if version >= 5:
         from fot_phase10_bible_history_sqlite import validate as validate_bible_history
         validate_bible_history(db)
+    if version >= 6:
+        from fot_phase11_church_history import validate as validate_church_history
+        validate_church_history(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -327,10 +330,16 @@ def export(master,dest,root):
                 path = "data/bc-ad-lessons.js"
                 (stage/path).write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
-            if version == 5:
+            if version >= 5:
                 from fot_phase10_bible_history_sqlite import render as render_bible_history
                 raw = render_bible_history(db)
                 path = "data/bible-history-lessons.js"
+                (stage/path).write_bytes(raw)
+                manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 6:
+                from fot_phase11_church_history import render as render_church_history
+                raw = render_church_history(db)
+                path = "data/church-history.js"
                 (stage/path).write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
@@ -390,6 +399,40 @@ def verify_generated(candidate,generated):
     print(f"All {len(paths)} generated assets match the audit's decoded content and source credits.")
 
 
+def verify_master_generated(database, generated):
+    """Verify the current SQL master, including additive phase exports, byte for byte."""
+    generated = generated.resolve()
+    with closing(audit.connect_readonly(database)) as db:
+        validate(db, baseline=True)
+        expected = {}
+        treasury_data = treasury(db)
+        for path in source_paths(db):
+            expected[path] = render_asset(db,path,treasury_data)
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        for minimum, path, module in (
+            (3,"data/calendar-lessons.js","fot_phase8_calendar_sqlite"),
+            (4,"data/bc-ad-lessons.js","fot_phase9_bc_ad_sqlite"),
+            (5,"data/bible-history-lessons.js","fot_phase10_bible_history_sqlite"),
+            (6,"data/church-history.js","fot_phase11_church_history"),
+        ):
+            if version >= minimum:
+                import importlib
+                expected[path] = importlib.import_module(module).render(db)
+        assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
+        actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
+        audit.require(actual == sorted(expected),"Generated asset inventory mismatch")
+        audit.require((generated/dictionary.INDEX_PATH).read_bytes() == dictionary.render(db),
+                      "Derived dictionary search index differs from master")
+        for path, raw in expected.items():
+            audit.require(audit.safe_asset(generated,path).read_bytes() == raw, f"Generated content differs from master: {path}")
+        manifest = json.loads((generated/"fot-content-manifest.json").read_text(encoding="utf-8"))
+        audit.require(manifest == {
+            "baseline_commit":db.execute("SELECT baseline_commit FROM content_release").fetchone()[0],
+            "schema_version":version,"mode":"structured SQL export","assets":assets
+        }, "Generated manifest differs from master")
+    print(f"All {len(expected)+1} generated assets match the validated SQLite master byte for byte.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command",required=True)
@@ -401,7 +444,9 @@ def main():
     e.add_argument("--output",type=Path,required=True)
     e.add_argument("--root",type=Path,default=HERE.parent)
     v = sub.add_parser("verify")
-    v.add_argument("--candidate",type=Path,required=True)
+    authority = v.add_mutually_exclusive_group(required=True)
+    authority.add_argument("--candidate",type=Path)
+    authority.add_argument("--database",type=Path)
     v.add_argument("--generated",type=Path,required=True)
     args=parser.parse_args()
     if args.command=="migrate":
@@ -409,7 +454,10 @@ def main():
     elif args.command=="export":
         export(args.database,args.output,args.root)
     else:
-        verify_generated(args.candidate,args.generated)
+        if args.database:
+            verify_master_generated(args.database,args.generated)
+        else:
+            verify_generated(args.candidate,args.generated)
 
 
 if __name__=="__main__":
