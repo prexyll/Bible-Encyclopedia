@@ -77,12 +77,22 @@ const FOTShow = (() => {
   // ---------- Live output ----------
   const live = { screen: 'slide', standby: { kind: 'logo' }, deck: [], index: 0, title: '', alert: null, private: false };
   let target = null, ready = false, notice = 'Open Live Window before going live.';
+  // What the projector window last said it is showing, and when. No recent answer means not connected.
+  let shown = null, seen = 0, beat = null, last = 'off';
   const file = () => location.protocol === 'file:';
   // A file:// page has no usable origin; the window reference check below still applies.
   const origin = () => file() ? '*' : location.origin;
   const slideNow = () => live.standby ? null : live.deck[live.index] || null;
   const view = () => ({ screen: live.screen, standby: live.standby, slide: slideNow(), alert: live.alert });
-  const connected = () => ready && target && !target.closed;
+  const connected = () => Boolean(ready && target && !target.closed && Date.now() - seen < 3500);
+  // 'off' no window · 'connected' window but no slide · 'live' a slide is on screen · 'black' blanked.
+  const state = () => !connected() ? 'off' : shown?.screen === 'black' ? 'black' : shown?.content === 'slide' ? 'live' : 'connected';
+  function check() { const now = state(); if (now !== last) { last = now; tell('live'); } }
+  function watch() {
+    if (beat || typeof setInterval !== 'function') return;
+    beat = setInterval(() => { if (target && !target.closed) send({ action: 'ping' }); check(); }, 1000);
+    beat.unref?.();
+  }
   function send(message) {
     if (!target || target.closed) return false;
     target.postMessage({ channel: CHANNEL, ...message }, origin());
@@ -92,17 +102,20 @@ const FOTShow = (() => {
     if (connected()) send({ action: 'state', state: view() });
     tell('live');
   }
-  function status(text) { notice = text; tell('live'); }
+  function status(text) { notice = text; last = state(); tell('live'); }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('message', event => {
     if (event.source !== target || !target || event.data?.channel !== CHANNEL) return;
     if (!file() && event.origin !== location.origin) return;
     if (event.data.action === 'hello') send({ action: 'pair' });
-    if (event.data.action === 'ready') { ready = true; status('Live window connected.'); send({ action: 'state', state: view() }); }
+    if (event.data.action === 'ready') { ready = true; seen = Date.now(); status('Live window connected.'); send({ action: 'state', state: view() }); }
+    if (event.data.action === 'shown' && ready) { shown = { screen: event.data.screen, content: event.data.content }; seen = Date.now(); check(); }
+    if (event.data.action === 'bye') { ready = false; shown = null; status('Live window closed.'); }
   });
   async function openWindow(mode = 'auto') {
     // The popup must be created synchronously inside the operator's click.
     target = window.open('fot-live.html', 'fot-live', 'width=1280,height=720');
-    ready = false;
+    ready = false; shown = null;
+    watch();
     if (!target) return status('Popup blocked. Allow popups for this app and try again.');
     status('Live window opened. Waiting for connection.');
     const handle = target;
@@ -157,7 +170,7 @@ const FOTShow = (() => {
   return Object.freeze({
     items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,
     live, view, openWindow, reconnect, go, step, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
-    connected, notice: () => notice,
+    connected, state, notice: () => notice,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   });
 })();

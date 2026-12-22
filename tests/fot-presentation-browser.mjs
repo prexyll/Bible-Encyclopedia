@@ -157,7 +157,7 @@ try {
   assert.equal(await run(`return all('.fot-item').length`), 5);
 
   // Projector window: separate, content only.
-  await run(`btn('Open Live Window').click(); await until(() => text('.fot-live-panel .fot-badge').includes('Connected') && !text('.fot-live-panel .fot-badge').includes('Not'))`);
+  await run(`btn('Open Live Window').click(); await until(() => q('.fot-live-panel .fot-status').dataset.state !== 'off')`);
   const target = (await browser.targets()).find(t => t.url.includes('fot-live.html'));
   const output = await browser.attach(target.targetId);
   const shown = () => output.eval(`(()=>({words:document.querySelector('.fot-main').innerText.replace(/\\s+/g,' '),alert:document.querySelector('.fot-alert').hidden?'':document.querySelector('.fot-alert').textContent,black:!document.querySelector('.fot-black').hidden,controls:/Schedule|Preview|Go Live/.test(document.body.innerText)}))()`);
@@ -266,7 +266,7 @@ try {
   for (const where of ['.fot-preview', '.fot-live-panel'])
     assert.deepEqual(await run(`const b=q('${where} .fot-body'); return [b.textContent, getComputedStyle(b).whiteSpace, getComputedStyle(b).textAlign]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', 'center'], 'Cebuano ' + where);
   // The separate projector window shows the same private lines, and loses them when the hymnal locks.
-  await run(`btn('Open Live Window').click(); await until(() => text('.fot-live-panel .fot-badge').startsWith('●'))`);
+  await run(`btn('Open Live Window').click(); await until(() => q('.fot-live-panel .fot-status').dataset.state !== 'off')`);
   const privateTarget = (await browser.targets()).find(t => t.url.startsWith('http') && t.url.includes('fot-live.html'));
   const screen = await browser.attach(privateTarget.targetId);
   await browser.sleep(400);

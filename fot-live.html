@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundation of Truth — Live Output</title>
-<link rel="stylesheet" href="css/fonts.css?v=178">
-<link rel="stylesheet" href="css/fot-stage.css?v=178">
+<link rel="stylesheet" href="css/fonts.css?v=179">
+<link rel="stylesheet" href="css/fot-stage.css?v=179">
 <style>
 html,body{height:100%;margin:0;background:#000}
 #stage{position:fixed;inset:0}
@@ -19,7 +19,7 @@ body.quiet{cursor:none}
 <body>
 <div id="stage"></div>
 <div id="tools"><span id="help"></span><button id="fullscreen" type="button">Fullscreen</button></div>
-<script src="js/fot-slides.js?v=178"></script>
+<script src="js/fot-slides.js?v=179"></script>
 <script>
 // The congregation's screen: projected content only. It takes its picture from the Control Center window that opened it.
 (() => {
@@ -29,6 +29,9 @@ body.quiet{cursor:none}
   const fullscreen = document.getElementById('fullscreen'), tools = document.getElementById('tools'), help = document.getElementById('help');
   const screen = FOTSlides.create(document.getElementById('stage'), { muted: false });
   screen.set({ standby: { kind: 'logo' } });
+  // Tells the operator what is really on this screen.
+  let now = { screen: 'slide', content: 'standby' };
+  const report = () => window.opener?.postMessage({ channel: CHANNEL, action: 'shown', ...now }, target);
 
   fullscreen.onclick = async () => {
     try {
@@ -50,9 +53,14 @@ body.quiet{cursor:none}
     if (!local && event.origin !== location.origin) return;
     const data = event.data;
     if (data.action === 'pair') window.opener.postMessage({ channel: CHANNEL, action: 'ready' }, target);
-    else if (data.action === 'state' && data.state) screen.set(data.state);
+    else if (data.action === 'state' && data.state) {
+      screen.set(data.state);
+      now = { screen: data.state.screen, content: data.state.standby ? 'standby' : data.state.slide ? 'slide' : 'none' };
+      report();
+    } else if (data.action === 'ping') report();
     else if (data.action === 'media') screen.toggleMedia();
   });
+  addEventListener('pagehide', () => window.opener?.postMessage({ channel: CHANNEL, action: 'bye' }, target));
   if (window.opener) window.opener.postMessage({ channel: CHANNEL, action: 'hello' }, target);
   else help.textContent = 'Open this screen from the Presentation Control Center.';
 })();

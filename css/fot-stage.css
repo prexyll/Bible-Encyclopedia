@@ -7,6 +7,11 @@
 .fot-main h1{margin:0;font-size:72px;line-height:1.15;color:var(--slide-accent);max-width:100%;overflow-wrap:anywhere}
 .fot-main h2.fot-heading{margin:0;flex:none;font-size:36px;line-height:1.2;color:var(--slide-accent);max-width:100%;overflow-wrap:anywhere}
 .fot-body{min-height:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;line-height:1.3}
+/* Scripture: large text, a smaller reference, verse numbers set apart. */
+.fot-main.fot-kind-scripture{gap:14px;padding:30px 52px}
+.fot-main.fot-kind-scripture h2.fot-heading{font-size:23px}
+.fot-kind-scripture .fot-body{flex:0 1 auto;width:100%;line-height:1.3}
+.fot-verse-no{color:var(--slide-accent);font-weight:700;font-size:.62em;vertical-align:.45em;line-height:0}
 .fot-kind-hymn .fot-body{width:100%;line-height:1.35}
 .fot-kind-title .fot-body{color:var(--slide-muted);font-size:34px}
 .fot-footer{margin:0;flex:none;font-size:22px;color:var(--slide-muted)}

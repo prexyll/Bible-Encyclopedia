@@ -60,23 +60,18 @@ const FOTContent = (() => {
       }
     }
     if (!list.length) throw Error('Select at least one verse.');
-    const slides = [];
-    let batch = [];
-    const size = x => Math.ceil((x.text.length + 6) / FOTSlides.CHARS);
-    const flush = () => {
-      if (!batch.length) return;
+    const headingFor = batch => {
       const a = batch[0], z = batch[batch.length - 1];
       const range = a.c === z.c ? a.c + ':' + a.v + (z.v !== a.v ? '-' + z.v : '') : `${a.c}:${a.v}-${z.c}:${z.v}`;
-      const heading = `${bookName(ref.b, ed)} ${range} · ${ed}`;
-      const body = batch.map(x => `${x.c === a.c ? x.v : x.c + ':' + x.v} ${x.text}`).join('\n');
-      for (const page of FOTSlides.paginate(body, { lines: FOTSlides.LINES })) slides.push({ kind: 'scripture', heading, body: page, lang });
-      batch = [];
+      return `${bookName(ref.b, ed)} ${range} · ${ed}`;
     };
-    for (const x of list) {
-      if (batch.length && batch.reduce((n, y) => n + size(y), 0) + size(x) > FOTSlides.LINES) flush();
-      batch.push(x);
-    }
-    flush();
+    if (typeof document !== 'undefined') await document.fonts?.load('48px "FOT Sans"').catch(() => {});
+    const verses = list.map(x => ({ ...x, label: x.c === list[0].c ? String(x.v) : x.c + ':' + x.v }));
+    const slides = FOTSlides.scripturePages(verses, headingFor).map(batch => {
+      const shown = batch.filter(x => !x.continued);
+      return { kind: 'scripture', heading: headingFor(batch), lang, numbers: shown.map(x => x.label),
+        body: batch.map(x => (x.continued ? '' : x.label + ' ') + x.text).join('\n') };
+    });
     return slides;
   }
 

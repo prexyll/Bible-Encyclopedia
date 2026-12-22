@@ -37,6 +37,7 @@ export async function launch({ width = 1366, height = 768 } = {}) {
         if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
         return r.result.value;
       },
+      prefer: (name, value) => send('Emulation.setEmulatedMedia', { features: [{ name, value }] }, sessionId),
       size: (w, h, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile }, sessionId),
       async goto(hash) { await send('Page.navigate', { url: hash.startsWith('file:') ? hash : ROOT + hash }, sessionId); await sleep(900); },
       async shot(file) { const r = await send('Page.captureScreenshot', { format: 'png' }, sessionId); fs.writeFileSync(file, Buffer.from(r.data, 'base64')); },

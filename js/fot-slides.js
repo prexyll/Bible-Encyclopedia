@@ -26,6 +26,53 @@ const FOTSlides = (() => {
     return pages;
   }
 
+  // ---------- Scripture: as large as fits; more slides rather than small letters ----------
+  // Canvas pixels (a 1920×1080 projector shows them 1.5 times larger).
+  const SCRIPTURE = Object.freeze({ max: 84, together: 60, min: 48 });
+  // Letters hang a few pixels past their line box, so only more than a fifth of a line counts as overflow.
+  // A real overflow is always at least one whole line.
+  const spills = (body, size) => body.scrollHeight - body.clientHeight > size * .2;
+  const verseLines = verses => verses.map(x => x.label + ' ' + x.text).join('\n');
+  // Measures on a hidden copy of the real canvas. Without a page (tests in Node) it estimates.
+  function meter(doc = typeof document === 'undefined' ? null : document) {
+    if (!doc?.body?.getBoundingClientRect) {
+      return { fits: (heading, text, size) => text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / Math.floor(2500 / size))), 0) <= Math.floor(590 / (size * 1.25)), done() {} };
+    }
+    const host = doc.createElement('div');
+    host.style.cssText = 'position:fixed;left:-20000px;top:0;width:1280px;height:720px;visibility:hidden';
+    const canvas = doc.createElement('div'), main = doc.createElement('div'), title = doc.createElement('h2'), body = doc.createElement('div');
+    canvas.className = 'fot-canvas'; main.className = 'fot-main fot-kind-scripture'; title.className = 'fot-heading'; body.className = 'fot-body';
+    main.append(title, body); canvas.append(main); host.append(canvas); doc.body.append(host);
+    return { fits(heading, text, size) { title.textContent = heading; body.textContent = text; body.style.fontSize = size + 'px'; return !spills(body, size); },
+      done() { host.remove(); } };
+  }
+  // verses: [{ label, text }]. Returns groups of verses; a verse too long for one slide is cut at word ends.
+  function scripturePages(verses, headingFor, doc) {
+    const m = meter(doc), pages = [];
+    let batch = [];
+    const flush = () => { if (batch.length) pages.push(batch); batch = []; };
+    for (const verse of verses) {
+      const next = [...batch, verse];
+      if (m.fits(headingFor(next), verseLines(next), SCRIPTURE.together)) { batch = next; continue; }
+      flush();
+      if (m.fits(headingFor([verse]), verseLines([verse]), SCRIPTURE.min)) { batch = [verse]; continue; }
+      const words = verse.text.split(/\s+/).filter(Boolean);
+      let start = 0, first = true;
+      while (start < words.length) {
+        // Aim for parts of similar length, so the last slide is not left with a few words.
+        const rest = words.slice(start);
+        const fits = n => m.fits(headingFor([verse]), (first ? verse.label + ' ' : '') + rest.slice(0, n).join(' '), SCRIPTURE.min);
+        let low = 1, high = rest.length;
+        while (low < high) { const mid = Math.ceil((low + high) / 2); if (fits(mid)) low = mid; else high = mid - 1; }
+        const take = low >= rest.length ? rest.length : Math.min(low, Math.ceil(rest.length / Math.ceil(rest.length / low)));
+        pages.push([{ ...verse, text: rest.slice(0, take).join(' '), continued: !first }]);
+        start += take; first = false;
+      }
+    }
+    flush(); m.done();
+    return pages;
+  }
+
   // Original backgrounds drawn in css/fot-stage.css. "light" ones use dark letters.
   const BACKGROUNDS = Object.freeze([['classic', 'Classic Dark'], ['olive', 'Olive'], ['parchment', 'Parchment / Cream'], ['sky', 'Sky'],
     ['dawn', 'Gradient: Dawn'], ['deep', 'Gradient: Deep Blue'], ['forest', 'Gradient: Forest'],
@@ -47,6 +94,7 @@ const FOTSlides = (() => {
     // Sizing again on resize also covers a style sheet or font that arrives after the first draw.
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { scale(); fit(); }) : null;
     observer?.observe(box); scale();
+    doc.fonts?.ready.then(() => fit());
 
     function release() {
       if (media) { media.pause?.(); media.removeAttribute('src'); media = null; }
@@ -65,6 +113,17 @@ const FOTSlides = (() => {
       // The photo fills the 16:9 slide and is cropped, never stretched; a shade keeps the words readable.
       const layer = el('div', 'fot-photo-bg'), img = el('img');
       img.src = source(behind); img.alt = ''; layer.append(img); canvas.prepend(layer);
+    }
+    // Verse numbers get their own colour; the words stay plain text.
+    function numbered(slide) {
+      const body = el('div', 'fot-body');
+      let next = 0;
+      slide.body.split('\n').forEach((line, i) => {
+        if (i) body.append('\n');
+        const label = slide.numbers[next];
+        if (label && line.startsWith(label + ' ')) { next++; body.append(el('span', 'fot-verse-no', label), line.slice(label.length)); } else body.append(line);
+      });
+      return body;
     }
     function draw(slide, standby) {
       release(); main.replaceChildren(); main.className = 'fot-main';
@@ -92,7 +151,7 @@ const FOTSlides = (() => {
         main.append(media); return;
       }
       if (slide.heading) main.append(el(slide.kind === 'title' ? 'h1' : 'h2', 'fot-heading', slide.heading));
-      if (slide.body) main.append(el('div', 'fot-body', slide.body));
+      if (slide.body) main.append(slide.numbers ? numbered(slide) : el('div', 'fot-body', slide.body));
       if (slide.footer) main.append(el('p', 'fot-footer', slide.footer));
       fit();
     }
@@ -101,17 +160,28 @@ const FOTSlides = (() => {
       const body = main.querySelector?.('.fot-body');
       if (!body || !body.clientHeight) return;
       body.style.fontSize = '';
+      // Scripture takes the largest size that fits.
+      if (main.classList.contains('fot-kind-scripture')) {
+        let size = SCRIPTURE.max;
+        do body.style.fontSize = size + 'px'; while (spills(body, size) && (size -= 2) >= 24);
+        return;
+      }
       // Hymns also shrink a little so that a long lyric line stays on one line.
       const hymn = main.classList.contains('fot-kind-hymn');
       const tooWide = () => { body.style.whiteSpace = 'pre'; const wide = body.scrollWidth > body.clientWidth + 1; body.style.whiteSpace = ''; return wide; };
       for (let size = 44; size >= 28 && (body.scrollHeight > body.clientHeight + 1 || (hymn && size >= 34 && tooWide())); size -= 2) body.style.fontSize = size + 'px';
+    }
+    function room() {
+      const kind = main.classList.contains('fot-kind-scripture') || main.classList.contains('fot-kind-hymn');
+      main.style.bottom = kind && !alert.hidden && alert.offsetHeight ? alert.offsetHeight + 46 + 'px' : '';
+      fit();
     }
     // Blobs cannot be compared as text, so a short signature stands in for them.
     const signature = item => item && { ...item, blob: item.blob ? item.blob.size + item.blob.type + (item.mediaId || '') : null,
       background: item.background && { ...item.background, blob: item.background.blob ? item.background.blob.size + (item.background.mediaId || '') : null } };
     function set({ screen = 'slide', slide = null, standby = null, alert: note = null } = {}) {
       const key = JSON.stringify([signature(standby), signature(slide)]);
-      if (key !== mainKey) { mainKey = key; draw(slide, standby); }
+      if (key !== mainKey) { mainKey = key; draw(slide, standby); room(); }
       black.hidden = screen !== 'black';
       if (screen === 'black') media?.pause?.();
       const nextAlert = JSON.stringify(note);
@@ -119,6 +189,7 @@ const FOTSlides = (() => {
         alertKey = nextAlert; alert.replaceChildren(); alert.hidden = !note?.text;
         alert.className = 'fot-alert' + (note?.mode === 'scroll' ? ' fot-alert-scroll' : '');
         if (note?.text) { const s = el('span', '', note.text); s.lang = note.lang || 'en'; alert.append(s); }
+        room();
       }
     }
     function toggleMedia() {
@@ -127,6 +198,6 @@ const FOTSlides = (() => {
     }
     return { set, toggleMedia, scale, dispose() { observer?.disconnect(); release(); box.replaceChildren(); } };
   }
-  return Object.freeze({ paginate, create, BACKGROUNDS, WIDTH, HEIGHT, CHARS, LINES });
+  return Object.freeze({ paginate, scripturePages, SCRIPTURE, create, BACKGROUNDS, WIDTH, HEIGHT, CHARS, LINES });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTSlides;

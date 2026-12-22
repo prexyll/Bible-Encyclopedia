@@ -2,7 +2,7 @@
 body[data-view=control] #view{overflow:hidden}
 .fot-cc{height:100%;box-sizing:border-box;display:grid;gap:8px;padding:8px;min-height:0;font-size:14px;
   grid-template-columns:minmax(230px,.8fr) minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1.55fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1.8fr) minmax(0,1fr);
   grid-template-areas:"bar bar bar" "schedule preview live" "schedule library library"}
 .fot-cc *{box-sizing:border-box}
 .fot-cc [hidden]{display:none!important}
@@ -86,3 +86,25 @@ body[data-view=control] #view{overflow:hidden}
 .fot-hit-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
 .fot-cc select.fot-background{margin-left:auto;width:auto;padding-block:2px}
 .fot-preview .fot-badge{margin-left:0}
+/* Large Previous and Next, the same in Preview and Live. */
+.fot-cc button.fot-nav{min-width:52px;min-height:32px;font-size:1.15rem;padding-block:2px}
+/* Live status, driven by what the projector window reports. */
+.fot-status{display:inline-flex;align-items:center;gap:5px;margin-left:0;font-weight:700;white-space:nowrap}
+.fot-status[data-state=off]{color:var(--gold)}
+.fot-status[data-state=live]{color:#ff5a4d}
+.fot-dot{width:10px;height:10px;border-radius:50%;background:#e5372b;animation:fot-blink 1.2s steps(2,start) infinite}
+@keyframes fot-blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.fot-dot{animation:none}}
+.fot-live-panel .fot-panel-head{gap:4px 6px}
+.fot-live-panel .fot-panel-head select{margin-left:auto;width:96px}
+.fot-live-panel .fot-panel-head button{white-space:nowrap}
+.fot-live-panel .fot-panel-head{flex-wrap:nowrap}
+.fot-live-panel .fot-panel-head :is(select,button){font-size:.82rem;padding:2px 6px;min-width:0}
+.fot-live-panel .fot-panel-head select{width:78px}
+.fot-live-panel .fot-count{min-width:34px}
+.fot-cc .fot-live-panel>.fot-row button:not(.fot-nav){padding-inline:6px}
+.fot-cc .fot-live-panel button.fot-nav{min-width:46px}
+/* Laptop screens: the top row is a little taller, so the Live picture can be nearly as large as Preview. */
+@media(max-height:760px) and (min-width:901px){.fot-cc{grid-template-rows:auto minmax(0,2.2fr) minmax(0,1fr)}.fot-cc .fot-live-panel>.fot-row{gap:3px}.fot-cc .fot-live-panel>.fot-row button:not(.fot-nav){font-size:.92em;padding-inline:4px}}
+/* Narrower windows: the Live heading wraps instead of widening the page. */
+@media(max-width:1250px){.fot-live-panel .fot-panel-head{flex-wrap:wrap}.fot-live-panel .fot-panel-head select{margin-left:0}}

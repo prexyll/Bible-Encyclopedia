@@ -132,7 +132,7 @@ function viewFOTControlCenter(target) {
   const previewFrame = el('div', 'fot-frame'), previewStage = el('div'); previewFrame.append(previewStage);
   const previewScreen = FOTSlides.create(previewStage);
   const previewCount = el('output', 'fot-count', '0 / 0');
-  const previewPrev = button('◀', () => stepPreview(-1)), previewNext = button('▶', () => stepPreview(1));
+  const previewPrev = button('◀', () => stepPreview(-1), 'fot-nav'), previewNext = button('▶', () => stepPreview(1), 'fot-nav');
   previewPrev.title = 'Previous preview slide'; previewNext.title = 'Next preview slide';
   const addButton = button('Add to Schedule', () => addToSchedule(), 'fot-main-action');
   const goButton = button('Go Live', () => goLive(), 'fot-go');
@@ -279,7 +279,9 @@ function viewFOTControlCenter(target) {
   }
 
   // ---------- Live ----------
-  const badge = el('span', 'fot-badge'); liveHead.append(badge);
+  const badge = el('span', 'fot-badge fot-status'); badge.setAttribute('role', 'status');
+  const dot = el('span', 'fot-dot'), badgeText = el('span'); badge.append(dot, badgeText); liveHead.append(badge);
+  const STATUS = { off: 'Not Connected', connected: 'Connected', live: 'LIVE', black: 'Black Screen' };
   const liveFrame = el('div', 'fot-frame'), liveStage = el('div'); liveFrame.append(liveStage);
   const liveScreen = FOTSlides.create(liveStage);
   const liveCount = el('output', 'fot-count', '0 / 0');
@@ -309,11 +311,13 @@ function viewFOTControlCenter(target) {
     if (!text) return say('Type the standby message first.');
     FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language, await FOTContent.background(chosenBackground(), context));
   }));
+  livePrev.classList.add('fot-nav'); liveNext.classList.add('fot-nav');
+  // The window controls share the panel heading, which leaves more height for the Live picture.
+  liveHead.append(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect()));
   liveBox.append(liveFrame,
     row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
     row(customText, custom),
-    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())),
-    row(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect())));
+    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())));
   function renderLive() {
     const live = FOTShow.live, view = FOTShow.view();
     liveScreen.set(view);
@@ -322,8 +326,10 @@ function viewFOTControlCenter(target) {
     liveNext.disabled = Boolean(live.standby) || live.index >= live.deck.length - 1;
     playButton.hidden = !['video', 'audio'].includes(view.slide?.kind);
     blackButton.setAttribute('aria-pressed', String(live.screen === 'black'));
-    badge.textContent = FOTShow.connected() ? '● Connected' : '○ Not connected';
-    badge.dataset.status = FOTShow.connected() ? 'verified' : 'unavailable';
+    const now = FOTShow.state();
+    badge.dataset.state = now; dot.hidden = now !== 'live';
+    // Written only on a change, so screen readers hear each status once.
+    if (badgeText.textContent !== STATUS[now]) badgeText.textContent = STATUS[now];
     badge.title = FOTShow.notice();
   }
   function goLive() {

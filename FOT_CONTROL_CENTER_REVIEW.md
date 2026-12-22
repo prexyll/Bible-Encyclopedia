@@ -62,3 +62,10 @@ The owner's localhost screenshot on e094311 showed two stale Hymnal pages above 
 - Hymn slides keep every stored lyric line, centred, one verse or chorus per slide.
 - The regular Hymnal page is for reading and searching. Present hymns from Presentation → Content Library → Hymnal. This replaces the Present Hymn button described in older notes.
 - Checks: `node tests/fot-presentation-browser.mjs` and `node tests/fot-hymn-verify-browser.mjs` (both need Chrome).
+
+## v179: large Scripture text, Live picture and Live status
+
+- Scripture takes the largest size that fits: 72 to 126 px on a 1080p screen. Long passages continue on more slides.
+- Previous and Next are larger. Live Output is nearly as large as Preview.
+- The status (Not Connected, Connected, LIVE, Black Screen) comes from what the projector window reports.
+- Check: `node tests/fot-display-verify-browser.mjs` (needs Chrome).
