@@ -1,3 +1,20 @@
+# Fully reviewed PDF batch 6 - pages 243-322 (v170, 2026-12-22)
+
+Every page from 243 to 322 was read in full from the text layer of the checksum-verified file. The drawings and tables on
+pages 274, 283, 295, 312, 313 and 314 were also inspected as images.
+Decisions are in `tools/fot_pdf_v19.sql` (Accepted / Rejected / Uncertain for each page).
+
+CUMULATIVE FULL REVIEW in this continuation: 320 pages, Bible Notes 3-322.
+PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
+REMAINING from the requested 787: 467 pages, Bible Notes PDF pages 323-789. Resume at page 323.
+
+Five notes were enriched (39 in total): Christ's surety and intercession, sound doctrine, assurance, faithful stewards and
+imputation. Rejected: salvation by works in the Tribulation or Millennium (pages 246, 263, 274, 281), wording that makes
+Christ a sinner (pages 264, 303, 321), closing Matthew, John or Hebrews to Christians (pages 254, 271, 298), and race-based
+statements (pages 249, 255-259, 267, 273, 275, 294, 295, 301).
+
+Possible later features: Bible words in everyday speech (page 308); preparing the next generation (pages 300, 320).
+
 # Fully reviewed PDF batch 5 - pages 163-242 (v169, 2026-12-22)
 
 Every page from 163 to 242 was read in full from the text layer of the checksum-verified file.
