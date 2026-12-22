@@ -315,8 +315,9 @@ function viewFOTControlCenter(target) {
   liveBox.append(liveFrame,
     row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
     row(customText, custom),
-    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())),
-    row(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect())));
+    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())));
+  // The window controls sit beside the title (owner's layout), which leaves more height for the picture.
+  liveHead.append(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect()));
   function renderLive() {
     const live = FOTShow.live, view = FOTShow.view();
     liveScreen.set(view);

@@ -112,3 +112,13 @@ body[data-view=control] #view{overflow:hidden}
 .fot-status[data-state=live] .fot-dot{background:#fff}
 /* Narrower computer screens: keep Previous, Next and the standby buttons on one line. */
 @media(min-width:901px) and (max-width:1320px){.fot-cc .fot-live-panel>.fot-row:first-of-type{gap:2px}.fot-cc .fot-live-panel button.fot-nav{min-width:38px}.fot-live-panel .fot-count{min-width:26px}.fot-cc .fot-live-panel>.fot-row:first-of-type button:not(.fot-nav){padding-inline:3px;font-size:.8rem}}
+/* One heading line: its text follows the width of the panel, so no button is ever cut off. */
+.fot-live-panel{container-type:inline-size}
+.fot-cc .fot-live-panel .fot-panel-head{flex-wrap:nowrap;gap:4px;font-size:clamp(9px,2.3cqw,14px)}
+.fot-cc .fot-live-panel .fot-panel-head :is(h2,.fot-status){font-size:1.05em;margin-block:0}
+.fot-cc .fot-live-panel .fot-panel-head h2{padding:0 .5em;letter-spacing:.02em}
+.fot-cc .fot-live-panel .fot-status{padding:0 .4em;letter-spacing:0}
+.fot-cc .fot-live-panel .fot-panel-head :is(select,button){font-size:1em;padding:3px .35em;min-width:0;white-space:nowrap}
+.fot-cc .fot-live-panel .fot-panel-head select{margin-left:auto;width:7em}
+/* Phones have room to wrap instead. */
+@media(max-width:900px){.fot-cc .fot-live-panel .fot-panel-head{flex-wrap:wrap;font-size:13px}}

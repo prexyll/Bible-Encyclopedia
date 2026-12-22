@@ -113,7 +113,7 @@ try {
   assert.deepEqual(await status(), ['off', 'Not Connected', false]);
 
   // ---------- window sizes: nothing scrolls or is cut, Live is close to Preview ----------
-  for (const [w, h] of [[1920, 1080], [1920, 960], [1600, 800], [1536, 740], [1366, 768], [1366, 650], [1280, 720], [1253, 708], [1280, 600]]) {
+  for (const [w, h] of [[1920, 1080], [1920, 960], [1600, 800], [1536, 740], [1366, 768], [1366, 650], [1280, 720], [1253, 708], [1356, 762], [1280, 600]]) {
     await page.size(w, h); await browser.sleep(500);
     const r = await run(`const width = s => { const f=q(s+' .fot-frame'); return Math.min(f.clientWidth, f.clientHeight * 16 / 9); };
       const live = q('.fot-live-panel'), edge = live.getBoundingClientRect().right - 2;
