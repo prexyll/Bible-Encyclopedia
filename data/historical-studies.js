@@ -54,7 +54,9 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 2:41-47"
     ],
-    "related": []
+    "related": [
+      2
+    ]
   },
   {
     "id": 2,
@@ -111,7 +113,10 @@ const FOT_HISTORICAL_STUDIES = [
       "Acts 7:54-60",
       "Acts 8:1-4"
     ],
-    "related": []
+    "related": [
+      1,
+      3
+    ]
   },
   {
     "id": 3,
@@ -167,7 +172,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 11:19-26"
     ],
-    "related": []
+    "related": [
+      2,
+      4
+    ]
   },
   {
     "id": 13,
@@ -223,7 +231,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "1 Peter 4:12-16"
     ],
-    "related": []
+    "related": [
+      12,
+      14
+    ]
   },
   {
     "id": 9,
@@ -279,7 +290,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Revelation 2:10"
     ],
-    "related": []
+    "related": [
+      8,
+      10
+    ]
   },
   {
     "id": 14,
@@ -335,7 +349,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "2 Timothy 3:12"
     ],
-    "related": []
+    "related": [
+      13,
+      15
+    ]
   },
   {
     "id": 15,
@@ -391,7 +408,11 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "John 18:36"
     ],
-    "related": []
+    "related": [
+      14,
+      16,
+      109
+    ]
   },
   {
     "id": 4,
@@ -447,7 +468,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "John 1:1-3"
     ],
-    "related": []
+    "related": [
+      3,
+      5
+    ]
   },
   {
     "id": 10,
@@ -503,7 +527,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "2 Timothy 3:16-17"
     ],
-    "related": []
+    "related": [
+      9,
+      11
+    ]
   },
   {
     "id": 16,
@@ -559,7 +586,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "John 1:1-14"
     ],
-    "related": []
+    "related": [
+      15,
+      17
+    ]
   },
   {
     "id": 17,
@@ -615,7 +645,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "1 Peter 3:15"
     ],
-    "related": []
+    "related": [
+      16,
+      18
+    ]
   },
   {
     "id": 5,
@@ -671,7 +704,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Ephesians 4:1-6"
     ],
-    "related": []
+    "related": [
+      4,
+      6
+    ]
   },
   {
     "id": 18,
@@ -727,7 +763,208 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "John 18:36"
     ],
-    "related": []
+    "related": [
+      17,
+      19
+    ]
+  },
+  {
+    "id": 107,
+    "module": 12,
+    "title": "Franciscans: poverty, preaching and missions",
+    "year": 1209,
+    "era": 3,
+    "category": "Catholic orders",
+    "people": "Francis of Assisi; Innocent III",
+    "date_note": "AD 1209; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 107,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Franciscan account of its beginnings describes Francis and companions seeking approval in Rome in 1209. Preaching and a disciplined communal life became important to the movement. Later Franciscan missionary activity reached places far beyond its Italian beginnings."
+      },
+      {
+        "study_id": 107,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Franciscans are distinct from Jesuits, Dominicans and Augustinians. A description of their religious ideals is not evidence that every member lived identically or that poverty earns salvation. The later Philippine arrival is a separate episode; distinguish the order’s origins from the dates of particular missions."
+      },
+      {
+        "study_id": 107,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 107,
+        "ordinal": 1,
+        "title": "Order of Friars Minor — History",
+        "url": "https://www.ofm.org/en/history.html",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 107,
+        "ordinal": 1,
+        "name": "Assisi",
+        "lat": 43.07,
+        "lon": 12.62,
+        "certainty": "region"
+      },
+      {
+        "study_id": 107,
+        "ordinal": 2,
+        "name": "Rome",
+        "lat": 41.9,
+        "lon": 12.5,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Mark 10:42-45"
+    ],
+    "related": [
+      109
+    ]
+  },
+  {
+    "id": 108,
+    "module": 12,
+    "title": "Dominicans: study, preaching and education",
+    "year": 1216,
+    "era": 3,
+    "category": "Catholic orders",
+    "people": "Dominic; Honorius III",
+    "date_note": "AD 1216; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 108,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Dominican Order of Preachers traces its recognition to 1216. Study and preaching are central to its institutional account. The movement’s European beginnings precede its later Philippine ministries and educational foundations, which require their own historical evidence."
+      },
+      {
+        "study_id": 108,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Dominicans are not Jesuits simply because both orders taught and travelled. Shared activities do not erase differences in organization and chronology. Evaluate preaching by its message and scriptural faithfulness rather than treating an order’s name, education or official recognition as proof that its doctrine is correct."
+      },
+      {
+        "study_id": 108,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 108,
+        "ordinal": 1,
+        "title": "Order of Preachers — Our Story",
+        "url": "https://www.op.org/our-story/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 108,
+        "ordinal": 1,
+        "name": "Toulouse",
+        "lat": 43.6,
+        "lon": 1.44,
+        "certainty": "region"
+      },
+      {
+        "study_id": 108,
+        "ordinal": 2,
+        "name": "Rome",
+        "lat": 41.9,
+        "lon": 12.5,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "2 Timothy 2:15"
+    ],
+    "related": [
+      109
+    ]
+  },
+  {
+    "id": 106,
+    "module": 12,
+    "title": "Augustinians: order, mission and Philippine connections",
+    "year": 1256,
+    "era": 3,
+    "category": "Catholic orders",
+    "people": "Augustinian friars; Alexander IV",
+    "date_note": "AD 1256 Grand Union; Philippine mission treated separately.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 106,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Augustinian order’s medieval development included a union in 1244 and the Grand Union in 1256. Its institutional organization must be distinguished from Augustine of Hippo’s much earlier life. Augustinians later became an important order in Spanish-era Philippine mission history."
+      },
+      {
+        "study_id": 106,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The order’s name and use of Augustine’s rule do not by themselves prove uninterrupted organizational continuity from late antiquity. Keep the medieval institutional dates distinct from the Philippine arrival in 1565. This lesson describes Catholic history; the Baptist application does not accept religious vows as a means of salvation."
+      },
+      {
+        "study_id": 106,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 106,
+        "ordinal": 1,
+        "title": "Order of Saint Augustine — History",
+        "url": "https://www.augustinianorder.org/history",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 106,
+        "ordinal": 1,
+        "name": "Rome",
+        "lat": 41.9,
+        "lon": 12.5,
+        "certainty": "region"
+      },
+      {
+        "study_id": 106,
+        "ordinal": 2,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Ephesians 2:8-10"
+    ],
+    "related": [
+      109
+    ]
   },
   {
     "id": 6,
@@ -783,7 +1020,142 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 17:11"
     ],
-    "related": []
+    "related": [
+      5,
+      7
+    ]
+  },
+  {
+    "id": 105,
+    "module": 12,
+    "title": "Ferdinand Magellan: exploration, empire and religion",
+    "year": 1519,
+    "era": 4,
+    "category": "Exploration",
+    "people": "Ferdinand Magellan; Juan Sebastian Elcano",
+    "date_note": "AD 1519–1522 expedition; Magellan died in 1521.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 105,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Magellan led the expedition that sailed westward in 1519 and reached the Philippines in 1521. He died at Mactan; Elcano and surviving companions completed the circumnavigation in 1522. Exploration, commerce, imperial ambition and religious encounters intersected in this expedition."
+      },
+      {
+        "study_id": 105,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Magellan was not a Jesuit: his death preceded the Society’s recognition in 1540. Nor did he personally complete the circumnavigation. The map marks the expedition’s Spanish departure region and Mactan, not a straight-line trans-Pacific route. Philippine lessons examine local agency and the encounter’s consequences."
+      },
+      {
+        "study_id": 105,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 105,
+        "ordinal": 1,
+        "title": "Sanlucar municipal history — Protagonists of the first voyage",
+        "url": "https://artsandculture.google.com/story/the-protagonists-of-the-first-voyage-around-the-world-ayuntamiento-de-sanlucar-de-barrameda/_wXxRrtX3e2sJA?hl=en",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 105,
+        "ordinal": 1,
+        "name": "Sanlucar",
+        "lat": 36.78,
+        "lon": -6.35,
+        "certainty": "region"
+      },
+      {
+        "study_id": 105,
+        "ordinal": 2,
+        "name": "Mactan",
+        "lat": 10.31,
+        "lon": 123.97,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "John 18:36"
+    ],
+    "related": [
+      102
+    ]
+  },
+  {
+    "id": 101,
+    "module": 12,
+    "title": "Ignatius of Loyola: soldier, pilgrim and organizer",
+    "year": 1521,
+    "era": 4,
+    "category": "Jesuits",
+    "people": "Ignatius of Loyola; Francis Xavier; Peter Faber",
+    "date_note": "AD 1521; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 101,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Ignatius of Loyola was wounded at Pamplona in 1521. His later pilgrimage and studies belong to the background of the group that became the Society of Jesus. His life connects personal religious discipline, education and the formation of a Catholic missionary order."
+      },
+      {
+        "study_id": 101,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The Jesuits’ own founder biography describes his religious experiences from within Catholic tradition. Report those experiences as the source’s account rather than independent proof of divine approval. Personal resolve and organized religious practice should be distinguished from the biblical question of how a sinner is saved."
+      },
+      {
+        "study_id": 101,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 101,
+        "ordinal": 1,
+        "title": "Jesuits — Our Founder, Our History",
+        "url": "https://www.jesuits.org/about-us/ignatius-of-loyola/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 101,
+        "ordinal": 1,
+        "name": "Pamplona",
+        "lat": 42.82,
+        "lon": -1.64,
+        "certainty": "region"
+      },
+      {
+        "study_id": 101,
+        "ordinal": 2,
+        "name": "Paris",
+        "lat": 48.86,
+        "lon": 2.35,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Ephesians 2:8-10"
+    ],
+    "related": [
+      102
+    ]
   },
   {
     "id": 11,
@@ -839,7 +1211,296 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 8:36-38"
     ],
-    "related": []
+    "related": [
+      10,
+      12
+    ]
+  },
+  {
+    "id": 102,
+    "module": 12,
+    "title": "The Society of Jesus and its formation",
+    "year": 1540,
+    "era": 4,
+    "category": "Jesuits",
+    "people": "Ignatius of Loyola; Pope Paul III",
+    "date_note": "AD 1540; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "book",
+    "sections": [
+      {
+        "study_id": 102,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Society of Jesus received papal recognition in 1540 under Paul III, with Ignatius as its first superior general. It was a Roman Catholic religious order. Its formation came after Magellan’s death in 1521 and must not be projected backward onto his expedition."
+      },
+      {
+        "study_id": 102,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Religious vows, papal recognition and missionary appointments describe a particular Catholic institution. They are not the New Testament’s definition of salvation or of a local church. Compare the Society’s stated purposes with its documented activity without assuming that every Catholic missionary belonged to it."
+      },
+      {
+        "study_id": 102,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 102,
+        "ordinal": 1,
+        "title": "Society of Jesus — Our History",
+        "url": "https://www.jesuits.global/about-us/our-history/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 102,
+        "ordinal": 1,
+        "name": "Paris",
+        "lat": 48.86,
+        "lon": 2.35,
+        "certainty": "region"
+      },
+      {
+        "study_id": 102,
+        "ordinal": 2,
+        "name": "Rome",
+        "lat": 41.9,
+        "lon": 12.5,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 17:11"
+    ],
+    "related": [
+      101,
+      103,
+      105
+    ]
+  },
+  {
+    "id": 103,
+    "module": 12,
+    "title": "Francis Xavier: mission in India and Japan",
+    "year": 1542,
+    "era": 4,
+    "category": "Jesuits",
+    "people": "Francis Xavier; Anjiro",
+    "date_note": "AD 1542–1552; Japan reached in 1549.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 103,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Francis Xavier’s Asian ministry included Goa, Malacca and Japan. Goa provides an early-1540s reference point; his journey to Japan in 1549 was a later stage. Asian intermediaries, including Anjiro, mattered to the movement of information as well as people."
+      },
+      {
+        "study_id": 103,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "A Jesuit biography supplies an institutional narrative of Xavier’s work. Its reports of religious achievement should be distinguished from independently demonstrated outcomes. The map marks associated centres and does not claim to reconstruct every stop or the precise sea route of his journeys."
+      },
+      {
+        "study_id": 103,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 103,
+        "ordinal": 1,
+        "title": "Society of Jesus — Francis Xavier",
+        "url": "https://www.jesuits.global/saint-blessed/saint-francis-xavier/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 103,
+        "ordinal": 1,
+        "name": "Goa",
+        "lat": 15.5,
+        "lon": 73.83,
+        "certainty": "region"
+      },
+      {
+        "study_id": 103,
+        "ordinal": 2,
+        "name": "Malacca",
+        "lat": 2.2,
+        "lon": 102.25,
+        "certainty": "region"
+      },
+      {
+        "study_id": 103,
+        "ordinal": 3,
+        "name": "Kagoshima",
+        "lat": 31.6,
+        "lon": 130.56,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Romans 10:13-17"
+    ],
+    "related": [
+      102,
+      104
+    ]
+  },
+  {
+    "id": 109,
+    "module": 12,
+    "title": "Catholic missionary movements and colonial settings",
+    "year": 1565,
+    "era": 4,
+    "category": "Catholic missions",
+    "people": "Andres de Urdaneta; Augustinian missionaries; local communities",
+    "date_note": "AD 1565; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 109,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Augustinians accompanied the Legazpi expedition that established Spanish settlement in Cebu in 1565. Their work illustrates how missionary activity could occur alongside colonial administration. The account belongs to a specific Catholic order and a specific political setting, not to all mission work everywhere."
+      },
+      {
+        "study_id": 109,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "The order’s own history emphasizes its religious and cultural contributions. Ask separately how local communities responded and how civil power shaped religious change. Do not equate baptismal totals, imperial allegiance or church buildings with evidence of personal saving faith; Philippine lessons distinguish these questions more fully."
+      },
+      {
+        "study_id": 109,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 109,
+        "ordinal": 1,
+        "title": "Augustinians — Apostolic and cultural influence",
+        "url": "https://augustiniansphilippines.net/osa_resources/augustinians-in-the-philippines-half-a-millennia-of-apostolic-and-cultural-influence/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 109,
+        "ordinal": 1,
+        "name": "Cebu",
+        "lat": 10.3,
+        "lon": 123.9,
+        "certainty": "region"
+      },
+      {
+        "study_id": 109,
+        "ordinal": 2,
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "2 Corinthians 4:1-5"
+    ],
+    "related": [
+      15,
+      106,
+      107,
+      108
+    ]
+  },
+  {
+    "id": 104,
+    "module": 12,
+    "title": "Jesuit journeys in Asia: Xavier and Ricci",
+    "year": 1583,
+    "era": 4,
+    "category": "Jesuits",
+    "people": "Matteo Ricci; Michele Ruggieri; Francis Xavier",
+    "date_note": "AD 1583; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 104,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Matteo Ricci’s entry into China with Michele Ruggieri in 1583 belongs to a later stage of Jesuit work than Xavier’s journeys. Missionary activity involved learning languages, negotiating permission and encounters with established Asian cultures. Ricci is a distinct person with a distinct chronology."
+      },
+      {
+        "study_id": 104,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "A map of Goa, Macau and Beijing identifies related mission centres, not one continuous voyage by the same missionary. Institutional accounts emphasize particular achievements; assess them alongside the questions of audience, translation and accommodation. Cultural understanding does not make every religious adaptation consistent with Scripture."
+      },
+      {
+        "study_id": 104,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 104,
+        "ordinal": 1,
+        "title": "Society of Jesus Chinese Province — Jesuit China Mission",
+        "url": "https://www.amdgchinese.org/en/2012/12/14/the-jesuit-china-mission-a-brief-history-part-i-1552-1800/",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 104,
+        "ordinal": 1,
+        "name": "Goa",
+        "lat": 15.5,
+        "lon": 73.83,
+        "certainty": "region"
+      },
+      {
+        "study_id": 104,
+        "ordinal": 2,
+        "name": "Macau",
+        "lat": 22.2,
+        "lon": 113.54,
+        "certainty": "region"
+      },
+      {
+        "study_id": 104,
+        "ordinal": 3,
+        "name": "Beijing",
+        "lat": 39.9,
+        "lon": 116.4,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "1 Corinthians 9:19-23"
+    ],
+    "related": [
+      103
+    ]
   },
   {
     "id": 7,
@@ -895,7 +1556,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 8:36-38"
     ],
-    "related": []
+    "related": [
+      6,
+      8
+    ]
   },
   {
     "id": 12,
@@ -951,7 +1615,76 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 5:29"
     ],
-    "related": []
+    "related": [
+      11,
+      13
+    ]
+  },
+  {
+    "id": 110,
+    "module": 12,
+    "title": "Protestant missions before Carey: the Moravians",
+    "year": 1732,
+    "era": 5,
+    "category": "Protestant missions",
+    "people": "Leonhard Dober; David Nitschmann; Moravian communities",
+    "date_note": "AD 1732; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 110,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Moravian missionaries went to St Thomas in 1732, before Carey’s departure for India. Their ministry among enslaved Africans belongs to the broader Protestant missionary story. Historical accounts should include the people addressed and their conditions, not only the Europeans who travelled."
+      },
+      {
+        "study_id": 110,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Carey is important in Baptist mission history, but calling him the first missionary erases earlier work. Moravian institutional records are evidence for this mission and its dates. Study service, proclamation and the responsibilities of Christians toward oppressed neighbours without assuming every Moravian practice matches Baptist doctrine."
+      },
+      {
+        "study_id": 110,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 110,
+        "ordinal": 1,
+        "title": "Moravian Archives — Eastern West Indies finding aid",
+        "url": "https://www.moravianchurcharchives.org/wp-content/uploads/2020/03/EWI-finding-aid-web.pdf",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 110,
+        "ordinal": 1,
+        "name": "Herrnhut",
+        "lat": 51.02,
+        "lon": 14.74,
+        "certainty": "region"
+      },
+      {
+        "study_id": 110,
+        "ordinal": 2,
+        "name": "St Thomas",
+        "lat": 18.34,
+        "lon": -64.93,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 10:34-35"
+    ],
+    "related": [
+      111
+    ]
   },
   {
     "id": 19,
@@ -1007,7 +1740,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 17:11"
     ],
-    "related": []
+    "related": [
+      18,
+      20
+    ]
   },
   {
     "id": 8,
@@ -1063,7 +1799,146 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Matthew 28:18-20"
     ],
-    "related": []
+    "related": [
+      7,
+      9,
+      111
+    ]
+  },
+  {
+    "id": 111,
+    "module": 12,
+    "title": "William Carey and organized Baptist missions",
+    "year": 1793,
+    "era": 5,
+    "category": "Baptist missions",
+    "people": "William Carey; William Ward; Joshua and Hannah Marshman",
+    "date_note": "AD 1793; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "press",
+    "sections": [
+      {
+        "study_id": 111,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "The Baptist Missionary Society was formed in 1792, and Carey’s Indian ministry began in 1793. Work associated with Serampore later joined translation, education and Christian witness. The Carey Center’s account names colleagues, reminding the reader that this was cooperative work."
+      },
+      {
+        "study_id": 111,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "A mission’s founder narrative can obscure translators, local believers and other workers. Avoid treating Carey as the beginning of Christian witness in India or of all overseas mission. Distinguish the society’s formation, Carey’s arrival and the later Serampore work when reading dates and evaluating claims."
+      },
+      {
+        "study_id": 111,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 111,
+        "ordinal": 1,
+        "title": "William Carey University — Carey Center description",
+        "url": "https://careycenter.wmcarey.edu/description.htm",
+        "kind": "institutional",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 111,
+        "ordinal": 1,
+        "name": "Kettering",
+        "lat": 52.4,
+        "lon": -0.73,
+        "certainty": "region"
+      },
+      {
+        "study_id": 111,
+        "ordinal": 2,
+        "name": "Bengal",
+        "lat": 22.75,
+        "lon": 88.34,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "Acts 13:1-3"
+    ],
+    "related": [
+      8,
+      110,
+      112
+    ]
+  },
+  {
+    "id": 112,
+    "module": 12,
+    "title": "Adoniram and Ann Judson: Baptist mission in Burma",
+    "year": 1813,
+    "era": 5,
+    "category": "Baptist missions",
+    "people": "Adoniram Judson; Ann Hasseltine Judson",
+    "date_note": "AD 1813; chronological reference point.",
+    "application": "Fundamental Baptist application: the Great Commission requires gospel proclamation, believer baptism and teaching. Salvation is by grace through faith in Christ alone. Organization, learning and sacrifice cannot replace the gospel or make an institution the final authority over Scripture.",
+    "illustration": "ship",
+    "sections": [
+      {
+        "study_id": 112,
+        "ordinal": 1,
+        "heading": "Historical setting",
+        "body": "Adoniram and Ann Judson reached Rangoon in Burma in 1813 after their time in India. Their work is important in American Baptist mission history. Language learning and the establishment of a continuing mission distinguish sustained service from a brief exploratory visit."
+      },
+      {
+        "study_id": 112,
+        "ordinal": 2,
+        "heading": "Evidence and interpretation",
+        "body": "Read missionary biography with attention to the contributions of spouses and local believers. A date of arrival does not imply instant success, and later denominational growth should not be attributed to one person alone. Compare this Baptist example with Carey, Moravian and Catholic accounts without blurring their doctrinal differences."
+      },
+      {
+        "study_id": 112,
+        "ordinal": 3,
+        "heading": "Study and discussion",
+        "body": "Use the map to locate the named places and the timeline to compare this account with the surrounding movements. Identify the historical evidence, the institution’s own interpretation and the Baptist application. Explain one strength to learn from and one claim that requires testing against the KJV in context."
+      }
+    ],
+    "sources": [
+      {
+        "study_id": 112,
+        "ordinal": 1,
+        "title": "Boston University — Judson, Adoniram",
+        "url": "https://www.bu.edu/missiology/missionary-biography/i-k/judson-adoniram-1788-1850/",
+        "kind": "secondary",
+        "rights": "Original summary; source linked for verification, no source text or artwork reproduced."
+      }
+    ],
+    "locations": [
+      {
+        "study_id": 112,
+        "ordinal": 1,
+        "name": "Bengal",
+        "lat": 22.75,
+        "lon": 88.34,
+        "certainty": "region"
+      },
+      {
+        "study_id": 112,
+        "ordinal": 2,
+        "name": "Yangon",
+        "lat": 16.84,
+        "lon": 96.17,
+        "certainty": "region"
+      }
+    ],
+    "refs": [
+      "2 Timothy 2:1-2"
+    ],
+    "related": [
+      21,
+      111
+    ]
   },
   {
     "id": 20,
@@ -1119,7 +1994,10 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "2 Timothy 3:16-17"
     ],
-    "related": []
+    "related": [
+      19,
+      21
+    ]
   },
   {
     "id": 21,
@@ -1175,7 +2053,11 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 13:1-3"
     ],
-    "related": []
+    "related": [
+      20,
+      22,
+      112
+    ]
   },
   {
     "id": 22,
@@ -1231,6 +2113,8 @@ const FOT_HISTORICAL_STUDIES = [
     "refs": [
       "Acts 14:21-23"
     ],
-    "related": []
+    "related": [
+      21
+    ]
   }
 ];

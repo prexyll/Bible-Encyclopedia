@@ -13,7 +13,7 @@ function viewMap(el, [tab, id], options = {}) {
   let cur = Math.max(0, list.findIndex(e => e.id === id)), W = 0, H = 0, raf = 0, anim = 0;
   const head = e => options.title || (hist ? PHASES[e.g][0] : `${e.g + 1}. ${BSTORY[e.g].t}`);
   el.innerHTML = `<div class="mapp"><h1>${esc(options.title || ceb('Bible map'))}</h1>
-    <div class="mtop"><div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a></div>
+    <div class="mtop">${options.back ? `<a class="btn" href="${esc(options.back)}">Back to lesson</a>` : `<div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a></div>`}
       <select id="msel" aria-label="Choose an event">${[...new Set(list.map(e => e.g))].map(g => `<optgroup label="${esc(head(list.find(e => e.g === g)))}">${list.map((e, i) => e.g === g ? `<option value="${i}">${esc(e.t)} (${esc(e.y)})</option>` : '').join('')}</optgroup>`).join('')}</select></div>
     <div class="mgrid"><div class="mbox"><svg id="msvg" role="img" aria-label="Map"></svg><div class="seg mzoom"><button id="mo" aria-label="Zoom out">−</button><button id="mi" aria-label="Zoom in">+</button></div></div>
       <section id="minfo" aria-live="polite"></section></div>
@@ -85,7 +85,7 @@ function viewMap(el, [tab, id], options = {}) {
   ro.observe(box);
   // Session-only camera adapter. Normal map rendering and interaction stay unchanged.
   const releaseTeaching = typeof Teaching !== 'undefined' && teachingDesktopAvailable() ? Teaching.registerStateAdapter('map', {
-    capture: () => ({cur,camera:{...C},hash:`#/map/${hist ? 'history' : 'bible'}/${list[cur].id}`}),
+    capture: () => ({cur,camera:{...C},hash:options.hash || `#/map/${hist ? 'history' : 'bible'}/${list[cur].id}`}),
     restore: state => { show(state.cur,0); fly(state.camera,0); }
   }) : () => {};
   return () => { releaseTeaching(); ro.disconnect(); cancelAnimationFrame(anim); el.onclick = null; };

@@ -14,8 +14,8 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  const el={};
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid" aria-label="Study">/);
- for(const key of ['term','story','bc-ad','bible-history','church-history','word','lesson','reading','gospel','theo','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,11);
+ for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','word','lesson','reading','gospel','theo','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,12);
  assert.doesNotMatch(el.innerHTML,/class="cards"|class="seg wrap"/);
 });
 test('term detail uses category Back; term list uses Study Back; no duplicate tabs',()=>{

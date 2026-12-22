@@ -7,8 +7,8 @@ function historyIllustration(item) {
 }
 function viewHistoricalMap(el,item) {
  const places=Object.fromEntries(item.locations.map((p,i)=>[String(i),{n:p.name,now:p.name,land:'region',lat:p.lat,lon:p.lon,sure:p.certainty}]));
- const dispose=viewMap(el,[],{title:item.title+' — historical locations',places,events:[{id:String(item.id),g:0,t:item.title,y:item.date_note,p:Object.keys(places),j:false,x:'Approximate regional centres associated with this lesson. Markers are not a surveyed site or a reconstructed travel route.',r:item.refs.join('; '),src:item.sources.map(s=>s.title).join('; ')}]});
- el.insertAdjacentHTML('afterbegin','<div class="page wide">'+LessonView.crumb(historicalRoute(item),item.title)+'</div>');
+ const dispose=viewMap(el,[],{title:item.title+' — historical locations',back:historicalRoute(item),hash:historicalRoute(item)+'/map',places,events:[{id:String(item.id),g:0,t:item.title,y:item.date_note,p:Object.keys(places),j:false,x:'Approximate regional centres associated with this lesson. Markers are not a surveyed site or a reconstructed travel route.',r:item.refs.join('; '),src:item.sources.map(s=>s.title).join('; ')}]});
+
  return dispose;
 }
 function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {

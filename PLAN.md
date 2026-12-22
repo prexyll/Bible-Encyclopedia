@@ -1,3 +1,17 @@
+# Phase 12 completion — v151 review (2026-12-22)
+
+Twelve complete sourced missionary studies now cover Ignatius, the Society of
+Jesus, Xavier, Asian Jesuit centres, Magellan, Augustinians, Franciscans,
+Dominicans, Catholic missions, Moravian Protestant mission, Carey and Judson.
+Magellan is explicitly distinguished from the Jesuits and from Elcano’s completion
+of the circumnavigation. Catholic accounts are labelled institutional perspectives;
+the application retains the owner’s Fundamental Baptist doctrine. Shared timeline,
+filters, sorting, lessons, KJV passages, original labelled illustrations and the
+existing map engine serve both modules; source PDFs and copied artwork are absent.
+Schema-v8 adds these records and cross-phase study links without modifying existing
+v6 content. Offline desktop/portrait/landscape tests visited all 34 lessons and maps.
+Next: Phase 13, followed by the ongoing Phase 14 PDF integration task.
+
 # Phase 11 content completion — v150 review (2026-12-22)
 
 Completed the finite Phase 11 curriculum: 22 sourced three-section studies covering

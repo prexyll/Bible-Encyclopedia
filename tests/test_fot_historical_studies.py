@@ -28,3 +28,16 @@ class HistoricalStudyTests(unittest.TestCase):
     with closing(sqlite3.connect(path)) as db:
      db.execute(sql)
      with self.assertRaises(ValueError):history.render(db)
+
+ def test_all_additive_curricula_and_preserved_legacy(self):
+  with tempfile.TemporaryDirectory() as folder:
+   path=Path(folder)/'history.sqlite';self.fixture(path)
+   with closing(sqlite3.connect(path)) as db:
+    original=db.execute('SELECT * FROM church_event ORDER BY id').fetchall()
+    for version in (8,9):
+     seed=ROOT/f'tools/fot_history_v{version}.sql'
+     if not seed.exists():break
+     db.executescript(seed.read_text(encoding='utf-8-sig'));db.execute(f'PRAGMA user_version={version}')
+     history.validate(db);self.assertEqual(original,db.execute('SELECT * FROM church_event ORDER BY id').fetchall())
+    self.assertEqual(history.render(db),(ROOT/history.ASSET).read_bytes().replace(b'\r\n',b'\n'))
+    self.assertEqual(db.execute('SELECT count(*) FROM historical_related WHERE study_id=105 AND target_id=102').fetchone(),(1,))
