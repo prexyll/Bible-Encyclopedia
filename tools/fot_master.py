@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 23), "Expected FOT schema-v2 through v22 master")
+    audit.require(version in range(2, 24), "Expected FOT schema-v2 through v23 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -91,6 +91,9 @@ def validate(db, baseline=False):
     if version >= 14:
         from fot_lessons_v14 import validate as validate_lessons
         validate_lessons(db)
+    if version >= 23:
+        from fot_english_hymnal import validate as validate_hymnal
+        validate_hymnal(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -323,7 +326,12 @@ def export(master,dest,root):
             version = db.execute("PRAGMA user_version").fetchone()[0]
             manifest = {"baseline_commit":baseline,"schema_version":version,"mode":"structured SQL export","assets":[]}
             for path in source_paths(db):
-                raw = render_asset(db,path,fwd_back)
+                if version >= 23 and path == audit.HYMN_ASSET:
+                    # The legacy 12 title records stay in the master as history; the hymn tables are authoritative.
+                    from fot_english_hymnal import render as render_hymnal
+                    raw = render_hymnal(db)
+                else:
+                    raw = render_asset(db,path,fwd_back)
                 out = audit.safe_asset(stage,path)
                 out.parent.mkdir(parents=True,exist_ok=True)
                 out.write_bytes(raw)

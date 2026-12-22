@@ -132,6 +132,23 @@ def get_dataset(db, path, name):
     return values if header[0] == "array" else values[0]
 
 
+def validate_generated_hymnal(db, header):
+    """The schema-v23 export: complete public-domain English hymns with continuous numbers."""
+    require(header[:3] == (HYMN_ASSET, HYMN_DATASET, "array"), "English Hymnal dataset header mismatch")
+    rows = db.execute("SELECT ordinal,record_key,payload FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal",
+                      (HYMN_ASSET, HYMN_DATASET)).fetchall()
+    require(len(rows) == header[3] and [r[0] for r in rows] == list(range(len(rows))), "English Hymnal records are missing or out of order")
+    for i, (_, _, payload) in enumerate(rows, 1):
+        r = json.loads(payload)
+        require(isinstance(r, dict) and r.get("language") == "en" and r.get("number") == f"E{i:03}",
+                "English Hymnal language or catalog number mismatch")
+        require(r.get("rights") == "public-domain" and all(r.get(k) for k in ("title", "author", "source", "rightsNote", "refs", "category", "year")),
+                "English Hymnal source/rights metadata mismatch")
+        parts, order = r.get("parts"), r.get("order")
+        require(parts and order and all(kind in ("v", "c") and text.strip() for kind, text in parts)
+                and all(0 <= n < len(parts) for n in order), "Incomplete English hymn lyrics")
+
+
 def validate_inventory(db):
     """Accept the original inventory or its one reviewed metadata-only extension."""
     paths = [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser'")]
@@ -143,6 +160,9 @@ def validate_inventory(db):
                          (HYMN_ASSET, HYMN_DATASET)).fetchall()
     if HYMN_ASSET not in paths:
         require(not headers, "Hymnal dataset exists without its published asset")
+        return len(paths)
+    if len(headers) == 1 and headers[0][3] > 12:
+        validate_generated_hymnal(db, headers[0])
         return len(paths)
     require(headers == [(HYMN_ASSET, HYMN_DATASET, "array", 12)],
             "English Hymnal must contain exactly one 12-record title dataset")
