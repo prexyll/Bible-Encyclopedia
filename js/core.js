@@ -226,7 +226,7 @@ function versePanelNow(r) {
   const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
   const notes = (typeof PASSAGE_NOTES === 'undefined' ? [] : PASSAGE_NOTES).filter(n => { const x = parseRef(n.primary); return x && r.v && covers(x, r.b, r.c, r.v); });
   const noteTitle = {en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG];
-  const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p><p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
+  const noteHtml = notes.length ? langNote() + notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.explanation)}</p>${(n.sources||[]).length ? `<p class="hint">Source studies: ${n.sources.map(s=>`${esc(s.title)}${s.author ? ` — ${esc(s.author)}` : " — author not established"}, PDF pp. ${esc(s.pages)}`).join("; ")}. Original explanation checked against the linked KJV passages.</p>` : ""}<p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;

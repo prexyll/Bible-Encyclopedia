@@ -1,5 +1,5 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v152';
+const V = 'be-v153';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'manifest.webmanifest',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/gospel-harmony.css', 'css/reading-calendar.css',

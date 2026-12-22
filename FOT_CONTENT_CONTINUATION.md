@@ -1,3 +1,12 @@
+# Continuation status - v153 (2026-12-22)
+
+The historical export-repair entry below is retained as baseline evidence.
+Phases 11-13 now have 46 connected sourced studies; see FOT_HISTORY_CURRICULA.md.
+The schema-v10 master also holds the ongoing Phase 14 PDF-review ledger and ten
+existing-note enrichments. See PLAN.md and FOT_PHASE14_PDF_INTEGRATION.md for
+current completed/pending work. Older statements below that Phases 11-13 remain
+unimplemented are superseded. No push, main merge or deployment.
+
 # SQLite schema-v6 export integration — review increment
 
 Branch: codex/fot-content-continuation. Baseline: c598c5c.

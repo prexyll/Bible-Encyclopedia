@@ -51,7 +51,7 @@ def populate(db):
 
 def validate(db):
     if db.execute("PRAGMA user_version").fetchone()[0] not in (4,5,6,7,8,9,10):
-        raise ValueError("Expected schema-v4 through v6 master")
+        raise ValueError("Expected schema-v4 through v10 master")
     if db.execute("SELECT id FROM bc_ad_lesson ORDER BY id").fetchall() != [(i,) for i in range(1,10)]:
         raise ValueError("Expected nine BC/AD lessons")
     for table, minimum in [('bc_ad_section',3),('bc_ad_reference',1),('bc_ad_source',1),('bc_ad_chart',2)]:

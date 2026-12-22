@@ -54,7 +54,7 @@ def migrate(source: Path, destination: Path):
 
 def validate(db):
     if db.execute("PRAGMA user_version").fetchone()[0] not in (6,7,8,9,10):
-        raise ValueError("Expected schema-v6 database")
+        raise ValueError("Expected schema-v6 through v10 database")
     if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)] or db.execute("PRAGMA foreign_key_check").fetchall():
         raise ValueError("Invalid SQLite master")
     if db.execute("SELECT id FROM church_era ORDER BY id").fetchall() != [(i,) for i in range(1,6)]:

@@ -1,3 +1,16 @@
+# Phase 14 private PDF integration - v153 ongoing (2026-12-22)
+
+Finite content Phases 11-13 are implemented in commits 34358e0, d61be0c and
+5b9a985. Phase 14 remains ongoing. All four owner PDFs are available, inventoried
+and fully text-extracted (852 pages). Actual editorial screening covers 65 pages;
+787 pages remain pending in Bible Notes. Do not call extraction full editorial
+review or imply every source claim was adopted. Ten existing notes were enriched
+through schema-v10 with original explanations, KJV checks and exact source/page
+provenance. No duplicate lessons were added. Source originals/extractions remain
+private; the automatic inventory watcher discovers added or changed PDFs only.
+See PDF_CONTENT_PROGRESS.md and FOT_PHASE14_PDF_INTEGRATION.md for the page ledger,
+source decisions, author uncertainty, automation limitations and continuation.
+
 # Phase 13 completion — v152 review (2026-12-22)
 
 Twelve sourced lessons cover the precolonial setting, 1521 arrival, the recorded

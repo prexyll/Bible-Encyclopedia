@@ -165,7 +165,7 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
   search.addEventListener('input',()=>{page=0;draw();});
   category.addEventListener('change',()=>{page=0;draw();});sort.addEventListener('change',()=>{page=0;draw();});
   eraFilter.addEventListener('change',()=>{const era=eras.find(e=>String(e.id)===eraFilter.value);page=0;if(era){center=(era.start+(era.end||2000))/2;scale.value='all';}draw();});
-  scale.addEventListener('change',()=>{if(scale.value!=='all'&&center===1000)center=100;draw();});
+  scale.addEventListener('change',()=>{if(scale.value!=='all'){const focus=events.find(e=>e.id===selected)||ordered.find(e=>(!eraFilter.value||String(e.era)===eraFilter.value)&&(!category.value||(e.category||'History')===category.value));if(focus)center=focus.year;}page=0;draw();});
   el.querySelector('#church-prev').addEventListener('click',()=>{if(scale.value==='all')scale.value='500';center=Math.max(30,center-Number(scale.value)/2);draw();});
   el.querySelector('#church-next').addEventListener('click',()=>{if(scale.value==='all')scale.value='500';center=Math.min(2000,center+Number(scale.value)/2);draw();});
   draw();

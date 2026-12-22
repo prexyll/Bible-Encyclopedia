@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in (2, 3, 4, 5, 6, 7, 8, 9, 10), "Expected FOT schema-v2 through v6 master")
+    audit.require(version in (2, 3, 4, 5, 6, 7, 8, 9, 10), "Expected FOT schema-v2 through v10 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -82,6 +82,9 @@ def validate(db, baseline=False):
     if version >= 7:
         from fot_historical_studies import validate as validate_history
         validate_history(db)
+    if version >= 10:
+        from fot_pdf_review import validate as validate_pdf_review
+        validate_pdf_review(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
