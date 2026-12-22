@@ -253,3 +253,7 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .daniel-block.first{flex:7;border-top:4px solid #799f86}.daniel-block.middle{flex:62;border-top:4px solid #c4a05b}.daniel-block.last{flex:12;border-top:4px solid #b47770}
 .daniel-gap{display:flex;flex:10;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border:2px dashed var(--line);border-radius:7px;padding:6px}
 @media(max-width:650px){.daniel-illustration{flex-wrap:wrap}.daniel-block.first{flex:1 1 26%}.daniel-block.middle{flex:2 1 55%}.daniel-gap,.daniel-block.last{flex:1 1 40%}}
+
+.daniel-history-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:18px 0}
+.daniel-history-timeline>div{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 12px;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;background:var(--p2);min-height:95px}
+.daniel-history-timeline b{font-size:1.1em}.daniel-history-timeline span{font-size:.85em;line-height:1.4}
