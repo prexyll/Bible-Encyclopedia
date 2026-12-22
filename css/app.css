@@ -231,3 +231,17 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .calendar-workbench .result{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 @media(min-width:950px){.lesson-index{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 @media(max-width:600px){.section-panel{padding:12px 14px}.section-grid{gap:12px}.section-link .section-link-copy{font-size:inherit}}
+
+/* Compact searchable People and Places directory. */
+.name-directory{margin-top:16px}
+.name-controls{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(130px,1fr));gap:12px;align-items:end}
+.name-controls label{display:flex;flex-direction:column;gap:5px;font-size:.92em;color:var(--mut)}
+.name-controls input,.name-controls select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.name-controls input:focus-visible,.name-controls select:focus-visible,.name-entry:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.name-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none;min-width:0}
+.name-entry span{overflow-wrap:anywhere}.name-entry small{color:var(--mut);flex:none}
+.name-entry:hover{background:var(--p2);border-color:var(--gold)}
+.name-pages{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.name-pages button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.name-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.name-controls label:first-child{grid-column:1/-1}.name-grid{grid-template-columns:1fr}}
