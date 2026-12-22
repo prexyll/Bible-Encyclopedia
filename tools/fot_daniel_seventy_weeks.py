@@ -25,7 +25,7 @@ def build(source: Path, output: Path, asset: Path):
             lesson=db.execute("SELECT id,title,doctrine,summary,source_notes FROM daniel_seventy_weeks_lesson").fetchone()
             sections=db.execute("SELECT ordinal,heading,explanation,kjv_references FROM daniel_seventy_weeks_section ORDER BY ordinal").fetchall()
             timeline=db.execute("SELECT ordinal,label,chronology,kjv_references,certainty FROM daniel_seventy_weeks_timeline ORDER BY ordinal").fetchall()
-            if len(sections)!=10 or len(timeline)!=7: raise ValueError("Incomplete Daniel lesson")
+            if len(sections)!=11 or len(timeline)!=7: raise ValueError("Incomplete Daniel lesson")
             data={"id":lesson[0],"title":lesson[1],"doctrine":lesson[2],"summary":lesson[3],"notes":lesson[4],
                   "sections":[dict(zip(("ordinal","heading","explanation","refs"),r)) for r in sections],
                   "timeline":[dict(zip(("ordinal","label","chronology","refs","certainty"),r)) for r in timeline]}
