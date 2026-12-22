@@ -6,5 +6,5 @@ test('Hymnal has a visible primary navigation entry',()=>{
  assert.match(source,/const NAV = \[[^\]]*'hymnal'/);
  assert.match(source,/n === 'hymnal' \? 'Hymnal' : n === 'control' \? 'Presentation' : t\(n\)/);
  assert.match(source,/hymnal: \(el\) => viewFOTHymnal\(el\)/);
- assert.match(source,/hymnal: \(\) => \['hymnal'\]/);
+ assert.match(source,/hymnal: \(\) => \['hymnal', 'present'\]/);
 });

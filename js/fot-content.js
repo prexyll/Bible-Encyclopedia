@@ -1,0 +1,166 @@
+// Every kind of presentation content becomes the same list of slides here:
+// Select → build(request, language) → Preview → Schedule or Go Live. Source records are never changed.
+const FOTContent = (() => {
+  const EDITION = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
+  const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+
+  // ---------- lesson catalogue ----------
+  function catalog() {
+    const out = [];
+    const add = (group, id, title, make) => out.push({ group, id, title, make });
+    for (const l of typeof LESSONS !== 'undefined' ? LESSONS : []) add('Bible lessons', 'lesson:' + l[0], l[0] + '. ' + l[1], () => ({
+      title: l[1],
+      sections: [{ heading: l[1], text: l[7], refs: [] }, ...l[8].map(p => ({
+        heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — '))].join('\n'), refs: p[2] || [] }))],
+    }));
+    for (const r of typeof THEOLOGY !== 'undefined' ? THEOLOGY : []) add('Theology', 'theology:' + r.n, r.n + '. ' + r.t, () => ({
+      title: r.t,
+      sections: [{ heading: 'Definition', text: r.def, refs: r.main }, ...r.p.map(p => ({ heading: p[1], text: p[2], refs: p[3] })),
+        ...(r.ex ? [{ heading: 'Bible examples and history', text: r.ex, refs: [] }] : []),
+        ...r.x.map(x => ({ heading: 'Common misunderstanding', text: 'Wrong: ' + x[0] + '\nThe Bible: ' + x[1], refs: x[2] })),
+        { heading: 'Practical application', text: r.app, refs: [] }, { heading: 'Conclusion', text: r.end, refs: [] }].filter(s => s.text),
+    }));
+    for (const s of typeof FOT_COMPARATIVE !== 'undefined' ? FOT_COMPARATIVE.studies : []) add('Comparative Religion', 'comparative:' + s.slug, s.title, () => ({
+      title: s.title,
+      sections: [{ heading: 'Summary', text: s.summary, refs: [] }, ...s.points.map(p => ({ heading: p.heading, text: p.body, refs: p.refs || [] })),
+        ...s.comparison.map((c, i) => ({ heading: 'Comparison ' + (i + 1), text: 'Their teaching: ' + c.teaching + '\nBible position: ' + c.position, refs: c.refs || [] }))],
+    }));
+    const five = typeof FOT_GOSPEL_FIVE_THINGS !== 'undefined' ? FOT_GOSPEL_FIVE_THINGS : null;
+    const titled = list => (list || []).map(x => ({ heading: x.title, text: x.explanation, refs: split(x.refs) }));
+    if (five) add('Gospel Sharing', 'gospel:five', five.title, () => ({ title: five.title, sections: [...titled(five.sections), ...titled(five.sinTypes), ...titled(five.requirements)] }));
+    for (const road of typeof FOT_GOSPEL_ROADS !== 'undefined' ? FOT_GOSPEL_ROADS : []) add('Gospel Sharing', 'gospel:road-' + road.id, road.title, () => ({
+      title: road.title, sections: [{ heading: road.title, text: road.description, refs: [] }, ...titled(road.steps)] }));
+    const standards = typeof FOT_GOSPEL_STANDARDS !== 'undefined' ? FOT_GOSPEL_STANDARDS : null;
+    if (standards) add('Gospel Sharing', 'gospel:standards', standards.title, () => ({ title: standards.title, sections: [{ heading: standards.title, text: standards.intro, refs: [] }, ...titled(standards.sections)] }));
+    const daniel = typeof FOT_DANIEL_LESSON !== 'undefined' ? FOT_DANIEL_LESSON : null;
+    if (daniel) add('Bible lessons', 'daniel', daniel.title, () => ({ title: daniel.title, sections: [{ heading: 'Summary', text: daniel.summary, refs: [] }, ...daniel.sections.map(x => ({ heading: x.heading, text: x.explanation, refs: split(x.refs) }))] }));
+    for (const n of typeof PASSAGE_NOTES !== 'undefined' ? PASSAGE_NOTES : []) if (n.sources?.length) add('Bible Notes', 'note:' + n.id, n.title + ' · ' + n.primary, () => ({
+      title: n.title, sections: [{ heading: n.title, text: n.explanation, refs: [n.primary] },
+        ...(n.related?.length ? [{ heading: 'Related Scripture', text: '', refs: n.related }] : [])],
+    }));
+    return out;
+  }
+  const split = refs => (Array.isArray(refs) ? refs : String(refs || '').split(';')).map(clean).filter(Boolean);
+  const lesson = id => catalog().find(x => x.id === id);
+
+  // ---------- Scripture: always an approved edition, never translated ----------
+  async function scripture(ref, lang, only) {
+    const ed = EDITION[lang] || 'KJV';
+    const book = await loadBook(ed, ref.b);
+    const list = [];
+    for (let c = ref.c; c <= ref.c2; c++) {
+      const chapter = book[c - 1];
+      if (!chapter) throw Error('That chapter does not exist.');
+      const first = c === ref.c ? ref.v || 1 : 1, last = c === ref.c2 ? (ref.v2 || chapter.length) : chapter.length;
+      if (first > chapter.length || last > chapter.length || last < first) throw Error('Verse is outside this chapter.');
+      for (let v = first; v <= last; v++) {
+        if (only && !only.includes(c * 1000 + v)) continue;
+        if (!chapter[v - 1]) throw Error(`${bookName(ref.b, ed)} ${c}:${v} is not available in ${ed}.`);
+        list.push({ c, v, text: chapter[v - 1] });
+      }
+    }
+    if (!list.length) throw Error('Select at least one verse.');
+    const slides = [];
+    let batch = [];
+    const size = x => Math.ceil((x.text.length + 6) / FOTSlides.CHARS);
+    const flush = () => {
+      if (!batch.length) return;
+      const a = batch[0], z = batch[batch.length - 1];
+      const range = a.c === z.c ? a.c + ':' + a.v + (z.v !== a.v ? '-' + z.v : '') : `${a.c}:${a.v}-${z.c}:${z.v}`;
+      const heading = `${bookName(ref.b, ed)} ${range} · ${ed}`;
+      const body = batch.map(x => `${x.c === a.c ? x.v : x.c + ':' + x.v} ${x.text}`).join('\n');
+      for (const page of FOTSlides.paginate(body, { lines: FOTSlides.LINES })) slides.push({ kind: 'scripture', heading, body: page, lang });
+      batch = [];
+    };
+    for (const x of list) {
+      if (batch.length && batch.reduce((n, y) => n + size(y), 0) + size(x) > FOTSlides.LINES) flush();
+      batch.push(x);
+    }
+    flush();
+    return slides;
+  }
+
+  // ---------- hymns: original words only, original order, never translated ----------
+  function hymnParts(hymn) {
+    if (hymn.order) return hymn.order.map(i => ({ kind: hymn.parts[i][0] === 'c' ? 'chorus' : 'verse', text: hymn.parts[i][1] }));
+    return hymn.parts.map(p => ({ kind: p.kind, text: p.text }));
+  }
+  function hymnSlides(hymn, lang) {
+    const footer = [hymn.number, hymn.title].filter(Boolean).join(' · ');
+    const slides = [{ kind: 'hymn', heading: hymn.title, body: hymn.number ? 'Hymn ' + hymn.number : '', lang }];
+    let verse = 0;
+    for (const part of hymnParts(hymn)) {
+      const label = part.label || (part.kind === 'chorus' ? 'Chorus' : part.kind === 'other' ? '' : 'Verse ' + (++verse));
+      for (const page of FOTSlides.paginate(part.text)) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
+    }
+    return slides;
+  }
+  // The private Cebuano records keep their source text; only explicit markers are labelled.
+  function privateHymn(record) {
+    const blocks = String(record.raw_body).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    const parts = [];
+    for (const body of blocks) {
+      const first = body.split('\n')[0].trim();
+      if (/^(?:words by|music by|lyrics by|author|composer|text by|tune by)\s*:/i.test(first)) continue;
+      const stanza = /^(\d{1,2})\s*[.)]\s+/.exec(first);
+      const chorus = /^(?:coro|chorus|refrain)(?:\s*\([^\n]*\))?\s*:/i.test(first);
+      parts.push({ kind: chorus ? 'chorus' : stanza ? 'verse' : 'other', label: stanza ? 'Stanza ' + stanza[1] : chorus ? 'Chorus / Refrain' : 'Part ' + (parts.length + 1), text: body });
+    }
+    return { number: String(record.number), title: record.title, parts };
+  }
+
+  // ---------- translated text ----------
+  async function translated(source, lang, from, statuses) {
+    const r = await FOTTranslate.translate(source, lang, from);
+    statuses.push(r.status);
+    return r;
+  }
+  function textSlides(heading, result, lang, source, footer) {
+    const shown = result.body.status === 'unavailable' || result.body.status === 'original' ? source.from : lang;
+    return FOTSlides.paginate(result.body.text).map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
+  }
+
+  // request: {type, ...source reference}. ctx: {hymn(collection,number), media(id)}
+  async function build(request, lang, ctx = {}) {
+    const statuses = [];
+    let slides = [];
+    const from = request.from || 'en';
+    if (request.type === 'bible') slides = await scripture(request.ref, lang, request.verses);
+    else if (request.type === 'lesson') {
+      const entry = lesson(request.id);
+      if (!entry) throw Error('This lesson is no longer available.');
+      const doc = entry.make();
+      const title = await translated(doc.title, lang, 'en', statuses);
+      slides.push({ kind: 'title', heading: title.text, body: '', lang, source: doc.title, from: 'en', status: title.status });
+      const chosen = request.sections ? doc.sections.filter((_, i) => request.sections.includes(i)) : doc.sections;
+      if (!chosen.length) throw Error('Select at least one lesson section.');
+      for (const s of chosen) {
+        const heading = await translated(s.heading, lang, 'en', statuses);
+        if (s.text) slides.push(...textSlides(heading, { body: await translated(s.text, lang, 'en', statuses) }, lang, { body: s.text, from: 'en' }, title.text));
+        for (const text of s.refs) {
+          const ref = parseRef(text);
+          if (ref?.b && ref.c) slides.push(...await scripture(ref, lang));
+        }
+      }
+    } else if (request.type === 'text') {
+      const title = request.title ? await translated(request.title, lang, from, statuses) : { text: '', status: 'original' };
+      const body = await translated(request.body, lang, from, statuses);
+      slides = textSlides(title, { body }, lang, { body: request.body, from });
+      if (!slides.length) throw Error('Type the text to present.');
+    } else if (request.type === 'hymn') {
+      const hymn = request.hymn || ctx.hymn?.(request.collection, request.number);
+      if (!hymn) throw Error(request.collection === 'ceb' ? 'Unlock the Cebuano Hymnal to show this hymn.' : 'This hymn is not available.');
+      slides = hymnSlides(hymn, request.collection || hymn.language || 'en');
+    } else if (request.type === 'photo' || request.type === 'media') {
+      if (request.url) slides = [{ kind: 'youtube', heading: request.title, url: request.url, lang }];
+      else {
+        const blob = await ctx.media?.(request.mediaId);
+        if (!blob) throw Error('This file is not stored on this computer any more. Choose it again.');
+        slides = [{ kind: request.kind || 'photo', heading: request.title, blob, mediaId: request.mediaId, lang }];
+      }
+    } else throw Error('Unknown content.');
+    return { slides, status: FOTTranslate.worst(statuses) };
+  }
+  return Object.freeze({ catalog, lesson, scripture, hymnSlides, hymnParts, privateHymn, build, EDITION });
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = FOTContent;

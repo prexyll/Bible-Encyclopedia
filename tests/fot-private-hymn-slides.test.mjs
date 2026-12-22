@@ -52,12 +52,12 @@ test('special chorus instructions are retained without automatic rearrangement',
 });
 test('private hymn presentation is user initiated and loaded lazily',()=>{
  const app=read('js/fot-hymnal-app.js');
- assert.match(app,/privatePresent\.onclick=/);
+ assert.match(app,/button\('Present Hymn'|mounted = FOTHymnalView\.mount\(stage, [^\n]*present \}\)/);
  assert.match(app,/Presentation\.presentDeck\(deck\)/);
  assert.match(app,/\+\+launchRevision/);
- assert.match(app,/if\(privatePresentation&&typeof Presentation/);
- assert.match(app,/FOTHymnCrypto\.decrypt\(envelope,secret\)/);
- assert.match(app,/lock\.onclick=/);
+ assert.match(app,/if \(privatePresentation && typeof Presentation/);
+ assert.match(app,/deck\.onLock = \(\) => vault\.lock\('user'\)/);
+ assert.match(app,/vault\.lock\('leave'\)/);
  const before=read('index.html').split('<template id="later">')[0];
  assert.doesNotMatch(before,/fot-private-hymn-slides/);
 });

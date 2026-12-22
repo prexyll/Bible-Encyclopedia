@@ -6,11 +6,16 @@ const FOTHymnSlides = (() => {
     const title = hymn.number + ' · ' + hymn.title;
     const slides = [PresentationSlides.opening('title',title,'hymn-title')];
     let ordinal=0;
-    for(const verse of hymn.verses||[]){
+    // A collection record lists its unique parts once and the singing order separately.
+    (hymn.order||[]).forEach((i,position)=>{
+      const [kind,words]=hymn.parts[i];
+      slides.push(...PresentationSlides.text(kind==='c'?'Chorus':'Verse '+(++ordinal),words,'hymn-part-'+position,{split:false}));
+    });
+    for(const verse of hymn.order?.length?[]:hymn.verses||[]){
       if(!verse.trim())continue;
       slides.push(...PresentationSlides.text('Verse '+(++ordinal),verse,'hymn-verse-'+ordinal,{split:false}));
     }
-    if(hymn.chorus?.trim())
+    if(!hymn.order?.length&&hymn.chorus?.trim())
       slides.push(...PresentationSlides.text('Chorus',hymn.chorus,'hymn-chorus',{split:false}));
     return slides.length>1?{title,slides}:null;
   }

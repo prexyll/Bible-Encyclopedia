@@ -138,8 +138,13 @@ def validate_generated_hymnal(db, header):
     rows = db.execute("SELECT ordinal,record_key,payload FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal",
                       (HYMN_ASSET, HYMN_DATASET)).fetchall()
     require(len(rows) == header[3] and [r[0] for r in rows] == list(range(len(rows))), "English Hymnal records are missing or out of order")
+    fields = {"language", "number", "title", "author", "year", "category", "refs", "refsBy",
+              "source", "rights", "rightsNote", "textCheck", "parts", "order"}
+    titles = [str(json.loads(row[2]).get("title", "")).casefold() for row in rows]
+    require(len(set(titles)) == len(titles), "Duplicate English hymn titles")
     for i, (_, _, payload) in enumerate(rows, 1):
         r = json.loads(payload)
+        require(isinstance(r, dict) and set(r) == fields, "Unexpected English Hymnal record fields")
         require(isinstance(r, dict) and r.get("language") == "en" and r.get("number") == f"E{i:03}",
                 "English Hymnal language or catalog number mismatch")
         require(r.get("rights") == "public-domain" and all(r.get(k) for k in ("title", "author", "source", "rightsNote", "refs", "category", "year")),

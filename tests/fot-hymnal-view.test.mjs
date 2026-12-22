@@ -9,9 +9,9 @@ test('hymnal review is isolated from live shell',()=>{
 });
 test('hymnal reader uses textContent rather than inserting lyrics as HTML',()=>{
   const source=read('js/fot-hymnal-view.js');
-  assert.match(source,/p\.textContent=parts\[index\]\.text/);
-  assert.match(source,/search\.oninput=filter/);
-  assert.match(source,/previous\.onclick=/);
-  assert.match(source,/next\.onclick=/);
+  assert.match(source,/section\.append\(el\('p', '', part\.text\)\)/);
+  assert.match(source,/search\.oninput = /);
+  assert.match(source,/button\('← Previous'/);
+  assert.match(source,/button\('Next →'/);
   assert.doesNotMatch(source,/innerHTML/);
 });

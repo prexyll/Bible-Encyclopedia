@@ -1,0 +1,176 @@
+// Browser checks for the Control Center, the projector window and the Hymnal, opened from file://.
+// Run: node tests/fot-presentation-browser.mjs   (needs Chrome; screenshots go to screenshots/)
+// The Cebuano checks use made-up words and a random one-time passphrase, served from 127.0.0.1.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { createRequire } from 'node:module';
+import { launch, REPO } from './cdp-support.mjs';
+
+const out = path.join(REPO, 'screenshots');
+fs.mkdirSync(out, { recursive: true });
+const temp = fs.mkdtempSync(path.join(out, 'files-'));
+const HELPERS = `
+  window.q = s => document.querySelector(s);
+  window.all = s => [...document.querySelectorAll(s)];
+  window.btn = t => all('#view button').find(x => x.textContent.trim() === t);
+  window.wait = ms => new Promise(r => setTimeout(r, ms));
+  window.set = (el, v, type = 'input') => { el.value = v; el.dispatchEvent(new Event(type, { bubbles: true })); if (type === 'input') el.dispatchEvent(new Event('change', { bubbles: true })); };
+  window.text = s => (q(s)?.innerText || '').replace(/\\s+/g, ' ');
+  window.preview = () => text('.fot-preview .fot-main');
+  window.live = () => text('.fot-live-panel .fot-main');
+  window.until = async fn => { for (let i = 0; i < 80; i++) { if (fn()) return true; await wait(100); } throw Error('timed out: ' + fn); };
+  1`;
+
+// A small gradient photo and a half-second silent sound file.
+function png(w, h) {
+  const rows = [];
+  for (let y = 0; y < h; y++) { rows.push(0); for (let x = 0; x < w; x++) rows.push(x * 255 / w | 0, y * 255 / h | 0, 140); }
+  const chunk = (type, data) => { const body = Buffer.concat([Buffer.from(type), data]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(data.length); c.writeUInt32BE(zlib.crc32(body)); return Buffer.concat([n, body, c]); };
+  const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head.set([8, 2], 8);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(Buffer.from(rows))), chunk('IEND', Buffer.alloc(0))]);
+}
+function wav() {
+  const data = 4000, b = Buffer.alloc(44 + data, 128);
+  b.write('RIFF'); b.writeUInt32LE(36 + data, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(8000, 24); b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(data, 40);
+  return b;
+}
+fs.writeFileSync(path.join(temp, 'photo.png'), png(640, 360));
+fs.writeFileSync(path.join(temp, 'sound.wav'), wav());
+
+const browser = await launch({ width: 1366, height: 650 });
+const page = browser.page;
+let server;
+try {
+  const run = (code, p = page) => p.eval(`(async()=>{${code}})()`);
+  const open = async hash => { await page.goto(hash); await page.eval(HELPERS); await run(`await until(() => q('#view .fot-cc, #view .fot-hymnal'))`); };
+  const noScroll = async label => assert.deepEqual(await run(`const v=q('#view'); return [v.scrollHeight-v.clientHeight, v.scrollWidth-v.clientWidth, document.documentElement.scrollHeight-innerHeight]`), [0, 0, 0], 'page scroll at ' + label);
+
+  // ---------- Control Center ----------
+  await open('#/control');
+  await run(`localStorage.clear()`);
+  await run(`await until(() => preview().includes('John 3:16'))`);
+  const logo = await run(`return live()`);
+
+  // Lessons: every group previews; language switching never touches Live.
+  await run(`q('.fot-tabs [data-tab=lesson]').click(); q('.fot-result').click(); await until(() => preview().includes('Why We Can Trust'))`);
+  const groups = await run(`const s=q('.fot-library-body select'); const seen=[]; for (const o of [...s.options].slice(1)) { set(s,o.value,'change'); const r=q('.fot-result'); const name=r.textContent.replace(/^\\d+\\. /,'').split(' · ')[0].slice(0,12); r.click(); await until(() => preview().includes(name)); seen.push(o.value) } set(s,'','change'); q('.fot-result').click(); await wait(300); return seen`);
+  assert.deepEqual(groups.sort(), ['Bible Notes', 'Bible lessons', 'Comparative Religion', 'Gospel Sharing', 'Theology']);
+  await run(`btn('Add to Schedule').click()`);
+  for (const lang of ['tl', 'ceb', 'en']) await run(`set(q('.fot-lang select'),'${lang}','change'); await wait(500); if (!preview()) throw Error('lesson preview lost')`);
+  assert.equal(await run(`return live()`), logo, 'selecting and switching language left Live alone');
+
+  // Bible: typed reference, three editions, typeable boxes, bad input.
+  await run(`q('.fot-tabs [data-tab=bible]').click(); set(q('.fot-bible-form>input'),'Psalm 23'); btn('Load reference').click(); await until(() => preview().includes('Psalms 23'))`);
+  for (const [lang, edition] of [['tl', 'ADB'], ['ceb', 'BUGNA'], ['en', 'KJV']]) await run(`set(q('.fot-lang select'),'${lang}','change'); await until(() => preview().includes('${edition}'))`);
+  await run(`set(q('.fot-bible-form>input'),'John 99'); btn('Load reference').click(); await until(() => text('.fot-note').includes('valid reference'))`);
+  await run(`const boxes=all('.fot-combo input'); const type=(el,v)=>{el.focus(); set(el,v); el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}; type(boxes[0],'rom'); type(boxes[1],'8'); await until(() => preview().includes('Romans 8')); type(boxes[2],'28'); await until(() => preview().includes('Romans 8:28'))`);
+
+  // Hymn (never translated), typed text, manual hymn, photo and sound.
+  await run(`q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-library-body input[type=search]'),'amazing grace'); q('.fot-result').click(); await until(() => preview().includes('Amazing Grace')); btn('Add to Schedule').click()`);
+  await run(`set(q('.fot-lang select'),'tl','change'); await wait(400); if (!preview().includes('Amazing Grace') || !text('.fot-library-body').includes('never translated')) throw Error('hymn language'); set(q('.fot-lang select'),'en','change')`);
+  await run(`q('.fot-manual').open=true; set(q('[aria-label="Content title"]'),'Service song'); btn('Add Verse').click(); set(q('[aria-label="verse 1"]'),'First test stanza'); btn('Add Chorus').click(); set(q('[aria-label="chorus 2"]'),'Test response'); btn('Preview this hymn').click(); await until(() => preview().includes('Service song')); q('.fot-preview .fot-row button[title="Next preview slide"]').click(); if (!preview().includes('First test stanza')) throw Error('verse'); btn('Add to Schedule').click()`);
+  await run(`q('.fot-tabs [data-tab=text]').click(); set(q('.fot-library-body input'),'Welcome'); set(q('.fot-library-body textarea'),'Welcome to our worship service.'); btn('Preview text').click(); await until(() => preview().includes('worship service')); btn('Add to Schedule').click(); set(q('.fot-lang select'),'tl','change'); await wait(400); btn('Edit translation').click(); set(q('.fot-translation textarea'),'Maligayang pagdating.'); btn('Save translation').click(); await until(() => preview().includes('Maligayang pagdating')); set(q('.fot-lang select'),'en','change'); await until(() => preview().includes('worship service'))`);
+  await run(`q('.fot-tabs [data-tab=media]').click()`);
+  await page.files('.fot-library-body input[type=file]', [path.join(temp, 'sound.wav')]);
+  await run(`await until(() => q('.fot-preview audio')); btn('Add to Schedule').click()`);
+  await run(`q('.fot-tabs [data-tab=photo]').click()`);
+  await page.files('.fot-library-body input[type=file]', [path.join(temp, 'photo.png')]);
+  await run(`await until(() => q('.fot-preview img.fot-media-fill')?.naturalWidth === 640); btn('Add to Schedule').click()`);
+
+  // Schedule: preview on click, reorder, edit, save, reopen, navigation.
+  assert.equal(await run(`return all('.fot-item').length`), 6);
+  await run(`all('.fot-item')[0].click(); await wait(600); all('.fot-item-tools')[0].children[1].click()`);
+  assert.equal(await run(`return live()`), logo, 'schedule clicks left Live alone');
+  const order = await run(`return all('.fot-item b').map(x=>x.textContent)`);
+  await run(`set(q('[aria-label="Schedule name"]'),'Sunday'); btn('Save').click(); btn('Clear').click(); await wait(200); set(q('[aria-label="Saved schedules"]'),'Sunday','change'); btn('Open').click(); location.hash='#/time'; await wait(600); location.hash='#/control'; await until(() => q('.fot-item'))`);
+  assert.deepEqual(await run(`return all('.fot-item b').map(x=>x.textContent)`), order);
+  await run(`all('.fot-item-tools')[0].children[2].click(); await until(() => btn('Update schedule item') && !btn('Update schedule item').disabled); btn('Update schedule item').click()`);
+  assert.equal(await run(`return all('.fot-item').length`), 6);
+
+  // Projector window: separate, content only.
+  await run(`btn('Open Live Window').click(); await until(() => text('.fot-live-panel .fot-badge').includes('Connected') && !text('.fot-live-panel .fot-badge').includes('Not'))`);
+  const target = (await browser.targets()).find(t => t.url.includes('fot-live.html'));
+  const output = await browser.attach(target.targetId);
+  const shown = () => output.eval(`(()=>({words:document.querySelector('.fot-main').innerText.replace(/\\s+/g,' '),alert:document.querySelector('.fot-alert').hidden?'':document.querySelector('.fot-alert').textContent,black:!document.querySelector('.fot-black').hidden,controls:/Schedule|Preview|Go Live/.test(document.body.innerText)}))()`);
+  await run(`all('.fot-item b').find(x=>x.textContent==='Welcome').closest('button').click(); await until(() => preview().includes('worship service')); btn('Go Live').click(); set(q('[aria-label="Announcement for the lower third"]'),'Potluck after the service'); btn('Alert / Announcement').click(); await wait(700)`);
+  let now = await shown();
+  assert.match(now.words, /worship service/); assert.equal(now.alert, 'Potluck after the service'); assert.equal(now.controls, false);
+  await output.size(1280, 720); await browser.sleep(300); await output.shot(path.join(out, 'live-window.png'));
+  await run(`btn('Black Screen').click(); await wait(300)`); assert.equal((await shown()).black, true);
+  await run(`btn('Black Screen').click(); btn('Clear Alert').click(); btn('Happy Birthday').click(); await wait(300)`);
+  now = await shown(); assert.equal(now.words, 'Happy Birthday'); assert.equal(now.alert, ''); assert.equal(now.black, false);
+  await run(`set(q('[aria-label="Custom standby message"]'),'Service starts at 9'); btn('Custom Standby').click(); await wait(300)`);
+  assert.equal((await shown()).words, 'Service starts at 9');
+
+  // Window sizes: nothing scrolls, nothing is clipped.
+  await run(`btn('Go Live').click(); q('.fot-tabs [data-tab=bible]').click(); await wait(600)`);
+  for (const [w, h] of [[1920, 960], [1536, 730], [1366, 650], [1280, 600], [1024, 640]]) {
+    await page.size(w, h); await browser.sleep(500);
+    await noScroll(w + 'x' + h);
+    assert.deepEqual(await run(`return all('.fot-panel').filter(p => p.scrollHeight - p.clientHeight > 1).map(p => p.className)`), [], 'clipped panel at ' + w + 'x' + h);
+    await page.shot(path.join(out, `control-${w}x${h}.png`));
+  }
+
+  // ---------- Hymnal ----------
+  await page.size(1366, 700);
+  await open('#/hymnal');
+  await run(`if (q('.fot-hymn-count').textContent !== '292 hymns' || all('.fot-hymn-row').length !== 25) throw Error('list')`);
+  await page.shot(path.join(out, 'hymnal-list.png'));
+  await run(`btn('Next page →').click(); if (!text('.fot-hymn-pager').includes('Page 2 of 12')) throw Error('pages'); set(q('.fot-hymn-tools input'),'wretch like me'); if (q('.fot-hymn-count').textContent !== '1 hymn') throw Error('lyric search'); q('.fot-hymn-row').click(); if (all('.fot-hymn-part').length < 3) throw Error('lyrics')`);
+  await page.shot(path.join(out, 'hymnal-hymn.png'));
+  await run(`btn('Present Hymn').click(); await until(() => !q('#presentation-overlay').hidden); q('[data-present-next]').click(); if (q('#presentation-paper').translate) throw Error('browser translation allowed'); q('[data-present-close]').click(); btn('Back to hymn list').click()`);
+  for (const theme of [0, 1, 2, 3, 4]) {
+    await run(`all('#theme-menu button')[${theme}].click(); await wait(200)`);
+    await noScrollAcross();
+    await page.shot(path.join(out, `hymnal-theme-${theme}.png`));
+  }
+  async function noScrollAcross() { assert.equal(await run(`const v=q('#view'); return v.scrollWidth - v.clientWidth`), 0, 'sideways scroll'); }
+  await page.size(390, 800, true); await browser.sleep(400); await noScrollAcross(); await page.shot(path.join(out, 'hymnal-mobile.png'));
+  await page.size(1366, 700);
+
+  // ---------- private Cebuano collection, with made-up words ----------
+  const FOTHymnCrypto = createRequire(import.meta.url)('../js/fot-hymn-crypto.js');
+  const pass = crypto.randomBytes(12).toString('hex');
+  const records = Array.from({ length: 254 }, (_, i) => ({ language: 'ceb', number: String(i + 1), title: 'Sulayan ' + (i + 1), raw_body: `1. PRIVATE-MARKER ${i + 1}\n\nCoro:\nkoro sa sulay` }));
+  const hosted = JSON.stringify(await FOTHymnCrypto.encrypt(records, pass));
+  let requests = 0;
+  const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+  server = http.createServer((req, res) => {
+    const name = decodeURIComponent(req.url.split('?')[0]);
+    if (name === '/data/private/fot-cebuano-encrypted.json') { requests++; res.writeHead(200, { 'content-type': 'application/json' }); return res.end(hosted); }
+    const file = path.join(REPO, name === '/' ? 'index.html' : name);
+    if (!file.startsWith(path.resolve(REPO) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
+  });
+  await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+  await page.eval(`location.href='http://127.0.0.1:${server.address().port}/index.html#/hymnal'; 1`);
+  await browser.sleep(1500); await page.eval(HELPERS); await run(`await until(() => q('.fot-hymnal'))`);
+  const unlock = field => run(`set(q('[aria-label="Cebuano hymnal password"]'),${JSON.stringify(field)}); btn('Unlock Cebuano').click()`);
+  await run(`btn('Cebuano / Bisaya').click()`);
+  assert.equal(requests, 0, 'the package is not fetched before unlock');
+  await unlock('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-status').includes('Unlock failed'))`);
+  await unlock(pass); await run(`await until(() => btn('Lock Cebuano'))`);
+  await run(`q('.fot-hymn-row').click(); btn('Present Hymn').click(); await until(() => !q('#presentation-overlay').hidden); q('[data-present-lock-hymn]').click(); await until(() => q('#presentation-overlay').hidden)`);
+  assert.equal(await run(`return document.body.textContent.includes('PRIVATE-MARKER')`), false, 'locking removes the words');
+  const hide = `Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'}); document.dispatchEvent(new Event('visibilitychange')); delete document.visibilityState;`;
+  await run(`location.hash='#/control'; await until(() => q('.fot-cc')); localStorage.clear(); q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-lang select'),'ceb','change')`);
+  await unlock(pass); await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); btn('Go Live').click()`);
+  assert.equal(await run(`return /PRIVATE-MARKER|Sulayan/.test(JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href)`), false, 'nothing private is stored');
+  await run(`${hide} await wait(300)`);
+  assert.equal(await run(`return preview()`), '', 'hiding clears Preview');
+  assert.match(await run(`return text('.fot-item')`), /Cebuano hymn #1 \(locked\)/);
+  await unlock(pass); await run(`await until(() => btn('Lock Cebuano')); btn('Lock Cebuano').click(); await wait(300)`);
+  assert.equal(await run(`return live()`), logo, 'Lock removes the private slide from Live');
+
+  assert.deepEqual(browser.errors, []);
+  console.log('PASS Control Center, projector window, Hymnal and private Cebuano checks. Screenshots in screenshots/.');
+} finally {
+  server?.close();
+  await browser.close();
+  fs.rmSync(temp, { recursive: true, force: true });
+}

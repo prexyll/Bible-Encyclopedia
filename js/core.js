@@ -104,8 +104,15 @@ const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); r
 
 // ---------- Large files loaded after the first page (SPEED.md) ----------
 // The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
-const LATER = { bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-control-center.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
+const LATER = { bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-show.js', 'js/fot-control-center.js'], present: ['js/fot-slides.js', 'js/fot-translate.js', 'js/fot-content.js', 'js/fot-hymn-vault.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
 const laterDone = new Set(), laterWait = {};
+// Styles for a later page, added when it first opens so the first page stays small.
+function loadStyle(name) {
+  if (document.querySelector(`link[href^="css/${name}.css"]`)) return;
+  const link = document.createElement('link'); link.rel = 'stylesheet';
+  link.href = document.querySelector('link[href^="css/app.css"]').getAttribute('href').replace('app', name);
+  document.head.append(link);
+}
 function loadLaterFile(f) {
   return laterWait[f] ||= new Promise((ok, bad) => {
     const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?')), s = document.createElement('script');

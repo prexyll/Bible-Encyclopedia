@@ -1,0 +1,32 @@
+/* Hymnal page. Uses the theme colours, so it follows all five themes. */
+body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-box}
+.fot-hymnal [hidden]{display:none!important}
+.fot-hymnal :is(input,select){padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;max-width:100%;min-width:0}
+.fot-hymnal button:not(.fot-hymn-row){cursor:pointer;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--p2);color:var(--ink);font:inherit}
+.fot-hymnal button:disabled{cursor:not-allowed;opacity:.45}
+.fot-hymnal :is(button,input,select,a):focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fot-hymn-tabs{display:flex;gap:6px;margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.fot-hymnal .fot-hymn-tabs [aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:700}
+.fot-hymn-lock{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fot-hymn-lock p{flex-basis:100%;margin:0}
+.fot-hymn-status{color:var(--gold);min-height:1.2em;margin:6px 0}
+.fot-hymn-tools{display:flex;flex-wrap:wrap;gap:8px}
+.fot-hymn-tools input{flex:1 1 220px}
+.fot-hymn-count{opacity:.8;margin:8px 0}
+.fot-hymn-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fot-hymn-row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.fot-hymn-row:hover{background:var(--panel)}
+.fot-hymn-number{flex:none;min-width:3.6em;font-weight:700;color:var(--gold)}
+.fot-hymn-name{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.fot-hymn-name small{opacity:.75}
+.fot-hymn-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fot-hymn-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fot-hymnal button.fot-hymn-present{margin-left:auto;background:var(--gold);color:var(--bg);font-weight:700}
+.fot-hymn-meta,.fot-hymn-refs{margin:4px 0}
+.fot-hymn-words{margin:18px 0}
+.fot-hymn-part{margin:0 0 18px}
+.fot-hymn-part h3{margin:0 0 4px;font-size:.9em;color:var(--gold)}
+.fot-hymn-part p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15em;line-height:1.55}
+.fot-hymn-chorus{padding-left:18px;border-left:3px solid var(--gold)}
+.fot-hymn-source{margin:14px 0;font-size:.85em;opacity:.85}
+@media(max-width:600px){.fot-hymnal button.fot-hymn-present{margin-left:0;width:100%}}

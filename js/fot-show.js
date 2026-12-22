@@ -1,0 +1,164 @@
+// The operator session: schedule, stored media and the Live output. It lives outside the page,
+// so moving around the app keeps the schedule and the connection to the projector window.
+const FOTShow = (() => {
+  const DRAFT = 'fot-schedule-v2', SAVED = 'fot-schedules-v2', CHANNEL = 'fot-live-v1';
+  const listeners = new Set();
+  const tell = what => listeners.forEach(fn => fn(what));
+  const storage = () => { try { return globalThis.localStorage; } catch { return null; } };
+  const read = (key, fallback) => { try { return JSON.parse(storage()?.getItem(key)) || fallback; } catch { return fallback; } };
+  const write = (key, value) => { try { storage().setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
+
+  // ---------- schedule ----------
+  const restore = list => (Array.isArray(list) ? list : []).flatMap(x => { try { return [FOTServiceSchedule.item(x)]; } catch { return []; } });
+  let schedule = null;
+  const items = () => schedule ||= Object.freeze(restore(read(DRAFT, [])));
+  function commit(next) {
+    schedule = next;
+    const stored = write(DRAFT, next);
+    tell('schedule');
+    return stored;
+  }
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const add = item => { const id = newId(); commit(FOTServiceSchedule.insert(items(), { ...item, id })); return id; };
+  const update = (id, item) => commit(Object.freeze(items().map(x => x.id === id ? FOTServiceSchedule.item({ ...item, id }) : x)));
+  const remove = i => commit(FOTServiceSchedule.remove(items(), i));
+  const move = (from, to) => commit(FOTServiceSchedule.move(items(), from, to));
+  const savedNames = () => Object.keys(read(SAVED, {})).sort();
+  function saveAs(name) {
+    const key = String(name || '').trim().slice(0, 80);
+    if (!key) throw Error('Type a name for the schedule.');
+    const all = read(SAVED, {});
+    all[key] = items();
+    if (!write(SAVED, all)) throw Error('This browser could not save the schedule. Use Export instead.');
+    tell('saved');
+    return key;
+  }
+  function open(name) {
+    const list = read(SAVED, {})[name];
+    if (!list) throw Error('Saved schedule not found.');
+    commit(Object.freeze(restore(list)));
+  }
+  function forget(name) { const all = read(SAVED, {}); delete all[name]; write(SAVED, all); tell('saved'); }
+  const exportText = () => JSON.stringify({ format: 'fot-schedule', version: 2, items: items() }, null, 2);
+  function importText(text) {
+    const data = JSON.parse(text);
+    if (data?.format !== 'fot-schedule' || !Array.isArray(data.items) || data.items.length > 500) throw Error('This is not a saved schedule file.');
+    commit(Object.freeze(restore(data.items)));
+    return data.items.length;
+  }
+
+  // ---------- media files (kept in this browser only; memory if storage is blocked) ----------
+  const memory = new Map();
+  let database;
+  const openDb = () => database ||= new Promise(ok => {
+    try {
+      const request = indexedDB.open('fot-media', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('files');
+      request.onsuccess = () => ok(request.result);
+      request.onerror = request.onblocked = () => ok(null);
+    } catch { ok(null); }
+  });
+  const media = {
+    async put(blob) {
+      const id = 'm' + newId();
+      memory.set(id, blob);
+      const db = await openDb();
+      if (db) await new Promise(ok => { try { const t = db.transaction('files', 'readwrite'); t.objectStore('files').put(blob, id); t.oncomplete = t.onerror = t.onabort = ok; } catch { ok(); } });
+      return id;
+    },
+    async get(id) {
+      if (memory.has(id)) return memory.get(id);
+      const db = await openDb();
+      if (!db) return null;
+      return new Promise(ok => { const r = db.transaction('files').objectStore('files').get(id); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); });
+    },
+  };
+
+  // ---------- Live output ----------
+  const live = { screen: 'slide', standby: { kind: 'logo' }, deck: [], index: 0, title: '', alert: null, private: false };
+  let target = null, ready = false, notice = 'Open Live Window before going live.';
+  const file = () => location.protocol === 'file:';
+  // A file:// page has no usable origin; the window reference check below still applies.
+  const origin = () => file() ? '*' : location.origin;
+  const slideNow = () => live.standby ? null : live.deck[live.index] || null;
+  const view = () => ({ screen: live.screen, standby: live.standby, slide: slideNow(), alert: live.alert });
+  const connected = () => ready && target && !target.closed;
+  function send(message) {
+    if (!target || target.closed) return false;
+    target.postMessage({ channel: CHANNEL, ...message }, origin());
+    return true;
+  }
+  function changed() {
+    if (connected()) send({ action: 'state', state: view() });
+    tell('live');
+  }
+  function status(text) { notice = text; tell('live'); }
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('message', event => {
+    if (event.source !== target || !target || event.data?.channel !== CHANNEL) return;
+    if (!file() && event.origin !== location.origin) return;
+    if (event.data.action === 'hello') send({ action: 'pair' });
+    if (event.data.action === 'ready') { ready = true; status('Live window connected.'); send({ action: 'state', state: view() }); }
+  });
+  async function openWindow(mode = 'auto') {
+    // The popup must be created synchronously inside the operator's click.
+    target = window.open('fot-live.html', 'fot-live', 'width=1280,height=720');
+    ready = false;
+    if (!target) return status('Popup blocked. Allow popups for this app and try again.');
+    status('Live window opened. Waiting for connection.');
+    const handle = target;
+    for (const wait of [300, 900, 2000, 4000]) setTimeout(() => { if (handle === target && !ready) send({ action: 'pair' }); }, wait);
+    if (mode !== 'single' && 'getScreenDetails' in window) {
+      try {
+        const details = await window.getScreenDetails();
+        const other = details.screens.find(s => s !== details.currentScreen);
+        if (other && handle && !handle.closed) { handle.moveTo(other.availLeft, other.availTop); handle.resizeTo(other.availWidth, other.availHeight); }
+        else if (mode === 'second') status('No second display found. Move the Live window manually.');
+      } catch { status('Screen placement permission unavailable. Move the Live window manually.'); }
+    } else if (mode === 'second') status('Automatic placement is not available here. Move the Live window manually.');
+  }
+  function reconnect() {
+    if (!target || target.closed) { ready = false; return status('Live window is closed. Open a new Live window.'); }
+    ready = false;
+    status('Reconnecting Live window…');
+    send({ action: 'pair' });
+  }
+  function go(deck, index = 0, { title = '', isPrivate = false } = {}) {
+    if (!deck?.length) throw Error('Preview something before going live.');
+    Object.assign(live, { deck: deck.slice(), index: Math.max(0, Math.min(index, deck.length - 1)), title, private: isPrivate, standby: null, screen: 'slide' });
+    changed();
+  }
+  function step(delta) {
+    const next = live.index + delta;
+    if (live.standby || next < 0 || next >= live.deck.length) return;
+    live.index = next; live.screen = 'slide';
+    changed();
+  }
+  function standby(kind, message = '', lang = 'en') {
+    FOTServiceSchedule.standby(kind, message || (kind === 'custom' ? '' : 'x'));
+    live.standby = { kind, message, lang }; live.screen = 'slide';
+    changed();
+  }
+  const black = () => { live.screen = live.screen === 'black' ? 'slide' : 'black'; changed(); };
+  function setAlert(text, mode = 'fixed', lang = 'en') {
+    const value = String(text || '').trim().slice(0, 300);
+    if (!value) throw Error('Type the announcement first.');
+    live.alert = { text: value, mode: mode === 'scroll' ? 'scroll' : 'fixed', lang };
+    changed();
+  }
+  const clearAlert = () => { live.alert = null; changed(); };
+  // Locking the private hymnal removes its words from the projector at once.
+  function dropPrivate() {
+    if (!live.private) return;
+    Object.assign(live, { deck: [], index: 0, title: '', private: false, standby: { kind: 'logo' } });
+    changed();
+  }
+  const toggleMedia = () => send({ action: 'media' });
+
+  return Object.freeze({
+    items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,
+    live, view, openWindow, reconnect, go, step, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
+    connected, notice: () => notice,
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  });
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = FOTShow;

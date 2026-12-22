@@ -1,219 +1,553 @@
-// FOT Presentation Control Center: operator-only candidate.
-// The library shell and manual entry are usable; Bible/Lessons/Media adapters are pending.
-function viewFOTControlCenter(target){
- const page=document.createElement('div');page.className='page fot-control-center';
- const h=document.createElement('h1');h.textContent='Presentation Control Center';
- const description=document.createElement('p');description.textContent='Build a service schedule, review content, and prepare slides. Preview stays private until you choose Go Live.';
- const layout=document.createElement('div');layout.className='fot-operator-grid';
- const top=document.createElement('div');top.className='fot-operator-top';
- const bottom=document.createElement('div');bottom.className='fot-operator-bottom';
- const library=document.createElement('section'),preview=document.createElement('section'),scheduleBox=document.createElement('section');
- const heading=(parent,text)=>{const h=document.createElement('h2');h.textContent=text;parent.append(h);};
- heading(library,'Content Library');
- const tabs=document.createElement('div');tabs.className='fot-operator-tabs';
- const search=document.createElement('input');search.type='search';search.placeholder='Search content';search.setAttribute('aria-label','Search content');
- const language=document.createElement('select');language.setAttribute('aria-label','Content language');
- for(const [code,label] of [['en','English'],['tl','Tagalog'],['ceb','Cebuano']]){
-   const option=document.createElement('option');option.value=code;option.textContent=label;language.append(option);
- }
- const samples=document.createElement('select');samples.setAttribute('aria-label','Sample public-domain hymn titles');
- for(const [value,label] of [['','Choose a sample hymn title'],['Amazing Grace','Amazing Grace'],['Holy, Holy, Holy','Holy, Holy, Holy']]){const option=document.createElement('option');option.value=value;option.textContent=label;samples.append(option);}
- const sampleNote=document.createElement('p');sampleNote.textContent='Sample titles only. Type or paste text you are permitted to present; no lyrics are bundled.';
- const title=document.createElement('input');title.placeholder='Title';title.setAttribute('aria-label','Content title');
- const body=document.createElement('textarea');body.rows=6;body.placeholder='Type or paste text here';body.setAttribute('aria-label','Manual content text');
- const ref=document.createElement('input');ref.placeholder='Bible reference (e.g. John 3:16)';ref.setAttribute('aria-label','Bible reference');
- const findVerses=document.createElement('button');findVerses.type='button';findVerses.textContent='Load Bible verses';
- const verseResults=document.createElement('div');verseResults.setAttribute('aria-label','Bible verse results');
- const lessonResults=document.createElement('div');lessonResults.setAttribute('aria-label','Lesson search results');
- const add=document.createElement('button');add.type='button';add.textContent='Insert into schedule';
- const notice=document.createElement('p');notice.setAttribute('role','status');
- const fields=document.createElement('div');fields.className='fot-operator-fields';
- fields.append(search,language,samples,sampleNote,title,ref,findVerses,verseResults,lessonResults,body,add,notice);
- samples.onchange=()=>{if(samples.value){editor.reset();title.value=samples.value;body.value='';selected=null;renderPreview();}};
- library.append(tabs,fields);
- heading(preview,'Selection Preview');
- const previewText=document.createElement('div');previewText.className='fot-operator-preview';previewText.setAttribute('aria-live','polite');
- const previewButton=document.createElement('button');previewButton.type='button';previewButton.textContent='Preview selected';preview.append(previewText,previewButton);
- heading(scheduleBox,'Service Schedule');
- const scheduleList=document.createElement('ol');
- const standby=document.createElement('select');standby.setAttribute('aria-label','Standby screen');
- for(const [value,label] of [['logo','Logo'],['god-bless','God Bless'],['happy-birthday','Happy Birthday'],['custom','Custom message']]){
-   const opt=document.createElement('option');opt.value=value;opt.textContent=label;standby.append(opt);
- }
- const custom=document.createElement('input');custom.placeholder='Custom standby message';custom.setAttribute('aria-label','Custom standby message');
- const addStandby=document.createElement('button');addStandby.type='button';addStandby.textContent='Add standby';
- const mode=document.createElement('select');mode.setAttribute('aria-label','Display mode');
- for(const [value,label] of [['auto','Auto Detect'],['second','Second Monitor'],['single','Single Screen']]){
-   const opt=document.createElement('option');opt.value=value;opt.textContent=label;mode.append(opt);
- }
- const openLive=document.createElement('button');openLive.type='button';openLive.textContent='Open Live Window';
- const reconnect=document.createElement('button');reconnect.type='button';reconnect.textContent='Reconnect Live';
- const live=document.createElement('button');live.type='button';live.textContent='Go Live';live.disabled=true;
- const clearLive=document.createElement('button');clearLive.type='button';clearLive.textContent='Clear Live';
- const liveNotice=document.createElement('p');liveNotice.setAttribute('role','status');liveNotice.textContent='Open Live Window before going live.';
- scheduleBox.append(scheduleList,standby,custom,addStandby,mode,openLive,reconnect,live,clearLive,liveNotice);
- const livePanel=document.createElement('section');livePanel.className='fot-operator-live';
- const liveHeading=document.createElement('h2');liveHeading.textContent='Live Output';
- livePanel.append(liveHeading);
- // Schedule and live controls are above the library; selection is beside search results.
- const selection=document.createElement('section');selection.className='fot-operator-selection';
- const selectionHeading=document.createElement('h2');selectionHeading.textContent='Selected Content';
- selection.append(selectionHeading,previewText,previewButton);
- selection.append(title,body,add,notice);
- preview.remove();
- const controls=[mode,openLive,reconnect,live,clearLive,liveNotice];
- controls.forEach(el=>livePanel.append(el));
- const previewControls=document.createElement('section');heading(previewControls,'Preview controls');previewControls.append(previewButton);
- top.append(scheduleBox,livePanel);top.insertBefore(previewControls,livePanel);
- bottom.append(library,selection);
- layout.append(top,bottom);page.append(h,description,layout);target.replaceChildren(page);
- let active='manual-hymn',entries=[],selected=null,lookupRevision=0,loadedBible=null,loadedLesson=null,liveWindow=null,liveReady=false;
+// Presentation Control Center. Four areas on one screen: Service Schedule, Preview, Live Output, Content Library.
+// Selecting anything only changes Preview. The projector changes only through Go Live and the Live controls.
+const FOTControlMemory = { lang: null, tab: 'bible', preview: null };
 
- const makeButton=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b;};
- const editor=FOTHymnEditor.mount(selection,{title,language,body,onChange:()=>{selected=null;}});
- const saveHymn=makeButton('Export hymn JSON',()=>{try{const hymn=editor.read(),url=URL.createObjectURL(new Blob([JSON.stringify(hymn,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='hymn.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){notice.textContent=e.message;}});editor.element.append(saveHymn);
- const createHymn=makeButton('Create Hymn Manually',()=>{editor.reset();title.value='';body.value='';selected=null;renderPreview();});
- const importHymn=document.createElement('input');importHymn.type='file';importHymn.accept='.json,application/json';importHymn.setAttribute('aria-label','Import hymn JSON');
- const importedList=document.createElement('div');let imported=[];
- importHymn.onchange=async()=>{try{const file=importHymn.files[0];if(!file)return;if(file.size>2*1024*1024)throw Error('JSON file exceeds 2 MB.');imported=FOTHymnEditor.importJSON(await file.text());importedList.replaceChildren();for(const h of imported)importedList.append(makeButton(h.title,()=>editor.load(h)));editor.load(imported[0]);notice.textContent='Imported for this session. Legacy chorus is appended once; review and repeat parts manually. Original JSON retained below.';original.textContent=await file.text();}catch(e){notice.textContent=e.message;}};
- const original=document.createElement('pre');const sourceDetails=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Original imported JSON';sourceDetails.append(summary,original);
- const hymnTools=document.createElement('div');hymnTools.append(createHymn,importHymn,importedList,sourceDetails);fields.append(hymnTools);
- const partSelect=document.createElement('select');partSelect.setAttribute('aria-label','Selected hymn part');
- partSelect.append(new Option('Complete hymn','all'));selection.append(partSelect);
- partSelect.onchange=()=>{const item=pick();if(item){selected=item;renderPreview();}};
- const selectedLive=makeButton('Go Live selected content',()=>{const item=pick();if(item){selected=item;renderPreview();live.onclick();}});selection.append(selectedLive);
- const selectAll=makeButton('Select All verses',()=>verseResults.querySelectorAll('input').forEach(x=>x.checked=true));fields.append(selectAll);
- const lessonSections=document.createElement('div');selection.append(lessonSections);
- const mediaFields=document.createElement('div'),mediaFile=document.createElement('input'),youtube=document.createElement('input');
- mediaFile.type='file';mediaFile.accept='image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/ogg,audio/mpeg,audio/wav,audio/ogg';mediaFile.setAttribute('aria-label','Add local media');youtube.placeholder='Approved HTTPS YouTube link';youtube.setAttribute('aria-label','YouTube link');
- let mediaItem=null,mediaPreview=null;const objectURLs=[];
- mediaFile.onchange=()=>{const file=mediaFile.files[0];if(!file)return;const type=file.type.split('/')[0];const check=FOTMedia.validate({id:'local',type,title:file.name,source:'media/'+file.name});if(!check.ok||file.size>500*1024*1024){notice.textContent=check.error||'File exceeds 500 MB.';return;}const source=URL.createObjectURL(file);objectURLs.push(source);mediaItem={id:'local',type,title:file.name,source,local:true};title.value=file.name;notice.textContent='Local media selected for this session.';};
- const addYoutube=makeButton('Use YouTube link',()=>{const item={id:'youtube',type:'youtube',title:title.value||'YouTube',source:youtube.value};const check=FOTMedia.validate(item);if(!check.ok){notice.textContent=check.error;return;}mediaItem=item;title.value=item.title;notice.textContent='YouTube selected. Internet required.';});mediaFields.append(mediaFile,youtube,addYoutube);fields.append(mediaFields);
- const mediaStage=document.createElement('div');selection.append(mediaStage);
- const showMedia=()=>{mediaPreview?.dispose();mediaPreview=null;mediaStage.replaceChildren();if(!selected?.media)return;const m=selected.media;if(m.local){const el=document.createElement(m.type==='image'?'img':m.type);el.src=m.source;if(m.type==='image')el.alt=selected.title;else{el.controls=true;el.muted=true;el.preload='none';}mediaStage.append(el);mediaPreview={dispose(){if(el.pause)el.pause();el.removeAttribute('src');el.remove();}};}else{mediaPreview=FOTMediaPlayer.create(m);mediaStage.append(mediaPreview.element);}};
- const labels=[['bible','Bible'],['manual-hymn','Hymnal'],['lesson','Lessons'],['media','Media']];
- const renderPreview=()=>{showMedia();previewText.textContent=selected?selected.title+' — '+selected.language+'\n'+(selected.body||selected.ref):'Select or enter content to preview.';};
- const renderSchedule=()=>{
-   scheduleList.replaceChildren();
-   entries.forEach((entry,i)=>{
-     const li=document.createElement('li'),name=document.createElement('button'),up=document.createElement('button'),down=document.createElement('button'),del=document.createElement('button');
-     name.type='button';name.textContent=entry.title+' ('+entry.language+')';name.onclick=()=>{setTab(entry.type);title.value=entry.title;language.value=entry.language;body.value=entry.body||'';if(entry.hymn){editor.load(entry.hymn);partSelect.replaceChildren(new Option('Complete hymn','all'));entry.hymn.parts.forEach((p,i)=>partSelect.append(new Option((i+1)+'. '+p.kind,String(i))));}selected=entry;renderPreview();};
-     up.type='button';up.textContent='↑';up.disabled=i===0;up.onclick=()=>{entries=FOTServiceSchedule.move(entries,i,i-1);renderSchedule();};
-     down.type='button';down.textContent='↓';down.disabled=i===entries.length-1;down.onclick=()=>{entries=FOTServiceSchedule.move(entries,i,i+1);renderSchedule();};
-     del.type='button';del.textContent='Remove';del.onclick=()=>{entries=FOTServiceSchedule.remove(entries,i);if(selected===entry)selected=null;renderSchedule();renderPreview();};
-     li.append(name,up,down,del);scheduleList.append(li);
-   });
- };
- const setTab=type=>{
-   active=type;for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.type===type));
-   ++lookupRevision;loadedBible=null;loadedLesson=null;selected=null;verseResults.replaceChildren();lessonResults.replaceChildren();lessonSections.replaceChildren();editor.element.hidden=type!=='manual-hymn';hymnTools.hidden=type!=='manual-hymn';partSelect.hidden=type!=='manual-hymn';selectAll.hidden=type!=='bible';mediaFields.hidden=type!=='media';body.hidden=type!=='manual-hymn';
-   ref.hidden=type!=='bible';findVerses.hidden=type!=='bible';verseResults.hidden=type!=='bible';lessonResults.hidden=type!=='lesson';body.hidden=type!=='manual-hymn';samples.hidden=type!=='manual-hymn';sampleNote.hidden=type!=='manual-hymn';
-   if(type==='lesson')renderLessons();
-   notice.textContent=type==='manual-hymn'?'Enter hymn lyrics manually. No hymnal database is loaded.':type==='bible'?'Enter a Bible reference. Load a chapter or reference range, then choose verses.':type==='lesson'?'Choose a lesson below. Source lessons are English; no automatic translation is provided.':'Choose local media or an approved YouTube link, then preview.';
-   renderPreview();
- };
- for(const [type,label] of labels){
-   const button=document.createElement('button');button.type='button';button.dataset.type=type;button.textContent=label;button.onclick=()=>setTab(type);tabs.append(button);
- }
- const renderLessons=()=>{
-   if(active!=='lesson')return;
-   lessonResults.replaceChildren();
-   const term=search.value.trim().toLowerCase();
-   const matches=LESSONS.filter(x=>String(x[0]).includes(term)||x[1].toLowerCase().includes(term)||x[2].toLowerCase().includes(term)).slice(0,60);
-   const count=document.createElement('p');count.textContent=matches.length+' matching lessons'+(matches.length===60?' (first 60)':'');lessonResults.append(count);
-   for(const lesson of matches){
-     const button=document.createElement('button');button.type='button';button.textContent=lesson[0]+'. '+lesson[1];
-     button.onclick=()=>{
-       // LESSONS contains English source text. Do not mislabel it as a translation.
-       language.value='en';loadedLesson=lesson;lessonSections.replaceChildren();
-       const all=makeButton('Select All sections',()=>lessonSections.querySelectorAll('input').forEach(x=>x.checked=true));lessonSections.append(all);
-       lesson[8].forEach((p,i)=>{const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=true;check.value=i;label.append(check,document.createTextNode(p[0]));lessonSections.append(label);});
-       title.value=lesson[1];selected=FOTServiceSchedule.item({type:'lesson',language:'en',title:lesson[1],body:[lesson[7],...lesson[8].map(p=>p[0]+'\n'+p[1]+'\n'+p[2].join('; '))].join('\n\n')});
-       renderPreview();notice.textContent='English lesson selected. Insert into schedule or Preview.';
-     };
-     lessonResults.append(button);
-   }
- };
- search.addEventListener('input',()=>{if(active==='lesson')renderLessons();});
- const draft=()=>({type:active,language:language.value,title:active==='bible'?(loadedBible?.title||title.value||ref.value):(title.value||search.value),body:active==='bible'?(loadedBible?.body||''):body.value,ref:ref.value});
- findVerses.onclick=async()=>{
-   const revision=++lookupRevision;loadedBible=null;verseResults.replaceChildren();
-   const parsed=parseRef(ref.value)||(bookId(ref.value)?parseRef(ref.value+' 1'):null);if(!parsed||(parsed.c2===parsed.c&&parsed.v&&parsed.v2<parsed.v)){notice.textContent='Enter a valid chapter or reference range (example: John 3 or John 3:16-4:2).';return;}
-   const edition={en:'KJV',tl:'ADB',ceb:'BUGNA'}[language.value];
-   notice.textContent='Loading '+edition+' Scripture…';
-   try{
-     const book=await loadBook(edition,parsed.b);if(revision!==lookupRevision||active!=='bible')return;
-     const selected=[];
-     for(let chapter=parsed.c;chapter<=parsed.c2;chapter++){const verses=book[chapter-1]||[];const first=chapter===parsed.c?(parsed.v||1):1,last=chapter===parsed.c2?(parsed.v2||verses.length):verses.length;if(last>verses.length)throw Error('Verse is outside this chapter.');
-     for(let v=first;v<=last;v++){
-       if(typeof verses[v-1]!=='string'||!verses[v-1])throw Error('Selected Scripture verse is unavailable.');
-       selected.push({verse:chapter*1000+v,label:chapter+':'+v,text:verses[v-1]});
-     }}
-     const bookTitle=bookName(parsed.b),heading=refName(parsed);
-     for(const entry of selected){
-       const label=document.createElement('label'),check=document.createElement('input'),span=document.createElement('span');
-       check.type='checkbox';check.checked=true;check.value=String(entry.verse);span.textContent=entry.label+' '+entry.text;label.append(check,span);verseResults.append(label);
-     }
-     loadedBible={title:heading,bookTitle,chapter:parsed.c,verses:selected,edition,language:language.value,request:ref.value.trim()};
-     title.value=heading;notice.textContent=selected.length+' verses loaded. Select the verses to insert.';
-   }catch(e){if(revision===lookupRevision)notice.textContent='Unable to load verses: '+e.message;}
- };
- const selectedBible=()=>{
-   if(!loadedBible||loadedBible.language!==language.value||loadedBible.title!==title.value||ref.value.trim()!==loadedBible.request)return null;
-   const checked=new Set([...verseResults.querySelectorAll('input:checked')].map(x=>Number(x.value)));
-   const verses=loadedBible.verses.filter(x=>checked.has(x.verse));if(!verses.length)return null;
-   return {type:'bible',language:loadedBible.language,title:loadedBible.title,ref:loadedBible.title,body:verses.map(x=>x.label+' '+x.text).join('\n')};
- };
- language.onchange=()=>{++lookupRevision;loadedBible=null;verseResults.replaceChildren();if(active==='lesson'&&language.value!=='en'){loadedLesson=null;selected=null;renderPreview();notice.textContent='Available source lessons are English only; select English or enter your own translated content.';}if(active==='bible')notice.textContent='Language changed. Reload verses before inserting.';};
- ref.oninput=()=>{++lookupRevision;loadedBible=null;verseResults.replaceChildren();};
- const pick=()=>{
-   try{if(active==='lesson'){if(!loadedLesson||language.value!=='en'||title.value!==loadedLesson[1])throw Error('Select an English lesson from the results.');const checks=[...lessonSections.querySelectorAll('input:checked')];if(!checks.length)throw Error('Select at least one lesson section.');return FOTServiceSchedule.item({type:'lesson',language:'en',title:loadedLesson[1],body:checks.map(x=>{const p=loadedLesson[8][Number(x.value)];return p[0]+'\n'+p[1]+'\n'+p[2].join('; ');}).join('\n\n')});}
-   if(active==='manual-hymn'){const hymn=editor.read();const chosen=partSelect.value==='all'?hymn.parts:[hymn.parts[Number(partSelect.value)]];if(chosen.some(p=>!p))throw Error('Select a valid hymn part.');return FOTServiceSchedule.item({type:active,language:hymn.language,title:hymn.title,body:chosen.map(p=>p.text).join('\n\n'),hymn});}
-   if(active==='media'){if(!mediaItem)throw Error('Choose media first.');return FOTServiceSchedule.item({type:active,language:language.value,title:title.value||mediaItem.title,body:'',media:mediaItem});}
-   if(active==='bible'&&!selectedBible())throw Error('Load and select Bible verses first.');return FOTServiceSchedule.item(active==='bible'?selectedBible():draft());}catch(e){notice.textContent=e.message;return null;}
- };
- add.onclick=()=>{const item=pick();if(!item)return;entries=FOTServiceSchedule.insert(entries,item);selected=item;renderSchedule();renderPreview();notice.textContent='Inserted into schedule in '+item.language+'.';};
- previewButton.onclick=()=>{if(active==='manual-hymn'){try{const h=editor.read(),value=partSelect.value;partSelect.replaceChildren(new Option('Complete hymn','all'));h.parts.forEach((p,i)=>partSelect.append(new Option((i+1)+'. '+p.kind,String(i))));partSelect.value=[...partSelect.options].some(x=>x.value===value)?value:'all';}catch(e){notice.textContent=e.message;return;}}const item=pick();if(item){selected=item;renderPreview();}};
- addStandby.onclick=()=>{
-   try{const s=FOTServiceSchedule.standby(standby.value,custom.value);const item={type:'standby',language:language.value,title:s.kind==='custom'?s.message:standby.options[standby.selectedIndex].text,body:s.message};entries=FOTServiceSchedule.insert(entries,item);renderSchedule();notice.textContent='Standby added.';}catch(e){notice.textContent=e.message;}
- };
- const receiveLive=event=>{
-   if(event.origin!==location.origin||event.source!==liveWindow||event.data?.channel!=='fot-live-v1')return;
-   if(event.data.action==='ready'){liveReady=true;live.disabled=false;liveNotice.textContent='Live window ready. Select an item, then Go Live.';}
- };
- window.addEventListener('message',receiveLive);
- reconnect.onclick=()=>{
-   if(!liveWindow||liveWindow.closed){liveReady=false;live.disabled=true;liveNotice.textContent='Live window is closed. Open a new Live window.';return;}
-   liveReady=false;live.disabled=true;
-   liveWindow.postMessage({channel:'fot-live-v1',action:'pair'},location.origin);
-   liveNotice.textContent='Reconnecting Live window…';
- };
- openLive.onclick=async()=>{
-   if(location.protocol==='file:'){liveNotice.textContent='For secure Live window messaging, open the app through HTTPS or localhost.';return;}
-   // Popup must be created synchronously inside the operator click.
-   liveWindow=window.open('fot-live.html','fot-live','width=1280,height=720');
-   liveReady=false;live.disabled=true;
-   if(!liveWindow){liveNotice.textContent='Popup blocked. Allow popups for this app and try again.';return;}
-   const pair=()=>{if(!liveWindow||liveWindow.closed)return;liveWindow.postMessage({channel:'fot-live-v1',action:'pair'},location.origin);};
-   liveWindow.addEventListener('load',pair,{once:true});
-   setTimeout(pair,500);
-   if(mode.value!=='single'&&'getScreenDetails' in window){
-     try{
-       const details=await window.getScreenDetails();
-       const other=details.screens.find(s=>!s.isCurrentScreen);
-       if(other&&liveWindow&&!liveWindow.closed){liveWindow.moveTo(other.availLeft,other.availTop);liveWindow.resizeTo(other.availWidth,other.availHeight);}
-       else if(mode.value==='second')liveNotice.textContent='No secondary display found. Move the Live window manually.';
-     }catch{liveNotice.textContent='Screen placement permission unavailable. Move the Live window manually.';}
-   }
-   if(!liveReady)liveNotice.textContent='Live window opened. Waiting for connection.';
- };
- live.onclick=()=>{
-   if(!liveReady||!liveWindow||liveWindow.closed){live.disabled=true;liveReady=false;liveNotice.textContent='Open the Live window again.';return;}
-   if(!selected){liveNotice.textContent='Select a schedule item before going live.';return;}
-   liveWindow.postMessage({channel:'fot-live-v1',action:'show',item:{title:selected.title,body:selected.body,ref:selected.ref,language:selected.language,media:selected.media}},location.origin);
-   liveNotice.textContent='Sent to Live: '+selected.title;
- };
- clearLive.onclick=()=>{if(liveReady&&liveWindow&&!liveWindow.closed)liveWindow.postMessage({channel:'fot-live-v1',action:'clear',standby:{kind:standby.value,message:custom.value}},location.origin);};
- setTab('manual-hymn');renderPreview();
- return ()=>{window.removeEventListener('message',receiveLive);mediaPreview?.dispose();objectURLs.forEach(url=>URL.revokeObjectURL(url));page.remove();};
+// A typeable list (book, chapter, verse): type to filter, arrows to move, Enter or click to pick.
+function fotCombo(label, options, onPick) {
+  const box = document.createElement('div'); box.className = 'fot-combo';
+  const input = document.createElement('input'), list = document.createElement('div');
+  const id = 'fot-combo-' + label.replace(/\W+/g, '-').toLowerCase();
+  input.type = 'text'; input.autocomplete = 'off'; input.placeholder = label; input.setAttribute('aria-label', label);
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-controls', id);
+  list.id = id; list.className = 'fot-combo-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
+  let shown = [], active = -1;
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+  const pick = option => { if (!option) return; input.value = option.label; close(); onPick(option.value, option.label); };
+  const mark = () => [...list.children].forEach((el, i) => {
+    el.setAttribute('aria-selected', String(i === active));
+    if (i === active) el.scrollIntoView({ block: 'nearest' });
+  });
+  function open(all) {
+    const q = all ? '' : input.value.trim().toLowerCase();
+    const every = options();
+    shown = every.filter(o => !q || o.label.toLowerCase().startsWith(q));
+    if (q) shown = shown.concat(every.filter(o => !shown.includes(o) && o.label.toLowerCase().includes(q)));
+    list.replaceChildren(...shown.map(o => {
+      const el = document.createElement('div'); el.setAttribute('role', 'option'); el.textContent = o.label;
+      el.onmousedown = e => { e.preventDefault(); pick(o); };
+      return el;
+    }));
+    active = shown.length ? 0 : -1;
+    list.hidden = !shown.length; input.setAttribute('aria-expanded', String(!list.hidden)); mark();
+  }
+  input.onfocus = () => { input.select(); open(true); };
+  input.oninput = () => open(false);
+  input.onblur = close;
+  input.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (list.hidden) return open(true);
+      active = Math.max(0, Math.min(shown.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); mark();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const exact = options().find(o => o.label.toLowerCase() === input.value.trim().toLowerCase());
+      pick(exact || (list.hidden ? null : shown[active]));
+    } else if (e.key === 'Escape') close();
+  };
+  box.append(input, list);
+  return { element: box, input, set(text) { input.value = text; }, value: () => input.value.trim() };
+}
+
+function viewFOTControlCenter(target) {
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const button = (text, action, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = action; return b; };
+  const field = (tag, label, attrs = {}) => { const n = el(tag); n.setAttribute('aria-label', label); if (tag !== 'select') n.placeholder = label; Object.assign(n, attrs); return n; };
+  const choose = (label, options, value) => { const s = field('select', label); for (const [v, t] of options) s.append(new Option(t, v)); if (value !== undefined) s.value = value; return s; };
+  const row = (...children) => { const d = el('div', 'fot-row'); d.append(...children); return d; };
+
+  loadStyle('fot-stage'); loadStyle('fot-control');
+  const page = el('div', 'fot-cc');
+  const lang = choose('Content language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Cebuano / Bisaya']], FOTControlMemory.lang || (typeof LANG === 'string' ? LANG : 'en'));
+  const notice = el('p', 'fot-note'); notice.setAttribute('role', 'status');
+  const say = text => { notice.textContent = text || ''; notice.title = notice.textContent; };
+  const bar = el('header', 'fot-cc-bar');
+  const langLabel = el('label', 'fot-lang', 'Language '); langLabel.append(lang);
+  bar.append(el('h1', '', 'Presentation Control Center'), langLabel, notice);
+
+  const panel = (cls, title) => { const s = el('section', 'fot-panel ' + cls); s.setAttribute('aria-label', title); const head = el('div', 'fot-panel-head'); head.append(el('h2', '', title)); s.append(head); return [s, head]; };
+  const [scheduleBox, scheduleHead] = panel('fot-schedule', 'Service Schedule');
+  const [previewBox, previewHead] = panel('fot-preview', 'Preview');
+  const [liveBox, liveHead] = panel('fot-live-panel', 'Live Output');
+  const [libraryBox, libraryHead] = panel('fot-library', 'Content Library');
+  page.append(bar, scheduleBox, previewBox, liveBox, libraryBox);
+  target.replaceChildren(page);
+
+  const vault = typeof FOTHymnVault !== 'undefined' ? FOTHymnVault : null;
+  const english = () => typeof FOT_ENGLISH_HYMNS !== 'undefined' ? FOT_ENGLISH_HYMNS : [];
+  const findHymn = (collection, number) => {
+    if (collection === 'ceb') { const r = vault?.find(number); return r ? FOTContent.privateHymn(r) : null; }
+    return english().find(h => h.number === number) || null;
+  };
+  const context = { hymn: findHymn, media: id => FOTShow.media.get(id) };
+  const isPrivate = request => request?.type === 'hymn' && request.collection === 'ceb' && !request.hymn;
+
+  // ---------- Preview ----------
+  const previewStatus = el('span', 'fot-badge'); previewHead.append(previewStatus);
+  const previewFrame = el('div', 'fot-frame'), previewStage = el('div'); previewFrame.append(previewStage);
+  const previewScreen = FOTSlides.create(previewStage);
+  const previewCount = el('output', 'fot-count', '0 / 0');
+  const previewPrev = button('◀', () => stepPreview(-1)), previewNext = button('▶', () => stepPreview(1));
+  previewPrev.title = 'Previous preview slide'; previewNext.title = 'Next preview slide';
+  const addButton = button('Add to Schedule', () => addToSchedule(), 'fot-main-action');
+  const goButton = button('Go Live', () => goLive(), 'fot-go');
+  const translateButton = button('Edit translation', () => editTranslation());
+  const translation = el('div', 'fot-translation'); translation.hidden = true;
+  previewBox.append(previewFrame, row(previewPrev, previewCount, previewNext, translateButton, addButton, goButton), translation);
+
+  let preview = null, building = 0, editing = null;
+  function drawPreview() {
+    const slide = preview?.slides[preview.index] || null;
+    previewScreen.set({ slide, alert: null });
+    previewCount.textContent = preview ? `${preview.index + 1} / ${preview.slides.length}` : '0 / 0';
+    previewPrev.disabled = !preview || preview.index === 0;
+    previewNext.disabled = !preview || preview.index >= preview.slides.length - 1;
+    addButton.disabled = goButton.disabled = !preview;
+    addButton.textContent = editing ? 'Update schedule item' : 'Add to Schedule';
+    previewStatus.textContent = !preview ? '' : preview.request.type === 'hymn' ? 'Original hymn words' : preview.status === 'original' ? '' : FOTTranslate.LABEL[preview.status];
+    previewStatus.dataset.status = preview?.status || '';
+    translateButton.hidden = !(slide?.source && lang.value !== slide.from);
+  }
+  function clearPreview() { ++building; preview = null; FOTControlMemory.preview = null; translation.hidden = true; drawPreview(); }
+  function stepPreview(delta) {
+    if (!preview) return;
+    preview.index = Math.max(0, Math.min(preview.slides.length - 1, preview.index + delta));
+    FOTControlMemory.preview.index = preview.index;
+    translation.hidden = true; drawPreview();
+  }
+  // Every content type comes through here. Live Output is never touched.
+  async function show(request, title, { index = 0, message } = {}) {
+    const revision = ++building;
+    translation.hidden = true;
+    addButton.disabled = goButton.disabled = true;
+    previewStatus.textContent = 'Preparing…';
+    try {
+      const built = await FOTContent.build(request, lang.value, context);
+      if (revision !== building) return false;
+      preview = { request, title, slides: built.slides, status: built.status, index: Math.min(index, built.slides.length - 1) };
+      FOTControlMemory.preview = { request, title, index: preview.index, editing };
+      drawPreview(); say(message);
+      return true;
+    } catch (error) {
+      if (revision === building) { clearPreview(); say(error.message); }
+      return false;
+    }
+  }
+  function editTranslation() {
+    const slide = preview?.slides[preview.index];
+    if (!slide?.source) return;
+    const area = field('textarea', 'Translation in ' + FOTTranslate.LANGS[lang.value], { rows: 3 });
+    const current = preview.slides.filter(s => s.source === slide.source).map(s => s.body).join('\n');
+    area.value = slide.status === 'unavailable' ? '' : current;
+    const original = el('p', 'fot-original', slide.source);
+    translation.replaceChildren(original, area, row(
+      button('Save translation', () => { FOTTranslate.remember(slide.from, lang.value, slide.source, area.value); show(preview.request, preview.title, { index: preview.index, message: 'Translation saved on this computer.' }); }),
+      button('Close', () => { translation.hidden = true; })));
+    translation.hidden = false; area.focus();
+  }
+
+  // ---------- Schedule ----------
+  const list = el('ol', 'fot-schedule-list');
+  const scheduleName = field('input', 'Schedule name');
+  const savedSelect = field('select', 'Saved schedules');
+  const importFile = field('input', 'Import schedule file', { type: 'file', accept: '.json,application/json', hidden: true });
+  const attempt = fn => () => { try { fn(); } catch (error) { say(error.message); } };
+  scheduleBox.append(
+    row(scheduleName, button('Save', attempt(() => { say('Schedule saved: ' + FOTShow.saveAs(scheduleName.value || savedSelect.value)); }))),
+    row(savedSelect, button('Open', attempt(() => { if (!savedSelect.value) return; FOTShow.open(savedSelect.value); scheduleName.value = savedSelect.value; stopEditing(); say('Schedule opened.'); })),
+      button('Delete', attempt(() => { if (savedSelect.value && confirm('Delete the saved schedule "' + savedSelect.value + '"?')) FOTShow.forget(savedSelect.value); }))),
+    list,
+    row(button('Export file', () => {
+      const url = URL.createObjectURL(new Blob([FOTShow.exportText()], { type: 'application/json' })), a = el('a');
+      a.href = url; a.download = 'service-schedule.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }), button('Import file', () => importFile.click()), button('Clear', attempt(() => { if (FOTShow.items().length && confirm('Remove every item from the current schedule?')) { while (FOTShow.items().length) FOTShow.remove(0); stopEditing(); } }))),
+    importFile);
+  importFile.onchange = async () => {
+    const file = importFile.files[0]; importFile.value = '';
+    if (!file) return;
+    try { if (file.size > 5 * 1024 * 1024) throw Error('Schedule file is too large.'); say(FOTShow.importText(await file.text()) + ' items imported. Photos and videos stay on the computer that added them.'); }
+    catch (error) { say(error.message); }
+  };
+  const itemName = item => item.data && isPrivate(item.data)
+    ? (vault?.find(item.data.number) ? `#${item.data.number} ${vault.find(item.data.number).title}` : item.title + ' (locked)') : item.title;
+  const TYPE = { bible: 'Bible', lesson: 'Lesson', hymn: 'Hymn', 'manual-hymn': 'Hymn', text: 'Text', photo: 'Photo', media: 'Media', standby: 'Screen' };
+  function renderSchedule() {
+    const items = FOTShow.items();
+    list.replaceChildren(...items.map((item, i) => {
+      const li = el('li'); if (item.id === editing) li.className = 'fot-editing';
+      const open = button('', () => select(item), 'fot-item');
+      open.append(el('b', '', itemName(item)), el('small', '', `${TYPE[item.type]} · ${item.language.toUpperCase()}`));
+      const up = button('↑', () => FOTShow.move(i, i - 1)), down = button('↓', () => FOTShow.move(i, i + 1));
+      up.title = 'Move up'; down.title = 'Move down'; up.disabled = i === 0; down.disabled = i === items.length - 1;
+      const edit = button('Edit', () => editItem(item));
+      const remove = button('×', () => { if (editing === item.id) stopEditing(); FOTShow.remove(i); });
+      remove.title = 'Remove from schedule'; remove.setAttribute('aria-label', 'Remove ' + itemName(item));
+      const tools = el('span', 'fot-item-tools'); tools.append(up, down, edit, remove);
+      li.append(open, tools);
+      return li;
+    }));
+    if (!items.length) list.append(el('li', 'fot-empty', 'Preview something, then Add to Schedule.'));
+    const chosen = savedSelect.value;
+    savedSelect.replaceChildren(new Option('Saved schedules…', ''), ...FOTShow.savedNames().map(n => new Option(n, n)));
+    savedSelect.value = FOTShow.savedNames().includes(chosen) ? chosen : '';
+  }
+  function select(item) {
+    if (!item.data) return say('This older item has no source to preview.');
+    stopEditing();
+    lang.value = item.language; FOTControlMemory.lang = lang.value;
+    show(item.data, itemName(item));
+    if (tab === 'hymn') renderTab();
+  }
+  function stopEditing() { if (!editing) return; editing = null; renderSchedule(); drawPreview(); }
+  function editItem(item) {
+    if (!item.data) return say('This older item cannot be edited.');
+    editing = item.id;
+    lang.value = item.language; FOTControlMemory.lang = lang.value;
+    const data = item.data;
+    setTab({ bible: 'bible', lesson: 'lesson', hymn: 'hymn', text: 'text', photo: 'photo', media: 'media' }[data.type], data);
+    show(data, itemName(item), { message: 'Editing a schedule item. Change it, check Preview, then Update.' });
+    renderSchedule();
+  }
+  function addToSchedule() {
+    if (!preview) return;
+    try {
+      const data = preview.request, manual = Boolean(data.hymn);
+      const item = {
+        type: manual ? 'manual-hymn' : data.type, language: data.type === 'hymn' ? (data.collection || data.hymn?.language || 'en') : lang.value,
+        title: (isPrivate(data) ? 'Cebuano hymn #' + data.number : preview.title).slice(0, 200), data,
+        ref: data.type === 'bible' ? preview.title : '', body: manual ? data.hymn.parts.map(p => p.text).join('\n\n') : '',
+        ...(manual ? { hymn: data.hymn } : {}),
+      };
+      if (editing) { FOTShow.update(editing, item); say('Schedule item updated.'); editing = null; renderSchedule(); drawPreview(); }
+      else { FOTShow.add(item); say('Added to the schedule.'); }
+    } catch (error) { say(error.message); }
+  }
+
+  // ---------- Live ----------
+  const badge = el('span', 'fot-badge'); liveHead.append(badge);
+  const liveFrame = el('div', 'fot-frame'), liveStage = el('div'); liveFrame.append(liveStage);
+  const liveScreen = FOTSlides.create(liveStage);
+  const liveCount = el('output', 'fot-count', '0 / 0');
+  const livePrev = button('◀', () => FOTShow.step(-1)), liveNext = button('▶', () => FOTShow.step(1));
+  livePrev.title = 'Previous live slide (Page Up)'; liveNext.title = 'Next live slide (Page Down)';
+  const playButton = button('Play / Pause', () => FOTShow.toggleMedia());
+  const blackButton = button('Black Screen', () => FOTShow.black());
+  const standby = (kind, phrase) => async () => {
+    const language = lang.value;
+    const message = phrase ? (await FOTTranslate.translate(phrase, language)).text : '';
+    FOTShow.standby(kind, message, language);
+  };
+  const customText = field('input', 'Custom standby message', { maxLength: 500 });
+  const alertText = field('input', 'Announcement for the lower third', { maxLength: 300 });
+  const alertMode = choose('Announcement style', [['fixed', 'Fixed'], ['scroll', 'Scrolling']]);
+  const showAlert = async () => {
+    const source = alertText.value.trim(), language = lang.value;
+    if (!source) return say('Type the announcement first.');
+    const result = await FOTTranslate.translate(source, language, 'en');
+    FOTShow.setAlert(result.text, alertMode.value, result.status === 'unavailable' ? 'en' : language);
+    say(result.status === 'original' ? 'Announcement shown.' : 'Announcement shown. ' + FOTTranslate.LABEL[result.status] + '.');
+  };
+  alertText.onkeydown = e => { if (e.key === 'Enter') showAlert(); };
+  const displayMode = choose('Display mode', [['auto', 'Auto Detect'], ['second', 'Second Monitor'], ['single', 'Single Screen']]);
+  const custom = button('Custom Standby', attempt(async () => {
+    const text = customText.value.trim(), language = lang.value;
+    if (!text) return say('Type the standby message first.');
+    FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language);
+  }));
+  liveBox.append(liveFrame,
+    row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
+    row(customText, custom),
+    row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())),
+    row(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect())));
+  function renderLive() {
+    const live = FOTShow.live, view = FOTShow.view();
+    liveScreen.set(view);
+    liveCount.textContent = live.standby || !live.deck.length ? '—' : `${live.index + 1} / ${live.deck.length}`;
+    livePrev.disabled = Boolean(live.standby) || live.index <= 0;
+    liveNext.disabled = Boolean(live.standby) || live.index >= live.deck.length - 1;
+    playButton.hidden = !['video', 'audio'].includes(view.slide?.kind);
+    blackButton.setAttribute('aria-pressed', String(live.screen === 'black'));
+    badge.textContent = FOTShow.connected() ? '● Connected' : '○ Not connected';
+    badge.dataset.status = FOTShow.connected() ? 'verified' : 'unavailable';
+    badge.title = FOTShow.notice();
+  }
+  function goLive() {
+    if (!preview) return;
+    try {
+      FOTShow.go(preview.slides, preview.index, { title: preview.title, isPrivate: isPrivate(preview.request) });
+      say(FOTShow.connected() ? 'Live: ' + preview.title : 'Set as Live. Open Live Window to send it to the projector.');
+    } catch (error) { say(error.message); }
+  }
+
+  // ---------- Content Library ----------
+  const tabs = el('div', 'fot-tabs'), body = el('div', 'fot-library-body');
+  tabs.setAttribute('role', 'tablist');
+  libraryHead.append(tabs); libraryBox.append(body);
+  let tab = FOTControlMemory.tab;
+  const TABS = [['bible', 'Bible'], ['hymn', 'Hymnal'], ['lesson', 'Lessons'], ['text', 'Text'], ['photo', 'Photos'], ['media', 'Videos & Media']];
+  for (const [key, label] of TABS) {
+    const b = button(label, () => { stopEditing(); setTab(key); }); b.dataset.tab = key; b.setAttribute('role', 'tab');
+    tabs.append(b);
+  }
+  function setTab(key, data) { tab = FOTControlMemory.tab = key; renderTab(data); }
+  function renderTab(data) {
+    for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    body.replaceChildren(); body.dataset.tab = tab;
+    ({ bible: bibleTab, hymn: hymnTab, lesson: lessonTab, text: textTab, photo: photoTab, media: mediaTab })[tab](data);
+  }
+
+  // Bible: typeable book, chapter and verses, plus a quick reference box for longer ranges.
+  const picked = FOTControlMemory.bible ||= { b: 43, c: 3, from: 16, to: 16 };
+  function bibleTab(data) {
+    if (data) Object.assign(picked, { b: data.ref.b, c: data.ref.c, from: data.ref.v, to: data.ref.c2 === data.ref.c ? data.ref.v2 : 0, c2: data.ref.c2, v2: data.ref.v2 });
+    const edition = () => FOTContent.EDITION[lang.value];
+    const counts = () => BIBLE_BOOKS[picked.b - 1].counts;
+    const numbers = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => ({ value: from + i, label: String(from + i) }));
+    const verses = el('div', 'fot-verses');
+    const book = fotCombo('Bible book', () => BIBLE_BOOKS.map(x => ({ value: x.id, label: x[edition()] })), id => { Object.assign(picked, { b: id, c: 1, from: 0, to: 0 }); fill(); chapter.input.focus(); });
+    const chapter = fotCombo('Chapter', () => numbers(1, counts().length), c => { Object.assign(picked, { c, from: 0, to: 0 }); fill(); load(); first.input.focus(); });
+    const first = fotCombo('From verse', () => numbers(1, counts()[picked.c - 1]), v => { picked.from = v; if (!picked.to || picked.to < v) picked.to = v; fill(); load(); last.input.focus(); });
+    const last = fotCombo('To verse', () => numbers(picked.from || 1, counts()[picked.c - 1]), v => { picked.to = v; picked.from ||= 1; fill(); load(); });
+    const reference = field('input', 'Or type a reference, e.g. John 3:16-4:2 or Awit 23');
+    function fill() {
+      book.set(BIBLE_BOOKS[picked.b - 1][edition()]); chapter.set(String(picked.c));
+      first.set(picked.from ? String(picked.from) : ''); last.set(picked.from ? String(picked.to || picked.from) : '');
+    }
+    const current = () => picked.c2 && picked.c2 !== picked.c ? { b: picked.b, c: picked.c, v: picked.from, c2: picked.c2, v2: picked.v2 }
+      : { b: picked.b, c: picked.c, v: picked.from || 0, c2: picked.c, v2: picked.from ? picked.to || picked.from : 0 };
+    async function load(keep, ref) {
+      // A choice from the boxes ends an earlier typed range before the passage is worked out.
+      if (!keep) picked.c2 = 0;
+      ref ||= current();
+      const title = `${bookName(ref.b, edition())} ${ref.c}${ref.v ? ':' + ref.v : ''}${ref.c2 !== ref.c ? `-${ref.c2}:${ref.v2}` : ref.v2 > ref.v ? '-' + ref.v2 : ''}`;
+      const request = { type: 'bible', ref, ...(keep?.verses ? { verses: keep.verses } : {}) };
+      if (!await show(request, title)) return verses.replaceChildren();
+      try {
+        const loaded = await loadBook(edition(), ref.b), boxes = [];
+        for (let c = ref.c; c <= ref.c2; c++) {
+          const from = c === ref.c ? ref.v || 1 : 1, to = c === ref.c2 ? ref.v2 || loaded[c - 1].length : loaded[c - 1].length;
+          for (let v = from; v <= to; v++) {
+            const label = el('label'), check = el('input'); check.type = 'checkbox'; check.value = String(c * 1000 + v);
+            check.checked = !keep?.verses || keep.verses.includes(c * 1000 + v);
+            check.onchange = () => {
+              const chosen = boxes.filter(x => x.checked).map(x => Number(x.value));
+              show({ type: 'bible', ref, ...(chosen.length === boxes.length ? {} : { verses: chosen }) }, title);
+            };
+            boxes.push(check);
+            label.append(check, el('span', '', `${c}:${v} ${loaded[c - 1][v - 1]}`)); verses.append(label);
+          }
+        }
+        verses.replaceChildren(...boxes.map(b => b.parentElement));
+      } catch (error) { say(error.message); }
+    }
+    reference.onkeydown = e => { if (e.key === 'Enter') useReference(); };
+    function useReference() {
+      const text = reference.value.trim();
+      const ref = parseRef(text) || (bookId(text) ? parseRef(text + ' 1') : null);
+      if (!ref || (ref.c2 === ref.c && ref.v && ref.v2 < ref.v)) return say('Type a valid reference, e.g. John 3 or John 3:16-4:2.');
+      Object.assign(picked, { b: ref.b, c: ref.c, from: ref.v, to: ref.c2 === ref.c ? ref.v2 : 0, c2: ref.c2, v2: ref.v2 });
+      fill(); load({}, ref);
+    }
+    const form = el('div', 'fot-bible-form');
+    form.append(book.element, chapter.element, first.element, last.element,
+      button('Whole chapter', () => { Object.assign(picked, { from: 0, to: 0 }); fill(); load(); }),
+      reference, button('Load reference', useReference));
+    body.append(form, verses);
+    fill();
+    load(data || (picked.c2 ? {} : null), data ? data.ref : current());
+  }
+
+  // Lessons: one searchable list for every lesson type, with a section checklist.
+  function lessonTab(data) {
+    const all = FOTContent.catalog();
+    const groups = [...new Set(all.map(x => x.group))];
+    const group = choose('Lesson type', [['', 'All lesson types'], ...groups.map(g => [g, g])], data ? FOTContent.lesson(data.id)?.group : FOTControlMemory.group || '');
+    const search = field('input', 'Search lessons', { type: 'search', value: data ? '' : FOTControlMemory.lessonSearch || '' });
+    const results = el('div', 'fot-results'), sections = el('div', 'fot-sections');
+    const filter = () => {
+      FOTControlMemory.group = group.value; FOTControlMemory.lessonSearch = search.value;
+      const q = search.value.trim().toLowerCase();
+      const matches = all.filter(x => (!group.value || x.group === group.value) && (!q || x.title.toLowerCase().includes(q)));
+      results.replaceChildren(el('p', 'fot-hint', `${matches.length} lessons${matches.length > 150 ? ', first 150 shown' : ''}`),
+        ...matches.slice(0, 150).map(entry => { const b = button(entry.title, () => open(entry, null, b), 'fot-result'); b.dataset.id = entry.id; return b; }));
+    };
+    function open(entry, chosen, clicked) {
+      for (const b of results.querySelectorAll('.fot-result')) b.setAttribute('aria-pressed', String(b === clicked || b.dataset.id === entry.id));
+      FOTControlMemory.lesson = entry.id;
+      const doc = entry.make(), boxes = [];
+      const apply = () => {
+        const list = boxes.map((b, i) => b.checked ? i : -1).filter(i => i >= 0);
+        show({ type: 'lesson', id: entry.id, ...(list.length === boxes.length ? {} : { sections: list }) }, doc.title);
+      };
+      const toggle = on => { boxes.forEach(b => { b.checked = on; }); apply(); };
+      sections.replaceChildren(row(button('All sections', () => toggle(true)), button('None', () => toggle(false))), ...doc.sections.map((s, i) => {
+        const label = el('label'), check = el('input'); check.type = 'checkbox'; check.checked = !chosen || chosen.includes(i);
+        check.onchange = apply; boxes.push(check); label.append(check, el('span', '', s.heading)); return label;
+      }));
+      apply();
+    }
+    search.oninput = filter; group.onchange = filter;
+    const left = el('div', 'fot-column'); left.append(row(group, search), results);
+    body.append(left, sections);
+    filter();
+    const again = data ? FOTContent.lesson(data.id) : null;
+    if (again) open(again, data.sections);
+  }
+
+  function textTab(data) {
+    const memory = data || FOTControlMemory.text || {};
+    const title = field('input', 'Title (optional)', { value: memory.title || '', maxLength: 200 });
+    const text = field('textarea', 'Type or paste the text to present', { value: memory.body || '' });
+    const from = choose('Written in', [['en', 'Written in English'], ['tl', 'Written in Tagalog'], ['ceb', 'Written in Cebuano']], memory.from || 'en');
+    const remember = () => { FOTControlMemory.text = { title: title.value, body: text.value, from: from.value }; };
+    title.oninput = text.oninput = from.onchange = remember;
+    const apply = () => { remember(); show({ type: 'text', ...FOTControlMemory.text }, title.value.trim() || text.value.trim().split('\n')[0].slice(0, 80)); };
+    body.append(row(title, from, button('Preview text', apply, 'fot-main-action')), text);
+  }
+
+  // Photos and videos are stored in this browser so a saved schedule can show them again.
+  function fileTab({ type, accept, label, limit }, data) {
+    const input = field('input', label, { type: 'file', accept });
+    const caption = field('input', 'Name shown in the schedule', { value: data?.title || '', maxLength: 200 });
+    let chosen = data || null;
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+      const kind = file.type.split('/')[0];
+      const check = FOTMedia.validate({ id: 'local', type: kind, title: file.name, source: 'media/' + file.name.replace(/[?#%\\]/g, '') });
+      if (!check.ok || (type === 'photo') !== (kind === 'image')) return say(type === 'photo' ? 'Choose a photo (PNG, JPG, WebP or GIF).' : 'Choose a video or audio file.');
+      if (file.size > limit) return say('That file is too large.');
+      say('Adding file…');
+      const mediaId = await FOTShow.media.put(file);
+      caption.value = file.name;
+      chosen = { type, kind: kind === 'image' ? 'photo' : kind, mediaId, title: file.name };
+      show(chosen, file.name);
+    };
+    caption.onchange = () => { if (chosen) { chosen = { ...chosen, title: caption.value.trim() || chosen.title }; show(chosen, chosen.title); } };
+    return [input, caption];
+  }
+  function photoTab(data) {
+    const [input, caption] = fileTab({ type: 'photo', accept: 'image/png,image/jpeg,image/webp,image/gif', label: 'Choose a photo', limit: 25 * 1024 * 1024 }, data);
+    body.append(row(input, caption), el('p', 'fot-hint', 'The photo stays on this computer. Nothing is uploaded.'));
+  }
+  function mediaTab(data) {
+    const [input, caption] = fileTab({ type: 'media', accept: 'video/mp4,video/webm,video/ogg,audio/mpeg,audio/wav,audio/ogg', label: 'Choose a video or audio file', limit: 500 * 1024 * 1024 }, data?.url ? null : data);
+    const youtube = field('input', 'Approved HTTPS YouTube link', { value: data?.url ? data.source || '' : '' });
+    const use = () => {
+      const item = { id: 'youtube', type: 'youtube', title: caption.value.trim() || 'YouTube video', source: youtube.value.trim() };
+      const check = FOTMedia.validate(item);
+      if (!check.ok) return say(check.error);
+      show({ type: 'media', url: FOTMedia.embedUrl(item), source: item.source, title: item.title }, item.title);
+    };
+    body.append(row(input, caption), row(youtube, button('Use YouTube link', use)), el('p', 'fot-hint', 'Local files stay on this computer. YouTube needs internet and the owner’s permission to embed.'));
+  }
+
+  // Hymns: the language only chooses the original-language collection. Words are never translated.
+  const hymnState = FOTControlMemory.hymns ||= { q: '' };
+  function hymnTab(data) {
+    if (data?.collection) lang.value = data.collection;
+    const collection = lang.value;
+    const results = el('div', 'fot-results'), tools = el('div', 'fot-column');
+    const search = field('input', 'Search number, title or words', { type: 'search', value: hymnState.q });
+    const records = () => collection === 'en' ? english() : collection === 'ceb' && vault?.unlocked ? vault.records().map(r => ({ number: String(r.number), title: r.title, raw: r.raw_body })) : [];
+    const pick = h => show({ type: 'hymn', collection, number: h.number }, `${h.number} · ${h.title}`);
+    const filter = () => {
+      hymnState.q = search.value;
+      const q = search.value.trim().toLowerCase();
+      const matches = records().filter(h => !q || (h.number + ' ' + h.title).toLowerCase().includes(q) || (h.raw || (h.parts || []).map(p => p[1]).join(' ')).toLowerCase().includes(q));
+      results.replaceChildren(el('p', 'fot-hint', `${matches.length} hymn${matches.length === 1 ? '' : 's'}`), ...matches.map(h => button(`${h.number} · ${h.title}`, () => pick(h), 'fot-result')));
+    };
+    search.oninput = filter;
+    const left = el('div', 'fot-column'); left.append(search, results);
+
+    if (collection === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano. Hymns are never translated.'));
+    if (collection === 'ceb' && vault) {
+      if (vault.unlocked) tools.append(button('Lock Cebuano', () => vault.lock('user')));
+      else {
+        const file = field('input', 'Choose encrypted Cebuano hymnal', { type: 'file', accept: '.json,application/json' });
+        const password = field('input', 'Cebuano hymnal password', { type: 'password', autocomplete: 'off' });
+        const unlock = button('Unlock Cebuano', async () => {
+          const secret = password.value; password.value = ''; unlock.disabled = true;
+          try { await vault.unlock(file.files[0], secret); say('Cebuano hymns unlocked for this session.'); }
+          catch (error) { say('Unlock failed: ' + error.message); unlock.disabled = false; }
+        });
+        password.onkeydown = e => { if (e.key === 'Enter') unlock.click(); };
+        tools.append(el('p', 'fot-hint', 'Cebuano lyrics are private and need your password.'), file, row(password, unlock));
+      }
+    }
+
+    // Manual entry and JSON import (session only; kept from the earlier editor).
+    const manual = el('details', 'fot-manual'), title = field('input', 'Content title'), hymnLang = choose('Hymn language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Cebuano']], collection);
+    const text = field('textarea', 'Manual content text', { rows: 3 });
+    manual.append(el('summary', '', 'Create a hymn manually or import JSON'), row(title, hymnLang), text);
+    const editor = FOTHymnEditor.mount(manual, { title, language: hymnLang, body: text });
+    const importJson = field('input', 'Import hymn JSON', { type: 'file', accept: '.json,application/json' }), imported = el('div', 'fot-results'), original = el('pre');
+    const source = el('details'); source.append(el('summary', '', 'Original imported JSON'), original);
+    importJson.onchange = async () => {
+      try {
+        const file = importJson.files[0]; if (!file) return;
+        if (file.size > 2 * 1024 * 1024) throw Error('JSON file exceeds 2 MB.');
+        const raw = await file.text(), list = FOTHymnEditor.importJSON(raw);
+        imported.replaceChildren(...list.map(h => button(h.title, () => editor.load(h), 'fot-result')));
+        editor.load(list[0]); original.textContent = raw;
+        say('Imported for this session. A legacy chorus is added once; repeat parts yourself where needed.');
+      } catch (error) { say(error.message); }
+    };
+    const manualPreview = () => { try { const hymn = editor.read(); show({ type: 'hymn', collection: hymn.language, hymn: JSON.parse(JSON.stringify(hymn)) }, hymn.title); } catch (error) { say(error.message); } };
+    manual.append(row(button('Preview this hymn', manualPreview, 'fot-main-action'),
+      button('Export hymn JSON', () => {
+        try {
+          const url = URL.createObjectURL(new Blob([JSON.stringify(editor.read(), null, 2)], { type: 'application/json' })), a = el('a');
+          a.href = url; a.download = 'hymn.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) { say(error.message); }
+      })), el('p', 'fot-hint', 'Import hymn JSON'), importJson, imported, source);
+    if (data?.hymn) { editor.load(data.hymn); manual.open = true; }
+    tools.append(manual);
+    body.append(left, tools);
+    filter();
+  }
+
+  // ---------- language, keyboard and updates ----------
+  lang.onchange = () => {
+    FOTControlMemory.lang = lang.value;
+    // Only Preview follows the language. A hymn keeps its own words.
+    if (preview && preview.request.type !== 'hymn') {
+      const request = preview.request;
+      const title = request.type === 'bible' ? preview.title.replace(/^.*?(?= \d)/, bookName(request.ref.b, FOTContent.EDITION[lang.value])) : preview.title;
+      if (tab !== 'bible') show(request, title, { index: preview.index });
+    }
+    if (tab === 'bible') renderTab(preview?.request.type === 'bible' ? preview.request : undefined);
+    if (tab === 'hymn') renderTab();
+  };
+  const keys = e => {
+    if (e.target.closest?.('input,textarea,select,[role=combobox]')) return;
+    if (e.key === 'PageDown') { e.preventDefault(); FOTShow.step(1); }
+    else if (e.key === 'PageUp') { e.preventDefault(); FOTShow.step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(-1); }
+  };
+  document.addEventListener('keydown', keys);
+  const stopShow = FOTShow.subscribe(what => { if (what === 'live') renderLive(); else renderSchedule(); });
+  const stopVault = vault?.subscribe(reason => {
+    if (reason !== 'unlock') {
+      if (preview && isPrivate(preview.request)) clearPreview();
+      // Hiding the tab must not blank the congregation's screen; locking or leaving does.
+      if (reason !== 'hidden') FOTShow.dropPrivate();
+      say(reason === 'hidden' ? 'Cebuano hymns locked because this window was hidden. The Live slide stays.' : 'Cebuano hymns locked.');
+    }
+    if (tab === 'hymn') renderTab();
+    renderSchedule();
+  });
+
+  renderSchedule(); renderLive(); drawPreview();
+  const memory = FOTControlMemory.preview;
+  if (memory && tab !== 'bible') { editing = memory.editing || null; show(memory.request, memory.title, { index: memory.index }); }
+  renderTab();
+
+  return () => {
+    ++building;
+    document.removeEventListener('keydown', keys);
+    stopShow(); stopVault?.();
+    if (vault?.unlocked) { vault.lock('leave'); FOTShow.dropPrivate(); }
+    previewScreen.dispose(); liveScreen.dispose(); page.remove();
+  };
 }

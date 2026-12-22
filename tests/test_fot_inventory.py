@@ -15,7 +15,10 @@ import fot_master as master
 class InventoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.hymns = audit.extract_roots(ROOT, [audit.HYMN_ASSET])["datasets"][audit.HYMN_ASSET][audit.HYMN_DATASET]
+        cls.complete = audit.extract_roots(ROOT, [audit.HYMN_ASSET])["datasets"][audit.HYMN_ASSET][audit.HYMN_DATASET]
+        # The historical title-only inventory (schemas before v23): the twelve starter titles, without lyrics.
+        cls.hymns = [{"language": "en", "number": r["number"], "title": r["title"], "rights": "unreviewed",
+                      "source": "FOT starter title list"} for r in cls.complete[:12]]
 
     def database(self, version, hymns=True):
         db = sqlite3.connect(":memory:")
@@ -105,6 +108,36 @@ class InventoryTests(unittest.TestCase):
         decoded[0]["title"] = "Changed title"
         with self.assertRaisesRegex(ValueError, "parity failure"):
             audit.project(db, audit.HYMN_ASSET, raw, roots, [], verify=True)
+
+    def test_complete_public_domain_hymnal_is_validated(self):
+        """Schema v23 exports whole hymns; damaged or unpublishable records must be rejected."""
+        for version in (1, 2):
+            def database():
+                db = self.database(version, hymns=False)
+                if version == 1:
+                    db.execute("INSERT INTO source_asset(path,scope,sha256,byte_count,content) VALUES(?,?,?,?,?)",
+                               (audit.HYMN_ASSET, "browser", "0"*64, 0, b""))
+                else:
+                    db.execute("INSERT INTO source_asset VALUES(999,?,?,?,?,?,?)",
+                               (audit.HYMN_ASSET, "browser", "0"*64, 0, "test", ""))
+                audit.put_dataset(db, audit.HYMN_ASSET, audit.HYMN_DATASET, self.complete)
+                return db
+            self.assertEqual(audit.validate_inventory(database()), 442)
+            for field, value in (("language", "ceb"), ("number", "E002"), ("rights", "unreviewed"), ("source", ""),
+                                 ("author", ""), ("title", ""), ("parts", []), ("order", [99]),
+                                 ("lyrics", "unapproved text"), ("title", self.complete[1]["title"])):
+                with self.subTest(version=version, field=field, value=value):
+                    db = database()
+                    record = copy.deepcopy(self.complete[0])
+                    record[field] = value
+                    db.execute("UPDATE dataset_record SET payload=? WHERE dataset_name=? AND ordinal=0",
+                               (json.dumps(record), audit.HYMN_DATASET))
+                    with self.assertRaises(ValueError):
+                        audit.validate_inventory(db)
+            db = database()
+            db.execute("DELETE FROM dataset_record WHERE dataset_name=? AND ordinal=100", (audit.HYMN_DATASET,))
+            with self.assertRaises(ValueError):
+                audit.validate_inventory(db)
 
 
 if __name__ == "__main__":

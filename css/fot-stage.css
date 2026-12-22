@@ -1,0 +1,22 @@
+/* The projected slide: a fixed 1280×720 canvas scaled to its box. Fixed colours, the same in every theme,
+   so Preview and Live Output show what the projector shows. */
+.fot-stage{position:relative;overflow:hidden;background:#000}
+.fot-canvas{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:#101b30;color:#f9f7ed;font:46px/1.3 var(--fot-font);text-align:center;overflow:hidden}
+.fot-canvas *{box-sizing:border-box}
+.fot-main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:34px 56px}
+.fot-main h1{margin:0;font-size:72px;line-height:1.15;color:#dfc47e;max-width:100%;overflow-wrap:anywhere}
+.fot-main h2.fot-heading{margin:0;flex:none;font-size:36px;line-height:1.2;color:#dfc47e;max-width:100%;overflow-wrap:anywhere}
+.fot-body{min-height:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;line-height:1.3}
+.fot-kind-title .fot-body{color:#c9d2e6;font-size:34px}
+.fot-footer{margin:0;flex:none;font-size:22px;color:#9fabc4}
+.fot-media-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;background:#000}
+.fot-kind-audio .fot-media-fill{position:static;height:60px;width:70%;background:transparent}
+.fot-standby .fot-logo{width:260px;height:260px}
+.fot-standby-god-bless h1,.fot-standby-happy-birthday h1{font-size:104px}
+.fot-standby-custom h1{font-size:64px;white-space:pre-wrap}
+.fot-black{position:absolute;inset:0;background:#000}
+.fot-alert{position:absolute;left:0;right:0;bottom:46px;padding:16px 40px;background:#8c2f22;border-block:4px solid #f4dd94;color:#fff;font-size:36px;line-height:1.25;overflow:hidden}
+.fot-alert[hidden],.fot-black[hidden]{display:none}
+.fot-alert-scroll{white-space:nowrap;text-align:left;padding-inline:0}
+.fot-alert-scroll span{display:inline-block;padding-left:100%;animation:fot-ticker 22s linear infinite}
+@keyframes fot-ticker{to{transform:translateX(-100%)}}

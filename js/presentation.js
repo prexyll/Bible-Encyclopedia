@@ -152,6 +152,7 @@ const Presentation = (() => {
       ? '<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1></div>'
       : '<div class="presentation-lesson-title">'+esc(lessonTitle)+'</div>'+
         '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
+    paper.translate=!(slide.ref||hymnDeck);
     paper.scrollTop=0;
     label.textContent=(index+1)+' / '+slides.length;
     root.querySelector('[data-present-prev]').disabled=index===0;

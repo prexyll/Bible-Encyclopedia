@@ -16,12 +16,18 @@ const FOTHymnal = (() => {
       if (seen.has(key)) throw new Error('Duplicate hymn number: '+key);
       seen.add(key);
       if (item.verses !== undefined && (!Array.isArray(item.verses) || item.verses.some(v => typeof v !== 'string'))) throw new Error('Invalid verses');
-      if (item.rights === 'unreviewed' && (item.verses?.length || item.chorus)) throw new Error('Lyrics require rights review');
+      const parts = item.parts || [], order = item.order || [];
+      if (!Array.isArray(parts) || parts.some(x => !Array.isArray(x) || !['v','c'].includes(x[0]) || typeof x[1] !== 'string' || !x[1].trim()) ||
+          !Array.isArray(order) || order.some(i => !Number.isInteger(i) || !parts[i]) || (parts.length && !order.length)) throw new Error('Invalid hymn parts');
+      if (item.rights === 'unreviewed' && (item.verses?.length || item.chorus || parts.length)) throw new Error('Lyrics require rights review');
+      const text = key => typeof item[key] === 'string' ? item[key] : '';
       return Object.freeze({
         language:item.language,number:item.number,title:item.title.trim(),rights:item.rights,
         verses:Object.freeze([...(item.verses || [])]),chorus:typeof item.chorus === 'string'?item.chorus:'',
-        author:typeof item.author === 'string'?item.author:'',composer:typeof item.composer === 'string'?item.composer:'',
-        source:typeof item.source === 'string'?item.source:'',permissionNote:typeof item.permissionNote === 'string'?item.permissionNote:''
+        parts:Object.freeze(parts.map(x=>Object.freeze([x[0],x[1]]))),order:Object.freeze([...order]),
+        year:Number.isInteger(item.year)?item.year:0,
+        author:text('author'),composer:text('composer'),source:text('source'),permissionNote:text('permissionNote'),
+        category:text('category'),refs:text('refs'),refsBy:text('refsBy'),rightsNote:text('rightsNote'),textCheck:text('textCheck')
       });
     }));
   }
