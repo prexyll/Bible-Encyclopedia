@@ -245,3 +245,11 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .name-pages{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
 .name-pages button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:650px){.name-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.name-controls label:first-child{grid-column:1/-1}.name-grid{grid-template-columns:1fr}}
+
+/* Daniel 9 timeline: proportional first 69 weeks, visibly separated final week. */
+.daniel-illustration{display:flex;align-items:stretch;gap:5px;margin:16px 0 22px;min-height:118px}
+.daniel-block{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:12px 6px;text-align:center;border:1px solid var(--line);border-radius:7px;background:var(--p2);min-width:0}
+.daniel-block strong{font-size:1.08em}.daniel-block span{font-weight:600}.daniel-block small,.daniel-gap small{font-size:.76em;line-height:1.3}
+.daniel-block.first{flex:7;border-top:4px solid #799f86}.daniel-block.middle{flex:62;border-top:4px solid #c4a05b}.daniel-block.last{flex:12;border-top:4px solid #b47770}
+.daniel-gap{display:flex;flex:10;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border:2px dashed var(--line);border-radius:7px;padding:6px}
+@media(max-width:650px){.daniel-illustration{flex-wrap:wrap}.daniel-block.first{flex:1 1 26%}.daniel-block.middle{flex:2 1 55%}.daniel-gap,.daniel-block.last{flex:1 1 40%}}
