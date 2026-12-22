@@ -7,8 +7,8 @@ const FOT_GOSPEL_FIVE_THINGS = {
   "sections": [
     {
       "title": "Sin",
-      "explanation": "Sin includes doing what God forbids and failing to do what God commands. Every person needs God's mercy; no one can earn salvation by keeping the law.",
-      "refs": "Romans 3:23; James 2:10; James 4:17; Galatians 5:19-21; 1 Corinthians 6:9-10"
+      "explanation": "Two types of sin: (1) Sins of commission — doing what God forbids (Galatians 5:19-21; 1 Corinthians 6:9-10; Revelation 21:8; Romans 1:18-31). (2) Sins of omission — failing to do what God commands (James 4:17; James 2:10; Matthew 22:37-39; 1 Peter 1:15-16). Both show our need for God's mercy. Salvation cannot be earned by keeping the law.",
+      "refs": "Romans 3:23; Galatians 5:19-21; 1 Corinthians 6:9-10; Revelation 21:8; Romans 1:18-31; James 4:17; James 2:10; Matthew 22:37-39; 1 Peter 1:15-16"
     },
     {
       "title": "Death",
