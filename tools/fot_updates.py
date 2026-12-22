@@ -11,11 +11,11 @@ from fot_comparative_studies import require, snapshot
 import fot_lessons_v14 as lessons
 
 HERE = Path(__file__).resolve().parent
-STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',)}
+STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',)}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.
-MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES}
+MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES, 18: PDF_TABLES}
 
 
 def notes_untouched(before, after):

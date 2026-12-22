@@ -1,3 +1,19 @@
+# Fully reviewed PDF batch 5 - pages 163-242 (v169, 2026-12-22)
+
+Every page from 163 to 242 was read in full from the text layer of the checksum-verified file.
+Decisions are in `tools/fot_pdf_v18.sql` (Accepted / Rejected / Uncertain for each page).
+
+CUMULATIVE FULL REVIEW in this continuation: 240 pages, Bible Notes 3-242.
+PRIOR SCREENING ONLY: 65 pages, not promoted to fully reviewed.
+REMAINING from the requested 787: 547 pages, Bible Notes PDF pages 243-789. Resume at page 243.
+
+Six notes were enriched (34 in total): Joseph, earnest prayer, order of resurrection, the Lord's patience, the rich fool,
+and wisdom from above. Rejected: a calculated date of 2023 for the Rapture or the end (pages 229-231), race-based
+statements, insults about sick people (pages 190, 228), blaming a city for a hurricane (pages 186-187), salvation by
+faith plus works in the Tribulation (pages 180, 226), and making the Holy Spirit and the Holy Ghost two beings (page 242).
+
+Page 240-241 has the best list of the judgments for a possible chart. Owner decision: the day of the crucifixion (page 241).
+
 # Fully reviewed PDF batch 4 - pages 83-162 (v168, 2026-12-22)
 
 Every page from 83 to 162 was read in full from the text layer of the checksum-verified file. The drawings on

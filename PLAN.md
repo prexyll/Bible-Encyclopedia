@@ -1,11 +1,11 @@
-# Remaining browser-app work - v168 review (2026-12-22)
+# Remaining browser-app work - v169 review (2026-12-22)
 
 Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do not merge or deploy without approval.
 - Comparative studies open from Study > Lessons only. Routes: `#/study/lesson/comparative[/group or study]`. Older `#/study/comparative/...` links still work.
-- Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 and v17 record PDF pages 43-162.
+- Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 to v18 record PDF pages 43-242.
 - "God's Three Requirements for Heaven" follows Sins of Commission and Omission.
 - The 11 older failing JavaScript tests are resolved. See `FOT_REMAINING_WORK_V167.md`.
-- Phase 14 is NOT complete: 627 pages remain (163-789). Resume at page 163.
+- Phase 14 is NOT complete: 547 pages remain (243-789). Resume at page 243.
 - Deferred by the owner: Windows EXE, installer, cloud backup, native updates.
 
 # Comparative Religion and Doctrinal Studies - v166 review (2026-12-22)

@@ -1,12 +1,13 @@
-## Schemas v14 to v17 (v168 review)
+## Schemas v14 to v18 (v169 review)
 
     cd tools
     python fot_updates.py --master ../work/v13.sqlite --output ../work/v14.sqlite   # Daniel 9 and Gospel Sharing
     python fot_updates.py --master ../work/v14.sqlite --output ../work/v15.sqlite   # comparative order and corrections
     python fot_updates.py --master ../work/v15.sqlite --output ../work/v16.sqlite   # PDF pages 43-82
     python fot_updates.py --master ../work/v16.sqlite --output ../work/v17.sqlite   # PDF pages 83-162
-    python fot_master.py export --database ../work/v17.sqlite --output ../work/app
-    python fot_master.py verify --database ../work/v17.sqlite --generated ../work/app
+    python fot_updates.py --master ../work/v17.sqlite --output ../work/v18.sqlite   # PDF pages 163-242
+    python fot_master.py export --database ../work/v18.sqlite --output ../work/app
+    python fot_master.py verify --database ../work/v18.sqlite --generated ../work/app
     node fot_semantic_parity.mjs ../work/app ..
 
 Each step makes a backup, writes a new file and fails if an unrelated table changes. The last command compares the
