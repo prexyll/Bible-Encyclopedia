@@ -267,3 +267,5 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 @media(max-width:600px){.cmp-table thead{display:none}.cmp-table tr{display:block;margin:0 0 1em}.cmp-table td,.cmp-table td:last-child{display:block;width:auto}.cmp-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.82rem;color:var(--gold)}}
 /* The two featured lesson rows stack on phones; before, their second line ran off the screen. */
 @media(max-width:600px){.page>p>.rowb{display:block}.page>p>.rowb span{display:block;white-space:normal}}
+/* Private Bible Notes keep the indents of the original page. */
+.pn-line{margin:.25em 0;padding-left:calc(var(--in)*1.6em);white-space:pre-wrap;overflow-wrap:anywhere}.pn-image{display:block;max-width:100%;height:auto;background:#fff}@media(max-width:600px){.pn-line{padding-left:calc(var(--in)*.8em)}}

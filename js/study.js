@@ -39,7 +39,7 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['gospel-roads', 'How to Share the Gospel'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['gospel-roads', 'How to Share the Gospel'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places'], ['notes', 'Bible Notes']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = '', id, at]) {
@@ -47,13 +47,14 @@ function viewStudy(el, [tab = '', id, at]) {
     const groups = [
       ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and comparative religion studies'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines']]],
       ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
-      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
+      ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations'], ['notes','Your complete private notes (import your file)']]]
     ];
     el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(([k,description])=>({href:'#/study/'+k,label:STUDY.find(([id])=>id===k)[1],description})))).join('')}</nav></div>`;
     return;
   }
   // Keep the legacy Study route working while displaying the complete dictionary.
   if (tab === 'word') return viewWords(el, []);
+  if (tab === 'notes') return PrivateNotes.view(el, [id]);
   // Comparative studies belong to Lessons; the older direct links still open the same pages.
   if (tab === 'comparative') return viewComparative(el, [id]);
   if (tab === 'lesson' && id === 'comparative') return viewComparative(el, [at]);
@@ -200,7 +201,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v170</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v171</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow the Fundamental Baptist, dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

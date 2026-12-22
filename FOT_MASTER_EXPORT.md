@@ -1,4 +1,4 @@
-## Schemas v14 to v19 (v170 review)
+## Schemas v14 to v19 (v171 review)
 
     cd tools
     python fot_updates.py --master ../work/v13.sqlite --output ../work/v14.sqlite   # Daniel 9 and Gospel Sharing

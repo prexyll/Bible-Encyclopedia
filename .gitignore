@@ -5,3 +5,6 @@ __pycache__/
 node_modules/
 work/
 screenshots/
+
+# The owner's private notes must never enter the public repository
+*Private-Bible-Notes*

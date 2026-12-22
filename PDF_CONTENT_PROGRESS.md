@@ -1,3 +1,11 @@
+# Complete private Bible Notes page (v171, 2026-12-22)
+
+The owner asked for all of the PDF in Bible Notes with nothing removed. The complete text of 789 pages, 290 topics and
+pictures of 108 pages with drawings or tables are in a private import file made by `tools/fot_private_notes.py`.
+The tool checks every page's text against the PDF. The file is not in this public repository and is ignored by Git.
+Reviewed pages show their Accepted / Rejected / Uncertain record; the other pages say that they are not reviewed yet.
+This does not change the review count: pages 323-789 still need a doctrinal review before anything enters the lessons.
+
 # Fully reviewed PDF batch 6 - pages 243-322 (v170, 2026-12-22)
 
 Every page from 243 to 322 was read in full from the text layer of the checksum-verified file. The drawings and tables on
