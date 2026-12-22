@@ -53,13 +53,14 @@ test('the short lessons lead to the matching full study', () => {
 });
 test('Study entry, lazy loading, offline cache, teaching and presentation are connected', () => {
   const study = read('js/study.js');
-  assert.doesNotMatch(study.match(/const STUDY = .*/)[0], /comparative/); // the only entry is inside Lessons
-  assert.match(study, /<section id="lesson-comparative"><h2><a href="#\/study\/lesson\/comparative">Comparative Religion and Doctrinal Studies/);
-  assert.match(study, /tab === 'comparative'\) return viewComparative\(el, \[id\]\)/); // older direct links
+  assert.match(study.match(/const STUDY = .*/)[0], /\['comparative', 'Comparative Religion and Doctrinal Studies'\]/); // its own Study category
+  assert.doesNotMatch(study, /lesson-comparative|comparativeLessonRows/); // not repeated inside Lessons
+  assert.match(study, /tab === 'comparative'\) return viewComparative\(el, \[id\]\)/);
+  assert.match(study, /tab === 'lesson' && id === 'comparative'\) return viewComparative\(el, \[at\]\)/); // older direct links
   for (const f of ['js/teaching.js', 'js/presentation.js']) {
     const rx = eval(read(f).match(/\/\^#\\\/study\\\/\(\?:lesson\\\/\)\?comparative.*?\[\^\/\]\+\//)[0]);
     for (const s of slugs) assert.ok(rx.test('#/study/lesson/comparative/' + s) && rx.test('#/study/comparative/' + s), s);
-    for (const c of D.categories) assert.ok(!rx.test('#/study/lesson/comparative/' + c.id), c.id);
+    for (const c of D.categories) assert.ok(!rx.test('#/study/lesson/comparative/' + c.id) && !rx.test('#/study/comparative/' + c.id), c.id);
   }
   assert.match(read('js/core.js'), /comparative: \['data\/comparative-studies\.js', 'js\/comparative-studies\.js'\]/);
   const later = read('index.html').match(/<template id="later">([\s\S]*?)<\/template>/)[1];

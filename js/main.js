@@ -41,7 +41,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v174';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v175';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -59,7 +59,7 @@ function watchForUpdates() {
 const FULL_STUDY = { 78: 'pentecostal-charismatic', 83: 'knights-of-columbus', 84: 'seventh-day-adventist', 85: 'mormonism', 87: 'jehovahs-witnesses', 89: 'islam' };
 function fullStudyLink(v, [, tab, id]) {
   const full = tab === 'lesson' && FULL_STUDY[id], lead = full && $('.page .lead', v);
-  if (lead && !$('.full-study', v)) lead.insertAdjacentHTML('afterend', `<nav class="full-study"><a class="btn main" href="#/study/lesson/comparative/${full}">Open the full comparative study</a></nav>`);
+  if (lead && !$('.full-study', v)) lead.insertAdjacentHTML('afterend', `<nav class="full-study"><a class="btn main" href="#/study/comparative/${full}">Open the full comparative study</a></nav>`);
 }
 // Search also lists comparative studies. The range buttons redraw the page, so the list is added again.
 function comparativeResults(v, q = '') {

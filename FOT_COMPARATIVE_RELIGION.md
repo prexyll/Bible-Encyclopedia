@@ -1,3 +1,7 @@
+# Update in v175
+
+- Entry: Study > Comparative Religion and Doctrinal Studies (`#/study/comparative`). It replaces the v167 entry inside Lessons below. Content is unchanged.
+
 # Update in v167
 
 - Entry: Study > Lessons > Comparative Religion and Doctrinal Studies, with five groups. The separate Study entry was removed.

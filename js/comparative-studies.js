@@ -1,16 +1,12 @@
 // Comparative Religion and Doctrinal Studies. Loaded only when opened; content comes from data/comparative-studies.js.
 const COMPARATIVE_PAGE = 8;
-const COMPARATIVE_HOME = '#/study/lesson/comparative';
+const COMPARATIVE_HOME = '#/study/comparative'; // the older #/study/lesson/comparative links open the same pages
 const comparativeRoute = s => COMPARATIVE_HOME + '/' + s.slug;
 const comparativeCount = n => n + (n === 1 ? ' study' : ' studies');
 const comparativeRow = c => { const list = FOT_COMPARATIVE.studies.filter(s => s.category === c.id); return { href: `${COMPARATIVE_HOME}/${c.id}`, label: c.title, description: comparativeCount(list.length) + ': ' + list.map(s => s.title.split(':')[0]).join(', ') }; };
 const comparativeCategory = id => FOT_COMPARATIVE.categories.find(c => c.id === id);
 const comparativeText = s => [s.title, s.classification, s.names, s.founder, s.origin, s.summary, ...s.points.flatMap(p => [p.heading, p.body]), ...s.comparison.flatMap(c => [c.teaching, c.position])].join(' ').toLocaleLowerCase();
 const comparativeMatches = q => { const words = q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean); return FOT_COMPARATIVE.studies.filter(s => { const text = comparativeText(s); return words.every(w => text.includes(w)); }); };
-// The Lessons page lists the five categories. The titles are included so that its filter finds them.
-function comparativeLessonRows() {
-  return FOT_COMPARATIVE.categories.map(c => { const r = comparativeRow(c); return `<li data-t="${esc((c.title + ' ' + FOT_COMPARATIVE.studies.filter(s => s.category === c.id).map(s => s.title + ' ' + s.names + ' ' + s.founder).join(' ')).toLowerCase())}"><a class="rowb" href="${r.href}"><b>${esc(c.title)}</b><span>${comparativeCount(FOT_COMPARATIVE.studies.filter(s => s.category === c.id).length)}</span></a></li>`; }).join('');
-}
 function comparativeSearch(el, q) {
   if ($('#cmp-found', el)) return;
   const found = q.trim() ? comparativeMatches(q) : [], at = $('#rg', el);
@@ -23,7 +19,7 @@ function viewComparative(el, [slugId = '']) {
     return;
   }
   if (slugId) { const s = D.studies.find(x => x.slug === slugId); if (s) return comparativeStudy(el, s); location.replace(COMPARATIVE_HOME); return; }
-  el.innerHTML = `<div class="page wide">${LessonView.crumb('#/study/lesson', 'Lessons')}<h1>Comparative Religion and Doctrinal Studies</h1>
+  el.innerHTML = `<div class="page wide">${LessonView.crumb('#/study', 'Study')}<h1>Comparative Religion and Doctrinal Studies</h1>
     <p class="lead">${D.studies.length} studies compare what others teach with the King James Bible, from a Fundamental Baptist view. They are not all cults. Each study says whether the subject is a religion, denomination, movement, ideology, fraternal organization or worldview.</p>
     <nav aria-label="Study groups">${LessonView.linkPanel('Study groups', D.categories.map(comparativeRow))}</nav>
     <section class="section-panel name-directory" aria-label="Find a comparative study"><div class="name-controls">

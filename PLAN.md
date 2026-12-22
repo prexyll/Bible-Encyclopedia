@@ -1,3 +1,9 @@
+# Comparative Studies as their own Study category - v175 review (2026-12-22)
+
+Branch `claude/fot-comparative-category`, on top of `claude/fot-bible-study-notes`. For owner review; do not merge or deploy without approval.
+- Entry: Study > Comparative Religion and Doctrinal Studies. Routes: `#/study/comparative[/group or study]`. The Lessons page no longer lists them.
+- Older `#/study/lesson/comparative/...` links, links from the short lessons, search, Teaching Mode and Presentation Mode still work. All 14 studies and 5 categories are unchanged.
+
 # Bible Study Notes in the Bible and Lessons - v174 review (2026-12-22)
 
 Branch `claude/fot-bible-study-notes`, from main `b27f945`. For owner review; do not merge or deploy without approval.
@@ -10,7 +16,7 @@ Branch `claude/fot-bible-study-notes`, from main `b27f945`. For owner review; do
 # Remaining browser-app work - v172 review (2026-12-22)
 
 Branch `claude/fot-remaining-work`, from main `1b41517`. For owner review; do not merge or deploy without approval.
-- Comparative studies open from Study > Lessons only. Routes: `#/study/lesson/comparative[/group or study]`. Older `#/study/comparative/...` links still work.
+- Comparative studies were moved into Lessons here; v175 made them their own Study category again.
 - Schema v14 adds Daniel 9 and Gospel Sharing to the master. v15 sets the approved comparative order, corrects INC, KOJC and MCGI and records how each source was checked. v16 to v20 record PDF pages 43-789 and v21 records pages 1-2.
 - "God's Three Requirements for Heaven" follows Sins of Commission and Omission.
 - The 11 older failing JavaScript tests are resolved. See `FOT_REMAINING_WORK_V167.md`.
