@@ -16,13 +16,13 @@ sychar|Sychar, Jacob’s well|Nablus|near Tell Balata|West Bank|32.21|35.285|lik
 bethel|Bethel|Beitin|near Ramallah|West Bank|31.93|35.24|likely
 hebron|Hebron|Hebron|Al-Khalil|West Bank|31.53|35.1|sure
 beersheba|Beersheba|Beersheba|Tel Sheva|Israel|31.245|34.84|sure
-moriah|Mount Moriah|Temple Mount|Jerusalem|Jerusalem|31.778|35.235|sure
+moriah|Mount Moriah|Temple Mount|Jerusalem|Jerusalem|31.778|35.235|likely
 sodom|Sodom? Possible place|Bab edh-Dhra|others say Tall el-Hammam, north of the Dead Sea|Jordan|31.25|35.53|debated
 peniel|Peniel, by the Jabbok|Zarqa River|the exact place is not known|Jordan|32.19|35.7|debated
 dothan|Dothan|Tel Dothan|near Jenin|West Bank|32.41|35.24|sure
 goshen|Goshen|Eastern Nile Delta|near Faqus|Egypt|30.75|31.85|likely
 rameses|Rameses|Qantir|near Faqus|Egypt|30.8|31.83|likely
-memphis|Egypt (Memphis, Noph)|Mit Rahina|near Cairo|Egypt|29.85|31.25|sure
+memphis|Egypt (Memphis, Noph)|Mit Rahina|near Cairo|Egypt|29.85|31.25|likely
 midian|Midian|Al-Bad’|north-west|Saudi Arabia|28.47|35.02|likely
 redsea|Red Sea crossing?|Gulf of Suez area|others say the lakes north of it, or the Gulf of Aqaba|Egypt|29.85|32.55|debated
 sinai|Mount Sinai?|Jebel Musa|the old tradition. Others say Jebel al-Lawz in Saudi Arabia|Egypt|28.54|33.97|debated
@@ -76,6 +76,7 @@ corinth|Corinth|Archaia Korinthos|beside modern Corinth|Greece|37.91|22.88|sure
 ephesus|Ephesus|Selcuk||Turkey|37.94|27.34|sure
 miletus|Miletus|Balat|near Didim|Turkey|37.53|27.28|sure
 caesarea|Caesarea|Caesarea||Israel|32.5|34.89|sure
+ptolemais|Ptolemais|Akko||Israel|32.93|35.07|sure
 myra|Myra|Demre||Turkey|36.24|29.98|sure
 fairhavens|Fair Havens|Kaloi Limenes|Crete|Greece|34.93|24.8|sure
 melita|Melita|Malta|St Paul’s Bay|Malta|35.95|14.4|likely
@@ -217,8 +218,8 @@ const MAP_EVENTS = `
 14|Saul meets Christ|Nahibalag ni Saulo si Kristo|about AD 34|Acts 9:1-6|jerusalem damascus|1|On the road to Damascus, Saul the enemy becomes Paul the preacher.
 14|Peter preaches to Cornelius|Si Pedro nagwali kang Cornelio|about AD 40|Acts 10:5-6; Acts 10:44-48|joppa caesarea|1|The gospel comes to the house of a Roman soldier.
 14|Paul's first journey|Unang panaw ni Pablo|about AD 46 to 48|Acts 13:1-14; Acts 14:1-26|antioch salamis paphos perga pisidia iconium lystra derbe|1|The church at Antioch sends out Paul and Barnabas. They return by the same cities.
-14|Paul's second journey|Ikaduhang panaw ni Pablo|about AD 49 to 52|Acts 15:40-41; Acts 16:9-12; Acts 17:1-15; Acts 18:1-22|antioch derbe lystra troas philippi thessalonica berea athens corinth ephesus caesarea|1|In a vision at Troas a man of Macedonia calls for help, and the gospel goes to Europe.
-14|Paul's third journey|Ikatulong panaw ni Pablo|about AD 53 to 57|Acts 19:1-10; Acts 20:1-17; Acts 21:1-17|antioch ephesus philippi corinth troas miletus tyre jerusalem|1|Paul teaches in Ephesus for more than two years, and then goes to Jerusalem.
+14|Paul's second journey|Ikaduhang panaw ni Pablo|about AD 49 to 52|Acts 15:40-41; Acts 16:9-12; Acts 17:1-15; Acts 18:1-22|antioch derbe lystra troas philippi thessalonica berea athens corinth ephesus caesarea antioch|1|In a vision at Troas a man of Macedonia calls for help, and the gospel goes to Europe.
+14|Paul's third journey|Ikatulong panaw ni Pablo|about AD 53 to 57|Acts 18:23; Acts 19:1-10; Acts 20:1-17; Acts 21:1-17|antioch ephesus philippi corinth troas miletus tyre ptolemais caesarea jerusalem|1|Paul teaches in Ephesus for more than two years, and then goes to Jerusalem.
 14|Paul goes to Rome|Si Pablo paingon sa Roma|about AD 59 to 60|Acts 27:1-44; Acts 28:1-16|caesarea sidon myra fairhavens melita syracuse rhegium puteoli rome|1|The ship is lost in a storm at Melita, but every person lives.
 14|John on Patmos|Si Juan sa Patmos|about AD 95|Revelation 1:9-11|patmos|0|Jesus shows John the things that must come to pass.
 15|The seven churches|Ang pito ka iglesia|about AD 95|Revelation 1:11; Revelation 2:1; Revelation 3:22|ephesus smyrna pergamos thyatira sardis philadelphia laodicea|1|Christ sends a letter to each church. A messenger could visit them in this order.

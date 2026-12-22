@@ -17,6 +17,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'db/curriculum.txt','data/curriculum-lessons.js','js/curriculum.js',
   // v191 (owner request 2026-12-22): teaching drawings, and diagrams on slides.
   'js/lesson-figures.js','js/visuals.js','js/visual-art.js','data/visuals.js','db/visuals.txt',
+  // v191 map fixes: clearer labels, two certainty ratings, and the missing stops in Paul's journeys.
+  'data/places.js',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.

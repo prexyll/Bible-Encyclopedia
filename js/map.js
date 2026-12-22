@@ -11,10 +11,11 @@ function viewMap(el, [tab, id], options = {}) {
   const mapPlace = s => options.places?.[s] || PLACES[PLACE_SAME[s] || s];
   const hist = tab === 'history', list = options.events || (hist ? mapHistory() : MAP_EVENTS.map((e, i) => ({ ...e, id: String(i + 1), t: ceb2(e) })));
   let cur = Math.max(0, list.findIndex(e => e.id === id)), W = 0, H = 0, raf = 0, anim = 0;
+  let modern = true; try { modern = localStorage.getItem('be-map-modern') !== 'off'; } catch {}
   const head = e => options.title || (hist ? PHASES[e.g][0] : `${e.g + 1}. ${BSTORY[e.g].t}`);
   el.innerHTML = `<div class="mapp"><h1>${esc(options.title || ceb('Bible map'))}</h1>
     <div class="mtop">${options.back ? `<a class="btn" href="${esc(options.back)}">Back to lesson</a>` : `<div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a></div>`}
-      <select id="msel" aria-label="Choose an event">${[...new Set(list.map(e => e.g))].map(g => `<optgroup label="${esc(head(list.find(e => e.g === g)))}">${list.map((e, i) => e.g === g ? `<option value="${i}">${esc(e.t)} (${esc(e.y)})</option>` : '').join('')}</optgroup>`).join('')}</select></div>
+      <select id="msel" aria-label="Choose an event">${[...new Set(list.map(e => e.g))].map(g => `<optgroup label="${esc(head(list.find(e => e.g === g)))}">${list.map((e, i) => e.g === g ? `<option value="${i}">${esc(e.t)} (${esc(e.y)})</option>` : '').join('')}</optgroup>`).join('')}</select><label class="mmod"><input type="checkbox" id="mmod" ${modern ? 'checked' : ''}> ${ceb('Modern names')}</label></div>
     <div class="mgrid"><div class="mbox"><svg id="msvg" role="img" aria-label="Map"></svg><div class="seg mzoom"><button id="mo" aria-label="Zoom out">−</button><button id="mi" aria-label="Zoom in">+</button></div></div>
       <section id="minfo" aria-live="polite"></section></div>
     <p class="hint">The map is a simple drawing made for this app. The coasts and rivers are approximate, but each place stands at its real latitude and longitude. Country names are today's common names. Some borders are disputed, so no borders are drawn.</p></div>`;
@@ -35,15 +36,23 @@ function viewMap(el, [tab, id], options = {}) {
     const inside = b => b[0] > 2 && b[2] < W - 2 && b[1] > 2 && b[3] < H - 2;
     P.forEach(p => boxes.push([p.px - 11, p.py - 11, p.px + 11, p.py + 11])); boxes.push([W - 92, H - 50, W, H]);
     if (e.j) P.slice(1).forEach((b, i) => { const a = P[i], dx = b.px - a.px, dy = b.py - a.py, L = Math.hypot(dx, dy); if (L < 26) return; legs.push({ i, L, k: kmOf(a, b) }); const c = Math.min(30, L * .14), mx = (a.px + b.px) / 2 - dy / L * c, my = (a.py + b.py) / 2 + dx / L * c, t = 13 / L; Object.assign(legs.at(-1), { x: (a.px + b.px) / 4 + mx / 2, y: (a.py + b.py) / 4 + my / 2 }); o.push(`<path class="mway" ${L > 60 ? 'marker-end="url(#marr)"' : ''} d="M${a.px + dx * t},${a.py + dy * t} Q${mx},${my} ${b.px - dx * t * 1.15},${b.py - dy * t * 1.15}"/>`); });
-    const label = (p, cls) => {
-      const a = p.n, b = `${ceb('Today')}: ${p.now}`, w = Math.max(a.length * 8.5, b.length * 6.7) + 10, h = 34;
-      for (const [x, y] of [[p.px + 14, p.py - 17], [p.px - 14 - w, p.py - 17], [p.px - w / 2, p.py - 48], [p.px - w / 2, p.py + 14], [p.px + 12, p.py + 8], [p.px + 12, p.py - 42], [p.px - 12 - w, p.py + 8], [p.px - 12 - w, p.py - 42]]) {
-        const q = [x, y, x + w, y + h]; if (!free(q) || !inside(q)) continue; boxes.push(q);
-        return `<g class="mlab"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x + 5}" y="${y + 14}" class="mo">${esc(a)}</text><text x="${x + 5}" y="${y + 29}" class="mn">${esc(b)}</text></g>`;
+    // Every place gets its name: beside the dot when there is room, else farther out with a short line back to it.
+    const label = p => {
+      const a = p.n, today = `${ceb('Today')}: ${p.now}`;
+      for (const b of modern ? [today, ''] : ['']) {
+        const w = Math.max(a.length * 8.5, b.length * 6.7) + 10, h = b ? 34 : 20;
+        for (const d of [0, 22, 48, 80, 120]) {
+          const s = d * .7;
+          for (const [x, y] of [[p.px + 14 + d, p.py - h / 2], [p.px - 14 - d - w, p.py - h / 2], [p.px - w / 2, p.py - 14 - d - h], [p.px - w / 2, p.py + 14 + d], [p.px + 12 + s, p.py + 8 + s], [p.px + 12 + s, p.py - 8 - h - s], [p.px - 12 - s - w, p.py + 8 + s], [p.px - 12 - s - w, p.py - 8 - h - s]]) {
+            const q = [x, y, x + w, y + h]; if (!free(q) || !inside(q)) continue; boxes.push(q);
+            const line = d ? `<line class="mlead" x1="${p.px}" y1="${p.py}" x2="${Math.max(x, Math.min(x + w, p.px))}" y2="${Math.max(y, Math.min(y + h, p.py))}"/>` : '';
+            return `<g class="mlab">${line}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x + 5}" y="${y + 14}" class="mo">${esc(a)}</text>${b ? `<text x="${x + 5}" y="${y + 29}" class="mn">${esc(b)}</text>` : ''}</g>`;
+          }
+        }
       } return '';
     };
     const num = P.length > 1, marks = P.map(p => `<g class="mdot ${p.sure}" data-p="${p.i}">${p.sure === 'debated' || p.sure === 'region' ? `<circle class="ring" cx="${p.px}" cy="${p.py}" r="${Math.max(17, Math.min(60, C.k * (p.sure === 'region' ? 1.2 : .25)))}"/>` : ''}<circle cx="${p.px}" cy="${p.py}" r="${num ? 10 : 8}"/>${num ? `<text x="${p.px}" y="${p.py + 4.5}" text-anchor="middle">${p.i + 1}</text>` : ''}</g>`);
-    const labs = P.map(p => label(p)), far = [], kms = legs.filter(g => g.L > 60).map(g => { const s = kmText(g.k), w = s.length * 7.2 + 8, q = [g.x - w / 2, g.y - 9, g.x + w / 2, g.y + 9]; if (!inside(q) || !free(q)) return ''; boxes.push(q); return `<g class="mkm"><rect x="${q[0]}" y="${q[1]}" width="${w}" height="18" rx="9"/><text x="${g.x}" y="${g.y + 4.5}" text-anchor="middle">${s}</text></g>`; });
+    const near = p => P.filter(q => Math.hypot(q.px - p.px, q.py - p.py) < 110).length, labs = P.filter((p, i) => P.findIndex(q => q.n === p.n) === i).sort((a, b) => near(b) - near(a)).map(label), far = [], kms = legs.filter(g => g.L > 60).map(g => { const s = kmText(g.k), w = s.length * 7.2 + 8, q = [g.x - w / 2, g.y - 9, g.x + w / 2, g.y + 9]; if (!inside(q) || !free(q)) return ''; boxes.push(q); return `<g class="mkm"><rect x="${q[0]}" y="${q[1]}" width="${w}" height="18" rx="9"/><text x="${g.x}" y="${g.y + 4.5}" text-anchor="middle">${s}</text></g>`; });
     const small = (n, lon, lat, cls, f) => { const w = n.length * f, x = X(lon) - w / 2, y = Y(lat) - 8, q = [x, y, x + w, y + 14]; if (inside(q) && free(q)) { boxes.push(q); far.push(`<text x="${x + w / 2}" y="${y + 11}" text-anchor="middle" class="${cls}">${esc(n)}</text>`); } };
     COAST.seas.forEach(([n, lon, lat, a, b]) => C.k >= a && C.k <= b && small(n, lon, lat, 'msea', 7.2)); if (C.k > 3) COAST.lands.forEach(([n, lon, lat]) => small(n, lon, lat, 'mctry', 7.6));
     if (C.k > 14) COAST.rivers.forEach(r => { const m = r.p[Math.floor(r.p.length * .6)]; if (r.n) small(r.n, m[0], m[1], 'msea', 7.2); });
@@ -72,6 +81,7 @@ function viewMap(el, [tab, id], options = {}) {
   }
   el.onclick = ev => { const g = ev.target.closest('[data-go]'), p = ev.target.closest('[data-p]'); if (g && !g.disabled) { show(+g.dataset.go); } else if (p && moved < 6) { const q = places(list[cur])[p.dataset.p]; fly({ x: q.lon, y: mercY(q.lat), k: holy(q) ? 330 : q.sure === 'region' ? 18 : 60 }); } };
   $('#msel', el).onchange = ev => show(+ev.target.value);
+  $('#mmod', el).onchange = ev => { modern = ev.target.checked; try { localStorage.setItem('be-map-modern', modern ? 'on' : 'off'); } catch {} paint(); };
   const zoom = f => fly({ x: C.x, y: C.y, k: C.k * f }, 250); $('#mi', el).onclick = () => zoom(1.7); $('#mo', el).onclick = () => zoom(1 / 1.7);
   const ptr = new Map(); let moved = 0, dist = 0;
   svg.onpointerdown = ev => { cancelAnimationFrame(anim); ptr.set(ev.pointerId, ev); if (ptr.size === 1) moved = 0; else { const [a, b] = [...ptr.values()]; dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); } };
