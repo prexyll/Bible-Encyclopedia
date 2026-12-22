@@ -93,11 +93,27 @@ const FOTCalendarTools = (() => {
     const y=integer(value,5661,5860,'Hebrew year');
     return Cal.feastsOf(y).sort((a,b)=>a.jdn-b.jdn).map(f=>({name:f.name,date:labelDate(Cal.jdnToGreg(f.jdn)),weekday:days[Cal.weekday(f.jdn)],hebrew:f.hd+' '+f.hm,days:f.days,lev:f.lev}));
   }
-  return {convert,yearSpan,shiftYear,timekeeping,duration,feastDates,months,year,clock,ampm,equivalentHour,ordinal};
+  // Arithmetic model, not a dated fulfilment claim. Use astronomical years internally
+  // (1 BC = 0) and proleptic Gregorian dates solely for transparent comparison.
+  function danielWeeks({start='444',month='3',day='14',model='360'}) {
+    const bc=integer(start,1,9999,'Starting BC year');
+    const m=integer(month,1,12,'Month'),d=integer(day,1,31,'Day');
+    if(!['360','solar'].includes(model))throw Error('Choose a year-length model.');
+    const y=1-bc, j=Cal.gregToJdn(y,m,d), back=Cal.jdnToGreg(j);
+    if(back.y!==y||back.m!==m||back.d!==d)throw Error('The starting date is invalid.');
+    const length=model==='360'?360:365.2425;
+    const at=years=>labelDate(Cal.jdnToGreg(j+Math.round(years*length)));
+    return {start:labelDate(back),model,daysPerYear:length,
+      seven:at(49),sixtyNine:at(483),seventy:at(490),
+      days49:Math.round(49*length),days483:Math.round(483*length),
+      firstWeeks:7,middleWeeks:62,lastWeeks:1,
+      note:'Dates are illustrative arithmetic from the chosen civil date; they do not prove a decree date, the date of Messiah, or the beginning of week 70.'};
+  }
+  return {convert,yearSpan,shiftYear,timekeeping,duration,feastDates,months,year,clock,ampm,equivalentHour,ordinal,danielWeeks};
 })();
 
 function viewCalendarTools(el,[requested='date']) {
-  const tabs=[['date','Date converter'],['hours','Hours & watches'],['era','BC / AD'],['duration','Time periods'],['feasts','Feast dates']];
+  const tabs=[['date','Date converter'],['hours','Hours & watches'],['era','BC / AD'],['duration','Time periods'],['feasts','Feast dates'],['daniel','Daniel’s 70 Weeks']];
   const active=tabs.some(t=>t[0]===requested)?requested:'date';
   const num=(name,label,value,min,max,step=1)=>'<label>'+label+'<input name="'+name+'" type="number" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required></label>';
   const select=(name,label,options)=>'<label>'+label+'<select name="'+name+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>';
@@ -122,6 +138,9 @@ function viewCalendarTools(el,[requested='date']) {
     form('ct-duration',num('amount','Quantity',1260,0,1000000,'any')+select('unit','Unit',[['days','Days'],['weeks','Weeks (7 days)'],['months','Model months (30 days)'],['years','Model years (360 days)']])+button)+link(19,'Study biblical and prophetic chronology');
   if(active==='feasts')body='<h2>Feasts of a fixed Hebrew calendar year</h2><p class="hint">Modern calendar dates for study (1900–2100). Each listed Hebrew day begins at sunset on the evening before the displayed civil date. Firstfruits and Weeks have different counting traditions; this is the existing calendar engine’s fixed-date model, not a reconstruction of a biblical year.</p>'+
     form('ct-feasts',num('y','Hebrew year',Math.min(5860,Math.max(5661,hdate.y)),5661,5860)+button)+link(13,'Study biblical feasts');
+  if(active==='daniel')body='<h2>Daniel 9:24–27 — Seventy Weeks</h2><p class="hint">Compare common proposed starting years. Enter a civil month and day to make the calculation explicit. The historical decree dates and interpretations are debated. The 360-day model is a prophetic-year convention; the solar model uses 365.2425 days. Neither model establishes a future event date.</p>'+
+    form('ct-daniel',select('start','Proposed decree year',[['458','458 BC'],['445','445 BC'],['444','444 BC']])+num('month','Month',3,1,12)+num('day','Day',14,1,31)+select('model','Year length',[['360','360 days (prophetic model)'],['solar','365.2425 days (average solar)']])+button)+
+    '<p><a class="btn" href="#/prophecy/weeks">Read Daniel 9 prophecy and its Scripture references</a></p>';
   el.innerHTML='<div class="page calendar-tools"><p><a class="btn" href="#/calendar">← Calendar</a> <a class="btn" href="#/calendar-lessons">19 lessons</a></p><h1>Biblical Timekeeping Calculators</h1><nav class="seg wrap" aria-label="Calculators">'+tabs.map(([id,title])=>'<a href="#/calendar-tools/'+id+'"'+(id===active?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>'+body+'</div>';
   const bind=(id,calculate)=>{
     const f=el.querySelector('#'+id);if(!f)return;
@@ -168,4 +187,15 @@ function viewCalendarTools(el,[requested='date']) {
   }
   if(active==='duration')bind('ct-duration',v=>{const r=FOTCalendarTools.duration(v.amount,v.unit);return dl([['Days',fmt(r.days)],['Weeks',fmt(r.weeks)],['Model months',fmt(r.months)],['Model years',fmt(r.years)]]);});
   if(active==='feasts')bind('ct-feasts',v=>table(['Observance','Hebrew date','Gregorian date','Days'],FOTCalendarTools.feastDates(v.y).map(r=>[r.name+(r.lev?'':' (later observance)'),r.hebrew,r.weekday+', '+r.date,r.days])));
+  if(active==='daniel') {
+    const formEl=el.querySelector('#ct-daniel');
+    formEl.elements.start.value='444';
+    bind('ct-daniel',v=>{
+      const r=FOTCalendarTools.danielWeeks(v);
+      return '<div class="daniel-illustration" role="img" aria-label="Seventy weeks diagram: seven weeks, sixty-two weeks, an interval, and a final seventieth week"><div class="daniel-block first"><strong>7 weeks</strong><span>49 years</span><small>Rebuilding</small></div><div class="daniel-block middle"><strong>62 weeks</strong><span>434 years</span><small>Until Messiah</small></div><div class="daniel-gap"><strong>Interval</strong><small>Length not specified</small></div><div class="daniel-block last"><strong>1 week</strong><span>7 years</span><small>Future in FOT interpretation</small></div></div>'+
+        dl([['Selected civil start',r.start],['Year model',r.daysPerYear+' days'],['After 7 weeks (49 years)',r.seven],['After 69 weeks (483 years)',r.sixtyNine],['483-year model total',r.days483+' days'],['70-week continuous arithmetic (490 years)',r.seventy]])+
+        '<p class="hint">The 490-year continuous result is for comparison only. In the FOT dispensational interpretation, week 70 follows an unspecified interval; its start cannot be calculated from the first decree.</p><p class="hint">'+esc(r.note)+'</p>';
+    });
+  }
+
 }
