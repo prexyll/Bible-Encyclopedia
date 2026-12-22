@@ -5,7 +5,7 @@ from pathlib import Path
 import argparse,hashlib,json,os,sqlite3,tempfile
 HERE=Path(__file__).resolve().parent
 ASSET='data/historical-studies.js'
-COUNTS={7:{11:22},8:{11:22,12:12},9:{11:22,12:12,13:12},10:{11:22,12:12,13:12},11:{11:22,12:12,13:12},12:{11:22,12:12,13:12}}
+COUNTS={7:{11:22},8:{11:22,12:12},9:{11:22,12:12,13:12},10:{11:22,12:12,13:12},11:{11:22,12:12,13:12},12:{11:22,12:12,13:12},13:{11:22,12:12,13:12}}
 SCHEMA='''
 CREATE TABLE historical_study(id INTEGER PRIMARY KEY,module INTEGER NOT NULL CHECK(module BETWEEN 11 AND 14),title TEXT NOT NULL,year INTEGER NOT NULL CHECK(year<>0),era INTEGER NOT NULL REFERENCES church_era(id),category TEXT NOT NULL,people TEXT NOT NULL,date_note TEXT NOT NULL,application TEXT NOT NULL,illustration TEXT NOT NULL);
 CREATE TABLE historical_section(study_id INTEGER REFERENCES historical_study(id),ordinal INTEGER CHECK(ordinal>0),heading TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(study_id,ordinal));
@@ -44,7 +44,7 @@ def render(db):
 
 def migrate(source,destination,version):
  source,destination=source.resolve(),destination.resolve()
- if version not in COUNTS or not source.is_file() or destination.exists() or source==destination: raise ValueError('Source must exist and destination must be new')
+ if version not in COUNTS or version>12 or not source.is_file() or destination.exists() or source==destination: raise ValueError('Source must exist and destination must be new')
  destination.parent.mkdir(parents=True,exist_ok=True)
  seed=HERE/f'fot_history_v{version}.sql'
  backup=destination.with_suffix('.source-backup.sqlite')

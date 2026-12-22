@@ -69,7 +69,7 @@ const PresentationSlides = (() => {
 const Presentation = (() => {
   let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
-  const isLesson=()=>/^#\/study\/(theo|lesson)\//.test(location.hash);
+  const isLesson=()=>/^#\/study\/(theo|lesson|comparative)\//.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
   const textOnly=el=>el.textContent.replace(/\s+/g,' ').trim();
@@ -103,6 +103,11 @@ const Presentation = (() => {
         const h=textOnly(el.querySelector('h2,h3')||el);
         if(h){heading=h;result.push(PresentationSlides.opening('section',h,source()));}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
+        // Comparison rows of the comparative studies: teaching, Baptist position, then the KJV passages.
+        for(const row of el.querySelectorAll('.cmp-table tbody tr')){
+          for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
+          await scripture(row);
+        }
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
       }else if(el.matches('.wcard')){
         const word=el.querySelector('.orig')?.textContent?.trim()||'Original-language word';

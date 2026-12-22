@@ -263,3 +263,5 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .daniel-lesson-timeline li{counter-increment:daniel;border:1px solid var(--line);border-top:4px solid var(--gold);background:var(--p2);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .daniel-lesson-timeline li:before{content:counter(daniel);font-weight:700;color:var(--gold)}
 .daniel-lesson-timeline span{line-height:1.45}.daniel-lesson-timeline small{color:var(--mut);line-height:1.4}
+#cmp-results>.section-panel{margin-top:16px}.cmp-basis{color:var(--mut);font-size:.82rem;margin:.1em 0 .4em}.cmp-basis b{color:var(--gold);font-weight:600}.cmp-basis span::before{content:'· '}.cmp-table p{margin:0}.cmp-table td{width:40%}.cmp-table td:last-child{width:20%}.cmp-sources li{margin:.4em 0;overflow-wrap:anywhere}
+@media(max-width:600px){.cmp-table thead{display:none}.cmp-table tr{display:block;margin:0 0 1em}.cmp-table td,.cmp-table td:last-child{display:block;width:auto}.cmp-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.82rem;color:var(--gold)}}

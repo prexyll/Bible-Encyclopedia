@@ -1,3 +1,11 @@
+# Comparative Religion and Doctrinal Studies - v166 review (2026-12-22)
+
+Fourteen studies with nine sections each were added through an additive schema-v13
+migration on branch `claude/comparative-religion-studies`. Existing lessons, IDs and
+theology are unchanged; six short lessons now link to the full studies. See
+FOT_COMPARATIVE_RELIGION.md for structure, sources, limits and tests. No merge or
+deployment. Earlier phase/status records below are historical.
+
 # PDF full-review continuation - batch 2 (v155)
 
 Completed Bible Notes PDF pages 23-42 in full; combined with committed batch 1,

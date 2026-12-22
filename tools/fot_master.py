@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), "Expected FOT schema-v2 through v10 master")
+    audit.require(version in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13), "Expected FOT schema-v2 through v13 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -85,6 +85,9 @@ def validate(db, baseline=False):
     if version >= 10:
         from fot_pdf_review import validate as validate_pdf_review
         validate_pdf_review(db)
+    if version >= 13:
+        from fot_comparative_studies import validate as validate_comparative
+        validate_comparative(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -354,6 +357,12 @@ def export(master,dest,root):
                 path = "data/historical-studies.js"
                 (stage/path).write_bytes(raw)
                 manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 13:
+                from fot_comparative_studies import render as render_comparative
+                raw = render_comparative(db)
+                path = "data/comparative-studies.js"
+                (stage/path).write_bytes(raw)
+                manifest["assets"].append({"path":path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
@@ -427,6 +436,7 @@ def verify_master_generated(database, generated):
             (5,"data/bible-history-lessons.js","fot_phase10_bible_history_sqlite"),
             (6,"data/church-history.js","fot_phase11_church_history"),
             (7,"data/historical-studies.js","fot_historical_studies"),
+            (13,"data/comparative-studies.js","fot_comparative_studies"),
         ):
             if version >= minimum:
                 import importlib
