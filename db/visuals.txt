@@ -354,13 +354,13 @@ theology: 176 178
 == 32 | temptation-of-jesus | table | The Temptation of Jesus
 cols: The temptation | Jesus answered from | Where
 label: Bible text, in Matthew's order
-note: Jesus did not sin. He answered each time with the written word.
+note: He answered each time with the written word. He was tempted as we are, yet without sin.
+refs: Hebrews 4:15
 lesson: 63 93
 theology: 44 40
 - Turn stones to bread | Deuteronomy 8:3 | Matthew 4:3-4
 - Cast yourself from the pinnacle | Deuteronomy 6:16 | Matthew 4:5-7
 - Worship me for the kingdoms | Deuteronomy 6:13 | Matthew 4:8-10
-- He is tempted as we are, without sin | Deuteronomy 10:20 | Hebrews 4:15
 == 33 | armour-of-god | art | The Whole Armour of God
 art: armor
 label: Bible text. The figure is a simple illustration, not a historical uniform
@@ -545,7 +545,7 @@ theology: 50 279
 - Seven disciples | By the sea of Tiberias | John 21:1-14
 - The eleven | A mountain in Galilee | Matthew 28:16-20
 - Over five hundred | At once | 1 Corinthians 15:6
-- James | His brother in the Lord's family | 1 Corinthians 15:7
+- James | Then seen by James | 1 Corinthians 15:7
 - At Olivet | Before He ascended | Acts 1:4-9
 - Paul | Last of all | 1 Corinthians 15:8
 == 47 | ascension-return | flow | The Ascension and the Promised Return
