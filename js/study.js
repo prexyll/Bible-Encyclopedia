@@ -39,13 +39,13 @@ function viewCalendar(el) {
 
 const NAMES = (() => { const m = new Map(); for (const e of HISTORY) for (const [k, s] of [['person', e.people], ['place', e.place]]) for (const n of s.split(',').map(x => x.trim()).filter(Boolean)) { if (!m.has(n)) m.set(n, { n, k, ev: [] }); m.get(n).ev.push(e); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 const LG = LESSON_TOPICS;
-const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
+const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'History of BC and AD'], ['bible-history', 'History of the Bible'], ['church-history', 'Church History'], ['missionary-history', 'Jesuits and Missionary History'], ['philippine-history', 'Christianity in the Philippines'], ['word', 'Hebrew, Greek and Aramaic'], ['lesson', 'Lessons'], ['gospel-roads', 'How to Share the Gospel'], ['reading', '52-Week Bible Reading'], ['gospel', 'Gospel Chronology'], ['theo', 'Theology'], ['name', 'People and places']];
 // A lesson's points: heading, our explanation, then its KJV verses; a point may carry a small table.
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 function viewStudy(el, [tab = '', id, at]) {
   if (!tab) {
     const groups = [
-      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons'], ['theo','Bible doctrines']]],
+      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines']]],
       ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
       ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]]
     ];
@@ -67,6 +67,18 @@ function viewStudy(el, [tab = '', id, at]) {
     if (x) return page(`${crumb}<h1>${esc(x.t)}</h1><p class="lead">${esc(x.d)}</p>${langNote()}<p>${esc(x.x)}</p>${x.p ? `<div class="one">${pThumb(pById(x.p))}</div>` : ''}<h2>Key verses</h2>${quotes(refList(x.r))}
       ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is the Fundamental Baptist view.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
     return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
+  }
+  if (tab === 'gospel-roads') {
+    const road=FOT_GOSPEL_ROADS.find(r=>r.id===id);
+    if (road) return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(road.title)}</h1>
+      <p class="lead">${esc(road.description)}</p>
+      <nav class="daniel-lesson-timeline" aria-label="Gospel road steps">${road.steps.map(s=>`<a class="section-panel" href="#road-step-${s.number}"><b>${s.number}. ${esc(s.title)}</b><small>${esc(s.refs)}</small></a>`).join('')}</nav>
+      ${road.steps.map(s=>`<section id="road-step-${s.number}" class="lpt"><h2>${s.number}. ${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null,edition:'KJV'})}</section>`).join('')}
+      <p class="hint">All paths explain the same Gospel of salvation by grace through faith in Jesus Christ. This outline is a teaching method, not a separate plan of salvation.</p>
+      <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
+    return listPage(`<h1>How to Share the Gospel</h1><p class="lead">Choose a Bible-based teaching path. Every road uses KJV Scripture and leads to the same Gospel of Jesus Christ.</p>
+      <div class="section-grid">${FOT_GOSPEL_ROADS.map(r=>LessonView.linkPanel(r.title,[{href:'#/study/gospel-roads/'+r.id,label:'Open complete Scripture road',description:r.description}])).join('')}</div>
+      ${LessonView.linkPanel('Additional Gospel study',[{href:'#/study/lesson/five-things-to-know-to-be-saved',label:'Five Things People Need to Know to Be Saved',description:'Sin, Death, Judgment, Hell, Heaven and how to respond'}])}`);
   }
   if (tab === 'lesson' && id === 'five-things-to-know-to-be-saved') {
     const lesson=FOT_GOSPEL_FIVE_THINGS;
