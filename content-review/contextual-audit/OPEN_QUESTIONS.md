@@ -5,6 +5,9 @@ Generated from db/studies by tools/fot_studies.py.
 - **Saved by Grace, Not by Works**: James 2:24 ("by works a man is justified, and not by faith only") is read by some as making works part of justification before God. This study reads "justified" there as shown to be righteous, from the context of verse 18.
 - **Kept Safe Forever in Christ**: Arminian and some other Christian traditions read the warning passages (Hebrews 6 and 10, 2 Peter 2) as teaching that a true believer can finally fall away. The next lesson gives this study's reading; the disagreement is real and is not settled by one verse.
 - **Hard Verses About Losing Salvation**: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
+- **What a Bible-Believing Baptist Church Stands For**: Churches differ on how far the examples in Acts are binding patterns for church government.
+- **Believer's Baptism**: Churches that baptize infants or sprinkle read the household passages and the mode differently.
+- **The Lord's Supper**: Christians differ on the meaning of "this is my body" and on who may be admitted to the table.
 - **Signs of the Last Days**: Whether and how present events, including the modern state of Israel, relate to these prophecies is a matter of interpretation.
 - **The Rapture: Christ Comes for His Church**: The timing of the rapture relative to the Tribulation is disputed (pretribulation, midtribulation, pre-wrath and posttribulation views).
 - **The Seven Years of Tribulation**: Whether Revelation's seals, trumpets and vials are strictly successive or partly overlap is disputed.
