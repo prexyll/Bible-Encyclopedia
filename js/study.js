@@ -48,7 +48,7 @@ const drawings = (kind, key) => typeof FOTVisuals === 'undefined' ? '' : FOTVisu
 function viewStudy(el, [tab = '', id, at]) {
   if (!tab) {
     const groups = [
-      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and Bible study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], {href:'#/study/visuals',label:'Bible drawings',description:'77 teaching drawings with Scripture references'}]],
+      ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','Bible lessons and Bible study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], {href:'#/study/visuals',label:'Bible drawings',description:'78 teaching drawings with Scripture references'}]],
       ['History and chronology', [['story','Historical events and stories'], ['bc-ad','9 lessons'], ['bible-history','14 lessons'], ['church-history','Historical timeline and events'], ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies'], ['gospel','Events in the earthly ministry of Jesus']]],
       ['Reading and reference', [['reading','Daily reading schedule'], ['name','Biblical people and locations']]],
       // Links to the existing calculators and calendar lessons; nothing is copied.
@@ -209,7 +209,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v194</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v195</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

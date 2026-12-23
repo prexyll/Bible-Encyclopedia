@@ -144,7 +144,7 @@ const FOTVisuals = (() => {
   const linked = (kind, key) => data().filter(v => (v[kind] || []).map(String).includes(String(key)));
   const section = (kind, key) => { const list = linked(kind, key); return list.length ? `<section class="fot-visuals"><h2>${list.length > 1 ? 'Drawings' : 'Drawing'}</h2>${list.map(v => figure(v.id)).join('')}</section>` : ''; };
   // #/study/visuals shows every drawing; #/study/visuals/12 shows one, with its lessons.
-  const GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy']];
+  const GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy'], [78, 'Angels and Heavenly Beings']];
   function page(id) {
     const crumb = typeof LessonView !== 'undefined' ? (byId(id) ? LessonView.crumb('#/study/visuals', 'Drawings') : LessonView.crumb('#/study', 'Study')) : '';
     const v = byId(id);

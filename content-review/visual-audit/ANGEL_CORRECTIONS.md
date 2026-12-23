@@ -19,9 +19,9 @@ Before and after pictures are in `angels/`. These are artists' pictures; each pr
 - The woman's two eagle wings (Revelation 12:14).
 - Christ is drawn as before, as a figure in light.
 
-## Not in the app
+## New drawing: Heavenly Beings Described in Scripture (v195)
 
-The app has no drawing of a seraph (Isaiah 6:2), of the four-faced cherubim (Ezekiel 1; 10) or of the living creatures (Revelation 4), so there was none to correct. These can be added as a new teaching drawing if the owner wants it.
+Bible drawing 78, under "Angels and Heavenly Beings", also shown on theology lessons 159 to 167. It puts side by side the seraphim (Isaiah 6:1-3), the cherubim of Ezekiel's vision (Ezekiel 1:5-11; 10:20-21) and the four living creatures (Revelation 4:6-8). The living creatures are four separate beings with one likeness each; the four faces belong to Ezekiel's cherubim only. Sizes, colours and shapes are the artist's. On a phone the drawing scrolls sideways, like the other teaching drawings.
 
 ## Not yet covered
 
