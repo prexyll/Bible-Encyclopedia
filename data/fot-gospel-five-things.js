@@ -12,7 +12,7 @@ const FOT_GOSPEL_FIVE_THINGS = {
     },
     {
       "title": "Death",
-      "explanation": "The notes distinguish spirit, soul, and body, and connect sin with death. Explain physical death and spiritual separation carefully, without confusing the Bible's uses of the word death.",
+      "explanation": "The Bible connects death with sin. There is the death of the body, when we return to the dust; there is also the condition of being cut off from the life of God (Ephesians 2:1); and there is the second death after judgment (Revelation 20:14). Do not treat every use of the word as the same.",
       "refs": "Romans 6:23; Genesis 2:17; Genesis 3:19; 1 Thessalonians 5:23; Ezekiel 18:4; Daniel 12:2"
     },
     {
@@ -22,7 +22,7 @@ const FOT_GOSPEL_FIVE_THINGS = {
     },
     {
       "title": "Hell",
-      "explanation": "The notes warn of final judgment and the lake of fire. Present these warnings seriously, while emphasizing that salvation is God's gift through Jesus Christ and not something people can achieve themselves.",
+      "explanation": "Jesus Himself warned of hell more plainly than anyone. These passages speak of fire not quenched, of God's authority over soul and body, of the lake of fire and of punishment away from the Lord's presence. Give the warning soberly and with compassion, and give the way of escape with it: Christ died to save sinners.",
       "refs": "Mark 9:43-48; Matthew 10:28; Revelation 20:15; Revelation 21:8; 2 Thessalonians 1:8"
     },
     {
@@ -39,12 +39,12 @@ const FOT_GOSPEL_FIVE_THINGS = {
   "sinTypes": [
     {
       "title": "A. Sins of Commission — Doing what God forbids",
-      "explanation": "Sin includes doing what God forbids.",
+      "explanation": "Sin is doing what God forbids. These lists name open deeds and also inward sins such as envy and hatred, so no one can read them and suppose that only other people are meant.",
       "refs": "Galatians 5:19-21; 1 Corinthians 6:9-10; Revelation 21:8; Romans 1:18-31"
     },
     {
       "title": "B. Sins of Omission — Failing to do what God commands",
-      "explanation": "Sin also includes failing to do what God commands. Both kinds of sin show our need for God's mercy; salvation cannot be earned by keeping the law.",
+      "explanation": "Sin is also failing to do what God commands. A person who has avoided gross wrongs still has not loved God with all his heart or his neighbour as himself.",
       "refs": "James 4:17; James 2:10; Matthew 22:37-39; 1 Peter 1:15-16; Romans 3:23"
     }
   ],

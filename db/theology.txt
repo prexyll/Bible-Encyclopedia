@@ -327,14 +327,14 @@ def: Biblical interpretation (hermeneutics) is the careful work of finding the m
 main: 2 Timothy 2:15; 2 Peter 1:20; Nehemiah 8:8
 word: G1955 | 2 Peter 1:20 | epilusis, an explaining or solving, translated interpretation. No scripture is of any private interpretation.
 word: G4793 | 1 Corinthians 2:13 | sugkrino, to compare or combine, translated comparing. Spiritual things are compared with spiritual.
-ot: Nehemiah 8:8; Isaiah 28:9-10; Deuteronomy 4:2; Proverbs 25:2
+ot: Nehemiah 8:8; Deuteronomy 4:2; Proverbs 25:2
 nt: Luke 24:27; Acts 17:11; 1 Corinthians 2:13; 2 Timothy 2:15; 2 Peter 1:20; 2 Peter 3:16
 [F] Read it plainly | Nehemiah 8:8
 Take words in their normal sense unless the passage shows they are figures. When the plain sense makes sense, seek no other sense.
 [F] Read the context | Acts 17:11
 Ask who is speaking, to whom, when and why. A text without its context can be made to say anything.
-[I] Compare scripture with scripture | 1 Corinthians 2:13; Isaiah 28:10
-The Bible is its own best commentary. Precept upon precept, line upon line; clear passages explain harder ones.
+[I] Compare scripture with scripture | 1 Corinthians 2:13; Acts 17:11
+The Bible is its own best commentary. Set passage beside passage as the Bereans did, and let clear passages explain harder ones.
 [I] Notice figures of speech and types | John 10:9; Galatians 4:24
 Jesus is the Door in a figure; Hagar and Sarah are an allegory because Paul says so. We do not invent hidden meanings beyond what Scripture shows.
 [A] Literal, grammatical, historical and dispensational | 2 Timothy 2:15; Romans 15:8; Galatians 6:16

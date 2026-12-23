@@ -111,3 +111,13 @@ remain next steps; the audit is not deleted just because an export passed.
     python fot_updates.py --master ../work/v25.sqlite --output ../work/v26.sqlite   # curriculum tables, lessons 103-129
 
 Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to `data/curriculum-lessons.js`, which loads after the first page. To change them: edit `db/curriculum.txt`, run `tools/build-data.py`, run `tools/fot_curriculum.py` (writes `fot_curriculum_v26.sql`; after v26 is released, write a new schema step instead).
+
+## Schema v29 (contextual lesson audit, review)
+
+    python tools/fot_updates.py --master work/v28.sqlite --output work/v29.sqlite
+
+Adds `lesson_study` (exported to the late-loaded `data/lesson-studies.js`), applies the recorded Scripture
+corrections and Gospel explanation text, and brings `data/timeline.js` rows up to the v197 files (v197 had
+changed the export without the master). To change studies: edit `db/studies/*.txt` (and `db/*.txt`), run
+`tools/build-data.py`, then `python tools/fot_studies.py --master work/v28.sqlite`, then the step above.
+Compare with `node tools/fot_semantic_parity.mjs <export> .`.

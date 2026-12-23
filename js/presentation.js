@@ -81,7 +81,7 @@ const Presentation = (() => {
     const source=()=> 'lesson-'+(++ordinal);
     const emit=(heading,body)=>result.push(...PresentationSlides.text(heading,body,source()));
     const scripture=async node=>{
-      for(const a of node.querySelectorAll('a[data-ref]')){
+      for(const a of node.querySelectorAll(node.matches('.quote')?':scope > a[data-ref]':'a[data-ref]')){
         const ref=refFromData(a.dataset.ref);
         if(!ref?.b||!ref?.c)continue;
         result.push(...await PresentationSlides.scripture(ref,requestedEdition,source()));
@@ -112,7 +112,7 @@ const Presentation = (() => {
           for(const p of row.querySelectorAll('p'))emit(p.closest('td').dataset.label,textOnly(p));
           await scripture(row);
         }
-        for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
+        for(const quote of el.querySelectorAll('.quote')){await scripture(quote);const note=quote.querySelector('.ls-note');if(note)emit(heading,textOnly(note));}
       }else if(el.matches('.wcard')){
         const word=el.querySelector('.orig')?.textContent?.trim()||'Original-language word';
         const strong=el.querySelector('a[href^="#/words/"]')?.textContent?.trim()||'';

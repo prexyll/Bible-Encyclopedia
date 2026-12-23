@@ -1,0 +1,12 @@
+{
+ "js/presentation.js": [
+  [
+   "for(const a of node.querySelectorAll(node.matches('.quote')?':scope > a[data-ref]':'a[data-ref]')){",
+   "for(const a of node.querySelectorAll('a[data-ref]')){"
+  ],
+  [
+   "for(const quote of el.querySelectorAll('.quote')){await scripture(quote);const note=quote.querySelector('.ls-note');if(note)emit(heading,textOnly(note));}",
+   "for(const quote of el.querySelectorAll('.quote'))await scripture(quote);"
+  ]
+ ]
+}

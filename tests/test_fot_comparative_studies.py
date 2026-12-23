@@ -76,6 +76,10 @@ class ComparativeStudyTests(unittest.TestCase):
         comparative.validate(self.db)
 
     def test_daniel_and_gospel_assets_are_exports_of_the_master(self):
+        # Schema v29 (contextual lesson audit) rewrites some Gospel explanations; apply just those rows.
+        for line in (ROOT / 'tools' / 'fot_studies_v29.sql').read_text(encoding='utf-8').splitlines():
+            if line.startswith('UPDATE fot_gospel_'):
+                self.db.execute(line)
         first = lessons.render(self.db)
         self.assertEqual(first, lessons.render(self.db))
         self.assertEqual(set(first), set(lessons.ASSETS))

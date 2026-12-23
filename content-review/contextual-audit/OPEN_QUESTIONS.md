@@ -1,0 +1,13 @@
+# Open Questions
+
+Generated from db/studies by tools/fot_studies.py.
+
+- **Saved by Grace, Not by Works**: James 2:24 ("by works a man is justified, and not by faith only") is read by some as making works part of justification before God. This study reads "justified" there as shown to be righteous, from the context of verse 18.
+- **Kept Safe Forever in Christ**: Arminian and some other Christian traditions read the warning passages (Hebrews 6 and 10, 2 Peter 2) as teaching that a true believer can finally fall away. The next lesson gives this study's reading; the disagreement is real and is not settled by one verse.
+- **Hard Verses About Losing Salvation**: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
+- **The Seven Dispensations**: The sevenfold division and its names come from dispensational teachers. Covenant theology explains the same passages as stages of one covenant of grace. Scripture uses the word dispensation but nowhere lists seven.
+- **God Has Not Cast Away Israel**: Amillennial and covenant interpreters understand "all Israel" in Romans 11:26 as all the saved, Jew and Gentile, or as the sum of the believing remnant, and read the land promises as fulfilled in Christ and the church. This study reads Israel as the nation, because Paul uses the name so throughout these chapters.
+- **How to Study the Bible by Rightly Dividing**: Christians differ on how many dispensations there are and on how the church relates to the new covenant. These studies follow a dispensational reading and name it as an interpretation where the verses do not state it outright.
+- **Where Do Babies Go When They Die?**: No verse says in so many words what becomes of every infant who dies. The conclusion that they are saved by God's mercy through Christ is drawn from several passages. Others hold that only elect infants are saved, or that baptism is needed; this study does not agree but names the difference.
+- **Refuting Soul Sleep**: Soul sleep holders read "present with the Lord" as the believer's next conscious moment at the resurrection, with no experience of time between. This study does not find that reading natural in 2 Corinthians 5 or Philippians 1.
+- **Isaiah Road — The Promised Saviour**: Many Jewish readers understand the Servant as the nation Israel. The text speaks of the Servant being stricken for "my people" (verse 8), and Acts 8 applies it to Jesus.

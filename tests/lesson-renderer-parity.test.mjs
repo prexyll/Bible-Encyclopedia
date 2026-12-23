@@ -12,7 +12,7 @@ const changedRenderers=['js/study.js','js/theology.js','js/gospel-harmony.js'];
 // Stub only DOM mounting/filling so comparison includes the exact authored HTML including SVG.
 function app(legacy=false){
   const html=legacy?old(baseline,'index.html'):read('index.html');
-  const paths=[...html.matchAll(/script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]).filter(f=>f!=='js/main.js');
+  const paths=[...html.matchAll(/script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]).filter(f=>f!=='js/main.js'&&f!=='data/lesson-studies.js'&&f!=='js/studies.js'); // studies are covered by lesson-studies.test.mjs
   const code=paths.map(f=>legacy&&changedRenderers.includes(f)?old(baseline,f):read(f)).join('\n');
   const fake='const document={addEventListener(){},querySelectorAll(){return []},body:{classList:{add(){}}},getElementById(){return {querySelector(){return {}}}}},localStorage={getItem(){return null},setItem(){}},navigator={language:"en"},innerWidth=1200;';
   return new Function(fake+code+`

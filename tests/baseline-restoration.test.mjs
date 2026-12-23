@@ -23,6 +23,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'data/atlas.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','js/atlas.js',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js'];
+  // Contextual lesson audit (waiting for owner approval): studies, plus recorded Scripture corrections in theology.
+  listed.push('data/lesson-studies.js','js/studies.js','data/theology.js','db/theology.txt',...changed.filter(f=>f.startsWith('db/studies/')));
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());

@@ -16,9 +16,9 @@ const FOTContent = (() => {
     const add = (group, id, title, make) => out.push({ group, id, title, make: () => { const doc = make(); doc.sections.push(...drawings(id)); return doc; } });
     for (const l of typeof LESSONS !== 'undefined' ? LESSONS : []) add('Bible lessons', 'lesson:' + l[0], l[0] + '. ' + l[1], () => ({
       title: l[1],
-      sections: [{ heading: l[1], text: l[7], refs: [] }, ...l[8].map(p => ({
+      sections: [{ heading: l[1], text: l[7], refs: [] }, ...(typeof LessonStudy !== 'undefined' && LessonStudy.get(l[0]) ? LessonStudy.sections(LessonStudy.get(l[0]), l) : l[8].map(p => ({
         heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — '))].join('\n'), refs: p[2] || [],
-        ...(p[3]?.length ? { intro: p[1], rows: p[3] } : {}) }))],
+        ...(p[3]?.length ? { intro: p[1], rows: p[3] } : {}) })))],
     }));
     for (const r of typeof THEOLOGY !== 'undefined' ? THEOLOGY : []) add('Theology', 'theology:' + r.n, r.n + '. ' + r.t, () => ({
       title: r.t,
