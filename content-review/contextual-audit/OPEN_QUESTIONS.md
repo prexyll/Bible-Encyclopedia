@@ -26,7 +26,11 @@ Generated from db/studies by tools/fot_studies.py.
 - **Does Baptism Save?**: How Acts 2:38 relates repentance, baptism and remission is disputed between churches.
 - **What Happens at Death**: Those who hold soul sleep read passages such as Ecclesiastes 9:5 differently.
 - **The Gift of Tongues in the Bible**: The time when tongues cease (1 Corinthians 13:8-10) is disputed.
+- **Which Bible? The King James Bible**: Christians who hold the Bible to be God's word disagree about the manuscript families and about particular readings such as 1 John 5:7.
+- **Verses Left Out of Modern Versions**: The originality of each of these readings is disputed among textual scholars.
 - **Calvinism and the Bible**: Calvinist teachers read "all" and "world" differently in several of these passages.
+- **The Sabbath and the Lord's Day**: Some Christians regard Sunday as a Christian sabbath; others see no sabbath command for the church.
+- **The Feasts of the LORD**: How far the autumn feasts foreshadow future events is interpretation rather than direct statement.
 - **How to Study the Bible by Rightly Dividing**: Christians differ on how many dispensations there are and on how the church relates to the new covenant. These studies follow a dispensational reading and name it as an interpretation where the verses do not state it outright.
 - **Satan: His Origin, Work and Final Judgment**: Whether Isaiah 14 and Ezekiel 28 refer beyond their human kings to Satan is disputed.
 - **Where Do Babies Go When They Die?**: No verse says in so many words what becomes of every infant who dies. The conclusion that they are saved by God's mercy through Christ is drawn from several passages. Others hold that only elect infants are saved, or that baptism is needed; this study does not agree but names the difference.
