@@ -35,7 +35,7 @@ const FOTHymnalView = (() => {
       : byLanguage(a, b) || a.number.localeCompare(b.number, undefined, { numeric: true }));
   }
 
-  function mount(target, hymns, { state = {}, doc = document } = {}) {
+  function mount(target, hymns, { state = {}, doc = document, extra } = {}) {
     const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const button = (text, action, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = action; return b; };
     const option = (value, text) => { const o = el('option', '', text); o.value = value; return o; };
@@ -50,6 +50,7 @@ const FOTHymnalView = (() => {
     const sort = el('select'); sort.setAttribute('aria-label', 'Sort hymns');
     sort.append(option('number', 'Sort by number'), option('title', 'Sort by title A–Z')); sort.value = state.sort;
     const tools = el('div', 'fot-hymn-tools'); tools.append(search, category, sort);
+    if (extra) tools.append(extra);
     const count = el('p', 'fot-hymn-count'); count.setAttribute('role', 'status');
     const list = el('ul', 'fot-hymn-list');
     const pager = el('nav', 'fot-hymn-pager'); pager.setAttribute('aria-label', 'Hymn pages');

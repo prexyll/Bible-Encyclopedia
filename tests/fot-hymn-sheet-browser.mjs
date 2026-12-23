@@ -42,18 +42,24 @@ try {
       assert.equal(d.suggestedFilename(), fileName);
       const to = path.join(temp, `${name}-${fileName}`); await d.saveAs(to); return to;
     };
-    const exportAs = async choice => { await button('Export Hymns to Excel (.xlsx)').click(); await page.getByLabel('Hymns to export').selectOption(choice); };
+    const tools = async () => { if (!await page.locator('.fot-sheet-dialog').evaluate(d => d.open)) await button('Excel Tools').click(); };
+    const closeTools = () => button('Close Excel Tools').click();
+    const exportAs = async choice => { await tools(); await button('Export Hymns to Excel (.xlsx)').click(); await page.getByLabel('Hymns to export').selectOption(choice); };
 
     await page.goto(server.url + 'index.html#/hymnal'); await page.locator('.fot-hymnal').waitFor();
     // Three filters; All is the default and shows English while Cebuano is locked.
     assert.deepEqual(await page.locator('.fot-hymn-tabs button').allTextContents(), ['All Hymns', 'English', 'Cebuano / Bisaya']);
     assert.equal(await page.locator('.fot-hymn-tabs [aria-selected=true]').textContent(), 'All Hymns');
     assert.equal(await count(), '292 hymns');
+    await tools();
+    assert.equal(await button('Close Excel Tools').isVisible(), true);
+    await fits('.fot-sheet-dialog', 'Excel Tools'); await shot('popup');
     assert.equal((await readExport(await download(() => button('Download Excel Template (.xlsx)').click(), 'fot-hymn-template.xlsx'))).ready.length, 2);
     // Export while locked holds no Cebuano and asks nothing.
     await exportAs('en'); assert.equal(await page.locator('[aria-label="Hymns to export"] option').nth(1).isDisabled(), true);
     const english = await readExport(await download(() => button('Export').click(), 'fot-hymns-english.xlsx'));
     assert.equal(english.ready.length, 292, JSON.stringify(english.errors.slice(0, 3).map(e => [e.item.row, e.messages])));
+    await closeTools(); assert.equal(await page.locator('.fot-sheet-dialog').isVisible(), false);
 
     await page.getByRole('tab', {name: 'Cebuano / Bisaya'}).click();
     await page.getByLabel('Choose encrypted Cebuano hymnal').setInputFiles(pack);
@@ -63,17 +69,18 @@ try {
     await page.getByRole('tab', {name: 'All Hymns'}).click(); assert.equal(await count(), '546 hymns', 'English is not replaced');
 
     // Import: preview, counts, correction, confirm.
+    await tools();
     await page.getByLabel('Choose a hymn Excel file').setInputFiles(upload);
     await page.locator('.fot-sheet-count').waitFor();
     assert.equal(await page.locator('.fot-sheet-count').textContent(), 'hymns.xlsx: 2 hymns ready to import · 1 skipped · 1 row with errors');
     assert.equal(await count(), '546 hymns', 'nothing added before confirming');
-    await fits('.fot-hymnal', 'import preview'); await shot('review');
+    await fits('.fot-sheet-dialog', 'import preview'); await shot('review');
     await page.getByLabel(/^Row \d+ Line Number$/).fill('2'); await button('Check again').click();
     assert.match(await page.locator('.fot-sheet-count').textContent(), /3 hymns ready to import · 1 skipped · 0 rows with errors/);
     await button('Import 3 hymns').click();
     assert.equal(await count(), '549 hymns');
 
-    const search = page.locator('.fot-hymn-tools input');
+    const search = page.locator('.fot-hymn-tools input[type=search]');
     const found = async (q, tab) => { await page.getByRole('tab', {name: tab}).click(); await search.fill(q); return count(); };
     assert.equal(await found('zebra', 'All Hymns'), '2 hymns');
     assert.equal(await found('zebra', 'English'), '1 hymn');
@@ -110,6 +117,11 @@ try {
     }
     await button('Add to Schedule').click();
     await fits('.fot-library-body', 'Presentation hymn list'); await shot('control');
+    // Arrow and page keys do not move slides behind the popup.
+    await tools(); const shown = await page.locator('.fot-live-panel .fot-count').textContent();
+    await page.keyboard.press('PageDown'); await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.fot-live-panel .fot-count').textContent(), shown);
+    await fits('.fot-sheet-dialog', 'Presentation popup'); await shot('control-popup'); await closeTools();
 
     // Export from Presentation: Cebuano only after a clear yes.
     await exportAs('ceb');
@@ -122,12 +134,12 @@ try {
     await exportAs('all');
     const all = await readExport(await download(() => button('Export').click(), 'fot-hymns-all-PRIVATE.xlsx'));
     assert.equal(all.ready.length, 549); assert.equal(all.errors.length, 0);
-    const asked = questions.length; await exportAs('en'); await download(() => button('Export').click(), 'fot-hymns-english.xlsx');
+    await closeTools(); const asked = questions.length; await exportAs('en'); await download(() => button('Export').click(), 'fot-hymns-english.xlsx');
     assert.equal(questions.length, asked, 'English alone needs no warning');
 
     const stored = await page.evaluate(async () => JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href + FOTShow.exportText() + JSON.stringify(await (globalThis.caches?.keys() || [])));
     assert.doesNotMatch(stored + logs.join(), /PRIVATE-MARKER|CEBUANO-ADDED|Sulayan|Zebra Cebuano/);
-    await button('Lock / Clear Imported Hymns').click();
+    await closeTools(); await button('Lock / Clear Imported Hymns').click();
     assert.equal(await page.evaluate(() => FOTHymnVault.holding), false);
     await filter('All Hymns'); assert.equal((await results()).some(x => /Sulayan|Zebra/.test(x)), false);
     assert.doesNotMatch(await page.locator('.fot-live-panel .fot-main').innerText(), /CEBUANO|PRIVATE/);
@@ -138,6 +150,7 @@ try {
     const offline = await browser.newContext({viewport: {width, height}, offline: true, acceptDownloads: true}), alone = await offline.newPage();
     alone.on('pageerror', e => errors.push(e.message));
     await alone.goto('file:///' + path.resolve('index.html').replaceAll('\\', '/') + '#/hymnal'); await alone.locator('.fot-hymnal').waitFor();
+    await alone.getByRole('button', {name: 'Excel Tools'}).click();
     const [made] = await Promise.all([alone.waitForEvent('download'), alone.getByRole('button', {name: 'Download Excel Template (.xlsx)'}).click()]);
     assert.equal(made.suggestedFilename(), 'fot-hymn-template.xlsx');
     await alone.getByLabel('Choose a hymn Excel file').setInputFiles(upload);

@@ -1,4 +1,5 @@
-// Hymns in Excel: template, import with a check before adding, and export. One panel, used by Hymnal and Presentation.
+// Hymns in Excel: template, import with a check before adding, and export. One "Excel Tools" button and popup,
+// used by Hymnal and Presentation.
 // Imported hymns go to FOTHymnVault: memory only, cleared by Lock or by closing the app. The Excel reader and writer
 // (js/fot-office.js) is loaded only when one of these buttons is used.
 const FOTHymnSheet = (() => {
@@ -115,15 +116,17 @@ const FOTHymnSheet = (() => {
   const sheets = (table, help) => [{ name: 'Hymns', widths: [14, 30, 12, 18, 18, 14, 11, 12, 12, 60], rows: table, choices: { C: ['English', 'Cebuano'], G: ['Verse', 'Chorus', 'Other'] } },
     ...(help ? [{ name: 'Instructions', widths: [100], rows: help }] : [])];
 
-  // ---------- the panel ----------
-  // ctx: { say(text) }
+  // ---------- the button and its popup ----------
+  // Returns the element to place next to the search box. ctx: { say(text) }
   function mount(host, { say }) {
     const doc = host.ownerDocument;
     const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const button = (text, action) => { const b = el('button', 'btn', text); b.type = 'button'; b.onclick = action; return b; };
     const vault = FOTHymnVault;
-    const root = el('section', 'fot-hymn-sheet'); root.setAttribute('aria-label', 'Hymns in Excel');
-    const bar = el('div', 'fot-sheet-row'), area = el('div', 'fot-sheet-area');
+    const root = el('span', 'fot-hymn-sheet');
+    const dialog = el('dialog', 'fot-sheet-dialog'); dialog.setAttribute('aria-labelledby', 'fot-sheet-title');
+    const head = el('div', 'fot-sheet-head'), title = el('h2', '', 'Excel Tools'); title.id = 'fot-sheet-title';
+    const bar = el('div', 'fot-sheet-menu'), area = el('div', 'fot-sheet-area');
     const input = el('input'); input.type = 'file'; input.accept = '.xlsx'; input.hidden = true; input.setAttribute('aria-label', 'Choose a hymn Excel file');
     const office = async () => { await loadLater(['office']); return FOTOffice; };
     const tell = text => { say(text); note.textContent = text; };
@@ -169,7 +172,7 @@ const FOTHymnSheet = (() => {
       const actions = el('div', 'fot-sheet-row');
       if (errors.length) actions.append(button('Check again', () => { for (const [item, i, box] of fields) if (box.value !== item.values[i].replace(/\n/g, '')) item.values[i] = box.value; review(items, fileName); }));
       const add = button(`Import ${count(ready.length, 'hymn')}`, () => {
-        area.replaceChildren();
+        dialog.close();
         const message = `Imported ${count(ready.length, 'hymn')}; skipped ${skipped.length}; ${count(errors.length, 'row')} with errors. Kept until you close the app or press Lock.`;
         vault.add(ready);
         tell(message);
@@ -206,13 +209,20 @@ const FOTHymnSheet = (() => {
 
     bar.append(
       button('Download Excel Template (.xlsx)', async () => { try { await save('fot-hymn-template.xlsx', sample(), HELP); tell('Template saved to your downloads.'); } catch (error) { tell(error.message); } }),
-      button('Import Excel (.xlsx)', () => input.click()),
+      button('Import Hymns from Excel (.xlsx)', () => input.click()),
       button('Export Hymns to Excel (.xlsx)', exportChoices));
-    root.append(bar, input, area, note);
+    // Closing the popup drops a waiting preview, so no hymn words stay behind it.
+    const reset = () => { area.replaceChildren(); note.textContent = ''; };
+    const close = button('×', () => dialog.close()); close.className = 'fot-sheet-close'; close.setAttribute('aria-label', 'Close Excel Tools');
+    head.append(title, close);
+    dialog.append(head, bar, input, area, note);
+    dialog.addEventListener('close', reset);
+    const open = button('Excel Tools', () => { reset(); dialog.showModal(); }); open.setAttribute('aria-haspopup', 'dialog');
+    root.append(open, dialog);
     // Lock also removes any hymn words waiting in this panel.
     const stop = vault.subscribe(reason => {
       if (!root.isConnected) return stop();
-      if (reason === 'user' || reason === 'leave') { area.replaceChildren(); note.textContent = ''; }
+      if (reason === 'user' || reason === 'leave') { if (dialog.open) dialog.close(); reset(); }
     });
     return root;
   }

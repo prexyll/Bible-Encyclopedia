@@ -29,6 +29,7 @@ function viewFOTHymnal(target) {
   collections.all = () => [...collections.en(), ...collections.ceb()];
   let mounted = null;
   const say = text => { status.textContent = text || ''; };
+  const excel = FOTHymnSheet.mount(page, { say });
 
   function unlockPanel() {
     const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.setAttribute('aria-label', 'Choose encrypted Cebuano hymnal');
@@ -53,7 +54,8 @@ function viewFOTHymnal(target) {
     else if (tab === 'all' && !vault.records().length) lockBar.append(el('p', '', 'Only English is listed. Choose Cebuano / Bisaya to unlock the Cebuano hymns.'));
     if (vault.holding) lockBar.append(button('Lock / Clear Imported Hymns', () => vault.lock('user'), 'btn'));
     lockBar.hidden = !lockBar.childNodes.length;
-    if (tab !== 'ceb' || vault.records().length) mounted = FOTHymnalView.mount(stage, collections[tab](), { state: FOTHymnalMemory[tab] });
+    if (tab !== 'ceb' || vault.records().length) mounted = FOTHymnalView.mount(stage, collections[tab](), { state: FOTHymnalMemory[tab], extra: excel });
+    else { lockBar.append(excel); lockBar.hidden = false; } // still reachable while Cebuano is locked
   }
   for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Cebuano / Bisaya']]) {
     const b = button(label, () => { FOTHymnalMemory.tab = key; say(''); render(); });
@@ -68,7 +70,5 @@ function viewFOTHymnal(target) {
     say(locked ? 'Imported hymns locked and cleared.' : reason === 'unlock' ? '254 Cebuano hymns unlocked. Presentation can use them now.' : 'Hymns imported. Presentation can use them now.');
   });
   render();
-  const excel = FOTHymnSheet.mount(page, { say });
-  page.insertBefore(excel, stage);
   return () => { stop(); mounted?.dispose(); page.remove(); };
 }

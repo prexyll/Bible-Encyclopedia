@@ -64,3 +64,11 @@ Checks: unit tests 205 pass (`tests/fot-hymn-sheet.test.mjs`); first page 319 KB
 `fot-session-import-browser`, `fot-presentation-browser`, `presentation-browser`, `fot-hymn-verify-browser` and
 `fot-display-verify-browser` pass; real Excel opened the template and its re-saved copy imported.
 Not tested: your real Cebuano file, a real phone, a projector.
+
+## Excel Tools button
+
+The three Excel buttons are now one **Excel Tools** button beside the hymn search, in Hymnal and in Presentation.
+It opens a popup with Download Template, Import and Export, and a close (×) button. Import preview and the export
+warning are inside the popup. Closing it drops a preview that was not confirmed. After an import the popup closes and
+the counts show in the page status line. Arrow and page keys do not move slides while it is open.
+File formats, hymn data and session behaviour are unchanged. Unit and browser tests above pass again.

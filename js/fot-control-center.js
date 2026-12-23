@@ -646,14 +646,15 @@ function viewFOTControlCenter(target) {
       const b = button(label, () => { hymnState.filter = key; renderTab(); }); b.dataset.filter = key; filters.append(b);
     }
     press();
-    const left = el('div', 'fot-column'); left.append(filters, search, results);
+    const searchRow = el('div', 'fot-row'); searchRow.append(search);
+    if (vault) searchRow.append(FOTHymnSheet.mount(searchRow, { say }));
+    const left = el('div', 'fot-column'); left.append(filters, searchRow, results);
     if (lang.value === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano. Hymns are never translated.'));
     // The Cebuano hymns are imported once, on the Hymnal page. This list reads the same collection.
     if (vault) {
       if (hymnState.filter !== 'en' && !vault.unlocked) tools.append(el('p', 'fot-hint', 'Cebuano lyrics are private. Import and unlock them in Hymnal; they then appear here.'),
         button('Open Hymnal to unlock', () => { FOTHymnalMemory.tab = 'ceb'; location.hash = '#/hymnal'; }));
       if (vault.holding) tools.append(button('Lock / Clear Imported Hymns', () => vault.lock('user')));
-      tools.append(FOTHymnSheet.mount(tools, { say }));
     }
 
     // Manual entry (session only; kept from the earlier editor).
@@ -693,7 +694,7 @@ function viewFOTControlCenter(target) {
     if (tab === 'hymn') { if (lang.value !== 'tl') hymnState.filter = lang.value; renderTab(); }
   };
   const keys = e => {
-    if (e.target.closest?.('input,textarea,select,[role=combobox]')) return;
+    if (e.target.closest?.('input,textarea,select,[role=combobox],dialog')) return;
     if (e.key === 'PageDown') { e.preventDefault(); FOTShow.step(1); }
     else if (e.key === 'PageUp') { e.preventDefault(); FOTShow.step(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(1); }
