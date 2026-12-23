@@ -235,7 +235,7 @@ def main():
     for name, items in (('OPEN_QUESTIONS.md', opens), ('CORRECTIONS.md', changes)):
         (ROOT / 'content-review' / 'contextual-audit' / name).write_text(
             f'# {name[:-3].replace("_", " ").title()}\n\nGenerated from db/studies by tools/fot_studies.py.\n\n'
-            + ''.join(f'- **{t}**: {o}\n' for t, o in items), encoding='utf-8', newline='\n')
+            + (''.join(f'- **{t}**: {o}\n' for t, o in items) or 'None. Original content is unchanged; suggestions are in FOR_OWNER_REVIEW.md.\n'), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

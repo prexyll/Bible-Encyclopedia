@@ -2,7 +2,6 @@
 # Roles: primary, support, history, cross, illustration, disputed.
 
 == How to Be Saved
-change: Added Acts 20:21 to "Believe and call on Him" so the repentance named in the introduction has its verse, with a note that repentance is not a work that earns salvation.
 @ All have sinned
 Romans 3:10 | primary |
 Romans 3:23 | primary |
@@ -14,8 +13,7 @@ Romans 5:8 | primary |
 1 Corinthians 15:3-4 | primary |
 1 Peter 2:24 | support | "Healed" here means healed from sin: verse 25 explains it as straying sheep returning to the Shepherd.
 @ Believe and call on Him
-Acts 20:21 | primary | Repentance and faith go together: turning to God and trusting Christ. Repentance is not a work that earns salvation, which is "not of works" (Ephesians 2:8-9).
-Romans 10:9-10 | primary | Confession is not a work added to faith. Paul has just set the word of faith against seeking one's own righteousness (verses 3 to 8).
+Romans 10:9-10 | primary | Confession is not a work added to faith (verses 3 to 8). Repentance goes with this faith (Acts 20:21), and it too is not a work that earns salvation (Ephesians 2:8-9).
 Romans 10:13 | primary |
 John 1:12 | support |
 

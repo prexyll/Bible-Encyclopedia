@@ -1,7 +1,6 @@
 # Batch 2: lessons answering religious errors on baptism, tongues, signs, Calvinism and discernment.
 
 == Does Baptism Save?
-change: Lesson "Does Baptism Save?": removed the unqualified claim that "for" in Acts 2:38 "means because of"; the reading is now stated as this study's interpretation, supported from Acts 10:43.
 @ Saved by faith, not a ritual
 Ephesians 2:8-9 | primary |
 Romans 4:9-11 | primary | Paul's argument concerns circumcision. Applying the same order to baptism is a comparison this lesson makes; the passage does not state it.

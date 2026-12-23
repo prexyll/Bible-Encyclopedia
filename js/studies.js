@@ -6,12 +6,16 @@ const LessonStudy = (() => {
   // A note is optional. Only disputed readings and illustrations carry a visible label.
   const LABELS = { disputed: 'Disputed reading.', illustration: 'Illustration.' };
   const text = note => (LABELS[note[0]] ? LABELS[note[0]] + ' ' : '') + note[1];
-  const quote = (r, note) => `<div class="quote">${refLink(r)}<div data-verse="${refData(r)}" data-max="200"></div>${note ? `<p class="ls-note">${LABELS[note[0]] ? `<b>${LABELS[note[0]]}</b> ` : ''}${linkify(note[1])}</p>` : ''}</div>`;
-  const notes = (s, index) => refs => refs.map((r, i) => quote(r, s.p[index][i])).join('');
-  const lessonPoints = (s, l) => l[8].map((p, i) => LessonView.point({ title: p[0], text: p[1], refs: p[2], rows: p[3] || [], number: i + 1 }, notes(s, i))).join('');
-  // Gospel Sharing pages: notes are kept by section heading.
-  const passages = (s, heading, refs) => refs.map((ref, i) => quote(parseRef(ref), s && s.p[heading] && s.p[heading][i])).join('');
-  // Plain sections for the Control Center catalogue, in the same order as the page.
-  const sections = (s, l) => l[8].map((p, i) => ({ heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — ')), ...p[2].map((ref, k) => s.p[i][k] ? `${ref}: ${text(s.p[i][k])}` : ref)].join('\n'), refs: p[2] }));
+  // The original renderer draws every passage; a note is only added inside the end of its box.
+  const annotate = (html, note) => note ? html.replace(/<\/div>$/, () => `<p class="ls-note">${LABELS[note[0]] ? `<b>${LABELS[note[0]]}</b> ` : ''}${linkify(note[1])}</p></div>`) : html;
+  const lessonPoints = (s, l, quotes) => l[8].map((p, i) => LessonView.point({ title: p[0], text: p[1], refs: p[2], rows: p[3] || [], number: i + 1 },
+    (refs, options) => refs.map((r, k) => annotate(quotes([r], options), s.p[i][k])).join(''))).join('');
+  // Gospel Sharing pages: notes are kept by section heading. These pages always quote the whole passage from the KJV.
+  const passages = (s, heading, refs) => refs.map((ref, i) => { const r = parseRef(ref); return r ? annotate(LessonView.passages([r], { max: null, edition: 'KJV' }), s.p[heading] && s.p[heading][i]) : ''; }).join('');
+  // Control Center catalogue: the original section, with any notes added after its text.
+  const sections = (s, i, section) => {
+    const added = section.refs.map((ref, k) => s.p[i][k] ? `\n${ref}: ${text(s.p[i][k])}` : '').join('');
+    return { ...section, text: section.text + added, ...(section.intro === undefined ? {} : { intro: section.intro + added }) };
+  };
   return Object.freeze({ get, lessonPoints, passages, sections, LABELS });
 })();

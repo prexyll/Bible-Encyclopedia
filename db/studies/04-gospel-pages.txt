@@ -1,15 +1,12 @@
 # Batch 1: Gospel Sharing pages. "text:" replaces the section's explanation.
 
 == gospel:five
-change: The Death and Hell sections showed an editor's notes to students ("The notes distinguish...", "The notes warn..."). They now teach the subject. The closing line about source references needing editorial checking is removed, the references having been checked against their passages in this review.
 @ A. Sins of Commission — Doing what God forbids
-text: Sin is doing what God forbids. These lists name open deeds and also inward sins such as envy and hatred, so no one can read them and suppose that only other people are meant.
 Galatians 5:19-21 | primary |
 1 Corinthians 6:9-10 | primary | Share verse 11 with this list: "such were some of you", but they were washed and justified.
 Revelation 21:8 | support |
 Romans 1:18-31 | support |
 @ B. Sins of Omission — Failing to do what God commands
-text: Sin is also failing to do what God commands. A person who has avoided gross wrongs still has not loved God with all his heart or his neighbour as himself.
 James 4:17 | primary |
 James 2:10 | support |
 Matthew 22:37-39 | primary |
@@ -26,7 +23,6 @@ Matthew 3:17 | support |
 @ Salvation Is Received by Faith
 Ephesians 2:8-9 | primary |
 @ Death
-text: The Bible connects death with sin. There is the death of the body, when we return to the dust; there is also the condition of being cut off from the life of God (Ephesians 2:1); and there is the second death after judgment (Revelation 20:14). Do not treat every use of the word as the same.
 Romans 6:23 | primary |
 Genesis 2:17 | primary |
 Genesis 3:19 | primary |
@@ -40,7 +36,6 @@ John 12:48 | support |
 Acts 17:31 | primary |
 Revelation 20:12 | primary | This is the great white throne, not the judgment seat of Christ where a believer's service is examined (2 Corinthians 5:10).
 @ Hell
-text: Jesus Himself warned of hell more plainly than anyone. These passages speak of fire not quenched, of God's authority over soul and body, of the lake of fire and of punishment away from the Lord's presence. Give the warning soberly and with compassion, and give the way of escape with it: Christ died to save sinners.
 Mark 9:43-48 | primary |
 Matthew 10:28 | primary | "Destroy" does not mean cease to exist; other passages speak of continuing punishment.
 Revelation 20:15 | primary |

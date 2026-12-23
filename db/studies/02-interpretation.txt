@@ -20,7 +20,7 @@ Romans 15:4 | primary |
 @ Scripture interprets Scripture
 1 Corinthians 2:13 | support | Paul is speaking of how he taught what God revealed. Using "comparing spiritual things" for comparing passages is a fair inference, not the main point of the verse.
 2 Peter 1:20-21 | primary |
-change: Isaiah 28:9-10 removed from "Scripture interprets Scripture". In context the repeated "precept upon precept" belongs to a passage of judgment on mocking, drunken leaders (verses 7 to 14) and does not teach a method of Bible study.
+Isaiah 28:9-10 | support | The lesson draws on the picture of learning "line upon line". In its setting Isaiah is answering mocking leaders (verses 7 to 14).
 
 == How to Study the Bible by Rightly Dividing
 @ Who wrote, to whom, and when
@@ -65,7 +65,7 @@ Acts 20:27 | support | The verse concerns declaring the whole message of God, in
 @ Give the setting
 Luke 1:1-4 | illustration |
 @ Separate statement from interpretation
-1 Corinthians 7:10-12 | illustration | "I, not the Lord" means Christ had not addressed this case in His ministry, not that it is mere opinion (14:37). Paul is careful to say where a statement comes from.
+1 Corinthians 7:10-12 | illustration | "I, not the Lord" means Christ had not addressed this case in His ministry, not that it is mere opinion; Paul's counsel is Scripture too (14:37).
 @ Read complete verses
 Deuteronomy 4:2 | primary |
 Revelation 22:18-19 | support |
@@ -76,7 +76,6 @@ Matthew 4:5-7 | primary |
 James 1:22 | primary |
 @ A simple lesson plan
 2 Timothy 2:2 | primary |
-change: The explanation of 1 Corinthians 7:10-12 now says that Paul's own instruction is also Scripture, so the passage is not read as separating inspired words from opinion.
 
 == The Seven Dispensations
 open: The sevenfold division and its names come from dispensational teachers. Covenant theology explains the same passages as stages of one covenant of grace. Scripture uses the word dispensation but nowhere lists seven.

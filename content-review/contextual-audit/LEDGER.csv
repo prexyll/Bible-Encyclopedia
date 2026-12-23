@@ -54,8 +54,7 @@ lesson,title,point,reference,classification,note shown to students
 6,How to Be Saved,Christ paid the price,Romans 5:8,primary,No note: the connection is clear from the verse and the point.
 6,How to Be Saved,Christ paid the price,1 Corinthians 15:3-4,primary,No note: the connection is clear from the verse and the point.
 6,How to Be Saved,Christ paid the price,1 Peter 2:24,support,"""Healed"" here means healed from sin: verse 25 explains it as straying sheep returning to the Shepherd."
-6,How to Be Saved,Believe and call on Him,Acts 20:21,primary,"Repentance and faith go together: turning to God and trusting Christ. Repentance is not a work that earns salvation, which is ""not of works"" (Ephesians 2:8-9)."
-6,How to Be Saved,Believe and call on Him,Romans 10:9-10,primary,Confession is not a work added to faith. Paul has just set the word of faith against seeking one's own righteousness (verses 3 to 8).
+6,How to Be Saved,Believe and call on Him,Romans 10:9-10,primary,"Confession is not a work added to faith (verses 3 to 8). Repentance goes with this faith (Acts 20:21), and it too is not a work that earns salvation (Ephesians 2:8-9)."
 6,How to Be Saved,Believe and call on Him,Romans 10:13,primary,No note: the connection is clear from the verse and the point.
 6,How to Be Saved,Believe and call on Him,John 1:12,support,No note: the connection is clear from the verse and the point.
 7,Calling on the Lord to Be Saved,Repentance and faith go together,Acts 20:21,primary,No note: the connection is clear from the verse and the point.
@@ -796,6 +795,7 @@ lesson,title,point,reference,classification,note shown to students
 103,Why God Commands Us to Rightly Divide His Word,The danger of mishandling Scripture,2 Corinthians 4:2,support,No note: the connection is clear from the verse and the point.
 103,Why God Commands Us to Rightly Divide His Word,Scripture interprets Scripture,1 Corinthians 2:13,support,"Paul is speaking of how he taught what God revealed. Using ""comparing spiritual things"" for comparing passages is a fair inference, not the main point of the verse."
 103,Why God Commands Us to Rightly Divide His Word,Scripture interprets Scripture,2 Peter 1:20-21,primary,No note: the connection is clear from the verse and the point.
+103,Why God Commands Us to Rightly Divide His Word,Scripture interprets Scripture,Isaiah 28:9-10,support,"The lesson draws on the picture of learning ""line upon line"". In its setting Isaiah is answering mocking leaders (verses 7 to 14)."
 104,How to Study the Bible by Rightly Dividing,"Who wrote, to whom, and when",Romans 1:1,illustration,No note: the connection is clear from the verse and the point.
 104,How to Study the Bible by Rightly Dividing,"Who wrote, to whom, and when",Romans 1:7,illustration,No note: the connection is clear from the verse and the point.
 104,How to Study the Bible by Rightly Dividing,Read the chapter and the book,Nehemiah 8:8,primary,No note: the connection is clear from the verse and the point.
@@ -821,7 +821,7 @@ lesson,title,point,reference,classification,note shown to students
 105,How to Teach the Bible by Rightly Dividing,Prepare your own heart,Ezra 7:10,primary,No note: the connection is clear from the verse and the point.
 105,How to Teach the Bible by Rightly Dividing,Study the whole passage,Acts 20:27,support,"The verse concerns declaring the whole message of God, including unwelcome parts, more than a method of study."
 105,How to Teach the Bible by Rightly Dividing,Give the setting,Luke 1:1-4,illustration,No note: the connection is clear from the verse and the point.
-105,How to Teach the Bible by Rightly Dividing,Separate statement from interpretation,1 Corinthians 7:10-12,illustration,"""I, not the Lord"" means Christ had not addressed this case in His ministry, not that it is mere opinion (14:37). Paul is careful to say where a statement comes from."
+105,How to Teach the Bible by Rightly Dividing,Separate statement from interpretation,1 Corinthians 7:10-12,illustration,"""I, not the Lord"" means Christ had not addressed this case in His ministry, not that it is mere opinion; Paul's counsel is Scripture too (14:37)."
 105,How to Teach the Bible by Rightly Dividing,Read complete verses,Deuteronomy 4:2,primary,No note: the connection is clear from the verse and the point.
 105,How to Teach the Bible by Rightly Dividing,Read complete verses,Revelation 22:18-19,support,No note: the connection is clear from the verse and the point.
 105,How to Teach the Bible by Rightly Dividing,Avoid proof-texting,Matthew 4:5-7,primary,No note: the connection is clear from the verse and the point.
@@ -909,6 +909,7 @@ lesson,title,point,reference,classification,note shown to students
 110,Where Do Babies Go When They Die?,David's fasting and prayer,2 Samuel 12:19-23,history,No note: the connection is clear from the verse and the point.
 110,Where Do Babies Go When They Die?,I shall go to him,2 Samuel 12:23,disputed,"Some read this only as ""I will die too"". This study holds it expresses hope of being with the child, since David is comforted and worships. The words alone do not prove it."
 110,Where Do Babies Go When They Die?,David's assurance,Psalm 23:6,support,"The link with David's words about his child is made by the reader, not by the psalm."
+110,Where Do Babies Go When They Die?,David's assurance,Psalm 16:9-11,support,"David speaks of hope beyond the grave. Acts 2:25-31 applies the words to Christ, on whose resurrection that hope rests."
 110,Where Do Babies Go When They Die?,Blessed is the man,Psalm 32:1-2,cross,This speaks of a forgiven sinner. It shows how God saves; it is not a statement about infants.
 110,Where Do Babies Go When They Die?,Blessed is the man,Romans 4:6-8,cross,Paul is speaking of justification without works. Applying it to infants is an inference.
 110,Where Do Babies Go When They Die?,Jesus and little children,Matthew 18:1-6,illustration,"Verse 6 speaks of little ones ""which believe in me"", so the main lesson is humble faith and care for Christ's own."
@@ -1059,7 +1060,7 @@ lesson,title,point,reference,classification,note shown to students
 117,Biblical Speaking in Tongues,Vain repetitions,Matthew 6:7,cross,No note: the connection is clear from the verse and the point.
 117,Biblical Speaking in Tongues,Modern practice and disputed readings,1 Corinthians 14:14-18,disputed,"Readers differ on whether Paul allows private use. What he plainly presses for is understanding, so that a hearer can say Amen."
 117,Biblical Speaking in Tongues,Conclusion,1 Corinthians 14:22,primary,"Paul quotes Isaiah 28:11-12 (verse 21), where foreign speech was a sign to unbelieving Israel. This shows the gift's purpose; it was never the mark of spiritual maturity."
-117,Biblical Speaking in Tongues,Conclusion,1 Corinthians 13:8,disputed,"The verse says tongues shall cease but does not by itself say when. That they have ceased is this study's interpretation, drawn from the wider case about apostolic signs."
+117,Biblical Speaking in Tongues,Conclusion,1 Corinthians 13:8,disputed,"This study adopts the cessationist view, that the sign gift ceased with the apostolic signs. The verse says tongues shall cease but not when, and Scripture does not say in so many words that all tongues have already ceased."
 118,Biblical Synthesis: How to Recognize Sound Doctrine and False Teaching,Rightly divide the word,2 Timothy 2:15,primary,No note: the connection is clear from the verse and the point.
 118,Biblical Synthesis: How to Recognize Sound Doctrine and False Teaching,Search the Scriptures,Acts 17:11,primary,No note: the connection is clear from the verse and the point.
 118,Biblical Synthesis: How to Recognize Sound Doctrine and False Teaching,Try the spirits,1 John 4:1-3,primary,No note: the connection is clear from the verse and the point.
