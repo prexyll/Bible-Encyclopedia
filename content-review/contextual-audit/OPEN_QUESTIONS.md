@@ -2,9 +2,13 @@
 
 Generated from db/studies by tools/fot_studies.py.
 
+- **Why We Can Trust the Bible**: Whether Psalm 12:7 speaks of preserving God's words or His needy people is disputed.
+- **The Bible and the Natural World**: How far poetic descriptions such as Isaiah 40:22 should be read as scientific statements is disputed.
+- **Creation in Six Days**: Christians differ on the length of the days and the age of the earth.
 - **Saved by Grace, Not by Works**: James 2:24 ("by works a man is justified, and not by faith only") is read by some as making works part of justification before God. This study reads "justified" there as shown to be righteous, from the context of verse 18.
 - **Kept Safe Forever in Christ**: Arminian and some other Christian traditions read the warning passages (Hebrews 6 and 10, 2 Peter 2) as teaching that a true believer can finally fall away. The next lesson gives this study's reading; the disagreement is real and is not settled by one verse.
 - **Hard Verses About Losing Salvation**: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
+- **Hell**: Some teach that the lost are finally destroyed rather than punished for ever; this lesson holds the everlasting punishment of Matthew 25:46.
 - **What a Bible-Believing Baptist Church Stands For**: Churches differ on how far the examples in Acts are binding patterns for church government.
 - **Believer's Baptism**: Churches that baptize infants or sprinkle read the household passages and the mode differently.
 - **The Lord's Supper**: Christians differ on the meaning of "this is my body" and on who may be admitted to the table.
