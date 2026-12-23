@@ -21,7 +21,10 @@ Generated from db/studies by tools/fot_studies.py.
 - **Gog and Magog**: The timing of Ezekiel 38-39 (before the Tribulation, during it, or after the Millennium) is disputed; Ezekiel 39:9-12 is a difficulty for the view this study takes.
 - **The Seven Dispensations**: The sevenfold division and its names come from dispensational teachers. Covenant theology explains the same passages as stages of one covenant of grace. Scripture uses the word dispensation but nowhere lists seven.
 - **God Has Not Cast Away Israel**: Amillennial and covenant interpreters understand "all Israel" in Romans 11:26 as all the saved, Jew and Gentile, or as the sum of the believing remnant, and read the land promises as fulfilled in Christ and the church. This study reads Israel as the nation, because Paul uses the name so throughout these chapters.
+- **Israel's Journey and the Christian Life**: What the rest of Hebrews 4 refers to is disputed.
+- **Giving to God**: Christians differ whether tithing is binding on the church.
 - **Does Baptism Save?**: How Acts 2:38 relates repentance, baptism and remission is disputed between churches.
+- **What Happens at Death**: Those who hold soul sleep read passages such as Ecclesiastes 9:5 differently.
 - **The Gift of Tongues in the Bible**: The time when tongues cease (1 Corinthians 13:8-10) is disputed.
 - **Calvinism and the Bible**: Calvinist teachers read "all" and "world" differently in several of these passages.
 - **How to Study the Bible by Rightly Dividing**: Christians differ on how many dispensations there are and on how the church relates to the new covenant. These studies follow a dispensational reading and name it as an interpretation where the verses do not state it outright.
