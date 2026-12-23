@@ -45,8 +45,9 @@ nobody else has checked it.
 
 ### The verse may not carry the point (your decision needed)
 
-These 22 references have **no note** on the lesson page, so that no explanation is forced.
-The verses are still on the page, unchanged.
+On the owner's instruction, each of these 22 references now has a short note stating its limit.
+Every verse and lesson point is kept as it was. The concerns stay listed here in case you decide on
+changes later.
 
 | Lesson | Reference | Concern |
 |---|---|---|

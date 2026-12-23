@@ -9,8 +9,8 @@ Psalm 19:7 | primary |
 John 17:17 | primary |
 Proverbs 30:5 | support |
 @ God has kept His words
-Psalm 12:6-7 | disputed |
-Matthew 24:35 | support |
+Psalm 12:6-7 | disputed | Some read "them" as God's words, others as the needy; see also Isaiah 40:8.
+Matthew 24:35 | support | Jesus promised His words will stand, without naming a copy or translation.
 1 Peter 1:23-25 | primary |
 @ It is enough for faith and life
 2 Timothy 3:16-17 | primary |
@@ -40,8 +40,8 @@ Acts 1:11 | primary |
 
 == The Bible and the Natural World
 @ The shape of the earth
-Isaiah 40:22 | disputed |
-Proverbs 8:27 | disputed |
+Isaiah 40:22 | disputed | The point is God's greatness; "circle" alone does not prove a round earth.
+Proverbs 8:27 | disputed | This is poetry about wisdom at creation, not a lesson on the earth's shape.
 @ The earth hangs on nothing
 Job 26:7 | support |
 @ The cycles of wind and water

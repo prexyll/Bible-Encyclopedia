@@ -1,4 +1,4 @@
-# Content preservation report (v201)
+# Content preservation report (v202)
 
 Compared with the approved `main` version, commit 9aef5ce (v197).
 
@@ -10,10 +10,10 @@ With the added notes taken out, every lesson and Gospel page is identical to `ma
 
 ```
 data and source files identical: 465 of 465
-en {"pages":138,"identical":138,"notes":328,"points":698,"quotes":1336,"refs":2766}
-tl {"pages":138,"identical":138,"notes":328,"points":698,"quotes":1336,"refs":2766}
-ceb {"pages":138,"identical":138,"notes":328,"points":698,"quotes":1336,"refs":2766}
-Control Center catalogue: lessons 139 sections 954 with added notes 252
+en {"pages":138,"identical":138,"notes":350,"points":698,"quotes":1336,"refs":2766}
+tl {"pages":138,"identical":138,"notes":350,"points":698,"quotes":1336,"refs":2766}
+ceb {"pages":138,"identical":138,"notes":350,"points":698,"quotes":1336,"refs":2766}
+Control Center catalogue: lessons 139 sections 954 with added notes 262
 PASSED: every original item is unchanged; the only additions are notes.
 ```
 
@@ -29,9 +29,9 @@ PASSED: every original item is unchanged; the only additions are notes.
 
 ## What is added
 
-- 328 short notes in plain English under 1,336 referenced passages. The other 1,008 passages have none.
-- 22 of those passages have no note because the verse may not clearly support the point; see `FOR_OWNER_REVIEW.md`.
-- The code that displays them, and the app version number (v201).
+- 350 short notes in plain English under 1,336 referenced passages. The other 986 passages have none.
+- 22 of these notes state the limit of a verse that may not clearly support its point; see `FOR_OWNER_REVIEW.md`.
+- The code that displays them, and the app version number (v202).
 - One SQLite table, `lesson_study`, which holds the notes.
 
 ## Database
