@@ -137,3 +137,18 @@ The existing topic labels on each note are kept and still have their own filter.
 - Unit tests: all 193 pass, including a new one for one group per book, a subject for every note, and `data/passage-notes.js` and `db/passage-notes.json` identical to v197.
 - Browser test from `file://` with the network off, on desktop, portrait phone and landscape phone: all 70 notes and their KJV passages, every group page, group, subject, reference, book and topic filters, Back, pages and width.
 - Not tested: a real phone, and an installed app updating from v197.
+
+## v199: the two studies above the lesson list (owner, 2026-12-23)
+
+- **Five Things** is no longer listed on the Lessons page. It stays in Study → How to Share the Gospel, and its Back button now returns there. Lessons search no longer finds it.
+- **Daniel's Seventy Weeks, full study** is now under Prophecy and the End Times, right after lesson 41.
+
+All 129 lessons were compared by their points, verses and sentences. None is a copy of another (at most one shared sentence). These cover close ground and were left as they are:
+
+| Lessons | Verses in common |
+|---|---|
+| 24 What a Bible-Believing Baptist Church Stands For / 120 The BAPTISTS Acronym Explained | 10 |
+| 6 How to Be Saved / 21 Practice Questions for Witnessing | 5 |
+| 41 Daniel's Seventy Weeks / the full Daniel study | same subject, short and long |
+
+Daniel 9 also has a prophecy drawing and a calculator. The full study links to both.
