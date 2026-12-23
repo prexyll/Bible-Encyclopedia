@@ -8,7 +8,7 @@ const lf = s => s.replaceAll('\r\n', '\n');
 export const onlyRelabelled = (commit, file) => {
   try {
     const old = execFileSync('git', ['show', commit + ':' + file], {encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore']});
-    return lf(fs.readFileSync(file, 'utf8')) === relabel(lf(old));
+    return lf(beforeV194(file, fs.readFileSync(file, 'utf8'))) === relabel(lf(old));
   } catch { return false; }
 };
 // Owner request 2026-12-22: Genesis does not name the forbidden fruit, so the two Eden drawings show it purple, not apple-red.
@@ -23,7 +23,13 @@ export const eden = (file, source) => {
 // Owner requests 2026-12-22 (v189-v190): whole names on the angel, Satan and demon bars and every era, whole era drawings,
 // and King James results when a Tagalog or Cebuano verse search finds nothing. Put the v188 lines back; all other code must match.
 const V189 = JSON.parse(fs.readFileSync(new URL('./approved-v189.json', import.meta.url), 'utf8'));
+// Owner request 2026-12-23 (v194): angel and beast drawings follow their passages, and the Revelation 12 text names both periods.
+const V194 = JSON.parse(fs.readFileSync(new URL('./approved-v194.json', import.meta.url), 'utf8'));
+export const beforeV194 = (file, source) => (V194[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v194 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 export const beforeV189 = (file, source) => (V189[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v189 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV194(file, source));

@@ -1,0 +1,128 @@
+{
+"js/art.js": [
+[
+"g>`);\n  }\n  // An angel is drawn as a man in white, in soft light. The Bible gives these angels no wings or halo. o.air sets him on a cloud.\n  const angel = (x, y, s = 1, o = {}) => (o.air ? cloud(x, y + 6 * s, .42 * s) : '') + G(x, y, s, glow(0, -50, 64, '#eef4ff', .8)) + person(x, y, s, { robe: C.white, hair: '#8a6a3a', sash: C.silver, ...o });\n ",
+"g>`);\n  }\n  const angel = (x, y, s = 1, o = {}) => person(x, y, s, { robe: C.white, hair: '#c79a52', wings: '#fff8e1', sash: C.gold, halo: true, ...o });\n "
+],
+[
+"o.wings ? G(-16, -80, .85, wingSide('#c9b98c')) + G(10, -82, .95, ",
+"o.wings ? G(4, -82, .95, "
+],
+[
+".wings ? G(-30, -76, .66, wingSide('#b9c4bd')) + G(-8, -80, .74, wingSide('#e7e3cf')) + G(18, -82, .74, wingSide('#cfd6cf')) + G(40, -82, .66, wingSide('#f3efdc')) : '') + ",
+".wings ? G(-14, -80, .8, wingSide('#cfd6cf')) + G(22, -82, .8, wingSide('#e7e3cf')) : '') + "
+],
+[
+"{ rot });\n  // Michael is not described in Revelation 12 or Daniel 12: show light and a sword as symbols, not a body.\n  const michael = (x, y, s = 1) => G(x, y, s, glow(0, -40, 84, '#fff3c4', 1) + rays(0, -40, 66, 14) + sword(0, 0, 1.25) + [[-42, -62], [40, -70], [-48, -8], [46, -14]].map(a => star(a[0], a[1], 7, C.white)).join(''));\n  const scales",
+"{ rot });\n  const scales"
+],
+[
+"', C.gold));\n  // Horns are cream points; crowns are gold. 'horns' puts one crown on every horn (Revelation 13:1).\n  function horns(n, crowned) {\n    return rep(n, k => { const many = n > 3, on = crowned === 'horns', X = many ? -10 + k * 3.6 : -7 + k * (on ? 13 : 7), dx = many ? -7 + k * 1.5 : -5 + k * (on ? 4 : 2), w = many ? 3.4 : 7;\n      return path(`M${r1(X)},-9 l${r1(dx)},-16 l${r1(w - dx / 3)},15Z`, C.cream) + (on ? crown(r1(X + dx), -26, .2) : ''); });\n  }\n  function ",
+"', C.gold));\n  function "
+],
+[
+"+\n          horns(o.hornsOn ? o.hornsOn(i) : 1, o.crowns) + (o.crowns === true ? crown(14, -11, .32) : '') + (o",
+"+\n          rep(o.hornsOn ? o.hornsOn(i) : 1, k => path(`M${-4 + k * 5},-9 l${-5 + k * 2},-15 l8,13Z`, C.cream)) + (o.crowns ? crown(0, -11, .3) : '') + (o"
+],
+[
+"ody(c, d) + (o.hornsOn ? '' : rep(6, i => path(`M${-40 + i * 13},-88 l6,-13 l7,13Z`, d))) + H.join(",
+"ody(c, d) + rep(6, i => path(`M${-40 + i * 13},-88 l6,-13 l7,13Z`, d)) + H.join("
+],
+[
+"\n  return { michael, C, rep, rnd,",
+"\n  return { C, rep, rnd,"
+]
+],
+"js/scenes.js": [
+[
+" seven heads\n  const dragon = (x, y, s, o = {}) => monster(x, y, s, { c: '#b5322a', d: '#7a1f1b', heads: 7, hornsOn: seven, crowns: true, ...o }); // Revelation 12:3\n\n  // -----",
+" seven heads\n\n  // -----"
+],
+[
+", flip: true, air: true }), G(330, ",
+", flip: true }), G(330, "
+],
+[
+" arms: 'out' }), person(",
+" arms: 'out', ws: .7 }), person("
+],
+[
+".95, { c: '#8b939a', d: '#4b5054', heads: 1, hornsOn: () => 10 }), label(6",
+".95, { c: '#4b5054', d: '#2f3336', heads: 1, hornsOn: () => 5 }), label(6"
+],
+[
+"w(722, 262, 30, '#ff5a3c', .7), G(720, 28",
+"w(722, 262, 48, '#ff5a3c', .95), G(720, 28"
+],
+[
+" 230, 170), Art.michael(140, 300, 1.7), label(140, 388, 'Michael', 24), label(140, 414, 'shown as light: a symbol', 16)) +\n    P(2",
+" 230, 170), angel(140, 360, 2.1, { arms: 'one' }), sword(182, 148, 1.2)) +\n    P(2"
+],
+[
+" arms: 'one', air: true }), trumpet",
+" arms: 'one' }), trumpet"
+],
+[
+"s: 'point', air: true }), trumpet",
+"s: 'point', ws: .5 }), trumpet"
+],
+[
+"ms: 'hold', air: true }), fx[i](x",
+"ms: 'hold', ws: .5 }), fx[i](x"
+],
+[
+" +\n    P(2, dragon(372, 440, 1.12), line('M232,398 C204,372 226,330 214,290 C204,252 216,214 250,206', '#b5322a', 9), [[258, 214], [236, 246], [268, 262], [246, 300]].map(a => line(`M${a[0] - 4},${a[1] - 22} l3,14`, C.gold2, 2) + star(a[0], a[1], 7, C.gold2)).join(''), label(352, 488, '7 heads · 10 horns · 7 crowns', 18), label(316, 232, 'a third of the stars', 16)) +\n    P(3",
+" +\n    P(2, monster(350, 440, 1.12, { c: '#b5322a', d: '#7a1f1b', heads: 7, hornsOn: seven, crowns: true, wings: true })) +\n    P(3"
+],
+[
+"ray=\"4 10\"'), line('M284,176 L312,140', C.iron, 5), label(330, 172, 'rod of iron', 16)) +\n    P(4, Art.michael(548, 168, 1.1), dragon(694, 150, .5, { rot: 24 }), label(552, 216, 'Michael and his angels', 20), label(552, 236, 'sword and light are symbols', 15)) +\n    P(5",
+"ray=\"4 10\"')) +\n    P(4, glow(600, 150, 120), angel(590, 230, 1.5, { arms: 'one', flip: true }), sword(558, 78, 1), G(720, 120, .42, monster(0, 0, 1, { c: '#7a1f1b', heads: 3, wings: true }), { rot: 150 }), label(612, 280, 'Michael', 23)) +\n    P(5"
+],
+[
+"en, crowns: 'horns' }), label(1",
+"en, crowns: true }), label(1"
+],
+[
+"arms: 'hold', air: true }), book(19",
+"arms: 'hold' }), book(19"
+],
+[
+"rms: 'point', air: true }), G(340, ",
+"rms: 'point' }), G(340, "
+],
+[
+" arms: 'one', air: true }), circ(56",
+" arms: 'one' }), circ(56"
+],
+[
+"'#15100d'), dragon(112, 452, .62, { crowns: false }), chain(40,",
+"'#15100d'), G(112, 452, .62, monster(0, 0, 1, { c: '#7a1f1b', d: '#4e1512', heads: 3 })), chain(40,"
+],
+[
+"C.fire, 8), dragon(720, 470, .46, { crowns: false }), label(716",
+"C.fire, 8), G(720, 470, .46, monster(0, 0, 1, { c: '#7a1f1b', d: '#4e1512', heads: 3 })), label(716"
+]
+],
+"js/prophecy.js": [
+[
+"a-live=\"polite\"></span></div><p class=\"hint\">An artist’s picture. The verses say what is shown; other details are drawn to help you learn.</p></div>\n    <div class=\"steps\"",
+"a-live=\"polite\"></span></div></div>\n    <div class=\"steps\""
+]
+],
+"db/prophecies.txt": [
+[
+"2 | Michael and his angels fight the dragon and his angels, and Satan is cast to the earth. Michael's form is not described here, so the light and sword in the picture are symbols. | Middle o",
+"2 | Michael fights and Satan is cast to the earth. | Middle o"
+],
+[
+"ion 12:14 | God has prepared her a place in the wilderness, where she is fed 1,260 days (Revelation 12:6). Two wings of a great eagle bear her there for a time, and times, and half a time (Revelation 12:14). Our view: God protects Israel through the last half of the Tribulation. | Last hal",
+"ion 12:14 | Eagle's wings carry her for 1,260 days. | Last hal"
+]
+],
+"data/history.js": [
+[
+"x\":\"Michael and his angels fight the dragon and his angels, and Satan is cast to the earth. Michael's form is not described here, so the light and sword in the picture are symbols.\",\"w\":\"Middle of the Tribulation\",\"at\":[{\"f\":1,\"k\":\"fulfil\"}]},{\"t\":\"Kept in the wilderness\",\"r\":\"Revelation 12:6; Revelation 12:14\",\"x\":\"God has prepared her a place in the wilderness, where she is fed 1,260 days (Revelation 12:6). Two wings of a great eagle bear her there for a time, and times, and half a time (Revelation 12:14). Our view: God protects Israel through the last half of the Tribulation.\",\"w\":\"Last",
+"x\":\"Michael fights and Satan is cast to the earth.\",\"w\":\"Middle of the Tribulation\",\"at\":[{\"f\":1,\"k\":\"fulfil\"}]},{\"t\":\"Kept in the wilderness\",\"r\":\"Revelation 12:6; Revelation 12:14\",\"x\":\"Eagle's wings carry her for 1,260 days.\",\"w\":\"Last"
+]
+]
+}

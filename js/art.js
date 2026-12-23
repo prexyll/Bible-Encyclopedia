@@ -61,7 +61,8 @@ const Art = (() => {
     const w = path('M0,0 C14,-42 52,-66 84,-58 C82,-46 76,-36 68,-30 C72,-20 64,-12 54,-10 C54,0 42,6 32,4 C24,12 8,10 0,8Z', c) + line('M6,0 C24,-28 50,-46 74,-50 M10,4 C28,-12 46,-24 64,-28 M12,7 C26,-2 40,-8 50,-9', 'rgba(0,0,0,.16)', 2);
     return G(x, y, s, `<g class="wing">${w}<g transform="scale(-1 1)">${w}</g></g>`);
   }
-  const angel = (x, y, s = 1, o = {}) => person(x, y, s, { robe: C.white, hair: '#c79a52', wings: '#fff8e1', sash: C.gold, halo: true, ...o });
+  // An angel is drawn as a man in white, in soft light. The Bible gives these angels no wings or halo. o.air sets him on a cloud.
+  const angel = (x, y, s = 1, o = {}) => (o.air ? cloud(x, y + 6 * s, .42 * s) : '') + G(x, y, s, glow(0, -50, 64, '#eef4ff', .8)) + person(x, y, s, { robe: C.white, hair: '#8a6a3a', sash: C.silver, ...o });
   const ROBES = ['#e6d3a6', '#b5483c', '#4d87a0', '#7d8c4f', '#8a5f94', '#d08a45', '#f6efdb', '#5d7f74'], SKINS = ['#c99a6f', '#8a5a3a', '#e3b98f', '#5f3d29', '#b98254'];
   const crowd = (x, y, w, n, s = .6, o = {}) => { const q = rnd((o.seed || 3) * 911); return rep(n, i => person(x + (n > 1 ? w * i / (n - 1) : 0), y - (i % 2) * 12 * s * 2 + 10 * s, s * (.94 + q() * .12), { ...o, robe: o.robe || ROBES[Math.floor(q() * 8)], skin: SKINS[Math.floor(q() * 5)], arms: o.arms || 'down' })); };
   const soldier = (x, y, s = 1, o = {}) => person(x, y, s, { robe: o.robe || C.blood, sash: C.iron, ...o, bald: true }) + G(x, y, s, path('M-11,-82 C-12,-98 12,-98 11,-82 Z', C.iron) + path('M-3,-95 C-2,-106 10,-104 12,-94Z', C.red) + line('M22,4 L22,-112', C.brown, 3) + path('M18,-110 L22,-126 L26,-110Z', C.silver) + ell(-15, -44, 9, 16, C.iron) + circ(-15, -44, 4, C.gold), { flip: o.flip });
@@ -75,7 +76,7 @@ const Art = (() => {
   const eye = (x, y, c = C.ink, r = 2) => circ(x, y, r, c);
   function lion(x, y, s, o = {}) {
     const c = '#d6a247', d = '#a8742c', m = '#8a5524';
-    return G(x, y, s, line('M-54,-72 C-84,-70 -78,-104 -92,-104', c, 6) + circ(-93, -105, 8, m) + legs(c, d, o.run) + body(c, d) + (o.wings ? G(4, -82, .95, wingSide('#e9dcb8')) : '') +
+    return G(x, y, s, line('M-54,-72 C-84,-70 -78,-104 -92,-104', c, 6) + circ(-93, -105, 8, m) + legs(c, d, o.run) + body(c, d) + (o.wings ? G(-16, -80, .85, wingSide('#c9b98c')) + G(10, -82, .95, wingSide('#e9dcb8')) : '') +
       circ(64, -88, 28, m) + rep(10, i => circ(64 + 25 * Math.cos(i * .628), -88 + 25 * Math.sin(i * .628), 9, m)) + circ(58, -106, 6, c) + circ(78, -106, 6, c) + circ(69, -88, 18, c) + ell(82, -81, 9, 7, '#ecc987') + ell(88, -85, 4, 3, C.ink) + eye(74, -93) + line('M80,-76 L88,-76', C.ink, 1.6), o);
   }
   const wingSide = c => `<g class="wing">${path('M0,0 C-6,-44 -34,-78 -78,-86 C-76,-72 -70,-64 -62,-58 C-66,-48 -58,-38 -48,-36 C-48,-24 -36,-14 -24,-14 C-18,-4 -8,2 0,0Z', c) + line('M-4,-6 C-16,-40 -42,-64 -68,-74 M-8,-6 C-24,-30 -40,-44 -56,-52 M-10,-4 C-22,-18 -34,-26 -44,-31', 'rgba(0,0,0,.2)', 2)}</g>`;
@@ -87,7 +88,7 @@ const Art = (() => {
   function leopard(x, y, s, o = {}) {
     const c = '#dcb166', d = '#a97e38', q = rnd(77), n = o.heads || 1;
     const head = (hx, hy, k) => G(hx, hy, k, circ(-6, -13, 5, d) + circ(8, -13, 5, d) + circ(0, 0, 15, c) + ell(12, 6, 8, 6, '#efd6a2') + ell(18, 3, 3, 2.4, C.ink) + eye(5, -4) + rep(4, i => circ(-8 + i * 4, -7 + (i % 2) * 8, 1.7, '#4a3214')));
-    return G(x, y, s, line('M-54,-72 C-90,-60 -84,-30 -100,-34', c, 6) + legs(c, d, o.run) + (o.wings ? G(-14, -80, .8, wingSide('#cfd6cf')) + G(22, -82, .8, wingSide('#e7e3cf')) : '') + body(c, d) + rep(20, () => circ(-46 + q() * 96, -82 + q() * 32, 2.8, '#4a3214')) +
+    return G(x, y, s, line('M-54,-72 C-90,-60 -84,-30 -100,-34', c, 6) + legs(c, d, o.run) + (o.wings ? G(-30, -76, .66, wingSide('#b9c4bd')) + G(-8, -80, .74, wingSide('#e7e3cf')) + G(18, -82, .74, wingSide('#cfd6cf')) + G(40, -82, .66, wingSide('#f3efdc')) : '') + body(c, d) + rep(20, () => circ(-46 + q() * 96, -82 + q() * 32, 2.8, '#4a3214')) +
       (n === 4 ? line('M48,-76 Q56,-100 60,-118 M50,-74 Q72,-98 86,-104 M52,-70 Q76,-80 92,-80 M50,-66 Q70,-62 82,-56', c, 13) + head(60, -124, .9) + head(90, -108, .9) + head(98, -80, .9) + head(86, -54, .9) : line('M48,-74 L66,-88', c, 18) + head(70, -92, 1.1)), o);
   }
   const hornCurl = (c = '#cbb487') => line('M-2,-8 C-24,-20 -28,8 -12,12 C0,14 4,0 -6,-2', c, 7) + line('M-2,-8 C-24,-20 -28,8 -12,12', 'rgba(0,0,0,.2)', 7, 'stroke-dasharray="2 6"');
@@ -113,16 +114,23 @@ const Art = (() => {
   const rider = (robe, item = '', o = {}) => path('M-4,-86 L-10,-50 L8,-48 L14,-86Z', robe) + path('M-12,-86 C-12,-110 -8,-126 -4,-132 L12,-132 C16,-124 18,-108 18,-86Z', robe) + line('M10,-124 Q24,-116 34,-104', robe, 8) + circ(4, -143, 10, o.skin || C.skin) + path('M-7,-141 C-9,-158 17,-158 15,-141 C10,-149 -2,-149 -7,-141Z', o.hair || '#3f2c1e') + (o.crown ? crown(4, -151, .42) : '') + item;
   const bow = line('M40,-128 C58,-112 58,-92 40,-78 M40,-128 L40,-78', C.brown, 3);
   const sword = (x, y, s = 1, rot = 0) => G(x, y, s, path('M-4,0 L-4,-58 L0,-68 L4,-58 L4,0Z', C.silver) + rect(-13, 0, 26, 5, C.gold, 'rx="2"') + rect(-3, 5, 6, 15, C.brown), { rot });
+  // Michael is not described in Revelation 12 or Daniel 12: show light and a sword as symbols, not a body.
+  const michael = (x, y, s = 1) => G(x, y, s, glow(0, -40, 84, '#fff3c4', 1) + rays(0, -40, 66, 14) + sword(0, 0, 1.25) + [[-42, -62], [40, -70], [-48, -8], [46, -14]].map(a => star(a[0], a[1], 7, C.white)).join(''));
   const scales = (x, y, s = 1) => G(x, y, s, line('M0,0 V-60 M-34,-52 L34,-60 M-34,-52 l-12,30 h24Z M34,-60 l-12,30 h24Z', C.gold, 3) + path('M-48,-22 h28 q-14,14 -28,0Z M20,-30 h28 q-14,14 -28,0Z', C.gold));
+  // Horns are cream points; crowns are gold. 'horns' puts one crown on every horn (Revelation 13:1).
+  function horns(n, crowned) {
+    return rep(n, k => { const many = n > 3, on = crowned === 'horns', X = many ? -10 + k * 3.6 : -7 + k * (on ? 13 : 7), dx = many ? -7 + k * 1.5 : -5 + k * (on ? 4 : 2), w = many ? 3.4 : 7;
+      return path(`M${r1(X)},-9 l${r1(dx)},-16 l${r1(w - dx / 3)},15Z`, C.cream) + (on ? crown(r1(X + dx), -26, .2) : ''); });
+  }
   function monster(x, y, s, o = {}) { // many-headed beast: heads, horns per first head, colour
     const c = o.c || C.blood, d = o.d || '#5e1d1b', n = o.heads || 7, H = [];
     for (let i = 0; i < n; i++) {
       const t = n === 1 ? .5 : i / (n - 1), a = (-118 + t * 122) * Math.PI / 180, L = 74 + (i % 2) * 16, ex = 42 + L * Math.cos(a), ey = -78 + L * Math.sin(a);
       H.push(line(`M38,-72 Q${r1(42 + L * .42 * Math.cos(a) + 8)},${r1(-78 + L * .62 * Math.sin(a) - 6)} ${r1(ex)},${r1(ey)}`, i % 2 ? d : c, n === 1 ? 22 : 11) +
         G(ex, ey, n === 1 ? 1.7 : 1, path('M-8,-8 C4,-15 20,-10 28,-2 L17,1 L27,6 C16,12 0,11 -8,6Z', i % 2 ? d : c) + path('M18,1 l3,4 l3,-3Z M11,2 l3,4 l3,-4Z', C.white) + eye(8, -5, C.gold2, 2.4) +
-          rep(o.hornsOn ? o.hornsOn(i) : 1, k => path(`M${-4 + k * 5},-9 l${-5 + k * 2},-15 l8,13Z`, C.cream)) + (o.crowns ? crown(0, -11, .3) : '') + (o.wound === i ? line('M-4,-4 L12,6 M-2,6 L10,-8', C.cream, 3) : '')));
+          horns(o.hornsOn ? o.hornsOn(i) : 1, o.crowns) + (o.crowns === true ? crown(14, -11, .32) : '') + (o.wound === i ? line('M-4,-4 L12,6 M-2,6 L10,-8', C.cream, 3) : '')));
     }
-    return G(x, y, s, (o.wings ? G(0, -78, 1.2, bat(d)) + G(14, -80, 1.1, bat(c)) : '') + path('M-46,-74 C-92,-82 -86,-30 -122,-34 C-136,-36 -134,-50 -142,-54 C-134,-60 -124,-58 -120,-50 C-104,-50 -112,-98 -50,-88Z', c) + legs(c, d) + body(c, d) + rep(6, i => path(`M${-40 + i * 13},-88 l6,-13 l7,13Z`, d)) + H.join('') + (o.extra || ''), o);
+    return G(x, y, s, (o.wings ? G(0, -78, 1.2, bat(d)) + G(14, -80, 1.1, bat(c)) : '') + path('M-46,-74 C-92,-82 -86,-30 -122,-34 C-136,-36 -134,-50 -142,-54 C-134,-60 -124,-58 -120,-50 C-104,-50 -112,-98 -50,-88Z', c) + legs(c, d) + body(c, d) + (o.hornsOn ? '' : rep(6, i => path(`M${-40 + i * 13},-88 l6,-13 l7,13Z`, d))) + H.join('') + (o.extra || ''), o);
   }
   const bat = c => `<g class="wing">${path('M0,0 C-14,-50 -50,-84 -92,-90 C-84,-74 -84,-62 -88,-48 C-72,-54 -62,-46 -60,-32 C-46,-40 -36,-30 -32,-16 C-20,-22 -8,-14 0,0Z', c)}</g>`;
   const serpent = (x, y, s, c = '#5f7d3c', o = {}) => G(x, y, s, line('M-78,0 C-62,-26 -46,-26 -32,-4 C-18,18 -2,18 12,-4 C22,-20 34,-24 46,-18', c, 13) + line('M-78,0 C-62,-26 -46,-26 -32,-4 C-18,18 -2,18 12,-4 C22,-20 34,-24 46,-18', 'rgba(0,0,0,.25)', 13, 'stroke-dasharray="3 12"') + path('M40,-28 C54,-32 68,-24 72,-16 C62,-8 48,-8 40,-12Z', c) + eye(58, -20, C.gold2, 2.4) + line('M72,-16 l10,2 m-10,-2 l10,-4', C.red, 2), o);
@@ -155,6 +163,6 @@ const Art = (() => {
   const medal = (x, y, r, inner, t, o = {}) => { const id = 'm' + ++uid; return `<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs>` + `<g clip-path="url(#${id})">${rect(x - r, y - r, 2 * r, 2 * r, o.bg || '#39435a')}${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${C.gold}" stroke-width="4"/>` + (t ? label(x, y + r + 26, t, o.size || 21) : ''); };
   const svg = inner => `<svg viewBox="0 0 800 500" role="img" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
 
-  return { C, rep, rnd, G, P, path, line, circ, rect, ell, label, sky, ground, sea, glow, rays, star, stars, sun, moon, cloud, mountain, flame, fires, person, lord, wings, angel, crowd, soldier, army,
+  return { michael, C, rep, rnd, G, P, path, line, circ, rect, ell, label, sky, ground, sea, glow, rays, star, stars, sun, moon, cloud, mountain, flame, fires, person, lord, wings, angel, crowd, soldier, army,
     lion, bear, leopard, ram, goat, lamb, horse, rider, bow, sword, scales, monster, serpent, fish, crown, cross, tree, palm, city, temple, throne, lampstand, trumpet, bowl, scroll, book, globe, tomb, altar, hand, chain, key, ship, bone, rock, tower, medal, svg };
 })();

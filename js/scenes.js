@@ -4,6 +4,7 @@ const SCENES = (() => {
     lion, bear, leopard, ram, goat, lamb, horse, rider, bow, sword, scales, monster, serpent, fish, crown, cross, tree, palm, city, temple, throne, lampstand, trumpet, bowl, scroll, book, globe, tomb, altar, hand, chain, key, ship, bone, rock, medal } = Art;
   const S = {};
   const seven = i => i < 3 ? 2 : 1; // ten horns on seven heads
+  const dragon = (x, y, s, o = {}) => monster(x, y, s, { c: '#b5322a', d: '#7a1f1b', heads: 7, hornsOn: seven, crowns: true, ...o }); // Revelation 12:3
 
   // ---------- Messiah ----------
   S.seed = () => sky('day') + sun(690, 70, 26) + ground(390) +
@@ -127,7 +128,7 @@ const SCENES = (() => {
 
   S.tree = () => sky('day') + ground(400) +
     P(1, tree(180, 430, 2.7, '#5f7d3c', { fruit: C.red }), rep(4, i => line(`M${40 + i * 60},${70 + (i % 2) * 24} q8,-9 14,0 q8,-9 14,0`, C.ink, 3)), crown(180, 80, .8)) +
-    P(2, angel(400, 210, 1.3, { arms: 'point', flip: true }), G(330, 300, 1.4, rect(-4, -60, 8, 90, C.brown) + path('M4,-58 C30,-64 34,-30 4,-34Z', C.silver), { rot: -42 })) +
+    P(2, angel(400, 210, 1.3, { arms: 'point', flip: true, air: true }), G(330, 300, 1.4, rect(-4, -60, 8, 90, C.brown) + path('M4,-58 C30,-64 34,-30 4,-34Z', C.silver), { rot: -42 })) +
     P(3, path('M470,440 C482,424 480,404 476,388 H556 C552,404 554,424 568,440Z', C.brown), ell(516, 388, 40, 10, '#c39a64'), rect(474, 404, 84, 9, C.iron), rect(474, 420, 88, 9, C.bronze), G(600, 462, .9, person(0, 0, 1, { robe: '#8b7a66', hair: '#6f5a3c', beard: true, rot: 70 })), line('M590,470 l4,-14 M612,474 l2,-14 M640,470 l5,-14', '#6b8741', 4)) +
     P(4, rays(710, 80, 180, 14), person(710, 440, 1.6, { robe: C.purple, crown: true, beard: true, arms: 'up' }));
 
@@ -140,7 +141,7 @@ const SCENES = (() => {
   S.lions = () => sky('dusk') + stars(24, 150) + rect(0, 400, 800, 100, '#4a3d2c') +
     P(1, scroll(110, 130, 1, 1, { text: '30 days', size: 24 }), person(110, 400, 1.25, { robe: C.purple, crown: true, beard: true, arms: 'hold' }), label(110, 226, 'the decree', 21)) +
     P(2, rect(210, 150, 170, 250, '#b79a62'), path('M240,330 V220 A55,55 0 0 1 350,220 V330Z', '#f5d77f'), G(300, 326, .34, city(0, 0, 1)), person(292, 400, 1.35, { robe: '#4d87a0', beard: true, hair: '#d9d3c3', arms: 'up' })) +
-    P(3, path('M400,500 V250 C430,180 600,180 620,250 V500Z', '#1d1812'), glow(510, 350, 130), angel(548, 420, 1.05, { arms: 'out', ws: .7 }), person(492, 424, 1.05, { robe: '#4d87a0', beard: true, hair: '#d9d3c3', arms: 'pray' }), lion(454, 482, .6), lion(574, 486, .6, { flip: true })) +
+    P(3, path('M400,500 V250 C430,180 600,180 620,250 V500Z', '#1d1812'), glow(510, 350, 130), angel(548, 420, 1.05, { arms: 'out' }), person(492, 424, 1.05, { robe: '#4d87a0', beard: true, hair: '#d9d3c3', arms: 'pray' }), lion(454, 482, .6), lion(574, 486, .6, { flip: true })) +
     P(4, sun(710, 120, 34), rays(710, 120, 110, 14), person(690, 400, 1.35, { robe: '#4d87a0', beard: true, hair: '#d9d3c3', arms: 'up' }), person(752, 400, 1.15, { robe: C.purple, crown: true, beard: true, arms: 'one' }), label(712, 432, 'delivered', 23));
 
   S.wall = () => sky('room') + rect(150, 40, 500, 220, '#c9b184', 'rx="6"') + rep(4, i => rect([60, 110, 660, 710][i], 30, 34, 400, i % 2 ? '#8a6a44' : '#a07e53')) + rect(0, 420, 800, 80, '#3b2a1d') +
@@ -154,8 +155,8 @@ const SCENES = (() => {
     P(1, lion(92, 426, .96, { wings: true }), label(92, 482, 'Babylon', 23)) +
     P(2, bear(262, 426, .9, { raised: true, ribs: true }), label(268, 482, 'Medo-Persia', 23)) +
     P(3, leopard(452, 426, .88, { wings: true, heads: 4 }), label(450, 482, 'Greece', 23)) +
-    P(4, monster(640, 426, .95, { c: '#4b5054', d: '#2f3336', heads: 1, hornsOn: () => 5 }), label(650, 482, 'Rome', 23)) +
-    P(5, glow(722, 262, 48, '#ff5a3c', .95), G(720, 284, 1, path('M-6,0 L0,-40 L8,0Z', C.gold) + circ(1, -10, 5, C.white) + circ(2, -10, 2.6, C.ink) + line('M-3,0 H7', C.red, 3)), label(716, 214, 'little horn', 21)) +
+    P(4, monster(640, 426, .95, { c: '#8b939a', d: '#4b5054', heads: 1, hornsOn: () => 10 }), label(650, 482, 'Rome', 23)) +
+    P(5, glow(722, 262, 30, '#ff5a3c', .7), G(720, 284, 1, path('M-6,0 L0,-40 L8,0Z', C.gold) + circ(1, -10, 5, C.white) + circ(2, -10, 2.6, C.ink) + line('M-3,0 H7', C.red, 3)), label(716, 214, 'little horn', 21)) +
     P(6, glow(300, 110, 210, C.gold2, .95), rays(300, 100, 200, 18), throne(210, 190, .85, C.white), cloud(350, 172, 1.2), lord(350, 162, 1.1, { arms: 'out' }), rep(6, i => star(450 + i * 18, 60 + (i % 3) * 26, 6, C.white)));
 
   S.ramgoat = () => sky('day') + ground(390, '#a3a05b', '#73733f') + line('M0,470 C120,450 200,480 320,470', C.water, 12) +
@@ -185,7 +186,7 @@ const SCENES = (() => {
     P(6, medal(660, 370, 92, glow(660, 370, 110, '#c43c2a', .7) + throne(660, 466, 1.05, '#3a3a3a') + person(660, 440, 1.15, { robe: '#17181a', crown: C.red, skin: '#6d5a4a', arms: 'up' }), 'Antichrist', { bg: '#241416' }));
 
   S.timeend = () => sky('storm') + ground(400, '#5a5c3c', '#3b3d28') +
-    P(1, glow(140, 230, 170), angel(140, 360, 2.1, { arms: 'one' }), sword(182, 148, 1.2)) +
+    P(1, glow(140, 230, 170), Art.michael(140, 300, 1.7), label(140, 388, 'Michael', 24), label(140, 414, 'shown as light: a symbol', 16)) +
     P(2, cloud(350, 90, 1.2, '#3a3d45'), cloud(440, 70, 1, '#4a4d55'), line('M340,110 L322,170 L350,166 L330,232 M430,90 L412,150 L438,146 L424,200', C.gold2, 6, 'class="fk"'), city(380, 400, .9, '#8d8063', '#6f6348'), fires(330, 340, 110, 4, .7)) +
     P(3, rep(3, i => path(`M${500 + i * 54},452 v-30 a16,16 0 0 1 32,0 v30Z`, C.stone)), glow(566, 360, 90), person(516, 410, .95, { robe: C.white, arms: 'up' }), person(570, 396, .95, { robe: C.white, arms: 'up' }), person(626, 430, .95, { robe: '#4a4038', arms: 'down' })) +
     P(4, scroll(706, 240, 1, 4), chain(640, 210, 772, 210, 10), chain(640, 270, 772, 270, 10), label(706, 336, 'sealed', 26));
@@ -206,7 +207,7 @@ const SCENES = (() => {
     P(6, medal(660, 370, 92, rect(560, 440, 200, 40, C.olive2) + tree(660, 452, 1.15, '#7c9a48', { fruit: C.purple }), 'The fig tree: watch', { bg: '#a9c3c0' }));
 
   S.rapture = () => sky('heaven') + ground(410) +
-    P(1, rays(330, 90, 260, 20), cloud(220, 130, 1.3), cloud(440, 140, 1.3), lord(330, 150, 1.35), angel(150, 140, .9, { arms: 'one' }), trumpet(206, 62, .7, { rot: -12 }), cloud(330, 160, 1.5)) +
+    P(1, rays(330, 90, 260, 20), cloud(220, 130, 1.3), cloud(440, 140, 1.3), lord(330, 150, 1.35), angel(150, 140, .9, { arms: 'one', air: true }), trumpet(206, 62, .7, { rot: -12 }), cloud(330, 160, 1.5)) +
     P(2, rep(4, i => path(`M${50 + i * 64},456 v-32 a18,18 0 0 1 36,0 v32Z`, C.stone) + path(`M${62 + i * 64},420 h12 M${68 + i * 64},412 v24`, 'none', 'stroke="#7b7259" stroke-width="4"')), rep(4, i => `<g class="rise">${person(68 + i * 64, 380 - i * 26, .85, { robe: C.white, arms: 'up', glow: i % 2 === 0 })}</g>`)) +
     P(3, rep(6, i => `<g class="rise">${person(350 + i * 34, 420 - i * 30 + (i % 2) * 34, .8, { robe: ['#4d87a0', '#d08a45', '#8a5f94', '#7d8c4f', '#b5483c', '#e6d3a6'][i], arms: 'up', skin: ['#c99a6f', '#5f3d29', '#e3b98f', '#8a5a3a', '#b98254', '#c99a6f'][i] })}</g>`), crowd(340, 470, 90, 3, .7, { arms: 'up' })) +
     P(4, rect(600, 0, 200, 500, '#2c1013', 'opacity=".72"'), cloud(690, 90, 1.2, '#4a4d55'), line('M680,110 L664,170 L690,166 L672,230', C.gold2, 6, 'class="fk"'), fires(630, 420, 140, 5, 1), label(700, 300, 'Tribulation', 25), label(700, 326, 'after', 20), line('M600,0 V500', C.gold2, 5, 'stroke-dasharray="10 8"'));
@@ -257,7 +258,7 @@ const SCENES = (() => {
       x => ell(x, 418, 46, 14, '#100c0a') + rep(3, i => G(x - 24 + i * 24, 380 - i * 34, .9, ell(0, 0, 17, 7, '#8a7a2e') + path('M-4,-4 C-20,-26 -30,-16 -22,-6Z', C.cream) + circ(15, -5, 6, C.skin) + crown(15, -10, .18) + line('M-16,2 q-12,-4 -10,-16', '#8a7a2e', 4))) + line(`M${x},400 C${x - 20},340 ${x + 24},320 ${x},270`, '#555', 9, 'opacity=".4"'),
       x => rep(3, i => horse(x - 6 + (i % 2) * 14, 330 + i * 50, .46, { c: ['#5e1d1b', '#34405a', '#b88d2c'][i], mane: '#2b2926', rider: rider(C.iron) }) + flame(x + 44 + (i % 2) * 10, 296 + i * 50, .3)),
       x => rays(x, 350, 66, 12) + crown(x, 372, 1.15)];
-    return sky('fire') + ground(440, '#4a3b28', '#2f2519') + rep(7, i => { const x = SEVEN_X(i); return P(i + 1, rect(x - 53, 14, 106, 440, '#fff', 'opacity=".06" rx="12"'), angel(x - 14, 186, .95, { arms: 'point', ws: .5 }), trumpet(x + 24, 106, .5, { rot: -20 }), label(x, 46, i + 1, 30, { c: C.gold2 }), fx[i](x), label(x, 478, ['trees', 'sea', 'rivers', 'lights', 'woe 1', 'woe 2', 'reign'][i], 22)); });
+    return sky('fire') + ground(440, '#4a3b28', '#2f2519') + rep(7, i => { const x = SEVEN_X(i); return P(i + 1, rect(x - 53, 14, 106, 440, '#fff', 'opacity=".06" rx="12"'), angel(x - 14, 186, .95, { arms: 'point', air: true }), trumpet(x + 24, 106, .5, { rot: -20 }), label(x, 46, i + 1, 30, { c: C.gold2 }), fx[i](x), label(x, 478, ['trees', 'sea', 'rivers', 'lights', 'woe 1', 'woe 2', 'reign'][i], 22)); });
   };
 
   S.vials = () => {
@@ -270,7 +271,7 @@ const SCENES = (() => {
       x => rect(x - 48, 290, 96, 140, '#0c0b10', 'rx="8"') + `<g opacity=".7">${throne(x, 424, .6, '#4a4a4a')}</g>`,
       x => path(`M${x - 50},340 H${x + 50} V430 H${x - 50}Z`, '#b08f52') + line(`M${x - 40},372 l20,14 l-8,20 M${x + 4},360 l16,18 l-12,24 M${x - 30},416 h50`, '#6b5228', 3) + army(x - 32, 400, 64, 3, .42),
       x => city(x, 430, .46) + path(`M${x - 4},380 l12,18 l-14,16 l14,18Z`, C.ink) + line(`M${x - 30},286 l-8,30 l14,-2 l-8,28`, C.gold2, 5, 'class="fk"')];
-    return sky('storm') + ground(440, '#3f3a2c', '#28241a') + rep(7, i => { const x = SEVEN_X(i); return P(i + 1, rect(x - 53, 14, 106, 440, '#fff', 'opacity=".06" rx="12"'), angel(x - 14, 180, .95, { arms: 'hold', ws: .5 }), fx[i](x), bowl(x + 16, 136, .72, col[i]), label(x, 46, i + 1, 30, { c: C.gold2 }), label(x, 478, ['sores', 'sea', 'rivers', 'heat', 'darkness', 'Euphrates', 'quake'][i], i === 5 ? 20 : 22)); });
+    return sky('storm') + ground(440, '#3f3a2c', '#28241a') + rep(7, i => { const x = SEVEN_X(i); return P(i + 1, rect(x - 53, 14, 106, 440, '#fff', 'opacity=".06" rx="12"'), angel(x - 14, 180, .95, { arms: 'hold', air: true }), fx[i](x), bowl(x + 16, 136, .72, col[i]), label(x, 46, i + 1, 30, { c: C.gold2 }), label(x, 478, ['sores', 'sea', 'rivers', 'heat', 'darkness', 'Euphrates', 'quake'][i], i === 5 ? 20 : 22)); });
   };
 
   S.witnesses = () => sky('dusk') + city(400, 400, 1.5, '#8d8063', '#6f6348') + ground(400, '#7a6a47', '#54482f') +
@@ -281,23 +282,23 @@ const SCENES = (() => {
 
   S.woman = () => sky('night') + stars(70, 330) + path('M0,440 C200,420 400,450 800,430 V500 H0Z', '#8f7a4c') +
     P(1, glow(140, 200, 170), rays(140, 200, 160, 20), circ(140, 196, 74, C.gold2), moon(140, 296, 0), path('M74,290 C100,330 180,330 206,290 C180,312 100,312 74,290Z', C.cream), person(140, 300, 1.6, { robe: '#4d87a0', veil: C.white, arms: 'hold' }), rep(12, i => star(140 + 46 * Math.cos(Math.PI + i / 11 * Math.PI), 164 + 46 * Math.sin(Math.PI + i / 11 * Math.PI) - 4, 6.5, C.white))) +
-    P(2, monster(350, 440, 1.12, { c: '#b5322a', d: '#7a1f1b', heads: 7, hornsOn: seven, crowns: true, wings: true })) +
-    P(3, rays(330, 60, 120, 14), throne(330, 130, .6, C.white), `<g class="rise">${glow(260, 160, 50)}${circ(262, 150, 9, '#e3b98f')}${path('M248,158 q14,-10 28,0 q0,26 -14,28 q-14,-2 -14,-28Z', C.white)}</g>`, line('M270,140 L306,104', C.gold2, 4, 'class="dash" stroke-dasharray="4 10"')) +
-    P(4, glow(600, 150, 120), angel(590, 230, 1.5, { arms: 'one', flip: true }), sword(558, 78, 1), G(720, 120, .42, monster(0, 0, 1, { c: '#7a1f1b', heads: 3, wings: true }), { rot: 150 }), label(612, 280, 'Michael', 23)) +
+    P(2, dragon(372, 440, 1.12), line('M232,398 C204,372 226,330 214,290 C204,252 216,214 250,206', '#b5322a', 9), [[258, 214], [236, 246], [268, 262], [246, 300]].map(a => line(`M${a[0] - 4},${a[1] - 22} l3,14`, C.gold2, 2) + star(a[0], a[1], 7, C.gold2)).join(''), label(352, 488, '7 heads · 10 horns · 7 crowns', 18), label(316, 232, 'a third of the stars', 16)) +
+    P(3, rays(330, 60, 120, 14), throne(330, 130, .6, C.white), `<g class="rise">${glow(260, 160, 50)}${circ(262, 150, 9, '#e3b98f')}${path('M248,158 q14,-10 28,0 q0,26 -14,28 q-14,-2 -14,-28Z', C.white)}</g>`, line('M270,140 L306,104', C.gold2, 4, 'class="dash" stroke-dasharray="4 10"'), line('M284,176 L312,140', C.iron, 5), label(330, 172, 'rod of iron', 16)) +
+    P(4, Art.michael(548, 168, 1.1), dragon(694, 150, .5, { rot: 24 }), label(552, 216, 'Michael and his angels', 20), label(552, 236, 'sword and light are symbols', 15)) +
     P(5, path('M560,440 C600,360 660,350 700,440Z', '#7b6a42'), G(706, 360, .95, wingsBrown()), person(706, 440, 1.2, { robe: '#4d87a0', veil: C.cream, arms: 'pray' }), label(706, 478, '1,260 days', 23));
   function wingsBrown() { return Art.wings(0, 0, 1.1, '#8a6238'); }
 
   S.mark = () => sky('storm') + sea(330, '#345466', '#1a3240') + path('M430,500 V350 C520,330 700,340 800,330 V500Z', '#6f5f3c') +
-    P(1, monster(180, 410, 1.45, { c: '#a97e38', d: '#6b4a24', heads: 7, hornsOn: seven, crowns: true }), label(180, 468, 'the beast', 24)) +
+    P(1, monster(180, 410, 1.45, { c: '#a97e38', d: '#6b4a24', heads: 7, hornsOn: seven, crowns: 'horns' }), label(180, 468, 'the beast', 24)) +
     P(2, glow(282, 204, 52, '#ff7a5c', .85), G(282, 204, 1, line('M-16,-12 L16,12 M-12,14 L12,-14', C.cream, 7)), label(312, 168, 'healed', 20)) +
     P(3, rect(350, 40, 150, 120, C.cream, 'rx="8"'), rect(350, 40, 150, 30, C.red, 'rx="8"'), rep(42, i => rect(360 + (i % 7) * 19, 78 + Math.floor(i / 7) * 13, 13, 8, C.stone)), label(425, 188, '42 months', 24)) +
     P(4, ram(560, 440, 1.15, { c: '#d8cdb2' }), G(560, 440, 1.15, line('M92,-74 C112,-80 116,-60 132,-66 l-6,-8 m6,8 l-10,4', C.red, 4)), label(560, 478, 'false prophet', 23)) +
     P(5, glow(710, 180, 110, '#ff5a3c', .5), person(710, 400, 2.4, { robe: '#5a5548', arms: 'down' }), rect(690, 168, 42, 18, C.ink, 'rx="4"'), label(711, 183, '666', 17, { c: '#ff9a7a' }), hand(650, 290, 1, { flip: false }), label(634, 296, '666', 15, { dark: 1 }));
 
   S.angels14 = () => sky('dawn') + globe(400, 640, 260) +
-    P(1, angel(140, 260, 1.55, { arms: 'hold' }), book(190, 170, .6), label(140, 300, 'the gospel', 24)) +
-    P(2, angel(340, 210, 1.4, { arms: 'point' }), G(340, 380, .7, city(0, 0, 1, '#8d8063', '#6f6348') + path('M-10,-100 l16,40 l-18,30 l14,30Z', C.ink)), fires(300, 350, 80, 3, .7), label(340, 246, 'Babylon is fallen', 22)) +
-    P(3, angel(530, 270, 1.4, { arms: 'one' }), circ(566, 120, 26, 'none', `stroke="${C.red}" stroke-width="7"`), line('M548,138 L584,102', C.red, 7), label(566, 127, '666', 16), label(530, 306, 'a warning', 22)) +
+    P(1, angel(140, 260, 1.55, { arms: 'hold', air: true }), book(190, 170, .6), label(140, 300, 'the gospel', 24)) +
+    P(2, angel(340, 210, 1.4, { arms: 'point', air: true }), G(340, 380, .7, city(0, 0, 1, '#8d8063', '#6f6348') + path('M-10,-100 l16,40 l-18,30 l14,30Z', C.ink)), fires(300, 350, 80, 3, .7), label(340, 246, 'Babylon is fallen', 22)) +
+    P(3, angel(530, 270, 1.4, { arms: 'one', air: true }), circ(566, 120, 26, 'none', `stroke="${C.red}" stroke-width="7"`), line('M548,138 L584,102', C.red, 7), label(566, 127, '666', 16), label(530, 306, 'a warning', 22)) +
     P(4, cloud(690, 190, 1.2), lord(690, 180, 1.25, { crown: true, arms: 'point' }), line('M736,94 C776,96 780,130 758,146 M736,94 L724,112', C.silver, 7), rep(12, i => line(`M${640 + i * 13},460 q2,-40 ${i % 2 ? 6 : -4},-74`, C.gold, 4) + ell(640 + i * 13 + (i % 2 ? 6 : -4), 382, 4, 10, C.gold2)));
 
   S.babylon = () => sky('fire') + ground(400, '#6d5a39', '#473a24') + `<rect x="560" y="430" width="240" height="70" fill="${C.deep}"/>` +
@@ -335,11 +336,11 @@ const SCENES = (() => {
     P(3, rect(560, 330, 240, 170, '#2c1013', 'opacity=".4"'), [[620, 400], [720, 410], [660, 468], [750, 474]].map((a, i) => goat(a[0], a[1], .7, { flip: false, c: i % 2 ? '#5f5242' : '#7a6a58' })).join(''), label(680, 300, 'Depart from me', 24, { dark: 1 }));
 
   S.millennium = () => sky('day') + sun(400, 60, 30) + ground(380) +
-    P(1, ell(110, 450, 92, 30, '#15100d'), G(112, 452, .62, monster(0, 0, 1, { c: '#7a1f1b', d: '#4e1512', heads: 3 })), chain(40, 400, 190, 410, 11), angel(120, 330, 1.2, { arms: 'one' }), key(146, 196, .8)) +
+    P(1, ell(110, 450, 92, 30, '#15100d'), dragon(112, 452, .62, { crowns: false }), chain(40, 400, 190, 410, 11), angel(120, 330, 1.2, { arms: 'one' }), key(146, 196, .8)) +
     P(2, mountain(400, 390, 330, 170, '#7d8c4f'), temple(400, 246, .85), rays(400, 150, 130, 16), lord(400, 236, .8), crowd(300, 400, 200, 9, .5, { arms: 'up', seed: 31 }), label(400, 116, 'Jerusalem', 25, { dark: 1 })) +
     P(3, lion(560, 462, .85), lamb(470, 470, 1), person(628, 478, .72, { robe: C.gold2, arms: 'out' }), G(384, 474, .7, leopard(0, 0, 1, {}))) +
     P(4, rep(4, i => throne(580 + i * 60, 300, .42) + person(580 + i * 60, 292, .5, { robe: C.white, crown: true }))) +
-    P(5, rep(3, i => flame(700 + i * 30, 400 + i * 14, 1.1)), line('M690,320 l20,46 M724,318 l16,50 M756,324 l10,44', C.fire, 8), G(720, 470, .46, monster(0, 0, 1, { c: '#7a1f1b', d: '#4e1512', heads: 3 })), label(716, 494, 'last rebellion', 20));
+    P(5, rep(3, i => flame(700 + i * 30, 400 + i * 14, 1.1)), line('M690,320 l20,46 M724,318 l16,50 M756,324 l10,44', C.fire, 8), dragon(720, 470, .46, { crowns: false }), label(716, 494, 'last rebellion', 20));
 
   S.ezektemple = () => sky('dawn') + ground(330, '#9aa35a', '#6d7a3f') +
     P(1, temple(200, 330, 1.4), line('M60,350 H340', C.gold2, 5), line('M60,340 V360 M340,340 V360 M130,344 V356 M200,344 V356 M270,344 V356', C.gold2, 4), angel(380, 350, .9, { arms: 'hold' }), rect(404, 250, 5, 100, C.gold)) +
