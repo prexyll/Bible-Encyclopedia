@@ -79,6 +79,9 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=read('js/presentation.js').replaceAll('\r\n','\n');
+  // v198 (owner request 2026-12-23): new Study Note book groups. Only the list of group list pages changes; undo exactly that.
+  const groups='(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation)';
+  assert.equal(slides.split(groups).length,2,'Approved v198 change altered');slides=slides.replace(groups,'(?:law|history|wisdom|prophets|gospels|letters|revelation)');
   // v191 (owner request 2026-12-22): diagrams, tables and drawings on slides. Undo exactly the recorded changes first.
   for(const [added,original] of JSON.parse(read('tests/approved-v191.json'))['js/presentation.js']){assert.equal(slides.split(added).length,2,'Approved v191 change altered: '+added.slice(0,60));slides=slides.replace(added,()=>original);}
   for(let [added,original] of [

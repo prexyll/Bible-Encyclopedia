@@ -32,3 +32,16 @@ test('private notes files never enter the repository', () => {
   assert.deepEqual(files.filter(f => /private-bible-notes|\.pdf$|\.sqlite$/i.test(f)), []);
   for (const f of files.filter(f => f.endsWith('.json') && fs.existsSync(new URL('../' + f, import.meta.url)))) assert.doesNotMatch(read(f).slice(0, 200), /fot-private-notes/, f);
 });
+test('book groups hold every note once, subjects only link, and no note text changed since v197', () => {
+  const page = read('js/bible-notes.js'), box = { PASSAGE_NOTES: NOTES };
+  const groups = vm.runInNewContext(page.match(/const PARTS = (\[.*\]);/)[1]);
+  // Every one of the 66 books is in exactly one group.
+  for (let book = 1; book <= 66; book++) assert.equal(groups.filter(g => book >= g[2] && book <= g[3]).length, 1, 'book ' + book);
+  const subjects = vm.runInNewContext(page.match(/const SUBJECTS = Object\.entries\((\{[\s\S]*?\})\)\.map/)[1].replace(/^/, '(') + ')', box);
+  const linked = Object.values(subjects).flatMap(ids => ids.split(' ')), ids = new Set(approved.map(n => n.id));
+  assert.deepEqual(linked.filter(id => !ids.has(id)), [], 'a subject names only approved notes');
+  assert.deepEqual([...ids].filter(id => !linked.includes(id)), [], 'every note has a subject');
+  for (const [name, list] of Object.entries(subjects)) assert.equal(new Set(list.split(' ')).size, list.split(' ').length, name);
+  for (const file of ['data/passage-notes.js', 'db/passage-notes.json'])
+    assert.equal(read(file).replace(/\r\n/g, '\n'), execFileSync('git', ['show', '9aef5ce:' + file], { encoding: 'utf8', maxBuffer: 1e8 }).replace(/\r\n/g, '\n'), file);
+});

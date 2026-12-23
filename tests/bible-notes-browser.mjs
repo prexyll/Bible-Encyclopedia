@@ -3,12 +3,14 @@ import {chromium,launchOptions} from './browser-support.mjs';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const base=pathToFileURL((process.env.APP_ROOT||process.cwd())+'/index.html').href,out=process.env.NOTES_SCREENSHOTS,browser=await chromium.launch(launchOptions),results=[];
+const GROUPS=[['law',7],['history',2],['wisdom',6],['major',3],['gospels',11],['acts',3],['paul',23],['general',14],['revelation',1]];
+const SUBJECTS=[['Salvation',16],['Christ’s Ministry',10],['Church Doctrine',8],['Prophecy',6],['Family',1],['Prayer',5],['Christian Living',40],['Bible Interpretation',8]];
 try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844],['landscape',844,390]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:name!=='desktop',hasTouch:name!=='desktop',offline:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const shot=async n=>{if(out){await page.waitForTimeout(3000);await page.screenshot({path:`${out}/${name}-${n}.png`});}},fits=async what=>assert.ok(await page.evaluate(()=>{const v=document.querySelector('#view');return v.scrollWidth-v.clientWidth;})<=1,`${what} is too wide on ${name}`);
   // Study > Lessons > Bible Study Notes
   await page.goto(base+'#/study');assert.equal(await page.locator('#view a[href*="study/notes"]').count(),0,'one entry, inside Lessons');
-  await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(7).waitFor();
+  await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(9).waitFor();
   assert.equal((await page.locator('#lesson-notes li span').allTextContents()).slice(1).reduce((a,x)=>a+parseInt(x),0),70);await fits('Lessons');await shot('lessons');
   await page.locator('#lf').fill('widow');assert.equal(await page.locator('#lesson-notes li:visible').count(),1);await page.locator('#lf').fill('');
   await page.locator('#lesson-notes a[href="#/study/lesson/bible-notes"]').last().click();await page.getByText('Showing 1–20 of 70 notes').waitFor();await fits('List');await shot('list');
@@ -17,11 +19,20 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
     assert.equal(seen.length,70);assert.equal(new Set(seen).size,70);if(order==='asc'){const t=await page.evaluate(()=>PASSAGE_NOTES.filter(n=>n.sources?.length).map(n=>n.title).sort((a,b)=>a.localeCompare(b)).at(-1));assert.equal(await page.locator('#bn-results .rowb b').last().innerText(),t);}}
   await page.locator('#bn-sort').selectOption('bible');await page.locator('#bn-book').selectOption({label:'Psalms'});await page.getByText('of 4 notes').waitFor();await page.locator('#bn-book').selectOption('');
   await page.locator('#bn-topic').selectOption('Prayer');await page.getByText('of 4 notes').waitFor();await page.locator('#bn-search').fill('daniel');await page.getByText('of 1 note').waitFor();
+  // Book group, subject and reference search work together with the other filters.
+  await page.locator('#bn-search').fill('');await page.locator('#bn-topic').selectOption('');
+  for(const [value,total] of GROUPS){await page.locator('#bn-part').selectOption(value);await page.getByText(new RegExp(`of ${total} notes?$`)).waitFor();await fits('group '+value);}
+  await page.locator('#bn-part').selectOption('');
+  for(const [value,total] of SUBJECTS){await page.locator('#bn-subject').selectOption({label:value});await page.getByText(new RegExp(`of ${total} notes?$`)).waitFor();}
+  await page.locator('#bn-subject').selectOption('');
+  await page.locator('#bn-search').fill('Romans 4:7');await page.getByText(/of \d+ notes?$/).waitFor();assert.ok((await page.locator('#bn-results .rowb').evaluateAll(a=>a.map(x=>x.hash.split('/').at(-1)))).includes('imputation'),'finds a verse inside a range');await shot('reference');
+  await page.locator('#bn-search').fill('daniel');await page.locator('#bn-topic').selectOption('Prayer');await page.getByText('of 1 note').waitFor();
   await page.locator('#bn-results .rowb').click();await page.getByRole('heading',{level:1,name:'Daniel\'s steadfast prayer'}).waitFor();
   await page.locator('#back').click();await page.getByText('of 1 note').waitFor();assert.equal(await page.locator('#bn-search').inputValue(),'daniel','Back keeps the search');
   // Older links stay alive and no page asks for a file.
-  for(const old of ['#/study/notes','#/study/notes/345','#/study/notes/gospels','#/study/lesson/bible-notes/none']){await page.goto(base+old);await page.waitForFunction(()=>location.hash==='#/study/lesson/bible-notes');assert.equal(await page.locator('input[type=file]').count(),0);}
-  await page.goto(base+'#/study/lesson/bible-notes/gospels');await page.getByRole('heading',{level:1,name:'Bible Study Notes: The Gospels and Acts'}).waitFor();
+  for(const old of ['#/study/notes','#/study/notes/345','#/study/notes/gospels','#/study/lesson/bible-notes/none','#/study/lesson/bible-notes/prophets','#/study/lesson/bible-notes/letters']){await page.goto(base+old);await page.waitForFunction(()=>location.hash==='#/study/lesson/bible-notes');assert.equal(await page.locator('input[type=file]').count(),0);}
+  for(const [value,total] of GROUPS){await page.goto(base+'#/study/lesson/bible-notes/'+value);await page.waitForFunction(n=>document.querySelectorAll('#view .rowb').length===n,total);await fits(value);await shot('group-'+value);}
+  await page.goto(base+'#/study/lesson/bible-notes');await page.locator('#bn-count').waitFor();await shot('home');
   // Every note opens with its full KJV passages, and the Bible shows it at its verse.
   const notes=await page.evaluate(()=>PASSAGE_NOTES.map(n=>({id:n.id,title:n.title,primary:n.primary,refs:[n.primary,...n.related].map(x=>refData(parseRef(x))),at:parseRef(n.primary),approved:!!n.sources?.length})));
   for(const n of notes.filter(n=>n.approved||name==='desktop')){
@@ -44,7 +55,7 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['portrait',390,844]
     await page.goto(base+'#/study/lesson/bible-notes/prodigal-return');await page.locator('#present-launch').click();await page.waitForTimeout(1200);await shot('presentation');
     assert.ok(await page.evaluate(()=>document.body.classList.contains('presenting')));for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.body.classList.contains('presenting'));
     await page.locator('#teach-enter').click();await page.waitForFunction(()=>document.body.classList.contains('teaching'));await shot('teaching');assert.match(await page.locator('#view h1').innerText(),/The returning son/);
-    for(const list of ['','/letters']){await page.goto(base+'#/study/lesson/bible-notes'+list);await page.locator('#view h1').waitFor();await page.waitForTimeout(300);assert.equal(await page.locator('#present-launch:visible').count(),0,'a list has no slides');}
+    for(const list of ['','/paul']){await page.goto(base+'#/study/lesson/bible-notes'+list);await page.locator('#view h1').waitFor();await page.waitForTimeout(300);assert.equal(await page.locator('#present-launch:visible').count(),0,'a list has no slides');}
   }
   assert.deepEqual(errors,[]);results.push(name);await context.close();
 }}finally{await browser.close();}
