@@ -1,3 +1,25 @@
+## Where the masters are kept
+
+Masters are kept in `C:\Projects\Bible-Encyclopedia-Backups`, beside the main checkout (another folder: set `FOT_MASTER_DIR`). `work/` folders are disposable: the v26 master was nearly lost when old worktree folders disappeared on 2026-12-23.
+
+| File | Use |
+| --- | --- |
+| `v26-recovered-2026-12-23.sqlite` | Authoritative master. Matches `main` v190. Recovered from the backup made when v27 was built |
+| `v27-2026-12-23.sqlite` | Review candidate for branch `claude/fot-visual-audit`. Not authoritative until that branch is approved |
+
+Procedure:
+
+    python tools/fot_master_store.py verify                                        # before any build
+    python tools/fot_master_store.py copy v26-recovered-2026-12-23.sqlite work/v26.sqlite
+    python tools/fot_updates.py --master work/v26.sqlite --output work/v27.sqlite  # or the next step
+    python tools/fot_master_store.py save work/v27.sqlite --name v27-YYYY-MM-DD.sqlite
+
+- `save` never overwrites, records a SHA-256 checksum in `SHA256SUMS.txt` and marks the file read-only.
+- Keep a second copy of the folder on another drive. Do not commit it or upload it to a public place.
+- When a branch with a newer master is approved, update the table above.
+
+The `../work/` paths in the older commands below are working copies, not the place to keep a master.
+
 ## Schemas v14 to v22 (v174 review)
 
     cd tools

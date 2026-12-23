@@ -78,3 +78,8 @@ Owner: Prexyll. Read PLAN.md before working.
 - Keep the static portable file:// app, offline caching, startup budget and existing Hymnal/Presentation unchanged. SQLite is the build-time authority; a runtime SQLite dependency is not required for browser users.
 - Make a backup and validate schema, foreign keys, record counts, deterministic exports, Scripture coordinates, historical sources and regressions before promoting a migration. Never overwrite the existing master in place.
 - Phase 8's standalone SQLite candidate tooling is transitional, not proof that the central schema-v2 exporter is already integrated. Do not merge until end-to-end master-to-browser generation and testing are complete.
+
+## SQLite master safety (owner, 2026-12-23)
+- Masters live outside every Git checkout, in `C:\Projects\Bible-Encyclopedia-Backups`. Never keep the only copy of a master in a `work/` folder or a worktree.
+- Before building, run `python tools/fot_master_store.py verify`. Build from a working copy made with its `copy` command. After a new schema version, `save` it.
+- Never delete or overwrite a database or a backup, and never remove a worktree before checking its `work/` folder. Details: FOT_MASTER_EXPORT.md, "Where the masters are kept".
