@@ -5,7 +5,8 @@ Masters are kept in `C:\Projects\Bible-Encyclopedia-Backups`, beside the main ch
 | File | Use |
 | --- | --- |
 | `v26-recovered-2026-12-23.sqlite` | Authoritative master. Matches `main` v190. Recovered from the backup made when v27 was built |
-| `v27-2026-12-23.sqlite` | Review candidate for branch `claude/fot-visual-audit`. Not authoritative until that branch is approved |
+| `v27-2026-12-23.sqlite` | Earlier review candidate (drawings, `claude/fot-visual-audit` at `382c4f1`) |
+| `v27-atlas-2026-12-23.sqlite` | Current review candidate (drawings and atlas maps, same branch at `45ebb29`). Not authoritative until that branch is approved |
 
 Procedure:
 
