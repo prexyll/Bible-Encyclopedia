@@ -67,8 +67,10 @@ const Atlas = (() => {
       Object.assign(PLACES, MAP_STUDY.places);
       const list = MAP_EVENTS.map((e, i) => ({ ...e, ...MAP_STUDY.patch[i + 1], id: String(i + 1) }));
       for (const e of MAP_STUDY.events) {
+        // After its anchor and after everything already hung on that anchor.
         let at = list.findIndex(x => x.id === e.a);
-        while (list[at + 1]?.a === e.a) at++;
+        const under = new Set([e.a]);
+        while (under.has(list[at + 1]?.a)) under.add(list[++at].id);
         list.splice(at + 1, 0, { ...e });
       }
       return list.map(e => ({ ...e, t: LANG === 'ceb' ? e.c : e.t }));

@@ -1,0 +1,1190 @@
+book,chapter,status,places named in the chapter,map events citing the chapter
+Genesis,1,no place named,,
+Genesis,2,on a map,Assyria; Cush; Eden; Euphrates; Gihon; Havilah; Pishon; Tigris,1
+Genesis,3,"places named, no map cites it",Eden,
+Genesis,4,"places named, no map cites it",Eden; Nod,
+Genesis,5,no place named,,
+Genesis,6,on a map,,2
+Genesis,7,no place named,,
+Genesis,8,on a map,Ararat,3
+Genesis,9,no place named,,
+Genesis,10,on a map,Accad; Admah; Assyria; Babel; Calah; Calneh; Canaan; Caphtor; Erech; Gaza; Gerar; Gomorrah; Lasha; Mesha; Nineveh; Rehoboth-Ir; Resen; Sephar; Shinar; Sidon; Sodom; Zeboiim,table-of-nations
+Genesis,11,on a map,Babel; Canaan; Chaldea; Haran; Shinar; Ur,4; 5
+Genesis,12,on a map,Ai; Bethel; Canaan; Egypt; Haran; Moreh; Negeb; Shechem,5
+Genesis,13,on a map,Ai; Bethel; Canaan; Egypt; Gomorrah; Hebron; Jordan Valley; Negeb; Sodom; Zoar,abram-lot
+Genesis,14,on a map,Admah; Ashteroth-karnaim; Damascus; Dan; Elam; Ellasar; El-paran; Goiim; Gomorrah; Ham; Hazazon-tamar; Hobah; Kadesh-barnea; King’s Valley; Mount Seir; Salem; Salt Sea; Shaveh-kiriathaim; Shinar; Sodom; Valley of Shaveh; Valley of Siddim; Zeboiim; Zoar,four-kings
+Genesis,15,"places named, no map cites it",Chaldea; Damascus; Egypt; Euphrates; Ur,
+Genesis,16,on a map,Beer-lahai-roi; Bered; Canaan; Kadesh-barnea; Shur,hagar
+Genesis,17,"places named, no map cites it",Canaan,
+Genesis,18,"places named, no map cites it",Gomorrah; Sodom,
+Genesis,19,on a map,Ammon; Gomorrah; Jordan Valley; Sodom; Zoar,6
+Genesis,20,on a map,Gerar; Kadesh-barnea; Negeb; Shur,abraham-gerar
+Genesis,21,on a map,Beersheba; Egypt; Paran,hagar; abraham-gerar
+Genesis,22,on a map,Beersheba; Moriah; The Lord Will Provide,7
+Genesis,23,on a map,Canaan; Hebron; Machpelah; Mamre,sarah-buried
+Genesis,24,on a map,Beer-lahai-roi; Mesopotamia; Nahor; Negeb,wife-for-isaac
+Genesis,25,"places named, no map cites it",Assyria; Beer-lahai-roi; East; Egypt; Havilah; Machpelah; Mamre; Negeb; Paddan-aram; Shur,
+Genesis,26,on a map,Beersheba; Egypt; Esek; Gerar; Rehoboth; Sitnah; Valley of Gerar,isaac-gerar
+Genesis,27,"places named, no map cites it",Haran,
+Genesis,28,on a map,Beersheba; Bethel; Canaan; Haran; Luz; Paddan-aram,8
+Genesis,29,"places named, no map cites it",East; Haran,
+Genesis,30,no place named,,
+Genesis,31,on a map,Bethel; Canaan; Euphrates; Gilead; Mizpah; Paddan-aram,jacob-home
+Genesis,32,on a map,Edom; Jabbok; Jordan; Mahanaim; Mount Seir; Penuel,8; jacob-home
+Genesis,33,on a map,Canaan; Mount Seir; Paddan-aram; Shechem; Succoth,jacob-home
+Genesis,34,no place named,,
+Genesis,35,on a map,Allon-bacuth; Bethel; Bethlehem; Canaan; Eder; El-bethel; Ephrath; Hebron; Luz; Mamre; Paddan-aram; Shechem,jacob-home
+Genesis,36,"places named, no map cites it",Avith; Bozrah; Canaan; Dinhabah; Edom; Masrekah; Mezahab; Midian; Moab; Mount Seir; Pau; Rehoboth; River,
+Genesis,37,on a map,Canaan; Dothan; Egypt; Gilead; Shechem; Valley of Hebron,9
+Genesis,38,"places named, no map cites it",Adullam; Chezib; Enaim; Timnah,
+Genesis,39,"places named, no map cites it",Egypt,
+Genesis,40,"places named, no map cites it",Egypt,
+Genesis,41,on a map,Egypt; Heliopolis; Nile,9
+Genesis,42,on a map,Canaan; Egypt,brothers
+Genesis,43,on a map,Canaan; Egypt,brothers
+Genesis,44,"places named, no map cites it",Canaan,
+Genesis,45,on a map,Canaan; Egypt; Goshen,brothers
+Genesis,46,on a map,Beersheba; Canaan; Egypt; Goshen; Heliopolis; Paddan-aram,10
+Genesis,47,on a map,Canaan; Egypt; Goshen; Rameses,10
+Genesis,48,"places named, no map cites it",Bethlehem; Canaan; Egypt; Ephrath; Luz; Paddan-aram,
+Genesis,49,"places named, no map cites it",Canaan; Machpelah; Mamre; Shiloh; Sidon,
+Genesis,50,on a map,Abel-mizraim; Atad; Canaan; Egypt; Goshen; Jordan; Machpelah; Mamre,jacob-buried
+Exodus,1,on a map,Egypt; Nile; Pithom; Rameses,bondage
+Exodus,2,on a map,Egypt; Midian; Nile,11
+Exodus,3,on a map,Egypt; Midian; Mount Horeb,11
+Exodus,4,"places named, no map cites it",Egypt; Midian; Nile,
+Exodus,5,"places named, no map cites it",Egypt,
+Exodus,6,"places named, no map cites it",Canaan; Egypt,
+Exodus,7,"places named, no map cites it",Egypt; Nile,
+Exodus,8,"places named, no map cites it",Egypt; Goshen; Nile,
+Exodus,9,"places named, no map cites it",Egypt; Goshen,
+Exodus,10,"places named, no map cites it",Egypt; Red Sea,
+Exodus,11,"places named, no map cites it",Egypt,
+Exodus,12,on a map,Egypt; Rameses; Succoth,12; wilderness/to-sea
+Exodus,13,on a map,Egypt; Etham; Red Sea; Succoth,12
+Exodus,14,on a map,Baal-zephon; Egypt; Migdol; Pi-hahiroth,12; wilderness/to-sea
+Exodus,15,on a map,Canaan; Edom; Egypt; Elim; Marah; Moab; Philistia; Red Sea; Shur,12; wilderness/to-sinai
+Exodus,16,on a map,Canaan; Egypt; Elim; Mount Sinai; Sin,13
+Exodus,17,on a map,Amalek; Egypt; Massah; Meribah; Mount Horeb; Nile; Rephidim; Sin,13
+Exodus,18,"places named, no map cites it",Egypt; Midian,
+Exodus,19,on a map,Egypt; Mount Sinai; Rephidim; Wilderness of Sinai,13; wilderness/to-sinai
+Exodus,20,on a map,Egypt,13
+Exodus,21,no place named,,
+Exodus,22,"places named, no map cites it",Egypt,
+Exodus,23,"places named, no map cites it",Egypt; Euphrates; Great Sea; Red Sea,
+Exodus,24,"places named, no map cites it",Mount Sinai,
+Exodus,25,no place named,,
+Exodus,26,"places named, no map cites it",Holy Place; Most Holy Place,
+Exodus,27,no place named,,
+Exodus,28,"places named, no map cites it",Holy Place,
+Exodus,29,"places named, no map cites it",Egypt; Holy Place,
+Exodus,30,no place named,,
+Exodus,31,"places named, no map cites it",Holy Place; Mount Sinai,
+Exodus,32,"places named, no map cites it",Egypt,
+Exodus,33,"places named, no map cites it",Egypt; Mount Horeb,
+Exodus,34,"places named, no map cites it",Egypt; Mount Sinai,
+Exodus,35,"places named, no map cites it",Holy Place,
+Exodus,36,no place named,,
+Exodus,37,no place named,,
+Exodus,38,no place named,,
+Exodus,39,"places named, no map cites it",Holy Place,
+Exodus,40,"places named, no map cites it",Holy Place; Most Holy Place,
+Leviticus,1,no place named,,
+Leviticus,2,no place named,,
+Leviticus,3,no place named,,
+Leviticus,4,no place named,,
+Leviticus,5,no place named,,
+Leviticus,6,"places named, no map cites it",Holy Place,
+Leviticus,7,"places named, no map cites it",Mount Sinai; Wilderness of Sinai,
+Leviticus,8,no place named,,
+Leviticus,9,no place named,,
+Leviticus,10,"places named, no map cites it",Holy Place,
+Leviticus,11,"places named, no map cites it",Egypt,
+Leviticus,12,no place named,,
+Leviticus,13,no place named,,
+Leviticus,14,"places named, no map cites it",Canaan,
+Leviticus,15,no place named,,
+Leviticus,16,"places named, no map cites it",Azazel; Holy Place; Most Holy Place,
+Leviticus,17,no place named,,
+Leviticus,18,"places named, no map cites it",Canaan; Egypt,
+Leviticus,19,"places named, no map cites it",Egypt,
+Leviticus,20,no place named,,
+Leviticus,21,no place named,,
+Leviticus,22,"places named, no map cites it",Egypt,
+Leviticus,23,"places named, no map cites it",Egypt,
+Leviticus,24,no place named,,
+Leviticus,25,"places named, no map cites it",Canaan; Egypt; Mount Sinai,
+Leviticus,26,"places named, no map cites it",Egypt; Mount Sinai,
+Leviticus,27,"places named, no map cites it",Mount Sinai,
+Numbers,1,"places named, no map cites it",Egypt; Wilderness of Sinai,
+Numbers,2,no place named,,
+Numbers,3,"places named, no map cites it",Egypt; Mount Sinai; Wilderness of Sinai,
+Numbers,4,no place named,,
+Numbers,5,no place named,,
+Numbers,6,no place named,,
+Numbers,7,no place named,,
+Numbers,8,"places named, no map cites it",Egypt,
+Numbers,9,"places named, no map cites it",Egypt; Wilderness of Sinai,
+Numbers,10,on a map,Egypt; Paran; Wilderness of Sinai,wilderness/to-kadesh
+Numbers,11,on a map,Egypt; Hazeroth; Kibroth-hattaavah; Taberah,wilderness/to-kadesh
+Numbers,12,on a map,Hazeroth; Paran,wilderness/to-kadesh
+Numbers,13,on a map,Amalek; Canaan; Egypt; Great Sea; Hebron; Jordan; Kadesh-barnea; Lebo-hamath; Negeb; Paran; Rehob; Valley of Eshcol; Zin; Zoan,spies-kadesh; 14; wilderness/to-kadesh
+Numbers,14,on a map,Egypt; Hormah; Way of the Red Sea,spies-kadesh; wilderness/all; wilderness/judgment
+Numbers,15,"places named, no map cites it",Egypt,
+Numbers,16,"places named, no map cites it",Egypt,
+Numbers,17,no place named,,
+Numbers,18,no place named,,
+Numbers,19,no place named,,
+Numbers,20,on a map,Edom; Egypt; Kadesh-barnea; King’s Highway; Meribah; Mount Hor; Zin,wilderness/zin-edom
+Numbers,21,on a map,Ammon; Ar; Arad; Arnon; Atharim; Bamoth; Bashan; Beer; Dibon; Edom; Edrei; Egypt; Heshbon; Hormah; Iye-abarim; Jabbok; Jahaz; Jazer; Jeshimon; King’s Highway; Mattanah; Medeba; Moab; Mount Hor; Nahaliel; Negeb; Nophah; Oboth; Pisgah; Suphah; Valley of Zered; Waheb; Way of the Red Sea,14; sihon-og; wilderness/zin-edom; wilderness/moab
+Numbers,22,on a map,Amaw; Arnon; Bamoth-baal; Egypt; Ir-moab; Jericho; Jordan; Kiriath-huzoth; Midian; Moab; Pethor; River,wilderness/moab
+Numbers,23,"places named, no map cites it",Aram; East; Egypt; Jeshimon; Moab; Peor; Pisgah; Zophim,
+Numbers,24,"places named, no map cites it",Amalek; Asshur; Edom; Egypt; Kain; Kittim; Moab; Mount Seir,
+Numbers,25,"places named, no map cites it",Midian; Moab; Peor; Shittim,
+Numbers,26,"places named, no map cites it",Canaan; Egypt; Jericho; Jordan; Moab; Wilderness of Sinai,
+Numbers,27,"places named, no map cites it",Abarim; Kadesh-barnea; Meribah; Zin,
+Numbers,28,"places named, no map cites it",Holy Place; Mount Sinai,
+Numbers,29,no place named,,
+Numbers,30,no place named,,
+Numbers,31,"places named, no map cites it",Jericho; Jordan; Midian; Moab; Peor,
+Numbers,32,"places named, no map cites it",Aroer; Ataroth; Atroth-shophan; Baal-meon; Bashan; Beon; Beth-haram; Beth-nimrah; Canaan; Dibon; Egypt; Elealeh; Gilead; Havvoth-jair; Heshbon; Jazer; Jogbehah; Jordan; Kadesh-barnea; Kenath; Kiriathaim; Nebo; Nimrah; Nobah; Sibmah; Valley of Eshcol,
+Numbers,33,on a map,Abarim; Abel-shittim; Abronah; Almon-diblathaim; Alush; Arad; Baal-zephon; Bene-jaakan; Beth-jeshimoth; Canaan; Dibon; Dophkah; Edom; Egypt; Elim; Etham; Ezion-geber; Haradah; Hashmonah; Hazeroth; Hor-haggidgad; Iye-abarim; Jericho; Jordan; Jotbathah; Kadesh-barnea; Kehelathah; Kibroth-hattaavah; Libnah; Makheloth; Marah; Migdol; Mithkah; Moab; Moseroth; Mount Hor; Mount Shepher; Nebo; Negeb; Oboth; Pi-hahiroth; Punon; Rameses; Red Sea; Rephidim; Rimmon-perez; Rissah; Rithmah; Sin; Succoth; Tahath; Terah; Wilderness of Sinai; Zalmonah; Zin,wilderness/all; wilderness/to-sea; wilderness/to-sinai; wilderness/to-kadesh; wilderness/judgment; wilderness/zin-edom; wilderness/moab
+Numbers,34,"places named, no map cites it",Ain; Akrabbim; Azmon; Brook of Egypt; Canaan; Edom; Great Sea; Hazar-addar; Hazar-enan; Jericho; Jordan; Kadesh-barnea; Lebo-hamath; Mount Hor; Riblah; Salt Sea; Sea of Galilee; Shepham; Zedad; Zin; Ziphron,
+Numbers,35,"places named, no map cites it",Canaan; Jericho; Jordan; Moab,
+Numbers,36,"places named, no map cites it",Jericho; Jordan; Moab,
+Deuteronomy,1,"places named, no map cites it",Arabah; Ashtaroth; Bashan; Canaan; Dizahab; Edrei; Egypt; Euphrates; Hazeroth; Heshbon; Hormah; Jordan; Kadesh-barnea; Laban; Lebanon; Moab; Mount Horeb; Mount Seir; Negeb; Paran; Shephelah; Suph; Tophel; Valley of Eshcol; Way of the Red Sea,
+Deuteronomy,2,on a map,Ammon; Ar; Arabah; Aroer; Canaan; Caphtor; Elath; Ezion-geber; Gaza; Gilead; Heshbon; Jabbok; Jahaz; Jordan; Kadesh-barnea; Kedemoth; Moab; Mount Seir; Valley of the Arnon; Way of the Red Sea; Zered,sihon-og; wilderness/all; wilderness/judgment
+Deuteronomy,3,on a map,Ammon; Arabah; Argob; Aroer; Bashan; Beth-peor; Chinnereth; Edrei; Gilead; Havvoth-jair; Heshbon; Jabbok; Jordan; Lebanon; Mount Hermon; Pisgah; Rabbah; Salecah; Salt Sea; Senir; Valley of the Arnon,sihon-og
+Deuteronomy,4,"places named, no map cites it",Arabah; Aroer; Baal-peor; Bashan; Beth-peor; Bezer; Egypt; Gilead; Golan; Heshbon; Jordan; Mount Hermon; Mount Horeb; Peor; Pisgah; Ramoth; Salt Sea; Valley of the Arnon,
+Deuteronomy,5,"places named, no map cites it",Egypt; Mount Horeb,
+Deuteronomy,6,"places named, no map cites it",Egypt; Jordan; Massah,
+Deuteronomy,7,"places named, no map cites it",Egypt,
+Deuteronomy,8,"places named, no map cites it",Egypt,
+Deuteronomy,9,"places named, no map cites it",Egypt; Jordan; Kadesh-barnea; Kibroth-hattaavah; Massah; Mount Horeb; Taberah,
+Deuteronomy,10,"places named, no map cites it",Beeroth Bene-jaakan; Egypt; Hor-haggidgad; Jotbathah; Moseroth,
+Deuteronomy,11,"places named, no map cites it",Arabah; Egypt; Euphrates; Gilgal; Great Sea; Jordan; Lebanon; Moreh; Mount Ebal; Mount Gerizim; Red Sea,
+Deuteronomy,12,"places named, no map cites it",Jordan,
+Deuteronomy,13,"places named, no map cites it",Egypt,
+Deuteronomy,14,no place named,,
+Deuteronomy,15,"places named, no map cites it",Egypt,
+Deuteronomy,16,"places named, no map cites it",Egypt,
+Deuteronomy,17,"places named, no map cites it",Egypt,
+Deuteronomy,18,"places named, no map cites it",Mount Horeb,
+Deuteronomy,19,no place named,,
+Deuteronomy,20,"places named, no map cites it",Egypt,
+Deuteronomy,21,no place named,,
+Deuteronomy,22,no place named,,
+Deuteronomy,23,"places named, no map cites it",Egypt; Mesopotamia; Pethor,
+Deuteronomy,24,"places named, no map cites it",Egypt,
+Deuteronomy,25,"places named, no map cites it",Amalek; Egypt,
+Deuteronomy,26,"places named, no map cites it",Egypt,
+Deuteronomy,27,"places named, no map cites it",Jordan; Mount Ebal; Mount Gerizim,
+Deuteronomy,28,"places named, no map cites it",Egypt,
+Deuteronomy,29,"places named, no map cites it",Admah; Bashan; Egypt; Gomorrah; Heshbon; Moab; Mount Horeb; Sodom; Zeboiim,
+Deuteronomy,30,"places named, no map cites it",Jordan,
+Deuteronomy,31,"places named, no map cites it",Jordan,
+Deuteronomy,32,"places named, no map cites it",Abarim; Bashan; Canaan; Gomorrah; Jericho; Jordan; Meribah; Moab; Mount Hor; Mount Nebo; Sodom; Zin,
+Deuteronomy,33,"places named, no map cites it",Bashan; Massah; Meribah; Mount Paran; Mount Seir; Mount Sinai,
+Deuteronomy,34,on a map,Beth-peor; City of Palms; Egypt; Gilead; Great Sea; Jericho; Moab; Mount Nebo; Negeb; Pisgah; Valley of Jericho; Zoar,14; wilderness/moab
+Joshua,1,"places named, no map cites it",Euphrates; Great Sea; Jordan; Lebanon; Negeb; Syria,
+Joshua,2,on a map,Egypt; Jericho; Jordan; Red Sea; Shittim,rahab-spies
+Joshua,3,on a map,Adam; Jericho; Jordan; Salt Sea; Shittim; Zarethan,jordan-crossing
+Joshua,4,on a map,Gilgal; Jericho; Jordan; Red Sea,jordan-crossing
+Joshua,5,on a map,Canaan; Egypt; Gibeath-haaraloth; Gilgal; Great Sea; Jericho; Jordan,gilgal-passover; 15
+Joshua,6,on a map,Jericho,15
+Joshua,7,on a map,Ai; Beth-aven; Bethel; Jericho; Jordan; Shebarim; Shinar; Valley of Achor,ai
+Joshua,8,on a map,Ai; Arabah; Bethel; Jericho; Mount Ebal; Mount Gerizim,ai
+Joshua,9,on a map,Ai; Ashtaroth; Bashan; Beeroth; Chephirah; Egypt; Gibeon; Gilgal; Great Sea; Heshbon; Jericho; Jordan; Kiriath-jearim; Lebanon; Shephelah,long-day
+Joshua,10,on a map,Ai; Azekah; Beth-horon; Debir; Eglon; Gaza; Gezer; Gibeon; Gilgal; Goshen; Hebron; Jarmuth; Jericho; Jerusalem; Kadesh-barnea; Lachish; Libnah; Makkedah; Negeb; Shephelah; Valley of Aijalon,long-day; south-campaign
+Joshua,11,on a map,Achshaph; Anab; Arabah; Ashdod; Baal-gad; Canaan; Chinnereth; Debir; Gath; Gaza; Gibeon; Goshen; Hazor; Hebron; Madon; Misrephoth-maim; Mizpah; Mount Halak; Mount Hermon; Mount Seir; Naphoth-dor; Negeb; Shephelah; Shimron; Sidon; Valley of Lebanon; Valley of Mizpeh; Waters of Merom,north-campaign
+Joshua,12,"places named, no map cites it",Achshaph; Adullam; Ai; Ammon; Aphek; Arabah; Arad; Aroer; Ashtaroth; Baal-gad; Bashan; Bethel; Beth-jeshimoth; Debir; Dor; Edrei; Eglon; Galilee; Geder; Geshur; Gezer; Gilead; Goiim; Hazor; Hebron; Hepher; Heshbon; Hormah; Jabbok; Jarmuth; Jericho; Jerusalem; Jokneam; Jordan; Kedesh; Lachish; Lasharon; Libnah; Maacah; Madon; Makkedah; Megiddo; Mount Carmel; Mount Halak; Mount Hermon; Mount Seir; Naphoth-dor; Negeb; Pisgah; Salecah; Salt Sea; Sea of Galilee; Shephelah; Shimron-meron; Taanach; Tappuah; Tirzah; Valley of Lebanon; Valley of the Arnon,
+Joshua,13,"places named, no map cites it",Ammon; Aphek; Aroer; Ashdod; Ashkelon; Ashtaroth; Baal-gad; Baal-meon; Bamoth-baal; Bashan; Beth-haram; Beth-jeshimoth; Beth-nimrah; Beth-peor; Betonim; Debir; Dibon; Edrei; Egypt; Ekron; Gath; Gaza; Gebal; Geshur; Gilead; Havvoth-jair; Heshbon; Jahaz; Jazer; Jericho; Jordan; Kedemoth; Kiriathaim; Lebanon; Lebo-hamath; Maacah; Mahanaim; Mearah; Medeba; Mephaath; Midian; Misrephoth-maim; Moab; Mount Hermon; Pisgah; Rabbah; Ramath-mizpeh; Salecah; Sea of Galilee; Shihor; Sibmah; Sidon; Succoth; Valley of the Arnon; Zaphon; Zereth-shahar,
+Joshua,14,"places named, no map cites it",Canaan; Gilgal; Hebron; Jordan; Kadesh-barnea,
+Joshua,15,"places named, no map cites it",Achzib; Adadah; Addar; Adithaim; Adullam; Adummim; Ain; Akrabbim; Amam; Anab; Anim; Aphekah; Arab; Ashan; Ashdod; Ashnah; Azekah; Azmon; Baalah; Bealoth; Beersheba; Beth-anoth; Beth-arabah; Beth-dagon; Beth-hoglah; Beth-pelet; Beth-shemesh; Beth-tappuah; Beth-zur; Biziothiah; Bozkath; Brook of Egypt; Cabbon; Carmel; Chesalon; Chesil; Chitlish; City of Salt; Dannah; Debir; Dilean; Dimonah; Dumah; Eder; Edom; Eglon; Ekron; Eltekon; Eltolad; Enam; En-gannim; Engedi; En-rogel; En-shemesh; Eshan; Eshtaol; Eshtemoa; Ether; Ezem; Gaza; Gederah; Gederoth; Gederothaim; Gedor; Gibeah; Gilgal; Giloh; Goshen; Great Sea; Gulloth-mayim; Hadashah; Halhul; Hazar-gaddah; Hazar-shual; Hazor; Hazor-hadattah; Hebron; Heshmon; Hezron; Holon; Hormah; Humtah; Iim; Iphtah; Ithnan; Jabneel; Jagur; Janim; Jarmuth; Jattir; Jebus; Jerusalem; Jezreel; Jokdeam; Joktheel; Jordan; Juttah; Kabzeel; Kadesh-barnea; Kain; Karka; Kedesh; Keilah; Kerioth-hezron; Kinah; Kiriath-jearim; Lachish; Lahmam; Lebaoth; Libnah; Lower Gulloth; Maarath; Madmannah; Makkedah; Maon; Mareshah; Middin; Migdal-gad; Mizpeh; Moladah; Mount Baalah; Mount Ephron; Mount Jearim; Mount Seir; Naamah; Negeb; Nephtoah; Nezib; Nibshan; Rabbah; Rimmon; Salt Sea; Sansannah; Secacah; Shaaraim; Shamir; Shema; Shephelah; Shikkeron; Shilhim; Socoh; Tappuah; Telem; Timnah; Upper Gulloth; Valley of Achor; Valley of Hinnom; Valley of Rephaim; Zanoah; Zenan; Ziklag; Zin; Zior; Ziph; Zorah,
+Joshua,16,"places named, no map cites it",Ataroth; Ataroth-addar; Bethel; Gezer; Great Sea; Janoah; Jericho; Jordan; Kanah; Lower Beth-horon; Luz; Michmethath; Naarah; Taanath-shiloh; Tappuah; Upper Beth-horon; Waters of Jericho,
+Joshua,17,"places named, no map cites it",Bashan; Beth-shan; Dor; En-dor; En-tappuah; Gilead; Great Sea; Ibleam; Jordan; Kanah; Megiddo; Michmethath; Naphoth-dor; Shechem; Taanach; Tappuah; Valley of Jezreel,
+Joshua,18,on a map,Adummim; Arabah; Ataroth-addar; Avvim; Beeroth; Beth-arabah; Beth-aven; Bethel; Beth-hoglah; Beth-horon; Chephar-ammoni; Chephirah; Emek-keziz; En-rogel; En-shemesh; Ephron; Geba; Geliloth; Gibeah; Gibeon; Haeleph; Irpeel; Jebus; Jericho; Jerusalem; Jordan; Kiriath-jearim; Lower Beth-horon; Luz; Mizpeh; Mozah; Nephtoah; Ophni; Ophrah; Parah; Ramah; Rekem; Salt Sea; Shiloh; Taralah; Valley of Hinnom; Valley of Rephaim; Zela; Zemaraim,16
+Joshua,19,"places named, no map cites it",Achshaph; Achzib; Adamah; Adami-nekeb; Aijalon; Ain; Allammelech; Allon; Amad; Anaharath; Aphek; Ashan; Aznoth-tabor; Baalath; Baalath-beer; Balah; Beersheba; Bene-berak; Beten; Beth-anath; Beth-dagon; Beth-emek; Beth-lebaoth; Bethlehem; Beth-marcaboth; Beth-pazzez; Beth-shemesh; Bethul; Cabul; Chesulloth; Chinnereth; Chisloth-tabor; Dabbesheth; Daberath; Dan; Ebez; Ebron; Edrei; Ekron; Elon; Eltekeh; Eltolad; En-gannim; En-haddah; En-hazor; Eshtaol; Ether; Eth-kazin; Ezem; Gath-hepher; Gath-rimmon; Gibbethon; Great Sea; Hali; Hammath; Hammon; Hannathon; Hapharaim; Hazar-shual; Hazar-susah; Hazor; Heleph; Helkath; Horem; Hormah; Hosah; Hukkok; Idalah; Ir-shemesh; Ithlah; Jabneel; Japhia; Jehud; Jezreel; Jokneam; Joppa; Jordan; Kanah; Kattath; Kedesh; Kishion; Lakkum; Mahalab; Mareal; Me-jarkon; Migdal-el; Mishal; Moladah; Mount Carmel; Mount Tabor; Nahalal; Neah; Negeb; Neiel; Rabbith; Rakkath; Rakkon; Ramah; Rehob; Remeth; Rimmon; Sarid; Shaalbim; Shahazumah; Sharuhen; Sheba; Shihor-libnath; Shiloh; Shimron; Shion; Shunem; Sidon; Timnah; Timnath-heres; Tyre; Ummah; Valley of Iphtahel; Yiron; Zaanannim; Zer; Ziddim; Ziklag; Zorah,
+Joshua,20,on a map,Bashan; Bezer; Galilee; Gilead; Golan; Hebron; Jericho; Jordan; Kedesh; Ramoth; Shechem,refuge
+Joshua,21,"places named, no map cites it",Abdon; Aijalon; Ain; Almon; Anathoth; Bashan; Beeshterah; Beth-horon; Beth-shemesh; Bezer; Canaan; Daberath; Debir; Dimnah; Eltekeh; En-gannim; Eshtemoa; Galilee; Gath-rimmon; Geba; Gezer; Gibbethon; Gibeon; Gilead; Golan; Hammoth-dor; Hebron; Helkath; Heshbon; Holon; Jahaz; Jarmuth; Jattir; Jazer; Jokneam; Juttah; Kartah; Kartan; Kedemoth; Kedesh; Kibzaim; Kishion; Libnah; Mahanaim; Mephaath; Mishal; Nahalal; Ramoth; Rehob; Shechem; Shiloh; Taanach,
+Joshua,22,"places named, no map cites it",Bashan; Canaan; Geliloth; Gilead; Jordan; Peor; Shiloh,
+Joshua,23,"places named, no map cites it",Great Sea; Jordan,
+Joshua,24,on a map,Canaan; Egypt; Euphrates; Gaash; Gibeah; Jericho; Jordan; Moab; Mount Seir; Red Sea; Shechem; Timnath-heres,16
+Judges,1,"places named, no map cites it",Acco; Achzib; Ahlab; Aijalon; Akrabbim; Aphik; Arad; Ashkelon; Beth-anath; Bethel; Beth-shan; Beth-shemesh; Bezek; City of Palms; Debir; Dor; Ekron; Gaza; Gezer; Gulloth-mayim; Hebron; Helbah; Hormah; Ibleam; Jericho; Jerusalem; Kitron; Lower Gulloth; Luz; Megiddo; Mount Heres; Nahalal; Negeb; Rehob; Sela; Shaalbim; Shephelah; Sidon; Taanach; Upper Gulloth; Zephath,
+Judges,2,"places named, no map cites it",Bochim; Egypt; Gaash; Gilgal; Timnath-heres,
+Judges,3,on a map,Amalek; Ammon; Canaan; City of Palms; Gilgal; Jericho; Jordan; Lebo-hamath; Mesopotamia; Moab; Mount Baal-hermon; Mount Lebanon; Seirah,ehud
+Judges,4,on a map,Bethel; Canaan; Harosheth-hagoyim; Hazor; Kedesh; Kedesh-naphtali; Kishon; Mount Tabor; Ramah; Zaanannim,deborah; 17
+Judges,5,on a map,Amalek; Canaan; Edom; Gilead; Jordan; Kishon; Megiddo; Meroz; Mount Seir; Mount Sinai; Mount Tabor; Taanach,deborah
+Judges,6,"places named, no map cites it",Amalek; East; Egypt; Gaza; Jordan; Midian; Ophrah; Valley of Jezreel,
+Judges,7,on a map,Abel-meholah; Amalek; Beth-barah; Beth-shittah; East; Harod; Jordan; Midian; Moreh; Mount Gilead; Tabbath; Zererah,gideon; 17
+Judges,8,on a map,Abiezer; East; Heres; Jogbehah; Jordan; Karkor; Midian; Mount Tabor; Nobah; Ophrah; Penuel; Shechem; Succoth,gideon
+Judges,9,"places named, no map cites it",Arumah; Beer; Beth-millo; Diviners’ Oak; Lebanon; Midian; Mount Gerizim; Mount Zalmon; Ophrah; Shechem; Tabbur-erez; Thebez; Tower of Shechem,
+Judges,10,"places named, no map cites it",Amalek; Ammon; Egypt; Gilead; Havvoth-jair; Jordan; Kamon; Maon; Mizpah; Moab; Philistia; Shamir; Sidon; Syria,
+Judges,11,on a map,Abel-keramim; Ammon; Arnon; Aroer; Edom; Egypt; Gilead; Heshbon; Jabbok; Jahaz; Jordan; Kadesh-barnea; Minnith; Mizpah; Moab; Red Sea; Tob,jephthah
+Judges,12,on a map,Aijalon; Ammon; Bethlehem; Gilead; Jordan; Pirathon; Zaphon,jephthah
+Judges,13,on a map,Eshtaol; Mahaneh-dan; Zorah,samson
+Judges,14,on a map,Ashkelon; Timnah,samson
+Judges,15,"places named, no map cites it",En-hakkore; Etam; Lehi; Ramath-lehi; Timnah,
+Judges,16,on a map,Eshtaol; Gaza; Hebron; Valley of Sorek; Zorah,17; samson
+Judges,17,"places named, no map cites it",Bethlehem,
+Judges,18,on a map,Aram; Beth-rehob; Dan; Eshtaol; Kiriath-jearim; Mahaneh-dan; Shiloh; Sidon; Zorah,danites
+Judges,19,on a map,Bethlehem; Egypt; Gibeah; Jebus; Jerusalem; Ramah,gibeah
+Judges,20,on a map,Baal-tamar; Beersheba; Bethel; Dan; Gibeah; Gidom; Gilead; Jordan; Maareh-geba; Mizpah; Nohah; Rimmon,gibeah
+Judges,21,"places named, no map cites it",Bethel; Canaan; Jabesh-gilead; Lebonah; Mizpah; Rimmon; Shechem; Shiloh,
+Ruth,1,on a map,Bethlehem; Moab,18
+Ruth,2,"places named, no map cites it",Bethlehem; Moab,
+Ruth,3,no place named,,
+Ruth,4,on a map,Bethlehem; Ephrathah; Moab,18
+1 Samuel,1,on a map,Ramah; Ramathaim-zophim; Shiloh,samuel
+1 Samuel,2,"places named, no map cites it",Egypt; Ramah; Shiloh,
+1 Samuel,3,on a map,Beersheba; Dan; Shiloh,samuel
+1 Samuel,4,on a map,Aphek; Ebenezer; Shiloh,ark-taken
+1 Samuel,5,on a map,Ashdod; Ebenezer; Ekron; Gath,ark-taken
+1 Samuel,6,on a map,Ashdod; Ashkelon; Beth-shemesh; Ekron; Gath; Gaza; Kiriath-jearim,ark-taken
+1 Samuel,7,on a map,Beth-car; Bethel; Ebenezer; Ekron; Gath; Gibeah; Gilgal; Kiriath-jearim; Mizpah; Ramah; Shen,ark-taken
+1 Samuel,8,"places named, no map cites it",Beersheba; Egypt; Ramah,
+1 Samuel,9,on a map,Shaalim; Shalishah; Zuph,saul-king
+1 Samuel,10,on a map,Bethel; Egypt; Gibeah; Gibeath-elohim; Gilgal; Jabesh-gilead; Jordan; Mizpah; Tabor; Zelzah,saul-king
+1 Samuel,11,on a map,Ammon; Bezek; Gibeah; Gilgal; Jabesh-gilead,saul-king
+1 Samuel,12,"places named, no map cites it",Ammon; Egypt; Hazor; Moab,
+1 Samuel,13,on a map,Beth-aven; Bethel; Beth-horon; Geba; Gibeah; Gilead; Gilgal; Jordan; Michmash; Ophrah; Shual; Valley of Zeboim,michmash
+1 Samuel,14,on a map,Aijalon; Ammon; Beth-aven; Bozez; Edom; Geba; Gibeah; Michmash; Migron; Moab; Seneh; Shiloh; Zobah,michmash
+1 Samuel,15,"places named, no map cites it",Amalek; Carmel; Egypt; Gibeah; Gilgal; Havilah; Ramah; Shur; Telem,
+1 Samuel,16,on a map,Bethlehem; Ramah,david-anointed
+1 Samuel,17,on a map,Azekah; Bethlehem; Ekron; Ephes-dammim; Gath; Jerusalem; Shaaraim; Socoh; Valley of Elah,19
+1 Samuel,18,no place named,,
+1 Samuel,19,on a map,Naioth; Ramah; Secu,david-flees
+1 Samuel,20,"places named, no map cites it",Bethlehem; Ezel; Naioth; Ramah,
+1 Samuel,21,on a map,Gath; Nob; Valley of Elah,david-flees
+1 Samuel,22,on a map,Adullam; Gath; Gibeah; Hereth; Mizpeh; Moab; Nob; Ramah,david-flees
+1 Samuel,23,on a map,Arabah; Engedi; Gibeah; Hachilah; Horesh; Jeshimon; Keilah; Rock of Escape; Wilderness of Maon; Wilderness of Ziph; Ziph,david-flees
+1 Samuel,24,on a map,Engedi; Wildgoats’ Rocks,david-flees
+1 Samuel,25,"places named, no map cites it",Carmel; Gallim; Jezreel; Maon; Paran; Ramah,
+1 Samuel,26,"places named, no map cites it",Gibeah; Hachilah; Jeshimon; Wilderness of Ziph; Ziph,
+1 Samuel,27,on a map,Carmel; Egypt; Gath; Jezreel; Negeb; Shur; Ziklag,david-flees
+1 Samuel,28,on a map,Amalek; En-dor; Mount Gilboa; Ramah; Shunem,saul-dies
+1 Samuel,29,"places named, no map cites it",Aphek; Jezreel,
+1 Samuel,30,"places named, no map cites it",Aroer; Athach; Besor; Bethel; Bor-ashan; Carmel; Egypt; Eshtemoa; Hebron; Hormah; Jattir; Jezreel; Negeb; Racal; Ramoth; Siphmoth; Ziklag,
+1 Samuel,31,on a map,Beth-shan; Jabesh-gilead; Jordan; Mount Gilboa; Philistia; Valley of Jezreel,saul-dies
+2 Samuel,1,"places named, no map cites it",Ashkelon; Gath; Mount Gilboa; Ziklag,
+2 Samuel,2,on a map,Ammah; Arabah; Bethlehem; Carmel; Giah; Gibeon; Gilead; Hebron; Helkath-hazzurim; Jabesh-gilead; Jezreel; Jordan; Mahanaim,david-hebron
+2 Samuel,3,"places named, no map cites it",Bahurim; Beersheba; Carmel; Dan; Geshur; Gibeon; Hebron; Jezreel; Sirah,
+2 Samuel,4,on a map,Arabah; Beeroth; Gittaim; Hebron; Jezreel; Ziklag,david-hebron
+2 Samuel,5,on a map,Baal-perazim; City of David; Geba; Gezer; Hebron; Jerusalem; Millo; Tyre; Valley of Rephaim; Zion,20
+2 Samuel,6,on a map,Baale-judah; City of David; Gath; Gibeah; Perez-uzzah,ark-up
+2 Samuel,7,"places named, no map cites it",Egypt,
+2 Samuel,8,on a map,Amalek; Ammon; Aram; Berothai; Damascus; Edom; Euphrates; Hamath; Jerusalem; Metheg-ammah; Moab; Philistia; Syria; Tibhath; Valley of Salt; Zobah,david-wars
+2 Samuel,9,"places named, no map cites it",Jerusalem; Lo-debar,
+2 Samuel,10,on a map,Ammon; Beth-rehob; Euphrates; Helam; Jericho; Jerusalem; Jordan; Maacah; Rehob; Syria; Tob; Zobah,david-wars
+2 Samuel,11,on a map,Ammon; Jerusalem; Rabbah; Thebez,rabbah
+2 Samuel,12,on a map,Ammon; Jerusalem; Rabbah,rabbah
+2 Samuel,13,"places named, no map cites it",Baal-hazor; Ephraim; Geshur; Horonaim; Jerusalem,
+2 Samuel,14,"places named, no map cites it",Geshur; Jerusalem; Tekoa,
+2 Samuel,15,on a map,Aram; Gath; Geshur; Giloh; Hebron; Jerusalem; Jordan; Kidron; Mount of Olives,david-absalom
+2 Samuel,16,on a map,Bahurim; Jerusalem; Jordan; Mount of Olives,david-absalom
+2 Samuel,17,on a map,Ammon; Bahurim; Beersheba; Dan; En-rogel; Gilead; Jerusalem; Jordan; Lo-debar; Mahanaim; Rabbah; Rogelim,david-absalom
+2 Samuel,18,"places named, no map cites it",Ephraim; Ethiopia; Gath; Jordan Valley; King’s Valley; Mahanaim,
+2 Samuel,19,on a map,Bahurim; Gilead; Gilgal; Jerusalem; Jordan; Mahanaim; Rogelim,david-returns
+2 Samuel,20,on a map,Abel-beth-maacah; Gibeon; Jerusalem; Jordan,sheba-revolt
+2 Samuel,21,"places named, no map cites it",Bethlehem; Beth-shan; Gath; Gibeah; Gibeon; Gob; Hushah; Jabesh-gilead; Mount Gilboa; Nob; Zela,
+2 Samuel,22,no place named,,
+2 Samuel,23,"places named, no map cites it",Adullam; Ammon; Anathoth; Arabah; Bahurim; Beeroth; Bethlehem; Carmel; Ephes-dammim; Gaash; Gibeah; Giloh; Harod; Hushah; Jattir; Kabzeel; Lehi; Maacah; Moab; Netophah; Pirathon; Shaalbon; Tekoa; Valley of Rephaim; Zobah,
+2 Samuel,24,on a map,Aroer; Beersheba; Dan; Gilead; Jazer; Jerusalem; Jordan; Kadesh; Negeb; Sidon; Tyre,census
+1 Kings,1,"places named, no map cites it",En-rogel; Gihon; Jerusalem; Serpent’s Stone; Shunem,
+1 Kings,2,"places named, no map cites it",Anathoth; Bahurim; City of David; Gath; Gilead; Hebron; Jerusalem; Jordan; Kidron; Mahanaim; Shiloh; Shunem,
+1 Kings,3,on a map,City of David; Egypt; Gibeon; Jerusalem,solomon-gibeon
+1 Kings,4,"places named, no map cites it",Abel-meholah; Argob; Arubboth; Bashan; Bealoth; Beersheba; Beth-shan; Beth-shemesh; Dan; East; Egypt; Elonbeth-hanan; Euphrates; Gaza; Gilead; Havvoth-jair; Hepher; Jezreel; Jokmeam; Lebanon; Mahanaim; Makaz; Megiddo; Naphoth-dor; Ramoth-gilead; Shaalbim; Socoh; Taanach; Tiphsah; Zarethan,
+1 Kings,5,on a map,Gebal; Great Sea; Lebanon; Tyre,21
+1 Kings,6,on a map,Egypt; Holy Place; Most Holy Place,21
+1 Kings,7,"places named, no map cites it",Hall of Judgment; Hall of Pillars; Hall of the Throne; House of the Forest of Lebanon; Jordan; Most Holy Place; Succoth; Tyre; Zarethan,
+1 Kings,8,"places named, no map cites it",Brook of Egypt; City of David; Egypt; Holy Place; Jerusalem; Lebo-hamath; Most Holy Place; Mount Horeb; Zion,
+1 Kings,9,on a map,Baalath; Cabul; City of David; Edom; Egypt; Elath; Ezion-geber; Galilee; Gezer; Gibeon; Hazor; Jerusalem; Lebanon; Lower Beth-horon; Megiddo; Millo; Ophir; Red Sea; Tamar; Tyre,sheba
+1 Kings,10,on a map,Arabia; Egypt; House of the Forest of Lebanon; Jerusalem; Kue; Ophir; Sheba; Shephelah; Syria; Tarshish,sheba
+1 Kings,11,"places named, no map cites it",Ammon; City of David; Damascus; Edom; Egypt; Jerusalem; Midian; Millo; Moab; Mount of Olives; Paran; Shiloh; Sidon; Syria; Zeredah; Zobah,
+1 Kings,12,on a map,Bethel; Dan; Egypt; Jerusalem; Penuel; Shechem; Shiloh,22
+1 Kings,13,"places named, no map cites it",Bethel; Samaria,
+1 Kings,14,on a map,City of David; Egypt; Euphrates; Jerusalem; Shiloh; Tirzah,shishak
+1 Kings,15,"places named, no map cites it",Abel-beth-maacah; Chinnereth; City of David; Damascus; Dan; Geba; Gibbethon; Ijon; Jerusalem; Kidron; Mizpah; Ramah; Shiloh; Syria; Tirzah,
+1 Kings,16,on a map,Bethel; Gibbethon; Jericho; Samaria; Tirzah,omri
+1 Kings,17,on a map,Cherith; Gilead; Jordan; Sidon; Tishbe; Zarephath,elijah-drought
+1 Kings,18,on a map,Jezreel; Kishon; Mount Carmel; Samaria,23
+1 Kings,19,on a map,Abel-meholah; Beersheba; Damascus; Mount Horeb; Syria,elijah-horeb
+1 Kings,20,"places named, no map cites it",Aphek; Damascus; Samaria; Syria,
+1 Kings,21,on a map,Jezreel; Samaria,naboth
+1 Kings,22,on a map,City of David; Edom; Ezion-geber; Jerusalem; Ophir; Ramoth-gilead; Samaria; Syria; Tarshish,naboth
+2 Kings,1,"places named, no map cites it",Ekron; Moab; Samaria; Tishbe,
+2 Kings,2,on a map,Bethel; Gilgal; Jericho; Jordan; Mount Carmel; Samaria,elijah-jordan
+2 Kings,3,on a map,Edom; Kir-hareseth; Moab; Samaria,moab-rebels
+2 Kings,4,on a map,Baal-shalishah; Gilgal; Mount Carmel; Shunem,elisha
+2 Kings,5,on a map,Abana; Aram; Damascus; Jordan; Pharpar; Samaria; Syria,naaman
+2 Kings,6,on a map,Aram; Dothan; Jordan; Samaria; Syria,elisha
+2 Kings,7,"places named, no map cites it",Egypt; Jordan; Samaria; Syria,
+2 Kings,8,"places named, no map cites it",Aram; City of David; Damascus; Edom; Jerusalem; Jezreel; Libnah; Ramah; Ramoth-gilead; Syria; Zair,
+2 Kings,9,on a map,Beth-haggan; City of David; Gur; Ibleam; Jerusalem; Jezreel; Megiddo; Ramoth-gilead; Syria; Tishbe,jehu
+2 Kings,10,on a map,Aroer; Bashan; Beth-eked; Bethel; Dan; Gilead; Jezreel; Jordan; Samaria; Valley of the Arnon,jehu
+2 Kings,11,"places named, no map cites it",Sur,
+2 Kings,12,"places named, no map cites it",Beersheba; Beth-millo; City of David; Gath; Jerusalem; Silla; Syria,
+2 Kings,13,"places named, no map cites it",Aphek; Moab; Samaria; Syria,
+2 Kings,14,on a map,Beth-shemesh; City of David; Corner Gate; Damascus; Edom; Elath; Ephraim Gate; Gath-hepher; Hamath; Jerusalem; Lachish; Lebanon; Lebo-hamath; Salt Sea; Samaria; Sela; Valley of Salt,prophet-homes
+2 Kings,15,on a map,Abel-beth-maacah; Assyria; City of David; Galilee; Gilead; Hazor; Ibleam; Ijon; Janoah; Jerusalem; Kedesh; Samaria; Syria; Tiphsah; Tirzah,tiglath
+2 Kings,16,on a map,Assyria; City of David; Damascus; Edom; Elath; Jerusalem; Kir; Syria,ahaz
+2 Kings,17,on a map,Assyria; Avva; Babylon; Bethel; Cuth; Egypt; Gozan; Habor; Halah; Hamath; Samaria; Sepharvaim,25
+2 Kings,18,on a map,Arpad; Assyria; Egypt; Gaza; Gozan; Habor; Halah; Hamath; Hena; Ivvah; Jerusalem; Lachish; Samaria; Sepharvaim; Upper Pool; Washer’s Field,26
+2 Kings,19,on a map,Ararat; Arpad; Assyria; Cush; Eden; Egypt; Gozan; Hamath; Haran; Hena; Ivvah; Jerusalem; Lachish; Lebanon; Libnah; Mount Carmel; Mount Zion; Nineveh; Rezeph; Sepharvaim; Telassar; Zion,26
+2 Kings,20,"places named, no map cites it",Assyria; Babylon,
+2 Kings,21,"places named, no map cites it",Egypt; Jerusalem; Jotbah; Samaria; Uzza,
+2 Kings,22,"places named, no map cites it",Bozkath; Jerusalem; Second Quarter,
+2 Kings,23,on a map,Ammon; Assyria; Beersheba; Bethel; Egypt; Euphrates; Geba; Hamath; Jerusalem; Kidron; Libnah; Megiddo; Moab; Mount of Olives; Riblah; Rumah; Samaria; Topheth; Valley of Hinnom,josiah
+2 Kings,24,on a map,Ammon; Babylon; Brook of Egypt; Chaldea; Egypt; Euphrates; Jerusalem; Libnah; Moab; Syria,carchemish
+2 Kings,25,on a map,Arabah; Babylon; Chaldea; Egypt; Hamath; Jericho; Jerusalem; Mizpah; Riblah,27; gedaliah; zedekiah
+1 Chronicles,1,"places named, no map cites it",Avith; Bozrah; Caphtor; Dinhabah; Edom; Masrekah; Mezahab; Midian; Moab; Pau; Rehoboth; River,
+1 Chronicles,2,"places named, no map cites it",Aram; Atroth-beth-joab; Beth-gader; Bethlehem; Beth-zur; Caleb Ephrathah; Eshtaol; Geshur; Gibea; Gilead; Hammath; Havvoth-jair; Jabez; Jorkeam; Kenath; Kiriath-jearim; Machbenah; Madmannah; Tekoa; Zorah,
+1 Chronicles,3,"places named, no map cites it",Carmel; Geshur; Hebron; Jerusalem; Jezreel,
+1 Chronicles,4,"places named, no map cites it",Ain; Ashan; Baalath-beer; Beersheba; Beth-ashbea; Beth-biri; Bethlehem; Beth-marcaboth; Bethuel; Bilhah; Cozeba; Eltolad; Etam; Ezem; Gederah; Gedor; Ge-harashim; Hazar-shual; Hazar-susah; Hormah; Hushah; Ir-nahash; Lehem; Moab; Moladah; Mount Seir; Netaim; Recah; Rimmon; Shaaraim; Tekoa; Tochen; Ziklag,
+1 Chronicles,5,on a map,Aroer; Assyria; Baal-hermon; Baal-meon; Bashan; Euphrates; Gilead; Gozan; Habor; Halah; Hara; Mount Hermon; Nebo; Salecah; Senir; Sharon,tiglath
+1 Chronicles,6,"places named, no map cites it",Abdon; Aijalon; Alemeth; Anathoth; Anem; Aner; Ashan; Ashtaroth; Bashan; Beth-horon; Beth-shemesh; Bezer; Bileam; Daberath; Debir; Eshtemoa; Galilee; Gath-rimmon; Geba; Gezer; Gibeon; Gilead; Golan; Hammon; Hebron; Heshbon; Holon; Hukok; Jahaz; Jattir; Jazer; Jericho; Jerusalem; Jokmeam; Jokneam; Jordan; Juttah; Kartah; Kedemoth; Kedesh; Kiriathaim; Libnah; Mahanaim; Mephaath; Mishal; Most Holy Place; Ramoth; Rehob; Rimmono; Shechem; Tabor,
+1 Chronicles,7,"places named, no map cites it",Ayyah; Bethel; Beth-shan; Dor; Gath; Gezer; Lower Beth-horon; Megiddo; Naaran; Shechem; Taanach; Upper Beth-horon; Uzzen-sheerah,
+1 Chronicles,8,"places named, no map cites it",Aijalon; Gath; Geba; Gibeon; Jerusalem; Lod; Manahath; Moab; Ono,
+1 Chronicles,9,"places named, no map cites it",Babylon; Gibeon; Jerusalem; Netophah,
+1 Chronicles,10,"places named, no map cites it",Jabesh-gilead; Mount Gilboa; Philistia; Valley of Jezreel,
+1 Chronicles,11,"places named, no map cites it",Adullam; Ammon; Anathoth; Arabah; Aroer; Ashtaroth; Bahurim; Beeroth; Bethlehem; Carmel; City of David; Ephes-dammim; Gaash; Gibeah; Harod; Hebron; Hushah; Jattir; Jebus; Jerusalem; Kabzeel; Millo; Moab; Netophah; Pirathon; Shaalbon; Tekoa; Valley of Rephaim; Zion; Zobah,
+1 Chronicles,12,"places named, no map cites it",Anathoth; Gederah; Gedor; Gibeah; Gibeon; Hebron; Jordan; Ziklag,
+1 Chronicles,13,on a map,Baalah; City of David; Egypt; Gath; Kiriath-jearim; Lebo-hamath; Perez-uzzah; Shihor,ark-up
+1 Chronicles,14,"places named, no map cites it",Baal-perazim; Gezer; Gibeon; Jerusalem; Tyre; Valley of Rephaim,
+1 Chronicles,15,"places named, no map cites it",City of David; Jerusalem,
+1 Chronicles,16,"places named, no map cites it",Canaan; Gibeon,
+1 Chronicles,17,"places named, no map cites it",Egypt,
+1 Chronicles,18,"places named, no map cites it",Amalek; Ammon; Cun; Damascus; Edom; Euphrates; Gath; Hamath; Hamath-zobah; Jerusalem; Moab; Philistia; Syria; Tibhath; Valley of Salt; Zobah,
+1 Chronicles,19,"places named, no map cites it",Ammon; Euphrates; Jericho; Jerusalem; Jordan; Maacah; Medeba; Mesopotamia; Syria; Zobah,
+1 Chronicles,20,"places named, no map cites it",Ammon; Gath; Gezer; Hushah; Jerusalem; Rabbah,
+1 Chronicles,21,"places named, no map cites it",Beersheba; Dan; Gibeon; Jerusalem,
+1 Chronicles,22,"places named, no map cites it",Sidon; Tyre,
+1 Chronicles,23,"places named, no map cites it",Holy Place; Jerusalem,
+1 Chronicles,24,"places named, no map cites it",Holy Place,
+1 Chronicles,25,no place named,,
+1 Chronicles,26,"places named, no map cites it",East Gate; Gilead; Jazer; Jerusalem; Jordan; North Gate; Parbar; Shallecheth; South Gate; West Gate,
+1 Chronicles,27,"places named, no map cites it",Anathoth; Geder; Gilead; Hushah; Meronoth; Netophah; Pirathon; Ramah; Sharon; Shepham; Shephelah; Tekoa,
+1 Chronicles,28,"places named, no map cites it",Jerusalem,
+1 Chronicles,29,"places named, no map cites it",Hebron; Jerusalem; Ophir,
+2 Chronicles,1,"places named, no map cites it",Egypt; Gibeon; Jerusalem; Kiriath-jearim; Kue; Shephelah; Syria,
+2 Chronicles,2,"places named, no map cites it",Great Sea; Jerusalem; Joppa; Lebanon; Tyre,
+2 Chronicles,3,on a map,Jerusalem; Most Holy Place; Mount Moriah; Parvaim,7; census
+2 Chronicles,4,"places named, no map cites it",Jordan; Most Holy Place; Succoth; Zeredah,
+2 Chronicles,5,"places named, no map cites it",City of David; Egypt; Holy Place; Jerusalem; Most Holy Place; Mount Horeb; Zion,
+2 Chronicles,6,"places named, no map cites it",Egypt; Jerusalem,
+2 Chronicles,7,"places named, no map cites it",Brook of Egypt; Egypt; Lebo-hamath,
+2 Chronicles,8,"places named, no map cites it",Baalath; City of David; Edom; Elath; Ezion-geber; Hamath; Hamath-zobah; Jerusalem; Lebanon; Lower Beth-horon; Ophir; Red Sea; Tadmor; Upper Beth-horon,
+2 Chronicles,9,"places named, no map cites it",Arabia; City of David; Egypt; Euphrates; House of the Forest of Lebanon; Jerusalem; Ophir; Sheba; Shephelah; Shiloh; Tarshish,
+2 Chronicles,10,"places named, no map cites it",Egypt; Jerusalem; Shechem; Shiloh,
+2 Chronicles,11,"places named, no map cites it",Adoraim; Adullam; Aijalon; Azekah; Bethlehem; Beth-zur; Etam; Gath; Hebron; Jerusalem; Lachish; Mareshah; Socoh; Tekoa; Ziph; Zorah,
+2 Chronicles,12,on a map,Ammon; City of David; Egypt; Jerusalem,shishak
+2 Chronicles,13,"places named, no map cites it",Bethel; Ephron; Gibeah; Jerusalem; Jeshanah; Mount Zemaraim,
+2 Chronicles,14,"places named, no map cites it",City of David; Gerar; Jerusalem; Mareshah; Valley of Zephathah,
+2 Chronicles,15,"places named, no map cites it",Jerusalem; Kidron,
+2 Chronicles,16,"places named, no map cites it",Abel-beth-maacah; City of David; Damascus; Dan; Geba; Ijon; Mizpah; Ramah; Syria,
+2 Chronicles,17,"places named, no map cites it",Jerusalem,
+2 Chronicles,18,"places named, no map cites it",Ramoth-gilead; Samaria; Syria,
+2 Chronicles,19,"places named, no map cites it",Beersheba; Jerusalem,
+2 Chronicles,20,"places named, no map cites it",Ammon; Edom; Egypt; Engedi; Ezion-geber; Hazazon-tamar; Jeruel; Jerusalem; Mareshah; Moab; Mount Seir; Salt Sea; Tarshish; Tekoa; Valley of Beracah; Ziz,
+2 Chronicles,21,"places named, no map cites it",City of David; Edom; Jerusalem; Libnah,
+2 Chronicles,22,"places named, no map cites it",Jerusalem; Jezreel; Ramah; Ramoth-gilead; Samaria; Syria,
+2 Chronicles,23,"places named, no map cites it",Gate of the Foundation; Horse Gate; Jerusalem,
+2 Chronicles,24,"places named, no map cites it",Beersheba; City of David; Damascus; Jerusalem; Syria,
+2 Chronicles,25,"places named, no map cites it",Beth-horon; Beth-shemesh; City of David; Corner Gate; Edom; Ephraim Gate; Jerusalem; Lachish; Lebanon; Mount Seir; Samaria; Sela; Valley of Salt,
+2 Chronicles,26,"places named, no map cites it",Angle; Ashdod; Carmel; Corner Gate; Egypt; Elath; Gath; Gurbaal; Jabneel; Jerusalem; Philistia; Shephelah; Valley Gate,
+2 Chronicles,27,"places named, no map cites it",Ammon; City of David; Jerusalem; Ophel,
+2 Chronicles,28,"places named, no map cites it",Aijalon; Assyria; Beth-shemesh; City of Palms; Damascus; Edom; Gederoth; Gimzo; Jericho; Jerusalem; Negeb; Samaria; Shephelah; Socoh; Syria; Timnah; Valley of Hinnom,
+2 Chronicles,29,"places named, no map cites it",East Square; Holy Place; Jerusalem; Kidron,
+2 Chronicles,30,"places named, no map cites it",Assyria; Beersheba; Dan; Jerusalem; Kidron,
+2 Chronicles,31,"places named, no map cites it",East Gate; Jerusalem,
+2 Chronicles,32,"places named, no map cites it",Assyria; Babylon; City of David; Gihon; Jerusalem; Lachish; Millo,
+2 Chronicles,33,"places named, no map cites it",Assyria; Babylon; City of David; Fish Gate; Gihon; Jerusalem; Kidron; Ophel; Valley of Hinnom,
+2 Chronicles,34,"places named, no map cites it",Jerusalem; Second Quarter,
+2 Chronicles,35,on a map,Carchemish; Egypt; Euphrates; Holy Place; Jerusalem; Megiddo,josiah
+2 Chronicles,36,"places named, no map cites it",Babylon; Chaldea; Egypt; Jerusalem; Persia,
+Ezra,1,on a map,Babylonia; Jerusalem; Persia,30
+Ezra,2,"places named, no map cites it",Addon; Ai; Anathoth; Azmaveth; Babylon; Babylonia; Beeroth; Bethel; Bethlehem; Chephirah; Cherub; Geba; Gibbar; Gilead; Hadid; Harim; Immer; Jericho; Jerusalem; Kiriath-jearim; Lod; Magbish; Michmash; Nebo; Netophah; Ono; Ramah; Senaah; Tel-harsha; Tel-melah,
+Ezra,3,"places named, no map cites it",Great Sea; Jerusalem; Joppa; Lebanon; Persia; Sidon; Tyre,
+Ezra,4,"places named, no map cites it",Assyria; Babylon; Beyond the River; Elam; Erech; Jerusalem; Persia; Samaria; Susa,
+Ezra,5,"places named, no map cites it",Babylon; Babylonia; Beyond the River; Euphrates; Jerusalem; Judea,
+Ezra,6,on a map,Assyria; Babylon; Babylonia; Beyond the River; Ecbatana; Euphrates; Jerusalem; Media; Persia,30
+Ezra,7,on a map,Babylon; Babylonia; Beyond the River; Jerusalem; Persia,ezra
+Ezra,8,on a map,Ahava; Babylonia; Beyond the River; Casiphia; Jerusalem,ezra
+Ezra,9,"places named, no map cites it",Jerusalem; Judea; Persia,
+Ezra,10,"places named, no map cites it",Harim; Jerusalem; Nebo,
+Nehemiah,1,on a map,Jerusalem; Susa,32
+Nehemiah,2,"places named, no map cites it",Beyond the River; Dragon Spring; Dung Gate; Fountain Gate; Jerusalem; Kidron; Siloam; Valley Gate,
+Nehemiah,3,"places named, no map cites it",Angle; Beth-haccherem; Beth-zur; Beyond the River; Broad Wall; City of David; Dung Gate; East Gate; Fish Gate; Fountain Gate; Gate of Yeshanah; Gibeon; Harim; Horse Gate; Jericho; Jerusalem; Keilah; Meronoth; Mizpah; Muster Gate; Ophel; Senaah; Sheep Gate; Siloam; Tekoa; Tower of Hananel; Tower of the Hundred; Tower of the Ovens; Valley Gate; Water Gate; Zanoah,
+Nehemiah,4,"places named, no map cites it",Ashdod; Jerusalem; Samaria,
+Nehemiah,5,no place named,,
+Nehemiah,6,on a map,Hakkephirim; Jerusalem; Ono,32
+Nehemiah,7,"places named, no map cites it",Addon; Ai; Anathoth; Azmaveth; Babylon; Beeroth; Bethel; Bethlehem; Chephirah; Cherub; Geba; Gibeon; Gilead; Hadid; Harim; Immer; Jericho; Jerusalem; Kiriath-jearim; Lod; Michmash; Nebo; Netophah; Ono; Ramah; Senaah; Tel-harsha; Tel-melah,
+Nehemiah,8,"places named, no map cites it",Ephraim Gate; Jerusalem; Water Gate,
+Nehemiah,9,"places named, no map cites it",Assyria; Bashan; Chaldea; Egypt; Heshbon; Mount Sinai; Red Sea; Ur,
+Nehemiah,10,"places named, no map cites it",Harim,
+Nehemiah,11,"places named, no map cites it",Adullam; Aija; Ananiah; Anathoth; Azekah; Beersheba; Bethel; Beth-pelet; Dibon; En-rimmon; Geba; Ge-harashim; Gittaim; Hadid; Hazar-shual; Hazor; Hebron; Jarmuth; Jerusalem; Jeshua; Kabzeel; Lachish; Lod; Meconah; Michmash; Moladah; Neballat; Nob; Ono; Ophel; Ramah; Second Quarter; Valley of Hinnom; Zanoah; Zeboim; Ziklag; Zorah,
+Nehemiah,12,"places named, no map cites it",Azmaveth; Beth-gilgal; Broad Wall; City of David; Dung Gate; Ephraim Gate; Fish Gate; Fountain Gate; Gate of the Guard; Gate of Yeshanah; Geba; Jerusalem; Sheep Gate; Tower of Hananel; Tower of the Hundred; Tower of the Ovens; Water Gate,
+Nehemiah,13,"places named, no map cites it",Ammon; Ashdod; Babylon; Jerusalem; Moab; Tyre,
+Esther,1,"places named, no map cites it",Ethiopia; India; Media; Persia; Susa,
+Esther,2,on a map,Babylon; Jerusalem; Susa,31
+Esther,3,"places named, no map cites it",Susa,
+Esther,4,"places named, no map cites it",Susa,
+Esther,5,no place named,,
+Esther,6,no place named,,
+Esther,7,no place named,,
+Esther,8,on a map,Ethiopia; India; Susa,31
+Esther,9,"places named, no map cites it",Susa,
+Esther,10,"places named, no map cites it",Media; Persia,
+Job,1,"places named, no map cites it",Chaldea; East; Uz,
+Job,2,"places named, no map cites it",Naamah,
+Job,3,no place named,,
+Job,4,no place named,,
+Job,5,no place named,,
+Job,6,"places named, no map cites it",Sheba; Tema,
+Job,7,no place named,,
+Job,8,no place named,,
+Job,9,no place named,,
+Job,10,no place named,,
+Job,11,"places named, no map cites it",Naamah,
+Job,12,no place named,,
+Job,13,no place named,,
+Job,14,no place named,,
+Job,15,no place named,,
+Job,16,no place named,,
+Job,17,no place named,,
+Job,18,no place named,,
+Job,19,no place named,,
+Job,20,"places named, no map cites it",Naamah,
+Job,21,no place named,,
+Job,22,"places named, no map cites it",Ophir,
+Job,23,no place named,,
+Job,24,no place named,,
+Job,25,no place named,,
+Job,26,"places named, no map cites it",Zaphon,
+Job,27,no place named,,
+Job,28,"places named, no map cites it",Ethiopia; Ophir,
+Job,29,no place named,,
+Job,30,no place named,,
+Job,31,no place named,,
+Job,32,no place named,,
+Job,33,no place named,,
+Job,34,no place named,,
+Job,35,no place named,,
+Job,36,no place named,,
+Job,37,no place named,,
+Job,38,no place named,,
+Job,39,no place named,,
+Job,40,"places named, no map cites it",Jordan,
+Job,41,no place named,,
+Job,42,"places named, no map cites it",Naamah,
+Psalms,1,no place named,,
+Psalms,2,"places named, no map cites it",Zion,
+Psalms,3,no place named,,
+Psalms,4,no place named,,
+Psalms,5,no place named,,
+Psalms,6,no place named,,
+Psalms,7,no place named,,
+Psalms,8,no place named,,
+Psalms,9,"places named, no map cites it",Zion,
+Psalms,10,no place named,,
+Psalms,11,no place named,,
+Psalms,12,no place named,,
+Psalms,13,no place named,,
+Psalms,14,"places named, no map cites it",Zion,
+Psalms,15,no place named,,
+Psalms,16,no place named,,
+Psalms,17,no place named,,
+Psalms,18,no place named,,
+Psalms,19,no place named,,
+Psalms,20,"places named, no map cites it",Zion,
+Psalms,21,no place named,,
+Psalms,22,"places named, no map cites it",Bashan,
+Psalms,23,no place named,,
+Psalms,24,no place named,,
+Psalms,25,no place named,,
+Psalms,26,no place named,,
+Psalms,27,no place named,,
+Psalms,28,"places named, no map cites it",Most Holy Place,
+Psalms,29,"places named, no map cites it",Lebanon; Mount Hermon; Zin,
+Psalms,30,no place named,,
+Psalms,31,no place named,,
+Psalms,32,no place named,,
+Psalms,33,no place named,,
+Psalms,34,no place named,,
+Psalms,35,no place named,,
+Psalms,36,no place named,,
+Psalms,37,"places named, no map cites it",Lebanon,
+Psalms,38,no place named,,
+Psalms,39,no place named,,
+Psalms,40,no place named,,
+Psalms,41,no place named,,
+Psalms,42,"places named, no map cites it",Jordan; Mount Hermon; Mount Mizar,
+Psalms,43,no place named,,
+Psalms,44,no place named,,
+Psalms,45,"places named, no map cites it",Ophir; Tyre,
+Psalms,46,no place named,,
+Psalms,47,no place named,,
+Psalms,48,"places named, no map cites it",Jerusalem; Mount Zion; Tarshish; Zaphon; Zion,
+Psalms,49,no place named,,
+Psalms,50,"places named, no map cites it",Zion,
+Psalms,51,"places named, no map cites it",Jerusalem; Zion,
+Psalms,52,no place named,,
+Psalms,53,"places named, no map cites it",Zion,
+Psalms,54,no place named,,
+Psalms,55,no place named,,
+Psalms,56,"places named, no map cites it",Gath,
+Psalms,57,no place named,,
+Psalms,58,no place named,,
+Psalms,59,no place named,,
+Psalms,60,"places named, no map cites it",Aram-naharaim; Edom; Gilead; Moab; Philistia; Shechem; Valley of Salt; Valley of Succoth; Zobah,
+Psalms,61,no place named,,
+Psalms,62,no place named,,
+Psalms,63,no place named,,
+Psalms,64,no place named,,
+Psalms,65,"places named, no map cites it",Zion,
+Psalms,66,"places named, no map cites it",Red Sea,
+Psalms,67,no place named,,
+Psalms,68,"places named, no map cites it",Bashan; Cush; Egypt; Holy Place; Jerusalem; Mount Bashan; Mount Sinai; Mount Zion; Zalmon,
+Psalms,69,"places named, no map cites it",Zion,
+Psalms,70,no place named,,
+Psalms,71,no place named,,
+Psalms,72,"places named, no map cites it",Euphrates; Lebanon; Sheba; Tarshish,
+Psalms,73,no place named,,
+Psalms,74,"places named, no map cites it",Mount Zion,
+Psalms,75,no place named,,
+Psalms,76,"places named, no map cites it",Salem; Zion,
+Psalms,77,"places named, no map cites it",Red Sea,
+Psalms,78,"places named, no map cites it",Egypt; Ham; Mount Zion; Shiloh; Zoan,
+Psalms,79,"places named, no map cites it",Jerusalem,
+Psalms,80,"places named, no map cites it",Egypt; Euphrates; Great Sea,
+Psalms,81,"places named, no map cites it",Egypt; Meribah,
+Psalms,82,no place named,,
+Psalms,83,"places named, no map cites it",Amalek; Ammon; Asshur; Edom; En-dor; Gebal; Kishon; Midian; Moab; Philistia; Tyre,
+Psalms,84,"places named, no map cites it",Valley of Baca; Zion,
+Psalms,85,no place named,,
+Psalms,86,no place named,,
+Psalms,87,"places named, no map cites it",Babylon; Cush; Egypt; Jerusalem; Philistia; Tyre; Zion,
+Psalms,88,no place named,,
+Psalms,89,"places named, no map cites it",Mount Hermon; Mount Tabor,
+Psalms,90,no place named,,
+Psalms,91,no place named,,
+Psalms,92,"places named, no map cites it",Lebanon,
+Psalms,93,no place named,,
+Psalms,94,no place named,,
+Psalms,95,"places named, no map cites it",Massah; Meribah,
+Psalms,96,no place named,,
+Psalms,97,"places named, no map cites it",Zion,
+Psalms,98,no place named,,
+Psalms,99,"places named, no map cites it",Jerusalem; Zion,
+Psalms,100,no place named,,
+Psalms,101,no place named,,
+Psalms,102,"places named, no map cites it",Jerusalem; Zion,
+Psalms,103,no place named,,
+Psalms,104,"places named, no map cites it",Lebanon,
+Psalms,105,"places named, no map cites it",Canaan; Egypt; Ham,
+Psalms,106,"places named, no map cites it",Canaan; Egypt; Ham; Meribah; Mount Horeb; Peor; Red Sea,
+Psalms,107,no place named,,
+Psalms,108,"places named, no map cites it",Edom; Gilead; Moab; Philistia; Shechem; Valley of Succoth,
+Psalms,109,no place named,,
+Psalms,110,"places named, no map cites it",Zion,
+Psalms,111,no place named,,
+Psalms,112,no place named,,
+Psalms,113,no place named,,
+Psalms,114,"places named, no map cites it",Egypt; Jordan; Red Sea,
+Psalms,115,no place named,,
+Psalms,116,"places named, no map cites it",Jerusalem,
+Psalms,117,no place named,,
+Psalms,118,no place named,,
+Psalms,119,no place named,,
+Psalms,120,"places named, no map cites it",Jerusalem; Kedar; Meshech,
+Psalms,121,"places named, no map cites it",Jerusalem,
+Psalms,122,"places named, no map cites it",Jerusalem,
+Psalms,123,"places named, no map cites it",Jerusalem,
+Psalms,124,"places named, no map cites it",Jerusalem,
+Psalms,125,"places named, no map cites it",Jerusalem; Mount Zion,
+Psalms,126,"places named, no map cites it",Negeb; Zion,
+Psalms,127,"places named, no map cites it",Jerusalem,
+Psalms,128,"places named, no map cites it",Jerusalem; Zion,
+Psalms,129,"places named, no map cites it",Jerusalem; Zion,
+Psalms,130,"places named, no map cites it",Jerusalem,
+Psalms,131,"places named, no map cites it",Jerusalem,
+Psalms,132,"places named, no map cites it",Ephrathah; Jaar; Jerusalem; Zion,
+Psalms,133,"places named, no map cites it",Jerusalem; Mount Hermon; Zion,
+Psalms,134,"places named, no map cites it",Jerusalem; Zion,
+Psalms,135,"places named, no map cites it",Bashan; Canaan; Egypt; Jerusalem; Zion,
+Psalms,136,"places named, no map cites it",Bashan; Egypt; Red Sea,
+Psalms,137,"places named, no map cites it",Babylon; Edom; Jerusalem; Zion,
+Psalms,138,no place named,,
+Psalms,139,no place named,,
+Psalms,140,no place named,,
+Psalms,141,no place named,,
+Psalms,142,no place named,,
+Psalms,143,no place named,,
+Psalms,144,no place named,,
+Psalms,145,no place named,,
+Psalms,146,"places named, no map cites it",Zion,
+Psalms,147,"places named, no map cites it",Jerusalem; Zion,
+Psalms,148,no place named,,
+Psalms,149,"places named, no map cites it",Zion,
+Psalms,150,no place named,,
+Proverbs,1,no place named,,
+Proverbs,2,no place named,,
+Proverbs,3,no place named,,
+Proverbs,4,no place named,,
+Proverbs,5,no place named,,
+Proverbs,6,no place named,,
+Proverbs,7,"places named, no map cites it",Egypt,
+Proverbs,8,no place named,,
+Proverbs,9,no place named,,
+Proverbs,10,no place named,,
+Proverbs,11,no place named,,
+Proverbs,12,no place named,,
+Proverbs,13,no place named,,
+Proverbs,14,no place named,,
+Proverbs,15,no place named,,
+Proverbs,16,no place named,,
+Proverbs,17,no place named,,
+Proverbs,18,no place named,,
+Proverbs,19,no place named,,
+Proverbs,20,no place named,,
+Proverbs,21,no place named,,
+Proverbs,22,no place named,,
+Proverbs,23,no place named,,
+Proverbs,24,no place named,,
+Proverbs,25,no place named,,
+Proverbs,26,no place named,,
+Proverbs,27,no place named,,
+Proverbs,28,no place named,,
+Proverbs,29,no place named,,
+Proverbs,30,no place named,,
+Proverbs,31,no place named,,
+Ecclesiastes,1,"places named, no map cites it",Jerusalem,
+Ecclesiastes,2,"places named, no map cites it",Jerusalem,
+Ecclesiastes,3,no place named,,
+Ecclesiastes,4,no place named,,
+Ecclesiastes,5,no place named,,
+Ecclesiastes,6,no place named,,
+Ecclesiastes,7,no place named,,
+Ecclesiastes,8,no place named,,
+Ecclesiastes,9,no place named,,
+Ecclesiastes,10,no place named,,
+Ecclesiastes,11,no place named,,
+Ecclesiastes,12,no place named,,
+Song of Solomon,1,"places named, no map cites it",Engedi; Jerusalem; Kedar,
+Song of Solomon,2,"places named, no map cites it",Bether; Jerusalem; Sharon,
+Song of Solomon,3,"places named, no map cites it",Jerusalem; Lebanon; Zion,
+Song of Solomon,4,"places named, no map cites it",Amana; Gilead; Lebanon; Mount Hermon; Senir,
+Song of Solomon,5,"places named, no map cites it",Jerusalem; Lebanon,
+Song of Solomon,6,"places named, no map cites it",Gilead; Jerusalem; Mahanaim; Tirzah,
+Song of Solomon,7,"places named, no map cites it",Bath-rabbim; Damascus; Heshbon; Lebanon; Mount Carmel,
+Song of Solomon,8,"places named, no map cites it",Baal-hamon; Jerusalem,
+Isaiah,1,"places named, no map cites it",Gomorrah; Jerusalem; Sodom; Zion,
+Isaiah,2,on a map,Bashan; East; Jerusalem; Lebanon; Tarshish; Zion,56
+Isaiah,3,"places named, no map cites it",Jerusalem; Sodom; Zion,
+Isaiah,4,"places named, no map cites it",Jerusalem; Mount Zion; Zion,
+Isaiah,5,"places named, no map cites it",Jerusalem,
+Isaiah,6,no place named,,
+Isaiah,7,on a map,Assyria; Damascus; Egypt; Euphrates; Jerusalem; Nile; Samaria; Syria; Upper Pool; Washer’s Field,ahaz
+Isaiah,8,"places named, no map cites it",Assyria; Damascus; Euphrates; Jerusalem; Mount Zion; Samaria; Shiloah,
+Isaiah,9,"places named, no map cites it",Galilee; Jordan; Midian; Philistia; Samaria; Syria,
+Isaiah,10,"places named, no map cites it",Aiath; Anathoth; Arpad; Assyria; Calneh; Carchemish; Damascus; Egypt; Gallim; Geba; Gebim; Gibeah; Hamath; Jerusalem; Laishah; Lebanon; Madmenah; Michmash; Midian; Migron; Mount Zion; Nob; Ramah; Rimmon; Samaria; Zion,
+Isaiah,11,"places named, no map cites it",Ammon; Assyria; Cush; East; Edom; Egypt; Elam; Euphrates; Great Sea; Hamath; Moab; Pathros; Philistia; Sea of Egypt; Shinar,
+Isaiah,12,"places named, no map cites it",Zion,
+Isaiah,13,on a map,Babylon; Chaldea; Gomorrah; Ophir; Sodom,nations
+Isaiah,14,"places named, no map cites it",Assyria; Babylon; Lebanon; Philistia; Zaphon; Zion,
+Isaiah,15,on a map,Ar; Beer-elim; Brook of the Willows; Dibon; Eglaim; Eglath-shelishiyah; Elealeh; Heshbon; Horonaim; Jahaz; Kir; Luhith; Medeba; Moab; Nebo; Nimrim; Zoar,nations
+Isaiah,16,"places named, no map cites it",Arnon; Elealeh; Heshbon; Jazer; Kir-hareseth; Moab; Salt Sea; Sela; Sibmah; Zion,
+Isaiah,17,on a map,Aroer; Damascus; Syria; Valley of Rephaim,nations
+Isaiah,18,"places named, no map cites it",Cush; Mount Zion; Nile,
+Isaiah,19,on a map,Assyria; Canaan; City of Destruction; Egypt; Memphis; Nile; Zoan,nations
+Isaiah,20,"places named, no map cites it",Ashdod; Assyria; Cush; Egypt,
+Isaiah,21,"places named, no map cites it",Arabia; Babylon; Dedan; Dumah; Elam; Kedar; Media; Mount Seir; Negeb; Tema,
+Isaiah,22,"places named, no map cites it",City of David; Elam; House of the Forest of Lebanon; Jerusalem; Kir; Lower Pool; Old Pool,
+Isaiah,23,on a map,Assyria; Babylon; Canaan; Chaldea; Cyprus; Egypt; Nile; Shihor; Sidon; Tarshish; Tyre,nations
+Isaiah,24,"places named, no map cites it",Jerusalem; Mount Zion,
+Isaiah,25,"places named, no map cites it",Jerusalem; Moab,
+Isaiah,26,no place named,,
+Isaiah,27,"places named, no map cites it",Assyria; Brook of Egypt; Egypt; Euphrates; Jerusalem,
+Isaiah,28,"places named, no map cites it",Jerusalem; Mount Perazim; Samaria; Valley of Gibeon; Zion,
+Isaiah,29,"places named, no map cites it",Ariel; City of David; Jerusalem; Lebanon; Mount Zion,
+Isaiah,30,"places named, no map cites it",Assyria; Egypt; Hanes; Jerusalem; Negeb; Topheth; Zion; Zoan,
+Isaiah,31,"places named, no map cites it",Assyria; Egypt; Jerusalem; Mount Zion; Zion,
+Isaiah,32,no place named,,
+Isaiah,33,"places named, no map cites it",Arabah; Assyria; Bashan; Jerusalem; Lebanon; Mount Carmel; Sharon; Zion,
+Isaiah,34,"places named, no map cites it",Bozrah; Edom; Zion,
+Isaiah,35,"places named, no map cites it",Lebanon; Mount Carmel; Sharon; Way of Holiness; Zion,
+Isaiah,36,"places named, no map cites it",Arpad; Assyria; Egypt; Hamath; Jerusalem; Lachish; Samaria; Sepharvaim; Upper Pool; Washer’s Field,
+Isaiah,37,"places named, no map cites it",Ararat; Arpad; Assyria; Cush; Eden; Egypt; Gozan; Hamath; Haran; Hena; Ivvah; Jerusalem; Lachish; Lebanon; Libnah; Mount Carmel; Mount Zion; Nineveh; Rezeph; Sepharvaim; Telassar; Zion,
+Isaiah,38,"places named, no map cites it",Assyria,
+Isaiah,39,"places named, no map cites it",Babylon,
+Isaiah,40,"places named, no map cites it",Jerusalem; Lebanon; Zion,
+Isaiah,41,"places named, no map cites it",Jerusalem; Zion,
+Isaiah,42,"places named, no map cites it",Kedar; Sela,
+Isaiah,43,"places named, no map cites it",Babylon; Chaldea; Cush; Egypt; Sheba,
+Isaiah,44,"places named, no map cites it",Jerusalem,
+Isaiah,45,"places named, no map cites it",Cush; Egypt,
+Isaiah,46,"places named, no map cites it",Babylon; Zion,
+Isaiah,47,"places named, no map cites it",Babylon; Chaldea,
+Isaiah,48,"places named, no map cites it",Babylon; Chaldea,
+Isaiah,49,"places named, no map cites it",Jerusalem; Syene; Zion,
+Isaiah,50,no place named,,
+Isaiah,51,"places named, no map cites it",Eden; Egypt; Jerusalem; Nile; Zion,
+Isaiah,52,"places named, no map cites it",Assyria; Egypt; Jerusalem; Zion,
+Isaiah,53,no place named,,
+Isaiah,54,"places named, no map cites it",Jerusalem,
+Isaiah,55,no place named,,
+Isaiah,56,"places named, no map cites it",Jerusalem,
+Isaiah,57,no place named,,
+Isaiah,58,no place named,,
+Isaiah,59,"places named, no map cites it",Zion,
+Isaiah,60,"places named, no map cites it",Ephah; Jerusalem; Kedar; Lebanon; Midian; Sheba; Tarshish; Zion,
+Isaiah,61,"places named, no map cites it",Zion,
+Isaiah,62,"places named, no map cites it",Jerusalem; Zion,
+Isaiah,63,"places named, no map cites it",Bozrah; Edom; Egypt; Red Sea,
+Isaiah,64,"places named, no map cites it",Jerusalem; Zion,
+Isaiah,65,"places named, no map cites it",Jerusalem; Sharon; Valley of Achor,
+Isaiah,66,"places named, no map cites it",Javan; Jerusalem; Lud; Meshech; Put; Tarshish; Tubal; Zion,
+Jeremiah,1,on a map,Anathoth; Jerusalem,prophet-homes
+Jeremiah,2,"places named, no map cites it",Assyria; Cyprus; Egypt; Euphrates; Jerusalem; Kedar; Memphis; Nile; Tahpanhes; Valley of Hinnom,
+Jeremiah,3,"places named, no map cites it",Jerusalem; Zion,
+Jeremiah,4,"places named, no map cites it",Dan; Jerusalem; Mount Ephraim; Zion,
+Jeremiah,5,"places named, no map cites it",Jerusalem,
+Jeremiah,6,"places named, no map cites it",Beth-haccherem; Jerusalem; Sheba; Tekoa; Zion,
+Jeremiah,7,"places named, no map cites it",Egypt; Jerusalem; Shiloh; Topheth; Valley of Hinnom,
+Jeremiah,8,"places named, no map cites it",Dan; Gilead; Jerusalem; Zion,
+Jeremiah,9,"places named, no map cites it",Ammon; Edom; Egypt; Jerusalem; Moab; Zion,
+Jeremiah,10,"places named, no map cites it",Jerusalem; Tarshish; Uphaz,
+Jeremiah,11,"places named, no map cites it",Anathoth; Egypt; Jerusalem,
+Jeremiah,12,"places named, no map cites it",Jordan,
+Jeremiah,13,"places named, no map cites it",Euphrates; Jerusalem; Negeb,
+Jeremiah,14,"places named, no map cites it",Jerusalem; Zion,
+Jeremiah,15,"places named, no map cites it",Jerusalem,
+Jeremiah,16,"places named, no map cites it",Egypt,
+Jeremiah,17,"places named, no map cites it",Arabah; Jerusalem; Negeb; People’s Gate; Shephelah,
+Jeremiah,18,"places named, no map cites it",Jerusalem; Lebanon; Mount Hermon,
+Jeremiah,19,"places named, no map cites it",Jerusalem; Potsherd Gate; Topheth; Valley of Hinnom,
+Jeremiah,20,"places named, no map cites it",Babylon; Benjamin Gate; Jerusalem,
+Jeremiah,21,"places named, no map cites it",Babylon; Chaldea; Jerusalem,
+Jeremiah,22,"places named, no map cites it",Abarim; Babylon; Bashan; Chaldea; Gilead; Jerusalem; Lebanon,
+Jeremiah,23,"places named, no map cites it",Egypt; Gomorrah; Jerusalem; Samaria; Sodom,
+Jeremiah,24,"places named, no map cites it",Babylon; Chaldea; Egypt; Jerusalem,
+Jeremiah,25,"places named, no map cites it",Ammon; Arabia; Ashdod; Ashkelon; Babylon; Buz; Chaldea; Dedan; Edom; Egypt; Ekron; Elam; Gaza; Jerusalem; Media; Moab; Sheshach; Sidon; Tema; Tyre; Uz; Zimri,
+Jeremiah,26,"places named, no map cites it",Egypt; Jerusalem; Kiriath-jearim; Moresheth-gath; Mount Zion; New Gate; Shiloh; Zion,
+Jeremiah,27,"places named, no map cites it",Ammon; Babylon; Edom; Jerusalem; Moab; Sidon; Tyre,
+Jeremiah,28,"places named, no map cites it",Babylon; Gibeon,
+Jeremiah,29,"places named, no map cites it",Anathoth; Babylon; Jerusalem; Nehelam,
+Jeremiah,30,"places named, no map cites it",Jerusalem; Zion,
+Jeremiah,31,"places named, no map cites it",Corner Gate; Egypt; Gareb; Goah; Horse Gate; Jerusalem; Kidron; Mount Ephraim; Ramah; Samaria; Tower of Hananel; Zion,
+Jeremiah,32,"places named, no map cites it",Anathoth; Babylon; Chaldea; Egypt; Jerusalem; Negeb; Shephelah; Valley of Hinnom,
+Jeremiah,33,"places named, no map cites it",Chaldea; Jerusalem; Negeb; Shephelah,
+Jeremiah,34,"places named, no map cites it",Azekah; Babylon; Egypt; Jerusalem; Lachish,
+Jeremiah,35,"places named, no map cites it",Babylon; Chaldea; Jerusalem,
+Jeremiah,36,"places named, no map cites it",Babylon; Jerusalem; New Gate,
+Jeremiah,37,"places named, no map cites it",Babylon; Benjamin Gate; Chaldea; Egypt; Jerusalem,
+Jeremiah,38,"places named, no map cites it",Babylon; Benjamin Gate; Chaldea; Jerusalem,
+Jeremiah,39,on a map,Arabah; Babylon; Chaldea; Hamath; Jericho; Jerusalem; Middle Gate; Riblah,zedekiah
+Jeremiah,40,on a map,Ammon; Babylon; Chaldea; Edom; Jerusalem; Mizpah; Moab; Ramah,gedaliah
+Jeremiah,41,on a map,Ammon; Babylon; Bethlehem; Chaldea; Egypt; Geruth Chimham; Gibeon; Jerusalem; Mizpah; Samaria; Shechem; Shiloh,gedaliah
+Jeremiah,42,"places named, no map cites it",Babylon; Egypt; Jerusalem,
+Jeremiah,43,on a map,Babylon; Chaldea; Egypt; Heliopolis; Tahpanhes,gedaliah
+Jeremiah,44,"places named, no map cites it",Babylon; Egypt; Jerusalem; Memphis; Migdol; Pathros; Tahpanhes,
+Jeremiah,45,no place named,,
+Jeremiah,46,on a map,Babylon; Carchemish; Cush; Egypt; Euphrates; Gilead; Lud; Memphis; Migdol; Mount Carmel; Mount Tabor; Nile; Put; Tahpanhes; Thebes,carchemish
+Jeremiah,47,"places named, no map cites it",Ashkelon; Caphtor; Gaza; Great Sea; Philistia; Sidon; Tyre,
+Jeremiah,48,"places named, no map cites it",Arnon; Aroer; Beth-diblathaim; Bethel; Beth-gamul; Beth-meon; Bozrah; Dibon; Eglath-shelishiyah; Elealeh; Heshbon; Holon; Horonaim; Jahaz; Jazer; Kerioth; Kir-hareseth; Kiriathaim; Luhith; Madmen; Mephaath; Misgab; Moab; Nebo; Nimrim; Salt Sea; Sea of Jazer; Sibmah; Zoar,
+Jeremiah,49,"places named, no map cites it",Ai; Ammon; Arpad; Babylon; Bozrah; Damascus; Dedan; East; Edom; Elam; Gomorrah; Hamath; Hazor; Heshbon; Jordan; Kedar; Rabbah; Red Sea; Sodom; Teman,
+Jeremiah,50,"places named, no map cites it",Assyria; Babylon; Babylonia; Bashan; Chaldea; Gilead; Gomorrah; Jordan; Merathaim; Mount Carmel; Mount Ephraim; Pekod; Sodom; Zion,
+Jeremiah,51,"places named, no map cites it",Ararat; Ashkenaz; Babylon; Babylonia; Chaldea; Euphrates; Jerusalem; Leb-kamai; Media; Minni; Sheshach; Zion,
+Jeremiah,52,"places named, no map cites it",Arabah; Babylon; Chaldea; Hamath; Jericho; Jerusalem; Libnah; Riblah,
+Lamentations,1,"places named, no map cites it",Jerusalem; Zion,
+Lamentations,2,"places named, no map cites it",Jerusalem; Zion,
+Lamentations,3,"places named, no map cites it",Jerusalem,
+Lamentations,4,"places named, no map cites it",Edom; Jerusalem; Sodom; Uz; Zion,
+Lamentations,5,"places named, no map cites it",Assyria; Egypt; Mount Zion; Zion,
+Ezekiel,1,on a map,Babylon; Chaldea; Chebar,28
+Ezekiel,2,no place named,,
+Ezekiel,3,on a map,Chebar; Tel-abib,tel-abib
+Ezekiel,4,"places named, no map cites it",Jerusalem,
+Ezekiel,5,"places named, no map cites it",Jerusalem,
+Ezekiel,6,"places named, no map cites it",Riblah,
+Ezekiel,7,"places named, no map cites it",Jerusalem,
+Ezekiel,8,on a map,Jerusalem,tel-abib
+Ezekiel,9,"places named, no map cites it",Jerusalem,
+Ezekiel,10,"places named, no map cites it",Chebar; Tarshish,
+Ezekiel,11,"places named, no map cites it",Chaldea; East Gate; Jerusalem,
+Ezekiel,12,"places named, no map cites it",Babylon; Chaldea; Jerusalem,
+Ezekiel,13,"places named, no map cites it",Jerusalem,
+Ezekiel,14,"places named, no map cites it",Babylon; Jerusalem,
+Ezekiel,15,"places named, no map cites it",Jerusalem,
+Ezekiel,16,"places named, no map cites it",Canaan; Chaldea; Egypt; Jerusalem; Philistia; Samaria; Sodom; Syria,
+Ezekiel,17,"places named, no map cites it",Babylon; Canaan; Egypt; Jerusalem; Lebanon,
+Ezekiel,18,no place named,,
+Ezekiel,19,"places named, no map cites it",Babylon; Egypt,
+Ezekiel,20,"places named, no map cites it",Bamah; Egypt; Negeb,
+Ezekiel,21,"places named, no map cites it",Ammon; Babylon; Jerusalem; Rabbah,
+Ezekiel,22,"places named, no map cites it",Jerusalem,
+Ezekiel,23,"places named, no map cites it",Assyria; Chaldea; Egypt; Jerusalem; Koa; Pekod; Samaria; Shoa,
+Ezekiel,24,"places named, no map cites it",Babylon; Jerusalem,
+Ezekiel,25,"places named, no map cites it",Ammon; Baal-meon; Beth-jeshimoth; Dedan; East; Edom; Kiriathaim; Moab; Mount Seir; Philistia; Rabbah; Teman,
+Ezekiel,26,"places named, no map cites it",Babylon; Jerusalem; Tyre,
+Ezekiel,27,"places named, no map cites it",Arabia; Arvad; Asshur; Bashan; Beth-togarmah; Canneh; Chilmad; Cyprus; Damascus; Dan; Dedan; Eden; Egypt; Elishah; Gamad; Gebal; Haran; Helbon; Helech; Javan; Kedar; Lebanon; Lud; Meshech; Minnith; Persia; Put; Raamah; Rhodes; Sahar; Senir; Sheba; Sidon; Syria; Tarshish; Tubal; Tyre; Uzal,
+Ezekiel,28,"places named, no map cites it",Eden; Sidon; Tyre,
+Ezekiel,29,"places named, no map cites it",Babylon; Cush; Egypt; Migdol; Nile; Pathros; Syene; Tyre,
+Ezekiel,30,"places named, no map cites it",Arabia; Babylon; Cush; Egypt; Heliopolis; Libya; Lud; Memphis; Migdol; Nile; Pathros; Pelusium; Pi-beseth; Put; Syene; Tahpanhes; Thebes; Zoan,
+Ezekiel,31,"places named, no map cites it",Assyria; Eden; Egypt; Lebanon,
+Ezekiel,32,"places named, no map cites it",Assyria; Babylon; Edom; Egypt; Elam; Meshech,
+Ezekiel,33,"places named, no map cites it",Jerusalem,
+Ezekiel,34,no place named,,
+Ezekiel,35,"places named, no map cites it",Edom; Mount Seir,
+Ezekiel,36,"places named, no map cites it",Eden; Edom; Jerusalem,
+Ezekiel,37,on a map,,51
+Ezekiel,38,"places named, no map cites it",Beth-togarmah; Cush; Dedan; Gomer; Magog; Meshech; Persia; Put; Sheba; Tarshish; Tubal,
+Ezekiel,39,"places named, no map cites it",Bashan; Hamonah; Magog; Meshech; Salt Sea; Tubal; Valley of Hamon-gog,
+Ezekiel,40,"places named, no map cites it",Jerusalem,
+Ezekiel,41,"places named, no map cites it",Holy Place; Most Holy Place,
+Ezekiel,42,"places named, no map cites it",Holy Place,
+Ezekiel,43,"places named, no map cites it",Chebar; Jerusalem,
+Ezekiel,44,"places named, no map cites it",Holy Place; Most Holy Place,
+Ezekiel,45,"places named, no map cites it",Most Holy Place,
+Ezekiel,46,no place named,,
+Ezekiel,47,"places named, no map cites it",Arabah; Berothah; Brook of Egypt; Damascus; Eneglaim; Engedi; Gilead; Great Sea; Hamath; Hauran; Hazar-enan; Hazer-hatticon; Hethlon; Jordan; Lebo-hamath; Meribah; Negeb; Salt Sea; Sibraim; Tamar; Zedad,
+Ezekiel,48,"places named, no map cites it",Brook of Egypt; Damascus; Great Sea; Hamath; Hazar-enan; Hethlon; Lebo-hamath; Meribah; Most Holy Place; Negeb; Tamar; The Lord Is There,
+Daniel,1,on a map,Babylon; Chaldea; Jerusalem; Shinar,27
+Daniel,2,on a map,Babylon; Chaldea,29
+Daniel,3,on a map,Babylon; Chaldea; Dura,furnace
+Daniel,4,"places named, no map cites it",Babylon; Chaldea,
+Daniel,5,on a map,Babylon; Chaldea; Jerusalem,29
+Daniel,6,on a map,Jerusalem,29
+Daniel,7,"places named, no map cites it",Babylon; Great Sea,
+Daniel,8,on a map,Canaan; Elam; Greece; Media; Persia; Susa; Ulai,daniel-shushan
+Daniel,9,on a map,Chaldea; Egypt; Jerusalem; Most Holy Place,53
+Daniel,10,"places named, no map cites it",Greece; Persia; Tigris; Uphaz,
+Daniel,11,"places named, no map cites it",Ammon; Canaan; Edom; Egypt; Greece; Kittim; Moab; North; Persia; South,
+Daniel,12,no place named,,
+Hosea,1,"places named, no map cites it",Jezreel; Valley of Jezreel,
+Hosea,2,"places named, no map cites it",Egypt; Jezreel; Valley of Achor,
+Hosea,3,no place named,,
+Hosea,4,"places named, no map cites it",Beth-aven; Gilgal,
+Hosea,5,"places named, no map cites it",Assyria; Beth-aven; Gibeah; Mizpah; Mount Tabor; Ramah; Shittim,
+Hosea,6,"places named, no map cites it",Gilead; Shechem,
+Hosea,7,"places named, no map cites it",Assyria; Egypt; Samaria,
+Hosea,8,"places named, no map cites it",Assyria; Egypt; Samaria,
+Hosea,9,"places named, no map cites it",Assyria; Baal-peor; Egypt; Gibeah; Gilgal; Memphis; Tyre,
+Hosea,10,"places named, no map cites it",Assyria; Aven; Beth-arbel; Beth-aven; Bethel; Gibeah; Samaria,
+Hosea,11,"places named, no map cites it",Admah; Assyria; Egypt; Zeboiim,
+Hosea,12,"places named, no map cites it",Aram; Assyria; Bethel; Egypt; Gilead; Gilgal,
+Hosea,13,"places named, no map cites it",Egypt; Samaria,
+Hosea,14,"places named, no map cites it",Assyria; Lebanon,
+Joel,1,no place named,,
+Joel,2,"places named, no map cites it",Eden; Great Sea; Jerusalem; Mount Zion; Salt Sea; Zion,
+Joel,3,"places named, no map cites it",Edom; Egypt; Jerusalem; Philistia; Sheba; Sidon; Tyre; Valley of Decision; Valley of Jehoshaphat; Valley of Shittim; Zion,
+Amos,1,on a map,Ammon; Ashdod; Ashkelon; Beth-eden; Bozrah; Damascus; Edom; Ekron; Gaza; Gilead; Jerusalem; Kir; Mount Carmel; Rabbah; Syria; Tekoa; Teman; Tyre; Valley of Aven; Zion,prophet-homes; nations
+Amos,2,"places named, no map cites it",Edom; Egypt; Jerusalem; Kerioth; Moab,
+Amos,3,"places named, no map cites it",Ashdod; Bethel; Damascus; Egypt; Samaria,
+Amos,4,"places named, no map cites it",Bashan; Bethel; Egypt; Gilgal; Gomorrah; Harmon; Samaria; Sodom,
+Amos,5,"places named, no map cites it",Beersheba; Bethel; Damascus; Gilgal,
+Amos,6,"places named, no map cites it",Brook of the Arabah; Calneh; Gath; Hamath; Karnaim; Lebo-hamath; Lo-debar; Philistia; Samaria; Zion,
+Amos,7,"places named, no map cites it",Bethel,
+Amos,8,"places named, no map cites it",Beersheba; Dan; Egypt; Nile; Samaria,
+Amos,9,"places named, no map cites it",Caphtor; Edom; Egypt; Ethiopia; Kir; Mount Carmel; Nile,
+Obadiah,1,on a map,Canaan; Edom; Gilead; Halah; Jerusalem; Mount Esau; Mount Zion; Negeb; Philistia; Samaria; Sepharad; Shephelah; Teman; Zarephath,nations
+Jonah,1,on a map,Joppa; Nineveh; Tarshish,24
+Jonah,2,no place named,,
+Jonah,3,on a map,Nineveh,24
+Jonah,4,"places named, no map cites it",Nineveh; Tarshish,
+Micah,1,on a map,Achzib; Adullam; Beth-ezel; Beth-le-aphrah; Gath; Jerusalem; Lachish; Mareshah; Maroth; Moresheth-gath; Samaria; Shaphir; Zaanan; Zion,prophet-homes
+Micah,2,"places named, no map cites it",Bozrah,
+Micah,3,"places named, no map cites it",Jerusalem; Mount Zion; Zion,
+Micah,4,"places named, no map cites it",Babylon; Jerusalem; Mount Zion; Zion,
+Micah,5,on a map,Assyria; Bethlehem; Jerusalem; Nimrod,33
+Micah,6,"places named, no map cites it",Egypt; Gilgal; Jerusalem; Moab; Shittim,
+Micah,7,"places named, no map cites it",Assyria; Bashan; Egypt; Euphrates; Gilead; Mount Carmel,
+Nahum,1,"places named, no map cites it",Assyria; Bashan; Elkosh; Lebanon; Mount Carmel; Nineveh,
+Nahum,2,"places named, no map cites it",Nineveh,
+Nahum,3,"places named, no map cites it",Assyria; Cush; Egypt; Libya; Nile; Nineveh; Put; Thebes,
+Habakkuk,1,"places named, no map cites it",Chaldea,
+Habakkuk,2,"places named, no map cites it",Lebanon,
+Habakkuk,3,"places named, no map cites it",Cushan; Midian; Mount Paran; Teman,
+Zephaniah,1,"places named, no map cites it",Canaan; Fish Gate; Jerusalem; Mortar; Second Quarter,
+Zephaniah,2,"places named, no map cites it",Ammon; Ashdod; Ashkelon; Assyria; Canaan; Crete; Ekron; Gaza; Gomorrah; Moab; Nineveh; Sodom,
+Zephaniah,3,"places named, no map cites it",Cush; Jerusalem; Zion,
+Haggai,1,no place named,,
+Haggai,2,"places named, no map cites it",Egypt,
+Zechariah,1,"places named, no map cites it",Jerusalem; Zion,
+Zechariah,2,"places named, no map cites it",Babylon; Jerusalem; Zion,
+Zechariah,3,"places named, no map cites it",Jerusalem,
+Zechariah,4,no place named,,
+Zechariah,5,"places named, no map cites it",Shinar,
+Zechariah,6,"places named, no map cites it",Babylon,
+Zechariah,7,"places named, no map cites it",Bethel; Jerusalem; Shephelah; South,
+Zechariah,8,"places named, no map cites it",Jerusalem; Zion,
+Zechariah,9,"places named, no map cites it",Aram; Ashdod; Ashkelon; Damascus; Ekron; Euphrates; Gaza; Greece; Hadrach; Hamath; Jerusalem; Philistia; Sidon; Tyre; Zion,
+Zechariah,10,"places named, no map cites it",Assyria; Egypt; Gilead; Lebanon; Nile,
+Zechariah,11,"places named, no map cites it",Bashan; Jordan; Lebanon,
+Zechariah,12,"places named, no map cites it",Hadad-rimmon; Jerusalem; Megiddo,
+Zechariah,13,"places named, no map cites it",Jerusalem,
+Zechariah,14,on a map,Arabah; Azal; Benjamin Gate; Corner Gate; Egypt; Geba; Great Sea; Jerusalem; Mount of Olives; Rimmon; Salt Sea; Tower of Hananel,55; 56
+Malachi,1,"places named, no map cites it",Edom,
+Malachi,2,"places named, no map cites it",Jerusalem,
+Malachi,3,"places named, no map cites it",Jerusalem,
+Malachi,4,"places named, no map cites it",Mount Horeb,
+Matthew,1,"places named, no map cites it",Babylon,
+Matthew,2,on a map,Bethlehem; East; Egypt; Galilee; Jerusalem; Judea; Nazareth; Ramah,wise-men; 34
+Matthew,3,on a map,Galilee; Jerusalem; Jordan; Judea,john-preaches; 36
+Matthew,4,on a map,Capernaum; Decapolis; Galilee; Jerusalem; Jordan; Judea; Nazareth; Sea of Galilee; Syria,temptation; 37; capernaum-work
+Matthew,5,"places named, no map cites it",Jerusalem,
+Matthew,6,no place named,,
+Matthew,7,no place named,,
+Matthew,8,on a map,Capernaum; Gadara,capernaum-work
+Matthew,9,"places named, no map cites it",Sea of Galilee,
+Matthew,10,"places named, no map cites it",Gomorrah; Sodom,
+Matthew,11,"places named, no map cites it",Bethsaida; Capernaum; Chorazin; Galilee; Sidon; Sodom; Tyre,
+Matthew,12,"places named, no map cites it",Nineveh; South,
+Matthew,13,"places named, no map cites it",Nazareth,
+Matthew,14,"places named, no map cites it",Galilee; Gennesaret,
+Matthew,15,"places named, no map cites it",Canaan; Galilee; Jerusalem; Magadan; Sea of Galilee; Sidon; Tyre,
+Matthew,16,on a map,Caesarea Philippi; Jerusalem,37
+Matthew,17,"places named, no map cites it",Capernaum; Galilee,
+Matthew,18,no place named,,
+Matthew,19,"places named, no map cites it",Galilee; Jordan; Judea,
+Matthew,20,"places named, no map cites it",Jericho; Jerusalem,
+Matthew,21,on a map,Bethany; Bethphage; Galilee; Jerusalem; Mount of Olives; Nazareth; Zion,triumphal-entry
+Matthew,22,no place named,,
+Matthew,23,"places named, no map cites it",Jerusalem,
+Matthew,24,on a map,Holy Place; Judea; Mount of Olives,53
+Matthew,25,no place named,,
+Matthew,26,on a map,Bethany; Galilee; Gethsemane; Mount of Olives; Nazareth,arrest
+Matthew,27,"places named, no map cites it",Akeldama; Arimathea; Cyrene; Galilee; Golgotha; Jerusalem,
+Matthew,28,on a map,Galilee,40; galilee-after
+Mark,1,"places named, no map cites it",Capernaum; Galilee; Jerusalem; Jordan; Judea; Nazareth; Sea of Galilee,
+Mark,2,"places named, no map cites it",Capernaum,
+Mark,3,"places named, no map cites it",Galilee; Idumea; Jerusalem; Jordan; Judea; Sidon; Tyre,
+Mark,4,on a map,,storm
+Mark,5,on a map,Decapolis; Gerasa,storm
+Mark,6,on a map,Bethsaida; Galilee; Gennesaret; Gomorrah; Nazareth; Sodom,five-thousand
+Mark,7,on a map,Decapolis; Galilee; Jerusalem; Phoenicia; Sea of Galilee; Sidon; Tyre,tyre-sidon
+Mark,8,on a map,Bethsaida; Caesarea Philippi; Dalmanutha; Galilee,tyre-sidon; blind-bethsaida
+Mark,9,"places named, no map cites it",Capernaum; Galilee,
+Mark,10,on a map,Capernaum; Jericho; Jerusalem; Jordan; Judea; Nazareth,jericho-road
+Mark,11,"places named, no map cites it",Bethany; Bethphage; Jerusalem; Mount of Olives,
+Mark,12,no place named,,
+Mark,13,"places named, no map cites it",Judea; Mount of Olives,
+Mark,14,"places named, no map cites it",Bethany; Galilee; Gethsemane; Jerusalem; Mount of Olives; Nazareth,
+Mark,15,"places named, no map cites it",Arimathea; Cyrene; Galilee; Golgotha; Jerusalem,
+Mark,16,"places named, no map cites it",Galilee; Jerusalem; Nazareth,
+Luke,1,on a map,Galilee; Holy Place; Judea; Nazareth,gabriel
+Luke,2,on a map,Bethlehem; Galilee; Jerusalem; Judea; Nazareth; Syria,33; presented; 35
+Luke,3,"places named, no map cites it",Abilene; Galilee; Ituraea; Jordan; Judea; Trachonitis,
+Luke,4,on a map,Capernaum; Galilee; Jerusalem; Jordan; Judea; Nazareth; Sidon; Zarephath,temptation; nazareth-rejects
+Luke,5,"places named, no map cites it",Galilee; Gennesaret; Jerusalem; Judea,
+Luke,6,"places named, no map cites it",Jerusalem; Judea; Sidon; Tyre,
+Luke,7,on a map,Capernaum; Judea; Nain,nain
+Luke,8,"places named, no map cites it",Galilee; Gerasa,
+Luke,9,on a map,Bethsaida; Galilee; Jerusalem,five-thousand; to-jerusalem
+Luke,10,on a map,Bethsaida; Capernaum; Chorazin; Jericho; Jerusalem; Sidon; Sodom; Tyre,to-jerusalem
+Luke,11,"places named, no map cites it",Nineveh; South,
+Luke,12,no place named,,
+Luke,13,"places named, no map cites it",Galilee; Jerusalem; Siloam,
+Luke,14,no place named,,
+Luke,15,no place named,,
+Luke,16,no place named,,
+Luke,17,"places named, no map cites it",Galilee; Jerusalem; Samaria; Sodom,
+Luke,18,on a map,Jericho; Jerusalem; Nazareth,jericho-road
+Luke,19,on a map,Bethany; Bethphage; Jericho; Jerusalem; Mount of Olives,jericho-road; triumphal-entry
+Luke,20,no place named,,
+Luke,21,"places named, no map cites it",Jerusalem; Judea; Mount of Olives,
+Luke,22,"places named, no map cites it",Jerusalem; Mount of Olives,
+Luke,23,"places named, no map cites it",Arimathea; Cyrene; Galilee; Golgotha; Jerusalem; Judea,
+Luke,24,on a map,Bethany; Emmaus; Galilee; Jerusalem; Nazareth,emmaus
+John,1,on a map,Bethany; Bethsaida; Galilee; Jerusalem; Jordan; Nazareth,john-preaches; first-disciples
+John,2,on a map,Cana; Capernaum; Galilee; Jerusalem,first-disciples; first-passover; 37
+John,3,on a map,Aenon; Jerusalem; Jordan; Judea; Salim,john-preaches; first-passover
+John,4,on a map,Cana; Capernaum; Galilee; Jerusalem; Judea; Mount Gerizim; Samaria; Sychar,38
+John,5,on a map,Bethesda; Jerusalem; Sheep Gate,jerusalem-signs
+John,6,on a map,Capernaum; Sea of Galilee; Tiberias,five-thousand
+John,7,on a map,Bethlehem; Galilee; Jerusalem; Judea,jerusalem-signs
+John,8,"places named, no map cites it",Mount of Olives,
+John,9,on a map,Siloam,jerusalem-signs
+John,10,on a map,Jerusalem; Jordan; Solomon’s Portico,to-jerusalem
+John,11,on a map,Bethany; Ephraim; Jerusalem; Judea,to-jerusalem; 39
+John,12,"places named, no map cites it",Bethany; Bethsaida; Galilee; Jerusalem; Zion,
+John,13,no place named,,
+John,14,no place named,,
+John,15,no place named,,
+John,16,no place named,,
+John,17,no place named,,
+John,18,on a map,Kidron; Nazareth,arrest
+John,19,on a map,Arimathea; Gabbatha; Golgotha; Jerusalem; Nazareth,40
+John,20,no place named,,
+John,21,on a map,Cana; Galilee; Sea of Galilee,galilee-after
+Acts,1,on a map,Akeldama; Galilee; Jerusalem; Judea; Mount of Olives; Samaria,41
+Acts,2,on a map,Asia; Cappadocia; Cyrene; Egypt; Galilee; Jerusalem; Judea; Libya; Mesopotamia; Nazareth; Pamphylia; Phrygia; Pontus; Rome,42
+Acts,3,on a map,Beautiful Gate; Nazareth; Solomon’s Portico,early-church
+Acts,4,on a map,Cyprus; Jerusalem; Nazareth,early-church
+Acts,5,"places named, no map cites it",Galilee; Jerusalem; Solomon’s Portico,
+Acts,6,on a map,Alexandria; Antioch; Asia; Cilicia; Cyrene; Jerusalem; Nazareth,early-church
+Acts,7,on a map,Babylon; Canaan; Chaldea; Egypt; Haran; Mesopotamia; Midian; Mount Sinai; Nile; Red Sea; Shechem,early-church
+Acts,8,on a map,Ashdod; Caesarea; Ethiopia; Gaza; Jerusalem; Judea; Samaria,philip
+Acts,9,on a map,Caesarea; Damascus; Galilee; Jerusalem; Joppa; Judea; Lod; Samaria; Sharon; Straight Street; Tarsus,43; saul-leaves; peter-lydda
+Acts,10,on a map,Caesarea; Galilee; Jerusalem; Joppa; Judea; Nazareth,44
+Acts,11,on a map,Antioch; Caesarea; Cyprus; Cyrene; Jerusalem; Joppa; Judea; Phoenicia; Tarsus,antioch-church
+Acts,12,on a map,Caesarea; Jerusalem; Judea; Sidon; Tyre,peter-prison
+Acts,13,on a map,Antioch; Canaan; Cyprus; Cyrene; Egypt; Galilee; Iconium; Jerusalem; Pamphylia; Paphos; Perga; Pisidia; Salamis; Seleucia,45
+Acts,14,on a map,Antioch; Attalia; Derbe; Iconium; Lycaonia; Lystra; Pamphylia; Perga; Pisidia,45
+Acts,15,on a map,Antioch; Cilicia; Cyprus; Jerusalem; Judea; Pamphylia; Phoenicia; Samaria; Syria,council; 46
+Acts,16,on a map,Asia; Bithynia; Derbe; Galatia; Greece; Iconium; Jerusalem; Lystra; Macedonia; Mysia; Neapolis; Philippi; Phrygia; Samothrace; Thyatira; Troas,46
+Acts,17,on a map,Amphipolis; Apollonia; Areopagus; Athens; Berea; Thessalonica,46
+Acts,18,on a map,Achaia; Alexandria; Antioch; Athens; Caesarea; Cenchreae; Corinth; Egypt; Ephesus; Galatia; Italy; Jerusalem; Macedonia; Phrygia; Pontus; Rome; Syria,46; 47
+Acts,19,on a map,Achaia; Asia; Corinth; Ephesus; Jerusalem; Macedonia; Rome,47
+Acts,20,on a map,Asia; Assos; Berea; Chios; Derbe; Ephesus; Greece; Jerusalem; Macedonia; Miletus; Mitylene; Philippi; Samos; Syria; Thessalonica; Troas; Trogyllium,47
+Acts,21,on a map,Asia; Caesarea; Cilicia; Cos; Cyprus; Ephesus; Jerusalem; Judea; Patara; Phoenicia; Ptolemais; Rhodes; Syria; Tarsus; Tyre,47; paul-arrest
+Acts,22,"places named, no map cites it",Cilicia; Damascus; Jerusalem; Nazareth; Tarsus,
+Acts,23,on a map,Aphek; Caesarea; Cilicia; Jerusalem; Rome,paul-arrest
+Acts,24,on a map,Asia; Caesarea; Jerusalem,paul-arrest
+Acts,25,on a map,Caesarea; Jerusalem; Rome,paul-arrest
+Acts,26,on a map,Damascus; Jerusalem; Judea; Nazareth,paul-arrest
+Acts,27,on a map,Adramyttium; Adriatic Sea; Alexandria; Asia; Cauda; Cilicia; Cnidus; Crete; Cyprus; Fair Havens; Italy; Lasea; Lycia; Myra; Pamphylia; Phoenix; Salmone; Sidon; Syrtis; Thessalonica,48
+Acts,28,on a map,Alexandria; Forum of Appius; Jerusalem; Judea; Malta; Puteoli; Rhegium; Rome; Syracuse; Three Taverns,48
+Romans,1,on a map,Rome,paul-letters
+Romans,2,no place named,,
+Romans,3,no place named,,
+Romans,4,no place named,,
+Romans,5,no place named,,
+Romans,6,no place named,,
+Romans,7,no place named,,
+Romans,8,no place named,,
+Romans,9,"places named, no map cites it",Gomorrah; Sodom; Zion,
+Romans,10,no place named,,
+Romans,11,"places named, no map cites it",Zion,
+Romans,12,no place named,,
+Romans,13,no place named,,
+Romans,14,no place named,,
+Romans,15,"places named, no map cites it",Achaia; Illyricum; Jerusalem; Judea; Macedonia; Rome; Spain,
+Romans,16,"places named, no map cites it",Asia; Cenchreae,
+1 Corinthians,1,on a map,Corinth,paul-letters
+1 Corinthians,2,no place named,,
+1 Corinthians,3,no place named,,
+1 Corinthians,4,no place named,,
+1 Corinthians,5,no place named,,
+1 Corinthians,6,no place named,,
+1 Corinthians,7,no place named,,
+1 Corinthians,8,no place named,,
+1 Corinthians,9,no place named,,
+1 Corinthians,10,no place named,,
+1 Corinthians,11,no place named,,
+1 Corinthians,12,no place named,,
+1 Corinthians,13,no place named,,
+1 Corinthians,14,no place named,,
+1 Corinthians,15,"places named, no map cites it",Ephesus,
+1 Corinthians,16,"places named, no map cites it",Achaia; Asia; Ephesus; Galatia; Jerusalem; Macedonia,
+2 Corinthians,1,"places named, no map cites it",Achaia; Asia; Corinth; Judea; Macedonia,
+2 Corinthians,2,"places named, no map cites it",Macedonia; Troas,
+2 Corinthians,3,no place named,,
+2 Corinthians,4,no place named,,
+2 Corinthians,5,no place named,,
+2 Corinthians,6,no place named,,
+2 Corinthians,7,"places named, no map cites it",Macedonia,
+2 Corinthians,8,"places named, no map cites it",Jerusalem; Macedonia,
+2 Corinthians,9,"places named, no map cites it",Achaia; Jerusalem; Macedonia,
+2 Corinthians,10,"places named, no map cites it",Corinth,
+2 Corinthians,11,"places named, no map cites it",Achaia; Damascus; Macedonia,
+2 Corinthians,12,no place named,,
+2 Corinthians,13,no place named,,
+Galatians,1,on a map,Arabia; Cilicia; Damascus; Galatia; Jerusalem; Judea; Syria,saul-leaves; paul-letters
+Galatians,2,"places named, no map cites it",Antioch; Jerusalem,
+Galatians,3,no place named,,
+Galatians,4,"places named, no map cites it",Arabia; Jerusalem; Mount Sinai,
+Galatians,5,no place named,,
+Galatians,6,no place named,,
+Ephesians,1,on a map,Ephesus,paul-letters
+Ephesians,2,no place named,,
+Ephesians,3,no place named,,
+Ephesians,4,no place named,,
+Ephesians,5,no place named,,
+Ephesians,6,no place named,,
+Philippians,1,on a map,Philippi,paul-letters
+Philippians,2,no place named,,
+Philippians,3,no place named,,
+Philippians,4,"places named, no map cites it",Macedonia; Thessalonica,
+Colossians,1,on a map,Colossae,paul-letters
+Colossians,2,"places named, no map cites it",Laodicea,
+Colossians,3,no place named,,
+Colossians,4,"places named, no map cites it",Hierapolis; Laodicea,
+1 Thessalonians,1,on a map,Achaia; Greece; Macedonia; Thessalonica,paul-letters
+1 Thessalonians,2,"places named, no map cites it",Judea; Philippi,
+1 Thessalonians,3,"places named, no map cites it",Athens,
+1 Thessalonians,4,on a map,Macedonia,52
+1 Thessalonians,5,no place named,,
+2 Thessalonians,1,"places named, no map cites it",Thessalonica,
+2 Thessalonians,2,no place named,,
+2 Thessalonians,3,no place named,,
+1 Timothy,1,on a map,Ephesus; Macedonia,paul-later
+1 Timothy,2,no place named,,
+1 Timothy,3,no place named,,
+1 Timothy,4,no place named,,
+1 Timothy,5,no place named,,
+1 Timothy,6,no place named,,
+2 Timothy,1,"places named, no map cites it",Asia; Ephesus; Rome,
+2 Timothy,2,no place named,,
+2 Timothy,3,"places named, no map cites it",Antioch; Iconium; Lystra,
+2 Timothy,4,on a map,Corinth; Dalmatia; Ephesus; Galatia; Miletus; Thessalonica; Troas,paul-later
+Titus,1,on a map,Crete,paul-later
+Titus,2,no place named,,
+Titus,3,on a map,Nicopolis,paul-later
+Philemon,1,no place named,,
+Hebrews,1,no place named,,
+Hebrews,2,no place named,,
+Hebrews,3,"places named, no map cites it",Egypt,
+Hebrews,4,no place named,,
+Hebrews,5,no place named,,
+Hebrews,6,no place named,,
+Hebrews,7,"places named, no map cites it",Salem,
+Hebrews,8,"places named, no map cites it",Egypt,
+Hebrews,9,"places named, no map cites it",Holy Place; Most Holy Place,
+Hebrews,10,"places named, no map cites it",Most Holy Place,
+Hebrews,11,on a map,Egypt; Jericho; Red Sea,2
+Hebrews,12,"places named, no map cites it",Jerusalem; Mount Sinai; Mount Zion,
+Hebrews,13,"places named, no map cites it",Holy Place; Italy,
+James,1,no place named,,
+James,2,no place named,,
+James,3,no place named,,
+James,4,no place named,,
+James,5,no place named,,
+1 Peter,1,on a map,Asia; Bithynia; Cappadocia; Galatia; Pontus,peter-strangers
+1 Peter,2,"places named, no map cites it",Zion,
+1 Peter,3,no place named,,
+1 Peter,4,no place named,,
+1 Peter,5,on a map,Babylon,peter-strangers
+2 Peter,1,no place named,,
+2 Peter,2,on a map,Gomorrah; Sodom,2
+2 Peter,3,no place named,,
+1 John,1,no place named,,
+1 John,2,no place named,,
+1 John,3,no place named,,
+1 John,4,no place named,,
+1 John,5,no place named,,
+2 John,1,no place named,,
+3 John,1,no place named,,
+Jude,1,"places named, no map cites it",Egypt; Gomorrah; Sodom,
+Revelation,1,on a map,Asia; Ephesus; Laodicea; Patmos; Pergamum; Philadelphia; Sardis; Smyrna; Thyatira,49; 50
+Revelation,2,on a map,Ephesus; Pergamum; Smyrna; Thyatira,50
+Revelation,3,on a map,Jerusalem; Laodicea; Philadelphia; Sardis,50
+Revelation,4,no place named,,
+Revelation,5,no place named,,
+Revelation,6,no place named,,
+Revelation,7,no place named,,
+Revelation,8,no place named,,
+Revelation,9,"places named, no map cites it",Euphrates,
+Revelation,10,no place named,,
+Revelation,11,"places named, no map cites it",Egypt; Jerusalem; Sodom,
+Revelation,12,no place named,,
+Revelation,13,no place named,,
+Revelation,14,"places named, no map cites it",Babylon; Mount Zion,
+Revelation,15,no place named,,
+Revelation,16,on a map,Armageddon; Babylon; East; Euphrates,54
+Revelation,17,"places named, no map cites it",Babylon,
+Revelation,18,"places named, no map cites it",Babylon,
+Revelation,19,on a map,,55
+Revelation,20,on a map,Gog; Magog,56
+Revelation,21,on a map,Jerusalem,57
+Revelation,22,no place named,,

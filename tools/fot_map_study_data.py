@@ -25,9 +25,10 @@ PLACES = {
     'shittim': ('Abel-shittim, plains of Moab', 'Tall el-Hammam', 'others say Tall Kafrayn', 'Jordan', 31.840, 35.674, 'likely'),
     'gilgal': ('Gilgal', 'Khirbet el-Mafjar area', 'east of Jericho', 'West Bank', 31.882, 35.460, 'debated'),
     'adam': ('Adam', 'Tell ed-Damiyeh', 'where the waters stood up', 'Jordan', 32.104, 35.547, 'likely'),
-    'zin': ('Wilderness of Zin', 'Zin desert', '', 'Israel', 30.85, 35.0, 'region'),
     'paran': ('Wilderness of Paran', 'east-central Sinai', '', 'Egypt', 30.30, 34.60, 'region'),
 }
+
+from pathlib import Path
 
 RED_SEA = {'at': 2, 'a': [32.39, 29.75], 'b': [32.72, 29.75], 'label': 'Proposed crossing: place not certain',
            'from': 'west shore', 'to': 'east shore'}
@@ -46,16 +47,17 @@ PATCH = {
            'x': 'Israel leaves Rameses after the Passover and camps at Succoth and Etham. God opens the sea and they cross on dry ground, then travel by Marah to Elim. The Bible does not give the exact place of the crossing; the line shows one proposal.'},
     '13': {'p': ['elim', 'rephidim', 'sinai'], 'r': 'Exodus 16:1; Exodus 17:1; Exodus 19:1-2; Exodus 20:1-17',
            'x': 'From Elim Israel goes by the wilderness of Sin and Rephidim to Sinai, where God gives the law. Rephidim and Sinai are not certain.'},
+    '15': {'p': ['gilgal', 'jericho'], 'r': 'Joshua 5:10; Joshua 6:1-20', 'x': 'From the camp at Gilgal, after the crossing of Jordan, Israel compasses Jericho seven days and the wall falls down flat.'},
     '14': {'more': ['#/map/wilderness', 'Open the 40-year journey with every camp of Numbers 33']},
 }
 
-# New events. "a" is the number or id of the event each one follows. j: draw the route.
-EVENTS = [
-    {'id': 'jordan-crossing', 'a': '14', 'g': 5, 't': 'Israel crosses the Jordan', 'c': 'Mitabok ang Israel sa Jordan', 'y': 'about 1406 BC',
+# The two Jordan crossings with their own drawing. The table of events says where each one goes.
+CROSSINGS = [
+    {'id': 'jordan-crossing', 'g': 5, 't': 'Israel crosses the Jordan', 'c': 'Mitabok ang Israel sa Jordan', 'y': 'about 1406 BC',
      'r': 'Joshua 3:14-17; Joshua 4:1-9; Joshua 4:19-20', 'p': ['shittim', 'jordan_x', 'gilgal'], 'side': ['adam'], 'j': True, 'z': 0.2,
      'over': [jordan(1, EAST, WEST, 'Israel crosses on dry ground', ark=True)],
      'x': 'From the plains of Moab the priests carry the ark of the covenant into the Jordan. The waters from above stand up very far off, by the city Adam, and the people pass over against Jericho. Twelve stones are set up at Gilgal. The Bible does not name the exact ford.'},
-    {'id': 'elijah-jordan', 'a': '23', 'g': 8, 't': 'Elijah and Elisha cross the Jordan', 'c': 'Si Elias ug Eliseo mitabok sa Jordan', 'y': 'about 850 BC',
+    {'id': 'elijah-jordan', 'g': 8, 't': 'Elijah and Elisha cross the Jordan', 'c': 'Si Elias ug Eliseo mitabok sa Jordan', 'y': 'about 850 BC',
      'r': '2 Kings 2:1-15', 'p': ['gilgal', 'bethel', 'jericho', 'jordan_x'], 'j': True, 'z': 0.2,
      'over': [jordan(3, WEST, EAST, 'Elijah and Elisha cross; Elisha comes back')],
      'x': 'Elijah goes from Gilgal to Bethel, Jericho and the Jordan. He smites the waters with his mantle and they cross on dry ground. After Elijah is taken up, Elisha smites the waters and comes back. Which Gilgal is meant here is not certain.'},
@@ -99,3 +101,33 @@ STAGES = [
     ('moab', 'To the plains of Moab', 'Ngadto sa kapatagan sa Moab', 'year 40', 'Numbers 21:10-20; Numbers 22:1; Numbers 33:43-49; Deuteronomy 34:1-8', 37, 42,
      'Israel passes the brook Zered and the river Arnon, defeats Sihon and Og, and camps opposite Jericho. Moses sees the land from Nebo and dies.'),
 ]
+
+
+# The Genesis to Revelation audit is kept in a plain table beside this file.
+EVENTS = []
+
+
+def _read():
+    ready = {e['id']: e for e in CROSSINGS}
+    for line in (Path(__file__).with_name('fot_map_study_events.txt')).read_text(encoding='utf-8').splitlines():
+        if line.startswith('P|'):
+            _, key, n, now, near, land, lat, lon, sure = line.split('|')
+            PLACES[key] = (n, now, near, land, float(lat), float(lon), sure)
+        elif line.startswith('C|'):
+            _, key, after = line.split('|')
+            EVENTS.append(dict(ready[key], a=after))
+        elif line.startswith('E|'):
+            _, key, after, g, t, c, y, r, p, flags, x = line.split('|')
+            event = {'id': key, 'a': after, 'g': int(g), 't': t, 'c': c, 'y': y, 'r': r, 'p': p.split(), 'j': flags.startswith('j'), 'x': x}
+            if ' over=' in flags:
+                at, way, label = flags.split(' over=')[1].split(':')
+                if event['p'][int(at)] == 'sea_x':
+                    event['over'] = [{'at': int(at), 'a': [35.53, 32.85], 'b': [35.645, 32.85], 'label': label, 'from': 'west side', 'to': 'east side'}]
+                    event['z'] = 0.3
+                else:
+                    a, b = (WEST, EAST) if way == 'west>east' else (EAST, WEST)
+                    event['over'] = [jordan(int(at), a, b, label)]
+            EVENTS.append(event)
+
+
+_read()

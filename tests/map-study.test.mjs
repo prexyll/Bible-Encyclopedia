@@ -32,7 +32,8 @@ test('study events use known places, real verses and stay in period order', () =
     assert.ok(ids.has(e.a), e.id + ' follows an unknown event ' + e.a);
     ids.add(e.id);
     let at = list.findIndex(x => x.id === e.a);
-    while (list[at + 1]?.a === e.a) at++;
+    const under = new Set([e.a]);
+    while (under.has(list[at + 1]?.a)) under.add(list[++at].id);
     list.splice(at + 1, 0, e);
   }
   const g = list.map(e => e.g);
@@ -71,8 +72,9 @@ const inside = (all, lon, lat) => {
 test('each water crossing runs from one side of the water to the other', () => {
   const land = rings(ATLAS.land), jordan = rings(ATLAS.rivers['Jordan River']).flatMap(r => r.slice(1).map((b, i) => [r[i], b]));
   const crossings = [...Object.values(STUDY.patch), ...STUDY.events].flatMap(e => e.over || []);
-  assert.equal(crossings.length, 3);
-  const [sea, ...river] = crossings;
+  assert.equal(crossings.length, 6);
+  const sea = crossings.find(c => c.from === 'west shore'), river = crossings.filter(c => / bank$/.test(c.from));
+  assert.equal(river.length, 4);
   assert.ok(inside(land, ...sea.a) && inside(land, ...sea.b), 'sea banks are on land');
   assert.ok(!inside(land, (sea.a[0] + sea.b[0]) / 2, sea.a[1]), 'the middle of the sea crossing is water');
   for (const c of river) {

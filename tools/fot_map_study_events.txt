@@ -1,0 +1,197 @@
+# Places added by the Genesis to Revelation audit. Coordinates: OpenBible.info (CC-BY), leading identification.
+# P|key|Bible name|name today|where|country today|latitude|longitude|certainty
+P|erech|Erech|Uruk|Warka|Iraq|31.322|45.636|sure
+P|calah|Calah|Nimrud|near Mosul|Iraq|36.098|43.329|sure
+P|gerar|Gerar|Tel Haror|western Negev|Israel|31.382|34.607|likely
+P|mahanaim|Mahanaim|Tell edh-Dhahab|by the Jabbok|Jordan|32.186|35.687|likely
+P|gilead|Gilead|Gilead hills|east of Jordan|Jordan|32.187|35.692|region
+P|succoth_j|Succoth, in the Jordan valley|Tell Deir Alla||Jordan|32.197|35.621|likely
+P|shur|Wilderness of Shur|north-west Sinai||Egypt|30.493|32.957|region
+P|heshbon|Heshbon|Tell Hesban|near Madaba|Jordan|31.801|35.809|debated
+P|edrei|Edrei|Daraa||Syria|32.625|36.106|likely
+P|jahaz|Jahaz|Khirbet el-Medeiyineh|Moab plateau|Jordan|31.588|35.908|debated
+P|ai|Ai|Et-Tell|near Bethel|West Bank|31.917|35.261|likely
+P|gibeon|Gibeon|El Jib|north of Jerusalem|West Bank|31.847|35.183|sure
+P|bethhoron|Beth-horon|Beit Ur||West Bank|31.895|35.084|sure
+P|azekah|Azekah|Tel Azekah||Israel|31.700|34.936|likely
+P|makkedah|Makkedah|Khirbet el-Qom||West Bank|31.535|34.967|debated
+P|eglon|Eglon|Tell Eton||West Bank|31.492|34.928|likely
+P|debir|Debir|Khirbet Rabud|south of Hebron|West Bank|31.432|35.015|likely
+P|libnah|Libnah|Tell Bornat|Shephelah|Israel|31.630|34.873|debated
+P|hazor|Hazor|Tel Hazor|north of the Sea of Galilee|Israel|33.018|35.569|sure
+P|kedesh|Kedesh in Galilee|Tel Kedesh|Upper Galilee|Israel|33.112|35.530|likely
+P|golan|Golan|Saham al-Jawlan|Bashan|Syria|32.781|35.935|likely
+P|ramothgilead|Ramoth-gilead|Tell er-Rumeith||Jordan|32.500|36.015|likely
+P|bezer|Bezer|Umm el-Amad|plateau of Moab|Jordan|31.786|35.902|debated
+P|jezreel|Jezreel|Tel Yizreel||Israel|32.558|35.328|likely
+P|moreh|Hill of Moreh|Givat HaMoreh||Israel|32.618|35.349|likely
+P|zorah|Zorah|Tel Tzora||Israel|31.774|34.985|likely
+P|timnah|Timnath|Tel Batash||Israel|31.785|34.910|likely
+P|ashkelon|Ashkelon|Tel Ashkelon||Israel|31.664|34.546|sure
+P|gibeah|Gibeah|Tell el-Ful|north of Jerusalem|Jerusalem|31.823|35.231|likely
+P|mizpah|Mizpah|Tell en-Nasbeh area|north of Jerusalem|West Bank|31.885|35.216|likely
+P|ebenezer|Eben-ezer|Izbet Sartah||Israel|32.105|34.965|likely
+P|ashdod|Ashdod (Azotus)|Tel Ashdod||Israel|31.757|34.658|sure
+P|gath|Gath|Tell es-Safi||Israel|31.700|34.847|likely
+P|ekron|Ekron|Tel Miqne||Israel|31.778|34.852|sure
+P|bethshemesh|Beth-shemesh|Tel Bet Shemesh||Israel|31.751|34.975|likely
+P|kirjath|Kirjath-jearim|Deir el-Azar|Abu Ghosh|Israel|31.809|35.104|sure
+P|michmash|Michmash|Mukhmas||West Bank|31.873|35.277|likely
+P|adullam|Adullam|Khirbet esh-Sheikh Madhkur||Israel|31.652|35.002|likely
+P|keilah|Keilah|Khirbet Qila||West Bank|31.614|35.004|likely
+P|ziph|Ziph|Tell Zif||West Bank|31.475|35.135|likely
+P|engedi|En-gedi|Ein Gedi|by the Dead Sea|Israel|31.450|35.383|sure
+P|ziklag|Ziklag|Tell esh-Sharia|Negev|Israel|31.391|34.682|likely
+P|shunem|Shunem|Sulam||Israel|32.606|35.334|sure
+P|endor|En-dor|Khirbet es-Safsafa||Israel|32.644|35.390|likely
+P|gilboa|Mount Gilboa|Mount Gilboa||Israel|32.434|35.414|sure
+P|bethshan|Beth-shan|Tel Bet Shean||Israel|32.504|35.503|likely
+P|jabesh|Jabesh-gilead|Tell el-Maqlub||Jordan|32.402|35.682|likely
+P|rabbah|Rabbah of Ammon|Amman||Jordan|31.955|35.934|sure
+P|zobah|Zobah|Beqaa valley||Lebanon|33.935|36.151|region
+P|sheba|Sheba|Yemen|south Arabia|Yemen|15.348|44.206|region
+P|elath|Elath|Aqaba||Jordan|29.531|35.000|likely
+P|tirzah|Tirzah|Tell el-Farah|near Nablus|West Bank|32.287|35.338|likely
+P|zarephath|Zarephath|Sarafand|near Sidon|Lebanon|33.464|35.295|sure
+P|cherith|Brook Cherith?|Wadi al-Yabis|east of Jordan|Jordan|32.395|35.591|debated
+P|abelmeholah|Abel-meholah|Tell Abu Sus|Jordan valley|Israel|32.374|35.561|likely
+P|kirhareseth|Kir-haraseth|Karak||Jordan|31.181|35.701|likely
+P|tekoa|Tekoa|Khirbet Tequ||West Bank|31.632|35.210|sure
+P|anathoth|Anathoth|Ras el-Kharrubeh|near Anata|West Bank|31.808|35.258|debated
+P|moresheth|Moresheth-gath|Tel Goded||Israel|31.633|34.917|debated
+P|gathhepher|Gath-hepher|Tel Gat Hefer|near Nazareth|Israel|32.738|35.320|likely
+P|carchemish|Carchemish|Jerabis|on the Euphrates|Turkey|36.830|38.015|likely
+P|riblah|Riblah|Rableh|on the Orontes|Syria|34.460|36.573|sure
+P|tahpanhes|Tahpanhes|Tell Defenneh|eastern Delta|Egypt|30.861|32.171|sure
+P|sela|Selah (Sela)|es-Sela|Edom|Jordan|30.781|35.574|debated
+P|nippur|Tel-abib area|near Nippur|by the canal Chebar|Iraq|32.126|45.231|debated
+P|emmaus|Emmaus?|Qalunya|others propose several sites|Israel|31.793|35.164|debated
+P|nain|Nain|Nein||Israel|32.631|35.350|sure
+P|bethsaida|Bethsaida|At-Tell|north of the lake|Israel|32.910|35.631|likely
+P|gennesaret|Land of Gennesaret|El-Ghuweir|shore of the lake|Israel|32.861|35.507|region
+P|gergesa|Country of the Gadarenes|Kursi|east shore of the lake|Israel|32.826|35.650|likely
+P|magdala|Magdala|Migdal||Israel|32.827|35.514|sure
+P|decapolis|Decapolis|ten cities|east of the lake|Jordan and Syria|32.717|35.800|region
+P|ephraim|Ephraim|Taybeh|near the wilderness|West Bank|31.954|35.300|likely
+P|bethphage|Bethphage|Et-Tur|Mount of Olives|Jerusalem|31.778|35.251|likely
+P|gethsemane|Gethsemane|Gethsemane|at the Mount of Olives|Jerusalem|31.779|35.239|sure
+P|sea_x|Across the Sea of Galilee|Sea of Galilee||Israel|32.850|35.590|likely
+P|judaea_w|Wilderness of Judaea|Judaean desert||West Bank|31.750|35.400|region
+P|lydda|Lydda|Lod||Israel|31.950|34.900|sure
+P|cyprus|Cyprus|Cyprus||Cyprus|35.000|33.000|region
+P|cyrene|Cyrene|near Shahhat||Libya|32.821|21.851|sure
+P|colossae|Colosse|near Honaz||Turkey|37.787|29.260|sure
+P|galatia|Galatia|central Turkey||Turkey|39.267|32.983|region
+P|crete|Crete|Crete||Greece|35.310|24.893|region
+P|nicopolis|Nicopolis|near Preveza||Greece|39.023|20.737|sure
+P|pontus|Pontus|north-east Turkey||Turkey|40.680|37.830|region
+P|cappadocia|Cappadocia|Cappadocia||Turkey|38.671|34.839|region
+P|bithynia|Bithynia|north-west Turkey||Turkey|40.500|31.000|region
+P|asia|Asia|western Turkey||Turkey|38.400|28.300|region
+P|macedonia|Macedonia|northern Greece||Greece|41.600|22.540|region
+P|pithom|Pithom|Tell er-Retabah|others say Tell el-Maskhuta|Egypt|30.547|31.964|debated
+P|antipatris|Antipatris|Tel Afek||Israel|32.105|34.930|likely
+P|abelbeth|Abel of Beth-maachah|Tel Abel Beth Maacah||Israel|33.258|35.581|likely
+
+# Events added by the audit.
+# E|id|follows|period|title|Cebuano title|year|references|places|flags|text
+E|table-of-nations|4|1|Nimrod's kingdom and the first cities|Ang gingharian ni Nimrod|after the Flood|Genesis 10:8-12; Genesis 10:19|babel erech nineveh calah sidon gaza||Genesis 10 names the first cities of Nimrod's kingdom and the border of the Canaanites. Accad and Calneh are not placed.
+E|abram-lot|5|2|Abram and Lot separate|Nagbulag si Abram ug Lot|about 2085 BC|Genesis 13:1-18|bethel sodom hebron||Abram and Lot part near Bethel. Lot chooses the plain of Jordan toward Sodom; Abram dwells at Hebron.
+E|four-kings|abram-lot|2|Abraham rescues Lot|Giluwas ni Abraham si Lot|about 2083 BC|Genesis 14:1-24|hebron dan damascus jerusalem|j|Abram pursues the four kings to Dan and beyond Damascus, brings Lot back, and is met by Melchizedek king of Salem.
+E|hagar|four-kings|2|Hagar flees, and Ishmael grows up|Si Hagar ug Ismael|about 2080 BC|Genesis 16:6-14; Genesis 21:14-21|beersheba shur paran||Hagar meets the angel of the LORD on the way to Shur. Later Ishmael dwells in the wilderness of Paran. The well Lahai-roi is not located.
+E|abraham-gerar|hagar|2|Abraham at Gerar|Si Abraham sa Gerar|about 2067 BC|Genesis 20:1-18; Genesis 21:22-34|hebron gerar beersheba|j|Abraham sojourns in Gerar, and makes a covenant with Abimelech at Beersheba.
+E|sarah-buried|7|2|Sarah is buried at Hebron|Gilubong si Sara sa Hebron|about 2030 BC|Genesis 23:1-20|beersheba hebron|j|Abraham buys the cave of Machpelah for a burying place.
+E|wife-for-isaac|sarah-buried|2|A wife for Isaac|Usa ka asawa alang kang Isaac|about 2025 BC|Genesis 24:1-67|hebron haran hebron|j|Abraham's servant goes to the city of Nahor and brings Rebekah back to Canaan.
+E|isaac-gerar|wife-for-isaac|2|Isaac and the wells of Gerar|Si Isaac sa Gerar|about 1960 BC|Genesis 26:1-33|gerar beersheba|j|Isaac sows in Gerar, digs his father's wells again, and goes up to Beersheba.
+E|jacob-home|8|2|Jacob comes home by the Jabbok|Mipauli si Jacob|about 1906 BC|Genesis 31:17-25; Genesis 32:1-32; Genesis 33:17-20; Genesis 35:16-20|haran gilead mahanaim peniel succoth_j shechem bethlehem hebron|j|Jacob returns through Gilead, wrestles at Peniel by the ford Jabbok, and comes by Succoth and Shechem toward Hebron. Rachel dies near Ephrath.
+E|brothers|9|2|Joseph's brothers go down to Egypt|Ang mga igsoon ni Jose sa Ehipto|about 1877 BC|Genesis 42:1-5; Genesis 43:15; Genesis 45:25-28|hebron goshen hebron|j|The sons of Jacob go twice to buy corn, and come back with the news that Joseph is alive.
+E|jacob-buried|10|2|Jacob is buried in Canaan|Gilubong si Jacob sa Canaan|about 1859 BC|Genesis 50:4-14|goshen hebron goshen|j|Joseph carries his father's body from Egypt to the cave of Machpelah and returns.
+E|bondage|jacob-buried|3|Israel in bondage|Ang pagkaulipon sa Israel|about 1600 to 1446 BC|Exodus 1:8-22|goshen pithom rameses||The children of Israel build the treasure cities Pithom and Raamses.
+E|spies-kadesh|13|4|Twelve spies from Kadesh|Ang napulog duha ka espiya|about 1445 BC|Numbers 13:1-33; Numbers 14:26-35|kadesh hebron kadesh|j|Spies go up from the wilderness to Hebron and the brook of Eshcol. The people refuse to enter and are judged.
+E|sihon-og|14|4|Sihon and Og are defeated|Napildi si Sihon ug Og|about 1406 BC|Numbers 21:21-35; Deuteronomy 2:32-37; Deuteronomy 3:1-11|jahaz heshbon edrei||Israel takes the land east of Jordan from the Amorite kings Sihon at Jahaz and Og at Edrei.
+E|rahab-spies|sihon-og|5|Rahab and the two spies|Si Rahab ug ang duha ka espiya|about 1406 BC|Joshua 2:1-24|shittim jericho shittim|j|Joshua sends two spies from Shittim. Rahab hides them in Jericho.
+C|jordan-crossing|rahab-spies
+E|gilgal-passover|jordan-crossing|5|The passover at Gilgal|Ang Pasko sa Gilgal|about 1406 BC|Joshua 5:2-12|gilgal jericho||Israel is circumcised and keeps the passover at Gilgal, and the manna ceases.
+E|ai|15|5|The battle of Ai|Ang gubat sa Ai|about 1406 BC|Joshua 7:2-5; Joshua 8:1-29|jericho ai|j|After Achan's sin is judged, Israel takes Ai, beside Beth-aven, on the east side of Bethel.
+E|long-day|ai|5|The sun stands still at Gibeon|Mihunong ang adlaw sa Gibeon|about 1406 BC|Joshua 9:3-17; Joshua 10:1-27|gilgal gibeon bethhoron azekah makkedah|j|Joshua marches up all night from Gilgal to save Gibeon and chases five kings by Beth-horon to Azekah and Makkedah.
+E|south-campaign|long-day|5|Joshua takes the south|Gikuha ni Josue ang habagatan|about 1405 BC|Joshua 10:28-43|makkedah libnah lachish eglon hebron debir gilgal|j|Joshua takes the cities of the south in turn and returns to Gilgal.
+E|north-campaign|south-campaign|5|Joshua takes Hazor|Gikuha ni Josue ang Hazor|about 1404 BC|Joshua 11:1-14|gilgal hazor|j|The northern kings gather at the waters of Merom. Joshua smites them and burns Hazor.
+E|refuge|north-campaign|5|The six cities of refuge|Ang unom ka siyudad nga dalangpanan|about 1399 BC|Joshua 20:1-9|kedesh shechem hebron bezer ramothgilead golan||Three cities west of Jordan and three east, where the manslayer may flee.
+E|ehud|16|6|Ehud delivers Israel|Si Ehud|time of the Judges|Judges 3:12-30|jericho gilgal||Eglon king of Moab holds the city of palm trees until Ehud slays him and Israel takes the fords of Jordan.
+E|deborah|ehud|6|Deborah and Barak|Si Deborah ug Barak|time of the Judges|Judges 4:4-16; Judges 5:19-21|bethel kedesh tabor megiddo||Barak goes down from mount Tabor and the river Kishon sweeps away Sisera's host.
+E|gideon|deborah|6|Gideon's three hundred|Si Gideon|time of the Judges|Judges 7:1-25; Judges 8:4-17|harod moreh succoth_j peniel|j|From the well of Harod Gideon scatters Midian by the hill of Moreh and pursues them over Jordan to Succoth and Penuel.
+E|jephthah|gideon|6|Jephthah delivers Gilead|Si Jephte|time of the Judges|Judges 11:1-33; Judges 12:1-6|gilead mizpah jordan_x||Jephthah leads Gilead against Ammon, and the Ephraimites are stopped at the passages of Jordan. His places in Gilead are not certain.
+E|samson|17|6|Samson and the Philistines|Si Samson|time of the Judges|Judges 13:2-25; Judges 14:1-19; Judges 16:1-31|zorah timnah ashkelon gaza||Samson is born at Zorah and his life ends in the house of Dagon at Gaza.
+E|danites|samson|6|The Danites move north|Mibalhin ang mga Danhon|time of the Judges|Judges 18:1-31|zorah dan|j|The tribe of Dan goes from Zorah to Laish and names it Dan.
+E|gibeah|danites|6|The war with Benjamin|Ang gubat batok sa Benjamin|time of the Judges|Judges 19:1-30; Judges 20:1-48|bethlehem jerusalem gibeah mizpah bethel||The wickedness at Gibeah brings the tribes together at Mizpeh and Bethel against Benjamin.
+E|samuel|18|6|The LORD calls Samuel|Gitawag sa Ginoo si Samuel|about 1090 BC|1 Samuel 1:19-28; 1 Samuel 3:1-21|ramah shiloh|j|Samuel is born at Ramah and hears the LORD's call at Shiloh.
+E|ark-taken|samuel|6|The ark is taken and sent back|Gikuha ang arka|about 1070 BC|1 Samuel 4:1-11; 1 Samuel 5:1-12; 1 Samuel 6:10-21; 1 Samuel 7:1-2|shiloh ebenezer ashdod gath ekron bethshemesh kirjath|j|The Philistines capture the ark, send it from city to city under God's hand, and return it to Beth-shemesh.
+E|saul-king|18|7|Saul is made king|Gihimong hari si Saul|about 1050 BC|1 Samuel 9:1-27; 1 Samuel 10:17-27; 1 Samuel 11:1-15|gibeah ramah mizpah jabesh gilgal||Samuel anoints Saul, he is chosen at Mizpeh, saves Jabesh-gilead and the kingdom is renewed at Gilgal.
+E|michmash|saul-king|7|Jonathan at Michmash|Si Jonathan sa Michmash|about 1045 BC|1 Samuel 13:2-7; 1 Samuel 14:1-23|gibeah michmash||Jonathan and his armourbearer climb to the Philistine garrison and the LORD saves Israel.
+E|david-anointed|michmash|7|Samuel anoints David|Gidihogan ni Samuel si David|about 1025 BC|1 Samuel 16:1-13|ramah bethlehem|j|Samuel goes to Bethlehem and anoints the youngest son of Jesse.
+E|david-flees|19|7|David flees from Saul|Mikalagiw si David kang Saul|about 1020 BC|1 Samuel 19:18; 1 Samuel 21:1-10; 1 Samuel 22:1; 1 Samuel 23:1-14; 1 Samuel 24:1; 1 Samuel 27:1-6|gibeah ramah gath adullam keilah ziph engedi ziklag|j|David goes from refuge to refuge. Nob, where the priests were, is not placed.
+E|saul-dies|david-flees|7|Saul and Jonathan die on Gilboa|Namatay si Saul|about 1010 BC|1 Samuel 28:4-8; 1 Samuel 31:1-13|shunem endor gilboa bethshan jabesh||The Philistines camp at Shunem; Saul falls on mount Gilboa and men of Jabesh-gilead recover the bodies from Beth-shan.
+E|david-hebron|saul-dies|7|David is king in Hebron|Hari si David sa Hebron|about 1010 BC|2 Samuel 2:1-17; 2 Samuel 4:1-12|ziklag hebron gibeon mahanaim||David reigns in Hebron while Ish-bosheth reigns at Mahanaim; their men fight at the pool of Gibeon.
+E|ark-up|20|7|The ark is brought to Jerusalem|Gidala ang arka sa Jerusalem|about 1003 BC|2 Samuel 6:1-19; 1 Chronicles 13:5-14|kirjath jerusalem|j|David brings the ark of God into the city of David.
+E|david-wars|ark-up|7|David's victories|Ang mga kadaugan ni David|about 1000 BC|2 Samuel 8:1-14; 2 Samuel 10:6-19|jerusalem zobah damascus moab sela||David subdues Philistia, Moab, Zobah, Syria of Damascus and Edom. The border places named here are general.
+E|rabbah|david-wars|7|The siege of Rabbah|Ang paglibot sa Rabbah|about 995 BC|2 Samuel 11:1; 2 Samuel 12:26-31|jerusalem rabbah||David stays in Jerusalem while the army besieges Rabbah, and there he sins; Rabbah is later taken.
+E|david-absalom|rabbah|7|David flees from Absalom|Mikalagiw si David kang Absalom|about 975 BC|2 Samuel 15:13-37; 2 Samuel 16:5; 2 Samuel 17:22-24|jerusalem olivet jordan_x mahanaim|j over=2:west>east:David crosses over Jordan|David leaves Jerusalem by mount Olivet, passes over Jordan by night and comes to Mahanaim.
+E|david-returns|david-absalom|7|David comes back over Jordan|Mibalik si David|about 975 BC|2 Samuel 19:15-18; 2 Samuel 19:40|mahanaim jordan_x gilgal jerusalem|j over=1:east>west:The king goes over Jordan|Judah meets the king at Jordan and brings him by Gilgal to Jerusalem. The ford used is not named.
+E|sheba-revolt|david-returns|7|Sheba's revolt|Ang pag-alsa ni Sheba|about 975 BC|2 Samuel 20:1-22|gilgal jerusalem abelbeth|j|Joab follows Sheba to Abel of Beth-maachah in the far north.
+E|census|sheba-revolt|7|The census and the threshing floor|Ang giukanan ni Arauna|about 970 BC|2 Samuel 24:1-25; 2 Chronicles 3:1|jerusalem moriah|j|David numbers the people and builds an altar at the threshing floor of Araunah, where the temple will stand.
+E|solomon-gibeon|21|7|Solomon asks for wisdom at Gibeon|Nangayo si Solomon og kaalam|about 970 BC|1 Kings 3:4-15|jerusalem gibeon jerusalem|j|The LORD appears to Solomon in a dream at Gibeon.
+E|sheba|solomon-gibeon|7|Ships of Ophir and the queen of Sheba|Ang rayna sa Sheba|about 950 BC|1 Kings 9:26-28; 1 Kings 10:1-13|eziongeber sheba jerusalem||Solomon builds ships at Ezion-geber and the queen of Sheba comes to hear his wisdom. Ophir is not identified.
+E|shishak|22|8|Shishak comes against Jerusalem|Misulong si Shishak|about 925 BC|1 Kings 14:25-28; 2 Chronicles 12:2-9|Egypt jerusalem|j|The king of Egypt takes away the treasures of the house of the LORD.
+E|omri|shishak|8|Omri builds Samaria|Gitukod ni Omri ang Samaria|about 880 BC|1 Kings 16:15-24|tirzah samaria|j|The capital of Israel moves from Tirzah to Samaria.
+E|elijah-drought|omri|8|Elijah at Cherith and Zarephath|Si Elias sa Cherith ug Zarephath|about 860 BC|1 Kings 17:1-24|cherith zarephath|j|God feeds Elijah by ravens at the brook Cherith and by a widow at Zarephath.
+E|elijah-horeb|23|8|Elijah goes to Horeb|Si Elias ngadto sa Horeb|about 855 BC|1 Kings 19:1-21|jezreel beersheba sinai abelmeholah|j|Elijah flees from Jezebel to Horeb, the mount of God, and returns to call Elisha.
+E|naboth|elijah-horeb|8|Naboth's vineyard and Ahab's death|Ang ubasan ni Naboth|about 853 BC|1 Kings 21:1-19; 1 Kings 22:29-38|jezreel samaria ramothgilead samaria||Ahab takes the vineyard in Jezreel and dies from the battle at Ramoth-gilead.
+C|elijah-jordan|naboth
+E|moab-rebels|elijah-jordan|8|Water in the valley: Moab rebels|Misukol ang Moab|about 848 BC|2 Kings 3:4-27|samaria jerusalem kirhareseth||Three kings go by the wilderness of Edom against Moab, and God fills the valley with water.
+E|elisha|moab-rebels|8|Elisha's miracles|Ang mga milagro ni Eliseo|about 845 BC|2 Kings 4:8-37; 2 Kings 6:13-23|carmel shunem dothan samaria||Elisha raises the Shunammite's son and leads the Syrians from Dothan to Samaria.
+E|naaman|elisha|8|Naaman washes in Jordan|Si Naaman|about 845 BC|2 Kings 5:1-14|damascus samaria jordan_x|j|The captain of the host of Syria comes to Israel and is cleansed in the Jordan. The place where he washed is not named.
+E|jehu|naaman|8|Jehu's anointing|Si Jehu|about 841 BC|2 Kings 9:1-37; 2 Kings 10:1-17|ramothgilead jezreel samaria|j|Jehu drives from Ramoth-gilead to Jezreel and ends the house of Ahab.
+E|prophet-homes|24|8|Where some prophets came from|Gigikanan sa mga manalagna|800 to 600 BC|2 Kings 14:25; Amos 1:1; Micah 1:1; Jeremiah 1:1|gathhepher tekoa moresheth anathoth||Jonah was of Gath-hepher, Amos among the herdmen of Tekoa, Micah the Morasthite, and Jeremiah of Anathoth.
+E|ahaz|prophet-homes|8|Syria and Israel against Ahaz|Ang gubat batok kang Ahaz|about 735 BC|2 Kings 16:5-10; Isaiah 7:1-9|elath jerusalem damascus||Jerusalem is besieged, Elath is lost, and Ahaz goes to Damascus to meet the king of Assyria.
+E|tiglath|ahaz|8|Assyria takes Galilee and Gilead|Gikuha sa Asiria ang Galilea|about 733 BC|2 Kings 15:29; 1 Chronicles 5:26|abelbeth kedesh hazor gilead nineveh||Tiglath-pileser takes the north and the land east of Jordan and carries the people to Assyria.
+E|nations|26|8|Prophecies about the nations|Mga panagna bahin sa mga nasod|750 to 580 BC|Isaiah 13:1; Isaiah 15:1; Isaiah 17:1; Isaiah 19:1; Isaiah 23:1; Amos 1:3-15; Obadiah 1:1-4|babylon moab damascus Egypt tyre gaza rabbah sela||The prophets speak the word of the LORD about the lands around Israel.
+E|josiah|nations|8|Josiah dies at Megiddo|Namatay si Josias sa Megiddo|609 BC|2 Kings 23:29-34; 2 Chronicles 35:20-24|jerusalem megiddo riblah Egypt||Josiah meets Pharaoh-nechoh at Megiddo and dies; Jehoahaz is bound at Riblah and taken to Egypt.
+E|carchemish|josiah|8|The battle of Carchemish|Ang gubat sa Carchemish|605 BC|Jeremiah 46:1-12; 2 Kings 24:7|Egypt carchemish babylon||Nebuchadrezzar smites the army of Egypt by the river Euphrates.
+E|gedaliah|27|9|Gedaliah, and the flight to Egypt|Si Gedalias ug ang pagkalagiw|586 BC|2 Kings 25:22-26; Jeremiah 40:6; Jeremiah 41:1-3; Jeremiah 43:5-7|mizpah tahpanhes|j|After Gedaliah is slain at Mizpah the remnant go down to Egypt and take Jeremiah to Tahpanhes.
+E|zedekiah|gedaliah|9|Zedekiah is taken to Riblah|Gidala si Zedekias sa Riblah|586 BC|2 Kings 25:4-7; Jeremiah 39:4-7|jerusalem jericho riblah babylon|j|The king flees toward the plain, is taken near Jericho, judged at Riblah and carried to Babylon.
+E|tel-abib|28|9|Ezekiel at Tel-abib|Si Ezekiel sa Tel-abib|593 BC|Ezekiel 3:15; Ezekiel 8:1-3|nippur||Ezekiel sits among the captives at Tel-abib by the river of Chebar. The place is not certain.
+E|furnace|29|9|The fiery furnace in the plain of Dura|Ang hudno sa kalayo|about 590 BC|Daniel 3:1-30|babylon||The image is set up in the plain of Dura in the province of Babylon.
+E|daniel-shushan|furnace|9|Daniel's vision at Shushan|Ang panan-awon ni Daniel sa Shushan|about 550 BC|Daniel 8:1-2|susa||Daniel sees himself in vision at Shushan by the river of Ulai.
+E|ezra|31|10|Ezra goes to Jerusalem|Miadto si Ezra sa Jerusalem|458 BC|Ezra 7:6-10; Ezra 8:15-32|babylon jerusalem|j|Ezra gathers the people by the river of Ahava and brings them safely to Jerusalem. Ahava is not placed.
+E|gabriel|32|12|The angel's messages to Zacharias and Mary|Ang mga balita sa anghel|about 5 BC|Luke 1:5-45|jerusalem nazareth||Gabriel speaks to Zacharias in the temple and to Mary at Nazareth. Elisabeth's city in the hill country of Juda is not named.
+E|presented|33|12|The child is presented at the temple|Gidala ang bata sa templo|about 4 BC|Luke 2:21-39|bethlehem jerusalem nazareth||Simeon and Anna see the Lord's Christ.
+E|wise-men|presented|12|The wise men come|Miabot ang mga maalamon|about 4 BC|Matthew 2:1-12|jerusalem bethlehem|j|Wise men from the east come to Jerusalem and follow the star to Bethlehem. Their country is not named.
+E|john-preaches|35|12|John preaches in the wilderness|Nagwali si Juan sa kamingawan|about AD 26|Matthew 3:1-12; John 1:28; John 3:23|judaea_w jordan jerusalem||John preaches in the wilderness of Judaea and baptizes. Bethabara and Aenon near Salim are not certain and are not placed.
+E|temptation|36|12|The temptation in the wilderness|Ang pagtintal sa kamingawan|about AD 26|Matthew 4:1-11; Luke 4:1-13|jordan judaea_w jerusalem|j|The Spirit leads Jesus into the wilderness. The order of the temptations differs between Matthew and Luke.
+E|first-disciples|temptation|12|The first disciples and the first miracle|Ang unang mga tinun-an|about AD 27|John 1:35-51; John 2:1-12|jordan cana capernaum|j|Jesus calls disciples, turns water into wine at Cana, and goes down to Capernaum.
+E|first-passover|first-disciples|12|The temple cleansed and Nicodemus|Si Nicodemo|about AD 27|John 2:13-23; John 3:1-21|capernaum jerusalem|j|At the passover Jesus drives the merchants from the temple and teaches Nicodemus.
+E|nazareth-rejects|38|12|Nazareth rejects Jesus|Gisalikway siya sa Nazareth|about AD 28|Luke 4:16-31|nazareth capernaum|j|He reads in the synagogue at Nazareth and comes down to Capernaum.
+E|capernaum-work|nazareth-rejects|12|Fishers of men by the Sea of Galilee|Mga mamamasol og tawo|about AD 28|Matthew 4:18-25; Matthew 8:5-17|capernaum nazareth cana||Jesus calls fishermen, heals many, and goes about all Galilee. The mount of the sermon is not named.
+E|nain|capernaum-work|12|The widow's son at Nain|Ang anak sa balo sa Nain|about AD 28|Luke 7:11-17|capernaum nain|j|Jesus raises the only son of a widow.
+E|storm|nain|12|Over the lake to the Gadarenes|Tabok sa lanaw|about AD 28|Mark 4:35-41; Mark 5:1-21|capernaum sea_x gergesa capernaum|j over=1:west>east:They cross the lake by ship|Jesus stills the storm, delivers the man with the legion, and passes over again.
+E|five-thousand|storm|12|The five thousand, and walking on the sea|Ang lima ka libo|about AD 29|Luke 9:10-17; Mark 6:45-53; John 6:16-24|bethsaida gennesaret capernaum|j|Jesus feeds the multitude near Bethsaida and comes to his disciples walking on the sea.
+E|tyre-sidon|five-thousand|12|Tyre, Sidon and Decapolis|Tiro, Sidon ug Decapolis|about AD 29|Mark 7:24-37; Mark 8:1-10|capernaum tyre sidon decapolis|j|Jesus helps the Syrophenician woman and heals a deaf man in Decapolis.
+E|blind-bethsaida|tyre-sidon|12|The blind man of Bethsaida|Ang buta sa Bethsaida|about AD 29|Mark 8:10-26|magdala bethsaida|j|Jesus comes by ship to the parts of Dalmanutha and then heals at Bethsaida. Dalmanutha is not certain.
+E|to-jerusalem|blind-bethsaida|12|He sets his face toward Jerusalem|Paingon sa Jerusalem|about AD 29|Luke 9:51-56; Luke 10:30-37; John 10:22-42; John 11:54|capernaum samaria jericho jerusalem ephraim||The last journeys pass Samaria, the Jericho road, Jerusalem, beyond Jordan and Ephraim. Their exact order and roads are not given.
+E|jerusalem-signs|to-jerusalem|12|Healings in Jerusalem|Mga pag-ayo sa Jerusalem|about AD 28 to 29|John 5:1-9; John 7:14; John 9:1-11|jerusalem||At the pool of Bethesda and the pool of Siloam, and teaching in the temple at the feasts.
+E|jericho-road|39|12|Bartimaeus and Zacchaeus at Jericho|Sa Jerico|about AD 30|Luke 18:35-43; Luke 19:1-10; Mark 10:46-52|jericho||Jesus gives sight to the blind and salvation comes to the house of Zacchaeus.
+E|triumphal-entry|jericho-road|12|The entry into Jerusalem|Ang pagsulod sa Jerusalem|about AD 30|Matthew 21:1-11; Luke 19:28-44|jericho bethany bethphage olivet jerusalem|j|The King comes to Jerusalem riding upon an ass.
+E|arrest|triumphal-entry|12|The last supper, Gethsemane and the trial|Gethsemane ug ang paghukom|about AD 30|Matthew 26:17-57; John 18:1-28|jerusalem gethsemane jerusalem|j|After the passover Jesus prays in Gethsemane and is led to the high priest and to Pilate.
+E|emmaus|40|12|The road to Emmaus|Ang dalan sa Emmaus|about AD 30|Luke 24:13-35|jerusalem emmaus jerusalem|j|The risen Lord walks with two disciples. Emmaus is not certain.
+E|galilee-after|emmaus|12|The risen Lord in Galilee|Sa Galilea human nabanhaw|about AD 30|Matthew 28:16-20; John 21:1-14|jerusalem capernaum|j|He shows himself at the sea of Tiberias and on a mountain in Galilee.
+E|early-church|42|13|Peter, John and Stephen in Jerusalem|Si Pedro, Juan ug Esteban|about AD 30 to 34|Acts 3:1-11; Acts 4:1-22; Acts 6:8-15; Acts 7:54-60|jerusalem||The lame man is healed, the apostles are examined, and Stephen is stoned.
+E|philip|early-church|13|Philip in Samaria and the Ethiopian|Si Felipe ug ang Etiopiahanon|about AD 34|Acts 8:4-40|jerusalem samaria gaza ashdod caesarea|j|Philip preaches in Samaria, meets the man of Ethiopia on the way to Gaza, and passes through Azotus to Caesarea.
+E|saul-leaves|43|13|Saul goes to Arabia and to Tarsus|Si Saulo ngadto sa Tarsus|about AD 37|Acts 9:23-30; Galatians 1:17-21|damascus jerusalem caesarea tarsus|j|Saul escapes Damascus, visits Jerusalem and is sent to Tarsus. His time in Arabia is not placed.
+E|peter-lydda|saul-leaves|13|Peter at Lydda and Joppa|Si Pedro sa Lydda ug Joppa|about AD 39|Acts 9:32-43|jerusalem lydda joppa|j|Peter heals Aeneas and raises Tabitha.
+E|antioch-church|44|13|The disciples are called Christians|Gitawag silang mga Kristohanon|about AD 43|Acts 11:19-30|jerusalem cyprus cyrene antioch tarsus||Believers scattered from Jerusalem preach as far as Cyprus and Antioch; Barnabas brings Saul from Tarsus.
+E|peter-prison|antioch-church|13|Peter is delivered from prison|Giluwas si Pedro gikan sa bilanggoan|about AD 44|Acts 12:1-19|jerusalem caesarea|j|The angel brings Peter out, and Herod goes down to Caesarea.
+E|council|45|13|The council at Jerusalem|Ang tigom sa Jerusalem|about AD 49|Acts 15:1-35|antioch jerusalem antioch|j|The apostles and elders declare that the Gentiles are saved through the grace of the Lord Jesus Christ.
+E|paul-arrest|47|13|Paul is arrested and sent to Caesarea|Gidakop si Pablo|about AD 57 to 59|Acts 21:27-40; Acts 23:23-35; Acts 24:1-27; Acts 25:1-12; Acts 26:1-32|jerusalem antipatris caesarea|j|Paul is taken in the temple, brought by night by Antipatris to Caesarea, and held there two years before he appeals to Caesar.
+E|paul-letters|48|13|Churches that received Paul's letters|Mga iglesia nga gisulatan ni Pablo|AD 50 to 64|Romans 1:7; 1 Corinthians 1:2; Galatians 1:2; Ephesians 1:1; Philippians 1:1; Colossians 1:2; 1 Thessalonians 1:1|rome corinth galatia ephesus philippi colossae thessalonica||These are the places of the churches written to, not a journey.
+E|paul-later|paul-letters|13|Places in Paul's later letters|Mga dapit sa ulahing sulat ni Pablo|about AD 63 to 67|1 Timothy 1:3; 2 Timothy 4:10-20; Titus 1:5; Titus 3:12|ephesus macedonia troas miletus corinth crete nicopolis rome||The letters to Timothy and Titus name these places. Their order is not certain, so no route is drawn.
+E|peter-strangers|paul-later|13|Peter writes to the strangers scattered|Sulat ni Pedro|about AD 64|1 Peter 1:1; 1 Peter 5:13|pontus galatia cappadocia asia bithynia babylon||Peter names the lands of those he writes to and sends a greeting from Babylon.
