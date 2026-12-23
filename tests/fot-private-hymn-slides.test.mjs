@@ -53,8 +53,12 @@ test('special chorus instructions are retained without automatic rearrangement',
 test('private hymns are presented only through the Control Center, on the operator click',()=>{
  const app=read('js/fot-hymnal-app.js'),control=read('js/fot-control-center.js');
  assert.doesNotMatch(app,/presentDeck|Present Hymn/);
- assert.match(app,/vault\.lock\('leave'\)/);
- assert.match(control,/FOTShow\.dropPrivate\(\)/);
+ // Owner, 2026-12-23: moving between pages keeps the imported hymns; Lock or closing the app clears them.
+ assert.doesNotMatch(app+control,/vault\??\.lock\('leave'\)/);
+ assert.match(app,/vault\.lock\('user'\)/);
+ assert.match(read('js/fot-show.js'),/FOTHymnVault\.subscribe\(reason => \{ if \(reason !== 'unlock'\) dropPrivate\(\); \}\)/);
+ assert.match(read('js/main.js'),/presenting\(\) \|\| holdingHymns\(\)/);
+ assert.doesNotMatch(control,/Choose encrypted|Import hymn JSON|type: 'password'/,'Presentation has no import of its own');
  const before=read('index.html').split('<template id="later">')[0];
  assert.doesNotMatch(before,/fot-private-hymn-slides/);
 });

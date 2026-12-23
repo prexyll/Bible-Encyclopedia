@@ -64,6 +64,7 @@ body[data-view=control] #view{overflow:hidden}
 .fot-combo-list div{padding:4px 10px;cursor:pointer;white-space:nowrap}
 .fot-combo-list [aria-selected=true]{background:var(--p2)}
 .fot-library-body[data-tab=text]>textarea{flex:1;min-height:60px;resize:none}
+.fot-office{flex-wrap:wrap}.fot-row.fot-office>button{flex:1 1 40%;white-space:normal}
 .fot-manual{flex:none}
 .fot-manual :is(input,textarea,select){margin:2px 0}
 .fot-manual textarea{width:100%}

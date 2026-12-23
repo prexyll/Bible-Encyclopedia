@@ -35,13 +35,15 @@ function waitForFiles() {
 let updateReady = false, lastTouch = 0;
 const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false;
 const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
+// A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
+const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.unlocked;
 function refreshIfReady(newPage) {
-  if (!updateReady || presenting() || !(newPage || document.hidden || !reading())) return false;
+  if (!updateReady || presenting() || holdingHymns() || !(newPage || document.hidden || !reading())) return false;
   updateReady = false; location.reload(); return true;
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v199';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v200';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });

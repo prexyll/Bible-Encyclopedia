@@ -8,7 +8,8 @@ test('online password unlock loads only encrypted package on demand',()=>{
  assert.match(vault,/FOTHymnCrypto\.decrypt\(envelope, password\)/);
  assert.match(vault,/if \(file\) \{/);
  assert.match(vault,/size !== 254/);
- assert.match(vault,/visibilityState === 'hidden'\) lock\('hidden'\)/);
+ // Owner, 2026-12-23: the imported hymns last until the app is closed or Lock, not until the window is hidden.
+ assert.doesNotMatch(vault,/visibilitychange/);
  assert.match(vault,/'pagehide', \(\) => lock\('leave'\)/);
  assert.doesNotMatch(vault+app,/localStorage|sessionStorage|indexedDB/);
  assert.doesNotMatch(app+control,/fetch\(|FOTHymnCrypto/);

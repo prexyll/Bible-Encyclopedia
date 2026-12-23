@@ -12,7 +12,7 @@ function viewFOTHymnal(target) {
   const lockBar = el('div', 'fot-hymn-lock');
   const status = el('p', 'fot-hymn-status'); status.setAttribute('role', 'status');
   const stage = el('div');
-  const manual = el('a', '', 'To project a hymn, or create or import one, open Presentation → Content Library → Hymnal'); manual.href = '#/control';
+  const manual = el('a', '', 'To project a hymn, or create one by hand, open Presentation → Content Library → Hymnal'); manual.href = '#/control';
   page.append(el('h1', '', 'Hymnal'), el('p', 'hint', 'Hymns are shown in their original language and are never translated.'), tabs, lockBar, status, stage, manual);
   target.replaceChildren(page);
 
@@ -36,7 +36,7 @@ function viewFOTHymnal(target) {
       unlock.disabled = false;
     }, 'btn');
     password.onkeydown = e => { if (e.key === 'Enter') unlock.click(); };
-    lockBar.append(el('p', '', 'The Cebuano hymn words are private. Enter your password to open them for this session. You can use the published encrypted package or choose your own encrypted file. No password is uploaded.'), file, password, unlock);
+    lockBar.append(el('p', '', 'The Cebuano hymn words are private. Enter your password to open them until you close or reload the app. You can use the published encrypted package or choose your own encrypted file. No password is uploaded.'), file, password, unlock);
   }
 
   function render() {
@@ -45,7 +45,7 @@ function viewFOTHymnal(target) {
     for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
     lockBar.replaceChildren(); lockBar.hidden = tab !== 'ceb';
     if (tab === 'ceb' && !vault.unlocked) return unlockPanel();
-    if (tab === 'ceb') lockBar.append(button('Lock Cebuano', () => vault.lock('user'), 'btn'));
+    if (tab === 'ceb') lockBar.append(button('Lock / Clear Imported Hymns', () => vault.lock('user'), 'btn'));
     mounted = FOTHymnalView.mount(stage, tab === 'en' ? english : privateRecords(), { state: FOTHymnalMemory[tab] });
   }
   for (const [key, label] of [['en', 'English'], ['ceb', 'Cebuano / Bisaya']]) {
@@ -59,8 +59,8 @@ function viewFOTHymnal(target) {
       FOTHymnalMemory.ceb = {};
     }
     render();
-    say(reason === 'unlock' ? '254 Cebuano hymns unlocked for this session.' : reason === 'hidden' ? 'Cebuano hymns locked when this tab was hidden.' : 'Cebuano hymns locked.');
+    say(reason === 'unlock' ? '254 Cebuano hymns unlocked. Presentation can use them now.' : 'Cebuano hymns locked.');
   });
   render();
-  return () => { vault.lock('leave'); stop(); mounted?.dispose(); page.remove(); };
+  return () => { stop(); mounted?.dispose(); page.remove(); };
 }

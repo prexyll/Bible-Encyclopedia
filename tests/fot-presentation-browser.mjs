@@ -255,14 +255,16 @@ try {
   await run(`btn('Cebuano / Bisaya').click()`);
   assert.equal(requests, 0, 'the package is not fetched before unlock');
   await unlock('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-status').includes('Unlock failed'))`);
-  await unlock(pass); await run(`await until(() => btn('Lock Cebuano'))`);
+  await unlock(pass); await run(`await until(() => btn('Lock / Clear Imported Hymns'))`);
   await run(`q('.fot-hymn-row').click()`);
   assert.deepEqual(await run(`const p=q('.fot-hymn-part p'); return [p.textContent, getComputedStyle(p).whiteSpace, !!btn('Present Hymn')]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', false], 'Cebuano lines');
-  await run(`btn('Lock Cebuano').click(); await wait(300)`);
+  await run(`btn('Lock / Clear Imported Hymns').click(); await wait(300)`);
   assert.equal(await run(`return document.body.textContent.includes('PRIVATE-MARKER')`), false, 'locking removes the words');
   const hide = `Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'}); document.dispatchEvent(new Event('visibilitychange')); delete document.visibilityState;`;
+  // Hymns are imported in Hymnal only; Presentation reads the same collection (v200).
+  await unlock(pass); await run(`await until(() => btn('Lock / Clear Imported Hymns'))`);
   await run(`location.hash='#/control'; await until(() => q('.fot-cc')); localStorage.clear(); q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-lang select'),'ceb','change')`);
-  await unlock(pass); await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); q('[title="Next preview slide"]').click(); btn('Go Live').click()`);
+  await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); q('[title="Next preview slide"]').click(); btn('Go Live').click()`);
   for (const where of ['.fot-preview', '.fot-live-panel'])
     assert.deepEqual(await run(`const b=q('${where} .fot-body'); return [b.textContent, getComputedStyle(b).whiteSpace, getComputedStyle(b).textAlign]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', 'center'], 'Cebuano ' + where);
   // The separate projector window shows the same private lines, and loses them when the hymnal locks.
@@ -273,9 +275,10 @@ try {
   assert.deepEqual(await screen.eval(`(()=>{const b=document.querySelector('.fot-body'); return [b.textContent, getComputedStyle(b).whiteSpace, getComputedStyle(b).textAlign, /Schedule|Go Live/.test(document.body.innerText)]})()`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', 'center', false], 'Cebuano projector');
   assert.equal(await run(`return /PRIVATE-MARKER|Sulayan/.test(JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href)`), false, 'nothing private is stored');
   await run(`${hide} await wait(300)`);
-  assert.equal(await run(`return preview()`), '', 'hiding clears Preview');
+  assert.match(await run(`return preview()`), /PRIVATE-MARKER/, 'hiding the window keeps the imported hymns');
+  await run(`btn('Lock / Clear Imported Hymns').click(); await wait(300)`);
+  assert.equal(await run(`return preview()`), '', 'Lock clears Preview');
   assert.match(await run(`return text('.fot-item')`), /Cebuano hymn #1 \(locked\)/);
-  await unlock(pass); await run(`await until(() => btn('Lock Cebuano')); btn('Lock Cebuano').click(); await wait(300)`);
   assert.equal(await run(`return live()`), logo, 'Lock removes the private slide from Live');
   await browser.sleep(300);
   assert.equal(await screen.eval(`document.body.textContent.includes('PRIVATE-MARKER')`), false, 'Lock removes the words from the projector');

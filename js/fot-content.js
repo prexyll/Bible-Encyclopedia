@@ -167,6 +167,16 @@ const FOTContent = (() => {
           if (ref?.b && ref.c) slides.push(...await scripture(ref, lang));
         }
       }
+    } else if (request.type === 'text' && request.slides) {
+      // Slides imported from Word or Excel: each keeps its own title, lines and background.
+      for (const s of request.slides) {
+        const none = { text: '', status: 'original' };
+        const title = s.title ? await translated(s.title, lang, from, statuses) : none;
+        const body = s.body ? await translated(s.body, lang, from, statuses) : none;
+        const made = textSlides(title, { body }, lang, { body: s.body, from });
+        slides.push(...(s.background ? made.map(x => ({ ...x, background: { id: s.background } })) : made));
+      }
+      if (!slides.length) throw Error('This file has no slides.');
     } else if (request.type === 'text') {
       const title = request.title ? await translated(request.title, lang, from, statuses) : { text: '', status: 'original' };
       const body = await translated(request.body, lang, from, statuses);
@@ -174,7 +184,7 @@ const FOTContent = (() => {
       if (!slides.length) throw Error('Type the text to present.');
     } else if (request.type === 'hymn') {
       const hymn = request.hymn || ctx.hymn?.(request.collection, request.number);
-      if (!hymn) throw Error(request.collection === 'ceb' ? 'Unlock the Cebuano Hymnal to show this hymn.' : 'This hymn is not available.');
+      if (!hymn) throw Error(request.collection === 'ceb' ? 'Unlock the Cebuano hymns in Hymnal to show this hymn.' : 'This hymn is not available.');
       slides = hymnSlides(hymn, request.collection || hymn.language || 'en');
     } else if (request.type === 'photo' || request.type === 'media') {
       if (request.url) slides = [{ kind: 'youtube', heading: request.title, url: request.url, lang }];
@@ -188,7 +198,7 @@ const FOTContent = (() => {
     if (request.background) {
       const behind = await background(request.background, ctx);
       if (behind.missing) warning = 'The background photo is not stored on this computer any more. Classic Dark is used.';
-      slides = slides.map(s => ['photo', 'video', 'audio', 'youtube'].includes(s.kind) ? s : { ...s, background: behind });
+      slides = slides.map(s => ['photo', 'video', 'audio', 'youtube'].includes(s.kind) ? s : { ...s, background: s.background || behind });
     }
     return { slides, status: FOTTranslate.worst(statuses), warning };
   }

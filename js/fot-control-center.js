@@ -58,6 +58,15 @@ function fotCombo(label, options, onPick) {
   return { element: box, input, set(text) { input.value = text; }, value: () => input.value.trim() };
 }
 
+// Lock also forgets what this page remembered about a private hymn, even when the page is closed.
+if (typeof FOTHymnVault !== 'undefined') FOTHymnVault.subscribe(reason => {
+  if (reason === 'unlock') return;
+  const request = FOTControlMemory.preview?.request;
+  if (request?.type === 'hymn' && request.collection === 'ceb' && !request.hymn) FOTControlMemory.preview = null;
+  if (FOTControlMemory.hymns) FOTControlMemory.hymns.q = '';
+  if (typeof FOTHymnalMemory !== 'undefined') FOTHymnalMemory.ceb = {};
+});
+
 // The word index is kept while the app is open, so it is built only once.
 let fotIndex = null;
 const fotBibleIndex = () => fotIndex ||= FOTBibleSearch.create({ load: loadBook, books: BIBLE_BOOKS, parse: parseRef });
@@ -531,15 +540,45 @@ function viewFOTControlCenter(target) {
     if (again) open(again, data.sections);
   }
 
+  // Word and Excel slides. The reader is loaded only when one of these buttons is used.
+  async function office() { await loadLater(['office']); return FOTOffice; }
+  function template(kind) {
+    return async () => {
+      try {
+        const made = await office(), bytes = kind === 'docx' ? made.wordTemplate() : made.excelTemplate(FOTSlides.BACKGROUNDS);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.' + (kind === 'docx' ? 'wordprocessingml.document' : 'spreadsheetml.sheet') })), a = el('a');
+        a.href = url; a.download = 'fot-slides-template.' + kind; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        say('Template saved to your downloads.');
+      } catch (error) { say(error.message); }
+    };
+  }
+  function importer(kind, language) {
+    const input = field('input', kind === 'docx' ? 'Choose a Word file' : 'Choose an Excel file', { type: 'file', accept: '.' + kind, hidden: true });
+    input.onchange = async () => {
+      const file = input.files[0]; input.value = '';
+      if (!file) return;
+      say('Reading ' + file.name + '…');
+      try {
+        const slides = await (await office()).read(file, FOTSlides.BACKGROUNDS), name = file.name.replace(/\.[^.]+$/, '').slice(0, 80) || 'Imported slides';
+        // Only Preview changes here, as with every other content.
+        await show({ type: 'text', title: name, from: language.value, slides }, name, { message: `${slides.length} slide${slides.length === 1 ? '' : 's'} from ${file.name}. Check Preview, then Add to Schedule or Go Live.` });
+      } catch (error) { say('Import failed: ' + error.message); }
+    };
+    return [button(kind === 'docx' ? 'Import Word (.docx)' : 'Import Excel (.xlsx)', () => input.click()), input];
+  }
+
   function textTab(data) {
-    const memory = data || FOTControlMemory.text || {};
+    // An imported file keeps its own slides; the boxes are for typed text.
+    const memory = (data?.slides ? null : data) || FOTControlMemory.text || {};
     const title = field('input', 'Title (optional)', { value: memory.title || '', maxLength: 200 });
     const text = field('textarea', 'Type or paste the text to present', { value: memory.body || '' });
     const from = choose('Written in', [['en', 'Written in English'], ['tl', 'Written in Tagalog'], ['ceb', 'Written in Cebuano']], memory.from || 'en');
     const remember = () => { FOTControlMemory.text = { title: title.value, body: text.value, from: from.value }; };
     title.oninput = text.oninput = from.onchange = remember;
     const apply = () => { remember(); show({ type: 'text', ...FOTControlMemory.text }, title.value.trim() || text.value.trim().split('\n')[0].slice(0, 80)); };
-    body.append(row(title, from, button('Preview text', apply, 'fot-main-action')), text);
+    const files = el('div', 'fot-row fot-office');
+    files.append(button('Download Word Template (.docx)', template('docx')), button('Download Excel Template (.xlsx)', template('xlsx')), ...importer('docx', from), ...importer('xlsx', from));
+    body.append(row(title, from, button('Preview text', apply, 'fot-main-action')), text, files);
   }
 
   // Photos and videos are stored in this browser so a saved schedule can show them again.
@@ -598,38 +637,18 @@ function viewFOTControlCenter(target) {
     const left = el('div', 'fot-column'); left.append(search, results);
 
     if (collection === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano. Hymns are never translated.'));
+    // The Cebuano hymns are imported once, on the Hymnal page. This list reads the same collection.
     if (collection === 'ceb' && vault) {
-      if (vault.unlocked) tools.append(button('Lock Cebuano', () => vault.lock('user')));
-      else {
-        const file = field('input', 'Choose encrypted Cebuano hymnal', { type: 'file', accept: '.json,application/json' });
-        const password = field('input', 'Cebuano hymnal password', { type: 'password', autocomplete: 'off' });
-        const unlock = button('Unlock Cebuano', async () => {
-          const secret = password.value; password.value = ''; unlock.disabled = true;
-          try { await vault.unlock(file.files[0], secret); say('Cebuano hymns unlocked for this session.'); }
-          catch (error) { say('Unlock failed: ' + error.message); unlock.disabled = false; }
-        });
-        password.onkeydown = e => { if (e.key === 'Enter') unlock.click(); };
-        tools.append(el('p', 'fot-hint', 'Cebuano lyrics are private and need your password.'), file, row(password, unlock));
-      }
-    }
+      if (vault.unlocked) tools.append(button('Lock / Clear Imported Hymns', () => vault.lock('user')));
+      else tools.append(el('p', 'fot-hint', 'Cebuano lyrics are private. Import and unlock them in Hymnal; they then appear here.'),
+        button('Open Hymnal to unlock', () => { FOTHymnalMemory.tab = 'ceb'; location.hash = '#/hymnal'; }));
+    } else if (collection !== 'ceb' && vault?.unlocked) tools.append(button('Show imported Cebuano hymns', () => { lang.value = 'ceb'; lang.onchange(); }));
 
-    // Manual entry and JSON import (session only; kept from the earlier editor).
+    // Manual entry (session only; kept from the earlier editor).
     const manual = el('details', 'fot-manual'), title = field('input', 'Content title'), hymnLang = choose('Hymn language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Cebuano']], collection);
     const text = field('textarea', 'Manual content text', { rows: 3 });
-    manual.append(el('summary', '', 'Create a hymn manually or import JSON'), row(title, hymnLang), text);
+    manual.append(el('summary', '', 'Create a hymn manually'), row(title, hymnLang), text);
     const editor = FOTHymnEditor.mount(manual, { title, language: hymnLang, body: text });
-    const importJson = field('input', 'Import hymn JSON', { type: 'file', accept: '.json,application/json' }), imported = el('div', 'fot-results'), original = el('pre');
-    const source = el('details'); source.append(el('summary', '', 'Original imported JSON'), original);
-    importJson.onchange = async () => {
-      try {
-        const file = importJson.files[0]; if (!file) return;
-        if (file.size > 2 * 1024 * 1024) throw Error('JSON file exceeds 2 MB.');
-        const raw = await file.text(), list = FOTHymnEditor.importJSON(raw);
-        imported.replaceChildren(...list.map(h => button(h.title, () => editor.load(h), 'fot-result')));
-        editor.load(list[0]); original.textContent = raw;
-        say('Imported for this session. A legacy chorus is added once; repeat parts yourself where needed.');
-      } catch (error) { say(error.message); }
-    };
     const manualPreview = () => { try { const hymn = editor.read(); show({ type: 'hymn', collection: hymn.language, hymn: JSON.parse(JSON.stringify(hymn)) }, hymn.title); } catch (error) { say(error.message); } };
     manual.append(row(button('Preview this hymn', manualPreview, 'fot-main-action'),
       button('Export hymn JSON', () => {
@@ -637,7 +656,7 @@ function viewFOTControlCenter(target) {
           const url = URL.createObjectURL(new Blob([JSON.stringify(editor.read(), null, 2)], { type: 'application/json' })), a = el('a');
           a.href = url; a.download = 'hymn.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         } catch (error) { say(error.message); }
-      })), el('p', 'fot-hint', 'Import hymn JSON'), importJson, imported, source);
+      })));
     if (data?.hymn) { editor.load(data.hymn); manual.open = true; }
     tools.append(manual);
     body.append(left, tools);
@@ -673,9 +692,7 @@ function viewFOTControlCenter(target) {
   const stopVault = vault?.subscribe(reason => {
     if (reason !== 'unlock') {
       if (preview && isPrivate(preview.request)) clearPreview();
-      // Hiding the tab must not blank the congregation's screen; locking or leaving does.
-      if (reason !== 'hidden') FOTShow.dropPrivate();
-      say(reason === 'hidden' ? 'Cebuano hymns locked because this window was hidden. The Live slide stays.' : 'Cebuano hymns locked.');
+      say('Cebuano hymns locked.');
     }
     if (tab === 'hymn') renderTab();
     renderSchedule();
@@ -690,7 +707,6 @@ function viewFOTControlCenter(target) {
     ++building;
     document.removeEventListener('keydown', keys);
     stopShow(); stopVault?.();
-    if (vault?.unlocked) { vault.lock('leave'); FOTShow.dropPrivate(); }
     previewScreen.dispose(); liveScreen.dispose(); page.remove();
   };
 }

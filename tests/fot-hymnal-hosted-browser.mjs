@@ -37,7 +37,7 @@ try{
  await page.getByText('254 Cebuano hymns unlocked for this session.').waitFor();
  assert.equal(requested,1,'hosted encrypted package should load on demand');
  assert.equal(await page.locator('.fot-hymnal-results button').count(),266);
- await page.getByRole('button',{name:'Lock Cebuano',exact:true}).click();
+ await page.getByRole('button',{name:'Lock / Clear Imported Hymns',exact:true}).click();
  assert.equal(await page.locator('.fot-hymnal-results button').count(),12);
  await page.locator('input[type=password]').fill('incorrect password value');
  await page.getByRole('button',{name:'Unlock Cebuano',exact:true}).click();

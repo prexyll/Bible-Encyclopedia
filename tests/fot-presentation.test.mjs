@@ -205,3 +205,13 @@ test('hymn lyric lines, labels and sung order survive every slide adapter', asyn
   assert.match(read('css/fot-stage.css'), /\.fot-body\{[^}]*white-space:pre-wrap/);
   assert.match(read('css/fot-stage.css'), /\.fot-canvas\{[^}]*text-align:center/);
 });
+
+test('imported slides keep their titles, lines and backgrounds, and survive the schedule', async () => {
+  const { FOTContent, FOTShow } = app();
+  const data = { type: 'text', title: 'Deck', from: 'en', slides: [{ title: 'One', body: 'line a\nline b' }, { title: 'Two', body: '', background: 'olive' }] };
+  const built = await FOTContent.build({ ...data, background: { id: 'sky' } }, 'en');
+  assert.deepEqual(JSON.parse(JSON.stringify(built.slides.map(s => [s.heading, s.body, s.background.id]))), [['One', 'line a\nline b', 'sky'], ['Two', '', 'olive']]);
+  FOTShow.add({ type: 'text', language: 'en', title: 'Deck', data });
+  const saved = FOTShow.exportText();
+  assert.deepEqual(JSON.parse(saved).items.at(-1).data.slides, data.slides);
+});

@@ -13,6 +13,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/fot-slides.js','js/fot-translate.js','js/fot-content.js','js/fot-hymn-vault.js','js/fot-show.js','js/fot-bible-search.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json',
   // Owner request 2026-12-22: source links became plain text.
   'js/survey.js','js/trail.js',
+  // v200 (owner request 2026-12-23): Word and Excel slides for Presentation, loaded only on use.
+  'js/fot-office.js',
   // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.
   'db/curriculum.txt','data/curriculum-lessons.js','js/curriculum.js',
   // v191 (owner request 2026-12-22): teaching drawings, and diagrams on slides.

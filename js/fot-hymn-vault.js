@@ -1,5 +1,6 @@
-// The one holder of unlocked Cebuano hymns. Decrypted records live in memory only:
-// nothing here writes to storage, the address bar or a log. A new password is needed after every lock.
+// The one holder of unlocked Cebuano hymns, shared by Hymnal and Presentation. Decrypted records live in memory only:
+// nothing here writes to storage, the address bar or a log. They last until the app is closed or reloaded, or until
+// Lock / Clear Imported Hymns (owner, 2026-12-23: moving between pages or hiding the window keeps them).
 const FOTHymnVault = (() => {
   let records = [], revision = 0;
   const listeners = new Set();
@@ -31,17 +32,14 @@ const FOTHymnVault = (() => {
     tell('unlock');
     return true;
   }
-  // reason: 'user' | 'hidden' | 'leave'
+  // reason: 'user' | 'leave'
   function lock(reason = 'user') {
     ++revision;
     const had = records.length > 0;
     records = [];
     if (had) tell(reason);
   }
-  if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') lock('hidden'); });
-    window.addEventListener('pagehide', () => lock('leave'));
-  }
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => lock('leave'));
   return Object.freeze({
     unlock, lock,
     get unlocked() { return records.length > 0; },
