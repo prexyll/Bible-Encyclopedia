@@ -94,6 +94,26 @@ test('the wilderness journey lists all 42 camps of Numbers 33 in order, placing 
   for (const s of WILD.stages) checkRefs(s.r, s.id);
 });
 
+test('the voyage to Rome keeps the order of Acts 27 and 28, and Jonah claims no unknown place', () => {
+  const rome = STUDY.patch['48'];
+  assert.deepEqual(rome.p, ['caesarea', 'sidon', 'myra', 'cnidus', 'salmone', 'fairhavens', 'clauda', 'melita_i', 'syracuse', 'rhegium', 'puteoli', 'appii', 'taverns', 'rome']);
+  assert.equal(rome.v.length, rome.p.length);
+  const order = rome.v.map(v => { const m = v.match(/^Acts (\d+):(\d+)/); return +m[1] * 100 + +m[2]; });
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  for (const v of rome.v) checkRefs(v, 'rome');
+  assert.deepEqual(STUDY.patch['24'].p, ['joppa', 'nineveh']);
+  assert.ok(!Object.values(STUDY.places).some(p => /tarshish|fish/i.test(p.n)));
+});
+
+test("Saul's early travels follow Acts and Galatians without marking the place of the encounter", () => {
+  const e = STUDY.events.find(x => x.id === 'saul-leaves');
+  assert.deepEqual(e.p, ['damascus', 'arabia', 'damascus', 'jerusalem', 'caesarea', 'tarsus', 'antioch']);
+  assert.equal(e.v.length, e.p.length);
+  for (const v of [...e.v, ...STUDY.patch['43'].v]) checkRefs(v, 'saul');
+  assert.equal(STUDY.places.arabia.sure, 'region');
+  assert.ok(!STUDY.patch['43'].p, 'the encounter adds no new place to the road');
+});
+
 test('the study files stay small and load only with the map', () => {
   assert.ok(!/<script src="data\/map-/.test(read('index.html').split('<template id="later">')[0]));
 });

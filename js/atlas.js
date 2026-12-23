@@ -39,6 +39,7 @@ const Atlas = (() => {
     .mfind button{display:block;width:100%;text-align:left;margin:2px 0}
     .mstops{padding-left:0;list-style:none}.mstops li{margin:6px 0;font-size:.95rem}.mstops small{display:block;color:var(--mut)}
     .mstops button{all:unset;cursor:pointer;text-decoration:underline}
+    #mtop .mlab.dense .mo{font-size:11.5px;stroke-width:3px}
     body.teaching #mtop .mlab .mo{font-size:17px}body.teaching #mtop .mlab .mn{font-size:14px}body.teaching #mtop text.aregion{font-size:15px}`;
   let styled = false;
   const addStyle = () => { if (styled) return; styled = true; const s = document.createElement('style'); s.textContent = css; document.head.append(s); };
@@ -90,9 +91,9 @@ const Atlas = (() => {
         return `<li><b>${c.n}.</b> ${p ? `<button data-p="${at++}">${esc_(c.name)}</button>` : esc_(c.name)} <small>${p ? SURE[p.sure] : 'Not identified: not on the map'} · ${refLinks(ref)}${c.note ? ` · ${linkify(c.note)}` : ''}</small></li>`;
       }).join('')}</ol><p class="hint">A dashed line shows only the order of the camps. It is not the road they walked.</p>`;
     },
-    about: e => (e.over || []).map((c, i) => `<p><button class="btn" data-over="${i}">Show the crossing close up</button></p><p class="malso">The straight line from the ${c.from} to the ${c.to} is an illustration. Scripture does not mark the exact spot.</p>`).join('') +
+    about: e => [...(e.toward ? [e.toward.label, e.toward.note] : []), ...(e.notes || []).map(n => n.text)].map(t => `<p class="malso">On the map: ${esc_(t)}.</p>`).join('') + (e.over || []).map((c, i) => `<p><button class="btn" data-over="${i}">Show the crossing close up</button></p><p class="malso">The straight line from the ${c.from} to the ${c.to} is an illustration. Scripture does not mark the exact spot.</p>`).join('') +
       (e.side || []).map(id => { const p = mapPlace(id); return `<p class="malso">Also in this account: ${esc_(p.n)}, ${esc_(p.near)} (${SURE[p.sure].toLowerCase()}).</p>`; }).join('') +
-      (e.more ? `<p><a class="btn" href="${e.more[0]}">${esc_(e.more[1])}</a></p>` : ''),
+      (e.more || []).map(([href, text]) => `<p><a class="btn" href="${href}">${esc_(text)}</a></p>`).join(''),
     over: (e, X, Y) => (e.over || []).map(c => ({ ...c, a: [X(c.a[0]), Y(c.a[1])], b: [X(c.b[0]), Y(c.b[1])] })),
     // The dry way across: both banks, the direction of travel, and for the Jordan the ark and the waters held upstream.
     crossing(c, boxes, free, inside) {
@@ -113,6 +114,28 @@ const Atlas = (() => {
       if (L > 110) { note(c.from, x1, y1 + 24); note(c.to, x2, y2 + 24); }
       note(c.label, mx, my + 42) || note(c.label, mx, my + 60);
       return out + '</g>';
+    },
+    // Words about what happened on the way, and the direction of a voyage whose end is not known.
+    marks(e, P, X, Y, free, inside, boxes) {
+      let out = '';
+      const note = (text, x, y) => {
+        const w = text.length * 7.2;
+        for (const [dx, dy] of [[0, 0], [w / 2, 0], [-w / 2, 0], [0, 18], [0, -44], [w / 2, -44], [-w / 2, -44], [0, 36], [0, -66], [0, 58]]) {
+          const q = [x + dx - w / 2, y + dy - 12, x + dx + w / 2, y + dy + 4];
+          if (!inside(q) || !free(q)) continue;
+          boxes.push(q); out += `<text class="mnote" x="${x + dx}" y="${y + dy}" text-anchor="middle">${esc_(text)}</text>`; return;
+        }
+      };
+      if (e.toward) {
+        const t = e.toward, a = P[t.from], x = X(t.to[0]), y = Y(t.to[1]), d = `M${a.px},${a.py} L${x},${y}`;
+        out += `<path class="mcase" d="${d}"/><path class="mway unsure" marker-end="url(#marr)" d="${d}"/>`;
+        note(t.label, x, y - 12); note(t.note, (a.px + x) / 2, (a.py + y) / 2 + 24);
+      }
+      for (const n of e.notes || []) {
+        const a = P[n.at ?? n.leg], b = n.at === undefined ? P[n.leg + 1] : a;
+        note(n.text, (a.px + b.px) / 2, (a.py + b.py) / 2 + 30);
+      }
+      return out;
     },
     close: (c, W, fly) => fly({ x: (c.a[0] + c.b[0]) / 2, y: mercY(c.a[1]), k: W * .5 / Math.abs(c.b[0] - c.a[0]) }),
     // Search by event, place, person or verse.

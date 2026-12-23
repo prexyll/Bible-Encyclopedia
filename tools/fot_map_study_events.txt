@@ -93,6 +93,14 @@ P|pithom|Pithom|Tell er-Retabah|others say Tell el-Maskhuta|Egypt|30.547|31.964|
 P|antipatris|Antipatris|Tel Afek||Israel|32.105|34.930|likely
 P|abelbeth|Abel of Beth-maachah|Tel Abel Beth Maacah||Israel|33.258|35.581|likely
 
+P|cnidus|Cnidus|near Datca|passed by, not visited|Turkey|36.686|27.375|sure
+P|salmone|Salmone|Cape Sideros|east end of Crete|Greece|35.316|26.312|sure
+P|clauda|Clauda|Gavdos|south of Crete|Greece|34.833|24.083|sure
+P|melita_i|Melita (Malta)|Malta|the island of the shipwreck|Malta|35.95|14.40|sure
+P|appii|Appii forum|Forum Appii|on the road to Rome|Italy|41.466|12.998|sure
+P|taverns|The three taverns|near Cisterna|on the road to Rome|Italy|41.562|12.874|sure
+P|arabia|Arabia|the lands south-east of Damascus|where he went is not told|Jordan|30.070|35.350|region
+
 # Events added by the audit.
 # E|id|follows|period|title|Cebuano title|year|references|places|flags|text
 E|table-of-nations|4|1|Nimrod's kingdom and the first cities|Ang gingharian ni Nimrod|after the Flood|Genesis 10:8-12; Genesis 10:19|babel erech nineveh calah sidon gaza||Genesis 10 names the first cities of Nimrod's kingdom and the border of the Canaanites. Accad and Calneh are not placed.
@@ -186,7 +194,7 @@ E|emmaus|40|12|The road to Emmaus|Ang dalan sa Emmaus|about AD 30|Luke 24:13-35|
 E|galilee-after|emmaus|12|The risen Lord in Galilee|Sa Galilea human nabanhaw|about AD 30|Matthew 28:16-20; John 21:1-14|jerusalem capernaum|j|He shows himself at the sea of Tiberias and on a mountain in Galilee.
 E|early-church|42|13|Peter, John and Stephen in Jerusalem|Si Pedro, Juan ug Esteban|about AD 30 to 34|Acts 3:1-11; Acts 4:1-22; Acts 6:8-15; Acts 7:54-60|jerusalem||The lame man is healed, the apostles are examined, and Stephen is stoned.
 E|philip|early-church|13|Philip in Samaria and the Ethiopian|Si Felipe ug ang Etiopiahanon|about AD 34|Acts 8:4-40|jerusalem samaria gaza ashdod caesarea|j|Philip preaches in Samaria, meets the man of Ethiopia on the way to Gaza, and passes through Azotus to Caesarea.
-E|saul-leaves|43|13|Saul goes to Arabia and to Tarsus|Si Saulo ngadto sa Tarsus|about AD 37|Acts 9:23-30; Galatians 1:17-21|damascus jerusalem caesarea tarsus|j|Saul escapes Damascus, visits Jerusalem and is sent to Tarsus. His time in Arabia is not placed.
+E|saul-leaves|43|13|Saul goes to Arabia and to Tarsus|Si Saulo ngadto sa Tarsus|about AD 34 to 43|Galatians 1:15-24; Galatians 2:1; Acts 9:20-30; Acts 11:25-26; Acts 22:17-21|damascus arabia damascus jerusalem caesarea tarsus antioch|j|Galatians says that Saul went into Arabia and returned to Damascus, and after three years went up to Jerusalem; Acts 9 tells of Damascus and Jerusalem without naming Arabia. He is then sent by Caesarea to Tarsus, in the regions of Syria and Cilicia, and Barnabas later brings him to Antioch. Where in Arabia he went is not told, and the lines are reconstructed. Which later visit Galatians 2:1 means is debated.
 E|peter-lydda|saul-leaves|13|Peter at Lydda and Joppa|Si Pedro sa Lydda ug Joppa|about AD 39|Acts 9:32-43|jerusalem lydda joppa|j|Peter heals Aeneas and raises Tabitha.
 E|antioch-church|44|13|The disciples are called Christians|Gitawag silang mga Kristohanon|about AD 43|Acts 11:19-30|jerusalem cyprus cyrene antioch tarsus||Believers scattered from Jerusalem preach as far as Cyprus and Antioch; Barnabas brings Saul from Tarsus.
 E|peter-prison|antioch-church|13|Peter is delivered from prison|Giluwas si Pedro gikan sa bilanggoan|about AD 44|Acts 12:1-19|jerusalem caesarea|j|The angel brings Peter out, and Herod goes down to Caesarea.

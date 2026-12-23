@@ -5,7 +5,7 @@ Made by `tools/fot_map_audit.mjs`. Chapter by chapter detail is in `CHAPTER_LEDG
 **How this was reviewed.** Place names in every chapter come from OpenBible.info's verse index (CC-BY), so no chapter is skipped. Events were chosen and written by editorial judgement, and their verse references were checked to exist. This is not a verse-by-verse reading of the whole Bible, and a scholar or the owner should review it.
 
 - Books reviewed: 66. Chapters reviewed: 1189.
-- Chapters cited by at least one map: 274. Chapters that name a place but are not cited by a map: 590. Chapters naming no place: 325.
+- Chapters cited by at least one map: 277. Chapters that name a place but are not cited by a map: 588. Chapters naming no place: 324.
 - Map events: 157 (57 existing, 100 new), plus the 40-year journey in 7 parts.
 
 A chapter that names a place but is not cited is not always a missing event: lists, genealogies, laws, poetry and prophecy name many places without telling of something that happened there.
@@ -45,7 +45,7 @@ A chapter that names a place but is not cited is not always a missing event: lis
 | Joel | 3 | 0 | 2 | 1 |
 | Amos | 9 | 1 | 8 | 0 |
 | Obadiah | 1 | 1 | 0 | 0 |
-| Jonah | 4 | 2 | 1 | 1 |
+| Jonah | 4 | 3 | 1 | 0 |
 | Micah | 7 | 2 | 5 | 0 |
 | Nahum | 3 | 0 | 3 | 0 |
 | Habakkuk | 3 | 0 | 3 | 0 |
@@ -57,11 +57,11 @@ A chapter that names a place but is not cited is not always a missing event: lis
 | Mark | 16 | 6 | 9 | 1 |
 | Luke | 24 | 9 | 10 | 5 |
 | John | 21 | 13 | 2 | 6 |
-| Acts | 28 | 26 | 2 | 0 |
+| Acts | 28 | 27 | 1 | 0 |
 | Romans | 16 | 1 | 4 | 11 |
 | 1 Corinthians | 16 | 1 | 2 | 13 |
 | 2 Corinthians | 13 | 0 | 7 | 6 |
-| Galatians | 6 | 1 | 2 | 3 |
+| Galatians | 6 | 2 | 1 | 3 |
 | Ephesians | 6 | 1 | 0 | 5 |
 | Philippians | 4 | 1 | 1 | 2 |
 | Colossians | 4 | 1 | 2 | 1 |
@@ -166,7 +166,7 @@ A chapter that names a place but is not cited is not always a missing event: lis
 | elisha | new | Elisha's miracles | 2 Kings 4:8-37; 2 Kings 6:13-23 | Mount Carmel: Mount Carmel (known); Shunem: Sulam (known); Dothan: Tel Dothan (known); Samaria: Sebastia (known) | no |  |
 | naaman | new | Naaman washes in Jordan | 2 Kings 5:1-14 | Damascus: Damascus (known); Samaria: Sebastia (known); Jordan River crossing: Jordan River near Jericho (likely) | yes |  |
 | jehu | new | Jehu's anointing | 2 Kings 9:1-37; 2 Kings 10:1-17 | Ramoth-gilead: Tell er-Rumeith (likely); Jezreel: Tel Yizreel (likely); Samaria: Sebastia (known) | yes |  |
-| 24 | existing | Jonah goes to Nineveh | Jonah 1:3; Jonah 3:1-10 | Joppa: Jaffa (known); Nineveh: Mosul (known) | yes |  |
+| 24 | existing, corrected | Jonah goes to Nineveh | Jonah 1:1-17; Jonah 2:1-10; Jonah 3:1-10 | Joppa: Jaffa (known); Nineveh: Mosul (known) | yes |  |
 | prophet-homes | new | Where some prophets came from | 2 Kings 14:25; Amos 1:1; Micah 1:1; Jeremiah 1:1 | Gath-hepher: Tel Gat Hefer (likely); Tekoa: Khirbet Tequ (known); Moresheth-gath: Tel Goded (uncertain); Anathoth: Ras el-Kharrubeh (uncertain) | no |  |
 | ahaz | new | Syria and Israel against Ahaz | 2 Kings 16:5-10; Isaiah 7:1-9 | Elath: Aqaba (likely); Jerusalem: Jerusalem (known); Damascus: Damascus (known) | no |  |
 | tiglath | new | Assyria takes Galilee and Gilead | 2 Kings 15:29; 1 Chronicles 5:26 | Abel of Beth-maachah: Tel Abel Beth Maacah (likely); Kedesh in Galilee: Tel Kedesh (likely); Hazor: Tel Hazor (known); Gilead: Gilead hills (wide area); Nineveh: Mosul (known) | no | Nineveh |
@@ -220,8 +220,8 @@ A chapter that names a place but is not cited is not always a missing event: lis
 | 42 | existing | Pentecost | Acts 2:1-11; Acts 2:41 | Jerusalem: Jerusalem (known) | no |  |
 | early-church | new | Peter, John and Stephen in Jerusalem | Acts 3:1-11; Acts 4:1-22; Acts 6:8-15; Acts 7:54-60 | Jerusalem: Jerusalem (known) | no |  |
 | philip | new | Philip in Samaria and the Ethiopian | Acts 8:4-40 | Jerusalem: Jerusalem (known); Samaria: Sebastia (known); Gaza: Gaza City (known); Ashdod (Azotus): Tel Ashdod (known); Caesarea: Caesarea (known) | yes |  |
-| 43 | existing | Saul meets Christ | Acts 9:1-6 | Jerusalem: Jerusalem (known); Damascus: Damascus (known) | yes |  |
-| saul-leaves | new | Saul goes to Arabia and to Tarsus | Acts 9:23-30; Galatians 1:17-21 | Damascus: Damascus (known); Jerusalem: Jerusalem (known); Caesarea: Caesarea (known); Tarsus: Tarsus (known) | yes |  |
+| 43 | existing, corrected | Saul meets Christ | Acts 8:1-3; Acts 9:1-19; Acts 22:4-16; Acts 26:9-18 | Jerusalem: Jerusalem (known); Damascus: Damascus (known) | yes |  |
+| saul-leaves | new | Saul goes to Arabia and to Tarsus | Galatians 1:15-24; Galatians 2:1; Acts 9:20-30; Acts 11:25-26; Acts 22:17-21 | Damascus: Damascus (known); Arabia: the lands south-east of Damascus (wide area); Damascus: Damascus (known); Jerusalem: Jerusalem (known); Caesarea: Caesarea (known); Tarsus: Tarsus (known); Antioch: Antakya (known) | yes |  |
 | peter-lydda | new | Peter at Lydda and Joppa | Acts 9:32-43 | Jerusalem: Jerusalem (known); Lydda: Lod (known); Joppa: Jaffa (known) | yes |  |
 | 44 | existing | Peter preaches to Cornelius | Acts 10:5-6; Acts 10:44-48 | Joppa: Jaffa (known); Caesarea: Caesarea (known) | yes |  |
 | antioch-church | new | The disciples are called Christians | Acts 11:19-30 | Jerusalem: Jerusalem (known); Cyprus: Cyprus (wide area); Cyrene: near Shahhat (known); Antioch: Antakya (known); Tarsus: Tarsus (known) | no |  |
@@ -231,7 +231,7 @@ A chapter that names a place but is not cited is not always a missing event: lis
 | 46 | existing | Paul's second journey | Acts 15:40-41; Acts 16:1; Acts 16:9-12; Acts 17:1-15; Acts 18:1-22 | Antioch: Antakya (known); Derbe: Kerti Hoyuk (likely); Lystra: Hatunsaray (likely); Troas: Dalyan (known); Samothracia: Samothraki (known); Neapolis: Kavala (known); Philippi: Filippoi (known); Amphipolis: Amphipoli (known); Apollonia: near Nea Apollonia (known); Thessalonica: Thessaloniki (known); Berea: Veria (known); Athens: Athens (known); Corinth: Archaia Korinthos (known); Ephesus: Selcuk (known); Caesarea: Caesarea (known); Antioch: Antakya (known) | yes |  |
 | 47 | existing | Paul's third journey | Acts 18:23; Acts 19:1-10; Acts 20:1-17; Acts 21:1-17 | Antioch: Antakya (known); Ephesus: Selcuk (known); Philippi: Filippoi (known); Corinth: Archaia Korinthos (known); Troas: Dalyan (known); Assos: Behramkale (known); Mitylene: Mytilene (known); Miletus: Balat (known); Patara: near Gelemis (known); Tyre: Tyre (Sour) (known); Ptolemais: Akko (known); Caesarea: Caesarea (known); Jerusalem: Jerusalem (known) | yes |  |
 | paul-arrest | new | Paul is arrested and sent to Caesarea | Acts 21:27-40; Acts 23:23-35; Acts 24:1-27; Acts 25:1-12; Acts 26:1-32 | Jerusalem: Jerusalem (known); Antipatris: Tel Afek (likely); Caesarea: Caesarea (known) | yes |  |
-| 48 | existing | Paul goes to Rome | Acts 27:1-44; Acts 28:1-16 | Caesarea: Caesarea (known); Sidon: Sidon (Saida) (known); Myra: Demre (known); Fair Havens: Kaloi Limenes (known); Melita: Malta (likely); Syracuse: Syracuse (known); Rhegium: Reggio Calabria (known); Puteoli: Pozzuoli (known); Rome: Rome (known) | yes | Caesarea |
+| 48 | existing, corrected | Paul goes to Rome | Acts 27:1-44; Acts 28:1-16 | Caesarea: Caesarea (known); Sidon: Sidon (Saida) (known); Myra: Demre (known); Cnidus: near Datca (known); Salmone: Cape Sideros (known); Fair Havens: Kaloi Limenes (known); Clauda: Gavdos (known); Melita (Malta): Malta (known); Syracuse: Syracuse (known); Rhegium: Reggio Calabria (known); Puteoli: Pozzuoli (known); Appii forum: Forum Appii (known); The three taverns: near Cisterna (known); Rome: Rome (known) | yes | Caesarea |
 | paul-letters | new | Churches that received Paul's letters | Romans 1:7; 1 Corinthians 1:2; Galatians 1:2; Ephesians 1:1; Philippians 1:1; Colossians 1:2; 1 Thessalonians 1:1 | Rome: Rome (known); Corinth: Archaia Korinthos (known); Galatia: central Turkey (wide area); Ephesus: Selcuk (known); Philippi: Filippoi (known); Colosse: near Honaz (known); Thessalonica: Thessaloniki (known) | no | Thessalonica |
 | paul-later | new | Places in Paul's later letters | 1 Timothy 1:3; 2 Timothy 4:10-20; Titus 1:5; Titus 3:12 | Ephesus: Selcuk (known); Macedonia: northern Greece (wide area); Troas: Dalyan (known); Miletus: Balat (known); Corinth: Archaia Korinthos (known); Crete: Crete (wide area); Nicopolis: near Preveza (known); Rome: Rome (known) | no | Miletus, Rome |
 | peter-strangers | new | Peter writes to the strangers scattered | 1 Peter 1:1; 1 Peter 5:13 | Pontus: north-east Turkey (wide area); Galatia: central Turkey (wide area); Cappadocia: Cappadocia (wide area); Asia: western Turkey (wide area); Bithynia: north-west Turkey (wide area); Babylon: Babylon ruins (known) | no |  |

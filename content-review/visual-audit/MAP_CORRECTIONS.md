@@ -59,3 +59,20 @@ The sites first listed for Sinai and the Red Sea were already on the map and are
 - Region names are placed over general areas. No ancient or modern borders are drawn.
 - Lines between places show their order. They are not the roads or sea lanes taken. A dashed line has an uncertain or wide-area end.
 - Deserts are named, not coloured, because no source was used for desert outlines.
+
+## Version 193: crossings, wilderness journey and the whole-Bible audit
+
+| Matter | Change | Evidence |
+| --- | --- | --- |
+| Red Sea crossing | The line now runs from a west shore, across the northern Gulf of Suez, to an east shore, then on to Marah and Elim | Exodus 14:22, 29; 15:22-27. The crossing place is one proposal and is labelled "place not certain" |
+| Sinai event | Starts from Elim by Rephidim, no longer from the sea | Exodus 16:1; 17:1; 19:1-2 |
+| Jericho falls | Starts from Gilgal; the crossing is now its own event | Joshua 5:10; 6:1-20 |
+| Jordan crossing (Joshua) | New event: east bank to west bank, ark, waters standing upstream by Adam, stones at Gilgal | Joshua 3:14-17; 4:1-9, 19-20 |
+| Jordan crossing (Elijah) | New event: west to east, and Elisha's return | 2 Kings 2:1-15 |
+| David over Jordan | Two new events with crossings | 2 Samuel 17:22; 19:15-18, 40 |
+| Sea of Galilee | New event with a crossing by ship | Mark 4:35; 5:1, 21 |
+| 40-year journey | All 42 camps of Numbers 33 in order; a camp is placed only when OpenBible.info's leading identification scores about 350 or more and is not merely "near" another unknown camp | Numbers 33:1-49 |
+
+Forty years and thirty-eight years: Numbers 14:33-34 gives the sentence of forty years. Deuteronomy 2:14 counts thirty-eight years from Kadesh-barnea until the brook Zered was crossed. Both are stated on the journey map.
+
+The crossing lines are illustrations. Each bank point was chosen to stand on either side of the water as drawn; it is not an identified ford or landing.

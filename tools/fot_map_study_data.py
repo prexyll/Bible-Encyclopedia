@@ -48,7 +48,20 @@ PATCH = {
     '13': {'p': ['elim', 'rephidim', 'sinai'], 'r': 'Exodus 16:1; Exodus 17:1; Exodus 19:1-2; Exodus 20:1-17',
            'x': 'From Elim Israel goes by the wilderness of Sin and Rephidim to Sinai, where God gives the law. Rephidim and Sinai are not certain.'},
     '15': {'p': ['gilgal', 'jericho'], 'r': 'Joshua 5:10; Joshua 6:1-20', 'x': 'From the camp at Gilgal, after the crossing of Jordan, Israel compasses Jericho seven days and the wall falls down flat.'},
-    '14': {'more': ['#/map/wilderness', 'Open the 40-year journey with every camp of Numbers 33']},
+    '24': {'r': 'Jonah 1:1-17; Jonah 2:1-10; Jonah 3:1-10', 'p': ['joppa', 'nineveh'], 'nokm': True,
+           'v': ['Jonah 1:1-3', 'Jonah 3:1-10'],
+           'toward': {'from': 0, 'to': [31.2, 33.1], 'label': 'Toward Tarshish (place not known)', 'note': 'Storm and great fish: place not told'},
+           'x': 'God sends Jonah to Nineveh. At Joppa he takes ship for Tarshish instead. God sends a great wind, the sailors cast him into the sea, and a great fish swallows him. After three days and three nights it casts him out upon dry land, and he goes to Nineveh. Scripture does not say where in the sea this happened, where he came ashore, or what road he took.'},
+    '43': {'r': 'Acts 8:1-3; Acts 9:1-19; Acts 22:4-16; Acts 26:9-18', 'nokm': True,
+           'v': ['Acts 8:1-3; Acts 9:1-2', 'Acts 9:3-19; Acts 22:6-16; Acts 26:12-18'],
+           'notes': [{'at': 1, 'text': 'Near Damascus the Lord appears (spot not told)'}],
+           'more': [['#/map/bible/saul-leaves', 'Next: Arabia, Jerusalem, Tarsus and Antioch']],
+           'x': 'Saul makes havock of the church at Jerusalem and takes letters to Damascus. As he comes near the city the risen Lord Jesus speaks to him. He is led blind into Damascus, where Ananias comes to him, he receives his sight and is baptized. Scripture does not mark the spot on the road, and the line shows direction, not the road he took.'},
+    '48': {'p': ['caesarea', 'sidon', 'myra', 'cnidus', 'salmone', 'fairhavens', 'clauda', 'melita_i', 'syracuse', 'rhegium', 'puteoli', 'appii', 'taverns', 'rome'], 'nokm': True,
+           'v': ['Acts 27:1-2', 'Acts 27:3', 'Acts 27:4-6', 'Acts 27:7', 'Acts 27:7', 'Acts 27:8-13', 'Acts 27:16-20', 'Acts 27:27-44; Acts 28:1-10', 'Acts 28:11-12', 'Acts 28:13', 'Acts 28:13-14', 'Acts 28:15', 'Acts 28:15', 'Acts 28:16'],
+           'notes': [{'leg': 6, 'text': 'Storm: route reconstructed'}, {'at': 7, 'text': 'Shipwreck, then the viper'}],
+           'x': 'Paul sails as a prisoner by Sidon, under Cyprus and to Myra, passes Cnidus and Salmone, and reaches Fair Havens. The sailors try for Phenice, run under Clauda and are driven many days by the tempest. All escape to Melita, where a viper fastens on his hand and he feels no harm. He goes on by Syracuse, Rhegium and Puteoli, the brethren meet him at Appii forum and the three taverns, and he comes to Rome. The ports are known places; the lines between them are reconstructed.'},
+    '14': {'more': [['#/map/wilderness', 'Open the 40-year journey with every camp of Numbers 33']]},
 }
 
 # The two Jordan crossings with their own drawing. The table of events says where each one goes.
@@ -106,6 +119,13 @@ STAGES = [
 # The Genesis to Revelation audit is kept in a plain table beside this file.
 EVENTS = []
 
+# More detail for events in the table.
+EXTRA = {
+    'saul-leaves': {'nokm': True,
+                    'v': ['Acts 9:20-22', 'Galatians 1:15-17', 'Galatians 1:17; Acts 9:23-25', 'Galatians 1:18-19; Acts 9:26-29; Acts 22:17-21', 'Acts 9:30', 'Acts 9:30; Galatians 1:21', 'Acts 11:25-26'],
+                    'more': [['#/map/bible/45', "Paul's first journey"], ['#/map/bible/46', "Paul's second journey"], ['#/map/bible/47', "Paul's third journey"], ['#/map/bible/48', 'The voyage to Rome']]},
+}
+
 
 def _read():
     ready = {e['id']: e for e in CROSSINGS}
@@ -127,7 +147,7 @@ def _read():
                 else:
                     a, b = (WEST, EAST) if way == 'west>east' else (EAST, WEST)
                     event['over'] = [jordan(int(at), a, b, label)]
-            EVENTS.append(event)
+            EVENTS.append(dict(event, **EXTRA.get(key, {})))
 
 
 _read()

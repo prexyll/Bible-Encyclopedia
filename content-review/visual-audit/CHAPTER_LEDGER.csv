@@ -889,7 +889,7 @@ Amos,8,"places named, no map cites it",Beersheba; Dan; Egypt; Nile; Samaria,
 Amos,9,"places named, no map cites it",Caphtor; Edom; Egypt; Ethiopia; Kir; Mount Carmel; Nile,
 Obadiah,1,on a map,Canaan; Edom; Gilead; Halah; Jerusalem; Mount Esau; Mount Zion; Negeb; Philistia; Samaria; Sepharad; Shephelah; Teman; Zarephath,nations
 Jonah,1,on a map,Joppa; Nineveh; Tarshish,24
-Jonah,2,no place named,,
+Jonah,2,on a map,,24
 Jonah,3,on a map,Nineveh,24
 Jonah,4,"places named, no map cites it",Nineveh; Tarshish,
 Micah,1,on a map,Achzib; Adullam; Beth-ezel; Beth-le-aphrah; Gath; Jerusalem; Lachish; Mareshah; Maroth; Moresheth-gath; Samaria; Shaphir; Zaanan; Zion,prophet-homes
@@ -1024,10 +1024,10 @@ Acts,4,on a map,Cyprus; Jerusalem; Nazareth,early-church
 Acts,5,"places named, no map cites it",Galilee; Jerusalem; Solomon’s Portico,
 Acts,6,on a map,Alexandria; Antioch; Asia; Cilicia; Cyrene; Jerusalem; Nazareth,early-church
 Acts,7,on a map,Babylon; Canaan; Chaldea; Egypt; Haran; Mesopotamia; Midian; Mount Sinai; Nile; Red Sea; Shechem,early-church
-Acts,8,on a map,Ashdod; Caesarea; Ethiopia; Gaza; Jerusalem; Judea; Samaria,philip
+Acts,8,on a map,Ashdod; Caesarea; Ethiopia; Gaza; Jerusalem; Judea; Samaria,philip; 43
 Acts,9,on a map,Caesarea; Damascus; Galilee; Jerusalem; Joppa; Judea; Lod; Samaria; Sharon; Straight Street; Tarsus,43; saul-leaves; peter-lydda
 Acts,10,on a map,Caesarea; Galilee; Jerusalem; Joppa; Judea; Nazareth,44
-Acts,11,on a map,Antioch; Caesarea; Cyprus; Cyrene; Jerusalem; Joppa; Judea; Phoenicia; Tarsus,antioch-church
+Acts,11,on a map,Antioch; Caesarea; Cyprus; Cyrene; Jerusalem; Joppa; Judea; Phoenicia; Tarsus,saul-leaves; antioch-church
 Acts,12,on a map,Caesarea; Jerusalem; Judea; Sidon; Tyre,peter-prison
 Acts,13,on a map,Antioch; Canaan; Cyprus; Cyrene; Egypt; Galilee; Iconium; Jerusalem; Pamphylia; Paphos; Perga; Pisidia; Salamis; Seleucia,45
 Acts,14,on a map,Antioch; Attalia; Derbe; Iconium; Lycaonia; Lystra; Pamphylia; Perga; Pisidia,45
@@ -1038,11 +1038,11 @@ Acts,18,on a map,Achaia; Alexandria; Antioch; Athens; Caesarea; Cenchreae; Corin
 Acts,19,on a map,Achaia; Asia; Corinth; Ephesus; Jerusalem; Macedonia; Rome,47
 Acts,20,on a map,Asia; Assos; Berea; Chios; Derbe; Ephesus; Greece; Jerusalem; Macedonia; Miletus; Mitylene; Philippi; Samos; Syria; Thessalonica; Troas; Trogyllium,47
 Acts,21,on a map,Asia; Caesarea; Cilicia; Cos; Cyprus; Ephesus; Jerusalem; Judea; Patara; Phoenicia; Ptolemais; Rhodes; Syria; Tarsus; Tyre,47; paul-arrest
-Acts,22,"places named, no map cites it",Cilicia; Damascus; Jerusalem; Nazareth; Tarsus,
+Acts,22,on a map,Cilicia; Damascus; Jerusalem; Nazareth; Tarsus,43; saul-leaves
 Acts,23,on a map,Aphek; Caesarea; Cilicia; Jerusalem; Rome,paul-arrest
 Acts,24,on a map,Asia; Caesarea; Jerusalem,paul-arrest
 Acts,25,on a map,Caesarea; Jerusalem; Rome,paul-arrest
-Acts,26,on a map,Damascus; Jerusalem; Judea; Nazareth,paul-arrest
+Acts,26,on a map,Damascus; Jerusalem; Judea; Nazareth,43; paul-arrest
 Acts,27,on a map,Adramyttium; Adriatic Sea; Alexandria; Asia; Cauda; Cilicia; Cnidus; Crete; Cyprus; Fair Havens; Italy; Lasea; Lycia; Myra; Pamphylia; Phoenix; Salmone; Sidon; Syrtis; Thessalonica,48
 Acts,28,on a map,Alexandria; Forum of Appius; Jerusalem; Judea; Malta; Puteoli; Rhegium; Rome; Syracuse; Three Taverns,48
 Romans,1,on a map,Rome,paul-letters
@@ -1091,7 +1091,7 @@ Romans,16,"places named, no map cites it",Asia; Cenchreae,
 2 Corinthians,12,no place named,,
 2 Corinthians,13,no place named,,
 Galatians,1,on a map,Arabia; Cilicia; Damascus; Galatia; Jerusalem; Judea; Syria,saul-leaves; paul-letters
-Galatians,2,"places named, no map cites it",Antioch; Jerusalem,
+Galatians,2,on a map,Antioch; Jerusalem,saul-leaves
 Galatians,3,no place named,,
 Galatians,4,"places named, no map cites it",Arabia; Jerusalem; Mount Sinai,
 Galatians,5,no place named,,
