@@ -34,7 +34,7 @@ shiloh|Shiloh|Khirbet Seilun|north of Ramallah|West Bank|32.055|35.29|sure
 tabor|Mount Tabor|Mount Tabor|near Nazareth|Israel|32.69|35.39|sure
 harod|Well of Harod|Ma’ayan Harod|below Mount Gilboa|Israel|32.55|35.36|likely
 gaza|Gaza|Gaza City||Gaza Strip|31.5|34.46|sure
-moab|Moab|Karak area|east of the Dead Sea|Jordan|31.18|35.7|sure
+moab|Moab|Karak area|east of the Dead Sea|Jordan|31.18|35.7|region
 bethlehem|Bethlehem|Bethlehem|south of Jerusalem|West Bank|31.705|35.2|sure
 ramah|Ramah|Er-Ram|others say Nabi Samwil|West Bank|31.853|35.233|debated
 elah|Valley of Elah|HaEla Valley|near Beit Shemesh|Israel|31.69|34.96|sure
@@ -52,8 +52,8 @@ chebar|River Chebar|Nuffar (Nippur) area|south of Baghdad|Iraq|32.13|45.23|likel
 susa|Shushan (Susa)|Shush||Iran|32.19|48.25|sure
 nazareth|Nazareth|Nazareth||Israel|32.7|35.3|sure
 capernaum|Capernaum|Kfar Nahum|Tell Hum, by the Sea of Galilee|Israel|32.88|35.575|sure
-cana|Cana|Khirbet Qana|others say Kafr Kanna|Israel|32.82|35.3|debated
-jordan|Jordan River, baptism of Jesus|Al-Maghtas|and Qasr al-Yahud, near Jericho|Jordan and West Bank|31.837|35.55|likely
+cana|Cana|Khirbet Qana|others say Kafr Kanna|Israel|32.82|35.3|likely
+jordan|Jordan River, baptism of Jesus|Al-Maghtas|and Qasr al-Yahud, near Jericho|Jordan and West Bank|31.837|35.55|debated
 bethany|Bethany|Al-Eizariya|beside Jerusalem|West Bank|31.771|35.261|sure
 hermon|Caesarea Philippi|Banias|below Mount Hermon|Golan Heights|33.25|35.69|sure
 golgotha|Golgotha (Calvary)|Church of the Holy Sepulchre|others say the Garden Tomb hill|Jerusalem|31.7785|35.2296|likely
@@ -167,6 +167,18 @@ Texas|Texas|Texas||United States|31.5|-98|region
 Qumran|Qumran|Khirbet Qumran|by the Dead Sea|West Bank|31.741|35.459|sure
 Tel Aviv|Tel Aviv|Tel Aviv||Israel|32.08|34.78|sure
 Van Nuys|Van Nuys|Los Angeles|California|United States|34.19|-118.45|sure
+gozan|Gozan|Tell Halaf|near Ras al-Ayn|Syria|36.827|40.04|likely
+media|Cities of the Medes|Hamadan area||Iran|34.807|48.516|region
+succoth|Succoth|Tell el-Maskhuta|near Ismailia|Egypt|30.553|32.099|debated
+crossing|Jordan crossing, opposite Jericho|Jordan River near Jericho||Jordan and West Bank|31.84|35.545|likely
+seleucia|Seleucia|near Samandag|port of Antioch|Turkey|36.124|35.922|sure
+samothrace|Samothracia|Samothraki|island|Greece|40.45|25.583|sure
+neapolis|Neapolis|Kavala||Greece|40.935|24.415|sure
+amphipolis|Amphipolis|Amphipoli||Greece|40.82|23.847|sure
+apollonia|Apollonia|near Nea Apollonia||Greece|40.624|23.47|sure
+assos|Assos|Behramkale||Turkey|39.49|26.337|sure
+mitylene|Mitylene|Mytilene|Lesbos|Greece|39.11|26.547|sure
+patara|Patara|near Gelemis||Turkey|36.26|29.314|sure
 `.trim().split('\n').map(l => { const [id, n, now, near, land, lat, lon, sure] = l.split('|'); return [id, { id, n, now, near, land, lat: +lat, lon: +lon, sure }]; }));
 // Place names in the history list that are the same as a Bible place above.
 const PLACE_SAME = { Ararat: 'ararat', Babel: 'babel', Ur: 'ur', Babylon: 'babylon', Sinai: 'sinai', Jericho: 'jericho', Jerusalem: 'jerusalem', Shechem: 'shechem', 'Mount Carmel': 'carmel', Nineveh: 'nineveh', Rome: 'rome', Samaria: 'samaria', Susa: 'susa', Tyre: 'tyre', Corinth: 'corinth', Bethlehem: 'bethlehem', 'Jordan River': 'jordan', Damascus: 'damascus', Patmos: 'patmos', Smyrna: 'smyrna', Caesarea: 'caesarea', Thessalonica: 'thessalonica' };
@@ -177,17 +189,17 @@ const MAP_EVENTS = `
 2|Noah builds the ark|Gitukod ni Noe ang arka|before the Flood, about 2348 BC (disputed)|Genesis 6:14-22; Hebrews 11:7; 2 Peter 2:5|arkmade|0|The Bible does not say where Noah built the ark, and the Flood changed the earth, so no one can know. One place is shown only because old stories from Mesopotamia put their flood hero in the city of Shuruppak. Those stories are not Scripture.
 2|The ark comes to rest|Mipundo ang arka|about 2348 BC (disputed)|Genesis 8:4; Genesis 8:18-20|ararat judi durupinar|0|After the Flood the ark rests on the mountains of Ararat. The Bible gives the name of an area, not of one mountain. Many people look at Mount Ararat. An older tradition says Mount Judi. No remains of the ark have been proved at any place.
 2|The tower of Babel|Ang tore sa Babel|about 2242 BC (disputed)|Genesis 11:1-9|babel|0|People build a city and a tower in the land of Shinar. God mixes their languages and scatters them.
-3|God calls Abraham|Gitawag sa Dios si Abraham|about 2091 BC|Genesis 11:31; Genesis 12:1-10|ur haran shechem bethel memphis|1|Abram leaves Ur, stops in Haran, and comes to Canaan. Then a famine takes him to Egypt.
+3|God calls Abraham|Gitawag sa Dios si Abraham|about 2091 BC|Genesis 11:31; Genesis 12:1-10|ur haran shechem bethel Egypt|1|Abram leaves Ur, stops in Haran, and comes to Canaan. Then a famine takes him to Egypt.
 3|Sodom is destroyed|Gilaglag ang Sodoma|about 2067 BC|Genesis 19:24-25|hebron sodom|0|God judges Sodom with fire. Abraham sees the smoke from the hills near Hebron. Teachers do not agree on the place.
 3|Abraham offers Isaac|Gihalad ni Abraham si Isaac|about 2050 BC|Genesis 22:1-14; 2 Chronicles 3:1|beersheba moriah|1|Abraham goes from Beersheba to the land of Moriah. God gives a ram in the place of Isaac. Solomon later builds the Temple on Mount Moriah.
 3|Jacob goes to Haran and comes home|Si Jacob miadto sa Haran ug mibalik|about 1929 to 1909 BC|Genesis 28:10-19; Genesis 32:28-30|beersheba bethel haran peniel shechem|1|Jacob sees the ladder at Bethel, works in Haran for 20 years, and receives the name Israel at Peniel.
-3|Joseph is sold into Egypt|Gibaligya si Jose ngadto sa Ehipto|about 1898 BC|Genesis 37:14-28; Genesis 41:41|hebron shechem dothan memphis|1|His brothers sell him at Dothan. God makes him ruler in Egypt to save many lives.
+3|Joseph is sold into Egypt|Gibaligya si Jose ngadto sa Ehipto|about 1898 BC|Genesis 37:14-28; Genesis 41:41|hebron shechem dothan Egypt|1|His brothers sell him at Dothan. God makes him ruler in Egypt to save many lives.
 3|Jacob's family moves to Egypt|Mibalhin sa Ehipto ang pamilya ni Jacob|about 1876 BC|Genesis 46:1-7; Genesis 47:27|hebron beersheba goshen|1|Seventy people go down to Egypt and live in Goshen.
-4|Moses and the burning bush|Si Moises ug ang nagdilaab nga sapinit|about 1446 BC|Exodus 2:15; Exodus 3:1-10|memphis midian sinai|1|Moses runs from Egypt to Midian. God calls him at the mountain of God.
-4|The Exodus and the Red Sea|Ang Exodo ug ang Pulang Dagat|about 1446 BC|Exodus 12:37; Exodus 14:21-22|rameses redsea|1|Israel leaves Rameses after the Passover. God opens the sea. The exact place of the crossing is debated.
+4|Moses and the burning bush|Si Moises ug ang nagdilaab nga sapinit|about 1446 BC|Exodus 2:15; Exodus 3:1-10|Egypt midian sinai|1|Moses runs from Egypt to Midian. God calls him at the mountain of God.
+4|The Exodus and the Red Sea|Ang Exodo ug ang Pulang Dagat|about 1446 BC|Exodus 12:37; Exodus 14:21-22|rameses succoth redsea|1|Israel leaves Rameses after the Passover. God opens the sea. The exact place of the crossing is debated.
 5|The Ten Commandments at Sinai|Ang Napulo ka Sugo sa Sinai|about 1446 BC|Exodus 19:1-2; Exodus 20:1-17|redsea sinai|1|Israel camps at the mountain, and God gives the Law. The place of Mount Sinai is debated.
 5|Forty years in the wilderness|Kap-atan ka tuig sa kamingawan|about 1446 to 1406 BC|Numbers 13:26; Numbers 21:8-9; Deuteronomy 34:1-5|sinai kadesh punon nebo|1|The spies go out from Kadesh. The brass serpent is lifted up near Punon. Moses sees the land from Mount Nebo and dies.
-6|Jericho falls|Napukan ang Jerico|about 1406 BC|Joshua 3:17; Joshua 6:20|nebo jericho|1|Israel crosses the Jordan and marches around Jericho. The walls fall.
+6|Jericho falls|Napukan ang Jerico|about 1406 BC|Joshua 3:17; Joshua 6:20|nebo crossing jericho|1|Israel crosses the Jordan and marches around Jericho. The walls fall.
 6|Joshua calls the people to serve the LORD|Gitawag ni Josue ang katawhan|about 1380 BC|Joshua 18:1; Joshua 24:1; Joshua 24:15|shiloh shechem|1|The tabernacle stands at Shiloh. At Shechem Joshua says that he and his house will serve the LORD.
 7|Deborah, Gideon and Samson|Si Debora, Gideon ug Samson|about 1380 to 1050 BC|Judges 4:6; Judges 7:1; Judges 16:21-30|tabor harod gaza|0|Barak gathers his army on Mount Tabor. Gideon's 300 men camp by the well of Harod. Samson dies in Gaza.
 7|Ruth comes to Bethlehem|Si Ruth miabot sa Betlehem|about 1100 BC|Ruth 1:16-22; Ruth 4:13-17|moab bethlehem|1|Ruth leaves Moab with Naomi and marries Boaz. King David comes from their family.
@@ -197,7 +209,7 @@ const MAP_EVENTS = `
 9|The kingdom divides|Nabahin ang gingharian|about 931 BC|1 Kings 12:16-29|shechem bethel dan jerusalem|0|The northern tribes leave the house of David at Shechem. Jeroboam sets golden calves in Bethel and Dan.
 9|Elijah on Mount Carmel|Si Elias sa Bukid sa Carmelo|about 870 BC|1 Kings 18:20-39|carmel|0|Fire falls from heaven, and the people say that the LORD is God.
 9|Jonah goes to Nineveh|Si Jonas miadto sa Ninive|about 760 BC|Jonah 1:3; Jonah 3:1-10|joppa nineveh|1|Jonah runs away from Joppa by ship. Later he preaches in Nineveh, and the city repents.
-9|Assyria takes Israel away|Gibihag sa Asiria ang Israel|722 BC|2 Kings 17:6|samaria nineveh|1|Samaria falls. Assyria carries the people of the northern kingdom away.
+9|Assyria takes Israel away|Gibihag sa Asiria ang Israel|722 BC|2 Kings 17:6|samaria gozan media|1|Samaria falls. Assyria carries the people of the northern kingdom to Halah, to Gozan and to the cities of the Medes.
 9|God saves Jerusalem from Assyria|Giluwas sa Dios ang Jerusalem|701 BC|2 Kings 18:13-17; 2 Kings 19:35-36|lachish jerusalem nineveh|1|Sennacherib takes Lachish and threatens Jerusalem. The angel of the LORD strikes his army, and he goes home.
 10|Judah is taken to Babylon|Gibihag ang Juda ngadto sa Babilonia|605 to 586 BC|2 Kings 25:8-11; Daniel 1:1-6|jerusalem babylon|1|Daniel goes in the first group. In 586 BC the city and the Temple are burned.
 10|Ezekiel by the river Chebar|Si Ezequiel sa suba sa Chebar|about 593 BC|Ezekiel 1:1-3|chebar|0|Ezekiel sees visions of God among the captives.
@@ -206,7 +218,7 @@ const MAP_EVENTS = `
 11|Esther saves her people|Giluwas ni Ester ang iyang katawhan|about 479 to 473 BC|Esther 2:17; Esther 8:5-8|susa|0|Esther is queen in the palace at Shushan.
 11|Nehemiah rebuilds the wall|Gitukod pag-usab ni Nehemias ang paril|about 444 BC|Nehemiah 1:1; Nehemiah 6:15|susa jerusalem|1|Nehemiah leaves the king's palace and builds the wall in 52 days.
 13|Jesus is born in Bethlehem|Natawo si Jesus sa Betlehem|about 4 BC|Luke 2:1-7; Micah 5:2|nazareth bethlehem|1|Joseph and Mary go from Nazareth to Bethlehem for the enrolment.
-13|The family flees to Egypt|Mikalagiw ngadto sa Ehipto|about 4 BC|Matthew 2:13-23|bethlehem memphis nazareth|1|They escape from Herod, and later live in Nazareth. The Bible does not name the place in Egypt.
+13|The family flees to Egypt|Mikalagiw ngadto sa Ehipto|about 4 BC|Matthew 2:13-23|bethlehem Egypt nazareth|1|They escape from Herod, and later live in Nazareth. The Bible does not name the place in Egypt.
 13|The boy Jesus goes to the Temple|Ang batang Jesus miadto sa Templo|about AD 9|Luke 2:41-51|nazareth jerusalem nazareth|1|Every year Joseph and Mary go from Nazareth in Galilee to Jerusalem for the Passover. When Jesus is twelve, He stays behind, and they find Him in the Temple after three days.
 13|Jesus is baptized|Gibawtismohan si Jesus|about AD 27 to 29|Matthew 3:13-17|nazareth jordan|1|John baptizes Him in the Jordan. The Spirit comes down, and the Father speaks.
 13|Jesus teaches in Galilee|Si Jesus nagtudlo sa Galilea|about AD 29 to 32|Matthew 4:13; John 2:11; Matthew 16:13-18|cana capernaum hermon|0|First miracle at Cana. Capernaum is His own city. Near Caesarea Philippi He says that He will build His church.
@@ -217,9 +229,9 @@ const MAP_EVENTS = `
 14|Pentecost|Pentekostes|AD 33 (others say AD 30)|Acts 2:1-11; Acts 2:41|jerusalem|0|The Holy Spirit comes. About three thousand people believe and are baptized.
 14|Saul meets Christ|Nahibalag ni Saulo si Kristo|about AD 34|Acts 9:1-6|jerusalem damascus|1|On the road to Damascus, Saul the enemy becomes Paul the preacher.
 14|Peter preaches to Cornelius|Si Pedro nagwali kang Cornelio|about AD 40|Acts 10:5-6; Acts 10:44-48|joppa caesarea|1|The gospel comes to the house of a Roman soldier.
-14|Paul's first journey|Unang panaw ni Pablo|about AD 46 to 48|Acts 13:1-14; Acts 14:1-26|antioch salamis paphos perga pisidia iconium lystra derbe|1|The church at Antioch sends out Paul and Barnabas. They return by the same cities.
-14|Paul's second journey|Ikaduhang panaw ni Pablo|about AD 49 to 52|Acts 15:40-41; Acts 16:9-12; Acts 17:1-15; Acts 18:1-22|antioch derbe lystra troas philippi thessalonica berea athens corinth ephesus caesarea antioch|1|In a vision at Troas a man of Macedonia calls for help, and the gospel goes to Europe.
-14|Paul's third journey|Ikatulong panaw ni Pablo|about AD 53 to 57|Acts 18:23; Acts 19:1-10; Acts 20:1-17; Acts 21:1-17|antioch ephesus philippi corinth troas miletus tyre ptolemais caesarea jerusalem|1|Paul teaches in Ephesus for more than two years, and then goes to Jerusalem.
+14|Paul's first journey|Unang panaw ni Pablo|about AD 46 to 48|Acts 13:1-14; Acts 14:1-26|antioch seleucia salamis paphos perga pisidia iconium lystra derbe|1|The church at Antioch sends out Paul and Barnabas. They return by the same cities.
+14|Paul's second journey|Ikaduhang panaw ni Pablo|about AD 49 to 52|Acts 15:40-41; Acts 16:1; Acts 16:9-12; Acts 17:1-15; Acts 18:1-22|antioch derbe lystra troas samothrace neapolis philippi amphipolis apollonia thessalonica berea athens corinth ephesus caesarea antioch|1|In a vision at Troas a man of Macedonia calls for help, and the gospel goes to Europe.
+14|Paul's third journey|Ikatulong panaw ni Pablo|about AD 53 to 57|Acts 18:23; Acts 19:1-10; Acts 20:1-17; Acts 21:1-17|antioch ephesus philippi corinth troas assos mitylene miletus patara tyre ptolemais caesarea jerusalem|1|Paul teaches in Ephesus for more than two years, and then goes to Jerusalem.
 14|Paul goes to Rome|Si Pablo paingon sa Roma|about AD 59 to 60|Acts 27:1-44; Acts 28:1-16|caesarea sidon myra fairhavens melita syracuse rhegium puteoli rome|1|The ship is lost in a storm at Melita, but every person lives.
 14|John on Patmos|Si Juan sa Patmos|about AD 95|Revelation 1:9-11|patmos|0|Jesus shows John the things that must come to pass.
 15|The seven churches|Ang pito ka iglesia|about AD 95|Revelation 1:11; Revelation 2:1; Revelation 3:22|ephesus smyrna pergamos thyatira sardis philadelphia laodicea|1|Christ sends a letter to each church. A messenger could visit them in this order.
@@ -244,6 +256,7 @@ const COAST = (() => {
       '120.3,16 120.6,18.5 122.2,18.4 121.6,15.8 124,13 123.8,12.6 121,13.7 120.2,14.7', '122,11.8 123.1,11.5 123,9.1 122.4,9.7 122,10.5', '123.4,9.5 124,11.2 123.9,10', '124.4,12.5 125.5,12.2 125.2,10.2 124.7,10.6', '122,7 123.5,8.6 125.5,9.8 126.5,7.5 125.5,5.7 124,7.5', '117.2,8.4 119.5,11.3 118.6,9.4', '120.3,13.4 121.4,13.2 121.1,12.3',
       '114,-22 122,-18 129,-14.9 136.8,-12 135.5,-15 140.8,-17.5 142.5,-10.8 146,-19 153,-25 150,-37 144,-38.5 138,-35.5 131,-31.5 124,-33 115,-34.3',
       '-168,65.6 -156,71.2 -128,70 -115,68 -95,68 -94,60 -82,55 -79,51.5 -77,57 -78,62.5 -70,61 -64.5,60 -56,52 -66,50 -60.5,46.5 -66,43.8 -70,43.5 -70.9,42.4 -70,41.8 -74,40.5 -75.5,37 -76,35 -81,31.5 -80.2,25.5 -81.7,25.6 -83,29.5 -90,29.2 -97.2,27.8 -97.6,22.5 -95,18.5 -91,18.6 -90,21.2 -87,21.2 -88.5,16 -83.5,15 -83.5,10.5 -79.5,9.5 -77,8.5 -71.5,12.3 -62,10.7 -51,4 -50,0 -35,-6 -39,-15 -41,-22 -48.5,-27 -54,-34.5 -58,-38.5 -65,-42 -66,-48 -69,-52.5 -74,-51 -73.5,-38 -70.3,-18.5 -76.3,-14 -81.2,-5 -80,1 -77.5,7 -80,7.5 -85.7,10 -95,16 -105.5,20.5 -112.5,30 -109.5,23 -115,28.5 -117.3,33 -120.6,34.6 -124.2,40.4 -124,47 -131,55 -140,60 -152,59.5 -164,54.8 -158,58.6 -165,62', '-55,60 -42,60 -22,70 -20,80 -35,83.5 -60,81.5 -68,76 -54,70', '-84.9,21.9 -80.5,23.1 -74.2,20.2 -77.7,19.9', '-74.4,18.4 -72.8,19.9 -68.4,18.6',
+      , '25.69,40.45 25.70,40.43 25.59,40.40 25.53,40.42 25.47,40.46 25.44,40.48 25.52,40.51 25.55,40.52 25.66,40.50 25.69,40.48' // Samothrace, traced from Natural Earth
     ].map(P),
     water: ['29.1,41.2 31.3,41.3 33.3,42 35,42.05 36.3,41.3 38.3,40.95 40.5,41.05 41.6,41.6 41.5,42.7 39.5,43.7 37.5,44.7 36.6,45.2 35.3,45.1 33.6,44.4 32.5,45.4 33.6,46 31.5,46.6 30.2,45.8 29.6,45 28.6,44.3 28.1,43.4 27.9,42.7 27.5,42.4 28.1,41.6', '35,45.4 36.6,45.4 38,46.5 39.2,47.2 37,46.9 35,46.3', '49,37.4 51,36.7 53.9,36.9 53.9,39 53,40 54.7,41.5 52.8,41.5 52.5,42.7 50.3,44.5 53,45.3 53,46.9 51,47 49,46.3 47.5,45 47.5,43 48.6,41.8 49.5,40.6 50.4,40.3 49.3,39.3 48.9,38.4',
       '35.55,32.89 35.62,32.88 35.65,32.8 35.6,32.71 35.56,32.72 35.52,32.82', '35.54,31.76 35.59,31.6 35.57,31.4 35.52,31.27 35.48,31.06 35.39,31.08 35.39,31.3 35.46,31.55', '42.4,38.45 43,38.9 43.5,38.8 43.2,38.4 42.6,38.35', '45.1,38.1 45.6,38 45.8,37.3 45.4,37.2', '59,46 61,46 61,44 58.5,44', '31.8,.2 34,.3 34,-1 33,-2.5 31.8,-2', '-92,46.7 -88,48.8 -84.7,46.8 -88,46.8', '-88,42 -87.8,44.5 -85.5,46 -86.4,43 -87.3,41.7', '-84.5,45.9 -81,45.8 -82.2,43.2 -83.7,43.8', '-83.2,41.8 -79,42.9 -81,41.6'].map(P),

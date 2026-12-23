@@ -1,3 +1,9 @@
+# Bible map atlas - v192 review (2026-12-23)
+
+Branch `claude/fot-visual-audit`. For owner review; do not merge or deploy without approval.
+- Atlas maps from Natural Earth and elevation data, corrected routes and certainty labels. Report and evidence: `content-review/visual-audit/MAP_REPORT.md` and `MAP_CORRECTIONS.md`.
+- Source data stays outside the repository (`work/geo/`). `tools/fot_map_geo.py` builds the shipped map files.
+
 # Visual teaching and Bible atlas audit - research only (2026-12-22)
 
 Branch `claude/fot-visual-audit`, from v190 `25317de`. Report: `FOT_VISUAL_AUDIT.md` (section 11 is the map redesign proposal).

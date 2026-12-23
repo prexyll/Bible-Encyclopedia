@@ -11,7 +11,7 @@ from fot_comparative_studies import require, snapshot
 import fot_lessons_v14 as lessons
 
 HERE = Path(__file__).resolve().parent
-STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',), 22: ('fot_owner_notes_v22.sql',), 23: ('fot_english_hymnal_v23.sql',), 24: ('fot_labels_v24.sql',), 25: ('fot_lessons_v25.sql',), 26: ('fot_curriculum_v26.sql',), 27: ('fot_visuals_v27.sql', 'fot_map_v27.sql')}
+STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v16.sql',), 17: ('fot_pdf_v17.sql',), 18: ('fot_pdf_v18.sql',), 19: ('fot_pdf_v19.sql',), 20: ('fot_pdf_v20.sql',), 21: ('fot_pdf_v21.sql',), 22: ('fot_owner_notes_v22.sql',), 23: ('fot_english_hymnal_v23.sql',), 24: ('fot_labels_v24.sql',), 25: ('fot_lessons_v25.sql',), 26: ('fot_curriculum_v26.sql',), 27: ('fot_visuals_v27.sql', 'fot_map_v27.sql', 'fot_atlas_v27.sql')}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.

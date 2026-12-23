@@ -19,6 +19,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/lesson-figures.js','js/visuals.js','js/visual-art.js','data/visuals.js','db/visuals.txt',
   // v191 map fixes: clearer labels, two certainty ratings, and the missing stops in Paul's journeys.
   'data/places.js',
+  // v191 atlas map: drawn coastlines, rivers and heights.
+  'data/atlas.js','data/atlas-hills.js','data/atlas-holy.js','js/atlas.js',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.

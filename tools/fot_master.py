@@ -395,6 +395,10 @@ def export(master,dest,root):
                 raw = render_visuals(db)
                 (stage/visuals_asset).write_bytes(raw)
                 manifest["assets"].append({"path":visuals_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+                for asset_path, content in db.execute("SELECT path,content FROM map_geometry ORDER BY path"):
+                    raw = content.encode("utf-8")
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
