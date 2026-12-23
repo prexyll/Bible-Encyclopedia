@@ -3,8 +3,8 @@
 const LessonStudy = (() => {
   const ROLES = { primary: 'Primary evidence', support: 'Supporting evidence', history: 'Historical context', cross: 'Cross-reference', illustration: 'Illustration', disputed: 'Disputed interpretation' };
   const get = key => Object.hasOwn(LESSON_STUDIES, key) ? LESSON_STUDIES[key] : null;
-  // A note is optional. Only disputed readings and illustrations carry a visible label.
-  const LABELS = { disputed: 'Disputed reading.', illustration: 'Illustration.' };
+  // A note is optional. Only verses that Christians read differently carry a visible label.
+  const LABELS = { disputed: 'Christians differ here.' };
   const text = note => (LABELS[note[0]] ? LABELS[note[0]] + ' ' : '') + note[1];
   // The original renderer draws every passage; a note is only added inside the end of its box.
   const annotate = (html, note) => note ? html.replace(/<\/div>$/, () => `<p class="ls-note">${LABELS[note[0]] ? `<b>${LABELS[note[0]]}</b> ` : ''}${linkify(note[1])}</p></div>`) : html;

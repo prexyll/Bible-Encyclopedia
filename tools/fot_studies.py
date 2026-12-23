@@ -202,7 +202,7 @@ def ledger(studies):
             for n, p in enumerate(s['points']):
                 for ref in p[1]:
                     role, note = s['p'][n][ref]
-                    w.writerow([key, title, p[0], ref, role, note or 'No note: the connection is clear from the verse and the point.'])
+                    w.writerow([key, title, p[0], ref, role, note or 'No note.'])
 
 
 def main():

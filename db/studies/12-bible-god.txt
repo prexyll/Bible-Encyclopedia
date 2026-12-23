@@ -9,8 +9,8 @@ Psalm 19:7 | primary |
 John 17:17 | primary |
 Proverbs 30:5 | support |
 @ God has kept His words
-Psalm 12:6-7 | disputed | Many apply "them" to the words; others, noting verse 5 and the King James margin, apply it to the poor and needy whom God preserves.
-Matthew 24:35 | support | This speaks of the certainty of Christ's words; it does not name a particular copy or translation.
+Psalm 12:6-7 | disputed |
+Matthew 24:35 | support |
 1 Peter 1:23-25 | primary |
 @ It is enough for faith and life
 2 Timothy 3:16-17 | primary |
@@ -26,9 +26,9 @@ open: Whether Psalm 12:7 speaks of preserving God's words or His needy people is
 Isaiah 46:9-10 | primary |
 Isaiah 41:22-23 | primary |
 @ Kingdoms named before they ruled
-Daniel 2:38-40 | primary | The chapter names only Babylon here; identifying the later kingdoms draws on Daniel 8 and history.
-Daniel 8:20-21 | primary | Media and Persia and Greece are named in the text. Identifying the fourth kingdom of chapter 2 as Rome is an interpretation that fits history.
-Isaiah 44:28 | primary | On the date the book claims, this is long before Cyrus; critics who date the passage later do so partly because of the name.
+Daniel 2:38-40 | primary | Only Babylon is named here; the later kingdoms come from Daniel 8 and history.
+Daniel 8:20-21 | primary | Media, Persia and Greece are named; seeing Rome in chapter 2 comes from history.
+Isaiah 44:28 | primary | By the book's own date this was long before Cyrus, though some date it later.
 @ Christ's first coming foretold
 Micah 5:2 | primary |
 Isaiah 7:14 | primary |
@@ -40,15 +40,15 @@ Acts 1:11 | primary |
 
 == The Bible and the Natural World
 @ The shape of the earth
-Isaiah 40:22 | disputed | The Hebrew word speaks of a circle or vault. Some take it of a globe, others of the horizon; the verse's purpose is God's greatness.
-Proverbs 8:27 | disputed | This is poetry about creation and should not be pressed into a statement of geography.
+Isaiah 40:22 | disputed |
+Proverbs 8:27 | disputed |
 @ The earth hangs on nothing
 Job 26:7 | support |
 @ The cycles of wind and water
-Ecclesiastes 1:6-7 | support | The Preacher cites these cycles to show the weariness of life "under the sun"; the observation itself is accurate.
+Ecclesiastes 1:6-7 | support | The writer's point is that life is tiring, but what he saw about water is true.
 Job 36:27-28 | support |
 @ Life is in the blood
-Leviticus 17:11 | primary | The chief teaching is atonement by a life given.
+Leviticus 17:11 | primary | The main point is that a life is given to pay for sin.
 open: How far poetic descriptions such as Isaiah 40:22 should be read as scientific statements is disputed.
 
 == Evidence That God Exists
@@ -60,8 +60,8 @@ Romans 1:20 | primary |
 Psalm 139:14 | primary |
 Psalm 94:9 | support |
 @ The conscience within
-Romans 2:14-15 | primary | This shows moral awareness in all people. Conscience can be dulled, and it does not save.
-Ecclesiastes 3:11 | support | "The world in their heart" is often understood as a sense of eternity.
+Romans 2:14-15 | primary | This shows people know right from wrong, though that does not save them.
+Ecclesiastes 3:11 | support | "The world in their heart" is often understood as a sense of forever.
 @ Only the fool denies Him
 Psalm 14:1 | primary |
 Romans 1:21-22 | primary |

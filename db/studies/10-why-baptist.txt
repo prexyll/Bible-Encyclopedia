@@ -2,12 +2,12 @@
 
 == Why Baptist? When Did Baptists Begin?
 @ What the name means
-Matthew 28:19 | primary | This establishes baptism as Christ's command. It says nothing about a denomination.
+Matthew 28:19 | primary | This shows baptism is Christ's command; it names no church group.
 Acts 2:41 | primary |
 Acts 8:36-38 | primary |
 @ John the Baptist
 Matthew 3:1-2 | history |
-Matthew 3:13-16 | history | Jesus was not confessing sin; His baptism is not the same as a believer's baptism after the cross.
+Matthew 3:13-16 | history | Jesus had no sin to confess, so His baptism was different from ours.
 John 1:29-34 | history |
 @ Biblical baptism and a later name
 Acts 2:41-42 | primary |
@@ -18,17 +18,17 @@ Acts 11:26 | history |
 Acts 14:23 | history |
 1 Corinthians 1:2 | history |
 @ John Smyth and Thomas Helwys
-Matthew 16:18 | cross | This assures the church's continuance; it does not say under which name or through which line.
+Matthew 16:18 | cross | Christ will keep His church, but He names no group or line.
 Acts 2:41 | cross |
 @ General and Particular Baptists
-1 Timothy 2:3-6 | disputed | General Baptists appealed to such texts; Particular Baptists understood them differently.
-John 10:14-16 | disputed | Particular Baptists appealed to this for a particular purpose in Christ's death; it does not say He died for no others.
+1 Timothy 2:3-6 | disputed | General Baptists used verses like this; Particular Baptists read them differently.
+John 10:14-16 | disputed | Particular Baptists used this, but it does not say He died for no one else.
 @ England, America and the Philippines
 Matthew 28:19-20 | cross |
 Acts 1:8 | cross |
 @ Claims of an unbroken Baptist line
-Matthew 16:18 | disputed | The promise is certain. Reading it as an unbroken chain of Baptist churches is an inference the records do not prove.
-Ephesians 3:21 | disputed | This shows God will always be glorified in His church. It gives no pedigree of congregations.
+Matthew 16:18 | disputed | The promise is sure, but history does not prove an unbroken line of Baptist churches.
+Ephesians 3:21 | disputed | God will be honoured in the church, but this gives no list of churches through history.
 @ Doctrine matters more than lineage
 Galatians 1:8-9 | primary |
 Acts 17:11 | primary |
@@ -42,8 +42,8 @@ open: Some Baptist writers hold to an unbroken succession of churches; most hist
 @ B: Biblical Authority
 2 Timothy 3:16-17 | primary |
 @ A: Autonomy of the Local Church
-Colossians 1:18 | primary | That no human head rules above Him is stated; how congregations govern themselves is inferred.
-Acts 6:3-5 | support | This is an example of congregational choice, not a command that every church follow the same steps.
+Colossians 1:18 | primary | Christ is the head; that each church governs itself comes from other passages.
+Acts 6:3-5 | support | This shows a church choosing its own servants, though it is not a set rule.
 1 Corinthians 5:4-5 | support |
 @ P: Priesthood of All Believers
 1 Peter 2:9 | primary |
@@ -54,7 +54,7 @@ Matthew 28:19 | primary |
 1 Corinthians 11:23-26 | primary |
 @ I: Individual Soul Liberty
 Romans 14:12 | primary |
-Romans 14:5 | support | This is said of days and foods, where God has not commanded. It does not make truth a matter of opinion.
+Romans 14:5 | support | This is about days and food; it does not mean truth is only opinion.
 Acts 4:19-20 | support |
 @ S: Saved, Baptized Church Membership
 Acts 2:41 | primary |
@@ -65,7 +65,7 @@ Philippians 1:1 | primary |
 Acts 20:17 | primary |
 Acts 20:28 | primary |
 @ S: Separation of Church and State
-Matthew 22:21 | primary | The verse distinguishes the two claims; it does not use the later phrase "separation of church and state".
+Matthew 22:21 | primary | The words "separation of church and state" are not here; the idea is drawn from it.
 Acts 5:29 | primary |
 Romans 13:1-7 | primary |
 
@@ -75,7 +75,7 @@ Romans 13:1-7 | primary |
 Isaiah 8:20 | primary |
 @ Salvation is by grace through faith
 Ephesians 2:8-9 | primary |
-Titus 3:5 | primary | The washing is the cleansing of the new birth, not something earned by an act of ours.
+Titus 3:5 | primary | This washing is God's work in the new birth, not something we do to earn it.
 John 14:6 | primary |
 @ Christ is the Head of the church
 Colossians 1:18 | primary |
@@ -86,7 +86,7 @@ Acts 2:41-42 | history |
 Hebrews 10:24-25 | primary |
 @ Leadership and accountability
 1 Peter 5:1-3 | primary |
-Hebrews 13:17 | primary | The duty rests on their faithful watching; it does not extend to obeying a command to sin.
+Hebrews 13:17 | primary | Obeying leaders never means obeying a command to sin.
 1 Timothy 5:19-20 | primary |
 @ Testing traditions by Scripture
 Mark 7:7-9 | primary |

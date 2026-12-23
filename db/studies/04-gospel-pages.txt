@@ -3,7 +3,7 @@
 == gospel:five
 @ A. Sins of Commission — Doing what God forbids
 Galatians 5:19-21 | primary |
-1 Corinthians 6:9-10 | primary | Share verse 11 with this list: "such were some of you", but they were washed and justified.
+1 Corinthians 6:9-10 | primary | Share verse 11 too: people who did these things were washed and saved.
 Revelation 21:8 | support |
 Romans 1:18-31 | support |
 @ B. Sins of Omission — Failing to do what God commands
@@ -27,17 +27,17 @@ Romans 6:23 | primary |
 Genesis 2:17 | primary |
 Genesis 3:19 | primary |
 1 Thessalonians 5:23 | support |
-Ezekiel 18:4 | support | God is answering a proverb that blamed the fathers: each person answers for his own sin. "Soul" here means the person.
+Ezekiel 18:4 | support | Each person answers for their own sin, and "soul" here means the person.
 Daniel 12:2 | primary |
 @ Judgment
 Hebrews 9:27 | primary |
 John 3:18 | primary |
 John 12:48 | support |
 Acts 17:31 | primary |
-Revelation 20:12 | primary | This is the great white throne, not the judgment seat of Christ where a believer's service is examined (2 Corinthians 5:10).
+Revelation 20:12 | primary | This is the great white throne, not where believers' service is judged (2 Corinthians 5:10).
 @ Hell
 Mark 9:43-48 | primary |
-Matthew 10:28 | primary | "Destroy" does not mean cease to exist; other passages speak of continuing punishment.
+Matthew 10:28 | primary | "Destroy" does not mean to stop existing; other verses speak of lasting punishment.
 Revelation 20:15 | primary |
 Revelation 21:8 | support |
 2 Thessalonians 1:8 | support |
@@ -45,12 +45,12 @@ Revelation 21:8 | support |
 John 3:16 | primary |
 Revelation 21:4 | primary |
 Revelation 21:27 | primary |
-1 Corinthians 2:9 | disputed | In context these are things God has now revealed by His Spirit (verse 10), centred in the cross. The verse should not be quoted to say nothing is known of heaven.
+1 Corinthians 2:9 | disputed |
 2 Corinthians 5:1 | support |
 @ How to Respond to the Gospel
 1 Corinthians 15:1-4 | primary |
 Romans 5:8 | primary |
-Acts 16:30-31 | primary | "And thy house" means the same way was open to the household, who also heard the word and believed (verses 32 to 34).
+Acts 16:30-31 | primary | His family was saved the same way: they heard and believed (verses 32 to 34).
 Romans 10:9-13 | primary |
 Ephesians 2:8-9 | primary |
 
@@ -59,7 +59,7 @@ Ephesians 2:8-9 | primary |
 Psalms 145:17 | primary |
 Romans 3:10 | primary |
 Romans 3:21-22 | primary |
-Isaiah 64:6 | support | Isaiah confesses the condition of Israel; it agrees with what Romans says of all people.
+Isaiah 64:6 | support | Isaiah spoke for Israel, and Romans shows this is true of everyone.
 @ 2. Complete Obedience
 James 2:10 | primary |
 Galatians 3:10 | primary |
@@ -67,7 +67,7 @@ Romans 3:20 | primary |
 Matthew 22:37-40 | support |
 @ 3. Sinless Perfection
 Matthew 5:48 | primary |
-1 Peter 1:15-16 | support | A call to holiness given to God's children, not a way to become one.
+1 Peter 1:15-16 | support | God tells His children to be holy; this is not how to become His child.
 Romans 3:23 | primary |
 1 John 1:8 | primary |
 @ God's Answer: Salvation Through Jesus Christ
@@ -116,9 +116,9 @@ John 20:31 | primary |
 
 == gospel:acts
 @ Philip and the Ethiopian
-Acts 8:26-39 | illustration | He went down into the water to be baptized after confessing Jesus as the Son of God (verse 37).
+Acts 8:26-39 | illustration | The man believed in Jesus before he was baptized (verse 37).
 @ Peter and Cornelius
-Acts 10:34-43 | history | Cornelius's fear of God and good works did not save him; he needed to hear words by which he should be saved (11:14).
+Acts 10:34-43 | history | Cornelius did good things, but still needed to hear how to be saved (11:14).
 @ The Philippian jailer
 Acts 16:25-34 | illustration |
 @ Paul in Athens

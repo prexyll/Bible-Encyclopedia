@@ -45,31 +45,39 @@ nobody else has checked it.
 
 ### The verse may not carry the point (your decision needed)
 
-| Lesson | Reference | Concern (as noted) |
+These 22 references have **no note** on the lesson page, so that no explanation is forced.
+The verses are still on the page, unchanged.
+
+| Lesson | Reference | Concern |
 |---|---|---|
-| Why God Commands Us to Rightly Divide His Word | Isaiah 28:9-10 | The lesson draws on the picture of learning "line upon line". In its setting Isaiah is answering mocking leaders (verses 7 to 14). |
-| Why God Commands Us to Rightly Divide His Word | 1 Corinthians 2:13 | Paul is speaking of how he taught what God revealed. Using "comparing spiritual things" for comparing passages is a fair inference, not the main point of the verse. |
-| Why God Commands Us to Rightly Divide His Word | Proverbs 3:6 | The Greek Old Testament uses the same verb for "direct" that Paul uses for "rightly dividing": to cut a straight way. It is a word link, not a rule of interpretation. |
-| The Seven Dispensations | 2 Timothy 2:15 | The verse commands accuracy. Applying it to periods of history is what dispensational teachers do; it names no period. |
-| The Seven Dispensations | Genesis 4:7 | The verse shows Cain responsible to do right before any written law. It does not itself name an age called Conscience. |
-| Where Do Babies Go When They Die? | Psalm 16:9-11 | David speaks of hope beyond the grave. Acts 2:25-31 applies the words to Christ, on whose resurrection that hope rests. |
-| Where Do Babies Go When They Die? | Romans 4:6-8 | Paul is speaking of justification without works. Applying it to infants is an inference. |
-| Signs of the Last Days | Matthew 24:32-33 | The Lord's stated point is that the listed signs show nearness. Taking the fig tree as Israel is an interpretation the passage does not state. |
-| Why We Can Trust the Bible | Psalm 12:6-7 | Many apply "them" to the words; others, noting verse 5 and the King James margin, apply it to the poor and needy whom God preserves. |
-| Why We Can Trust the Bible | Matthew 24:35 | This speaks of the certainty of Christ's words; it does not name a particular copy or translation. |
-| Which Bible? The King James Bible | Psalm 12:6-7 | Many apply "them" to the words; others, reading verse 5 and the King James margin, apply it to the poor and needy. It should not be the only support for preservation. |
-| Which Bible? The King James Bible | 1 Peter 1:23-25 | This assures that God's message endures; which manuscripts carry it is a question of history and evidence. |
-| Which Bible? The King James Bible | 2 Corinthians 2:17 | Paul speaks of preachers who handle the word for gain, not of copyists or modern versions. |
-| Why Some Churches Do Not Use Drums | 1 Corinthians 8:9 | Paul spoke of meat offered to idols; some apply the principle here. |
-| Why Some Churches Reject Contemporary Worship Songs | 2 Corinthians 6:14-17 | The setting is partnership with unbelief and idolatry. Some apply it to songs from ministries they reject; others think this stretches the passage. |
-| Music and Worship | 1 John 2:15-16 | The passage names desires, not musical styles; applying it to styles requires judgment. |
-| Biblical Rhythm, Beat and Musical Order | 1 Corinthians 14:33 | The setting is the use of gifts; applying it to music is reasonable but indirect. |
+| Why God Commands Us to Rightly Divide His Word | Proverbs 3:6 | It is a word link only. The verse is about trusting God, not about how to divide Scripture. |
+| Why God Commands Us to Rightly Divide His Word | 1 Corinthians 2:13 | Paul is speaking of how he taught what God revealed, not of comparing Bible passages. |
+| Why God Commands Us to Rightly Divide His Word | Isaiah 28:9-10 | "Line upon line" belongs to a rebuke of mocking leaders, not to a lesson on comparing Scripture. |
+| The Seven Dispensations | 2 Timothy 2:15 | The verse commands careful handling of God's word; it names no period of history. |
+| The Seven Dispensations | Genesis 4:7 | It shows Cain was responsible to do right, but names no age called Conscience. |
+| Where Do Babies Go When They Die? | Psalm 16:9-11 | Acts 2:25-31 and 13:35-37 apply these words to Christ's resurrection, not to David's child. |
+| Where Do Babies Go When They Die? | Romans 4:6-8 | Paul is speaking of a believing sinner; applying it to babies is our own reasoning. |
+| Where Do Babies Go When They Die? | Romans 7:9 | It may speak of childhood or of Paul before the law convicted him. |
+| gospel:five | 1 Corinthians 2:9 | In context these are things God has now revealed (verse 10), not a description of heaven. |
+| Signs of the Last Days | Matthew 24:32-33 | Taking the fig tree as Israel is not stated in the passage. |
+| Biblical Rhythm, Beat and Musical Order | 1 Corinthians 14:33 | Paul is speaking of the use of gifts, not of music. |
+| Why Some Churches Do Not Use Drums | 1 Corinthians 8:9 | Paul is speaking of meat offered to idols, not of musical instruments. |
+| Why Some Churches Reject Contemporary Worship Songs | 2 Corinthians 6:14-17 | The passage is about partnership with unbelief and idols, not about where a song comes from. |
+| Music and Worship | 1 John 2:15-16 | The passage speaks of desires, not of musical styles. |
+| Why We Can Trust the Bible | Psalm 12:6-7 | Some read "them" as God's words, others as the poor and needy of verse 5. |
+| Why We Can Trust the Bible | Matthew 24:35 | It says Christ's words will stand; it does not mention preserving a copy or translation. |
+| The Bible and the Natural World | Isaiah 40:22 | The verse is about God's greatness; it does not clearly teach the shape of the earth. |
+| The Bible and the Natural World | Proverbs 8:27 | This is poetry about creation, not a statement about the earth's shape. |
+| Which Bible? The King James Bible | Psalm 12:6-7 | Some read "them" as God's words, others as the poor and needy, so it is weak support alone. |
+| Which Bible? The King James Bible | Matthew 24:35 | It says Christ's words will stand; it does not say which copies or version hold them. |
+| Which Bible? The King James Bible | 1 Peter 1:23-25 | It says God's word lasts; it says nothing about families of manuscripts. |
+| Which Bible? The King James Bible | 2 Corinthians 2:17 | Paul means preachers who twist the word for gain, not copyists or modern versions. |
 
 ### Indirect support: inference, application or illustration
 
 These are reasonable uses, but the passage does not say the point in so many words.
 
-| Lesson | Reference | Concern (as noted) |
+| Lesson | Reference | Concern |
 |---|---|---|
 | Kept Safe Forever in Christ | John 10:28-29 | No man includes the believer himself. That last step is an inference from the words, though a natural one. |
 | Why God Commands Us to Rightly Divide His Word | 2 Timothy 2:15 | "Rightly dividing" means handling the word correctly. Distinguishing Israel, the church and the ages is drawn from many passages; this verse does not list them. |
@@ -89,3 +97,4 @@ These are reasonable uses, but the passage does not say the point in so many wor
 | What Holds Back a Witness | Ecclesiastes 11:4 | A wisdom saying about work, applied here to delay in witness. |
 | What Holds Back a Witness | Luke 10:40-42 | This teaches the priority of His word; it is not directly about witnessing. |
 | Israel's Journey and the Christian Life | Joshua 1:3 | The land was Israel's by promise. Using it as a picture of victorious living is an illustration, not what the verse states. |
+| How to Teach the Bible by Rightly Dividing | Acts 20:27 | It is about teaching all of God's message more than about a method of study. |

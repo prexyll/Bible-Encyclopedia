@@ -9,7 +9,7 @@ Colossians 3:16 | primary |
 @ Singing from a filled heart
 Ephesians 5:18-20 | primary |
 @ Singing together edifies
-1 Corinthians 14:15 | primary | In context Paul insists that what is said or sung in church be understood.
+1 Corinthians 14:15 | primary | Paul wants what is sung in church to be understood.
 1 Corinthians 14:26 | primary |
 @ Singing in trouble and in joy
 Acts 16:25 | history |
@@ -17,10 +17,10 @@ James 5:13 | primary |
 
 == Why Use Hymns in Church?
 @ Psalms, hymns and spiritual songs
-Ephesians 5:19 | primary | Paul does not define the three, so a rule built on a sharp difference goes beyond the text.
+Ephesians 5:19 | primary | Paul does not say how these three differ, so do not make a rule from it.
 Colossians 3:16 | primary |
 @ Words that are sound
-Titus 2:1 | cross | This is addressed to Titus's teaching; since songs teach, the standard reasonably applies to them.
+Titus 2:1 | cross | This was about teaching, and songs teach too.
 1 Timothy 4:16 | cross |
 @ Everyone takes part
 Psalm 150:6 | support |
@@ -38,19 +38,19 @@ Deuteronomy 31:21 | history |
 @ Skill and care
 Psalm 33:3 | primary |
 1 Chronicles 15:22 | history |
-1 Chronicles 25:6-7 | history | This describes temple musicians, not a requirement for church choirs.
+1 Chronicles 25:6-7 | history | These were temple singers; this is not a rule that churches must have a choir.
 @ Instruments and expression
-Psalm 150:3-6 | primary | This is Israel's praise; it shows that loud and varied instruments are not evil in themselves.
+Psalm 150:3-6 | primary | This shows loud music is not wrong in itself.
 Psalm 92:1-3 | support |
 @ Melody in the heart
 Ephesians 5:19 | primary |
-1 Samuel 16:7 | cross | Said about choosing a king; the principle that God sees motives applies to worship.
+1 Samuel 16:7 | cross | God looks at the heart, and that matters when we sing.
 @ Decently and in order
 1 Corinthians 14:40 | primary |
-1 Corinthians 14:33 | support | The setting is the use of gifts; applying it to music is reasonable but indirect.
+1 Corinthians 14:33 | support |
 @ Principle and preference
 Romans 14:19 | primary |
-Philippians 4:8 | primary | It guides what fills the mind, without naming styles or rhythms.
+Philippians 4:8 | primary | This guides what we put in our minds, but names no music style.
 open: No Scripture states which rhythms are acceptable; churches differ in applying the principles.
 
 == Why Some Churches Do Not Use Drums
@@ -62,11 +62,11 @@ Psalm 150:4-5 | primary |
 Colossians 3:16 | primary |
 @ Volume, attention and performance
 1 Corinthians 14:26 | primary |
-Matthew 6:1 | cross | Spoken of giving, it warns against doing religious acts for display.
-John 3:30 | cross | John said this of Christ's ministry; the humility it shows befits musicians.
+Matthew 6:1 | cross | This warns against doing godly things just to be seen.
+John 3:30 | cross | John's humble words are a good attitude for musicians.
 @ Why a church may decline
 Romans 14:19-21 | primary |
-1 Corinthians 8:9 | support | Paul spoke of meat offered to idols; some apply the principle here.
+1 Corinthians 8:9 | support |
 @ Why other Christians permit drums
 Psalm 150:5-6 | primary |
 Romans 14:3-5 | primary |
@@ -78,19 +78,19 @@ open: Christians differ on whether drum kits serve edification in worship.
 == Why Some Churches Reject Contemporary Worship Songs
 @ Is the doctrine true?
 1 Thessalonians 5:21 | primary |
-1 John 4:1 | cross | This concerns teachers who deny Christ; the habit of testing applies also to what songs teach.
+1 John 4:1 | cross | John meant false teachers, but the same care helps us test songs.
 @ Repetition and feeling
 Psalm 136:1-3 | primary |
-Matthew 6:7 | primary | The fault rebuked is emptiness in prayer, not repetition itself.
+Matthew 6:7 | primary | The problem is empty words, not saying something more than once.
 @ Performance and participation
 Colossians 3:16 | primary |
 Matthew 6:1-2 | cross |
 @ Style and content are different questions
-1 Samuel 16:7 | cross | Said of choosing a king; it cautions against judging only by outward style.
+1 Samuel 16:7 | cross | This warns against judging only by how something looks or sounds.
 Philippians 4:8-9 | primary |
 @ The source of a song
-2 Corinthians 6:14-17 | disputed | The setting is partnership with unbelief and idolatry. Some apply it to songs from ministries they reject; others think this stretches the passage.
-Philippians 1:15-18 | disputed | Cited on the other side, though it concerns true preaching done from envy, not false teaching.
+2 Corinthians 6:14-17 | disputed |
+Philippians 1:15-18 | disputed | Some use this for the other side, but it is about true preaching with wrong motives.
 @ Choosing with charity
 Ephesians 4:2-3 | primary |
 Romans 14:19 | primary |
@@ -116,18 +116,18 @@ Exodus 15:20-21 | history |
 @ David before the LORD
 2 Samuel 6:14-16 | history |
 @ Dance in the Psalms
-Psalm 149:3 | primary | The call is to Israel; the margin of many King James Bibles offers "pipe" for dance.
+Psalm 149:3 | primary | This call was to Israel; many King James margins read "pipe" for dance.
 Psalm 150:4 | primary |
 @ Dancing joined with sin
-Exodus 32:6 | history | The revelry here was part of the idolatry.
+Exodus 32:6 | history | Here the dancing was part of idol worship.
 Exodus 32:19 | history |
-Mark 6:21-28 | history | This shows sensual display and a rash oath, not worship.
+Mark 6:21-28 | history | This dance was for show and led to great sin, not worship.
 @ The New Testament assembly
 1 Corinthians 14:40 | primary |
 1 Timothy 2:8-10 | support |
 @ Church policies
 Romans 14:13 | primary |
-1 Thessalonians 5:22 | primary | "All appearance of evil" may also be read "every form of evil". It follows the command to prove all things.
+1 Thessalonians 5:22 | primary | "Appearance of evil" can also mean every kind of evil.
 open: Churches differ on whether any dance belongs in Christian worship.
 
 == Outer Court, Holy Place and Most Holy Place
@@ -157,7 +157,7 @@ Exodus 30:1-8 | primary |
 @ The most holy place and the ark
 Exodus 25:10-11 | history |
 Exodus 25:17-22 | primary |
-Hebrews 9:3-5 | support | The writer says he cannot now speak of them particularly, a caution against building elaborate meanings on every detail.
+Hebrews 9:3-5 | support | The writer does not explain every detail, so we should be careful too.
 @ The veil and the high priest
 Leviticus 16:2 | primary |
 Leviticus 16:15-16 | primary |
@@ -174,11 +174,11 @@ John 4:21-24 | primary |
 == Music and Worship
 @ Songs that teach
 Colossians 3:16 | primary |
-Ephesians 5:19 | primary | The audience is both one another and God.
+Ephesians 5:19 | primary | Our singing is to God, and it also helps each other.
 @ For God, not for self
 Psalm 96:1-9 | primary |
 @ Separate from the world
-1 John 2:15-16 | primary | The passage names desires, not musical styles; applying it to styles requires judgment.
+1 John 2:15-16 | primary |
 Romans 12:2 | primary |
 @ Test it
 1 Thessalonians 5:21-22 | primary |
