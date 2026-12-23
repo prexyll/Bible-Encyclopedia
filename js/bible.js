@@ -5,18 +5,20 @@ function viewBible(el, [b, c, v]) {
   c = Math.min(counts.length, Math.max(1, +c || (b === last.b ? last.c : 1))); v = +v || 0;
   store.set('be-last', { b, c });
   const cmp = store.get('be-compare', false), plus = !cmp && store.get('be-plus', false), RED = EDITIONS[store.get('be-ed', '')] ? store.get('be-ed') : ED(), eds = cmp ? Object.keys(EDITIONS) : [plus ? 'KJV' : RED]; // the reader can use another Bible than the app language
+  const shown = cmp ? ED() : eds[0], chosen = shown !== ED() ? `<p class="note ed-override">${esc(chosenNote(shown))} <button class="btn" id="use-top">${esc(useTopText())}</button></p>` : '';
   const go = (b, c) => `#/bible/${b}/${c}`;
   const pv = c > 1 ? go(b, c - 1) : b > 1 ? go(b - 1, BIBLE_BOOKS[b - 2].counts.length) : '', nx = c < counts.length ? go(b, c + 1) : b < 66 ? go(b + 1, 1) : '';
-  el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[ED()])}</option>`).join('')}</select>
+  el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book" translate="no">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[shown])}</option>`).join('')}</select>
     <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><div class="seg ebar" role="group" aria-label="Bible translation">${Object.keys(EDITIONS).map(e => `<button data-ed="${e}" aria-pressed="${!cmp && !plus && RED === e}" title="${EDITIONS[e]}">${{ KJV: 'KJV', ADB: 'Tagalog', BUGNA: 'Cebuano' }[e]}</button>`).join('')}<button id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
-    <h1>${esc(bookName(b))} ${c}</h1>${chapterNotes(b, c)}<p><a href="#/survey/${b}">${ceb('About this book')}</a> · <a href="#/gospel">Gospel Chronology (Matthew–John and Acts)</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
-    <div id="text" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
+    <h1 translate="no">${esc(bookName(b, shown))} ${c}</h1>${chosen}${chapterNotes(b, c)}<p><a href="#/survey/${b}">${ceb('About this book')}</a> · <a href="#/gospel">Gospel Chronology (Matthew–John and Acts)</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
+    <div id="text" translate="no" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
   $('#all66').onclick = e => { const g = $('#grid66'); g.hidden = !g.hidden; e.target.setAttribute('aria-expanded', !g.hidden); };
   $('#plus').onclick = () => { store.set('be-plus', true); store.set('be-compare', false); viewBible(el, [b, c, v]); };
   $('#cmp').onclick = () => { store.set('be-compare', !cmp); viewBible(el, [b, c, v]); };
   $$('[data-ed]', el).forEach(x => x.onclick = () => { store.set('be-ed', x.dataset.ed); store.set('be-plus', false); store.set('be-compare', false); viewBible(el, [b, c, v]); });
+  if (chosen) $('#use-top').onclick = () => { store.set('be-ed', ''); store.set('be-plus', false); viewBible(el, [b, c, v]); };
   let live = true;
   Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
     if (!live) return; const n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
@@ -49,19 +51,19 @@ function viewSearch(el, [q = '']) {
     sec('History', HISTORY.filter(e => hit(e.title, e.en, e.text, e.people, e.place)).map(e => `<a class="chip" href="#/time" data-ev="${e.id}">${esc(e.title)}, ${fy(astro(e.year))}</a>`)) +
     sec('Hebrew and Greek', strong.map(s => `<a class="chip" href="#/study/word/${s[0]}">${s[0]} ${s[1]} ${esc(s[2])}</a>`)) + sec(t('lessons'), LESSONS.filter(l => hit(l[1])).map(lChip)) + sec('Theology', THEOLOGY.filter(r => hit(r.t, r.def, THEO_CATS[r.c][0])).map(theoChip));
   const tip = guess(w);
-  el.innerHTML = `<div class="page"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class="chip" href="#/search/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2>${t('bible')}: ${EDITIONS[ED()]}</h2>
+  el.innerHTML = `<div class="page"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class="chip" href="#/search/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2 id="bible-h">${t('bible')}: ${EDITIONS[ED()]}</h2>
     <div class="seg wrap" id="rg">${[['all', 'Whole Bible'], ['ot', 'Old Testament'], ['nt', 'New Testament']].map(([k, n]) => `<button data-r="${k}" aria-pressed="${SR.range === k}">${n}</button>`).join('')}</div><p class="hint" id="prog" aria-live="polite">${t('loading')}</p><ul id="hits" class="xl"></ul></div>`;
   $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
   $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; viewSearch.stop?.(); viewSearch(el, [q]); } };
   let live = true; viewSearch.stop = () => { live = false; };
   (async () => {
     const ed = ED(), ids = BIBLE_BOOKS.map(b => b.id).filter(i => SR.range === 'all' || (SR.range === 'ot') === (i < 40));
-    let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))); if (!live) return;
+    let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))), used = ed; if (!live) return;
     const rx = new RegExp(w.split(/\s+/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'gi'); let n = 0, kjv = '';
     // English words are not in the Tagalog or Cebuano text, so look in the King James Bible and say so.
-    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i))); if (!live) return; }
+    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; used = 'KJV'; $('#bible-h').textContent = `${t('bible')}: ${EDITIONS.KJV}`; bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i))); if (!live) return; }
     const out = [], failed = bs.filter(x => x.status === 'rejected').length;
-    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } out.push(`<li>${refLink({ b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 })}<p>${h}${esc(s.slice(at))}</p></li>`); })));
+    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } const r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; out.push(`<li>${refLink(r, refName(r, used))}<p translate="no" lang="${ED_LANG[used]}">${h}${esc(s.slice(at))}</p></li>`); })));
     $('#prog').textContent = `${n ? kjv : ''}${n ? `${n.toLocaleString()} verse${n === 1 ? '' : 's'}${n > 150 ? ', first 150 shown' : ''}` : t('none')}${failed ? `. ${failed} books could not be loaded.` : ''}`; $('#hits').innerHTML = out.join('');
   })();
   return () => { live = false; };
@@ -75,7 +77,7 @@ function wireJump() {
   $('#jump').onsubmit = e => { e.preventDefault(); const r = parseRef($('#jq').value); if (r?.v) location.hash = `#/links/${r.b}/${r.c}/${r.v}`; else toast('Type a book, chapter and verse, like John 3:16'); };
   if ($('#jx')) $('#jx').onclick = () => { location.hash = '#/links'; };
 }
-const near = (b, c, v) => { const n = BIBLE_BOOKS[b - 1].counts[c - 1], a = []; for (let i = 1; i <= n && a.length < 6; i++) for (const x of [v - i, v + i]) if (x > 0 && x <= n && (crossOut(b, c, x).length || crossBack(b, c, x).length)) a.push(x); return a.sort((p, q) => p - q).map(x => `<a class="chip" href="#/links/${b}/${c}/${x}">${esc(refName({ b, c, v: x, c2: c, v2: x }))}</a>`).join('') || 'None in this chapter.'; };
+const near = (b, c, v) => { const n = BIBLE_BOOKS[b - 1].counts[c - 1], a = []; for (let i = 1; i <= n && a.length < 6; i++) for (const x of [v - i, v + i]) if (x > 0 && x <= n && (crossOut(b, c, x).length || crossBack(b, c, x).length)) a.push(x); return a.sort((p, q) => p - q).map(x => `<a class="chip" translate="no" href="#/links/${b}/${c}/${x}">${esc(refName({ b, c, v: x, c2: c, v2: x }))}</a>`).join('') || 'None in this chapter.'; };
 function viewLinks(el, [b, c, v]) {
   b = +b; c = +c; v = +v;
   loadStyle('links-map');
@@ -92,14 +94,14 @@ function verseMap(el, b, c, v, A) {
   trail = trail.includes(k) ? trail.slice(0, trail.indexOf(k) + 1) : [...trail.slice(-7), k];
   const out = short ? crossOut(b, c, v) : A.out, back = short ? crossBack(b, c, v) : A.back, side = [...propheciesAt(b, c, v).map(p => ({ t: pTitle(p), h: `#/prophecy/${p.id}`, c: 'pr' })), ...termsAt(b, c, v).map(x => ({ t: x.t, h: `#/study/term/${slug(x.t)}`, c: 'tm' })), ...lessonsAt(b, c, v).map(l => ({ t: `${l[0]}. ${l[1]}`, h: `#/study/lesson/${l[0]}`, c: 'ls' })), ...theoAt(b, c, v).map(r => ({ t: `Theology ${r.n}. ${r.t}`, h: `#/study/theo/${r.n}`, c: 'ls' }))].slice(0, 10);
   const url = r => `#/links/${r.b}/${r.c}/${r.v}`;
-  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1>${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>
+  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1 translate="no">${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a translate="no" href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>
     <div class="lead" data-verse="${refData(me)}"></div>
     <div class="mapctl"><div class="seg wrap" id="lmode" role="group" aria-label="Which links"><button data-m="all" aria-pressed="${!short}">All links</button><button data-m="main" aria-pressed="${short}" ${any ? '' : 'disabled'}>MySword only</button></div>
     <div class="legend"><span><i style="background:#e0bd58"></i>Old Testament</span><span><i style="background:#7fb3d0"></i>New Testament</span><span><i style="background:#e08a7c"></i>Prophecy drawing</span><span><i style="background:#b6cf86"></i>Term or lesson</span></div></div>
     ${A.part ? '<p class="hint">The larger link set could not be loaded, so only MySword links are shown.</p>' : ''}
     <div id="map"></div>${out.length > 18 || back.length > 16 ? '<p class="hint">The map shows the strongest links: those also in MySword, or that point both ways. All are listed below.</p>' : ''}${!out.length && !back.length ? `<p>This verse has no cross references. These verses near it have some:</p><p>${near(b, c, v)}</p>` : ''}
     ${!short && A.groups.length ? `<h2>Links by the words of the verse</h2>${groupHtml(A.groups, url)}` : ''}
-    <div class="two">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class="xl">${a.slice(0, 25).map(r => `<li><a class="ref" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a><div data-verse="${refData(r)}"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class="tg">${a.slice(25).map(r => `<a class="ref" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>
+    <div class="two">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class="xl">${a.slice(0, 25).map(r => `<li><a class="ref" translate="no" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a><div data-verse="${refData(r)}"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class="tg">${a.slice(25).map(r => `<a class="ref" translate="no" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>
     <div class="row"><a class="btn" href="${refUrl(me)}">${t('openBible')}</a></div></div>`;
   el.querySelector("#connection-back").onclick=()=>{ if(history.length>1)history.back();else location.hash="#/gospel"; };
   fillVerses(el);
@@ -114,12 +116,12 @@ function verseMap(el, b, c, v, A) {
     const col = r => r.b < 40 ? '#e0bd58' : '#7fb3d0'; let d = 0;
     const put = (rs, right) => rs.forEach((r, i) => { const y = cy + (i - (rs.length - 1) / 2) * rh, x = right ? W - nw - 2 : 2, ex = right ? x : x + nw, sx = cx + (right ? cw / 2 : -cw / 2), m = (sx + ex) / 2; d++;
       o.push(`<path pathLength="1" class="lk" style="animation-delay:${d * 35}ms" d="M${right ? sx : ex},${right ? cy : y} C${m},${right ? cy : y} ${m},${right ? y : cy} ${right ? ex : sx},${right ? y : cy}" stroke="${col(r)}"/>`);
-      nodes.push(`<a href="${url(r)}" data-preview-ref="${refData(r)}" class="nd" style="animation-delay:${d * 35 + 200}ms"><rect x="${x}" y="${y - 14}" width="${nw}" height="28" rx="14" stroke="${col(r)}"/><text x="${x + nw / 2}" y="${y + 5}">${esc(nm(r))}</text></a>`); });
+      nodes.push(`<a href="${url(r)}" data-preview-ref="${refData(r)}" class="nd" translate="no" style="animation-delay:${d * 35 + 200}ms"><rect x="${x}" y="${y - 14}" width="${nw}" height="28" rx="14" stroke="${col(r)}"/><text x="${x + nw / 2}" y="${y + 5}">${esc(nm(r))}</text></a>`); });
     put(L, false); put(R, true);
     side.forEach((s, i) => { const per = small ? 1 : 4, row = Math.floor(i / per), inRow = Math.min(per, side.length - row * per), w = small ? Math.min(W - 20, 300) : W / 4 - 12, x = cx + (i % per - (inRow - 1) / 2) * (w + 10), y = H0 + 50 + row * 36, cc = s.c === 'pr' ? '#e08a7c' : '#b6cf86', mx = Math.floor((w - 20) / 7);
       if (!row) o.push(`<path pathLength="1" class="lk" d="M${cx},${cy + 22} C${cx},${y - 50} ${x},${y - 60} ${x},${y - 14}" stroke="${cc}"/>`);
       nodes.push(`<a href="${s.h}" class="nd"><title>${esc(s.t)}</title><rect x="${x - w / 2}" y="${y - 14}" width="${w}" height="28" rx="6" stroke="${cc}"/><text x="${x}" y="${y + 5}">${esc(s.t.length > mx ? s.t.slice(0, mx - 1) + '…' : s.t)}</text></a>`); });
-    box.innerHTML = `<svg width="${W}" height="${H}" role="group" aria-label="Connection map">${o.join('')}${nodes.join('')}<g class="hub"><rect x="${cx - cw / 2}" y="${cy - 22}" width="${cw}" height="44" rx="22"/><text x="${cx}" y="${cy + 6}">${esc(nm(me))}</text></g>${small ? '' : `<text x="4" y="11" class="cap">${L.length ? 'Points here' : ''}</text><text x="${W - 4}" y="11" class="cap" text-anchor="end">${R.length ? 'Points to' : ''}</text>`}</svg>`;
+    box.innerHTML = `<svg width="${W}" height="${H}" role="group" aria-label="Connection map">${o.join('')}${nodes.join('')}<g class="hub" translate="no"><rect x="${cx - cw / 2}" y="${cy - 22}" width="${cw}" height="44" rx="22"/><text x="${cx}" y="${cy + 6}">${esc(nm(me))}</text></g>${small ? '' : `<text x="4" y="11" class="cap">${L.length ? 'Points here' : ''}</text><text x="${W - 4}" y="11" class="cap" text-anchor="end">${R.length ? 'Points to' : ''}</text>`}</svg>`;
   };
   let w0 = 0; const ro = new ResizeObserver(() => { if (box.clientWidth !== w0) { w0 = box.clientWidth; requestAnimationFrame(draw); } }); ro.observe(box);
   return () => { ro.disconnect(); stop(); };
@@ -131,7 +133,7 @@ function linkOverview(el) {
   const pre = BIBLE_BOOKS.map(b => { let s = 0; return b.counts.map(x => (s += x) - x); }), pos = r => starts[r.b - 1] + pre[r.b - 1][r.c - 1] + r.v;
   el.innerHTML = `<div class="page wide mappage"><div class="maphead"><h1>How the whole Bible connects</h1>${jumpForm('')}</div><p class="lead">Each curve joins a verse to a verse it refers to: ${total.toLocaleString()} MySword links. Gold starts in the Old Testament and blue starts in the New. Open a verse to see its links from the larger Treasury of Scripture Knowledge too.</p>
     <canvas id="web" aria-label="Arcs joining Bible books" role="img"></canvas>
-    <div class="row">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class="chip" href="#/links/${r.b}/${r.c}/${r.v}">${esc(refName(r))}</a>`; }).join('')}</div>
+    <div class="row">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class="chip" translate="no" href="#/links/${r.b}/${r.c}/${r.v}">${esc(refName(r))}</a>`; }).join('')}</div>
     <div id="winfo"></div><h2>Show one book's links</h2><button class="btn" id="wall">Show all books</button><div id="wb">${bookGrid('button', id => `data-b="${id}"`)}</div></div>`;
   wireJump();
   const cv = $('#web'), g = cv.getContext('2d'), links = bookLinks(); let W = 0, H = 0, sel = 0, raf = 0;

@@ -19,7 +19,7 @@ test('nine SQL-generated lessons have sources, KJV references, sections and char
   }
 });
 test('overview and details render with KJV, calculators, sources and next/previous links',()=>{
-  const ctx=vm.createContext({FOT_BC_AD_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,'KJV');return r.join(';')}},fillVerses:()=>{}});
+  const ctx=vm.createContext({FOT_BC_AD_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,scriptureTitle:english=>english,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,undefined); /* owner approval 2026-12-23: the passages follow the chosen language */return r.join(';')}},fillVerses:()=>{}});
   vm.runInContext(read('js/bc-ad-lessons.js'),ctx);
   const el={};ctx.viewBcAdLessons(el,[]);
   function assertStaticChart(html, rows){

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {beforeV189,relabel,onlyRelabelled} from './approved-labels.mjs';
+import {beforeV189,beforeV203,relabel,onlyRelabelled} from './approved-labels.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -68,7 +68,7 @@ test('complete index stays outside startup and no frozen content changes are nee
   assert.ok(!read('index.html').includes('js/generated/dictionary-index.js'));
   assert.ok(!read('js/main.js').includes('loadDictionaryIndex'));
   assert.match(read('js/words.js'),/script\.src = 'js\/generated\/dictionary-index\.js\?v='/);
-  assert.match(read('js/word-verses.js'),/refLink\(ref\)/);
+  assert.match(read('js/word-verses.js'),/refLink\(ref[,)]/);
   assert.match(read('js/words.js'),/WordVerses\.show/);
   assert.match(read('js/words.js'),/webster\(query\)/);
 });
@@ -78,7 +78,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f)),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
-  let slides=read('js/presentation.js').replaceAll('\r\n','\n');
+  let slides=beforeV203('js/presentation.js',read('js/presentation.js'));
   // v198 (owner request 2026-12-23): new Study Note book groups. Only the list of group list pages changes; undo exactly that.
   const groups='(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation)';
   assert.equal(slides.split(groups).length,2,'Approved v198 change altered');slides=slides.replace(groups,'(?:law|history|wisdom|prophets|gospels|letters|revelation)');

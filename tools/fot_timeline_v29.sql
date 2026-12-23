@@ -1,0 +1,6 @@
+-- Schema v29: bring the master level with the v197 timeline change (data/timeline.js, commit 9aef5ce).
+-- The fall of Satan has no year, so it is not placed on the years; the Unseen world row lines up.
+UPDATE dataset_record SET payload='["satan",null,null,"Satan falls (undated)","#5a2326","satanline"]' WHERE asset_path='data/timeline.js' AND dataset_name='STREAMS' AND ordinal=33 AND payload='["satan",-4003,-3850,"Satan falls (undated)","#5a2326","satanline"]';
+UPDATE dataset_record SET payload='["satan",-4003,-1445,"Serpent in Eden · accuser in Job","#7a2e35","satanline"]' WHERE asset_path='data/timeline.js' AND dataset_name='STREAMS' AND ordinal=34 AND payload='["satan",-3850,-1445,"Serpent in Eden · accuser in Job","#7a2e35","satanline"]';
+UPDATE dataset_record SET payload='["demons",-1445,29,"Evil spirits: Saul · Ahab lying spirit","#7d5aa3","demonsline"]' WHERE asset_path='data/timeline.js' AND dataset_name='STREAMS' AND ordinal=39 AND payload='["demons",-1445,33,"Evil spirits: Saul · Ahab lying spirit","#7d5aa3","demonsline"]';
+UPDATE dataset_record SET payload='["demons",29,100,"Demons cast out by Jesus + apostles · Legion","#6b4a8a","demonsline"]' WHERE asset_path='data/timeline.js' AND dataset_name='STREAMS' AND ordinal=40 AND payload='["demons",33,100,"Demons cast out by Jesus + apostles · Legion","#6b4a8a","demonsline"]';

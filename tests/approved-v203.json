@@ -1,0 +1,122 @@
+{
+ "js/bible.js": [
+  [
+   "  const shown = cmp ? ED() : eds[0], chosen = shown !== ED() ? `<p class=\"note ed-override\">${esc(chosenNote(shown))} <button class=\"btn\" id=\"use-top\">${esc(useTopText())}</button></p>` : '';\n",
+   ""
+  ],
+  [
+   "  el.innerHTML = `<div class=\"page ${cmp ? 'wide' : ''}\"><div class=\"bbar\"><select id=\"bk\" aria-label=\"Book\" translate=\"no\">${BIBLE_BOOKS.map(x => `<option value=\"${x.id}\" ${x.id === b ? 'selected' : ''}>${esc(x[shown])}</option>`).join('')}</select>\n",
+   "  el.innerHTML = `<div class=\"page ${cmp ? 'wide' : ''}\"><div class=\"bbar\"><select id=\"bk\" aria-label=\"Book\">${BIBLE_BOOKS.map(x => `<option value=\"${x.id}\" ${x.id === b ? 'selected' : ''}>${esc(x[ED()])}</option>`).join('')}</select>\n"
+  ],
+  [
+   "    <h1 translate=\"no\">${esc(bookName(b, shown))} ${c}</h1>${chosen}${chapterNotes(b, c)}<p><a href=\"#/survey/${b}\">${ceb('About this book')}</a> · <a href=\"#/gospel\">Gospel Chronology (Matthew–John and Acts)</a></p><p class=\"hint\">${plus ? \"King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number\" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>\n    <div id=\"text\" translate=\"no\" class=\"${cmp ? 'cmp' : plus ? 'plus' : ''}\"><p>${t('loading')}</p></div>\n",
+   "    <h1>${esc(bookName(b))} ${c}</h1>${chapterNotes(b, c)}<p><a href=\"#/survey/${b}\">${ceb('About this book')}</a> · <a href=\"#/gospel\">Gospel Chronology (Matthew–John and Acts)</a></p><p class=\"hint\">${plus ? \"King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number\" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>\n    <div id=\"text\" class=\"${cmp ? 'cmp' : plus ? 'plus' : ''}\"><p>${t('loading')}</p></div>\n"
+  ],
+  [
+   "  if (chosen) $('#use-top').onclick = () => { store.set('be-ed', ''); store.set('be-plus', false); viewBible(el, [b, c, v]); };\n",
+   ""
+  ],
+  [
+   "  el.innerHTML = `<div class=\"page\"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class=\"chip\" href=\"#/search/${encodeURIComponent(x)}\">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2 id=\"bible-h\">${t('bible')}: ${EDITIONS[ED()]}</h2>\n",
+   "  el.innerHTML = `<div class=\"page\"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class=\"chip\" href=\"#/search/${encodeURIComponent(x)}\">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2>${t('bible')}: ${EDITIONS[ED()]}</h2>\n"
+  ],
+  [
+   "    let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))), used = ed; if (!live) return;\n",
+   "    let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))); if (!live) return;\n"
+  ],
+  [
+   "    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; used = 'KJV'; $('#bible-h').textContent = `${t('bible')}: ${EDITIONS.KJV}`; bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i))); if (!live) return; }\n",
+   "    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i))); if (!live) return; }\n"
+  ],
+  [
+   "    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } const r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; out.push(`<li>${refLink(r, refName(r, used))}<p translate=\"no\" lang=\"${ED_LANG[used]}\">${h}${esc(s.slice(at))}</p></li>`); })));\n",
+   "    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } out.push(`<li>${refLink({ b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 })}<p>${h}${esc(s.slice(at))}</p></li>`); })));\n"
+  ],
+  [
+   "const near = (b, c, v) => { const n = BIBLE_BOOKS[b - 1].counts[c - 1], a = []; for (let i = 1; i <= n && a.length < 6; i++) for (const x of [v - i, v + i]) if (x > 0 && x <= n && (crossOut(b, c, x).length || crossBack(b, c, x).length)) a.push(x); return a.sort((p, q) => p - q).map(x => `<a class=\"chip\" translate=\"no\" href=\"#/links/${b}/${c}/${x}\">${esc(refName({ b, c, v: x, c2: c, v2: x }))}</a>`).join('') || 'None in this chapter.'; };\n",
+   "const near = (b, c, v) => { const n = BIBLE_BOOKS[b - 1].counts[c - 1], a = []; for (let i = 1; i <= n && a.length < 6; i++) for (const x of [v - i, v + i]) if (x > 0 && x <= n && (crossOut(b, c, x).length || crossBack(b, c, x).length)) a.push(x); return a.sort((p, q) => p - q).map(x => `<a class=\"chip\" href=\"#/links/${b}/${c}/${x}\">${esc(refName({ b, c, v: x, c2: c, v2: x }))}</a>`).join('') || 'None in this chapter.'; };\n"
+  ],
+  [
+   "  el.innerHTML = `<div class=\"page wide mappage\"><div class=\"maphead\"><button class=\"btn\" type=\"button\" id=\"connection-back\">← Back</button><h1 translate=\"no\">${esc(refName(me))}</h1><p class=\"crumbs\"><a href=\"#/links\">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a translate=\"no\" href=\"#/links/${x}\" ${x === k ? 'aria-current=\"true\"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>\n",
+   "  el.innerHTML = `<div class=\"page wide mappage\"><div class=\"maphead\"><button class=\"btn\" type=\"button\" id=\"connection-back\">← Back</button><h1>${esc(refName(me))}</h1><p class=\"crumbs\"><a href=\"#/links\">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a href=\"#/links/${x}\" ${x === k ? 'aria-current=\"true\"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>\n"
+  ],
+  [
+   "    <div class=\"two\">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class=\"xl\">${a.slice(0, 25).map(r => `<li><a class=\"ref\" translate=\"no\" data-preview-ref=\"${refData(r)}\" href=\"${url(r)}\">${esc(refName(r))}</a><div data-verse=\"${refData(r)}\"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class=\"tg\">${a.slice(25).map(r => `<a class=\"ref\" translate=\"no\" data-preview-ref=\"${refData(r)}\" href=\"${url(r)}\">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>\n",
+   "    <div class=\"two\">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class=\"xl\">${a.slice(0, 25).map(r => `<li><a class=\"ref\" data-preview-ref=\"${refData(r)}\" href=\"${url(r)}\">${esc(refName(r))}</a><div data-verse=\"${refData(r)}\"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class=\"tg\">${a.slice(25).map(r => `<a class=\"ref\" data-preview-ref=\"${refData(r)}\" href=\"${url(r)}\">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>\n"
+  ],
+  [
+   "      nodes.push(`<a href=\"${url(r)}\" data-preview-ref=\"${refData(r)}\" class=\"nd\" translate=\"no\" style=\"animation-delay:${d * 35 + 200}ms\"><rect x=\"${x}\" y=\"${y - 14}\" width=\"${nw}\" height=\"28\" rx=\"14\" stroke=\"${col(r)}\"/><text x=\"${x + nw / 2}\" y=\"${y + 5}\">${esc(nm(r))}</text></a>`); });\n",
+   "      nodes.push(`<a href=\"${url(r)}\" data-preview-ref=\"${refData(r)}\" class=\"nd\" style=\"animation-delay:${d * 35 + 200}ms\"><rect x=\"${x}\" y=\"${y - 14}\" width=\"${nw}\" height=\"28\" rx=\"14\" stroke=\"${col(r)}\"/><text x=\"${x + nw / 2}\" y=\"${y + 5}\">${esc(nm(r))}</text></a>`); });\n"
+  ],
+  [
+   "    box.innerHTML = `<svg width=\"${W}\" height=\"${H}\" role=\"group\" aria-label=\"Connection map\">${o.join('')}${nodes.join('')}<g class=\"hub\" translate=\"no\"><rect x=\"${cx - cw / 2}\" y=\"${cy - 22}\" width=\"${cw}\" height=\"44\" rx=\"22\"/><text x=\"${cx}\" y=\"${cy + 6}\">${esc(nm(me))}</text></g>${small ? '' : `<text x=\"4\" y=\"11\" class=\"cap\">${L.length ? 'Points here' : ''}</text><text x=\"${W - 4}\" y=\"11\" class=\"cap\" text-anchor=\"end\">${R.length ? 'Points to' : ''}</text>`}</svg>`;\n",
+   "    box.innerHTML = `<svg width=\"${W}\" height=\"${H}\" role=\"group\" aria-label=\"Connection map\">${o.join('')}${nodes.join('')}<g class=\"hub\"><rect x=\"${cx - cw / 2}\" y=\"${cy - 22}\" width=\"${cw}\" height=\"44\" rx=\"22\"/><text x=\"${cx}\" y=\"${cy + 6}\">${esc(nm(me))}</text></g>${small ? '' : `<text x=\"4\" y=\"11\" class=\"cap\">${L.length ? 'Points here' : ''}</text><text x=\"${W - 4}\" y=\"11\" class=\"cap\" text-anchor=\"end\">${R.length ? 'Points to' : ''}</text>`}</svg>`;\n"
+  ],
+  [
+   "    <div class=\"row\">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class=\"chip\" translate=\"no\" href=\"#/links/${r.b}/${r.c}/${r.v}\">${esc(refName(r))}</a>`; }).join('')}</div>\n",
+   "    <div class=\"row\">${['John 1:1', 'John 3:16', 'Genesis 12:3', 'Daniel 7:13', 'Isaiah 53:5', 'Romans 5:12', 'Revelation 13:1'].map(s => { const r = parseRef(s); return `<a class=\"chip\" href=\"#/links/${r.b}/${r.c}/${r.v}\">${esc(refName(r))}</a>`; }).join('')}</div>\n"
+  ]
+ ],
+ "js/presentation.js": [
+  [
+   "  const notice=(ref,sourceId,message,edition)=>({title:refName(ref,edition),html:'<p>'+esc(message)+'</p>',kind:'notice',ref,sourceId});\n",
+   "  const notice=(ref,sourceId,message)=>({title:refName(ref),html:'<p>'+esc(message)+'</p>',kind:'notice',ref,sourceId});\n"
+  ],
+  [
+   "        result.push({title:refName(ref,edition)+' · '+edition,html,kind:'verse',ref,sourceId,\n",
+   "        result.push({title:refName(ref)+' · '+edition,html,kind:'verse',ref,sourceId,\n"
+  ],
+  [
+   "      if(all.more)result.push(notice(ref,sourceId,'Passage exceeds the supported reading limit. Open in Bible for the remainder.',edition));\n      else if(!result.length)result.push(notice(ref,sourceId,failure,edition));\n",
+   "      if(all.more)result.push(notice(ref,sourceId,'Passage exceeds the supported reading limit. Open in Bible for the remainder.'));\n      else if(!result.length)result.push(notice(ref,sourceId,failure));\n"
+  ],
+  [
+   "    }catch{return [notice(ref,sourceId,failure,edition)];}\n",
+   "    }catch{return [notice(ref,sourceId,failure)];}\n"
+  ],
+  [
+   "  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;\n",
+   "  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;\n"
+  ],
+  [
+   "  function pickEdition(){\n    edition=chosen||ED();\n    root.querySelector('[data-present-edition]').value=edition;\n    const back=root.querySelector('[data-present-language]');\n    back.hidden=!chosen||Boolean(hymnDeck);\n    if(!back.hidden){back.textContent=useTopText();back.title=chosenNote(edition);}\n  }\n  // After a language change, a parked presentation is redrawn in the new Bible at the same slide.\n  function refresh(){if(!stale)return false;stale=false;if(hymnDeck)return false;pickEdition();rebuild(edition,{preserveSlide:true,message:'Loading Scripture translation…'});return true;}\n",
+   ""
+  ],
+  [
+   "    hymnDeck=null;hymnLock=null;gospelEventIndex=null;origin=location.hash;resume=false;stale=false;slides=[];index=0;anchor=null;\n    document.querySelector('#present-return')?.toggleAttribute('hidden',true);\n    root.hidden=false;document.body.classList.add('presenting');\n    root.querySelector('[data-present-edition]').hidden=false;pickEdition();\n",
+   "    hymnDeck=null;hymnLock=null;gospelEventIndex=null;origin=location.hash;resume=false;slides=[];index=0;anchor=null;\n    document.querySelector('#present-return')?.toggleAttribute('hidden',true);\n    root.hidden=false;document.body.classList.add('presenting');\n    root.querySelector('[data-present-edition]').hidden=false;\n"
+  ],
+  [
+   "    chosen=value===ED()?'':value;pickEdition();\n",
+   "    edition=value;\n"
+  ],
+  [
+   "    hymnDeck=null;hymnLock=null;gospelEventIndex=eventIndex;origin=location.hash;resume=false;stale=false;slides=[];index=0;anchor=null;\n    document.querySelector('#present-return')?.toggleAttribute('hidden',true);\n    root.hidden=false;document.body.classList.add('presenting');\n    root.querySelector('[data-present-edition]').hidden=false;pickEdition();\n",
+   "    hymnDeck=null;hymnLock=null;gospelEventIndex=eventIndex;origin=location.hash;resume=false;slides=[];index=0;anchor=null;\n    document.querySelector('#present-return')?.toggleAttribute('hidden',true);\n    root.hidden=false;document.body.classList.add('presenting');\n    root.querySelector('[data-present-edition]').hidden=false;\n"
+  ],
+  [
+   "    root.querySelector('[data-present-edition]').hidden=true;root.querySelector('[data-present-language]').hidden=true;\n",
+   "    root.querySelector('[data-present-edition]').hidden=true;\n"
+  ],
+  [
+   "    root.innerHTML='<header><button data-present-close type=\"button\">Exit presentation</button><button data-present-lock-hymn type=\"button\" hidden>Lock Cebuano</button><button data-present-prev type=\"button\">◀ Previous</button><output id=\"presentation-count\"></output><button data-present-next type=\"button\">Next ▶</button><button data-present-play type=\"button\">Play</button><label>Translation <select data-present-edition aria-label=\"Scripture translation\"><option value=\"KJV\">EN · KJV</option><option value=\"ADB\">TL · ADB</option><option value=\"BUGNA\">CEB · BUGNA</option></select></label><button data-present-language type=\"button\" hidden></button><label>Seconds <input data-present-seconds type=\"number\" min=\"3\" max=\"300\" value=\"12\"></label><button data-present-ref type=\"button\" hidden>Open in Bible</button></header><article id=\"presentation-paper\" tabindex=\"-1\"></article>';\n",
+   "    root.innerHTML='<header><button data-present-close type=\"button\">Exit presentation</button><button data-present-lock-hymn type=\"button\" hidden>Lock Cebuano</button><button data-present-prev type=\"button\">◀ Previous</button><output id=\"presentation-count\"></output><button data-present-next type=\"button\">Next ▶</button><button data-present-play type=\"button\">Play</button><label>Translation <select data-present-edition aria-label=\"Scripture translation\"><option value=\"KJV\">EN · KJV</option><option value=\"ADB\">TL · ADB</option><option value=\"BUGNA\">CEB · BUGNA</option></select></label><label>Seconds <input data-present-seconds type=\"number\" min=\"3\" max=\"300\" value=\"12\"></label><button data-present-ref type=\"button\" hidden>Open in Bible</button></header><article id=\"presentation-paper\" tabindex=\"-1\"></article>';\n"
+  ],
+  [
+   "    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();};\n",
+   "    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');show();};\n"
+  ],
+  [
+   "      if(b.hasAttribute('data-present-language'))changeEdition(ED());\n",
+   ""
+  ],
+  [
+   "    document.addEventListener('fot-language',()=>{chosen='';stale=true;});\n",
+   ""
+  ],
+  [
+   "      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();}\n",
+   "      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');show();}\n"
+  ]
+ ]
+}

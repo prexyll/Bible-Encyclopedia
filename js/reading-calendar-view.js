@@ -8,7 +8,7 @@ function readingAssignment(text){
  const total=BIBLE_BOOKS[book-1].counts.length;
  const from=match?Number(match[2]):1,to=match?Number(match[3]||match[2]):total;
  if(from<1||to>total||from>to)throw Error('Invalid reading: '+text);
- return {book,from,to,label:BIBLE_BOOKS[book-1].KJV+' '+from+(to!==from?'–'+to:'')};
+ return {book,from,to,label:BIBLE_BOOKS[book-1][typeof ED==='function'?ED():'KJV']+' '+from+(to!==from?'–'+to:'')};
 }
 function readingIso(info){return [info.year,String(info.month).padStart(2,'0'),String(info.day).padStart(2,'0')].join('-');}
 function readingMove(info,offset){
@@ -44,12 +44,12 @@ function viewReadingCalendar(el,[date]){
   const assignment=readingAssignment(reading);
   const all=Array.from({length:assignment.to-assignment.from+1},(_,i)=>assignment.from+i);
   el.innerHTML='<div class="page reading-calendar">'+LessonView.crumb('#/study','Study')+'<h1>52-Week Bible Reading Calendar</h1>'+
-    '<p class="lead">Public reading plan · January 1 annual reset · KJV</p>'+
+    '<p class="lead">Public reading plan · January 1 annual reset · '+ED_SHORT[ED()]+'</p>'+
     '<div class="reading-controls"><button class="btn" id="reading-prev">Previous Day</button><button class="btn" id="reading-today">Today</button><button class="btn" id="reading-next">Next Day</button>'+
     '<label>Select date <input id="reading-date" type="date" value="'+readingIso(selected)+'"></label></div>'+
     '<h2>'+selected.category+' · Week '+selected.week+'</h2><p><strong>'+readingIso(selected)+'</strong></p>'+
     (selected.extra?'<p class="hint">Extra year-end day: Week 52 reading repeated. The original plan contains 364 assignments.</p>':'')+
-    '<p class="reading-assignment">'+esc(assignment.label)+'</p>'+ 
+    '<p class="reading-assignment" translate="no">'+esc(assignment.label)+'</p>'+ 
     '<h2>Week '+selected.week+' · Sunday to Saturday</h2>'+readingWeekMarkup(selected.week,selected.year,readingIso(selected))+
     '<button class="btn" id="reading-open">Read all assigned chapters</button> <button class="btn" id="reading-all-weeks" type="button">Show all 52 weeks</button>'+
     '<div id="reading-scripture" aria-live="polite"></div><div id="reading-weeks" hidden></div>'+
@@ -67,16 +67,16 @@ function viewReadingCalendar(el,[date]){
   };
   el.querySelector('#reading-open').onclick=async()=>{
    const button=el.querySelector('#reading-open'),target=el.querySelector('#reading-scripture');
-   button.disabled=true;target.innerHTML='<p>Loading KJV Scripture…</p>';
+   const ed=ED();button.disabled=true;target.innerHTML='<p>Loading '+scriptureTitle('KJV Scripture','Scripture')+'…</p>';
    try{
     const blocks=[];
     for(const chapter of all){
      const ref={b:assignment.book,c:chapter,v:1,c2:chapter,v2:BIBLE_BOOKS[assignment.book-1].counts[chapter-1]};
-     const text=await verses(ref,'KJV',300);
-     blocks.push('<section class="reading-chapter"><h2>'+esc(BIBLE_BOOKS[assignment.book-1].KJV)+' '+chapter+'</h2>'+verseHtml(text,ref)+'</section>');
+     const text=await verses(ref,ed,300);
+     blocks.push('<section class="reading-chapter"><h2 translate="no">'+esc(bookName(assignment.book,ed))+' '+chapter+'</h2>'+verseHtml(text,ref,ed)+'</section>');
     }
     if(target.isConnected)target.innerHTML=blocks.join('');
-   }catch{if(target.isConnected)target.textContent='The KJV chapters could not be loaded.';}
+   }catch{if(target.isConnected)target.textContent='The '+scriptureTitle('KJV ','')+'chapters could not be loaded.';}
    finally{if(button.isConnected)button.disabled=false;}
   };
  };

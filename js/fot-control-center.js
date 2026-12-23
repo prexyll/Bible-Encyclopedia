@@ -1,6 +1,12 @@
 // Presentation Control Center. Four areas on one screen: Service Schedule, Preview, Live Output, Content Library.
 // Selecting anything only changes Preview. The projector changes only through Go Live and the Live controls.
 const FOTControlMemory = { lang: null, tab: 'bible', preview: null };
+// A language pressed at the top ends the choices made here. Saved schedule items keep their own Bible.
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('fot-language', () => {
+  FOTControlMemory.lang = null;
+  if (FOTControlMemory.bible) delete FOTControlMemory.bible.edition;
+  if (FOTControlMemory.preview?.request?.type === 'bible' && !FOTControlMemory.preview.editing) FOTControlMemory.preview = null;
+});
 
 // A typeable list (book, chapter, verse): type to filter, arrows to move, Enter or click to pick.
 function fotCombo(label, options, onPick) {
@@ -258,7 +264,7 @@ function viewFOTControlCenter(target) {
     if (data.type === 'bible') picked.edition = data.edition || FOTContent.EDITION[item.language];
     show(data, itemName(item));
     if (tab === 'hymn') renderTab();
-    if (tab === 'bible') { const b = body.querySelector('.fot-editions'); if (b) for (const x of b.children) x.setAttribute('aria-pressed', String(x.dataset.edition === picked.edition)); }
+    if (tab === 'bible') { const b = body.querySelector('.fot-editions'); b?.refresh?.(); }
   }
   function stopEditing() { if (!editing) return; editing = null; renderSchedule(); drawPreview(); }
   function editItem(item) {
@@ -397,7 +403,7 @@ function viewFOTControlCenter(target) {
       results.replaceChildren(...found.map((hit, i) => {
         const row = button('', () => choose(hit), 'fot-hit'); row.id = 'fot-hit-' + i; row.setAttribute('role', 'option');
         const top = el('span', 'fot-hit-top');
-        top.append(el('b', '', passageTitle(hit.ref, picked.edition)),
+        top.append(Object.assign(el('b', '', passageTitle(hit.ref, picked.edition)), { translate: false }),
           el('small', '', [hit.editions.map(e => BUTTONS.find(x => x[0] === e)[1]).join(', '), KIND[hit.type], hit.corrected ? 'spelling corrected' : ''].filter(Boolean).join(' · ')));
         const words = el('span', 'fot-hit-text', hit.excerpt); words.translate = false;
         row.append(top, words); return row;
@@ -447,7 +453,14 @@ function viewFOTControlCenter(target) {
     for (const [code, label] of BUTTONS) {
       const b = button(label, () => useEdition(code)); b.dataset.edition = code; editions.append(b);
     }
-    const pressed = () => [...editions.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.edition === picked.edition)));
+    const mine = el('p', 'fot-ed-note');
+    const pressed = () => {
+      [...editions.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.edition === picked.edition)));
+      const own = FOTContent.EDITION[lang.value];
+      mine.hidden = picked.edition === own;
+      if (!mine.hidden) mine.replaceChildren(`Showing ${EDITIONS[picked.edition]}, your choice. `, button('Use ' + ED_SHORT[own], () => useEdition(own)));
+    };
+    editions.refresh = pressed;
     function useEdition(code) {
       picked.edition = code; pressed(); fill(); if (found.length) { const keep = !results.hidden; render(); showResults(keep); }
       // Same reference and verses; only the edition changes. Live is not touched.
@@ -498,7 +511,7 @@ function viewFOTControlCenter(target) {
     const form = el('div', 'fot-bible-form');
     form.append(editions, book.element, chapter.element, first.element, last.element,
       button('Whole chapter', () => { Object.assign(picked, { from: 0, to: 0 }); fill(); load(); }));
-    body.append(search, form, state, results, verses);
+    body.append(search, form, mine, state, results, verses);
     pressed(); fill();
     const before = data ? data.verses : preview?.request.type === 'bible' ? preview.request.verses : undefined;
     load(before ? { verses: before } : data || picked.c2 ? {} : null, data ? data.ref : current(), data ? preview?.index || 0 : 0);

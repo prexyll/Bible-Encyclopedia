@@ -111,3 +111,9 @@ remain next steps; the audit is not deleted just because an export passed.
     python fot_updates.py --master ../work/v25.sqlite --output ../work/v26.sqlite   # curriculum tables, lessons 103-129
 
 Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to `data/curriculum-lessons.js`, which loads after the first page. To change them: edit `db/curriculum.txt`, run `tools/build-data.py`, run `tools/fot_curriculum.py` (writes `fot_curriculum_v26.sql`; after v26 is released, write a new schema step instead).
+
+## Schema v29 (timeline level with v197)
+
+    python fot_updates.py --master ../work/v28.sqlite --output ../work/v29.sqlite   # four Unseen world timeline rows
+
+Brings the master level with the v197 timeline change that was made in `data/timeline.js`. It changes four rows in `dataset_record` and nothing else. After it, the semantic comparison finds no difference from the app.

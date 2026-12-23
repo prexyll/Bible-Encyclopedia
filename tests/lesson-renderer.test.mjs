@@ -7,7 +7,7 @@ const fake = 'const document={addEventListener(){}},localStorage={getItem(){retu
 const app = new Function(fake + read('data/books.js')+'\n'+read('js/core.js')+'\n'+read('js/lesson-view.js')+
   ';let filled=[];fillVerses=el=>filled.push(el.innerHTML);return {view:LessonView,parseRef,filled};')();
 const V=app.view, ref=app.parseRef('John 3:16-17');
-const link='<a class="ref" data-ref="43.3.16.3.17" href="#/bible/43/3/16">John 3:16-17</a>';
+const link='<a class="ref" data-ref="43.3.16.3.17" href="#/bible/43/3/16" translate="no">John 3:16-17</a>';
 test('shared passages preserve stable Bible links, preview limits and Gospel layout',()=>{
   assert.equal(V.passages([ref]),'<div class="quote">'+link+'<div data-verse="43.3.16.3.17" data-max="4"></div></div>');
   assert.equal(V.passages([ref],{layout:'parallel',max:1000}),'<section class="gospel-passage"><h3>'+link+'</h3><div data-verse="43.3.16.3.17" data-max="1000"></div></section>');

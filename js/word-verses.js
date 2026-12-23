@@ -4,6 +4,11 @@
 const WordVerses = (() => {
   const memory = {};                       // per number: what was open, kept while moving around the app
   const STEP = 30;
+  // The panel starts in the Bible of the chosen language; English starts with the numbered KJV+.
+  const own = () => ({ tl: 'adb', ceb: 'bugna' })[typeof LANG === 'string' ? LANG : 'en'] || 'plus';
+  // King James text is never headed by a Tagalog or Cebuano book name; otherwise names follow the language.
+  const named = mode => mode === 'adb' || mode === 'bugna' ? ED() : 'KJV';
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('fot-language', () => { for (const s of Object.values(memory)) s.currentMode = s.listMode = own(); });
   // [value, button, Bible files]. Only KJV text carries Strong's numbers.
   const EDITIONS_SHOWN = [['kjv', 'KJV', 'KJV'], ['plus', 'KJV+', 'KJV'], ['adb', 'Tagalog', 'ADB'], ['bugna', 'Cebuano', 'BUGNA']];
   const NOTE = "Tagalog and Cebuano have no Strong's numbers, so no word is highlighted.";
@@ -46,7 +51,7 @@ const WordVerses = (() => {
   // A later choice wins: a slow book never overwrites what was chosen after it.
   async function fill(box, ref, mode, n) {
     const testament = ref.b < 40 ? 'H' : 'G', edition = EDITIONS_SHOWN.find(e => e[0] === mode) || EDITIONS_SHOWN[1], tagged = edition[2] === 'KJV';
-    box.dataset.want = mode;
+    box.dataset.want = mode; box.translate = false;
     try {
       // A Bible edition and the KJV+ book load only when a verse of that book is shown in them.
       const [plusBook, book] = await Promise.all([tagged ? loadPlus(ref.b) : null, loadBook(edition[2], ref.b)]);
@@ -68,7 +73,7 @@ const WordVerses = (() => {
   function show(root, entry, refs) {
     if (!refs.length) return;
     loadStyle('word-verses');
-    const n = entry.n, state = memory[n] ||= { current: 0, currentMode: 'plus', listMode: 'plus', shown: STEP };
+    const n = entry.n, state = memory[n] ||= { current: 0, currentMode: own(), listMode: own(), shown: STEP };
     const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
     const button = (text, action) => { const b = make('button', 'btn', text); b.type = 'button'; b.onclick = action; return b; };
     // Four edition buttons for one part of the page. Choosing one never changes the reference.
@@ -89,7 +94,7 @@ const WordVerses = (() => {
     currentText.setAttribute('aria-live', 'polite');
     const drawCurrent = () => {
       const ref = refs[state.current];
-      title.innerHTML = refLink(ref);
+      title.innerHTML = refLink(ref, refName(ref, named(state.currentMode)));
       return fill(currentText, ref, state.currentMode, n);
     };
     currentHead.append(title, modes('Current verse text', 'currentMode', drawCurrent));
@@ -104,8 +109,8 @@ const WordVerses = (() => {
       current.scrollIntoView({ block: 'nearest' });
     };
     const item = (ref, i) => {
-      const li = make('li'), pick = make('button', 'ref wv-pick', refName(ref)), text = make('p');
-      pick.type = 'button';
+      const li = make('li'), pick = make('button', 'ref wv-pick', refName(ref, named(state.listMode))), text = make('p');
+      pick.type = 'button'; pick.translate = false;
       if (i === state.current) li.setAttribute('aria-current', 'true');
       // A Strong's number opens the dictionary; anywhere else on the row selects the verse.
       li.onclick = event => { if (!event.target.closest('a')) select(i, li); };
@@ -122,7 +127,7 @@ const WordVerses = (() => {
     };
     const next = button('Show more', () => more(STEP)), all = button('Show all ' + refs.length.toLocaleString('en') + ' verses', () => more(refs.length));
     listHead.append(make('h2', '', refs.length.toLocaleString('en') + (refs.length === 1 ? ' verse with this word' : ' verses with this word')),
-      modes('Occurrence list text', 'listMode', () => list.querySelectorAll('li').forEach(li => fill(li.lastChild, refs[li.dataset.i], state.listMode, n))));
+      modes('Occurrence list text', 'listMode', () => list.querySelectorAll('li').forEach(li => { li.firstChild.textContent = refName(refs[li.dataset.i], named(state.listMode)); fill(li.lastChild, refs[li.dataset.i], state.listMode, n); })));
     root.replaceChildren(current, listHead, list, next, all);
     drawCurrent(); more(state.shown);
   }

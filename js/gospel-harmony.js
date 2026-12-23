@@ -70,7 +70,7 @@ function gospelEventPanel(index){
 function viewGospelHarmony(el){
  const rows=GOSPEL_HARMONY.map(([title,refs,note],i)=>{
   const links=refList(refs).map(r=>refLink(r)).join(' · ');
-  return '<article class="gospel-event"><button class="gospel-event-open" type="button" data-gospel-event="'+i+'"><strong>'+(i+1)+'. '+esc(title)+'</strong><span>View explanation and KJV passages</span></button><p>'+esc(note)+'</p><p class="gospel-refs">'+links+'</p></article>';
+  return '<article class="gospel-event"><button class="gospel-event-open" type="button" data-gospel-event="'+i+'"><strong>'+(i+1)+'. '+esc(title)+'</strong><span>'+scriptureTitle('View explanation and KJV passages','View explanation and passages')+'</span></button><p>'+esc(note)+'</p><p class="gospel-refs">'+links+'</p></article>';
  }).join('');
  el.innerHTML='<div class="page wide gospel-harmony">'+LessonView.crumb('#/study','Study')+'<h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+GOSPEL_HARMONY.length+' study episodes. The complete original-topic reconciliation remains under review.</p><label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search 304 events, e.g. Cana or John 3"><p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+rows+'</div></div>';
  const cards=[...el.querySelectorAll('.gospel-event')];

@@ -55,6 +55,7 @@ body[data-view=control] #view{overflow:hidden}
 .fot-bible-form{display:flex;flex-wrap:wrap;gap:5px;flex:none}
 .fot-bible-form>.fot-combo{width:76px}.fot-bible-form>.fot-editions+.fot-combo{width:170px}
 .fot-editions{display:flex;gap:4px}
+.fot-ed-note{margin:4px 0;color:var(--gold)}.fot-ed-note[hidden]{display:none}
 .fot-cc .fot-editions button{font-weight:700;min-width:64px}
 .fot-cc .fot-editions button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
 .fot-verses{flex:1;min-height:60px}

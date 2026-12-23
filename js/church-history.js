@@ -47,7 +47,7 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
       '<p class="hint">Evidence classification: ' + esc(item.evidence) + '. Dates may be approximate.</p>' +
       '<h2>Biblical Truth — Rightly Divided</h2><p>' + esc(item.application) + '</p>' +
       relatedLinks(item) +
-      '<h2>KJV Scripture</h2>' + LessonView.passages(item.refs.map(parseRef).filter(Boolean),{max:null,edition:'KJV'}) +
+      '<h2>'+scriptureTitle('KJV Scripture','Scripture')+'</h2>' + LessonView.passages(item.refs.map(parseRef).filter(Boolean),{max:null}) +
       '<h2>Sources</h2><ul>' + item.sources.map(s => '<li>' +
       esc(s.title) + ' <span class="hint">(' + esc(s.type||s.kind) + ')</span></li>').join('') +
       '</ul><nav class="row">' + (index ? '<a class="btn" href="'+root+'/'+events[index-1].id+'">← Previous</a>' : '') +
@@ -84,14 +84,14 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
   function remember(){const state={root,center,page};for(const [key,node] of Object.entries(filters))state[key]=node.value;history.replaceState({...history.state,historyFilters:state},'');}
   function renderDetail(item) {
     if (!item) {
-      detail.innerHTML = '<h2>Study an event</h2><p class="hint">Choose a marker on the timeline to inspect the historical account, source evidence, KJV connections and doctrinal application.</p>';
+      detail.innerHTML = '<h2>Study an event</h2><p class="hint">Choose a marker on the timeline to inspect the historical account, source evidence, '+scriptureTitle('KJV connections','Scripture connections')+' and doctrinal application.</p>';
       return;
     }
     const era = eras.find(e => e.id === item.era);
     detail.innerHTML = '<h2>'+esc(item.title)+'</h2><p class="hint">'+yearText(item.year)+' · '+esc(era?.title || '')+' · '+esc(item.place || 'Location not established')+'</p>' +
       '<p>'+esc(item.narrative)+'</p><p class="hint">'+esc(item.dateNote)+' · Evidence: '+esc(item.evidence)+'</p>' +
       '<h3>Historical sources</h3><ul>'+item.sources.map(s => '<li>'+esc(s.title)+' ('+esc(s.type||s.kind)+')</li>').join('')+'</ul>' +
-      '<h3>KJV study connections</h3><p>'+item.refs.map(r => '<a class="chip" href="#/search/'+encodeURIComponent(r)+'">'+esc(r)+'</a>').join(' ')+'</p>' +
+      '<h3>'+scriptureTitle('KJV study connections','Study connections')+'</h3><p>'+item.refs.map(r => '<a class="chip" href="#/search/'+encodeURIComponent(r)+'">'+esc(r)+'</a>').join(' ')+'</p>' +
       '<h3>Biblical Truth — Rightly Divided</h3><p>'+esc(item.application)+'</p>' +
       relatedLinks(item) +
       '<p><a class="btn" href="'+root+'/'+item.id+'">Open full study →</a></p>';

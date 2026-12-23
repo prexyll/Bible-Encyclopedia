@@ -43,7 +43,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v200';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v203';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -104,7 +104,7 @@ function chrome() {
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }
-$('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; LANG = l; try { localStorage.setItem('be-lang', l); } catch {} chrome(); route(); };
+$('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; setLang(l); chrome(); route(); };
 $('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const r = parseRef(q); $('#q').blur(); location.hash = r ? refUrl(r) : '#/search/' + encodeURIComponent(q); };
 $('#pclose').onclick = closePanel;
 $('#pback').onclick = panelBack;

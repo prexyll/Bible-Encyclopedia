@@ -235,9 +235,8 @@ const Teaching = (() => {
       else if(e.target.matches('[data-teach-font],[data-teach-font-preset]')){stopRestore();TeachingReader.setFont(e.target.value);syncFontControls(e.target.value);}
       else if(e.target.matches('[data-reading-mode]')){stopRestore();TeachingReader.setMode(e.target.value);}
       else if(e.target.matches('[data-teach-lang]')){
-        pending=capture();rememberOrigin();LANG=e.target.value;
-        try{localStorage.setItem('be-lang',LANG);}catch{}
-        if(document.body.dataset.view==='bible'){store.set('be-ed',LANG_ED[LANG]);store.set('be-compare',false);store.set('be-plus',false);}
+        pending=capture();rememberOrigin();setLang(e.target.value);
+        if(document.body.dataset.view==='bible')store.set('be-compare',false);
         chrome();route();
       }
     };

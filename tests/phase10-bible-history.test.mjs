@@ -19,7 +19,7 @@ test('fourteen SQL-generated lessons have sources, KJV references, sections and 
   }
 });
 test('overview and details render with KJV, static charts, sources and next/previous links',()=>{
-  const ctx=vm.createContext({FOT_BIBLE_HISTORY_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,'KJV');return r.join(';')}},fillVerses:()=>{}});
+  const ctx=vm.createContext({FOT_BIBLE_HISTORY_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,scriptureTitle:english=>english,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,undefined); /* owner approval 2026-12-23: the passages follow the chosen language */return r.join(';')}},fillVerses:()=>{}});
   vm.runInContext(read('js/bible-history-lessons.js'),ctx);
   const el={};ctx.viewBibleHistoryLessons(el,[]);
   function assertStaticChart(html, rows){

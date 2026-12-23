@@ -83,17 +83,17 @@ function viewStudy(el, [tab = '', id, at]) {
     if(id==='three-standards') {
       const lesson=FOT_GOSPEL_STANDARDS;
       return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.intro)}</p>
-      ${lesson.sections.map(s=>`<section class="lpt"><h2>${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null,edition:'KJV'})}</section>`).join('')}
+      ${lesson.sections.map(s=>`<section class="lpt"><h2>${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null})}</section>`).join('')}
       <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
     }
     const road=FOT_GOSPEL_ROADS.find(r=>r.id===id);
     if (road) return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(road.title)}</h1>
       <p class="lead">${esc(road.description)}</p>
       <nav class="daniel-lesson-timeline" aria-label="Gospel road steps">${road.steps.map(s=>`<a class="section-panel" href="#road-step-${s.number}"><b>${s.number}. ${esc(s.title)}</b><small>${esc(s.refs)}</small></a>`).join('')}</nav>
-      ${road.steps.map(s=>`<section id="road-step-${s.number}" class="lpt"><h2>${s.number}. ${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null,edition:'KJV'})}</section>`).join('')}
+      ${road.steps.map(s=>`<section id="road-step-${s.number}" class="lpt"><h2>${s.number}. ${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null})}</section>`).join('')}
       <p class="hint">All paths explain the same Gospel of salvation by grace through faith in Jesus Christ. This outline is a teaching method, not a separate plan of salvation.</p>
       <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
-    return listPage(`<h1>How to Share the Gospel</h1><p class="lead">Choose a Bible-based teaching path. Every road uses KJV Scripture and leads to the same Gospel of Jesus Christ.</p>
+    return listPage(`<h1>How to Share the Gospel</h1><p class="lead">Choose a Bible-based teaching path. Every road uses ${scriptureTitle('KJV Scripture','Scripture')} and leads to the same Gospel of Jesus Christ.</p>
       ${LessonView.linkPanel('Start here: Gospel foundations',[
         {href:'#/study/lesson/five-things-to-know-to-be-saved',label:'1. Five Things People Need to Know to Be Saved',description:'Sin, Death, Judgment, Hell, Heaven and how to respond'},
         {href:'#/study/gospel-roads/three-standards',label:'2. Three Standards of God',description:'Perfect righteousness, complete obedience, sinless perfection—and salvation by grace'}
@@ -102,20 +102,20 @@ function viewStudy(el, [tab = '', id, at]) {
       <div class="section-grid">${FOT_GOSPEL_ROADS.map(r=>LessonView.linkPanel(r.title,[{href:'#/study/gospel-roads/'+r.id,label:'Open complete Scripture road',description:r.description}])).join('')}</div>`);
   }
   if (tab === 'lesson' && id === 'five-things-to-know-to-be-saved') {
-    const lesson=FOT_GOSPEL_FIVE_THINGS, passages=refs=>LessonView.passages(refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null,edition:'KJV'});
+    const lesson=FOT_GOSPEL_FIVE_THINGS, passages=refs=>LessonView.passages(refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null});
     return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1>
-      <p class="meta">${esc(lesson.subtitle)} · KJV Bible study</p>
+      <p class="meta">${esc(lesson.subtitle)} · ${scriptureTitle('KJV Bible study','Bible study')}</p>
       <p class="lead">A practical gospel-sharing outline: Sin, Death, Judgment, Hell, Heaven, and how to respond to Jesus Christ.</p>
-      ${lesson.sections.map((s,i)=>s.title==='Sin' ? `<section class="lpt"><h2>${i+1}. Sin</h2>${lesson.sinTypes.map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.explanation)}</p>${passages(x.refs)}`).join('')}</section>${lesson.requirements.map((x,n)=>`<section class="lpt"${n?'':' id="three-requirements"'}><${n?'h3':'h2'}>${esc(x.title)}</${n?'h3':'h2'}><p>${esc(x.explanation)}</p>${x.refs?passages(x.refs):''}</section>`).join('')}` : LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null,edition:'KJV'}))).join('')}
+      ${lesson.sections.map((s,i)=>s.title==='Sin' ? `<section class="lpt"><h2>${i+1}. Sin</h2>${lesson.sinTypes.map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.explanation)}</p>${passages(x.refs)}`).join('')}</section>${lesson.requirements.map((x,n)=>`<section class="lpt"${n?'':' id="three-requirements"'}><${n?'h3':'h2'}>${esc(x.title)}</${n?'h3':'h2'}><p>${esc(x.explanation)}</p>${x.refs?passages(x.refs):''}</section>`).join('')}` : LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null}))).join('')}
       ${drawings('lesson', 'five-things')}
-      <p class="hint">Based on the supplied Five Things teaching outline. Scripture references are displayed from the KJV. Some references in the source notes require editorial checking.</p>`);
+      <p class="hint">Based on the supplied Five Things teaching outline. ${scriptureTitle('Scripture references are displayed from the KJV.','Scripture is shown in the Bible of the language you chose.')} Some references in the source notes require editorial checking.</p>`);
   }
   if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
     const lesson = FOT_DANIEL_LESSON;
     const sections = lesson.sections.map(s => LessonView.point({
       title:s.heading, text:esc(s.explanation), refs:s.refs.split(';').map(r=>r.trim()).filter(Boolean),
       number:s.ordinal
-    }, refs => LessonView.passages(refs, {max:null,edition:'KJV'}))).join('');
+    }, refs => LessonView.passages(refs, {max:null}))).join('').replace(/<p>(?=<a [^>]*>[^<]*<\/a> \(KJV\):)/g, '<p translate="no" lang="en">');
     const timeline = '<h2>Complete chronological chart</h2><ol class="daniel-lesson-timeline">'+
       lesson.timeline.map(x=>'<li><strong>'+esc(x.label)+'</strong><span>'+esc(x.chronology)+'</span><small>'+esc(x.kjv_references || x.refs)+'</small></li>').join('')+'</ol>';
     return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1><p class="meta">Daniel 9:24–27 · Bible Prophecy · Complete Study</p>
@@ -209,7 +209,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v200</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v203</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

@@ -28,10 +28,16 @@ const V194 = JSON.parse(fs.readFileSync(new URL('./approved-v194.json', import.m
 // Unseen world timeline alignment (v197, waiting for owner approval): the undated fall of Satan is off the years,
 // ministry and Cross dates line up, and names no longer cover each other. Put the v196 lines back; all other code must match.
 const V197 = JSON.parse(fs.readFileSync(new URL('./approved-v197.json', import.meta.url), 'utf8'));
+// Owner approval 2026-12-23 (v203): Scripture follows the chosen language. Put the v200 lines back; all other code must match.
+const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.meta.url), 'utf8'));
+export const beforeV203 = (file, source) => (V203[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v203 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 const beforeV197 = (file, source) => (V197[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v197 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV203(file, source));
 export const beforeV194 = (file, source) => (V194[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v194 change missing in ' + file);
   return text.replace(now, () => before);

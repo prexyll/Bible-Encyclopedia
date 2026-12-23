@@ -11,14 +11,27 @@ const store = {
 // ---------- Language ----------
 const EDITIONS = { KJV: 'King James (English)', ADB: 'Ang Dating Biblia (Tagalog)', BUGNA: 'Ang Biblia, Bugna (Cebuano)' };
 const LANG_ED = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
+const ED_LANG = { KJV: 'en', ADB: 'fil', BUGNA: 'ceb' };
+const ED_SHORT = { KJV: 'KJV', ADB: 'Ang Dating Biblia', BUGNA: 'Bugna' };
 const UI = {
-  en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '' },
-  tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag. Ang mga talata ay nasa Tagalog.' },
-  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', about: 'Mahitungod', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot. Cebuano ang mga bersikulo.' },
+  en: { time: 'Timeline', prophecy: 'Prophecy', bible: 'Bible', links: 'Links', calendar: 'Calendar', study: 'Study', about: 'About', more: 'More', search: 'Search', find: 'Word or verse', all: 'All time', back: 'Back', next: 'Next', prev: 'Previous', play: 'Play', pause: 'Pause', compare: 'Compare 3 Bibles', related: 'MySword cross references', map: 'Connection map', openBible: 'Open in Bible', fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', save: 'Save', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '', chosen: 'Showing {0}, your choice. The language buttons use {1}.', useTop: 'Use {0}' },
+  tl: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', about: 'Tungkol dito', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag.', chosen: '{0} ang pinili mong ipakita. {1} ang gamit ng napiling wika.', useTop: 'Gamitin ang {0}' },
+  ceb: { time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', about: 'Mahitungod', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', save: 'I-save', copy: 'Kopyaha', today: 'Karon', given: 'Gihatag', done: 'Natuman', lessons: 'Mga leksyon', endtimes: 'Tsart sa kataposang panahon', loading: 'Nagkarga…', none: 'Walay nakita.', nosave: 'Dili motugot ang browser sa pag-save. Wala matipigi ang imong giusab.', english: 'English pa ang mga pagpasabot.', chosen: '{0} ang imong gipiling ipakita. {1} ang gamit sa gipiling pinulongan.', useTop: 'Gamita ang {0}' },
 };
 let LANG = (() => { let s; try { s = localStorage.getItem('be-lang'); } catch {} if (UI[s]) return s; const n = (navigator.language || '').toLowerCase(); return n.startsWith('ceb') ? 'ceb' : /^(tl|fil)/.test(n) ? 'tl' : 'en'; })();
 const t = k => UI[LANG][k] ?? UI.en[k] ?? k;
 const ED = () => LANG_ED[LANG];
+// Choosing a language at the top (or in Teaching) ends every earlier Bible choice.
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem('be-lang', l); localStorage.removeItem('be-ed'); localStorage.removeItem('be-plus'); } catch {}
+  document.dispatchEvent(new Event('fot-language'));
+}
+// Where a reader picked another Bible than the language's own, say so and offer the way back.
+const chosenNote = shown => t('chosen').replace('{0}', EDITIONS[shown]).replace('{1}', EDITIONS[ED()]);
+const useTopText = () => t('useTop').replace('{0}', ED_SHORT[ED()]);
+// A heading may say "KJV" only while the passages under it are King James.
+const scriptureTitle = (king, plain) => ED() === 'KJV' ? king : plain;
 const langNote = () => t('english') ? `<p class="hint">${t('english')}</p>` : '';
 
 // ---------- Years. Data uses -4 for 4 BC; maths uses 1 BC = 0 ----------
@@ -29,15 +42,17 @@ const fromCross = a => { const d = Math.round(a) - crossYear(); return d === 0 ?
 
 // ---------- Verse references ----------
 const CODES = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(' ');
-const EXTRA = { psalm: 19, 'song of songs': 22, ex: 2, jn: 43, mt: 40, mk: 41, lk: 42, rm: 45, jas: 59, phil: 50, php: 50, pr: 20, dt: 5, is: 23, '1 kings': 11, '2 kings': 12, jgs: 7, jud: 65, apoc: 66 };
+const EXTRA = { psalm: 19, 'song of songs': 22, ex: 2, jn: 43, mt: 40, mk: 41, lk: 42, rm: 45, jas: 59, phil: 50, php: 50, pr: 20, dt: 5, is: 23, '1 kings': 11, '2 kings': 12, jgs: 7, jud: 65, apoc: 66, salmo: 19, kawikaan: 20, romano: 45, apocalipsis: 66 };
+// Bugna writes "I Samuel"; "1 Samuel" names the same book.
+const arabic = n => n.replace(/^(I{1,3}) /, (_, roman) => roman.length + ' ');
+const squash = s => s.toLowerCase().replace(/\./g, '').replace(/[\s-]+/g, ' ').trim();
 const BOOK_ID = (() => {
   const m = new Map();
-  const add = (n, id) => { n = n.toLowerCase(); if (!m.has(n)) m.set(n, id); };
-  BIBLE_BOOKS.forEach((b, i) => { for (const e in EDITIONS) add(b[e], b.id); add(CODES[i], b.id); add(CODES[i].replace(/^(\d)/, '$1 '), b.id); });
+  const add = (n, id) => { n = squash(n); if (!m.has(n)) m.set(n, id); };
+  BIBLE_BOOKS.forEach((b, i) => { for (const e in EDITIONS) { add(b[e], b.id); add(arabic(b[e]), b.id); } add(CODES[i], b.id); add(CODES[i].replace(/^(\d)/, '$1 '), b.id); });
   Object.entries(EXTRA).forEach(([k, v]) => add(k, v));
   return m;
 })();
-const squash = s => s.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
 function bookId(name) {
   const n = squash(name);
   if (BOOK_ID.has(n)) return BOOK_ID.get(n);
@@ -49,7 +64,7 @@ const bookName = (id, ed = ED()) => BIBLE_BOOKS[id - 1][ed];
 const pad = ([b, c, v]) => b * 1e6 + c * 1e3 + (v || 0);
 // "Daniel 9:24-27" -> {b,c,v,c2,v2}; whole chapters have v = 0
 function parseRef(s) {
-  const m = String(s).trim().replace(/[–—]/g, '-').match(/^((?:[1-3]\s*)?[A-Za-zÀ-ÿñÑ' .]+?)\.?\s*(\d+)(?:\s*[:.]\s*(\d+)(?:\s*-\s*(?:(\d+):)?(\d+))?|\s*-\s*(\d+))?$/);
+  const m = String(s).trim().replace(/[–—]/g, '-').match(/^((?:[1-3]\s*)?[A-Za-zÀ-ÿñÑ' .-]+?)\.?\s*(\d+)(?:\s*[:.]\s*(\d+)(?:\s*-\s*(?:(\d+):)?(\d+))?|\s*-\s*(\d+))?$/);
   if (!m) return null;
   const b = bookId(m[1]); if (!b) return null;
   const counts = BIBLE_BOOKS[b - 1].counts; let c = +m[2], v = +(m[3] || 0);
@@ -59,13 +74,15 @@ function parseRef(s) {
   if (c2 < c || c2 > counts.length) return null;
   return { b, c, v, c2, v2 };
 }
-const refName = r => `${bookName(r.b)} ${r.c}${r.v ? ':' + r.v : ''}${r.c2 !== r.c ? (r.v ? `-${r.c2}:${r.v2}` : `-${r.c2}`) : r.v2 > r.v ? '-' + r.v2 : ''}`;
+const refName = (r, ed = ED()) => `${bookName(r.b, ed)} ${r.c}${r.v ? ':' + r.v : ''}${r.c2 !== r.c ? (r.v ? `-${r.c2}:${r.v2}` : `-${r.c2}`) : r.v2 > r.v ? '-' + r.v2 : ''}`;
 const refUrl = r => `#/bible/${r.b}/${r.c}${r.v ? '/' + r.v : ''}`;
-const refLink = (r, label) => `<a class="ref" data-ref="${r.b}.${r.c}.${r.v}.${r.c2}.${r.v2}" href="${refUrl(r)}">${esc(label || refName(r))}</a>`;
+const refLink = (r, label) => `<a class="ref" data-ref="${r.b}.${r.c}.${r.v}.${r.c2}.${r.v2}" href="${refUrl(r)}" translate="no">${esc(label || refName(r))}</a>`;
 const refList = s => String(s).split(';').map(x => parseRef(x)).filter(Boolean);
 const refLinks = s => refList(s).map(r => refLink(r)).join(' ');
-// turn verse names inside a sentence into links
-const linkify = s => esc(s).replace(/\b((?:[1-3] )?[A-Z][a-z]+(?: of Solomon)?) (\d+(?::\d+(?:-\d+(?::\d+)?)?|(?:-\d+)?))(?![\d:])/g, (all, b, n) => { const r = /^(AD|BC|Lesson|Year|About|Born|Died)$/.test(b) ? null : parseRef(`${b} ${n}`); return r ? refLink(r, all) : all; });
+// turn verse names inside a sentence into links. Tagalog and Cebuano book names are matched whole ("Mga Romano 4:3").
+const BOOK_WORDS = [...new Set(BIBLE_BOOKS.flatMap(b => [b.ADB, b.BUGNA, arabic(b.BUGNA)]))].sort((a, b) => b.length - a.length).map(n => n.replace(/[ -]/g, '[ -]')).join('|');
+const REF_IN_TEXT = new RegExp(String.raw`((?<![\p{L}\p{N}])(?:${BOOK_WORDS})|\b(?:[1-3] )?[A-Z][a-z]+(?: of Solomon)?) (\d+(?::\d+(?:-\d+(?::\d+)?)?|(?:-\d+)?))(?![\d:])`, 'gu');
+const linkify = s => esc(s).replace(REF_IN_TEXT, (all, b, n) => { const r = /^(AD|BC|Lesson|Year|About|Born|Died)$/.test(b) ? null : parseRef(`${b} ${n}`); return r ? refLink(r, all) : all; });
 const keyOf = (b, c, v) => `${CODES[b - 1]}.${c}.${v}`;
 const unkey = k => { const [x, c, v] = k.split('.'); const b = CODES.indexOf(x) + 1; return { b, c: +c, v: +v, c2: +c, v2: +v }; };
 const covers = (r, b, c, v) => r.b === b && pad([b, c, v]) >= pad([r.b, r.c, r.v]) && pad([b, c, v]) <= (r.v ? pad([r.b, r.c2, r.v2]) : pad([r.b, r.c2, 999]));
@@ -91,12 +108,13 @@ async function verses(r, ed = ED(), max = 12) {
   }
   return out;
 }
-const verseHtml = (vs, r) => vs.map(x => `<p class="vs"><sup>${r.c !== r.c2 ? x.c + ':' : ''}${x.v}</sup> ${esc(x.t)}</p>`).join('') + (vs.more ? '<p class="hint">The passage continues. Open it in the Bible.</p>' : '');
+const verseHtml = (vs, r, ed = ED()) => vs.map(x => `<p class="vs" translate="no" lang="${ED_LANG[ed]}"><sup>${r.c !== r.c2 ? x.c + ':' : ''}${x.v}</sup> ${esc(x.t)}</p>`).join('') + (vs.more ? '<p class="hint">The passage continues. Open it in the Bible.</p>' : '');
 // fill every <div data-verse="..."> under el
 async function fillVerses(el) {
   await Promise.all($$('[data-verse]', el).map(async d => {
     const r = refFromData(d.dataset.verse);
-    try { d.innerHTML = verseHtml(await verses(r, d.dataset.ed || ED(), +d.dataset.max || 12), r); } catch { d.innerHTML = '<p class="hint">This Bible text could not be loaded.</p>'; }
+    const ed = d.dataset.ed || ED(), tag = ed === ED() ? '' : `<p class="hint ed-tag">${EDITIONS[ed]}</p>`;
+    try { d.innerHTML = tag + verseHtml(await verses(r, ed, +d.dataset.max || 12), r, ed); } catch { d.innerHTML = '<p class="hint">This Bible text could not be loaded.</p>'; }
   }));
 }
 const refData = r => [r.b, r.c, r.v, r.c2, r.v2].join('.');
@@ -160,7 +178,7 @@ async function allLinks(b, c, v) {
   const out = join(mo, o, inI), outSet = new Set(out.map(same));
   return { out, back: join(mi, i, inO).filter(r => !outSet.has(same(r))), groups: tskOut(d, c, v) };
 }
-const groupHtml = (gs, url) => gs.map(([w, rs]) => `<p class="tg">${w ? `<b>${esc(w)}</b>` : ''}${rs.map(r => url ? `<a class="ref" href="${url(r)}">${esc(refName(r))}</a>` : refLink(r)).join(' ')}</p>`).join('');
+const groupHtml = (gs, url) => gs.map(([w, rs]) => `<p class="tg">${w ? `<b translate="no" lang="en">${esc(w)}</b>` : ''}${rs.map(r => url ? `<a class="ref" translate="no" href="${url(r)}">${esc(refName(r))}</a>` : refLink(r)).join(' ')}</p>`).join('');
 const prophecyRefs = PROPHECIES.map(p => ({ p, refs: p.steps.flatMap((s, i) => refList(s.r).map(r => ({ r, i }))) }));
 const propheciesAt = (b, c, v) => prophecyRefs.filter(x => x.refs.some(y => y.r.v && covers(y.r, b, c, v))).map(x => x.p);
 const lessonRefs = LESSONS.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) }));
@@ -176,7 +194,7 @@ const pChip = p => `<a class="chip" href="#/prophecy/${p.id}">${esc(pTitle(p))}<
 const lChip = l => `<a class="chip" href="#/study/lesson/${l[0]}">${l[0]}. ${esc(l[1])}</a>`;
 
 // All 66 books as buttons. f(id) gives the attributes of one button or link.
-const bookGrid = (tag, f, on) => [['Old Testament', 1, 39], ['New Testament', 40, 66]].map(([h, a, z]) => `<h3>${h} (${z - a + 1})</h3><div class="books66">${BIBLE_BOOKS.slice(a - 1, z).map(b => `<${tag} class="${b.id < 40 ? 'ot' : 'nt'}" ${f(b.id)} ${b.id === on ? 'aria-current="true"' : ''}>${esc(b[ED()])}</${tag}>`).join('')}</div>`).join('');
+const bookGrid = (tag, f, on) => [['Old Testament', 1, 39], ['New Testament', 40, 66]].map(([h, a, z]) => `<h3>${h} (${z - a + 1})</h3><div class="books66">${BIBLE_BOOKS.slice(a - 1, z).map(b => `<${tag} class="${b.id < 40 ? 'ot' : 'nt'}" translate="no" ${f(b.id)} ${b.id === on ? 'aria-current="true"' : ''}>${esc(b[ED()])}</${tag}>`).join('')}</div>`).join('');
 
 // Side arrows and mouse drag for a wide chart that scrolls sideways. Touch uses the browser's own scroll.
 function sideScroll(sc) {
@@ -231,7 +249,7 @@ function versePanel(r) {
 // Bible Study Notes: one set of records for this panel, the chapter button and Lessons (js/bible-notes.js).
 const noteTitle = () => ({en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG]);
 const noteUrl = n => '#/study/lesson/bible-notes/' + n.id;
-const noteSources = n => (n.sources||[]).length ? `<p class="hint">Source studies: ${n.sources.map(s=>`${esc(s.title)}${s.author ? ` — ${esc(s.author)}` : " — author not established"}, PDF pp. ${esc(s.pages)}`).join("; ")}. Original explanation checked against the linked KJV passages.</p>` : "";
+const noteSources = n => (n.sources||[]).length ? `<p class="hint">Source studies: ${n.sources.map(s=>`${esc(s.title)}${s.author ? ` — ${esc(s.author)}` : " — author not established"}, PDF pp. ${esc(s.pages)}`).join("; ")}. Original explanation checked against ${ED() === 'KJV' ? 'the linked KJV passages' : 'these passages in the King James Bible'}.</p>` : "";
 // The notes of a verse, or of a whole chapter when there is no verse; then the notes that only use the verse.
 function notesAt(r) {
   const all = typeof PASSAGE_NOTES === 'undefined' ? [] : PASSAGE_NOTES, hit = s => { const x = parseRef(s); return x && (r.v ? covers(x, r.b, r.c, r.v) : x.b === r.b && x.c <= r.c && x.c2 >= r.c); };
@@ -248,7 +266,7 @@ function versePanelNow(r) {
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;
   const pr = r.v ? propheciesAt(r.b, r.c, r.v) : [], ls = r.v ? lessonsAt(r.b, r.c, r.v) : [], ts = r.v ? termsAt(r.b, r.c, r.v) : [];
-  openPanel(`<h2>${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
+  openPanel(`<h2 translate="no">${esc(refName(r))}</h2><div data-verse="${refData(r)}"></div>
     <div class="row verse-navigation-actions"><a class="btn" href="${refUrl(r)}">${t('openBible')}</a>${r.v ? `<a class="btn" href="#/links/${k.replace(/\./g, '/')}">${t('map')}</a><button class="btn" data-copy="${refData(r)}">${t('copy')}</button>` : ''}</div>
     ${one ? '' : r.v ? '<p class="hint">Links below belong to the first verse.</p>' : ''}
     ${list(`${noteTitle()} (${notes.length + using.length})`, noteHtml)}
@@ -260,8 +278,8 @@ function versePanelNow(r) {
     ${list(`Verses that point here (${back.length})`, back.length ? `<ul class="xl">${rows(back.slice(0, 12))}</ul>${back.length > 12 ? `<p class="hint">${back.length - 12} more on the connection map.</p>` : ''}` : '')}
     ${list('Terms', ts.map(x => `<a class="chip" href="#/study/term/${slug(x.t)}">${esc(x.t)}</a>`).join(''))}
     `);
-  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
-  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
+  if (one) { const box = $('#pplus'); loadPlus(r.b).then(d => { box.innerHTML = list("KJV+ Strong's", `<p class="plus" translate="no" lang="en">${plusVerse(d, r.b, r.c, r.v)}</p><p class="hint">Hover over a word for its meaning, or click for the full dictionary.</p>`); }, () => {}); }
+  if (r.v) { const box = $('#tsk'); loadTsk(r.b).then(d => { const g = tskOut(d, r.c, r.v), n = g.reduce((a, x) => a + x[1].length, 0); if (n) box.innerHTML = list(`Treasury of Scripture Knowledge (${n})`, `<p class="hint">Grouped by the words of the ${ED() === 'KJV' ? '' : 'KJV '}verse.</p>${groupHtml(g)}`); }, () => { box.innerHTML = '<p class="hint">The larger link set could not be loaded.</p>'; }); }
 }
 async function copyRef(r) {
   const vs = await verses(r, ED(), 200), text = `${vs.map(x => x.t).join(' ')} (${refName(r)}, ${ED()})`;
@@ -294,7 +312,7 @@ document.addEventListener('click', e => {
          else { const m = a.getAttribute('href').match(/^#\/bible\/(\d+)\/(\d+)\/(\d+)$/); if (m) r = refFromData(m.slice(1).join('.')); }
          if (!r?.v || !BIBLE_BOOKS[r.b-1]?.counts[r.c-1]) return;
          const vs = await verses(r, ED(), 200);
-         html = '<strong>'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
+         html = '<strong translate="no">'+esc(refName(r))+' — '+esc(ED())+'</strong>'+verseHtml(vs,r);
        }
        if (id !== token || !a.isConnected) return;
        tip = document.createElement('div'); tip.className = 'scripture-hover'; tip.setAttribute('role','tooltip');
