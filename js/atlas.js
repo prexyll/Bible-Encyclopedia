@@ -29,6 +29,16 @@ const Atlas = (() => {
     .mlegend i{display:inline-block;width:22px;margin-right:6px;vertical-align:middle;border-top:3px solid #b3473f}
     .mlegend i.d{border-top-style:dashed}.mlegend i.h{height:10px;border:0;background:#8a6a3660}
     .malso,.mless{font-size:.9rem;color:var(--mut)}
+    #mtop .mdry{fill:none;stroke:#f4e2a8;stroke-width:13;stroke-linecap:butt}
+    #mtop .mover{fill:none;stroke:#8e2f2a;stroke-width:3;stroke-dasharray:8 5}
+    #mtop .mbank{fill:#fbf3da;stroke:#8e2f2a;stroke-width:2.5}
+    #mtop .mheap{stroke:#0f5474;stroke-width:6;stroke-linecap:round}
+    #mtop .mark rect{fill:#e8b94a;stroke:#5a3a0a;stroke-width:1.5}#mtop .mark path{stroke:#5a3a0a;stroke-width:2.5;fill:none}
+    #mtop text.mnote{font-size:12.5px;font-weight:700;fill:#5c1512;paint-order:stroke;stroke:#fbf3da;stroke-width:3.6px}
+    .mfind{margin:8px 0}.mfind input{width:100%}.mfind ul{list-style:none;margin:4px 0;padding:0;max-height:240px;overflow:auto}
+    .mfind button{display:block;width:100%;text-align:left;margin:2px 0}
+    .mstops{padding-left:0;list-style:none}.mstops li{margin:6px 0;font-size:.95rem}.mstops small{display:block;color:var(--mut)}
+    .mstops button{all:unset;cursor:pointer;text-decoration:underline}
     body.teaching #mtop .mlab .mo{font-size:17px}body.teaching #mtop .mlab .mn{font-size:14px}body.teaching #mtop text.aregion{font-size:15px}`;
   let styled = false;
   const addStyle = () => { if (styled) return; styled = true; const s = document.createElement('style'); s.textContent = css; document.head.append(s); };
@@ -52,6 +62,73 @@ const Atlas = (() => {
   const esc_ = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   return {
+    // Every event, with the study layer applied. The first 57 keep their numbers, so earlier links still work.
+    list() {
+      Object.assign(PLACES, MAP_STUDY.places);
+      const list = MAP_EVENTS.map((e, i) => ({ ...e, ...MAP_STUDY.patch[i + 1], id: String(i + 1) }));
+      for (const e of MAP_STUDY.events) {
+        let at = list.findIndex(x => x.id === e.a);
+        while (list[at + 1]?.a === e.a) at++;
+        list.splice(at + 1, 0, { ...e });
+      }
+      return list.map(e => ({ ...e, t: LANG === 'ceb' ? e.c : e.t }));
+    },
+    // The Numbers 33 journey in parts. Only identified camps are placed; all of them are listed.
+    wild() {
+      Object.assign(PLACES, MAP_STUDY.places);
+      return MAP_WILD.stages.map(s => {
+        const stops = MAP_WILD.camps.filter(c => c.n >= s.from && c.n <= s.to), on = stops.filter(c => c.place);
+        return { ...s, g: 0, t: LANG === 'ceb' ? s.c : s.t, stops, p: on.map(c => c.place), n: on.map(c => c.n), j: true, nokm: true };
+      });
+    },
+    stops(e) {
+      let at = 0;
+      return `<ol class="mstops">${e.stops.map(c => {
+        const p = c.place && mapPlace(c.place), ref = `Numbers 33:${c.v}`;
+        return `<li><b>${c.n}.</b> ${p ? `<button data-p="${at++}">${esc_(c.name)}</button>` : esc_(c.name)} <small>${p ? SURE[p.sure] : 'Not identified: not on the map'} · ${refLinks(ref)}${c.note ? ` · ${linkify(c.note)}` : ''}</small></li>`;
+      }).join('')}</ol><p class="hint">A dashed line shows only the order of the camps. It is not the road they walked.</p>`;
+    },
+    about: e => (e.over || []).map((c, i) => `<p><button class="btn" data-over="${i}">Show the crossing close up</button></p><p class="malso">The straight line from the ${c.from} to the ${c.to} is an illustration. Scripture does not mark the exact spot.</p>`).join('') +
+      (e.side || []).map(id => { const p = mapPlace(id); return `<p class="malso">Also in this account: ${esc_(p.n)}, ${esc_(p.near)} (${SURE[p.sure].toLowerCase()}).</p>`; }).join('') +
+      (e.more ? `<p><a class="btn" href="${e.more[0]}">${esc_(e.more[1])}</a></p>` : ''),
+    over: (e, X, Y) => (e.over || []).map(c => ({ ...c, a: [X(c.a[0]), Y(c.a[1])], b: [X(c.b[0]), Y(c.b[1])] })),
+    // The dry way across: both banks, the direction of travel, and for the Jordan the ark and the waters held upstream.
+    crossing(c, boxes, free, inside) {
+      const [x1, y1] = c.a, [x2, y2] = c.b, L = Math.hypot(x2 - x1, y2 - y1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, d = `M${x1},${y1} L${x2},${y2}`;
+      if (L < 8) return '';
+      let out = `<g class="mcross"><path class="mdry" d="${d}"/><path class="mover" d="${d}" ${L > 50 ? 'marker-end="url(#marr)"' : ''}/><circle class="mbank" cx="${x1}" cy="${y1}" r="5"/><circle class="mbank" cx="${x2}" cy="${y2}" r="5"/>`;
+      const note = (text, x, y) => {
+        const w = text.length * 7.2, q = [x - w / 2, y - 12, x + w / 2, y + 4];
+        if (!inside(q) || !free(q)) return false;
+        boxes.push(q); out += `<text class="mnote" x="${x}" y="${y}" text-anchor="middle">${esc_(text)}</text>`; return true;
+      };
+      if (c.ark && L > 90) {
+        out += `<path class="mheap" d="M${mx - 16},${my - 48} h32"/><g class="mark" transform="translate(${mx} ${my - 17})"><path d="M-15,6 H15"/><rect x="-9" y="-6" width="18" height="11" rx="2"/><path d="M-7,-6 Q-4,-12 0,-7 Q4,-12 7,-6"/></g>`;
+        note('Waters stand up, far upstream', mx, my - 56);
+        note('Priests with the ark', mx + 68, my - 16);
+      }
+      boxes.push([Math.min(x1, x2), my - 8, Math.max(x1, x2), my + 8]);
+      if (L > 110) { note(c.from, x1, y1 + 24); note(c.to, x2, y2 + 24); }
+      note(c.label, mx, my + 42) || note(c.label, mx, my + 60);
+      return out + '</g>';
+    },
+    close: (c, W, fly) => fly({ x: (c.a[0] + c.b[0]) / 2, y: mercY(c.a[1]), k: W * .5 / Math.abs(c.b[0] - c.a[0]) }),
+    // Search by event, place, person or verse.
+    search(el, list, show) {
+      const top = el.querySelector('.mtop');
+      if (!top || el.querySelector('.mfind')) return;
+      top.insertAdjacentHTML('afterend', '<div class="mfind"><input type="search" aria-label="Search the maps" placeholder="Search maps: event, place, person or verse"><ul></ul></div>');
+      const box = el.querySelector('.mfind'), input = box.querySelector('input'), out = box.querySelector('ul');
+      const range = r => r && [r.b, r.c * 1000 + (r.v || 0), (r.c2 || r.c) * 1000 + (r.v2 || r.v || 999)];
+      input.oninput = () => {
+        const q = input.value.trim().toLowerCase(), verse = /\d/.test(q) && range(parseRef(input.value.trim()));
+        const hit = e => verse ? (e.r || '').split(';').map(x => range(parseRef(x.trim()))).some(r => r && r[0] === verse[0] && r[1] <= verse[2] && r[2] >= verse[1])
+          : [e.t, e.x, e.r, ...e.p.map(p => mapPlace(p)?.n), ...(e.stops || []).map(c => c.name)].join(' ').toLowerCase().includes(q);
+        const found = q.length < 3 ? [] : list.map((e, i) => [e, i]).filter(([e]) => hit(e));
+        out.innerHTML = found.slice(0, 40).map(([e, i]) => `<li><button class="btn" data-find="${i}">${esc_(e.t)} <small>${esc_(e.y)}</small></button></li>`).join('') || (q.length < 3 ? '' : '<li class="hint">Nothing found on the maps.</li>');
+      };
+      out.onclick = ev => { const b = ev.target.closest('[data-find]'); if (!b) return; input.value = ''; out.innerHTML = ''; show(+b.dataset.find); el.querySelector('.mbox').scrollIntoView({ block: 'nearest' }); };
+    },
     base() {
       addStyle();
       const p = (cls, d) => `<path class="${cls}" d="${d}"/>`;

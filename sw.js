@@ -1,10 +1,10 @@
 // Offline support when the app is served over https. Bible books are kept after they are first opened.
-const V = 'be-v192';
+const V = 'be-v193';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'manifest.webmanifest',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/fot-stage.css', 'css/fot-hymnal.css', 'css/fot-control.css', 'css/word-verses.css', 'css/links-map.css', 'js/word-verses.js', 'css/gospel-harmony.css', 'css/reading-calendar.css',
   'data/fot-daniel-lesson.js', 'data/fot-gospel-five-things.js', 'data/fot-gospel-roads.js', 'data/fot-gospel-three-standards.js',
-  ...['comparative-studies','historical-studies','church-history','bible-history-lessons','bc-ad-lessons','calendar-lessons','fot-english-hymns','books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','visuals','lessons','passage-notes','atlas','atlas-hills','atlas-holy','curriculum-lessons','theology','strongs','xrefs'].map(f => `data/${f}.js`),
+  ...['comparative-studies','historical-studies','church-history','bible-history-lessons','bc-ad-lessons','calendar-lessons','fot-english-hymns','books','reading-plan','gospel-harmony','history','timeline','places','survey','terms','visuals','lessons','passage-notes','atlas','atlas-hills','atlas-holy','map-study','map-wild','curriculum-lessons','theology','strongs','xrefs'].map(f => `data/${f}.js`),
   ...['bible-notes','comparative-studies','church-history','bible-history-lessons','bc-ad-lessons','calendar-tools','calendar-lessons','themes','reading-calendar','reading-calendar-view','art','scenes','stories','calendar','core','lesson-view','curriculum','lesson-figures','visual-art','visuals','atlas','timeline','biblestory','dispensations','ceb','map','prophecy','survey','lines','words','bible','theology','study','trail','teaching-reader','teaching','main','presentation','gospel-harmony','fot-hymnal','fot-hymn-slides','fot-private-hymn-slides','fot-hymn-crypto','fot-hymnal-view','fot-hymnal-app','fot-service-schedule','fot-hymn-editor','fot-media','fot-media-player','fot-control-center','fot-slides','fot-translate','fot-content','fot-hymn-vault','fot-show','fot-bible-search'].map(f => `js/${f}.js`)];
 const N = V.slice(4);
 // Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.

@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 28), "Expected FOT schema-v2 through v27 master")
+    audit.require(version in range(2, 29), "Expected FOT schema-v2 through v28 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -397,6 +397,11 @@ def export(master,dest,root):
                 manifest["assets"].append({"path":visuals_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
                 for asset_path, content in db.execute("SELECT path,content FROM map_geometry ORDER BY path"):
                     raw = content.encode("utf-8")
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 28:
+                from fot_map_study import render as render_map_study
+                for asset_path, raw in render_map_study(db.execute("SELECT kind,id,ordinal,payload FROM map_study").fetchall()).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
