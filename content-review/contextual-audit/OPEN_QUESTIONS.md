@@ -29,4 +29,9 @@ Generated from db/studies by tools/fot_studies.py.
 - **Election, Foreknowledge and Human Responsibility**: Whether Acts 13:48 teaches an eternal appointment to life or describes the hearers' readiness is disputed.
 - **Are Apostolic Sign Miracles for Today?**: No passage states in plain words when the sign gifts would cease; cessationists and continuationists differ on the reading of 1 Corinthians 13:8-13.
 - **Biblical Speaking in Tongues**: Whether 1 Corinthians 14 allows a private prayer use of tongues is disputed.
+- **Why Baptist? When Did Baptists Begin?**: Some Baptist writers hold to an unbroken succession of churches; most historians do not find evidence for it.
+- **Biblical Rhythm, Beat and Musical Order**: No Scripture states which rhythms are acceptable; churches differ in applying the principles.
+- **Why Some Churches Do Not Use Drums**: Christians differ on whether drum kits serve edification in worship.
+- **Why Some Churches Reject Contemporary Worship Songs**: Whether a song's source should disqualify it, when its words are sound, is disputed.
+- **Should Christians Dance in Worship?**: Churches differ on whether any dance belongs in Christian worship.
 - **Isaiah Road — The Promised Saviour**: Many Jewish readers understand the Servant as the nation Israel. The text speaks of the Servant being stricken for "my people" (verse 8), and Acts 8 applies it to Jesus.
