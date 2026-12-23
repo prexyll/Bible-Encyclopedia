@@ -40,3 +40,27 @@ Presentation → Content Library → Text. No library; `js/fot-office.js` loads 
 - Already failing the same way on v199, so not used: `fot-hymnal-browser`, `fot-hymnal-hosted-browser`,
   `fot-control-editor-browser`, `fot-control-live-browser`.
 - Not tested: your real Cebuano file, a real phone, a projector, or updating an installed app.
+
+## Added: hymn filters and hymns in Excel
+
+**Filters** in Hymnal and Presentation: All Hymns (default), English, Cebuano / Bisaya. While Cebuano is locked,
+All shows English only. Search works inside the chosen filter; "5" finds E005 and Cebuano 5, "E5" English only.
+
+**Excel**, in both places (`js/fot-hymn-sheet.js`, loaded with the Presentation parts):
+
+- Template columns: Hymn Number, Title, Language, Author, Composer, Category, Part Type, Part Number, Line Number,
+  Lyrics Line. One lyric line per row, in singing order; a repeated chorus is written again, starting at line 1.
+- Import shows a preview with ready, skipped and error counts. Wrong rows can be corrected on screen.
+  A hymn with a wrong row is held back whole.
+- A number already in the app is skipped, never replaced. Excel cannot be used to change an existing hymn.
+- Imported hymns (both languages) are kept like the unlocked ones: memory only, cleared by Lock, reload or closing.
+  Import them again next time.
+- Export: English, Cebuano (only while unlocked or imported), or all. Any export with Cebuano asks first and warns
+  that the file is **not encrypted**; the file name ends in `-PRIVATE`.
+- The password package and Export hymn JSON are unchanged.
+
+Checks: unit tests 205 pass (`tests/fot-hymn-sheet.test.mjs`); first page 319 KB of 340 KB;
+`tests/fot-hymn-sheet-browser.mjs` passes on desktop, portrait and landscape and from the file with no network;
+`fot-session-import-browser`, `fot-presentation-browser`, `presentation-browser`, `fot-hymn-verify-browser` and
+`fot-display-verify-browser` pass; real Excel opened the template and its re-saved copy imported.
+Not tested: your real Cebuano file, a real phone, a projector.

@@ -26,6 +26,6 @@ test('English hymnal catalog is available as a deferred module',()=>{
 test('in-app hymnal shows the English collection without any upload',()=>{
  const source=read('js/fot-hymnal-app.js');
  assert.match(source,/FOTHymnal\.normalize\(typeof FOT_ENGLISH_HYMNS/);
- assert.match(source,/tab === 'en' \? english : privateRecords\(\)/);
- assert.match(source,/if \(tab === 'ceb' && !vault\.unlocked\) return unlockPanel\(\)/);
+ assert.match(source,/collections\.all = \(\) => \[\.\.\.collections\.en\(\), \.\.\.collections\.ceb\(\)\]/);
+ assert.match(source,/if \(tab === 'ceb' && !vault\.unlocked\) unlockPanel\(\)/);
 });

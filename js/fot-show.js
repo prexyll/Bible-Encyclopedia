@@ -167,7 +167,7 @@ const FOTShow = (() => {
   }
   const toggleMedia = () => send({ action: 'media' });
   // Heard on every page, so Lock in Hymnal also clears a private slide that is still Live.
-  if (typeof FOTHymnVault !== 'undefined') FOTHymnVault.subscribe(reason => { if (reason !== 'unlock') dropPrivate(); });
+  if (typeof FOTHymnVault !== 'undefined') FOTHymnVault.subscribe(reason => { if (reason === 'user' || reason === 'leave') dropPrivate(); });
 
   return Object.freeze({
     items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,

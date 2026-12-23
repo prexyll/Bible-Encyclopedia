@@ -100,6 +100,8 @@ const FOTContent = (() => {
   }
   // The private Cebuano records keep their source text; only explicit markers are labelled.
   function privateHymn(record) {
+    // A hymn imported from Excel already has its parts in order.
+    if (record.parts) return { number: String(record.number), title: record.title, parts: record.parts };
     const blocks = String(record.raw_body).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
     const parts = [];
     for (const body of blocks) {

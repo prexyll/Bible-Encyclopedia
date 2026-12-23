@@ -17,18 +17,22 @@ const FOTHymnalView = (() => {
   }
   const plain = s => String(s ?? '').toLocaleLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
+  // In a list of both collections, English comes first, then Cebuano, each in its own number order.
+  const byLanguage = (a, b) => Number(a.language === 'ceb') - Number(b.language === 'ceb');
+  const key = h => h.language + ':' + h.number;
   function select(hymns, { q = '', category = '', sort = 'number' } = {}) {
     const needle = plain(q), numeric = /^[a-z]?\d+$/i.test(String(q).trim());
     const digits = s => Number(String(s).replace(/\D/g, ''));
+    const letter = /^[a-z]/i.exec(String(q).trim())?.[0].toLowerCase(); // "E5" is English only; "5" finds both
     const found = hymns.filter(h => {
       if (category && h.category !== category) return false;
       if (!needle) return true;
       // A typed number means a hymn number, not a word inside the lyrics.
-      if (numeric) return digits(h.number) === digits(q) || h.number.toLowerCase() === needle;
+      if (numeric) return (digits(h.number) === digits(q) && (!letter || h.number.toLowerCase().startsWith(letter))) || h.number.toLowerCase() === needle;
       return plain(h.title).includes(needle) || lyrics(h).some(p => plain(p.text).includes(needle));
     });
     return found.sort((a, b) => sort === 'title' ? a.title.localeCompare(b.title) || a.number.localeCompare(b.number, undefined, { numeric: true })
-      : a.number.localeCompare(b.number, undefined, { numeric: true }));
+      : byLanguage(a, b) || a.number.localeCompare(b.number, undefined, { numeric: true }));
   }
 
   function mount(target, hymns, { state = {}, doc = document } = {}) {
@@ -53,6 +57,7 @@ const FOTHymnalView = (() => {
     root.append(listing, reader); target.append(root);
 
     let matches = [];
+    const mixed = new Set(hymns.map(h => h.language)).size > 1;
     const redraw = () => {
       matches = select(hymns, state);
       const pages = Math.max(1, Math.ceil(matches.length / PER_PAGE));
@@ -61,7 +66,7 @@ const FOTHymnalView = (() => {
       list.replaceChildren(...matches.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE).map(h => {
         const item = el('li'), open = button('', () => show(h), 'fot-hymn-row');
         const words = el('span', 'fot-hymn-name');
-        words.append(el('b', '', h.title), el('small', '', [h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
+        words.append(el('b', '', h.title), el('small', '', [mixed && (h.language === 'ceb' ? 'Cebuano' : 'English'), h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
         open.append(el('span', 'fot-hymn-number', h.number), words);
         item.append(open); return item;
       }));
@@ -84,11 +89,11 @@ const FOTHymnalView = (() => {
       return line;
     }
     function show(hymn, scroll = true) {
-      state.open = hymn ? hymn.number : '';
+      state.open = hymn ? key(hymn) : '';
       listing.hidden = Boolean(hymn); reader.hidden = !hymn;
       reader.replaceChildren();
       if (!hymn) return redraw();
-      const at = matches.findIndex(h => h.number === hymn.number);
+      const at = matches.findIndex(h => key(h) === key(hymn));
       const bar = el('div', 'fot-hymn-actions');
       const previous = button('← Previous', () => show(matches[at - 1])), next = button('Next →', () => show(matches[at + 1]));
       previous.disabled = at <= 0; next.disabled = at < 0 || at >= matches.length - 1;
@@ -121,7 +126,7 @@ const FOTHymnalView = (() => {
     category.onchange = () => { state.category = category.value; state.page = 0; redraw(); };
     sort.onchange = () => { state.sort = sort.value; state.page = 0; redraw(); };
     redraw();
-    show(hymns.find(h => h.number === state.open) || null, false);
+    show(hymns.find(h => key(h) === state.open) || null, false);
     return { element: root, dispose() { root.remove(); } };
   }
   return Object.freeze({ mount, lyrics, select, PER_PAGE });

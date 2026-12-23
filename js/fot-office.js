@@ -145,7 +145,7 @@ const FOTOffice = (() => {
 
   // ---------- Excel: first sheet, one row for each slide ----------
   const column = ref => [...(/^[A-Z]+/.exec(ref || '')?.[0] || '')].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
-  async function excel(bytes, files, backgrounds) {
+  async function sheetRows(bytes, files) {
     const workbook = await part(bytes, files, 'xl/workbook.xml');
     if (!workbook) throw Error('This is not an Excel workbook.');
     let first = '';
@@ -184,7 +184,13 @@ const FOTOffice = (() => {
       text(words) { if (reading && !guide) cell.value += words; },
     });
 
-    const clean = s => String(s ?? '').replace(/_x000D_/g, '').replace(/\r\n?/g, '\n').trim();
+    // Excel writes some characters as _xHHHH_. Line breaks inside a cell are kept as they are.
+    const unescape = s => String(s ?? '').replace(/_x000D_/g, '').replace(/_x([0-9A-F]{4})_/g, (all, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/\r\n?/g, '\n');
+    for (const r of rows) r.cells = Array.from(r.cells, unescape);
+    return rows;
+  }
+  async function excel(bytes, files, backgrounds) {
+    const rows = await sheetRows(bytes, files), clean = s => String(s ?? '').trim();
     const filled = rows.filter(r => r.cells.some(x => clean(x)));
     if (!filled.length) throw Error('The first sheet is empty.');
     const heads = Array.from(filled[0].cells, x => clean(x).toLowerCase());
@@ -210,6 +216,14 @@ const FOTOffice = (() => {
     return limit(slides.sort((a, b) => a.n - b.n).map(({ n, ...slide }) => slide));
   }
 
+  // The first sheet of an .xlsx as rows of text, for the hymn import.
+  async function readSheet(file) {
+    if (/\.(xlsm|xltm)$/i.test(file.name || '')) throw Error('Files with macros are not accepted. Save it as .xlsx.');
+    if (!/\.xlsx$/i.test(file.name || '')) throw Error('Choose an Excel (.xlsx) file.');
+    if (file.size > MAX_FILE) throw Error('This file is larger than 10 MB.');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    return sheetRows(bytes, entries(bytes));
+  }
   async function read(file, backgrounds = []) {
     const kind = /\.([^.]+)$/.exec(file.name || '')?.[1].toLowerCase();
     if (/^(docm|xlsm|dotm|xltm)$/.test(kind)) throw Error('Files with macros are not accepted. Save it as .docx or .xlsx.');
@@ -223,17 +237,28 @@ const FOTOffice = (() => {
   // ---------- templates, made here so that they need no download from the internet ----------
   const crcTable = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
   const crc = data => (data.reduce((c, byte) => crcTable[(c ^ byte) & 255] ^ c >>> 8, 0xFFFFFFFF) ^ 0xFFFFFFFF) >>> 0;
-  function zip(files) {
+  const encode = content => utf8.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + content);
+  // Large exports are compressed, so that they can be imported again.
+  async function compressed(files) {
+    if (typeof CompressionStream !== 'function') return zip(files);
+    const packed = {};
+    for (const [path, content] of Object.entries(files)) {
+      const data = encode(content);
+      packed[path] = { data, small: new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()) };
+    }
+    return zip(files, packed);
+  }
+  function zip(files, packed) {
     const le = (size, value) => Array.from({ length: size }, (_, i) => value >>> 8 * i & 255);
     const out = [], directory = [];
     let offset = 0;
     for (const [path, content] of Object.entries(files)) {
-      const name = utf8.encode(path), data = utf8.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + content);
-      const common = [...le(2, 20), ...le(2, 0), ...le(2, 0), ...le(2, 0), ...le(2, 0x21), ...le(4, crc(data)), ...le(4, data.length), ...le(4, data.length), ...le(2, name.length), ...le(2, 0)];
+      const name = utf8.encode(path), data = packed ? packed[path].data : encode(content), stored = packed ? packed[path].small : data;
+      const common = [...le(2, 20), ...le(2, 0), ...le(2, packed ? 8 : 0), ...le(2, 0), ...le(2, 0x21), ...le(4, crc(data)), ...le(4, stored.length), ...le(4, data.length), ...le(2, name.length), ...le(2, 0)];
       const header = Uint8Array.from([...le(4, 0x04034b50), ...common]);
       directory.push(Uint8Array.from([...le(4, 0x02014b50), ...le(2, 20), ...common, ...le(2, 0), ...le(2, 0), ...le(2, 0), ...le(4, 0), ...le(4, offset)]), name);
-      out.push(header, name, data);
-      offset += header.length + name.length + data.length;
+      out.push(header, name, stored);
+      offset += header.length + name.length + stored.length;
     }
     const size = directory.reduce((n, x) => n + x.length, 0), count = Object.keys(files).length;
     const all = [...out, ...directory, Uint8Array.from([...le(4, 0x06054b50), ...le(4, 0), ...le(2, count), ...le(2, count), ...le(4, size), ...le(4, offset), ...le(2, 0)])];
@@ -241,7 +266,8 @@ const FOTOffice = (() => {
     all.reduce((at, x) => { result.set(x, at); return at + x.length; }, 0);
     return result;
   }
-  const xml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // Control characters are not allowed in XML; text that looks like an Excel _xHHHH_ code is protected.
+  const xml = s => String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/_(?=x[0-9A-F]{4}_)/g, '_x005F_').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const types = parts => `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${parts.map(([name, type]) => `<Override PartName="/${name}" ContentType="application/vnd.openxmlformats-officedocument.${type}+xml"/>`).join('')}</Types>`;
   const rels = list => `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([type, target], i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${type}" Target="${target}"/>`).join('')}</Relationships>`;
 
@@ -261,24 +287,31 @@ const FOTOffice = (() => {
       'word/document.xml': `<w:document xmlns:w="${W}"><w:body>${SAMPLE.map(s => p(s.title, true) + s.body.split('\n').map(line => p(line)).join('')).join('')}<w:sectPr/></w:body></w:document>`,
     });
   }
-  function excelTemplate(backgrounds = []) {
+  // sheets: [{ name, widths, rows, choices?: { column letter: [allowed words] } }]. Words are stored as text, never as formulas.
+  function book(sheets) {
     const S = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
-    const sheet = (widths, rows) => `<worksheet xmlns="${S}"><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((cells, r) => `<row r="${r + 1}">${cells.map((v, c) => {
+    const sheet = ({ widths, rows, choices = {} }) => `<worksheet xmlns="${S}"><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((cells, r) => `<row r="${r + 1}">${cells.map((v, c) => {
       const ref = String.fromCharCode(65 + c) + (r + 1), s = r ? 1 : 2;
       return typeof v === 'number' ? `<c r="${ref}" s="${s}"><v>${v}</v></c>` : `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
-    }).join('')}</row>`).join('')}</sheetData></worksheet>`;
+    }).join('')}</row>`).join('')}</sheetData>${Object.keys(choices).length ? `<dataValidations count="${Object.keys(choices).length}">${Object.entries(choices).map(([col, list]) => `<dataValidation type="list" allowBlank="1" sqref="${col}2:${col}2000"><formula1>"${xml(list.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : ''}</worksheet>`;
+    return {
+      '[Content_Types].xml': types([['xl/workbook.xml', 'spreadsheetml.sheet.main'], ['xl/styles.xml', 'spreadsheetml.styles'], ...sheets.map((x, i) => [`xl/worksheets/sheet${i + 1}.xml`, 'spreadsheetml.worksheet'])]),
+      '_rels/.rels': rels([['officeDocument', 'xl/workbook.xml']]),
+      'xl/workbook.xml': `<workbook xmlns="${S}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((x, i) => `<sheet name="${xml(x.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`,
+      'xl/_rels/workbook.xml.rels': rels([...sheets.map((x, i) => ['worksheet', `worksheets/sheet${i + 1}.xml`]), ['styles', 'styles.xml']]),
+      'xl/styles.xml': `<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf numFmtId="49" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`,
+      ...Object.fromEntries(sheets.map((x, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(x)])),
+    };
+  }
+  const workbook = sheets => compressed(book(sheets));
+  function excelTemplate(backgrounds = []) {
     const help = [['How to fill in the Slides sheet'], ['Slide Number: 1, 2, 3 and so on. It sets the order.'], ['Title: the slide title. Body: the slide words. Press Alt+Enter for a new line.'],
       ['Background (optional): leave empty to use the one chosen in Preview, or type one of these names:'], ...backgrounds.map(b => [b[1]]), ['Only the first sheet is read. Delete the example rows before you import.']];
-    return zip({
-      '[Content_Types].xml': types([['xl/workbook.xml', 'spreadsheetml.sheet.main'], ['xl/styles.xml', 'spreadsheetml.styles'], ['xl/worksheets/sheet1.xml', 'spreadsheetml.worksheet'], ['xl/worksheets/sheet2.xml', 'spreadsheetml.worksheet']]),
-      '_rels/.rels': rels([['officeDocument', 'xl/workbook.xml']]),
-      'xl/workbook.xml': `<workbook xmlns="${S}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Slides" sheetId="1" r:id="rId1"/><sheet name="Instructions" sheetId="2" r:id="rId2"/></sheets></workbook>`,
-      'xl/_rels/workbook.xml.rels': rels([['worksheet', 'worksheets/sheet1.xml'], ['worksheet', 'worksheets/sheet2.xml'], ['styles', 'styles.xml']]),
-      'xl/styles.xml': `<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`,
-      'xl/worksheets/sheet1.xml': sheet([14, 30, 70, 22], [HEADERS, [1, SAMPLE[0].title, SAMPLE[0].body, ''], [2, 'Second slide', 'The Background column is optional.', backgrounds[1]?.[1] || '']]),
-      'xl/worksheets/sheet2.xml': sheet([95], help),
-    });
+    return zip(book([
+      { name: 'Slides', widths: [14, 30, 70, 22], rows: [HEADERS, [1, SAMPLE[0].title, SAMPLE[0].body, ''], [2, 'Second slide', 'The Background column is optional.', backgrounds[1]?.[1] || '']] },
+      { name: 'Instructions', widths: [95], rows: help },
+    ]));
   }
-  return Object.freeze({ read, wordTemplate, excelTemplate, HEADERS });
+  return Object.freeze({ read, readSheet, wordTemplate, excelTemplate, workbook, HEADERS });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTOffice;

@@ -39,7 +39,7 @@ try {
     await importHymns();
     // Hymnal → Presentation: no second import, same words and line breaks.
     await go('#/control'); assert.ok(await unlocked(), 'kept when moving to Presentation'); await hymnTab();
-    assert.equal(await page.locator('.fot-library input[type=file], .fot-library input[type=password]').count(), 0, 'no import inside the Presentation hymn list');
+    assert.equal(await page.locator('.fot-library input[accept*=json], .fot-library input[type=password]').count(), 0, 'no import inside the Presentation hymn list');
     await page.locator('.fot-library-body .fot-result', {hasText: '1 · Sulayan 1'}).first().click();
     await page.locator('.fot-preview .fot-body').waitFor({state: 'attached'}).catch(() => {});
     await page.getByRole('button', {name: 'Next preview slide'}).or(page.locator('[title="Next preview slide"]')).first().click();

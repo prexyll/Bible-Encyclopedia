@@ -36,7 +36,7 @@ let updateReady = false, lastTouch = 0;
 const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false;
 const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
 // A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
-const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.unlocked;
+const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.holding;
 function refreshIfReady(newPage) {
   if (!updateReady || presenting() || holdingHymns() || !(newPage || document.hidden || !reading())) return false;
   updateReady = false; location.reload(); return true;

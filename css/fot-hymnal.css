@@ -28,3 +28,12 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-hymn-part p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15em;line-height:1.55}
 .fot-hymn-chorus{padding-left:18px;border-left:3px solid var(--gold)}
 .fot-hymn-source{margin:14px 0;font-size:.85em;opacity:.85}
+.fot-hymn-sheet{margin:14px 0;min-width:0}
+.fot-sheet-row{display:flex;flex-wrap:wrap;gap:6px}
+.fot-sheet-area h3{margin:10px 0 4px;font-size:1rem}
+.fot-sheet-words p{white-space:pre-wrap;margin:0 0 8px}
+.fot-sheet-bad,.fot-sheet-note{color:var(--gold)}
+.fot-hymn-sheet fieldset{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;border:1px solid var(--line);border-radius:6px;margin:8px 0;min-width:0}
+.fot-hymn-sheet fieldset p{grid-column:1/-1;margin:0}
+.fot-hymn-sheet label{display:flex;flex-direction:column;font-size:.85em;min-width:0}
+.fot-hymn-sheet label input{width:100%;min-width:0;box-sizing:border-box}
