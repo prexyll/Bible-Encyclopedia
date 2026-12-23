@@ -76,3 +76,13 @@ The sites first listed for Sinai and the Red Sea were already on the map and are
 Forty years and thirty-eight years: Numbers 14:33-34 gives the sentence of forty years. Deuteronomy 2:14 counts thirty-eight years from Kadesh-barnea until the brook Zered was crossed. Both are stated on the journey map.
 
 The crossing lines are illustrations. Each bank point was chosen to stand on either side of the water as drawn; it is not an identified ford or landing.
+
+## Jonah, the voyage to Rome and Saul's early travels
+
+| Matter | Change | Evidence |
+| --- | --- | --- |
+| Jonah | Joppa to Nineveh is kept; the flight is shown only as a direction toward Tarshish, with the storm and the fish as notes. No place is given to the fish | Jonah 1:1-4, 15-17; 2:10; 3:1-3 |
+| Voyage to Rome | 14 stops in the order of the text, each with its passage: Caesarea, Sidon, Myra, Cnidus, Salmone, Fair Havens, Clauda, Malta, Syracuse, Rhegium, Puteoli, Appii forum, The three taverns, Rome | Acts 27:1-28:16 |
+| Storm and Malta | The storm leg is labelled reconstructed; Malta is labelled as the place of the shipwreck and the viper | Acts 27:14-28:6 |
+| Saul meets Christ | Jerusalem toward Damascus, dashed and labelled reconstructed; no exact spot | Acts 9:1-19; 22:6-16; 26:12-18 |
+| Saul's early travels | Damascus, Arabia, Damascus, Jerusalem, Caesarea, Tarsus, Antioch, dashed and reconstructed; links to the journeys and the voyage to Rome | Galatians 1:15-24; 2:1; Acts 9:20-30; 11:25-26; 22:17-21 |

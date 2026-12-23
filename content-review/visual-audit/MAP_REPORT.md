@@ -75,3 +75,59 @@ Screenshots: `atlas/before-*.jpg` (v190) and `atlas/after-*.jpg`.
 1. The certainty changes (baptism place, Cana, Moab) and the Assyria route.
 2. Whether the slower opening on phones is acceptable.
 3. A test on a real phone.
+
+---
+
+# Completion report: whole-Bible map audit (v194)
+
+Branch `claude/fot-visual-audit`. Not merged or deployed. The part above is the earlier v192 report.
+
+| # | Item | Result |
+| --- | --- | --- |
+| 1 | Books and chapters reviewed | 66 books, 1,189 chapters. 277 are cited by a map; 588 name a place but are not cited; 324 name no place. See `AUDIT_LEDGER.md` and `CHAPTER_LEDGER.csv` |
+| 2 | Existing events verified | All 57 kept with the same numbers. 7 corrected (below) |
+| 3, 4 | Missing events found and added | 100 events added; 157 in all, plus the 40-year journey in 7 parts |
+| 5 | Locations corrected | Red Sea shore points, the start of the Sinai leg, Jericho starting from Gilgal |
+| 6 | Routes corrected | 7 events: Exodus, Sinai, the wilderness, Jericho, Jonah, Saul meets Christ, the voyage to Rome |
+| 7 | Uncertain places | Marked on the map as likely or disputed. 22 of the 42 camps of Numbers 33 have no accepted site and are listed without a position |
+| 8 | Scripture references | 203 references on the 98 study events checked to be real book, chapter and verse |
+| 9 | Speed | Below |
+| 10 | Open questions | `AUDIT_LEDGER.md`, "Left off the maps, or unresolved" |
+| 11 | Commit | Given in the hand-over message |
+
+**Limit of the review.** The chapter review used a place-name index for every chapter plus editorial judgement. It was not a verse-by-verse reading.
+
+## Speed: v190, v192 and v194
+
+Headless Chrome on this PC; phone rows slow the processor four times. No real phone was used.
+
+| Screen | Version | Open a map | Pan | Zoom |
+| --- | --- | --- | --- | --- |
+| Desktop | v190 | 82 ms | 71 fps | 78 fps |
+| Desktop | v192 | 76 ms | 144 fps | 143 fps |
+| Desktop | v194 | 85 ms | 144 fps | 143 fps |
+| Phone upright | v190 | 269 ms | 123 fps | 121 fps |
+| Phone upright | v192 | 313 ms | 106 fps | 96 fps |
+| Phone upright | v194 | 265 ms | 121 fps | 113 fps |
+| Phone sideways | v190 | 284 ms | 125 fps | 83 fps |
+| Phone sideways | v192 | 361 ms | 103 fps | 94 fps |
+| Phone sideways | v194 | 398 ms | 117 fps | 109 fps |
+
+Opening on a sideways phone varied a lot between runs (v194 398 and 539 ms), so it may be slower than v190 there.
+
+## Tests
+
+| Check | Result |
+| --- | --- |
+| JavaScript tests | 192 pass, 0 fail |
+| Python tests | 60 of 61; one file cannot load because `pypdf` is not installed |
+| Chrome browser tests from `file://` | 5 of 5 pass |
+| SQLite export against app files | 459 files, 0 differences |
+| SQLite master | `C:\Projects\Bible-Encyclopedia-Backups\v28-angels-2026-12-23.sqlite` |
+| Playwright browser suites | not run (not installed) |
+
+## For owner review
+
+1. The Cebuano titles of the new events were written by Claude and need a Cebuano reader.
+2. The angel and beast drawings (`ANGEL_CORRECTIONS.md`).
+3. A test on a real phone and a projector.

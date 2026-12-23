@@ -125,8 +125,10 @@ md += `
 | John 1:28; 3:23 | Bethabara and Aenon near Salim are uncertain and not placed |
 | Luke 1:39 | Elisabeth's city in the hill country of Juda is not named |
 | Luke 24:13 | Several sites are proposed for Emmaus |
-| Acts 28:15 | Appii forum and The three taverns are not yet separate stops |
-| Acts 27:7 | Cnidus is passed, not visited, and is not marked |
+| Acts 9:3; 22:6 | The spot where the Lord met Saul is not named; the road is shown as reconstructed |
+| Galatians 1:17 | Where in Arabia Saul went is not said |
+| Jonah 1-2 | Tarshish and the place of the fish are not known; only a direction is shown |
+| Acts 27:14-44 | The storm track to Malta is reconstructed |
 | Revelation 11; 17-18; 20-22 | Symbolic or future places are not added as geography |
 | Psalms, Proverbs, Ecclesiastes, Song | Poetry names places without events; no events added |
 | Between the Testaments | Not part of the 66 books; see the history map |
