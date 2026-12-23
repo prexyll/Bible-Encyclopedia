@@ -33,14 +33,14 @@ const STREAMS=[
 ["angels",-585,33,"Gabriel + Michael · Daniel → Mary","#fff3c4","angelsline"],
 ["angels",33,2026,"Resurrection · guardian angels · Church age","#ffe9a3","angelsline"],
 ["angels",2026,2100,"War in heaven · Michael stands · Rev 12/20","#ffffff","angelsline"],
-["satan",-4003,-3850,"Satan falls (undated)","#5a2326","satanline"],
-["satan",-3850,-1445,"Serpent in Eden · accuser in Job","#7a2e35","satanline"],
+["satan",null,null,"Satan falls (undated)","#5a2326","satanline"],
+["satan",-4003,-1445,"Serpent in Eden · accuser in Job","#7a2e35","satanline"],
 ["satan",-1445,33,"Adversary: David · Joshua · temptation of Jesus","#8c343c","satanline"],
 ["satan",33,2026,"Defeated at Cross · roaring lion · god of this world","#7a2e35","satanline"],
 ["satan",2026,2100,"Dragon cast down → bound 1,000y → lake of fire","#5a2326","satanline"],
 ["demons",-4003,-1445,"Fallen angels · demons behind idols","#6b4a8a","demonsline"],
-["demons",-1445,33,"Evil spirits: Saul · Ahab lying spirit","#7d5aa3","demonsline"],
-["demons",33,100,"Demons cast out by Jesus + apostles · Legion","#6b4a8a","demonsline"],
+["demons",-1445,29,"Evil spirits: Saul · Ahab lying spirit","#7d5aa3","demonsline"],
+["demons",29,100,"Demons cast out by Jesus + apostles · Legion","#6b4a8a","demonsline"],
 ["demons",100,2026,"Principalities · doctrines of demons · spiritual war","#7d5aa3","demonsline"],
 ["demons",2026,2100,"Rev 9 locusts · Rev 16 spirits → final judgment","#4a3266","demonsline"]
 ];

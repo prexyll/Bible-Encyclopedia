@@ -1,0 +1,58 @@
+{
+ "data/timeline.js": [
+  [
+   "[\"demons\",29,100,",
+   "[\"demons\",33,100,"
+  ],
+  [
+   "[\"demons\",-1445,29,",
+   "[\"demons\",-1445,33,"
+  ],
+  [
+   "[\"satan\",-4003,-1445,",
+   "[\"satan\",-3850,-1445,"
+  ],
+  [
+   "[\"satan\",null,null,\"Satan falls (undated)\"",
+   "[\"satan\",-4003,-3850,\"Satan falls (undated)\""
+  ]
+ ],
+ "js/timeline.js": [
+  [
+   "$('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y);",
+   "$('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] <= y && s[2] >= y);"
+  ],
+  [
+   "const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY",
+   "const st = STREAMS.filter(s => s[1] <= y && s[2] >= y), ev = HISTORY"
+  ],
+  [
+   "  const [y0, y1] = streamYears(s);\n  openPanel(`<h2>${esc(s[3])}</h2><p class=\"meta\">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > 2026 ? 'the future' : y1 === 2026 ? 'today' : fy(y1)}`}</p>",
+   "  openPanel(`<h2>${esc(s[3])}</h2><p class=\"meta\">${fy(s[1])} to ${s[2] > 2026 ? 'the future' : s[2] === 2026 ? 'today' : fy(s[2])}</p>"
+  ],
+  [
+   "    for (const r of rows) used[r] = inside ? from + w : x + Math.max(b.tw, from + w - x);\n    return `<g class=\"bar\" data-act=\"st:${b.i}\"><title>${esc(s[3])}, ${fy(y0)} to ${y1 > 2026 ? 'the future' : fy(y1)}</title>${box}",
+   "    return `<g class=\"bar\" data-act=\"st:${b.i}\"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title>${box}"
+  ],
+  [
+   "  // Something with no date: a dashed box beside the row name, with no bar over any year.\n  function noteBar(n) {\n    const x = G + 6, h = n.lines.length * 25 - 3;\n    return `<g class=\"bar undated\" data-act=\"st:${n.i}\"><title>${esc(n.t)}: ${ceb('No date given')}</title><rect x=\"${x}\" y=\"${n.y}\" width=\"${n.tw}\" height=\"${h}\" rx=\"3\" fill=\"var(--p2)\" stroke=\"var(--mut)\" stroke-dasharray=\"4 3\"/><rect x=\"${x}\" y=\"${n.y}\" width=\"4\" height=\"${h}\" fill=\"${n.c}\"/>${n.lines.map((line, k) => `<text x=\"${x + 9}\" y=\"${n.y + 15.5 + k * 25}\" style=\"fill:var(--ink)\">${esc(line)}</text>`).join('')}</g>`;\n  }\n  // A bar that shows its whole name. The colour still marks only its own years.\n  function namedBar(b, sx, used, top) {\n    const s = STREAMS[b.i], [y0, y1] = streamYears(s), A = b.a - sx, B = b.b - sx, y = top + b.r * 25, h = b.n * 25 - 3, from = Math.max(A, G), w = Math.max(2, Math.min(W, B) - from);\n    const rows = [...Array(b.n).keys()].map(k => b.r + k), pe = Math.max(-Infinity, ...rows.map(r => used[r] ?? -Infinity));\n    let x = Math.max(A, Math.min(from, b.ns - sx - b.tw - 2));\n    if (x + b.tw > W) x = Math.max(pe + 2, W - b.tw - 2);\n    x = Math.max(x, pe);\n",
+   "  // A bar that shows its whole name. The colour still marks only its own years.\n  function namedBar(b, sx) {\n    const s = STREAMS[b.i], A = b.a - sx, B = b.b - sx, y = b.r * 25, h = b.n * 25 - 3, from = Math.max(A, G), w = Math.max(2, Math.min(W, B) - from);\n    let x = Math.max(A, Math.min(from, b.ns - sx - b.tw - 2));\n    if (x + b.tw > W) x = Math.max(b.pe - sx + 2, W - b.tw - 2);\n"
+  ],
+  [
+   "      for (const n of L.notes || []) o.push(noteBar(n)); // undated: stays at the left edge and never moves with the years\n      const used = []; // how far right each line of named bars is already drawn\n      if (L.bars) for (const b of L.bars) if (vis(b.x, b.e)) {\n        if (b.lines) { o.push(namedBar(b, sx, used, L.top)); continue; }\n",
+   "      if (L.bars) for (const b of L.bars) if (vis(b.a, b.e)) {\n        if (b.lines) { o.push(namedBar(b, sx)); continue; }\n"
+  ],
+  [
+   "      const room = Math.max(160, W - G - 8), ends = [], notes = [], all = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && SPIRIT.includes(o.s[0]) === unseen);\n      let top = 0; // undated entries get their own lines above the years\n      for (const { s, i } of all.filter(o => o.s[1] == null)) { const lines = wrapName(`${s[3]} · ${ceb('No date given')}`, room); notes.push({ i, y: top, lines, tw: Math.max(...lines.map(TW)), t: s[3], c: s[4] }); top += lines.length * 25; }\n      // a name near the end of the chart begins early enough to stay inside it\n      const bars = all.filter(o => o.s[1] != null).map(({ s, i }) => { const [a, b] = streamYears(s).map(p), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0; return { i, a, b, x: lines ? Math.max(0, Math.min(a, SPAN * k - 4 - tw)) : a, tw, lines, n: lines?.length || 1, t: s[3], c: s[4] }; }).sort((m, n) => m.a - n.a);\n      for (const o of bars) {\n        o.e = Math.max(o.b, o.x + o.tw);\n        let r = 0; while ([...Array(o.n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > o.x)) r++;\n        for (let k = 0; k < o.n; k++) ends[r + k] = o.e;\n        o.r = r;\n      }\n      // Where the next neighbour in the same row begins, so a sliding name never covers it.\n      for (const o of bars) o.ns = Math.min(Infinity, ...bars.filter(y => y.x > o.x && y.r < o.r + o.n && o.r < y.r + y.n).map(y => y.x));\n      lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, top + ends.length * 25 - 1, { bars, notes, top });\n",
+   "      const room = Math.max(160, W - G - 8), ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && spirit.includes(o.s[0]) === unseen).sort((m, n) => m.s[1] - n.s[1]).map(({ s, i }) => {\n        const a = p(s[1]), b = p(s[2]), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0, n = lines?.length || 1, e = Math.max(b, a + tw);\n        let r = 0; while ([...Array(n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > a)) r++;\n        for (let k = 0; k < n; k++) ends[r + k] = e;\n        return { i, r, a, b, e, tw, lines, n, t: s[3], c: s[4] };\n      });\n      // Where the neighbours in the same row end and begin, so a sliding name never covers them.\n      for (const x of bars) { const same = bars.filter(y => y !== x && y.r < x.r + x.n && x.r < y.r + y.n); x.pe = Math.max(-Infinity, ...same.filter(y => y.a < x.a).map(y => y.e)); x.ns = Math.min(Infinity, ...same.filter(y => y.a > x.a).map(y => y.a)); }\n      lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, ends.length * 25 - 1, { bars });\n"
+  ],
+  [
+   "    const streams",
+   "    const spirit = ['angels', 'satan', 'demons'];\n    const streams"
+  ],
+  [
+   "const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };\n// The unseen world. A bar with no years (null) is undated: it is never placed on the years.\n// Its bars that begin or end at the Cross or at the baptism of Jesus follow the Cross AD 33 / AD 30 choice.\nconst SPIRIT = ['angels', 'satan', 'demons'];\nconst streamYears = s => !SPIRIT.includes(s[0]) ? [s[1], s[2]] : [s[1], s[2]].map(y => y === 33 ? crossYear() : y === 29 ? evYear(HISTORY.find(e => e.id === 'baptism')) : y);\n",
+   "const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };\n"
+  ]
+ ]
+}

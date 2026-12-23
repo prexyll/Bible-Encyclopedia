@@ -25,10 +25,17 @@ export const eden = (file, source) => {
 const V189 = JSON.parse(fs.readFileSync(new URL('./approved-v189.json', import.meta.url), 'utf8'));
 // Owner request 2026-12-23 (v194): angel and beast drawings follow their passages, and the Revelation 12 text names both periods.
 const V194 = JSON.parse(fs.readFileSync(new URL('./approved-v194.json', import.meta.url), 'utf8'));
+// Unseen world timeline alignment (v197, waiting for owner approval): the undated fall of Satan is off the years,
+// ministry and Cross dates line up, and names no longer cover each other. Put the v196 lines back; all other code must match.
+const V197 = JSON.parse(fs.readFileSync(new URL('./approved-v197.json', import.meta.url), 'utf8'));
+const beforeV197 = (file, source) => (V197[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v197 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 export const beforeV194 = (file, source) => (V194[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v194 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV197(file, source));
 export const beforeV189 = (file, source) => (V189[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v189 change missing in ' + file);
   return text.replace(now, () => before);

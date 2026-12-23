@@ -30,6 +30,10 @@ const crossed = y => y === 33 ? crossYear() : astro(y);
 const pEnds = q => { const i = STILL[q.id], f = PHASES[FUT + i]; return { a: crossed(q.given), b: q.done != null ? crossed(q.done) : endMid(q.id), c: f ? (f[1] + f[2]) / 2 : null }; };
 const endName = y => y > 2026 ? ceb(ENDS[PHASES.findIndex(p => y < p[2]) - FUT].u) : fy(y);
 const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };
+// The unseen world. A bar with no years (null) is undated: it is never placed on the years.
+// Its bars that begin or end at the Cross or at the baptism of Jesus follow the Cross AD 33 / AD 30 choice.
+const SPIRIT = ['angels', 'satan', 'demons'];
+const streamYears = s => !SPIRIT.includes(s[0]) ? [s[1], s[2]] : [s[1], s[2]].map(y => y === 33 ? crossYear() : y === 29 ? evYear(HISTORY.find(e => e.id === 'baptism')) : y);
 
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];
 const ERA_ART = (() => {
@@ -151,18 +155,22 @@ function viewTime(el) {
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const MARK = { father: '✎ ', martyr: '† ' }, inRow = l => l === 'church' ? ['church', 'father', 'martyr'] : [l];
     const row = l => chips(l, LAYERS[l], HISTORY.filter(e => inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + e.title; return { x: p(evYear(e)), w: TW(t), t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
-    const spirit = ['angels', 'satan', 'demons'];
     const streams = unseen => { // all nations share one row, and so do angels, Satan and demons: each bar takes the first free line
       if (off.has(unseen ? 'spirit' : 'nations')) return;
-      const room = Math.max(160, W - G - 8), ends = [], bars = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && spirit.includes(o.s[0]) === unseen).sort((m, n) => m.s[1] - n.s[1]).map(({ s, i }) => {
-        const a = p(s[1]), b = p(s[2]), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0, n = lines?.length || 1, e = Math.max(b, a + tw);
-        let r = 0; while ([...Array(n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > a)) r++;
-        for (let k = 0; k < n; k++) ends[r + k] = e;
-        return { i, r, a, b, e, tw, lines, n, t: s[3], c: s[4] };
-      });
-      // Where the neighbours in the same row end and begin, so a sliding name never covers them.
-      for (const x of bars) { const same = bars.filter(y => y !== x && y.r < x.r + x.n && x.r < y.r + y.n); x.pe = Math.max(-Infinity, ...same.filter(y => y.a < x.a).map(y => y.e)); x.ns = Math.min(Infinity, ...same.filter(y => y.a > x.a).map(y => y.a)); }
-      lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, ends.length * 25 - 1, { bars });
+      const room = Math.max(160, W - G - 8), ends = [], notes = [], all = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && SPIRIT.includes(o.s[0]) === unseen);
+      let top = 0; // undated entries get their own lines above the years
+      for (const { s, i } of all.filter(o => o.s[1] == null)) { const lines = wrapName(`${s[3]} · ${ceb('No date given')}`, room); notes.push({ i, y: top, lines, tw: Math.max(...lines.map(TW)), t: s[3], c: s[4] }); top += lines.length * 25; }
+      // a name near the end of the chart begins early enough to stay inside it
+      const bars = all.filter(o => o.s[1] != null).map(({ s, i }) => { const [a, b] = streamYears(s).map(p), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0; return { i, a, b, x: lines ? Math.max(0, Math.min(a, SPAN * k - 4 - tw)) : a, tw, lines, n: lines?.length || 1, t: s[3], c: s[4] }; }).sort((m, n) => m.a - n.a);
+      for (const o of bars) {
+        o.e = Math.max(o.b, o.x + o.tw);
+        let r = 0; while ([...Array(o.n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > o.x)) r++;
+        for (let k = 0; k < o.n; k++) ends[r + k] = o.e;
+        o.r = r;
+      }
+      // Where the next neighbour in the same row begins, so a sliding name never covers it.
+      for (const o of bars) o.ns = Math.min(Infinity, ...bars.filter(y => y.x > o.x && y.r < o.r + o.n && o.r < y.r + y.n).map(y => y.x));
+      lane(unseen ? 'st-spirit' : 'st-nations', unseen ? LAYERS.spirit : LAYERS.nations, top + ends.length * 25 - 1, { bars, notes, top });
     };
     // The nations stand beside the Bible events, because prophecy speaks about them. Later history follows below.
     streams(false); ['jewish', 'church', 'canon', 'world'].forEach(row); streams(true);
@@ -261,8 +269,10 @@ function viewTime(el) {
           o.push(`<g class="bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}" data-act="${c.act}" transform="translate(0 ${y})" tabindex="${A > G ? 0 : -1}" role="button" aria-label="${esc(bookName(c.i + 1))}: tells about ${esc(chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] }))}, written about ${bookYear(c.wy)}"><title>${esc(bookName(c.i + 1))}: the story ${c.i === 65 ? fy(BOOK_STORY[65][0]) + ' → ' + ceb('the Kingdom') : chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] })}; written about ${bookYear(c.wy)}</title><rect class="hit" x="${c.x - sx}" width="${c.e - c.x}" height="23"/><rect class="fr" x="${A}" width="${F - A}" height="23" rx="4"/><rect class="tb" x="${A}" width="${Math.max(5, B - A)}" height="23" rx="4"/>${dl}${inF ? `<path class="pen" d="M${P},18 l4.5,6 h-9z"/>` : `<path class="pen" d="M${P},3 l5,6 -5,14 -5,-14z"/>`}${T + 20 < F || A >= G ? `<text x="${T}" y="16"><tspan class="sn">${esc(c.s)}</tspan>${c.yr ? `<tspan class="yr" dx="6">${c.yr}</tspan>` : ''}</text>` : ''}</g>`);
         }
       }
-      if (L.bars) for (const b of L.bars) if (vis(b.a, b.e)) {
-        if (b.lines) { o.push(namedBar(b, sx)); continue; }
+      for (const n of L.notes || []) o.push(noteBar(n)); // undated: stays at the left edge and never moves with the years
+      const used = []; // how far right each line of named bars is already drawn
+      if (L.bars) for (const b of L.bars) if (vis(b.x, b.e)) {
+        if (b.lines) { o.push(namedBar(b, sx, used, L.top)); continue; }
         const a = Math.max(G, b.a - sx), e = Math.min(W, b.b - sx), w = e - a, n = Math.floor((w - 12) / 6.6), s = STREAMS[b.i];
         o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
       }
@@ -302,15 +312,23 @@ function viewTime(el) {
     tk.push(`<rect width="${G}" height="${H}" class="gut"/>`);
     $('#ticks').innerHTML = tk.join('');
   }
+  // Something with no date: a dashed box beside the row name, with no bar over any year.
+  function noteBar(n) {
+    const x = G + 6, h = n.lines.length * 25 - 3;
+    return `<g class="bar undated" data-act="st:${n.i}"><title>${esc(n.t)}: ${ceb('No date given')}</title><rect x="${x}" y="${n.y}" width="${n.tw}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)" stroke-dasharray="4 3"/><rect x="${x}" y="${n.y}" width="4" height="${h}" fill="${n.c}"/>${n.lines.map((line, k) => `<text x="${x + 9}" y="${n.y + 15.5 + k * 25}" style="fill:var(--ink)">${esc(line)}</text>`).join('')}</g>`;
+  }
   // A bar that shows its whole name. The colour still marks only its own years.
-  function namedBar(b, sx) {
-    const s = STREAMS[b.i], A = b.a - sx, B = b.b - sx, y = b.r * 25, h = b.n * 25 - 3, from = Math.max(A, G), w = Math.max(2, Math.min(W, B) - from);
+  function namedBar(b, sx, used, top) {
+    const s = STREAMS[b.i], [y0, y1] = streamYears(s), A = b.a - sx, B = b.b - sx, y = top + b.r * 25, h = b.n * 25 - 3, from = Math.max(A, G), w = Math.max(2, Math.min(W, B) - from);
+    const rows = [...Array(b.n).keys()].map(k => b.r + k), pe = Math.max(-Infinity, ...rows.map(r => used[r] ?? -Infinity));
     let x = Math.max(A, Math.min(from, b.ns - sx - b.tw - 2));
-    if (x + b.tw > W) x = Math.max(b.pe - sx + 2, W - b.tw - 2);
+    if (x + b.tw > W) x = Math.max(pe + 2, W - b.tw - 2);
+    x = Math.max(x, pe);
     const inside = x >= from && x + b.tw - 14 <= from + w, ink = inside ? inkOn(b.c) : 'var(--ink)';
     const box = inside ? `<rect x="${from}" y="${y}" width="${w}" height="${h}" fill="${b.c}"/>`
       : `<rect x="${x}" y="${y}" width="${Math.max(b.tw, from + w - x)}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)"/><rect x="${from}" y="${y + h - 4}" width="${w}" height="4" fill="${b.c}"/>`;
-    return `<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2])}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
+    for (const r of rows) used[r] = inside ? from + w : x + Math.max(b.tw, from + w - x);
+    return `<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(y0)} to ${y1 > 2026 ? 'the future' : fy(y1)}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
   }
   const f_w = s => s.length * 8 + 10;
   // Every era shows its name inside its own width: on one line, on more lines, smaller, the short name,
@@ -414,7 +432,7 @@ function viewTime(el) {
   const readYear = y => {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
     if (y > 2026) { act('end:' + Math.min(3, Math.max(0, PHASES.findIndex(p => y < p[2]) - FUT))); return; }
-    const st = STREAMS.filter(s => s[1] <= y && s[2] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span));
+    const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span));
     openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('') || '<p>No stream on the chart.</p>'}
       <h3>Nearest events</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
       ${bk.length ? `<h3>Bible books written near this time</h3>${bk.map(o => `<button class="chip" data-act="book:${o.i}">${esc(bookName(o.i + 1))}</button>`).join('')}` : ''}`); draw();
@@ -493,7 +511,7 @@ function eventPanel(e) {
     ${mapPlace(e.place.split(',')[0].trim()) ? `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>` : ''}
     ${['origen', 'erasmus', 'tyndale_nt', 'stephanus', 'genevabible', 'beza', 'elzevir', 'kjv', 'kjv1769', 'vulgate'].includes(e.id) ? `<a class="btn" href="#/lines">${ceb('Two lines of Bible text')}</a>` : ''}
     <h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
-  $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] <= y && s[2] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
+  $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
 }
 function bookPanel(i) {
   const [name, y, about] = BOOK_DATES[i], id = bookId(name), les = BOOKLESSONS[name] || BOOKLESSONS[name.replace('Psalms', 'Psalm')] || [];
@@ -505,5 +523,6 @@ function bookPanel(i) {
 }
 function streamPanel(s) {
   const I = STREAM_INFO[s[5]], p = I.pr && pById(I.pr);
-  openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${fy(s[1])} to ${s[2] > 2026 ? 'the future' : s[2] === 2026 ? 'today' : fy(s[2])}</p>${p ? pThumb(p) : ''}<p>${linkify(I.d)}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
+  const [y0, y1] = streamYears(s);
+  openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > 2026 ? 'the future' : y1 === 2026 ? 'today' : fy(y1)}`}</p>${p ? pThumb(p) : ''}<p>${linkify(I.d)}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
 }
