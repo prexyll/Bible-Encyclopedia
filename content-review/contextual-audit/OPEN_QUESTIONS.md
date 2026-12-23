@@ -5,6 +5,13 @@ Generated from db/studies by tools/fot_studies.py.
 - **Saved by Grace, Not by Works**: James 2:24 ("by works a man is justified, and not by faith only") is read by some as making works part of justification before God. This study reads "justified" there as shown to be righteous, from the context of verse 18.
 - **Kept Safe Forever in Christ**: Arminian and some other Christian traditions read the warning passages (Hebrews 6 and 10, 2 Peter 2) as teaching that a true believer can finally fall away. The next lesson gives this study's reading; the disagreement is real and is not settled by one verse.
 - **Hard Verses About Losing Salvation**: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
+- **Signs of the Last Days**: Whether and how present events, including the modern state of Israel, relate to these prophecies is a matter of interpretation.
+- **The Rapture: Christ Comes for His Church**: The timing of the rapture relative to the Tribulation is disputed (pretribulation, midtribulation, pre-wrath and posttribulation views).
+- **The Seven Years of Tribulation**: Whether Revelation's seals, trumpets and vials are strictly successive or partly overlap is disputed.
+- **Daniel's Seventy Weeks**: The starting decree, the calculation of the 483 years and the identity of "he" in Daniel 9:27 are disputed.
+- **The Second Coming: Christ Comes with His Church**: Amillennial and postmillennial teachers read parts of Revelation 19 and Zechariah 14 figuratively.
+- **The Thousand-Year Reign of Christ**: Premillennial, amillennial and postmillennial teachers disagree on the nature and time of the thousand years.
+- **Gog and Magog**: The timing of Ezekiel 38-39 (before the Tribulation, during it, or after the Millennium) is disputed; Ezekiel 39:9-12 is a difficulty for the view this study takes.
 - **The Seven Dispensations**: The sevenfold division and its names come from dispensational teachers. Covenant theology explains the same passages as stages of one covenant of grace. Scripture uses the word dispensation but nowhere lists seven.
 - **God Has Not Cast Away Israel**: Amillennial and covenant interpreters understand "all Israel" in Romans 11:26 as all the saved, Jew and Gentile, or as the sum of the believing remnant, and read the land promises as fulfilled in Christ and the church. This study reads Israel as the nation, because Paul uses the name so throughout these chapters.
 - **Does Baptism Save?**: How Acts 2:38 relates repentance, baptism and remission is disputed between churches.
