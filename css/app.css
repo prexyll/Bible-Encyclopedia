@@ -271,5 +271,8 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 .daniel-lesson-timeline span{line-height:1.45}.daniel-lesson-timeline small{color:var(--mut);line-height:1.4}
 #cmp-results>.section-panel{margin-top:16px}.cmp-basis{color:var(--mut);font-size:.82rem;margin:.1em 0 .4em}.cmp-basis b{color:var(--gold);font-weight:600}.cmp-basis span::before{content:'· '}.cmp-table p{margin:0}.cmp-table td{width:40%}.cmp-table td:last-child{width:20%}.cmp-sources li{margin:.4em 0;overflow-wrap:anywhere}
 @media(max-width:600px){.cmp-table thead{display:none}.cmp-table tr{display:block;margin:0 0 1em}.cmp-table td,.cmp-table td:last-child{display:block;width:auto}.cmp-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.82rem;color:var(--gold)}}
-/* The two featured lesson rows stack on phones; before, their second line ran off the screen. */
-@media(max-width:600px){.page>p>.rowb{display:block}.page>p>.rowb span{display:block;white-space:normal}}
+/* Study > Lessons: heading with its count, search, then even rows. The two featured rows stack on phones. */
+.lessons h1{margin:0 0 8px}.lessons h1 span{margin-left:6px;font-size:1rem;font-weight:400;color:var(--mut)}.lessons #lnone{margin:6px 0 0}.lessons #lnone:empty{display:none}
+.lessons ul.lfeature{margin-top:8px}.lessons section{margin-top:16px}.lessons h2{font-size:1.05rem;margin:0 0 4px}
+.lessons .rowb{align-items:center;min-height:40px;padding:7px 4px;line-height:1.3}
+@media(max-width:600px){.lessons .lfeature .rowb{display:block}.lessons .lfeature .rowb span{display:block;white-space:normal}}
