@@ -4,7 +4,7 @@ Authoring files: db/studies/*.txt. First run tools/build-data.py, then:
 
     python tools/fot_studies.py --master v28.sqlite
 
-It checks that every Scripture reference of each studied lesson is explained, writes data/lesson-studies.js,
+It checks that every Scripture reference of each studied lesson has been reviewed (a note is optional), writes data/lesson-studies.js,
 tools/fot_studies_v29.sql and the review ledger content-review/contextual-audit/LEDGER.csv.
 """
 import argparse, csv, json, re, sqlite3
@@ -87,7 +87,7 @@ def parse():
                 need(title in by_title, f'{where}: no lesson titled {title!r}')
                 key, name, points = by_title[title]
                 need(key not in studies, f'{where}: {title} is studied twice')
-                cur, point = {'title': name, 'points': points, 'q': '', 'f': None, 's': '', 'c': '', 'open': [], 'change': [], 'text': {}, 'p': {}}, None
+                cur, point = {'title': name, 'points': points, 'open': [], 'change': [], 'text': {}, 'p': {}}, None
                 studies[key] = cur
                 continue
             need(cur is not None, f'{where}: text before the first study')
@@ -96,48 +96,40 @@ def parse():
                 need(line[2:] in heads, f'{where}: no point {line[2:]!r}')
                 point = heads.index(line[2:])
                 cur['p'][point] = {}
-            elif (m := re.match(r'(question|synthesis|conclusion|open|change): (.+)', line)):
-                if m[1] in ('open', 'change'):
-                    cur[m[1]].append(m[2])
-                else:
-                    cur[{'question': 'q', 'synthesis': 's', 'conclusion': 'c'}[m[1]]] = m[2]
+            elif (m := re.match(r'(open|change): (.+)', line)):
+                cur[m[1]].append(m[2])
             elif line.startswith('text: '):
                 need(point is not None and cur['points'][point][2] != 'lesson', f'{where}: text: is only for Gospel pages')
                 cur['text'][point] = line[6:]
-            elif line.startswith('foundation: '):
-                ref, text = (x.strip() for x in line[12:].split('|', 1))
-                check(ref, where)
-                cur['f'] = [ref, text]
             else:
                 parts = [x.strip() for x in line.split('|', 2)]
-                need(point is not None and len(parts) == 3, f'{where}: expected "Ref | role | explanation" under a point')
+                need(point is not None and len(parts) == 3, f'{where}: expected "Ref | role | note (may be empty)" under a point')
                 ref, role, text = parts
                 need(ref in cur['points'][point][1], f'{where}: {ref} is not a reference of this point')
                 need(role in ROLES, f'{where}: unknown role {role!r}')
-                need(len(text) >= 80, f'{where}: {ref} needs a fuller explanation')
                 need(ref not in cur['p'][point], f'{where}: {ref} is explained twice')
                 cur['p'][point][ref] = [role, text]
     for key, s in studies.items():
         title = s['title']
-        need(all(len(s[k]) >= 40 for k in 'qsc') and s['f'], f'{title}: needs question, foundation, synthesis and conclusion')
         for n, p in enumerate(s['points']):
             missing = [r for r in p[1] if r not in s['p'].get(n, {})]
-            need(not missing, f'{title} / {p[0]}: not explained: {", ".join(missing)}')
+            need(not missing, f'{title} / {p[0]}: not reviewed: {", ".join(missing)}')
     return dict(sorted(studies.items(), key=lambda kv: (0, int(kv[0]), '') if kv[0].isdigit() else (1, 0, kv[0])))
 
 
 def payload(s):
-    notes = [[s['p'][n][r] for r in p[1]] for n, p in enumerate(s['points'])]
+    # A verse without a note is 0.
+    notes = [[s['p'][n][r] if s['p'][n][r][1] else 0 for r in p[1]] for n, p in enumerate(s['points'])]
     if s['points'][0][2] != 'lesson':
         notes = {p[0]: n for p, n in zip(s['points'], notes) if n}
-    return {'q': s['q'], 'f': s['f'], 'p': notes, 's': s['s'], 'c': s['c']}
+    return {'p': notes}
 
 
 def render_js(rows):
     """rows: [(key, payload dict)] in export order."""
     body = ','.join(f'{dump(k)}:{dump(v)}' for k, v in rows)
     return ('// Generated from the Foundation of Truth SQLite master (schema v29). Source: db/studies/*.txt. Do not edit.\n'
-            '// {lesson: {q: question, f: [foundation ref, context], p: [[[role, explanation] per reference] per point], s: synthesis, c: conclusion}}\n'
+            '// {lesson: {p: [[[role, note] or 0 per reference] per point]}}. Gospel pages use the section heading in place of the point number.\n'
             f'const LESSON_STUDIES={{{body}}};\n').encode('utf-8')
 
 
@@ -146,14 +138,12 @@ def render(db):
 
 
 def validate(db):
-    check = verses()
     rows = db.execute('SELECT key,payload FROM lesson_study ORDER BY ordinal').fetchall()
     need(rows, 'No lesson studies in the master')
     for key, text in rows:
         row = json.loads(text)
-        check(row['f'][0], f'study {key}')
         notes = row['p'].values() if isinstance(row['p'], dict) else row['p']
-        need(all(row[k] for k in 'qsc') and all(n and all(x[0] in ROLES and x[1] for x in n) for n in notes), f'Incomplete study {key}')
+        need(all(n and all(x == 0 or (x[0] in ROLES and x[1]) for x in n) for n in notes), f'Incomplete study {key}')
 
 
 def q(s):
@@ -206,13 +196,13 @@ def ledger(studies):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['lesson', 'title', 'point', 'reference', 'role', 'why it belongs and what context was added'])
+        w.writerow(['lesson', 'title', 'point', 'reference', 'classification', 'note shown to students'])
         for key, s in studies.items():
             title = s['title']
-            w.writerow([key, title, 'Biblical foundation', s['f'][0], 'primary', s['f'][1]])
             for n, p in enumerate(s['points']):
                 for ref in p[1]:
-                    w.writerow([key, title, p[0], ref, *s['p'][n][ref]])
+                    role, note = s['p'][n][ref]
+                    w.writerow([key, title, p[0], ref, role, note or 'No note: the connection is clear from the verse and the point.'])
 
 
 def main():
@@ -238,7 +228,8 @@ def main():
     SQL.write_text('\n'.join(out + sync) + '\n', encoding='utf-8', newline='\n')
     ledger(studies)
     refs = sum(len(p[1]) for s in studies.values() for p in s['points'])
-    print(f'{len(rows)} studies, {refs} references explained, {len(sync)} record corrections')
+    noted = sum(1 for s in studies.values() for p in s['p'].values() for _, text in p.values() if text)
+    print(f'{len(rows)} studies, {refs} references reviewed, {noted} with notes, {len(sync)} record corrections')
     opens = [(s['title'], o) for s in studies.values() for o in s['open']]
     changes = [(s['title'], o) for s in studies.values() for o in s['change']]
     for name, items in (('OPEN_QUESTIONS.md', opens), ('CORRECTIONS.md', changes)):

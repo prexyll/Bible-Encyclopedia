@@ -2,133 +2,107 @@
 # Roles: primary, support, history, cross, illustration, disputed.
 
 == How to Be Saved
-question: What does God say a sinner needs, what has God done about it, and how does a person receive what God has done?
-foundation: Romans 3:21-26 | Paul writes to believers at Rome. From Romans 1:18 he has shown that Gentiles and Jews alike are guilty. Here he turns to the answer: a righteousness from God, apart from the deeds of the law, given through faith in Jesus Christ to all who believe, on the ground of His blood. Every step of this lesson fits inside this passage.
+change: Added Acts 20:21 to "Believe and call on Him" so the repentance named in the introduction has its verse, with a note that repentance is not a work that earns salvation.
 @ All have sinned
-Romans 3:10 | primary | Paul is quoting the Old Testament (Psalm 14) to prove the charge of verse 9, that both Jews and Gentiles are all under sin. "There is none righteous" means that no one has a righteousness of his own that God will accept. It removes every exception before the gospel is announced.
-Romans 3:23 | primary | This stands in the middle of the good news, not only in the bad news: "there is no difference" (verse 22), because all have sinned. Since all share one need, the one remedy of verse 24, being justified freely by His grace, is offered to all on the same terms.
+Romans 3:10 | primary |
+Romans 3:23 | primary |
 @ Sin brings death and judgment
-Romans 6:23 | primary | Paul is speaking to believers about the two masters, sin and God. Sin pays wages, something earned. God gives a gift, something not earned. The verse establishes that death is what sin deserves and that eternal life is found "through Jesus Christ our Lord". It does not by itself describe the lake of fire; the next passage does.
-Revelation 20:15 | support | John sees the final judgment of the dead after the thousand years. Verse 14 calls the lake of fire "the second death". Joined with Romans 6:23, it shows that the death sin earns is more than the grave. The test at that judgment is the book of life, not a weighing of good deeds against bad.
+Romans 6:23 | primary |
+Revelation 20:15 | support | Verse 14 calls the lake of fire "the second death". This is why the death that sin earns is more than the grave.
 @ Christ paid the price
-Romans 5:8 | primary | Paul has just said that someone might possibly die for a good man (verse 7). Christ died for people while they were still sinners. God's love did not wait for improvement, so the sinner need not improve himself before coming.
-1 Corinthians 15:3-4 | primary | Paul reminds the Corinthian church of the gospel he preached and they received (verses 1 and 2). He states it as events: Christ died for our sins, was buried, and rose the third day, all "according to the scriptures". This is what a person is asked to believe.
-1 Peter 2:24 | support | Peter is writing to suffering believers and holds up Christ's suffering. His words echo Isaiah 53. Christ bore our sins in His own body. The healing in view is explained by the next verse: straying sheep have returned to the Shepherd.
+Romans 5:8 | primary |
+1 Corinthians 15:3-4 | primary |
+1 Peter 2:24 | support | "Healed" here means healed from sin: verse 25 explains it as straying sheep returning to the Shepherd.
 @ Believe and call on Him
-Romans 10:9-10 | primary | Paul is writing about Israel, who sought to set up their own righteousness (verses 1 to 4). Against that he sets the word of faith, which is near, in the mouth and heart. Heart belief that God raised Jesus, and confession that He is Lord, are not works that earn salvation; they are faith and its open acknowledgment.
-Romans 10:13 | primary | Paul quotes Joel 2:32 and applies it to Jew and Greek alike (verse 12). "Whosoever" answers who may come; "call upon the name of the Lord" is the cry of the faith described in verses 9 to 11, and verse 14 adds that one cannot call on Him without believing.
-John 1:12 | support | John has just said that Christ's own people did not receive Him (verse 11). Those who did receive Him, explained as those who believe on His name, were given the right to become sons of God. Receiving and believing are the same act seen from two sides.
-synthesis: Romans 3 shows that all are guilty and none can supply his own righteousness. Romans 6 and Revelation 20 show what that guilt deserves. Romans 5, 1 Corinthians 15 and 1 Peter 2 show what Christ did about it. Romans 10 and John 1 show how it is received: by believing in Him and calling on Him. Each step needs the one before it.
-conclusion: A sinner is saved by turning to God and trusting the Lord Jesus Christ, who died for his sins and rose again. The sinner brings the need; Christ has provided the whole payment. Repentance, which the next lesson treats with faith, is the change of mind that turns from self and sin to Him, not a work added to faith.
+Acts 20:21 | primary | Repentance and faith go together: turning to God and trusting Christ. Repentance is not a work that earns salvation, which is "not of works" (Ephesians 2:8-9).
+Romans 10:9-10 | primary | Confession is not a work added to faith. Paul has just set the word of faith against seeking one's own righteousness (verses 3 to 8).
+Romans 10:13 | primary |
+John 1:12 | support |
 
 == Calling on the Lord to Be Saved
-question: When Scripture says to call upon the name of the Lord, what is the sinner doing, and why is it more than reciting words?
-foundation: Romans 10:11-14 | Paul is explaining why Israel missed God's righteousness and how anyone may have it. He ties together believing (verse 11), calling (verses 12 and 13) and hearing the preached word (verse 14). Calling is faith speaking: "How then shall they call on him in whom they have not believed?"
 @ Repentance and faith go together
-Acts 20:21 | primary | Paul is giving his farewell to the elders of Ephesus and summing up three years of preaching. He testified the same two things to Jews and Greeks: repentance toward God and faith toward our Lord Jesus Christ. It shows one message with two sides, a turning and a trusting.
-Mark 1:15 | history | These are the Lord's words as He began preaching in Galilee. The immediate news was that the kingdom of God was at hand, offered to Israel. The pattern "repent ye, and believe the gospel" belongs here as historical witness; the full content of the gospel of Christ's death and resurrection is stated after the cross, as in 1 Corinthians 15:1-4.
+Acts 20:21 | primary |
+Mark 1:15 | history | The Lord was announcing the kingdom to Israel. The call to repent and believe stands, while the full gospel of His death and resurrection is stated after the cross (1 Corinthians 15:1-4).
 @ Whosoever shall call
-Romans 10:13 | primary | The word "For" ties this verse to verse 12: there is no difference between Jew and Greek, and the same Lord is rich unto all that call upon Him. The promise is therefore not limited by nation or standing.
-Acts 2:21 | support | Peter is preaching to Jews at Pentecost and quoting Joel 2:28-32, where the calling is in the setting of the coming day of the LORD and deliverance in Jerusalem. Peter goes on to prove that the Lord to be called upon is Jesus, crucified and risen (verse 36). Paul cites the same prophecy in Romans 10.
+Romans 10:13 | primary |
+Acts 2:21 | support |
 @ A sinner's prayer from the heart
-Luke 18:13-14 | illustration | This is a parable Jesus told to people who trusted in themselves that they were righteous (verse 9). The publican claimed nothing and asked for mercy, and went home justified, while the Pharisee who listed his works did not. It illustrates the attitude of saving faith; it is not a set form of words.
-Luke 23:42-43 | illustration | A dying criminal asked to be remembered, and Christ promised him paradise that very day. He had no opportunity for baptism, church service or restitution. The event shows that the Lord saves one who turns to Him with nothing to offer. It is a narrative of what happened, which agrees with the plain teaching of Ephesians 2:8-9.
+Luke 18:13-14 | illustration | This is a parable about self-righteousness (verse 9). It shows the attitude of faith, not a set form of words.
+Luke 23:42-43 | illustration | The thief had no opportunity for baptism or good works. The Lord saves one who turns to Him with nothing to offer.
 @ Not by saying words alone
-Romans 10:10 | primary | In the sentence itself the order is heart then mouth: with the heart man believeth unto righteousness, and confession is made unto salvation. The confession expresses the belief. Words separated from that belief are not what Paul describes.
-Matthew 15:8 | illustration | Jesus is quoting Isaiah 29:13 against scribes and Pharisees who put tradition above God's commandment. The subject there is hollow religion, not a prayer for salvation. It is used only as an illustration that God sees whether the heart agrees with the lips.
-synthesis: Calling on the Lord is the believing heart asking the risen Christ to save. Joel promised it, Peter and Paul preached it to Jews and Gentiles, and the publican and the thief show its spirit. Matthew 15 warns that lips without the heart are empty.
-conclusion: A prayer does not save by its wording. Christ saves the person who trusts Him, and calling on His name is how that trust speaks. Someone helping a sinner should therefore make sure the gospel is understood and believed, not merely repeated.
+Romans 10:10 | primary |
+Matthew 15:8 | illustration | Jesus is rebuking hollow religion, not speaking of a prayer for salvation. It illustrates that God looks for a heart that agrees with the lips.
 
 == What God Gives Every Believer
-question: What does God do for a person at the moment he believes, according to the passages themselves?
-foundation: Ephesians 1:3-14 | Paul writes to the saints at Ephesus and praises God for blessings given in Christ: chosen, accepted in the beloved, redeemed, forgiven, given an inheritance and sealed. The repeated words "in him" and "in whom" show that these belong to people because they are joined to Christ, and verse 13 places the sealing after they heard the gospel and believed.
 @ Everlasting life
-John 5:24 | primary | Jesus is answering Jews who objected that He made Himself equal with God (verse 18). He states three things about the one who hears and believes: he has everlasting life now, shall not come into condemnation, and is passed from death unto life. The tenses give the believer a present possession and a settled outcome.
-John 3:36 | support | These words close John 3, after John the Baptist's testimony to Christ. They set two states side by side: the believer on the Son has life; the one who does not believe remains under God's wrath. It confirms that life is received through the Son, and that wrath is what a person is already under without Him.
+John 5:24 | primary |
+John 3:36 | support |
 @ Forgiveness and justification
-Ephesians 1:7 | primary | "In whom" is Christ. Redemption through His blood is defined here as the forgiveness of sins, and its measure is the riches of God's grace, not the size of the sinner's effort.
-Romans 5:1 | primary | "Therefore" looks back to Romans 4, where Abraham and David show that righteousness is counted to faith. Because we are justified by faith, we have peace with God. This is peace in our standing before Him, a legal peace that does not rise and fall with feelings.
+Ephesians 1:7 | primary |
+Romans 5:1 | primary |
 @ A new birth into God's family
-John 3:3 | primary | Jesus speaks to Nicodemus, a ruler of the Jews, who came by night. A religious and learned man is told that without being born again he cannot see the kingdom of God. Verses 14 to 16 show that this life comes through believing on the Son lifted up.
-John 1:12 | primary | Those who received Christ were given the right to become sons of God. Verse 13 adds that this birth is not of blood, nor of the will of the flesh, nor of man, but of God, so it is not inherited or achieved.
-Galatians 4:6 | support | Paul is arguing that believers are no longer under the law as children under tutors (verses 1 to 5). Because they are sons, God sent the Spirit of His Son into their hearts. The Spirit's cry of "Father" is the result of sonship, not the way to earn it.
+John 3:3 | primary |
+John 1:12 | primary |
+Galatians 4:6 | support |
 @ The Holy Spirit within
-Ephesians 1:13-14 | primary | The order is heard, trusted, sealed. The seal marks ownership, and verse 14 calls the Spirit the "earnest", a first payment that guarantees the rest until the redemption of the purchased possession.
-1 Corinthians 6:19 | support | Paul is correcting immorality in the Corinthian church. He appeals to what is already true of them, erring as they were: their body is the temple of the Holy Ghost. The indwelling is given as a reason for holiness, not as a reward for it.
-synthesis: The passages agree that the believer receives, in Christ, everlasting life, freedom from condemnation, forgiveness, peace with God, a new birth, sonship and the Holy Spirit. Each is stated as given to one who believes, and several are stated as present possessions.
-conclusion: God does not merely promise a future verdict. The moment a sinner trusts Christ, God forgives him, counts him righteous, makes him His child and seals him with the Spirit. Growth in obedience follows from these gifts.
+Ephesians 1:13-14 | primary |
+1 Corinthians 6:19 | support |
 
 == Saved by Grace, Not by Works
-question: Do human works have any part in obtaining salvation, and if not, what place do good works have?
-foundation: Ephesians 2:1-10 | Paul reminds Gentile believers that they were dead in trespasses and sins, children of wrath. "But God", rich in mercy, quickened them together with Christ. Grace is the source, faith is the means, boasting is shut out, and good works come afterwards as the purpose of the new creation.
 @ Not of works
-Ephesians 2:8-9 | primary | This is the most direct statement in the lesson. Salvation is by grace, through faith, not of yourselves, the gift of God, not of works. The reason given is "lest any man should boast". Any system that lets the sinner claim part of the credit conflicts with the reason as well as the wording.
-Titus 3:5 | primary | Paul is telling Titus how to teach believers to treat others, remembering what they once were (verse 3). God saved us not by works of righteousness which we have done, but by His mercy. Even righteous deeds are excluded as the cause. The washing of regeneration here is the new birth wrought by the Spirit.
+Ephesians 2:8-9 | primary |
+Titus 3:5 | primary |
 @ The law cannot save
-Galatians 2:16 | primary | Paul is recounting how he rebuked Peter at Antioch for withdrawing from Gentile believers, which implied that Gentiles must live as Jews. Even born Jews had to believe in Christ to be justified, because by the works of the law shall no flesh be justified.
-Romans 3:20 | primary | Paul concludes his charge that all are guilty. The law cannot justify because its work is to give the knowledge of sin. It diagnoses the disease; verses 21 to 24 bring the remedy.
+Galatians 2:16 | primary |
+Romans 3:20 | primary |
 @ Faith is counted for righteousness
-Romans 4:4-5 | primary | Paul contrasts wages with a gift. If a man works, payment is owed. God justifies the ungodly who does not work for it but believes. The one justified is called ungodly, which rules out becoming good enough first.
-Genesis 15:6 | history | God had promised childless Abram a seed like the stars. Abram believed the LORD, and it was counted to him for righteousness. This was before circumcision (Genesis 17) and before the law, and Paul builds Romans 4 on that order.
+Romans 4:4-5 | primary |
+Genesis 15:6 | history | Abram believed before circumcision and before the law, which is why Paul uses this verse to show righteousness by faith.
 @ Works follow salvation
-Ephesians 2:10 | primary | Immediately after shutting out works as the cause, Paul says we are created in Christ Jesus unto good works. Works are the walk God prepared for those He has saved.
-James 2:18 | support | James writes to brethren about a faith that only talks, giving a needy person nothing (verses 14 to 17). His word is "shew me": before men, faith is made visible by works. James addresses how faith is shown; Paul in Romans 4 addresses how a sinner is justified before God.
-synthesis: Paul shuts out works, deeds of the law and our own righteousness as grounds of salvation, and shows from Abraham that this was always God's way of counting righteousness. Ephesians 2:10 and James 2 keep works in their place as the fruit that faith bears.
-conclusion: Salvation is God's gift received by faith in Christ. Good works are expected of the saved and show faith to others, but they do not buy, complete or keep the gift.
+Ephesians 2:10 | primary |
+James 2:18 | support | James asks how faith is shown to others ("shew me"). Paul in Romans 4 asks how a sinner is justified before God. They do not contradict each other.
 open: James 2:24 ("by works a man is justified, and not by faith only") is read by some as making works part of justification before God. This study reads "justified" there as shown to be righteous, from the context of verse 18.
 
 == Kept Safe Forever in Christ
-question: Can a person who has truly been born again ever be lost, and what happens when a believer sins?
-foundation: Romans 8:28-39 | Paul is encouraging believers who suffer. He traces one group from God's foreknowledge to glory (verses 29 and 30), then asks who can accuse, condemn or separate them. His answers rest on what God and Christ do: God justifies, Christ died, rose and intercedes. No created thing can separate them from that love.
 @ Eternal means eternal
-John 3:16 | primary | Jesus is speaking with Nicodemus. The believer "should not perish, but have everlasting life". The life given is described by its duration, and perishing is named as the thing from which the believer is delivered.
-John 10:28 | primary | Jesus is answering Jews at the feast of dedication. Of His sheep He says He gives them eternal life and they shall never perish. "Never" is His own word. Verse 27 identifies the sheep as those who hear His voice and follow Him.
+John 3:16 | primary |
+John 10:28 | primary |
 @ Held in two hands
-John 10:28-29 | primary | The security is placed in two hands, the Son's and the Father's, and the Father is greater than all. The lesson concludes that a believer cannot remove himself either, since he is included in "any man"; that step is an inference, though a natural one.
-Romans 8:38-39 | primary | Paul lists death, life, spiritual powers, things present and to come, and then "any other creature". The list is meant to leave nothing out. The love that holds is "in Christ Jesus our Lord".
+John 10:28-29 | primary | No man includes the believer himself. That last step is an inference from the words, though a natural one.
+Romans 8:38-39 | primary |
 @ Sealed and kept by God
-Ephesians 4:30 | support | The command not to grieve the Spirit is given to people who can grieve Him, and in the same sentence they are said to be sealed unto the day of redemption. The sealing is not presented as ending when they grieve Him.
-1 Peter 1:5 | primary | Peter writes to scattered and tried believers. They are "kept by the power of God through faith unto salvation". God's power does the keeping, and faith is the channel. The salvation still to be revealed is the full deliverance at Christ's coming.
-Philippians 1:6 | support | Paul is thanking God for the Philippians' fellowship in the gospel. He is confident that God, who began the good work in them, will perform it until the day of Jesus Christ. The confidence rests on God's finishing what He starts.
+Ephesians 4:30 | support | The same sentence that says believers can grieve the Spirit says they are sealed unto the day of redemption.
+1 Peter 1:5 | primary |
+Philippians 1:6 | support |
 @ Sin brings chastening, not loss of salvation
-Hebrews 12:6-8 | primary | Writing to weary Hebrew believers, the author quotes Proverbs 3. God chastens those He loves and receives as sons. Chastening is therefore a mark of belonging, and its absence, not its presence, calls sonship into question.
-1 John 1:9 | support | John writes to people he calls his little children (2:1). A believer who sins is told to confess; God is faithful and just to forgive and cleanse. The passage deals with walking in fellowship (verses 6 and 7), not with being born a second time.
-synthesis: Christ promises that His sheep shall never perish; Paul says nothing can separate them; Peter and Paul say God keeps them and finishes His work; Hebrews and John show how God deals with a child who sins.
-conclusion: This study concludes that a truly saved person cannot be lost, because the keeping is God's work. That is not permission to sin: God chastens His children, and sin spoils fellowship and reward. The warning passages are taken up in the next lesson.
+Hebrews 12:6-8 | primary | Chastening is a mark of being a son. It is correction within the family, not being cast out.
+1 John 1:9 | support | John writes to people already God's children (2:1). Confession restores fellowship; it is not a second new birth.
 open: Arminian and some other Christian traditions read the warning passages (Hebrews 6 and 10, 2 Peter 2) as teaching that a true believer can finally fall away. The next lesson gives this study's reading; the disagreement is real and is not settled by one verse.
 
 == Hard Verses About Losing Salvation
-question: Do the passages often quoted to prove that salvation can be lost actually say that, when each is read in its own setting?
-foundation: John 10:27-29 | A sound rule is to read a disputed passage beside a clear one. Here Christ says plainly that His sheep shall never perish. The passages below are examined to see whether they speak of rewards, of people who only professed faith, of a wrong doctrine, or of something that truly conflicts with this promise.
 @ Losing rewards, not salvation
-1 Corinthians 3:15 | primary | Paul is speaking of those who build on the one foundation, Jesus Christ (verses 10 to 14). A man's work may be burned and he suffers loss, "but he himself shall be saved". The verse itself separates the loss of work and reward from the loss of the person.
-2 John 1:8 | support | John warns a household about deceivers who deny that Christ is come in the flesh. "That we lose not those things which we have wrought, but that we receive a full reward." What is at risk, in the words used, is labour and full reward.
+1 Corinthians 3:15 | primary | The verse itself separates the two: the work may be burned and reward lost, "but he himself shall be saved".
+2 John 1:8 | support |
 @ Those who were never saved
-1 John 2:19 | primary | John speaks of antichrists who left the churches. Their leaving showed what they were: "they were not of us; for if they had been of us, they would no doubt have continued with us". This explains some departures as the exposure of a profession that was never real.
-Matthew 7:21-23 | support | Near the end of the Sermon on the Mount, Jesus warns of false prophets (verse 15) and of people who call Him Lord and list mighty works. His verdict is "I never knew you", not that He once knew them. Their plea rests on their works.
+1 John 2:19 | primary | This explains some who leave: their departure showed their profession had never been real.
+Matthew 7:21-23 | support | The words are "I never knew you", not that He once knew them. Their plea rested on their works.
 @ Hebrews 6 and 10
-Hebrews 6:4-9 | disputed | The letter is to Hebrew professing believers under pressure to turn back. Verses 4 to 6 warn that falling away leaves no second starting point. Some hold these are true believers and the case is hypothetical, others that they tasted without being born again, others that salvation can be lost. Verse 9 shows the writer expects "better things" of his readers, "things that accompany salvation".
-Hebrews 10:26-29 | disputed | The wilful sin in this setting is rejecting Christ's sacrifice after knowing the truth; to go back to the temple offerings would leave "no more sacrifice for sins". Verse 39 says "we are not of them who draw back unto perdition". The word "sanctified" in verse 29 is the hardest point and is read differently by careful students.
+Hebrews 6:4-9 | disputed | Written to Hebrews tempted to turn back. Some read true believers in a hypothetical case, others people who tasted without being born again, others real loss of salvation. Verse 9 expects "better things" of the readers, "things that accompany salvation".
+Hebrews 10:26-29 | disputed | The wilful sin here is rejecting Christ's sacrifice to go back to temple offerings. Verse 39 says "we are not of them who draw back". The word "sanctified" in verse 29 is the hardest point, and careful readers differ on it.
 @ Falling from grace
-Galatians 5:4 | primary | Paul addresses Galatian churches being pressed to receive circumcision for justification. To be "justified by the law" is to leave the principle of grace. The phrase describes moving from one way of seeking righteousness to another. Verses 5 and 6 set faith against it.
-synthesis: The first two passages distinguish loss of reward from loss of the person. 1 John and Matthew 7 show that some who profess were never Christ's. Galatians 5 speaks of a doctrine. Hebrews 6 and 10 are serious warnings against turning from Christ and remain the most debated.
-conclusion: None of these passages requires that a born again person can be lost, though the Hebrews warnings are not simple and should be taught with care. They are real warnings: no one should rest on a profession while turning away from Christ.
+Galatians 5:4 | primary | Paul addresses people seeking to be justified by circumcision and the law. "Fallen from grace" means leaving grace as the way of righteousness.
 open: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
 
 == How to Know You Are Saved
-question: On what grounds does God want a believer to be sure that he has eternal life?
-foundation: 1 John 5:9-13 | John says that if we receive men's testimony, God's is greater. God's record is that He has given eternal life in His Son. Verse 13 states why John wrote: that those who believe may know that they have eternal life. Assurance rests first on God's testimony, and the letter's tests confirm it.
 @ Trust God's promise
-1 John 5:11-13 | primary | The logic is direct: life is in the Son; whoever has the Son has life; these things are written so believers may know. John does not say may hope or may guess.
-John 6:37 | primary | Jesus is speaking to crowds after feeding the five thousand. "Him that cometh to me I will in no wise cast out." The one who doubts whether Christ will receive him has Christ's own refusal to cast him out.
+1 John 5:11-13 | primary |
+John 6:37 | primary |
 @ A new desire to obey
-1 John 2:3-5 | support | John writes against people who claimed to know God while walking in darkness. Keeping His commandments is evidence by which "we do know that we know him". It is evidence of knowing Him, not the way of coming to know Him. Chapter 1:8-10 shows that this is not sinlessness.
-2 Corinthians 5:17 | support | Paul is explaining why he no longer judges people after the flesh. Anyone in Christ is a new creature; old things are passed away. The change flows from being in Christ.
+1 John 2:3-5 | support | Keeping His commandments is evidence that we know Him, not the way we come to know Him. John does not claim believers are sinless (1:8-10).
+2 Corinthians 5:17 | support | The new life flows from being in Christ. It does not mean the believer never struggles with old ways.
 @ Love for other believers
-1 John 3:14 | support | Love for the brethren is given as something by which we know we have passed from death unto life. The context contrasts Cain, who hated his brother, and verse 17 makes the love practical.
-John 13:35 | cross | In the upper room Jesus gave His disciples the new commandment to love one another. This verse says that all men will know His disciples by it. It shows the same mark from the outside; its subject is witness before others more than personal assurance.
+1 John 3:14 | support |
+John 13:35 | cross |
 @ Examine yourself
-2 Corinthians 13:5 | primary | Paul's critics were demanding proof that Christ spoke through him (verse 3). He turns the question on them: examine whether you are in the faith, for they were his converts. It is a fair command to test a profession, and Paul expects most to find Christ is in them.
-James 2:17 | support | Faith that has no works is dead, being alone. The setting is a believer who wishes the hungry well and gives nothing. A claim of faith with no fruit at all gives no ground for comfort.
-synthesis: God's promise gives the foundation: whoever has the Son has life. Obedience, a changed life and love for the brethren are evidences that agree with it. Self examination is for the person whose life shows nothing of these.
-conclusion: A believer may know he is saved because God has said so concerning all who trust His Son. The evidences strengthen that knowledge but do not replace the promise. A doubting person should be led first to Christ's words and then to honest examination, not told to work for certainty.
+2 Corinthians 13:5 | primary | Paul turns his critics' demand for proof back on them. It is a fair call to test a profession, not a call to live in constant doubt.
+James 2:17 | support |
