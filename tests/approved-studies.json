@@ -8,5 +8,11 @@
    "for(const quote of el.querySelectorAll('.quote')){await scripture(quote);const note=quote.querySelector('.ls-note');if(note)emit(heading,textOnly(note));}",
    "for(const quote of el.querySelectorAll('.quote'))await scripture(quote);"
   ]
+ ],
+ "data/lessons.js": [
+  [
+   "This study reads for in Acts 2:38 as looking to remission received by faith (Acts 10:43), not produced by water. Mark 16:16 condemns unbelief, not lack of baptism. Peter calls baptism a figure, the answer of a good conscience.",
+   "In Acts 2:38 the word for means because of the remission of sins. Mark 16:16 condemns unbelief, not lack of baptism. Peter says baptism is a figure, the answer of a good conscience."
+  ]
  ]
 }

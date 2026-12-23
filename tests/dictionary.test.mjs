@@ -122,7 +122,8 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
   const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/lesson-studies.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/theology.js','data/visuals.js']; // lesson-studies and theology: contextual lesson audit
   const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
-  assert.deepEqual(lessonRows(read('data/lessons.js')).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
+  const approvedLessons=JSON.parse(read('tests/approved-studies.json'))['data/lessons.js'].reduce((s,[now,before])=>s.replace(now,before),read('data/lessons.js')); // recorded corrections of the contextual audit
+  assert.deepEqual(lessonRows(approvedLessons).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f))),added);
 });
 

@@ -7,6 +7,9 @@ Generated from db/studies by tools/fot_studies.py.
 - **Hard Verses About Losing Salvation**: Whether the people of Hebrews 6:4-6 and 10:29 were born again is debated among Bible-believing teachers who all hold eternal security. This study does not claim the question is closed.
 - **The Seven Dispensations**: The sevenfold division and its names come from dispensational teachers. Covenant theology explains the same passages as stages of one covenant of grace. Scripture uses the word dispensation but nowhere lists seven.
 - **God Has Not Cast Away Israel**: Amillennial and covenant interpreters understand "all Israel" in Romans 11:26 as all the saved, Jew and Gentile, or as the sum of the believing remnant, and read the land promises as fulfilled in Christ and the church. This study reads Israel as the nation, because Paul uses the name so throughout these chapters.
+- **Does Baptism Save?**: How Acts 2:38 relates repentance, baptism and remission is disputed between churches.
+- **The Gift of Tongues in the Bible**: The time when tongues cease (1 Corinthians 13:8-10) is disputed.
+- **Calvinism and the Bible**: Calvinist teachers read "all" and "world" differently in several of these passages.
 - **How to Study the Bible by Rightly Dividing**: Christians differ on how many dispensations there are and on how the church relates to the new covenant. These studies follow a dispensational reading and name it as an interpretation where the verses do not state it outright.
 - **Satan: His Origin, Work and Final Judgment**: Whether Isaiah 14 and Ezekiel 28 refer beyond their human kings to Satan is disputed.
 - **Where Do Babies Go When They Die?**: No verse says in so many words what becomes of every infant who dies. The conclusion that they are saved by God's mercy through Christ is drawn from several passages. Others hold that only elect infants are saved, or that baptism is needed; this study does not agree but names the difference.
