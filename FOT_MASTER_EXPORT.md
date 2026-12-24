@@ -117,3 +117,19 @@ Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to 
     python fot_updates.py --master ../work/v28.sqlite --output ../work/v29.sqlite   # four Unseen world timeline rows
 
 Brings the master level with the v197 timeline change that was made in `data/timeline.js`. It changes four rows in `dataset_record` and nothing else. After it, the semantic comparison finds no difference from the app.
+
+## Schemas v30 and v31 (Gospel chronology and the Jesus ministry lessons)
+
+Check and back up the master first. Then, one step at a time, each into a new file:
+
+    python tools/fot_backup_master.py --master ../work/v29.sqlite --folder ../work/backups
+    python tools/fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # events 305-320, chronology, coastline
+    python tools/fot_updates.py --master ../work/v30.sqlite --output ../work/v31.sqlite   # the 52 lessons (new tables)
+    python tools/fot_master.py export --database ../work/v31.sqlite --output ../work/app
+    node tools/fot_semantic_parity.mjs ../work/app .
+
+Expected result of the last command: one line, `Missing from app: data/jesus-lessons.js`, and `1 differences`.
+That file is the new lessons. Any other difference means the export must not be used.
+
+v31 holds the lesson drafts in `content-review/jesus-ministry-teaching-audit/lessons/`. To change a draft before
+v31 is applied to the master, edit it and run `python tools/fot_jesus.py generate`. After v31 is released, write a new step.

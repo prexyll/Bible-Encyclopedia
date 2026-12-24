@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 30), "Expected FOT schema-v2 through v29 master")
+    audit.require(version in range(2, 32), "Expected FOT schema-v2 through v31 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -100,6 +100,9 @@ def validate(db, baseline=False):
     if version >= 23:
         from fot_english_hymnal import validate as validate_hymnal
         validate_hymnal(db)
+    if version >= 30:
+        from fot_jesus import validate as validate_jesus
+        validate_jesus(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -404,6 +407,11 @@ def export(master,dest,root):
                 for asset_path, raw in render_map_study(db.execute("SELECT kind,id,ordinal,payload FROM map_study").fetchall()).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 31:
+                from fot_jesus import render as render_jesus, ASSET as jesus_asset
+                raw = render_jesus(db)
+                (stage/jesus_asset).write_bytes(raw)
+                manifest["assets"].append({"path":jesus_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
@@ -485,6 +493,9 @@ def verify_master_generated(database, generated):
         if version >= 14:
             from fot_lessons_v14 import render as render_lessons
             expected.update(render_lessons(db))
+        if version >= 31:
+            from fot_jesus import render as render_jesus, ASSET as jesus_asset
+            expected[jesus_asset] = render_jesus(db)
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
         actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
         audit.require(actual == sorted(expected),"Generated asset inventory mismatch")
