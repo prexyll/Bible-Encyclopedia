@@ -1,0 +1,7 @@
+.jesus-index #present-launch{display:none}
+.jesus-lesson .ref{margin-right:0}
+.jesus-lesson p,.jesus-lesson li{line-height:1.65}
+.jesus-lesson h2{margin-top:1.4em}
+.jesus-lesson h2.jl-sub{font-size:1.1em}
+.jesus-lesson .jl-item{margin:.35em 0 .35em .2em}
+@media(max-width:520px){.jesus-lesson .jl-table{font-size:.72em}.jesus-lesson .jl-table th,.jesus-lesson .jl-table td{padding:.3em .22em}}
