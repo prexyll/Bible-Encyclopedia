@@ -1,10 +1,10 @@
-# Wine in the Bible: Its Uses, Warnings and Christian Conduct
+# Wine in the Bible: Uses, Warnings and Christian Conduct
 
-::note Review draft. Not part of the app. Proposed addition to lesson 8, The First Sign at Cana.
-
-This is a separate study. The point of John 2 is not a debate about drink. John tells us that Jesus "manifested forth his glory; and his disciples believed on him" (John 2:11). But wine is in the account, and a Christian should know what the whole Bible says about it.
+This study goes with lesson 8, The First Sign at Cana. The point of John 2 is not a debate about drink. John tells us that Jesus "manifested forth his glory; and his disciples believed on him" (John 2:11). But wine is in the account, and a Christian should know what the whole Bible says about it.
 
 ## 1. What John tells us at Cana
+
+::passage John 2:1-11
 
 A wedding feast could last a week (Genesis 29:27; Judges 14:12). The wine ran out. Six stone waterpots, kept for the Jewish washings, were filled to the brim, each holding two or three firkins (John 2:6-7). By the usual estimate of that measure, this was more than a hundred gallons.
 
@@ -46,7 +46,11 @@ So we must not assume that wine in every Bible passage is the same drink. The se
 
 **As food and blessing.** Melchizedek brought bread and wine (Genesis 14:18). God gives "wine that maketh glad the heart of man" (Psalm 104:14-15), and full presses are a blessing (Proverbs 3:9-10).
 
-**At times of joy.** Israel was told it might spend the tithe "for wine, or for strong drink" and rejoice before the LORD with the household (Deuteronomy 14:26). This should not be passed over; those who do not hold abstinence lean on it. It was given to Israel for that worship, and it gave no permission to be drunk (compare Deuteronomy 21:20). The prophets picture the joy of the kingdom with wine (Isaiah 25:6; Amos 9:13-14).
+**At times of joy.** The prophets picture the joy of the kingdom with wine (Isaiah 25:6; Amos 9:13-14). One passage goes further and must be read carefully:
+
+::passage Deuteronomy 14:22-26
+
+Israel might spend the tithe "for wine, or for strong drink" and rejoice before the LORD with the household (Deuteronomy 14:26). This should not be passed over; those who do not hold abstinence lean on it. It was given to Israel for that worship, and it gave no permission to be drunk (compare Deuteronomy 21:20).
 
 **In worship.** Wine was poured out to the LORD as a drink offering (Exodus 29:40; Numbers 15:5-10), even "strong wine" (Numbers 28:7). It was given to God, not drunk by the one who offered it.
 
@@ -59,6 +63,8 @@ So we must not assume that wine in every Bible passage is the same drink. The se
 Paul told Timothy to use "a little wine" for his stomach and his frequent illnesses. It is advice about health. It also suggests that Timothy had been drinking only water. It gives no support to drinking for pleasure, and it is no reason to treat yourself with alcohol today. Ask a doctor; we now have other medicines.
 
 ## 5. Jesus came eating and drinking
+
+::passage Luke 7:31-35
 
 John the Baptist came "neither eating bread nor drinking wine", but the Son of man "is come eating and drinking" (Luke 7:33-34). His enemies called Him a glutton and a winebibber. That was slander; He "did no sin" (1 Peter 2:22). The passage shows that He did not live by John's separated rule. It does not tell us what was in His cup at those meals.
 
@@ -82,12 +88,16 @@ The contrast is control. A drunken person is ruled by what he has taken in. A be
 
 ## 7. When abstinence was required or chosen
 
+::passage Leviticus 10:8-11
+
+::passage Numbers 6:1-4
+
 | Who | What was asked | Passage |
 |---|---|---|
 | Priests going into the tabernacle | No wine or strong drink, so that they could tell holy from unholy and teach Israel | Leviticus 10:8-11 |
 | Priests in the inner court of Ezekiel's temple | No wine | Ezekiel 44:21 |
-| The Nazarite | Nothing from the vine while the vow lasted; afterwards he might drink wine | Numbers 6:1-4, 20 |
-| Samson's mother | No wine or strong drink while carrying a Nazarite child | Judges 13:4, 14 |
+| The Nazarite | Nothing from the vine while the vow lasted; afterwards he might drink wine | Numbers 6:1-4; Numbers 6:20 |
+| Samson's mother | No wine or strong drink while carrying a Nazarite child | Judges 13:4; Judges 13:14 |
 | John the Baptist | Neither wine nor strong drink all his life | Luke 1:15 |
 | Kings and princes | A mother's counsel to keep a clear judgment | Proverbs 31:4-5 |
 | The Rechabites | Their forefather's command, which God praised them for keeping | Jeremiah 35:5-19 |
@@ -97,11 +107,11 @@ The contrast is control. A drunken person is ruled by what he has taken in. A be
 
 Daniel's later fast from flesh and wine (Daniel 10:3) suggests that he did not refuse them at all times. The wording for bishops and for deacons is not the same, and believers differ on how much to draw from that difference.
 
-## 8. Why we teach total abstinence
+## 8. Our recommended practice: total abstinence
 
-**What the Bible states directly:** drunkenness is sin, and certain people at certain times were to drink no wine at all. **What it does not state:** no single verse commands every believer never to taste wine in any form.
+**What the Bible states directly:** drunkenness is sin, and certain people at certain times were to drink no wine at all. **What it does not state:** there is no direct command to every believer never to taste wine in any form.
 
-**Our position** is that a believer should not use intoxicating drink as a beverage. It is a conclusion drawn from these principles:
+**We recommend** that a believer not use intoxicating drink as a beverage. This rests on Biblical principles:
 
 1. Christians are to be watchful and sober (1 Thessalonians 5:6-8; 1 Peter 5:8).
 2. A believer is not to be brought under the power of anything (1 Corinthians 6:12).
@@ -132,10 +142,10 @@ At Cana the Lord met a family's need, honoured a marriage and showed who He is. 
 
 ## Related studies
 
-- Theology 258, Christian Liberty
-- Theology 72, Walking in the Spirit
-- Theology 156, Biblical Separation
-- Theology 94, The Bondage of Sin
-- Lesson 52, Being Filled with the Spirit
-- Lesson 64, Wise Choices for Young People
-- Lesson 27, The Lord's Supper
+::link #/study/theo/258|Theology 258: Christian Liberty
+::link #/study/theo/72|Theology 72: Walking in the Spirit
+::link #/study/theo/156|Theology 156: Biblical Separation
+::link #/study/theo/94|Theology 94: The Bondage of Sin
+::link #/study/lesson/52|Lesson 52: Being Filled with the Spirit
+::link #/study/lesson/64|Lesson 64: Wise Choices for Young People
+::link #/study/lesson/27|Lesson 27: The Lord's Supper

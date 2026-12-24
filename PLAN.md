@@ -1,5 +1,12 @@
 # Jesus lesson list in one column - v208 review (2026-12-24)
 
+## v209: wine study beside lesson 8 (review branch `claude/cana-wine-study`; do not merge without owner approval)
+
+- New page `#/study/lesson/wine`, linked from lesson 8 and back. Not one of the 52 lessons; no chronology change.
+- Also in search, the Lessons list and the Content Library (Presentation Control).
+- SQLite step v33 (new tables only); `data/related-studies.js` is generated. The owner's master is not updated yet.
+- Text: `content-review/cana-wine-study/STUDY.md`; audit and choices: `AUDIT.md` in the same folder.
+
 Branch `claude/jesus-lesson-list-layout`, from main `1219b2e`. For owner review; do not merge or deploy without approval.
 - The list is one column: the eight periods of the Gospel Chronology, lessons 1-52 under them in order. Layout only.
 - Each lesson page also takes its period name from the Gospel Chronology (this corrects lessons 20 and 48). The older

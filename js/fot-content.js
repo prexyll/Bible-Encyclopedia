@@ -4,6 +4,28 @@ const FOTContent = (() => {
   const EDITION = { en: 'KJV', tl: 'ADB', ceb: 'BUGNA' };
   const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 
+  // A related study in reading order: each passage is its own section, so its verses follow the words before them.
+  function studySections(study) {
+    const sections = [], plain = s => s.replaceAll('**', '');
+    let heading = study.t, open = null;
+    const section = () => open ||= (sections.push({ heading, text: '', refs: [] }), sections[sections.length - 1]);
+    const add = line => { const s = section(); s.text += (s.text ? '\n' : '') + line; };
+    for (const [kind, , body] of study.blocks) {
+      if (kind === 'link') break;
+      if (kind === 'heading') { heading = plain(body); open = null; }
+      else if (kind === 'passage') { const refs = body.split('|'); sections.push({ heading: refs.join(', '), text: '', refs }); open = null; }
+      else if (kind === 'text') add(plain(body));
+      else if (kind === 'list') JSON.parse(body).forEach(x => add('• ' + plain(x)));
+      else if (kind === 'table') {
+        const rows = JSON.parse(body).map(r => r.map(plain)), s = section();
+        s.intro = s.text; s.rows = rows;
+        rows.slice(1).forEach(r => add(r.filter(Boolean).join(' — ')));
+        open = null;
+      }
+    }
+    return sections;
+  }
+
   // ---------- lesson catalogue ----------
   function catalog() {
     const out = [];
@@ -32,6 +54,7 @@ const FOTContent = (() => {
       sections: [{ heading: 'Summary', text: s.summary, refs: [] }, ...s.points.map(p => ({ heading: p.heading, text: p.body, refs: p.refs || [] })),
         ...s.comparison.map((c, i) => ({ heading: 'Comparison ' + (i + 1), text: 'Their teaching: ' + c.teaching + '\nBible position: ' + c.position, refs: c.refs || [] }))],
     }));
+    for (const s of typeof RELATED_STUDIES !== 'undefined' ? RELATED_STUDIES : []) add('Related studies', 'study:' + s.id, s.t, () => ({ title: s.t, sections: studySections(s) }));
     const five = typeof FOT_GOSPEL_FIVE_THINGS !== 'undefined' ? FOT_GOSPEL_FIVE_THINGS : null;
     const titled = list => (list || []).map(x => ({ heading: x.title, text: x.explanation, refs: split(x.refs) }));
     if (five) add('Gospel Sharing', 'gospel:five', five.title, () => ({ title: five.title, sections: [...titled(five.sections), ...titled(five.sinTypes), ...titled(five.requirements)] }));

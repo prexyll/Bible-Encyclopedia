@@ -14,3 +14,8 @@
 .jesus-lesson h2.jl-sub{font-size:1.1em}
 .jesus-lesson .jl-item{margin:.35em 0 .35em .2em}
 @media(max-width:520px){.jesus-lesson .jl-table{font-size:.72em}.jesus-lesson .jl-table th,.jesus-lesson .jl-table td{padding:.3em .22em}}
+/* The link from a lesson to its related study, and the study's closing list. */
+.related-study{margin:14px 0 18px}
+.related-study .btn{display:inline-block;min-height:44px;line-height:1.4;padding:10px 16px}
+.related-links{margin:22px 0}
+.related-links .rowb{text-align:left;min-height:44px}

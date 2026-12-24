@@ -3,6 +3,9 @@
 Baseline: `main` at 3a44f96 (v208).
 Nothing in the app, the lesson or the database has been changed.
 
+**Approved arrangement (owner):** lesson 8 stays unchanged; the study is its own page, linked from lesson 8 and back.
+The approved text is `STUDY.md`. Choice 4 below is decided; the rest of this audit records the state before that.
+
 ## 1. The lesson as it stands (lesson 8, Gospel Chronology entries 22 and 23)
 
 - It gives John 2:1-12 in full, explains "Woman, what have I to do with thee?", the six waterpots and the sign
@@ -77,7 +80,10 @@ These are interpretation, not statements of the text.
    reads first. It could instead be its own page with a button on lesson 8. It is about 2,200 words plus the
    passages, so in Presentation it would add many slides to lesson 8.
 
-## 7. After approval (not done yet)
+## 7. Implementation (v209, on the review branch; not merged)
 
-A new database step (v33) and export, a version raise, buttons for the related studies, and the tests in all
-themes and offline. The master database on the owner's computer has still not been updated for v31 and v32.
+- Database step v33 (`tools/fot_wine_study_v33.sql`, generated from `STUDY.md` by `tools/fot_study.py`): three new
+  tables; no existing table changes. `data/related-studies.js` is the export of those tables.
+- Rehearsed on a rebuilt copy of the master, not on the owner's master, which this session cannot reach.
+- To bring the real master up to date (v30 to v33) without changing the file given:
+  `python tools/fot_sync_master.py --master <master file> --folder <new empty folder>`
