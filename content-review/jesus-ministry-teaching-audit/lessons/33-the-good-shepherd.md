@@ -45,7 +45,7 @@ The safety of the sheep rests on the Shepherd: His death for them, His gift of l
 
 ::map to-jerusalem | He sets his face toward Jerusalem | Luke 9:51-56; Luke 10:30-37; John 10:22-42; John 11:54
 
-No map is proposed for this lesson: the Bible Map has no entry for the feast of dedication or the place beyond Jordan.
+There is no map for this lesson: the Bible Map has no entry for the feast of dedication or the place beyond Jordan.
 
 ## What comes next
 

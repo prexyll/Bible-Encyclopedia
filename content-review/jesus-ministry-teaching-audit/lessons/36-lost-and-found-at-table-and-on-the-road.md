@@ -64,7 +64,7 @@ God seeks the lost and welcomes the returning. Pride shuts a man out of the feas
 
 ## Maps
 
-No map is proposed: Luke does not name the places, except that the lepers were met between Samaria and Galilee.
+No map is shown: Luke does not name the places, except that the lepers were met between Samaria and Galilee.
 
 ## Unresolved or interpreted points
 

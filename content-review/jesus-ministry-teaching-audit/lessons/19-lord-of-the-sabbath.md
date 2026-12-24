@@ -35,7 +35,7 @@ Rules that forbid mercy have lost the purpose of God's law. And Jesus is not mer
 
 ## Maps
 
-No map is proposed for this lesson. The Bible Map has no entry for these events.
+There is no map for this lesson. The Bible Map has no entry for these events.
 
 ## Unresolved or interpreted points
 

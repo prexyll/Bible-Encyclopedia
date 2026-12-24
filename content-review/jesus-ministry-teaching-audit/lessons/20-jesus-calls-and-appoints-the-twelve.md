@@ -203,14 +203,12 @@ Peter states what an apostle of this circle had to be: a man who had been with t
 
 ## Maps
 
-| Step | Map entry | Note |
-|---|---|---|
-| First meetings | first-disciples | entry dates it "about AD 27" |
-| Call from the nets; Matthew | capernaum-work | the Matthew call should also link here |
-| Choosing of the twelve | none | the mountain is not named; do not mark one |
-| First sending | none | villages of Galilee, none named |
-| Commission in Galilee | galilee-after | entry says "about AD 30"; correct to AD 33 (others say AD 30) before linking |
-| Waiting and ascension | 41, Jesus goes up to heaven | |
+::map first-disciples | The first disciples | This map entry says "about AD 27"; it uses the other dating, with the Cross in AD 30.
+::map capernaum-work | Fishers of men by the Sea of Galilee | Matthew 4:18-25
+::map galilee-after | The risen Lord in Galilee | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30).
+::map 41 | Jesus goes up to heaven | Acts 1:9-12
+
+The mountain where the Twelve were chosen is not named, and neither are the villages of the first sending, so no map marks them.
 
 ## Unresolved or interpreted points
 

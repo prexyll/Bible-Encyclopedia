@@ -59,7 +59,7 @@ The man moved from "a man that is called Jesus", to "a prophet", to worship. The
 
 ::map jerusalem-signs | Healings in Jerusalem | John 5:1-9; John 7:14; John 9:1-11
 
-No map is proposed beyond Jerusalem: the Bible Map has no separate entry for these events.
+No map is shown beyond Jerusalem: the Bible Map has no separate entry for these events.
 
 ## What comes next
 

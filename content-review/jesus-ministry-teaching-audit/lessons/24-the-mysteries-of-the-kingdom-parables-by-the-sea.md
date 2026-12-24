@@ -67,7 +67,7 @@ Named in Matthew 13:34-35.
 
 ## Maps
 
-No map is proposed: the place is only "by the sea side".
+No map is shown: the place is only "by the sea side".
 
 ## Unresolved or interpreted points
 

@@ -44,7 +44,7 @@ Named in Matthew 21:15-16.
 
 ## Maps
 
-No separate map entry is proposed: these events took place at Jerusalem and on the Bethany road.
+No separate map is shown: these events took place at Jerusalem and on the Bethany road.
 
 ## Unresolved or interpreted points
 

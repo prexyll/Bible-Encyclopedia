@@ -55,7 +55,7 @@ Named in Acts 2:25-32.
 ## Maps
 
 ::map 40 | The Cross and the empty tomb | John 19:17-30; Matthew 28:6
-::map emmaus | The road to Emmaus | This entry is dated "about AD 30"; the app places the Cross in AD 33 (others say AD 30).
+::map emmaus | The road to Emmaus | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30).
 
 ## Unresolved or interpreted points
 

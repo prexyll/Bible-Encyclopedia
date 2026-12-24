@@ -54,7 +54,7 @@ Named in Acts 4:25-27.
 
 ## Maps
 
-::map arrest | The last supper, Gethsemane and the trial | This entry is dated "about AD 30"; the app places the Cross in AD 33 (others say AD 30).
+::map arrest | The last supper, Gethsemane and the trial | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30).
 
 ## Unresolved or interpreted points
 

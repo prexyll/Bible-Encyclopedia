@@ -55,7 +55,7 @@ The end is certain and the hour unknown. The right response is not calculation b
 
 ## Maps
 
-No map is proposed: the discourse was spoken on the mount of Olives.
+No map is shown: the discourse was spoken on the mount of Olives.
 
 ## Unresolved or interpreted points
 

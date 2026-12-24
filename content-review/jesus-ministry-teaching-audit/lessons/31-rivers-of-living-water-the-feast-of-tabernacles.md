@@ -52,7 +52,7 @@ The same Jesus divides a crowd and gathers the thirsty. Grace and holiness meet 
 
 ## Maps
 
-No map is proposed beyond Jerusalem: the Bible Map has no separate entry for this feast.
+No map is shown beyond Jerusalem: the Bible Map has no separate entry for this feast.
 
 ## What comes next
 

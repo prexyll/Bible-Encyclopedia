@@ -66,7 +66,7 @@ Pray boldly, hate hypocrisy, hold riches loosely, watch for the Lord and repent 
 
 ## Maps
 
-No map is proposed: Luke does not name the places.
+No map is shown: Luke does not name the places.
 
 ## What comes next
 

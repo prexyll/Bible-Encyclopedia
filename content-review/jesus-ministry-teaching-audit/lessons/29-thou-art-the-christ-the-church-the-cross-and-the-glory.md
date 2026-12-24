@@ -61,7 +61,7 @@ Named in Acts 3:22-23.
 
 ## Maps
 
-No map is proposed: the Bible Map has no entry for Caesarea Philippi or the mount, and Scripture does not name the mount.
+No map is shown: the Bible Map has no entry for Caesarea Philippi or the mount, and Scripture does not name the mount.
 
 ## Unresolved or interpreted points
 

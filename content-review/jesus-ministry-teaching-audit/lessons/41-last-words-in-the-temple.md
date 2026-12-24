@@ -82,7 +82,7 @@ Named in John 12:39-41.
 
 ## Maps
 
-No separate map entry is proposed: these events took place in the temple at Jerusalem.
+No separate map is shown: these events took place in the temple at Jerusalem.
 
 ## Unresolved or interpreted points
 

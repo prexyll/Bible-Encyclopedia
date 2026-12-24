@@ -276,10 +276,8 @@ He died in the place of sinners; He died once; His one offering is enough; and G
 
 ## Maps
 
-| Step | Map entry | Note |
-|---|---|---|
-| Arrest and hearings | arrest | entry says "about AD 30"; correct to AD 33 (others say AD 30) before linking. It shows no visit to Herod |
-| Golgotha and tomb | 40, The Cross and the empty tomb | the exact spot is not certain |
+::map arrest | The arrest and the hearings | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30). It does not show the visit to Herod.
+::map 40 | The Cross and the empty tomb | The exact spot is not certain.
 
 ## Unresolved or interpreted points
 

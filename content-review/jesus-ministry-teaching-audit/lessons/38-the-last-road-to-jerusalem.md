@@ -58,7 +58,7 @@ The kingdom belongs to the childlike and is beyond the reach of self-made goodne
 
 ## Maps
 
-::map jericho-road | Bartimaeus and Zacchaeus at Jericho | This entry is dated "about AD 30"; the app places the Cross in AD 33 (others say AD 30).
+::map jericho-road | Bartimaeus and Zacchaeus at Jericho | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30).
 
 ## Unresolved or interpreted points
 

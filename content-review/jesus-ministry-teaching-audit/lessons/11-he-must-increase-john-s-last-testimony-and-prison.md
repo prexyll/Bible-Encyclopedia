@@ -49,7 +49,7 @@ John is the pattern of a faithful servant. He did not hold on to followers. He w
 
 ## Maps
 
-No map is proposed for this lesson. Aenon's site is not certain.
+There is no map for this lesson. Aenon's site is not certain.
 
 ## Unresolved or interpreted points
 

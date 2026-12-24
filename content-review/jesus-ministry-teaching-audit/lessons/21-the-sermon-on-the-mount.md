@@ -75,7 +75,7 @@ The King claims the right to say what the law truly required, to be called Lord,
 
 ## Maps
 
-No map is proposed: Scripture does not name the mountain.
+No map is shown: Scripture does not name the mountain.
 
 ## Unresolved or interpreted points
 

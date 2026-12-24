@@ -45,7 +45,7 @@ Named in Matthew 21:4-5.
 
 ## Maps
 
-::map triumphal-entry | The entry into Jerusalem | This entry is dated "about AD 30"; the app places the Cross in AD 33 (others say AD 30).
+::map triumphal-entry | The entry into Jerusalem | This map entry says "about AD 30". This app places the Cross in AD 33 (others say AD 30).
 
 ## Unresolved or interpreted points
 

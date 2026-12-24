@@ -50,7 +50,7 @@ To follow Him is costly, urgent and joyful. The greatest joy is not success in s
 
 ## Maps
 
-No map is proposed for the other events: Scripture does not fix their places.
+No map is shown for the other events: Scripture does not fix their places.
 
 ## What comes next
 

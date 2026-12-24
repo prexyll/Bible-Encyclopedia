@@ -56,7 +56,7 @@ Named in Acts 1:16-20.
 
 ## Maps
 
-No map is proposed: Scripture does not mark where these words were spoken, between the upper room and the garden.
+No map is shown: Scripture does not mark where these words were spoken, between the upper room and the garden.
 
 ## What comes next
 
