@@ -41,6 +41,14 @@ class InventoryTests(unittest.TestCase):
                 with self.subTest(version=version, hymns=hymns):
                     self.assertEqual(audit.validate_inventory(self.database(version, hymns)), 442 if hymns else 441)
 
+    def test_every_published_data_file_is_classified(self):
+        """A new data file must be named as legacy input or master output before the build accepts it."""
+        published = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*") if p.is_file()}
+        known = audit.BASELINE_ASSETS | {audit.HYMN_ASSET} | audit.LEGACY_ADDITIONS | audit.MASTER_GENERATED
+        self.assertEqual(sorted(published - known), [])
+        self.assertEqual(sorted(audit.MASTER_GENERATED & (audit.BASELINE_ASSETS | audit.LEGACY_ADDITIONS)), [])
+        self.assertEqual(sorted(set(audit.tracked(ROOT)) & audit.MASTER_GENERATED), [])
+
     def test_missing_substituted_and_extra_assets_are_rejected(self):
         for version in (1, 2):
             for replacement in (None, "data/unverified.js"):
