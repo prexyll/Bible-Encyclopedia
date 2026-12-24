@@ -43,7 +43,11 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   assert.equal(current.gospelCount,320);
   // v204 (owner approval 2026-12-24): the Gospel panel gains two marked blocks (why it is here; added verses) and more
   // map links. Remove only those; the title, note, buttons and original Scripture of all 304 events must be unchanged.
+  // v205 (owner request 2026-12-24): the general chronology disclaimer and the keyword-added caution are removed.
+  // Strip exactly those two lines from the older panels; everything else must still match.
   const gospelOriginal = html => html
+    .replace('<p class="hint">Chronological order is approximate where Scripture does not explicitly establish the sequence. Accounts are compared, not combined into invented quotations.</p>', '')
+    .replace('<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>', '')
     .replace(/<!--gospel-context-->[\s\S]*?<!--\/gospel-context-->/, '')
     .replace(/<!--gospel-added-->[\s\S]*?<!--\/gospel-added-->/, '')
     .replace(/<p><a class="btn" href="#\/map\/bible\/\d+">Show this event on Bible Map<\/a><\/p>/, '')

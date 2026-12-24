@@ -183,3 +183,10 @@ test('every added map link opens an existing map of the same account',()=>{
  }
  assert.ok(count>=55,'only '+count);
 });
+
+test('v205: no general chronology disclaimer is shown to students; uncertain events keep their own reason',()=>{
+ const shown=['js/gospel-harmony.js','js/presentation.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+ for(const text of ['Chronological order is approximate','not combined into invented','Chronology or interpretation note','review draft'])
+  assert.ok(!shown.includes(text),text);
+ for(const [id,info] of Object.entries(chron.events))if(info.c==='U')assert.ok(info.w.length>20,'uncertain #'+id+' says why');
+});

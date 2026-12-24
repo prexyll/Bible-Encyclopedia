@@ -1,6 +1,4 @@
 // Gospel harmony review: event list and Bible-style right detail panel.
-const GOSPEL_UNCERTAIN = /uncertain|debated|not precisely|not stated|not specified|differ|distinct|textual.history|exact (?:date|time|place|interval)|may differ|different settings|whether/i;
-function gospelChronologyNote(note){return GOSPEL_UNCERTAIN.test(note)?'<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>':'';}
 document.addEventListener('panelclosed',()=>document.body.classList.remove('gospel-detail-open'));
 // In Gospel fullscreen details, each rendered Scripture verse opens the normal
 // Bible information panel (study notes, cross-references, Treasury, and Strong's).
@@ -104,14 +102,13 @@ function gospelEventPanel(index){
  const context=gospelContextHtml(index);
  const added=info?.add?'<h3>Verses also belonging to this event</h3>'+LessonView.passages(refList(info.add),{layout:'parallel',max:1000}):'';
  const html='<h2 class="gospel-sticky-title">'+(index+1)+'. '+esc(title)+'</h2>'+
-   '<p>'+esc(note)+'</p>'+gospelChronologyNote(note)+
+   '<p>'+esc(note)+'</p>'+
    (mapRoute?'<p><a class="btn" href="'+mapRoute+'">Show this event on Bible Map</a></p>':'')+
    (context?'<!--gospel-context--><div class="gospel-context">'+context+'</div><!--/gospel-context-->':'')+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(at===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(at===order.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
    LessonView.passages(references,{layout:'parallel',max:1000})+
-   (added?'<!--gospel-added--><div class="gospel-added">'+added+'</div><!--/gospel-added-->':'')+
-   '<p class="hint">Chronological order is approximate where Scripture does not explicitly establish the sequence. Accounts are compared, not combined into invented quotations.</p>';
+   (added?'<!--gospel-added--><div class="gospel-added">'+added+'</div><!--/gospel-added-->':'');
  document.body.classList.add('gospel-detail-open');
  openPanel(html);
  const body=document.getElementById('pbody');
@@ -141,7 +138,7 @@ function viewGospelHarmony(el){
  const tools=data?'<div class="gospel-tools"><label for="gospel-thread">Follow one thread</label> <select id="gospel-thread"><option value="">All events</option>'+data.threads.map((t,i)=>'<option value="'+i+'">'+esc(t.t)+'</option>').join('')+'</select> <label class="gospel-check"><input type="checkbox" id="gospel-uncertain"> Only uncertain places</label></div>'+
   '<div class="row gospel-periods" role="group" aria-label="Jump to a period">'+data.periods.map((p,i)=>'<button type="button" class="btn" data-gospel-period="'+i+'">'+esc(p.t)+'</button>').join('')+'</div>':'';
  const legend=data?'<p class="hint">Read from top to bottom, from the birth to the ascension. The number on each event is its permanent reference number, so numbers are not always in sequence.</p><p class="hint gospel-legend">'+gospelBadge('S')+' a phrase in Scripture ties it to its place. '+gospelBadge('O')+' it follows a Gospel’s own order. '+gospelBadge('U')+' Scripture does not fix the place. '+gospelBadge('N')+' introduction, genealogy or summary.</p>':'';
- el.innerHTML='<div class="page wide gospel-harmony">'+LessonView.crumb('#/study','Study')+'<h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p><p class="hint">Phase 5 review draft: '+total+' study episodes. The complete original-topic reconciliation remains under review.</p>'+legend+'<label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search '+total+' events, e.g. Cana or John 3">'+tools+'<p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+gospelListHtml()+'</div></div>';
+ el.innerHTML='<div class="page wide gospel-harmony">'+LessonView.crumb('#/study','Study')+'<h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p>'+legend+'<label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search '+total+' events, e.g. Cana or John 3">'+tools+'<p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+gospelListHtml()+'</div></div>';
  const cards=[...el.querySelectorAll('.gospel-event')];
  const filter=el.querySelector('#gospel-filter'),status=el.querySelector('#gospel-results');
  const thread=el.querySelector('#gospel-thread'),uncertain=el.querySelector('#gospel-uncertain');

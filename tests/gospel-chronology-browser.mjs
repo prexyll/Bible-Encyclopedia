@@ -35,7 +35,8 @@ try{
   for(let i=0;i<GOSPEL_HARMONY.length;i++){
    gospelEventPanel(i);
    const body=document.getElementById('pbody');
-   if(!body.querySelector('.gospel-context .gospel-badge')||!body.querySelector('.gospel-passage')||!body.querySelector('h2').textContent.startsWith((i+1)+'. '))bad.push(i+1);
+   if(!body.querySelector('.gospel-context .gospel-badge')||!body.querySelector('.gospel-passage')||!body.querySelector('h2').textContent.startsWith((i+1)+'. ')||
+     /Chronological order is approximate|Chronology or interpretation note/.test(body.textContent))bad.push(i+1);
   }
   closePanel();return bad;
  });
