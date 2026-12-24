@@ -96,6 +96,9 @@ const FOTContent = (() => {
       return `${bookName(ref.b, ed)} ${range} · ${ed}`;
     };
     if (typeof document !== 'undefined') await document.fonts?.load('48px "FOT Sans"').catch(() => {});
+    // Just after start the page still shows a stand-in font; slides measured with it would break in other places.
+    if (typeof document !== 'undefined' && document.documentElement?.classList?.contains('fot-font-pending'))
+      await new Promise(done => { document.addEventListener('fot-font-ready', done, { once: true }); setTimeout(done, 3000); });
     const verses = list.map(x => ({ ...x, label: x.c === list[0].c ? String(x.v) : x.c + ':' + x.v }));
     const slides = FOTSlides.scripturePages(verses, headingFor).map(batch => {
       const shown = batch.filter(x => !x.continued);

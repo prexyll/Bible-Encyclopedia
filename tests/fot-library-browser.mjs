@@ -48,6 +48,13 @@ try {
   const { context, page } = await open();
   await library(page);
 
+  // A lesson built the moment the page opens breaks into the same slides as one built later.
+  const count = () => page.evaluate(async () => (await FOTContent.build({ type: 'lesson', id: 'jesus:21' }, 'en', {})).slides.length);
+  const early = await count();
+  await page.waitForTimeout(2000);
+  assert.equal(await count(), early);
+  ok(`the first build already uses the app's font (${early} slides)`);
+
   // ---------- list, pages, filters, search ----------
   const total = await page.evaluate(() => FOT_LIBRARY.items.length);
   assert.equal((await rows(page)).length, 30);

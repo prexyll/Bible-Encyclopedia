@@ -1,6 +1,6 @@
 # Teaching Library (Presentation Control Center)
 
-v209, review branch `claude/presentation-teaching-library`. Contains `main` v208. Waiting for owner approval. Not merged, not deployed.
+v210, review branch `claude/presentation-teaching-library`. Contains `main` v209 (`29c84c1`). Waiting for owner approval. Not merged, not deployed.
 
 Presentation → Content Library → **Teaching Library** replaces the old Lessons selector.
 Select → Preview → Add to Schedule or Go Live. Selecting never changes Live Output.
@@ -9,7 +9,7 @@ Select → Preview → Add to Schedule or Go Live. Selecting never changes Live 
 
 | Category | Items | What a slide shows |
 |---|---|---|
-| Lessons | 129 | Text, Scripture, tables, drawings |
+| Lessons | 130 | Text, Scripture, tables, drawings; includes the Cana wine study under Related studies |
 | Theology | 285 | Text and Scripture |
 | Discipleship | 14 | The New Believers course |
 | Gospel Sharing | 9 | Outlines and Gospel roads |
