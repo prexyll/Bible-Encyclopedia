@@ -1,9 +1,20 @@
 // Opens the lesson list in all five themes and every Jesus ministry lesson, from the file (no server), at phone, landscape, tablet and computer sizes.
 // Usage: node tests/jesus-lessons-browser.mjs [screenshot-folder]
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { chromium, root, fileURL, launchOptions } from './browser-support.mjs';
 
 const shots = process.argv[2];
+// The period each lesson must show, worked out from the two data files: the period whose groups hold the lesson's events.
+const data = (file, name) => new Function(fs.readFileSync(path.join(root, file), 'utf8') + ';return ' + name)();
+const chronology = data('data/gospel-chronology.js', 'GOSPEL_CHRONOLOGY');
+const official = data('data/jesus-lessons.js', 'JESUS_LESSONS').map(lesson => {
+  const found = chronology.periods.filter(p => p.groups.some(g => g.items.some(i => lesson.records.includes(i))));
+  assert.equal(found.length, 1, `lesson ${lesson.n}: its events must lie in one period`);
+  return found[0].t.replace(/^(\d+)\.\s*/, 'Period $1 · ');
+});
+assert.equal(new Set(official).size, 8, 'eight official periods are used');
 const sizes = { phone: { width: 390, height: 844 }, landscape: { width: 844, height: 390 }, tablet: { width: 820, height: 1180 }, computer: { width: 1280, height: 800 } };
 const browser = await chromium.launch(launchOptions);
 const errors = [];
@@ -31,6 +42,7 @@ for (const [name, viewport] of Object.entries(sizes)) {
         readable: color(rows[0]) !== getComputedStyle(document.body).backgroundColor && color(document.querySelector('.jesus-list h2')) !== getComputedStyle(document.body).backgroundColor };
     }, theme);
     assert.equal(list.periods.length, 8, `${name} ${theme}: eight periods`);
+    assert.deepEqual(list.periods, [...new Set(official)], `${name} ${theme}: period names differ from the chronology`);
     assert.deepEqual(list.periods.map(p => +p.match(/^Period (\d) · /)[1]), [1, 2, 3, 4, 5, 6, 7, 8]);
     assert.deepEqual(list.numbers, Array.from({ length: 52 }, (_, i) => i + 1), `${name} ${theme}: lesson order`);
     assert.ok(list.lefts === 1 && list.widths === 1 && list.down && list.full && list.readable, `${name} ${theme}: ${JSON.stringify(list)}`);
@@ -48,6 +60,8 @@ for (const [name, viewport] of Object.entries(sizes)) {
     await page.waitForFunction(n => document.querySelector('#view h1')?.textContent.startsWith(n + '. '), n);
     await loaded(page);
     slowest = Math.max(slowest, Date.now() - start);
+    const meta = await page.locator('#view p.meta').first().innerText();
+    assert.ok(meta.startsWith(`${official[n - 1]} · Lesson ${n} of 52 · `), `${name} lesson ${n} shows the wrong period: ${meta}`);
     const facts = await page.evaluate(() => ({
       verses: document.querySelectorAll('#view .quote .vs').length,
       cut: [...document.querySelectorAll('#view [data-verse]')].filter(d => d.querySelector('.more')).length,

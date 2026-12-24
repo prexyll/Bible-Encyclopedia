@@ -1,16 +1,18 @@
 // Jesus' life and earthly ministry: 52 lessons. The text comes from data/jesus-lessons.js, which the
-// SQLite master generates (schema v31). Scripture is shown by the shared lesson renderer.
+// SQLite master generates (schema v32). Scripture is shown by the shared lesson renderer.
 function viewJesusLessons(el, [id = '']) {
+  // The eight periods come only from the Gospel Chronology. Its 52 groups are the 52 lessons, in the same order.
+  const periodName = period => period.t.replace(/^(\d+)\.\s*/, 'Period $1 · ');
   loadStyle('jesus');
   const base = '#/study/lesson/jesus', number = +id.slice(6) || 0, item = JESUS_LESSONS.find(x => x.n === number);
   if (!item) {
-    // One list in order. The periods and their 52 groups are those of the Gospel Chronology: one lesson for each group.
+    // One list in order: the lessons of each period under its name.
     let done = 0;
     el.innerHTML = '<div class="page wide jesus-index">' + LessonView.crumb('#/study', 'Study') + '<h1>Jesus’ Life and Earthly Ministry</h1>'
       + '<p class="lead">52 lessons in the order of the events, with the King James Bible and the Bible maps.</p><div class="jesus-list">'
       + GOSPEL_CHRONOLOGY.periods.map(period => {
         const rows = JESUS_LESSONS.slice(done, done += period.groups.length).map(x => `<li><a class="rowb" href="${base}-${x.n}"><span class="jl-no">${x.n}.</span><b>${esc(x.t)}</b><span class="jl-go" aria-hidden="true">›</span></a></li>`);
-        return `<section><h2>${esc(period.t.replace(/^(\d+)\.\s*/, 'Period $1 · '))}</h2><ul class="plain">${rows.join('')}</ul></section>`;
+        return `<section><h2>${esc(periodName(period))}</h2><ul class="plain">${rows.join('')}</ul></section>`;
       }).join('') + '</div></div>';
     return;
   }
@@ -32,6 +34,7 @@ function viewJesusLessons(el, [id = '']) {
     const [map, title, note = ''] = body.split('|');
     return `<p class="hint"><a class="btn" href="#/map/bible/${esc(map)}">Map: ${esc(title)}</a> ${inline(note)}</p>`;
   };
+  const period = GOSPEL_CHRONOLOGY.periods.flatMap(x => x.groups.map(() => x))[number - 1];
   // "272–285, 318" is easier to read than every number.
   const records = [...item.records].sort((a, b) => a - b).reduce((runs, n) => {
     const last = runs[runs.length - 1];
@@ -40,6 +43,6 @@ function viewJesusLessons(el, [id = '']) {
   }, []).map(([a, b]) => a === b ? a : a + '–' + b);
   const nav = LessonView.navigation(number > 1 ? { href: `${base}-${number - 1}`, label: '← Previous lesson' } : null,
     number < JESUS_LESSONS.length ? { href: `${base}-${number + 1}`, label: 'Next lesson →' } : null);
-  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(item.p)} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>`
+  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>`
     + `<div class="jesus-lesson">${item.blocks.map(block).join('')}</div>` + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
 }

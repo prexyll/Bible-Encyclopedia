@@ -2,7 +2,8 @@
 
 Branch `claude/jesus-lesson-list-layout`, from main `1219b2e`. For owner review; do not merge or deploy without approval.
 - The list is one column: the eight periods of the Gospel Chronology, lessons 1-52 under them in order. Layout only.
-- Lessons 20 and 48 still name their own period at the top of the lesson page (from the pilot drafts); not changed here.
+- Each lesson page also takes its period name from the Gospel Chronology (this corrects lessons 20 and 48). The older
+  `p` value stored with those two lessons is no longer shown; the data itself is unchanged.
 
 # Jesus' Life and Earthly Ministry: 52 lessons - v207 (2026-12-24)
 
