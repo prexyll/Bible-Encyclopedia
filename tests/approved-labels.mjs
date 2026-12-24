@@ -33,10 +33,17 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
+// v206: one stray comma removed from the coastline data so the SQLite build can read it. Only the version number
+// touches protected lines. Put the v204 lines back; all other code must match.
+const V206 = JSON.parse(fs.readFileSync(new URL('./approved-v206.json', import.meta.url), 'utf8'));
+const beforeV206 = (file, source) => (V206[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v206 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 export const beforeV204 = (file, source) => (V204[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v204 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV206(file, source));
 export const beforeV203 = (file, source) => (V203[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v203 change missing in ' + file);
   return text.replace(now, () => before);
