@@ -1,3 +1,8 @@
+# New Believers panel border - v206 review (2026-12-24)
+
+Branch `claude/course-panel-border`, from main `dc7b10b` (v205). For owner review; do not merge or deploy without approval.
+- The course panel on Study > Lessons has the standard thin theme border instead of the thick gold one. CSS only; no lesson or Scripture change.
+
 # New Believers discipleship course - v205 review (2026-12-24)
 
 Branch `claude/new-believers-discipleship`, with main `6d17060` (v204 Gospel chronology, owner approved) merged in. For owner review; do not merge or deploy without approval.
