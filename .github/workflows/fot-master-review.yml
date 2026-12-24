@@ -29,9 +29,9 @@ jobs:
           python tools/fot_master.py migrate --candidate work/fot-audit.sqlite --output work/fot-master.sqlite
       - name: Generate browser assets from SQL and verify content parity
         run: |
-          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app --allow-older
           python tools/fot_master.py verify --candidate work/fot-audit.sqlite --generated work/fot-generated-app
-          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-repeat
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-repeat --allow-older
           cmp work/fot-generated-app/fot-content-manifest.json work/fot-generated-repeat/fot-content-manifest.json
       - name: Existing source regressions (including historical byte-preservation tests)
         run: node --test tests/*.test.mjs

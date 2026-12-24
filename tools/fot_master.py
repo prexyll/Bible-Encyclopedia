@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 32), "Expected FOT schema-v2 through v31 master")
+    audit.require(version in range(2, 33), "Expected FOT schema-v2 through v32 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -97,10 +97,13 @@ def validate(db, baseline=False):
     if version >= 27:
         from fot_visuals import validate as validate_visuals
         validate_visuals(db)
+    if version >= 30:
+        from fot_discipleship import validate as validate_discipleship
+        validate_discipleship(db)
     if version >= 23:
         from fot_english_hymnal import validate as validate_hymnal
         validate_hymnal(db)
-    if version >= 30:
+    if version >= 31:
         from fot_jesus import validate as validate_jesus
         validate_jesus(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -321,7 +324,18 @@ def render_asset(db,path,treasury_data=None):
     return raw[0]
 
 
-def export(master,dest,root):
+# App files that only a later schema produces. An export from an older master would leave them out, or overwrite
+# newer content (the Gospel chronology) with the older records.
+APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 32}
+
+
+def require_current(version,root):
+    newer = [f"{path} (schema v{need})" for path,need in APP_NEEDS.items() if version < need and (root/path).is_file()]
+    audit.require(not newer,f"This master is schema v{version}, older than the app. Exporting it would lose: {', '.join(newer)}. "
+                  "Bring it up to date first: python tools/fot_sync_master.py --master <file> --folder <new folder>")
+
+
+def export(master,dest,root,allow_older=False):
     dest,root = dest.resolve(),root.resolve()
     audit.require(not dest.exists(),f"Export destination already exists: {dest}")
     audit.require(not dest.is_relative_to(root/"data"),"Do not write generated content inside source data/")
@@ -333,6 +347,8 @@ def export(master,dest,root):
             fwd_back = treasury(db)
             baseline = db.execute("SELECT baseline_commit FROM content_release").fetchone()[0]
             version = db.execute("PRAGMA user_version").fetchone()[0]
+            if not allow_older:
+                require_current(version,root)
             manifest = {"baseline_commit":baseline,"schema_version":version,"mode":"structured SQL export","assets":[]}
             for path in source_paths(db):
                 if version >= 23 and path == audit.HYMN_ASSET:
@@ -407,7 +423,12 @@ def export(master,dest,root):
                 for asset_path, raw in render_map_study(db.execute("SELECT kind,id,ordinal,payload FROM map_study").fetchall()).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
-            if version >= 31:
+            if version >= 30:
+                from fot_discipleship import render as render_discipleship, ASSET as discipleship_asset
+                raw = render_discipleship(db)
+                (stage/discipleship_asset).write_bytes(raw)
+                manifest["assets"].append({"path":discipleship_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 32:
                 from fot_jesus import render as render_jesus, ASSET as jesus_asset
                 raw = render_jesus(db)
                 (stage/jesus_asset).write_bytes(raw)
@@ -493,7 +514,7 @@ def verify_master_generated(database, generated):
         if version >= 14:
             from fot_lessons_v14 import render as render_lessons
             expected.update(render_lessons(db))
-        if version >= 31:
+        if version >= 32:
             from fot_jesus import render as render_jesus, ASSET as jesus_asset
             expected[jesus_asset] = render_jesus(db)
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
@@ -521,6 +542,7 @@ def main():
     e.add_argument("--database",type=Path,required=True)
     e.add_argument("--output",type=Path,required=True)
     e.add_argument("--root",type=Path,default=HERE.parent)
+    e.add_argument("--allow-older",action="store_true",help="rehearsal only: export a master older than the app")
     v = sub.add_parser("verify")
     authority = v.add_mutually_exclusive_group(required=True)
     authority.add_argument("--candidate",type=Path)
@@ -530,7 +552,7 @@ def main():
     if args.command=="migrate":
         migrate(args.candidate,args.output)
     elif args.command=="export":
-        export(args.database,args.output,args.root)
+        export(args.database,args.output,args.root,args.allow_older)
     else:
         if args.database:
             verify_master_generated(args.database,args.generated)

@@ -118,18 +118,24 @@ Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to 
 
 Brings the master level with the v197 timeline change that was made in `data/timeline.js`. It changes four rows in `dataset_record` and nothing else. After it, the semantic comparison finds no difference from the app.
 
-## Schemas v30 and v31 (Gospel chronology and the Jesus ministry lessons)
+## Schema v30 (New Believers course)
 
-Check and back up the master first. Then, one step at a time, each into a new file:
+    python tools/fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # New Believers discipleship course
 
-    python tools/fot_backup_master.py --master ../work/v29.sqlite --folder ../work/backups
-    python tools/fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # events 305-320, chronology, coastline
-    python tools/fot_updates.py --master ../work/v30.sqlite --output ../work/v31.sqlite   # the 52 lessons (new tables)
-    python tools/fot_master.py export --database ../work/v31.sqlite --output ../work/app
-    node tools/fot_semantic_parity.mjs ../work/app .
+Adds `discipleship_course` and `discipleship_step`; no existing table changes. Exports `data/discipleship.js`, which loads only on the Lessons pages. After v30 is released, change the course with a new schema step.
 
-Expected result of the last command: one line, `Missing from app: data/jesus-lessons.js`, and `1 differences`.
-That file is the new lessons. Any other difference means the export must not be used.
+## Schemas v31 and v32 (Gospel chronology and the Jesus ministry lessons)
 
-v31 holds the lesson drafts in `content-review/jesus-ministry-teaching-audit/lessons/`. To change a draft before
-v31 is applied to the master, edit it and run `python tools/fot_jesus.py generate`. After v31 is released, write a new step.
+The master does not hold these until v31 and v32 are applied. Run one command; it backs up the master first, applies
+whatever steps are missing (each into a new file), exports, and compares the export with the app:
+
+    python tools/fot_sync_master.py --master ../work/v29.sqlite --folder ../work/sync
+
+It never changes the master you give it. Use the new v32 file as the master only when it ends with `SAFE`.
+v31 adds events 305-320, the chronology and one repaired coastline list. v32 adds the 52 lessons in new tables.
+
+`export` refuses a master that is too old for the app, so an older master cannot remove the chronology, the course or
+the lessons.
+
+v32 holds the lesson drafts in `content-review/jesus-ministry-teaching-audit/lessons/`. To change a draft before
+v32 is applied to the master, edit it and run `python tools/fot_jesus.py generate`. After v32 is released, write a new step.

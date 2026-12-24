@@ -1,3 +1,26 @@
+# Jesus' Life and Earthly Ministry: 52 lessons - v207 (2026-12-24)
+
+The owner approved publishing the 52 lessons for online review. Merged with main `320b7fd` (New Believers, v206 layout).
+- Study > History and chronology > Jesus' Life and Ministry. They cover all 320 Gospel Chronology records; data loads only on use.
+- Schemas v31 (Gospel chronology) and v32 (lessons) follow main's v30. The authoritative master still needs them:
+  `python tools/fot_sync_master.py --master <file> --folder <new folder>` backs up, applies them and compares.
+- `export` refuses a master older than the app. Lesson drafts: `content-review/jesus-ministry-teaching-audit/`.
+- Open: map entries dated on the AD 30 scheme, and the wise men under Isaiah 60:3 in the prophecy chain.
+
+# New Believers panel without a border - v206 review (2026-12-24)
+
+Branch `claude/course-panel-border`, from main `dc7b10b` (v205). For owner review; do not merge or deploy without approval.
+- The course on Study > Lessons has no box or border and is laid out like the other sections. CSS only; no lesson or Scripture change.
+
+# New Believers discipleship course - v205 review (2026-12-24)
+
+Branch `claude/new-believers-discipleship`, with main `6d17060` (v204 Gospel chronology, owner approved) merged in. For owner review; do not merge or deploy without approval.
+- Study > Lessons starts with "New Believers — Growing in Christ": 14 steps that reuse existing lessons and theology studies. No lesson was changed and the count stays 129.
+- Schema v30 (`tools/fot_discipleship_v30.sql`) adds two tables; `data/discipleship.js` is the export, loaded only on Lessons.
+- Audit and open questions: `content-review/new-believers/AUDIT.md`.
+- Gospel chronology is unchanged: 320 records, 52 groups. Tithing and baptism wording: `content-review/new-believers/WORDING_REVIEW.md`.
+- Open: v204 is not in the SQLite master (see `FOT_MASTER_EXPORT.md`, Schema v30).
+
 # Bible map atlas - v192 review (2026-12-23)
 
 Branch `claude/fot-visual-audit`. For owner review; do not merge or deploy without approval.

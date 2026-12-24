@@ -23,6 +23,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'data/places.js',
   // v191 atlas map: drawn coastlines, rivers and heights.
   'data/atlas.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','js/atlas.js',
+  // v205 (owner request 2026-12-24, waiting for owner approval): the New Believers discipleship course, loaded only on use.
+  'data/discipleship.js','js/discipleship.js',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js',
   // v204 (owner approval 2026-12-24): Gospel chronology reading order and groups.

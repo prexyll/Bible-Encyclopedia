@@ -42,7 +42,7 @@ BASELINE_ASSETS = frozenset(
 # tables, so this first-stage build does not import them a second time.
 MASTER_GENERATED = frozenset(f"data/{name}.js" for name in (
     "atlas", "atlas-hills", "atlas-holy", "bc-ad-lessons", "bible-history-lessons", "calendar-lessons",
-    "church-history", "comparative-studies", "curriculum-lessons", "fot-daniel-lesson", "fot-gospel-five-things",
+    "church-history", "comparative-studies", "curriculum-lessons", "discipleship", "fot-daniel-lesson", "fot-gospel-five-things",
     "fot-gospel-roads", "fot-gospel-three-standards", "historical-studies", "jesus-lessons", "map-study", "map-wild",
     "visuals"))
 # JS-authored data added after the baseline that no master table holds yet. It is imported so nothing is lost.
