@@ -1,6 +1,6 @@
 # Audit: the Wedding at Cana lesson and the Bible's teaching on wine
 
-Baseline: `main` at 1219b2e (v207), plus the approved layout branch (v208) that is waiting to be merged.
+Baseline: `main` at 3a44f96 (v208).
 Nothing in the app, the lesson or the database has been changed.
 
 ## 1. The lesson as it stands (lesson 8, Gospel Chronology entries 22 and 23)
