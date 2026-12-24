@@ -1,10 +1,10 @@
-// Opens every Jesus ministry lesson from the file (no server) at phone, landscape and computer sizes.
+// Opens the lesson list in all five themes and every Jesus ministry lesson, from the file (no server), at phone, landscape, tablet and computer sizes.
 // Usage: node tests/jesus-lessons-browser.mjs [screenshot-folder]
 import assert from 'node:assert/strict';
 import { chromium, root, fileURL, launchOptions } from './browser-support.mjs';
 
 const shots = process.argv[2];
-const sizes = { phone: { width: 390, height: 844 }, landscape: { width: 844, height: 390 }, computer: { width: 1280, height: 800 } };
+const sizes = { phone: { width: 390, height: 844 }, landscape: { width: 844, height: 390 }, tablet: { width: 820, height: 1180 }, computer: { width: 1280, height: 800 } };
 const browser = await chromium.launch(launchOptions);
 const errors = [];
 const open = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); };
@@ -17,8 +17,29 @@ for (const [name, viewport] of Object.entries(sizes)) {
   await page.goto(fileURL(root));
   await page.locator('#view *').first().waitFor();
   await open(page, '#/study/lesson/jesus');
-  await page.locator('.lesson-index').waitFor();
-  assert.equal(await page.locator('.lesson-index a').count(), 52, name + ' index');
+  await page.locator('.jesus-list').waitFor();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.jesus-list h2')).borderBottomWidth === '2px'); // css/jesus.css is in
+  // One list: the eight periods of the Gospel chronology, lessons 1 to 52 in order, one full-width column.
+  for (const theme of ['olive', 'classic', 'navy', 'burgundy', 'white']) {
+    const list = await page.evaluate(theme => {
+      document.documentElement.dataset.theme = theme;
+      const rows = [...document.querySelectorAll('.jesus-list .rowb')], box = r => r.getBoundingClientRect(), color = e => getComputedStyle(e).color;
+      return { periods: [...document.querySelectorAll('.jesus-list h2')].map(h => h.textContent), numbers: rows.map(r => +r.querySelector('.jl-no').textContent.slice(0, -1)),
+        lefts: new Set(rows.map(r => Math.round(box(r).left))).size, widths: new Set(rows.map(r => Math.round(box(r).width))).size,
+        down: rows.every((r, i) => !i || box(r).top >= box(rows[i - 1]).bottom - 1), full: Math.round(box(rows[0]).width) >= Math.round(box(document.querySelector('.jesus-list')).width),
+        shortest: Math.min(...rows.map(r => box(r).height)), overflow: document.documentElement.scrollWidth - innerWidth,
+        readable: color(rows[0]) !== getComputedStyle(document.body).backgroundColor && color(document.querySelector('.jesus-list h2')) !== getComputedStyle(document.body).backgroundColor };
+    }, theme);
+    assert.equal(list.periods.length, 8, `${name} ${theme}: eight periods`);
+    assert.deepEqual(list.periods.map(p => +p.match(/^Period (\d) · /)[1]), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.deepEqual(list.numbers, Array.from({ length: 52 }, (_, i) => i + 1), `${name} ${theme}: lesson order`);
+    assert.ok(list.lefts === 1 && list.widths === 1 && list.down && list.full && list.readable, `${name} ${theme}: ${JSON.stringify(list)}`);
+    assert.ok(list.shortest >= 43.5 && list.overflow <= 1, `${name} ${theme}: ${JSON.stringify(list)}`);
+    if (shots) await page.screenshot({ path: `${shots}/list-${name}-${theme}.png` });
+  }
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'olive'; });
+  assert.equal(await page.locator('.jesus-list a').evaluateAll(a => a.every((x, i) => x.getAttribute('href') === '#/study/lesson/jesus-' + (i + 1))), true, name + ' links');
+  assert.equal(await page.locator('#view .crumbs, #view a[href="#/study"]').count() > 0, true, name + ' Back to Study');
   let verses = 0, slowest = 0;
   const wide = [];
   for (let n = 1; n <= 52; n++) {
@@ -57,7 +78,7 @@ for (let n = 1; n <= 52; n++) {
 }
 for (const [href] of links) {
   await open(page, '#/study/lesson/jesus'); // leave the map so the next one is drawn fresh
-  await page.locator('.lesson-index').waitFor();
+  await page.locator('.jesus-list').waitFor();
   await open(page, href);
   const id = href.split('/').pop();
   // The map chooses its event just after it appears, so wait for that rather than reading at once.

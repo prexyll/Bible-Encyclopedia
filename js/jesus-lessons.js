@@ -4,11 +4,14 @@ function viewJesusLessons(el, [id = '']) {
   loadStyle('jesus');
   const base = '#/study/lesson/jesus', number = +id.slice(6) || 0, item = JESUS_LESSONS.find(x => x.n === number);
   if (!item) {
-    const periods = [...new Set(JESUS_LESSONS.map(x => x.p))];
+    // One list in order. The periods and their 52 groups are those of the Gospel Chronology: one lesson for each group.
+    let done = 0;
     el.innerHTML = '<div class="page wide jesus-index">' + LessonView.crumb('#/study', 'Study') + '<h1>Jesus’ Life and Earthly Ministry</h1>'
-      + '<p class="lead">52 lessons in the order of the events, with the King James Bible and the Bible maps.</p><div class="section-grid lesson-index">'
-      + periods.map(p => LessonView.linkPanel(p, JESUS_LESSONS.filter(x => x.p === p).map(x => ({ href: base + '-' + x.n, label: x.n + '. ' + x.t })))).join('')
-      + '</div></div>';
+      + '<p class="lead">52 lessons in the order of the events, with the King James Bible and the Bible maps.</p><div class="jesus-list">'
+      + GOSPEL_CHRONOLOGY.periods.map(period => {
+        const rows = JESUS_LESSONS.slice(done, done += period.groups.length).map(x => `<li><a class="rowb" href="${base}-${x.n}"><span class="jl-no">${x.n}.</span><b>${esc(x.t)}</b><span class="jl-go" aria-hidden="true">›</span></a></li>`);
+        return `<section><h2>${esc(period.t.replace(/^(\d+)\.\s*/, 'Period $1 · '))}</h2><ul class="plain">${rows.join('')}</ul></section>`;
+      }).join('') + '</div></div>';
     return;
   }
   const inline = s => linkify(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
