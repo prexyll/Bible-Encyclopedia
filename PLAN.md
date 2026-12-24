@@ -1,3 +1,9 @@
+# Teaching Library in Presentation - v209 review (2026-12-24)
+
+Branch `claude/presentation-teaching-library`, with main v208 merged in. For owner review; do not merge or deploy without approval.
+- Presentation > Teaching Library replaces the Lessons selector, with the 52 Jesus Ministry lessons under Life of Christ.
+- After any teaching data change run `node tools/build-library.mjs`. Details and checks: `FOT_TEACHING_LIBRARY.md`.
+
 # Jesus lesson list in one column - v208 review (2026-12-24)
 
 Branch `claude/jesus-lesson-list-layout`, from main `1219b2e`. For owner review; do not merge or deploy without approval.
