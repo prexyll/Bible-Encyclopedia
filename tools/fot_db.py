@@ -38,6 +38,14 @@ BASELINE_ASSETS = frozenset(
     + ["data/strongs/find.js", "data/strongs/NOTICE.txt", "data/webster/index.js"]
     + [f"data/webster/{chunk}.js" for chunk in range(65)]
 )
+# Data files that a later master schema step writes (fot_master.export). The master holds them in its own
+# tables, so this first-stage build does not import them a second time.
+MASTER_GENERATED = frozenset(f"data/{name}.js" for name in (
+    "atlas", "atlas-hills", "atlas-holy", "bc-ad-lessons", "bible-history-lessons", "calendar-lessons",
+    "church-history", "comparative-studies", "curriculum-lessons", "fot-daniel-lesson", "fot-gospel-five-things",
+    "fot-gospel-roads", "fot-gospel-three-standards", "historical-studies", "map-study", "map-wild", "visuals"))
+# JS-authored data added after the baseline that no master table holds yet. It is imported so nothing is lost.
+LEGACY_ADDITIONS = frozenset({"data/gospel-chronology.js"})
 
 
 def require(condition, message):
@@ -69,7 +77,7 @@ def git(root, *args):
 def tracked(root):
     # Do not scan arbitrary private/untracked lesson folders or local DB files.
     paths = git(root, "ls-files", "-z", "--", "data", "db").decode("utf-8").split("\0")
-    return sorted(p for p in paths if p.startswith("data/") or
+    return sorted(p for p in paths if (p.startswith("data/") and p not in MASTER_GENERATED) or
                   (p.startswith("db/") and PurePosixPath(p).suffix in {".txt", ".csv", ".json"}))
 
 
@@ -157,7 +165,7 @@ def validate_generated_hymnal(db, header):
 def validate_inventory(db):
     """Accept the original inventory or its one reviewed metadata-only extension."""
     paths = [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser'")]
-    expected = BASELINE_ASSETS | ({HYMN_ASSET} if HYMN_ASSET in paths else set())
+    expected = BASELINE_ASSETS | ({HYMN_ASSET} if HYMN_ASSET in paths else set()) | (LEGACY_ADDITIONS & set(paths))
     require(len(BASELINE_ASSETS) == 441, "Internal baseline inventory error")
     require(len(paths) == len(expected) and set(paths) == expected,
             f"Published asset inventory mismatch: missing={sorted(expected-set(paths))}, extra={sorted(set(paths)-expected)}")
