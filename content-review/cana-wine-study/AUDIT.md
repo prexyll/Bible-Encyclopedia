@@ -80,7 +80,7 @@ These are interpretation, not statements of the text.
    reads first. It could instead be its own page with a button on lesson 8. It is about 2,200 words plus the
    passages, so in Presentation it would add many slides to lesson 8.
 
-## 7. Implementation (v209, on the review branch; not merged)
+## 7. Implementation (v209; merge approved by the owner)
 
 - Database step v33 (`tools/fot_wine_study_v33.sql`, generated from `STUDY.md` by `tools/fot_study.py`): three new
   tables; no existing table changes. `data/related-studies.js` is the export of those tables.

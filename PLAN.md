@@ -1,6 +1,6 @@
 # Jesus lesson list in one column - v208 review (2026-12-24)
 
-## v209: wine study beside lesson 8 (review branch `claude/cana-wine-study`; do not merge without owner approval)
+## v209: wine study beside lesson 8 (branch `claude/cana-wine-study`; owner approved the merge)
 
 - New page `#/study/lesson/wine`, linked from lesson 8 and back. Not one of the 52 lessons; no chronology change.
 - Also in search, the Lessons list and the Content Library (Presentation Control).

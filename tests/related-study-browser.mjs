@@ -62,8 +62,8 @@ for (const [name, viewport] of Object.entries(sizes)) {
     if (shots) { await page.evaluate(() => document.querySelector('#view').scrollTo(0, 0)); await page.screenshot({ path: `${shots}/study-${name}-${theme}.png` }); }
   }
   await page.evaluate(() => { document.documentElement.dataset.theme = 'olive'; });
-  // Back to the Wedding at Cana, from the top and from the end of the study.
-  const back = page.getByRole('link', { name: 'Back to the Wedding at Cana' });
+  // Back to The First Sign at Cana, from the top and from the end of the study.
+  const back = page.getByRole('link', { name: 'Back to The First Sign at Cana', exact: true });
   assert.equal(await back.count(), 2, name + ': two Back buttons');
   for (const which of [0, 1]) {
     await back.nth(which).click();

@@ -22,7 +22,7 @@ SQL_33 = HERE / 'fot_wine_study_v33.sql'
 ASSET = 'data/related-studies.js'
 # id, approved text, lesson it belongs to, lesson block the link follows, link wording, way back
 STUDIES = (('wine', ROOT / 'content-review' / 'cana-wine-study' / 'STUDY.md', 8, 7,
-            'Related Study: Wine in the Bible', 'the Wedding at Cana'),)
+            'Related Study: Wine in the Bible', 'The First Sign at Cana'),)
 
 SCHEMA_33 = """CREATE TABLE related_study (id TEXT PRIMARY KEY CHECK(id GLOB '[a-z]*'), title TEXT NOT NULL CHECK(length(title)>0), label TEXT NOT NULL CHECK(length(label)>0), back_label TEXT NOT NULL CHECK(length(back_label)>0), lesson_id INTEGER NOT NULL, after_block INTEGER NOT NULL, FOREIGN KEY(lesson_id,after_block) REFERENCES jesus_lesson_block(lesson_id,ordinal)) WITHOUT ROWID;
 CREATE TABLE related_study_block (study_id TEXT NOT NULL REFERENCES related_study(id), ordinal INTEGER NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('heading','text','list','table','passage','link')), level INTEGER NOT NULL, body TEXT NOT NULL CHECK(length(body)>0), PRIMARY KEY(study_id,ordinal)) WITHOUT ROWID;
