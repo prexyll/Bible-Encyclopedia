@@ -1,10 +1,11 @@
 # New Believers discipleship course - v205 review (2026-12-24)
 
-Branch `claude/new-believers-discipleship`, from main `e6af0eb` (v203). For owner review; do not merge or deploy without approval.
+Branch `claude/new-believers-discipleship`, with main `6d17060` (v204 Gospel chronology, owner approved) merged in. For owner review; do not merge or deploy without approval.
 - Study > Lessons starts with "New Believers — Growing in Christ": 14 steps that reuse existing lessons and theology studies. No lesson was changed and the count stays 129.
 - Schema v30 (`tools/fot_discipleship_v30.sql`) adds two tables; `data/discipleship.js` is the export, loaded only on Lessons.
 - Audit and open questions: `content-review/new-believers/AUDIT.md`.
-- The Gospel Chronology branches were not touched. Whichever branch merges second must raise the version again.
+- Gospel chronology is unchanged: 320 records, 52 groups. Tithing and baptism wording: `content-review/new-believers/WORDING_REVIEW.md`.
+- Open: v204 is not in the SQLite master (see `FOT_MASTER_EXPORT.md`, Schema v30).
 
 # Bible map atlas - v192 review (2026-12-23)
 

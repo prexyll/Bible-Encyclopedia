@@ -123,3 +123,8 @@ Brings the master level with the v197 timeline change that was made in `data/tim
     python fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # New Believers discipleship course
 
 Adds `discipleship_course` and `discipleship_step`; no existing table changes. Exports `data/discipleship.js`, which loads only on the Lessons pages. After v30 is released, change the course with a new schema step.
+
+**Warning (v204 Gospel chronology is not in the master).** The master still holds 304 Gospel harmony records and has no
+chronology data. Do not copy an exported `data/gospel-harmony.js` over the app: it would remove events 305-320.
+Also, `fot_db.py build` from the old baseline now stops at `GOSPEL_HARMONY: expected 320 records`. A later schema step
+should bring the v204 data into the master.

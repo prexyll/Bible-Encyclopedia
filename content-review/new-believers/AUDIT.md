@@ -1,7 +1,7 @@
 # New Believers — Growing in Christ: audit and course structure (v205 review)
 
-Branch `claude/new-believers-discipleship`, from main `e6af0eb` (v203). For owner review. Not merged, not deployed.
-Main has since moved to `6d17060` (Gospel chronology, v204, marked not approved), so this branch uses v205.
+Branch `claude/new-believers-discipleship`. For owner review. Not merged, not deployed.
+Main `6d17060` (Gospel chronology, v204, approved by the owner) is merged into this branch, which is v205.
 Audited: the 129 Bible lessons and the 285 theology studies.
 
 ## Audit: what already existed
@@ -36,6 +36,8 @@ No subject was wholly missing, so **no new numbered lesson was added**. The coun
 - Progress shows the position (step n of 14). The app does not save which steps a person has finished.
 
 ## For the owner to decide (existing wording was not changed)
+
+Recommended corrections for tithing and baptism are in `WORDING_REVIEW.md`.
 
 1. **Tithe.** Step 11 labels the tithe an interpretation. Lesson 72, shown on the same page, teaches it without that note,
    and Theology 152 (linked) says to begin with the tithe.
