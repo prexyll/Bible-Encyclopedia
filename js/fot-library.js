@@ -9,7 +9,7 @@ const FOTLibrary = (() => {
     lesson: ['Lesson'], theology: ['Theology'], disciple: ['Discipleship'], gospel: ['Gospel'], note: ['Note'], jesus: ['Jesus lesson'],
     chron: ['Chronology'], 'chron-event': ['Gospel event'], prophecy: ['Prophecy'], endtimes: ['Chart'],
     story: ['Story'], biblestory: ['Bible story'], disp: ['Dispensation'], stream: ['Timeline'], era: ['Timeline'], event: ['History'],
-    bh: ['History'], bcad: ['History'], study: ['History'], trail: ['History'], lines: ['History'],
+    bh: ['History'], bcad: ['History'], study: ['Study'], trail: ['History'], lines: ['History'],
     comparative: ['Comparison'], map: ['Map'], wild: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
     calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'],
   };
@@ -20,7 +20,7 @@ const FOTLibrary = (() => {
   const NEEDS = {
     lesson: ['curriculum', 'visuals'], daniel: ['visuals'], theology: ['theology', 'visuals'], comparative: ['comparative', 'visuals'], gospel: ['visuals'],
     note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
-    bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js'],
+    bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
   };
@@ -379,12 +379,18 @@ const FOTLibrary = (() => {
   history('bh', 'History of the Bible', () => typeof FOT_BIBLE_HISTORY_LESSONS === 'undefined' ? undefined : FOT_BIBLE_HISTORY_LESSONS);
   history('bcad', 'BC and AD', () => typeof FOT_BC_AD_LESSONS === 'undefined' ? undefined : FOT_BC_AD_LESSONS);
   const MODULES = { 11: 'Church history', 12: 'Missionary history', 13: 'Philippine church history' };
-  source('study', () => list(typeof FOT_HISTORICAL_STUDIES === 'undefined' ? undefined : FOT_HISTORICAL_STUDIES).map(x => entry('Church & World History', MODULES[x.module] || 'Studies', 'study:' + x.id, x.title, () => ({
+  // History studies, then the studies that go with one lesson (data/related-studies.js): both are numbered "study:…".
+  source('study', () => [...list(typeof FOT_HISTORICAL_STUDIES === 'undefined' ? undefined : FOT_HISTORICAL_STUDIES).map(x => entry('Church & World History', MODULES[x.module] || 'Studies', 'study:' + x.id, x.title, () => ({
     title: x.title, sections: [sec(x.title, [x.date_note, x.people].filter(Boolean).join('\n'), x.refs || []),
       ...x.sections.map(s => sec(s.heading, s.body)),
       ...(x.application ? [sec('Application', x.application)] : []),
       ...(x.sources?.length ? [sec('Sources', x.sources.map(s => [s.title, s.author].filter(Boolean).join(' — ') || String(s)).join('\n'))] : [])],
-  }), { refs: split(x.refs || []), keys: [x.category, ...x.sections.map(s => s.heading)] })));
+  }), { refs: split(x.refs || []), keys: [x.category, ...x.sections.map(s => s.heading)] })),
+    ...catalogued().filter(x => x.id.startsWith('study:')).map(x => {
+      const s = RELATED_STUDIES.find(y => 'study:' + y.id === x.id);
+      return entry('Lessons', 'Related studies', x.id, x.title, x.make,
+        { refs: s.blocks.filter(b => b[0] === 'passage').flatMap(b => split(b[2].split('|'))), keys: [s.label, ...s.blocks.filter(b => b[0] === 'heading').map(b => plain(b[2]))] });
+    })]);
 
   // ---------- Bible maps ----------
   const HOW_SURE = { sure: 'Known place', likely: 'Likely place', debated: 'Uncertain', region: 'Wide area' };
