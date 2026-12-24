@@ -1345,8 +1345,8 @@ Generated for the Jesus Ministry teaching audit (baseline: main, v204). **Propos
 |---|---|---|---|
 | Direct fulfillment | Psalm 22:18 | John 19:24 | Garments parted. |
 | Direct fulfillment | Isaiah 53:12 | Mark 15:28 | Numbered with the transgressors. |
-| Direct fulfillment | Psalm 69:21 | John 19:28-30 | Vinegar; John does not name the psalm. |
-| Direct fulfillment | Exodus 12:46 | John 19:36 | Not a bone broken (also Psalm 34:20). |
+| Direct fulfillment | Psalm 69:21 | John 19:28-30 | Vinegar; John does not name the psalm. John says Scripture was fulfilled; he does not name the passage. |
+| Direct fulfillment | Exodus 12:46 | John 19:36 | Not a bone broken (also Psalm 34:20). John says Scripture was fulfilled; he does not name the passage. |
 | Direct fulfillment | Zechariah 12:10 | John 19:37 | Look on him whom they pierced. |
 | Prophetic connection | Psalm 22:1 | — | Jesus takes its first words. |
 | Prophetic connection | Psalm 31:5 | — | Into thine hand I commit my spirit. |
