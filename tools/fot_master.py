@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 30), "Expected FOT schema-v2 through v29 master")
+    audit.require(version in range(2, 31), "Expected FOT schema-v2 through v30 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -97,6 +97,9 @@ def validate(db, baseline=False):
     if version >= 27:
         from fot_visuals import validate as validate_visuals
         validate_visuals(db)
+    if version >= 30:
+        from fot_discipleship import validate as validate_discipleship
+        validate_discipleship(db)
     if version >= 23:
         from fot_english_hymnal import validate as validate_hymnal
         validate_hymnal(db)
@@ -404,6 +407,11 @@ def export(master,dest,root):
                 for asset_path, raw in render_map_study(db.execute("SELECT kind,id,ordinal,payload FROM map_study").fetchall()).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 30:
+                from fot_discipleship import render as render_discipleship, ASSET as discipleship_asset
+                raw = render_discipleship(db)
+                (stage/discipleship_asset).write_bytes(raw)
+                manifest["assets"].append({"path":discipleship_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.

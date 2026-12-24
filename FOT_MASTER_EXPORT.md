@@ -117,3 +117,9 @@ Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to 
     python fot_updates.py --master ../work/v28.sqlite --output ../work/v29.sqlite   # four Unseen world timeline rows
 
 Brings the master level with the v197 timeline change that was made in `data/timeline.js`. It changes four rows in `dataset_record` and nothing else. After it, the semantic comparison finds no difference from the app.
+
+## Schema v30 (v205 review)
+
+    python fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # New Believers discipleship course
+
+Adds `discipleship_course` and `discipleship_step`; no existing table changes. Exports `data/discipleship.js`, which loads only on the Lessons pages. After v30 is released, change the course with a new schema step.
