@@ -23,7 +23,7 @@ The shepherds came on the night of the birth, to a manger.
 
 ## 3. Under the law
 ::passage Luke 2:21-38
-On the eighth day He was circumcised and named Jesus. After the days of purification they brought Him to the temple. Their offering, two birds, was the one the law allowed to those who could not afford a lamb (Leviticus 12:8). He was "made under the law" and came into a poor home.
+On the eighth day He was circumcised and named Jesus. After the days of purification they brought Him to the temple. Their offering, two birds, was the one the law allowed to those who could not afford a lamb (Leviticus 12:8). He was "made under the law" (Galatians 4:4) and came into a poor home.
 
 Two aged believers were waiting. Simeon had been told that he would not die before he saw the Lord's Christ. Holding the child, he praised God for His salvation, "a light to lighten the Gentiles, and the glory of thy people Israel". He also warned Mary that the child would be spoken against and that a sword would pierce her own soul. Anna, a widow who served God with fasting and prayer, spoke of Him to all who looked for redemption.
 

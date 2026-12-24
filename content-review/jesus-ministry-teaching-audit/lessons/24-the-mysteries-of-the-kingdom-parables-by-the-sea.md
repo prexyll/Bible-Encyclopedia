@@ -75,4 +75,4 @@ No map is proposed: the place is only "by the sea side".
 
 ## What comes next
 
-That evening He said, "Let us pass over unto the other side."
+That evening He said, "Let us pass over unto the other side" (Mark 4:35).
