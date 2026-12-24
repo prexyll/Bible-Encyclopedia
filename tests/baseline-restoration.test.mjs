@@ -28,7 +28,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
   'js/scenes.js',
   // v204 (owner approval 2026-12-24): Gospel chronology reading order and groups.
-  'data/gospel-chronology.js'];
+  'data/gospel-chronology.js',
+  // v207 (owner request 2026-12-24, waiting for owner approval): the Presentation Teaching Library.
+  'js/fot-library.js','js/fot-library-art.js','js/fot-library-view.js','data/teaching-library.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());

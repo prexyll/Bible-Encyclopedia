@@ -114,15 +114,41 @@ const FOTContent = (() => {
     return { number: String(record.number), title: record.title, parts };
   }
 
+  // Splits long teaching at the ends of sentences, so a slide does not break off in the middle of a thought.
+  function prose(text, chars = FOTSlides.CHARS, lines = FOTSlides.LINES) {
+    const pages = [];
+    let page = [], used = 0;
+    const flush = () => { if (page.length) pages.push(page.join('\n')); page = []; used = 0; };
+    const need = x => Math.max(1, Math.ceil(x.length / chars));
+    for (const paragraph of String(text ?? '').split('\n')) {
+      let line = '';
+      const sentences = paragraph.match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|$)|[.!?]+/g) || [paragraph];
+      for (const sentence of sentences.map(x => x.trim()).filter(Boolean)) {
+        const joined = line ? line + ' ' + sentence : sentence;
+        if (used + need(joined) <= lines) { line = joined; continue; }
+        if (line) { page.push(line); used += need(line); line = ''; }
+        if (used + need(sentence) <= lines) { line = sentence; continue; }
+        flush();
+        if (need(sentence) <= lines) { line = sentence; continue; }
+        const parts = FOTSlides.paginate(sentence, { chars, lines });
+        parts.slice(0, -1).forEach(part => pages.push(part));
+        line = parts[parts.length - 1] || '';
+      }
+      if (line) { page.push(line); used += need(line); }
+    }
+    flush();
+    return pages;
+  }
+
   // ---------- translated text ----------
   async function translated(source, lang, from, statuses) {
     const r = await FOTTranslate.translate(source, lang, from);
     statuses.push(r.status);
     return r;
   }
-  function textSlides(heading, result, lang, source, footer) {
+  function textSlides(heading, result, lang, source, footer, pages = FOTSlides.paginate) {
     const shown = result.body.status === 'unavailable' || result.body.status === 'original' ? source.from : lang;
-    return FOTSlides.paginate(result.body.text).map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
+    return pages(result.body.text).map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
   }
 
   // The drawing uses the operator's colour theme on the live screen too.
@@ -131,9 +157,23 @@ const FOTContent = (() => {
     const css = getComputedStyle(document.documentElement);
     return Object.fromEntries(['bg', 'panel', 'p2', 'ink', 'mut', 'gold', 'line'].map(k => [k, css.getPropertyValue('--' + k).trim()]));
   }
-  // Six table rows to a slide; the first row is the heading and repeats.
-  const tableSlides = (heading, [head, ...rows], footer) => Array.from({ length: Math.ceil(rows.length / 6) }, (_, i) =>
-    ({ kind: 'table', heading, rows: [head, ...rows.slice(i * 6, i * 6 + 6)], footer, lang: 'en' }));
+  // At most six table rows to a slide, fewer when they are tall; the first row is the heading and repeats.
+  function tableSlides(heading, [head, ...rows], footer) {
+    const each = 1150 / Math.max(1, head.length) / 16;
+    const lines = row => Math.max(1, ...row.map(cell => Math.ceil(String(cell ?? '').length / each)));
+    const out = [];
+    let batch = [], used = 0;
+    const flush = () => { if (batch.length) out.push({ kind: 'table', heading, rows: [head, ...batch], footer, lang: 'en' }); batch = []; used = 0; };
+    for (const [i, row] of rows.entries()) {
+      const tall = lines(row) * 40 + 20;
+      // A seventh row joins the slide when it is the last one and there is room, rather than standing alone.
+      const last = i === rows.length - 1 && batch.length === 6;
+      if ((batch.length === 6 && !last) || (batch.length && used + tall > 460)) flush();
+      batch.push(row); used += tall;
+    }
+    flush();
+    return out;
+  }
 
   // request: {type, ...source reference}. ctx: {hymn(collection,number), media(id)}
   // A background choice {id, mediaId?, overlay?} becomes what the renderer draws. Photos stay on this computer.
@@ -150,23 +190,30 @@ const FOTContent = (() => {
     // A chosen edition is used as it is; otherwise the language picks one. Scripture is never translated.
     if (request.type === 'bible') slides = await scripture(request.ref, Object.keys(EDITION).find(k => EDITION[k] === request.edition) || lang, request.verses);
     else if (request.type === 'lesson') {
-      const entry = lesson(request.id);
-      if (!entry) throw Error('This lesson is no longer available.');
-      const doc = entry.make();
-      const title = await translated(doc.title, lang, 'en', statuses);
-      slides.push({ kind: 'title', heading: title.text, body: '', lang, source: doc.title, from: 'en', status: title.status });
+      // The Teaching Library loads what the item needs, then gives its sections. Without it, lessons still work.
+      const doc = typeof FOTLibrary !== 'undefined' ? await FOTLibrary.doc(request.id) : lesson(request.id)?.make();
+      if (!doc) throw Error('This lesson is no longer available.');
+      // A title the app's own data already has in this language is used as it is.
+      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses);
+      const title = await words(doc.title, doc.own);
+      slides.push({ kind: 'title', heading: title.text, body: doc.credit || '', lang, source: doc.title, from: 'en', status: title.status });
       const chosen = request.sections ? doc.sections.filter((_, i) => request.sections.includes(i)) : doc.sections;
       if (!chosen.length) throw Error('Select at least one lesson section.');
+      const footer = doc.credit ? `${title.text} · ${doc.credit}` : title.text;
+      const pages = doc.library && !/^(lesson|theology|comparative|gospel|note|daniel)\b/.test(request.id) ? prose : undefined;
       for (const s of chosen) {
         if (s.visual) { slides.push({ kind: 'visual', heading: '', visual: s.visual, colors: themeColors(), footer: title.text, lang: 'en' }); continue; }
-        const heading = await translated(s.heading, lang, 'en', statuses);
+        const heading = await words(s.heading, s.own);
+        // The title is not repeated under a drawing that already carries it as its heading.
+        if (s.art) { slides.push({ kind: 'art', heading: heading.text, art: s.art, ...(s.step ? { step: s.step } : {}), colors: themeColors(), footer: heading.text === title.text && !doc.credit ? '' : footer, lang: 'en' }); continue; }
         // In English a table is shown as a table; other languages keep the translated lines.
-        const table = lang === 'en' && s.rows, words = table ? s.intro : s.text;
-        if (words) slides.push(...textSlides(heading, { body: await translated(words, lang, 'en', statuses) }, lang, { body: words, from: 'en' }, title.text));
-        if (table) slides.push(...tableSlides(heading.text, s.rows, title.text));
-        for (const text of s.refs) {
-          const ref = parseRef(text);
-          if (ref?.b && ref.c) slides.push(...await scripture(ref, lang));
+        // The library's own tables are names, dates and verses, so they stay tables and are labelled English.
+        const table = s.rows && (lang === 'en' || s.table), text = table ? s.intro : s.text;
+        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses) }, lang, { body: text, from: 'en' }, title.text, pages));
+        if (table) { slides.push(...tableSlides(heading.text, s.rows, title.text)); if (lang !== 'en') statuses.push('unavailable'); }
+        for (const ref of s.refs) {
+          const found = parseRef(ref);
+          if (found?.b && found.c) slides.push(...await scripture(found, lang));
         }
       }
     } else if (request.type === 'text' && request.slides) {
@@ -204,6 +251,6 @@ const FOTContent = (() => {
     }
     return { slides, status: FOTTranslate.worst(statuses), warning };
   }
-  return Object.freeze({ catalog, lesson, scripture, hymnSlides, hymnParts, privateHymn, background, build, EDITION });
+  return Object.freeze({ catalog, lesson, scripture, hymnSlides, hymnParts, privateHymn, background, build, prose, tableSlides, EDITION });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTContent;

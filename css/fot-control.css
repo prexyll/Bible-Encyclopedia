@@ -46,6 +46,21 @@ body[data-view=control] #view{overflow:hidden}
 .fot-tabs button{white-space:nowrap}
 .fot-library-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:auto}
 .fot-library-body:is([data-tab=lesson],[data-tab=hymn]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+/* Teaching Library: the list is wider than the section list, and its rows are one line each. */
+.fot-library-body[data-tab=lesson]{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.fot-row.fot-lib-filters{flex-wrap:wrap}.fot-row.fot-lib-filters>.fot-lib-search{flex:2 1 190px;border-color:var(--gold)}.fot-row.fot-lib-filters>select{flex:1 1 110px;width:0}
+.fot-library-body .fot-results{gap:2px}
+.fot-cc .fot-lib-list .fot-result{display:flex;align-items:baseline;gap:8px;padding:2px 8px;width:100%;min-width:0}
+.fot-result b{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.fot-result small{flex:0 1 auto;min-width:0;max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.75;font-size:.8em}
+.fot-kind{flex:none;border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:.75em;white-space:nowrap}
+.fot-cc .fot-lib-list .fot-result[aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.fot-cc .fot-lib-list .fot-result.fot-active{background:var(--bg);border-color:var(--gold)}
+.fot-lib-pager>.fot-hint{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fot-cc .fot-lib-pager button{padding-block:1px}
+.fot-lib-head{display:flex;align-items:baseline;gap:7px}.fot-lib-head b{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fot-library-body>.fot-column.fot-lib-list{overflow:hidden}
+.fot-lib-chosen .fot-sections{flex:1;min-height:70px}
 .fot-column{display:flex;flex-direction:column;gap:6px;min-height:0}
 .fot-library-body>.fot-column:last-child,.fot-sections,.fot-results,.fot-verses{overflow:auto;min-height:0}
 .fot-results{flex:1;display:flex;flex-direction:column;gap:3px}
@@ -78,6 +93,14 @@ body[data-view=control] #view{overflow:hidden}
   .fot-frame{flex:none;aspect-ratio:16/9}
   .fot-library{height:70vh}.fot-schedule{height:60vh}
   .fot-library-body:is([data-tab=lesson],[data-tab=hymn]){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  /* Phones: a taller library, finger-sized rows, and the title above its type. */
+  .fot-library:has([data-tab=lesson]){height:auto}
+  .fot-library-body[data-tab=lesson]{display:flex;flex-direction:column;overflow:visible}
+  .fot-library-body[data-tab=lesson]>.fot-lib-list{height:70vh;flex:none}
+  .fot-library-body[data-tab=lesson]>.fot-lib-chosen{max-height:60vh;flex:none}
+  .fot-cc .fot-lib-list .fot-result{flex-wrap:wrap;min-height:40px;align-content:center;row-gap:0}
+  .fot-result b{flex-basis:100%;white-space:normal}.fot-result small{max-width:70%}
+  .fot-row.fot-lib-filters>.fot-lib-search{flex-basis:100%}
 }
 .fot-live-panel>.fot-row>input{min-width:140px}
 .fot-cc input.fot-bible-search{flex:none;width:100%;border-color:var(--gold)}

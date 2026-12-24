@@ -126,6 +126,14 @@ const FOTSlides = (() => {
       });
       return body;
     }
+    // Nothing on a drawing is clickable for the congregation, and nothing in it may run.
+    function safe(holder, step) {
+      holder.querySelectorAll?.('a').forEach(a => a.replaceWith(...a.childNodes));
+      holder.querySelectorAll?.('script,foreignObject,iframe').forEach(n => n.remove());
+      holder.querySelectorAll?.('*').forEach(n => { for (const name of n.getAttributeNames()) if (name.startsWith('on')) n.removeAttribute(name); });
+      // A prophecy drawing shown step by step: later parts are hidden and earlier ones are faded.
+      if (step) holder.querySelectorAll?.('.part').forEach(g => { const at = Number(g.getAttribute('data-p')); g.style.opacity = at > step ? '0' : at < step ? '.5' : '1'; });
+    }
     function draw(slide, standby) {
       release(); main.replaceChildren(); main.className = 'fot-main';
       paint((standby || slide)?.background);
@@ -138,13 +146,24 @@ const FOTSlides = (() => {
       if (!slide) return;
       main.classList.add('fot-kind-' + slide.kind);
       main.lang = slide.lang === 'tl' ? 'fil' : slide.lang || 'en';
-      main.translate = !(slide.kind === 'scripture' || slide.kind === 'hymn' || slide.kind === 'visual');
+      main.translate = !(slide.kind === 'scripture' || slide.kind === 'hymn' || slide.kind === 'visual' || slide.kind === 'art');
       if (slide.kind === 'visual') {
         const holder = el('div', 'fot-visual-slide');
         for (const [name, value] of Object.entries(slide.colors || {})) if (/^#[0-9a-f]{3,8}$/i.test(value)) holder.style.setProperty('--' + name, value);
         holder.innerHTML = typeof FOTVisuals === 'undefined' ? '' : FOTVisuals.svg(slide.visual);
-        holder.querySelectorAll?.('a').forEach(a => a.replaceWith(...a.childNodes)); // nothing is clickable for the congregation
+        safe(holder);
         main.append(holder); return;
+      }
+      // A map or chart made by the app (js/fot-library-art.js) or one of its own drawings.
+      if (slide.kind === 'art') {
+        if (slide.heading) main.append(el('h2', 'fot-heading', slide.heading));
+        const holder = el('div', 'fot-art');
+        for (const [name, value] of Object.entries(slide.colors || {})) if (/^#[0-9a-f]{3,8}$/i.test(value)) holder.style.setProperty('--' + name, value);
+        holder.innerHTML = typeof slide.art === 'string' && slide.art.startsWith('<svg') ? slide.art : '';
+        safe(holder, slide.step);
+        main.append(holder);
+        if (slide.footer) main.append(el('p', 'fot-footer', slide.footer));
+        return;
       }
       if (slide.kind === 'photo') { const img = el('img', 'fot-media-fill'); img.src = source(slide); img.alt = slide.heading || ''; main.append(img); return; }
       if (slide.kind === 'video' || slide.kind === 'audio') {

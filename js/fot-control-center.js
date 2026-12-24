@@ -240,7 +240,9 @@ function viewFOTControlCenter(target) {
     list.replaceChildren(...items.map((item, i) => {
       const li = el('li'); if (item.id === editing) li.className = 'fot-editing';
       const open = button('', () => select(item), 'fot-item');
-      open.append(el('b', '', itemName(item)), el('small', '', `${TYPE[item.type]} · ${item.data?.edition || item.language.toUpperCase()}`));
+      // A library item says what it is: Lesson, Theology, Map, Chart and so on.
+      const kind = item.type === 'lesson' && item.data && typeof FOTLibrary !== 'undefined' ? FOTLibrary.label(item.data.id) : TYPE[item.type];
+      open.append(el('b', '', itemName(item)), el('small', '', `${kind} · ${item.data?.edition || item.language.toUpperCase()}`));
       const up = button('↑', () => FOTShow.move(i, i - 1)), down = button('↓', () => FOTShow.move(i, i + 1));
       up.title = 'Move up'; down.title = 'Move down'; up.disabled = i === 0; down.disabled = i === items.length - 1;
       const edit = button('Edit', () => editItem(item));
@@ -361,7 +363,7 @@ function viewFOTControlCenter(target) {
   tabs.setAttribute('role', 'tablist');
   libraryHead.append(tabs); libraryBox.append(body);
   let tab = FOTControlMemory.tab;
-  const TABS = [['bible', 'Bible'], ['hymn', 'Hymnal'], ['lesson', 'Lessons'], ['text', 'Text'], ['photo', 'Photos'], ['media', 'Videos & Media']];
+  const TABS = [['bible', 'Bible'], ['hymn', 'Hymnal'], ['lesson', 'Teaching Library'], ['text', 'Text'], ['photo', 'Photos'], ['media', 'Videos & Media']];
   for (const [key, label] of TABS) {
     const b = button(label, () => { stopEditing(); setTab(key); }); b.dataset.tab = key; b.setAttribute('role', 'tab');
     tabs.append(b);
@@ -517,41 +519,9 @@ function viewFOTControlCenter(target) {
     load(before ? { verses: before } : data || picked.c2 ? {} : null, data ? data.ref : current(), data ? preview?.index || 0 : 0);
   }
 
-  // Lessons: one searchable list for every lesson type, with a section checklist.
+  // The Teaching Library (js/fot-library-view.js): every teaching item, searched and paged.
   function lessonTab(data) {
-    const all = FOTContent.catalog();
-    const groups = [...new Set(all.map(x => x.group))];
-    const group = choose('Lesson type', [['', 'All lesson types'], ...groups.map(g => [g, g])], data ? FOTContent.lesson(data.id)?.group : FOTControlMemory.group || '');
-    const search = field('input', 'Search lessons', { type: 'search', value: data ? '' : FOTControlMemory.lessonSearch || '' });
-    const results = el('div', 'fot-results'), sections = el('div', 'fot-sections');
-    const filter = () => {
-      FOTControlMemory.group = group.value; FOTControlMemory.lessonSearch = search.value;
-      const q = search.value.trim().toLowerCase();
-      const matches = all.filter(x => (!group.value || x.group === group.value) && (!q || x.title.toLowerCase().includes(q)));
-      results.replaceChildren(el('p', 'fot-hint', `${matches.length} lessons${matches.length > 150 ? ', first 150 shown' : ''}`),
-        ...matches.slice(0, 150).map(entry => { const b = button(entry.title, () => open(entry, null, b), 'fot-result'); b.dataset.id = entry.id; return b; }));
-    };
-    function open(entry, chosen, clicked) {
-      for (const b of results.querySelectorAll('.fot-result')) b.setAttribute('aria-pressed', String(b === clicked || b.dataset.id === entry.id));
-      FOTControlMemory.lesson = entry.id;
-      const doc = entry.make(), boxes = [];
-      const apply = () => {
-        const list = boxes.map((b, i) => b.checked ? i : -1).filter(i => i >= 0);
-        show({ type: 'lesson', id: entry.id, ...(list.length === boxes.length ? {} : { sections: list }) }, doc.title);
-      };
-      const toggle = on => { boxes.forEach(b => { b.checked = on; }); apply(); };
-      sections.replaceChildren(row(button('All sections', () => toggle(true)), button('None', () => toggle(false))), ...doc.sections.map((s, i) => {
-        const label = el('label'), check = el('input'); check.type = 'checkbox'; check.checked = !chosen || chosen.includes(i);
-        check.onchange = apply; boxes.push(check); label.append(check, el('span', '', s.heading)); return label;
-      }));
-      apply();
-    }
-    search.oninput = filter; group.onchange = filter;
-    const left = el('div', 'fot-column'); left.append(row(group, search), results);
-    body.append(left, sections);
-    filter();
-    const again = data ? FOTContent.lesson(data.id) : null;
-    if (again) open(again, data.sections);
+    FOTLibraryView.mount(body, { data, memory: FOTControlMemory, show, say, lang: () => lang.value });
   }
 
   // Word and Excel slides. The reader is loaded only when one of these buttons is used.
@@ -704,6 +674,7 @@ function viewFOTControlCenter(target) {
       if (tab !== 'bible') show(request, title, { index: preview.index });
     }
     if (tab === 'bible') renderTab(preview?.request.type === 'bible' ? preview.request : undefined);
+    if (tab === 'lesson') renderTab();
     if (tab === 'hymn') { if (lang.value !== 'tl') hymnState.filter = lang.value; renderTab(); }
   };
   const keys = e => {

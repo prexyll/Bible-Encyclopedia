@@ -56,10 +56,14 @@ try {
   await run(`await until(() => preview().includes('John 3:16'))`);
   const logo = await run(`return live()`);
 
-  // Lessons: every group previews; language switching never touches Live.
-  await run(`q('.fot-tabs [data-tab=lesson]').click(); q('.fot-result').click(); await until(() => preview().includes('Why We Can Trust'))`);
-  const groups = await run(`const s=q('.fot-library-body select'); const seen=[]; for (const o of [...s.options].slice(1)) { set(s,o.value,'change'); const r=q('.fot-result'); const name=r.textContent.replace(/^\\d+\\. /,'').split(' · ')[0].slice(0,12); r.click(); await until(() => preview().includes(name)); seen.push(o.value) } set(s,'','change'); q('.fot-result').click(); await wait(300); return seen`);
-  assert.deepEqual(groups.sort(), ['Bible Notes', 'Bible lessons', 'Comparative Religion', 'Gospel Sharing', 'Theology']);
+  // Teaching Library: every category previews; choosing and switching language never touch Live.
+  await run(`q('.fot-tabs [data-tab=lesson]').click(); await until(() => q('.fot-lib-list .fot-result'))`);
+  await run(`set(q('.fot-lib-search'),'why we can trust'); await wait(300); q('.fot-result[data-id="lesson:1"]').click(); await until(() => preview().includes('Why We Can Trust')); set(q('.fot-lib-search'),''); await wait(300)`);
+  const library = await run(`return [FOT_LIBRARY.items.length, document.querySelectorAll('.fot-lib-list .fot-result').length]`);
+  assert.ok(library[0] > 1500 && library[1] === 30, 'the whole library, 30 rows at a time: ' + library);
+  const categories = await run(`const s=q('select[aria-label="Category"]'); const seen=[]; for (const o of [...s.options].slice(1)) { set(s,o.value,'change'); await wait(100); const r=q('.fot-lib-list .fot-result'); const id=r.dataset.id; r.click(); await until(() => q('.fot-lib-list .fot-result[data-id="'+id+'"][aria-selected=true]') && q('.fot-lib-head') && q('.fot-sections input') && !q('.fot-go').disabled); seen.push(o.text.replace(/ \\(\\d+\\)$/,'')) } set(s,s.options[0].value,'change'); return seen`);
+  assert.deepEqual(categories, await run(`return [...FOTLibrary.CATEGORIES]`), 'every category previews');
+  await run(`set(q('.fot-lib-search'),'why we can trust'); await wait(300); q('.fot-result[data-id="lesson:1"]').click(); await until(() => preview().includes('Why We Can Trust'))`);
   await run(`btn('Add to Schedule').click()`);
   for (const lang of ['tl', 'ceb', 'en']) await run(`set(q('.fot-lang select'),'${lang}','change'); await wait(500); if (!preview()) throw Error('lesson preview lost')`);
   assert.equal(await run(`return live()`), logo, 'selecting and switching language left Live alone');
