@@ -29,3 +29,23 @@ body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{
  box-shadow:0 4px 12px #0003;line-height:1.2;
 }
 @media(max-width:700px){body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{top:-12px;padding:12px 42px 12px 8px}}
+
+/* Chronology periods, groups and the reason each event sits where it does. */
+.gospel-period>h2{margin:28px 0 6px;color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:4px}
+.gospel-group>h3{margin:20px 0 4px}
+.gospel-setting{color:var(--mut);margin:0 0 6px;font-size:.95em}
+.gospel-period,.gospel-group{scroll-margin-top:90px}
+.gospel-why{font-size:.93em;color:var(--mut)}
+.gospel-badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:4px;font-size:.82em;color:var(--ink);background:var(--p2);white-space:nowrap}
+.gospel-c-S{border-color:var(--gold)}
+.gospel-c-U{border:1px dashed var(--gold)}
+.gospel-also{color:var(--mut);font-size:.85em}
+.gospel-marker{border:1px dashed var(--line);border-radius:8px;padding:2px 14px;margin:10px 0;color:var(--mut);font-size:.93em}
+.gospel-goto{font:inherit;background:none;border:0;padding:2px 4px;color:var(--gold);text-decoration:underline;cursor:pointer}
+.gospel-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.gospel-tools select{font:inherit;max-width:100%;padding:8px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.gospel-periods{flex-wrap:wrap;gap:6px}
+.gospel-step{color:var(--mut);font-size:.9em}
+.gospel-notes{padding-left:1.1em}
+.gospel-notes li{margin:4px 0}
+body.teaching.gospel-detail-open #pbody h3{font-size:1.05em}
