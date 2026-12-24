@@ -3,7 +3,9 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 const [exported, app = '.'] = process.argv.slice(2);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-const list = root => walk(path.join(root, 'data')).map(f => path.relative(root, f).split(path.sep).join('/')).sort();
+// Built from the other data files by tools/build-library.mjs, so the master does not export it.
+const DERIVED = ['data/teaching-library.js'];
+const list = root => walk(path.join(root, 'data')).map(f => path.relative(root, f).split(path.sep).join('/')).filter(f => !DERIVED.includes(f)).sort();
 // Object key order is not content; array order is.
 const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v === undefined ? '~undefined' : v;
 function decode(root, file) {

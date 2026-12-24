@@ -47,6 +47,6 @@ jobs:
           PY
       - name: Verify v2-generated browser content remains unchanged
         run: |
-          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app
+          python tools/fot_master.py export --database work/fot-master.sqlite --output work/fot-generated-app --allow-older
           python tools/fot_master.py verify --candidate work/fot-audit.sqlite --generated work/fot-generated-app
           node --test tests/speed.test.mjs

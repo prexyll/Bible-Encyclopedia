@@ -6,7 +6,7 @@ const FOTLibrary = (() => {
     'Bible Story', 'Church & World History', 'Comparative Religion', 'Bible Maps', 'Books & Words', 'Calendar & Reading', 'Drawings & Charts'];
   // The kind is the first part of an item's number: "theology:4" → "theology". Saved schedules use these numbers.
   const KINDS = {
-    lesson: ['Lesson'], theology: ['Theology'], disciple: ['Discipleship'], gospel: ['Gospel'], note: ['Note'],
+    lesson: ['Lesson'], theology: ['Theology'], disciple: ['Discipleship'], gospel: ['Gospel'], note: ['Note'], jesus: ['Jesus lesson'],
     chron: ['Chronology'], 'chron-event': ['Gospel event'], prophecy: ['Prophecy'], endtimes: ['Chart'],
     story: ['Story'], biblestory: ['Bible story'], disp: ['Dispensation'], stream: ['Timeline'], era: ['Timeline'], event: ['History'],
     bh: ['History'], bcad: ['History'], study: ['History'], trail: ['History'], lines: ['History'],
@@ -19,7 +19,7 @@ const FOTLibrary = (() => {
   // What each kind needs before it can be built: a group of js/core.js, or one data file.
   const NEEDS = {
     lesson: ['curriculum', 'visuals'], daniel: ['visuals'], theology: ['theology', 'visuals'], comparative: ['comparative', 'visuals'], gospel: ['visuals'],
-    note: ['data/passage-notes.js'], disciple: ['data/discipleship.js', 'curriculum', 'theology'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
+    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
@@ -115,6 +115,67 @@ const FOTLibrary = (() => {
       ...(s.next ? [sec('Next step', s.next)] : []),
     ] };
   }, { refs: [s.main, ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
+
+  // ---------- Jesus' Life and Ministry: 52 lessons (data/jesus-lessons.js, the same text as the Study pages) ----------
+  const plain = s => String(s).replace(/\*\*(.+?)\*\*/g, '$1');
+  // Headings every lesson has would make a search find all 52, so they are not search words.
+  const SAME_HEADING = /^(before you begin|what it means|maps|written beforehand|whole-bible connections|unresolved or interpreted points)$/i;
+  const passagesOf = item => item.blocks.filter(b => b[0] === 'passage').flatMap(b => split(b[2].split('|')));
+  // One section for each heading; its parts keep the lesson's own order of Scripture, words, tables and maps.
+  function jesusSections(item) {
+    const out = [];
+    let at = null, sub = '';
+    const part = more => {
+      if (!at) out.push(at = { heading: item.t, text: '', refs: [], parts: [] });
+      at.parts.push({ ...(sub ? { heading: sub } : {}), text: '', refs: [], ...more });
+    };
+    const words = text => {
+      const last = at?.parts[at.parts.length - 1];
+      if (last?.words && (last.heading || '') === sub) last.text += '\n' + text; else part({ text, words: true });
+    };
+    for (const [kind, level, body] of item.blocks) {
+      if (kind === 'heading' && level < 3) { out.push(at = { heading: plain(body), text: '', refs: [], parts: [] }); sub = ''; }
+      else if (kind === 'heading') sub = plain(body);
+      else if (kind === 'text') words(plain(body));
+      else if (kind === 'list') words(JSON.parse(body).map((x, i) => (level ? i + 1 + '. ' : '• ') + plain(x)).join('\n'));
+      else if (kind === 'table') {
+        const rows = JSON.parse(body).map(row => row.map(plain));
+        // As on the Study page: the connections read as short lines, true comparisons stay as tables.
+        if (rows[0][0] === 'Type') words(rows.slice(1).map(([type, passage, note]) => `${type}: ${passage}. ${note}`).join('\n'));
+        else { const t = table('', rows); part({ text: t.text, intro: '', rows, table: true }); }
+      } else if (kind === 'passage') part({ refs: split(body.split('|')) });
+      else {
+        const [map, title] = body.split('|'), e = typeof Atlas === 'undefined' ? null : Atlas.list().find(x => x.id === map);
+        if (e) part({ ...mapSection(title, e) });
+      }
+    }
+    return out.filter(s => s.parts.length);
+  }
+  // Each Life of Christ drawing goes to the lesson that reads the most of its verses.
+  let drawingsByLesson = null;
+  function jesusDrawings(n) {
+    if (typeof FOT_VISUALS === 'undefined' || typeof JESUS_LESSONS === 'undefined') return [];
+    if (!drawingsByLesson) {
+      drawingsByLesson = new Map();
+      const spans = refs => refs.map(x => parseRef(x)).filter(Boolean).map(rangeOf);
+      const read = JESUS_LESSONS.map(x => [x.n, spans(passagesOf(x))]);
+      for (const v of FOT_VISUALS.filter(v => drawingGroup(v.id) === 'The Life of Christ')) {
+        const quoted = spans([...new Set(JSON.stringify(v).match(/(?:Matthew|Mark|Luke|John|Acts) \d+:\d+(?:-\d+)?/g) || [])]);
+        const hits = read.map(([lesson, seen]) => [lesson, quoted.filter(q => seen.some(s => s[0] <= q[1] && s[1] >= q[0])).length]);
+        const most = Math.max(0, ...hits.map(h => h[1]));
+        for (const [lesson, count] of hits) if (most && count === most) drawingsByLesson.set(lesson, [...(drawingsByLesson.get(lesson) || []), v]);
+      }
+    }
+    return (drawingsByLesson.get(n) || []).map(v => ({ heading: 'Drawing: ' + v.title, text: '', refs: [], visual: v.id }));
+  }
+  source('jesus', () => {
+    if (typeof JESUS_LESSONS === 'undefined' || typeof GOSPEL_CHRONOLOGY === 'undefined') return [];
+    // The 52 groups of the Gospel Chronology are the 52 lessons, in order, so the periods come from there.
+    const periods = GOSPEL_CHRONOLOGY.periods.flatMap(p => p.groups.map(() => p.t));
+    return JESUS_LESSONS.map(x => entry('Life of Christ', periods[x.n - 1], 'jesus:' + x.n, `${x.n}. ${x.t}`,
+      () => ({ title: x.t, sections: [...jesusSections(x), ...jesusDrawings(x.n)] }),
+      { refs: passagesOf(x), keys: ['Jesus life and earthly ministry', ...x.blocks.filter(b => b[0] === 'heading' && !SAME_HEADING.test(b[2])).map(b => plain(b[2]))] }));
+  });
 
   // ---------- Life of Christ: the Gospel chronology ----------
   const eventName = key => typeof key === 'number' ? GOSPEL_HARMONY[key - 1][0] : GOSPEL_CHRONOLOGY.markers[key]?.text || key;
@@ -407,7 +468,8 @@ const FOTLibrary = (() => {
 
   // ---------- drawings ----------
   const DRAWING_GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy'], [78, 'Angels and Heavenly Beings']];
-  source('drawing', () => list(typeof FOT_VISUALS === 'undefined' ? undefined : FOT_VISUALS).map(v => entry('Drawings & Charts', [...DRAWING_GROUPS].reverse().find(g => v.id >= g[0])[1], 'drawing:' + v.id, v.title, () => ({
+  const drawingGroup = id => [...DRAWING_GROUPS].reverse().find(g => id >= g[0])[1];
+  source('drawing', () => list(typeof FOT_VISUALS === 'undefined' ? undefined : FOT_VISUALS).map(v => entry('Drawings & Charts', drawingGroup(v.id), 'drawing:' + v.id, v.title, () => ({
     title: v.title, sections: [{ heading: v.title, text: '', refs: [], visual: v.id }],
   }), { keys: (v.items || []).flat().filter(x => typeof x === 'string').slice(0, 8) })));
 
@@ -450,7 +512,7 @@ const FOTLibrary = (() => {
     if (typeof loadLater === 'function' && (NEEDS[kindOf(id)] || []).includes('atlas')) await loadLater(['atlasHills', 'atlasHoly']);
     const out = found.make();
     out.sections.push(...extras(id));
-    out.sections = out.sections.filter(s => s.text || s.rows || s.art || s.visual || s.refs?.length);
+    out.sections = out.sections.filter(s => s.parts?.length || s.text || s.rows || s.art || s.visual || s.refs?.length);
     return { ...out, library: true };
   }
 
@@ -475,7 +537,9 @@ const FOTLibrary = (() => {
     const all = rows(index).filter(x => (cat < 0 || x.cat === cat) && (sub < 0 || x.sub === sub));
     const text = fold(q).trim();
     if (!text) return all;
-    const terms = text.split(/\s+/);
+    // Small words are skipped, so "Jesus' life and ministry" matches as written.
+    const typed = text.split(/\s+/), main = typed.filter(t => !['and', 'of', 'the'].includes(t));
+    const terms = main.length ? main : typed;
     const ref = typeof parseRef === 'function' && /\d/.test(text) ? parseRef(q.trim()) : null;
     // A book's name alone also finds what quotes that book.
     const book = !ref && typeof bookId === 'function' && text.length > 3 && !/\d$/.test(text) ? bookId(q.trim()) : null;

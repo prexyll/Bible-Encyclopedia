@@ -65,7 +65,7 @@ def migrate(source, destination, data):
 
 def render(db):
     """Deterministic browser asset derived only from normalized SQLite rows."""
-    if db.execute("PRAGMA user_version").fetchone()[0] not in (3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30):
+    if db.execute("PRAGMA user_version").fetchone()[0] not in (3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32):
         raise ValueError("Expected Phase 8 schema-v3 through v10 candidate")
     rows=[]
     for ident,title,hist,bible in db.execute("SELECT * FROM calendar_lesson ORDER BY id"):

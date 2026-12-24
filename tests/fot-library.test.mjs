@@ -55,7 +55,8 @@ test('every item builds into sections with something to show', () => {
     try {
       const doc = library.find(id).make();
       doc.sections.push(...library.extras(id));
-      const shown = doc.sections.filter(s => s.text || s.rows || s.art || s.visual || s.refs?.length);
+      const shown = doc.sections.flatMap(s => s.parts ? s.parts.map(p => ({ ...p, heading: p.heading || s.heading })) : [s])
+        .filter(s => s.text || s.rows || s.art || s.visual || s.refs?.length);
       if (!doc.title || !shown.length) problems.push(id + ': empty');
       for (const s of shown) {
         if (s.art && (!s.art.startsWith('<svg') || /NaN|undefined/.test(s.art))) problems.push(`${id}: bad drawing in ${s.heading}`);
@@ -64,4 +65,53 @@ test('every item builds into sections with something to show', () => {
     } catch (error) { problems.push(id + ': ' + error.message); }
   }
   assert.deepEqual(problems.slice(0, 20), [], `${problems.length} problems`);
+});
+
+test('all 52 Jesus Ministry lessons are listed, searchable and complete', () => {
+  const run = load(), library = run('FOTLibrary');
+  run(read('js/map.js').match(/const mercY = .*;/)[0]);
+  run(read('js/fot-library-art.js'));
+  const lessons = run('JESUS_LESSONS'), periods = run('GOSPEL_CHRONOLOGY').periods, parseRef = run('parseRef');
+  const ids = Array.from(lessons, x => 'jesus:' + x.n), find = q => library.search(index, { q }).map(x => x.id);
+  assert.equal(lessons.length, 52);
+  assert.equal(lessons.flatMap(x => x.records).length, 320, 'every chronology record stays in one lesson');
+  assert.deepEqual(Array.from(index.items.filter(x => x[0].startsWith('jesus:')), x => x[0]), ids, 'listed once each, in order');
+  // By title, subject, Scripture reference and historical period.
+  assert.equal(find('Sermon on the Mount')[0], 'jesus:21');
+  assert.deepEqual(ids.filter(id => !find('jesus life and ministry').includes(id)), []);
+  assert.deepEqual(ids.filter(id => !find('jesus lesson').includes(id)), []);
+  assert.ok(find('Matthew 5:3').includes('jesus:21'), 'by verse');
+  assert.ok(find('John 1:14').includes('jesus:1'));
+  assert.ok(find('good samaritan').includes('jesus:34'), 'by subject');
+  let at = 0;
+  for (const period of periods) {
+    const mine = ids.slice(at, at += period.groups.length), found = find(period.t.replace(/^\d+\.\s*/, ''));
+    assert.deepEqual(mine.filter(id => !found.includes(id)), [], 'by period ' + period.t);
+    const sub = index.subs[library.CATEGORIES.indexOf('Life of Christ')].indexOf(period.t);
+    const filtered = Array.from(library.search(index, { cat: library.CATEGORIES.indexOf('Life of Christ'), sub }), x => x.id);
+    assert.deepEqual(filtered.filter(id => id.startsWith('jesus:')), mine, 'period filter ' + period.t);
+  }
+  // Nothing of a lesson is dropped on the way to the slides.
+  const flat = text => text.replace(/\*\*/g, '');
+  let maps = 0; const drawings = new Set();
+  for (const lesson of lessons) {
+    const parts = library.find('jesus:' + lesson.n).make().sections.flatMap(s => s.parts || [s]);
+    const words = parts.map(p => p.text).join('\n'), refs = parts.flatMap(p => p.refs);
+    for (const [kind, , body] of lesson.blocks) {
+      if (kind === 'text') assert.ok(words.includes(flat(body)), `lesson ${lesson.n}: text missing: ${body.slice(0, 50)}`);
+      if (kind === 'list') for (const x of JSON.parse(body)) assert.ok(words.includes(flat(x)), `lesson ${lesson.n}: list line missing`);
+      if (kind === 'table') for (const cell of JSON.parse(body).slice(1).flat()) assert.ok(words.includes(flat(cell)), `lesson ${lesson.n}: table cell missing: ${cell}`);
+      if (kind === 'passage') for (const ref of body.split('|')) {
+        assert.ok(refs.includes(ref.trim()), `lesson ${lesson.n}: passage missing: ${ref}`);
+        assert.ok(parseRef(ref)?.b && parseRef(ref).c, `lesson ${lesson.n}: cannot read ${ref}`);
+      }
+    }
+    const wanted = lesson.blocks.filter(b => b[0] === 'map').length;
+    assert.equal(parts.filter(p => p.art).length, wanted, `lesson ${lesson.n}: every map of the lesson is drawn`);
+    maps += wanted;
+    for (const p of parts) if (p.visual) drawings.add(`${lesson.n}:${p.visual}`);
+  }
+  assert.equal(maps, 55);
+  // Each Life of Christ drawing sits with the lesson that reads the most of its verses.
+  assert.deepEqual([...drawings].sort((a, b) => parseInt(a) - parseInt(b)), ['1:38', '3:39', '6:40', '20:41', '24:43', '25:42', '43:44', '48:45', '50:46', '51:46', '52:47']);
 });

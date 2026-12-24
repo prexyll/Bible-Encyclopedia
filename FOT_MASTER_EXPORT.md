@@ -118,13 +118,24 @@ Lessons 103-129 are in `curriculum_topic` and `curriculum_lesson` and export to 
 
 Brings the master level with the v197 timeline change that was made in `data/timeline.js`. It changes four rows in `dataset_record` and nothing else. After it, the semantic comparison finds no difference from the app.
 
-## Schema v30 (v205 review)
+## Schema v30 (New Believers course)
 
-    python fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # New Believers discipleship course
+    python tools/fot_updates.py --master ../work/v29.sqlite --output ../work/v30.sqlite   # New Believers discipleship course
 
 Adds `discipleship_course` and `discipleship_step`; no existing table changes. Exports `data/discipleship.js`, which loads only on the Lessons pages. After v30 is released, change the course with a new schema step.
 
-**Warning (v204 Gospel chronology is not in the master).** The master still holds 304 Gospel harmony records and has no
-chronology data. Do not copy an exported `data/gospel-harmony.js` over the app: it would remove events 305-320.
-Also, `fot_db.py build` from the old baseline now stops at `GOSPEL_HARMONY: expected 320 records`. A later schema step
-should bring the v204 data into the master.
+## Schemas v31 and v32 (Gospel chronology and the Jesus ministry lessons)
+
+The master does not hold these until v31 and v32 are applied. Run one command; it backs up the master first, applies
+whatever steps are missing (each into a new file), exports, and compares the export with the app:
+
+    python tools/fot_sync_master.py --master ../work/v29.sqlite --folder ../work/sync
+
+It never changes the master you give it. Use the new v32 file as the master only when it ends with `SAFE`.
+v31 adds events 305-320, the chronology and one repaired coastline list. v32 adds the 52 lessons in new tables.
+
+`export` refuses a master that is too old for the app, so an older master cannot remove the chronology, the course or
+the lessons.
+
+v32 holds the lesson drafts in `content-review/jesus-ministry-teaching-audit/lessons/`. To change a draft before
+v32 is applied to the master, edit it and run `python tools/fot_jesus.py generate`. After v32 is released, write a new step.

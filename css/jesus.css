@@ -1,0 +1,16 @@
+.jesus-index #present-launch{display:none}
+/* The lesson list: one column, one row for each lesson, grouped under the eight periods. */
+.jesus-list section{margin-top:22px}
+.jesus-list h2{margin:0;padding:0 4px 6px;font-size:1.1rem;color:var(--gold);border-bottom:2px solid var(--gold)}
+.jesus-list li:first-child{border-top:0}
+.jesus-list li:last-child{border-bottom:1px solid var(--line)}
+.jesus-list .rowb{align-items:center;justify-content:flex-start;gap:8px;min-height:44px;padding:8px 4px;line-height:1.35}
+.jesus-list .rowb .jl-no{flex:none;min-width:2.1em;text-align:right;font-size:1em;font-variant-numeric:tabular-nums}
+.jesus-list .rowb b{flex:1;min-width:0;overflow-wrap:anywhere}
+.jesus-list .rowb .jl-go{flex:none;color:var(--gold);font-size:1.3em}
+.jesus-lesson .ref{margin-right:0}
+.jesus-lesson p,.jesus-lesson li{line-height:1.65}
+.jesus-lesson h2{margin-top:1.4em}
+.jesus-lesson h2.jl-sub{font-size:1.1em}
+.jesus-lesson .jl-item{margin:.35em 0 .35em .2em}
+@media(max-width:520px){.jesus-lesson .jl-table{font-size:.72em}.jesus-lesson .jl-table th,.jesus-lesson .jl-table td{padding:.3em .22em}}

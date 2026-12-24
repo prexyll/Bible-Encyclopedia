@@ -123,7 +123,10 @@ const FOTContent = (() => {
     for (const paragraph of String(text ?? '').split('\n')) {
       let line = '';
       const sentences = paragraph.match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|$)|[.!?]+/g) || [paragraph];
-      for (const sentence of sentences.map(x => x.trim()).filter(Boolean)) {
+      // A short opening such as "How to read it." stays with the sentence it introduces.
+      const whole = sentences.map(x => x.trim()).filter(Boolean);
+      if (whole.length > 1 && whole[0].length < 40) whole.splice(0, 2, whole[0] + ' ' + whole[1]);
+      for (const sentence of whole) {
         const joined = line ? line + ' ' + sentence : sentence;
         if (used + need(joined) <= lines) { line = joined; continue; }
         if (line) { page.push(line); used += need(line); line = ''; }
@@ -201,7 +204,8 @@ const FOTContent = (() => {
       if (!chosen.length) throw Error('Select at least one lesson section.');
       const footer = doc.credit ? `${title.text} · ${doc.credit}` : title.text;
       const pages = doc.library && !/^(lesson|theology|comparative|gospel|note|daniel)\b/.test(request.id) ? prose : undefined;
-      for (const s of chosen) {
+      // A long section is made of parts, shown in their own order under the section's heading unless a part has one.
+      for (const s of chosen.flatMap(x => x.parts ? x.parts.map(p => ({ ...p, heading: p.heading || x.heading })) : [x])) {
         if (s.visual) { slides.push({ kind: 'visual', heading: '', visual: s.visual, colors: themeColors(), footer: title.text, lang: 'en' }); continue; }
         const heading = await words(s.heading, s.own);
         // The title is not repeated under a drawing that already carries it as its heading.

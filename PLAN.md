@@ -1,3 +1,19 @@
+# Jesus lesson list in one column - v208 review (2026-12-24)
+
+Branch `claude/jesus-lesson-list-layout`, from main `1219b2e`. For owner review; do not merge or deploy without approval.
+- The list is one column: the eight periods of the Gospel Chronology, lessons 1-52 under them in order. Layout only.
+- Each lesson page also takes its period name from the Gospel Chronology (this corrects lessons 20 and 48). The older
+  `p` value stored with those two lessons is no longer shown; the data itself is unchanged.
+
+# Jesus' Life and Earthly Ministry: 52 lessons - v207 (2026-12-24)
+
+The owner approved publishing the 52 lessons for online review. Merged with main `320b7fd` (New Believers, v206 layout).
+- Study > History and chronology > Jesus' Life and Ministry. They cover all 320 Gospel Chronology records; data loads only on use.
+- Schemas v31 (Gospel chronology) and v32 (lessons) follow main's v30. The authoritative master still needs them:
+  `python tools/fot_sync_master.py --master <file> --folder <new folder>` backs up, applies them and compares.
+- `export` refuses a master older than the app. Lesson drafts: `content-review/jesus-ministry-teaching-audit/`.
+- Open: map entries dated on the AD 30 scheme, and the wise men under Isaiah 60:3 in the prophecy chain.
+
 # New Believers panel without a border - v206 review (2026-12-24)
 
 Branch `claude/course-panel-border`, from main `dc7b10b` (v205). For owner review; do not merge or deploy without approval.
