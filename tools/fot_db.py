@@ -341,7 +341,7 @@ def validate(db):
         require(actual == n, f"{kind}: expected {n}, got {actual}")
         print(f"{kind} links: {actual}")
     for name, n in {"HISTORY":199, "PROPHECIES":50, "LESSONS":102, "THEOLOGY":285,
-                    "PASSAGE_NOTES":228, "GOSPEL_HARMONY":304, "SURVEY":66}.items():
+                    "PASSAGE_NOTES":228, "GOSPEL_HARMONY":320, "SURVEY":66}.items():
         found = db.execute("SELECT record_count FROM dataset WHERE name=?", (name,)).fetchall()
         # v174 added four owner-approved notes; older audit databases still hold 228.
         allowed = [[(n,)], [(232,)]] if name == "PASSAGE_NOTES" else [[(n,)]]

@@ -28,6 +28,8 @@ test('reused lessons and studies exist and none is used as the main teaching of 
     main.push(...s.reuse.map(String));
   }
   assert.equal(new Set(main).size, main.length);
+  assert.equal(LESSONS.length + CURRICULUM.length, 129);
+  assert.equal(THEOLOGY.length, 285);
 });
 
 test('new believers are told that salvation is by grace and baptism does not save', () => {
@@ -37,10 +39,10 @@ test('new believers are told that salvation is by grace and baptism does not sav
   for (const d of course.steps.flatMap(s => s.duties)) if (/tithe|sign gifts|cannot be lost/i.test(d.text)) assert.equal(d.kind, 'view', d.title);
 });
 
-test('the lessons and theology published before the course are unchanged', () => {
+test('lessons, theology and the Gospel chronology are exactly as approved on main (v204)', () => {
   const lf = s => s.replaceAll('\r\n', '\n');
-  for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'db/lessons.txt', 'db/curriculum.txt', 'db/theology.txt'])
-    assert.equal(lf(read(f)), lf(execFileSync('git', ['show', 'e6af0eb:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
+  for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'db/lessons.txt', 'db/curriculum.txt', 'db/theology.txt', 'data/gospel-harmony.js', 'data/gospel-chronology.js'])
+    assert.equal(lf(read(f)), lf(execFileSync('git', ['show', '6d17060:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
 });
 
 test('Lessons shows the course first, its rows answer the search filter, and the route opens it', () => {

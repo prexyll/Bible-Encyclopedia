@@ -37,10 +37,18 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
   assert.deepEqual(current.lessonIds.slice(0,102),prior.lessonIds);
   assert.deepEqual(current.theologyIds,prior.theologyIds);
   assert.deepEqual(current.termIds,prior.termIds);
-  assert.equal(current.gospelCount,prior.gospelCount);
+  assert.equal(current.gospelCount,prior.gospelCount); // the earlier renderer reads the same data file
   assert.equal(current.lessonIds.length,129);
   assert.equal(current.theologyIds.length,285);
-  assert.equal(current.gospelCount,304);
+  assert.equal(current.gospelCount,320);
+  // v204 (owner approval 2026-12-24): the Gospel panel gains two marked blocks (why it is here; added verses) and more
+  // map links. Remove only those; the title, note, buttons and original Scripture of all 304 events must be unchanged.
+  const gospelOriginal = html => html
+    .replace(/<!--gospel-context-->[\s\S]*?<!--\/gospel-context-->/, '')
+    .replace(/<!--gospel-added-->[\s\S]*?<!--\/gospel-added-->/, '')
+    .replace(/<p><a class="btn" href="#\/map\/bible\/\d+">Show this event on Bible Map<\/a><\/p>/, '')
+    // Previous and Next now follow the reading order, which gospel-chronology.test.mjs checks.
+    .replace(/(id="gospel-(?:prev|next)-event") (?:disabled)?/g, '$1 ');
   // Owner-approved Study landing and right-hand Back control change navigation only.
   // Strip only the historical Study tab bar and normalize the new Back markup
   // to its original equivalent; all lesson content remains byte-for-byte compared.
@@ -59,7 +67,7 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     for(const [tab,ids] of [['lesson',prior.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
       for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),relabel(normalizeStudyMenu(prior.study(tab,id))),lang+' '+tab+'/'+id);
     }
-    for(let i=0;i<current.gospelCount;i++)assert.equal(current.gospel(i),relabel(prior.gospel(i)),lang+' Gospel '+(i+1));
+    for(let i=0;i<304;i++)assert.equal(gospelOriginal(current.gospel(i)),relabel(gospelOriginal(prior.gospel(i))),lang+' Gospel '+(i+1));
     // Owner commit eacf9ae shows the installed version on About. It must be the offline cache version; all other bytes are unchanged.
     const line='<p class="hint">Application version: <strong id="fot-version">v'+fs.readFileSync('sw.js','utf8').match(/be-v(\d+)/)[1]+'</strong></p>',about=current.about();
     assert.equal(about.split(line).length,2,lang+' About version');

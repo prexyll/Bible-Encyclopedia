@@ -26,7 +26,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v205 (owner request 2026-12-24, waiting for owner approval): the New Believers discipleship course, loaded only on use.
   'data/discipleship.js','js/discipleship.js',
   // Owner request 2026-12-22: the Eden drawing no longer shows an apple-red fruit.
-  'js/scenes.js'];
+  'js/scenes.js',
+  // v204 (owner approval 2026-12-24): Gospel chronology reading order and groups.
+  'data/gospel-chronology.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());

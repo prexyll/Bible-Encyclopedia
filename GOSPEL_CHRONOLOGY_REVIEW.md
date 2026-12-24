@@ -1,5 +1,8 @@
 # Gospel Chronology verification register
 
+## v204 review branch (not approved yet)
+320 records (the original 304 with the same numbers, plus 305-320), shown in historical order in 8 periods and 52 groups. 27 places are marked uncertain. See `content-review/gospel-chronology-audit/IMPLEMENTATION.md`. The notes below describe the earlier 304-record list.
+
 This is a **study-topic sequence**, not a claim that the Bible records 303 independently dated historical events. The original 303-topic teaching outline has not yet been recovered item by item. Do not label this dataset a verified match to that outline.
 
 ## Current coverage

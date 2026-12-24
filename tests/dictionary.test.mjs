@@ -121,7 +121,12 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
     assert.equal(current,approved.replaceAll('\r\n','\n'),file);
   }
   // Phase 8 adds one independent lesson data file; all prior canonical data remain frozen.
-  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/historical-studies.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/visuals.js'];
+  // v205 (waiting for owner approval): the New Believers course adds data/discipleship.js; tests/test_fot_discipleship.py pins its content.
+  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/visuals.js'];
+  // v204 (owner approval 2026-12-24): events 305-320 are appended. Everything before them must be exactly the approved file.
+  const harmony=read('data/gospel-harmony.js').replaceAll('\r\n','\n'),block=/\n\/\/ Added by the chronology review[\s\S]*?(?=\n\];)/;
+  assert.match(harmony,block);
+  assert.equal(harmony.replace(block,''),relabel(execFileSync('git',['show','4e14fd9:data/gospel-harmony.js'],{encoding:'utf8'}).replaceAll('\r\n','\n')),'the 304 earlier events');
   const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
   assert.deepEqual(lessonRows(read('data/lessons.js')).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f))),added);

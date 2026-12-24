@@ -138,10 +138,12 @@ const Presentation = (() => {
   async function buildGospel(eventIndex,requestedEdition){
     const [title,refs,note]=GOSPEL_HARMONY[eventIndex];
     const prefix='gospel-'+eventIndex;
+    const allRefs=typeof gospelAllRefs==='function'?gospelAllRefs(eventIndex):refs,why=typeof gospelWhyText==='function'?gospelWhyText(eventIndex):'';
     const nextSlides=[PresentationSlides.opening('title',(eventIndex+1)+'. '+title,prefix+'-title'),
-      ...PresentationSlides.text(title,note,prefix+'-note',{split:false})];
+      ...PresentationSlides.text(title,note,prefix+'-note',{split:false}),
+      ...(why?PresentationSlides.text('Why it is here',why,prefix+'-why',{split:false}):[])];
     let ordinal=0;
-    for(const ref of refList(refs)){
+    for(const ref of refList(allRefs)){
       nextSlides.push(...await PresentationSlides.scripture(ref,requestedEdition,prefix+'-ref-'+(++ordinal),
         {failure:'Open this passage in the Bible to load its text.'}));
     }
