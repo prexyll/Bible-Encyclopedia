@@ -66,37 +66,41 @@ opened once (unchanged behaviour), so open a lesson once while online before tea
 
 ## Checks
 
-- Node tests 226/226 and Python tests 70/70 pass.
-- Every item built and measured on the 1280×720 slide in EN, TL and CEB when v207 was made: nothing clipped. The 52 Jesus
-  lessons were measured the same way for v209 (about 3,000 to 3,600 slides a language): nothing clipped, text 46 px or more.
-- `tests/fot-library-browser.mjs`: passes (list, search, Preview and Live, projector window, saved schedule, editions,
-  five themes, phone sizes, Teaching Mode, offline, no errors). `tests/jesus-lessons-browser.mjs` passes.
-- All browser tests: 19 of 28 files pass. The other 9 fail on untouched `main` v208 with the same output, so what they
-  check after that point is **not verified**: browser, comparative, dictionary, fot-control-editor, fot-control-live,
-  fot-hymnal, fot-hymnal-hosted, language-switch (they stop early), prophecy-lines (over the 7-minute limit).
-- A full SQLite export could not be run: it needs the owner's v22 or later master.
+- Node tests 226/226 and Python tests 73/73 pass.
+- All 1,745 items built and measured on the 1280×720 slide: EN 30,644 slides, TL 33,669, CEB 33,710. Nothing clipped,
+  no errors. Smallest words 34 px, smallest table words 32 px.
+- `tests/fot-library-browser.mjs` passes (list, search, Preview and Live, projector window, saved schedule, editions,
+  five themes, phone sizes, Teaching Mode, offline, no errors). `fot-presentation`, `jesus-lessons` and
+  `related-study` pass too.
+- Full browser run: 20 of 29 files pass (with the fix below, the library test included). The other 9 fail on untouched
+  `main` `29c84c1` with the same output, so what they check after that point is **not verified**: browser, comparative,
+  dictionary, fot-control-editor, fot-control-live, fot-hymnal, fot-hymnal-hosted, language-switch (they stop early),
+  prophecy-lines (over the 7-minute limit).
+- Fixed on the way: slides built in the first half second after start used a stand-in font and broke in other places
+  (this is also on `main`). The slide builder now waits for the app's font.
+- A full SQLite export from the owner's master could not be run: that file is not in the repository.
 
-## Performance against main v208
+## Performance against main v209
 
 Medians of 9 runs, desktop browser in the build container, opened as files. Not measured on a phone or over a network.
 
-| Measure | main v208 | Review branch |
+| Measure | main v209 | Review branch |
 |---|---|---|
 | First page size (limit 340 KB) | 324 KB | 324 KB |
-| Home page load | 114 ms | 115 ms |
-| Open Control Center | 45 ms | 41 ms |
-| Open the library tab | 1 ms | 15 ms |
-| First lesson to Preview | 30 ms | 39 ms |
-| Jesus lesson 21 study page | 24 ms | 25 ms |
-| Memory after first lesson | 7.6 MB | 8.3 MB |
+| Home page load | 145 ms | 150 ms |
+| Open Control Center | 57 ms | 51 ms |
+| Open the library tab | 2 ms | 22 ms |
+| First lesson to Preview | 35 ms | 44 ms |
+| Jesus lesson 21 study page | 30 ms | 28 ms |
+| Memory after first lesson | 7.7 MB | 8.3 MB |
 | Rows drawn in the list | 150 | 30 |
-| Search (slowest of six) | no search | 6 ms |
-| First-time Jesus lesson to Preview (104 slides) | not offered | 45 ms |
+| Search (slowest of six) | not measured | 8 ms |
+| First-time Jesus lesson to Preview (104 slides) | not offered | 58 ms |
 
 Only the index loads with the list. Lesson text, maps and drawings load when an item is chosen.
 The index is 257 KB (97 KB compressed). The installed web app downloads it with each update.
 
 ## Before merging
 
-- The owner's SQLite master still needs schema steps v31 and v32 (see `FOT_MASTER_EXPORT.md`); unchanged by this work.
+- The owner's SQLite master still needs the schema steps from `main`, up to v33 (see `FOT_MASTER_EXPORT.md`); unchanged by this work.
 - If `main` moves again, run `node tools/build-library.mjs` after bringing it in.
