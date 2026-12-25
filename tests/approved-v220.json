@@ -1,0 +1,70 @@
+{
+ "js/presentation.js": [
+  [
+   "        return slide.chunk===prior.chunk&&(slide.part||0)===(prior.part||0);\n",
+   "        return slide.chunk===prior.chunk;\n"
+  ],
+  [
+   "  // Divides a slide that is taller than the screen into more slides: whole verses first, then word ends.\n  // Every word is kept, in order; the letters are not made smaller.\n  function paginate(slide,fits){\n    if(!['verse','point','notice'].includes(slide.kind)||fits(slide))return [slide];\n    const blocks=[...slide.html.matchAll(/<p>(?:<sup>([^<]*)<\\/sup> )?([\\s\\S]*?)<\\/p>/g)].map(m=>({at:m[1],words:m[2].split(' ')}));\n    const html=page=>page.map(b=>'<p>'+(b.at&&!b.continued?'<sup>'+b.at+'</sup> ':'')+b.words.join(' ')+'</p>').join('');\n    const size=b=>b.words.join(' ').length;\n    const room=page=>fits({...slide,html:html(page)});\n    const pack=most=>{\n      const pages=[];let page=[],used=0;\n      const close=()=>{if(page.length)pages.push(page);page=[];used=0;};\n      for(const block of blocks){\n        if(page.length&&used+size(block)>most)close();\n        if(room([...page,block])){page.push(block);used+=size(block);continue;}\n        close();\n        if(room([block])){page=[block];used=size(block);continue;}\n        let rest=block.words,continued=false;\n        while(rest.length){\n          let low=1,high=rest.length;\n          while(low<high){const mid=Math.ceil((low+high)/2);if(room([{at:block.at,continued,words:rest.slice(0,mid)}]))low=mid;else high=mid-1;}\n          // Parts of similar length, so the last slide is not left with a few words.\n          const take=low>=rest.length?rest.length:Math.ceil(rest.length/Math.ceil(rest.length/low));\n          pages.push([{at:block.at,continued,words:rest.slice(0,take)}]);\n          rest=rest.slice(take);continued=true;\n        }\n      }\n      close();return pages;\n    };\n    let pages=pack(Infinity);\n    if(pages.length>1){\n      const even=pack(Math.ceil(blocks.reduce((n,b)=>n+size(b),0)/pages.length)+40);\n      if(even.length===pages.length)pages=even;\n    }\n    return pages.map((page,part)=>({...slide,html:html(page),part,\n      ...(slide.kind==='verse'?{firstVerse:page[0].at,lastVerse:page[page.length-1].at}:{})}));\n  }\n  return {opening,text,scripture,restoreIndex,paginate};\n",
+   "  return {opening,text,scripture,restoreIndex};\n"
+  ],
+  [
+   "  let root, paper, label, slides=[], whole=[], measured='', resized=0, index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;\n",
+   "  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;\n"
+  ],
+  [
+   "        const found=await PresentationSlides.scripture(ref,requestedEdition,source());\n        result.push(...(event?found.map(slide=>({...slide,event})):found));\n",
+   "        result.push(...await PresentationSlides.scripture(ref,requestedEdition,source()));\n"
+  ],
+  [
+   "    let heading=title,event='';\n    // In a Jesus lesson the name of the event stays on its Scripture slides.\n    const named=Boolean(page.querySelector('.jesus-lesson'));\n",
+   "    let heading=title;\n"
+  ],
+  [
+   "    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta):not(.jl-event),.lvl > h2'+(graphics&&','+graphics))];\n",
+   "    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2'+(graphics&&','+graphics))];\n"
+  ],
+  [
+   "        const lines=[];\n        for(let next=el.nextElementSibling;next?.matches('.jl-event');next=next.nextElementSibling)lines.push(textOnly(next));\n        event=named?heading:'';\n        if(heading)result.push({...PresentationSlides.opening('section',heading,source()),...(lines.length?{lines}:{})});\n",
+   "        if(heading)result.push(PresentationSlides.opening('section',heading,source()));\n"
+  ],
+  [
+   "  const body=(slide,heading)=>'<div class=\"presentation-lesson-title\">'+(slide.event?'<span class=\"presentation-event\">'+esc(slide.event)+'</span> <small>'+esc(heading)+'</small>':esc(heading))+'</div>'+\n    '<h2 class=\"presentation-topic\">'+esc(slide.title)+'</h2><div class=\"presentation-body\">'+slide.html+'</div>';\n  const openingBody=slide=>'<div class=\"presentation-centered\"><h1>'+esc(slide.title)+'</h1>'+(slide.lines||[]).map(line=>'<p class=\"presentation-label\">'+esc(line)+'</p>').join('')+'</div>';\n  const layout=()=>[paper.clientWidth,paper.clientHeight,getComputedStyle(paper).fontSize].join(' ');\n",
+   "  const body=(slide,heading)=>'<div class=\"presentation-lesson-title\">'+esc(heading)+'</div>'+\n    '<h2 class=\"presentation-topic\">'+esc(slide.title)+'</h2><div class=\"presentation-body\">'+slide.html+'</div>';\n"
+  ],
+  [
+   "  }\n  // Divides the deck for this screen and letter size, so that no slide has to be scrolled.\n  function arrange(){\n    measured=layout();\n    if(hymnDeck)return whole; // hymn slides keep their verses together, as before\n    const keep=paper.innerHTML,kind=paper.dataset.kind,centred=paper.classList.contains('presentation-opening');\n    const jump=root.querySelector('[data-present-ref]'),hidden=jump.hidden,count=label.textContent;\n    // Measured with the tallest toolbar a slide can have.\n    jump.hidden=false;label.textContent='888 / 888';\n    paper.classList.remove('presentation-opening');\n    const fits=slide=>{paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,lessonTitle);return paper.scrollHeight<=paper.clientHeight+1;};\n    const deck=whole.flatMap(slide=>PresentationSlides.paginate(slide,fits));\n    paper.innerHTML=keep;paper.classList.toggle('presentation-opening',centred);\n    if(kind)paper.dataset.kind=kind;else delete paper.dataset.kind;\n    jump.hidden=hidden;label.textContent=count;\n    return deck;\n  }\n  // After the screen or the letter size changes, the slides are divided again and the place is kept.\n  function reflow(){\n    if(!visible()||loading||!whole.length||layout()===measured)return false;\n    const prior=anchor||slides[index],priorIndex=index;\n    slides=arrange();\n    index=PresentationSlides.restoreIndex(slides,prior,priorIndex);\n    anchor=prior||slides[index];\n    if(timer&&index===slides.length-1)stop();\n    show();return true;\n",
+   ""
+  ],
+  [
+   "    paper.innerHTML=opening?openingBody(slide):body(slide,lessonTitle);\n    shrink();\n    // A very long title on a small screen is set smaller, so that it is all seen.\n    const big=opening&&paper.querySelector('h1');\n    if(big)for(let size=parseFloat(getComputedStyle(big).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>28;)big.style.fontSize=(size-=4)+'px';\n",
+   "    paper.innerHTML=opening\n      ? '<div class=\"presentation-centered\"><h1>'+esc(slide.title)+'</h1></div>'\n      : body(slide,lessonTitle);\n    shrink();\n"
+  ],
+  [
+   "    if(hymnLock&&!keep)whole=[]; // a locked hymn's words are not kept\n",
+   ""
+  ],
+  [
+   "    if(!deck?.slides.length){loading=false;close();return;}\n    whole=deck.slides;lessonTitle=deck.title;\n    await document.fonts?.ready;\n    if(revision!==buildRevision||!visible()||location.hash!==route)return;\n    slides=arrange();loading=false;\n",
+   "    loading=false;\n    if(!deck?.slides.length){close();return;}\n    slides=deck.slides;lessonTitle=deck.title;\n"
+  ],
+  [
+   "    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();};\n    document.body.append(back);\n    addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{if(visible()&&!loading&&!reflow())shrink();},120);});\n",
+   "    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();};\n    document.body.append(back);\n    addEventListener('resize',()=>{if(visible()&&!loading)shrink();});\n"
+  ],
+  [
+   "      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();}\n",
+   "      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();}\n"
+  ]
+ ],
+ "css/presentation.css": [
+  [
+   "#presentation-paper{flex:1;min-height:0;overflow:auto;width:min(1200px,100%);margin:auto;padding:clamp(18px,3.5vh,56px) clamp(20px,4vw,70px);font:var(--teaching-font,42.6667px)/1.4 var(--fot-font);overflow-wrap:anywhere}\n",
+   "#presentation-paper{flex:1;min-height:0;overflow:auto;width:min(1200px,100%);margin:auto;padding:clamp(20px,4vw,70px);font:var(--teaching-font,42.6667px)/1.4 var(--fot-font);overflow-wrap:anywhere}\n"
+  ],
+  [
+   "\n/* Jesus lessons: the event name stays beside the lesson title, and the opening slide names the Gospels. */\n#presentation-paper .presentation-event{margin-right:.6em}\n#presentation-paper .presentation-lesson-title small{font-size:.65em;font-weight:400;color:var(--mut)}\n#presentation-paper .presentation-label{font-size:clamp(22px,2.6vw,40px);line-height:1.3;color:var(--ink);margin:.7em 0 0}\n/* Low screens spend less height on spacing, so more of it holds the words. */\n@media(max-height:850px){#presentation-paper .presentation-lesson-title{font-size:clamp(20px,3.4vh,30px);padding-bottom:6px;margin-bottom:10px}\n#presentation-paper .presentation-topic{font-size:clamp(22px,4vh,36px);margin-bottom:12px}}\n",
+   ""
+  ]
+ ]
+}

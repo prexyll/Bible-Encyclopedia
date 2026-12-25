@@ -180,21 +180,21 @@ const FOTSlides = (() => {
   }
 
   // verses: [{ label, text }]. Returns groups of verses; a verse too long for one slide is cut at word ends.
-  function scripturePages(verses, headingFor, doc) {
+  function scripturePages(verses, headingFor, doc, footer = '') {
     const m = meter(doc), pages = [];
     let batch = [];
     const flush = () => { if (batch.length) pages.push(batch); batch = []; };
     for (const verse of verses) {
       const next = [...batch, verse];
-      if (m.fits(headingFor(next), verseLines(next), SCRIPTURE.together)) { batch = next; continue; }
+      if (m.fits(headingFor(next), verseLines(next), SCRIPTURE.together, footer)) { batch = next; continue; }
       flush();
-      if (m.fits(headingFor([verse]), verseLines([verse]), SCRIPTURE.min)) { batch = [verse]; continue; }
+      if (m.fits(headingFor([verse]), verseLines([verse]), SCRIPTURE.min, footer)) { batch = [verse]; continue; }
       const words = verse.text.split(/\s+/).filter(Boolean);
       let start = 0, first = true;
       while (start < words.length) {
         // Aim for parts of similar length, so the last slide is not left with a few words.
         const rest = words.slice(start);
-        const fits = n => m.fits(headingFor([verse]), (first ? verse.label + ' ' : '') + rest.slice(0, n).join(' '), SCRIPTURE.min);
+        const fits = n => m.fits(headingFor([verse]), (first ? verse.label + ' ' : '') + rest.slice(0, n).join(' '), SCRIPTURE.min, footer);
         let low = 1, high = rest.length;
         while (low < high) { const mid = Math.ceil((low + high) / 2); if (fits(mid)) low = mid; else high = mid - 1; }
         const take = low >= rest.length ? rest.length : Math.min(low, Math.ceil(rest.length / Math.ceil(rest.length / low)));

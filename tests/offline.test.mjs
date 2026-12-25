@@ -78,8 +78,8 @@ test('sw.js sends the library folders to their own cache', () => {
 });
 
 test('a new version waits until the app says it is safe', async () => {
-  const update = worker([`be-v${N - 1 < 220 ? 220 : N - 1}`, `be-v${N}`]);
-  if (N > 220) { await update.run('install'); assert.equal(update.skipped(), 0); }
-  // Versions before 220 cannot ask, and a first install has nothing to interrupt.
+  const update = worker([`be-v${N - 1 < 221 ? 221 : N - 1}`, `be-v${N}`]);
+  if (N > 221) { await update.run('install'); assert.equal(update.skipped(), 0); }
+  // Versions before 221 cannot ask, and a first install has nothing to interrupt.
   for (const names of [['be-v219', `be-v${N}`], [`be-v${N}`]]) { const w = worker(names); await w.run('install'); assert.equal(w.skipped(), 1, names.join()); }
 });

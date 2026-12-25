@@ -33,7 +33,7 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/fot-library.js','js/fot-library-art.js','js/fot-library-view.js','data/teaching-library.js',
   // v212 (owner request 2026-12-25, waiting for owner approval): Bible Survey says "Writer"; its Bisaya word changes.
   'js/ceb.js',
-  // v220 (owner request: offline operation, waiting for owner approval): the offline download, loaded after the first page.
+  // v221 (owner request: offline operation, waiting for owner approval): the offline download, loaded after the first page.
   'js/offline.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));

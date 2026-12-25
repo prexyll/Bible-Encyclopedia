@@ -1,5 +1,5 @@
 // Jesus' life and earthly ministry: 52 lessons. The text comes from data/jesus-lessons.js, which the
-// SQLite master generates (schema v32); the related studies from data/related-studies.js (schema v33).
+// SQLite master generates (schema v37); the related studies from data/related-studies.js (schema v33).
 // Scripture is shown by the shared lesson renderer.
 const studyInline = s => linkify(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 // Flat markup in reading order, so Teaching and Presentation show it without any change to them.
@@ -20,6 +20,14 @@ const studyBlock = ([kind, level, body]) => {
   const [map, title, note = ''] = body.split('|');
   return `<p class="hint"><a class="btn" href="#/map/bible/${esc(map)}">Map: ${esc(title)}</a> ${studyInline(note)}</p>`;
 };
+// Under a heading that several Gospels tell (lesson.events, from the SQLite master): one occasion is named
+// "Same Event"; similar teaching, or an occasion that may be another one, is only "Related".
+const jesusEventLines = rows => (rows || []).map(([kind, subject, gospels]) => {
+  const names = gospels.split('|');
+  return (kind === 'same' ? 'Same Event' : 'Related Gospel Account' + (names.length > 1 ? 's' : ''))
+    + (subject ? ` (${subject})` : '') + ' — ' + names.join(' · ');
+});
+const jesusLabels = (item, i) => jesusEventLines(item.events?.[i]).map(line => `<p class="jl-event">${esc(line)}</p>`).join('');
 function viewJesusLessons(el, [id = '']) {
   // The eight periods come only from the Gospel Chronology. Its 52 groups are the 52 lessons, in the same order.
   const periodName = period => period.t.replace(/^(\d+)\.\s*/, 'Period $1 · ');
@@ -49,7 +57,7 @@ function viewJesusLessons(el, [id = '']) {
   const nav = LessonView.navigation(number > 1 ? { href: `${base}-${number - 1}`, label: '← Previous lesson' } : null,
     number < JESUS_LESSONS.length ? { href: `${base}-${number + 1}`, label: 'Next lesson →' } : null);
   LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>`
-    + `<div class="jesus-lesson">${item.blocks.map((b, i) => studyBlock(b) + related.filter(s => s.after === i).map(relatedLink).join('')).join('')}</div>` + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
+    + `<div class="jesus-lesson">${item.blocks.map((b, i) => studyBlock(b) + jesusLabels(item, i) + related.filter(s => s.after === i).map(relatedLink).join('')).join('')}</div>` + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
 }
 // A study that stands beside a lesson (data/related-studies.js). It is not one of the 52 lessons.
 function viewRelatedStudy(el, id) {

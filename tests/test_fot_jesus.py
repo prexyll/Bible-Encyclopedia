@@ -1,5 +1,6 @@
 """The v31 and v32 steps must match the app files and the lesson drafts they were generated from."""
 from pathlib import Path
+import sqlite3
 import sys
 import unittest
 
@@ -24,7 +25,22 @@ class JesusSteps(unittest.TestCase):
         for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js')):
             with self.assertRaisesRegex(ValueError, lost):
                 fot_master.require_current(version, ROOT)
-        fot_master.require_current(35, ROOT)
+        with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
+            fot_master.require_current(36, ROOT)
+        fot_master.require_current(37, ROOT)
+
+    def test_v37_marks_every_parallel_heading_and_exports_the_app_file(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript(jesus.SQL_32.read_text(encoding='utf-8'))
+        before = db.execute('SELECT * FROM jesus_lesson_block ORDER BY lesson_id,ordinal').fetchall()
+        db.executescript(jesus.SQL_37.read_text(encoding='utf-8'))
+        jesus.validate_events(db)
+        self.assertEqual(db.execute('SELECT * FROM jesus_lesson_block ORDER BY lesson_id,ordinal').fetchall(), before)
+        self.assertEqual(jesus.render(db), (ROOT / jesus.ASSET).read_bytes().replace(b'\r\n', b'\n'))
+        db.execute("DELETE FROM jesus_lesson_event WHERE lesson_id=27")
+        with self.assertRaisesRegex(ValueError, 'without a marker'):
+            jesus.validate_events(db)
 
     def test_every_guarded_file_is_in_the_app(self):
         for path in fot_master.APP_NEEDS:

@@ -53,7 +53,7 @@ const PresentationSlides = (() => {
           const target=verseKey(prior.firstVerse);
           return verseKey(slide.firstVerse)<=target&&target<=verseKey(slide.lastVerse);
         }
-        return slide.chunk===prior.chunk;
+        return slide.chunk===prior.chunk&&(slide.part||0)===(prior.part||0);
       });
       if(exact>=0)return exact;
       const sameKind=deck.findIndex(slide=>sameSource(slide)&&slide.kind===prior.kind);
@@ -63,11 +63,47 @@ const PresentationSlides = (() => {
     }
     return Math.max(0,Math.min(priorIndex,deck.length-1));
   }
-  return {opening,text,scripture,restoreIndex};
+  // Divides a slide that is taller than the screen into more slides: whole verses first, then word ends.
+  // Every word is kept, in order; the letters are not made smaller.
+  function paginate(slide,fits){
+    if(!['verse','point','notice'].includes(slide.kind)||fits(slide))return [slide];
+    const blocks=[...slide.html.matchAll(/<p>(?:<sup>([^<]*)<\/sup> )?([\s\S]*?)<\/p>/g)].map(m=>({at:m[1],words:m[2].split(' ')}));
+    const html=page=>page.map(b=>'<p>'+(b.at&&!b.continued?'<sup>'+b.at+'</sup> ':'')+b.words.join(' ')+'</p>').join('');
+    const size=b=>b.words.join(' ').length;
+    const room=page=>fits({...slide,html:html(page)});
+    const pack=most=>{
+      const pages=[];let page=[],used=0;
+      const close=()=>{if(page.length)pages.push(page);page=[];used=0;};
+      for(const block of blocks){
+        if(page.length&&used+size(block)>most)close();
+        if(room([...page,block])){page.push(block);used+=size(block);continue;}
+        close();
+        if(room([block])){page=[block];used=size(block);continue;}
+        let rest=block.words,continued=false;
+        while(rest.length){
+          let low=1,high=rest.length;
+          while(low<high){const mid=Math.ceil((low+high)/2);if(room([{at:block.at,continued,words:rest.slice(0,mid)}]))low=mid;else high=mid-1;}
+          // Parts of similar length, so the last slide is not left with a few words.
+          const take=low>=rest.length?rest.length:Math.ceil(rest.length/Math.ceil(rest.length/low));
+          pages.push([{at:block.at,continued,words:rest.slice(0,take)}]);
+          rest=rest.slice(take);continued=true;
+        }
+      }
+      close();return pages;
+    };
+    let pages=pack(Infinity);
+    if(pages.length>1){
+      const even=pack(Math.ceil(blocks.reduce((n,b)=>n+size(b),0)/pages.length)+40);
+      if(even.length===pages.length)pages=even;
+    }
+    return pages.map((page,part)=>({...slide,html:html(page),part,
+      ...(slide.kind==='verse'?{firstVerse:page[0].at,lastVerse:page[page.length-1].at}:{})}));
+  }
+  return {opening,text,scripture,restoreIndex,paginate};
 })();
 
 const Presentation = (() => {
-  let root, paper, label, slides=[], index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
+  let root, paper, label, slides=[], whole=[], measured='', resized=0, index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(gospel-roads\/three-standards$|(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation))?$))\/)/.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -84,15 +120,18 @@ const Presentation = (() => {
       for(const a of node.querySelectorAll('a[data-ref]')){
         const ref=refFromData(a.dataset.ref);
         if(!ref?.b||!ref?.c)continue;
-        result.push(...await PresentationSlides.scripture(ref,requestedEdition,source()));
+        const found=await PresentationSlides.scripture(ref,requestedEdition,source());
+        result.push(...(event?found.map(slide=>({...slide,event})):found));
       }
     };
     // Walk semantic sections once. Never collect nested headings and paragraphs twice.
-    let heading=title;
+    let heading=title,event='';
+    // In a Jesus lesson the name of the event stays on its Scripture slides.
+    const named=Boolean(page.querySelector('.jesus-lesson'));
     const graphics=typeof LessonFigures!=='undefined'?LessonFigures.selector:'';
     const draw=el=>result.push(...LessonFigures.slides(el,heading,source(),slide=>fits(slide,title)));
     const container=page;
-    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta),.lvl > h2'+(graphics&&','+graphics))];
+    const sections=[...container.querySelectorAll('h2,.lpt,.quote,.wcard,.mis,p.lead,p:not(.hint):not(.meta):not(.jl-event),.lvl > h2'+(graphics&&','+graphics))];
     for(const el of sections){
       if(el.closest('.lpt')&&el!==el.closest('.lpt'))continue;
       if(el.closest('.quote')&&el!==el.closest('.quote'))continue;
@@ -101,7 +140,10 @@ const Presentation = (() => {
       if(el.closest('.wcard,.mis')&&el!==el.closest('.wcard,.mis'))continue;
       if(el.matches('h2')){
         heading=textOnly(el);
-        if(heading)result.push(PresentationSlides.opening('section',heading,source()));
+        const lines=[];
+        for(let next=el.nextElementSibling;next?.matches('.jl-event');next=next.nextElementSibling)lines.push(textOnly(next));
+        event=named?heading:'';
+        if(heading)result.push({...PresentationSlides.opening('section',heading,source()),...(lines.length?{lines}:{})});
       }else if(el.matches('.lpt')){
         const h=textOnly(el.querySelector('h2,h3')||el);
         if(h){heading=h;result.push(PresentationSlides.opening('section',h,source()));}
@@ -149,13 +191,41 @@ const Presentation = (() => {
     }
     return {title:'Chronological Gospel Harmony',slides:nextSlides};
   }
-  const body=(slide,heading)=>'<div class="presentation-lesson-title">'+esc(heading)+'</div>'+
+  const body=(slide,heading)=>'<div class="presentation-lesson-title">'+(slide.event?'<span class="presentation-event">'+esc(slide.event)+'</span> <small>'+esc(heading)+'</small>':esc(heading))+'</div>'+
     '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
+  const openingBody=slide=>'<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1>'+(slide.lines||[]).map(line=>'<p class="presentation-label">'+esc(line)+'</p>').join('')+'</div>';
+  const layout=()=>[paper.clientWidth,paper.clientHeight,getComputedStyle(paper).fontSize].join(' ');
   // Measures a table slide on the real page, then puts the page back. No frame is painted in between.
   function fits(slide,heading){
     const keep=paper.innerHTML;paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,heading);
     const ok=paper.scrollHeight<=paper.clientHeight+1;
     paper.innerHTML=keep;delete paper.dataset.kind;return ok;
+  }
+  // Divides the deck for this screen and letter size, so that no slide has to be scrolled.
+  function arrange(){
+    measured=layout();
+    if(hymnDeck)return whole; // hymn slides keep their verses together, as before
+    const keep=paper.innerHTML,kind=paper.dataset.kind,centred=paper.classList.contains('presentation-opening');
+    const jump=root.querySelector('[data-present-ref]'),hidden=jump.hidden,count=label.textContent;
+    // Measured with the tallest toolbar a slide can have.
+    jump.hidden=false;label.textContent='888 / 888';
+    paper.classList.remove('presentation-opening');
+    const fits=slide=>{paper.dataset.kind=slide.kind;paper.innerHTML=body(slide,lessonTitle);return paper.scrollHeight<=paper.clientHeight+1;};
+    const deck=whole.flatMap(slide=>PresentationSlides.paginate(slide,fits));
+    paper.innerHTML=keep;paper.classList.toggle('presentation-opening',centred);
+    if(kind)paper.dataset.kind=kind;else delete paper.dataset.kind;
+    jump.hidden=hidden;label.textContent=count;
+    return deck;
+  }
+  // After the screen or the letter size changes, the slides are divided again and the place is kept.
+  function reflow(){
+    if(!visible()||loading||!whole.length||layout()===measured)return false;
+    const prior=anchor||slides[index],priorIndex=index;
+    slides=arrange();
+    index=PresentationSlides.restoreIndex(slides,prior,priorIndex);
+    anchor=prior||slides[index];
+    if(timer&&index===slides.length-1)stop();
+    show();return true;
   }
   // A single row that is still too tall gets smaller letters; it is never cut off.
   function shrink(){
@@ -169,10 +239,11 @@ const Presentation = (() => {
     const opening=slide.kind==='title'||slide.kind==='section';
     paper.classList.toggle('presentation-opening',opening);
     paper.dataset.kind=slide.kind;
-    paper.innerHTML=opening
-      ? '<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1></div>'
-      : body(slide,lessonTitle);
+    paper.innerHTML=opening?openingBody(slide):body(slide,lessonTitle);
     shrink();
+    // A very long title on a small screen is set smaller, so that it is all seen.
+    const big=opening&&paper.querySelector('h1');
+    if(big)for(let size=parseFloat(getComputedStyle(big).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>28;)big.style.fontSize=(size-=4)+'px';
     paper.translate=!(slide.ref||hymnDeck);
     paper.scrollTop=0;
     label.textContent=(index+1)+' / '+slides.length;
@@ -193,6 +264,7 @@ const Presentation = (() => {
     keep=keep&&!loading&&slides.length>0;
     ++buildRevision;loading=false;stop();if(root){root.hidden=true;root.querySelector('[data-present-lock-hymn]').hidden=true;}
     document.body.classList.remove('presenting');resume=keep;
+    if(hymnLock&&!keep)whole=[]; // a locked hymn's words are not kept
     if(hymnLock&&!keep){hymnDeck=null;slides=[];anchor=null;lessonTitle='';hymnLock=null;}
     document.querySelector('#present-return')?.toggleAttribute('hidden',!keep);
   }
@@ -211,9 +283,11 @@ const Presentation = (() => {
     try{deck=hymnDeck || (eventIndex===null?await build(requestedEdition):await buildGospel(eventIndex,requestedEdition));}
     catch{deck=null;}
     if(revision!==buildRevision||!visible()||location.hash!==route)return;
-    loading=false;
-    if(!deck?.slides.length){close();return;}
-    slides=deck.slides;lessonTitle=deck.title;
+    if(!deck?.slides.length){loading=false;close();return;}
+    whole=deck.slides;lessonTitle=deck.title;
+    await document.fonts?.ready;
+    if(revision!==buildRevision||!visible()||location.hash!==route)return;
+    slides=arrange();loading=false;
     index=PresentationSlides.restoreIndex(slides,prior,priorIndex);
     anchor=prior||slides[index];
     show();
@@ -273,9 +347,9 @@ const Presentation = (() => {
     root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-lock-hymn type="button" hidden>Lock Cebuano</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Translation <select data-present-edition aria-label="Scripture translation"><option value="KJV">EN · KJV</option><option value="ADB">TL · ADB</option><option value="BUGNA">CEB · BUGNA</option></select></label><button data-present-language type="button" hidden></button><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
     document.body.append(root);paper=root.querySelector('#presentation-paper');label=root.querySelector('#presentation-count');
     const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
-    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();};
+    const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();};
     document.body.append(back);
-    addEventListener('resize',()=>{if(visible()&&!loading)shrink();});
+    addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{if(visible()&&!loading&&!reflow())shrink();},120);});
     root.onclick=e=>{
       const a=e.target.closest('a[href^="#"]');
       if(a){e.preventDefault();e.stopPropagation();if(a.dataset.tl)TL.goto=a.dataset.tl;close(true);location.hash=a.getAttribute('href');return;}
@@ -297,7 +371,7 @@ const Presentation = (() => {
       if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();move(-1);}
     });
     const sync=()=>{
-      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh())show();}
+      if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();}
       const page=document.querySelector('#view .page');
       launch.remove();if(isLesson()&&page){const h=page.querySelector('h1');if(h)h.after(launch);else page.prepend(launch);}
     };

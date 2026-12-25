@@ -19,7 +19,7 @@ const FOTLibrary = (() => {
   // What each kind needs before it can be built: a group of js/core.js, or one data file.
   const NEEDS = {
     lesson: ['curriculum', 'visuals'], daniel: ['visuals'], theology: ['theology', 'visuals'], comparative: ['comparative', 'visuals'], gospel: ['visuals'],
-    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology', 'visuals'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
+    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'js/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology', 'visuals'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
@@ -139,8 +139,8 @@ const FOTLibrary = (() => {
       const last = at?.parts[at.parts.length - 1];
       if (last?.words && (last.heading || '') === sub) last.text += '\n' + text; else part({ text, words: true });
     };
-    for (const [kind, level, body] of item.blocks) {
-      if (kind === 'heading' && level < 3) { out.push(at = { heading: plain(body), text: '', refs: [], parts: [] }); sub = ''; }
+    for (const [i, [kind, level, body]] of item.blocks.entries()) {
+      if (kind === 'heading' && level < 3) { out.push(at = { heading: plain(body), text: '', refs: [], parts: [], at: i }); sub = ''; }
       else if (kind === 'heading') sub = plain(body);
       else if (kind === 'text') words(plain(body));
       else if (kind === 'list') words(JSON.parse(body).map((x, i) => (level ? i + 1 + '. ' : '• ') + plain(x)).join('\n'));
@@ -155,6 +155,9 @@ const FOTLibrary = (() => {
         if (e) part({ ...mapSection(title, e) });
       }
     }
+    // A section that reads Scripture is an event: the projector names it first, with the Gospels that tell it.
+    for (const s of out) if (s.parts.some(p => p.refs.length))
+      s.event = typeof jesusEventLines === 'function' ? jesusEventLines(item.events?.[s.at]) : [];
     return out.filter(s => s.parts.length);
   }
   // Each Life of Christ drawing goes to the lesson that reads the most of its verses.
