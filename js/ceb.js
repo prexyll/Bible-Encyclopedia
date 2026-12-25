@@ -273,7 +273,7 @@ Good to know|Maayong mahibaloan
 Bible survey|Pagsusi sa Biblia
 About this book|Mahitungod niining basahon
 Who wrote each book, when, why, and what is in it.|Kinsa ang nagsulat sa matag basahon, kanus-a, ngano, ug unsa ang sulod niini.
-Author|Tagsulat
+Writer|Magsusulat
 Date|Petsa
 Title|Ulohan
 Subject|Hilisgotan

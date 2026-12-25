@@ -1,3 +1,11 @@
+# Bible Survey says "Writer" - v212 review (2026-12-25)
+
+Branch `claude/survey-writer`, from main `a4791d5` (v210). For owner review; do not merge or deploy without approval.
+- The human writer of a book is labelled "Writer" (Bisaya "Magsusulat") on the survey pages and slides. God is the divine Author.
+- The data keeps its field name "Author"; no survey data, KJV text or lesson changed, and no SQLite step.
+- 32 books have no writer line in Gage's notes (28-39, 45-57, 59-65). None was added.
+- Test: `tests/survey-writer-browser.mjs`.
+
 # Teaching Library in Presentation - v210 review (2026-12-24)
 
 Branch `claude/presentation-teaching-library`, with main v209 (the Cana wine study) merged in. For owner review; do not merge or deploy without approval.
