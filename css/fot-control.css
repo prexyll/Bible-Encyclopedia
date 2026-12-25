@@ -115,13 +115,14 @@ body[data-view=control] #view{overflow:hidden}
 .fot-preview .fot-badge{margin-left:0}
 /* Large Previous and Next, the same in Preview and Live. */
 .fot-cc button.fot-nav{min-width:52px;min-height:32px;font-size:1.15rem;padding-block:2px}
-/* Live status, driven by what the projector window reports. */
-.fot-status{display:inline-flex;align-items:center;gap:5px;margin-left:0;font-weight:700;white-space:nowrap}
-.fot-status[data-state=off]{color:var(--gold)}
-.fot-status[data-state=live]{color:#ff5a4d}
-.fot-dot{width:10px;height:10px;border-radius:50%;background:#e5372b;animation:fot-blink 1.2s steps(2,start) infinite}
+/* Live status, driven by what the projector window reports. Grey and still unless a slide is being presented. */
+.fot-status,.fot-connection{display:inline-flex;align-items:center;gap:5px;margin-left:0;font-weight:700;white-space:nowrap}
+.fot-status{color:var(--mut)}
+.fot-connection[data-connection=disconnected]{color:var(--gold)}
+.fot-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#8a8f96}
+.fot-status[data-output=live] .fot-dot{background:#e5372b;animation:fot-blink 1.2s steps(2,start) infinite}
 @keyframes fot-blink{to{visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.fot-dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.fot-status[data-output=live] .fot-dot{animation:none}}
 /* The Live controls stay in their four approved rows, made compact so the picture can be larger. */
 .fot-live-panel{overflow:auto}
 .fot-cc .fot-live-panel>.fot-row{gap:3px}
@@ -129,23 +130,26 @@ body[data-view=control] #view{overflow:hidden}
 .fot-cc .fot-live-panel button.fot-nav{min-width:44px;min-height:30px}
 .fot-live-panel .fot-count{min-width:32px}
 @media(max-height:760px) and (min-width:901px){.fot-cc .fot-preview button.fot-nav{min-height:26px;padding-block:1px}}
-/* Live Output is what the congregation sees: always framed in red. Nothing here changes a size.
-   The frame says which panel this is; only the status word and the blinking dot say it is on air. */
-.fot-cc .fot-live-panel{border-color:#e5372b;box-shadow:inset 0 0 0 1px #e5372b}
-.fot-live-panel .fot-panel-head h2{background:#c62d22;color:#fff;border-radius:4px;padding:0 9px;text-transform:uppercase;letter-spacing:.05em}
+/* Live Output is what the congregation sees: framed grey, and red only while on air. Nothing here changes a size. */
+.fot-cc .fot-live-panel{border-color:#8a8f96;box-shadow:inset 0 0 0 1px #8a8f96}
+.fot-live-panel .fot-panel-head h2{background:#5b6068;color:#fff;border-radius:4px;padding:0 9px;text-transform:uppercase;letter-spacing:.05em}
 .fot-live-panel .fot-frame>.fot-stage{outline:2px solid transparent;outline-offset:-2px}
-.fot-live-panel:has(.fot-status[data-state=live]){box-shadow:inset 0 0 0 2px #e5372b,0 0 12px rgba(229,55,43,.75)}
-.fot-status[data-state=live]{background:#c62d22;color:#fff;border-radius:999px;padding:0 10px;letter-spacing:.08em}
-.fot-status[data-state=live] .fot-dot{background:#fff}
+.fot-cc .fot-live-panel:has(.fot-status[data-output=live]){border-color:#e5372b;box-shadow:inset 0 0 0 2px #e5372b,0 0 12px rgba(229,55,43,.75)}
+.fot-live-panel:has(.fot-status[data-output=live]) .fot-panel-head h2{background:#c62d22}
+.fot-status[data-output=live]{color:var(--ink);box-shadow:inset 0 0 0 1px #e5372b;border-radius:999px;letter-spacing:.08em}
 /* Narrower computer screens: keep Previous, Next and the standby buttons on one line. */
 @media(min-width:901px) and (max-width:1320px){.fot-cc .fot-live-panel>.fot-row:first-of-type{gap:2px}.fot-cc .fot-live-panel button.fot-nav{min-width:38px}.fot-live-panel .fot-count{min-width:26px}.fot-cc .fot-live-panel>.fot-row:first-of-type button:not(.fot-nav){padding-inline:3px;font-size:.8rem}}
 /* One heading line: its text follows the width of the panel, so no button is ever cut off. */
 .fot-live-panel{container-type:inline-size}
 .fot-cc .fot-live-panel .fot-panel-head{flex-wrap:nowrap;gap:4px;font-size:clamp(9px,2.3cqw,14px)}
-.fot-cc .fot-live-panel .fot-panel-head :is(h2,.fot-status){font-size:1.05em;margin-block:0}
+.fot-cc .fot-live-panel .fot-panel-head :is(h2,.fot-status,.fot-connection){font-size:1.05em;margin-block:0}
 .fot-cc .fot-live-panel .fot-panel-head h2{padding:0 .5em;letter-spacing:.02em}
 .fot-cc .fot-live-panel .fot-status{padding:0 .4em;letter-spacing:0}
+.fot-cc .fot-live-panel .fot-connection{padding:0 .1em}
 .fot-cc .fot-live-panel .fot-panel-head :is(select,button){font-size:1em;padding:3px .35em;min-width:0;white-space:nowrap}
 .fot-cc .fot-live-panel .fot-panel-head select{margin-left:auto;width:7em}
+/* The two status words share that line, so it is packed closer as the panel narrows. */
+@container (max-width:500px){.fot-cc .fot-live-panel .fot-panel-head{gap:2px}.fot-cc .fot-live-panel .fot-panel-head h2{padding:0 .25em;letter-spacing:0}.fot-cc .fot-live-panel .fot-panel-head button{padding-inline:.2em}.fot-cc .fot-live-panel .fot-status{padding:0 .25em;gap:3px}.fot-cc .fot-live-panel .fot-dot{width:8px;height:8px}}
+@container (max-width:370px){.fot-cc .fot-live-panel .fot-panel-head{font-size:8px;gap:1px}.fot-cc .fot-live-panel .fot-panel-head select{width:6.2em;padding-inline:0}.fot-cc .fot-live-panel .fot-panel-head button{padding-inline:1px}}
 /* Phones have room to wrap instead. */
 @media(max-width:900px){.fot-cc .fot-live-panel .fot-panel-head{flex-wrap:wrap;font-size:13px}}

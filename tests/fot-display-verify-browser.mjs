@@ -68,22 +68,36 @@ try {
     assert.ok(r.smallestPx1080 >= 72, edition + ' smallest letters');
   }
 
-  // ---------- Live status follows the projector window ----------
-  const status = () => run(`return [q('.fot-status').dataset.state, q('.fot-status').textContent, !q('.fot-dot').hidden]`);
-  const becomes = state => run(`await until(() => q('.fot-status').dataset.state === '${state}')`);
-  assert.deepEqual(await status(), ['off', 'Not Connected', false]);
+  // ---------- Connection and presentation are shown separately ----------
+  // [connection word, presentation word, is the dot blinking, dot colour, is any red left in the Live panel]
+  const RED = 'rgb(229, 55, 43)', GREY = 'rgb(138, 143, 150)';
+  const status = () => run(`const dot = getComputedStyle(q('.fot-dot')), red = /rgb\\((229, 55, 43|198, 45, 34)\\)|rgba\\(229, 55, 43/;
+    const painted = [q('.fot-live-panel'), q('.fot-live-panel h2'), q('.fot-status'), q('.fot-connection'), q('.fot-dot')].map(x => { const c = getComputedStyle(x); return [c.color, c.backgroundColor, c.borderTopColor, c.boxShadow].join(' '); }).join(' ');
+    return [q('.fot-connection').textContent, q('.fot-status').textContent, dot.animationName === 'fot-blink', dot.backgroundColor, red.test(painted)]`);
+  const showing = (connection, output) => run(`await until(() => q('.fot-connection').textContent === '${connection}' && q('.fot-status').textContent === '${output}')`);
+  const quiet = (connection, output) => [connection, output, false, GREY, false];
+  const onAir = ['Connected', 'LIVE', true, RED, true];
+  const check = async (connection, output, note) => { await showing(connection, output); assert.deepEqual(await status(), output === 'LIVE' ? onAir : quiet(connection, output), note); };
+  await check('Disconnected', 'Idle', 'before any projector window');
+  await page.shot(path.join(out, 'status-disconnected.png'));
   const search = words => run(`const s=q('.fot-bible-search'); s.focus(); set(s, ${JSON.stringify(words)}); await until(() => !q('.fot-search-results').hidden && q('.fot-hit')); s.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})); await wait(400)`);
   await search('John 3:16');
   await run(`btn('Go Live').click(); await wait(1500)`);
-  assert.equal((await status())[0], 'off', 'Go Live without a window is not LIVE');
-  await run(`btn('Logo').click(); btn('Open Live Window').click()`); await becomes('connected');
-  assert.deepEqual(await status(), ['connected', 'Connected', false]);
-  await run(`btn('Go Live').click()`); await becomes('live');
-  assert.deepEqual(await status(), ['live', 'LIVE', true]);
-  assert.equal(await run(`return getComputedStyle(q('.fot-dot')).animationName`), 'fot-blink');
+  await check('Disconnected', 'Idle', 'Go Live without a window is not LIVE');
+  await run(`btn('Logo').click(); btn('Open Live Window').click()`);
+  await check('Connected', 'Standby', 'connected, standby');
+  await page.shot(path.join(out, 'status-standby.png'));
+  await run(`btn('Go Live').click()`);
+  await check('Connected', 'LIVE', 'Go Live');
   await page.prefer('prefers-reduced-motion', 'reduce');
   assert.equal(await run(`return getComputedStyle(q('.fot-dot')).animationName`), 'none');
   await page.prefer('prefers-reduced-motion', 'no-preference');
+  // Every way of stopping turns the dot grey and still.
+  for (const [name, output] of [['Logo', 'Standby'], ['God Bless', 'Standby'], ['Happy Birthday', 'Standby'], ['Black Screen', 'Black']]) {
+    await run(`btn('${name}').click()`); await check('Connected', output, name);
+    await run(`btn('Go Live').click()`); await check('Connected', 'LIVE', 'Go Live after ' + name);
+  }
+  await run(`btn('Reconnect Live').click()`); await check('Connected', 'LIVE', 'Reconnect Live while on air');
   const target = (await browser.targets()).find(t => t.url.includes('fot-live.html'));
   const projector = await browser.attach(target.targetId);
   const picture = where => `(()=>{const m=document.querySelector('${where} .fot-main'), b=m.querySelector('.fot-body'); return [m.querySelector('.fot-heading').textContent, b.innerHTML, b.style.fontSize]})()`;
@@ -104,13 +118,17 @@ try {
   assert.deepEqual(await ends(), [true, false]);
   await run(`const next=q('[title="Next live slide (Page Down)"]'); while (!next.disabled) { next.click(); await wait(60); }`);
   assert.deepEqual(await ends(), [false, true]);
-  await run(`btn('Black Screen').click()`); await becomes('black');
-  assert.deepEqual(await status(), ['black', 'Black Screen', false]);
-  await run(`btn('Black Screen').click()`); await becomes('live');
+  await check('Connected', 'LIVE', 'on the last slide');
   await page.shot(path.join(out, 'status-live.png'));
-  // Closing the projector stops the red light.
-  await projector.eval(`setTimeout(() => window.close(), 50); 1`); await becomes('off');
-  assert.deepEqual(await status(), ['off', 'Not Connected', false]);
+  // Closing the projector while on air: both indicators follow at once.
+  const lost = Date.now();
+  await projector.eval(`setTimeout(() => window.close(), 50); 1`); await check('Disconnected', 'Idle', 'projector closed');
+  assert.ok(Date.now() - lost < 2000, 'disconnect shown within two seconds');
+  // Opening it again reconnects and shows what is still set as Live.
+  await run(`btn('Open Live Window').click()`); await check('Connected', 'LIVE', 'reopened');
+  await run(`btn('Logo').click()`); await check('Connected', 'Standby', 'stopped after reconnecting');
+  const again = await browser.attach((await browser.targets()).find(t => t.url.includes('fot-live.html')).targetId);
+  await again.eval(`setTimeout(() => window.close(), 50); 1`); await check('Disconnected', 'Idle', 'closed in standby');
 
   // ---------- window sizes: nothing scrolls or is cut, Live is close to Preview ----------
   for (const [w, h] of [[1920, 1080], [1920, 960], [1600, 800], [1536, 740], [1366, 768], [1366, 650], [1280, 720], [1253, 708], [1356, 762], [1280, 600]]) {
