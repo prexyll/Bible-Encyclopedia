@@ -33,6 +33,13 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
+// v225 (waiting for owner approval): the End Times charts show Satan's release and the final Gog and Magog rebellion
+// after the 1,000 years (Revelation 20:7-10). Put the v224 lines back; all other code must match.
+const V225 = JSON.parse(fs.readFileSync(new URL('./approved-v225.json', import.meta.url), 'utf8'));
+const beforeV225 = (file, source) => (V225[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v225 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 // v224 (waiting for owner approval): Isaiah 60:3 is a possible connection of the wise men, not a named fulfilment.
 // Put the v223 prophecy step, link kind, its test list and the drawing of that step back (owner request: the wise men are
 // not drawn as three kings at the manger); all other code must match.
@@ -40,7 +47,7 @@ const V224 = JSON.parse(fs.readFileSync(new URL('./approved-v224.json', import.m
 const beforeV224 = (file, source) => (V224[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v224 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV225(file, source));
 // v222 (waiting for owner approval): the lesson on Biblical prayer. Its two files load with the course; the lesson list,
 // search and routes name it; the version number is raised. Put the v221 lines back; all other code must match.
 const V222 = JSON.parse(fs.readFileSync(new URL('./approved-v222.json', import.meta.url), 'utf8'));

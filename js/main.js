@@ -46,7 +46,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v224';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v225';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });

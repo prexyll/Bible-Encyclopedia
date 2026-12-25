@@ -51,7 +51,7 @@ function viewer(el, p, step) {
 }
 const termsFor = p => { const x = TERMS.filter(y => y.p === p.id); return x.length ? `<h2>Terms</h2>${x.map(y => `<a class="chip" href="#/study/term/${slug(y.t)}">${esc(y.t)}</a>`).join('')}` : ''; };
 
-// Short chart: [class, step in ENDTIMES, drawing, title, time, what happens, verse]
+// Short chart: [class, step in ENDTIMES, drawing, title, time, what happens, verse, part of the drawing to show]
 const ENDSHORT = [
   ['r1', 8, 'rapture', 'The Rapture', 'No date given', 'Christ takes His church up to meet Him in the air.', '1 Thessalonians 4:16-17'],
   ['t1', 11, 'seals', 'First half', '3½ years: false peace', 'The Antichrist makes a covenant with many. The seals are opened, then the trumpets.', 'Daniel 9:27'],
@@ -59,11 +59,14 @@ const ENDSHORT = [
   ['t3', 14, 'vials', 'Great Tribulation', '3½ years, 42 months', 'The mark of the beast, and the seven bowls of wrath poured out one after another.', 'Matthew 24:21'],
   ['a1', 16, 'coming', 'Armageddon', 'End of the 7 years', 'Christ comes back with His saints and defeats the armies.', 'Revelation 19:11-16'],
   ['m1', 18, 'millennium', 'The Millennium', '1,000 years', 'Satan is bound. Christ reigns from Jerusalem in peace.', 'Revelation 20:1-6'],
+  ['k1', 19, 'millennium', 'Satan released', 'After the 1,000 years', 'Satan is loosed out of his prison and goes out to deceive the nations.', 'Revelation 20:7-8', '624 344 176 110'],
+  ['g1', 20, 'gog', 'Final Gog and Magog Rebellion', 'While Satan is loosed', 'They surround the saints and the beloved city. Fire from God devours them, and Satan is cast into the lake of fire.', 'Revelation 20:8-10', '180 150 440 275'],
   ['f1', 21, 'whitethrone', 'Great White Throne', 'After the 1,000 years', 'The lost are judged. Then come the new heaven and new earth.', 'Revelation 20:11-15'],
 ];
-const endShort = () => { const card = ([c, i, pid, h, when, x, r]) => `<div class="es ${c}"><button data-o="${i}"><span class="pic">${Art.svg(SCENES[pid]())}</span><b>${h}</b><time>${when}</time><span>${x}</span></button>${refLink(refList(r)[0]).replace(/Thessalonians(?= \d)/g, 'Thess.')}</div>`;
-  return `<h2 id="short">From the Rapture to the Kingdom</h2><div class="eshort">${card(ENDSHORT[0])}<button class="esb heavenb" data-o="9">In heaven: the Judgment Seat of Christ and the Marriage of the Lamb</button><div class="esb sevenb">The Tribulation: 7 years</div>${ENDSHORT.slice(1).map(card).join('')}</div>
-    <p class="hint">The covenant of Daniel 9:27 starts the seven years. The Bible does not say how much time passes between the Rapture and that covenant. Tap a picture to read the verses.</p><h2>Full chart, from Babylon to eternity</h2>`; };
+const endShort = () => { const card = ([c, i, pid, h, when, x, r, crop]) => `<div class="es ${c}"><button data-o="${i}"><span class="pic">${crop ? Art.svg(SCENES[pid]()).replace('viewBox="0 0 800 500"', `viewBox="${crop}"`) : Art.svg(SCENES[pid]())}</span><b>${h}</b><time>${when}</time><span>${x}</span></button>${refLink(refList(r)[0]).replace(/Thessalonians(?= \d)/g, 'Thess.')}</div>`;
+  return `<h2 id="short">From the Rapture to the Kingdom</h2><div class="eshortw"><div class="eshort">${card(ENDSHORT[0])}<button class="esb heavenb" data-o="9">In heaven: the Judgment Seat of Christ and the Marriage of the Lamb</button><div class="esb sevenb">The Tribulation: 7 years</div>${ENDSHORT.slice(1).map(card).join('')}</div></div>
+    <p class="hint">The covenant of Daniel 9:27 starts the seven years. The Bible does not say how much time passes between the Rapture and that covenant. Tap a picture to read the verses.</p>${revOrder()}<h2>Full chart, from Babylon to eternity</h2>`; };
+const revOrder = () => `<h2 id="rev-order">Revelation 19–21 in order</h2><ol class="revorder">${REV_ORDER.map(([title, r], i) => `<li${i > 2 && i < 7 ? ' class="last"' : ''}><b>${title}</b> ${refLinks(r)}</li>`).join('')}</ol>${GOG_NOTES.map(([h, x, r]) => `<h3>${h}</h3><p>${x}</p><p>${refLinks(r)}</p>`).join('')}`;
 
 function viewEnd(el) {
   const ZONES = [[0, 4, 'World kingdoms', '#5d4a2a'], [4, 8, 'First coming and church age', '#3f5233'], [8, 11, 'Caught up', '#365066'], [11, 17, 'Seven years of Tribulation', '#6b2f2a'], [17, 22, 'Christ comes and reigns', '#6d5a22'], [22, 23, 'For ever', '#4b5f70']];
@@ -71,7 +74,7 @@ function viewEnd(el) {
   const wrap = (s, n = 21) => s.split(' ').reduce((a, w) => { if ((a.at(-1) + ' ' + w).length > n) a.push(w); else a[a.length - 1] += (a.at(-1) ? ' ' : '') + w; return a; }, ['']);
   const card = ([title, when, , pid], i) => {
     const up = i % 2 === 0, y = up ? 50 : 350, x = X(i), past = i < 8;
-    return `<g class="ecard" data-e="${i}" tabindex="0" role="button" aria-label="${esc(title)}, ${esc(when)}"><line x1="${x}" x2="${x}" y1="${Y}" y2="${up ? y + 205 : y}" class="stem"/><rect x="${x - 120}" y="${y}" width="240" height="205" rx="8"/><svg x="${x - 114}" y="${y + 6}" width="228" height="128" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${SCENES[pid]()}</svg>${wrap(title, 27).slice(0, 2).map((l, j) => `<text x="${x}" y="${y + 154 + j * 18}" class="et">${esc(l)}</text>`).join('')}<text x="${x}" y="${y + 195}" class="ew">${esc(when.length > 38 ? when.slice(0, 36) + '…' : when)}</text><circle cx="${x}" cy="${Y}" r="13" class="${past ? 'past' : 'fut'}"/><text x="${x}" y="${Y + 5}" class="en2">${i + 1}</text></g>`;
+    return `<g class="ecard" data-e="${i}" tabindex="0" role="button" aria-label="${esc(title)}, ${esc(when)}"><line x1="${x}" x2="${x}" y1="${Y}" y2="${up ? y + 205 : y}" class="stem"/><rect x="${x - 120}" y="${y}" width="240" height="205" rx="8"/><svg x="${x - 114}" y="${y + 6}" width="228" height="128" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${SCENES[pid]()}</svg>${wrap(title, 27).slice(0, 2).map((l, j) => `<text x="${x}" y="${y + 154 + j * 18}" class="et">${esc(l)}</text>`).join('')}${wrap(when, 38).slice(0, 2).map((l, j, a) => `<text x="${x}" y="${y + (a.length > 1 ? 187 + j * 13 : 195)}" class="ew">${esc(l)}</text>`).join('')}<circle cx="${x}" cy="${Y}" r="13" class="${past ? 'past' : 'fut'}"/><text x="${x}" y="${Y + 5}" class="en2">${i + 1}</text></g>`;
   };
   const rx = X(8), cx = X(17);
   el.innerHTML = `<div class="page full"><p class="crumbs"><a href="#/prophecy">${t('prophecy')}</a> <span>›</span></p><h1>${t('endtimes')}</h1>

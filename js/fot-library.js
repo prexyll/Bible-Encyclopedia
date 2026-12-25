@@ -291,7 +291,9 @@ const FOTLibrary = (() => {
         // Eight boxes to a slide, so the words stay large enough to read.
         ...Array.from({ length: Math.ceil(ENDTIMES.length / 8) }, (_, i) => art(`In order, part ${i + 1}`,
           FOTLibraryArt.flow(ENDTIMES.slice(i * 8, i * 8 + 8).map(e => ({ title: e[0], note: e[1] })), { label: 'End times chart, part ' + (i + 1), from: i * 8 + 1 }))),
-        ...ENDTIMES.map(e => sec(e[0], e[1], e[2]))],
+        ...ENDTIMES.map(e => sec(e[0], e[1], e[2])),
+        table('Revelation 19–21 in order', [['Event', 'Verses'], ...REV_ORDER.map(e => [e[0], e[1]])]),
+        ...GOG_NOTES.map(([h, x, r]) => sec(h, x, r))],
     }), { refs: ENDTIMES.flatMap(e => split(e[2])), keys: ENDTIMES.map(e => e[0]) }),
     entry('Prophecy', 'End times', 'endtimes:tribulation', 'The Tribulation, event by event', () => ({
       title: 'The Tribulation, event by event',

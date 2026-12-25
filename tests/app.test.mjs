@@ -37,7 +37,7 @@ test('history stories use real events in date order, and spelling help works', (
   assert.equal(A.guess('masada').length, 0);
 });
 test('short end-times chart opens the right steps', () => {
-  const want = [/rapture/i, /covenant/i, /antichrist/i, /great tribulation/i, /armageddon/i, /thousand-year/i, /white throne/i];
+  const want = [/rapture/i, /covenant/i, /antichrist/i, /great tribulation/i, /armageddon/i, /thousand-year/i, /satan loosed/i, /gog and magog/i, /white throne/i];
   A.ENDSHORT.forEach((s, i) => { assert.match(A.ENDTIMES[s[1]][0], want[i]); assert.ok(A.SCENES[s[2]]); });
 });
 test('the Bible story is in order, uses all 66 books and real verses', () => {

@@ -33,14 +33,14 @@ const BSTORY = [
   { t: 'The church age: today', a: 95, b: 2026, c: 'about', s: 'The gospel goes to all nations while we wait for the Lord. This is where we are now.',
     tell: [['Revelation', '1-3']], ev: [[null, 'Christ speaks to seven churches', 'Revelation 1:11'], [null, 'The gospel to every creature', 'Mark 16:15'], [1948, 'Israel is a nation again', 'Ezekiel 37:21']] },
   { t: 'What is still to come', a: 2026, b: 2100, c: 'future', s: 'The Rapture, the Tribulation, the return of Christ, His Kingdom, and a new heaven and new earth. No dates are given.',
-    tell: [['Revelation', '4-22']], ev: [[null, 'The Rapture', '1 Thessalonians 4:16-17'], [null, 'The seven years of Tribulation', 'Daniel 9:27'], [null, 'Armageddon: Christ comes back and defeats the armies', 'Revelation 16:16; Revelation 19:11-16'], [null, 'The Millennium: Christ reigns 1,000 years', 'Revelation 20:4'], [null, 'New heaven and new earth', 'Revelation 21:1-4']] },
+    tell: [['Revelation', '4-22']], ev: [[null, 'The Rapture', '1 Thessalonians 4:16-17'], [null, 'The seven years of Tribulation', 'Daniel 9:27'], [null, 'Armageddon: Christ comes back and defeats the armies', 'Revelation 16:16; Revelation 19:11-16'], [null, 'The Millennium: Christ reigns 1,000 years', 'Revelation 20:4'], [null, 'Satan is released: the final Gog and Magog rebellion, ended by fire from God', 'Revelation 20:7-10'], [null, 'The Great White Throne', 'Revelation 20:11-15'], [null, 'New heaven and new earth', 'Revelation 21:1-4']] },
 ];
 // The last four parts of the timeline. The places on the chart are only an order: the Bible gives no dates.
 const ENDS = [
   { t: 'The Rapture', u: 'Rapture', when: 'No date given', pic: 'rapture', s: 'Christ comes in the air and takes His church up to meet Him. The dead in Christ rise first.', tell: [['1 Thessalonians', '4'], ['1 Corinthians', '15'], ['John', '14']], pr: ['rapture', 'bema'] },
   { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and rules by a false peace. The seals are opened; the seventh seal brings the trumpets. In the middle he defiles the Temple, and the seventh trumpet brings the bowls of wrath in the Great Tribulation.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'throne', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },
   { t: 'Armageddon', u: 'Armageddon', when: 'End of the 7 years', pic: 'coming', s: 'The armies of the world gather at Armageddon. Christ comes back with His saints and defeats them.', tell: [['Joel', '3'], ['Zechariah', '14'], ['Revelation', '16'], ['Revelation', '19']], pr: ['coming', 'olives', 'sheep'] },
-  { t: 'The Millennium', u: 'Millennium', when: '1,000 years', pic: 'millennium', s: 'Satan is bound. Christ reigns from Jerusalem in peace for 1,000 years.', tell: [['Isaiah', '11'], ['Micah', '4'], ['Ezekiel', '40-48'], ['Revelation', '20-22']], pr: ['millennium', 'ezektemple', 'gog'] },
+  { t: 'The Millennium', u: 'Millennium', when: '1,000 years', pic: 'millennium', s: 'Satan is bound. Christ reigns from Jerusalem in peace for 1,000 years. Then Satan is released, and the final Gog and Magog rebellion is destroyed by fire from God (Revelation 20:7-10).', tell: [['Isaiah', '11'], ['Micah', '4'], ['Ezekiel', '40-48'], ['Revelation', '20-22']], pr: ['millennium', 'ezektemple', 'gog'] },
   { t: 'Eternity', u: 'Eternity', when: 'For ever', pic: 'newjerusalem', s: 'After the 1,000 years the dead stand before the Great White Throne. Death and hell and all whose names are not in the book of life are cast into the lake of fire. God makes a new heaven and a new earth, and the New Jerusalem comes down. God dwells with His people for ever.', tell: [['Revelation', '20-22'], ['Isaiah', '65'], ['2 Peter', '3']], pr: ['whitethrone', 'newjerusalem'] },
 ];
 const FUT = PHASES.length - ENDS.length; // the first future part
@@ -98,6 +98,25 @@ const ETERNAL = [
   ['God dwells with His people: no more tears', 'Revelation 21:3-4', 'newjerusalem'],
   ['The river and the tree of life', 'Revelation 22:1-2', 'newjerusalem'],
   ['They shall reign for ever and ever', 'Revelation 22:3-5', 'newjerusalem'],
+];
+// The order of Revelation 19-21 as this app teaches it. [title, verses, prophecy, shorter name for the timeline]
+const REV_ORDER = [
+  ['The Second Coming', 'Revelation 19:11-21', 'coming'],
+  ['Satan bound', 'Revelation 20:1-3', 'millennium'],
+  ['The Millennium', 'Revelation 20:4-6', 'millennium'],
+  ['Satan released', 'Revelation 20:7', 'millennium'],
+  ['Gog and Magog gather against the saints', 'Revelation 20:8-9', 'gog', 'Final Gog and Magog Rebellion'],
+  ['Fire from God destroys the rebellion', 'Revelation 20:9', 'gog'],
+  ['Satan cast into the lake of fire', 'Revelation 20:10', 'millennium'],
+  ['The Great White Throne', 'Revelation 20:11-15', 'whitethrone'],
+  ['A new heaven and a new earth', 'Revelation 21:1', 'newjerusalem'],
+];
+const KINGDOM_END = REV_ORDER.slice(3, 7); // what comes after the 1,000 years and before the Great White Throne
+// What the text itself says, and what is interpretation. [heading, words, verses]
+const GOG_NOTES = [
+  ['What the Bible says', 'When the thousand years are expired, Satan is loosed and gathers Gog and Magog to battle. They surround the camp of the saints and the beloved city, fire comes down from God and devours them, and the devil is cast into the lake of fire. The Great White Throne comes next in John\u2019s vision.', 'Revelation 20:7-11'],
+  ['How this chart reads it', 'Biblical Truth \u2014 Rightly Divided is premillennial: the Second Coming of Revelation 19 comes first, then a literal thousand years, then this last rebellion. That reading is interpretation. Other Christians read the thousand years as the present age.', 'Revelation 19:11-16; Revelation 20:4-6'],
+  ['Compare Ezekiel 38-39', 'Ezekiel also names Gog and Magog, and fire falls there too. Ezekiel tells of an army from the north against Israel, seven months of burying and seven years of burning weapons, and does not mention the thousand years. Revelation names nations from the four quarters of the earth. The shared names do not by themselves make them one war. Some read them as one; many see two.', 'Ezekiel 38:2; Ezekiel 38:15; Ezekiel 38:22; Ezekiel 39:9; Ezekiel 39:12; Revelation 20:8'],
 ];
 const TRIB_HALF = ['First 3½ years: Antichrist’s false peace, the seals and trumpets', 'The middle: the Temple defiled', 'Last 3½ years: the Great Tribulation, the bowls of wrath'];
 const endMid = id => { const i = Math.max(0, ENDS.findIndex(e => e.pr.includes(id))), p = PHASES[FUT + i]; return (p[1] + p[2]) / 2; };

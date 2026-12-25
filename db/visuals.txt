@@ -411,7 +411,7 @@ note: The lake of fire was prepared for the devil and his angels.
 lesson: 108
 theology: 180 212
 - Loosed | Out of his prison | Revelation 20:7
-- Deceives | The nations are gathered to battle | Revelation 20:8
+- Deceives | The nations, Gog and Magog, are gathered to battle | Revelation 20:8
 - Fire from God | Devours them | Revelation 20:9
 - Lake of fire | Tormented for ever | Revelation 20:10
 - Prepared for him | Everlasting fire | Matthew 25:41
@@ -894,6 +894,8 @@ theology: 191 236
 - 7 years | Tribulation | Jacob's trouble | Jeremiah 30:7 | future
 - Then | Return | Christ comes in glory | Revelation 19:11-16 | future
 - 1,000 years | Kingdom | Christ reigns | Revelation 20:4-6 | future
+- Then | Satan released | Loosed out of his prison | Revelation 20:7 | future
+- Last battle | Gog and Magog | Fire from God devours them | Revelation 20:8-9 | future
 - After | Judgment | The great white throne | Revelation 20:11-15 | future
 - Forever | New creation | God with His people | Revelation 21:1-4 | future
 == 78 | heavenly-beings | art | Heavenly Beings Described in Scripture
