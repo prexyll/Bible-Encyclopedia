@@ -197,6 +197,18 @@ function viewFOTControlCenter(target) {
       return false;
     }
   }
+  // The projector's shape or letter size changed: Preview is divided again and stays at the same place.
+  async function reshapePreview() {
+    const old = preview, revision = building;
+    if (!old) return drawPreview();
+    try {
+      const built = await FOTContent.build(old.request, lang.value, context);
+      if (revision !== building || preview?.request !== old.request) return;
+      preview = { ...preview, slides: built.slides, status: built.status, index: FOTShow.samePlace(preview.slides, preview.index, built.slides) };
+      FOTControlMemory.preview.index = preview.index;
+      drawPreview();
+    } catch { drawPreview(); }
+  }
   function editTranslation() {
     const slide = preview?.slides[preview.index];
     if (!slide?.source) return;
@@ -330,15 +342,19 @@ function viewFOTControlCenter(target) {
     FOTShow.standby('custom', (await FOTTranslate.translate(text, language)).text, language, await FOTContent.background(chosenBackground(), context));
   }));
   livePrev.classList.add('fot-nav'); liveNext.classList.add('fot-nav');
+  const smaller = button('A−', () => FOTShow.zoomBy(-1)), larger = button('A+', () => FOTShow.zoomBy(1)), letterSize = el('output', 'fot-letter-size');
+  smaller.title = 'Smaller letters on the projector'; larger.title = 'Larger letters on the projector';
   liveBox.append(liveFrame,
     row(livePrev, liveCount, liveNext, playButton, blackButton, button('Logo', standby('logo')), button('God Bless', standby('god-bless', 'God Bless')), button('Happy Birthday', standby('happy-birthday', 'Happy Birthday'))),
-    row(customText, custom),
+    row(smaller, letterSize, larger, customText, custom),
     row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())));
   // The window controls sit beside the title (owner's layout), which leaves more height for the picture.
   liveHead.append(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect()));
   function renderLive() {
     const live = FOTShow.live, view = FOTShow.view();
     liveScreen.set(view);
+    letterSize.textContent = Math.round(live.zoom * 100) + '%';
+    smaller.disabled = live.zoom <= FOTSlides.ZOOMS[0]; larger.disabled = live.zoom >= FOTSlides.ZOOMS.at(-1);
     liveCount.textContent = live.standby || !live.deck.length ? '—' : `${live.index + 1} / ${live.deck.length}`;
     livePrev.disabled = Boolean(live.standby) || live.index <= 0;
     liveNext.disabled = Boolean(live.standby) || live.index >= live.deck.length - 1;
@@ -353,7 +369,10 @@ function viewFOTControlCenter(target) {
   function goLive() {
     if (!preview) return;
     try {
-      FOTShow.go(preview.slides, preview.index, { title: preview.title, isPrivate: isPrivate(preview.request) });
+      // Kept so the same content can be divided again if the projector's shape or letter size changes.
+      const request = preview.request, language = lang.value;
+      FOTShow.go(preview.slides, preview.index, { title: preview.title, isPrivate: isPrivate(request),
+        rebuild: async () => (await FOTContent.build(request, language, context)).slides });
       say(FOTShow.connected() ? 'Live: ' + preview.title : 'Set as Live. Open Live Window to send it to the projector.');
     } catch (error) { say(error.message); }
   }
@@ -685,7 +704,9 @@ function viewFOTControlCenter(target) {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(-1); }
   };
   document.addEventListener('keydown', keys);
-  const stopShow = FOTShow.subscribe(what => { if (what === 'live') renderLive(); else renderSchedule(); });
+  const stopShow = FOTShow.subscribe(what => {
+    if (what === 'shape') { renderLive(); reshapePreview(); } else if (what === 'live') renderLive(); else renderSchedule();
+  });
   const stopVault = vault?.subscribe(reason => {
     if (reason === 'user' || reason === 'leave') {
       if (preview && isPrivate(preview.request)) clearPreview();
@@ -695,6 +716,8 @@ function viewFOTControlCenter(target) {
     renderSchedule();
   });
 
+  // A saved A− / A+ setting applies to Preview before a projector is connected.
+  FOTShow.reshape();
   renderSchedule(); renderLive(); drawPreview();
   const memory = FOTControlMemory.preview;
   if (memory && tab !== 'bible') { editing = memory.editing || null; show(memory.request, memory.title, { index: memory.index }); }

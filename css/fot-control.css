@@ -28,6 +28,7 @@ body[data-view=control] #view{overflow:hidden}
 .fot-row>button{white-space:nowrap}
 .fot-preview>.fot-row,.fot-live-panel>.fot-row{justify-content:center;flex-wrap:wrap}
 .fot-count{min-width:54px;text-align:center}
+.fot-letter-size{min-width:32px;text-align:center}
 .fot-frame{flex:1;min-height:70px;position:relative}
 .fot-frame>.fot-stage{position:absolute;inset:0;background:transparent}
 .fot-translation{display:flex;flex-direction:column;gap:5px;max-height:45%;overflow:auto;flex:none}

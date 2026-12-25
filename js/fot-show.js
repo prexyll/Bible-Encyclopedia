@@ -1,7 +1,7 @@
 // The operator session: schedule, stored media and the Live output. It lives outside the page,
 // so moving around the app keeps the schedule and the connection to the projector window.
 const FOTShow = (() => {
-  const DRAFT = 'fot-schedule-v2', SAVED = 'fot-schedules-v2', CHANNEL = 'fot-live-v1';
+  const DRAFT = 'fot-schedule-v2', SAVED = 'fot-schedules-v2', CHANNEL = 'fot-live-v1', ZOOM = 'fot-live-zoom';
   const listeners = new Set();
   const tell = what => listeners.forEach(fn => fn(what));
   const storage = () => { try { return globalThis.localStorage; } catch { return null; } };
@@ -75,7 +75,9 @@ const FOTShow = (() => {
   };
 
   // ---------- Live output ----------
-  const live = { screen: 'slide', standby: { kind: 'logo' }, deck: [], index: 0, title: '', alert: null, private: false };
+  const live = { screen: 'slide', standby: { kind: 'logo' }, deck: [], index: 0, title: '', alert: null, private: false, zoom: 1, rebuild: null };
+  const stored = Number(read(ZOOM, 1));
+  if (stored >= .7 && stored <= 1.4) live.zoom = stored;
   let target = null, ready = false, notice = 'Open Live Window before going live.';
   // What the projector window last said it is showing, and when. No recent answer means not connected.
   let shown = null, seen = 0, beat = null, last = 'off';
@@ -83,7 +85,7 @@ const FOTShow = (() => {
   // A file:// page has no usable origin; the window reference check below still applies.
   const origin = () => file() ? '*' : location.origin;
   const slideNow = () => live.standby ? null : live.deck[live.index] || null;
-  const view = () => ({ screen: live.screen, standby: live.standby, slide: slideNow(), alert: live.alert });
+  const view = () => ({ screen: live.screen, standby: live.standby, slide: slideNow(), alert: live.alert, zoom: live.zoom });
   const connected = () => Boolean(ready && target && !target.closed && Date.now() - seen < 3500);
   // 'off' no window · 'connected' window but no slide · 'live' a slide is on screen · 'black' blanked.
   const state = () => !connected() ? 'off' : shown?.screen === 'black' ? 'black' : shown?.content === 'slide' ? 'live' : 'connected';
@@ -103,12 +105,49 @@ const FOTShow = (() => {
     tell('live');
   }
   function status(text) { notice = text; last = state(); tell('live'); }
+
+  // ---------- the projector's shape ----------
+  let screenSize = null, settle = null, revision = 0;
+  // How much of the lesson a slide carries, to stay at the same place when the text is divided again.
+  const weight = s => (s.body || '').replace(/\s/g, '').length || (s.rows ? s.rows.length - 1 : 1);
+  function samePlace(before, index, after) {
+    const at = before.slice(0, index).reduce((n, s) => n + weight(s), 0);
+    for (let i = 0, sum = 0; i < after.length; i++) if ((sum += weight(after[i])) > at) return i;
+    return after.length - 1;
+  }
+  async function reshape() {
+    if (typeof FOTSlides === 'undefined') return;
+    const next = FOTSlides.shapeFor(screenSize?.width, screenSize?.height, live.zoom), now = FOTSlides.shape();
+    if (next.width === now.width && next.height === now.height) return changed();
+    FOTSlides.setShape(next);
+    const mine = ++revision, deck = live.deck;
+    let rebuilt = null;
+    // A deck that cannot be built again (a locked hymnal, a removed photo) stays as it is and is fitted.
+    if (live.rebuild && deck.length) try { rebuilt = await live.rebuild(); } catch { rebuilt = null; }
+    if (mine !== revision) return;
+    if (rebuilt?.length && live.deck === deck) { live.index = samePlace(deck, live.index, rebuilt); live.deck = rebuilt; }
+    changed();
+    tell('shape');
+  }
+  // A window being dragged or resized reports many sizes; the text is divided again when it comes to rest.
+  function measured({ width, height }) {
+    if (!(width > 0 && height > 0) || (screenSize?.width === width && screenSize?.height === height)) return;
+    screenSize = { width, height };
+    clearTimeout(settle); settle = setTimeout(reshape, 250);
+  }
+  function zoomBy(step) {
+    const zooms = FOTSlides.ZOOMS, at = Math.max(0, zooms.indexOf(live.zoom));
+    live.zoom = zooms[Math.max(0, Math.min(zooms.length - 1, at + step))];
+    write(ZOOM, live.zoom);
+    return reshape();
+  }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('message', event => {
     if (event.source !== target || !target || event.data?.channel !== CHANNEL) return;
     if (!file() && event.origin !== location.origin) return;
     if (event.data.action === 'hello') send({ action: 'pair' });
-    if (event.data.action === 'ready') { ready = true; seen = Date.now(); status('Live window connected.'); send({ action: 'state', state: view() }); }
-    if (event.data.action === 'shown' && ready) { shown = { screen: event.data.screen, content: event.data.content }; seen = Date.now(); check(); }
+    if (event.data.action === 'ready') { ready = true; seen = Date.now(); status('Live window connected.'); send({ action: 'state', state: view() }); measured(event.data); }
+    if (event.data.action === 'shown' && ready) { shown = { screen: event.data.screen, content: event.data.content }; seen = Date.now(); check(); measured(event.data); }
+    if (event.data.action === 'zoom' && ready) zoomBy(event.data.step > 0 ? 1 : -1);
     if (event.data.action === 'bye') { ready = false; shown = null; status('Live window closed.'); }
   });
   async function openWindow(mode = 'auto') {
@@ -135,9 +174,9 @@ const FOTShow = (() => {
     status('Reconnecting Live window…');
     send({ action: 'pair' });
   }
-  function go(deck, index = 0, { title = '', isPrivate = false } = {}) {
+  function go(deck, index = 0, { title = '', isPrivate = false, rebuild = null } = {}) {
     if (!deck?.length) throw Error('Preview something before going live.');
-    Object.assign(live, { deck: deck.slice(), index: Math.max(0, Math.min(index, deck.length - 1)), title, private: isPrivate, standby: null, screen: 'slide' });
+    Object.assign(live, { deck: deck.slice(), index: Math.max(0, Math.min(index, deck.length - 1)), title, private: isPrivate, standby: null, screen: 'slide', rebuild });
     changed();
   }
   function step(delta) {
@@ -162,7 +201,7 @@ const FOTShow = (() => {
   // Locking the private hymnal removes its words from the projector at once.
   function dropPrivate() {
     if (!live.private) return;
-    Object.assign(live, { deck: [], index: 0, title: '', private: false, standby: { kind: 'logo' } });
+    Object.assign(live, { deck: [], index: 0, title: '', private: false, standby: { kind: 'logo' }, rebuild: null });
     changed();
   }
   const toggleMedia = () => send({ action: 'media' });
@@ -171,7 +210,7 @@ const FOTShow = (() => {
 
   return Object.freeze({
     items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,
-    live, view, openWindow, reconnect, go, step, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
+    live, view, openWindow, reconnect, go, step, zoomBy, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
     connected, state, notice: () => notice,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   });
