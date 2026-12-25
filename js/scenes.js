@@ -36,11 +36,26 @@ const SCENES = (() => {
     P(3, throne(540, 440, 1.25), crown(540, 218, .9)) +
     P(4, path('M660,440 C672,420 670,396 666,376 H736 C732,396 734,420 748,440Z', C.brown), ell(701, 376, 35, 9, '#c39a64'), line('M700,376 C706,340 694,320 712,286', '#6b8741', 8), rep(6, i => ell(0, 0, 14, 6, '#93ad57', `transform="translate(${[690, 716, 688, 722, 700, 722][i]} ${[346, 336, 318, 306, 290, 280][i]}) rotate(${i % 2 ? -30 : 30})"`)));
 
+  // Two visits, never one scene: shepherds at the manger on the night of the birth (Luke 2:8-20), and later the wise men in a house
+  // (Matthew 2:11). No crowns: they are not called kings. Four figures on purpose, with words that the number is not told.
+  const staff = (x, y) => line(`M${x},${y} V${y - 104} q0,-14 12,-12 q9,2 7,12`, C.brown, 4);
+  const wrap = c => path('M-12,-84 C-14,-101 12,-103 13,-86 C14,-78 16,-68 12,-62 C9,-72 9,-80 6,-87 C-1,-91 -8,-89 -12,-84Z', c);
+  const jar = (x, y, c) => path(`M${x - 8},${y} q-5,-13 4,-18 v-5 h8 v5 q9,5 4,18Z`, c);
+  const casket = (x, y) => rect(x - 11, y - 14, 22, 14, C.gold, 'rx="2"') + line(`M${x - 11},${y - 9} h22`, C.brown, 2);
+  const magus = (x, y, s, robe, skin, cloth, o = {}) => G(x, y, s, person(0, 0, 1, { robe, skin, sash: C.cream, arms: 'hold', ...o }) + wrap(cloth));
+  const kneeler = (x, y, robe, skin, cloth, gift) => G(x, y, 1, path('M-30,0 C-30,-18 -16,-46 -2,-52 C10,-55 17,-42 17,-28 L32,-10 L26,0Z', robe) + path('M6,-52 C14,-48 18,-38 17,-28 L32,-10 L26,0 L12,0 C14,-18 12,-38 6,-52Z', 'rgba(0,0,0,.16)') +
+    line('M4,-38 Q16,-24 32,-30', robe, 8) + circ(32, -30, 4, skin) + G(9, 21, 1, circ(0, -83, 10, skin) + wrap(cloth)) + gift);
   S.virgin = () => sky('night') + stars(60, 300, 12) + ground(410, '#69623f', '#48422a') +
-    P(1, glow(270, 370, 100), person(262, 440, 1.5, { robe: '#4d87a0', veil: C.cream, arms: 'pray' })) +
-    P(2, city(560, 400, .95, '#a8905f', '#83703f'), label(560, 290, 'Bethlehem', 24)) +
-    P(3, glow(370, 410, 90), path('M328,408 H412 L398,446 H342Z', C.brown), line('M342,446 L330,462 M398,446 L410,462', C.brown, 6), path('M332,408 q40,-22 78,0Z', C.gold), ell(372, 398, 24, 9, C.white), circ(350, 395, 9, '#e3b98f')) +
-    P(4, rays(430, 80, 120, 12), star(430, 80, 30, C.white, 8, 'tw'), line('M430,118 L374,370', C.gold2, 3, 'opacity=".5"'), person(90, 450, 1.25, { robe: C.purple, crown: true, arms: 'hold' }), person(50, 440, 1.15, { robe: C.red, crown: true, arms: 'hold', skin: '#5f3d29' }), person(140, 462, 1.2, { robe: '#b5793a', crown: true, arms: 'hold', skin: '#8a5a3a' }), rep(3, i => rect([72, 108, 158][i], [376, 380, 390][i], 18, 14, C.gold)));
+    P(1, glow(212, 370, 92), person(212, 440, 1.45, { robe: '#4d87a0', veil: C.cream, arms: 'pray' })) +
+    P(2, city(455, 392, .62, '#a8905f', '#83703f'), label(455, 312, 'Bethlehem', 24)) +
+    P(3, glow(300, 410, 84), G(-70, 0, 1, path('M328,408 H412 L398,446 H342Z', C.brown) + line('M342,446 L330,462 M398,446 L410,462', C.brown, 6) + path('M332,408 q40,-22 78,0Z', C.gold) + ell(372, 398, 24, 9, C.white) + circ(350, 395, 9, '#e3b98f')),
+      person(62, 450, 1.15, { robe: '#8a7350', beard: true, arms: 'pray' }), staff(36, 452), person(120, 462, 1.2, { robe: '#6f7a4a', arms: 'hold', skin: '#8a5a3a' }), staff(152, 464), label(150, 298, 'That night: shepherds', 24)) +
+    P(4, rays(660, 92, 118, 12), star(660, 92, 30, C.white, 8, 'tw'), line('M660,126 V190', C.gold2, 3, 'opacity=".55"'),
+      rect(528, 262, 264, 18, '#b9975f'), rect(540, 278, 244, 180, '#d8c093'), rect(560, 298, 204, 152, '#4a3320'), glow(690, 388, 86, C.gold2, .75), rect(540, 450, 244, 10, '#8f7348'),
+      person(752, 449, 1.16, { robe: '#4d87a0', veil: C.cream, arms: 'hold' }), person(718, 449, .7, { robe: C.white }),
+      magus(602, 447, 1.06, '#6d5a8c', C.skin, '#d9d3c3'), kneeler(658, 449, '#9a4b3c', '#8a5a3a', '#e3d6b2', casket(40, -28)),
+      magus(505, 466, 1.14, '#3f6f6a', '#8a5a3a', '#cdb07a', { beard: true }), jar(527, 406, C.silver), kneeler(566, 478, '#b5793a', C.skin, '#7f8fa6', jar(44, -30, '#c98f5a')),
+      label(662, 216, 'Later: the wise men', 22), label(662, 248, 'in a house', 22), label(662, 494, 'Their number is not told', 22));
 
   S.donkey = () => sky('day') + city(640, 250, 1.1) + ground(330, '#c1a468', '#947a45') +
     P(1, glow(330, 250, 130), G(330, 420, 1.35, path('M-56,-68 C-60,-88 40,-94 59,-66 C58,-44 -40,-38 -56,-68Z', '#8d8071') + rep(4, i => rect([-48, -32, 30, 44][i], -54, 11, 54, i % 2 ? '#8d8071' : '#73675a')) + path('M40,-82 L66,-118 L84,-108 L98,-84 L86,-80 L60,-64Z', '#8d8071') + path('M64,-116 L56,-146 L72,-120Z M72,-118 L74,-146 L82,-114Z', '#73675a') + circ(80, -102, 2.4, C.ink)), G(330, 420, 1.35, rider(C.white, '', { skin: '#f3d9ae', hair: '#b98f55' }))) +

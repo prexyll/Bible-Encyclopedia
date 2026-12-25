@@ -34,7 +34,8 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
 // v224 (waiting for owner approval): Isaiah 60:3 is a possible connection of the wise men, not a named fulfilment.
-// Put the v223 prophecy step, link kind and its test list back; all other code must match.
+// Put the v223 prophecy step, link kind, its test list and the drawing of that step back (owner request: the wise men are
+// not drawn as three kings at the manger); all other code must match.
 const V224 = JSON.parse(fs.readFileSync(new URL('./approved-v224.json', import.meta.url), 'utf8'));
 const beforeV224 = (file, source) => (V224[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v224 change missing in ' + file);
