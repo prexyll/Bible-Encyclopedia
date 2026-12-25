@@ -83,6 +83,15 @@ const FOTContent = (() => {
   const lesson = id => catalog().find(x => x.id === id);
 
   // ---------- Scripture: always an approved edition, never translated ----------
+  // Slides are measured with the projector's own letters, so they must have arrived.
+  async function fontsReady() {
+    if (typeof document === 'undefined') return;
+    await Promise.all(['400', '700'].map(w => document.fonts?.load(w + ' 60px "FOT Sans"').catch(() => {})));
+    // Just after start the page still shows a stand-in font; slides measured with it would break in other places.
+    if (document.documentElement?.classList?.contains('fot-font-pending'))
+      await new Promise(done => { document.addEventListener('fot-font-ready', done, { once: true }); setTimeout(done, 3000); });
+  }
+
   async function scripture(ref, lang, only) {
     const ed = EDITION[lang] || 'KJV';
     const book = await loadBook(ed, ref.b);
@@ -104,10 +113,7 @@ const FOTContent = (() => {
       const range = a.c === z.c ? a.c + ':' + a.v + (z.v !== a.v ? '-' + z.v : '') : `${a.c}:${a.v}-${z.c}:${z.v}`;
       return `${bookName(ref.b, ed)} ${range} · ${ed}`;
     };
-    if (typeof document !== 'undefined') await document.fonts?.load('48px "FOT Sans"').catch(() => {});
-    // Just after start the page still shows a stand-in font; slides measured with it would break in other places.
-    if (typeof document !== 'undefined' && document.documentElement?.classList?.contains('fot-font-pending'))
-      await new Promise(done => { document.addEventListener('fot-font-ready', done, { once: true }); setTimeout(done, 3000); });
+    await fontsReady();
     const verses = list.map(x => ({ ...x, label: x.c === list[0].c ? String(x.v) : x.c + ':' + x.v }));
     const slides = FOTSlides.scripturePages(verses, headingFor).map(batch => {
       const shown = batch.filter(x => !x.continued);
@@ -129,7 +135,8 @@ const FOTContent = (() => {
     for (const part of hymnParts(hymn)) {
       const label = part.label || (part.kind === 'chorus' ? 'Chorus' : part.kind === 'other' ? '' : 'Verse ' + (++verse));
       // A verse stays on one slide unless it is genuinely too long; the renderer sizes the letters to fit.
-      for (const page of FOTSlides.paginate(part.text, { chars: 64, lines: 12 })) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
+      const pages = FOTSlides.canMeasure() ? FOTSlides.hymnPages(label, part.text, footer) : FOTSlides.paginate(part.text, { chars: 64, lines: 12 });
+      for (const page of pages) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
     }
     return slides;
   }
@@ -186,7 +193,9 @@ const FOTContent = (() => {
   }
   function textSlides(heading, result, lang, source, footer, pages = FOTSlides.paginate) {
     const shown = result.body.status === 'unavailable' || result.body.status === 'original' ? source.from : lang;
-    return pages(result.body.text).map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
+    // On the page, slides are measured; without one (tests in Node) their size is estimated.
+    const bodies = FOTSlides.canMeasure() ? FOTSlides.textPages(heading.text, result.body.text, footer) : pages(result.body.text);
+    return bodies.map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
   }
 
   // The drawing uses the operator's colour theme on the live screen too.
@@ -197,6 +206,7 @@ const FOTContent = (() => {
   }
   // At most six table rows to a slide, fewer when they are tall; the first row is the heading and repeats.
   function tableSlides(heading, [head, ...rows], footer) {
+    if (FOTSlides.canMeasure()) return FOTSlides.tablePages(heading, [head, ...rows], footer).map(group => ({ kind: 'table', heading, rows: group, footer, lang: 'en' }));
     const each = 1150 / Math.max(1, head.length) / 16;
     const lines = row => Math.max(1, ...row.map(cell => Math.ceil(String(cell ?? '').length / each)));
     const out = [];
@@ -222,6 +232,7 @@ const FOTContent = (() => {
   }
 
   async function build(request, lang, ctx = {}) {
+    await fontsReady();
     const statuses = [];
     let slides = [];
     const from = request.from || 'en';

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundation of Truth — Live Output</title>
-<link rel="stylesheet" href="css/fonts.css?v=215">
-<link rel="stylesheet" href="css/fot-stage.css?v=215">
+<link rel="stylesheet" href="css/fonts.css?v=217">
+<link rel="stylesheet" href="css/fot-stage.css?v=217">
 <style>
 html,body{height:100%;margin:0;background:#000}
 #stage{position:fixed;inset:0}
@@ -18,13 +18,13 @@ body.quiet{cursor:none}
 </head>
 <body>
 <div id="stage"></div>
-<div id="tools"><span id="help"></span><button id="fullscreen" type="button">Fullscreen</button></div>
-<script src="js/art.js?v=215"></script>
-<script src="js/scenes.js?v=215"></script>
-<script src="data/visuals.js?v=215"></script>
-<script src="js/visual-art.js?v=215"></script>
-<script src="js/visuals.js?v=215"></script>
-<script src="js/fot-slides.js?v=215"></script>
+<div id="tools"><span id="help"></span><button id="smaller" type="button" title="Smaller letters (−)">A−</button><button id="larger" type="button" title="Larger letters (+)">A+</button><button id="fullscreen" type="button">Fullscreen</button></div>
+<script src="js/art.js?v=217"></script>
+<script src="js/scenes.js?v=217"></script>
+<script src="data/visuals.js?v=217"></script>
+<script src="js/visual-art.js?v=217"></script>
+<script src="js/visuals.js?v=217"></script>
+<script src="js/fot-slides.js?v=217"></script>
 <script>
 // The congregation's screen: projected content only. It takes its picture from the Control Center window that opened it.
 (() => {
@@ -32,11 +32,20 @@ body.quiet{cursor:none}
   const local = location.protocol === 'file:';
   const target = local ? '*' : location.origin;
   const fullscreen = document.getElementById('fullscreen'), tools = document.getElementById('tools'), help = document.getElementById('help');
-  const screen = FOTSlides.create(document.getElementById('stage'), { muted: false });
+  const screen = FOTSlides.create(document.getElementById('stage'), { muted: false, follow: true });
   screen.set({ standby: { kind: 'logo' } });
   // Tells the operator what is really on this screen.
   let now = { screen: 'slide', content: 'standby' };
-  const report = () => window.opener?.postMessage({ channel: CHANNEL, action: 'shown', ...now }, target);
+  // The size of this screen goes with it, so the text can be divided to suit it.
+  const size = () => ({ width: innerWidth, height: innerHeight });
+  const report = () => window.opener?.postMessage({ channel: CHANNEL, action: 'shown', ...now, ...size() }, target);
+  let resting;
+  const resized = () => { clearTimeout(resting); resting = setTimeout(report, 100); };
+  addEventListener('resize', resized); document.addEventListener('fullscreenchange', resized);
+  const letters = step => window.opener?.postMessage({ channel: CHANNEL, action: 'zoom', step }, target);
+  document.getElementById('smaller').onclick = () => letters(-1);
+  document.getElementById('larger').onclick = () => letters(1);
+  addEventListener('keydown', e => { if (e.key === '+' || e.key === '=') letters(1); else if (e.key === '-') letters(-1); });
 
   fullscreen.onclick = async () => {
     try {
@@ -57,7 +66,7 @@ body.quiet{cursor:none}
     if (!window.opener || event.source !== window.opener || event.data?.channel !== CHANNEL) return;
     if (!local && event.origin !== location.origin) return;
     const data = event.data;
-    if (data.action === 'pair') window.opener.postMessage({ channel: CHANNEL, action: 'ready' }, target);
+    if (data.action === 'pair') window.opener.postMessage({ channel: CHANNEL, action: 'ready', ...size() }, target);
     else if (data.action === 'state' && data.state) {
       screen.set(data.state);
       now = { screen: data.state.screen, content: data.state.standby ? 'standby' : data.state.slide ? 'slide' : 'none' };

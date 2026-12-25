@@ -39,7 +39,7 @@ async function choose(page, words, id) {
   await page.waitForTimeout(400);
 }
 const previewHas = (page, words) => page.waitForFunction(w => document.querySelector('.fot-preview .fot-main').innerText.includes(w), words);
-const toKind = async (page, kind, most = 80) => {
+const toKind = async (page, kind, most = 200) => {
   for (let i = 0; i < most; i++) { if (await page.$(`.fot-preview .fot-kind-${kind}`)) return preview(page); await nextSlide(page); }
   throw Error(`no ${kind} slide`);
 };

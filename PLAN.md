@@ -1,3 +1,15 @@
+# Projector (second screen) text size - v217 review (2026-12-25)
+
+Branch `claude/projector-text-size`, from main `284dae3` (v215). For owner review; do not merge or deploy without approval.
+- The slide takes the projector window's shape (same area as 1280x720), so there are no bands and the letters are as
+  large as the screen allows. The text is divided again when the window opens, moves, resizes or goes full screen.
+- Teaching text 45-54 pt (was 34.5 pt, shrinking to 21); verses 45-72 pt; headings and references larger.
+- Hymn lines are 34.5 pt or larger; 13 of 292 English hymns divide a verse (main: 4).
+- Long text is measured and put on more slides. A- / A+ (70-140%) in Live Output and on the projector window.
+- Code: `js/fot-slides.js`, `js/fot-show.js`, `js/fot-content.js`, `css/fot-stage.css`, `fot-live.html`.
+- Test: `tests/projector-text-browser.mjs`. Not tried on a real projector or second monitor.
+- `claude/baptism-audit` also changes the version lines (v216); whichever merges second keeps the higher number.
+
 # Study menu: one entry for Jesus' life - v215 review (2026-12-25)
 
 Branch `claude/jesus-menu-only`, from main `f7d86d2` (v213). For owner review; do not merge or deploy without approval.
