@@ -554,18 +554,20 @@ view: Many Baptists and Reformers see religious Rome. Others see ancient Rome, J
 - The city falls in one hour | Revelation 18:2; Revelation 18:10; Revelation 18:21 | Like a millstone thrown into the sea. | End of the Tribulation | T fulfil
 - Come out of her | Revelation 18:4 | God calls His people to be separate. | For us today | - lesson
 
-@ gog | end | future | -571 | | 44
-key: Ezekiel 38:2 | Revelation 20:8
-en: Gog and Magog Against Israel
-tl: Si Gog at Magog Laban sa Israel
-ceb: Si Gog ug Magog Batok sa Israel
-sum: After the 1,000 years Satan is loosed. He gathers Gog and Magog against the beloved city, and fire from God devours them.
-view: This app places Gog and Magog after the 1,000 years, when Satan is loosed (Revelation 20:7-9). Many dispensational teachers, and lesson 52, put Ezekiel 38-39 before or in the Tribulation and see Revelation 20 as a second, later Gog and Magog. The place of Rosh and Meshech is debated.
-- Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15; Revelation 20:7-8 | Satan is loosed and goes out to deceive Gog and Magog. | After the 1,000 years | K fulfil
-- The allies | Ezekiel 38:5-6 | Persia, Ethiopia, Libya, Gomer and Togarmah. | Old names for nations around Israel | K fulfil
-- Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12; Revelation 20:9 | Israel lives safely in the land, and the nations compass the beloved city. | End of the Kingdom | K fulfil
-- God fights for Israel | Ezekiel 38:22; Ezekiel 39:6; Revelation 20:9-10 | Fire comes down from God out of heaven and devours them. Satan is cast into the lake of fire. | The last battle | K fulfil
-- Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | K fulfil
+@ gog | end | future | 95 | | 44
+key: Revelation 20:7 | Revelation 20:9
+en: Gog and Magog: Ezekiel and Revelation
+tl: Si Gog at Magog: Ezekiel at Pahayag
+ceb: Si Gog ug Magog: Ezequiel ug Ang Bugna
+sum: Ezekiel 38-39 tells of Gog's invasion of Israel. Revelation 20:7-10 tells of the last rebellion, after the 1,000 years. Scripture does not say that they are the same battle.
+view: This app keeps the premillennial order: the rebellion of Revelation 20 comes after the 1,000 years. Teachers differ about how Ezekiel 38-39 is related to it. Some see one war. Many dispensational teachers place Ezekiel's invasion before or during the Tribulation, as an earlier and separate battle. The Bible gives it no date. The place of Rosh and Meshech is also debated.
+- Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15 | Ezekiel: Gog, of the land of Magog, comes from the north parts against Israel. | Timing debated | - possible
+- The allies | Ezekiel 38:5-6 | Persia, Ethiopia, Libya, Gomer and Togarmah. | Old names for nations around Israel | - possible
+- Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12 | He invades Israel, gathered back to the land and living safely. | Timing debated | - possible
+- God fights for Israel | Ezekiel 38:22; Ezekiel 39:6 | God judges the invading forces with great hailstones, fire and brimstone. | Timing debated | - possible
+- Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | Burying the dead takes seven months. Burning weapons takes seven years. | Afterwards | - possible
+- Satan loosed after the 1,000 years | Revelation 20:7-9 | Revelation: Satan is loosed and gathers the nations, Gog and Magog, against the camp of the saints and the beloved city. | After the 1,000 years | K fulfil
+- Fire from God, then the lake of fire | Revelation 20:9-10; Revelation 20:11 | Fire comes down from God and devours them, and the devil is cast into the lake of fire. The Great White Throne judgment follows. | After the 1,000 years | K fulfil
 
 @ coming | end | future | 95 | | 42
 key: Revelation 19:11 | Revelation 19:20

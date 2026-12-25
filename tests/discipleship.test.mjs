@@ -1,4 +1,5 @@
 // New Believers — Growing in Christ (v205): the 14-step course and its place on Study > Lessons.
+import {beforeV225} from './approved-labels.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -64,7 +65,7 @@ test('step 2 teaches the Four Rights in the owner’s order, adds to the step an
 test('lessons, theology and the Gospel chronology are exactly as approved on main (v204)', () => {
   const lf = s => s.replaceAll('\r\n', '\n');
   for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'db/lessons.txt', 'db/curriculum.txt', 'db/theology.txt', 'data/gospel-harmony.js', 'data/gospel-chronology.js'])
-    assert.equal(lf(read(f)), lf(execFileSync('git', ['show', '6d17060:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
+    assert.equal(beforeV225(f, lf(read(f))), lf(execFileSync('git', ['show', '6d17060:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
 });
 
 test('Lessons shows the course first, its rows answer the search filter, and the route opens it', () => {

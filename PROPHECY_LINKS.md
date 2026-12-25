@@ -495,17 +495,19 @@ Line ends: given at **Revelation 17:1**, fulfilled at **Revelation 18:2**
 | 4 | The city falls in one hour | Revelation 18:2; Revelation 18:10; Revelation 18:21 | fulfil: Tribulation, no date |
 | 5 | Come out of her | Revelation 18:4 | lesson: no date |
 
-## Gog and Magog Against Israel
+## Gog and Magog: Ezekiel and Revelation
 
-Line ends: given at **Ezekiel 38:2**, fulfilled at **Revelation 20:8**
+Line ends: given at **Revelation 20:7**, fulfilled at **Revelation 20:9**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
-| 1 | Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15; Revelation 20:7-8 | fulfil: Kingdom, no date |
-| 2 | The allies | Ezekiel 38:5-6 | fulfil: Kingdom, no date |
-| 3 | Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12; Revelation 20:9 | fulfil: Kingdom, no date |
-| 4 | God fights for Israel | Ezekiel 38:22; Ezekiel 39:6; Revelation 20:9-10 | fulfil: Kingdom, no date |
-| 5 | Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | fulfil: Kingdom, no date |
+| 1 | Gog from the far north | Ezekiel 38:2-3; Ezekiel 38:15 | possible: no date |
+| 2 | The allies | Ezekiel 38:5-6 | possible: no date |
+| 3 | Against a regathered people | Ezekiel 38:8; Ezekiel 38:11-12 | possible: no date |
+| 4 | God fights for Israel | Ezekiel 38:22; Ezekiel 39:6 | possible: no date |
+| 5 | Seven months, seven years | Ezekiel 39:9; Ezekiel 39:12 | possible: no date |
+| 6 | Satan loosed after the 1,000 years | Revelation 20:7-9 | fulfil: Kingdom, no date |
+| 7 | Fire from God, then the lake of fire | Revelation 20:9-10; Revelation 20:11 | fulfil: Kingdom, no date |
 
 ## The Second Coming of Christ
 

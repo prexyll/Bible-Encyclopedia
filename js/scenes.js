@@ -324,12 +324,18 @@ const SCENES = (() => {
     P(5, sun(730, 120, 26), crowd(640, 250, 120, 5, .8, { arms: 'up', robe: C.white }), path('M620,256 C680,246 740,262 800,250 V270 H620Z', C.olive), label(706, 296, 'Come out of her', 20));
 
   // ---------- the end ----------
-  S.gog = () => sky('storm') + ground(330, '#8a8a55', '#5f6238') + mountain(120, 220, 260, 150, '#6f7a86', true) + mountain(290, 220, 220, 120, '#5f6a76', true) +
-    P(1, rep(4, i => horse(80 + i * 84, 270 + (i % 2) * 20, .62, { c: ['#4b3a2a', '#2b2926', '#6b5238', '#8d8063'][i], mane: '#1d1a17', rider: rider(C.iron, bow) })), label(200, 60, 'Gog: far north', 26)) +
-    P(2, [['Persia', 640, 110], ['Ethiopia', 700, 180], ['Libya', 560, 180], ['Gomer', 480, 70], ['Togarmah', 720, 50]].map((a, i) => line(`M${a[1] - 44},${a[2] + 52} V${a[2] - 14}`, C.brown, 5) + path(`M${a[1] - 42},${a[2] - 14} H${a[1] + 56} L${a[1] + 44},${a[2] + 4} L${a[1] + 56},${a[2] + 22} H${a[1] - 42}Z`, ['#7d8c4f', '#b5793a', '#b5483c', '#4d87a0', '#8a5f94'][i]) + label(a[1] + 4, a[2] + 11, a[0], 19)).join('')) +
-    P(3, city(400, 440, .95), palm(290, 450, .7), palm(510, 450, .7), star(400, 316, 16, '#4d87a0', 6), label(400, 474, 'Israel, back in the land', 22)) +
-    P(4, rep(7, i => line(`M${250 + i * 52},${230 + (i % 2) * 20} l-22,56`, C.fire, 7) + circ(228 + i * 52, 290 + (i % 2) * 20, 8, C.white)), line('M330,200 l-18,50 l24,-4 l-16,50 M470,200 l-18,50 l24,-4 l-16,50', C.gold2, 6, 'class="fk"')) +
-    P(5, G(660, 440, 1, rep(5, i => rect(-50 + i * 7, -8 - i * 9, 100 - i * 12, 7, C.brown, `transform="rotate(${i % 2 ? 12 : -12})"`)) + fires(-30, -20, 60, 3, .9)), rep(4, i => path(`M${60 + i * 44},460 v-22 a12,12 0 0 1 24,0 v22Z`, C.stone)), label(660, 474, '7 years', 22), label(140, 486, '7 months', 22));
+  // Two accounts, side by side. Left: Ezekiel 38-39 (parts 1-5). Right: Revelation 20:7-10 (parts 6-7).
+  // Scripture does not say that they are the same battle, so nothing crosses the line between them.
+  S.gog = () => sky('storm') + ground(330, '#8a8a55', '#5f6238') + mountain(100, 250, 200, 110, '#6f7a86', true) + mountain(270, 250, 180, 90, '#5f6a76', true) +
+    label(200, 36, 'Ezekiel 38–39', 30) + label(200, 62, 'timing debated', 19) + label(600, 36, 'Revelation 20:7–10', 30) + label(600, 62, 'after the 1,000 years', 19) +
+    P(1, rep(4, i => horse(62 + i * 72, 292 + (i % 2) * 16, .48, { c: ['#4b3a2a', '#2b2926', '#6b5238', '#8d8063'][i], mane: '#1d1a17', rider: rider(C.iron, bow) })), label(200, 334, 'Gog, of the land of Magog', 21)) +
+    P(2, [['Persia', 68, 100], ['Ethiopia', 200, 100], ['Libya', 332, 100], ['Gomer', 134, 156], ['Togarmah', 266, 156]].map((a, i) => line(`M${a[1] - 46},${a[2] + 44} V${a[2] - 14}`, C.brown, 5) + path(`M${a[1] - 44},${a[2] - 14} H${a[1] + 50} L${a[1] + 40},${a[2] + 4} L${a[1] + 50},${a[2] + 22} H${a[1] - 44}Z`, ['#7d8c4f', '#b5793a', '#b5483c', '#4d87a0', '#8a5f94'][i]) + label(a[1] + 1, a[2] + 11, a[0], 18)).join('')) +
+    P(3, city(200, 420, .62), palm(128, 424, .5), palm(272, 424, .5), label(200, 446, 'Israel, back in the land', 20)) +
+    P(4, rep(6, i => line(`M${96 + i * 46},${184 + (i % 2) * 18} l-14,36`, C.fire, 6) + circ(78 + i * 46, 230 + (i % 2) * 18, 6, C.white)), line('M150,200 l-14,38 l18,-3 l-12,38 M262,200 l-14,38 l18,-3 l-12,38', C.gold2, 5, 'class="fk"')) +
+    P(5, G(346, 446, .7, rep(5, i => rect(-50 + i * 7, -8 - i * 9, 100 - i * 12, 7, C.brown, `transform="rotate(${i % 2 ? 12 : -12})"`)) + fires(-30, -20, 60, 3, .9)), rep(3, i => path(`M${22 + i * 30},446 v-18 a9,9 0 0 1 18,0 v18Z`, C.stone)), label(66, 478, '7 months', 20), label(346, 478, '7 years', 20)) +
+    P(6, dragon(470, 226, .4), label(470, 251, 'Satan loosed', 20), city(600, 340, .7), army(424, 336, 80, 4, .55, { robe: '#3c2b26' }), army(696, 336, 80, 4, .55, { robe: '#3c2b26' }), label(600, 368, 'the beloved city', 20), label(560, 396, 'Gog and Magog gather', 22)) +
+    P(7, rep(5, i => line(`M${556 + i * 26},${88 + (i % 2) * 14} l-6,${112 + (i % 3) * 14}`, C.fire, 8)), fires(548, 236, 108, 5, .8), ell(520, 452, 92, 20, '#b8431f'), fires(448, 452, 144, 6, .7), G(520, 446, .26, dragon(0, 0, 1), { rot: 22 }), label(520, 490, 'the lake of fire', 20), throne(714, 446, .4, C.white), label(714, 470, 'then the', 18), label(714, 491, 'White Throne', 19)) +
+    line('M400,0 V500', C.gold, 6);
 
   S.coming = () => sky('glory') + path('M0,400 C200,380 600,390 800,400 V500 H0Z', '#4a3b28') +
     P(2, rays(420, 180, 300, 22), horse(420, 320, 1.5, { c: '#ffffff', mane: '#efe6cf', rider: rider(C.white, G(40, -120, 1, path('M-4,0 L-4,-58 L0,-68 L4,-58 L4,0Z', C.silver) + rect(-13, 0, 26, 5, C.gold)), { skin: '#f3d9ae', hair: '#b98f55', crown: true }) }), rect(330, 336, 200, 30, C.blood, 'rx="8"'), label(430, 358, 'KING OF KINGS', 22)) +

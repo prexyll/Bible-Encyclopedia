@@ -347,7 +347,7 @@ def render_asset(db,path,treasury_data=None):
 # App files that only a later schema produces. An export from an older master would leave them out, or overwrite
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 39,
-             "data/history.js": 39, "data/map-study.js": 39,
+             "data/history.js": 40, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
              "data/related-studies.js": 33, "data/topic-lessons.js": 38,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
              "data/survey.js": 35, "data/visuals.js": 40}

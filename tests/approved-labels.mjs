@@ -34,9 +34,10 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
 // v225 (waiting for owner approval): the End Times charts show Satan's release and the final Gog and Magog rebellion
-// after the 1,000 years (Revelation 20:7-10). Put the v224 lines back; all other code must match.
+// after the 1,000 years (Revelation 20:7-10), and lesson 44, theology 212 and the Gog prophecy keep Ezekiel 38-39 apart
+// from it. Put the v224 lines and words back; everything else must match.
 const V225 = JSON.parse(fs.readFileSync(new URL('./approved-v225.json', import.meta.url), 'utf8'));
-const beforeV225 = (file, source) => (V225[file] || []).reduce((text, [now, before]) => {
+export const beforeV225 = (file, source) => (V225[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v225 change missing in ' + file);
   return text.replace(now, () => before);
 }, source.replaceAll('\r\n', '\n'));
