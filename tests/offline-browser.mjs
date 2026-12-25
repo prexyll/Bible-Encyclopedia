@@ -114,44 +114,58 @@ async function openPages(page, pages = PAGES) {
 }
 
 try {
-  // ---------- 1. A first visit downloads no library; installing and downloading are separate choices ----------
+  // ---------- 1. A first visit in a browser tab downloads no library ----------
   step('first visit in a browser tab');
   let ctx = await launch('desktop'), page = await open(ctx);
   await sleep(3000);
-  assert.equal(libraryRequests(0).length, 0, 'The library was downloaded without being asked');
+  assert.equal(libraryRequests(0).length, 0, 'The library was downloaded on a plain visit');
   assert.equal(net.requests.filter(u => u.startsWith('/data/bible/')).length, 0);
   assert.equal((await state(page)).phase, 'off');
-  assert.equal(await text(page.locator('#offline-chip a')), 'Install Offline App');
-  await page.locator('#offline-chip a').click();
-  await page.locator('#offline-box').waitFor();
-  await until('the size', async () => /17 MB to download/.test(await text(box(page, 'copy'))));
-  assert.match(await text(box(page, 'install')), /Install Available .*Install Offline App/);
-  assert.match(await text(box(page, 'copy')), /Download Offline Content/);
+  await until('the size', async () => (await text(page.locator('#offline-chip'))) === 'Install Offline App about 17 MB ×');
+  assert.equal(await page.locator('#offline-chip .offline-install').isVisible(), true);
+  await page.screenshot({ path: path.join(output, 'desktop-install-bar.png') });
+  await go(page, '#/about');
+  await until('the size on About', async () => /Install Available .*downloads by itself: about 17 MB to download.*Install Offline App/.test(await text(box(page, 'install'))));
+  assert.equal(await box(page, 'copy').locator('button').isVisible(), false, 'A second download button before installing');
+  assert.equal(await page.locator('#offline-box button:visible').count(), 1);
+  await page.screenshot({ path: path.join(output, 'desktop-about-before-install.png') });
   const cdp = await ctx.newCDPSession(page);
   assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors, []);
   results.nativePrompt = await page.evaluate(() => !!installOffer);
-  await cdp.send('PWA.install', { manifestId: home, installUrlOrBundleUrl: home });
-  await cdp.send('PWA.changeAppUserSettings', { manifestId: home, displayMode: 'standalone' });
-  await ctx.close();
+  // The browser's prompt, stood in for (a real one cannot be clicked from a test). Saying no downloads nothing.
+  const fakeOffer = outcome => page.evaluate(o => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = () => { window.__prompts = (window.__prompts || 0) + 1; }; e.userChoice = Promise.resolve({ outcome: o }); installOffer = e; document.dispatchEvent(new Event('fot-install')); }, outcome);
+  await fakeOffer('dismissed');
+  await go(page, '#/time');
+  await page.locator('#offline-chip .offline-install').click();
+  await until('native prompt', () => page.evaluate(() => window.__prompts === 1), 5000);
+  await sleep(1500);
+  assert.equal((await state(page)).phase, 'off', 'Declining the installation started the download');
+  assert.equal(libraryRequests(0).length, 0);
 
-  // ---------- 2. In the installed app: interrupted download, then it continues ----------
-  step('installed app: interrupted download');
-  ctx = await launch('desktop'); let app = await launchApp(ctx);
-  await until('the offer', async () => /Offline content/.test(await text(app.locator('#offline-chip'))));
-  assert.equal(libraryRequests(0).length, 0, 'Installing started the download');
+  // ---------- 2. Install, open the app: it downloads by itself; an interrupted download continues ----------
+  step('install, then the installed app downloads by itself');
   let served = 0;
   net.fail = url => url.searchParams.has('fot-offline') && url.pathname.startsWith('/data/') && ++served > 120;
-  await app.locator('#offline-chip .offline-get').click();
-  const partial = await phase(app, 'failed', 120000);
+  await page.evaluate(() => { addEventListener('appinstalled', () => localStorage.setItem('test-appinstalled', '1')); });
+  await cdp.send('PWA.install', { manifestId: home, installUrlOrBundleUrl: home });
+  await cdp.send('PWA.changeAppUserSettings', { manifestId: home, displayMode: 'standalone' });
+  await sleep(1500);
+  results.appinstalledOnInstall = await page.evaluate(() => localStorage.getItem('test-appinstalled') === '1');
+  await ctx.close();
+  ctx = await launch('desktop'); let app = await launchApp(ctx);
+  const partial = await phase(app, 'failed', 120000); // nothing was tapped
   assert.ok(partial.done < partial.total, 'Said complete while files were missing');
   assert.equal(await text(app.locator('#offline-chip a')), 'Download Incomplete');
   const kept = await app.evaluate(async () => (await (await caches.open('fot-content')).keys()).length);
   assert.ok(kept >= 100 && kept < list.library.length, `kept ${kept}`);
   step(`interrupted with ${kept} library files saved; closing the app`);
   await ctx.close();
-  net.fail = null;
+  net.fail = null; net.delay = 150; // slow enough to see the progress
   let from = net.requests.length;
   ctx = await launch('desktop'); app = await launchApp(ctx);
+  await until('progress and size', async () => /Downloading — \d+% of about 17 MB/.test(await text(app.locator('#offline-chip'))), 60000);
+  await app.screenshot({ path: path.join(output, 'app-downloading.png') });
+  net.delay = 0;
   await phase(app, 'ready', 180000);
   assert.equal(libraryRequests(from).length, list.library.length - kept, 'Saved files were downloaded again');
   assert.equal(await text(app.locator('#offline-chip a')), '✓ Offline Ready');
@@ -159,6 +173,8 @@ try {
   results.downloadedMB = +((list.shell.concat(list.library).reduce((n, f) => n + f[1], 0)) / 1e6).toFixed(1);
   await go(app, '#/about');
   await until('installed state', async () => /^Installed You are using/.test(await text(box(app, 'install'))));
+  assert.match(await text(box(app, 'copy')), /Offline Ready .*Check and repair offline content/);
+  await app.screenshot({ path: path.join(output, 'app-ready-about.png') });
   await ctx.close();
 
   // ---------- 3. No internet: close, reopen, and read what was never opened ----------
@@ -230,6 +246,15 @@ try {
   await box(app, 'copy').locator('button').click();
   await phase(app, 'ready');
   assert.equal(libraryRequests(from).length, 2);
+  step('damaged file: the repair button reads every file again');
+  await app.evaluate(async () => {
+    const c = await caches.open('fot-content'), url = 'data/bible/BUGNA/43.js', kept = await c.match(url);
+    await c.put(url, new Response('broken', { headers: kept.headers })); // still marked as checked
+  });
+  from = net.requests.length;
+  await until('the button', async () => /Check and repair offline content/.test(await text(box(app, 'copy'))));
+  await box(app, 'copy').locator('button').click();
+  await until('repaired', async () => (await state(app)).phase === 'ready' && libraryRequests(from).length === 1 && await app.evaluate(async () => (await (await (await caches.open('fot-content')).match('data/bible/BUGNA/43.js')).text()).length > 1000));
 
   // ---------- 6. A new version: downloaded beside the old one, never switched under a presentation ----------
   step('new version while presenting');
@@ -306,17 +331,23 @@ try {
   net.down = false;
 
   // ---------- 7. Phones: emulated screen and browser name, in this same Chromium ----------
-  step('Android phone (emulated): download, then offline');
+  step('Android phone (emulated): install, automatic download, then offline');
   const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright').then(m => m.default || m);
-  const phone = { ...devices['Pixel 7'] }; delete phone.defaultBrowserType;
+  const emulate = name => { const d = { ...devices[name] }; delete d.defaultBrowserType; return d; };
+  const phone = emulate('Pixel 7'), iphone = emulate('iPhone 14');
   ctx = await launch('android', phone); page = await open(ctx);
   assert.equal(await page.locator('#offline-chip').isVisible(), true);
   // The status bar is part of the layout: it must not lie over the page.
   assert.equal(await page.evaluate(() => document.querySelector('#offline-chip').getBoundingClientRect().bottom <= document.querySelector('#body').getBoundingClientRect().top + .5), true);
+  await sleep(2000);
   await page.screenshot({ path: path.join(output, 'android-install-bar.png') });
-  await go(page, '#/about');
-  await page.locator('#offline-box [data-part=copy] button').click();
-  await until('progress', async () => /Downloading — \d+%/.test(await text(box(page, 'copy'))), 30000).then(() => page.screenshot({ path: path.join(output, 'android-downloading.png') }), () => {});
+  assert.equal((await state(page)).phase, 'off');
+  net.delay = 100;
+  await page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = () => {}; e.userChoice = Promise.resolve({ outcome: 'accepted' }); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
+  await page.locator('#offline-chip .offline-install').click(); // the one and only tap
+  await until('progress', async () => /Downloading — \d+% of about 17 MB/.test(await text(page.locator('#offline-chip'))), 30000);
+  await page.screenshot({ path: path.join(output, 'android-downloading.png') });
+  net.delay = 0;
   await phase(page, 'ready', 180000);
   await page.screenshot({ path: path.join(output, 'android-ready.png') });
   await ctx.close();
@@ -330,9 +361,71 @@ try {
   await ctx.close();
   net.down = false;
 
+  step('Android (emulated): installed from the browser menu');
+  ctx = await launch('android-menu', phone); page = await open(ctx);
+  await page.evaluate(() => dispatchEvent(new Event('appinstalled')));
+  await until('the download starts', async () => ['downloading', 'ready'].includes((await state(page)).phase), 30000);
+  await ctx.close();
+
+  step('iPhone (emulated): the Safari tab only explains; the Home Screen app downloads');
+  const noPrompt = () => addEventListener('beforeinstallprompt', e => e.stopImmediatePropagation(), true);
+  ctx = await launch('iphone-tab', iphone); await ctx.addInitScript(noPrompt);
+  from = net.requests.length;
+  page = await open(ctx);
+  await sleep(3000);
+  await page.locator('#offline-chip .offline-install').click();
+  await until('steps', async () => /Add to Home Screen.*download starts by itself/.test(await text(box(page, 'install'))), 10000);
+  await sleep(1500);
+  assert.equal(libraryRequests(from).length, 0, 'The Safari tab downloaded the library');
+  assert.equal(await box(page, 'copy').locator('button').isVisible(), false, 'A download button in the Safari tab');
+  await page.screenshot({ path: path.join(output, 'iphone-install-steps.png') });
+  await ctx.close();
+  // The Home Screen app has its own storage, so it is a new profile; iOS says navigator.standalone.
+  const onHomeScreen = () => Object.defineProperty(navigator, 'standalone', { get: () => true });
+  ctx = await launch('iphone-app', iphone); await ctx.addInitScript(noPrompt); await ctx.addInitScript(onHomeScreen);
+  page = await open(ctx);
+  await phase(page, 'ready', 180000); // nothing was tapped
+  await page.screenshot({ path: path.join(output, 'iphone-app-ready.png') });
+  await ctx.close();
+  net.down = true;
+  ctx = await launch('iphone-app', iphone); await ctx.addInitScript(noPrompt); await ctx.addInitScript(onHomeScreen); await ctx.setOffline(true);
+  page = await open(ctx);
+  await phase(page, 'ready');
+  assert.deepEqual(await readEverything(page), results.offline);
+  await openPages(page, ['#/bible/1/1', '#/study/lesson/jesus-1', '#/map', '#/more']);
+  await ctx.close();
+  net.down = false;
+
+  // The tab that installed may be frozen by the phone while it downloads. The app must not wait for it for ever.
+  step('a second window shows the progress, and takes over from a frozen one');
+  ctx = await launch('frozen');
+  await ctx.addInitScript(() => { const ask = navigator.locks.request.bind(navigator.locks); navigator.locks.request = (name, ...rest) => { if (rest[0]?.steal) window.__tookOver = true; return ask(name, ...rest); }; });
+  page = await open(ctx);
+  net.delay = 400;
+  await page.evaluate(() => { FOTOffline.start(); });
+  await phase(page, 'downloading', 30000);
+  const second = watch(await ctx.newPage());
+  await second.goto(home);
+  await until('offline code', () => second.evaluate(() => typeof FOTOffline === 'object' && !!FOTOffline));
+  const mirrored = await phase(second, 'downloading', 30000);
+  assert.ok(mirrored.total > 0 && mirrored.done < mirrored.total);
+  const frozen = await ctx.newCDPSession(page);
+  await frozen.send('Debugger.enable');
+  await frozen.send('Debugger.pause'); // its code stops, as in a frozen tab, and it keeps the lock
+  const stopped = Date.now(); // the server stays slow, so the frozen tab cannot have finished first
+  await until('the takeover', () => second.evaluate(() => window.__tookOver === true), 60000);
+  results.takeoverSeconds = Math.round((Date.now() - stopped) / 1000);
+  assert.ok(results.takeoverSeconds >= 10, 'Took over a window that was still working');
+  net.delay = 0;
+  await phase(second, 'ready', 120000);
+  await frozen.send('Debugger.resume');
+  await page.bringToFront();
+  await phase(page, 'ready', 60000);
+  await ctx.close();
+
   step('install steps for each device (browser name emulated)');
   const agents = {
-    iphone: ['Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', /Share.*Add to Home Screen.*Tap Add/],
+    iphone: ['Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', /Share.*Add to Home Screen.*Tap Add.*download starts by itself/],
     ipad: ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15', /Share.*Add to Home Screen/, 5],
     mac: ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15', /Add to Dock/],
     android: ['Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', /Add to Home screen.*Install/],
@@ -349,14 +442,8 @@ try {
     await install.locator('button').click();
     await until(name, async () => expected.test(await text(install.locator('ol'))), 10000);
     if (name === 'iphone') await page.screenshot({ path: path.join(output, 'iphone-install-steps.png') });
-    // Where the browser gives a real prompt, the button uses it.
-    if (name === 'android') {
-      await page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = () => { window.__prompted = true; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); window.removeEventListener('beforeinstallprompt', () => {}); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
-      await install.locator('button').click();
-      await until('native prompt', () => page.evaluate(() => window.__prompted === true), 5000);
-      await until('installed', async () => /^Installed/.test(await text(install)), 5000);
-      assert.equal((await state(page)).phase, 'off', 'Installing started the download');
-    }
+    // A browser that cannot confirm an installation keeps a download button; the others need none.
+    assert.equal(await box(page, 'copy').locator('button').isVisible(), name === 'firefox', name + ' download button');
     await ctx.close();
   }
 
@@ -367,7 +454,7 @@ try {
   page = await open(ctx, '#/about');
   await until('warning', async () => /Warning: only 15 MB/.test(await text(box(page, 'copy'))));
   from = net.requests.length;
-  await box(page, 'copy').locator('button').click();
+  await page.evaluate(() => dispatchEvent(new Event('appinstalled'))); // installing starts the download
   await phase(page, 'failed', 30000);
   assert.match((await state(page)).message, /Not enough storage/);
   assert.equal(libraryRequests(from).length, 0);
@@ -383,7 +470,7 @@ try {
   assert.deepEqual(errors, [], 'Page errors');
   fs.writeFileSync(path.join(output, 'offline-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results));
-  console.log('PASS install states and steps, opt-in download, interrupted and resumed download, cold start without internet, every Bible, dictionary, lesson and page, Teaching, Presentation, private hymns, repair, safe update, storage warning, five themes');
+  console.log('PASS one-step install, automatic download, no download on a plain visit, iPhone Home Screen, frozen tab takeover, damaged file repair, interrupted and resumed download, cold start without internet, every Bible, dictionary, lesson and page, Teaching, Presentation, private hymns, repair, safe update, storage warning, five themes');
 } finally {
   server.closeAllConnections(); server.close();
   fs.rmSync(work, { recursive: true, force: true });

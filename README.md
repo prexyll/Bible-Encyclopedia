@@ -38,7 +38,7 @@ computer and on a phone, upright (portrait) or sideways (landscape).
 
 ## Install and use offline
 
-Open the website, tap **Install Offline App** (or go to More, About), then **Download Offline Content** (about 17 MB to download, about 60 MB of space). Wait for **Offline Ready** before going without internet. See [SPEED.md](SPEED.md#offline-use).
+Open the website and tap **Install Offline App** (or go to More, About). Confirm in the browser, or follow the steps it shows. The download then starts by itself (about 17 MB to download, about 65 MB of space); on iPhone, iPad and Mac Safari it starts when you open the new icon with internet. Wait for **Offline Ready** before going without internet. See [SPEED.md](SPEED.md#offline-use).
 
 ## Data
 

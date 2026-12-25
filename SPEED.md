@@ -64,7 +64,9 @@ If it fails, it names the biggest files. Move something to "later". Do not raise
 ## Offline use
 
 - `sw.js` saves the app itself (`CORE`) when a visitor first opens the site.
-- The large library (the folders in `LIBRARY_DIRS` in `tools/build-offline.mjs`: Bibles, KJV+, Strong's, Webster, cross references, dictionary index) is downloaded only when the reader taps **Download Offline Content**, or saved book by book as they are opened.
+- The large library (the folders in `LIBRARY_DIRS` in `tools/build-offline.mjs`: Bibles, KJV+, Strong's, Webster, cross references, dictionary index) downloads by itself once the app is installed: when the browser confirms the installation, or when the installed app first opens (on iPhone, iPad and Safari on Mac only there, because the installed app has its own storage). A plain website visit downloads none of it; books are saved one by one as they are opened.
+- One window downloads at a time and reports its progress; a window on screen takes over if the other is silent for 15 seconds (a frozen tab).
+- **Check and repair offline content** under More → About reads every saved file again and fetches what is wrong.
 - `offline-manifest.json` lists every file with its SHA-256. `js/offline.js` shows **Offline Ready** only after every file on it is saved and checked.
 - A new library folder must be added to `LIBRARY_DIRS` and to `CONTENT` in `sw.js`. A test checks that every file under `css/`, `data/`, `icons/` and `js/` is on the list.
 - `data/private/` is never listed and never saved.

@@ -46,7 +46,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v222';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v223';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -132,7 +132,7 @@ function loadFOTFonts() {
 // After the first page: get the large files quietly, then save the app for offline use.
 const afterFirstPage = () => {
   loadFOTFonts();
-  // Install and offline use: status, the opt-in library download and safe updates (js/offline.js).
+  // Install and offline use: status, the download after installing and safe updates (js/offline.js).
   if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});

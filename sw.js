@@ -1,6 +1,6 @@
 // Offline support when the app is served over https. This saves the app itself. The large library (Bibles,
 // dictionaries, cross references) is downloaded by js/offline.js, or saved as each book is opened.
-const V = 'be-v222';
+const V = 'be-v223';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'offline-manifest.json', 'css/offline.css', 'js/offline.js',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/fot-stage.css', 'css/fot-hymnal.css', 'css/fot-control.css', 'css/word-verses.css', 'css/links-map.css', 'js/word-verses.js', 'css/gospel-harmony.css', 'css/reading-calendar.css', 'css/jesus.css',
