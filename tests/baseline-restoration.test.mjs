@@ -31,6 +31,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'data/gospel-chronology.js',
   // v207 (owner request 2026-12-24, waiting for owner approval): the Presentation Teaching Library.
   'js/fot-library.js','js/fot-library-art.js','js/fot-library-view.js','data/teaching-library.js',
+  // v220 (waiting for owner approval): the lesson on Biblical prayer, exported from the master.
+  'data/topic-lessons.js','js/topic-lessons.js',
   // v212 (owner request 2026-12-25, waiting for owner approval): Bible Survey says "Writer"; its Bisaya word changes.
   'js/ceb.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.

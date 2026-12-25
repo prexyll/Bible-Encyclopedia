@@ -78,7 +78,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 38), "Expected FOT schema-v2 through v37 master")
+    audit.require(version in range(2, 39), "Expected FOT schema-v2 through v38 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -121,6 +121,9 @@ def validate(db, baseline=False):
     if version >= 33:
         from fot_study import validate as validate_study
         validate_study(db)
+    if version >= 38:
+        from fot_prayer import validate as validate_topic_lessons
+        validate_topic_lessons(db)
     if version >= 35:
         validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -344,7 +347,7 @@ def render_asset(db,path,treasury_data=None):
 # App files that only a later schema produces. An export from an older master would leave them out, or overwrite
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 37,
-             "data/related-studies.js": 33,
+             "data/related-studies.js": 33, "data/topic-lessons.js": 38,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
              "data/survey.js": 35}
 
@@ -458,6 +461,11 @@ def export(master,dest,root,allow_older=False):
                 raw = render_study(db)
                 (stage/study_asset).write_bytes(raw)
                 manifest["assets"].append({"path":study_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 38:
+                from fot_prayer import render as render_topic_lessons, ASSET as topic_asset
+                raw = render_topic_lessons(db)
+                (stage/topic_asset).write_bytes(raw)
+                manifest["assets"].append({"path":topic_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
@@ -545,6 +553,9 @@ def verify_master_generated(database, generated):
         if version >= 33:
             from fot_study import render as render_study, ASSET as study_asset
             expected[study_asset] = render_study(db)
+        if version >= 38:
+            from fot_prayer import render as render_topic_lessons, ASSET as topic_asset
+            expected[topic_asset] = render_topic_lessons(db)
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
         actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
         audit.require(actual == sorted(expected),"Generated asset inventory mismatch")

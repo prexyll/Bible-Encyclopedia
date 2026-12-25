@@ -22,12 +22,12 @@ class JesusSteps(unittest.TestCase):
         self.assertEqual(sorted(records), list(range(1, 321)))
 
     def test_an_older_master_cannot_export_over_newer_content(self):
-        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js')):
+        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js'), (37, 'data/topic-lessons.js')):
             with self.assertRaisesRegex(ValueError, lost):
                 fot_master.require_current(version, ROOT)
         with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
             fot_master.require_current(36, ROOT)
-        fot_master.require_current(37, ROOT)
+        fot_master.require_current(38, ROOT)
 
     def test_v37_marks_every_parallel_heading_and_exports_the_app_file(self):
         db = sqlite3.connect(':memory:')

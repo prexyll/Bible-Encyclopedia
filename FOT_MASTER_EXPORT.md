@@ -150,3 +150,10 @@ on Five Things). Apply with `fot_sync_master.py` as above.
 
 Adds a `writer` entry (name, kind, basis, refs) to each of the 66 `SURVEY` records in `data/survey.js`. No other record
 or table changes. `kind` is `named`, `traditional` or `unidentified`. Apply with `fot_sync_master.py` as above.
+
+## Schema v38 (topic lessons: the prayer lesson)
+
+Adds `topic_lesson`, `topic_lesson_block` and `topic_lesson_reference`; no existing table or row changes. Exports
+`data/topic-lessons.js`, which loads only on the Lessons pages, Search and the Teaching Library. Apply with
+`fot_sync_master.py` as above. The lesson text is `content-review/prayer-lesson/LESSON.md`. To change it before v38 is
+applied to the master, edit that file and run `python tools/fot_prayer.py generate`. After v38 is released, write a new step.

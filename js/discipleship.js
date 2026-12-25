@@ -56,6 +56,7 @@ const Discipleship = (() => {
     return `${LessonView.crumb(URL, 'New Believers')}${LessonView.heading(s.step, s.title, `Step ${s.step} of ${n} · New Believers — Growing in Christ · ${LABEL}`)}
       <progress class="course-progress" max="${n}" value="${s.step}" aria-label="Step ${s.step} of ${n}"></progress>
       ${h2('Teaching objective')}<p class="lead">${linkify(s.objective)}</p>
+      ${TopicLessons.stepSection(s.step)}
       ${s.intro ? paragraphs(s.intro) : ''}
       ${s.rights ? h2('The Four Rights of Biblical Baptism') + s.rights.map(teaching).join('') : ''}
       ${s.teaching ? h2('More about baptism') + s.teaching.map(teaching).join('') : ''}
