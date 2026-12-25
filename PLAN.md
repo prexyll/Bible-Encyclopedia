@@ -6,6 +6,15 @@ Branch `claude/jesus-menu-only`, from main `f7d86d2` (v213). For owner review; d
 - The 320 events still open at `#/study/gospel`, `#/gospel`, the link under each Bible chapter and the Teaching Library.
 - Replaces `claude/jesus-life-unified` (not to be merged). Test: `tests/jesus-menu-browser.mjs`.
 
+# Next phase, not started: group parallel Gospel passages (owner, 2026-12-25)
+
+Do not implement until the navigation correction above is done, and do not merge or deploy without approval.
+For the 52 Jesus Ministry lessons: group Matthew, Mark, Luke and John passages that tell the same event under one
+event heading, in a consistent order, each in its full KJV wording, with a brief note on what each Gospel adds.
+No combined or invented quotation. Keep different events separate. Lesson texts and order stay unchanged. Use the
+320 chronology records to find the parallels. Keep references, maps and Presentation working.
+Audit the proposed grouping with the owner before changing the lesson renderer.
+
 # Writer for all 66 books, with the Three Requirements - v213 review (2026-12-25)
 
 Branch `claude/survey-writer`, from main `a4791d5` (v210), with `claude/three-requirements` merged in. For owner review; do not merge or deploy without approval.
