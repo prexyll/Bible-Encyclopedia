@@ -3,6 +3,7 @@
 v31 brings the master level with the Gospel chronology in the app: events 305-320, the chronology overlay
 (data/gospel-chronology.js) and one repaired coastline list in data/places.js. No earlier record is changed.
 v32 adds new tables that hold the 52 lessons; data/jesus-lessons.js is generated from them.
+v37 (written by hand, tools/fot_jesus_events_v37.sql) marks the headings that several Gospels tell.
 
     python fot_jesus.py generate      # writes the two SQL steps from the app files and the lesson drafts
 
@@ -23,11 +24,13 @@ ROOT = HERE.parent
 DRAFTS = ROOT / 'content-review' / 'jesus-ministry-teaching-audit' / 'lessons'
 SQL_31 = HERE / 'fot_jesus_chronology_v31.sql'
 SQL_32 = HERE / 'fot_jesus_lessons_v32.sql'
+SQL_37 = HERE / 'fot_jesus_events_v37.sql'
 ASSET = 'data/jesus-lessons.js'
 HARMONY, CHRONOLOGY, PLACES = 'data/gospel-harmony.js', 'data/gospel-chronology.js', 'data/places.js'
 BOOKS_BEFORE_V31 = 304
 EVENTS = 320
 LESSONS = 52
+GOSPELS = ('Matthew', 'Mark', 'Luke', 'John')
 
 
 def require(condition, message):
@@ -192,18 +195,50 @@ def validate(db):
         groups = [sorted(i for i in g['items'] if isinstance(i, int)) for p in overlay['periods'] for g in p['groups']]
         require(groups == [sorted(e for n, e in rows if n == lesson) for lesson in range(1, LESSONS + 1)],
                 'Lesson and chronology group relationships differ')
+    if version >= 37:
+        validate_events(db)
+
+
+def sections(db):
+    """Each main heading of the lessons, with the Gospels its passages are taken from."""
+    found, key = {}, None
+    for lesson, ordinal, kind, level, body in db.execute('SELECT lesson_id,ordinal,kind,level,body FROM jesus_lesson_block ORDER BY lesson_id,ordinal'):
+        if kind == 'heading' and level < 3:
+            key = (lesson, ordinal)
+            found[key] = set()
+        elif kind == 'passage' and key and key[0] == lesson:
+            found[key] |= {g for g in GOSPELS for ref in body.split('|') if ref.startswith(g + ' ')}
+    return found
+
+
+def validate_events(db):
+    """v37: a marker stands on a heading, names only Gospels read there, and no parallel heading is left out."""
+    heads, marked = sections(db), {}
+    for lesson, block, gospels in db.execute('SELECT lesson_id,block_ordinal,gospels FROM jesus_lesson_event'):
+        names = gospels.split('|')
+        require((lesson, block) in heads and set(names) <= heads[lesson, block] and names == [g for g in GOSPELS if g in names],
+                f'Event marker does not match lesson {lesson}, block {block}')
+        marked[lesson, block] = True
+    missing = [key for key, names in heads.items() if len(names) > 1 and key not in marked]
+    require(not missing, f'Parallel headings without a marker: {missing}')
 
 
 def render(db):
     """data/jesus-lessons.js, generated from the lesson tables only."""
     lessons = []
+    events = db.execute("SELECT 1 FROM sqlite_master WHERE name='jesus_lesson_event'").fetchone()
     for number, period, title in db.execute('SELECT id,period,title FROM jesus_lesson ORDER BY id').fetchall():
         lessons.append({
             'n': number, 'p': period, 't': title,
             'records': [e for e, in db.execute('SELECT event_id FROM jesus_lesson_record WHERE lesson_id=? ORDER BY ordinal', (number,))],
             'blocks': [list(r) for r in db.execute('SELECT kind,level,body FROM jesus_lesson_block WHERE lesson_id=? ORDER BY ordinal', (number,))],
         })
-    return ('/* Generated from the Foundation of Truth SQLite master (schema v32). Do not edit. */\n'
+        if events:
+            marks = {}
+            for block, *row in db.execute('SELECT block_ordinal,kind,subject,gospels FROM jesus_lesson_event WHERE lesson_id=? ORDER BY block_ordinal,ordinal', (number,)):
+                marks.setdefault(str(block), []).append(row)
+            lessons[-1]['events'] = marks
+    return (f'/* Generated from the Foundation of Truth SQLite master (schema v{37 if events else 32}). Do not edit. */\n'
             'const JESUS_LESSONS=' + audit.dump(lessons) + ';\n').encode('utf-8')
 
 

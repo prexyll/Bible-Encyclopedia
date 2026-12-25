@@ -92,7 +92,8 @@ const FOTContent = (() => {
       await new Promise(done => { document.addEventListener('fot-font-ready', done, { once: true }); setTimeout(done, 3000); });
   }
 
-  async function scripture(ref, lang, only) {
+  // footer: the name of the event, kept on each of its Scripture slides.
+  async function scripture(ref, lang, only, footer = '') {
     const ed = EDITION[lang] || 'KJV';
     const book = await loadBook(ed, ref.b);
     const list = [];
@@ -115,9 +116,9 @@ const FOTContent = (() => {
     };
     await fontsReady();
     const verses = list.map(x => ({ ...x, label: x.c === list[0].c ? String(x.v) : x.c + ':' + x.v }));
-    const slides = FOTSlides.scripturePages(verses, headingFor).map(batch => {
+    const slides = FOTSlides.scripturePages(verses, headingFor, undefined, footer).map(batch => {
       const shown = batch.filter(x => !x.continued);
-      return { kind: 'scripture', heading: headingFor(batch), lang, numbers: shown.map(x => x.label),
+      return { kind: 'scripture', heading: headingFor(batch), lang, numbers: shown.map(x => x.label), ...(footer ? { footer } : {}),
         body: batch.map(x => (x.continued ? '' : x.label + ' ') + x.text).join('\n') };
     });
     return slides;
@@ -251,7 +252,13 @@ const FOTContent = (() => {
       const footer = doc.credit ? `${title.text} · ${doc.credit}` : title.text;
       const pages = doc.library && !/^(lesson|theology|comparative|gospel|note|daniel)\b/.test(request.id) ? prose : undefined;
       // A long section is made of parts, shown in their own order under the section's heading unless a part has one.
-      for (const s of chosen.flatMap(x => x.parts ? x.parts.map(p => ({ ...p, heading: p.heading || x.heading })) : [x])) {
+      // A section that is an event opens with its name and the Gospels that tell it, before any of its Scripture.
+      for (const s of chosen.flatMap(x => x.parts ? [...(x.event ? [{ opens: x }] : []), ...x.parts.map(p => ({ ...p, heading: p.heading || x.heading, ...(x.event ? { of: x.heading } : {}) }))] : [x])) {
+        if (s.opens) {
+          const name = await words(s.opens.heading), lines = s.opens.event.length ? await words(s.opens.event.join('\n')) : { text: '' };
+          slides.push({ kind: 'title', heading: name.text, body: lines.text, footer: title.text, lang, source: s.opens.heading, from: 'en', status: name.status });
+          continue;
+        }
         if (s.visual) { slides.push({ kind: 'visual', heading: '', visual: s.visual, colors: themeColors(), footer: title.text, lang: 'en' }); continue; }
         const heading = await words(s.heading, s.own);
         // The title is not repeated under a drawing that already carries it as its heading.
@@ -263,7 +270,7 @@ const FOTContent = (() => {
         if (table) { slides.push(...tableSlides(heading.text, s.rows, title.text)); if (lang !== 'en') statuses.push('unavailable'); }
         for (const ref of s.refs) {
           const found = parseRef(ref);
-          if (found?.b && found.c) slides.push(...await scripture(found, lang));
+          if (found?.b && found.c) slides.push(...await scripture(found, lang, undefined, s.of ? (await words(s.of)).text : ''));
         }
       }
     } else if (request.type === 'text' && request.slides) {
