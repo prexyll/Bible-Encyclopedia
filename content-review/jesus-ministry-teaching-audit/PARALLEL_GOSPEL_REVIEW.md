@@ -1,6 +1,6 @@
-# Parallel Gospel accounts: points for the owner's review (v219)
+# Parallel Gospel accounts: points for the owner's review (v220)
 
-v219 adds a label under each heading that two or more Gospels tell. The labels are in the SQLite master
+v220 adds a label under each heading that two or more Gospels tell. The labels are in the SQLite master
 (schema v37, `tools/fot_jesus_events_v37.sql`). No lesson word, Scripture reference or chronology record changed.
 
 ## A. Lesson 48: content to review later (nothing changed yet)

@@ -1,4 +1,4 @@
-// Parallel Gospel accounts (v219): every event is named before its Scripture, the name stays on its Scripture
+// Parallel Gospel accounts (v220): every event is named before its Scripture, the name stays on its Scripture
 // slides, and no slide of Present Lesson or the projector is cut off or has to be scrolled.
 // Run from the repository folder: node tests/parallel-events-browser.mjs   (needs Playwright and Chromium)
 import assert from 'node:assert/strict';

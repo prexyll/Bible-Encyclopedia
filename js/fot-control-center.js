@@ -309,9 +309,14 @@ function viewFOTControlCenter(target) {
   }
 
   // ---------- Live ----------
+  // Two separate indicators: what is being presented, and whether the projector window is there.
   const badge = el('span', 'fot-badge fot-status'); badge.setAttribute('role', 'status');
-  const dot = el('span', 'fot-dot'), badgeText = el('span'); badge.append(dot, badgeText); liveHead.append(badge);
-  const STATUS = { off: 'Not Connected', connected: 'Connected', live: 'LIVE', black: 'Black Screen' };
+  const dot = el('span', 'fot-dot'), badgeText = el('span'); dot.setAttribute('aria-hidden', 'true'); badge.append(dot, badgeText);
+  const link = el('span', 'fot-badge fot-connection'); link.setAttribute('role', 'status');
+  liveHead.append(badge, link);
+  const OUTPUT = { live: 'LIVE', standby: 'Standby', black: 'Black', idle: 'Idle' };
+  // Written only on a change, so screen readers hear each status once.
+  const write = (node, text) => { if (node.textContent !== text) node.textContent = text; };
   const liveFrame = el('div', 'fot-frame'), liveStage = el('div'); liveFrame.append(liveStage);
   const liveScreen = FOTSlides.create(liveStage);
   const liveCount = el('output', 'fot-count', '0 / 0');
@@ -360,11 +365,10 @@ function viewFOTControlCenter(target) {
     liveNext.disabled = Boolean(live.standby) || live.index >= live.deck.length - 1;
     playButton.hidden = !['video', 'audio'].includes(view.slide?.kind);
     blackButton.setAttribute('aria-pressed', String(live.screen === 'black'));
-    const now = FOTShow.state();
-    badge.dataset.state = now; dot.hidden = now !== 'live';
-    // Written only on a change, so screen readers hear each status once.
-    if (badgeText.textContent !== STATUS[now]) badgeText.textContent = STATUS[now];
-    badge.title = FOTShow.notice();
+    const now = FOTShow.output(), there = FOTShow.connected();
+    badge.dataset.output = now; write(badgeText, OUTPUT[now]);
+    link.dataset.connection = there ? 'connected' : 'disconnected'; write(link, there ? 'Connected' : 'Disconnected');
+    link.title = FOTShow.notice();
   }
   function goLive() {
     if (!preview) return;

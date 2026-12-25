@@ -80,16 +80,18 @@ const FOTShow = (() => {
   if (stored >= .7 && stored <= 1.4) live.zoom = stored;
   let target = null, ready = false, notice = 'Open Live Window before going live.';
   // What the projector window last said it is showing, and when. No recent answer means not connected.
-  let shown = null, seen = 0, beat = null, last = 'off';
+  let shown = null, seen = 0, beat = null, last = 'false idle';
   const file = () => location.protocol === 'file:';
   // A file:// page has no usable origin; the window reference check below still applies.
   const origin = () => file() ? '*' : location.origin;
   const slideNow = () => live.standby ? null : live.deck[live.index] || null;
   const view = () => ({ screen: live.screen, standby: live.standby, slide: slideNow(), alert: live.alert, zoom: live.zoom });
   const connected = () => Boolean(ready && target && !target.closed && Date.now() - seen < 3500);
-  // 'off' no window · 'connected' window but no slide · 'live' a slide is on screen · 'black' blanked.
-  const state = () => !connected() ? 'off' : shown?.screen === 'black' ? 'black' : shown?.content === 'slide' ? 'live' : 'connected';
-  function check() { const now = state(); if (now !== last) { last = now; tell('live'); } }
+  // What the projector is presenting, apart from whether it is connected: 'live' a slide is on screen ·
+  // 'standby' a standby screen · 'black' blanked · 'idle' nothing, or no projector to show it.
+  const output = () => !connected() ? 'idle' : shown?.screen === 'black' ? 'black' : shown?.content === 'slide' ? 'live' : shown?.content === 'standby' ? 'standby' : 'idle';
+  const signal = () => connected() + ' ' + output();
+  function check() { const now = signal(); if (now !== last) { last = now; tell('live'); } }
   function watch() {
     if (beat || typeof setInterval !== 'function') return;
     beat = setInterval(() => { if (target && !target.closed) send({ action: 'ping' }); check(); }, 1000);
@@ -104,7 +106,7 @@ const FOTShow = (() => {
     if (connected()) send({ action: 'state', state: view() });
     tell('live');
   }
-  function status(text) { notice = text; last = state(); tell('live'); }
+  function status(text) { notice = text; last = signal(); tell('live'); }
 
   // ---------- the projector's shape ----------
   let screenSize = null, settle = null, revision = 0;
@@ -211,7 +213,7 @@ const FOTShow = (() => {
   return Object.freeze({
     items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,
     live, view, openWindow, reconnect, go, step, zoomBy, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
-    connected, state, notice: () => notice,
+    connected, output, notice: () => notice,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   });
 })();

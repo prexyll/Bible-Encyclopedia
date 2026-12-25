@@ -51,7 +51,7 @@ try {
 
   // ---------- 2. Preview, Live and the projector window ----------
   await open('#/control');
-  await run(`btn('Open Live Window').click(); await until(() => q('.fot-live-panel .fot-status').dataset.state !== 'off')`);
+  await run(`btn('Open Live Window').click(); await until(() => q('.fot-live-panel .fot-connection').dataset.connection === 'connected')`);
   const target = (await browser.targets()).find(t => t.url.includes('fot-live.html'));
   const projector = await browser.attach(target.targetId);
   await projector.eval(HELPERS);

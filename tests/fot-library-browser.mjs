@@ -90,7 +90,7 @@ try {
   ok('choosing a lesson changes Preview only');
   const [popup] = await Promise.all([context.waitForEvent('page'), page.click('text=Open Live Window')]);
   await popup.waitForSelector('.fot-main');
-  await page.waitForFunction(() => /Connected|LIVE/.test(document.querySelector('.fot-status').innerText));
+  await page.waitForFunction(() => document.querySelector('.fot-connection').dataset.connection === 'connected');
   await page.click('.fot-go');
   await popup.waitForFunction(() => document.querySelector('.fot-main').innerText.includes('The Birth of Christ'));
   ok('Go Live shows the lesson in the projector window');

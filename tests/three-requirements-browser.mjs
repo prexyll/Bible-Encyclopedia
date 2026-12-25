@@ -140,7 +140,7 @@ try {
   await page.waitForFunction(() => document.querySelector('.fot-sections input') && !document.querySelector('.fot-go').disabled);
   const [live] = await Promise.all([context.waitForEvent('page'), page.click('text=Open Live Window')]);
   await live.waitForSelector('.fot-main');
-  await page.waitForFunction(() => /Connected|LIVE/.test(document.querySelector('.fot-status').innerText));
+  await page.waitForFunction(() => document.querySelector('.fot-connection').dataset.connection === 'connected');
   await page.click('.fot-go');
   await live.waitForFunction(() => document.querySelector('.fot-main').innerText.includes('Three Standards of God'));
   await page.screenshot({ path: `${output}/three-library.png` });
