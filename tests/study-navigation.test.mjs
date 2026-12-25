@@ -14,8 +14,12 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  const el={};
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid" aria-label="Study">/);
- for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','reading','gospel','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,20); // 19th: Bible drawings (2026-12-22); 20th: Jesus lessons (2026-12-24)
+ for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','reading','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,19); // Bible drawings (2026-12-22); Jesus lessons (2026-12-24); v215: the Gospel Chronology entry is hidden
+ // Jesus’ Life and Ministry opens the 52 lessons directly, and is the only menu entry for his life.
+ assert.equal((el.innerHTML.match(/href="#\/study\/lesson\/jesus"/g)||[]).length,1);
+ assert.doesNotMatch(el.innerHTML,/#\/study\/gospel"|Gospel Chronology/);
+ assert.match(study,/if \(tab === 'gospel'\) \{ viewGospelHarmony\(el\); return; \}/); // the old link still opens the 320 events
  for(const route of ['calendar-tools/hours','calendar-tools','calendar-lessons']) assert.ok(el.innerHTML.includes('href="#/'+route+'"'),route);
  assert.match(el.innerHTML,/Calendars and Biblical Time<\/h2>/);
  assert.doesNotMatch(el.innerHTML,/study\/notes"/); // Bible Study Notes open from Lessons only

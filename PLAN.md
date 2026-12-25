@@ -1,3 +1,11 @@
+# Study menu: one entry for Jesus' life - v215 review (2026-12-25)
+
+Branch `claude/jesus-menu-only`, from main `f7d86d2` (v213). For owner review; do not merge or deploy without approval.
+- Navigation only: the Gospel Chronology entry is hidden from the Study menu.
+- Jesus' Life and Ministry opens the 52 lessons as before. No lesson, data, KJV, map or SQLite change.
+- The 320 events still open at `#/study/gospel`, `#/gospel`, the link under each Bible chapter and the Teaching Library.
+- Replaces `claude/jesus-life-unified` (not to be merged). Test: `tests/jesus-menu-browser.mjs`.
+
 # Writer for all 66 books, with the Three Requirements - v213 review (2026-12-25)
 
 Branch `claude/survey-writer`, from main `a4791d5` (v210), with `claude/three-requirements` merged in. For owner review; do not merge or deploy without approval.
