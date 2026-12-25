@@ -52,6 +52,16 @@ const ERA_ART = (() => {
   return r.map(f => { try { return f(); } catch { return ''; } });
 })();
 
+// How the story ends, in order (Revelation 20:4 to 21:1). Shown above the chart, so nobody has to swipe to find it.
+// [name, verses, what a tap opens on the chart]
+const END_STRIP = [
+  ['Millennial Kingdom', 'Revelation 20:4-6', 'end:3'],
+  ['Satan Released', 'Revelation 20:7', 'ke:0'],
+  ['Final Gog and Magog Rebellion', 'Revelation 20:8-9', 'ke:1'],
+  ['Great White Throne Judgment', 'Revelation 20:11-15', 'et:0'],
+  ['New Heaven and New Earth', 'Revelation 21:1', 'et:3'],
+];
+const dashRef = r => refName(parseRef(r)).replace('-', '–');
 function viewTime(el) {
   const off = new Set(store.get('be-off2', []));
   el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
@@ -61,6 +71,7 @@ function viewTime(el) {
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
+  <nav id="endstrip" aria-label="How the story ends"><ol>${END_STRIP.map(([n, r, a]) => `<li${a === 'ke:1' ? ' class="gog"' : ''}><button data-end="${a}">${ceb(n)}</button>${refLink(parseRef(r), dashRef(r))}</li>`).join('')}</ol></nav>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
@@ -144,7 +155,9 @@ function viewTime(el) {
         ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
         // The end of the Kingdom keeps lines 2 to 5 under the 1,000 years, above the Eternity list, so both read downward in order.
         // It stands right of the chapter buttons when the 1,000 years are wide. Other items go round it.
-        const held = KINGDOM_END.map((o, i) => { const s = o[3] || o[0], w = TW(s), x = Math.min(p(PHASES[FUT + 3][1]) + 160, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
+        const tight = W - G < 360, sizes = KINGDOM_END.map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0]; return { s, w: tight && i === 1 ? s.length * 6.3 + 16 : TW(s) }; });
+        const kx = Math.min(p(PHASES[FUT + 3][1]) + 160, total - Math.max(...sizes.map(o => o.w))); // one left edge, so they read downward
+        const held = sizes.map(({ s, w }, i) => ({ k: 'ke', i, x: kx, e: kx + w, w, s, r: 1 + i }));
         const kept = [...held, ...items.filter(m => m.k === 'et').map(m => ({ ...m, r: m.fix }))];
         const taken = (r, it) => kept.some(m => m.r === r && it.x < m.e + 5 && m.x < it.e + 5);
         const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
@@ -481,6 +494,23 @@ function viewTime(el) {
   };
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
   mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
+  // A tap on the strip brings the 1,000 years and after into view and marks that event. Where the panel would cover the
+  // chart (a phone), it stays closed: a tap on the event itself opens it.
+  $('#endstrip').onclick = e => {
+    const a = e.target.closest('[data-end]')?.dataset.end; if (!a) return;
+    eraBack = null;
+    if (getComputedStyle($('#panel')).position === 'absolute') { closePanel(); TL.sel = a; TL.year = null; draw(); } else act(a);
+    // Zoom once the chart has its new width beside the panel.
+    setTimeout(() => el.isConnected && range(PHASES[FUT + 3][1], PHASES[FUT + 4][2], .02), 80);
+    setTimeout(() => {
+      if (!el.isConnected) return;
+      const g = chart.querySelector(`[data-act="${a}"]`); if (!g) return act(a); // that lane is turned off: show the panel instead
+      const box = rows.getBoundingClientRect(), y = g.getBoundingClientRect().top;
+      if (y < box.top || y + 30 > box.bottom) rows.scrollTop += y - box.top - Math.max(0, box.height / 2 - 20);
+    }, calm() ? 140 : 800);
+  };
+  // Where the strip is one line that slides, start it with the rebellion in the middle.
+  { const list = $('#endstrip ol'), mid = $('#endstrip li.gog'); list.scrollLeft = mid.offsetLeft - (list.clientWidth - mid.offsetWidth) / 2; }
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
   $('#zr').onclick = () => { eraBack = null; cancelAnimationFrame(anim); rows.scrollTo?.({ top: 0, behavior: 'smooth' }); fly(startK(), 0, 450); };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(PHASES[g][1], PHASES[g][2]); };
