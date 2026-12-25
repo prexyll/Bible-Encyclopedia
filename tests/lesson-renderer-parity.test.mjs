@@ -50,6 +50,8 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     .replace('<p class="gospel-caution">Chronology or interpretation note: the precise placement or relationship of these accounts is not certain.</p>', '')
     .replace(/<!--gospel-context-->[\s\S]*?<!--\/gospel-context-->/, '')
     .replace(/<!--gospel-added-->[\s\S]*?<!--\/gospel-added-->/, '')
+    // v214 (waiting for owner approval): the panel links to the lesson that teaches the event.
+    .replace(/<!--gospel-lesson-->[\s\S]*?<!--\/gospel-lesson-->/, '')
     .replace(/<p><a class="btn" href="#\/map\/bible\/\d+">Show this event on Bible Map<\/a><\/p>/, '')
     // Previous and Next now follow the reading order, which gospel-chronology.test.mjs checks.
     .replace(/(id="gospel-(?:prev|next)-event") (?:disabled)?/g, '$1 ');

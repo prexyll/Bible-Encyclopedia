@@ -100,10 +100,12 @@ function gospelEventPanel(index){
  const mapRoute=gospelMapRoute(title);
  const order=gospelOrder(),at=order.indexOf(index),info=gospelInfo(index);
  const context=gospelContextHtml(index);
+ const lesson=gospelGroups().findIndex(g=>g.items.includes(index+1))+1;
  const added=info?.add?'<h3>Verses also belonging to this event</h3>'+LessonView.passages(refList(info.add),{layout:'parallel',max:1000}):'';
  const html='<h2 class="gospel-sticky-title">'+(index+1)+'. '+esc(title)+'</h2>'+
    '<p>'+esc(note)+'</p>'+
    (mapRoute?'<p><a class="btn" href="'+mapRoute+'">Show this event on Bible Map</a></p>':'')+
+   (lesson&&globalThis.location?.hash!=='#/study/lesson/jesus-'+lesson?'<!--gospel-lesson--><p>'+gospelLessonLink(lesson,'Study Lesson '+lesson)+'</p><!--/gospel-lesson-->':'')+
    (context?'<!--gospel-context--><div class="gospel-context">'+context+'</div><!--/gospel-context-->':'')+
    '<p><button type="button" class="btn" id="gospel-present-event">Present Event</button> <button type="button" class="btn" id="gospel-prev-event" '+(at===0?'disabled':'')+'>Previous Event</button> <button type="button" class="btn" id="gospel-next-event" '+(at===order.length-1?'disabled':'')+'>Next Event</button></p>'+ 
    '<h3>Parallel Scripture accounts</h3>'+
@@ -129,16 +131,51 @@ function gospelMarker(marker){
 function gospelListHtml(){
  const data=gospelChron();
  if(!data)return GOSPEL_HARMONY.map((_,i)=>gospelCard(i)).join('');
- return data.periods.map((period,n)=>'<section class="gospel-period" id="gospel-period-'+n+'"><h2>'+esc(period.t)+'</h2>'+period.groups.map(group=>
-  '<section class="gospel-group"><h3>'+esc(group.t)+'</h3><p class="gospel-setting">'+esc(group.setting)+' '+esc(group.link)+'</p>'+(group.note?'<p class="gospel-caution">'+esc(group.note)+'</p>':'')+
+ let lesson=0;
+ return data.periods.map((period,n)=>'<section class="gospel-period" id="gospel-period-'+n+'"><h2>'+esc(gospelPeriodName(period.t))+'</h2>'+period.groups.map(group=>
+  '<section class="gospel-group"><h3>'+esc(group.t)+'</h3><p>'+gospelLessonLink(++lesson,'Study Lesson '+lesson)+'</p><p class="gospel-setting">'+esc(group.setting)+' '+esc(group.link)+'</p>'+(group.note?'<p class="gospel-caution">'+esc(group.note)+'</p>':'')+
   group.items.map(x=>typeof x==='number'?gospelCard(x-1):gospelMarker(data.markers[x])).join('')+'</section>').join('')+'</section>').join('');
+}
+// Jesus’ Life and Ministry is one study with two views. Each keeps its own address, so old links still open it.
+const jesusViews=current=>'<nav class="jesus-views" aria-label="Views of Jesus’ Life and Ministry">'+[
+ ['#/study/lesson/jesus','Study the 52 Lessons','Complete chronological Bible teaching.'],
+ ['#/study/gospel','Explore the 320 Events','Detailed event reference, Gospel parallels and maps.']
+].map(([href,label,text],i)=>'<a class="jesus-view" href="'+href+'"'+(i===current?' aria-current="page"':'')+'><b>'+label+'</b> <span>'+text+'</span></a>').join('')+'</nav>';
+// Both views name the eight periods the same way.
+const gospelPeriodName=t=>t.replace(/^(\d+)\.\s*/,'Period $1 · ');
+// The 52 groups of events are the 52 lessons, in the same order.
+const gospelGroups=()=>gospelChron()?.periods.flatMap(p=>p.groups)||[];
+const gospelLessonLink=(n,label)=>'<a class="btn gospel-lesson" href="#/study/lesson/jesus-'+n+'">'+label+'</a>';
+// The events of one lesson, in order: supporting references, not lessons of their own. The list names each
+// event once; its words, its Gospel accounts in Scripture and its place open in the panel.
+function gospelRelatedHtml(number){
+ const data=gospelChron(),group=gospelGroups()[number-1];if(!group)return '';
+ const rows=group.items.map(x=>{
+  if(typeof x!=='number')return '<li>'+gospelMarker(data.markers[x])+'</li>';
+  const [title,refs]=GOSPEL_HARMONY[x-1],info=gospelInfo(x-1),route=info?.map?null:gospelMapRoute(title);
+  const map=info?.map||(route?[route,title]:null);
+  return '<li><button type="button" class="jl-event" data-gospel-event="'+(x-1)+'"><span>'+x+'.</span><b>'+esc(title)+'</b></button>'+
+   '<p class="hint">'+(info?gospelBadge(info.c)+' ':'')+gospelRefLinks(refs)+(info?.add?' · <span class="gospel-also">also</span> '+gospelRefLinks(info.add):'')+
+   (map?' · <a class="jl-map" href="'+map[0]+'">Bible Map: '+esc(map[1])+'</a>':'')+'</p></li>';
+ });
+ // Slides read paragraphs, not buttons: the titles again, four to a line.
+ const titles=group.items.filter(x=>typeof x==='number').map(x=>x+'. '+GOSPEL_HARMONY[x-1][0]);
+ const slides=Array.from({length:Math.ceil(titles.length/4)},(_,i)=>'<p class="jl-row" hidden>'+esc(titles.slice(i*4,i*4+4).join(' · '))+'</p>').join('');
+ return '<section class="jl-events" id="jl-events"><h2>Related events</h2><p class="hint">In order. Open an event for its Gospel accounts in Scripture and its place.</p>'+
+  (group.note?'<p class="gospel-caution">'+esc(group.note)+'</p>':'')+'<ul class="plain">'+rows.join('')+'</ul>'+slides+
+  '<p class="hint"><a href="#/study/gospel">All 320 events in one list</a></p></section>';
+}
+function gospelWireEvents(root){
+ root.querySelectorAll('[data-gospel-event]').forEach(b=>b.onclick=()=>gospelEventPanel(Number(b.dataset.gospelEvent)));
+ gospelWireJumps(root);
+ gospelMarkEvent(gospelSelectedEvent);
 }
 function viewGospelHarmony(el){
  const data=gospelChron(),total=GOSPEL_HARMONY.length;
  const tools=data?'<div class="gospel-tools"><label for="gospel-thread">Follow one thread</label> <select id="gospel-thread"><option value="">All events</option>'+data.threads.map((t,i)=>'<option value="'+i+'">'+esc(t.t)+'</option>').join('')+'</select> <label class="gospel-check"><input type="checkbox" id="gospel-uncertain"> Only uncertain places</label></div>'+
   '<div class="row gospel-periods" role="group" aria-label="Jump to a period">'+data.periods.map((p,i)=>'<button type="button" class="btn" data-gospel-period="'+i+'">'+esc(p.t)+'</button>').join('')+'</div>':'';
  const legend=data?'<p class="hint">Read from top to bottom, from the birth to the ascension. The number on each event is its permanent reference number, so numbers are not always in sequence.</p><p class="hint gospel-legend">'+gospelBadge('S')+' a phrase in Scripture ties it to its place. '+gospelBadge('O')+' it follows a Gospel’s own order. '+gospelBadge('U')+' Scripture does not fix the place. '+gospelBadge('N')+' introduction, genealogy or summary.</p>':'';
- el.innerHTML='<div class="page wide gospel-harmony">'+LessonView.crumb('#/study','Study')+'<h1>Chronological Gospel Harmony</h1><p class="lead">Matthew · Mark · Luke · John · Acts</p>'+legend+'<label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search '+total+' events, e.g. Cana or John 3">'+tools+'<p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+gospelListHtml()+'</div></div>';
+ el.innerHTML='<div class="page wide gospel-harmony">'+LessonView.crumb('#/study','Study')+'<h1>Jesus’ Life and Ministry</h1>'+jesusViews(1)+'<p class="lead">Chronological Gospel Harmony: Matthew · Mark · Luke · John · Acts</p>'+legend+'<label for="gospel-filter">Find an event or Scripture reference</label><input id="gospel-filter" type="search" autocomplete="off" placeholder="Search '+total+' events, e.g. Cana or John 3">'+tools+'<p id="gospel-results" role="status" aria-live="polite"></p><div id="gospel-event-list">'+gospelListHtml()+'</div></div>';
  const cards=[...el.querySelectorAll('.gospel-event')];
  const filter=el.querySelector('#gospel-filter'),status=el.querySelector('#gospel-results');
  const thread=el.querySelector('#gospel-thread'),uncertain=el.querySelector('#gospel-uncertain');

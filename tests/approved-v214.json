@@ -1,0 +1,8 @@
+{
+ "js/bible.js": [
+  [
+   "    <h1 translate=\"no\">${esc(bookName(b, shown))} ${c}</h1>${chosen}${chapterNotes(b, c)}<p><a href=\"#/survey/${b}\">${ceb('About this book')}</a> · <a href=\"#/gospel\">Jesus’ Life and Ministry: 320 events (Matthew–John and Acts)</a></p><p class=\"hint\">${plus ? \"King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number\" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>",
+   "    <h1 translate=\"no\">${esc(bookName(b, shown))} ${c}</h1>${chosen}${chapterNotes(b, c)}<p><a href=\"#/survey/${b}\">${ceb('About this book')}</a> · <a href=\"#/gospel\">Gospel Chronology (Matthew–John and Acts)</a></p><p class=\"hint\">${plus ? \"King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number\" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>"
+  ]
+ ]
+}

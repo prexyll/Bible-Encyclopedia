@@ -28,6 +28,8 @@ Select → Preview → Add to Schedule or Go Live. Selecting never changes Live 
 
 They are under **Life of Christ**, one subcategory for each of the eight Gospel Chronology periods, and can be searched
 by title, heading, verse and period. They are built from `data/jesus-lessons.js` when chosen: nothing is copied.
+Since v214 the tags read **Teaching Lesson**, **Chronological Event** and **Event List**, and each lesson ends with a
+Related events table (number, title, passages) made from the same event records.
 
 - Every text block, list, table and passage of each lesson is on the slides: 4,278 verses in KJV, Ang Dating Biblia and Bugna.
 - 38 lessons show their own maps (55 maps). Lessons that say no map is needed get none.

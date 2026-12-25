@@ -118,7 +118,7 @@ try {
   const schedule = () => page.$$eval('.fot-schedule-list .fot-item', x => x.map(i => i.innerText.replace(/\s+/g, ' ')));
   const saved = await schedule();
   assert.equal(saved.length, 2);
-  assert.match(saved[0], /Jesus lesson · EN/);
+  assert.match(saved[0], /Teaching Lesson · EN/);
   await page.fill('[aria-label="Schedule name"]', 'Sunday');
   await page.click('.fot-schedule >> text=Save');
   await page.click('.fot-schedule >> text=Clear');

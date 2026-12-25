@@ -1,3 +1,12 @@
+# Jesus' Life and Ministry as one study - v214 review (2026-12-25)
+
+Branch `claude/jesus-life-unified`, from main `f7d86d2` (v213). For owner review; do not merge or deploy without approval.
+- Study has one entry. The separate Gospel Chronology entry is gone; `#/study/gospel` and `#/gospel` still work.
+- Each of the 52 lessons ends with its own Related events (from the same 320 records): references, Bible Map, and a panel with the Gospel accounts.
+- Both pages have the switch "Study the 52 Lessons" / "Explore the 320 Events", with the same eight period names.
+- Teaching Library tags: "Teaching Lesson", "Chronological Event", "Event List". Lesson decks end with a Related events table.
+- No lesson, event, KJV or SQLite data changed. Test: `tests/jesus-unified-browser.mjs`.
+
 # Writer for all 66 books, with the Three Requirements - v213 review (2026-12-25)
 
 Branch `claude/survey-writer`, from main `a4791d5` (v210), with `claude/three-requirements` merged in. For owner review; do not merge or deploy without approval.

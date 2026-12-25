@@ -22,13 +22,13 @@ const studyBlock = ([kind, level, body]) => {
 };
 function viewJesusLessons(el, [id = '']) {
   // The eight periods come only from the Gospel Chronology. Its 52 groups are the 52 lessons, in the same order.
-  const periodName = period => period.t.replace(/^(\d+)\.\s*/, 'Period $1 · ');
+  const periodName = period => gospelPeriodName(period.t);
   loadStyle('jesus');
   const base = '#/study/lesson/jesus', number = +id.slice(6) || 0, item = JESUS_LESSONS.find(x => x.n === number);
   if (!item) {
     // One list in order: the lessons of each period under its name.
     let done = 0;
-    el.innerHTML = '<div class="page wide jesus-index">' + LessonView.crumb('#/study', 'Study') + '<h1>Jesus’ Life and Earthly Ministry</h1>'
+    el.innerHTML = '<div class="page wide jesus-index">' + LessonView.crumb('#/study', 'Study') + '<h1>Jesus’ Life and Ministry</h1>' + jesusViews(0)
       + '<p class="lead">52 lessons in the order of the events, with the King James Bible and the Bible maps.</p><div class="jesus-list">'
       + GOSPEL_CHRONOLOGY.periods.map(period => {
         const rows = JESUS_LESSONS.slice(done, done += period.groups.length).map(x => `<li><a class="rowb" href="${base}-${x.n}"><span class="jl-no">${x.n}.</span><b>${esc(x.t)}</b><span class="jl-go" aria-hidden="true">›</span></a></li>`);
@@ -40,16 +40,12 @@ function viewJesusLessons(el, [id = '']) {
   const related = RELATED_STUDIES.filter(s => s.lesson === number);
   const relatedLink = s => `<nav class="related-study" aria-label="Related study"><a class="btn main" href="#/study/lesson/${s.id}">${esc(s.label)}</a></nav>`;
   const period = GOSPEL_CHRONOLOGY.periods.flatMap(x => x.groups.map(() => x))[number - 1];
-  // "272–285, 318" is easier to read than every number.
-  const records = [...item.records].sort((a, b) => a - b).reduce((runs, n) => {
-    const last = runs[runs.length - 1];
-    if (last && n === last[1] + 1) last[1] = n; else runs.push([n, n]);
-    return runs;
-  }, []).map(([a, b]) => a === b ? a : a + '–' + b);
   const nav = LessonView.navigation(number > 1 ? { href: `${base}-${number - 1}`, label: '← Previous lesson' } : null,
     number < JESUS_LESSONS.length ? { href: `${base}-${number + 1}`, label: 'Next lesson →' } : null);
-  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>`
-    + `<div class="jesus-lesson">${item.blocks.map((b, i) => studyBlock(b) + related.filter(s => s.after === i).map(relatedLink).join('')).join('')}</div>` + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
+  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · <button type="button" class="jl-jump">${item.records.length} related event${item.records.length === 1 ? '' : 's'} ↓</button></p>`
+    + `<div class="jesus-lesson">${item.blocks.map((b, i) => studyBlock(b) + related.filter(s => s.after === i).map(relatedLink).join('')).join('')}</div>` + gospelRelatedHtml(number) + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
+  el.querySelector('.jl-jump').onclick = () => el.querySelector('#jl-events').scrollIntoView({ block: 'start' });
+  gospelWireEvents(el);
 }
 // A study that stands beside a lesson (data/related-studies.js). It is not one of the 52 lessons.
 function viewRelatedStudy(el, id) {

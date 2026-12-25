@@ -49,3 +49,20 @@ body.teaching.gospel-detail-open #pbody>.gospel-sticky-title{
 .gospel-notes{padding-left:1.1em}
 .gospel-notes li{margin:4px 0}
 body.teaching.gospel-detail-open #pbody h3{font-size:1.05em}
+/* Jesus’ Life and Ministry: the switch between its two views. */
+.jesus-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0 18px}
+.jesus-view{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;line-height:1.35}
+.jesus-view b{font-size:1.1em;color:var(--gold)}
+.jesus-view span{font-size:.9em;color:var(--mut)}
+.jesus-view:hover,.jesus-view:focus-visible{border-color:var(--gold)}
+.jesus-view[aria-current=page]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--p2)}
+/* The related events of a lesson. */
+.jl-events{margin-top:28px}
+.jl-events li{padding:4px 0 8px}
+.jl-events li>p{margin:2px 0 0;padding-left:calc(2.6em + 10px);line-height:2}
+@media(max-width:520px){.jl-events li>p{padding-left:0}}
+.jl-event{display:flex;gap:8px;width:100%;min-height:44px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:4px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.jl-event span{flex:none;min-width:2.6em;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.jl-event b{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--gold);text-decoration:underline;text-underline-offset:.15em}
+.jl-jump{background:none;border:0;padding:4px 0;min-height:32px;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
+a.gospel-lesson{display:inline-block}

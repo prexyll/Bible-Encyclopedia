@@ -6,14 +6,16 @@ const FOTLibrary = (() => {
     'Bible Story', 'Church & World History', 'Comparative Religion', 'Bible Maps', 'Books & Words', 'Calendar & Reading', 'Drawings & Charts'];
   // The kind is the first part of an item's number: "theology:4" → "theology". Saved schedules use these numbers.
   const KINDS = {
-    lesson: ['Lesson'], theology: ['Theology'], disciple: ['Discipleship'], gospel: ['Gospel'], note: ['Note'], jesus: ['Jesus lesson'],
-    chron: ['Chronology'], 'chron-event': ['Gospel event'], prophecy: ['Prophecy'], endtimes: ['Chart'],
+    lesson: ['Lesson'], theology: ['Theology'], disciple: ['Discipleship'], gospel: ['Gospel'], note: ['Note'], jesus: ['Teaching Lesson'],
+    chron: ['Event List'], 'chron-event': ['Chronological Event'], prophecy: ['Prophecy'], endtimes: ['Chart'],
     story: ['Story'], biblestory: ['Bible story'], disp: ['Dispensation'], stream: ['Timeline'], era: ['Timeline'], event: ['History'],
     bh: ['History'], bcad: ['History'], study: ['Study'], trail: ['History'], lines: ['History'],
     comparative: ['Comparison'], map: ['Map'], wild: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
     calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'],
   };
   const kindOf = id => String(id).split(':')[0];
+  // Earlier names of a kind still find it when typed in the search box.
+  const ALSO = { jesus: 'Jesus lesson', chron: 'Gospel Chronology', 'chron-event': 'Gospel Chronology Gospel event' };
   const label = id => KINDS[kindOf(id)]?.[0] || 'Item';
 
   // What each kind needs before it can be built: a group of js/core.js, or one data file.
@@ -168,12 +170,16 @@ const FOTLibrary = (() => {
     }
     return (drawingsByLesson.get(n) || []).map(v => ({ heading: 'Drawing: ' + v.title, text: '', refs: [], visual: v.id }));
   }
+  function jesusEvents(n) {
+    const group = GOSPEL_CHRONOLOGY.periods.flatMap(p => p.groups)[n - 1];
+    return [table('Related events', [['#', 'Event', 'Passages'], ...group.items.map(x => [String(x), eventName(x), eventRefs(x)])])];
+  }
   source('jesus', () => {
     if (typeof JESUS_LESSONS === 'undefined' || typeof GOSPEL_CHRONOLOGY === 'undefined') return [];
     // The 52 groups of the Gospel Chronology are the 52 lessons, in order, so the periods come from there.
     const periods = GOSPEL_CHRONOLOGY.periods.flatMap(p => p.groups.map(() => p.t));
     return JESUS_LESSONS.map(x => entry('Life of Christ', periods[x.n - 1], 'jesus:' + x.n, `${x.n}. ${x.t}`,
-      () => ({ title: x.t, sections: [...jesusSections(x), ...jesusDrawings(x.n)] }),
+      () => ({ title: x.t, sections: [...jesusSections(x), ...jesusEvents(x.n), ...jesusDrawings(x.n)] }),
       { refs: passagesOf(x), keys: ['Jesus life and earthly ministry', ...x.blocks.filter(b => b[0] === 'heading' && !SAME_HEADING.test(b[2])).map(b => plain(b[2]))] }));
   });
 
@@ -538,7 +544,7 @@ const FOTLibrary = (() => {
     prepared = index.items.map(([id, cat, sub, title, keys = '', refs = '', ceb = '', tl = ''], at) => ({
       id, cat, sub, title, ceb, tl, at, refs,
       head: fold([title, ceb, tl].filter(Boolean).join(' ')),
-      words: fold([CATEGORIES[cat], index.subs[cat][sub], label(id), keys].join(' ')),
+      words: fold([CATEGORIES[cat], index.subs[cat][sub], label(id), ALSO[kindOf(id)], keys].join(' ')),
     }));
     return prepared;
   }
