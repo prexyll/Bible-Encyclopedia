@@ -39,6 +39,28 @@ test('new believers are told that salvation is by grace and baptism does not sav
   for (const d of course.steps.flatMap(s => s.duties)) if (/tithe|sign gifts|cannot be lost/i.test(d.text)) assert.equal(d.kind, 'view', d.title);
 });
 
+test('step 2 teaches the Four Rights in the owner’s order, adds to the step and changes nothing earlier (v216)', () => {
+  const load = text => { const c = vm.createContext({}); vm.runInContext(text.replace(/^const /gm, 'var '), c); return c.DISCIPLESHIP; };
+  const before = load(execFileSync('git', ['show', '284dae3:data/discipleship.js'], {encoding: 'utf8'}));
+  for (const [i, s] of before.steps.entries()) {
+    const now = course.steps[i];
+    for (const k of Object.keys(s)) assert.equal(JSON.stringify(k === 'more' ? now.more.slice(0, s.more.length) : now[k]), JSON.stringify(s[k]), `step ${s.step} ${k}`);
+    if (s.step !== 2) assert.equal(JSON.stringify(Object.keys(now)), JSON.stringify(Object.keys(s)), `step ${s.step} has no new parts`);
+  }
+  const s = course.steps[1];
+  assert.deepEqual(Array.from(s.rights, x => [x.title, x.refs.join()]), [['1. Right Candidate — A Saved Believer', 'Acts 8:36-37'],
+    ['2. Right Mode — Immersion in Water', 'Romans 6:4'], ['3. Right Authority — The Local Church', 'Matthew 28:19-20'],
+    ['4. Right Purpose — Obedience, Not Salvation', 'Acts 2:41']]);
+  assert.equal(s.rights[1].drawing, 50);
+  assert.deepEqual(Array.from(s.teaching, x => x.title), ['Biblical Examples', 'Infant Baptism', 'Water Baptism and Spirit Baptism', 'Local Church Fellowship', 'After You Are Baptized']);
+  assert.equal(s.review.length, 6);
+  const words = JSON.stringify([s.intro, s.rights, s.teaching]);
+  assert.doesNotMatch(words, /Satan|counterfeit|first and second century|Cyprian|Baptist/); // slides 36 and 49; our own label only
+  assert.match(s.rights[0].text, /Most Greek manuscripts, including the oldest, do not have it/);
+  assert.match(s.rights[2].text, /the words “local church” are not in these two verses/);
+  assert.match(s.rights[3].text, /does not earn salvation, and it does not wash away sins/);
+});
+
 test('lessons, theology and the Gospel chronology are exactly as approved on main (v204)', () => {
   const lf = s => s.replaceAll('\r\n', '\n');
   for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'db/lessons.txt', 'db/curriculum.txt', 'db/theology.txt', 'data/gospel-harmony.js', 'data/gospel-chronology.js'])

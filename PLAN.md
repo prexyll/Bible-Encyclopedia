@@ -1,3 +1,12 @@
+# Baptism, New Believers Step 2 - v216 review (2026-12-25)
+
+Branch `claude/baptism-audit`, from main `284dae3` (v215). For owner review; do not merge or deploy without approval.
+- Step 2 opens with the Four Rights (candidate, mode, authority, purpose), then examples, infant baptism, water and
+  Spirit baptism, church fellowship, after baptism; then the earlier step, review questions and links.
+- SQLite step v36 (`tools/fot_baptism_v36.sql`) changes only step 2 of the course. The owner's master is not updated yet.
+- Lesson 26 and theology are unchanged. Theology 144 is flagged: `content-review/baptism/THEOLOGY_144.md`.
+- Test: `tests/baptism-browser.mjs`.
+
 # Study menu: one entry for Jesus' life - v215 review (2026-12-25)
 
 Branch `claude/jesus-menu-only`, from main `f7d86d2` (v213). For owner review; do not merge or deploy without approval.

@@ -1,4 +1,4 @@
-"""Schema v30: the New Believers discipleship course, read from the master and exported for the browser.
+"""Schema v30, with the v36 Four Rights of Baptism in step 2: the New Believers discipleship course, read from the master and exported for the browser.
 
 The content lives in fot_discipleship_v30.sql. Existing lessons and theology studies are referenced by number;
 their words stay in their own records. To change the course after v30 is released, write a new schema step.
@@ -25,17 +25,30 @@ def steps(db):
     return [json.loads(p) for p, in db.execute('SELECT payload FROM discipleship_step ORDER BY step')]
 
 
+def extra(step):
+    """The v36 teaching a step may have: the Four Rights, then further teaching."""
+    return step.get('rights', []) + step.get('teaching', [])
+
+
 def references(step):
-    """Every KJV reference a step names, including those written inside its sentences."""
+    """Every KJV reference a step names, including those written inside its sentences and table cells."""
     split = lambda s: [r.strip() for r in s.split(';') if r.strip()]
     out = split(step['main']) + split(step['related'])
     for duty in step['duties']:
         out += split(duty['refs'])
     for point in step['points']:
         out += point[2]
-    prose = [step['context'], step['apply'], *(d['text'] for d in step['duties']), *(p[1] for p in step['points'])]
+    for item in extra(step):
+        out += item['refs']
+    cells = [c for item in extra(step) for row in item.get('rows', []) for c in row]
+    out += [c for c in cells if re.fullmatch(r'(?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?', c)]
+    prose = [step['context'], step['apply'], *(d['text'] for d in step['duties']), *(p[1] for p in step['points']),
+             step.get('intro', ''), *step.get('review', []), *(item['text'] for item in extra(step)), *cells]
     for text in prose:
         out += re.findall(r'\(((?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?)', text)
+        # The later references in a group such as (Acts 8:12; Acts 18:8) are checked too.
+        for group in re.findall(r'\(([^()]*\d+:\d+[^()]*;[^()]*)\)', text):
+            out += [r.strip() for r in group.split(';')[1:]]
     return out
 
 
@@ -73,6 +86,9 @@ def validate(db):
                 require(link[1] in PAGES and link[2], f'Step {number} links to an unknown page')
             else:
                 require(link[1] in {'lesson': lessons, 'theo': studies}[link[0]], f'Step {number} links to a missing {link[0]} {link[1]}')
+        for item in extra(step):
+            require(item['title'] and item['text'].strip(), f'Step {number} teaching is incomplete')
+            require(len({len(row) for row in item.get('rows', [])}) < 2, f'Step {number} has an uneven table')
         for ref in references(step):
             check_reference(db, ref)
 
@@ -81,7 +97,7 @@ def render(db):
     validate(db)
     title, intro = db.execute('SELECT title,intro FROM discipleship_course').fetchone()
     course = {'title': title, 'intro': intro, 'steps': steps(db)}
-    return ('// Generated from the Foundation of Truth SQLite master (schema v30). Do not edit.\n'
+    return ('// Generated from the Foundation of Truth SQLite master (schema v36). Do not edit.\n'
             'const DISCIPLESHIP=' + json.dumps(course, ensure_ascii=False, separators=(',', ':')) + ';\n').encode('utf-8')
 
 

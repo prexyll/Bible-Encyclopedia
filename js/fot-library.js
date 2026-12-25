@@ -19,7 +19,7 @@ const FOTLibrary = (() => {
   // What each kind needs before it can be built: a group of js/core.js, or one data file.
   const NEEDS = {
     lesson: ['curriculum', 'visuals'], daniel: ['visuals'], theology: ['theology', 'visuals'], comparative: ['comparative', 'visuals'], gospel: ['visuals'],
-    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
+    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology', 'visuals'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
@@ -105,16 +105,22 @@ const FOTLibrary = (() => {
       return found ? `${type === 'lesson' ? 'Lesson' : 'Theology'} ${n}: ${found}` : '';
     };
     const also = [...(s.reuse || []), ...(s.more || [])].map(named).filter(Boolean);
+    // v36: a step's own teaching, with its drawing and tables, comes before the reused notes, as on the study page.
+    const added = [...(s.rights || []), ...(s.teaching || [])].flatMap(x => [
+      x.rows ? { ...table(x.title, x.rows, x.text), refs: x.refs } : sec(x.title, x.text, x.refs),
+      ...(x.drawing && typeof FOTVisuals !== 'undefined' && FOTVisuals.get(x.drawing) ? [{ heading: 'Drawing: ' + FOTVisuals.get(x.drawing).title, text: '', refs: [], visual: x.drawing }] : []),
+    ]);
     return { title: s.title, sections: [
-      sec('The aim of this step', s.objective, s.main), ...(s.context ? [sec('In context', s.context)] : []),
+      sec('The aim of this step', s.objective, s.main), ...(s.intro ? [sec('What baptism is', s.intro)] : []), ...added, ...(s.context ? [sec('In context', s.context)] : []),
       ...(s.points || []).map(p => sec(p[0], p[1], p[2])),
       ...(s.duties || []).map(d => sec(`${KIND[d.kind] || d.kind}: ${d.title}`, d.text, d.refs)),
       ...(s.apply ? [sec('Living it', [].concat(s.apply).join('\n'))] : []),
+      ...(s.review ? [sec('Review questions', s.review.map((x, i) => `${i + 1}. ${x}`).join('\n'))] : []),
       ...(s.related ? [sec('Read also', '', s.related)] : []),
       ...(also.length ? [sec('Study more', also.join('\n'))] : []),
       ...(s.next ? [sec('Next step', s.next)] : []),
     ] };
-  }, { refs: [s.main, ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
+  }, { refs: [s.main, ...[...(s.rights || []), ...(s.teaching || [])].flatMap(x => x.refs), ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...[...(s.rights || []), ...(s.teaching || [])].map(x => x.title), ...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
 
   // ---------- Jesus' Life and Ministry: 52 lessons (data/jesus-lessons.js, the same text as the Study pages) ----------
   const plain = s => String(s).replace(/\*\*(.+?)\*\*/g, '$1');
