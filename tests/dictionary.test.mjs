@@ -129,7 +129,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // v205 (waiting for owner approval): the New Believers course adds data/discipleship.js; tests/test_fot_discipleship.py pins its content.
   // v207 (owner approval 2026-12-24): the Jesus lessons add data/jesus-lessons.js; tests/test_fot_jesus.py pins its source.
   // v209 (waiting for owner approval): the wine study adds data/related-studies.js; tests/test_fot_study.py pins its source.
-  // v221 (waiting for owner approval): the prayer lesson adds data/topic-lessons.js; tests/test_fot_prayer.py pins its source.
+  // v222 (waiting for owner approval): the prayer lesson adds data/topic-lessons.js; tests/test_fot_prayer.py pins its source.
   const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/jesus-lessons.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/related-studies.js','data/survey.js','data/teaching-library.js','data/topic-lessons.js','data/visuals.js'];
   // v204 (owner approval 2026-12-24): events 305-320 are appended. Everything before them must be exactly the approved file.
   const harmony=read('data/gospel-harmony.js').replaceAll('\r\n','\n'),block=/\n\/\/ Added by the chronology review[\s\S]*?(?=\n\];)/;

@@ -36,6 +36,10 @@ computer and on a phone, upright (portrait) or sideways (landscape).
   the Adventists, Jehovah's Witnesses, Hinduism and Buddhism began.
 - **Calendar, terms, Hebrew and Greek, lessons, people, search.**
 
+## Install and use offline
+
+Open the website, tap **Install Offline App** (or go to More, About), then **Download Offline Content** (about 17 MB to download, about 60 MB of space). Wait for **Offline Ready** before going without internet. See [SPEED.md](SPEED.md#offline-use).
+
 ## Data
 
 `db/history.csv` (opens in Excel) and `db/prophecies.txt` are the files

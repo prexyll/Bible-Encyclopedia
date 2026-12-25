@@ -33,7 +33,10 @@ function waitForFiles() {
 // Auto refresh. When a new version is saved, the app reloads itself on the same page.
 // It waits while the owner is teaching, showing slides, typing, reading further down, or touching the screen.
 let updateReady = false, lastTouch = 0;
-const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false;
+// The browser may offer installation before js/offline.js has loaded. Keep the offer for its Install button.
+let installOffer = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected());
 const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
 // A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
 const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.holding;
@@ -43,7 +46,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v221';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v222';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -129,6 +132,8 @@ function loadFOTFonts() {
 // After the first page: get the large files quietly, then save the app for offline use.
 const afterFirstPage = () => {
   loadFOTFonts();
+  // Install and offline use: status, the opt-in library download and safe updates (js/offline.js).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
 };

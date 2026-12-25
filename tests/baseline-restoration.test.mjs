@@ -34,7 +34,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v220 (waiting for owner approval): the lesson on Biblical prayer, exported from the master.
   'data/topic-lessons.js','js/topic-lessons.js',
   // v212 (owner request 2026-12-25, waiting for owner approval): Bible Survey says "Writer"; its Bisaya word changes.
-  'js/ceb.js'];
+  'js/ceb.js',
+  // v221 (owner request: offline operation, waiting for owner approval): the offline download, loaded after the first page.
+  'js/offline.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
   assert.deepEqual(changed.sort(),listed.sort());
