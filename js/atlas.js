@@ -23,6 +23,10 @@ const Atlas = (() => {
     #mtop text.mctry{fill:#6b6250;font-size:11.5px;letter-spacing:0}
     #mtop .malt circle{fill:#fbf3da;stroke:#8e2f2a;stroke-width:2;stroke-dasharray:3 2}
     #mtop .malt text{fill:#6f1f1b;font-size:12px;font-style:italic;paint-order:stroke;stroke:#fbf3da;stroke-width:3px}
+    #mtop .mback circle{fill:#fbf3da;fill-opacity:.7;stroke:#2f477f;stroke-width:2.5;stroke-dasharray:4 3}
+    #mtop .mback text{fill:#21345f;font-size:12.5px;font-weight:700;paint-order:stroke;stroke:#fbf3da;stroke-width:3.6px;stroke-linejoin:round}
+    .mbackground{border:2px dashed var(--line);border-radius:8px;padding:2px 12px;margin:12px 0}
+    .mbackground .ref{margin-right:0}.mbackground h3{margin:10px 0 4px;font-size:1rem}.mbackground .btn{min-height:44px}
     .mbox.mfull{position:fixed;inset:0;z-index:90;height:auto;min-height:0;border-radius:0}
     .mzoom button.afull{font-size:1rem}
     .mlegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--mut);margin:8px 0 0}
@@ -91,6 +95,11 @@ const Atlas = (() => {
         return `<li><b>${c.n}.</b> ${p ? `<button data-p="${at++}">${esc_(c.name)}</button>` : esc_(c.name)} <small>${p ? SURE[p.sure] : 'Not identified: not on the map'} · ${refLinks(ref)}${c.note ? ` · ${linkify(c.note)}` : ''}</small></li>`;
       }).join('')}</ol><p class="hint">A dashed line shows only the order of the camps. It is not the road they walked.</p>`;
     },
+    // Historical background: a place that helps explain an event but is no part of its journey. Never joined by a line.
+    background: e => (e.back || []).map(b => {
+      const p = mapPlace(b.p);
+      return `<div class="mbackground"><p class="meta">Historical background · not part of the journey</p><h3>${esc_(b.label)}</h3><p>${linkify(b.x)}</p><p class="malso">Today: ${esc_(p.now)}, ${esc_(p.near)}, ${esc_(p.land)}. ${refLinks(b.r)}</p><p><button class="btn" data-back aria-pressed="false">Show ${esc_(p.n)} on the map</button></p></div>`;
+    }).join(''),
     about: e => [...(e.toward ? [e.toward.label, e.toward.note] : []), ...(e.notes || []).map(n => n.text)].map(t => `<p class="malso">On the map: ${esc_(t)}.</p>`).join('') + (e.over || []).map((c, i) => `<p><button class="btn" data-over="${i}">Show the crossing close up</button></p><p class="malso">The straight line from the ${c.from} to the ${c.to} is an illustration. Scripture does not mark the exact spot.</p>`).join('') +
       (e.side || []).map(id => { const p = mapPlace(id); return `<p class="malso">Also in this account: ${esc_(p.n)}, ${esc_(p.near)} (${SURE[p.sure].toLowerCase()}).</p>`; }).join('') +
       (e.more || []).map(([href, text]) => `<p><a class="btn" href="${href}">${esc_(text)}</a></p>`).join(''),
@@ -114,6 +123,25 @@ const Atlas = (() => {
       if (L > 110) { note(c.from, x1, y1 + 24); note(c.to, x2, y2 + 24); }
       note(c.label, mx, my + 42) || note(c.label, mx, my + 60);
       return out + '</g>';
+    },
+    // The historical background place, when it is on the screen. It takes its room before the region names.
+    behind(e, X, Y, free, inside, boxes) {
+      let out = '';
+      for (const b of e.back || []) {
+        const p = mapPlace(b.p), x = X(p.lon), y = Y(p.lat), two = b.label.split(' — ');
+        if (!inside([x - 9, y - 9, x + 9, y + 9])) continue;
+        boxes.push([x - 9, y - 9, x + 9, y + 9]);
+        // Two lines where there is room; on a narrow screen the second part is broken once more.
+        let at = null, lines = two;
+        for (const form of [two, [two[0], ...two[1].split(/ (?=\S+$)/)]]) {
+          const w = Math.max(...form.map(l => l.length)) * 7.2 + 6, h = form.length * 16 + 2;
+          at = [[x - w / 2, y + 11], [x + 10 - w, y + 11], [x - w / 2, y - 11 - h], [x + 10 - w, y - 11 - h], [x - 10, y + 11], [x - 13 - w, y - h / 2], [x + 13, y - h / 2]].map(([l, t]) => [l, t, l + w, t + h]).find(r => inside(r) && free(r));
+          if (at) { lines = form; break; }
+        }
+        if (at) boxes.push(at);
+        out += `<g class="mback"><circle cx="${x}" cy="${y}" r="9"/>${at ? lines.map((l, i) => `<text x="${(at[0] + at[2]) / 2}" y="${at[1] + 13 + i * 16}" text-anchor="middle">${esc_(l)}</text>`).join('') : ''}</g>`;
+      }
+      return out;
     },
     // Words about what happened on the way, and the direction of a voyage whose end is not known.
     marks(e, P, X, Y, free, inside, boxes) {
@@ -148,7 +176,7 @@ const Atlas = (() => {
       input.oninput = () => {
         const q = input.value.trim().toLowerCase(), verse = /\d/.test(q) && range(parseRef(input.value.trim()));
         const hit = e => verse ? (e.r || '').split(';').map(x => range(parseRef(x.trim()))).some(r => r && r[0] === verse[0] && r[1] <= verse[2] && r[2] >= verse[1])
-          : [e.t, e.x, e.r, ...e.p.map(p => mapPlace(p)?.n), ...(e.stops || []).map(c => c.name)].join(' ').toLowerCase().includes(q);
+          : [e.t, e.x, e.r, ...(e.back || []).map(b => b.label), ...e.p.map(p => mapPlace(p)?.n), ...(e.stops || []).map(c => c.name)].join(' ').toLowerCase().includes(q);
         const found = q.length < 3 ? [] : list.map((e, i) => [e, i]).filter(([e]) => hit(e));
         out.innerHTML = found.slice(0, 40).map(([e, i]) => `<li><button class="btn" data-find="${i}">${esc_(e.t)} <small>${esc_(e.y)}</small></button></li>`).join('') || (q.length < 3 ? '' : '<li class="hint">Nothing found on the maps.</li>');
       };

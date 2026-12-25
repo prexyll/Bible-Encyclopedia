@@ -256,7 +256,7 @@ for e in events:
     need(e["year"] != 0, f"{where}: there is no year 0")
 
 # Each prophecy step points to where it happens on the timeline: a real event, a year, or a future part (no date set).
-FUTURE, KINDS, byid = "RTAKE", ("given", "fulfil", "part", "shadow", "age", "lesson"), {e["id"]: e for e in events}
+FUTURE, KINDS, byid = "RTAKE", ("given", "fulfil", "part", "shadow", "age", "lesson", "possible"), {e["id"]: e for e in events}
 for p in prophecies:
     for s in p["steps"]:
         where, at = s.pop("where"), []

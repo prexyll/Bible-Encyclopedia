@@ -178,7 +178,7 @@ test('every prophecy line has a start and an end, and a part still to come only 
 });
 
 test('every prophecy step has a timeline link to a real event, year or future part', () => {
-  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson'];
+  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson', 'possible'];
   for (const p of A.PROPHECIES) for (const s of p.steps) {
     assert.ok(s.at && s.at.length, p.id + ' ' + s.t);
     for (const a of s.at) { assert.ok(kinds.includes(a.k), s.t); if (a.e) assert.ok(ev.has(a.e), a.e); if (a.f != null) assert.ok(a.f >= 0 && a.f < 5 && a.y == null, s.t); if (a.y != null) assert.ok(['exact', 'about', 'disputed'].includes(a.c), s.t); }

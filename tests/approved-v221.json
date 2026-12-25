@@ -1,0 +1,30 @@
+{
+ "db/prophecies.txt": [
+  [
+   "#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), possible (a connection Scripture does not name), age (church-age view), lesson (no timeline point)\n",
+   "#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), age (church-age view), lesson (no timeline point)\n"
+  ],
+  [
+   "- Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. Isaiah 60:3 is a possible connection only: Matthew does not quote it, and its full sense looks to the coming kingdom. | About 4 BC | = possible birth\n",
+   "- Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. | About 4 BC | = fulfil birth\n"
+  ]
+ ],
+ "data/history.js": [
+  [
+   "{\"t\":\"Wise men and the star\",\"r\":\"Matthew 2:9-11; Isaiah 60:3\",\"x\":\"Men from far away bring gifts to the King. Isaiah 60:3 is a possible connection only: Matthew does not quote it, and its full sense looks to the coming kingdom.\",\"w\":\"About 4 BC\",\"at\":[{\"y\":-4,\"c\":\"disputed\",\"k\":\"possible\",\"e\":\"birth\"}]}",
+   "{\"t\":\"Wise men and the star\",\"r\":\"Matthew 2:9-11; Isaiah 60:3\",\"x\":\"Men from far away bring gifts to the King.\",\"w\":\"About 4 BC\",\"at\":[{\"y\":-4,\"c\":\"disputed\",\"k\":\"fulfil\",\"e\":\"birth\"}]}"
+  ]
+ ],
+ "js/timeline.js": [
+  [
+   "LINK_COL.possible = LINK_COL.lesson; LINK_NAME.possible = 'Possible connection, not named as fulfilment';\n",
+   ""
+  ]
+ ],
+ "tests/app.test.mjs": [
+  [
+   "  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson', 'possible'];\n",
+   "  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson'];\n"
+  ]
+ ]
+}

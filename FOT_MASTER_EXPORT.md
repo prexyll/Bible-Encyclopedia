@@ -150,3 +150,10 @@ on Five Things). Apply with `fot_sync_master.py` as above.
 
 Adds a `writer` entry (name, kind, basis, refs) to each of the 66 `SURVEY` records in `data/survey.js`. No other record
 or table changes. `kind` is `named`, `traditional` or `unidentified`. Apply with `fot_sync_master.py` as above.
+
+## Schema v38 (wise men study in Jesus lesson 3)
+
+Adds the study from `content-review/jesus-ministry-teaching-audit/additions/03-wise-men.md` to lesson 3, a historical
+background place (Babylon) to the `wise-men` map event, and marks Isaiah 60:3 as a possible connection in the
+prophecy steps. No earlier lesson word, KJV text or chronology record is rewritten. Apply with `fot_sync_master.py`.
+It also widens the version checks of the earlier validators, which had stopped at v36 and so blocked v37.

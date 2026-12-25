@@ -62,8 +62,9 @@ function viewMap(el, [tab, id], options = {}) {
     const num = P.length > 1, marks = P.map(p => `<g class="mdot ${p.sure}" data-p="${p.i}">${p.cross ? `<line class="mlead" x1="${p.px}" y1="${p.py}" x2="${p.px}" y2="${p.py + 34}"/>` : p.sure === 'debated' || p.sure === 'region' ? `<circle class="ring" cx="${p.px}" cy="${p.py}" r="${Math.max(17, Math.min(60, C.k * (p.sure === 'region' ? 1.2 : .25)))}"/>` : ''}<circle cx="${p.px}" cy="${p.py}" r="${num ? 10 : 8}"/>${num ? `<text x="${p.px}" y="${p.py + 4.5}" text-anchor="middle">${e.n?.[p.i] ?? p.i + 1}</text>` : ''}</g>`);
     const near = p => P.filter(q => Math.hypot(q.px - p.px, q.py - p.py) < 110).length, labs = P.filter((p, i) => P.findIndex(q => q.n === p.n) === i && !(e.stops && P.length > 12 && W < 600 && i % 3)).sort((a, b) => near(b) - near(a)).map(label), far = [], kms = legs.filter(g => g.L > 60).map(g => { const s = kmText(g.k), w = s.length * 7.2 + 8, q = [g.x - w / 2, g.y - 9, g.x + w / 2, g.y + 9]; if (!inside(q) || !free(q)) return ''; boxes.push(q); return `<g class="mkm"><rect x="${q[0]}" y="${q[1]}" width="${w}" height="18" rx="9"/><text x="${g.x}" y="${g.y + 4.5}" text-anchor="middle">${s}</text></g>`; });
     const small = (n, lon, lat, cls, f) => { const w = n.length * f, x = X(lon) - w / 2, y = Y(lat) - 8, q = [x, y, x + w, y + 14]; if (inside(q) && free(q)) { boxes.push(q); far.push(`<text x="${x + w / 2}" y="${y + 11}" text-anchor="middle" class="${cls}">${esc(n)}</text>`); } };
+    const back = atlas() ? Atlas.behind(e, X, Y, free, inside, boxes) : '';
     const alts = atlas() ? Atlas.alternates(P, X, Y, free, inside, boxes) : ''; if (atlas()) Atlas.names(small, C.k, e.g >= 12, modern);
-    $('#mtop', svg).innerHTML = `<defs><marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#8e2f2a"/></marker></defs>${far.join('')}${o.join('')}${kms.join('')}${alts}${atlas() ? Atlas.marks(e, P, X, Y, free, inside, boxes) : ''}${marks.join('')}${labs.join('')}`;
+    $('#mtop', svg).innerHTML = `<defs><marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#8e2f2a"/></marker></defs>${far.join('')}${o.join('')}${kms.join('')}${back}${alts}${atlas() ? Atlas.marks(e, P, X, Y, free, inside, boxes) : ''}${marks.join('')}${labs.join('')}`;
   }
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
   const holy = p => p.lon > 34 && p.lon < 36.2 && p.lat > 29.4 && p.lat < 33.8;
@@ -72,6 +73,9 @@ function viewMap(el, [tab, id], options = {}) {
     const xs = P.map(p => p.lon), ys = P.map(p => mercY(p.lat)), min = e.z || (P.every(holy) ? 2.1 : P.some(p => p.sure === 'region') && !e.nokm ? 26 : 9), w = Math.max(min, Math.max(...xs) - Math.min(...xs)), h = Math.max(min * .7, Math.max(...ys) - Math.min(...ys)), m = Math.min(W * .2, 130);
     return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, k: Math.min((W - 2 * m) / w, (H - Math.min(110, H * .34)) / h) };
   };
+  // The journey alone, or with its historical background (events that have one).
+  let behind = false;
+  const view = e => goal(behind ? { ...e, p: [...e.p, ...e.back.map(b => b.p)] } : e);
   function fly(g, ms = 700) {
     cancelAnimationFrame(anim); g.k = Math.max(1, Math.min(4000, g.k)); const a = { ...C }, s = performance.now(); if (calm()) ms = 0;
     const go = now => { const p = ms ? Math.min(1, (now - s) / ms) : 1, f = 1 - (1 - p) ** 3; C.k = a.k * (g.k / a.k) ** f; const q = Math.abs(1 / g.k - 1 / a.k) > 1e-9 ? (1 / C.k - 1 / a.k) / (1 / g.k - 1 / a.k) : f; C.x = a.x + (g.x - a.x) * q; C.y = a.y + (g.y - a.y) * q; paint(); if (p < 1 && el.isConnected) anim = requestAnimationFrame(go); };
@@ -83,11 +87,11 @@ function viewMap(el, [tab, id], options = {}) {
     info.innerHTML = `<div class="row between"><button class="btn" data-go="${i - 1}" ${i ? '' : 'disabled'}>‹ ${t('prev')}</button><span class="hint">${i + 1} / ${list.length}</span><button class="btn main" data-go="${i + 1}" ${i < list.length - 1 ? '' : 'disabled'}>${t('next')} ›</button></div>
       <p class="meta">${esc(head(e))}</p><h2>${esc(e.t)}</h2><p class="my">${esc(e.y)}</p><p>${linkify(e.x)}</p>
       ${e.stops ? Atlas.stops(e) : P.length ? `<ol class="mpl">${P.map(p => `<li>${p.i && legs.length ? `<p class="leg">↓ ${ceb('about')} ${kmText(legs[p.i - 1])}</p>` : ''}<button data-p="${p.i}"><b>${esc(p.n)}</b><span><i>${ceb('Today')}:</i> ${esc([p.now, p.near, p.land !== 'region' && p.land !== p.now && p.land].filter(Boolean).join(', '))}</span><em class="${p.sure}">${SURE[p.sure]}</em></button>${e.v?.[p.i] ? `<p class="malso">${refLinks(e.v[p.i])}</p>` : ''}${atlas() ? Atlas.also(p.id) : ''}</li>`).join('')}</ol>${legs.length ? `<p class="mtot"><b>${ceb('Whole journey')}: ${ceb('about')} ${kmText(legs.reduce((a, b) => a + b, 0))}</b><br><span class="hint">Measured in a straight line from place to place. The real way by road or sea was longer.${P.some(doubt) ? ' One place or more is not certain, so the km is not certain.' : ''}</span></p>` : ''}` : ''}
-      ${atlas() ? Atlas.about(e) : ''}${e.r ? `<p>${refLinks(e.r)}</p>` : ''}${atlas() ? Atlas.lessons(e) : ''}${e.src ? `<p class="hint">Source: ${esc(e.src)}</p>` : ''}`;
-    fly(goal(e), ms);
+      ${atlas() ? Atlas.about(e) : ''}${e.r ? `<p>${refLinks(e.r)}</p>` : ''}${atlas() ? Atlas.lessons(e) : ''}${e.src ? `<p class="hint">Source: ${esc(e.src)}</p>` : ''}${atlas() ? Atlas.background(e) : ''}`;
+    behind = false; fly(view(e), ms);
   }
   if (atlas() && !options.events) Atlas.search(el, list, show);
-  el.onclick = ev => { const c = ev.target.closest('[data-over]'); if (c) return Atlas.close(list[cur].over[c.dataset.over], W, fly); const g = ev.target.closest('[data-go]'), p = ev.target.closest('[data-p]'); if (g && !g.disabled) { show(+g.dataset.go); } else if (p && moved < 6) { const q = places(list[cur])[p.dataset.p]; fly({ x: q.lon, y: mercY(q.lat), k: holy(q) ? 330 : q.sure === 'region' ? 18 : 60 }); } };
+  el.onclick = ev => { const h = ev.target.closest('[data-back]'); if (h) { behind = !behind; h.setAttribute('aria-pressed', behind); h.textContent = behind ? 'Back to the journey' : `Show ${mapPlace(list[cur].back[0].p).n} on the map`; box.scrollIntoView({ block: 'nearest' }); return fly(view(list[cur])); } const c = ev.target.closest('[data-over]'); if (c) return Atlas.close(list[cur].over[c.dataset.over], W, fly); const g = ev.target.closest('[data-go]'), p = ev.target.closest('[data-p]'); if (g && !g.disabled) { show(+g.dataset.go); } else if (p && moved < 6) { const q = places(list[cur])[p.dataset.p]; fly({ x: q.lon, y: mercY(q.lat), k: holy(q) ? 330 : q.sure === 'region' ? 18 : 60 }); } };
   $('#msel', el).onchange = ev => show(+ev.target.value);
   $('#mmod', el).onchange = ev => { modern = ev.target.checked; try { localStorage.setItem('be-map-modern', modern ? 'on' : 'off'); } catch {} paint(); };
   const zoom = f => fly({ x: C.x, y: C.y, k: C.k * f }, 250); $('#mi', el).onclick = () => zoom(1.7); $('#mo', el).onclick = () => zoom(1 / 1.7);
@@ -99,7 +103,7 @@ function viewMap(el, [tab, id], options = {}) {
     if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); C.k = Math.max(1, Math.min(4000, C.k * d / (dist || d))); dist = d; } draw();
   };
   svg.onpointerup = svg.onpointercancel = ev => ptr.delete(ev.pointerId);
-  const ro = new ResizeObserver(() => { const first = !W, w = box.clientWidth, h = box.clientHeight; if (w === W && h === H) return; W = w; H = h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); if (first) show(cur, 0); else fly(goal(list[cur]), 0); });
+  const ro = new ResizeObserver(() => { const first = !W, w = box.clientWidth, h = box.clientHeight; if (w === W && h === H) return; W = w; H = h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); if (first) show(cur, 0); else fly(view(list[cur]), 0); });
   ro.observe(box);
   // Session-only camera adapter. Normal map rendering and interaction stay unchanged.
   const releaseTeaching = typeof Teaching !== 'undefined' && teachingDesktopAvailable() ? Teaching.registerStateAdapter('map', {

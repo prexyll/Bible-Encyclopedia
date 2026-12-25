@@ -5,7 +5,7 @@
 # src = book reference, with a note where its dates differ from this app
 # - step title | Bible refs | explanation | when / match | timeline link(s), separated by ";"
 #   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K|E kind" (future part: Rapture, Tribulation, Second Coming, Kingdom, Eternity; no date), "- kind" (no date)
-#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), age (church-age view), lesson (no timeline point)
+#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), possible (a connection Scripture does not name), age (church-age view), lesson (no timeline point)
 # Years: negative = BC. Teaching view: Biblical Truth — Rightly Divided, dispensational. No dates are set for future events.
 
 @ seed | messiah | partly | -4004 | 33 | 2,88
@@ -77,7 +77,7 @@ view: Matthew applies both to Jesus. Some scholars also see a first sign in Isai
 - A virgin shall conceive | Isaiah 7:14; Matthew 1:22-23 | His name is Immanuel, God with us. | About 4 BC | = fulfil birth
 - Born in Bethlehem | Micah 5:2; Matthew 2:1-6 | The ruler comes from the small town of Bethlehem. | About 4 BC | = fulfil birth
 - A child born, a Son given | Isaiah 9:6-7; Luke 2:11 | A human child who is also the mighty God. | Born, and will reign | = fulfil birth; K fulfil
-- Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. | About 4 BC | = fulfil birth
+- Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | Men from far away bring gifts to the King. Isaiah 60:3 is a possible connection only: Matthew does not quote it, and its full sense looks to the coming kingdom. | About 4 BC | = possible birth
 
 @ donkey | messiah | fulfilled | -518 | 33 | 88
 key: Zechariah 9:9 | Matthew 21:5

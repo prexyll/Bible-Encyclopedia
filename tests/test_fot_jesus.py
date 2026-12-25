@@ -27,7 +27,9 @@ class JesusSteps(unittest.TestCase):
                 fot_master.require_current(version, ROOT)
         with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
             fot_master.require_current(36, ROOT)
-        fot_master.require_current(37, ROOT)
+        with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
+            fot_master.require_current(37, ROOT)
+        fot_master.require_current(38, ROOT)
 
     def test_v37_marks_every_parallel_heading_and_exports_the_app_file(self):
         db = sqlite3.connect(':memory:')
@@ -37,7 +39,8 @@ class JesusSteps(unittest.TestCase):
         db.executescript(jesus.SQL_37.read_text(encoding='utf-8'))
         jesus.validate_events(db)
         self.assertEqual(db.execute('SELECT * FROM jesus_lesson_block ORDER BY lesson_id,ordinal').fetchall(), before)
-        self.assertEqual(jesus.render(db), (ROOT / jesus.ASSET).read_bytes().replace(b'\r\n', b'\n'))
+        # The app file is checked against v38 in test_fot_wise_men.py.
+        self.assertIn(b'schema v37', jesus.render(db))
         db.execute("DELETE FROM jesus_lesson_event WHERE lesson_id=27")
         with self.assertRaisesRegex(ValueError, 'without a marker'):
             jesus.validate_events(db)

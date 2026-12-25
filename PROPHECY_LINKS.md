@@ -65,7 +65,7 @@ Line ends: given at **Isaiah 7:14**, fulfilled at **Matthew 1:23**
 | 1 | A virgin shall conceive | Isaiah 7:14; Matthew 1:22-23 | fulfil: 4 BC (disputed) = Jesus Christ is born |
 | 2 | Born in Bethlehem | Micah 5:2; Matthew 2:1-6 | fulfil: 4 BC (disputed) = Jesus Christ is born |
 | 3 | A child born, a Son given | Isaiah 9:6-7; Luke 2:11 | fulfil: 4 BC (disputed) = Jesus Christ is born; fulfil: Kingdom, no date |
-| 4 | Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | fulfil: 4 BC (disputed) = Jesus Christ is born |
+| 4 | Wise men and the star | Matthew 2:9-11; Isaiah 60:3 | possible: 4 BC (disputed) = Jesus Christ is born |
 
 ## The King on a Colt, Sold for Thirty Pieces
 

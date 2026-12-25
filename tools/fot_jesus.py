@@ -238,7 +238,9 @@ def render(db):
             for block, *row in db.execute('SELECT block_ordinal,kind,subject,gospels FROM jesus_lesson_event WHERE lesson_id=? ORDER BY block_ordinal,ordinal', (number,)):
                 marks.setdefault(str(block), []).append(row)
             lessons[-1]['events'] = marks
-    return (f'/* Generated from the Foundation of Truth SQLite master (schema v{37 if events else 32}). Do not edit. */\n'
+    # v38 adds lesson words only, so the newest step that changed the lessons is named.
+    grown = db.execute("SELECT 1 FROM jesus_lesson_block WHERE lesson_id=3 AND body LIKE 'The Star of Bethlehem%'").fetchone()
+    return (f'/* Generated from the Foundation of Truth SQLite master (schema v{38 if grown else 37 if events else 32}). Do not edit. */\n'
             'const JESUS_LESSONS=' + audit.dump(lessons) + ';\n').encode('utf-8')
 
 

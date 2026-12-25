@@ -510,7 +510,7 @@ const FOT_LIBRARY = {"subs":[["The Bible and God","Salvation","Heaven, Hell and 
 ["note:kingdom-heaven-kingdom-god",4,3,"The kingdom of heaven and the kingdom of God · Matthew 4:17","","5yhgk-4 ntfap ntm8j ntqvj-1 ntvif oeuwb p0kjg-1 plpbv-2 qst1d 13b1d0-2"],
 ["jesus:1",5,0,"1. Who Jesus Is: the Word, the Witness and the Royal Line","life earthly ministry became flesh careful account abraham david adam comes next","be2cr ntcyx-g p086h-3 p09qn-f plns9-h"],
 ["jesus:2",5,0,"2. God Speaks Again: Gabriel, Zacharias, Mary and Joseph","life earthly ministry promised mothers song john born told truth comes next","lwlc-2 dp4bq n7ywp n7zol-1 ntcze-7 p086l-23"],
-["jesus:3",5,0,"3. The Birth of Christ: Shepherds, the Temple, the Wise Men and Egypt","life earthly ministry born bethlehem under nazareth comes next","eb2g7 godfd jnetm ntczl ntdqp-m p08y9-12"],
+["jesus:3",5,0,"3. The Birth of Christ: Shepherds, the Temple, the Wise Men and Egypt","life earthly ministry born bethlehem under were called kings counted manger house come micah star recognize others respond daniel babylon sceptre astronomical explanations special sign unanswered questions nazareth comes next","2e8y9 eb2g7 g2qww godfd jnetm ntczl ntdqp-m p08y9-12"],
 ["jesus:4",5,0,"4. Twelve Years Old: About His Father's Business","life earthly ministry growing nazareth comes next","p08zc-c"],
 ["jesus:5",5,1,"5. John the Baptist Prepares the Way","life earthly ministry preacher message comes next","dpts3-2 n7ywp nteih-b oeskp-7 p09q1-h plnsr-9"],
 ["jesus:6",5,1,"6. The Baptism and Temptation of the King","life earthly ministry comes next","dpvbl nteit-4 ntfa9-a oeskx-4 p09ql-1 p0aht-c plnt1-5"],
