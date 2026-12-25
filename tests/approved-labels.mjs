@@ -33,11 +33,11 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
-// v226 (waiting for owner approval): the Timeline shows how the story ends on its opening screen, from the Millennial
-// Kingdom to the new heaven, with the final Gog and Magog rebellion named. Put the v225 lines back; all else must match.
-const V226 = JSON.parse(fs.readFileSync(new URL('./approved-v226.json', import.meta.url), 'utf8'));
-export const beforeV226 = (file, source) => (V226[file] || []).reduce((text, [now, before]) => {
-  if (text.split(now).length !== 2) throw new Error('Approved v226 change missing in ' + file);
+// v227 (waiting for owner approval): the Timeline's picture line has Satan's release, the final Gog and Magog rebellion
+// and the Great White Throne between the Millennium and Eternity. Put the v225 lines back; all else must match.
+const V227 = JSON.parse(fs.readFileSync(new URL('./approved-v227.json', import.meta.url), 'utf8'));
+export const beforeV227 = (file, source) => (V227[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v227 change missing in ' + file);
   return text.replace(now, () => before);
 }, source.replaceAll('\r\n', '\n'));
 // v225 (waiting for owner approval): the End Times charts show Satan's release and the final Gog and Magog rebellion
@@ -47,7 +47,7 @@ const V225 = JSON.parse(fs.readFileSync(new URL('./approved-v225.json', import.m
 export const beforeV225 = (file, source) => (V225[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v225 change missing in ' + file);
   return text.replace(now, () => before);
-}, beforeV226(file, source));
+}, beforeV227(file, source));
 // v224 (waiting for owner approval): Isaiah 60:3 is a possible connection of the wise men, not a named fulfilment.
 // Put the v223 prophecy step, link kind, its test list and the drawing of that step back (owner request: the wise men are
 // not drawn as three kings at the manger); all other code must match.

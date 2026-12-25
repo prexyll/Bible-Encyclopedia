@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const files = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1].split('?')[0]).filter(f => f !== 'js/main.js');
 const fake = `const document={addEventListener(){}},localStorage={getItem(){return null},setItem(){}},navigator={language:'en'},innerWidth=1200;`;
-const A = new Function(fake + files.map(read).join('\n') + ';return {THEOLOGY,THEO_CATS,theoAt,TRIB,ETERNAL,BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
+const A = new Function(fake + files.map(read).join('\n') + ';return {SEGS,THEOLOGY,THEO_CATS,theoAt,TRIB,ETERNAL,BIBLE_LINES,LINE_VERSES,SURVEY,surveyRefs,strongNo,verseAt,usedAt,webForms,plusHtml,kmOf,PLACES,PLACE_SAME,mapPlace,MAP_EVENTS,COAST,inkOn,DISPS,DISP_ART,ENDS,ERA_ART,CEB,CEB_CODES,ceb,PHASES,ERA_KEYS,LAYERS,setLang:l=>{LANG=l},BOOK_STORY,BSTORY,GENLIVES,CH_ART,ENDSHORT,STORIES,guess,tskRef,parseRef,refList,refName,linkify,crossOut,crossBack,toU,toY,TL,T0,T1,Cal,PROPHECIES,HISTORY,TERMS,ENDTIMES,BOOK_DATES,STREAM_INFO,STREAMS,MYSWORD_XREFS,BIBLE_BOOKS,LESSONS,STRONGS,bookId,unkey,SCENES,fy,astro}')();
 
 test('every verse reference in the app can be read', () => {
   const all = [...A.PROPHECIES.flatMap(p => p.steps.map(s => s.r)), ...A.HISTORY.map(e => e.refs), ...A.TERMS.map(x => x.r), ...A.ENDTIMES.map(x => x[2]), ...A.TRIB.map(x => x[2]), ...A.ETERNAL.map(x => x[1]), ...A.Cal.feastsOf(5787).map(f => f.refs)];
@@ -67,7 +67,9 @@ test('every title has a Bisaya line', () => {
 test('the timeline ends with the Rapture, Tribulation, Armageddon, Millennium and Eternity', () => {
   assert.deepEqual(A.PHASES.slice(-5).map(p => p[0].split(' ·')[0]), ['Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity']);
   assert.equal(A.PHASES.length, A.ERA_KEYS.length); assert.equal(A.PHASES.length, A.ERA_ART.length); assert.ok(A.ERA_ART.every(Boolean)); assert.equal(A.PHASES.at(-1)[2], A.T1);
-  A.PHASES.forEach((p, i) => { if (i) assert.equal(p[1], A.PHASES[i - 1][2]); });
+  // The line has no gaps: three steps stand between the Millennium and Eternity (Revelation 20:7-15).
+  assert.deepEqual(A.SEGS.slice(-5).map(p => p[0].split(' ·')[0]), ['Millennium', 'Satan Released', 'Final Gog and Magog Rebellion', 'Great White Throne', 'Eternity']);
+  assert.equal(A.SEGS.length, A.PHASES.length + 3); A.SEGS.forEach((p, i) => { if (i) assert.equal(p[1], A.SEGS[i - 1][2]); });
   for (const p of A.PROPHECIES.filter(p => p.done == null)) assert.equal(A.ENDS.filter(e => e.pr.includes(p.id)).length, 1, p.id);
   for (const e of A.ENDS) for (const [b, c] of e.tell) for (const n of c.split('-')) assert.ok(+n <= A.BIBLE_BOOKS[A.bookId(b) - 1].counts.length, b);
 });

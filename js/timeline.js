@@ -1,19 +1,43 @@
 // The history line. Positions are computed in pixels at each zoom, so text never stretches.
 const TL = { scale: 'era', k: 0, x: 0, sel: null, year: null }; // k = px per unit, x = unit at the left edge
-const T0 = -4003, T1 = 2118, SPAN = T1 - T0;
+// After the 1,000 years the picture line has three steps of its own, before Eternity (Revelation 20:7-15).
+// Like every future part, a place is only an order: the Bible gives no dates, so Eternity's placeholder years move along.
+// A streak of fire coming down from heaven: thin above, broad where it falls.
+const fall = (x, y) => Art.path(`M${x},${y} C${x - 3},${y + 70} ${x - 24},${y + 130} ${x - 20},${y + 172} C${x - 14},${y + 204} ${x + 22},${y + 202} ${x + 22},${y + 170} C${x + 20},${y + 130} ${x + 4},${y + 70} ${x},${y}Z`, Art.C.fire) +
+  Art.path(`M${x + 1},${y + 92} C${x - 8},${y + 140} ${x - 9},${y + 158} ${x - 8},${y + 172} C${x - 4},${y + 188} ${x + 12},${y + 188} ${x + 12},${y + 170} C${x + 11},${y + 150} ${x + 4},${y + 128} ${x + 1},${y + 92}Z`, '#f7de8f');
+const STEPS = [
+  { t: 'Satan Released', key: 'Satan', chip: 'Satan Released', verses: '20:7', act: 'ke:0', bg: '#4d2f33', art: () => Art.sky('storm') + Art.ground(330, '#6b4f3a', '#45322a') + Art.ell(400, 390, 240, 74, '#120b09') + Art.monster(400, 372, 1.15, { c: '#b5322a', d: '#7a1f1b', heads: 7 }) +
+      Art.fires(232, 432, 336, 9, 1.15) + Art.G(0, 0, 1.8, Art.chain(40, 244, 112, 204, 6) + Art.chain(332, 204, 404, 244, 6)) },
+  { t: 'Final Gog and Magog Rebellion', key: 'Gog and Magog', chip: 'Gog and Magog', verses: '20:8-9', act: 'ke:1', bg: '#4d2f33', art: () => Art.sky('storm') + Art.ground(300, '#8a8a55', '#5f6238') + Art.glow(400, 230, 170) + Art.city(400, 320, 1.15) +
+      Art.army(30, 330, 220, 7, .85, { robe: '#3c2b26' }) + Art.army(550, 330, 220, 7, .85, { robe: '#3c2b26' }) + Art.army(60, 390, 190, 5, .95, { robe: '#2b2926' }) + Art.army(550, 390, 190, 5, .95, { robe: '#2b2926' }) +
+      Art.rep(8, i => fall((i < 4 ? 92 + i * 56 : 524 + (i - 4) * 56), 6 + (i % 2) * 30)) + Art.fires(40, 276, 210, 6, 1.2) + Art.fires(550, 276, 210, 6, 1.2) },
+  { t: 'Great White Throne', key: 'Throne', chip: 'White Throne', verses: '20:11-15', act: 'rv:7', bg: '#1d2740', art: () => SCENES.whitethrone() },
+];
+const T0 = -4003, STEP_YEARS = 18;
+const SEGS = (() => {
+  const last = PHASES.at(-1), at = last[1], room = STEPS.length * STEP_YEARS;
+  last[1] += room; last[2] += room;
+  return [...PHASES.slice(0, -1), ...STEPS.map((s, i) => [s.t, at + i * STEP_YEARS, at + (i + 1) * STEP_YEARS, s]), last];
+})();
+const STEP1 = PHASES.length - 1; // where the three steps begin in SEGS
+const stepMid = i => (SEGS[STEP1 + i][1] + SEGS[STEP1 + i][2]) / 2;
+// These two prophecies are fulfilled in a step of their own, not somewhere inside the Millennium or Eternity.
+const OWN_STEP = { gog: 1, whitethrone: 2 };
+PROPHECIES.forEach(q => { if (q.id in OWN_STEP) q.steps.forEach(s => s.at.forEach(a => { if (a.f != null) a.step = OWN_STEP[q.id]; })); });
+const T1 = SEGS.at(-1)[2], SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
 const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: 'var(--pr-messiah)', nations: 'var(--pr-nations)', daniel: 'var(--pr-daniel)', church: 'var(--pr-church)', revelation: 'var(--pr-revelation)', end: 'var(--pr-end)' };
 const toU = (y, s = TL.scale) => {
   if (s === 'true') return y - T0;
-  const w = SPAN / PHASES.length; let i = PHASES.findIndex(p => y < p[2]); if (i < 0) i = PHASES.length - 1;
-  return (i + (y - PHASES[i][1]) / (PHASES[i][2] - PHASES[i][1])) * w;
+  const w = SPAN / SEGS.length; let i = SEGS.findIndex(p => y < p[2]); if (i < 0) i = SEGS.length - 1;
+  return (i + (y - SEGS[i][1]) / (SEGS[i][2] - SEGS[i][1])) * w;
 };
 const toY = (u, s = TL.scale) => {
   if (s === 'true') return u + T0;
-  const w = SPAN / PHASES.length, i = Math.max(0, Math.min(PHASES.length - 1, Math.floor(u / w)));
-  return PHASES[i][1] + (u / w - i) * (PHASES[i][2] - PHASES[i][1]);
+  const w = SPAN / SEGS.length, i = Math.max(0, Math.min(SEGS.length - 1, Math.floor(u / w)));
+  return SEGS[i][1] + (u / w - i) * (SEGS[i][2] - SEGS[i][1]);
 };
 // Round book dates are estimates, so 760 BC is shown as 760, not 761.
 const bookYear = y => y <= 0 && y % 10 === 0 ? `${-y} BC` : fy(y);
@@ -27,8 +51,8 @@ const inkOn = hex => {
 const STILL = { seed: 4, abraham: 3, sceptre: 3, feasts: 3, bones: 3, statue: 2, beasts: 2, ramgoat: 1, weeks: 1, kings: 1, pentecost: 1, woman: 1 }; // Daniel 8 and 11: Antiochus was only a shadow, the Antichrist is still to come
 const crossed = y => y === 33 ? crossYear() : astro(y);
 // Where a prophecy line starts, where it ends, and where the part still to come ends.
-const pEnds = q => { const i = STILL[q.id], f = PHASES[FUT + i]; return { a: crossed(q.given), b: q.done != null ? crossed(q.done) : endMid(q.id), c: f ? (f[1] + f[2]) / 2 : null }; };
-const endName = y => y > 2026 ? ceb(ENDS[PHASES.findIndex(p => y < p[2]) - FUT].u) : fy(y);
+const pEnds = q => { const i = STILL[q.id], f = PHASES[FUT + i]; return { a: crossed(q.given), b: q.done != null ? crossed(q.done) : q.id in OWN_STEP ? stepMid(OWN_STEP[q.id]) : endMid(q.id), c: f ? (f[1] + f[2]) / 2 : null }; };
+const endName = y => y > 2026 ? ceb(SEGS.find(s => y < s[2])?.[3]?.t || ENDS[PHASES.findIndex(p => y < p[2]) - FUT].u) : fy(y);
 const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };
 // The unseen world. A bar with no years (null) is undated: it is never placed on the years.
 // Its bars that begin or end at the Cross or at the baptism of Jesus follow the Cross AD 33 / AD 30 choice.
@@ -52,15 +76,6 @@ const ERA_ART = (() => {
   return r.map(f => { try { return f(); } catch { return ''; } });
 })();
 
-// How the story ends, in order (Revelation 20:4 to 21:1). Shown above the chart, so nobody has to swipe to find it.
-// [name, verses, what a tap opens on the chart]
-const END_STRIP = [
-  ['Millennial Kingdom', 'Revelation 20:4-6', 'end:3'],
-  ['Satan Released', 'Revelation 20:7', 'ke:0'],
-  ['Final Gog and Magog Rebellion', 'Revelation 20:8-9', 'ke:1'],
-  ['Great White Throne Judgment', 'Revelation 20:11-15', 'et:0'],
-  ['New Heaven and New Earth', 'Revelation 21:1', 'et:3'],
-];
 const dashRef = r => refName(parseRef(r)).replace('-', '–');
 function viewTime(el) {
   const off = new Set(store.get('be-off2', []));
@@ -71,13 +86,12 @@ function viewTime(el) {
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
-  <nav id="endstrip" aria-label="How the story ends"><ol>${END_STRIP.map(([n, r, a]) => `<li${a === 'ke:1' ? ' class="gog"' : ''}><button data-end="${a}">${ceb(n)}</button>${refLink(parseRef(r), dashRef(r))}</li>`).join('')}</ol></nav>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
   let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0;
   const minK = () => (W - G) / SPAN, maxK = () => TL.scale === 'true' ? 60 : 24;
-  const startK = () => minK() * Math.max(1, PHASES.length * (W < 700 ? 120 : 190) / (W - G));
+  const startK = () => minK() * Math.max(1, SEGS.length * (W < 700 ? 120 : 190) / (W - G));
   const clamp = () => { TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = Math.max(0, Math.min(SPAN - (W - G) / TL.k, TL.x)); };
   const X = y => G + (toU(y) - TL.x) * TL.k;
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
@@ -101,7 +115,7 @@ function viewTime(el) {
     const lane = (id, name, h, data) => { out.lanes.push({ id, name, y, h, ...data }); y += h + 8; };
     if (!off.has('disp')) { // seven dispensations; Innocence gets a small box because the Bible gives no length
       const u = [-4004, -4004, -2348, -2091, -1446].map(y => p(astro(y))); u[1] += 24; u.push(p(crossYear()), p(PHASES[FUT + 1][1]), p(PHASES[FUT + 3][1]), p(PHASES[FUT + 3][2])); // the Kingdom ends with the 1,000 years; Eternity follows
-      lane('disp', LAYERS.disp, 44, { chs: [...DISPS.map((h, i) => ({ h, k: 'dis', act: 'disp:' + i, n: i + 1, a: u[i > 5 ? 7 : i], b: i > 5 ? u[8] : u[i + 1] })), { h: ENDS[1], act: 'end:1', a: u[6], b: u[7] }, { h: ENDS[4], act: 'end:4', a: u[8], b: p(T1) }] });
+      lane('disp', LAYERS.disp, 44, { chs: [...DISPS.map((h, i) => ({ h, k: 'dis', act: 'disp:' + i, n: i + 1, a: u[i > 5 ? 7 : i], b: i > 5 ? u[8] : u[i + 1] })), { h: ENDS[1], act: 'end:1', a: u[6], b: u[7] }, { h: ENDS[4], act: 'end:4', a: p(PHASES[FUT + 4][1]), b: p(T1) }] });
     }
     // Prophecy stands right above the years of each book, so both can be read straight up and down.
     if (!off.has('arcs')) {
@@ -118,7 +132,7 @@ function viewTime(el) {
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
     if (!off.has('bible')) {
-      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
+      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: ceb(s.chip), when: ceb('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
       const evs = HISTORY.filter(e => e.layer === 'bible');
       let mid0 = null, tb = null;
       const build = short => {
@@ -151,13 +165,11 @@ function viewTime(el) {
             mid0 = narrow ? null : mid;
           } else { const s = `${TRIB.length} ${ceb('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
         }
-        { const e0 = p(PHASES[FUT + 4][1]) + 6; ETERNAL.forEach(([t], i) => { const s = `${i + 1}. ${t}`, w = TW(s), x = Math.min(e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
+        { const e0 = p(PHASES[FUT + 4][1]) + 6, t0 = p(SEGS[STEP1 + 2][1]) + 6; ETERNAL.forEach(([t, , pid], i) => { const s = `${i + 1}. ${t}`, w = TW(s), x = Math.min(pid === 'whitethrone' ? t0 : e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
         ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
-        // The end of the Kingdom keeps lines 2 to 5 under the 1,000 years, above the Eternity list, so both read downward in order.
-        // It stands right of the chapter buttons when the 1,000 years are wide. Other items go round it.
-        const tight = W - G < 360, sizes = KINGDOM_END.map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0]; return { s, w: tight && i === 1 ? s.length * 6.3 + 16 : TW(s) }; });
-        const kx = Math.min(p(PHASES[FUT + 3][1]) + 160, total - Math.max(...sizes.map(o => o.w))); // one left edge, so they read downward
-        const held = sizes.map(({ s, w }, i) => ({ k: 'ke', i, x: kx, e: kx + w, w, s, r: 1 + i }));
+        // What comes after the 1,000 years keeps lines 2 to 5, each under its own picture, above the later lists, so all
+        // of them read downward in order. Other items go round it.
+        const tight = W - G < 360, held = KINGDOM_END.map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0], w = tight && i === 1 ? s.length * 6.3 + 16 : TW(s), x = Math.min(p(SEGS[STEP1 + Math.min(i, 1)][1]) + 6, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
         const kept = [...held, ...items.filter(m => m.k === 'et').map(m => ({ ...m, r: m.fix }))];
         const taken = (r, it) => kept.some(m => m.r === r && it.x < m.e + 5 && m.x < it.e + 5);
         const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
@@ -202,7 +214,7 @@ function viewTime(el) {
     const H = Math.max(lay.h, rows.clientHeight); // whole column, so year lines reach the bottom
     chart.setAttribute('width', W); chart.setAttribute('height', H);
     // era shading and the Cross line
-    PHASES.forEach((f, i) => { const a = Math.max(G, X(f[1])), b = Math.min(W, X(f[2])); if (b > a) o.push(`<rect x="${a}" width="${b - a}" height="${H}" fill="${i >= FUT ? 'url(#fut)' : i % 2 ? '#fff' : '#000'}" opacity="${i >= FUT ? i % 2 ? .6 : 1 : .045}"/>`); });
+    SEGS.forEach((f, i) => { const a = Math.max(G, X(f[1])), b = Math.min(W, X(f[2])); if (b > a) o.push(`<rect x="${a}" width="${b - a}" height="${H}" fill="${i >= FUT ? 'url(#fut)' : i % 2 ? '#fff' : '#000'}" opacity="${i >= FUT ? i % 2 ? .6 : 1 : .045}"/>`); });
     if (cx > G && cx < W) o.push(`<line x1="${cx}" x2="${cx}" y2="${H}" class="crossline"/>`);
     // straight lines down from the chosen prophecy or book: where it begins and where it ends
     const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];
@@ -312,10 +324,10 @@ function viewTime(el) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
     if (key !== headKey) { // pictures are built once, then only moved
       headKey = key;
-      head.innerHTML = PHASES.map((f, i) => `<g class="era" data-era="${i}" role="button" tabindex="0" aria-label="Zoom to ${esc(f[0])}"><title>${esc(f[0])}</title><rect class="eb" fill="${ERA_BG[i]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${ERA_ART[i]}</svg><rect class="shade"/><text class="en"></text></g>`).join('') + '<g id="ticks"></g>';
+      head.innerHTML = SEGS.map(f => { const step = f[3], j = PHASES.indexOf(f); return `<g class="era" ${step ? `data-act="${step.act}"` : `data-era="${j}"`} role="button" tabindex="0" aria-label="${esc(step ? `${f[0]}, Revelation ${step.verses}` : `Zoom to ${f[0]}`)}"><title>${esc(f[0])}</title><rect class="eb" fill="${step ? step.bg : ERA_BG[j]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${step ? step.art() : ERA_ART[j]}</svg><rect class="shade"/><text class="en"></text></g>`; }).join('') + '<g id="ticks"></g>';
     }
     $$('.era', head).forEach((g, i) => {
-      const a = X(PHASES[i][1]), b = X(PHASES[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
+      const a = X(SEGS[i][1]), b = X(SEGS[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
       g.style.display = show ? '' : 'none'; if (!show) return;
       const s = $('svg', g), vw = vb - va; s.setAttribute('x', va); s.setAttribute('width', vw); s.setAttribute('height', EH); s.setAttribute('preserveAspectRatio', vw > EH * 1.6 + 1 ? 'xMidYMid meet' : 'xMidYMax slice');
       const bg = $('.eb', g); bg.setAttribute('x', va); bg.setAttribute('width', vw); bg.setAttribute('height', EH);
@@ -328,7 +340,10 @@ function viewTime(el) {
     else PHASES.forEach(([, a, b]) => { const px = X(b) - X(a), s = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1].filter(s => s * px / (b - a) > 66).at(-1); put(a); if (s) for (let h = Math.ceil(a / s) * s; h < b - s * .3; h += s) put(h <= 0 ? h + 1 : h); });
     if (cx >= G && cx < W) tk.push(`<text x="${cx}" y="${EH + 17}" class="cx" text-anchor="middle">✝ AD ${crossYear()}</text>`);
     if (X(T1) - X(2026) < 440) { const fx = X(2026); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb('No dates set')}</text>`); }
-    else ENDS.forEach((e, i) => { const fx = X(PHASES[FUT + i][1]); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i])}</text>`); });
+    else {
+      ENDS.forEach((e, i) => { const fx = X(PHASES[FUT + i][1]); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i])}</text>`); });
+      const fx = X(SEGS[STEP1][1]); if (fx >= G && W - fx > 130) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb('After the 1,000 years')}</text>`);
+    }
     tk.push(`<rect width="${G}" height="${H}" class="gut"/>`);
     $('#ticks').innerHTML = tk.join('');
   }
@@ -357,8 +372,10 @@ function viewTime(el) {
   function eraName(i, vw, EH) {
     const room = vw - 8, wide = (s, size) => s.length * size * .6, fits = (lines, size) => lines.every(s => wide(s, size) <= room) && lines.length * (size + 2) + 4 <= EH;
     const wrap = (s, size) => s.split(' ').reduce((l, w) => { if (l.length && wide(l.at(-1) + ' ' + w, size) <= room) l[l.length - 1] += ' ' + w; else l.push(w); return l; }, []);
-    const full = PHASES[i][0], key = ERA_KEYS[i];
-    for (const [name, sizes] of [[full, [13.5, 12, 11]], [key, [13.5, 12, 11, 10, 9]]]) for (const size of sizes) { const lines = wrap(name, size); if (fits(lines, size)) return { lines, size }; }
+    const step = SEGS[i][3], key = ceb(step ? step.key : ERA_KEYS[PHASES.indexOf(SEGS[i])]), name = ceb(SEGS[i][0]);
+    // The rebellion also carries its verses; the no-break spaces keep them together.
+    const full = step?.act === 'ke:1' ? `${name} — ${dashRef('Revelation ' + step.verses).replace(/ /g, '\u00a0')}` : name;
+    for (const [name, sizes] of [[full, full === SEGS[i][0] || !step ? [13.5, 12, 11] : [13.5, 12, 11, 10, 9]], [key, [13.5, 12, 11, 10, 9]]]) for (const size of sizes) { const lines = wrap(name, size); if (fits(lines, size)) return { lines, size }; }
     for (const size of [11, 10, 9, 8]) if (vw >= size + 3) for (const name of [full, key]) if (wide(name, size) <= EH - 6) return { lines: [name], size, up: true };
     for (const size of [10, 9, 8]) { const n = Math.floor(room / (size * .6)) - 1; if (n >= 3) { const lines = key.match(new RegExp(`.{1,${n}}`, 'g')).map((s, k, all) => k < all.length - 1 ? s + '-' : s); if (lines.length * (size + 2) + 4 <= EH) return { lines, size }; } }
     return null;
@@ -373,12 +390,12 @@ function viewTime(el) {
   }
   function paintMini() {
     const w = mini.clientWidth, m = u => u / SPAN * w;
-    mini.innerHTML = PHASES.map((f, i) => `<rect x="${m(toU(f[1]))}" width="${m(toU(f[2])) - m(toU(f[1])) - 1}" height="22" fill="${i >= FUT ? '#c9a94e' : i % 2 ? '#55603f' : '#414a30'}"/>`).join('') +
+    mini.innerHTML = SEGS.map((f, i) => `<rect x="${m(toU(f[1]))}" width="${m(toU(f[2])) - m(toU(f[1])) - 1}" height="22" fill="${i >= FUT ? '#c9a94e' : i % 2 ? '#55603f' : '#414a30'}"/>`).join('') +
       HISTORY.map(e => `<rect x="${m(toU(evYear(e)))}" y="5" width="1.5" height="12" fill="${LCOL[e.layer]}"/>`).join('') + `<rect class="cxm" x="${m(toU(crossYear())) - 1}" width="3" height="22"/><rect class="win" x="${m(TL.x)}" width="${Math.max(6, m((W - G) / TL.k))}" height="22" rx="3"/>`;
   }
   function crumbs() {
-    const full = TL.k <= minK() * 1.02, mid = toY(TL.x + (W - G) / TL.k / 2), i = PHASES.findIndex(p => mid < p[2]);
-    const h = `<button data-go="all">${t('all')}</button>${full ? '' : `<span>›</span><button data-go="${i}">${esc(PHASES[i][0])}</button>`}`;
+    const full = TL.k <= minK() * 1.02, mid = toY(TL.x + (W - G) / TL.k / 2), i = SEGS.findIndex(p => mid < p[2]);
+    const h = `<button data-go="all">${t('all')}</button>${full ? '' : `<span>›</span><button data-go="${i}">${esc(ceb(SEGS[i][0]))}</button>`}`;
     if ($('#crumbs').innerHTML !== h) $('#crumbs').innerHTML = h;
   }
   // a normal scroll bar and side arrows, kept in step with the camera
@@ -444,15 +461,19 @@ function viewTime(el) {
       }, 120); }
     else if (kind === 'et') { const [title, refs, pid] = ETERNAL[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class="meta">${ceb('Eternity')} · ${ceb('After the 1,000 years')} · ${ceb('For ever')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class="row between">${+id ? `<button class="btn" data-act="et:${+id - 1}">← ${+id}</button>` : '<span></span>'}${+id < ETERNAL.length - 1 ? `<button class="btn" data-act="et:${+id + 1}">${+id + 2} →</button>` : ''}</div>`); }
     else if (kind === 'ke') { const [title, refs, pid, short] = KINGDOM_END[+id], q = pById(pid); openPanel(`<h2>${esc(short || title)}</h2><p class="meta">${ceb('After the 1,000 years')} · Before the Great White Throne</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${GOG_NOTES.map(([h, x, r]) => `<h3>${h}</h3><p>${x}</p><p>${refLinks(r)}</p>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class="row between">${+id ? `<button class="btn" data-act="ke:${+id - 1}">‹ ${t('prev')}</button>` : '<span></span>'}${+id < KINGDOM_END.length - 1 ? `<button class="btn" data-act="ke:${+id + 1}">${t('next')} ›</button>` : `<button class="btn" data-act="et:0">${t('next')} ›</button>`}</div>`); }
+    else if (kind === 'rv') { const [title, refs, pid] = REV_ORDER[+id], q = pById(pid); openPanel(`<h2>${esc(title)}</h2><p class="meta">${ceb('After the 1,000 years')} · Before the new heaven and new earth</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="5"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class="row between"><button class="btn" data-act="ke:${KINGDOM_END.length - 1}">‹ ${t('prev')}</button><button class="btn" data-act="et:0">${t('next')} ›</button></div>`); }
     else if (kind === 'trz') { range(PHASES[FUT + 1][1], PHASES[FUT + 1][2], .01); return; }
     else if (kind === 'tr') { const [h, title, refs, pid] = TRIB[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class="meta">${ceb('The Tribulation')} · ${TRIB_HALF[h]} · ${ceb('No date set')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="4"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<p class="hint">${ceb('The Bible gives the order of these events, not their dates. This app follows one line: the seventh seal brings the trumpets, and the seventh trumpet brings the bowls. Some teachers run the seals, trumpets and bowls side by side, or put the trumpets in the second half.')}</p><div class="row between">${+id ? `<button class="btn" data-act="tr:${+id - 1}">← ${+id}</button>` : '<span></span>'}${+id < TRIB.length - 1 ? `<button class="btn" data-act="tr:${+id + 1}">${+id + 2} →</button>` : ''}</div>`); }
     else if (kind === 'ends') { TL.sel = null; openPanel(`<h2>${ceb('Where these prophecies end')}</h2><ul class="plain endl">${id.split(',').map(pById).map(q => { const e = pEnds(q); return `<li><button class="rowb" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span>${t('given')} ${fy(e.a)} · ${esc(shortRef(givenRef(q)))}</span><span>→ ${endName(e.b)} · ${esc(shortRef(doneRef(q)))}${e.c == null ? '' : ' → ' + endName(e.c)}</span></button></li>`; }).join('')}</ul>`); }
     else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class="hint">These are close together. Zoom in to spread them out.</p><ul class="plain">${ids.split(',').map(x => { const a = l === 'books' ? 'book:' + x : 'ev:' + x, e = l === 'books' ? { title: BOOK_DATES[x][0], y: BOOK_DATES[x][1] } : HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="${a}"><b>${esc(e.title)}</b><span>${fy(e.y ?? evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
     draw();
+    // The panel narrows the chart: keep the tapped step's picture whole, clear of the right arrow.
+    const n = STEPS.findIndex(o => o.act === a);
+    if (n >= 0) setTimeout(() => { if (!el.isConnected) return; const s = SEGS[STEP1 + n], over = Math.min(X(s[2]) - (W - 44), X(s[1]) - G); if (over > 0) fly(TL.k, TL.x + over / TL.k, 260); }, 120);
   };
   const readYear = y => {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
-    if (y > 2026) { act('end:' + Math.min(3, Math.max(0, PHASES.findIndex(p => y < p[2]) - FUT))); return; }
+    if (y > 2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + Math.min(3, Math.max(0, PHASES.findIndex(p => y < p[2]) - FUT))); return; }
     const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span));
     openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('') || '<p>No stream on the chart.</p>'}
       <h3>Nearest events</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
@@ -494,26 +515,9 @@ function viewTime(el) {
   };
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
   mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
-  // A tap on the strip brings the 1,000 years and after into view and marks that event. Where the panel would cover the
-  // chart (a phone), it stays closed: a tap on the event itself opens it.
-  $('#endstrip').onclick = e => {
-    const a = e.target.closest('[data-end]')?.dataset.end; if (!a) return;
-    eraBack = null;
-    if (getComputedStyle($('#panel')).position === 'absolute') { closePanel(); TL.sel = a; TL.year = null; draw(); } else act(a);
-    // Zoom once the chart has its new width beside the panel.
-    setTimeout(() => el.isConnected && range(PHASES[FUT + 3][1], PHASES[FUT + 4][2], .02), 80);
-    setTimeout(() => {
-      if (!el.isConnected) return;
-      const g = chart.querySelector(`[data-act="${a}"]`); if (!g) return act(a); // that lane is turned off: show the panel instead
-      const box = rows.getBoundingClientRect(), y = g.getBoundingClientRect().top;
-      if (y < box.top || y + 30 > box.bottom) rows.scrollTop += y - box.top - Math.max(0, box.height / 2 - 20);
-    }, calm() ? 140 : 800);
-  };
-  // Where the strip is one line that slides, start it with the rebellion in the middle.
-  { const list = $('#endstrip ol'), mid = $('#endstrip li.gog'); list.scrollLeft = mid.offsetLeft - (list.clientWidth - mid.offsetWidth) / 2; }
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
   $('#zr').onclick = () => { eraBack = null; cancelAnimationFrame(anim); rows.scrollTo?.({ top: 0, behavior: 'smooth' }); fly(startK(), 0, 450); };
-  $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(PHASES[g][1], PHASES[g][2]); };
+  $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(SEGS[g][1], SEGS[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
   $('#layers').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store.set('be-off2', [...off]); lay = null; draw(); };
   const press = () => { $$('[data-scale]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === TL.scale)); $$('[data-cross]', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.cross === crossYear())); };
@@ -534,8 +538,8 @@ const LINK_COL = { fulfil: 'var(--pr-messiah)', part: 'var(--pr-church)', shadow
 const LINK_NAME = { given: 'The type or promise', fulfil: 'Fulfilled', part: 'Fulfilled in part', shadow: 'A shadow only, not the fulfilment', age: 'Church-age view', lesson: 'A lesson for us, no date', future: 'Still to come' };
 LINK_COL.possible = LINK_COL.lesson; LINK_NAME.possible = 'Possible connection, not named as fulfilment';
 const linkKind = a => a.f != null && a.k === 'fulfil' ? 'future' : a.k;
-const linkYear = a => a.f != null ? (PHASES[FUT + a.f][1] + PHASES[FUT + a.f][2]) / 2 : a.y == null ? null : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);
-const linkWhen = a => a.f != null ? `${ceb(ENDS[a.f].u)}, no date set` : a.y != null ? `${fy(linkYear(a))}, ${certain[a.c].toLowerCase()}` : 'no date';
+const linkYear = a => a.step != null ? stepMid(a.step) : a.f != null ? (PHASES[FUT + a.f][1] + PHASES[FUT + a.f][2]) / 2 : a.y == null ? null : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);
+const linkWhen = a => a.step != null ? `${ceb(STEPS[a.step].t)}, no date set` : a.f != null ? `${ceb(ENDS[a.f].u)}, no date set` : a.y != null ? `${fy(linkYear(a))}, ${certain[a.c].toLowerCase()}` : 'no date';
 const linkList = p => `<h3>${ceb('On the timeline')}</h3><ul class="plain lks">${p.steps.map(s => s.at.map(a => `<li><i style="background:${LINK_COL[linkKind(a)]}"></i><div><b>${esc(s.t)}</b><span>${LINK_NAME[linkKind(a)]} · ${linkWhen(a)}</span>${a.e ? `<button class="chip" data-act="ev:${a.e}">${esc(HISTORY.find(h => h.id === a.e).title)}</button>` : ''}</div></li>`).join('')).join('')}</ul>`;
 const shortRef = r => { const m = r.trim().match(/^(.+) (\d+:[\d-]+)$/); return m ? `${(LANG === 'ceb' ? CEB_CODES : CODES)[bookId(m[1]) - 1]} ${m[2]}` : r; };
 const givenRef = q => q.key ? q.key[0] : q.steps[0].r.split(';')[0].trim();
