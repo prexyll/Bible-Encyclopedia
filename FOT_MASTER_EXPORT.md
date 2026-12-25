@@ -139,3 +139,9 @@ the lessons.
 
 v32 holds the lesson drafts in `content-review/jesus-ministry-teaching-audit/lessons/`. To change a draft before
 v32 is applied to the master, edit it and run `python tools/fot_jesus.py generate`. After v32 is released, write a new step.
+
+## Schema v34 (Three Requirements of God)
+
+Four new tables: `gospel_requirement`, `gospel_standard_study`, `gospel_standard_part`, `gospel_standard_point`. The
+earlier Gospel Sharing rows are not changed. The only existing row changed is teaching drawing 22 (own title, no longer
+on Five Things). Apply with `fot_sync_master.py` as above.

@@ -57,11 +57,20 @@ const FOTContent = (() => {
     for (const s of typeof RELATED_STUDIES !== 'undefined' ? RELATED_STUDIES : []) add('Related studies', 'study:' + s.id, s.t, () => ({ title: s.t, sections: studySections(s) }));
     const five = typeof FOT_GOSPEL_FIVE_THINGS !== 'undefined' ? FOT_GOSPEL_FIVE_THINGS : null;
     const titled = list => (list || []).map(x => ({ heading: x.title, text: x.explanation, refs: split(x.refs) }));
-    if (five) add('Gospel Sharing', 'gospel:five', five.title, () => ({ title: five.title, sections: [...titled(five.sections), ...titled(five.sinTypes), ...titled(five.requirements)] }));
+    // A heading with its verses: the words on one slide, then the Scripture.
+    const headed = (heading, text, refs) => ({ heading, text, refs: split(refs) });
+    // In the order of the Study page: Sin and its two kinds, then the three requirements, then Death and the rest.
+    if (five) add('Gospel Sharing', 'gospel:five', five.title, () => {
+      const [sin, ...rest] = titled(five.sections), [head, ...three] = five.requirements;
+      return { title: five.title, sections: [sin, ...titled(five.sinTypes),
+        { heading: head.title, parts: [headed(head.title, three.map(x => x.title + ' — ' + x.refs).join('\n'), ''), ...three.map(x => headed(x.title, x.refs, x.refs))] },
+        ...rest] };
+    });
     for (const road of typeof FOT_GOSPEL_ROADS !== 'undefined' ? FOT_GOSPEL_ROADS : []) add('Gospel Sharing', 'gospel:road-' + road.id, road.title, () => ({
       title: road.title, sections: [{ heading: road.title, text: road.description, refs: [] }, ...titled(road.steps)] }));
     const standards = typeof FOT_GOSPEL_STANDARDS !== 'undefined' ? FOT_GOSPEL_STANDARDS : null;
-    if (standards) add('Gospel Sharing', 'gospel:standards', standards.title, () => ({ title: standards.title, sections: [{ heading: standards.title, text: standards.intro, refs: [] }, ...titled(standards.sections)] }));
+    if (standards) add('Gospel Sharing', 'gospel:standards', standards.title, () => ({ title: standards.title, sections: [{ heading: standards.title, text: standards.intro, refs: [] },
+      ...standards.sections.map(s => ({ heading: s.title, parts: [headed(s.title, s.refs, s.refs), ...titled(s.points)] }))] }));
     const daniel = typeof FOT_DANIEL_LESSON !== 'undefined' ? FOT_DANIEL_LESSON : null;
     if (daniel) add('Bible lessons', 'daniel', daniel.title, () => ({ title: daniel.title, sections: [{ heading: 'Summary', text: daniel.summary, refs: [] }, ...daniel.sections.map(x => ({ heading: x.heading, text: x.explanation, refs: split(x.refs) }))] }));
     for (const n of typeof PASSAGE_NOTES !== 'undefined' ? PASSAGE_NOTES : []) if (n.sources?.length) add('Bible Notes', 'note:' + n.id, n.title + ' · ' + n.primary, () => ({

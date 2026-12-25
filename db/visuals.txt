@@ -252,11 +252,11 @@ theology: 153 271
 - 4. Hell | A real place of punishment | Revelation 20:15
 - 5. Heaven | God's gift through His Son | John 3:16; Revelation 21:27
 - Respond | Believe on the Lord Jesus Christ | Acts 16:30-31; Romans 10:9-13
-== 22 | three-requirements | table | God's Three Requirements for Heaven
+# Schema v34 gave drawing 22 its own title and took it off Five Things (tools/fot_gospel_requirements_v34.sql).
+== 22 | three-requirements | table | Righteousness, Justice and Eternal Life in Christ
 cols: God requires | We cannot give it | Christ provides it
 label: Teaching outline
 note: Salvation is received by faith, not by works.
-lesson: five-things
 theology: 102 115
 - Perfect righteousness | Romans 3:10 | 2 Corinthians 5:21
 - Perfect justice for sin | James 2:10 | Romans 3:26

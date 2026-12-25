@@ -1,4 +1,4 @@
-/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */
+/* Generated from the Foundation of Truth SQLite master, schema v34. Do not edit. */
 const FOT_GOSPEL_FIVE_THINGS = {
   "id": "five-things-to-know-to-be-saved",
   "title": "Five Things People Need to Know to Be Saved",
@@ -50,34 +50,24 @@ const FOT_GOSPEL_FIVE_THINGS = {
   ],
   "requirements": [
     {
-      "title": "God's Three Requirements for Heaven",
-      "explanation": "These are not three works that a sinner must do. They show what God's holiness requires, and what Jesus Christ alone has provided.",
+      "title": "Three Requirements of God",
+      "explanation": "",
       "refs": ""
     },
     {
-      "title": "1. Perfect Righteousness",
-      "explanation": "God is perfectly righteous. We have sinned, so we need a righteousness that is not our own. God gives it to us in Christ.",
-      "refs": "2 Corinthians 5:21"
+      "title": "1. Be Holy",
+      "explanation": "",
+      "refs": "1 Peter 1:16"
     },
     {
-      "title": "2. Perfect Justice",
-      "explanation": "God cannot ignore sin. At the cross He judged sin justly, and so He can justify the one who believes in Jesus.",
-      "refs": "Romans 3:26"
+      "title": "2. Without Shedding of Blood",
+      "explanation": "",
+      "refs": "Hebrews 9:22"
     },
     {
-      "title": "3. Eternal Life",
-      "explanation": "Sin earns death. Eternal life cannot be earned. It is the gift of God through Jesus Christ our Lord.",
-      "refs": "Romans 6:23"
-    },
-    {
-      "title": "Jesus Christ Fulfilled All Three",
-      "explanation": "Jesus Christ lived a perfectly righteous, sinless life. Through His sacrificial death, He satisfied God's justice. Through His resurrection, He conquered death and gives eternal life to those who believe in Him. God the Father is fully pleased with His Son.",
-      "refs": "Matthew 3:17"
-    },
-    {
-      "title": "Salvation Is Received by Faith",
-      "explanation": "No one can earn heaven by personal goodness or works. Jesus Christ alone accomplished what sinners cannot. Salvation is received by grace through faith in Him.",
-      "refs": "Ephesians 2:8-9"
+      "title": "3. Without Faith It Is Impossible to Please God",
+      "explanation": "",
+      "refs": "Hebrews 11:6"
     }
   ]
 };

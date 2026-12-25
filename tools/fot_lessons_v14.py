@@ -14,6 +14,8 @@ ASSETS = ('data/fot-daniel-lesson.js', 'data/fot-gospel-five-things.js', 'data/f
 COUNTS = {'daniel_seventy_weeks_lesson': 1, 'daniel_seventy_weeks_section': 11, 'daniel_seventy_weeks_timeline': 7,
           'fot_gospel_sharing_lesson': 1, 'fot_gospel_sharing_section': 6, 'fot_gospel_road': 7, 'fot_gospel_road_step': 33,
           'fot_gospel_standard': 4, 'fot_gospel_standard_lesson': 1, 'fot_gospel_sharing_part': 8}
+REQUIREMENTS = [('Three Requirements of God', ''), ('1. Be Holy', '1 Peter 1:16'), ('2. Without Shedding of Blood', 'Hebrews 9:22'),
+                ('3. Without Faith It Is Impossible to Please God', 'Hebrews 11:6')]
 FIVE = ['Sin', 'Death', 'Judgment', 'Hell', 'Heaven', 'How to Respond to the Gospel']
 ROADS = ['romans', 'john', 'corinthians', 'acts', 'ephesians', 'isaiah', 'revelation']
 
@@ -53,9 +55,31 @@ def validate(db):
     require([r[0] for r in db.execute("SELECT kjv_references FROM fot_gospel_sharing_part WHERE part_group='requirements' ORDER BY ordinal")][1:5]
             == ['2 Corinthians 5:21', 'Romans 3:26', 'Romans 6:23', 'Matthew 3:17'], 'The approved Scripture order changed')
 
+    if version(db) >= 34:
+        validate_requirements(db)
 
-def asset(name, value):
-    return ('/* Generated from the Foundation of Truth SQLite master, schema v14. Do not edit. */\nconst ' + name + ' = '
+
+def version(db):
+    return db.execute('PRAGMA user_version').fetchone()[0]
+
+
+def validate_requirements(db):
+    """v34: three headings with their verses in Five Things, and the complete lesson under the same headings."""
+    require(db.execute('SELECT title,kjv_references FROM gospel_requirement ORDER BY ordinal').fetchall() == REQUIREMENTS,
+            'The three requirements, their verses or their order changed')
+    require([r[0] for r in db.execute('SELECT title FROM gospel_standard_part ORDER BY ordinal')] == [t for t, _ in REQUIREMENTS[1:]],
+            'The complete lesson must use the three requirements as its structure')
+    require(db.execute('SELECT count(*) FROM gospel_standard_study').fetchone() == (1,), 'Incomplete gospel_standard_study')
+    require(db.execute('SELECT count(DISTINCT part_ordinal),count(*) FROM gospel_standard_point').fetchone() == (3, 12),
+            'Incomplete gospel_standard_point')
+    for table in ('gospel_requirement', 'gospel_standard_part', 'gospel_standard_point'):
+        for refs, in db.execute(f'SELECT kjv_references FROM {table}').fetchall():
+            for ref in filter(None, (r.strip() for r in refs.split(';'))):
+                check_reference(db, ref)
+
+
+def asset(name, value, schema=14):
+    return (f'/* Generated from the Foundation of Truth SQLite master, schema v{schema}. Do not edit. */\nconst ' + name + ' = '
             + json.dumps(value, ensure_ascii=False, indent=2) + ';\n').encode('utf-8')
 
 
@@ -77,5 +101,14 @@ def render(db):
             'SELECT ordinal,title,refs,explanation FROM fot_gospel_road_step WHERE road_id=? ORDER BY ordinal', (road['id'],))]
     standards = rows('SELECT title,intro FROM fot_gospel_standard_lesson', 'title', 'intro')[0]
     standards['sections'] = rows('SELECT title,explanation,kjv_references FROM fot_gospel_standard ORDER BY ordinal', 'title', 'explanation', 'refs')
-    return dict(zip(ASSETS, (asset('FOT_DANIEL_LESSON', daniel), asset('FOT_GOSPEL_FIVE_THINGS', five),
-                             asset('FOT_GOSPEL_ROADS', roads), asset('FOT_GOSPEL_STANDARDS', standards))))
+    schema = 14
+    if version(db) >= 34:
+        schema = 34
+        five['requirements'] = rows("SELECT title,'',kjv_references FROM gospel_requirement ORDER BY ordinal", 'title', 'explanation', 'refs')
+        standards = rows('SELECT title,intro FROM gospel_standard_study', 'title', 'intro')[0]
+        standards['sections'] = rows('SELECT ordinal,title,kjv_references FROM gospel_standard_part ORDER BY ordinal', 'number', 'title', 'refs')
+        for part in standards['sections']:
+            part['points'] = [dict(zip(('title', 'explanation', 'refs'), r)) for r in db.execute(
+                'SELECT title,explanation,kjv_references FROM gospel_standard_point WHERE part_ordinal=? ORDER BY ordinal', (part.pop('number'),))]
+    return dict(zip(ASSETS, (asset('FOT_DANIEL_LESSON', daniel), asset('FOT_GOSPEL_FIVE_THINGS', five, schema),
+                             asset('FOT_GOSPEL_ROADS', roads), asset('FOT_GOSPEL_STANDARDS', standards, schema))))
