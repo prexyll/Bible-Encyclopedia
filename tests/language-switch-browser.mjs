@@ -35,7 +35,7 @@ try {
     await open('#/bible/43/3');
     const reader = await run(`await until(() => q('#v16')); const book = await loadBook('${ed}', 43);
       return { h1: q('#view h1').textContent, lang: q('#v16 span').lang, same: q('#v16 span').textContent.includes(book[2][15]),
-        translate: q('#text').getAttribute('translate'), pressed: q('.ebar [aria-pressed=true]').dataset.ed, note: !!q('.ed-override'), version: document.documentElement.innerHTML.includes('?v=219') }`);
+        translate: q('#text').getAttribute('translate'), pressed: q('.ebar [aria-pressed=true]').dataset.ed, note: !!q('.ed-override'), version: document.documentElement.innerHTML.includes('?v=220') }`);
     assert.deepEqual(reader, { h1: john + ' 3', lang: tag, same: true, translate: 'no', pressed: ed, note: false, version: true }, lang + ' reader');
 
     for (const hash of PAGES) {
