@@ -421,13 +421,14 @@ const FOTLibrary = (() => {
     Atlas.wild().map((e, i) => mapEntry('wild:' + e.id, 'The 40-year journey', { ...e, t: MAP_WILD.stages[i].t })));
 
   // ---------- Books of the Bible and Bible words ----------
-  const SURVEY_CREDIT = 'From “Bible Survey, Lecture Notes” by Matthew B. Gage, BaptistBasics.org. Licence: CC BY-NC-SA 3.0. The dates are the ones in these notes.';
-  // The same words as the survey page: the human writer is a "Writer"; the data keeps its field name.
-  const writers = ([k, v]) => [k === 'Author' ? 'Writer' : k === 'Authors' ? 'Writers' : k, v.replace('New Testament authors', 'New Testament writers')];
+  const SURVEY_CREDIT = 'From “Bible Survey, Lecture Notes” by Matthew B. Gage, BaptistBasics.org. Licence: CC BY-NC-SA 3.0. The dates are the ones in these notes. The Writer lines were added for this app.';
+  // The same lines as the survey page: the Writer entry first, then the notes' own lines.
+  const writers = ({ writer: w, rows }) => [['Writer', w.name], ['About the writer', w.refs ? `${w.basis} (${w.refs})` : w.basis],
+    ...rows.filter(([k, v]) => !(k === 'Author' && v === w.name)).map(([k, v]) => [/^Authors?$/.test(k) ? k.replace('Author', 'Writer') + ' in the lecture notes' : k, v.replace('New Testament authors', 'New Testament writers')])];
   source('survey', () => typeof SURVEY === 'undefined' ? [] : BIBLE_BOOKS.map((b, i) => [b, SURVEY[i]]).filter(x => x[1]).map(([b, s]) =>
     entry('Books & Words', b.id < 40 ? 'Old Testament surveys' : 'New Testament surveys', 'survey:' + b.id, 'Survey of ' + b.KJV, () => ({
       title: 'Survey of ' + b.KJV, credit: SURVEY_CREDIT,
-      sections: [table('About the book', [['', b.KJV], ...s.rows.map(writers)]),
+      sections: [table('About the book', [['', b.KJV], ...writers(s)]),
         table('Outline', [['Part', 'Where'], ...s.out.map(([level, text, where]) => ['   '.repeat(level) + text, where || ''])]),
         sec('Credit', SURVEY_CREDIT)],
     }), { refs: [String(b.KJV) + ' 1-' + b.counts.length], keys: s.out.filter(x => !x[0]).map(x => x[1]) })));

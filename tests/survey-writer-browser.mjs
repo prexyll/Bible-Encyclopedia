@@ -48,23 +48,28 @@ try {
     for (let id = 1; id <= 66; id++) {
       await visit(page, id);
       await noAuthor(page, `${lang} book ${id}`);
-      if (lang === 'en') {
-        const has = (await labels(page)).filter(x => /^Writers?$/.test(x));
-        assert.ok(has.length <= 1); withWriter += has.length;
-      }
+      const found = await page.evaluate(id => {
+        const dt = [...document.querySelectorAll('#view dt')], writers = dt.filter(e => e.textContent === ceb('Writer'));
+        const dd = writers[0]?.nextElementSibling, w = SURVEY[id - 1].writer;
+        return { count: writers.length, first: writers[0] === dt[0], name: dd?.firstChild.textContent, w: w.name,
+          basis: dd?.querySelector('p')?.textContent.startsWith(w.basis), links: dd?.querySelectorAll('a.ref').length, refs: w.refs ? w.refs.split(';').length : 0 };
+      }, id);
+      assert.deepEqual([found.count, found.first, found.name, found.basis, found.links], [1, true, found.w, true, found.refs], `${lang} book ${id}`);
+      withWriter++;
       await fits(page, `${lang} book ${id}`);
     }
   }
-  assert.equal(withWriter, 34);
+  assert.equal(withWriter, 66 * 3);
   await page.evaluate(() => setLang('en'));
-  await visit(page, 19); assert.ok((await labels(page)).includes('Writers'));
+  await visit(page, 19); assert.ok((await labels(page)).includes('Writers in the lecture notes'));
   assert.match(await page.locator('#view dl').innerText(), /2 by New Testament writers/);
-  await visit(page, 58); assert.match(await page.locator('#view dl').innerText(), /Writer\s+Unknown, probably Paul/i);
+  await visit(page, 58); assert.match(await page.locator('#view dl').innerText(), /Writer\s+Not explicitly identified[\s\S]*Writer in the lecture notes\s+Unknown, probably Paul/i);
   await page.screenshot({ path: `${output}/survey-hebrews.png` });
   await page.evaluate(() => setLang('ceb')); await visit(page, 1);
   assert.ok((await labels(page)).includes('Magsusulat'));
   await page.evaluate(() => setLang('en'));
-  ok('all 66 books in three languages: "Writer" on the 34 books that name one, "Author" on none');
+  ok('all 66 books in three languages: one Writer line first, with its reason and references; "Author" on none');
+  await visit(page, 54); await page.screenshot({ path: `${output}/survey-timothy.png` });
 
   const themes = await page.evaluate(() => Object.keys(THEMES));
   assert.equal(themes.length, 5);
@@ -89,19 +94,19 @@ try {
     for (let id = 1; id <= 66; id++) {
       const deck = await FOTContent.build({ type: 'lesson', id: 'survey:' + id }, 'en', {});
       const text = deck.slides.map(s => [s.heading, s.body, s.text, ...(s.rows || []).flat(), s.html].filter(Boolean).join(' ')).join(' ');
-      out.push({ id, writer: /\bWriters?\b/.test(text), author: text.match(/\bAuthors?\b/gi) });
+      out.push({ id, writer: text.includes(SURVEY[id - 1].writer.name), author: text.match(/\bAuthors?\b/gi) });
     }
     return out;
   });
   assert.deepEqual(decks.filter(d => d.author), []);
-  assert.equal(decks.filter(d => d.writer).length >= 34, true);
+  assert.equal(decks.filter(d => d.writer).length, 66);
   await page.fill('.fot-lib-search', 'Survey of Genesis');
   await page.click('.fot-lib-list .fot-result[data-id="survey:1"]');
   await page.waitForFunction(() => document.querySelector('.fot-sections input') && !document.querySelector('.fot-go').disabled);
   await page.click('.fot-preview button[title="Next preview slide"]');
   await page.waitForFunction(() => document.querySelector('.fot-preview .fot-main').innerText.includes('Writer'));
   await page.screenshot({ path: `${output}/survey-presentation.png` });
-  ok('Presentation: all 66 survey decks say "Writer"');
+  ok('Presentation: all 66 survey decks show the Writer');
   await context.close();
 
   for (const [width, height] of [[390, 844], [844, 390], [320, 640]]) {

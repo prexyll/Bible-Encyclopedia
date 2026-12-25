@@ -145,3 +145,8 @@ v32 is applied to the master, edit it and run `python tools/fot_jesus.py generat
 Four new tables: `gospel_requirement`, `gospel_standard_study`, `gospel_standard_part`, `gospel_standard_point`. The
 earlier Gospel Sharing rows are not changed. The only existing row changed is teaching drawing 22 (own title, no longer
 on Five Things). Apply with `fot_sync_master.py` as above.
+
+## Schema v35 (Bible Survey writers)
+
+Adds a `writer` entry (name, kind, basis, refs) to each of the 66 `SURVEY` records in `data/survey.js`. No other record
+or table changes. `kind` is `named`, `traditional` or `unidentified`. Apply with `fot_sync_master.py` as above.

@@ -64,9 +64,21 @@ def source_paths(db):
     return [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser' ORDER BY path")]
 
 
+def validate_writers(db):
+    """v35: every Bible Survey book names its human writer, or says that the book does not."""
+    from fot_lessons_v14 import check_reference
+    rows = db.execute("SELECT payload FROM dataset_record WHERE asset_path='data/survey.js' AND dataset_name='SURVEY' ORDER BY ordinal").fetchall()
+    writers = [json.loads(payload).get("writer") for payload, in rows]
+    audit.require(len(writers) == 66 and all(w and w.get("name") and w.get("basis") and w.get("kind") in ("named", "traditional", "unidentified")
+                                             for w in writers), "Every Bible Survey book needs a Writer entry")
+    for writer in writers:
+        for ref in filter(None, (r.strip() for r in writer["refs"].split(";"))):
+            check_reference(db, ref)
+
+
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 35), "Expected FOT schema-v2 through v34 master")
+    audit.require(version in range(2, 36), "Expected FOT schema-v2 through v35 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -109,6 +121,8 @@ def validate(db, baseline=False):
     if version >= 33:
         from fot_study import validate as validate_study
         validate_study(db)
+    if version >= 35:
+        validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
     audit.require(not db.execute("PRAGMA foreign_key_check").fetchall(), "Master foreign keys failed")
     audit.require(not db.execute("""SELECT 1 FROM dataset d WHERE record_count <>
@@ -331,7 +345,8 @@ def render_asset(db,path,treasury_data=None):
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 32,
              "data/related-studies.js": 33,
-             "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34}
+             "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
+             "data/survey.js": 35}
 
 
 def require_current(version,root):

@@ -34,6 +34,9 @@ for i, b in enumerate(out):
     b.pop('_', None); assert b['rows'] and (b['out'] or i == 18), N[i]
     if not b['keys']: b.pop('keys'); b.pop('h', None)
 p = pathlib.Path(__file__).resolve().parent.parent / 'data/survey.js'
+# The Writer entries are not in the lecture notes. They come from the master (schema v35), so keep them.
+for b, old in zip(out, json.loads(p.read_text('utf8').split('const SURVEY=', 1)[1].strip().rstrip(';'))):
+    b['writer'] = old['writer']
 p.write_text('// "Bible Survey, Lecture Notes" by Matthew B. Gage, Baptist Basics University, BaptistBasics.org. Licence: CC BY-NC-SA 3.0.\n// Changed for this app: put into a list for each book, with the verses made into links. Made by tools/build-survey.py\nconst SURVEY=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf8', newline='\n')
 print('books', len(out), 'outline lines', sum(len(b['out']) for b in out), 'labels', sorted({r[0] for b in out for r in b['rows']}), {b.get('h') for b in out})
 for i in (5, 18, 32, 44, 56): print(N[i], out[i])

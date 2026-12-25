@@ -21,10 +21,10 @@ class JesusSteps(unittest.TestCase):
         self.assertEqual(sorted(records), list(range(1, 321)))
 
     def test_an_older_master_cannot_export_over_newer_content(self):
-        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js')):
+        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js')):
             with self.assertRaisesRegex(ValueError, lost):
                 fot_master.require_current(version, ROOT)
-        fot_master.require_current(34, ROOT)
+        fot_master.require_current(35, ROOT)
 
     def test_every_guarded_file_is_in_the_app(self):
         for path in fot_master.APP_NEEDS:

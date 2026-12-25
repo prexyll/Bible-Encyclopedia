@@ -274,6 +274,8 @@ Bible survey|Pagsusi sa Biblia
 About this book|Mahitungod niining basahon
 Who wrote each book, when, why, and what is in it.|Kinsa ang nagsulat sa matag basahon, kanus-a, ngano, ug unsa ang sulod niini.
 Writer|Magsusulat
+Writer in the lecture notes|Magsusulat sumala sa mga nota
+Writers in the lecture notes|Mga magsusulat sumala sa mga nota
 Date|Petsa
 Title|Ulohan
 Subject|Hilisgotan

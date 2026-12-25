@@ -76,6 +76,20 @@ try {
   }
   ok('five themes: ' + themes.join(', '));
 
+  // Three languages: the same headings and counts, nothing too wide, and the verses come from that language's Bible.
+  const starts = { en: 'Because it is written', tl: 'Sapagka', ceb: 'Kay nahasulat' }, shown = [];
+  for (const lang of ['en', 'tl', 'ceb']) {
+    await page.goto(fileURL(root) + '#/home'); await page.evaluate(l => setLang(l), lang);
+    await visit(page, FIVE, '#three-requirements'); await fits(page, `${lang} ${FIVE}`);
+    const verses = await page.evaluate(() => [...document.querySelectorAll('#three-requirements ~ section')].slice(0, 3).map(s => s.querySelector('[data-verse]').textContent.replace(/\s+/g, ' ')));
+    assert.equal(verses.length, 3); assert.ok(verses[0].includes(starts[lang]), `${lang}: ${verses[0]}`); shown.push(verses.join(' '));
+    await visit(page, LESSON, '#view .lpt'); await fits(page, `${lang} ${LESSON}`);
+    assert.equal(await page.locator('#view h2').count(), 3, lang); assert.equal(await page.locator('#view h3').count(), 12, lang);
+  }
+  assert.equal(new Set(shown).size, 3, 'each language shows its own verses');
+  await page.goto(fileURL(root) + '#/home'); await page.evaluate(() => setLang('en'));
+  ok('English, Tagalog and Bisaya: headings, points and each Bible’s verses');
+
   // Teaching Mode on both pages.
   for (const hash of [FIVE, LESSON]) {
     await visit(page, hash, '#view .lpt');

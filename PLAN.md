@@ -1,9 +1,10 @@
-# Bible Survey says "Writer" - v212 review (2026-12-25)
+# Writer for all 66 books, with the Three Requirements - v213 review (2026-12-25)
 
-Branch `claude/survey-writer`, from main `a4791d5` (v210). For owner review; do not merge or deploy without approval.
-- The human writer of a book is labelled "Writer" (Bisaya "Magsusulat") on the survey pages and slides. God is the divine Author.
-- The data keeps its field name "Author"; no survey data, KJV text or lesson changed, and no SQLite step.
-- 32 books have no writer line in Gage's notes (28-39, 45-57, 59-65). None was added.
+Branch `claude/survey-writer`, from main `a4791d5` (v210), with `claude/three-requirements` merged in. For owner review; do not merge or deploy without approval.
+- Every Bible Survey book has a Writer line: 42 named from Scripture, 13 traditional, 11 not explicitly identified.
+- The lecture notes' own writer line is unchanged and shows as "Writer in the lecture notes" where it says something more.
+- God is named as the divine Author at the start of Bible Survey. Labels say "Writer" (Bisaya "Magsusulat").
+- SQLite step v35 adds only the writer entry to the 66 survey records. The owner's master is not updated yet.
 - Test: `tests/survey-writer-browser.mjs`.
 
 # Three Requirements of God - v211 review (2026-12-25)
