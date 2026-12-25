@@ -66,7 +66,7 @@ const FOTSlides = (() => {
   function over(main) {
     const view = main.ownerDocument.defaultView, css = view.getComputedStyle(main), kids = [...main.children];
     const tall = kids.reduce((n, k) => n + k.offsetHeight, 0) + (parseFloat(css.rowGap) || 0) * Math.max(0, kids.length - 1);
-    return tall > main.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) + 1;
+    return tall > main.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
   }
   // A hidden copy of the real slide, for measuring.
   function stage(doc, kind) {
