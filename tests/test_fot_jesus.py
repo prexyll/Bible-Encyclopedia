@@ -22,14 +22,14 @@ class JesusSteps(unittest.TestCase):
         self.assertEqual(sorted(records), list(range(1, 321)))
 
     def test_an_older_master_cannot_export_over_newer_content(self):
-        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js')):
+        for version, lost in ((29, 'data/discipleship.js'), (30, 'data/gospel-chronology.js'), (31, 'data/jesus-lessons.js'), (32, 'data/related-studies.js'), (33, 'data/fot-gospel-three-standards.js'), (34, 'data/survey.js'), (37, 'data/topic-lessons.js')):
             with self.assertRaisesRegex(ValueError, lost):
                 fot_master.require_current(version, ROOT)
         with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
             fot_master.require_current(36, ROOT)
         with self.assertRaisesRegex(ValueError, 'data/jesus-lessons.js'):
-            fot_master.require_current(37, ROOT)
-        fot_master.require_current(38, ROOT)
+            fot_master.require_current(38, ROOT)
+        fot_master.require_current(39, ROOT)
 
     def test_v37_marks_every_parallel_heading_and_exports_the_app_file(self):
         db = sqlite3.connect(':memory:')
@@ -39,7 +39,7 @@ class JesusSteps(unittest.TestCase):
         db.executescript(jesus.SQL_37.read_text(encoding='utf-8'))
         jesus.validate_events(db)
         self.assertEqual(db.execute('SELECT * FROM jesus_lesson_block ORDER BY lesson_id,ordinal').fetchall(), before)
-        # The app file is checked against v38 in test_fot_wise_men.py.
+        # The app file is checked against v39 in test_fot_wise_men.py.
         self.assertIn(b'schema v37', jesus.render(db))
         db.execute("DELETE FROM jesus_lesson_event WHERE lesson_id=27")
         with self.assertRaisesRegex(ValueError, 'without a marker'):

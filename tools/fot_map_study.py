@@ -3,7 +3,7 @@
     python tools/fot_map_study.py
 
 The records are kept in the SQLite table map_study; render() turns its rows back into the two files.
-v28 is released: later changes are their own schema steps (v38, tools/fot_wise_men.py). Running this script
+v28 is released: later changes are their own schema steps (v39, tools/fot_wise_men.py). Running this script
 would drop them, and tests/test_fot_wise_men.py fails if that happens.
 """
 import json

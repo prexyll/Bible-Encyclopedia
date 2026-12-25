@@ -56,6 +56,7 @@ Owner: Prexyll. Read PLAN.md before working.
 - Check portrait phone, landscape phone and computer sizes after any layout change.
 
 - After any change to js, css or data, raise the version in both `index.html` (`?v=`) and `sw.js` (`be-v`). A test checks they match.
+- Then run `node tools/build-offline.mjs`, so the offline download has the new files (see SPEED.md). A test fails when the list is old.
 
 ## Speed (permanent; read SPEED.md before adding anything)
 - The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.

@@ -140,7 +140,8 @@ try{
  await upgrade.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const cacheVersion=await upgrade.evaluate(()=>new URL(document.querySelector('script[src*="themes.js"]').src).searchParams.get('v'));
  assert.ok(cacheVersion);
- assert.equal(await upgrade.evaluate(async version=>(await caches.keys()).includes('be-v'+version)&&!!await(await caches.open('be-v'+version)).match('data/bible/KJV/43.js'),cacheVersion),true,'Upgrade discarded a previously opened Bible book');
+ // v221: opened books move to their own cache, which later versions keep.
+ assert.equal(await upgrade.evaluate(async version=>(await caches.keys()).includes('be-v'+version)&&!!await(await caches.open('fot-content')).match('data/bible/KJV/43.js'),cacheVersion),true,'Upgrade discarded a previously opened Bible book');
  assert.equal(await upgrade.evaluate(()=>caches.has('be-v99')),false);
  await upgrade.context().setOffline(true);await upgrade.reload();await ready(upgrade,'#chart .arc');
  await upgrade.goto(server.url+'#/bible/43/3');await ready(upgrade,'#text .vrow');await upgrade.locator('#teach-enter').click();await frame(upgrade);await action(upgrade,'exit');await upgrade.close();

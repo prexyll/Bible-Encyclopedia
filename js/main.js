@@ -11,7 +11,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : p[2] === 'biblical-prayer' ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), need = Object.hasOwn(NEEDS, p[0]) ? NEEDS[p[0]](p) : [];
   if (laterReady(need)) return false;
@@ -33,7 +33,10 @@ function waitForFiles() {
 // Auto refresh. When a new version is saved, the app reloads itself on the same page.
 // It waits while the owner is teaching, showing slides, typing, reading further down, or touching the screen.
 let updateReady = false, lastTouch = 0;
-const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false;
+// The browser may offer installation before js/offline.js has loaded. Keep the offer for its Install button.
+let installOffer = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected());
 const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
 // A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
 const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.holding;
@@ -43,7 +46,7 @@ function refreshIfReady(newPage) {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v221';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v224';
   for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   let had = !!sw.controller; // the very first save is not an update
   sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
@@ -129,6 +132,8 @@ function loadFOTFonts() {
 // After the first page: get the large files quietly, then save the app for offline use.
 const afterFirstPage = () => {
   loadFOTFonts();
+  // Install and offline use: status, the download after installing and safe updates (js/offline.js).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
 };

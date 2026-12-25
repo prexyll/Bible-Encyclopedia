@@ -33,20 +33,27 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
+// v224 (waiting for owner approval): Isaiah 60:3 is a possible connection of the wise men, not a named fulfilment.
+// Put the v223 prophecy step, link kind and its test list back; all other code must match.
+const V224 = JSON.parse(fs.readFileSync(new URL('./approved-v224.json', import.meta.url), 'utf8'));
+const beforeV224 = (file, source) => (V224[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v224 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
+// v222 (waiting for owner approval): the lesson on Biblical prayer. Its two files load with the course; the lesson list,
+// search and routes name it; the version number is raised. Put the v221 lines back; all other code must match.
+const V222 = JSON.parse(fs.readFileSync(new URL('./approved-v222.json', import.meta.url), 'utf8'));
+const beforeV222 = (file, source) => (V222[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v222 change missing in ' + file);
+  return text.replace(now, () => before);
+}, beforeV224(file, source));
 // Owner approval 2026-12-25 (v220): Jesus lessons name each event and its Gospels, and a slide too tall for the screen
 // is divided. Put the v219 lines of the slide builder and its style back; all other code must match.
 const V220 = JSON.parse(fs.readFileSync(new URL('./approved-v220.json', import.meta.url), 'utf8'));
-// v221 (waiting for owner approval): Isaiah 60:3 is a possible connection of the wise men, not a named fulfilment.
-// Put the v220 prophecy step, link kind and its test list back; all other code must match.
-const V221 = JSON.parse(fs.readFileSync(new URL('./approved-v221.json', import.meta.url), 'utf8'));
-const beforeV221 = (file, source) => (V221[file] || []).reduce((text, [now, before]) => {
-  if (text.split(now).length !== 2) throw new Error('Approved v221 change missing in ' + file);
-  return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
 const beforeV220 = (file, source) => (V220[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v220 change missing in ' + file);
   return text.replace(now, () => before);
-}, beforeV221(file, source));
+}, beforeV222(file, source));
 // v209 (waiting for owner approval): the wine study beside lesson 8. Its data file is loaded later; search, the lesson
 // list and the routes name it; the version number is raised. Put the v208 lines back; all other code must match.
 const V209 = JSON.parse(fs.readFileSync(new URL('./approved-v209.json', import.meta.url), 'utf8'));

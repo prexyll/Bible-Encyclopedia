@@ -11,7 +11,7 @@ const FOTLibrary = (() => {
     story: ['Story'], biblestory: ['Bible story'], disp: ['Dispensation'], stream: ['Timeline'], era: ['Timeline'], event: ['History'],
     bh: ['History'], bcad: ['History'], study: ['Study'], trail: ['History'], lines: ['History'],
     comparative: ['Comparison'], map: ['Map'], wild: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
-    calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'],
+    calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'], topic: ['Lesson'],
   };
   const kindOf = id => String(id).split(':')[0];
   const label = id => KINDS[kindOf(id)]?.[0] || 'Item';
@@ -19,7 +19,7 @@ const FOTLibrary = (() => {
   // What each kind needs before it can be built: a group of js/core.js, or one data file.
   const NEEDS = {
     lesson: ['curriculum', 'visuals'], daniel: ['visuals'], theology: ['theology', 'visuals'], comparative: ['comparative', 'visuals'], gospel: ['visuals'],
-    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'js/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/discipleship.js', 'curriculum', 'theology', 'visuals'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
+    note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'js/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/topic-lessons.js', 'data/discipleship.js', 'curriculum', 'theology', 'visuals'], topic: ['data/topic-lessons.js'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
@@ -118,9 +118,34 @@ const FOTLibrary = (() => {
       ...(s.review ? [sec('Review questions', s.review.map((x, i) => `${i + 1}. ${x}`).join('\n'))] : []),
       ...(s.related ? [sec('Read also', '', s.related)] : []),
       ...(also.length ? [sec('Study more', also.join('\n'))] : []),
+      ...topicLessons().filter(x => x.step === s.step).map(x => sec('Complete lesson on prayer', x.t)),
       ...(s.next ? [sec('Next step', s.next)] : []),
     ] };
   }, { refs: [s.main, ...[...(s.rights || []), ...(s.teaching || [])].flatMap(x => x.refs), ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...[...(s.rights || []), ...(s.teaching || [])].map(x => x.title), ...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
+
+  // ---------- topic lessons (data/topic-lessons.js): the same record as the Study page ----------
+  const topicLessons = () => list(typeof TOPIC_LESSONS === 'undefined' ? undefined : TOPIC_LESSONS);
+  // One section for each heading, with its words and Scripture in the lesson's own order.
+  function topicSections(x) {
+    const out = [];
+    let at = null;
+    for (const [kind, , body] of x.blocks) {
+      if (kind === 'heading') { out.push(at = { heading: body, text: '', refs: [], parts: [] }); continue; }
+      if (kind === 'passage') {
+        // A point that opens with its verse gets a first slide naming the point and the verse.
+        const refs = split(body.split('|'));
+        if (!at.parts.length) at.parts.push({ text: refs.join('; '), refs: [] });
+        at.parts.push({ text: '', refs });
+      } else {
+        const text = kind === 'list' ? JSON.parse(body).map((item, i) => `${i + 1}. ${item}`).join('\n') : body, last = at.parts[at.parts.length - 1];
+        if (last && !last.refs.length) last.text += '\n' + text; else at.parts.push({ text, refs: [] });
+      }
+    }
+    return out.filter(s => s.parts.length);
+  }
+  source('topic', () => topicLessons().map(x => entry('Lessons', x.group, 'topic:' + x.slug, x.t, () => ({ title: x.t, sections: topicSections(x) }), {
+    refs: x.blocks.filter(b => b[0] === 'passage').flatMap(b => split(b[2].split('|'))),
+    keys: ['New Believers Step ' + x.step, ...x.blocks.filter(b => b[0] === 'heading').map(b => b[2])] })));
 
   // ---------- Jesus' Life and Ministry: 52 lessons (data/jesus-lessons.js, the same text as the Study pages) ----------
   const plain = s => String(s).replace(/\*\*(.+?)\*\*/g, '$1');

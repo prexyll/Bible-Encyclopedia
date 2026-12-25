@@ -1,4 +1,4 @@
-"""Schema v38: the wise men study only adds to lesson 3, and the app files are what the master exports."""
+"""Schema v39: the wise men study only adds to lesson 3, and the app files are what the master exports."""
 from pathlib import Path
 import json
 import sqlite3
@@ -29,10 +29,10 @@ class WiseMenStep(unittest.TestCase):
         db.executescript(jesus.SQL_37.read_text(encoding='utf-8'))
         db.executescript((ROOT / 'tools/fot_map_v28.sql').read_text(encoding='utf-8'))
         self.before = {t: db.execute(f'SELECT * FROM {t}').fetchall() for t in TABLES}
-        db.executescript(wise.SQL_38.read_text(encoding='utf-8'))
+        db.executescript(wise.SQL_39.read_text(encoding='utf-8'))
 
     def test_step_is_current(self):
-        self.assertEqual(wise.SQL_38.read_text(encoding='utf-8'), wise.sql())
+        self.assertEqual(wise.SQL_39.read_text(encoding='utf-8'), wise.sql())
 
     def test_every_earlier_block_stays_word_for_word(self):
         db, added = self.db, len(jesus.parse_lesson(wise.DRAFT)[3])
