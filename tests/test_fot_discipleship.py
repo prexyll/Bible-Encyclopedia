@@ -1,4 +1,4 @@
-"""The v30 course applies to an empty set of new tables, checks its references and matches the published file."""
+"""The v30 course, with the v36 Baptism teaching, applies to an empty set of new tables, checks its references and matches the published file."""
 import json, re, sqlite3, sys, unittest
 from pathlib import Path
 
@@ -27,6 +27,8 @@ class DiscipleshipCourseTest(unittest.TestCase):
                            [(path, name, i, json.dumps(row)) for i, row in enumerate(js_value(name, path))])
         db.executemany('INSERT INTO curriculum_lesson VALUES(?)', [(row[0],) for row in js_value('CURRICULUM', 'data/curriculum-lessons.js')])
         db.executescript((ROOT / 'tools/fot_discipleship_v30.sql').read_text(encoding='utf-8'))
+        cls.v30 = db.execute('SELECT step, payload FROM discipleship_step ORDER BY step').fetchall()
+        db.executescript((ROOT / 'tools/fot_baptism_v36.sql').read_text(encoding='utf-8'))
         db.commit()
 
     @classmethod
@@ -37,6 +39,19 @@ class DiscipleshipCourseTest(unittest.TestCase):
         published = (ROOT / course.ASSET).read_bytes().replace(b'\r\n', b'\n')
         self.assertEqual(course.render(self.db), published)
         self.assertEqual(course.render(self.db), published)
+
+    def test_v36_only_adds_to_step_2_and_runs_once(self):
+        now = dict(self.db.execute('SELECT step, payload FROM discipleship_step'))
+        for step, payload in self.v30:
+            before, after = json.loads(payload), json.loads(now[step])
+            if step != 2:
+                self.assertEqual(before, after)
+                continue
+            self.assertEqual(sorted(set(after) - set(before)), ['intro', 'review', 'rights', 'teaching'])
+            self.assertEqual(after['more'], before['more'] + [['theo', 64]])
+            self.assertEqual({k: after[k] for k in before if k != 'more'}, {k: before[k] for k in before if k != 'more'})
+        self.db.executescript((ROOT / 'tools/fot_baptism_v36.sql').read_text(encoding='utf-8'))
+        self.assertEqual(dict(self.db.execute('SELECT step, payload FROM discipleship_step')), now)
 
     def rejects(self, change, message):
         self.db.execute('BEGIN')
@@ -51,6 +66,9 @@ class DiscipleshipCourseTest(unittest.TestCase):
         self.rejects("UPDATE discipleship_step SET payload=replace(payload,'1 John 5:11-13','1 John 9:11') WHERE step=1", 'not in the KJV')
         self.rejects("""UPDATE discipleship_step SET payload=replace(payload,'["lesson",12]','["lesson",999]') WHERE step=1""", 'missing lesson')
         self.rejects('DELETE FROM discipleship_step WHERE step=14', 'steps 1 to 14')
+        # References in the new teaching are checked too: a passage, a table cell and a later one in brackets.
+        for old, new in (('"Matthew 28:19-20"', '"Matthew 29:19"'), ('"Acts 16:14-15"', '"Acts 16:94"'), ('1 Corinthians 12:13)', '1 Corinthians 99:13)')):
+            self.rejects(f"UPDATE discipleship_step SET payload=replace(payload,'{old}','{new}') WHERE step=2", 'not in the KJV')
 
 
 if __name__ == '__main__':
