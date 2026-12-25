@@ -87,7 +87,7 @@ const FOTLibrary = (() => {
   }));
   source('gospel', () => catalogued().filter(x => x.id.startsWith('gospel:')).map(x => {
     const road = typeof FOT_GOSPEL_ROADS === 'undefined' ? null : FOT_GOSPEL_ROADS.find(r => 'gospel:road-' + r.id === x.id);
-    const data = road ? road.steps : x.id === 'gospel:five' ? [...FOT_GOSPEL_FIVE_THINGS.sections, ...FOT_GOSPEL_FIVE_THINGS.sinTypes, ...FOT_GOSPEL_FIVE_THINGS.requirements] : FOT_GOSPEL_STANDARDS.sections;
+    const data = road ? road.steps : x.id === 'gospel:five' ? [...FOT_GOSPEL_FIVE_THINGS.sections, ...FOT_GOSPEL_FIVE_THINGS.sinTypes, ...FOT_GOSPEL_FIVE_THINGS.requirements] : FOT_GOSPEL_STANDARDS.sections.flatMap(s => [s, ...s.points]);
     return entry('Gospel Sharing', road ? 'Gospel roads' : 'Outlines', x.id, x.title, x.make, { refs: data.flatMap(s => split(s.refs)), keys: data.map(s => s.title) });
   }));
   const BOOK_GROUPS = [[5, 'Law'], [17, 'History'], [22, 'Wisdom'], [27, 'Major prophets'], [39, 'Minor prophets'], [43, 'Gospels'], [44, 'Acts'], [57, 'Paul’s letters'], [65, 'General letters'], [66, 'Revelation']];

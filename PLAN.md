@@ -6,6 +6,12 @@ Branch `claude/survey-writer`, from main `a4791d5` (v210). For owner review; do 
 - 32 books have no writer line in Gage's notes (28-39, 45-57, 59-65). None was added.
 - Test: `tests/survey-writer-browser.mjs`.
 
+# Three Requirements of God - v211 review (2026-12-25)
+
+Branch `claude/three-requirements`, from main `a4791d5` (v210). For owner review; do not merge or deploy without approval.
+- Five Things shows three headings with their verses; the explanation is in Three Standards of God.
+- SQLite step v34. The owner's master is not updated yet. Details: `content-review/three-requirements/AUDIT.md`.
+
 # Teaching Library in Presentation - v210 review (2026-12-24)
 
 Branch `claude/presentation-teaching-library`, with main v209 (the Cana wine study) merged in. For owner review; do not merge or deploy without approval.

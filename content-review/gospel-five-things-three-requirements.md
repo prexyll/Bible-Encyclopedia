@@ -1,3 +1,5 @@
+> **Replaced by schema v34** (owner correction, 2026-12-25): see `three-requirements/AUDIT.md`. Kept as the earlier record.
+
 # Approved Gospel lesson insertion — pending SQLite migration
 
 Target: Foundation of Truth > Sharing the Gospel > Five Things People Need to Know.

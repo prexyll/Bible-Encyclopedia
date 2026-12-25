@@ -79,6 +79,11 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=beforeV203('js/presentation.js',read('js/presentation.js'));
+  // v211 (owner request 2026-12-25, waiting for owner approval): the complete Three Requirements lesson also has the
+  // Present Lesson button. Undo exactly that route.
+  for(const [added,original] of [[String.raw`(gospel-roads\/three-standards$|(theo|`,'(theo|'],[String.raw`?$))\/)/.test(`,String.raw`?$))\//.test(`]]){
+    assert.equal(slides.split(added).length,2,'Approved v211 change altered: '+added);slides=slides.replace(added,()=>original);
+  }
   // v198 (owner request 2026-12-23): new Study Note book groups. Only the list of group list pages changes; undo exactly that.
   const groups='(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation)';
   assert.equal(slides.split(groups).length,2,'Approved v198 change altered');slides=slides.replace(groups,'(?:law|history|wisdom|prophets|gospels|letters|revelation)');

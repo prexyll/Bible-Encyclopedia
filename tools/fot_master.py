@@ -66,7 +66,7 @@ def source_paths(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 34), "Expected FOT schema-v2 through v33 master")
+    audit.require(version in range(2, 35), "Expected FOT schema-v2 through v34 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -330,7 +330,8 @@ def render_asset(db,path,treasury_data=None):
 # App files that only a later schema produces. An export from an older master would leave them out, or overwrite
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 32,
-             "data/related-studies.js": 33}
+             "data/related-studies.js": 33,
+             "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34}
 
 
 def require_current(version,root):

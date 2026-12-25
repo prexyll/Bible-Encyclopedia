@@ -79,7 +79,10 @@ class ComparativeStudyTests(unittest.TestCase):
         first = lessons.render(self.db)
         self.assertEqual(first, lessons.render(self.db))
         self.assertEqual(set(first), set(lessons.ASSETS))
+        # Schema v34 rewrote these two; test_fot_gospel_requirements.py compares them with their export.
         for path, raw in first.items():
+            if path in ('data/fot-gospel-five-things.js', 'data/fot-gospel-three-standards.js'):
+                continue
             self.assertEqual(relabel(raw), (ROOT / path).read_bytes().replace(b'\r\n', b'\n'), path)
 
     def test_damaged_gospel_content_fails_closed(self):
