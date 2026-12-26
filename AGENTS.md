@@ -58,6 +58,15 @@ Owner: Prexyll. Read PLAN.md before working.
 - After any change to js, css or data, raise the version in both `index.html` (`?v=`) and `sw.js` (`be-v`). A test checks they match.
 - Then run `node tools/build-offline.mjs`, so the offline download has the new files (see SPEED.md). A test fails when the list is old.
 
+## Automatic updates (permanent requirement, owner 2026-12-26)
+Every time users open Foundation of Truth with an internet connection, the app checks for and installs available updates by itself, with no technical knowledge and no action from them. Never add a change that needs a manual refresh, cache clearing, reinstalling, a confirmation or an "Update" button.
+- The only ordinary messages: “Updating Foundation of Truth. Please wait…” and “Foundation of Truth is up to date.”
+- Saved settings, schedules, church details, hymns and media stay. Offline use keeps working; a failed update keeps the last working version and is tried again.
+- Never interrupt teaching, a presentation, Bible reading or printing: the update then waits for a safe moment (SPEED.md, "How updates reach a phone or computer"). New pages or players with work a reload would lose must be added to `presenting()` or `reading()` in `js/main.js`.
+- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/update-browser.mjs` (it needs the full git history).
+- That test starts from released versions (`RELEASED`). When making the release after v239, add `v239: 'd2b9ba4'` there.
+- After publishing, open the live site on a device that had the previous version and see that it updates by itself.
+
 ## Speed (permanent; read SPEED.md before adding anything)
 - The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.
 - New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
