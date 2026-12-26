@@ -39,7 +39,7 @@ const PrintStudio = (() => {
     loadStyle('print-studio');
     const link = document.querySelector('link[href^="css/print-studio.css"]');
     if (!link.sheet) await new Promise((ok, bad) => { link.addEventListener('load', ok, { once: true }); link.addEventListener('error', () => { link.remove(); bad(new Error('styles')); }, { once: true }); });
-    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 400 16px "FOT Print Serif"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
+    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 400 16px "FOT Print Serif"', '500 16px "FOT Print Verse"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
   }
   const blocksOf = (slug, edition) => DATA.tracts[slug][edition === 'card' ? 'card' : 'blocks'];
   const booksOf = (slug, lang) => [...new Set([...blocksOf(slug, 'full'), ...blocksOf(slug, 'card')].flatMap(b => b.refs.map(r => r[1])))].map(id => [LANG_ED[lang], id]);
@@ -72,7 +72,7 @@ const PrintStudio = (() => {
     const head = `<h1 class="t-title">${esc(t.head)}</h1>${DIVIDER}${t.brief ? `<p class="t-sub">${esc(t.brief)}</p>` : ''}`;
     const v = verses(block, edition), words = (full ? `<p class="t-lead">${esc(t.text)}</p>` : '') + v.main.map(r => quote(ed, r)).join('') + also(ed, v.named, lang);
     // The drawing keeps at least this height; spare room on the face makes it taller.
-    const least = panel[1] * (folded ? (full ? .38 : .3) : full ? .2 : edition === 'card' ? .22 : .11);
+    const least = panel[1] * (folded ? (full ? .38 : .3) : full ? .2 : edition === 'card' ? .14 : .11);
     const most = (panel[0] - 2 * padOf(panel, edition)) / PrintArt.narrowest(tract.cover);
     return wrap('cover', `${picture(PrintArt.scene(tract.cover), 'art-box', `min-height:${Math.min(least, most).toFixed(1)}mm;max-height:${most.toFixed(1)}mm`)}<div class="cover-words">${head}${words}</div>`);
   }

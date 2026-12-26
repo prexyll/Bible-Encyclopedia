@@ -80,13 +80,19 @@ try {
       const faces = document.createElement('div'); faces.innerHTML = made.faces.join('');
       const want = PrintStudio.scriptureOf(slug, edition, lang), words = faces.textContent;
       if (faces.querySelectorAll('blockquote.v').length !== want.printed.length || [...want.printed, ...want.named].some(v => !words.includes(v))) bad.push(`${name}: a verse is missing`);
+      // Scripture is set upright in its own serif, with open lines, in every design.
+      for (const q of stage.querySelectorAll('blockquote.v')) {
+        const c = getComputedStyle(q);
+        if (!c.fontFamily.includes('FOT Print Verse') || c.fontStyle !== 'normal' || c.fontWeight !== '500' || parseFloat(c.lineHeight) / parseFloat(c.fontSize) < 1.24) { bad.push(`${name}: verse face ${c.fontFamily} ${c.fontStyle}`); break; }
+      }
     }
     stage.remove();
     return { count, bad };
   }, { BASE, LANGS });
   assert.deepEqual(all.bad, []);
   assert.equal(all.count, 900);
-  ok('all twenty tracts, three languages, three formats and five designs fit, are readable and keep every verse');
+  assert.ok(await page.evaluate(() => [...document.fonts].some(f => f.family.includes('FOT Print Verse') && f.status === 'loaded')), 'the Scripture font loaded');
+  ok('all twenty tracts, three languages, three formats and five designs fit, are readable, keep every verse and set it upright');
 
   // However many are on a sheet, a tract carries the same verses and drawings, or no page is made at all.
   const contents = await page.evaluate(async ({ BASE, TRACTS, LANGS, EDITIONS }) => {
