@@ -1,0 +1,535 @@
+# Bible Map places: the patriarchs, the Exodus and the wilderness
+
+@@ place | Shuruppak | ancient ot | -
+S: An ancient city of southern Mesopotamia shown on the map in connection with old flood traditions.
+P: arkmade
+F: Today | Tell Fara, Iraq | h
+Y: Ancient Mesopotamian flood stories set their hero in this city. The Bible does not say where Noah built the ark.
+G: The many flood memories of the nations agree that there was a great flood; the inspired account is in Genesis.
+V: Genesis 6:14
+L: person:Noah; term:Flood
+
+@@ place | Haran | ot | Genesis 11:31 "they came unto Haran"
+S: The city in upper Mesopotamia where Terah died and from which Abram went to Canaan.
+P: haran
+K: Charran
+B: Abram left it at seventy-five; Jacob fled there to Laban and served twenty years.
+V: Genesis 12:4; Genesis 27:43; Genesis 29:4; Acts 7:4
+G: A halting place on the way of faith.
+V: Genesis 12:1
+L: person:Abraham|Terah|Jacob
+
+@@ place | Sychar | nt jesus | John 4:5 "called Sychar"
+S: The town of Samaria near Jacob's well where Jesus spoke of living water.
+P: sychar
+B: Jesus, wearied, sat on the well; the woman left her waterpot and told the city, and many believed.
+V: John 4:6; John 4:14; John 4:28-30; John 4:39
+G: The Saviour of the world seeks one sinner.
+V: John 4:42
+L: person:Jesus|Jacob; place:Shechem|Samaria; term:Worship, Eternal Life
+
+@@ place | Bethel | ot | Genesis 28:19 "the name of that place Beth-el"
+S: The place where Jacob saw the ladder to heaven, later a centre of the calf worship.
+P: bethel
+K: Beth-el, Luz
+O: Beth-el
+F: Name meaning | "House of God" | s
+B: Abraham built an altar near it; Jacob named it; Jeroboam set a golden calf there; Amos was told to leave it.
+V: Genesis 12:8; Genesis 35:7; 1 Kings 12:29; 2 Kings 2:2; Amos 7:13
+G: A holy memory did not keep it from idolatry.
+V: Amos 5:5
+L: person:Jacob|Abraham|Jeroboam; term:Idolatry
+
+@@ place | Hebron | ot | Genesis 13:18 "which is in Hebron"
+S: The ancient city of Judah where the patriarchs dwelt and were buried, and where David first reigned.
+P: hebron
+K: Kirjath-arba, Mamre
+F: Older name | Kirjath-arba | s
+B: Sarah died there; Abraham bought the cave of Machpelah; Caleb received it; David was anointed king there and reigned seven and a half years.
+V: Genesis 23:2; Genesis 23:19; Joshua 14:13-14; 2 Samuel 2:3-4; 2 Samuel 5:5; 2 Samuel 15:10
+G: It holds the fathers' tombs, a pledge of the land promised.
+V: Genesis 49:29-31
+L: person:Abraham|Sarah|Caleb|David|Absalom; term:Promised Land
+
+@@ place | Beersheba | ot | Genesis 21:31 "called that place Beer-sheba"
+S: The southern town of the land, known for its wells and oaths.
+P: beersheba
+K: Beer-sheba
+O: Beer-sheba
+F: Name meaning | "Well of the oath" | s
+B: Abraham and Abimelech swore there; Isaac and Jacob heard from God there; "from Dan even to Beer-sheba" names the whole land.
+V: Genesis 26:23-24; Genesis 46:1-2; Judges 20:1; 1 Kings 19:3; Amos 5:5
+G: A place of promise renewed to each generation.
+V: Genesis 21:33
+L: person:Abraham|Isaac|Jacob|Elijah
+
+@@ place | Mount Moriah | ot jewish | 2 Chronicles 3:1 "in mount Moriah"
+S: The mount where Abraham offered Isaac and where Solomon built the Temple.
+P: moriah
+K: Moriah
+O: Moriah
+B: God sent Abraham to the land of Moriah, provided a ram, and Abraham named the place Jehovah-jireh. The Temple later stood on the mount.
+V: Genesis 22:2; Genesis 22:14
+G: The offering of an only son on this height is widely seen as a picture of the cross.
+V: Hebrews 11:17-19; John 3:16
+L: person:Abraham|Isaac|Solomon; place:Jerusalem; term:Temple, Substitution
+
+@@ place | Sodom | ot | Genesis 19:24 "rained upon Sodom"
+S: The city of the plain destroyed by fire for its great wickedness.
+P: sodom
+B: Lot settled toward it; Abraham pleaded for it; angels brought Lot out and the LORD overthrew it.
+V: Genesis 13:12-13; Genesis 18:20; Genesis 18:32; Genesis 19:25
+U: Its site is not known. Places south and north of the Dead Sea have been proposed.
+G: Christ and the apostles hold it up as a warning of judgment.
+V: Luke 17:29-30; 2 Peter 2:6; Jude 1:7
+L: person:Lot|Abraham; term:Judgment
+
+@@ place | Zoar | ot | Genesis 19:22 "the name of the city was called Zoar"
+S: The little city to which Lot fled.
+F: Name meaning | "Small" | s
+B: Lot asked to flee there because it was a little one, and it was spared for a time.
+V: Genesis 19:20; Genesis 19:30
+G: God heard even a timid request.
+V: Genesis 19:21
+L: person:Lot; place:Sodom
+
+@@ place | Peniel | ot | Genesis 32:30 "the name of the place Peniel"
+S: The place by the Jabbok where Jacob wrestled until daybreak and was named Israel.
+P: peniel
+K: Penuel
+F: Name meaning | "The face of God" | s
+B: Jacob would not let go without a blessing and went away halting. Gideon later broke down its tower.
+V: Genesis 32:24-28; Judges 8:17
+G: God breaks and blesses His servant.
+V: Hosea 12:4
+L: person:Jacob; term:Israel
+
+@@ place | Dothan | ot | Genesis 37:17 "found them in Dothan"
+S: The place where Joseph found his brothers and was sold, and where Elisha was surrounded by an unseen army of God.
+P: dothan
+B: Joseph was cast into a pit there; Elisha's servant saw the mountain full of horses and chariots of fire.
+V: Genesis 37:24-28; 2 Kings 6:13-17
+G: They that be with us are more than they that be with them.
+V: 2 Kings 6:16
+L: person:Joseph (son of Jacob)|Elisha; term:Providence, Angel
+
+@@ place | Goshen | ot | Genesis 45:10 "the land of Goshen"
+S: The district of Egypt where Israel lived and multiplied.
+P: goshen
+B: Joseph settled his family there as shepherds; the plagues of flies, hail and darkness did not touch them as they did Egypt.
+V: Genesis 47:6; Genesis 47:27; Exodus 8:22; Exodus 9:26
+G: God puts a difference between His people and others.
+V: Exodus 8:23
+L: person:Joseph (son of Jacob)|Jacob|Moses; place:Egypt
+
+@@ place | Rameses | ot | Exodus 12:37 "journeyed from Rameses"
+S: The store city region from which Israel set out.
+P: rameses
+K: Raamses
+B: Israel built it in bondage and left from it on the morrow after the passover.
+V: Genesis 47:11; Exodus 1:11; Numbers 33:3
+A: The royal city of Rameses II has been identified at Qantir.
+G: The starting point of the Exodus.
+V: Numbers 33:5
+L: person:Moses; place:Egypt; term:Passover
+
+@@ place | Pithom | ot | Exodus 1:11 "treasure cities, Pithom and Raamses"
+S: One of the two store cities built by Israel for Pharaoh.
+P: pithom
+B: The Egyptians made Israel serve with rigour to build it.
+V: Exodus 1:13-14
+G: A monument of the bondage from which God delivered.
+V: Exodus 3:7-8
+L: place:Egypt|Rameses; term:Bondage
+
+@@ place | Memphis | ot ancient | Hosea 9:6 "Memphis shall bury them"
+S: The old capital of northern Egypt, also called Noph.
+P: memphis
+K: Noph
+B: The prophets spoke against it and its idols; Judeans who fled to Egypt dwelt there.
+V: Jeremiah 46:19; Jeremiah 44:1; Ezekiel 30:13; Isaiah 19:13
+G: Its idols could not save it.
+V: Ezekiel 30:13
+L: place:Egypt; term:Idolatry
+
+@@ place | Midian | ot | Exodus 2:15 "dwelt in the land of Midian"
+S: The land east of the Gulf of Aqaba where Moses lived forty years.
+P: midian
+B: Moses married Zipporah there; Midian later joined against Israel and was broken by Gideon.
+V: Exodus 2:21; Exodus 4:19; Numbers 31:2; Judges 6:1; Acts 7:29
+G: God prepared His servant in obscurity.
+V: Acts 7:30
+L: person:Moses|Gideon|Balaam
+
+@@ place | Red Sea | ot | Exodus 15:4 "drowned in the Red sea"
+S: The sea God divided so that Israel crossed on dry ground and Pharaoh's army was overthrown.
+P: redsea, redsea_x
+K: Red sea
+B: The LORD caused the sea to go back by a strong east wind; the waters returned upon the Egyptians.
+V: Exodus 13:18; Exodus 14:21-22; Exodus 14:28
+U: The exact place of the crossing is debated: the Gulf of Suez, the lakes north of it and the Gulf of Aqaba have been proposed.
+G: By faith they passed through; Paul calls it a baptism unto Moses.
+V: Hebrews 11:29; 1 Corinthians 10:1-2
+L: person:Moses; place:Egypt|Sinai; term:Redemption, Miracle
+
+@@ place | Marah | ot | Exodus 15:23 "the name of it was called Marah"
+S: The first halt after the sea, where bitter water was made sweet.
+P: marah
+F: Name meaning | "Bitterness" | s
+B: The people murmured; the LORD showed Moses a tree which sweetened the waters.
+V: Exodus 15:24-25; Numbers 33:8
+G: I am the LORD that healeth thee.
+V: Exodus 15:26
+L: person:Moses
+
+@@ place | Elim | ot | Exodus 15:27 "they came to Elim"
+S: The oasis with twelve wells and seventy palm trees.
+P: elim
+B: Israel encamped there by the waters.
+V: Exodus 16:1; Numbers 33:9
+G: Rest given after trial.
+V: Psalms 23:2
+L: person:Moses
+
+@@ place | Dophkah | ot | Numbers 33:12 "encamped in Dophkah"
+S: A camp of Israel between the wilderness of Sin and Sinai.
+P: dophkah
+B: It is named only in the list of journeys.
+V: Numbers 33:13
+G: God remembered every stage of the way.
+V: Numbers 33:2
+L: person:Moses
+
+@@ place | Rephidim | ot | Exodus 17:1 "pitched in Rephidim"
+S: The camp where water came from the rock and Israel defeated Amalek.
+P: rephidim
+B: Moses struck the rock in Horeb; while his hands were held up Joshua prevailed.
+V: Exodus 17:6; Exodus 17:8-13
+G: Paul says that Rock was Christ.
+V: 1 Corinthians 10:4
+L: person:Moses|Joshua|Aaron; term:Prayer, Type
+
+@@ place | Kibroth-hattaavah | ot | Numbers 11:34 "Kibroth-hattaavah"
+S: The camp where the people who lusted for flesh were buried.
+P: kibroth
+F: Name meaning | "The graves of lust" | s
+B: God gave quails and a plague followed.
+V: Numbers 11:31-33
+G: These things were our examples.
+V: 1 Corinthians 10:6
+L: person:Moses
+
+@@ place | Hazeroth | ot | Numbers 11:35 "abode at Hazeroth"
+S: The camp where Miriam and Aaron spoke against Moses.
+P: hazeroth
+B: Miriam was made leprous and shut out seven days.
+V: Numbers 12:10; Numbers 12:15-16
+G: God defends His servant.
+V: Numbers 12:8
+L: person:Miriam|Moses|Aaron
+
+@@ place | Kadesh-barnea | ot | Numbers 32:8 "from Kadesh-barnea to see the land"
+S: The southern gateway of the land, where Israel refused to enter and was sent back to wander.
+P: kadesh
+K: Kadesh
+O: Kadesh
+B: The spies were sent from the wilderness nearby; Miriam died there; Moses struck the rock.
+V: Numbers 13:26; Numbers 14:33; Numbers 20:1; Numbers 20:11; Deuteronomy 1:19
+G: Unbelief kept a generation from rest.
+V: Hebrews 3:19
+L: person:Moses|Caleb|Joshua|Miriam; term:Unbelief
+
+@@ place | Wilderness of Paran | ot | Numbers 12:16 "the wilderness of Paran"
+S: The desert region between Sinai and Canaan.
+P: paran
+K: Paran
+O: Paran
+B: Ishmael dwelt there; the spies were sent from it; David went down to it.
+V: Genesis 21:21; Numbers 13:3; 1 Samuel 25:1
+G: A great and terrible wilderness through which God led His people.
+V: Deuteronomy 1:19
+L: person:Ishmael|Moses
+
+@@ place | Wilderness of Shur | ot | Exodus 15:22 "wilderness of Shur"
+S: The desert on the border of Egypt.
+P: shur
+K: Shur
+O: Shur
+B: Hagar was found on the way to Shur; Israel went three days in it without water.
+V: Genesis 16:7; 1 Samuel 15:7
+G: The first test after deliverance.
+V: Exodus 15:24
+L: person:Hagar|Moses
+
+@@ place | Bene-jaakan | ot | Numbers 33:31 "pitched in Bene-jaakan"
+S: A camp of the wilderness journeys.
+P: benejaakan
+B: It is named in the list of stages.
+V: Numbers 33:32; Deuteronomy 10:6
+G: Each halt was at the commandment of the LORD.
+V: Numbers 9:23
+L: person:Moses
+
+@@ place | Jotbathah | ot | Numbers 33:33 "pitched in Jotbathah"
+S: A camp described as a land of rivers of waters.
+P: jotbathah
+B: Israel passed it in the wilderness years.
+V: Numbers 33:34; Deuteronomy 10:7
+G: God gave water in a dry land.
+V: Deuteronomy 8:15
+L: person:Moses
+
+@@ place | Ezion-geber | ot | Numbers 33:35 "encamped at Ezion-gaber"
+S: A port at the head of the Red Sea, a camp of Israel and later Solomon's harbour.
+P: eziongeber
+K: Ezion-gaber
+O: Ezion-gaber
+B: Solomon made a navy of ships there; Jehoshaphat's ships were broken there.
+V: 1 Kings 9:26; 1 Kings 22:48
+G: From here Israel's kings reached out for trade.
+V: 2 Chronicles 8:17-18
+L: person:Solomon|Jehoshaphat
+
+@@ place | Punon | ot | Numbers 33:42 "pitched in Punon"
+S: A camp near Edom, in a district of copper mines.
+P: punon
+B: It is named in the stages of the journey.
+V: Numbers 33:43
+G: Some connect the brasen serpent with this region; the text does not say.
+V: Numbers 21:9
+L: person:Moses
+
+@@ place | Oboth | ot | Numbers 21:10 "pitched in Oboth"
+S: A camp of Israel east of Edom.
+P: oboth
+B: Israel came there after the serpents.
+V: Numbers 33:43-44
+G: The people moved on toward the promise.
+V: Numbers 21:11
+L: person:Moses
+
+@@ place | Ije-abarim | ot | Numbers 21:11 "pitched at Ije-abarim"
+S: A camp on the border of Moab.
+P: iyeabarim
+B: It lay in the wilderness before Moab toward the sunrising.
+V: Numbers 33:44
+G: The wandering was nearly done.
+V: Deuteronomy 2:14
+L: person:Moses
+
+@@ place | Dibon-gad | ot ancient | Numbers 33:45 "pitched in Dibon-gad"
+S: A town of Moab where Israel camped, later built by Gad.
+P: dibon
+K: Dibon
+B: Gad built Dibon; the prophets later name it as a town of Moab.
+V: Numbers 32:34; Isaiah 15:2
+A: The Moabite Stone, recording King Mesha's wars with Israel, was found there in 1868.
+G: A stone from this town confirms Bible names.
+V: 2 Kings 3:4-5
+L: place:Moab
+
+@@ place | Almon-diblathaim | ot | Numbers 33:46 "Almon-diblathaim"
+S: A camp of Israel on the plateau of Moab.
+P: almon
+B: From it they came to the mountains of Abarim before Nebo.
+V: Numbers 33:47
+G: The last stages before the Jordan.
+V: Numbers 33:48
+L: person:Moses
+
+@@ place | Moab | ot ancient | Ruth 1:1 "the country of Moab"
+S: The land east of the Dead Sea, home of a people descended from Lot.
+P: moab
+B: Balak hired Balaam; Israel camped in its plains; Ruth came from it; David sheltered his parents there.
+V: Genesis 19:37; Numbers 22:1; Numbers 25:1; 1 Samuel 22:3-4; 2 Kings 3:5
+A: The Moabite Stone names Omri king of Israel.
+G: From Moab came Ruth into the line of Christ.
+V: Ruth 4:13
+L: person:Ruth|Balaam|Lot
+
+@@ place | Mount Nebo | ot | Deuteronomy 34:1 "unto the mountain of Nebo"
+S: The height from which Moses saw the land before he died.
+P: nebo
+K: Nebo, Pisgah
+O: Nebo
+B: The LORD showed him all the land; he died there and was buried in a place no man knows.
+V: Deuteronomy 34:4-6
+G: The law brings to the border; Joshua leads in.
+V: Joshua 1:2
+L: person:Moses
+
+@@ place | Abel-shittim | ot | Numbers 33:49 "Abel-shittim in the plains of Moab"
+S: Israel's last camp east of Jordan.
+P: shittim
+K: Shittim
+O: Shittim
+B: Israel sinned with the daughters of Moab there; Joshua sent the spies from it.
+V: Numbers 25:1-3; Joshua 2:1; Joshua 3:1
+G: Danger is great on the edge of blessing.
+V: Revelation 2:14
+L: person:Balaam|Joshua
+
+@@ place | Heshbon | ot | Numbers 21:26 "Heshbon was the city of Sihon"
+S: The city of Sihon king of the Amorites, taken by Israel.
+P: heshbon
+B: Sihon refused Israel passage, was defeated, and his land was given to Reuben.
+V: Numbers 21:25; Numbers 32:37; Deuteronomy 2:24
+G: The first conquest, given by God.
+V: Deuteronomy 2:31
+L: person:Moses
+
+@@ place | Edrei | ot | Numbers 21:33 "to the battle at Edrei"
+S: The city where Og king of Bashan was defeated.
+P: edrei
+B: Og and all his people came out and were smitten.
+V: Numbers 21:34-35; Deuteronomy 3:1
+G: Fear him not.
+V: Deuteronomy 3:2
+L: person:Moses
+
+@@ place | Jahaz | ot | Numbers 21:23 "he came to Jahaz"
+S: The place where Sihon fought Israel and fell.
+P: jahaz
+B: The battle there opened the land east of Jordan.
+V: Deuteronomy 2:32; Judges 11:20; Isaiah 15:4
+G: God fought for His people.
+V: Deuteronomy 2:33
+L: person:Moses
+
+@@ place | Gilead | ot | Numbers 32:1 "the land of Gilead"
+S: The hill country east of Jordan, given to Reuben, Gad and half Manasseh.
+P: gilead
+B: Jacob met Laban there; Jephthah and Elijah came from it; it was famous for balm.
+V: Genesis 31:23; Judges 11:1; 1 Kings 17:1; Jeremiah 8:22; Jeremiah 46:11
+G: Is there no balm in Gilead?
+V: Jeremiah 8:22
+L: person:Jephthah|Elijah|Jacob
+
+@@ place | Mahanaim | ot | Genesis 32:2 "the name of that place Mahanaim"
+S: The place where angels met Jacob, later a refuge for kings.
+P: mahanaim
+F: Name meaning | "Two hosts" or "two camps" | h
+B: Ish-bosheth reigned there; David fled there from Absalom.
+V: 2 Samuel 2:8; 2 Samuel 17:24
+G: God's hosts attend His servants.
+V: Genesis 32:1
+L: person:Jacob|David|Absalom; term:Angel
+
+@@ place | Succoth (Jordan Valley) | ot | Genesis 33:17 "Jacob journeyed to Succoth"
+S: A town in the Jordan valley where Jacob built booths.
+P: succoth_j
+O: Succoth
+F: Name meaning | "Booths" | s
+B: Its men refused Gideon bread and were punished; Solomon's bronze work was cast nearby.
+V: Judges 8:5-6; Judges 8:16; 1 Kings 7:46
+G: Help refused to God's servant was remembered.
+V: Judges 8:15
+L: person:Jacob|Gideon
+
+@@ place | Succoth (Egypt) | ot | Exodus 12:37 "from Rameses to Succoth"
+S: The first halting place of the Exodus.
+P: succoth
+O: Succoth
+B: Israel camped there on leaving Rameses, then moved to Etham.
+V: Exodus 13:20; Numbers 33:5-6
+G: The LORD went before them by day and night.
+V: Exodus 13:21
+L: person:Moses; place:Rameses
+
+@@ place | Gerar | ot | Genesis 20:1 "sojourned in Gerar"
+S: A town of the western Negev where Abraham and Isaac lived among the Philistines.
+P: gerar
+B: Abimelech ruled there; Isaac sowed and received a hundredfold and dug again the wells.
+V: Genesis 26:1; Genesis 26:12; Genesis 26:17-18
+G: God kept His promise in a strange land.
+V: Genesis 26:3
+L: person:Abraham|Isaac
+
+@@ place | Erech | ot ancient | Genesis 10:10 "Babel, and Erech"
+S: One of the first cities of Nimrod's kingdom, the Uruk of Mesopotamia.
+P: erech
+F: Today | Warka, Iraq | h
+B: It is named among the beginnings of the first kingdom.
+A: Excavations show one of the oldest great cities, with early writing.
+G: Genesis places city life very early.
+V: Genesis 11:4
+L: person:Nimrod; place:Babel
+
+@@ place | Calah | ot ancient | Genesis 10:11 "Rehoboth, and Calah"
+S: An ancient city of Assyria, later a royal capital.
+P: calah
+F: Today | Nimrud, Iraq | h
+B: It is named among the cities of Asshur.
+V: Genesis 10:12
+A: Excavations found the Black Obelisk, which shows tribute from Jehu.
+G: Its stones bear witness to Israel's kings.
+V: 2 Kings 9:2
+L: person:Nimrod|Jehu; place:Nineveh
+
+@@ place | Gozan | ot ancient | 2 Kings 17:6 "by the river of Gozan"
+S: A district of the upper Euphrates lands where Assyria settled exiles of Israel.
+P: gozan
+B: The ten tribes' captives were placed there.
+V: 2 Kings 18:11; 1 Chronicles 5:26
+G: The scattering of the north was real and recorded.
+V: 2 Kings 17:23
+L: person:Hoshea; place:Samaria; term:Exile
+
+@@ place | Cities of the Medes | ot ancient | 2 Kings 17:6 "in the cities of the Medes"
+S: Towns of the land of Media where Israelite exiles were settled.
+P: media
+K: Media
+O: Medes
+B: Cyrus's decree was later found at Achmetha in the province of the Medes; Medes were at Pentecost.
+V: Ezra 6:2; Daniel 5:28; Acts 2:9
+G: The Medes and Persians took Babylon as God had said.
+V: Isaiah 13:17
+L: person:Cyrus|Darius I
+
+@@ place | River Chebar | ot | Ezekiel 1:1 "by the river of Chebar"
+S: The canal in Babylonia beside which Ezekiel saw the glory of God.
+P: chebar
+K: Chebar
+O: Chebar
+B: The captives lived by it; Ezekiel saw the living creatures and the throne there.
+V: Ezekiel 1:3; Ezekiel 3:23; Ezekiel 10:15
+G: God is not confined to Jerusalem.
+V: Ezekiel 11:16
+L: person:Ezekiel; place:Babylon; term:Shekinah
+
+@@ place | Tel-abib | ot | Ezekiel 3:15 "to them of the captivity at Tel-abib"
+S: A settlement of the Jewish captives by the Chebar.
+P: nippur
+B: Ezekiel sat among them astonished seven days and was made a watchman.
+V: Ezekiel 3:16-17
+G: The prophet first sat where the people sat.
+V: Ezekiel 3:15
+L: person:Ezekiel; place:River Chebar|Babylon; term:Exile
+
+@@ place | Carchemish | ot ancient | Jeremiah 46:2 "by the river Euphrates in Carchemish"
+S: A great city on the Euphrates where Babylon defeated Egypt in 605 BC.
+P: carchemish
+K: Charchemish
+B: Josiah died opposing Pharaoh's march to it; Nebuchadnezzar's victory gave him the west.
+V: 2 Chronicles 35:20; Isaiah 10:9
+G: The battle turned the history of Judah.
+V: 2 Kings 24:7
+L: person:Josiah|Nebuchadnezzar
+
+@@ place | Riblah | ot | 2 Kings 25:6 "to the king of Babylon to Riblah"
+S: A town in Syria used as headquarters by Egypt and then Babylon.
+P: riblah
+B: Jehoahaz was bound there; Zedekiah was judged and blinded there.
+V: 2 Kings 23:33; 2 Kings 25:20-21; Jeremiah 39:5
+G: The place of Judah's last humiliation.
+V: Jeremiah 52:10-11
+L: person:Zedekiah|Nebuchadnezzar
+
+@@ place | Tahpanhes | ot | Jeremiah 43:7 "thus came they even to Tahpanhes"
+S: A frontier city of Egypt to which the remnant of Judah fled, taking Jeremiah.
+P: tahpanhes
+B: Jeremiah hid stones there as a sign that Nebuchadnezzar would set his throne upon them.
+V: Jeremiah 43:8-10; Ezekiel 30:18
+G: There is no safety in disobedience.
+V: Jeremiah 42:19
+L: person:Jeremiah|Baruch; place:Egypt

@@ -817,3 +817,71 @@ Speyer|John 16:2
 Vilvoorde|2 Timothy 2:9
 Wittenberg|Romans 1:17
 Worms|Acts 4:20
+Shuruppak|Genesis 6:14
+Haran|Genesis 12:1
+Sychar|John 4:6
+Sychar|John 4:14
+Sychar|John 4:28-30
+Sychar|John 4:39
+Sychar|John 4:42
+Mount Moriah|Genesis 22:14
+Mount Moriah|Hebrews 11:17-19
+Mount Moriah|John 3:16
+Sodom|Genesis 18:32
+Sodom|Genesis 19:25
+Zoar|Genesis 19:20
+Zoar|Genesis 19:21
+Peniel|Genesis 32:24-28
+Peniel|Hosea 12:4
+Dothan|Genesis 37:24-28
+Dothan|2 Kings 6:16
+Goshen|Exodus 8:23
+Pithom|Exodus 1:13-14
+Pithom|Exodus 3:7-8
+Midian|Exodus 2:21
+Midian|Acts 7:29
+Midian|Acts 7:30
+Red Sea|Exodus 14:21-22
+Red Sea|1 Corinthians 10:1-2
+Marah|Exodus 15:24-25
+Marah|Exodus 15:26
+Elim|Psalms 23:2
+Dophkah|Numbers 33:2
+Rephidim|Exodus 17:6
+Rephidim|1 Corinthians 10:4
+Kibroth-hattaavah|Numbers 11:31-33
+Kibroth-hattaavah|1 Corinthians 10:6
+Hazeroth|Numbers 12:10
+Hazeroth|Numbers 12:8
+Kadesh-barnea|Numbers 14:33
+Kadesh-barnea|Numbers 20:11
+Kadesh-barnea|Hebrews 3:19
+Wilderness of Paran|Deuteronomy 1:19
+Wilderness of Shur|Exodus 15:24
+Bene-jaakan|Numbers 9:23
+Jotbathah|Deuteronomy 10:7
+Jotbathah|Deuteronomy 8:15
+Punon|Numbers 21:9
+Ije-abarim|Deuteronomy 2:14
+Dibon-gad|2 Kings 3:4-5
+Almon-diblathaim|Numbers 33:48
+Moab|Ruth 4:13
+Mount Nebo|Deuteronomy 34:4-6
+Mount Nebo|Joshua 1:2
+Abel-shittim|Revelation 2:14
+Heshbon|Deuteronomy 2:31
+Edrei|Numbers 21:34-35
+Edrei|Deuteronomy 3:2
+Jahaz|Deuteronomy 2:33
+Mahanaim|Genesis 32:1
+Succoth (Egypt)|Exodus 13:21
+Gerar|Genesis 26:12
+Gerar|Genesis 26:3
+Erech|Genesis 11:4
+Calah|2 Kings 9:2
+Gozan|2 Kings 17:23
+River Chebar|Ezekiel 11:16
+Tel-abib|Ezekiel 3:16-17
+Carchemish|2 Kings 24:7
+Tahpanhes|Ezekiel 30:18
+Tahpanhes|Jeremiah 42:19
