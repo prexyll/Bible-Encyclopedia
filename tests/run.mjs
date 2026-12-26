@@ -63,7 +63,7 @@ export function changedFiles(since) {
 // ---- running ----
 const has = (cmd, args = ['--version']) => spawnSync(cmd, args, {stdio: 'ignore'}).status === 0;
 function unitJobs() {
-  const python = ['python3', 'python'].find(p => has(p));
+  const python = ['python3', 'python', 'py'].find(p => has(p));
   return [
     {name: 'unit (JavaScript)', cmd: [process.execPath, '--test', ...names('tests').filter(f => f.endsWith('.test.mjs')).map(f => `tests/${f}`)]},
     {name: 'database (Python)', cmd: python ? [python, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py'] : null},
