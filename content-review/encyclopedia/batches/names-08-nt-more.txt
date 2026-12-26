@@ -1,0 +1,562 @@
+# Further people of the Gospels and Acts
+
+@@ person | Elisabeth | nt jesus | Luke 1:5 "her name was Elisabeth"
+S: The wife of Zacharias and mother of John the Baptist.
+F: Family | Of the daughters of Aaron; kin to Mary | s
+B: Righteous and childless in old age, she conceived as the angel had said, was filled with the Holy Ghost when Mary came, and named her son John.
+V: Luke 1:6-7; Luke 1:24; Luke 1:36; Luke 1:41-43; Luke 1:60
+G: She was among the first to confess the unborn child as her Lord.
+V: Luke 1:43
+L: person:Zacharias|John the Baptist|Mary (mother of Jesus); place:Judea; term:Holy Spirit
+
+@@ person | Zacharias | nt jesus | Luke 1:5 "a certain priest named Zacharias"
+S: The priest to whom the birth of John the Baptist was announced.
+F: Family | Of the course of Abia; husband of Elisabeth; father of John | s
+B: While burning incense he was told of a son, doubted and was struck dumb; at the naming his mouth was opened and he prophesied of the dayspring from on high.
+V: Luke 1:9-13; Luke 1:20; Luke 1:63-64; Luke 1:67-69; Luke 1:76-79
+G: His song joins the promises to Abraham and David with the coming of the Saviour.
+V: Luke 1:72-73
+L: person:Elisabeth|John the Baptist|Gabriel; place:Jerusalem; term:Priest
+
+@@ person | Simeon | nt jesus | Luke 2:25 "whose name was Simeon"
+S: A devout man at Jerusalem who held the infant Jesus and blessed God.
+F: Home | Jerusalem | s
+B: The Holy Ghost had shown him that he should see the Lord's Christ before death. He took the child in his arms and spoke of a light to the Gentiles and of a sword that should pierce Mary's soul.
+V: Luke 2:26; Luke 2:28-32; Luke 2:34-35
+G: His words show from the first that the salvation was for all peoples.
+V: Luke 2:32
+L: person:Anna|Mary (mother of Jesus); place:Jerusalem
+
+@@ person | Anna | nt jesus | Luke 2:36 "Anna, a prophetess"
+S: An aged widow and prophetess who gave thanks for the child Jesus in the Temple.
+F: Family | Daughter of Phanuel, of the tribe of Aser | s
+F: Age | A widow of about eighty-four years | s
+B: She served God with fastings and prayers, and spoke of Him to all who looked for redemption in Jerusalem.
+V: Luke 2:37-38
+G: A life of prayer was rewarded with a sight of the Redeemer.
+V: Luke 2:38
+L: person:Simeon; place:Jerusalem; term:Prayer
+
+@@ person | Andrew | nt jesus | John 1:40-42 "Andrew, Simon Peter"
+S: The fisherman brother of Peter, one of the first to follow Jesus.
+F: Name meaning | Greek for "manly" | h
+F: Family | Brother of Simon Peter | s
+F: Home | Bethsaida, later Capernaum | s
+F: Death | Tradition says he was crucified in Greece | t
+B: A disciple of John the Baptist, he followed Jesus and brought his brother. He pointed out the lad with the loaves and, with Philip, told Jesus of the Greeks.
+V: John 1:44; Mark 1:16-17; John 6:8-9; John 12:22
+G: He is remembered for bringing others to Christ.
+V: John 1:41
+L: person:Peter|Philip|John the Baptist; place:Bethsaida|Capernaum|Galilee; term:Apostle
+
+@@ person | Philip | nt jesus | John 1:43 "findeth Philip"
+S: One of the twelve, from Bethsaida, who brought Nathanael to Jesus.
+F: Name meaning | Greek for "lover of horses" | h
+F: Home | Bethsaida | s
+B: He invited Nathanael to come and see, was asked how to feed the crowd, and said, Lord, shew us the Father.
+V: John 1:45-46; John 6:5-7; John 14:8-9
+R: He is not Philip the evangelist, one of the seven in Acts.
+V: Acts 21:8
+G: The Lord's answer to him is a plain statement of His deity: he that hath seen me hath seen the Father.
+V: John 14:9
+L: person:Bartholomew|Andrew|Philip (the evangelist); place:Bethsaida; term:Apostle, Deity of Christ
+
+@@ person | Bartholomew | nt jesus | Matthew 10:3 "Bartholomew"
+S: One of the twelve apostles, often identified with Nathanael.
+F: Name meaning | "Son of Talmai" | h
+F: Home | If he is Nathanael, Cana of Galilee | i
+B: He is named in the lists of the twelve. Nathanael, whom Philip brought, confessed Jesus as the Son of God and King of Israel.
+V: Mark 3:18; John 1:47-49; John 21:2
+U: The identification with Nathanael rests on his being paired with Philip; Scripture does not say it.
+G: An Israelite without guile found in Jesus the King he looked for.
+V: John 1:49
+L: person:Philip; place:Cana|Galilee; term:Apostle
+
+@@ person | Matthew | nt jesus | Matthew 9:9 "a man, named Matthew"
+S: A publican called from the receipt of custom to be an apostle; the first Gospel bears his name.
+F: Name meaning | "Gift of the LORD" | h
+F: Also called | Levi the son of Alphaeus | s
+F: Occupation | Tax collector at Capernaum | s
+B: He rose and followed, made a feast for the Lord with publicans and sinners, and was with the disciples after the ascension.
+V: Mark 2:14-15; Luke 5:27-29; Matthew 10:3; Acts 1:13
+R: The Gospel does not name its writer in the text; early Christians unanimously gave it to Matthew.
+G: Christ calls sinners, not the self-righteous.
+V: Matthew 9:13
+L: place:Capernaum; term:Apostle, Grace
+
+@@ person | Thomas | nt jesus | John 20:24 "Thomas, one of the twelve"
+S: The apostle who doubted the report of the resurrection and then confessed, My Lord and my God.
+F: Name meaning | "Twin"; also called Didymus, the Greek word for twin | s
+F: Death | Tradition says he preached in the East and died in India | t
+B: He was ready to die with Jesus, asked the way, would not believe without seeing and was answered by the risen Lord.
+V: John 11:16; John 14:5-6; John 20:25; John 20:27-29
+G: His confession is one of the clearest declarations that Jesus is God.
+V: John 20:28
+L: place:Galilee|India; term:Apostle, Deity of Christ, Faith
+
+@@ person | James (son of Alphaeus) | nt jesus | Matthew 10:3 "James the son of Alphaeus"
+S: One of the twelve, distinguished from James the son of Zebedee.
+F: Family | Son of Alphaeus | s
+F: Death | Not told in Scripture | s
+B: He appears in the lists of the apostles and waited in the upper room. He is often identified with James the less, but this is not certain.
+V: Acts 1:13; Mark 15:40
+G: Most of an apostle's service may be unrecorded on earth and known to the Lord.
+V: Hebrews 6:10
+L: person:James (son of Zebedee)|Matthew; term:Apostle
+
+@@ person | Thaddaeus | nt jesus | Matthew 10:3 "whose surname was Thaddaeus"
+K: Lebbaeus, Judas the brother of James
+O: Thaddæus
+S: One of the twelve, also called Lebbaeus and, it is generally held, Judas of James.
+F: Also called | Lebbaeus; "Judas not Iscariot" | i
+B: At the last supper Judas, not Iscariot, asked why the Lord would show Himself to them and not to the world.
+V: Mark 3:18; Luke 6:16; John 14:22-23
+G: The answer: the Father and the Son make their abode with the one who loves and keeps the word.
+V: John 14:23
+L: term:Apostle
+
+@@ person | Simon the Zealot | nt jesus | Luke 6:15 "Simon called Zelotes"
+K: Simon Zelotes, Simon the Canaanite
+S: One of the twelve, known by the name Zelotes or the Canaanite.
+F: Name meaning | Zelotes means zealous; "Canaanite" here renders the Aramaic word for zealot, not a man of Canaan | i
+B: He is named in the lists of the apostles.
+V: Matthew 10:4 "Simon the Canaanite"; Acts 1:13
+G: Christ joined in one band a tax gatherer and a zealot.
+V: Galatians 3:28
+L: person:Matthew; term:Apostle
+
+@@ person | Judas Iscariot | nt jesus | Matthew 26:14-15 "Judas Iscariot"
+S: The apostle who betrayed the Lord for thirty pieces of silver.
+F: Name meaning | Iscariot is probably "man of Kerioth" | h
+F: Family | Son of Simon | s
+F: Identity | Apostle and keeper of the bag; traitor | s
+B: He followed, held the money and stole from it, went to the chief priests, betrayed Jesus with a kiss, returned the silver in remorse and hanged himself.
+V: John 6:70-71; John 12:6; John 13:26-27; Matthew 26:48-49; Matthew 27:3-5; Acts 1:18
+R: The Lord called him a devil and the son of perdition. His case shows one who was never saved, not a believer who was lost.
+V: John 13:10-11; John 17:12
+G: Outward nearness to Christ is not saving faith.
+V: Acts 1:25
+L: person:Matthias|Peter; place:Jerusalem; term:Apostle, Eternal Security
+
+@@ person | Matthias | nt acts | Acts 1:26 "the lot fell upon Matthias"
+S: The disciple chosen to take the place of Judas among the twelve.
+F: Name meaning | "Gift of the LORD" | h
+B: He had been with the company from John's baptism and was a witness of the resurrection.
+V: Acts 1:21-22; Acts 1:23
+G: His choice completed the twelve before Pentecost.
+V: Acts 2:14
+L: person:Judas Iscariot|Peter; place:Jerusalem; term:Apostle
+
+@@ person | Nicodemus | nt jesus | John 3:1 "Nicodemus, a ruler of the Jews"
+S: A Pharisee who came to Jesus by night and was told that he must be born again.
+F: Identity | Pharisee, ruler and teacher of Israel | s
+B: He heard of the new birth and of God's love, later asked that Jesus be heard fairly, and brought spices to His burial.
+V: John 3:3; John 3:16; John 7:50-51; John 19:39-40
+G: Religion and learning do not give life; one must be born of the Spirit.
+V: John 3:5-7
+L: person:Joseph of Arimathaea; place:Jerusalem; term:New Birth, Pharisees
+
+@@ person | Lazarus | nt jesus | John 11:43 "Lazarus, come forth"
+S: The brother of Martha and Mary whom Jesus raised after four days.
+F: Name meaning | The Greek form of Eleazar, "God has helped" | h
+F: Home | Bethany | s
+B: Jesus loved him, delayed, wept and called him from the tomb. Many believed, and the chief priests plotted to kill him also.
+V: John 11:5; John 11:35; John 11:44-45; John 12:1-2; John 12:10-11
+R: The beggar Lazarus of Luke 16 is another person.
+V: Luke 16:20
+G: I am the resurrection, and the life.
+V: John 11:25-26
+L: person:Martha|Mary of Bethany; place:Bethany; term:Resurrection
+
+@@ person | Martha | nt jesus | Luke 10:38 "a certain woman named Martha"
+S: The sister of Mary and Lazarus, who served and confessed Jesus as the Christ.
+F: Home | Bethany | s
+B: She received Jesus into her house, was gently corrected for being troubled about many things, met Him on the road and confessed her faith, and served at the supper.
+V: Luke 10:40-42; John 11:20-27; John 12:2
+G: Her confession stands beside Peter's.
+V: John 11:27
+L: person:Mary of Bethany|Lazarus; place:Bethany; term:Faith
+
+@@ person | Mary of Bethany | nt jesus | John 11:1 "the town of Mary and her sister Martha"
+S: The sister who sat at Jesus' feet and anointed Him before His death.
+F: Home | Bethany | s
+B: She heard His word, fell at His feet in grief, and poured costly ointment on Him.
+V: Luke 10:39; John 11:32; John 12:3; Matthew 26:12-13
+R: She is not Mary Magdalene, and Scripture does not call either of them a harlot.
+V: Luke 8:2
+G: She chose that good part.
+V: Luke 10:42
+L: person:Martha|Lazarus|Mary Magdalene; place:Bethany
+
+@@ person | Zacchaeus | nt jesus | Luke 19:2 "Zacchaeus"
+O: Zacchæus
+K: Zacchæus
+S: A rich chief publican of Jericho who climbed a tree to see Jesus and was saved.
+F: Occupation | Chief among the publicans | s
+B: Called down by name, he received Jesus joyfully and offered to restore fourfold.
+V: Luke 19:4; Luke 19:5-8
+G: The Son of man is come to seek and to save that which was lost.
+V: Luke 19:9-10
+L: place:Jericho; term:Repentance, Salvation
+
+@@ person | Bartimaeus | nt jesus | Mark 10:46 "blind Bartimaeus"
+O: Bartimæus
+K: Bartimæus
+S: A blind beggar of Jericho who cried to the Son of David and received sight.
+F: Name meaning | "Son of Timaeus" | s
+F: Home | Jericho | s
+B: Though rebuked, he cried the more, cast off his garment, came to Jesus and followed Him.
+V: Mark 10:47-48; Mark 10:50-52
+G: His persistence is a picture of faith.
+V: Mark 10:52
+L: place:Jericho; term:Faith, Messiah
+
+@@ person | Joseph of Arimathaea | nt jesus | Matthew 27:57 "named Joseph"
+O: Joseph
+S: A councillor who asked for the body of Jesus and laid it in his own new tomb.
+F: Home | Arimathaea | s
+F: Identity | Honourable counsellor and secret disciple | s
+B: He had not consented to the council's deed; he went boldly to Pilate and buried the Lord.
+V: Mark 15:43; Luke 23:50-52; John 19:38; Matthew 27:59-60
+R: Later legends that he brought a cup to Britain have no support.
+G: His act fulfilled the word that the Servant would be with the rich in His death.
+V: Isaiah 53:9
+L: person:Nicodemus|Pontius Pilate; place:Jerusalem|Golgotha; term:Resurrection
+
+@@ person | Caiaphas | nt jesus | Matthew 26:57 "Caiaphas the high priest"
+S: The high priest who presided when the council condemned Jesus.
+F: Period | High priest about AD 18 to 36 | h
+F: Family | Son in law of Annas | s
+B: He said it was expedient that one man should die for the people, charged Jesus with blasphemy, and later forbade the apostles to preach.
+V: John 11:49-52; John 18:13; Matthew 26:65; Acts 4:6
+A: An ornamented bone box bearing the name Joseph son of Caiaphas was found in Jerusalem in 1990; it is widely taken to be his.
+G: He spoke more truth than he knew: Christ died for the people.
+V: John 11:51
+L: person:Annas|Pontius Pilate; place:Jerusalem; term:High Priest, Sanhedrin, Substitution
+
+@@ person | Annas | nt jesus | John 18:13 "to Annas first"
+S: A former high priest who kept great influence and first examined Jesus.
+F: Period | High priest AD 6 to 15 | h
+F: Family | Father in law of Caiaphas | s
+B: He is named with Caiaphas at John's ministry, received the bound Jesus and sat in judgment on the apostles.
+V: Luke 3:2; John 18:24; Acts 4:6
+G: Religious office does not ensure a heart for God.
+V: Matthew 23:13
+L: person:Caiaphas; place:Jerusalem; term:High Priest
+
+@@ person | Herod Antipas | nt jesus | Luke 3:19 "Herod the tetrarch"
+S: The ruler of Galilee who beheaded John the Baptist and mocked Jesus.
+F: Family | Son of Herod the Great | h
+F: Period | Tetrarch of Galilee and Peraea from 4 BC to AD 39 | h
+B: He married his brother's wife, killed John, feared that Jesus was John risen, was called that fox, and returned Jesus to Pilate arrayed in a gorgeous robe.
+V: Matthew 14:3-4; Matthew 14:10; Matthew 14:1-2; Luke 13:32; Luke 23:11-12
+G: He heard God's servant gladly and still would not repent.
+V: Mark 6:20
+L: person:Herod the Great|John the Baptist|Pontius Pilate; place:Galilee; event:cross
+
+@@ person | Barabbas | nt jesus | Matthew 27:16 "a notable prisoner, called Barabbas"
+S: The prisoner released when the crowd chose him instead of Jesus.
+F: Name meaning | "Son of the father" | h
+B: He lay bound for insurrection and murder, and was set free while Jesus was delivered to be crucified.
+V: Mark 15:7; Luke 23:18-19; Matthew 27:26; John 18:40
+G: Many preachers see here a picture of the guilty going free because the Just takes his place; that is an illustration.
+V: 1 Peter 3:18
+L: person:Pontius Pilate|Jesus; place:Jerusalem; term:Substitution; event:cross
+
+@@ person | Cleopas | nt jesus | Luke 24:18 "whose name was Cleopas"
+S: One of the two who met the risen Lord on the way to Emmaus.
+B: Walking and sorrowing, they heard Him expound the Scriptures concerning Himself and knew Him in the breaking of bread.
+V: Luke 24:13; Luke 24:27; Luke 24:30-32
+G: The whole of Scripture speaks of Christ.
+V: Luke 24:27
+L: place:Emmaus|Jerusalem; term:Resurrection
+
+@@ person | James (brother of the Lord) | nt acts | Galatians 1:19 "James the Lord's brother"
+S: The half brother of Jesus who came to believe, led the church at Jerusalem and wrote the letter of James.
+F: Family | Brother of the Lord, with Joses, Simon and Judas | s
+F: Death | Josephus says he was put to death about AD 62 | h
+B: He did not believe during the ministry, saw the risen Lord, was with the disciples, gave judgment at the Jerusalem council and received Paul.
+V: John 7:5; 1 Corinthians 15:7; Acts 1:14; Acts 15:13; Acts 21:18; James 1:1
+G: His letter shows that living faith bears works.
+V: James 2:17
+L: person:Peter|Paul|Jude; place:Jerusalem; term:Elder, Faith; event:james
+
+@@ person | Jude | nt | Jude 1:1 "Jude, the servant of Jesus Christ, and brother of James"
+S: The writer of the short letter urging believers to contend for the faith.
+F: Name meaning | A form of Judah, "praise" | h
+F: Family | Brother of James, and so generally taken to be a half brother of the Lord | i
+B: He warned of ungodly men who had crept in, gave examples of judgment and commended believers to Him who is able to keep them from falling.
+V: Jude 1:3-4; Jude 1:24; Matthew 13:55 "Judas"
+G: The faith was once delivered to the saints and is to be kept.
+V: Jude 1:3
+L: person:James (brother of the Lord); term:Apostasy, Eternal Security
+
+@@ person | Barnabas | nt acts | Acts 4:36 "surnamed Barnabas"
+S: A Levite of Cyprus who encouraged others, stood by Saul and went with him on the first journey.
+F: Name meaning | Explained as "The son of consolation" | s
+F: Family | Born Joses, of Cyprus; kin to Mark | s
+B: He sold land for the poor, brought Saul to the apostles, was sent to Antioch, went out with Paul, attended the council and parted from Paul over Mark.
+V: Acts 4:37; Acts 9:27; Acts 11:22-24; Acts 13:2; Acts 15:39; Colossians 4:10
+G: He was a good man, full of the Holy Ghost and of faith.
+V: Acts 11:24
+L: person:Paul|John Mark; place:Cyprus|Antioch|Jerusalem; term:Missionary
+
+@@ person | Silas | nt acts | Acts 15:40 "Paul chose Silas"
+K: Silvanus
+S: A prophet of the Jerusalem church who went with Paul on the second journey.
+F: Also called | Silvanus | i
+F: Identity | Chief man among the brethren; Roman citizen | s
+B: He carried the council's letter, was beaten and jailed with Paul at Philippi, sang at midnight, and helped to write to the Thessalonians.
+V: Acts 15:22; Acts 15:32; Acts 16:23-25; Acts 16:37; 1 Thessalonians 1:1; 1 Peter 5:12
+G: He praised God in prison and the jailer was saved.
+V: Acts 16:30-31
+L: person:Paul|Timothy; place:Philippi|Corinth; term:Missionary, Prophet
+
+@@ person | Timothy | nt acts | Acts 16:1 "named Timotheus"
+K: Timotheus
+S: Paul's son in the faith, his helper and the receiver of two letters.
+F: Name meaning | Greek for "honouring God" | h
+F: Family | Son of a believing Jewess, Eunice, and a Greek father; grandson of Lois | s
+F: Home | Lystra | i
+B: Taught the Scriptures from a child, he joined Paul, was sent to churches, and was charged at Ephesus to guard the doctrine and preach the word.
+V: 2 Timothy 1:5; 2 Timothy 3:15; Acts 19:22; 1 Corinthians 4:17; 1 Timothy 1:3; 2 Timothy 4:2
+G: Paul said he had no man likeminded.
+V: Philippians 2:19-22
+L: person:Paul|Silas; place:Ephesus|Lystra; term:Pastor, Inspiration
+
+@@ person | Luke | nt acts | Colossians 4:14 "Luke, the beloved physician"
+S: The physician and companion of Paul; the third Gospel and Acts bear his name.
+F: Occupation | Physician | s
+F: Family | Probably a Gentile, from the way Paul lists him | i
+B: He joined Paul at Troas, as the change to "we" shows, sailed with him to Rome and remained with him at the end.
+V: Acts 16:10; Acts 27:1; 2 Timothy 4:11; Luke 1:3-4; Acts 1:1
+R: Neither book names its writer; early witnesses give both to Luke.
+G: His careful history grounds faith in real events.
+V: Luke 1:4
+L: person:Paul; place:Troas|Rome; term:Inspiration
+
+@@ person | John Mark | nt acts | Acts 12:12 "whose surname was Mark"
+K: Mark, Marcus
+O: Mark
+S: A young helper who turned back, was later restored to usefulness, and whose name the second Gospel bears.
+F: Family | Son of Mary of Jerusalem; kin to Barnabas | s
+B: He went with Paul and Barnabas, left them in Pamphylia, sailed with Barnabas, and was afterwards called profitable by Paul. Peter calls him his son.
+V: Acts 13:13; Acts 15:37-39; 2 Timothy 4:11; 1 Peter 5:13; Philemon 1:24
+G: Failure in service need not be final.
+V: 2 Timothy 4:11
+L: person:Barnabas|Paul|Peter; place:Jerusalem|Cyprus; term:Restoration
+
+@@ person | Titus (companion of Paul) | nt acts | Titus 1:4-5 "Titus, mine own son"
+O: Titus
+S: A Gentile believer and trusted helper of Paul, sent to Corinth and left in Crete.
+F: Family | A Greek | s
+B: He went up to Jerusalem without being compelled to be circumcised, comforted Paul with news from Corinth, managed the collection and set the churches of Crete in order.
+V: Galatians 2:1-3; 2 Corinthians 7:6-7; 2 Corinthians 8:23; Titus 1:5
+R: He is not Titus the Roman general.
+G: His case showed that Gentiles are not put under the law.
+V: Galatians 2:3-5
+L: person:Paul|Titus (Roman general); place:Crete|Corinth; term:Elder, Grace
+
+@@ person | Ananias (of Damascus) | nt acts | Acts 9:10 "disciple at Damascus, named Ananias"
+O: Ananias
+S: The disciple sent to Saul to restore his sight and baptize him.
+F: Home | Damascus | s
+B: Though afraid, he went, called Saul brother and told him he was a chosen vessel.
+V: Acts 9:11-17; Acts 22:12-16
+G: An ordinary disciple was used at a great turning point.
+V: Acts 9:15
+L: person:Paul; place:Damascus; event:paul_saved
+
+@@ person | Ananias | nt acts | Acts 5:1 "a certain man named Ananias"
+N: Ananias (husband of Sapphira)
+S: The believer who lied about the price of his land and fell dead.
+F: Family | Husband of Sapphira | s
+B: He kept back part and laid the rest at the apostles' feet as though it were all. Peter said he had lied to the Holy Ghost and to God.
+V: Acts 5:2-5
+G: God is not mocked; the Holy Ghost is called God here.
+V: Acts 5:3-4; Acts 5:11
+L: person:Sapphira|Peter; place:Jerusalem; term:Holy Spirit
+
+@@ person | Sapphira | nt acts | Acts 5:1 "with Sapphira his wife"
+S: The wife of Ananias, who agreed in the deception and died the same day.
+B: Asked the price about three hours later, she repeated the lie and fell down.
+V: Acts 5:7-10
+G: Great fear came upon the church.
+V: Acts 5:11
+L: person:Ananias (husband of Sapphira)|Peter; place:Jerusalem
+
+@@ person | Cornelius (centurion) | nt acts | Acts 10:1-2 "Cornelius, a centurion"
+O: Cornelius
+S: A devout Roman officer, the first Gentile household to receive the gospel through Peter.
+F: Occupation | Centurion of the Italian band at Caesarea | s
+B: He prayed and gave alms, was told to send for Peter, heard of Christ, received the Holy Ghost and was baptized.
+V: Acts 10:3-6; Acts 10:43-48; Acts 11:14
+G: God granted repentance unto life to the Gentiles also. Good works had not saved him; he needed words whereby he should be saved.
+V: Acts 11:14; Acts 11:18; Acts 15:7-9
+L: person:Peter; place:Caesarea; term:Gentiles, Believer’s Baptism
+
+@@ person | Gamaliel | nt acts | Acts 5:34 "a Pharisee, named Gamaliel"
+S: A respected teacher of the law who counselled the council to let the apostles alone; Paul's teacher.
+F: Identity | Pharisee and doctor of the law | s
+B: He recalled earlier movements that came to nothing and advised caution.
+V: Acts 5:35-39; Acts 22:3
+H: Jewish writings honour him as a grandson of Hillel.
+G: His advice spared the apostles, but waiting to see is not believing.
+V: Acts 5:40
+L: person:Paul|Peter|Judas of Galilee; place:Jerusalem; term:Sanhedrin, Pharisees
+
+@@ person | Philip (the evangelist) | nt acts | Acts 21:8 "Philip the evangelist"
+O: Philip
+S: One of the seven, who preached in Samaria and led the Ethiopian to Christ.
+F: Family | Father of four daughters who prophesied | s
+F: Home | Caesarea | s
+B: He served the widows, preached Christ in Samaria, joined the chariot, preached Jesus from Isaiah and baptized the believing eunuch.
+V: Acts 6:5; Acts 8:5-8; Acts 8:29-38; Acts 21:9
+G: He shows personal witness and believer's baptism together.
+V: Acts 8:36-37
+L: person:Stephen; place:Samaria|Caesarea|Gaza; term:Evangelist, Believer’s Baptism
+
+@@ person | Dorcas | nt acts | Acts 9:36 "named Tabitha, which by interpretation is called Dorcas"
+K: Tabitha
+S: A disciple at Joppa full of good works, raised to life through Peter's prayer.
+F: Name meaning | Tabitha and Dorcas mean a gazelle | h
+F: Home | Joppa | s
+B: She made garments for widows, fell sick and died, and was raised.
+V: Acts 9:37; Acts 9:39-42
+G: Many believed in the Lord.
+V: Acts 9:42
+L: person:Peter; place:Joppa; term:Good Works
+
+@@ person | Lydia | nt acts | Acts 16:14 "a certain woman named Lydia"
+S: A seller of purple whose heart the Lord opened at Philippi.
+F: Home | Thyatira, living at Philippi | s
+F: Occupation | Seller of purple | s
+B: She heard Paul by the river, was baptized with her household and opened her house to the missionaries.
+V: Acts 16:13; Acts 16:15; Acts 16:40
+G: Her home became a meeting place for the first church in that part of Europe.
+V: Acts 16:40
+L: person:Paul|Silas; place:Philippi|Thyatira; term:Hospitality
+
+@@ person | Priscilla (wife of Aquila) | nt acts | Acts 18:2 "his wife Priscilla"
+O: Priscilla
+K: Prisca
+S: A tentmaker who with her husband helped Paul and taught Apollos.
+F: Family | Wife of Aquila | s
+F: Occupation | Tentmaker | s
+B: Driven from Rome, they received Paul at Corinth, went with him to Ephesus, expounded the way of God to Apollos and had a church in their house.
+V: Acts 18:3; Acts 18:18; Acts 18:26; Romans 16:3-5; 2 Timothy 4:19 "Prisca"
+G: Husband and wife served together.
+V: Romans 16:4
+L: person:Aquila|Paul|Apollos; place:Corinth|Ephesus|Rome; term:Local Church
+
+@@ person | Aquila | nt acts | Acts 18:2 "a certain Jew named Aquila"
+S: A Jewish believer born in Pontus, husband of Priscilla and fellow worker with Paul.
+F: Name meaning | Latin for "eagle" | h
+F: Home | Born in Pontus | s
+B: He made tents with Paul and laboured in Corinth, Ephesus and Rome.
+V: Acts 18:2-3; 1 Corinthians 16:19
+G: A trade and a home were used for the gospel.
+V: Acts 18:26
+L: person:Priscilla (wife of Aquila)|Paul; place:Pontus|Corinth|Ephesus
+
+@@ person | Apollos | nt acts | Acts 18:24 "named Apollos"
+S: An eloquent Jew of Alexandria, mighty in the Scriptures, who was taught more perfectly and preached Christ.
+F: Home | Alexandria | s
+B: He knew only John's baptism, was instructed by Aquila and Priscilla, helped believers in Achaia and laboured at Corinth.
+V: Acts 18:25-28; 1 Corinthians 3:5-6
+G: I have planted, Apollos watered; but God gave the increase.
+V: 1 Corinthians 3:6
+L: person:Priscilla (wife of Aquila)|Aquila|Paul; place:Alexandria|Ephesus|Corinth
+
+@@ person | Philemon | nt acts | Philemon 1:1 "Philemon our dearly beloved"
+S: A believer to whom Paul wrote on behalf of a runaway servant.
+F: Home | Evidently Colossae | i
+B: A church met in his house; Paul asked him to receive Onesimus as a brother.
+V: Philemon 1:2; Philemon 1:10-17
+G: Paul's offer to pay is often used to illustrate imputation.
+V: Philemon 1:18
+L: person:Onesimus|Paul; place:Colossae; term:Forgiveness, Imputation
+
+@@ person | Onesimus | nt acts | Philemon 1:10 "my son Onesimus"
+S: A servant who fled, was saved through Paul and was sent back as a brother.
+F: Name meaning | Greek for "profitable" | h
+B: Once unprofitable, now profitable, he returned with Tychicus.
+V: Philemon 1:11; Philemon 1:16; Colossians 4:9
+G: The gospel changes a person and a relationship.
+V: Philemon 1:16
+L: person:Philemon|Tychicus|Paul; place:Colossae|Rome
+
+@@ person | Phebe | nt acts | Romans 16:1 "Phebe our sister"
+S: A servant of the church at Cenchrea, commended by Paul to the believers at Rome.
+F: Home | Cenchrea, the port of Corinth | s
+B: Paul asked them to receive and help her, for she had been a succourer of many, and of himself.
+V: Romans 16:2
+G: Faithful service by women is honoured in the New Testament.
+V: Philippians 4:3
+L: person:Paul; place:Cenchrea|Rome; term:Deacon
+
+@@ person | Felix | nt acts | Acts 24:25 "Felix trembled"
+S: The Roman governor who heard Paul, trembled and put off his decision.
+F: Period | Procurator about AD 52 to 59 | h
+F: Family | Married to Drusilla, a Jewess | s
+B: He received Paul at Caesarea, heard of righteousness, temperance and judgment, hoped for money and left him bound.
+V: Acts 23:24; Acts 24:22-27
+G: A convenient season put off may never come.
+V: 2 Corinthians 6:2
+L: person:Paul|Festus; place:Caesarea; term:Conviction
+
+@@ person | Festus | nt acts | Acts 24:27 "Porcius Festus"
+S: The governor who succeeded Felix and sent Paul to Caesar.
+F: Period | Procurator about AD 59 to 62 | h
+B: He heard Paul, who appealed to Caesar, brought him before Agrippa and cried that much learning had made him mad.
+V: Acts 25:11-12; Acts 26:24-25
+G: Paul answered that he spoke words of truth and soberness.
+V: Acts 26:25
+L: person:Paul|Felix|Agrippa II; place:Caesarea
+
+@@ person | Agrippa II | nt acts | Acts 26:28 "Then Agrippa said"
+S: The king before whom Paul made his defence.
+F: Family | Son of Herod Agrippa I; brother of Bernice and Drusilla | h
+F: Period | Ruled from about AD 50; died about AD 100 | u
+B: He heard Paul's account of his conversion and said, Almost thou persuadest me to be a Christian.
+V: Acts 25:13; Acts 26:1-3; Acts 26:27-29
+G: Almost persuaded is still not saved.
+V: Acts 26:29
+L: person:Paul|Festus|Herod Agrippa I; place:Caesarea
+
+@@ person | Gallio | nt acts | Acts 18:12 "when Gallio was the deputy of Achaia"
+S: The proconsul at Corinth who refused to judge a dispute about the Jewish law.
+F: Family | Brother of the philosopher Seneca | h
+F: Period | Proconsul about AD 51 to 52 | h
+B: He drove the accusers from the judgment seat.
+V: Acts 18:14-17
+A: An inscription found at Delphi names him as proconsul and is a key point for dating Paul's journeys.
+G: His ruling left the preaching free for a time.
+V: Acts 18:9-11
+L: person:Paul; place:Corinth|Achaia
+
+@@ person | Agabus | nt acts | Acts 21:10 "named Agabus"
+S: A prophet from Judaea who foretold a famine and Paul's arrest.
+B: His word of a great dearth came to pass under Claudius; later he bound himself with Paul's girdle as a sign.
+V: Acts 11:27-28; Acts 21:11
+G: A true prophet's word comes to pass.
+V: Deuteronomy 18:22
+L: person:Paul; place:Antioch|Caesarea; term:Prophet
+
+@@ person | Epaphroditus | nt acts | Philippians 2:25 "Epaphroditus, my brother"
+S: The messenger of the Philippians who nearly died serving Paul.
+F: Home | Philippi | i
+B: He brought their gift, fell sick nigh unto death and was sent home with the letter.
+V: Philippians 2:26-30; Philippians 4:18
+G: Hold such in reputation.
+V: Philippians 2:29
+L: person:Paul; place:Philippi|Rome
+
+@@ person | Tychicus | nt acts | Ephesians 6:21 "Tychicus, a beloved brother"
+S: A faithful companion who carried Paul's letters.
+F: Home | Of the province of Asia | s
+B: He travelled with Paul, took letters to Ephesus and Colossae and was sent to Ephesus again.
+V: Acts 20:4; Colossians 4:7-8; 2 Timothy 4:12; Titus 3:12
+G: Much of the New Testament travelled in faithful hands.
+V: 1 Corinthians 4:2
+L: person:Paul|Onesimus; place:Ephesus|Colossae

@@ -583,3 +583,109 @@ Gabriel|Luke 1:13
 Gabriel|Revelation 22:8-9
 Michael|Ephesians 6:12
 Michael|Hebrews 1:6
+Elisabeth|Luke 1:60
+Elisabeth|Luke 1:43
+Zacharias|Luke 1:20
+Zacharias|Luke 1:63-64
+Zacharias|Luke 1:76-79
+Zacharias|Luke 1:72-73
+Simeon|Luke 2:26
+Simeon|Luke 2:28-32
+Simeon|Luke 2:32
+Anna|Luke 2:37-38
+Anna|Luke 2:38
+Andrew|John 1:41
+Bartholomew|John 1:47-49
+Bartholomew|John 21:2
+Bartholomew|John 1:49
+Matthew|Mark 2:14-15
+Matthew|Luke 5:27-29
+Matthew|Matthew 9:13
+Thomas|John 20:25
+James (son of Alphaeus)|Hebrews 6:10
+Thaddaeus|John 14:22-23
+Thaddaeus|John 14:23
+Simon the Zealot|Galatians 3:28
+Judas Iscariot|John 12:6
+Judas Iscariot|Matthew 26:48-49
+Judas Iscariot|Acts 1:18
+Judas Iscariot|John 13:10-11
+Judas Iscariot|John 17:12
+Matthias|Acts 1:21-22
+Matthias|Acts 2:14
+Nicodemus|John 3:3
+Nicodemus|John 3:16
+Nicodemus|John 3:5-7
+Lazarus|John 11:35
+Lazarus|John 11:44-45
+Lazarus|John 11:25-26
+Martha|John 11:27
+Mary of Bethany|Matthew 26:12-13
+Zacchaeus|Luke 19:4
+Zacchaeus|Luke 19:9-10
+Bartimaeus|Mark 10:47-48
+Bartimaeus|Mark 10:50-52
+Bartimaeus|Mark 10:52
+Joseph of Arimathaea|Isaiah 53:9
+Caiaphas|Matthew 26:65
+Caiaphas|John 11:51
+Annas|Matthew 23:13
+Herod Antipas|Matthew 14:10
+Herod Antipas|Luke 13:32
+Barabbas|1 Peter 3:18
+Cleopas|Luke 24:13
+Cleopas|Luke 24:27
+Cleopas|Luke 24:30-32
+James (brother of the Lord)|John 7:5
+James (brother of the Lord)|Acts 1:14
+James (brother of the Lord)|James 2:17
+Jude|Jude 1:3-4
+Jude|Jude 1:24
+Jude|Jude 1:3
+Barnabas|Acts 4:37
+Barnabas|Acts 11:24
+Silas|Acts 16:37
+Silas|Acts 16:30-31
+Timothy|2 Timothy 1:5
+Timothy|2 Timothy 3:15
+Timothy|1 Timothy 1:3
+Timothy|2 Timothy 4:2
+Luke|Acts 16:10
+Luke|Acts 27:1
+Luke|Luke 1:3-4
+Luke|Acts 1:1
+Luke|Luke 1:4
+Titus (companion of Paul)|Titus 1:5
+Ananias (of Damascus)|Acts 9:15
+Ananias|Acts 5:11
+Sapphira|Acts 5:7-10
+Sapphira|Acts 5:11
+Cornelius (centurion)|Acts 10:43-48
+Cornelius (centurion)|Acts 11:14
+Cornelius (centurion)|Acts 11:18
+Cornelius (centurion)|Acts 15:7-9
+Gamaliel|Acts 5:35-39
+Gamaliel|Acts 5:40
+Philip (the evangelist)|Acts 21:9
+Dorcas|Acts 9:37
+Dorcas|Acts 9:42
+Lydia|Acts 16:13
+Lydia|Acts 16:15
+Priscilla (wife of Aquila)|Acts 18:3
+Priscilla (wife of Aquila)|Romans 16:4
+Apollos|Acts 18:25-28
+Philemon|Philemon 1:2
+Philemon|Philemon 1:10-17
+Philemon|Philemon 1:18
+Onesimus|Philemon 1:11
+Onesimus|Philemon 1:16
+Phebe|Romans 16:2
+Phebe|Philippians 4:3
+Felix|2 Corinthians 6:2
+Agrippa II|Acts 26:29
+Gallio|Acts 18:9-11
+Agabus|Acts 21:11
+Agabus|Deuteronomy 18:22
+Epaphroditus|Philippians 2:26-30
+Epaphroditus|Philippians 2:29
+Tychicus|1 Corinthians 4:2

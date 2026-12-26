@@ -218,7 +218,7 @@ def verses(ref, books, source=bible):
 
 
 def plain(text):
-    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', text.lower().replace('’', '').replace("'", '')).split())
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', text.lower().replace('æ', 'ae').replace('œ', 'oe').replace('’', '').replace("'", '')).split())
 
 
 # ---------- the compact batch files ----------
