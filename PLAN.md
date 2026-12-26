@@ -1,7 +1,11 @@
 # Faster browser tests (2026-12-26)
 
-Branch `claude/faster-browser-tests`, with main up to pull request 13. Approved by the owner; to merge once the final
-checks pass. Tests, documents, one workflow and `.gitattributes` only: no app file, no version change.
+Approved by the owner and merged into main on 2026-12-26 (`4b062d5`, same content as the tested `6854e57`). Tests,
+documents, one workflow and `.gitattributes` only: no app file, no version change.
+- Checks on `6854e57`: Linux Full Regression 47 of 48, then 48 of 48 (the first failure: issue #14, the Updating
+  screen). Windows Full Regression 47 of 48, then 48 of 48 (the failure: issue #15, the search page); Windows Quick
+  5 of 5 and Targeted `updates` 4 of 4 both times. Both faults are older app faults, so those two tests can still fail
+  now and then until they are fixed.
 - Three levels in [TESTING.md](TESTING.md): `node tests/run.mjs quick`, `targeted`, `full`. Four browser tests at a
   time; the two speed tests alone. Before: 34 min 53 s for the browser tests one at a time.
 - The long Timeline ending test is now four tests. Every check the old one made is still made (1,780 recorded in both);
@@ -13,7 +17,8 @@ checks pass. Tests, documents, one workflow and `.gitattributes` only: no app fi
   endings, so two database tests failed (`.gitattributes`); one test needs the Python package `pypdf`; and
   `fot-display-verify` assumed animations are on. Not tried on the owner's own computer.
 - Kept as separate issues, app not changed: Gospel Chronology test hang (#10), Timeline page error when leaving while it
-  moves (#11), hymn JSON exported but never imported (#12).
+  moves (#11), hymn JSON exported but never imported (#12), Updating screen after a failed install (#14), search page
+  error after choosing a Testament (#15).
 
 # Quality and anti-AI-slop acceptance gate — documentation review (2026-12-26)
 

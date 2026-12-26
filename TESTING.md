@@ -56,6 +56,7 @@ Measured on 2026-12-26 on a 4-core Linux computer. A slower computer takes longe
 | Quick Check | 1 min 26 s |
 | Targeted Check, Print Studio | 2 min 30 s |
 | Targeted Check, Hymnal | 54 s |
+| GitHub's Windows machine: Quick / Targeted `updates` / Full | 4 min 28 s / 13 min 35 s / 20 min 52 s |
 
 ## Other choices
 
