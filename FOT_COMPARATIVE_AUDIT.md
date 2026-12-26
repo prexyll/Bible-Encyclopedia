@@ -1,5 +1,7 @@
 # Comparative Religion and Doctrinal Studies: audit (baseline v227)
 
+**Status:** the owner approved publication on 2026-12-26. The work is published in v230. The open points in sections 9 and 10 remain open; unconfirmed claims stay labelled in the app. "Review branch" below means the work before it was merged.
+
 For owner review. No existing study text was rewritten. This report describes v227 as it was; the additions on the review branch (v228) are in sections 6 and 7.
 
 ## 1. Short answer
@@ -300,7 +302,7 @@ python fot_updates.py --master ../work/v40.sqlite --output ../work/v41.sqlite
 python fot_updates.py --master ../work/v41.sqlite --output ../work/v42.sqlite
 ```
 
-## 10. The five-part comparisons for the other studies (v229)
+## 10. The five-part comparisons for the other studies (v230)
 
 43 comparisons were added to the studies, besides the 21 Roman Catholic ones. No existing lesson, reference or ID was removed.
 
