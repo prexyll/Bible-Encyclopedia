@@ -35,6 +35,18 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
 - Lessons live in db/lessons.txt (format at its top); tools/build-data.py makes data/lessons.js and checks every verse. Write lessons in our own words: never copy a book's text, titles or numbering.
 - Never put private lesson-folder links in the repo.
 
+## Testing (permanent, for every Claude and Codex session; owner approved, 2026-12-26; read TESTING.md)
+- Routine development: `node tests/run.mjs quick`.
+- Changing a feature: `node tests/run.mjs targeted` (it reads what changed), or name it: `node tests/run.mjs targeted print`.
+- Before a major release: `node tests/run.mjs full`.
+- Before releasing any new version number: `node tests/run.mjs targeted updates` (automatic updates and offline use).
+- Run tests through `tests/run.mjs`. It runs the two speed tests alone and keeps the log and screenshots of every
+  failure in `work/test-results/failures/`.
+- Never skip, loosen or delete a test or a check to finish. A test that fails only sometimes is a fault: keep its
+  folder, look into it and tell the owner.
+- A new browser test goes into a feature in `tests/test-areas.mjs`.
+- The owner works on Windows: keep the three commands working there (TESTING.md, "On Windows").
+
 ## Doctrine (permanent, for every lesson, theology entry and explanation)
 - Teaching identity: "Biblical Truth — Rightly Divided" (2 Timothy 2:15). Bible-believing; the Bible is the final authority for faith, doctrine and practice.
 - Use that label wherever the app presents its own view (owner, 2026-12-22). Do not use a denominational name as the label or as proof. Keep real Baptist history, churches, people, quotations and citations as they are.
@@ -63,7 +75,7 @@ Every time users open Foundation of Truth with an internet connection, the app c
 - The only ordinary messages: “Updating Foundation of Truth. Please wait…” and “Foundation of Truth is up to date.”
 - Saved settings, schedules, church details, hymns and media stay. Offline use keeps working; a failed update keeps the last working version and is tried again.
 - Never interrupt teaching, a presentation, Bible reading or printing: the update then waits for a safe moment (SPEED.md, "How updates reach a phone or computer"). New pages or players with work a reload would lose must be added to `presenting()` or `reading()` in `js/main.js`.
-- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/update-browser.mjs` (it needs the full git history).
+- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/run.mjs targeted updates` (it needs the full git history).
 - That test starts from released versions (`RELEASED`). When making the release after v239, add `v239: 'd2b9ba4'` there.
 - After publishing, open the live site on a device that had the previous version and see that it updates by itself.
 
@@ -71,7 +83,7 @@ Every time users open Foundation of Truth with an internet connection, the app c
 - The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.
 - New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
 - Content per Bible book goes in one file per book, loaded only when that book opens.
-- Raising the version number is what sends an update to phones. The app then refreshes itself. Before release, run `node tests/update-browser.mjs`.
+- Raising the version number is what sends an update to phones. The app then refreshes itself. Before release, run `node tests/run.mjs targeted updates`.
 
 ## Foundation of Truth migration (owner-approved identity)
 - Read FOT_ROADMAP.md, FOT_ARCHITECTURE_STUDY.md and FOT_SQLITE_MIGRATION.md before architecture work; historical claims may be superseded by newer records.

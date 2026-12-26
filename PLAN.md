@@ -1,3 +1,20 @@
+# Faster browser tests (2026-12-26)
+
+Branch `claude/faster-browser-tests`, with main up to pull request 13. Approved by the owner; to merge once the final
+checks pass. Tests, documents, one workflow and `.gitattributes` only: no app file, no version change.
+- Three levels in [TESTING.md](TESTING.md): `node tests/run.mjs quick`, `targeted`, `full`. Four browser tests at a
+  time; the two speed tests alone. Before: 34 min 53 s for the browser tests one at a time.
+- The long Timeline ending test is now four tests. Every check the old one made is still made (1,780 recorded in both);
+  only the "no page errors" check now runs once in each file.
+- The prophecy lines test never zoomed: it looked for a button that does not exist and ignored the 30-second wait.
+  It now zooms with `#zi` and fails when zoom or drag is broken. It takes 58 s instead of 506 s.
+- A failed browser test keeps its log and screenshots in `work/test-results/failures/`.
+- Windows (GitHub's Windows machine, "Tests on Windows"): the first run passed 46 of 48. Fixed: Git there changed line
+  endings, so two database tests failed (`.gitattributes`); one test needs the Python package `pypdf`; and
+  `fot-display-verify` assumed animations are on. Not tried on the owner's own computer.
+- Kept as separate issues, app not changed: Gospel Chronology test hang (#10), Timeline page error when leaving while it
+  moves (#11), hymn JSON exported but never imported (#12).
+
 # Quality and anti-AI-slop acceptance gate — documentation review (2026-12-26)
 
 The owner requested a permanent quality standard for Foundation of Truth. See [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md); AGENTS.md requires it before development or content work. Its purpose is to verify the real outcome, Biblical accuracy, integration, regression and visual evidence, not to add new features. No runtime, data, version or existing lesson change; documentation-only review. Do not merge or deploy without explicit owner approval.

@@ -54,5 +54,16 @@ export async function launch({ width = 1366, height = 768 } = {}) {
   }
   const targets = async () => (await send('Target.getTargets')).targetInfos.filter(t => t.type === 'page');
   const first = await page((await targets())[0].targetId);
-  return { page: first, attach: page, targets, errors, sleep, async close() { try { await send('Browser.close'); } catch {} child.kill(); await sleep(500); try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} } };
+  // tests/run.mjs sets these up (capture-on-failure.mjs): a picture of each open page, kept only if the test fails.
+  const capture = async () => {
+    for (const t of await targets()) {
+      try {
+        const { sessionId } = await send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
+        const shot = await Promise.race([send('Page.captureScreenshot', { format: 'png' }, sessionId), sleep(3000).then(() => null)]);
+        if (shot) globalThis.keepShot(Buffer.from(shot.data, 'base64'), t.url);
+      } catch { /* the page is already gone */ }
+    }
+  };
+  globalThis.failureCaptures?.add(capture);
+  return { page: first, attach: page, targets, errors, sleep, async close() { if (globalThis.keepShot) { await capture().catch(() => {}); globalThis.failureCaptures.delete(capture); } try { await send('Browser.close'); } catch {} child.kill(); await sleep(500); try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} } };
 }

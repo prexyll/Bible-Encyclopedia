@@ -17,6 +17,9 @@ const HELPERS = `
   1`;
 const browser = await launch({ width: 1366, height: 700 });
 const page = browser.page;
+// The checks below expect the blinking LIVE dot. A computer with animations turned off (Windows Server, or a person's
+// own setting) stops it, as the app should, so ask for motion here. The reduced-motion case is checked further down.
+await page.prefer('prefers-reduced-motion', 'no-preference');
 try {
   const run = code => page.eval(`(async()=>{${code}})()`);
   await page.goto('#/control'); await page.eval(HELPERS); await run(`await until(() => q('#view .fot-cc'))`);

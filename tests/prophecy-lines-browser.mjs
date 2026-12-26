@@ -22,9 +22,16 @@ try{for(const [name,width,height] of [['desktop',1440,900],['portrait',390,844],
   assert.equal(await page.evaluate(()=>location.hash),'#/time','a tap opens the panel, not the drawing page');assert.ok(await page.locator('#panel h2').isVisible());
   await clear('selected');assert.ok(await page.locator('#chart .guide').count());await shot('selected');
   await page.locator('#pclose').click();
-  // Zoom in, then pan.
-  const chart=await page.locator('#rows').boundingBox();await page.getByRole('button',{name:'+',exact:true}).or(page.locator('[data-zoom="1"]')).first().click().catch(()=>{});await page.waitForTimeout(700);
-  if(name==='desktop'){await page.mouse.move(chart.x+700,chart.y+300);await page.mouse.down();await page.mouse.move(chart.x+400,chart.y+300,{steps:6});await page.mouse.up();await page.waitForTimeout(900);}
+  // Zoom in, then pan, and prove that both happened: the chart's own zoom and place must change, and the lines be redrawn.
+  // (Line widths will not do: a line that runs off the screen is drawn clipped at its edge.)
+  const chart=await page.locator('#rows').boundingBox();
+  const view=()=>page.evaluate(()=>({k:TL.k,x:TL.x,lines:[...document.querySelectorAll('#chart .arc .hit')].map(p=>p.getAttribute('d')).join()}));
+  const before=await view();await page.locator('#zi').click();await page.waitForTimeout(700);
+  const zoomed=await view();assert.ok(zoomed.k/before.k>1.75,`${theme} ${name}: zoom in did not zoom (${before.k} to ${zoomed.k})`);
+  assert.notEqual(zoomed.lines,before.lines,`${theme} ${name}: zoom in redrew no line`);
+  if(name==='desktop'){await page.mouse.move(chart.x+700,chart.y+300);await page.mouse.down();await page.mouse.move(chart.x+400,chart.y+300,{steps:6});await page.mouse.up();await page.waitForTimeout(900);
+    const moved=await view(),px=(moved.x-zoomed.x)*moved.k;assert.ok(px>250,`${theme} ${name}: the drag did not move the chart (${Math.round(px)} of 300 pixels)`);
+    assert.notEqual(moved.lines,zoomed.lines,`${theme} ${name}: the drag redrew no line`);}
   await clear('zoomed and moved');await shot('zoom');
   // End Times chart
   await page.goto(base+'#/end');const end=page.locator('.escroll');await end.waitFor();await end.scrollIntoViewIfNeeded();await end.evaluate(x=>x.scrollTo(1150,0));await page.waitForTimeout(500);
