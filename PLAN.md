@@ -19,6 +19,8 @@ closing words in principle and asked for final changes. Approved and merged to m
 - Release checks on the merged code: 267 JavaScript, 107 Python and all 42 browser tests pass. Offline: after the update
   from v236, 240 tracts in three languages were made and three PDFs printed with no internet; saved church details,
   settings, schedules and media stayed.
+- Published: main `b6e635a`, GitHub Pages deployment succeeded on 2026-12-26. Live check: every published file is the
+  same as in main; the site shows v238; 180 tract versions were made and all three languages printed with the network cut.
 - Test fixes merged with it (`claude/fix-stale-browser-tests`): old expectations only. The prophecy charts and the
   hymnal are not changed.
 - Open: no screen imports a plain hymn JSON, so a file made by "Export hymn JSON" cannot be read back (import was
