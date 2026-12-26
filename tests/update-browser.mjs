@@ -288,10 +288,13 @@ try {
 
   // ---------- 4. Opening when the update cannot be had ----------
   // The device has this release; a newer one is published while the app is closed.
+  // Each case gets its own Chrome profile. A short folder name: with the case's title in it, Chrome's own files passed
+  // Windows' 260-character limit and the app could not save itself.
+  let cases = 0;
   const closedThenPublished = async (name, publishWith, body, prepare) => {
     step(name);
     net.dir = now; net.down = false; net.delay = null; net.stale = null; net.hold = null;
-    const profile = name.replace(/\W+/g, '-');
+    const profile = 'closed-' + ++cases;
     let context = await launch(profile), page = await open(context);
     await context.close();
     publishWith();
