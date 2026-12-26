@@ -105,7 +105,7 @@ const PresentationSlides = (() => {
 const Presentation = (() => {
   let root, paper, label, slides=[], whole=[], measured='', resized=0, index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
-  const isLesson=()=>/^#\/study\/(gospel-roads\/three-standards$|(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation))?$))\/)/.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews)$)[^/]+/.test(location.hash);
+  const isLesson=()=>/^#\/study\/(gospel-roads\/three-standards$|(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation))?$))\/)/.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews|roman-catholicism)$)[^/]+/.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
   const visible=()=>root&&!root.hidden;
   const textOnly=el=>el.textContent.replace(/\s+/g,' ').trim();
@@ -145,6 +145,7 @@ const Presentation = (() => {
         event=named?heading:'';
         if(heading)result.push({...PresentationSlides.opening('section',heading,source()),...(lines.length?{lines}:{})});
       }else if(el.matches('.lpt')){
+        const from=result.length;
         const h=textOnly(el.querySelector('h2,h3')||el);
         if(h){heading=h;result.push(PresentationSlides.opening('section',h,source()));}
         for(const p of el.querySelectorAll(':scope > p'))emit(heading,textOnly(p));
@@ -155,6 +156,8 @@ const Presentation = (() => {
           await scripture(row);
         }
         for(const quote of el.querySelectorAll('.quote'))await scripture(quote);
+        // A doctrinal comparison names its part on every slide, so a projected verse is never mistaken for the other side.
+        if(el.dataset.part)for(let i=from;i<result.length;i++)result[i]={...result[i],event:el.dataset.part};
       }else if(el.matches('.wcard')){
         const word=el.querySelector('.orig')?.textContent?.trim()||'Original-language word';
         const strong=el.querySelector('a[href^="#/words/"]')?.textContent?.trim()||'';

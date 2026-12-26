@@ -49,11 +49,17 @@ const FOTContent = (() => {
         ...r.x.map(x => ({ heading: 'Common misunderstanding', text: 'Wrong: ' + x[0] + '\nThe Bible: ' + x[1], refs: x[2] })),
         { heading: 'Practical application', text: r.app, refs: [] }, { heading: 'Conclusion', text: r.end, refs: [] }].filter(s => s.text),
     }));
+    // A doctrinal comparison keeps the name of its part in every heading.
+    const PARTS = { teaching: 'Doctrine Being Taught', used: 'Scripture Used to Support the Doctrine', clarifies: 'Scripture That Clarifies the Doctrine', divide: 'Rightly Dividing Scripture', conclusion: 'Biblical Conclusion' };
+    const compared = d => d.parts.map(p => ({ heading: PARTS[p.part] + ': ' + p.heading, text: p.body, refs: p.refs || [] }));
     for (const s of typeof FOT_COMPARATIVE !== 'undefined' ? FOT_COMPARATIVE.studies : []) add('Comparative Religion', 'comparative:' + s.slug, s.title, () => ({
       title: s.title,
       sections: [{ heading: 'Summary', text: s.summary, refs: [] }, ...s.points.map(p => ({ heading: p.heading, text: p.body, refs: p.refs || [] })),
-        ...s.comparison.map((c, i) => ({ heading: 'Comparison ' + (i + 1), text: 'Their teaching: ' + c.teaching + '\nBible position: ' + c.position, refs: c.refs || [] }))],
+        ...s.comparison.map((c, i) => ({ heading: 'Comparison ' + (i + 1), text: 'Their teaching: ' + c.teaching + '\nBible position: ' + c.position, refs: c.refs || [] })),
+        ...(s.doctrines || []).flatMap(compared)],
     }));
+    for (const t of typeof FOT_COMPARATIVE !== 'undefined' ? FOT_COMPARATIVE.traditions || [] : []) for (const d of t.doctrines)
+      add('Comparative Religion', `comparative:${t.slug}--${d.slug}`, `${t.name}: ${d.title}`, () => ({ title: `${t.name}: ${d.title}`, sections: compared(d) }));
     for (const s of typeof RELATED_STUDIES !== 'undefined' ? RELATED_STUDIES : []) add('Related studies', 'study:' + s.id, s.t, () => ({ title: s.t, sections: studySections(s) }));
     const five = typeof FOT_GOSPEL_FIVE_THINGS !== 'undefined' ? FOT_GOSPEL_FIVE_THINGS : null;
     const titled = list => (list || []).map(x => ({ heading: x.title, text: x.explanation, refs: split(x.refs) }));

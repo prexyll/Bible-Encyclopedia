@@ -1,0 +1,16 @@
+{
+ "js/presentation.js": [
+  [
+   "worldviews|roman-catholicism)$",
+   "worldviews)$"
+  ],
+  [
+   "        const from=result.length;\n",
+   ""
+  ],
+  [
+   "        // A doctrinal comparison names its part on every slide, so a projected verse is never mistaken for the other side.\n        if(el.dataset.part)for(let i=from;i<result.length;i++)result[i]={...result[i],event:el.dataset.part};\n",
+   ""
+  ]
+ ]
+}

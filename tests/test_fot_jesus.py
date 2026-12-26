@@ -31,7 +31,9 @@ class JesusSteps(unittest.TestCase):
             fot_master.require_current(38, ROOT)
         with self.assertRaisesRegex(ValueError, 'data/visuals.js'):
             fot_master.require_current(39, ROOT)
-        fot_master.require_current(40, ROOT)
+        with self.assertRaisesRegex(ValueError, 'data/comparative-studies.js'):
+            fot_master.require_current(40, ROOT)
+        fot_master.require_current(41, ROOT)
 
     def test_v37_marks_every_parallel_heading_and_exports_the_app_file(self):
         db = sqlite3.connect(':memory:')

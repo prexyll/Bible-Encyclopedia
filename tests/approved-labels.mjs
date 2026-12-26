@@ -33,13 +33,20 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
+// v228 (waiting for owner approval): the doctrinal comparisons. Presentation names the part of a comparison on each of
+// its slides and treats the list of Roman Catholic subjects as a list, not a lesson. Put those lines back.
+const V228 = JSON.parse(fs.readFileSync(new URL('./approved-v228.json', import.meta.url), 'utf8'));
+export const beforeV228 = (file, source) => (V228[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v228 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 // v227 (waiting for owner approval): the Timeline's picture line has Satan's release, the final Gog and Magog rebellion
 // and the Great White Throne between the Millennium and Eternity. Put the v225 lines back; all else must match.
 const V227 = JSON.parse(fs.readFileSync(new URL('./approved-v227.json', import.meta.url), 'utf8'));
 export const beforeV227 = (file, source) => (V227[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v227 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV228(file, source));
 // v225 (waiting for owner approval): the End Times charts show Satan's release and the final Gog and Magog rebellion
 // after the 1,000 years (Revelation 20:7-10), and lesson 44, theology 212 and the Gog prophecy keep Ezekiel 38-39 apart
 // from it. Put the v224 lines and words back; everything else must match.

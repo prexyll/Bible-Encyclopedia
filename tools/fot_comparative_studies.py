@@ -7,6 +7,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse, hashlib, json, os, re, shutil, sqlite3, tempfile
+import fot_doctrine
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / 'fot_comparative_schema_v13.sql'
@@ -60,7 +61,10 @@ def check_quotations(db):
     books['Psalm'] = books['Psalms']
     pattern = re.compile(r'“([^”]+)”(?: \(((?:[1-3] )?[A-Z][a-z]+) (\d+):(\d+)\))?')
     total = 0
-    for ident, body in db.execute('SELECT id,body FROM comparative_point UNION ALL SELECT -id,teaching||char(10)||position FROM comparative_comparison'):
+    texts = 'SELECT id,body FROM comparative_point UNION ALL SELECT -id,teaching||char(10)||position FROM comparative_comparison'
+    if has_table(db, 'comparative_doctrine_part'):
+        texts += " UNION ALL SELECT 'doctrine '||doctrine_id||'.'||ordinal,body FROM comparative_doctrine_part"
+    for ident, body in db.execute(texts):
         for words, book, chapter, verse in pattern.findall(body):
             require(book in books, f'Quotation has no KJV reference: {ident}: {words}')
             row = db.execute("SELECT text FROM verse_text WHERE edition_id='KJV' AND book_id=? AND chapter=? AND verse=?",
@@ -109,9 +113,11 @@ def validate(db):
             require(contiguous(rows) and len(rows) >= minimum, f'Incomplete {table}: {slug}')
         require(db.execute("SELECT count(*) FROM comparative_source WHERE study_id=? AND kind IN ('primary','official')", (ident,)).fetchone()[0] >= 1,
                 f'No primary or official source: {slug}')
-        unused = db.execute('''SELECT ordinal FROM comparative_source s WHERE study_id=? AND NOT EXISTS(SELECT 1 FROM comparative_point_source p
-            WHERE p.study_id=s.study_id AND p.source_ordinal=s.ordinal) AND NOT EXISTS(SELECT 1 FROM comparative_comparison_source c
-            WHERE c.study_id=s.study_id AND c.source_ordinal=s.ordinal)''', (ident,)).fetchall()
+        unused = db.execute('SELECT ordinal FROM comparative_source s WHERE study_id=? AND ' + ' AND '.join(
+            f'NOT EXISTS(SELECT 1 FROM {t} c WHERE c.study_id=s.study_id AND c.source_ordinal=s.ordinal)'
+            for t in ('comparative_point_source', 'comparative_comparison_source'))
+            + (' AND NOT EXISTS(SELECT 1 FROM comparative_doctrine_source c JOIN comparative_doctrine d ON d.id=c.doctrine_id '
+               'WHERE d.study_id=s.study_id AND c.source_ordinal=s.ordinal)' if has_table(db, 'comparative_doctrine') else ''), (ident,)).fetchall()
         require(not unused, f'Source listed but never cited: {slug}: {unused}')
         require(db.execute('''SELECT 1 FROM (SELECT r.* FROM comparative_point_reference r JOIN comparative_point p ON p.id=r.point_id WHERE p.study_id=?1
             UNION ALL SELECT r.* FROM comparative_comparison_reference r JOIN comparative_comparison c ON c.id=r.comparison_id WHERE c.study_id=?1)
@@ -134,6 +140,8 @@ def validate(db):
         for ident, in db.execute('SELECT id FROM comparative_point WHERE study_id IS NULL AND section=?', (section,)).fetchall():
             found.update(reference_labels(db, 'comparative_point_reference', 'point_id', ident))
         require(set(refs) <= found, f'Required shared Scripture missing in section {section}: {sorted(set(refs)-found)}')
+    if has_table(db, 'comparative_doctrine'):
+        fot_doctrine.validate(db)
     if has_table(db, 'verse_text'):
         check_quotations(db)
     if has_table(db, 'dataset_record'):
@@ -170,9 +178,16 @@ def render(db):
             'sources': [dict(kind=k, title=t, publisher=p, published=y, url=u, **({'check': checks[ident, o]} if checks else {})) for o, k, t, p, y, u in db.execute(
                 'SELECT ordinal,kind,title,publisher,published,url FROM comparative_source WHERE study_id=? ORDER BY ordinal', (ident,))],
             'links': [dict(kind=k, target=t, label=l) for k, t, l in db.execute('SELECT kind,target,label FROM comparative_link WHERE study_id=? ORDER BY ordinal', (ident,))]})
+        doctrines = fot_doctrine.render(db, ident, reference_labels) if has_table(db, 'comparative_doctrine') else []
+        if doctrines:  # only the studies that have a comparison carry the key; the others are exported as before
+            data['studies'][-1]['doctrines'] = doctrines
+    traditions = fot_doctrine.traditions(db, reference_labels) if has_table(db, 'comparative_doctrine') else []
+    if traditions:
+        data['traditions'] = traditions
     if version >= 15:
         data = {'comparisonSection': layout(db)[0], **data}
-    return (f'/* Generated from the Foundation of Truth SQLite master, schema v{15 if version >= 15 else 13}. Do not edit. */\nconst FOT_COMPARATIVE = '
+    stamp = 41 if has_table(db, 'comparative_doctrine') else 15 if version >= 15 else 13
+    return (f'/* Generated from the Foundation of Truth SQLite master, schema v{stamp}. Do not edit. */\nconst FOT_COMPARATIVE = '
             + json.dumps(data, ensure_ascii=False, indent=1) + ';\n').encode('utf-8')
 
 

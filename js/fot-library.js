@@ -81,9 +81,13 @@ const FOTLibrary = (() => {
   }));
   source('comparative', () => catalogued().filter(x => x.id.startsWith('comparative:')).map(x => {
     const s = FOT_COMPARATIVE.studies.find(y => 'comparative:' + y.slug === x.id);
+    if (!s) { // one comparison of a tradition that has no study of its own
+      const [slug, part] = x.id.slice('comparative:'.length).split('--'), t = FOT_COMPARATIVE.traditions.find(y => y.slug === slug), d = t.doctrines.find(y => y.slug === part);
+      return entry('Comparative Religion', t.name, x.id, x.title, x.make, { refs: d.parts.flatMap(p => p.refs), keys: [t.name, d.title, ...d.parts.map(p => p.heading)] });
+    }
     const cat = FOT_COMPARATIVE.categories?.find(c => (c.slug || c.id) === s.category);
     return entry('Comparative Religion', cat?.title || cat?.name || String(s.category || 'Studies').replace(/^./, c => c.toUpperCase()), x.id, x.title, x.make,
-      { refs: [...s.points.flatMap(p => p.refs || []), ...s.comparison.flatMap(c => c.refs || [])], keys: s.points.map(p => p.heading) });
+      { refs: [...s.points.flatMap(p => p.refs || []), ...s.comparison.flatMap(c => c.refs || []), ...(s.doctrines || []).flatMap(d => d.parts.flatMap(p => p.refs))], keys: [...s.points.map(p => p.heading), ...(s.doctrines || []).map(d => d.title)] });
   }));
   source('gospel', () => catalogued().filter(x => x.id.startsWith('gospel:')).map(x => {
     const road = typeof FOT_GOSPEL_ROADS === 'undefined' ? null : FOT_GOSPEL_ROADS.find(r => 'gospel:road-' + r.id === x.id);
