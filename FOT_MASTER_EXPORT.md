@@ -164,3 +164,12 @@ Adds the study from `content-review/jesus-ministry-teaching-audit/additions/03-w
 background place (Babylon) to the `wise-men` map event, and marks Isaiah 60:3 as a possible connection in the
 prophecy steps. No earlier lesson word, KJV text or chronology record is rewritten. Apply with `fot_sync_master.py`.
 It also widens the version checks of the earlier validators, which had stopped at v36 and so blocked v37.
+
+## Schema v46 (Print Studio: Gospel tracts)
+
+Adds `print_art`, `print_design`, `print_label`, `print_tract`, `print_tract_title`, `print_block`, `print_block_text`
+and `print_block_reference`; no existing table or row changes. Verses are stored only as references to
+`canonical_verse`. Exports `data/print-tracts.js`, which loads only in the Print Studio. Apply with
+`fot_sync_master.py` as above. The words are in `content-review/gospel-tracts/`; to change them before v46 is applied to
+the master, edit those files and run `python tools/fot_print.py generate`, `build` and `review`. After v46 is released,
+write a new step.

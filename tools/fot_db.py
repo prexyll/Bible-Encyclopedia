@@ -45,7 +45,8 @@ MASTER_GENERATED = frozenset(f"data/{name}.js" for name in (
     "church-history", "comparative-studies", "curriculum-lessons", "discipleship", "fot-daniel-lesson", "fot-gospel-five-things",
     "fot-gospel-roads", "fot-gospel-three-standards", "historical-studies", "jesus-lessons", "map-study", "map-wild",
     "related-studies", "topic-lessons", "visuals",
-    "encyclopedia-index", "encyclopedia-terms", "encyclopedia-people", "encyclopedia-places"))
+    "encyclopedia-index", "encyclopedia-terms", "encyclopedia-people", "encyclopedia-places",
+    "print-tracts"))
 # Built from the published files above, not written by hand and holding no teaching text: the Teaching Library's
 # search list (tools/build-library.mjs). The master does not import or export it; tests/fot-library.test.mjs
 # fails when it is out of date.

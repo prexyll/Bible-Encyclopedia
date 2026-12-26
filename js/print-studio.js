@@ -1,0 +1,528 @@
+// Print Studio: #/print, #/print/tracts, #/print/tracts/<slug>. Loaded only when opened (SPEED.md).
+// Tract words come from data/print-tracts.js (the SQLite export), verses from the app's own Bibles, drawings from
+// js/print-art.js, sheet geometry from js/print-layout.js. Printable pages are made only when asked for.
+const PrintStudio = (() => {
+  const L = PrintLayout, DATA = PRINT_TRACTS;
+  const LANG_NAMES = { en: 'English — King James Version', tl: 'Tagalog — Ang Dating Biblia', ceb: 'Cebuano / Bisaya — Bugna' };
+  const CATEGORY_NAMES = { salvation: 'Salvation', assurance: 'Assurance', 'christian-life': 'Christian life', eternity: 'Eternity', prophecy: 'Prophecy' };
+  const SECTIONS = [['tracts', 'Gospel Tracts', 'Printable tracts in English, Tagalog and Cebuano', 'way'],
+    ['', 'Bible Lesson Handouts', 'Lessons on one or two pages', 'light'], ['', 'New Believers Booklets', 'The first steps of a new believer', 'water'],
+    ['', 'Scripture Cards', 'Memory verses to carry and give', 'gift'], ['', 'Bible Maps and Charts', 'Large sheets for teaching', 'road'], ['', 'Custom Print Layouts', 'Your own words and pictures', 'ways']];
+  const DEFAULTS = { lang: 'en', back: '', design: 'olive', format: 'double', paper: 'a4', customW: 210, customH: 330, orient: 'portrait', mode: 'count', count: 4, cols: 2, rows: 2, tractW: 90, tractH: 140,
+    margin: 8, gap: 0, bleed: 0, guides: 'marks', level: 'auto', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0, wanted: 100, appLang: '' };
+  const CHURCH_FIELDS = [['name', 'Church name'], ['pastor', 'Pastor’s name'], ['address', 'Address'], ['contact', 'Contact number'], ['website', 'Website'], ['qr', 'QR code (web address or short message)'], ['services', 'Service schedule'], ['invite', 'Personal invitation']];
+  const SETTINGS = 'fot-print-settings', CHURCH = 'fot-print-church', PRESETS = 'fot-print-presets';
+  const MM = 96 / 25.4;
+
+  const clean = o => Object.fromEntries(Object.entries(DEFAULTS).map(([k, d]) => [k, o && typeof o[k] === typeof d ? o[k] : d]));
+  let settings = clean(store.get(SETTINGS, {}));
+  const church = () => store.get(CHURCH, {}) || {};
+  const ready = () => DATA.library.filter(t => t.ready);
+
+  // ---------- Loading ----------
+  async function stylesReady() {
+    loadStyle('print-studio');
+    const link = document.querySelector('link[href^="css/print-studio.css"]');
+    if (!link.sheet) await new Promise((ok, bad) => { link.addEventListener('load', ok, { once: true }); link.addEventListener('error', () => { link.remove(); bad(new Error('styles')); }, { once: true }); });
+    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 400 16px "FOT Print Serif"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
+  }
+  const booksOf = (slug, lang) => [...new Set(DATA.tracts[slug].blocks.flatMap(b => b.refs.map(r => r[1])))].map(id => [LANG_ED[lang], id]);
+  const loadVerses = list => Promise.all(list.map(([ed, id]) => loadBook(ed, id)));
+  const verseText = (ed, [, b, c, v, v2]) => bibleCache[`${ed}/${b}`][c - 1].slice(v - 1, v2).join(' ');
+  const verseName = (ed, [, b, c, v, v2]) => refName({ b, c, v, c2: c, v2 }, ed);
+
+  // ---------- The parts of a tract ----------
+  const wrap = (kind, html, style = '') => `<section class="u u-${kind}"${style ? ` style="${style}"` : ''}>${html}</section>`;
+  const quote = (ed, ref) => `<blockquote class="v"><span lang="${ED_LANG[ed]}">${esc(verseText(ed, ref))}</span> <cite>${esc(verseName(ed, ref))}</cite></blockquote>`;
+  const also = (ed, refs) => refs.length ? `<p class="also">${refs.map(r => esc(verseName(ed, r))).join(' · ')}</p>` : '';
+  const DIVIDER = `<svg class="divider" viewBox="0 0 120 14" aria-hidden="true"><path d="M8,7H46M74,7H112" class="d-line"/>${[-1, 1].map(side => [0, 1, 2].map(i => `<ellipse cx="${60 + side * (4 + i * 5)}" cy="${i % 2 ? 9.6 : 4.4}" rx="4.2" ry="1.7" transform="rotate(${side * (i % 2 ? 28 : -28)} ${60 + side * (4 + i * 5)} ${i % 2 ? 9.6 : 4.4})" class="d-leaf"/>`).join('')).join('')}<circle cx="60" cy="7" r="2.2" class="d-dot"/></svg>`;
+  const picture = (html, cls = 'art-box', style = '') => `<div class="${cls}"${style ? ` style="${style}"` : ''}>${html}</div>`;
+
+  function coverUnit(tract, block, lang, level, panel, folded) {
+    const t = block[lang], ed = LANG_ED[lang], head = `<h1 class="t-title">${esc(t.head)}</h1>${DIVIDER}<p class="t-sub">${esc(t.brief)}</p>`;
+    const tight = level === 'short' || level === 'brief';
+    const words = (level === 'full' ? `<p class="t-lead">${esc(t.text)}</p>` : '') + (tight ? '' : quote(ed, block.refs[0]));
+    // The drawing keeps at least this height; spare room on the face makes it taller.
+    const least = panel[1] * (folded ? (tight ? .3 : .38) : tight ? .13 : .2);
+    const most = (panel[0] - 2 * padOf(panel)) / PrintArt.narrowest(tract.cover);
+    return wrap('cover', `${picture(PrintArt.scene(tract.cover), 'art-box', `min-height:${Math.min(least, most).toFixed(1)}mm;max-height:${most.toFixed(1)}mm`)}<div class="cover-words">${head}${words}</div>`);
+  }
+  function partUnit(block, lang, level, number) {
+    const t = block[lang], ed = LANG_ED[lang], by = role => block.refs.filter(r => r[0] === role);
+    const main = by('main'), more = by('more'), answer = by('answer');
+    const marked = block.art && level !== 'short' && level !== 'brief' ? picture(PrintArt.mark(block.art), 'mk') : '';
+    const label = DATA.labels[lang];
+    const heading = `<h2>${number ? `<span class="num">${number}</span>` : ''}${esc(t.head)}</h2>`;
+    const named = refs => `<span class="ref">${refs.map(r => esc(verseName(ed, r))).join(' · ')}</span>`;
+    // Brief: the references are named; only the Gospel verse itself is printed.
+    if (level === 'brief') return wrap(block.kind, `${heading}<p>${esc(t.brief)}${block.kind === 'gospel' ? '' : ` ${named(main)}`}</p>${block.kind === 'gospel' ? quote(ed, main[0]) : ''}${answer.length ? `<div class="answer"><p><b>${esc(label.provides)}:</b> ${esc(t.abrief)} ${named(answer)}</p></div>` : ''}`);
+    let html = `${marked}${heading}<p>${esc(level === 'short' ? t.brief : t.text)}</p>`;
+    html += main.map(r => quote(ed, r)).join('');
+    html += level === 'full' ? more.map(r => quote(ed, r)).join('') : level === 'standard' ? also(ed, more) : '';
+    if (answer.length) html += `<div class="answer"><p><b>${esc(label.provides)}:</b> ${esc(level === 'short' ? t.abrief : t.answer)}</p>${level === 'short' ? also(ed, answer) : answer.map(r => quote(ed, r)).join('')}</div>`;
+    return wrap(block.kind, html);
+  }
+  function churchUnit(lang, info) {
+    const label = DATA.labels[lang], has = k => String(info[k] || '').trim();
+    const line = (k, lead) => has(k) ? `<p class="ch-${k}">${lead ? `<b>${esc(lead)}:</b> ` : ''}${esc(has(k)).replace(/\n/g, '<br>')}</p>` : '';
+    const logo = /^data:image\/png;base64,/.test(info.logo || '') ? `<img class="logo" alt="" src="${info.logo}">` : '';
+    const code = has('qr') ? PrintQR.svg(has('qr')) : '';
+    const any = logo || code || CHURCH_FIELDS.some(([k]) => has(k));
+    // Logo beside the name, the details beside the code: the block stays low and leaves room for the Gospel.
+    const head = logo || has('name') || has('invite') ? `<div class="ch-head">${logo}<div>${has('name') ? `<p class="ch-name">${esc(has('name'))}</p>` : ''}${line('invite')}</div></div>` : '';
+    const lines = `${line('pastor', label.pastor)}${line('address')}${line('services', label.services)}${line('contact', label.contact)}${line('website', label.website)}`;
+    const figure = code ? `<figure>${code}<figcaption>${esc(label.scan)}</figcaption></figure>` : '';
+    const body = any
+      ? `${has('invite') || has('name') || has('services') ? `<p class="ch-lead">${esc(label.invite)}</p>` : ''}${head}${lines || figure ? `<div class="ch-body">${lines ? `<div class="ch-lines">${lines}</div>` : ''}${figure}</div>` : ''}`
+      : `<p class="ch-given">${esc(label['given-by'])}:</p><p class="ch-rule"></p>`;
+    return wrap('church', `${body}<p class="ch-note">${esc(label['read-more'])}. ${esc(label.scripture)}. · Biblical Truth — Rightly Divided</p>`);
+  }
+  // Every part of one tract in one language, in reading order. The church block is always last.
+  function units(slug, lang, level, panel, folded, info) {
+    const tract = DATA.tracts[slug];
+    let number = 0;
+    const list = tract.blocks.map(b => ({ kind: b.kind, art: b.art, html: b.kind === 'cover' ? coverUnit(tract, b, lang, level, panel, folded) : partUnit(b, lang, level, b.kind === 'point' ? ++number : 0) }));
+    if (info) list.push({ kind: 'church', art: null, html: churchUnit(lang, info) });
+    return list;
+  }
+
+  // ---------- Fitting the words to the tract ----------
+  const padOf = panel => Math.min(11, Math.max(2.6, Math.min(panel[0], panel[1]) * .056));
+  const serifDesign = d => d === 'olive' || d === 'illustrated' || d === 'storybook';
+  // The size is given as the body size of FOT Sans; the serif is set a little larger to read the same.
+  const fontPt = (design, size) => size * (serifDesign(design) ? 1.1 : 1);
+  const faceHTML = (design, panel, size, inner, extra = '', pad = padOf(panel)) => `<div class="pf t-${design}${extra}" style="width:${panel[0].toFixed(3)}mm;height:${panel[1].toFixed(3)}mm;font-size:${fontPt(design, size).toFixed(3)}pt"><div class="pf-paper"></div><div class="pf-in" style="inset:${pad.toFixed(2)}mm">${inner}</div></div>`;
+  // A piece wider than it is tall holds its words in two columns, which read better and fit more.
+  function columnsOf(panel, folded) {
+    const pad = padOf(panel), count = !folded && panel[0] > panel[1] * 1.12 ? 2 : 1, gutter = count > 1 ? pad * 1.2 : 0;
+    const width = (panel[0] - 2 * pad - gutter) / count;
+    return { count, gutter, pad, width, one: [width + 2 * pad, panel[1]] };
+  }
+  let bench = null;
+  function benchEl() {
+    if (!bench?.isConnected) { bench = document.createElement('div'); bench.id = 'ps-bench'; bench.setAttribute('aria-hidden', 'true'); document.body.append(bench); }
+    return bench;
+  }
+  const capacityOf = panel => (panel[1] - 2 * padOf(panel)) * MM;
+  function measure(design, col, size, list) {
+    const box = benchEl();
+    box.innerHTML = faceHTML(design, col.one, size, list.map(u => u.html).join(''), ` measuring${col.cls}`, col.pad);
+    const inner = box.querySelector('.pf-in'), gap = parseFloat(getComputedStyle(inner).fontSize) * .5;
+    return { heights: [...inner.children].map(x => x.getBoundingClientRect().height + gap), gap };
+  }
+  const BAND = { gospel: 'tomb', respond: 'ways', assurance: 'gift', next: 'light', church: 'light' };
+  const FILLERS = ['ways', 'tomb', 'gift', 'light'];
+  // The parts of one column, with a wide drawing where much room is left over.
+  function column(design, col, size, group, capacity, used) {
+    const heights = group.length ? measure(design, col, size, group).heights : [], spare = capacity - heights.reduce((a, b) => a + b, 0);
+    let html = group.map(u => u.html).join('');
+    if (group.some(u => u.kind === 'cover') || spare <= capacity * .2 || spare <= 24 * MM) return html;
+    // Only full scenes are used here, never the round drawings; each at most once while others are left.
+    const last = group.at(-1), choices = [...group.map(u => BAND[u.kind]).filter(Boolean), ...FILLERS];
+    const wanted = choices.find(x => !used.includes(x)) || FILLERS[used.length % FILLERS.length];
+    used.push(wanted);
+    const band = picture(PrintArt.scene(wanted), 'filler art-box', `max-height:${(col.width / PrintArt.narrowest(wanted)).toFixed(1)}mm`);
+    return last?.kind === 'church' ? group.slice(0, -1).map(u => u.html).join('') + band + last.html : html + band;
+  }
+  // Fills each face from its columns, in reading order.
+  function faces(design, panel, col, size, groups, capacity, cover) {
+    const out = [], used = [cover];
+    for (let i = 0; i < groups.length; i += col.count) {
+      const made = groups.slice(i, i + col.count).map(g => column(design, col, size, g, capacity, used));
+      const inner = col.count > 1 ? made.map(html => `<div class="pf-col">${html}</div>`).join('') : made[0];
+      const face = faceHTML(design, panel, size, inner, ` face-${i / col.count}${col.cls}`);
+      out.push(col.count > 1 ? face.replace('class="pf-in" style="', `class="pf-in cols" style="gap:${col.gutter.toFixed(2)}mm;`) : face);
+    }
+    return out;
+  }
+  // Shows the right part of each drawing for the shape its box has ended up with.
+  function cropped(html) {
+    const box = benchEl(); box.innerHTML = html.join('');
+    box.querySelectorAll('.art-box > svg.scene').forEach(svg => {
+      const { offsetWidth: w, offsetHeight: h } = svg.parentElement, key = svg.getAttribute('class').match(/ a-(\w+)/)?.[1];
+      if (w && h) svg.setAttribute('viewBox', PrintArt.viewBox(key, w / h));
+    });
+    return [...box.children].map(x => x.outerHTML);
+  }
+  const overflows = html => { const box = benchEl(); box.innerHTML = html.join(''); return [...box.querySelectorAll('.pf-in, .pf-col')].some(x => x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1); };
+
+  // The largest text size at which every part fits its faces. 'bilingual' puts one language on each side.
+  function fitLevel(cfg, level, panel) {
+    const { slug, design, format } = cfg, f = L.FORMATS[format], folded = f.faces > 2, info = church();
+    const bilingual = format === 'double' && cfg.back && cfg.back !== cfg.lang;
+    // Brief wording is for very small pieces, so its title and spacing are smaller too.
+    const col = { ...columnsOf(panel, folded), cls: level === 'brief' ? ' lv-brief' : '' }, words = [col.width + 2 * col.pad, panel[1]];
+    const sets = bilingual ? [units(slug, cfg.lang, level, words, false, null), units(slug, cfg.back, level, words, false, info)] : [units(slug, cfg.lang, level, words, folded, info)];
+    const capacity = capacityOf(panel);
+    const spread = (set, columns, size, coverAlone) => {
+      const { heights, gap } = measure(design, col, size, set);
+      const { ratio, groups } = L.spreadUnits(heights, columns, capacity + gap, coverAlone);
+      return { ratio, groups: groups.map(g => g.map(i => set[i])) };
+    };
+    const split = size => {
+      if (!bilingual) return spread(sets[0], f.faces * col.count, size, folded);
+      const sides = sets.map(set => spread(set, col.count, size, false));
+      return { ratio: Math.max(...sides.map(x => x.ratio)), groups: sides.flatMap(x => x.groups) };
+    };
+    let low = 3, high = Math.min(20, Math.max(11, col.width / 6.6)), found = null;
+    const top = split(high);
+    if (top.ratio <= 1) { low = high; found = top; }
+    else for (let i = 0; i < 11; i++) { const mid = (low + high) / 2, t = split(mid); if (t.ratio <= 1) { low = mid; found = t; } else high = mid; }
+    if (!found) { const t = split(low); if (t.ratio > 1) return null; found = t; }
+    let size = low;
+    for (let tries = 0; tries < 8; tries++) {
+      const out = faces(design, panel, col, size, found.groups, capacity + measure(design, col, size, sets[0].slice(0, 1)).gap, DATA.tracts[slug].cover);
+      if (!overflows(out)) return { size, level, faces: cropped(out), bilingual };
+      size *= .97; found = split(size);
+    }
+    return null;
+  }
+  // 'auto' keeps the fuller wording while it stays comfortable to read, then shortens.
+  function fit(cfg, panel) {
+    const small = [Math.min(...panel.widths), panel.height];
+    if (cfg.level !== 'auto') return fitLevel(cfg, cfg.level, small);
+    let last = null;
+    for (const [level, wanted] of [['full', 9.5], ['standard', 8.5], ['short', L.READ.tiny], ['brief', 0]]) {
+      const result = fitLevel(cfg, level, small);
+      if (result && result.size >= wanted) return result;
+      last = result || last;
+    }
+    return last;
+  }
+
+  // ---------- Sheets ----------
+  // The finished faces for the settings, with the sheet layout. This is what the preview and the printer both use.
+  async function compose(slug, s) {
+    const layout = L.sheet(s), format = L.FORMATS[s.format];
+    if (layout.error) return { layout, error: layout.error, s };
+    await stylesReady();
+    const bilingual = s.format === 'double' && s.back && s.back !== s.lang;
+    await loadVerses([...booksOf(slug, s.lang), ...(bilingual ? booksOf(slug, s.back) : [])]);
+    const widths = L.panels(s.format, layout.w, 'front');
+    const result = fit({ ...s, slug }, { widths, height: layout.h });
+    benchEl().innerHTML = '';
+    if (!result) return { layout, error: 'The words do not fit a tract this small. Use fewer tracts on the sheet, or larger paper.', s };
+    return { slug, s: { ...s }, layout, format, ...result, narrow: Math.min(...widths) };
+  }
+  // A face made for the narrowest panel is widened, if needed, to the panel it sits in.
+  const faceAt = (made, index, width) => PrintArt.own(made.faces[index].replace(/width:[\d.]+mm/, `width:${width.toFixed(3)}mm`));
+  function pieceHTML(made, kind, side, cell, bleed) {
+    const { s, format } = made, list = format.pieces[kind][side], widths = L.panels(s.format, cell.w, side);
+    let x = 0;
+    const under = bleed && (bleed.left || bleed.top || bleed.right || bleed.bottom) ? `<div class="bleed t-${s.design}" style="left:${-bleed.left}mm;top:${-bleed.top}mm;right:${-bleed.right}mm;bottom:${-bleed.bottom}mm"><div class="pf-paper"></div></div>` : '';
+    return under + list.map((face, i) => { const html = `<div class="panel" style="left:${x.toFixed(3)}mm;width:${widths[i].toFixed(3)}mm">${faceAt(made, face, widths[i])}</div>`; x += widths[i]; return html; }).join('');
+  }
+  const linesSVG = (W, H, lines, cls) => lines.length ? `<svg class="marks ${cls}" viewBox="0 0 ${W} ${H}" style="width:${W}mm;height:${H}mm" aria-hidden="true">${lines.map(([x1, y1, x2, y2]) => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}"/>`).join('')}</svg>` : '';
+  // Where each piece of one side goes, with its bleed. The back is mirrored so it lands behind its front.
+  function places(layout, s, side) {
+    const axis = L.flipAxis(layout.W, layout.H, s.duplex);
+    return layout.cells.map(cell => {
+      const bleed = L.bleeds(layout, cell, s.bleed);
+      if (side === 'front') return { cell: { ...cell, turn: 0 }, bleed };
+      return { cell: L.backCell(cell, layout.W, layout.H, axis), bleed: { ...bleed, left: bleed.right, right: bleed.left } };
+    });
+  }
+  function sheetHTML(made, row, side) {
+    const { layout, s, format } = made, back = side === 'back';
+    const spots = places(layout, s, side);
+    const pieces = spots.map(({ cell, bleed }, i) => `<div class="cell" data-piece="${i}" style="left:${cell.x.toFixed(3)}mm;top:${cell.y.toFixed(3)}mm;width:${cell.w.toFixed(3)}mm;height:${cell.h.toFixed(3)}mm${cell.turn ? ';transform:rotate(180deg)' : ''}">${pieceHTML(made, row[i], side, cell, bleed)}</div>`).join('');
+    const cut = back ? [] : L.guides(layout, s.guides, s.bleed);
+    const fold = spots.flatMap(({ cell }) => format.pieces[0].front.length > 1 ? L.folds(s.format, cell, side) : []);
+    const shift = back && (s.nudgeX || s.nudgeY) ? ` style="transform:translate(${Number(s.nudgeX) || 0}mm,${Number(s.nudgeY) || 0}mm)"` : '';
+    return `<div class="sheet ${side}" style="width:${layout.W}mm;height:${layout.H}mm"><div class="sheet-in"${shift}>${pieces}${linesSVG(layout.W, layout.H, cut, `cut ${s.guides}`)}${linesSVG(layout.W, layout.H, fold, 'fold')}</div></div>`;
+  }
+  const sidesOf = (made, choice) => { const all = made.format.pieces[0].back ? ['front', 'back'] : ['front']; return choice === 'front' || choice === 'back' ? all.filter(x => x === choice) : all; };
+  function allSheets(made) {
+    const plan = L.sheetPlan(made.s.format, made.layout.count);
+    return plan.flatMap(row => sidesOf(made, made.s.sides).map(side => sheetHTML(made, row, side)));
+  }
+
+  // A sheet with outlines, centre marks and 100 mm rules on both sides, to check duplex alignment before a long run.
+  function testSheets(made) {
+    const { layout, s } = made, double = Boolean(made.format.pieces[0].back);
+    return (double ? ['front', 'back'] : ['front']).map(side => {
+      const inner = places(layout, s, side).map(({ cell }, i) => `<div class="cell test" style="left:${cell.x}mm;top:${cell.y}mm;width:${cell.w}mm;height:${cell.h}mm${cell.turn ? ';transform:rotate(180deg)' : ''}"><b>▲ ${side === 'front' ? 'FRONT' : 'BACK'} ${i + 1}</b><span>${cell.w.toFixed(1)} × ${cell.h.toFixed(1)} mm</span><i class="cross-h"></i><i class="cross-v"></i></div>`).join('');
+      const length = Math.min(100, Math.floor((layout.W - 30) / 10) * 10);
+      const ruler = `<div class="ruler" style="width:${length}mm"><span>This line is ${length} mm long. If it is not, set Scale to 100% in the print window.</span></div>`;
+      const shift = side === 'back' && (s.nudgeX || s.nudgeY) ? ` style="transform:translate(${Number(s.nudgeX) || 0}mm,${Number(s.nudgeY) || 0}mm)"` : '';
+      return `<div class="sheet ${side}" style="width:${layout.W}mm;height:${layout.H}mm"><div class="sheet-in"${shift}>${inner}${ruler}${linesSVG(layout.W, layout.H, L.guides(layout, 'marks', 0), 'cut marks')}</div></div>`;
+    });
+  }
+
+  // ---------- Printing ----------
+  function placeSheets(sheets, W, H) {
+    let root = document.getElementById('ps-print');
+    if (!root) { root = document.createElement('div'); root.id = 'ps-print'; document.body.append(root); }
+    let page = document.getElementById('ps-page');
+    if (!page) { page = document.createElement('style'); page.id = 'ps-page'; document.head.append(page); }
+    page.textContent = `@page{size:${W}mm ${H}mm;margin:0}`;
+    root.innerHTML = sheets.join('');
+    document.body.classList.add('ps-printing');
+    return root;
+  }
+  const clearSheets = () => { document.getElementById('ps-print')?.remove(); document.getElementById('ps-page')?.remove(); document.body.classList.remove('ps-printing'); };
+
+  // ---------- Pages ----------
+  const crumbs = (...links) => `<p class="crumbs">${links.map(([href, label]) => `<a class="btn" href="${href}">← ${label}</a>`).join(' ')}</p>`;
+  async function hub(el) {
+    el.innerHTML = `<div class="page wide ps"><h1>Print Studio</h1><p class="lead">Make your own Bible literature, ready for any printer, without internet.</p><div class="ps-hub">${SECTIONS.map(([to, name, about, art]) =>
+      `<${to ? `a href="#/print/${to}"` : 'div'} class="ps-section${to ? '' : ' later'}"><span class="thumb-art t-olive">${PrintArt.own(PrintArt.scene(art))}</span><b>${name}</b><small>${about}</small>${to ? '' : '<em>Later phase</em>'}</${to ? 'a' : 'div'}>`).join('')}</div></div>`;
+    stylesReady().catch(() => {});
+  }
+  function library(el) {
+    let query = '', category = '';
+    el.innerHTML = `<div class="page wide ps">${crumbs(['#/print', 'Print Studio'])}<h1>Gospel Tracts</h1>
+      <div class="ps-filter"><label>Search <input type="search" id="ps-q" placeholder="Title or number"></label>
+      <label>Language <select id="ps-lib-lang">${options(Object.entries(LANG_NAMES), settings.lang)}</select></label></div>
+      <div class="ps-chips" role="group" aria-label="Category">${[['', 'All'], ...Object.entries(CATEGORY_NAMES)].map(([k, n]) => `<button type="button" class="btn" data-cat="${k}" aria-pressed="${k === category}">${n}</button>`).join('')}</div>
+      <p class="hint" id="ps-count" role="status"></p><div class="ps-library"></div></div>`;
+    const grid = $('.ps-library', el);
+    const draw = () => {
+      const words = query.trim().toLowerCase();
+      const found = DATA.library.filter(t => (!category || t.cat === category) && (!words || String(t.n) === words || Object.values(t.title).some(x => x.toLowerCase().includes(words))));
+      $('#ps-count', el).textContent = `${found.length} of ${DATA.library.length} tracts · ${found.filter(t => t.ready).length} ready to print`;
+      grid.innerHTML = found.map(t => {
+        const title = esc(t.title[settings.lang]), meta = `<small>${CATEGORY_NAMES[t.cat]}</small>`;
+        return t.ready
+          ? `<a class="ps-item" href="#/print/tracts/${t.slug}"><span class="thumb t-${settings.design}">${PrintArt.own(PrintArt.scene(DATA.tracts[t.slug].cover))}<span class="thumb-title" lang="${settings.lang === 'tl' ? 'fil' : settings.lang}">${title}</span></span><b>${t.n}. ${title}</b>${meta}</a>`
+          : `<div class="ps-item later"><span class="thumb"><span class="thumb-no">${t.n}</span><span class="thumb-title">Coming later</span></span><b>${t.n}. ${title}</b>${meta}</div>`;
+      }).join('') || '<p>No tract matches that search.</p>';
+    };
+    $('#ps-q', el).oninput = e => { query = e.target.value; draw(); };
+    $('#ps-lib-lang', el).onchange = e => { settings.lang = e.target.value; store.set(SETTINGS, settings); draw(); };
+    $('.ps-chips', el).onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; category = b.dataset.cat; $$('[data-cat]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+    draw();
+    stylesReady().then(draw).catch(() => {});
+  }
+
+  const options = (list, chosen) => list.map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const select = (key, label, list) => `<label>${label}<select data-set="${key}">${options(list, settings[key])}</select></label>`;
+  const numberBox = (key, label, min, max, step = 1) => `<label>${label}<input type="number" data-set="${key}" min="${min}" max="${max}" step="${step}" value="${settings[key]}" inputmode="decimal"></label>`;
+  const group = (title, html, open = true) => `<details class="ps-group"${open ? ' open' : ''}><summary>${title}</summary><div>${html}</div></details>`;
+
+  function controls(slug) {
+    const info = church();
+    return group('Tract and language', `${select('lang', 'Language', Object.entries(LANG_NAMES))}
+        <div data-when="double">${select('back', 'Back side in another language', [['', 'Same language on both sides'], ...Object.entries(LANG_NAMES)])}</div>
+        ${select('level', 'Amount of text', [['auto', 'Automatic'], ['full', 'Full'], ['standard', 'Standard'], ['short', 'Short'], ['brief', 'Brief (verse references)']])}`) +
+      group('Design', `<div class="ps-designs" role="radiogroup" aria-label="Design">${DATA.designs.map(([id, name, note]) => `<label title="${esc(note)}"><input type="radio" name="design" data-set="design" value="${id}"${settings.design === id ? ' checked' : ''}><span class="thumb-art t-${id}">${PrintArt.own(PrintArt.scene(DATA.tracts[slug].cover))}</span><span>${esc(name)}</span></label>`).join('')}</div>`) +
+      group('Paper and size', `${select('format', 'Format', Object.entries(L.FORMATS).map(([k, f]) => [k, f.name]))}
+        ${select('paper', 'Paper', [...Object.entries(L.PAPERS).map(([k, [n, w, h]]) => [k, `${n} (${w} × ${h} mm)`]), ['custom', 'Custom size']])}
+        <div class="ps-pair" data-when="custom">${numberBox('customW', 'Paper width (mm)', 50, 1200)}${numberBox('customH', 'Paper height (mm)', 50, 1200)}</div>
+        ${select('orient', 'Orientation', [['portrait', 'Portrait (upright)'], ['landscape', 'Landscape (sideways)']])}
+        <label>Tracts on one sheet<select data-set="per">${options([...L.COUNTS.map(n => [n, `${n} per sheet`]), ['grid', 'Rows and columns'], ['size', 'My own tract size']], settings.mode === 'count' ? settings.count : settings.mode)}</select></label>
+        <div class="ps-pair" data-when="grid">${numberBox('cols', 'Columns', 1, 12)}${numberBox('rows', 'Rows', 1, 12)}</div>
+        <div class="ps-pair" data-when="size">${numberBox('tractW', 'Tract width (mm)', 20, 1200)}${numberBox('tractH', 'Tract height (mm)', 20, 1200)}</div>
+        <p class="hint" data-when="folded">For folded tracts, the size is the open sheet before folding.</p>`) +
+      group('Margins and cutting', `<div class="ps-pair">${numberBox('margin', 'Margin (mm)', 0, 40, .5)}${numberBox('gap', 'Space between (mm)', 0, 40, .5)}</div>
+        <div class="ps-pair">${numberBox('bleed', 'Bleed (mm)', 0, 5, .5)}${select('guides', 'Cutting guides', [['marks', 'Corner marks'], ['lines', 'Dashed lines'], ['none', 'None']])}</div>
+        <p class="hint">Most home printers cannot print closer than about 5 mm to the edge. Bleed between tracts is limited to half the space between them.</p>`, false) +
+      group('Front and back', `<div data-when="duplex">${select('duplex', 'Printer flips the paper on', [['long', 'Long edge'], ['short', 'Short edge']])}
+        ${select('sides', 'Print', [['both', 'Both sides (automatic duplex)'], ['front', 'Front sides only (manual, step 1)'], ['back', 'Back sides only (manual, step 2)']])}
+        <div class="ps-pair">${numberBox('nudgeX', 'Move back right (mm)', -10, 10, .5)}${numberBox('nudgeY', 'Move back down (mm)', -10, 10, .5)}</div>
+        <p class="hint" data-note="manual"></p></div>
+        <p class="hint" data-when="single">This format prints on one side only.</p>
+        <button type="button" class="btn" data-act="test">Print alignment test sheet</button>`, false) +
+      group('Church and personal details', `<p class="hint">All fields are optional. They are saved on this device only.</p>
+        ${CHURCH_FIELDS.map(([k, n]) => k === 'services' || k === 'invite' || k === 'address' ? `<label>${n}<textarea rows="2" data-church="${k}" maxlength="240">${esc(info[k] || '')}</textarea></label>` : `<label>${n}<input type="text" data-church="${k}" maxlength="${k === 'qr' ? 200 : 100}" value="${esc(info[k] || '')}"></label>`).join('')}
+        <label>Church logo<input type="file" data-logo accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <p class="ps-logo"></p><button type="button" class="btn" data-act="clear-church">Clear these details</button>`, false) +
+      group('Saved print settings', `<label>Name<input type="text" id="ps-preset" maxlength="40" placeholder="Example: A4, four per sheet"></label>
+        <button type="button" class="btn" data-act="save-preset">Save these settings</button><ul class="ps-presets"></ul>`, false);
+  }
+
+  function editor(el, slug) {
+    const tract = DATA.library.find(t => t.slug === slug && t.ready);
+    let made = null, ticket = 0, timer = 0, tab = 'one', alive = true;
+    el.innerHTML = `<div class="page full ps ps-editor">${crumbs(['#/print/tracts', 'Gospel Tracts'])}<h1>${esc(tract.title[settings.lang])}</h1>
+      <div class="ps-grid"><form class="ps-controls" onsubmit="return false">${controls(slug)}</form>
+      <section class="ps-preview" aria-label="Preview">
+        <div class="ps-actions"><button type="button" class="btn main" data-act="print" disabled>Print</button><button type="button" class="btn" data-act="pdf" disabled>Save as PDF</button>
+          <label class="ps-wanted">Tracts needed <input type="number" data-set="wanted" min="1" max="100000" value="${settings.wanted}"></label></div>
+        <div class="ps-status" role="status" aria-live="polite">Preparing…</div>
+        <div class="ps-tabs" role="group" aria-label="Preview type"><button type="button" class="btn" data-tab="one" aria-pressed="true">One tract</button><button type="button" class="btn" data-tab="sheet" aria-pressed="false">Whole sheet</button></div>
+        <div class="ps-view"></div>
+        <p class="hint">In the print window choose the same paper size, Scale 100% (not “Fit to page”) and Margins: None. To save a PDF, choose “Save as PDF” as the printer.</p>
+        <p class="hint" data-offline></p>
+      </section></div></div>`;
+    const view = $('.ps-view', el), status = $('.ps-status', el), form = $('.ps-controls', el);
+
+    function toggle() {
+      const f = L.FORMATS[settings.format], two = Boolean(f.pieces[0].back);
+      const on = { double: settings.format === 'double', custom: settings.paper === 'custom', grid: settings.mode === 'grid', size: settings.mode === 'size', folded: f.pieces[0].front.length > 1, duplex: two, single: !two };
+      $$('[data-when]', el).forEach(x => { x.hidden = !on[x.dataset.when]; });
+      const axis = L.flipAxis(...L.paperSize(settings), settings.duplex);
+      const note = $('[data-note=manual]', el);
+      if (note) note.textContent = settings.sides === 'both' ? '' : `Manual printing: print the front sides, put the sheets back in the tray turned over on the ${settings.duplex} edge (${axis === 'x' ? 'left edge to right edge' : 'top edge to bottom edge'}), then print the back sides. Try one sheet first.`;
+    }
+    function presetList() {
+      const all = store.get(PRESETS, []) || [];
+      $('.ps-presets', el).innerHTML = all.map((p, i) => `<li><button type="button" class="btn" data-preset="${i}">${esc(p.name)}</button><button type="button" class="btn" data-drop="${i}" aria-label="Delete ${esc(p.name)}">×</button></li>`).join('');
+    }
+    function logoView() {
+      const info = church();
+      $('.ps-logo', el).innerHTML = /^data:image\/png/.test(info.logo || '') ? `<img src="${info.logo}" alt="Church logo"> <button type="button" class="btn" data-act="drop-logo">Remove logo</button>` : '';
+    }
+
+    function fitView() {
+      $$('.ps-scale', view).forEach(box => {
+        const inner = box.firstElementChild, room = box.parentElement.clientWidth || view.clientWidth;
+        const w = inner.offsetWidth, h = inner.offsetHeight;
+        if (!w) return;
+        const scale = Math.min(room / w, tab === 'one' ? 1.6 : 1);
+        inner.style.transform = `scale(${scale})`;
+        box.style.width = `${w * scale}px`; box.style.height = `${h * scale}px`;
+      });
+    }
+    function draw() {
+      if (!made || made.error) { view.innerHTML = ''; return; }
+      const framed = (html, label) => `<figure class="ps-shot"><figcaption>${label}</figcaption><div class="ps-scale">${html}</div></figure>`;
+      const two = Boolean(made.format.pieces[0].back), folded = made.format.pieces[0].front.length > 1;
+      const names = two ? (folded ? { front: 'Outside', back: 'Inside' } : { front: 'Front', back: 'Back' }) : { front: 'The tract' };
+      const sides = two ? ['front', 'back'] : ['front'];
+      if (tab === 'one') {
+        const cell = made.layout.cells[0];
+        view.innerHTML = `<div class="ps-one${folded ? ' wide' : ''}">${made.format.pieces.map((piece, kind) => sides.map(side => framed(
+          `<div class="piece" style="width:${cell.w}mm;height:${cell.h}mm">${pieceHTML(made, kind, side, cell)}${linesSVG(cell.w, cell.h, folded ? L.folds(made.s.format, { x: 0, y: 0, w: cell.w, h: cell.h }, side) : [], 'fold')}</div>`,
+          `${made.format.pieces.length > 1 ? `Sheet ${kind ? 'B' : 'A'} · ` : ''}${names[side]}${folded ? ` · pages ${piece[side].map(f => f + 1).join(', ')}` : ''}`)).join('')).join('')}</div>`;
+      } else {
+        const plan = L.sheetPlan(made.s.format, made.layout.count);
+        view.innerHTML = `<div class="ps-sheets">${plan.map((row, i) => sides.map(side => framed(sheetHTML(made, row, side), `${plan.length > 1 ? `Sheet ${i + 1} · ` : ''}${names[side]}`)).join('')).join('')}</div>`;
+      }
+      fitView();
+    }
+    function report() {
+      const buttons = $$('[data-act=print],[data-act=pdf]', el), test = $('[data-act=test]', el);
+      if (!made || made.error) { buttons.forEach(b => { b.disabled = true; }); if (test) test.disabled = Boolean(made?.layout.error); status.innerHTML = `<p class="ps-warn bad">${esc(made?.error || 'This tract could not be prepared.')}</p>`; return; }
+      const { layout, format, size, level, s } = made, y = L.yieldOf(s.format, layout.count, s.wanted);
+      const folded = format.pieces[0].front.length > 1;
+      const finished = `${(folded ? made.narrow : layout.w).toFixed(0)} × ${layout.h.toFixed(0)} mm`;
+      const open = folded ? ` (open: ${layout.w.toFixed(0)} × ${layout.h.toFixed(0)} mm)` : '';
+      const per = format.pieces.length > 1 ? `${y.per} booklet${y.per === 1 ? '' : 's'} from ${y.sheets} sheet${y.sheets === 1 ? '' : 's'}` : `${layout.count} per sheet (${layout.cols} across × ${layout.rows} down)`;
+      const warn = size < L.READ.tiny ? ['bad', `The text is too small to read. Use fewer tracts on the sheet${level === 'brief' ? ' or larger paper' : ', larger paper, or Brief text'}.`]
+        : size < L.READ.small ? ['', 'The text is small. Some people may find it hard to read.'] : null;
+      const edge = s.margin < 4 ? '<p class="ps-warn">Margins under 4 mm may be cut off by the printer.</p>' : '';
+      const overBleed = s.bleed > 0 && s.gap < 2 * s.bleed && layout.count > 1 ? '<p class="hint">Bleed is applied on the outside only; add space between tracts for bleed on every edge.</p>' : '';
+      status.innerHTML = `<p><b>Finished size:</b> ${finished}${open} · <b>${per}</b></p><p><b>Text:</b> ${fontPt(s.design, size).toFixed(1)} pt · ${level === 'full' ? 'full' : level} wording${made.bilingual ? ' · two languages' : ''} · <b>For ${esc(s.wanted)} tracts:</b> set Copies to ${y.copies}${format.pieces[0].back && s.sides === 'both' ? ' with two-sided printing on' : ''}.</p>${warn ? `<p class="ps-warn ${warn[0]}">${warn[1]}</p>` : ''}${edge}${overBleed}`;
+      buttons.forEach(b => { b.disabled = false; }); if (test) test.disabled = false;
+    }
+    async function update() {
+      const mine = ++ticket;
+      toggle();
+      try {
+        const next = await compose(slug, { ...settings });
+        if (mine !== ticket || !alive) return;
+        made = next;
+      } catch (error) {
+        if (mine !== ticket || !alive) return;
+        made = { layout: {}, error: 'The Bible text or a style file could not be loaded. Open this page once with internet, then try again.' };
+      }
+      report(); draw();
+      el.querySelector('.ps-editor').dataset.ready = made.error ? 'error' : 'yes';
+    }
+    const later = (wait = 180) => { clearTimeout(timer); el.querySelector('.ps-editor').dataset.ready = ''; $$('[data-act=print],[data-act=pdf]', el).forEach(b => { b.disabled = true; }); timer = setTimeout(update, wait); };
+    const save = () => store.set(SETTINGS, settings);
+
+    function set(key, value, input) {
+      if (key === 'per') {
+        if (value === 'grid' || value === 'size') settings.mode = value; else { settings.mode = 'count'; settings.count = Number(value); }
+      } else if (key === 'format') {
+        // Each format starts with the count that suits it.
+        settings.format = value; settings.mode = 'count'; settings.count = L.FORMATS[value].per;
+        $('[data-set=per]', el).value = settings.count;
+        // A tri-fold needs the paper sideways; the other formats sit best upright.
+        settings.orient = value === 'trifold' ? 'landscape' : 'portrait';
+        $('[data-set=orient]', el).value = settings.orient;
+      } else settings[key] = input?.type === 'number' ? Number(input.value) : value;
+      save(); later();
+    }
+    function onInput(e) {
+      const t = e.target;
+      if (t.dataset.set && t.type === 'number') { if (t.value !== '' && Number.isFinite(Number(t.value))) set(t.dataset.set, t.value, t); }
+      else if (t.dataset.church) { const info = church(); info[t.dataset.church] = t.value; store.set(CHURCH, info); later(450); }
+    }
+    function onChange(e) {
+      const t = e.target;
+      if (t.dataset.set && t.type !== 'number') set(t.dataset.set, t.value, t);
+      else if (t.matches('[data-logo]') && t.files[0]) readLogo(t.files[0]).then(logo => {
+        const info = church(); info.logo = logo;
+        if (store.set(CHURCH, info)) { logoView(); later(0); }
+      }, () => toast('That picture could not be read.'));
+    }
+    function print(sheets) {
+      placeSheets(sheets, made.layout.W, made.layout.H);
+      const images = [...document.querySelectorAll('#ps-print img')].map(i => i.decode().catch(() => {}));
+      return Promise.all(images).then(() => window.print());
+    }
+    el.querySelector('.ps-editor').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.tab) { tab = b.dataset.tab; $$('[data-tab]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); return; }
+      const all = store.get(PRESETS, []) || [];
+      if (b.dataset.preset) { const p = all[+b.dataset.preset]; if (p) { settings = clean(p.settings); save(); reopen(); toast(`Settings “${p.name}” restored`); } return; }
+      if (b.dataset.drop) { all.splice(+b.dataset.drop, 1); store.set(PRESETS, all); presetList(); return; }
+      const act = b.dataset.act;
+      if (act === 'print' && made && !made.error) print(allSheets(made));
+      else if (act === 'pdf' && made && !made.error) { toast('Choose “Save as PDF” as the printer.'); print(allSheets(made)); }
+      else if (act === 'test' && made?.layout.cells?.length) print(testSheets({ ...made, layout: made.layout, s: { ...settings }, format: L.FORMATS[settings.format] }));
+      else if (act === 'save-preset') {
+        const name = $('#ps-preset', el).value.trim(); if (!name) { toast('Give the settings a name first.'); return; }
+        const kept = all.filter(p => p.name !== name); kept.push({ name, settings: { ...settings } });
+        if (store.set(PRESETS, kept.slice(-20))) { presetList(); toast('Settings saved on this device'); }
+      } else if (act === 'clear-church') { if (window.confirm('Remove the church details and logo saved on this device?')) { try { localStorage.removeItem(CHURCH); } catch {} reopen(); } }
+      else if (act === 'drop-logo') { const info = church(); delete info.logo; store.set(CHURCH, info); logoView(); later(0); }
+    };
+    form.addEventListener('input', onInput); form.addEventListener('change', onChange);
+    $('.ps-actions', el).addEventListener('input', onInput);
+    // The browser's own Print command prints the sheets too.
+    const beforePrint = () => { if (made && !made.error && !document.getElementById('ps-print')) placeSheets(allSheets(made), made.layout.W, made.layout.H); };
+    const afterPrint = () => clearSheets();
+    addEventListener('beforeprint', beforePrint); addEventListener('afterprint', afterPrint);
+    let resize = 0;
+    const onResize = () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fitView); };
+    addEventListener('resize', onResize);
+    function reopen() { close(); close = editor(el, slug); }
+    let close = () => { alive = false; clearTimeout(timer); removeEventListener('beforeprint', beforePrint); removeEventListener('afterprint', afterPrint); removeEventListener('resize', onResize); clearSheets(); benchEl().remove(); };
+
+    presetList(); logoView(); toggle(); update();
+    // Get the verses of every ready tract in the three languages, so printing also works later without internet.
+    const note = $('[data-offline]', el);
+    loadVerses(ready().flatMap(t => Object.keys(LANG_NAMES).flatMap(lang => booksOf(t.slug, lang))))
+      .then(() => {
+        if (!alive) return;
+        note.textContent = 'You can now print the ready tracts in all three languages without internet.';
+        // In a web browser, keeping them for another day needs the app's offline download.
+        if (location.protocol === 'https:') note.insertAdjacentHTML('beforeend', ' To be sure they are still there another day, use <a href="#/about/install">offline use</a>.');
+      }, () => { if (alive) note.textContent = 'Some verses are not saved yet. Open this page with internet before printing offline.'; });
+    return () => close();
+  }
+
+  // The logo is made small and kept as a PNG on this device. It is never sent anywhere.
+  function readLogo(file) {
+    return new Promise((ok, bad) => {
+      if (file.size > 8e6) return bad(new Error('large'));
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        let side = 500, data = '';
+        do {
+          const w = img.naturalWidth || side, h = img.naturalHeight || side, k = Math.min(1, side / Math.max(w, h));
+          const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(w * k)); canvas.height = Math.max(1, Math.round(h * k));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          data = canvas.toDataURL('image/png'); side *= .7;
+        } while (data.length > 300000 && side > 100);
+        URL.revokeObjectURL(url); ok(data);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  function view(el, [section, slug] = []) {
+    if (settings.appLang !== LANG) { settings.lang = LANG; settings.appLang = LANG; if (settings.back === LANG) settings.back = ''; }
+    loadStyle('print-studio');
+    if (section === 'tracts' && DATA.tracts[slug]) return editor(el, slug);
+    if (section === 'tracts') return library(el);
+    return hub(el), null;
+  }
+  return Object.freeze({ view, compose, sheetHTML, allSheets });
+})();
+function viewPrintStudio(el, p) { return PrintStudio.view(el, p); }

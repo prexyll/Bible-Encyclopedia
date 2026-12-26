@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium,launchOptions,serve,fileURL,root} from './browser-support.mjs';
 const host=await serve(root),browser=await chromium.launch(launchOptions);const errors=[];
 // A direct deep-link alone cannot detect stale route pages; use the actual navigation links.
-// Below 1460px the menu keeps some pages under More. Both ways must reach Hymnal and Presentation.
+// Below 1580px the menu keeps some pages under More. Both ways must reach Hymnal and Presentation.
 async function openMenu(page,name){
  const link=page.locator('#nav [data-to="'+name+'"]');
  if(await link.isVisible())return link.click();

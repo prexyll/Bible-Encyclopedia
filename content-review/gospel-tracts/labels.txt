@@ -1,0 +1,14 @@
+# Words printed on the tracts besides the tract text. key | English | Tagalog | Cebuano
+scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna
+good-news | The good news | Ang mabuting balita | Ang maayong balita
+respond | Your response | Ang tugon mo | Ang imong tubag
+requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios
+provides | God provides | Ibinigay ng Dios | Gitagana sa Dios
+invite | You are invited | Inaanyayahan ka | Gidapit ka
+pastor | Pastor | Pastor | Pastor
+contact | Contact | Tawagan | Kontak
+website | Website | Website | Website
+services | Worship services | Oras ng pagsamba | Oras sa pagsimba
+scan | Scan to learn more | I-scan para sa dagdag | I-scan alang sa dugang
+given-by | Given to you by | Ibinigay sa iyo ni | Gihatag kanimo ni
+read-more | Read the Bible for yourself | Basahin mo mismo ang Biblia | Basaha mismo ang Biblia

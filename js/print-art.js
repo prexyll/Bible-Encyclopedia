@@ -1,0 +1,173 @@
+// Print Studio drawings. Original art. Every colour is a class (f- fill, s- line, g- gradient stop) set by the
+// tract design in css/print-studio.css, so one drawing serves all five designs. '§' in an id is replaced for each copy.
+// Figures come from the app's own drawing kit (js/art.js). No words are drawn, so one picture serves all languages.
+const PrintArt = (() => {
+  const n = v => Math.round(v * 10) / 10;
+  const P = (d, c, x = '') => `<path d="${d}" class="f-${c}"${x}/>`;
+  const L = (d, c, w, x = '') => `<path d="${d}" fill="none" class="s-${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+  const R = (x, y, w, h, c, extra = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" class="f-${c}"${extra}/>`;
+  const C = (x, y, r, c, extra = '') => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="f-${c}"${extra}/>`;
+  const E = (x, y, rx, ry, c, extra = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" class="f-${c}"${extra}/>`;
+  const g = (x, y, s, inner, flip) => `<g transform="translate(${n(x)} ${n(y)}) scale(${flip ? -s : s} ${s})">${inner}</g>`;
+  const rep = (count, f) => Array.from({ length: count }, (_, i) => f(i)).join('');
+  // A steady "random" so a drawing is the same every time it is made.
+  const spread = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  let serial = 0;
+  const gradient = (a, b, extra = '') => { const id = `pa§${++serial}`; return [id, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop class="g-${a}" offset="0"${extra}/><stop class="g-${b}" offset="1"/></linearGradient>`]; };
+  const sky = (a = 'sky1', b = 'sky2', w = 400, h = 300) => { const [id, def] = gradient(a, b); return `<defs>${def}</defs><rect width="${w}" height="${h}" fill="url(#${id})" class="nl"/>`; };
+  const glow = (x, y, r, c = 'light', o = .95) => { const id = `pg§${++serial}`; return `<defs><radialGradient id="${id}"><stop class="g-${c}" offset="0" stop-opacity="${o}"/><stop class="g-${c}" offset=".45" stop-opacity="${n(o * .45)}"/><stop class="g-${c}" offset="1" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" class="nl glow"/>`; };
+  const rays = (x, y, r, count = 14, o = .28) => `<g opacity="${o}" class="rays">${rep(count, i => { const a = i / count * Math.PI * 2 + .1, b = a + Math.PI / count * .75; return P(`M${x},${y}L${n(x + r * Math.cos(a))},${n(y + r * Math.sin(a))}L${n(x + r * Math.cos(b))},${n(y + r * Math.sin(b))}Z`, 'light', ' data-nl="1"'); })}</g>`;
+  const stars = (count, w, h, seed = 11) => { const q = spread(seed); return rep(count, i => C(q() * w, q() * h, .6 + q() * 1.1, 'light', ` opacity="${i % 3 ? .65 : 1}"`)); };
+  const cloud = (x, y, s = 1, o = .92) => g(x, y, s, `<g opacity="${o}">${P('M-52,6 C-62,6 -62,-10 -46,-11 C-46,-24 -26,-28 -18,-18 C-12,-36 18,-38 24,-18 C36,-28 54,-20 50,-8 C64,-8 64,6 52,6Z', 'cloud')}</g>`);
+  // Grass or rock strokes that give a flat shape some texture.
+  const tufts = (x, y, w, h, count, c, seed = 5) => { const q = spread(seed); return `<g class="tex">${rep(count, () => { const a = x + q() * w, b = y + q() * h; return L(`M${n(a)},${n(b)}q2,-6 3,-7M${n(a + 3)},${n(b)}q0,-5 3,-6`, c, 1); })}</g>`; };
+  const cracks = (x, y, w, h, count, c, seed = 9) => { const q = spread(seed); return `<g class="tex" opacity=".55">${rep(count, () => { const a = x + q() * w, b = y + q() * h; return L(`M${n(a)},${n(b)}l${n(q() * 10 - 5)},${n(6 + q() * 10)}l${n(q() * 10 - 3)},${n(4 + q() * 8)}`, c, 1.1); })}</g>`; };
+
+  // A person from the Foundation of Truth drawing kit, coloured by the design.
+  const person = (x, y, s, o = {}) => Art.person(x, y, s, { robe: `@${o.robe || 'robe'}`, skin: '@skin', hair: '@hair', arms: o.arms || 'down', flip: o.flip, beard: o.beard, sash: o.sash && '@' + o.sash, veil: o.veil && '@' + o.veil })
+    .replace(/(fill|stroke)="@(\w+)"/g, (_, kind, c) => `class="${kind === 'fill' ? 'f' : 's'}-${c}"`);
+
+  const cross = (x, y, h, c = 'wood') => {
+    const w = h * .085, arm = h * .3, at = y - h * .72;
+    return R(x - w / 2, y - h, w, h, c) + R(x - arm, at - w / 2, arm * 2, w, c) +
+      `<g class="tex" opacity=".5">${L(`M${x},${y - h + 4}V${y - 4}M${n(x - arm + 4)},${n(at)}H${n(x + arm - 4)}`, 'wood2', n(w * .22))}</g>` +
+      `<g opacity=".32">${R(x + w * .12, y - h, w * .38, h, 'dark', ' data-nl="1"')}</g>`;
+  };
+  const city = (x, y, s = 1) => g(x, y, s, glow(0, -26, 62) +
+    [[-34, 26], [-20, 38], [-5, 52], [11, 40], [25, 28]].map(([a, h], i) => R(a, -h, 13, h, i % 2 ? 'gold' : 'light') + P(`M${a},${-h}l6.5,-9l6.5,9Z`, 'gold') + R(a + 4.5, -h + 7, 4, 7, 'dark', ' opacity=".55"')).join('') +
+    R(-40, -12, 84, 12, 'gold') + P('M-6,0V-9a8,8 0 0 1 16,0V0Z', 'light'));
+  const flame = (x, y, s = 1) => g(x, y, s, P('M0,0C-14,-3 -17,-19 -7,-30C-6,-23 -1,-23 -1,-29C-3,-40 3,-47 7,-54C5,-39 18,-30 15,-14C14,-4 7,0 0,0Z', 'fire') + P('M1,-2C-6,-5 -6,-14 -1,-21C1,-15 5,-19 5,-25C10,-16 10,-4 1,-2Z', 'gold'));
+  const tomb = (x, y, s = 1) => g(x, y, s,
+    P('M-82,0C-86,-54 -54,-92 -4,-90C50,-94 84,-56 84,0Z', 'rock') + P('M-4,-90C50,-94 84,-56 84,0H46C58,-34 40,-72 -4,-90Z', 'rock2') + cracks(-60, -78, 104, 40, 9, 'rock2', 21) +
+    P('M-30,0V-34a30,30 0 0 1 60,0V0Z', 'light') + glow(0, -26, 66) +
+    C(58, -28, 29, 'rock2') + C(55, -30, 27, 'rock') + L('M70,-34a16,16 0 0 1 -14,16', 'rock2', 2) + L('M38,-44a22,22 0 0 1 30,-4', 'rock2', 2));
+
+  // ---- cover scenes, 400 x 300, shown with "slice" so the edges may be cut: keep what matters in the middle ----
+  const SCENES = {
+    way: () => sky() + glow(318, 112, 150) + rays(318, 112, 260) + stars(16, 180, 80, 4) + cloud(92, 62, .8, .7) + cloud(330, 172, .9, .85) +
+      city(322, 168, 1.05) +
+      // the gulf, then the two cliffs
+      (() => { const [id, def] = gradient('water2', 'dark'); return `<defs>${def}</defs><path d="M100,196H300V300H100Z" fill="url(#${id})"/>`; })() +
+      P('M0,300V176C30,170 66,180 118,176L132,192L118,214L130,236L112,262L124,300Z', 'land2') + P('M400,300V172C356,164 320,174 282,172L268,190L282,212L268,240L290,266L276,300Z', 'land2') +
+      P('M0,176C30,170 66,180 118,176L124,186C80,190 40,184 0,190Z', 'land') + P('M400,172C356,164 320,174 282,172L274,183C320,186 360,178 400,186Z', 'land') +
+      cracks(8, 200, 96, 76, 20, 'dark', 3) + cracks(292, 200, 96, 76, 20, 'dark', 8) + tufts(4, 176, 100, 6, 12, 'leaf') + tufts(292, 172, 100, 8, 12, 'leaf', 13) +
+      // the cross bridges the gulf
+      glow(200, 150, 74) + R(190, 104, 20, 196, 'wood') + R(110, 166, 180, 15, 'wood') + R(110, 177, 180, 4, 'wood2') + R(204, 104, 6, 196, 'wood2') +
+      `<g class="tex" opacity=".6">${L('M197,110V296M118,171H282', 'wood2', 1.6)}</g>` +
+      person(74, 176, .62, { arms: 'point', robe: 'robe' }) + person(151, 167, .47, { arms: 'out', robe: 'robe2' }),
+
+    passover: () => sky('night1', 'night2') + stars(46, 400, 130, 7) + C(330, 56, 22, 'light') + C(340, 50, 19, 'night1', ' data-nl="1"') +
+      P('M0,170C60,150 100,166 140,158V300H0Z', 'rock2') + P('M400,160C350,146 300,168 262,158V300H400Z', 'rock2') +
+      // the house wall of fitted stones
+      R(78, 58, 244, 214, 'rock') + (() => { const q = spread(31); let out = ''; for (let r = 0; r < 9; r++) for (let x = 78 - (r % 2) * 20; x < 318; x += 40 + Math.floor(q() * 3) * 4) { const a = Math.max(79, x + 1), b = Math.min(321, x + 37); if (b - a > 8) out += `<rect x="${n(a)}" y="${60 + r * 23.4}" width="${n(b - a)}" height="21" rx="4" class="f-rock3" opacity="${n(.2 + q() * .5)}"/>`; } return `<g class="tex">${out}</g>`; })() +
+      R(68, 50, 264, 14, 'wood2') +
+      // doorway: lamplight within, blood on the lintel and both side posts (Exodus 12:7)
+      R(152, 118, 96, 154, 'light') + glow(200, 196, 104) + P('M158,272V150C180,138 220,138 242,150V272Z', 'gold', ' opacity=".34" data-nl="1"') +
+      R(132, 104, 22, 168, 'wood') + R(246, 104, 22, 168, 'wood') + R(122, 94, 156, 26, 'wood') +
+      `<g class="tex" opacity=".65">${L('M138,126V266M146,132V262M254,126V266M262,134V258M130,101H268M140,113H260', 'wood2', 1.4)}</g>` +
+      P('M160,97C178,92 222,94 240,98C244,106 236,110 229,108C228,116 224,121 221,112C208,110 196,113 190,109C189,122 183,126 182,111C172,110 162,112 160,97Z', 'blood') +
+      P('M136,142C142,136 150,138 152,146C150,166 152,184 147,196C146,210 141,212 141,198C137,184 138,160 136,142Z', 'blood') +
+      P('M250,146C254,136 263,138 264,148C262,166 265,182 260,192C259,208 254,206 254,194C249,180 252,162 250,146Z', 'blood') +
+      // lamp, basin and hyssop on the step
+      R(96, 272, 208, 10, 'rock2') + R(0, 282, 400, 18, 'land2') +
+      g(112, 272, 1, P('M-17,-13C-15,2 15,2 17,-13Z', 'wood2') + E(0, -13, 17, 4, 'blood') + L('M6,-13q10,-16 6,-30M6,-13q16,-10 22,-24M7,-13q0,-18 -8,-28', 'leaf', 2.4) + rep(9, i => C([12, 16, 9, 28, 24, 20, -1, 3, -5][i], [-43, -34, -36, -37, -29, -32, -41, -34, -33][i], 2.4, 'leaf'))) +
+      g(296, 272, 1, E(0, -5, 15, 6, 'wood') + P('M12,-8l10,-4l-2,7Z', 'wood') + glow(20, -18, 26) + flame(20, -11, .3)) ,
+
+    road: () => sky() + glow(226, 128, 150) + rays(226, 140, 280) + cloud(74, 56, .85, .75) + cloud(330, 44, .7, .65) +
+      // distant hills with an aqueduct
+      P('M0,166C50,140 96,160 140,146C190,130 240,150 280,142C330,132 370,150 400,142V200H0Z', 'far') +
+      g(34, 160, 1, rep(6, i => P(`M${i * 17},0V-20h17V0h-4v-11a4.5,4.5 0 0 0 -9,0V0Z`, 'rock2')) + R(-2, -26, 106, 6, 'rock')) +
+      P('M0,182C80,164 150,176 200,168C262,160 330,172 400,164V300H0Z', 'land') +
+      P('M186,170C206,146 248,146 270,170Z', 'land2') + cross(228, 156, 56) + glow(228, 118, 40) + cross(228, 156, 56) +
+      // the paved road
+      P('M118,300C150,244 214,210 222,166L236,166C244,212 286,246 322,300Z', 'rock') +
+      (() => { const q = spread(17); let out = ''; const edge = t => [118 + (222 - 118) * t + Math.sin(t * 3.1) * 14, 322 + (236 - 322) * t - Math.sin(t * 3.1) * 12]; for (let r = 0; r < 11; r++) { const t = 1 - Math.pow(1 - r / 11, .75), u = 1 - Math.pow(1 - (r + 1) / 11, .75); const y = 300 - 134 * t, y2 = 300 - 134 * u, [a, b] = edge(t), [c, d] = edge(u); const k = 5 - Math.floor(r / 4); for (let i = 0; i < k; i++) { const f = (i + .08) / k, h = (i + .92) / k; out += P(`M${n(a + (b - a) * f)},${n(y - 1.5)}L${n(a + (b - a) * h)},${n(y - 1.5 - q() * 2)}L${n(c + (d - c) * h)},${n(y2 + 1.5)}L${n(c + (d - c) * f)},${n(y2 + 1.5 + q() * 2)}Z`, q() > .5 ? 'rock3' : 'rock2', ' opacity=".8"'); } } return out; })() +
+      tufts(6, 200, 120, 84, 26, 'leaf') + tufts(290, 190, 104, 88, 24, 'leaf', 23) +
+      // cypress trees and Roman milestones for Romans 3, 5, 6 and 10
+      [[44, 214, 1.1], [68, 196, .8], [360, 210, 1], [338, 188, .7]].map(([x, y, s]) => g(x, y, s, R(-2, -8, 4, 10, 'wood2') + P('M0,-86C16,-62 15,-26 6,-8H-6C-15,-26 -16,-62 0,-86Z', 'leaf') + L('M0,-70V-14', 'land2', 1.4))).join('') +
+      [[104, 276, 1.15, 'III'], [285, 252, .95, 'V'], [152, 222, .7, 'VI'], [261, 206, .55, 'X']].map(([x, y, s, num]) => g(x, y, s, E(2, 1, 18, 5, 'dark', ' opacity=".3"') + P('M-13,0V-40a13,9 0 0 1 26,0V0Z', 'stone') + P('M3,-48q10,2 10,8V0H5Z', 'rock2') + L('M-10,-12H10', 'rock2', 1.6) + `<text x="0" y="-22" text-anchor="middle" font-size="13" font-weight="700" font-family="Georgia,serif" class="f-dark">${num}</text>`)).join('') +
+      person(196, 282, .66, { robe: 'robe2', arms: 'hold', sash: 'gold' }) + L('M210,282L214,220', 'wood2', 3),
+
+    tomb: () => sky() + glow(128, 118, 160) + rays(128, 132, 300) + cloud(322, 58, .9, .75) +
+      P('M0,178C50,128 130,120 186,170L220,196H0Z', 'far') + cross(70, 154, 62, 'wood2') + cross(160, 160, 54, 'wood2') + cross(114, 144, 88) +
+      P('M0,196C90,176 170,206 250,194C320,184 366,196 400,190V300H0Z', 'land') + P('M0,252C90,232 190,264 400,244V300H0Z', 'land2') +
+      tomb(272, 248, 1.05) + P('M196,300C216,276 240,262 262,250H290C276,268 268,284 264,300Z', 'sand') +
+      tufts(8, 226, 190, 64, 40, 'leaf') + tufts(300, 256, 96, 36, 14, 'leaf', 29) +
+      (() => { const q = spread(41); return rep(26, i => { const x = 10 + q() * 170, y = 242 + q() * 48; return L(`M${n(x)},${n(y)}v7`, 'leaf', 1.2) + C(x, y, 2.6, i % 3 ? 'light' : 'blood') + C(x, y, .9, 'gold'); }); })(),
+
+    gift: () => sky('night1', 'night2') + stars(30, 400, 300, 19) + glow(200, 152, 170) + rays(200, 160, 250, 18, .34) +
+      E(200, 266, 96, 12, 'dark', ' opacity=".4"') +
+      R(128, 172, 144, 90, 'blood') + R(188, 172, 24, 90, 'gold') + R(118, 154, 164, 24, 'blood') + R(118, 173, 164, 5, 'dark', ' opacity=".35"') + R(188, 154, 24, 24, 'gold') +
+      P('M200,154C176,126 146,128 154,142C160,152 184,154 200,154Z', 'gold') + P('M200,154C224,126 254,128 246,142C240,152 216,154 200,154Z', 'gold') + C(200, 152, 8, 'gold') +
+      glow(200, 92, 64) + cross(200, 134, 80, 'light'),
+
+    ways: () => sky() + glow(306, 92, 120) + rays(306, 96, 190) + cloud(120, 46, .9, .6) +
+      P('M0,146C60,120 150,150 210,136C268,122 330,108 400,124V300H0Z', 'far') + P('M0,166C90,146 160,182 240,158C300,138 340,120 400,134V300H0Z', 'land') +
+      // the broad way goes down into the dark; the narrow way climbs to the gate
+      P('M0,168C40,160 74,166 92,178L68,204L0,196Z', 'dark') + glow(36, 186, 60, 'fire') + flame(22, 196, .5) + flame(46, 200, .66) + flame(66, 194, .45) +
+      P('M106,300C136,250 90,214 48,190L70,180C132,204 224,252 232,300Z', 'sand') + P('M236,300C214,248 246,208 300,146L308,146C272,210 254,252 268,300Z', 'light') +
+      g(304, 146, 1, glow(0, -18, 44) + R(-19, -38, 9, 40, 'rock') + R(10, -38, 9, 40, 'rock') + P('M-22,-38a22,20 0 0 1 44,0h-10a12,11 0 0 0 -24,0Z', 'stone') + P('M-10,2V-34a10,9 0 0 1 20,0V2Z', 'light')) +
+      tufts(4, 222, 90, 70, 20, 'leaf') + tufts(300, 176, 90, 110, 30, 'leaf', 37) + person(228, 292, .78, { robe: 'robe', arms: 'point' }),
+
+    light: () => sky('night1', 'night2') + stars(24, 400, 140, 3) + glow(200, 138, 190) + rays(200, 140, 240, 16, .2) +
+      R(0, 246, 400, 54, 'wood2') + R(0, 246, 400, 9, 'wood') +
+      g(200, 246, 1.35, P('M-22,0L-7,-10V-56H7V-10L22,0Z', 'gold') + P('M-30,-70C-24,-48 24,-48 30,-70Z', 'gold') + E(0, -70, 30, 6, 'wood') + flame(0, -70, .7)) +
+      g(92, 246, 1, P('M-48,-4C-24,-18 -6,-12 0,-5C6,-12 24,-18 48,-4V6C24,-8 6,-2 0,5C-6,-2 -24,-8 -48,6Z', 'cloud') + L('M0,-5V5', 'dark', 1.4) + L('M-38,-5q14,-6 28,0M10,-5q14,-6 28,0', 'rock2', 1.2)),
+  };
+
+  // ---- small round pictures, 100 x 100 ----
+  const MARKS = {
+    sin: () => g(50, 58, 1, P('M-27,22V-20a13,13 0 0 1 26,0V22Z', 'stone') + P('M3,22V-20a13,13 0 0 1 26,0V22Z', 'stone', ' transform="rotate(7 3 22)"') +
+      L('M-21,-16h15M-21,-9h15M-21,-2h15M-21,5h15M-21,12h15', 'rock2', 2) + L('M10,-16h14M10,-9h14M10,-2h14', 'rock2', 2) + L('M-6,-33L-14,-12L-5,-4L-17,22M22,-30L12,-8L22,4L14,26', 'blood', 3)),
+    death: () => P('M0,68C28,58 70,60 100,66V100H0Z', 'land2') + L('M72,72C74,52 70,40 74,26M73,46C82,38 86,36 88,26M72,40C64,32 62,28 62,20M74,30C78,24 78,20 77,15', 'wood2', 4) +
+      P('M22,76V46a14,14 0 0 1 28,0V76Z', 'stone') + P('M40,33q10,3 10,13V76H42Z', 'rock2') + L('M36,42V62M29,49H43', 'rock2', 3) + P('M14,80C26,72 50,73 60,80Z', 'wood'),
+    judgment: () => glow(50, 36, 44) + rays(50, 36, 46, 12, .4) + P('M32,70V28c0,-20 36,-20 36,0V70Z', 'gold') + P('M38,66V32c0,-14 24,-14 24,0V66Z', 'light') + R(24, 70, 52, 8, 'gold') + R(16, 78, 68, 6, 'rock') +
+      g(50, 74, .42, P('M0,-4C-20,-18 -48,-18 -62,-10V34C-48,26 -20,26 0,38C20,26 48,26 62,34V-10C48,-18 20,-18 0,-4Z', 'wood') + P('M0,-8C-18,-20 -42,-20 -56,-14V26C-42,20 -18,20 0,32C18,20 42,20 56,26V-14C42,-20 18,-20 0,-8Z', 'cloud') + L('M0,-8V32M-46,-4q18,-6 36,2M-46,10q18,-6 36,2M10,-2q18,-8 36,-2M10,12q18,-8 36,-2', 'rock2', 3)),
+    hell: () => P('M0,0H100V100H0Z', 'night1', ' data-nl="1"') + glow(50, 72, 52, 'fire') + P('M0,100V44L16,50L22,66L30,72L28,100Z', 'rock2') + P('M100,100V40L86,48L80,64L70,74L74,100Z', 'rock2') +
+      flame(36, 92, .8) + flame(64, 94, .72) + flame(50, 90, 1.15) + flame(24, 98, .5) + flame(78, 98, .5),
+    heaven: () => rays(50, 52, 58, 14, .45) + city(48, 68, .92) + cloud(28, 76, .5, 1) + cloud(72, 78, .55, 1) + cloud(50, 84, .6, 1),
+    holy: () => glow(50, 26, 46) + rays(50, 26, 62, 14, .4) + P('M2,86L40,36L50,44L60,32L98,86Z', 'rock2') + P('M60,32L98,86H70L52,44Z', 'dark', ' opacity=".28"') + cloud(36, 40, .42) + cloud(68, 36, .46) + P('M0,86H100V100H0Z', 'land2'),
+    faith: () => glow(50, 34, 40) + rays(50, 34, 50, 12, .34) + cross(50, 58, 46) +
+      [false, true].map(flip => g(flip ? 72 : 28, 92, 1, P('M-14,8L-6,-12C-4,-18 -2,-28 2,-32C6,-36 8,-32 7,-27L5,-18L14,-28C17,-31 21,-27 18,-23L9,-12L6,8Z', 'skin') + P('M-18,12L-14,0L8,4L6,12Z', 'robe'), flip)).join(''),
+    cross: () => glow(50, 40, 46) + rays(50, 40, 52, 14, .3) + P('M4,84C28,66 72,66 96,84V100H4Z', 'land2') + cross(50, 78, 66),
+    tomb: () => glow(40, 56, 46) + rays(40, 56, 56, 12, .3) + P('M0,84H100V100H0Z', 'land2') + tomb(44, 84, .5),
+    keep: () => glow(50, 46, 46) + P('M6,84C16,66 30,72 42,76L68,72C78,68 88,58 96,56C100,62 86,82 70,90L36,92C24,92 14,90 6,84Z', 'skin') + L('M44,76C54,82 64,80 70,73', 'rock2', 1.6) +
+      g(50, 68, .62, rep(4, i => R([-24, -13, 12, 23][i], -12, 6, 16, 'rock2')) + P('M-34,-22q-8,-10 2,-16q0,-12 14,-10q8,-9 18,-2q10,-7 18,2q13,-1 12,11q9,7 0,16q0,12 -13,11q-8,7 -18,1q-10,6 -18,0q-14,3 -15,-12Z', 'cloud') + P('M20,-50c10,-6 22,0 22,10c4,4 2,12 -6,12c-8,4 -18,-4 -16,-22Z', 'stone') + C(33, -42, 2, 'dark') + P('M22,-49l-12,2l8,7Z', 'stone')),
+    water: () => glow(50, 16, 34) + person(42, 82, .62, { robe: 'robe', arms: 'out' }) + person(66, 84, .5, { robe: 'robe2', arms: 'pray' }) +
+      P('M0,60q12,-7 25,0t25,0t25,0t25,0V100H0Z', 'water', ' opacity=".86"') + L('M4,70q11,-6 22,0t22,0M46,82q11,-6 22,0t22,0M10,90q11,-6 22,0', 'cloud', 2),
+    call: () => glow(62, 16, 56) + rays(62, 14, 80, 16, .34) + P('M0,82C30,74 70,78 100,74V100H0Z', 'land2') +
+      P('M24,84C22,72 28,66 34,58C36,48 44,44 50,48C56,52 54,60 52,66L58,74C62,78 62,84 56,84Z', 'robe2') + C(50, 39, 8, 'skin') + P('M41,40C40,28 58,26 59,37C55,33 46,33 44,45Z', 'hair') + L('M48,58Q58,54 62,42', 'robe2', 6) + C(63, 40, 3.4, 'skin'),
+  };
+
+  const frame = (viewBox, inner, cls, fit = 'xMidYMid slice') => `<svg class="art ${cls}" viewBox="${viewBox}" preserveAspectRatio="${fit}" aria-hidden="true" focusable="false">${inner}</svg>`;
+  // A picture for a whole panel or band. Small drawings used this way are set on the same sky.
+  function scene(key) {
+    if (SCENES[key]) return frame('0 0 400 300', SCENES[key](), `scene a-${key}`);
+    return MARKS[key] ? frame('0 0 400 300', sky() + `<g transform="translate(50 0) scale(3)">${MARKS[key]()}</g>`, `scene a-${key}`) : '';
+  }
+  // A small round picture beside one point.
+  function mark(key) {
+    const draw = MARKS[key];
+    if (!draw) return SCENES[key] ? frame('50 0 300 300', SCENES[key](), `mark a-${key}`) : '';
+    const clip = `pc§${++serial}`;
+    return frame('0 0 100 100', `<defs><clipPath id="${clip}"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#${clip})">${sky('sky1', 'sky2', 100, 100)}${draw()}</g><circle cx="50" cy="50" r="48" fill="none" class="s-gold rim" stroke-width="3"/>`, `mark a-${key}`);
+  }
+  // Where the subject of each cover scene is, and the narrowest shape (width over height) that still shows it.
+  const FOCUS = { way: [210, 150, 1.07], passover: [200, 135, .75], road: [210, 165, .8], tomb: [205, 165, 1.1], gift: [200, 145, .72], ways: [180, 160, 1.1], light: [180, 170, .9] };
+  const narrowest = key => FOCUS[key]?.[2] ?? 1;
+  // The part of a 400 x 300 scene to show in a box of the given shape, kept on the subject.
+  function viewBox(key, ratio) {
+    const [x, y] = FOCUS[key] || [200, 150];
+    const w = ratio >= 4 / 3 ? 400 : 300 * ratio, h = ratio >= 4 / 3 ? 400 / ratio : 300;
+    const at = (c, size, full) => n(Math.min(Math.max(c - size / 2, 0), full - size));
+    return `${at(x, w, 400)} ${at(y, h, 300)} ${n(w)} ${n(h)}`;
+  }
+  const has = key => Boolean(SCENES[key] || MARKS[key]);
+  const keys = () => [...new Set([...Object.keys(SCENES), ...Object.keys(MARKS)])];
+  // Give every copy of a drawing its own gradient names; a shared name breaks when the first copy is hidden.
+  let copies = 0;
+  const own = html => { const k = ++copies; return html.replaceAll('§', `${k}-`); };
+
+  return Object.freeze({ scene, mark, has, keys, own, viewBox, narrowest });
+})();

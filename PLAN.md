@@ -1,3 +1,15 @@
+# Gospel Tract & Print Studio - v234 review (2026-12-26)
+
+Branch `claude/gospel-tract-print-studio`, from main `6b4a63a` (v233). For owner review; do not merge or deploy without approval.
+- New section **Print Studio**, loaded only when opened. First batch: the studio and 3 of 20 tracts in KJV, Ang Dating
+  Biblia and Bugna, five designs, all paper and fold choices, church details and QR code. Details: `FOT_PRINT_STUDIO.md`.
+- SQLite step v46 (`tools/fot_print_v46.sql`) adds only new `print_*` tables. Tried on a new master; the owner's v45
+  master is not updated yet (`fot_sync_master.py`).
+- The menu now folds into **More** below 1580 px (was 1460), so the new item does not cover the search box.
+- Owner to do: read the Tagalog and Cebuano wording (`content-review/gospel-tracts/REVIEW.md`) and print a test sheet on
+  a real printer.
+- Not started: the other 17 tracts and the other five Print Studio sections.
+
 # Publication v218: Baptism Step 2 and projector text (2026-12-25)
 
 The owner approved both on 2026-12-25 and asked for them to be combined and merged into main. The two entries below
