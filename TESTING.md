@@ -17,6 +17,31 @@ The two speed tests (`performance`, `teaching-performance`) always run alone, so
   everything. A change of version number alone is ignored.
 - **Full** runs every test.
 
+## When a test fails
+
+The runner keeps a folder for each failure in `work/test-results/failures/`, named by date, time and test. A later run
+does not write over it. In it:
+
+- `output.log` - everything the test said;
+- `at-failure/` - pictures of the pages that were open when it stopped (the last eight), with `pages.txt`;
+- `test-screenshots/` - the pictures the test itself had taken.
+
+This is what catches a failure that happens only now and then. A test stopped by the 15-minute limit has no
+`at-failure` picture of the page it was stuck on. The two speed tests are photographed only if they crash, so that taking
+pictures does not add to their times.
+
+## On Windows
+
+Install once: [Node.js](https://nodejs.org) 22 or newer, Python 3, Git for Windows and Google Chrome. Clone with full
+history (the usual `git clone` does). Then, in the repository folder, once:
+
+    npm install --no-save playwright
+    npx playwright install chromium
+
+After that the commands are the same as above, for example `node tests/run.mjs quick`. If PowerShell refuses to run
+`npm` or `npx`, use Command Prompt. The offline and update tests need `openssl`, which comes with Git for Windows; the
+runner finds it. GitHub can also run all three levels on Windows: Actions, "Tests on Windows", "Run workflow".
+
 ## How long it takes
 
 Measured on 2026-12-26 on a 4-core Linux computer. A slower computer takes longer.
