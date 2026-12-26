@@ -17,6 +17,19 @@ The two speed tests (`performance`, `teaching-performance`) always run alone, so
   everything. A change of version number alone is ignored.
 - **Full** runs every test.
 
+## How long it takes
+
+Measured on 2026-12-26 on a 4-core Linux computer. A slower computer takes longer.
+
+| Run | Time |
+|---|---|
+| Before: 42 browser tests one at a time (unit and database tests not counted) | 34 min 53 s |
+| Full Regression, first run (46 of 47 passed; see PLAN.md) | 9 min 17 s |
+| Full Regression, second run (47 of 47 passed) | 8 min 45 s |
+| Quick Check | 1 min 26 s |
+| Targeted Check, Print Studio | 2 min 30 s |
+| Targeted Check, Hymnal | 54 s |
+
 ## Other choices
 
     node tests/run.mjs targeted print            one feature by name (print, hymnal, presentation, timeline,
