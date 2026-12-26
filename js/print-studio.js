@@ -134,7 +134,9 @@ const PrintStudio = (() => {
     const inner = box.querySelector('.pf-in'), gap = parseFloat(getComputedStyle(inner).fontSize) * .5;
     return { heights: [...inner.children].map(x => x.getBoundingClientRect().height + gap), gap };
   }
-  const BAND = { gospel: 'tomb', respond: 'ways', assurance: 'gift', next: 'light', church: 'light' };
+  // A wide drawing for spare room follows the subject of the part above it.
+  const BAND = { gospel: 'tomb', respond: 'ways', assurance: 'fold', next: 'jordan', church: 'light' };
+  const LIKE = { sin: 'scales', judgment: 'books', hell: 'destiny', holy: 'mercyseat', faith: 'stars', cross: 'golgotha', keep: 'fold', water: 'jordan', call: 'publican', death: 'sunrise' };
   const FILLERS = ['ways', 'tomb', 'gift', 'light'];
   // The parts of one column, with a wide drawing where much room is left over.
   function column(design, col, size, group, capacity, used) {
@@ -142,7 +144,7 @@ const PrintStudio = (() => {
     let html = group.map(u => u.html).join('');
     if (group.some(u => u.kind === 'cover') || spare <= capacity * .2 || spare <= 24 * MM) return html;
     // Only full scenes are used here, never the round drawings; each at most once while others are left.
-    const last = group.at(-1), choices = [...group.map(u => BAND[u.kind]).filter(Boolean), ...FILLERS];
+    const last = group.at(-1), choices = [...[...group].reverse().map(u => BAND[u.kind] || LIKE[u.art] || u.art).filter(Boolean), ...FILLERS];
     const wanted = choices.find(x => !used.includes(x)) || FILLERS[used.length % FILLERS.length];
     used.push(wanted);
     const band = picture(PrintArt.scene(wanted), 'filler art-box', `max-height:${(col.width / PrintArt.narrowest(wanted)).toFixed(1)}mm`);
@@ -164,7 +166,11 @@ const PrintStudio = (() => {
     const box = benchEl(); box.innerHTML = html.join('');
     box.querySelectorAll('.art-box > svg.scene').forEach(svg => {
       const { offsetWidth: w, offsetHeight: h } = svg.parentElement, key = svg.getAttribute('class').match(/ a-(\w+)/)?.[1];
-      if (w && h) svg.setAttribute('viewBox', PrintArt.viewBox(key, w / h));
+      if (!w || !h) return;
+      // A very wide, low box would cut the subject away: keep the height and narrow the picture instead.
+      const widest = PrintArt.widest(key);
+      if (w / h > widest) Object.assign(svg.parentElement.style, { width: `${(100 * h * widest / w).toFixed(1)}%`, marginLeft: 'auto', marginRight: 'auto' });
+      svg.setAttribute('viewBox', PrintArt.viewBox(key, Math.min(w / h, widest)));
     });
     return [...box.children].map(x => x.outerHTML);
   }
@@ -520,8 +526,10 @@ const PrintStudio = (() => {
 
     presetList(); logoView(); toggle(); update();
     // Get the verses of every ready tract in the three languages, so printing also works later without internet.
+    // A few books at a time, so a slow phone stays quick while they arrive.
     const note = $('[data-offline]', el);
-    loadVerses(ready().flatMap(t => Object.keys(LANG_NAMES).flatMap(lang => booksOf(t.slug, lang))))
+    const wanted = [...new Map(ready().flatMap(t => Object.keys(LANG_NAMES).flatMap(lang => booksOf(t.slug, lang))).map(x => [x.join('/'), x])).values()];
+    (async () => { for (let i = 0; i < wanted.length; i += 4) await loadVerses(wanted.slice(i, i + 4)); })()
       .then(() => {
         if (!alive) return;
         note.textContent = 'You can now print the ready tracts in all three languages without internet.';

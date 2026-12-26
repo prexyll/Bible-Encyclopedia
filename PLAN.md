@@ -1,3 +1,18 @@
+# All 20 Gospel tracts - v236 review (2026-12-26)
+
+Same branch, `claude/gospel-tract-print-studio`. The owner approved the Full, Compact and Pocket Gospel Card formats
+and asked for the other 17 tracts. For owner review; do not merge or deploy without approval.
+- All 20 tracts in KJV, Ang Dating Biblia and Bugna, each in the three formats, with 16 new cover drawings.
+- SQLite step v46 was regenerated again (it is not yet on the owner's master). If an earlier v46 was applied to a copy,
+  start again from the v45 backup.
+- Wording follows the printed verse in all three languages (Luke 23:42 has "Lord" only in the KJV, so the thief tract
+  does not say he called Him Lord in Tagalog or Cebuano).
+- Where Bible believers differ (rapture, eternal security, infant baptism, sprinkling, soul sleep), the tract says
+  "we understand" and names the other view.
+- Owner to do: read the Tagalog and Cebuano wording (`content-review/gospel-tracts/REVIEW.md`), check the teaching of
+  the 17 new tracts, and print a test sheet on a real printer.
+- Not started: the other five Print Studio sections.
+
 # Print Studio content formats - v235 review (2026-12-26)
 
 Same branch, `claude/gospel-tract-print-studio`. The owner approved the studio and the five designs for further work and

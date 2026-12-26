@@ -49,6 +49,22 @@ ART = (
     ('keep', 'A lamb held safe in the shepherd\'s hand'),
     ('water', 'Baptism by immersion'),
     ('call', 'A kneeling person calling on the Lord'),
+    ('door', 'The open door full of light'),
+    ('anchor', 'Hope as an anchor of the soul'),
+    ('thorns', 'The crown of thorns and the nails'),
+    ('publican', 'The Pharisee and the publican in the temple'),
+    ('stars', 'Abraham looking up at the stars'),
+    ('nicodemus', 'Nicodemus talking with the Lord by night'),
+    ('destiny', 'The holy city above and the fire below'),
+    ('mercyseat', 'The mercy seat sprinkled with blood'),
+    ('fold', 'The shepherd carrying a lamb to the fold'),
+    ('scales', 'A balance: our works against the law of God'),
+    ('golgotha', 'Three crosses on the hill'),
+    ('lazarus', 'The rich man at his table and the beggar at his gate'),
+    ('books', 'The books opened before the throne'),
+    ('jordan', 'A believer baptized in the water beside a chariot'),
+    ('coming', 'The Lord coming in the clouds'),
+    ('sunrise', 'An hourglass running at sunrise'),
 )
 # Looks of a tract. Colours and lettering are in css/print-studio.css.
 DESIGNS = (

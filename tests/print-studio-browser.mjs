@@ -66,6 +66,28 @@ try {
   }
   ok('three tracts, three languages, three formats: the suggested layouts fit and are readable');
 
+  // All twenty tracts, in every language, format and design, at the usual layout of the format.
+  const all = await page.evaluate(async ({ BASE, LANGS }) => {
+    const usual = { full: ['trifold', 1, 'landscape', 8], compact: ['double', 4, 'portrait', 6.5], card: ['double', 6, 'portrait', 6.5] }, bad = [];
+    const stage = document.createElement('div'); stage.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden'; document.body.append(stage);
+    let count = 0;
+    for (const { slug } of PRINT_TRACTS.library) for (const lang of LANGS) for (const [edition, [format, n, orient, least]] of Object.entries(usual)) for (const [design] of PRINT_TRACTS.designs) {
+      const made = await PrintStudio.compose(slug, { ...BASE, design, lang, edition, format, count: n, orient }), name = `${slug} ${lang} ${edition} ${design}`;
+      count++;
+      if (made.error || made.size < least) { bad.push(`${name}: ${made.error || made.size}`); continue; }
+      stage.innerHTML = PrintStudio.allSheets(made).join('');
+      if ([...stage.querySelectorAll('.pf-in, .pf-col')].some(x => x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1)) bad.push(`${name}: text is cut off`);
+      const faces = document.createElement('div'); faces.innerHTML = made.faces.join('');
+      const want = PrintStudio.scriptureOf(slug, edition, lang), words = faces.textContent;
+      if (faces.querySelectorAll('blockquote.v').length !== want.printed.length || [...want.printed, ...want.named].some(v => !words.includes(v))) bad.push(`${name}: a verse is missing`);
+    }
+    stage.remove();
+    return { count, bad };
+  }, { BASE, LANGS });
+  assert.deepEqual(all.bad, []);
+  assert.equal(all.count, 900);
+  ok('all twenty tracts, three languages, three formats and five designs fit, are readable and keep every verse');
+
   // However many are on a sheet, a tract carries the same verses and drawings, or no page is made at all.
   const contents = await page.evaluate(async ({ BASE, TRACTS, LANGS, EDITIONS }) => {
     const out = [];

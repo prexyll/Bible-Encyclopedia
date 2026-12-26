@@ -2,20 +2,20 @@
 1 | five-things | salvation | ready | Five Things Everyone Needs to Know | Limang Bagay na Dapat Malaman ng Bawat Tao | Lima ka Butang nga Kinahanglang Mahibaloan sa Tanan
 2 | three-requirements | salvation | ready | Three Things God Requires | Tatlong Bagay na Hinihingi ng Dios | Tulo ka Butang nga Gipangayo sa Dios
 3 | romans-road | salvation | ready | The Romans Road to Salvation | Ang Daan ng Roma Patungo sa Kaligtasan | Ang Dalan sa Roma Paingon sa Kaluwasan
-4 | john-road | salvation | planned | The John Road to Salvation | Ang Daan ni Juan Patungo sa Kaligtasan | Ang Dalan ni Juan Paingon sa Kaluwasan
-5 | sure-of-heaven | assurance | planned | Are You Sure You Are Going to Heaven? | Sigurado Ka Bang Pupunta Ka sa Langit? | Sigurado Ka ba nga Maadto Ka sa Langit?
-6 | why-jesus-died | salvation | planned | Why Did Jesus Die for You? | Bakit Namatay si Jesus para sa Iyo? | Nganong Namatay si Jesus alang Kanimo?
-7 | religion-cannot-save | salvation | planned | Religion Cannot Save You | Hindi Ka Maililigtas ng Relihiyon | Dili Ka Maluwas sa Relihiyon
-8 | faith-alone | salvation | planned | Salvation by Faith Alone | Kaligtasan sa Pananampalataya Lamang | Kaluwasan pinaagi sa Pagtoo Lamang
-9 | born-again | salvation | planned | You Must Be Born Again | Kailangang Ipanganak Kang Muli | Kinahanglang Matawo Ka Pag-usab
-10 | heaven-or-hell | eternity | planned | Heaven or Hell? | Langit o Impiyerno? | Langit o Impiyerno?
-11 | blood-of-jesus | salvation | planned | The Blood of Jesus Christ | Ang Dugo ni Jesu-Cristo | Ang Dugo ni Jesu-Cristo
-12 | eternal-life | assurance | planned | God's Gift of Eternal Life | Ang Kaloob ng Dios na Buhay na Walang Hanggan | Ang Gasa sa Dios nga Kinabuhi nga Walay Katapusan
-13 | can-you-lose-it | assurance | planned | Can You Lose Your Salvation? | Mawawala ba ang Iyong Kaligtasan? | Mawala ba ang Imong Kaluwasan?
-14 | good-works | salvation | planned | Why Good Works Cannot Save You | Bakit Hindi Ka Maililigtas ng Mabubuting Gawa | Nganong Dili Ka Maluwas sa Maayong Buhat
-15 | thief-on-cross | salvation | planned | The Thief on the Cross | Ang Magnanakaw sa Krus | Ang Kawatan sa Krus
-16 | rich-man-lazarus | eternity | planned | The Rich Man and Lazarus | Ang Mayaman at si Lazaro | Ang Dato ug si Lazaro
-17 | after-death | eternity | planned | What Happens After Death? | Ano ang Mangyayari Pagkamatay? | Unsay Mahitabo Human sa Kamatayon?
-18 | baptism | christian-life | planned | Why Should Believers Be Baptized? | Bakit Dapat Magpabautismo ang Mananampalataya? | Nganong Kinahanglang Pabautismo ang Magtotoo?
-19 | jesus-coming | prophecy | planned | Jesus Is Coming Again | Muling Darating si Jesus | Moanhi Pag-usab si Jesus
-20 | today | salvation | planned | Today Is the Day of Salvation | Ngayon ang Araw ng Kaligtasan | Karon ang Adlaw sa Kaluwasan
+4 | john-road | salvation | ready | The John Road to Salvation | Ang Daan ni Juan Patungo sa Kaligtasan | Ang Dalan ni Juan Paingon sa Kaluwasan
+5 | sure-of-heaven | assurance | ready | Are You Sure You Are Going to Heaven? | Sigurado Ka Bang Pupunta Ka sa Langit? | Sigurado Ka ba nga Maadto Ka sa Langit?
+6 | why-jesus-died | salvation | ready | Why Did Jesus Die for You? | Bakit Namatay si Jesus para sa Iyo? | Nganong Namatay si Jesus alang Kanimo?
+7 | religion-cannot-save | salvation | ready | Religion Cannot Save You | Hindi Ka Maililigtas ng Relihiyon | Dili Ka Maluwas sa Relihiyon
+8 | faith-alone | salvation | ready | Salvation by Faith Alone | Kaligtasan sa Pananampalataya Lamang | Kaluwasan pinaagi sa Pagtoo Lamang
+9 | born-again | salvation | ready | You Must Be Born Again | Kailangang Ipanganak Kang Muli | Kinahanglang Matawo Ka Pag-usab
+10 | heaven-or-hell | eternity | ready | Heaven or Hell? | Langit o Impiyerno? | Langit o Impiyerno?
+11 | blood-of-jesus | salvation | ready | The Blood of Jesus Christ | Ang Dugo ni Jesu-Cristo | Ang Dugo ni Jesu-Cristo
+12 | eternal-life | assurance | ready | God's Gift of Eternal Life | Ang Kaloob ng Dios na Buhay na Walang Hanggan | Ang Gasa sa Dios nga Kinabuhi nga Walay Katapusan
+13 | can-you-lose-it | assurance | ready | Can You Lose Your Salvation? | Mawawala ba ang Iyong Kaligtasan? | Mawala ba ang Imong Kaluwasan?
+14 | good-works | salvation | ready | Why Good Works Cannot Save You | Bakit Hindi Ka Maililigtas ng Mabubuting Gawa | Nganong Dili Ka Maluwas sa Maayong Buhat
+15 | thief-on-cross | salvation | ready | The Thief on the Cross | Ang Magnanakaw sa Krus | Ang Kawatan sa Krus
+16 | rich-man-lazarus | eternity | ready | The Rich Man and Lazarus | Ang Mayaman at si Lazaro | Ang Dato ug si Lazaro
+17 | after-death | eternity | ready | What Happens After Death? | Ano ang Mangyayari Pagkamatay? | Unsay Mahitabo Human sa Kamatayon?
+18 | baptism | christian-life | ready | Why Should Believers Be Baptized? | Bakit Dapat Magpabautismo ang Mananampalataya? | Nganong Kinahanglang Pabautismo ang Magtotoo?
+19 | jesus-coming | prophecy | ready | Jesus Is Coming Again | Muling Darating si Jesus | Moanhi Pag-usab si Jesus
+20 | today | salvation | ready | Today Is the Day of Salvation | Ngayon ang Araw ng Kaligtasan | Karon ang Adlaw sa Kaluwasan

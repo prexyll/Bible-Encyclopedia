@@ -91,9 +91,12 @@ test('bleed stops half way to the next tract', () => {
   assert.deepEqual(plain(first), { left: 3, right: 1.5, top: 3, bottom: 1.5 });
 });
 
-test('twenty tracts are listed; three are complete in all three languages', () => {
+test('all twenty tracts are complete in all three languages', () => {
   assert.equal(DATA.library.length, 20);
-  assert.deepEqual(plain(DATA.library.filter(t => t.ready).map(t => t.slug)), ['five-things', 'three-requirements', 'romans-road']);
+  assert.equal(DATA.library.filter(t => t.ready).length, 20);
+  assert.equal(Object.keys(DATA.tracts).length, 20);
+  // No two tracts share a cover picture.
+  assert.equal(new Set(Object.values(DATA.tracts).map(t => t.cover)).size, 20);
   for (const entry of DATA.library) for (const lang of ['en', 'tl', 'ceb']) assert.ok(entry.title[lang]);
   const keys = Object.keys(DATA.labels.en).sort();
   for (const lang of ['tl', 'ceb']) assert.deepEqual(Object.keys(DATA.labels[lang]).sort(), keys);
@@ -111,8 +114,8 @@ test('twenty tracts are listed; three are complete in all three languages', () =
 
 test('every format of every tract teaches salvation by grace through faith, in all three languages', () => {
   const grace = { en: /grace/i, tl: /biyaya/i, ceb: /grasya/i }, faith = { en: /faith/i, tl: /pananampalataya/i, ceb: /pagtoo|pagtuo/i };
-  // Ephesians 2:8-9 or Romans 4:5, written out (not only named) by the format.
-  const stated = ([role, b, c, v]) => role !== 'more' && ((b === 49 && c === 2 && v === 8) || (b === 45 && c === 4 && v === 5));
+  // Ephesians 2:8-9, Romans 3:24 or Romans 4:5, written out (not only named) by the format.
+  const stated = ([role, b, c, v]) => role !== 'more' && ((b === 49 && c === 2 && v === 8) || (b === 45 && c === 3 && v === 24) || (b === 45 && c === 4 && v === 5));
   for (const [slug, tract] of Object.entries(plain(DATA.tracts))) for (const [format, blocks] of [['tract', tract.blocks], ['card', tract.card]]) {
     assert.ok(blocks.some(block => block.refs.some(stated)), `${slug} ${format}: no verse on grace and faith is written out`);
     for (const lang of ['en', 'tl', 'ceb']) {
@@ -150,7 +153,7 @@ test('the drawings use classes only, so every design can colour them', () => {
 });
 
 test('a crop window has the asked shape and stays on the drawing', () => {
-  for (const key of ['way', 'passover', 'road', 'tomb', 'gift', 'ways', 'light']) for (const ratio of [.5, 1, 4 / 3, 2, 5]) {
+  for (const key of new Set(['tomb', 'gift', 'ways', 'light', ...Object.values(DATA.tracts).map(t => t.cover)])) for (const ratio of [.5, 1, 4 / 3, 2, 5]) {
     const [x, y, w, h] = Art.viewBox(key, ratio).split(' ').map(Number);
     assert.ok(Math.abs(w / h - ratio) < .01 && x >= 0 && y >= 0 && x + w <= 400.1 && y + h <= 300.1, `${key} ${ratio}`);
   }

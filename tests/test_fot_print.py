@@ -24,14 +24,14 @@ class PrintStep(unittest.TestCase):
         with closing(printing.memory_database()) as db:
             printing.validate(db)
             self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(), [])
-            self.assertEqual(db.execute("SELECT count(*) FROM print_tract WHERE status='ready'").fetchone()[0], 3)
+            self.assertEqual(db.execute("SELECT count(*) FROM print_tract WHERE status='ready'").fetchone()[0], 20)
 
     def test_review_copy_is_current(self):
         self.assertEqual((printing.SOURCES / 'REVIEW.md').read_text(encoding='utf-8'), printing.review())
 
     def test_the_teaching_is_there(self):
         # Every ready tract speaks of the blood, the resurrection, faith and eternal security, in English.
-        for slug in ('five-things', 'three-requirements', 'romans-road'):
+        for slug in [e["slug"] for e in printing.library()]:
             _, blocks = printing.tract(slug)
             for edition, ideas in (('tract', ('blood', 'rose', 'faith', 'grace', 'baptism', 'sin', 'holy')), ('card', ('blood', 'rose', 'faith', 'grace', 'baptism', 'sin'))):
                 words = ' '.join(body for block in blocks if block['edition'] == edition for (field, lang), body in block['text'].items() if lang == 'en').lower()
