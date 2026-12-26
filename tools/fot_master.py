@@ -78,7 +78,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 45), "Expected FOT schema-v2 through v44 master")
+    audit.require(version in range(2, 46), "Expected FOT schema-v2 through v45 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -124,6 +124,9 @@ def validate(db, baseline=False):
     if version >= 38:
         from fot_prayer import validate as validate_topic_lessons
         validate_topic_lessons(db)
+    if version >= 45:
+        from fot_encyclopedia import validate as validate_encyclopedia
+        validate_encyclopedia(db)
     if version >= 35:
         validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -350,7 +353,8 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/history.js": 40, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
              "data/related-studies.js": 33, "data/topic-lessons.js": 38,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
-             "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44}
+             "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44,
+             "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45}
 
 
 def require_current(version,root):
@@ -467,6 +471,11 @@ def export(master,dest,root,allow_older=False):
                 raw = render_topic_lessons(db)
                 (stage/topic_asset).write_bytes(raw)
                 manifest["assets"].append({"path":topic_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 45:
+                from fot_encyclopedia import render as render_encyclopedia
+                for asset_path, raw in render_encyclopedia(db).items():
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
@@ -557,6 +566,9 @@ def verify_master_generated(database, generated):
         if version >= 38:
             from fot_prayer import render as render_topic_lessons, ASSET as topic_asset
             expected[topic_asset] = render_topic_lessons(db)
+        if version >= 45:
+            from fot_encyclopedia import render as render_encyclopedia
+            expected.update(render_encyclopedia(db))
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
         actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
         audit.require(actual == sorted(expected),"Generated asset inventory mismatch")

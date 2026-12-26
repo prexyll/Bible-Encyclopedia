@@ -1,0 +1,80 @@
+# drawing number | links. Lesson and theology links stay in the drawing record itself (db/visuals.txt); they are not repeated here.
+# Targets: term:, person:, place:, prophecy:, event:, map:
+1 | term:Dispensation; term:Church; term:Salvation; term:Inspiration
+2 | term:Inspiration
+3 | term:Church; term:Covenant; person:Abraham; place:Israel; prophecy:abraham
+4 | term:Grace; term:Salvation; term:Justification; person:Moses; place:Sinai
+5 | term:Dispensation
+6 | term:Covenant; person:Adam; person:Noah; person:Abraham; person:Moses; person:David; prophecy:abraham; event:abraham; event:david
+7 | person:Isaiah; place:Bethlehem; place:Jerusalem; term:Christ / Messiah; prophecy:virgin; prophecy:donkey; event:birth
+8 | term:Inspiration
+9 | person:Adam; person:Eve; event:creation
+10 | person:Adam; person:Eve; place:Eden; event:fall; map:1
+11 | person:Adam; person:Eve
+12 | person:Adam; person:Eve; person:Abraham; person:Sarah
+13 | person:Adam
+14 | person:Adam; person:Noah
+15 | person:Noah; place:Ararat; event:flood; map:2
+16 | person:Noah; place:Ararat; event:flood; map:3
+17 | person:Nimrod; place:Babel; place:Babylon; event:babel; map:4
+18 | person:Abraham; person:Sarah; person:Isaac; person:Jacob; term:Covenant; prophecy:abraham; event:abraham; event:isaac; map:5
+19 | term:Salvation; term:Repentance; term:Faith; term:Hell
+20 | person:Paul; place:Rome; term:Salvation; term:Justification
+21 | term:Salvation; term:Heaven; term:Hell
+22 | term:Justification; term:Salvation; term:Grace
+23 | term:Resurrection; term:Atonement; person:Jesus; person:Mary Magdalene; place:Jerusalem; prophecy:cross; prophecy:servant; prophecy:resurrection; event:cross; map:40
+24 | term:Grace; term:Faith; term:Salvation; term:Justification
+25 | person:David; term:Heaven
+26 | term:Soul
+27 | term:Soul; term:Heaven; term:Hell; term:Resurrection
+28 | term:Resurrection; term:Heaven; term:Hell; prophecy:bema; prophecy:whitethrone
+29 | term:Demon / Devil; term:Angel
+30 | person:Adam; person:Eve; place:Eden; event:fall
+31 | term:Demon / Devil
+32 | person:Jesus; map:temptation
+33 | term:Demon / Devil
+34 | term:Demon / Devil
+35 | term:Demon / Devil; term:Antichrist; term:Tribulation; prophecy:woman
+36 | term:Millennium; prophecy:millennium
+37 | term:Hell; term:Millennium; prophecy:gog; prophecy:whitethrone
+38 | person:Jesus; person:David; person:Abraham; person:Mary; person:Joseph of Nazareth; term:Christ / Messiah; prophecy:sceptre
+39 | person:Jesus; person:Mary; person:Joseph of Nazareth; person:Herod the Great; place:Bethlehem; place:Jerusalem; prophecy:virgin; event:birth; map:33; map:wise-men
+40 | person:Jesus; person:John the Baptist; place:Jordan River; term:Baptism; term:Trinity / Godhead; term:Holy Spirit; event:baptism; map:36
+41 | person:Peter; person:John; person:James
+42 | person:Jesus
+43 | person:Jesus
+44 | person:Jesus; person:Peter; place:Jerusalem; term:Lord’s Supper; term:Passover; prophecy:passover; map:arrest
+45 | person:Jesus; person:Pontius Pilate; place:Jerusalem; term:Atonement; prophecy:cross; event:cross; map:40
+46 | person:Jesus; person:Mary Magdalene; person:Peter; place:Jerusalem; term:Resurrection; prophecy:resurrection; map:emmaus; map:galilee-after
+47 | person:Jesus; place:Jerusalem; term:Rapture; prophecy:coming; prophecy:olives; map:41
+48 | term:Church
+49 | term:Church
+50 | term:Baptism
+51 | term:Lord’s Supper; term:Church
+52 | term:Church
+53 | term:Holy Spirit; term:Church
+54 | term:Holy Spirit; person:Peter; person:Paul; prophecy:pentecost; event:pentecost
+55 | term:Holy Spirit; person:Peter; person:Paul; place:Corinth; prophecy:pentecost; event:pentecost
+56 | term:Salvation; term:Grace; term:Eternal Security
+57 | term:Salvation; term:Grace
+58 | person:Moses; person:Aaron; place:Sinai; term:Atonement
+59 | person:Moses; place:Sinai
+60 | person:Moses; place:Sinai
+61 | person:Moses; place:Sinai; term:Atonement; term:Covenant
+62 | person:Aaron; term:Atonement; term:Feasts of the LORD; prophecy:feasts
+63 | term:Atonement; term:Christ / Messiah
+64 | term:Church
+65 | person:David
+66 | term:Church
+67 | term:Church; person:Paul
+68 | person:Daniel; person:Artaxerxes; place:Jerusalem; term:Tribulation; term:Antichrist; prophecy:weeks; event:decree
+69 | person:Daniel; person:Nebuchadnezzar; person:Cyrus; person:Alexander; place:Babylon; prophecy:statue; prophecy:beasts; prophecy:ramgoat; event:daniel_taken; event:babylon_falls; map:29
+70 | term:Rapture; term:Resurrection; person:Paul; prophecy:rapture
+71 | term:Tribulation; term:Antichrist; prophecy:seals; prophecy:trumpets; prophecy:vials; map:53
+72 | term:Antichrist; prophecy:mark
+73 | term:Christ / Messiah; place:Jerusalem; prophecy:coming; prophecy:olives; map:54; map:55
+74 | term:Millennium; place:Jerusalem; prophecy:millennium; map:56
+75 | term:Hell; term:Resurrection; prophecy:whitethrone
+76 | term:New Jerusalem; term:Heaven; prophecy:newjerusalem; map:57
+77 | term:Dispensation; term:Rapture; term:Tribulation; term:Millennium; prophecy:olivet
+78 | term:Angel

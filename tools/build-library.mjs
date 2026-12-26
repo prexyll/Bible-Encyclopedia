@@ -11,7 +11,8 @@ const OUT = 'data/teaching-library.js';
 const DATA = ['books', 'history', 'timeline', 'places', 'terms', 'lessons', 'curriculum-lessons', 'fot-daniel-lesson', 'fot-gospel-five-things',
   'fot-gospel-roads', 'fot-gospel-three-standards', 'strongs', 'gospel-harmony', 'gospel-chronology', 'theology', 'comparative-studies',
   'passage-notes', 'discipleship', 'survey', 'bc-ad-lessons', 'bible-history-lessons', 'historical-studies', 'calendar-lessons', 'reading-plan',
-  'visuals', 'atlas', 'map-study', 'map-wild', 'jesus-lessons', 'related-studies', 'topic-lessons'];
+  'visuals', 'atlas', 'map-study', 'map-wild', 'jesus-lessons', 'related-studies', 'topic-lessons',
+  'encyclopedia-index', 'encyclopedia-terms', 'encyclopedia-people', 'encyclopedia-places'];
 const CODE = ['art', 'scenes', 'stories', 'biblestory', 'dispensations', 'trail', 'lines', 'atlas', 'fot-content', 'fot-library'];
 
 export function load() {

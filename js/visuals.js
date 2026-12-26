@@ -143,6 +143,20 @@ const FOTVisuals = (() => {
   // kind: "lesson" or "theology"; key: its number (or daniel, five-things).
   const linked = (kind, key) => data().filter(v => (v[kind] || []).map(String).includes(String(key)));
   const section = (kind, key) => { const list = linked(kind, key); return list.length ? `<section class="fot-visuals"><h2>${list.length > 1 ? 'Drawings' : 'Drawing'}</h2>${list.map(v => figure(v.id)).join('')}</section>` : ''; };
+  // The drawing's own words as readable text, with each passage as a link.
+  function explain(v) {
+    const passages = x => typeof parseRef === 'function' && String(x).split(';').every(r => parseRef(r.trim()));
+    const show = x => passages(x) ? refLinks(x) : typeof linkify === 'function' ? linkify(x) : e(x);
+    let body;
+    if (v.type === 'table') {
+      body = `<div class="tblw"><table class="ltbl"><thead><tr>${(v.cols || []).map(c => `<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${v.items.map(row => `<tr>${row.map((c, i) => i ? `<td>${show(c)}</td>` : `<th>${e(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    } else {
+      // A family tree item begins with its key and position; a time line item ends with past, present or future.
+      const parts = item => (v.type === 'tree' ? item.slice(3) : item).filter(x => x && !/^(past|present|future)$/.test(x));
+      body = `<ul>${v.items.map(item => { const [first, ...rest] = parts(item); return `<li><b>${show(first)}</b>${rest.map(x => ' — ' + show(x)).join('')}</li>`; }).join('')}</ul>`;
+    }
+    return `<section class="enc-sec"><h2>Explanation</h2>${v.label ? `<p><b>${e(v.label)}</b></p>` : ''}${body}${v.note ? `<p>${show(v.note)}</p>` : ''}</section>`;
+  }
   // #/study/visuals shows every drawing; #/study/visuals/12 shows one, with its lessons.
   const GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy'], [78, 'Angels and Heavenly Beings']];
   function page(id) {
@@ -152,7 +166,7 @@ const FOTVisuals = (() => {
       GROUPS.map(([from, name], i) => `<h2>${e(name)}</h2><div class="fot-gallery">${data().filter(x => x.id >= from && x.id < (GROUPS[i + 1]?.[0] || 1e4)).map(x => `<a href="#/study/visuals/${x.id}">${svg(x.id).replace(/<a [^>]*>|<\/a>/g, '')}<span>${e(x.title)}</span></a>`).join('')}</div>`).join('');
     const links = (v.lesson || []).map(n => [n === 'daniel' ? 'daniel-9-seventy-weeks' : n === 'five-things' ? 'five-things-to-know-to-be-saved' : n, typeof LESSONS !== 'undefined' && LESSONS.find(l => l[0] === +n)?.[1] || (n === 'daniel' ? 'Daniel 9: the Seventy Weeks' : n === 'five-things' ? 'Five Things People Need to Know' : 'Lesson ' + n)])
       .map(([to, name]) => `<a class="chip" href="#/study/lesson/${to}">${e(name)}</a>`).join('') + (v.theology || []).map(n => `<a class="chip" href="#/study/theo/${n}">Theology ${n}</a>`).join('');
-    return `${crumb}<h1>${e(v.title)}</h1>${figure(v.id).replace(/<p><a class="chip" href="#\/study\/visuals\/\d+">Open this drawing<\/a><\/p>/, '')}${links ? `<h2>Used in</h2><div class="row">${links}</div>` : ''}
+    return `${crumb}<h1>${e(v.title)}</h1>${figure(v.id).replace(/<p><a class="chip" href="#\/study\/visuals\/\d+">Open this drawing<\/a><\/p>/, '')}${explain(v)}${links ? `<h2>Used in</h2><div class="row">${links}</div>` : ''}${typeof Encyclopedia !== 'undefined' ? Encyclopedia.drawingLinks(v) : ''}
       <p class="row">${byId(v.id - 1) ? `<a class="btn" href="#/study/visuals/${v.id - 1}">← Previous drawing</a> ` : ''}${byId(v.id + 1) ? `<a class="btn" href="#/study/visuals/${v.id + 1}">Next drawing →</a>` : ''}</p>`;
   }
   if (typeof document !== 'undefined' && document.head) {

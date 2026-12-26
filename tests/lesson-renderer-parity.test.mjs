@@ -62,13 +62,18 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     .replace(/(id="|url\(#)([a-z])\d+/g, '$1$2')
     // v191 (owner request 2026-12-22): teaching drawings are added to lesson pages; all earlier HTML must still match.
     .replace(/<section class="fot-visuals">[\s\S]*?<\/section>/g, '')
+    // v233 (waiting for owner approval): term pages gain category labels and matching drawings, between markers.
+    .replace(/<!--encyclopedia-->[\s\S]*?<!--\/encyclopedia-->/, '')
     .replace(/<h2>Related study<\/h2><div class="row">[\s\S]*?<\/div>/, '')
     .replace(/<a class="btn" href="#\/study\/lesson\/103">[^<]*<\/a>/, '')
     .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')
     .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');
+  // v233: the terms with a written glossary entry have new pages; tests/test_fot_encyclopedia.py pins their text.
+  const written=new Set(JSON.parse(read('data/encyclopedia-index.js').match(/const ENCYCLOPEDIA=(.*);/)[1]).entries.term.map(e=>e.slug));
+  assert.deepEqual(current.termIds.filter(id=>written.has(id)),['hell','trinity-godhead']);
   for(const lang of ['en','tl','ceb']){
     prior.setLang(lang);current.setLang(lang);
-    for(const [tab,ids] of [['lesson',prior.lessonIds],['theo',current.theologyIds],['term',current.termIds]]){
+    for(const [tab,ids] of [['lesson',prior.lessonIds],['theo',current.theologyIds],['term',current.termIds.filter(id=>!written.has(id))]]){
       for(const id of ids)assert.equal(normalizeStudyMenu(current.study(tab,id)),relabel(normalizeStudyMenu(prior.study(tab,id))),lang+' '+tab+'/'+id);
     }
     for(let i=0;i<304;i++)assert.equal(gospelOriginal(current.gospel(i)),relabel(gospelOriginal(prior.gospel(i))),lang+' Gospel '+(i+1));

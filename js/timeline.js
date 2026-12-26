@@ -553,7 +553,8 @@ function eventPanel(e) {
     ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">Story: ${esc(s.t)}</a>`).join(' ')}
     ${mapPlace(e.place.split(',')[0].trim()) ? `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>` : ''}
     ${['origen', 'erasmus', 'tyndale_nt', 'stephanus', 'genevabible', 'beza', 'elzevir', 'kjv', 'kjv1769', 'vulgate'].includes(e.id) ? `<a class="btn" href="#/lines">${ceb('Two lines of Bible text')}</a>` : ''}
-    <h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
+    <div id="tcon"></div><h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
+  connectStudy($('#tcon'), 'event', e.id);
   $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
 }
 function bookPanel(i) {

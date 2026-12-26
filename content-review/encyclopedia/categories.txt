@@ -1,0 +1,349 @@
+# kind | name | category codes
+# Term codes: bibliology theology christology pneumatology anthropology hamartiology soteriology ecclesiology
+#   angelology satanology demonology eschatology covenants living places-customs comparative interpretation
+# Name codes: ot nt jesus acts ancient jewish church bible martyr baptist compare prophecy
+term|Angel|angelology
+term|Antichrist|eschatology
+term|Atonement|soteriology
+term|Baptism|ecclesiology
+term|Canon|bibliology
+term|Christ / Messiah|christology
+term|Church|ecclesiology
+term|Covenant|covenants
+term|Demon / Devil|demonology
+term|Dispensation|covenants
+term|Eternal Security|soteriology
+term|Faith|soteriology
+term|Feasts of the LORD|places-customs
+term|Grace|soteriology
+term|Heaven|eschatology
+term|Hell|eschatology
+term|Holy Spirit|pneumatology
+term|Lord’s Supper|ecclesiology
+term|Millennium|eschatology
+term|New Jerusalem|eschatology
+term|Passover|places-customs
+term|Rapture|eschatology
+term|Repentance|soteriology
+term|Resurrection|eschatology
+term|Sabbath|places-customs
+term|Salvation|soteriology
+term|Tribulation|eschatology
+term|Trinity / Godhead|theology christology pneumatology
+person|Aaron|ot jewish
+person|Abd al-Malik|compare
+person|Abraham|ot jewish prophecy
+person|Abu Bakr|compare
+person|Adam|ot
+person|Agnes Ozman|church compare
+person|Ahab|ot
+person|Ahasuerus|ot ancient jewish
+person|Alaric|ancient
+person|Alexander|ancient prophecy
+place|Alexandria|ancient church bible
+place|Amsterdam|church baptist
+person|Andrew Downes|bible
+person|Antiochus IV|ancient jewish prophecy
+place|Antwerp|bible
+place|Ararat|ot
+person|Arius|church compare
+place|Armenia|church martyr
+person|Artaxerxes|ot ancient prophecy
+person|Ashoka|ancient compare
+place|Asperen|church martyr
+person|Athanasius|church bible
+person|Augustine|church bible
+person|Augustus|nt ancient
+place|Babel|ot ancient
+place|Babylon|ot ancient jewish prophecy
+person|Balthasar Hubmaier|church martyr
+person|Bar Kokhba|jewish
+place|Basel|bible
+place|Battle Creek|church compare
+person|Belshazzar|ot ancient prophecy
+person|Benjamin Blayney|bible
+place|Bethlehem|ot nt jesus prophecy
+place|Beziers|church martyr
+person|Blandina|church martyr
+place|Boston|church baptist
+person|Caecilian|church
+place|Caesarea|acts church
+place|Cairo|bible
+place|Canaan|ot jewish
+place|Carthage|church bible martyr
+person|Charlemagne|church ancient
+person|Charles II|bible
+person|Charles Martel|church
+person|Charles Parham|church compare
+person|Charles Spurgeon|church baptist
+person|Charles Taze Russell|compare
+person|Charles V|church
+place|Chicago|compare
+place|China|ancient compare
+person|Clement of Rome|church
+person|Cleopatra|ancient
+place|Columbus|compare
+person|Conrad Grebel|church
+place|Constance|church martyr
+person|Constantine|church ancient
+person|Constantine XI|ancient church
+person|Constantine-Silvanus|church martyr
+place|Constantinople|church ancient
+place|Corinth|acts ancient
+person|Cornelius|church
+person|Cyprian|church martyr
+person|Cyrus|ot ancient prophecy
+place|Damascus|acts church
+person|Daniel|ot prophecy
+person|Darius I|ancient
+person|David|ot jewish prophecy
+person|David Ben-Gurion|jewish
+person|Deborah|ot
+person|Decius|church ancient
+person|Dennis Bennett|church compare
+person|Diocletian|church ancient
+person|Dirk Willems|church martyr
+person|Donatus|church compare
+person|Duke of Savoy|church
+place|Eden|ot
+person|Edward Irving|church compare
+place|Egypt|ot ancient jewish
+person|Eleazar ben Yair|jewish
+person|Elijah|ot
+person|Ellen White|compare
+person|Elzevir|bible
+place|England|church bible
+person|Erasmus|bible
+person|Esther|ot jewish
+place|Europe|jewish
+person|Eusebius|church
+person|Eve|ot
+person|Ezekiel|ot prophecy
+person|Felicity|church martyr
+person|Felix Manz|church martyr
+person|Flavius Silva|ancient jewish
+person|Francis I|church
+person|Francis II|ancient
+person|Fred Franz|compare
+person|Gaiseric|ancient
+place|Galilee|nt jesus jewish
+place|Geneva|bible church
+person|Gideon|ot
+place|Giza|ancient
+person|Gregory I|church compare
+person|Hadrian|ancient jewish
+person|Haggai|ot prophecy
+person|Hammurabi|ancient
+person|Henry VIII|church bible
+person|Hercules Collins|church baptist
+person|Herod Agrippa I|acts jewish
+person|Herod the Great|nt jesus jewish
+person|Hezekiah|ot jewish
+place|Hippo|church bible
+person|Hiram Edson|compare
+person|Hoshea|ot
+place|Hot Springs|church compare
+person|Hugh Latimer|church martyr
+person|Husayn|compare
+person|Ignatius|church martyr
+place|India|ancient church compare
+person|Innocent III|church compare
+person|Irenaeus|church
+person|Isaac|ot jewish
+person|Isaiah|ot prophecy
+place|Israel|ot jewish prophecy
+person|Jacob|ot jewish
+person|James|nt acts martyr
+person|James I|bible
+person|James Milton Carroll|church baptist
+person|James White|compare
+person|Jan Hus|church martyr
+person|Jeremiah|ot prophecy
+place|Jericho|ot
+person|Jeroboam|ot
+person|Jerome|church bible
+place|Jerusalem|ot nt jesus acts jewish prophecy
+person|Jesus|nt jesus prophecy
+person|Johannes Gutenberg|bible
+person|John|nt jesus acts prophecy
+person|John Bois|bible
+person|John Byington|compare
+person|John Chrysostom|church
+person|John Clarke|church baptist
+person|John of Gischala|jewish
+person|John Reynolds|bible
+person|John Rogers|bible martyr
+person|John Smyth|church baptist
+person|John Spilsbury|church baptist
+person|John the Baptist|nt jesus
+person|John Wesley|church compare
+person|John Wycliffe|church bible
+person|John XXIII|church compare
+person|Jonah|ot prophecy
+place|Jordan River|jesus nt
+person|Joseph|ot jewish
+person|Joseph Bates|compare
+person|Joseph of Nazareth|nt jesus
+person|Joseph Rutherford|compare
+person|Josephus|jewish ancient
+person|Joshua|ot
+person|Judas Maccabeus|jewish
+person|Judas of Galilee|jewish nt
+place|Judea|jewish nt
+person|Justin Martyr|church martyr
+place|Karbala|compare
+person|Khufu|ancient
+person|Lancelot Andrewes|bible
+place|Leiden|bible
+person|Leo|ancient church
+person|Leo I|church
+person|Leo III|church
+person|Licinius|ancient church
+place|London|church bible baptist
+place|Los Angeles|church compare
+person|Lucius III|church compare
+person|Lucius Mummius|ancient
+place|Lumbini|compare
+place|Lyons|church martyr
+person|Mahinda|compare
+place|Mainz|bible
+person|Malachi|ot prophecy
+place|Marathon|ancient
+person|Marcion|church compare
+person|Martin Luther|church
+person|Mary|nt jesus
+person|Mary I|church
+place|Masada|jewish
+person|Mattathias|jewish
+person|Matthew Parker|bible
+person|Maximilla|church compare
+place|Mecca|compare
+place|Medina|compare
+person|Mehmed II|ancient
+place|Merindol|church martyr
+person|Merneptah|ancient
+person|Michael Sattler|church martyr
+place|Milan|church
+person|Miles Coverdale|bible
+person|Miles Smith|bible
+place|Modein|jewish
+person|Montanus|church compare
+place|Montsegur|church martyr
+person|Mordecai|ot jewish
+person|Moses|ot jewish
+place|Mount Carmel|ot
+person|Muhammad|compare
+person|Nabopolassar|ancient
+person|Nahum|ot prophecy
+person|Napoleon|ancient
+person|Nathan Knorr|compare
+person|Nebuchadnezzar|ot ancient prophecy
+person|Nehemiah|ot jewish
+person|Nero|ancient church
+place|New Bedford|compare
+place|New York|compare
+place|Nicaea|church
+person|Nicholas Ridley|church martyr
+person|Nimrod|ot ancient
+place|Nineveh|ot ancient prophecy
+person|Noah|ot
+person|Novatian|church
+person|Obadiah Holmes|church baptist martyr
+person|Odoacer|ancient
+person|Oliver Cromwell|church
+place|Olympia|ancient
+person|Origen|church bible
+place|Patmos|nt prophecy
+person|Paul|nt acts church martyr
+person|Paul III|church compare
+person|Paul VI|church compare
+person|Pepin|church ancient
+person|Perpetua|church martyr
+person|Peter|nt jesus acts
+person|Peter of Bruys|church martyr
+person|Peter Waldo|church
+place|Philippines|church bible
+place|Phrygia|church
+place|Piedmont|church martyr
+place|Pittsburgh|compare
+person|Pius IX|church compare
+person|Polycarp|church martyr
+person|Pompey|ancient jewish
+person|Pontius Pilate|nt jesus
+place|Portland|compare
+person|Pothinus|church martyr
+person|Priscilla|church compare
+place|Providence|church baptist
+place|Qumran|bible jewish
+person|Rahab|ot
+person|Rehoboam|ot
+person|Richard Bancroft|bible
+person|Robert Estienne|bible
+person|Roger Williams|church baptist
+place|Roman Empire|ancient church
+place|Rome|ancient acts church
+person|Romulus|ancient
+person|Romulus Augustulus|ancient
+place|Saint-Gilles|church martyr
+place|Samaria|ot acts
+person|Samson|ot
+person|Samuel|ot
+person|Samuel ben Jacob|bible jewish
+person|Sarah|ot jewish
+person|Sargon|ot ancient
+place|Sarnath|compare
+person|Saul|ot
+place|Schleitheim|church
+person|Sennacherib|ot ancient
+person|Shalmaneser|ot ancient
+person|Shankara|compare
+place|Shechem|ot
+person|Siddhartha Gautama|compare
+person|Simon bar Giora|jewish
+person|Simon Maccabeus|jewish
+place|Sinai|ot jewish
+place|Smyrna|church martyr prophecy
+person|Solomon|ot jewish
+person|Sophronius|church
+place|Speyer|church
+place|Sri Lanka|compare
+place|St. Louis|church compare
+person|Stephen|nt acts martyr
+person|Stephen II|church compare
+place|Susa|ot ancient
+place|Tel Aviv|jewish prophecy
+person|Tertullian|church
+place|Texas|church baptist
+place|Thebes|ancient
+person|Theodore Beza|bible
+person|Theodosius I|church ancient
+place|Thessalonica|acts church
+person|Thomas Bilson|bible
+person|Thomas Helwys|church baptist
+person|Titus|jewish ancient prophecy
+place|Topeka|church compare
+place|Tours|church
+place|Trent|church compare
+place|Tyre|ot ancient prophecy
+person|Umar|compare
+place|Ur|ot ancient
+person|Uthman|compare
+person|Valerian|ancient church
+place|Van Nuys|church compare
+place|Verona|church compare
+person|Vespasian|ancient jewish
+place|Vienna|church
+place|Vilvoorde|bible martyr
+person|Vivekananda|compare
+person|William Carey|church baptist martyr
+person|William Kiffin|church baptist
+person|William Miller|compare
+person|William Seymour|church compare
+person|William Tyndale|church bible martyr
+person|William Whittingham|bible
+place|Wittenberg|church
+place|Worms|bible
+person|Zechariah|ot prophecy
+person|Zedekiah|ot
+person|Zerubbabel|ot jewish
+place|Zurich|church martyr

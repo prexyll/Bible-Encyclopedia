@@ -12,6 +12,7 @@ const FOTLibrary = (() => {
     bh: ['History'], bcad: ['History'], study: ['Study'], trail: ['History'], lines: ['History'],
     comparative: ['Comparison'], map: ['Map'], wild: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
     calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'], topic: ['Lesson'],
+    gloss: ['Term'], person: ['Person'], place: ['Place'],
   };
   const kindOf = id => String(id).split(':')[0];
   const label = id => KINDS[kindOf(id)]?.[0] || 'Item';
@@ -23,6 +24,7 @@ const FOTLibrary = (() => {
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
+    term: ['encyclopedia', 'encTerms'], gloss: ['encyclopedia', 'encTerms'], person: ['encyclopedia', 'encNames'], place: ['encyclopedia', 'encNames'],
   };
   const loadOne = name => name.includes('/') ? loadLaterFile(name) : loadLater([name]);
   async function prepare(id) {
@@ -472,10 +474,39 @@ const FOTLibrary = (() => {
         table('Outline', [['Part', 'Where'], ...s.out.map(([level, text, where]) => ['   '.repeat(level) + text, where || ''])]),
         sec('Credit', SURVEY_CREDIT)],
     }), { refs: [String(b.KJV) + ' 1-' + b.counts.length], keys: s.out.filter(x => !x[0]).map(x => x[1]) })));
-  source('term', () => TERMS.map(x => entry('Books & Words', 'Bible words', 'term:' + slugged(x.t), x.t, () => ({
-    title: x.t, sections: [sec(x.t, x.d + '\n' + x.x, x.r), ...(x.v ? [sec('Other views', x.v)] : []),
-      ...(x.w?.length ? [table('Words in the first languages', [['Word', 'Said', 'Meaning'], ...x.w.map(n => STRONGS.find(s => s[0] === n)).filter(Boolean).map(s => [s[1], s[2], s[4]])])] : [])],
-  }), { refs: split(x.r), keys: [x.d] })));
+  // Written glossary entries and profiles: the same text as their pages, one part to a section.
+  const BASIS = { scripture: 'Bible', interpretation: 'Interpretation', history: 'History', tradition: 'Tradition', uncertain: 'Not certain' };
+  const writtenData = kind => kind === 'term' ? (typeof ENCYCLOPEDIA_TERMS === 'undefined' ? null : ENCYCLOPEDIA_TERMS)
+    : kind === 'person' ? (typeof ENCYCLOPEDIA_PEOPLE === 'undefined' ? null : ENCYCLOPEDIA_PEOPLE) : (typeof ENCYCLOPEDIA_PLACES === 'undefined' ? null : ENCYCLOPEDIA_PLACES);
+  const writtenList = kind => typeof ENCYCLOPEDIA === 'undefined' ? [] : ENCYCLOPEDIA.entries[kind];
+  function writtenSections(kind, e) {
+    const d = writtenData(kind)?.[e.slug];
+    if (!d) return null;
+    const out = [sec(e.t, e.d, e.refs)];
+    if (d.facts.length) out.push(table('Facts', [['', ''], ...d.facts.map(([label, value, basis]) => [label, value, BASIS[basis]])]));
+    for (const s of d.sections) {
+      const heading = `${s.h} (${BASIS[s.basis]})`, text = [], refs = [], tables = [];
+      for (const [type, body] of s.blocks) {
+        if (type === 'p') text.push(body);
+        else if (type === 'ul' || type === 'ol') text.push(...body.map((x, i) => (type === 'ol' ? `${i + 1}. ` : '• ') + x));
+        else if (type === 'refs') refs.push(...body);
+        else if (type === 'words') tables.push(table(s.h, [['Word', 'Said', 'Strong’s', 'Meaning'], ...body.map(([id, lemma, translit, ref, english, meaning]) => [lemma, translit, id, `“${english}” (${ref}) ${meaning}`])]));
+        else tables.push(table(heading, body));
+      }
+      if (text.length || refs.length) out.push(sec(heading, text.join('\n'), refs));
+      out.push(...tables);
+    }
+    return out;
+  }
+  const writtenEntry = (kind, idKind, sub, e) => entry('Books & Words', sub, idKind + ':' + e.slug, e.t, () => ({ title: e.t, sections: writtenSections(kind, e) || [sec(e.t, e.d, e.refs)] }), { refs: e.refs, keys: [e.d] });
+  source('term', () => TERMS.map(x => entry('Books & Words', 'Bible words', 'term:' + slugged(x.t), x.t, () => {
+    const written = writtenList('term').find(e => e.t === x.t), sections = written && writtenSections('term', written);
+    return { title: x.t, sections: sections ? [...sections, ...(x.v ? [sec('Other views', x.v)] : [])] : [sec(x.t, x.d + '\n' + x.x, x.r), ...(x.v ? [sec('Other views', x.v)] : []),
+      ...(x.w?.length ? [table('Words in the first languages', [['Word', 'Said', 'Meaning'], ...x.w.map(n => STRONGS.find(s => s[0] === n)).filter(Boolean).map(s => [s[1], s[2], s[4]])])] : [])] };
+  }, { refs: split(x.r), keys: [x.d] })));
+  source('gloss', () => writtenList('term').filter(e => !TERMS.some(x => x.t === e.t)).map(e => writtenEntry('term', 'gloss', 'Bible words', e)));
+  source('person', () => writtenList('person').map(e => writtenEntry('person', 'person', 'People', e)));
+  source('place', () => writtenList('place').map(e => writtenEntry('place', 'place', 'Places', e)));
   source('word', () => STRONGS.map(s => entry('Books & Words', 'Hebrew and Greek words', 'word:' + s[0], `${s[2]} (${s[0]})`, () => ({
     title: `${s[1]} · ${s[2]}`, sections: [sec(`${s[1]} · ${s[2]}`, `${s[0]} · ${s[0][0] === 'H' ? 'Hebrew' : 'Greek'}\n${s[4]}`)],
   }), { keys: [s[4], s[1]] })));

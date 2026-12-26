@@ -22,7 +22,8 @@ function viewer(el, p, step) {
       <ol>${p.steps.map((s, j) => `<li data-n="${j + 1}"><button class="stepb" aria-expanded="false"><i>${j + 1}</i><span><b>${esc(s.t)}</b><em>${esc(s.w)}</em></span></button><div class="sbody" hidden><p>${esc(s.x)}</p><div class="sv"></div></div></li>`).join('')}</ol>
       <div class="viewbox"><h2>How this is understood</h2><p>${esc(p.view)}</p>${p.src ? `<p class="hint">${esc(p.src)}</p>` : ''}</div>
       ${p.lessons?.length ? `<h2>${t('lessons')}</h2>${p.lessons.map(x => LESSONS.find(l => l[0] === x)).filter(Boolean).map(lChip).join('')}` : ''}
-      ${termsFor(p)}<div class="row between">${prev ? `<a class="btn" href="#/prophecy/${prev.id}">← ${esc(pTitle(prev))}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/prophecy/${next.id}">${esc(pTitle(next))} →</a>` : ''}</div></div></div></div>`;
+      ${termsFor(p)}<div id="pcon"></div><div class="row between">${prev ? `<a class="btn" href="#/prophecy/${prev.id}">← ${esc(pTitle(prev))}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/prophecy/${next.id}">${esc(pTitle(next))} →</a>` : ''}</div></div></div></div>`;
+  connectStudy($('#pcon'), 'prophecy', p.id);
   const draw = $('#draw');
   const label = () => { $('#play').textContent = timer ? t('pause') : t('play'); };
   let first = true;

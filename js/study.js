@@ -73,14 +73,18 @@ function viewStudy(el, [tab = '', id, at, sub]) {
   if (tab === 'philippine-history') return viewChurchHistory(el, [id],13);
   if (tab === 'missionary-history') return viewChurchHistory(el, [id],12);
   if (tab === 'church-history') return viewChurchHistory(el, [id]);
-  if (tab === 'visuals') { LessonView.mount(el, FOTVisuals.page(id)); return; }
+  if (tab === 'visuals') { LessonView.mount(el, FOTVisuals.page(id)); if (typeof Encyclopedia !== 'undefined') { Encyclopedia.nameMaps(el); $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; }); } return; }
   if (!STUDY.some(s => s[0] === tab)) tab = 'term';
   const page = h => LessonView.mount(el, h), listPage = h => LessonView.mount(el, h, LessonView.crumb('#/study', 'Study'));
   const crumb = LessonView.crumb('#/study/' + tab, STUDY.find(s => s[0] === tab)[1]), quotes = LessonView.passages;
+  // The glossary file is loaded for these pages; the earlier pages still work without it.
+  const glossary = typeof Encyclopedia === 'undefined' ? null : Encyclopedia;
   if (tab === 'term') {
+    if (glossary && id && glossary.termPage(el, id)) return;
     const x = TERMS.find(y => slug(y.t) === id);
     if (x) return page(`${crumb}<h1>${esc(x.t)}</h1><p class="lead">${esc(x.d)}</p>${langNote()}<p>${esc(x.x)}</p>${x.p ? `<div class="one">${pThumb(pById(x.p))}</div>` : ''}<h2>Key verses</h2>${quotes(refList(x.r))}
-      ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is Biblical Truth — Rightly Divided.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}`);
+      ${x.w ? `<h2>Hebrew and Greek</h2>${x.w.map(w => STRONGS.find(s => s[0] === w)).filter(Boolean).map(wCard).join('')}` : ''}<div class="viewbox"><h2>Views</h2><p>The teaching above is Biblical Truth — Rightly Divided.</p>${x.v ? `<p>${esc(x.v)}</p>` : ''}</div>${x.l ? `<h2>${t("lessons")}</h2>${x.l.map(n => LESSONS.find(l => l[0] === n)).filter(Boolean).map(lChip).join("")}` : ""}${glossary ? glossary.termExtras(x) : ''}`);
+    if (glossary) return glossary.termList(el);
     return listPage(`<h1>Terms</h1>${langNote()}<div class="cards">${TERMS.map(x => `<a class="card" href="#/study/term/${slug(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('')}</div>`);
   }
   if (tab === 'gospel-roads') {
@@ -154,27 +158,32 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     if (at) { const li = $(`#s-${CSS.escape(at)}`, el); li?.classList.add('at'); li?.scrollIntoView({ block: 'center' }); }
     return;
   }
+  if (id && glossary?.namePage(el, id, NAMES)) return;
   const x = NAMES.find(y => y.n === id), goEv = () => $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
-  if (x) { const ps = [...new Set(x.ev.map(e => e.prophecy).filter(Boolean))].map(pById).filter(Boolean); page(`${crumb}<h1>${esc(x.n)}</h1><h2>On the timeline</h2><ul class="plain">${x.ev.sort((a, b) => a.year - b.year).map(e => `<li><a class="rowb" href="#/time" data-ev="${e.id}"><b>${esc(e.title)}</b><span>${fy(astro(e.year))}</span></a><p>${esc(e.text)} ${refLinks(e.refs)}</p></li>`).join('')}</ul>${ps.length ? `<h2>${t('prophecy')}</h2><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}<p><a class="btn" href="#/search/${encodeURIComponent(x.n)}">Search the Bible for ${esc(x.n)}</a></p>`); return goEv(); }
+  if (x) { const ps = [...new Set(x.ev.map(e => e.prophecy).filter(Boolean))].map(pById).filter(Boolean); page(`${crumb}<h1>${esc(x.n)}</h1><h2>On the timeline</h2><ul class="plain">${x.ev.sort((a, b) => a.year - b.year).map(e => `<li><a class="rowb" href="#/time" data-ev="${e.id}"><b>${esc(e.title)}</b><span>${fy(astro(e.year))}</span></a><p>${esc(e.text)} ${refLinks(e.refs)}</p></li>`).join('')}</ul>${ps.length ? `<h2>${t('prophecy')}</h2><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}<p><a class="btn" href="#/search/${encodeURIComponent(x.n)}">Search the Bible for ${esc(x.n)}</a></p>${glossary ? glossary.nameExtras(x, NAMES) : ''}`); return goEv(); }
   // Keep the source directory intact; filtering and paging only change what is displayed.
-  listPage(`<h1>People and places</h1><p class="hint">Find people and locations connected to the historical timeline.</p>
+  const names = glossary ? glossary.directory(NAMES) : NAMES;
+  const categories = glossary ? glossary.data().categories.name.filter(([code]) => names.some(y => glossary.catsOf(y.k, y.n).includes(code))) : [];
+  listPage(`<h1>People and places</h1><p class="hint">Find people and locations of the Bible, church history and the historical timeline.</p>
     <section class="section-panel name-directory" aria-label="People and places directory">
-      <div class="name-controls">
+      <div class="name-controls${categories.length ? ' enc-controls four' : ''}">
         <label>Search<input id="name-search" type="search" placeholder="Search a person or place" autocomplete="off"></label>
         <label>Show<select id="name-type"><option value="all">All entries</option><option value="person">People</option><option value="place">Places</option></select></label>
         <label>Sort<select id="name-sort"><option value="asc">Name A–Z</option><option value="desc">Name Z–A</option></select></label>
+        ${categories.length ? `<label>Category<select id="name-cat"><option value="">All categories</option>${categories.map(([code, title]) => `<option value="${code}">${esc(title)}</option>`).join('')}</select></label>` : ''}
       </div>
       <p id="name-count" class="hint" role="status" aria-live="polite"></p>
       <div id="name-results"></div>
       <nav id="name-pages" class="name-pages" aria-label="Directory pages"></nav>
     </section>`);
-  const search = $('#name-search', el), type = $('#name-type', el), sort = $('#name-sort', el);
+  const search = $('#name-search', el), type = $('#name-type', el), sort = $('#name-sort', el), category = categories.length ? $('#name-cat', el) : null;
   const results = $('#name-results', el), pages = $('#name-pages', el), count = $('#name-count', el);
   let current = 1;
   const pageSize = 30;
   const render = () => {
     const q = search.value.trim().toLocaleLowerCase();
-    const entries = NAMES.filter(y => (type.value === 'all' || y.k === type.value) && y.n.toLocaleLowerCase().includes(q));
+    const entries = names.filter(y => (type.value === 'all' || y.k === type.value) && y.n.toLocaleLowerCase().includes(q)
+      && (!category?.value || glossary.catsOf(y.k, y.n).includes(category.value)));
     if (sort.value === 'desc') entries.reverse();
     const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
     current = Math.min(current, totalPages);
@@ -183,7 +192,7 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     results.innerHTML = entries.length ? `<div class="name-grid">${entries.slice(first, first + pageSize).map(y => `<a class="name-entry" href="#/study/name/${encodeURIComponent(y.n)}"><span>${esc(y.n)}</span><small>${y.k === 'person' ? 'Person' : 'Place'}</small></a>`).join('')}</div>` : '<p class="hint">Try another name or choose All entries.</p>';
     pages.innerHTML = entries.length > pageSize ? `<button type="button" class="btn" data-page="prev" ${current === 1 ? 'disabled' : ''}>Previous</button><span>Page ${current} of ${totalPages}</span><button type="button" class="btn" data-page="next" ${current === totalPages ? 'disabled' : ''}>Next</button>` : '';
   };
-  for (const control of [search, type, sort]) control.addEventListener(control === search ? 'input' : 'change', () => { current = 1; render(); });
+  for (const control of [search, type, sort, category].filter(Boolean)) control.addEventListener(control === search ? 'input' : 'change', () => { current = 1; render(); });
   pages.addEventListener('click', event => {
     const button = event.target.closest('button[data-page]');
     if (!button || button.disabled) return;
@@ -213,7 +222,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v232</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v233</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

@@ -87,7 +87,8 @@ function viewMap(el, [tab, id], options = {}) {
     info.innerHTML = `<div class="row between"><button class="btn" data-go="${i - 1}" ${i ? '' : 'disabled'}>‹ ${t('prev')}</button><span class="hint">${i + 1} / ${list.length}</span><button class="btn main" data-go="${i + 1}" ${i < list.length - 1 ? '' : 'disabled'}>${t('next')} ›</button></div>
       <p class="meta">${esc(head(e))}</p><h2>${esc(e.t)}</h2><p class="my">${esc(e.y)}</p><p>${linkify(e.x)}</p>
       ${e.stops ? Atlas.stops(e) : P.length ? `<ol class="mpl">${P.map(p => `<li>${p.i && legs.length ? `<p class="leg">↓ ${ceb('about')} ${kmText(legs[p.i - 1])}</p>` : ''}<button data-p="${p.i}"><b>${esc(p.n)}</b><span><i>${ceb('Today')}:</i> ${esc([p.now, p.near, p.land !== 'region' && p.land !== p.now && p.land].filter(Boolean).join(', '))}</span><em class="${p.sure}">${SURE[p.sure]}</em></button>${e.v?.[p.i] ? `<p class="malso">${refLinks(e.v[p.i])}</p>` : ''}${atlas() ? Atlas.also(p.id) : ''}</li>`).join('')}</ol>${legs.length ? `<p class="mtot"><b>${ceb('Whole journey')}: ${ceb('about')} ${kmText(legs.reduce((a, b) => a + b, 0))}</b><br><span class="hint">Measured in a straight line from place to place. The real way by road or sea was longer.${P.some(doubt) ? ' One place or more is not certain, so the km is not certain.' : ''}</span></p>` : ''}` : ''}
-      ${atlas() ? Atlas.about(e) : ''}${e.r ? `<p>${refLinks(e.r)}</p>` : ''}${atlas() ? Atlas.lessons(e) : ''}${e.src ? `<p class="hint">Source: ${esc(e.src)}</p>` : ''}${atlas() ? Atlas.background(e) : ''}`;
+      ${atlas() ? Atlas.about(e) : ''}${e.r ? `<p>${refLinks(e.r)}</p>` : ''}${atlas() ? Atlas.lessons(e) : ''}${e.src ? `<p class="hint">Source: ${esc(e.src)}</p>` : ''}${atlas() ? Atlas.background(e) : ''}<div id="mcon"></div>`;
+    if (atlas()) connectStudy($('#mcon', el), 'map', e.id);
     behind = false; fly(view(e), ms);
   }
   if (atlas() && !options.events) Atlas.search(el, list, show);
