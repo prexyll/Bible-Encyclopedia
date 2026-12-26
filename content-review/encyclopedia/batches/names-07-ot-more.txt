@@ -1,0 +1,574 @@
+# Further people of the Old Testament
+
+@@ person | Enoch | ot | Genesis 5:24 "Enoch walked with God"; Hebrews 11:5 "translated"
+S: A man who walked with God and was taken without dying.
+F: Family | Son of Jared; father of Methuselah; the seventh from Adam | s
+F: Age when taken | 365 years | s
+B: After the birth of Methuselah he walked with God three hundred years, and God took him. Jude records that he prophesied of the Lord coming with His saints to judge. Another Enoch was a son of Cain.
+V: Genesis 5:21-23; Jude 1:14-15; Genesis 4:17
+G: His life shows that faith pleases God. The book of Enoch that circulates today is not part of Scripture.
+V: Hebrews 11:5-6
+L: person:Methuselah|Noah|Elijah; term:Faith
+
+@@ person | Methuselah | ot | Genesis 5:27 "all the days of Methuselah"
+S: The son of Enoch, who lived longer than any other person recorded.
+F: Family | Son of Enoch; father of Lamech; grandfather of Noah | s
+F: Age at death | 969 years | s
+B: He was born when his father was sixty-five, begat Lamech at one hundred and eighty-seven and died at nine hundred and sixty-nine.
+V: Genesis 5:21; Genesis 5:25-26; Luke 3:37 "Mathusala"
+G: By the numbers in Genesis he died in the year of the Flood; many have seen in his long life the longsuffering of God. That is an observation from the figures, not a statement of the text.
+V: 1 Peter 3:20
+L: person:Enoch|Noah; term:Flood
+
+@@ person | Shem | ot | Genesis 9:26 "Blessed be the LORD God of Shem"
+S: A son of Noah, ancestor of the Semitic peoples and of Abraham.
+F: Name meaning | "Name" | h
+F: Family | Son of Noah; brother of Ham and Japheth | s
+F: Age at death | 600 years | s
+B: With Japheth he covered his father's nakedness and received Noah's blessing. His line runs through Arphaxad and Eber to Abram.
+V: Genesis 9:23; Genesis 10:21-22; Genesis 11:10-11; Luke 3:36 "Sem"
+G: The line of promise passes through him.
+V: Genesis 11:26
+L: person:Noah|Ham|Japheth|Abraham; prophecy:seed
+
+@@ person | Ham | ot | Genesis 9:22 "Ham, the father of Canaan"
+S: A son of Noah, father of Cush, Mizraim, Phut and Canaan.
+F: Family | Son of Noah; brother of Shem and Japheth | s
+B: He saw his father's nakedness and told his brothers; Noah's curse fell upon Canaan. His descendants included peoples of Africa, Arabia and Canaan.
+V: Genesis 9:25; Genesis 10:6; Psalms 105:23 "land of Ham"
+R: The curse was on Canaan, not on Ham or on any skin colour. To use it to justify slavery of Africans is a plain misuse of Scripture. God made of one blood all nations.
+V: Genesis 9:25-27; Acts 17:26
+G: The account prepares for Israel's later conflict with the Canaanites.
+V: Genesis 10:19
+L: person:Noah|Shem|Japheth|Nimrod; place:Canaan|Egypt
+
+@@ person | Japheth | ot | Genesis 9:27 "God shall enlarge Japheth"
+S: A son of Noah whose descendants spread to the north and west.
+F: Family | Son of Noah; brother of Shem and Ham | s
+B: He joined Shem in honouring their father. His sons included Gomer, Magog, Madai, Javan, Tubal and Meshech.
+V: Genesis 9:23; Genesis 10:2; Genesis 10:5
+G: Noah said Japheth would dwell in the tents of Shem. Many see here the Gentiles sharing the blessings that came through Israel; that is an interpretation.
+V: Romans 11:17
+L: person:Noah|Shem|Ham; term:Gentiles, Gog and Magog
+
+@@ person | Terah | ot | Genesis 11:31 "Terah took Abram his son"
+S: The father of Abraham, who left Ur and died in Haran.
+F: Family | Son of Nahor; father of Abram, Nahor and Haran | s
+F: Age at death | 205 years | s
+B: He set out for Canaan with Abram and Lot but stopped at Haran. Joshua says that the fathers beyond the river served other gods.
+V: Genesis 11:26-27; Genesis 11:32; Joshua 24:2; Acts 7:2-4
+G: God called Abraham out of an idolatrous house by grace.
+V: Joshua 24:3
+L: person:Abraham|Lot; place:Ur|Haran
+
+@@ person | Lot | ot | Genesis 13:12 "Lot dwelled in the cities of the plain"
+S: Abraham's nephew, who chose the plain of Jordan, lived in Sodom and was delivered from its destruction.
+F: Family | Son of Haran; nephew of Abraham; ancestor of Moab and Ammon through his daughters | s
+B: He parted from Abraham, was carried off by invading kings and rescued, received the angels, fled from Sodom, and lost his wife, who looked back.
+V: Genesis 13:10-11; Genesis 14:12-16; Genesis 19:1; Genesis 19:16; Genesis 19:26; Genesis 19:36-38
+G: Peter calls him just, vexed by the wickedness around him, yet his choices cost him dearly. The Lord said, Remember Lot's wife.
+V: 2 Peter 2:7-8; Luke 17:32
+L: person:Abraham; place:Sodom|Zoar; term:Separation
+
+@@ person | Melchizedek | ot nt | Genesis 14:18 "priest of the most high God"; Hebrews 7:1-3 "without father, without mother"
+S: The king of Salem and priest of God who blessed Abraham, a figure of Christ's priesthood.
+F: Name meaning | "King of righteousness"; king of Salem means king of peace | s
+F: Identity | King and priest | s
+B: He met Abraham returning from battle with bread and wine, blessed him and received tithes of all.
+V: Genesis 14:19-20; Psalms 110:4
+R: Hebrews says he was made like unto the Son of God: no genealogy or death is recorded. Some think he was an appearance of Christ; the text speaks of a likeness.
+V: Hebrews 7:3
+G: Christ is a priest for ever after his order, greater than the priesthood of Levi.
+V: Hebrews 5:6; Hebrews 7:15-17
+L: person:Abraham|Aaron|Jesus; place:Jerusalem; term:High Priest, Type, Tithe
+
+@@ person | Ishmael | ot | Genesis 16:11 "shalt call his name Ishmael"
+S: Abraham's first son, born of Hagar, father of twelve princes.
+F: Name meaning | "God hears" | s
+F: Family | Son of Abraham and Hagar | s
+F: Age at death | 137 years | s
+B: Circumcised at thirteen, he was sent away with his mother after Isaac's weaning; God preserved him in the wilderness of Paran. He joined Isaac to bury Abraham.
+V: Genesis 17:20; Genesis 17:25; Genesis 21:14; Genesis 21:20-21; Genesis 25:9; Genesis 25:13-17
+G: God blessed him, yet the covenant was established with Isaac. Arab tradition traces descent from him; that link is tradition.
+V: Genesis 17:19; Genesis 17:21
+L: person:Abraham|Hagar|Isaac; place:Canaan; term:Abrahamic Covenant
+
+@@ person | Hagar | ot | Genesis 16:1 "an handmaid, an Egyptian, whose name was Hagar"
+S: Sarah's Egyptian handmaid, mother of Ishmael.
+F: Family | Mother of Ishmael by Abraham | s
+F: Home | Egypt | s
+B: Given to Abraham, she fled from harsh treatment and met the angel of the LORD by a well, returned, and was later sent away with her son, when God showed her water.
+V: Genesis 16:7-9; Genesis 16:13; Genesis 21:17-19
+G: She learned that God sees. Paul uses her as a figure of the covenant from Sinai, which brings bondage.
+V: Galatians 4:24-25
+L: person:Abraham|Sarah|Ishmael; term:Mosaic Covenant
+
+@@ person | Rebekah | ot | Genesis 24:15 "Rebekah came out"
+S: The wife of Isaac and mother of Esau and Jacob.
+F: Family | Daughter of Bethuel; sister of Laban | s
+F: Home | Mesopotamia | s
+B: Abraham's servant found her by the well in answer to prayer, and she consented to go. She was told that the elder should serve the younger, and she arranged for Jacob to receive the blessing.
+V: Genesis 24:58; Genesis 24:67; Genesis 25:22-23; Genesis 27:5-13; Genesis 27:46
+G: God's word to her shows His choice; her deceit was not needed to bring it about and it cost her her son's presence.
+V: Romans 9:10-12
+L: person:Isaac|Jacob|Esau|Abraham; place:Haran
+
+@@ person | Esau | ot | Genesis 25:30 "therefore was his name called Edom"
+S: Jacob's twin, who despised his birthright; the father of the Edomites.
+F: Family | Son of Isaac and Rebekah; twin of Jacob | s
+F: Also called | Edom, "red" | s
+B: A hunter, he sold his birthright for food, lost the blessing, sought Jacob's life, and later met him in peace.
+V: Genesis 25:27; Genesis 25:33-34; Genesis 27:41; Genesis 33:4; Genesis 36:8
+G: Hebrews warns against being profane as Esau, who for one morsel sold his birthright.
+V: Hebrews 12:16-17; Malachi 1:3
+L: person:Jacob|Isaac|Rebekah; place:Edom
+
+@@ person | Rachel | ot | Genesis 29:18 "Jacob loved Rachel"
+S: The beloved wife of Jacob, mother of Joseph and Benjamin.
+F: Name meaning | "Ewe" | h
+F: Family | Daughter of Laban; sister of Leah | s
+F: Died | In giving birth to Benjamin, near Bethlehem | s
+B: Jacob served for her; she was long barren, then bore Joseph, took her father's images, and died on the way to Ephrath.
+V: Genesis 29:28; Genesis 30:22-24; Genesis 31:19; Genesis 35:18-19
+G: Jeremiah's picture of Rachel weeping for her children is applied to the slaughter at Bethlehem.
+V: Jeremiah 31:15; Matthew 2:18
+L: person:Jacob|Leah|Joseph|Benjamin; place:Bethlehem
+
+@@ person | Leah | ot | Genesis 29:23 "Leah his daughter"
+S: Jacob's first wife, mother of six of his sons, including Levi and Judah.
+F: Family | Daughter of Laban; elder sister of Rachel | s
+B: Given to Jacob by deceit, she was less loved, and the LORD gave her children. She was buried in the cave of Machpelah.
+V: Genesis 29:31; Genesis 29:34-35; Genesis 30:20; Genesis 49:31
+G: The priestly line and the royal line through which Christ came were from her sons.
+V: Ruth 4:11
+L: person:Jacob|Rachel|Levi|Judah
+
+@@ person | Judah | ot | Genesis 49:10 "The sceptre shall not depart from Judah"
+S: Jacob's fourth son, father of the tribe from which David and Christ came.
+F: Name meaning | "Praise" | s
+F: Family | Son of Jacob and Leah; father of Pharez and Zarah by Tamar | s
+B: He proposed the selling of Joseph, was shamed in the matter of Tamar, and later offered himself as surety for Benjamin. Jacob foretold rule for his line.
+V: Genesis 29:35; Genesis 37:26-27; Genesis 38:26; Genesis 44:33; Genesis 49:8
+G: The tribe's name passed to the southern kingdom and to the Jewish people. Christ is the Lion of the tribe of Juda.
+V: Hebrews 7:14; Revelation 5:5
+L: person:Jacob|Joseph|David; term:Southern Kingdom, Messiah; prophecy:sceptre
+
+@@ person | Benjamin | ot | Genesis 35:18 "his father called him Benjamin"
+S: Jacob's youngest son, father of the tribe of King Saul and of the apostle Paul.
+F: Name meaning | "Son of the right hand"; his mother called him Ben-oni, son of my sorrow | h
+F: Family | Son of Jacob and Rachel; full brother of Joseph | s
+B: He was the only son born in Canaan. Joseph's demand to see him brought his brothers to repentance.
+V: Genesis 35:16-18; Genesis 42:4; Genesis 43:29-30; Genesis 44:12
+G: His tribe kept with Judah at the division.
+V: 1 Kings 12:21; Romans 11:1; Philippians 3:5
+L: person:Jacob|Rachel|Joseph|Saul|Paul
+
+@@ person | Levi | ot | Genesis 29:34 "was his name called Levi"
+S: Jacob's third son, father of the tribe set apart for the service of God.
+F: Name meaning | Linked with "joined" | s
+F: Family | Son of Jacob and Leah; ancestor of Moses and Aaron | s
+F: Age at death | 137 years | s
+B: He and Simeon took cruel revenge at Shechem and were told they would be scattered. His descendants stood with the LORD at the golden calf and received the Tabernacle service.
+V: Genesis 34:25; Genesis 49:7; Exodus 6:16; Exodus 32:26; Numbers 3:6-7
+G: God turned a scattering into a ministry.
+V: Deuteronomy 10:8-9
+L: person:Jacob|Aaron|Moses; term:Levites, Priest
+
+@@ person | Miriam | ot | Exodus 15:20 "Miriam the prophetess"
+S: The sister of Moses and Aaron, a prophetess.
+F: Family | Daughter of Amram and Jochebed | s
+F: Died | At Kadesh | s
+B: As a girl she watched over the baby in the ark of bulrushes. After the sea she led the women in song. She spoke against Moses, was struck with leprosy and healed at his prayer.
+V: Exodus 2:4; Exodus 2:7; Exodus 15:21; Numbers 12:1-2; Numbers 12:10-13; Numbers 20:1; Micah 6:4
+G: Her story honours her service and warns against speaking against God's servant.
+V: Deuteronomy 24:9
+L: person:Moses|Aaron; place:Egypt|Kadesh-barnea; term:Prophet
+
+@@ person | Caleb | ot | Numbers 14:24 "another spirit with him"
+S: One of the two faithful spies, who received Hebron as his inheritance.
+F: Name meaning | Often explained as "dog", a servant's name | u
+F: Family | Son of Jephunneh, of Judah | s
+B: He urged Israel to go up at once, was spared when that generation died, and at eighty-five asked for the mountain where the giants were.
+V: Numbers 13:30; Numbers 14:30; Joshua 14:10-12; Joshua 14:13-14
+G: He wholly followed the LORD.
+V: Deuteronomy 1:36
+L: person:Joshua|Moses; place:Hebron|Kadesh-barnea; term:Faith
+
+@@ person | Balaam | ot | Numbers 22:5 "Balaam the son of Beor"
+S: A prophet hired to curse Israel, who could only bless, and who later taught Israel to sin.
+F: Family | Son of Beor | s
+F: Home | Pethor by the river | s
+B: Sent for by Balak, he was rebuked by his ass, blessed Israel repeatedly, foretold a Star out of Jacob, and then counselled the Midianite seduction. He was slain.
+V: Numbers 22:28-31; Numbers 23:20; Numbers 24:17; Numbers 31:8; Numbers 31:16
+A: A plaster inscription found at Deir Alla in Jordan speaks of a seer named Balaam son of Beor.
+G: The New Testament warns of the way, error and doctrine of Balaam: serving God for reward and leading others into compromise.
+V: 2 Peter 2:15; Jude 1:11; Revelation 2:14
+L: person:Moses; place:Moab; term:False Prophet, Covetousness
+
+@@ person | Jephthah | ot | Judges 11:1 "Jephthah the Gileadite"
+S: A judge of Gilead who defeated Ammon after making a rash vow.
+F: Family | Son of Gilead by a harlot; father of an only daughter | s
+F: Period | Judged Israel six years | s
+B: Driven out by his brothers, he was recalled to lead, argued Israel's right to the land, vowed a vow and won the battle.
+V: Judges 11:2-3; Judges 11:15; Judges 11:30-31; Judges 11:34-35; Judges 12:7
+R: Readers differ whether his daughter was offered or devoted to lifelong virginity. The law forbade human sacrifice, and the text does not approve the vow.
+V: Judges 11:39; Deuteronomy 12:31
+G: Hebrews names him among men of faith, though his life was marred.
+V: Hebrews 11:32 "Jephthae"
+L: person:Gideon|Samson; place:Gilead; term:Judges
+
+@@ person | Ruth | ot | Ruth 1:16 "thy people shall be my people"
+S: A widow of Moab who clung to Naomi and her God, married Boaz and became great-grandmother of David.
+F: Family | Wife of Mahlon, then of Boaz; mother of Obed | s
+F: Home | Moab, then Bethlehem | s
+B: She came to Bethlehem, gleaned in the field of Boaz, asked him to act as kinsman, and was married to him.
+V: Ruth 1:4; Ruth 1:22; Ruth 2:3; Ruth 3:9; Ruth 4:10; Ruth 4:17
+G: A Gentile stands in the line of the Messiah. Boaz's redemption is widely seen as a picture of Christ's.
+V: Matthew 1:5
+L: person:Boaz|Naomi|David; place:Bethlehem|Moab; term:Kinsman Redeemer
+
+@@ person | Boaz | ot | Ruth 2:1 "a mighty man of wealth"
+S: A landowner of Bethlehem who redeemed the inheritance and married Ruth.
+F: Family | Son of Salmon; husband of Ruth; father of Obed | s
+B: He showed kindness to the stranger gleaning, and at the gate he took up the duty that a nearer kinsman refused.
+V: Ruth 2:8-12; Ruth 3:11; Ruth 4:1; Ruth 4:9-10
+G: He is the Bible's living picture of the kinsman redeemer: near of kin, able and willing.
+V: Ruth 4:13-14; Galatians 4:4-5
+L: person:Ruth|Naomi|David|Rahab; place:Bethlehem; term:Kinsman Redeemer, Redemption
+
+@@ person | Naomi | ot | Ruth 1:2 "the name of his wife Naomi"
+S: A woman of Bethlehem who lost husband and sons in Moab and was comforted through Ruth.
+F: Name meaning | "Pleasant"; in grief she asked to be called Mara, bitter | s
+F: Family | Wife of Elimelech; mother of Mahlon and Chilion | s
+B: She returned empty, guided Ruth, and nursed Ruth's child.
+V: Ruth 1:3-5; Ruth 1:20-21; Ruth 3:1; Ruth 4:16
+G: God turned her emptiness to fulness.
+V: Ruth 4:15
+L: person:Ruth|Boaz; place:Bethlehem|Moab; term:Providence
+
+@@ person | Hannah | ot | 1 Samuel 1:20 "called his name Samuel"
+S: A childless woman who prayed for a son and gave him to the LORD.
+F: Name meaning | "Grace" or "favour" | h
+F: Family | Wife of Elkanah; mother of Samuel | s
+B: She poured out her soul at Shiloh, received her request, brought the child to Eli and sang of the LORD who raises the poor.
+V: 1 Samuel 1:10-11; 1 Samuel 1:27-28; 1 Samuel 2:1; 1 Samuel 2:21
+G: Her song speaks of the LORD's anointed and is echoed in Mary's song.
+V: 1 Samuel 2:10; Luke 1:46-48
+L: person:Samuel|Eli; place:Shiloh; term:Prayer
+
+@@ person | Eli | ot | 1 Samuel 1:9 "Eli the priest"
+S: The priest at Shiloh who raised Samuel and failed to restrain his own sons.
+F: Family | Father of Hophni and Phinehas | s
+F: Age at death | 98 years; judged Israel forty years | s
+B: He blessed Hannah, taught Samuel to answer God, heard judgment pronounced on his house and died when told the ark was taken.
+V: 1 Samuel 1:17; 1 Samuel 2:12; 1 Samuel 3:9; 1 Samuel 3:13; 1 Samuel 4:15; 1 Samuel 4:18
+G: He honoured his sons above God.
+V: 1 Samuel 2:29-30
+L: person:Samuel|Hannah; place:Shiloh; term:Priest, Ark of the Covenant
+
+@@ person | Jonathan | ot | 1 Samuel 18:1 "loved him as his own soul"
+S: Saul's son, a man of faith and David's loyal friend.
+F: Name meaning | "The LORD has given" | h
+F: Family | Son of Saul; father of Mephibosheth | s
+F: Died | On mount Gilboa | s
+B: He attacked the Philistines with only his armourbearer, made a covenant with David, defended him before Saul and fell in battle.
+V: 1 Samuel 14:6; 1 Samuel 18:3; 1 Samuel 19:4; 1 Samuel 23:16-17; 1 Samuel 31:2; 2 Samuel 1:26
+G: He put God's choice above his own claim to the throne.
+V: 2 Samuel 9:1
+L: person:Saul|David; term:Friendship
+
+@@ person | Goliath | ot | 1 Samuel 17:4 "Goliath, of Gath"
+S: The Philistine champion whom David killed with a sling and a stone.
+F: Home | Gath | s
+F: Height | Six cubits and a span | s
+B: He defied the armies of Israel forty days, and fell by the hand of a youth who came in the name of the LORD.
+V: 1 Samuel 17:16; 1 Samuel 17:45; 1 Samuel 17:49-51
+R: 2 Samuel 21:19 in the King James Bible says Elhanan slew the brother of Goliath; 1 Chronicles 20:5 names him Lahmi.
+V: 2 Samuel 21:19; 1 Chronicles 20:5
+G: The battle is the LORD's.
+V: 1 Samuel 17:47
+L: person:David|Saul; place:Gath|Valley of Elah
+
+@@ person | Bathsheba | ot | 2 Samuel 11:3 "the daughter of Eliam"
+K: Bath-sheba
+O: Bath-sheba
+S: The wife of Uriah taken by David, later his queen and mother of Solomon.
+F: Family | Daughter of Eliam; wife of Uriah, then of David | s
+B: David took her and had Uriah killed; the child died. She later bore Solomon and secured his succession.
+V: 2 Samuel 11:4; 2 Samuel 11:27; 2 Samuel 12:24; 1 Kings 1:17; 1 Kings 2:19
+G: The sin was David's to answer for before God; grace brought the royal line through her.
+V: 2 Samuel 12:9; Matthew 1:6
+L: person:David|Solomon|Nathan; place:Jerusalem; term:Repentance
+
+@@ person | Absalom | ot | 2 Samuel 15:10 "Absalom reigneth in Hebron"
+S: David's son who avenged his sister, rebelled against his father and was killed.
+F: Name meaning | "Father of peace" | h
+F: Family | Son of David and Maacah; brother of Tamar | s
+B: He had Amnon killed, was brought back, won the hearts of Israel, seized Jerusalem and died when caught by his head in an oak.
+V: 2 Samuel 13:28-29; 2 Samuel 14:25; 2 Samuel 15:6; 2 Samuel 18:9; 2 Samuel 18:14; 2 Samuel 18:33
+G: His end shows the fruit of pride and the grief Nathan had foretold.
+V: 2 Samuel 12:10-11
+L: person:David; place:Hebron|Jerusalem
+
+@@ person | Nathan | ot | 2 Samuel 7:2 "Nathan the prophet"
+S: The prophet who brought David God's promise and later rebuked his sin.
+F: Name meaning | "He has given" | h
+F: Identity | Prophet at David's court | s
+B: He delivered the promise of an enduring house, told the parable of the ewe lamb and said, Thou art the man; he helped to see Solomon anointed.
+V: 2 Samuel 7:12-13; 2 Samuel 12:1; 2 Samuel 12:7; 2 Samuel 12:13; 1 Kings 1:34
+G: A faithful prophet tells kings the truth.
+V: Proverbs 27:6
+L: person:David|Solomon|Bathsheba; place:Jerusalem; term:Davidic Covenant, Prophet
+
+@@ person | Elisha | ot nt | 1 Kings 19:19 "Elisha the son of Shaphat"
+S: Elijah's successor, a prophet of many miracles in the northern kingdom.
+F: Name meaning | "God is salvation" | h
+F: Family | Son of Shaphat, of Abel-meholah | s
+F: Period | About fifty years in the ninth century BC | h
+B: He left his plough, received a double portion, healed the waters, multiplied oil, raised the Shunammite's son, healed Naaman, and even after death a man revived on touching his bones.
+V: 1 Kings 19:16; 2 Kings 2:9; 2 Kings 2:21; 2 Kings 4:6; 2 Kings 4:35; 2 Kings 5:14; 2 Kings 13:21
+G: The Lord spoke of the cleansing of Naaman to show God's grace to Gentiles.
+V: Luke 4:27 "Eliseus"
+L: person:Elijah|Jehu; place:Samaria|Jordan River; term:Prophet, Miracle
+
+@@ person | Jezebel | ot | 1 Kings 16:31 "Jezebel the daughter of Ethbaal"
+S: The Sidonian queen of Ahab who promoted Baal and persecuted the prophets.
+F: Family | Daughter of Ethbaal king of the Zidonians; wife of Ahab | s
+B: She cut off the prophets of the LORD, threatened Elijah, contrived Naboth's death and was thrown down at Jezreel by Jehu's order.
+V: 1 Kings 18:4; 1 Kings 19:2; 1 Kings 21:7-10; 2 Kings 9:30-33
+G: Her name became a byword for seducing God's people into idolatry.
+V: Revelation 2:20
+L: person:Ahab|Elijah|Jehu; place:Sidon|Jezreel|Samaria; term:Idolatry
+
+@@ person | Jehu | ot | 2 Kings 9:6 "I have anointed thee king"
+S: An army captain anointed king who destroyed the house of Ahab and Baal worship.
+F: Family | Son of Jehoshaphat the son of Nimshi | s
+F: Period | About 841 to 814 BC | h
+B: He drove furiously to Jezreel, killed Joram, had Jezebel thrown down and slew the Baal worshippers, but kept the golden calves.
+V: 2 Kings 9:20; 2 Kings 9:24; 2 Kings 10:25-28; 2 Kings 10:29-31
+A: The Black Obelisk of Shalmaneser III shows him, or his envoy, bowing and paying tribute.
+G: Zeal without a whole heart is not enough.
+V: Hosea 1:4
+L: person:Ahab|Jezebel|Elisha; place:Samaria|Jezreel
+
+@@ person | Jehoshaphat | ot | 2 Chronicles 17:3 "the LORD was with Jehoshaphat"
+S: A godly king of Judah who sent teachers of the law and saw God deliver in answer to prayer.
+F: Name meaning | "The LORD judges" | h
+F: Family | Son of Asa; father of Jehoram | s
+F: Period | About 872 to 848 BC | h
+B: He sent Levites to teach, set judges, joined Ahab unwisely, and when three peoples attacked, put singers before the army.
+V: 2 Chronicles 17:9; 2 Chronicles 18:1; 2 Chronicles 19:6; 2 Chronicles 20:12; 2 Chronicles 20:21-22
+G: His prayer is a model: we know not what to do, but our eyes are upon thee.
+V: 2 Chronicles 20:15; 2 Chronicles 19:2
+L: person:Ahab; place:Jerusalem; term:Prayer, Praise
+
+@@ person | Uzziah | ot | 2 Chronicles 26:5 "as long as he sought the LORD"
+S: A strong king of Judah who was struck with leprosy when he forced his way into the priest's office.
+F: Also called | Azariah | s
+F: Family | Son of Amaziah; father of Jotham | s
+F: Period | Fifty-two years, eighth century BC | s
+B: He built, farmed and armed the land with success, became proud, burnt incense in the Temple and lived apart as a leper.
+V: 2 Chronicles 26:3; 2 Chronicles 26:10; 2 Chronicles 26:16; 2 Chronicles 26:19-21; 2 Kings 15:1-2
+G: Isaiah saw the Lord's glory in the year this king died.
+V: Isaiah 6:1
+L: person:Isaiah; place:Jerusalem; term:Pride
+
+@@ person | Ahaz | ot | 2 Kings 16:2 "did not that which was right"
+S: An idolatrous king of Judah to whom the sign of the virgin's Son was spoken.
+F: Family | Son of Jotham; father of Hezekiah | s
+F: Period | About 735 to 715 BC | h
+B: Attacked by Syria and Israel, he refused to trust God, sought Assyria's help, copied a heathen altar and shut the doors of the Temple.
+V: 2 Kings 16:3; 2 Kings 16:7; 2 Kings 16:10; 2 Chronicles 28:24; Isaiah 7:10-12
+G: The promise of Immanuel was given to the house of David in spite of its king's unbelief.
+V: Isaiah 7:14
+L: person:Isaiah|Hezekiah; place:Jerusalem|Damascus; term:Immanuel; prophecy:virgin
+
+@@ person | Manasseh | ot | 2 Kings 21:2 "did that which was evil"
+S: The king of Judah who did great evil, was carried to Babylon, repented and was restored.
+F: Family | Son of Hezekiah; father of Amon | s
+F: Period | Reigned fifty-five years | s
+B: He rebuilt high places, served the host of heaven, shed much innocent blood, was taken in chains, humbled himself and returned to remove the idols.
+V: 2 Kings 21:3; 2 Kings 21:16; 2 Chronicles 33:11-13; 2 Chronicles 33:15
+H: Joseph's elder son was also named Manasseh and gave his name to a tribe.
+V: Genesis 41:51
+G: No sinner is beyond mercy who truly humbles himself.
+V: 2 Chronicles 33:12
+L: person:Hezekiah|Josiah; place:Jerusalem|Babylon; term:Repentance, Mercy
+
+@@ person | Josiah | ot | 2 Kings 22:2 "did that which was right"
+S: The king of Judah in whose reign the book of the law was found and a great reformation made.
+F: Name meaning | Often explained as "the LORD supports" | u
+F: Family | Son of Amon; father of Jehoahaz, Jehoiakim and Zedekiah | s
+F: Period | About 640 to 609 BC, from the age of eight | s
+B: He repaired the Temple, wept at the reading of the law, broke down idols, kept a great passover and fell at Megiddo.
+V: 2 Kings 22:1; 2 Kings 22:8; 2 Kings 22:11; 2 Kings 23:2-3; 2 Kings 23:22; 2 Kings 23:29
+G: A man of God had named him about three centuries earlier.
+V: 1 Kings 13:2; 2 Kings 23:25
+L: person:Jeremiah|Zedekiah; place:Jerusalem|Megiddo; term:Law of Moses, Revival
+
+@@ person | Hosea | ot prophecy | Hosea 1:1 "came unto Hosea"
+S: A prophet to the northern kingdom whose marriage pictured God's faithful love to an unfaithful people.
+F: Name meaning | "Salvation" | h
+F: Family | Son of Beeri; husband of Gomer | s
+F: Period | Eighth century BC | s
+B: He named his children as signs, bought back his wife and pleaded with Israel to return to the LORD.
+V: Hosea 1:2-4; Hosea 3:1-2; Hosea 14:1-2
+G: He foretold that Israel would abide many days without king or sacrifice and afterward seek the LORD.
+V: Hosea 3:4-5; Matthew 2:15; Romans 9:25
+L: person:Amos|Isaiah; place:Samaria; term:Mercy, Israel
+
+@@ person | Joel | ot prophecy | Joel 1:1 "Joel the son of Pethuel"
+S: A prophet who spoke of a locust plague, the day of the LORD and the outpouring of the Spirit.
+F: Name meaning | "The LORD is God" | h
+F: Family | Son of Pethuel | s
+F: Period | Not stated; dates from the ninth to the fifth century BC have been proposed | u
+B: He called the people to fast and rend their hearts, promised restored years and foretold signs before the great day.
+V: Joel 1:4; Joel 2:12-13; Joel 2:25; Joel 2:28-32; Joel 3:14
+G: Peter quoted him at Pentecost.
+V: Acts 2:16-17; Romans 10:13
+L: person:Peter; place:Jerusalem; term:Day of the Lord, Holy Spirit
+
+@@ person | Amos | ot | Amos 7:14-15 "I was no prophet"
+S: A herdsman of Tekoa sent to rebuke Israel's luxury and injustice.
+F: Occupation | Herdman and gatherer of sycomore fruit | s
+F: Home | Tekoa in Judah | s
+F: Period | About 760 BC, under Uzziah and Jeroboam II | s
+B: He prophesied against the nations, Judah and Israel, was told to leave Bethel, saw visions of judgment and promised the raising of David's tabernacle.
+V: Amos 1:1; Amos 3:3; Amos 5:24; Amos 7:10-13; Amos 9:11
+G: James cited him at the Jerusalem council.
+V: Acts 15:15-17
+L: person:Hosea|Uzziah; place:Tekoa|Bethel; term:Justice, Prophet
+
+@@ person | Obadiah | ot prophecy | Obadiah 1:1 "The vision of Obadiah"
+S: The prophet of the shortest Old Testament book, against Edom.
+F: Name meaning | "Servant of the LORD" | h
+F: Period | Not stated; often placed after the fall of Jerusalem | u
+B: He declared that Edom's pride would be brought low for standing by when Jerusalem was spoiled, and that the kingdom shall be the LORD's.
+V: Obadiah 1:3-4; Obadiah 1:11; Obadiah 1:15; Obadiah 1:21
+G: Several other men in Scripture bear this name, among them Ahab's steward.
+V: 1 Kings 18:3
+L: person:Esau; place:Edom; term:Day of the Lord
+
+@@ person | Micah | ot prophecy | Micah 1:1 "Micah the Morasthite"
+S: A prophet of Judah who foretold that the ruler of Israel would come from Bethlehem.
+F: Name meaning | "Who is like God?" | h
+F: Home | Moresheth-gath | s
+F: Period | Reigns of Jotham, Ahaz and Hezekiah | s
+B: He denounced oppression and false prophets, foretold the fall of Samaria and Zion, and described what the LORD requires.
+V: Micah 1:6; Micah 3:12; Micah 4:1-3; Micah 6:8; Micah 7:18; Jeremiah 26:18
+G: The scribes quoted him to Herod to show where Christ should be born.
+V: Micah 5:2; Matthew 2:5-6
+L: person:Isaiah|Hezekiah; place:Bethlehem|Jerusalem; term:Messiah
+
+@@ person | Habakkuk | ot | Habakkuk 1:1 "Habakkuk the prophet"
+S: A prophet who asked God why the wicked prosper and learned that the just shall live by faith.
+F: Period | Before the Babylonian invasion, late seventh century BC | h
+F: Identity | Prophet | s
+B: He complained of violence, was told of the coming Chaldeans, waited on his watch tower and ended in praise though all fail.
+V: Habakkuk 1:2; Habakkuk 1:6; Habakkuk 2:1; Habakkuk 2:4; Habakkuk 3:17-18
+G: Three New Testament letters quote his word on faith.
+V: Romans 1:17; Galatians 3:11; Hebrews 10:38
+L: person:Jeremiah; place:Babylon; term:Faith, Justification
+
+@@ person | Zephaniah | ot prophecy | Zephaniah 1:1 "came unto Zephaniah"
+S: A prophet in Josiah's days who warned of the day of the LORD and promised joy to a remnant.
+F: Name meaning | "The LORD has hidden" | h
+F: Family | Descended from Hizkiah through Cushi | s
+F: Period | Reign of Josiah | s
+B: He announced judgment on Judah and the nations, called the meek to seek the LORD and pictured God rejoicing over His people with singing.
+V: Zephaniah 1:14-15; Zephaniah 2:3; Zephaniah 3:9; Zephaniah 3:17
+G: His day of the LORD reaches beyond Babylon to the end.
+V: Zephaniah 1:18
+L: person:Josiah; place:Jerusalem; term:Day of the Lord, Remnant
+
+@@ person | Job | ot | Job 1:1 "perfect and upright"
+S: A godly man who suffered the loss of all, held to God and was restored.
+F: Home | The land of Uz | s
+F: Period | Often placed in the days of the patriarchs; the book gives no date | u
+F: Identity | Head of a great household | s
+B: He lost wealth, children and health, disputed with three friends and Elihu, was answered by the LORD out of the whirlwind and was given twice as much.
+V: Job 1:12; Job 1:21; Job 2:7; Job 13:15; Job 19:25-26; Job 38:1; Job 42:5-6; Job 42:10
+G: Ezekiel names him for righteousness, and James holds him up for patience.
+V: Ezekiel 14:14; James 5:11
+L: person:Satan; place:Uz; term:Suffering, Providence
+
+@@ person | Ezra | ot | Ezra 7:6 "a ready scribe in the law of Moses"
+S: A priest and scribe who led a return from Babylon and taught the law.
+F: Name meaning | "Help" | h
+F: Family | Descended from Aaron | s
+F: Period | From the seventh year of Artaxerxes, about 458 BC | s
+B: He brought back treasure and people without asking for an escort, mourned over mixed marriages and read the law to all the people.
+V: Ezra 7:10; Ezra 8:22; Ezra 9:5-6; Ezra 10:1; Nehemiah 8:2-3; Nehemiah 8:8
+G: He set his heart to seek the law, to do it and to teach it.
+V: Ezra 7:25
+L: person:Nehemiah|Artaxerxes; place:Jerusalem|Babylon; term:Law of Moses, Exposition
+
+@@ person | Vashti | ot | Esther 1:11-12 "the queen Vashti refused"
+S: The Persian queen who refused to be shown at the king's feast and was put away.
+F: Family | Wife of Ahasuerus before Esther | s
+B: She would not come at the king's command; a decree removed her, which opened the way for Esther.
+V: Esther 1:19; Esther 2:1; Esther 2:17
+G: God used even a court quarrel to place Esther.
+V: Romans 8:28
+L: person:Ahasuerus|Esther; place:Susa
+
+@@ person | Haman | ot | Esther 3:1 "promote Haman"
+S: The Agagite official who plotted to destroy the Jews and was hanged on his own gallows.
+F: Family | Son of Hammedatha, the Agagite | s
+B: Enraged at Mordecai, he cast lots and obtained a decree, was exposed by Esther and executed; his sons were killed later.
+V: Esther 3:6-7; Esther 5:14; Esther 7:6; Esther 7:10; Esther 9:10
+G: His fall shows that those who seek to destroy God's people dig a pit for themselves.
+V: Genesis 12:3; Proverbs 26:27
+L: person:Mordecai|Esther|Ahasuerus; place:Susa
+
+@@ person | Shadrach | ot | Daniel 3:16-18 "Shadrach, Meshach"
+S: One of Daniel's three friends, who refused to worship the image and was preserved in the furnace.
+F: Hebrew name | Hananiah | s
+F: Home | Judah, taken to Babylon | s
+B: He kept from the king's meat, was set over the province of Babylon, was cast into the fire with his friends and came out unhurt, one like the Son of God being seen with them.
+V: Daniel 1:6-7; Daniel 2:49; Daniel 3:25; Daniel 3:27
+G: Their answer is faith that obeys whether God delivers or not.
+V: Daniel 3:28; Hebrews 11:34
+L: person:Meshach|Abed-nego|Daniel|Nebuchadnezzar; place:Babylon; term:Faith
+
+@@ person | Meshach | ot | Daniel 1:7 "to Mishael, of Meshach"
+S: One of the three Hebrews delivered from the fiery furnace.
+F: Hebrew name | Mishael | s
+B: With Shadrach and Abed-nego he would not bow to the image and was delivered.
+V: Daniel 3:12; Daniel 3:26-27
+G: God was with them in the fire.
+V: Isaiah 43:2
+L: person:Shadrach|Abed-nego|Daniel; place:Babylon
+
+@@ person | Abed-nego | ot | Daniel 1:7 "to Azariah, of Abed"
+K: Abednego
+S: One of the three Hebrews delivered from the fiery furnace.
+F: Hebrew name | Azariah | s
+F: Babylonian name | Often explained as "servant of Nego", that is Nebo | h
+B: He stood with his two friends against the king's command and came out of the furnace without the smell of fire.
+V: Daniel 3:17-18; Daniel 3:30
+G: A faithful minority may stand when all others bow.
+V: Daniel 3:7
+L: person:Shadrach|Meshach|Daniel; place:Babylon
+
+@@ person | Gabriel | ot nt | Luke 1:19 "I am Gabriel"
+S: The angel sent to Daniel, to Zacharias and to Mary with messages from God.
+F: Name meaning | Often explained as "man of God" | h
+F: Identity | Angel that stands in the presence of God | s
+B: He explained Daniel's vision and the seventy weeks, announced John's birth and told Mary of the Saviour.
+V: Daniel 8:16; Daniel 9:21-23; Luke 1:13; Luke 1:26-31
+G: Angels are messengers of God and are not to be worshipped.
+V: Revelation 22:8-9
+L: person:Michael|Daniel|Mary|Zacharias; term:Angel, Seventy Weeks
+
+@@ person | Michael | ot nt | Jude 1:9 "Michael the archangel"
+S: The archangel who stands for Daniel's people and fights against the dragon.
+F: Name meaning | "Who is like God?" | h
+F: Identity | Archangel, one of the chief princes | s
+B: He helped against the prince of Persia, will stand up in the time of trouble and will cast Satan out of heaven.
+V: Daniel 10:13; Daniel 10:21; Daniel 12:1; Revelation 12:7-9
+R: Michael is not the Lord Jesus. Christ is worshipped by all the angels; Michael would not bring a railing accusation but said, The Lord rebuke thee.
+V: Hebrews 1:6; Jude 1:9
+G: His work shows that there is a warfare behind the affairs of nations.
+V: Ephesians 6:12
+L: person:Gabriel|Daniel; term:Archangel, Satan; comparative:jehovahs-witnesses

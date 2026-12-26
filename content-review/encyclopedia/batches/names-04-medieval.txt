@@ -241,3 +241,15 @@ A: About fifty copies, whole or in part, survive.
 G: Printing let Scripture be multiplied faster and more exactly than hand copying, and served the translators who followed.
 V: Psalms 68:11
 L: person:Erasmus|William Tyndale; place:Mainz; term:Vulgate, Preservation; event:gutenberg
+
+@@ person | Gregory I | - | -
+K: Gregory the Great
+S: Bishop of Rome from 590 who strengthened the papacy and sent missionaries to England.
+F: Born | About 540, at Rome | u
+F: Died | 604 | h
+F: Identity | Pope from 590; former civil officer and monk | h
+Y: In a time of plague, flood and Lombard attack he governed Rome, cared for the poor, wrote on the pastor's work and sent Augustine of Canterbury to the English in 596.
+R: He rebuked the patriarch of Constantinople for taking the title universal bishop, yet advanced Rome's own claims, and he taught purgatorial fire and the offering of the mass for the dead, which Scripture does not teach.
+V: Hebrews 9:27; Hebrews 10:14
+G: He is often counted the first of the medieval popes.
+L: person:Leo I; place:Rome; term:Purgatory, Roman Catholicism; event:gregory
