@@ -1,6 +1,6 @@
 # AGENTS.md — Bible Encyclopedia
 
-Owner: Prexyll. Read PLAN.md before working.
+Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) before working. The quality and anti-AI-slop acceptance gate is mandatory for every development and content task; report evidence and unverified checks before requesting owner review.
 
 ## Rules
 - Use clear, simple, direct English with the owner.
@@ -75,7 +75,7 @@ Every time users open Foundation of Truth with an internet connection, the app c
 - The only ordinary messages: “Updating Foundation of Truth. Please wait…” and “Foundation of Truth is up to date.”
 - Saved settings, schedules, church details, hymns and media stay. Offline use keeps working; a failed update keeps the last working version and is tried again.
 - Never interrupt teaching, a presentation, Bible reading or printing: the update then waits for a safe moment (SPEED.md, "How updates reach a phone or computer"). New pages or players with work a reload would lose must be added to `presenting()` or `reading()` in `js/main.js`.
-- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/update-browser.mjs` (it needs the full git history).
+- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/run.mjs targeted updates` (it needs the full git history).
 - That test starts from released versions (`RELEASED`). When making the release after v239, add `v239: 'd2b9ba4'` there.
 - After publishing, open the live site on a device that had the previous version and see that it updates by itself.
 
