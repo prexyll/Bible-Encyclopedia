@@ -2,7 +2,9 @@
 // The file list is offline-manifest.json (tools/build-offline.mjs). Installing is the one step: the large library then
 // downloads by itself, in the installed app or when the browser confirms the installation. A plain website visit
 // downloads none of it. Every file is checked against its SHA-256 before it counts, and a stopped download continues.
-// A new version waits until nothing is being taught or presented; the old one stays complete until then.
+// A new version waits until nothing is being taught, presented or printed; the old one stays complete until then. It
+// opens by itself: at once if the page was not touched, else at the next page change, when the window is put away, or
+// after a quiet spell (reading() in js/main.js). Nothing is asked of the reader.
 const FOTOffline = (() => {
   if (typeof window === 'undefined' || typeof navigator === 'undefined' || !navigator.serviceWorker || typeof location === 'undefined' || location.protocol !== 'https:' || !window.caches) return null;
   const N = +document.currentScript?.src.match(/[?&]v=(\d+)/)?.[1];
@@ -13,13 +15,15 @@ const FOTOffline = (() => {
   let repair = false; // files that were saved before are gone
   let checkAll = false; // the repair button was pressed
   let taken = 0; // another window took the download over: what this one started stops
-  // New version. none, downloading, ready (waiting for a safe moment), failed.
+  // New version. none, installing (app files arriving), downloading (library files), ready (waiting for a safe moment),
+  // applying, failed.
   const update = { phase: 'none', done: 0, total: 0, message: '' };
   let size = null; // {download, space} in bytes, from the file list
   let running = false, again = 0, timer = 0, hideTimer = 0, dismissed = '', related = false, accepted = false, registration = null, steps = false, free = null;
 
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {} };
+  let updated = false; // this version has just replaced an older one: the reader is told once
   const standalone = () => ['standalone', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
   const wanted = () => read(WANT) === '1';
 
@@ -199,39 +203,61 @@ const FOTOffline = (() => {
   }
   const inUse = () => (typeof presenting === 'function' && presenting()) || (typeof holdingHymns === 'function' && holdingHymns());
   // While this window teaches, presents or holds imported hymns, it holds a shared lock that every window can see.
-  let release = null;
+  let release = null, holding = null; // holding: ends when the lock is given back
   function markBusy() {
     if (!navigator.locks) return;
-    if (inUse() && !release) navigator.locks.request(BUSY, { mode: 'shared' }, () => new Promise(done => { release = done; }));
+    if (inUse() && !release) holding = navigator.locks.request(BUSY, { mode: 'shared' }, () => new Promise(done => { release = done; }));
     else if (!inUse() && release) { release(); release = null; }
   }
-  // Switch to the waiting version. It is never done while something is in use; without a tap it also waits for
-  // the reader to stop typing or reading. main.js then reloads the page in the usual way.
-  async function apply(asked) {
+  // Switch to the waiting version. It is never done while something is in use. page: the reader moved from the page at
+  // this address to another, which is drawn from the start anyway. Without it, the reader must not be reading or working.
+  async function apply(page) {
     const worker = registration?.waiting;
     if (!worker || prepared !== worker || inUse()) return false;
-    if (!asked && !document.hidden && typeof reading === 'function' && reading()) return false;
+    if (switchedTooOften() || (!page && !opening && typeof reading === 'function' && reading())) return false;
+    // This window may have stopped presenting or playing just now: give its lock back before looking for others.
+    if (release) { markBusy(); await holding; }
+    // Unsaved words on the Presentation desk stay, and turning from one text to the next is still reading.
+    if (page && (deskWork() || (TEXT_PAGE.test(new URL(page).hash) && TEXT_PAGE.test(location.hash)))) return false;
     if (navigator.locks && (await navigator.locks.query()).held.some(l => l.name === BUSY)) return false;
-    // After a tap the page reloads at once, even if it is scrolled down.
-    if (asked) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    // After a page change the page reloads at once, even though the screen was just touched.
+    const reload = () => { if (!inUse()) reloadHere(); };
+    if (page) navigator.serviceWorker.addEventListener('controllerchange', reload, { once: true });
     const answer = await new Promise(ok => {
       const channel = new MessageChannel();
       channel.port1.onmessage = e => ok(e.data);
       setTimeout(() => ok('silent'), 4000);
       worker.postMessage({ type: 'fot-apply' }, [channel.port2]);
     });
+    if (answer === 'ok') set(update, 'applying', 0, 0);
+    else navigator.serviceWorker.removeEventListener('controllerchange', reload);
     return answer === 'ok';
   }
   async function tick() {
     markBusy();
     registration ||= await navigator.serviceWorker.getRegistration();
-    const worker = registration?.waiting;
-    if (!worker || !navigator.serviceWorker.controller) {
-      if (update.phase !== 'none' && !preparing) { prepared = null; set(update, 'none', 0, 0); }
+    const worker = registration?.waiting, controlled = !!navigator.serviceWorker.controller;
+    // A newer one still arriving goes first.
+    if (registration?.installing && controlled && !preparing) return set(update, 'installing', 0, 0);
+    if (!worker || !controlled) {
+      if (preparing) return;
+      prepared = null;
+      if (update.phase !== 'none') set(update, 'none', 0, 0);
       return;
     }
-    if (prepared === worker) await apply(false);
-    else if (!preparing && Date.now() >= retryAt) await prepare(worker);
+    if (preparing) return;
+    if (prepared !== worker) { if (Date.now() < retryAt) return; await prepare(worker); } // then switch, with no wait
+    // Refused or failed while the app is opening: show the saved version now.
+    if (!await apply() && opening) openingScreen(false);
+  }
+  const look = () => { tick().catch(() => {}); };
+  // Look at once when something happens, not only every two seconds.
+  async function watch() {
+    registration ||= await navigator.serviceWorker.getRegistration();
+    const follow = worker => worker?.addEventListener('statechange', look);
+    follow(registration?.installing);
+    registration?.addEventListener('updatefound', () => { follow(registration.installing); look(); });
+    look();
   }
 
   // ---------- Installing ----------
@@ -295,6 +321,8 @@ const FOTOffline = (() => {
   // browsers that cannot say the app was installed. Not Safari: its installed app keeps separate storage.
   const byHand = (how, browser) => how === 'standalone' || how === 'installed' || ['other', 'firefoxandroid'].includes(browser);
 
+  const UPDATING = 'Updating Foundation of Truth. Please wait…';
+  const updating = () => ['installing', 'downloading', 'applying'].includes(update.phase);
   function box() {
     const view = document.getElementById('view'), name = document.body.dataset.view;
     if (name === 'more') {
@@ -313,10 +341,9 @@ const FOTOffline = (() => {
       el.innerHTML = '<h2>Install app and offline use</h2>'
         + '<div data-part="install"><p class="offline-state" role="status"></p><p class="hint"></p><ol></ol><button type="button" class="btn main">Install Offline App</button></div>'
         + '<div data-part="copy"><p class="offline-state" role="status"></p><progress max="100" aria-label="Offline download"></progress><p class="hint"></p><button type="button" class="btn"></button></div>'
-        + '<div data-part="update" hidden><p class="offline-state" role="status">Update Available</p><progress max="100" aria-label="Update download"></progress><p class="hint"></p><button type="button" class="btn">Update now</button></div>';
+        + '<div data-part="update" hidden><p class="offline-state" role="status"></p></div>';
       el.querySelector('[data-part=install] button').onclick = install;
       el.querySelector('[data-part=copy] button').onclick = repairNow;
-      el.querySelector('[data-part=update] button').onclick = () => { retryAt = 0; apply(true); };
       version.closest('p').after(el);
       if (location.hash === '#/about/install') requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
       if (wanted()) run(); // opening this page checks the saved files again
@@ -354,19 +381,16 @@ const FOTOffline = (() => {
     put(cButton, 'textContent', phase === 'ready' ? 'Check and repair offline content'
       : phase !== 'failed' ? 'Download offline content' : repair ? 'Repair download' : 'Retry download');
 
-    const box2 = part('update'), [, uBar, uNote, uButton] = box2.children;
-    put(box2, 'hidden', update.phase === 'none');
-    put(uBar, 'hidden', update.phase !== 'downloading');
-    uBar.setAttribute('value', percent(update));
-    put(uNote, 'textContent', update.phase === 'downloading' ? `Downloading the new version ${percent(update)}%. You can keep using this one.`
-      : update.phase === 'failed' ? `${update.message} This version stays in use.`
-      : 'The new version is downloaded. It opens when you are not teaching, presenting or reading, and never while a projector window is open.');
-    put(uButton, 'hidden', update.phase !== 'ready');
+    const box2 = part('update');
+    put(box2.firstChild, 'textContent', UPDATING);
+    put(box2, 'hidden', !updating());
   }
   function show() {
     const phase = state.phase;
     let kind = '', words = '';
-    if (update.phase !== 'none') { kind = `update-${update.phase}`; words = 'Update Available'; }
+    // A version that is waiting for a safe moment, or one that will be tried again, needs no words.
+    if (updating()) { kind = 'update'; words = UPDATING; }
+    else if (updated && phase !== 'downloading' && phase !== 'failed') { kind = 'updated'; words = 'Foundation of Truth is up to date.'; }
     else if (phase === 'downloading' || phase === 'failed' || phase === 'ready') {
       kind = phase;
       words = (phase === 'ready' ? '✓ ' : '') + offlineWords() + (phase === 'downloading' && size ? ` of about ${mb(size.download)} MB` : '');
@@ -376,6 +400,8 @@ const FOTOffline = (() => {
     put(chipLink, 'textContent', words);
     put(chipInstall, 'hidden', kind !== 'install');
     put(chipLink, 'hidden', kind === 'install');
+    if (kind.startsWith('update')) chipLink.removeAttribute('href'); // a message only: nothing to do
+    else if (!chipLink.hasAttribute('href')) chipLink.setAttribute('href', '#/about/install');
     put(chipSize, 'textContent', kind === 'install' && size ? `about ${mb(size.download)} MB` : '');
     chip.dataset.kind = kind;
     chip.className = `offline-${kind}`;
@@ -383,6 +409,7 @@ const FOTOffline = (() => {
       clearTimeout(hideTimer);
       chip.hidden = !kind || kind === dismissed;
       if (kind === 'ready') hideTimer = setTimeout(() => { chip.hidden = true; }, 6000);
+      if (kind === 'updated') hideTimer = setTimeout(() => { updated = false; chip.hidden = true; }, 8000);
     }
     box();
   }
@@ -404,12 +431,18 @@ const FOTOffline = (() => {
   addEventListener('online', () => { retryAt = 0; if (wanted()) run(); });
   addEventListener('offline', () => { if (state.phase === 'downloading') set(state, 'failed', state.done, state.total, 'The internet connection stopped. It continues when you reconnect.'); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.phase === 'failed' && wanted()) run(); });
-  setInterval(() => { tick().catch(() => {}); }, 2000);
+  setInterval(look, 2000);
+  // Putting the window away, or coming back, is a good moment; so is moving to another page.
+  document.addEventListener('visibilitychange', look);
+  addEventListener('hashchange', e => { apply(e.oldURL).catch(() => {}); });
+  watch().catch(() => {});
+  // sw.js leaves this note when it replaces an older version.
+  caches.open(SHELL).then(async c => { if (await c.delete('fot-updated')) { updated = true; show(); } }).catch(() => {});
   show();
   fileList().then(show, () => {}); // for the size shown beside the button
   // Opened from its icon: download or resume by itself. On iPhone and iPad this is the only place it starts.
   if (standalone()) { write(INSTALLED, '1'); start(); }
   else if (wanted()) run();
 
-  return Object.freeze({ start, install, repair: repairNow, apply: () => apply(true), get state() { return { ...state }; }, get update() { return { ...update }; } });
+  return Object.freeze({ start, install, repair: repairNow, apply: () => apply(), get state() { return { ...state }; }, get update() { return { ...update }; } });
 })();

@@ -30,31 +30,113 @@ function waitForFiles() {
   });
   return true;
 }
-// Auto refresh. When a new version is saved, the app reloads itself on the same page.
-// It waits while the owner is teaching, showing slides, typing, reading further down, or touching the screen.
-let updateReady = false, lastTouch = 0;
+// Automatic updates. When a new version is saved, the app reloads itself on the same page, and nobody has to do anything.
+// Never while teaching, showing slides, playing media or printing. A page nobody has touched since it opened has nothing
+// to interrupt, so a new version opens at once.
+let updateReady = false, lastTouch = 0, typed = false, printing = false;
+addEventListener('beforeprint', () => { printing = true; });
+addEventListener('afterprint', () => { printing = false; });
 // The browser may offer installation before js/offline.js has loaded. Keep the offer for its Install button.
 let installOffer = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
-const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected());
-const reading = () => !$('#panel').hidden || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < 5000;
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing;
+// A reload would stop a video or song. A YouTube frame cannot say whether it is playing, so it counts.
+const playing = () => [...document.querySelectorAll('video, audio')].some(x => !x.paused && !x.ended) || !!document.querySelector('iframe[src*="youtube"]');
+// Pages where work is done (printing, choosing a file, preparing a service) and pages of text that are being read.
+const WORK_PAGE = /^#\/(print|control|hymnal)/, TEXT_PAGE = /^#\/(bible\/\d|study\/)/, QUIET = 120000;
+// Words typed or edited on the Presentation desk and not yet in the schedule are only in memory.
+const deskWork = () => typeof FOTControlMemory !== 'undefined' && !!(FOTControlMemory.text?.body || FOTControlMemory.preview?.editing || FOTControlMemory.preview?.request?.hymn || FOTControlMemory.preview?.request?.type === 'text');
+// May the page not be reloaded by itself now? A window that is out of sight may be, because the reader's place is kept.
+const reading = () => {
+  if (!$('#panel').hidden || typed || deskWork()) return true;
+  if (!lastTouch) return false;
+  if (WORK_PAGE.test(location.hash)) return true;
+  if (document.hidden) return false;
+  return TEXT_PAGE.test(location.hash) || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < QUIET;
+};
 // A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
 const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.holding;
 function refreshIfReady(newPage) {
-  if (!updateReady || presenting() || holdingHymns() || !(newPage || document.hidden || !reading())) return false;
-  updateReady = false; location.reload(); return true;
+  if (!updateReady || presenting() || holdingHymns() || !(newPage || !reading())) return false;
+  updateReady = false; reloadHere(); return true;
+}
+// A reload for a new version keeps the reader's place and the Back button.
+const PLACE = 'fot-place';
+function reloadHere() {
+  try { sessionStorage.setItem(PLACE, JSON.stringify({ hash: currentPage, top: $('#view').scrollTop, visited: VISITED })); } catch {}
+  location.reload();
+}
+function placeBeforeReload() {
+  try {
+    const place = JSON.parse(sessionStorage.getItem(PLACE));
+    sessionStorage.removeItem(PLACE);
+    if (place) { VISITED.push(...place.visited); pageScroll.set(place.hash, place.top); }
+    return place;
+  } catch { return null; }
+}
+// Bible text arrives after its page is drawn: try again until the page is long enough, unless the reader moves first.
+function returnTo({ hash, top }, tries = 50) {
+  if (lastTouch || (location.hash || '#/time') !== hash) return;
+  const view = $('#view');
+  view.scrollTop = top;
+  if (Math.abs(view.scrollTop - top) > 2 && tries) setTimeout(returnTo, 100, { hash, top }, tries - 1);
+}
+// Opening the app when a newer version is published: it is fetched before the app is used, with a short message over the
+// old page. Offline, too slow (20 seconds) or failed: the saved version opens and works, and the update is tried again.
+let opening = false;
+function openingScreen(on) {
+  opening = on;
+  if (!on) return $('#updating')?.remove();
+  if ($('#updating')) return;
+  const screen = document.createElement('div');
+  screen.id = 'updating'; screen.setAttribute('role', 'status'); screen.textContent = 'Updating Foundation of Truth. Please wait…';
+  document.body.append(screen);
+}
+async function openUpdated(reg, checked) {
+  if (!reg.waiting) await Promise.race([checked, new Promise(ok => setTimeout(ok, 8000))]);
+  // Not over a page already in use, and not while another window teaches or presents.
+  if (!(reg.installing || reg.waiting) || lastTouch || switchedTooOften() || presenting()) return;
+  if (navigator.locks && (await navigator.locks.query()).held.some(l => l.name === 'fot-busy')) return;
+  openingScreen(true);
+  setTimeout(openingScreen, 20000, false);
+  loadLater(['offline']).catch(() => openingScreen(false)); // it prepares the new version and switches to it
+}
+// A guard against update loops: after six new versions within ten minutes, the next one waits for a later opening.
+const SWITCHES = 'fot-switches';
+const switches = () => { try { return JSON.parse(localStorage.getItem(SWITCHES)).filter(t => Date.now() - t < 600000); } catch { return []; } };
+const switchedTooOften = () => switches().length >= 6;
+function noteSwitch() {
+  const times = switches();
+  if (times.length && Date.now() - times.at(-1) < 5000) return; // the same switch, seen by another window
+  try { localStorage.setItem(SWITCHES, JSON.stringify([...times, Date.now()])); } catch {}
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v238';
-  for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v239';
+  for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
+  // Typed words that are not saved yet; a new page starts clean.
+  addEventListener('input', () => { typed = true; }, { capture: true });
+  addEventListener('hashchange', () => { typed = false; });
   let had = !!sw.controller; // the very first save is not an update
-  sw.addEventListener('controllerchange', () => { if (had) { updateReady = true; refreshIfReady(); } had = true; });
+  sw.addEventListener('controllerchange', () => { if (had) { noteSwitch(); updateReady = true; if (!refreshIfReady(opening)) openingScreen(false); } had = true; });
   setInterval(refreshIfReady, 3000, false);
   return sw.register('sw.js').then(reg => {
     let last = 0; // check immediately on every launch, then periodically while open
-    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); reg.update().catch(() => {}); } };
-    look(0); // do not leave a newly opened tab on an older offline shell
+    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); return reg.update().catch(() => { last = 0; }); } }; // no internet: ask again next time
+    // Right after a release the server can still send old files, and the new version refuses to install.
+    // Try again soon, three times at most, instead of waiting half an hour.
+    let retries = 0;
+    const follow = worker => {
+      let installed = false;
+      worker?.addEventListener('statechange', () => {
+        if (worker.state === 'installed') { installed = true; retries = 0; }
+        else if (worker.state === 'redundant' && !installed) { openingScreen(false); if (retries < 3) setTimeout(look, [60000, 180000, 600000][retries++], 0); }
+      });
+    };
+    follow(reg.installing);
+    reg.addEventListener('updatefound', () => follow(reg.installing));
+    const checked = look(0); // do not leave a newly opened tab on an older offline shell
+    if (had) openUpdated(reg, checked).catch(() => openingScreen(false));
     document.addEventListener('visibilitychange', () => { refreshIfReady(); look(60000); });
     addEventListener('online', () => look(0));
     setInterval(look, 60000, 1800000);
@@ -130,7 +212,9 @@ document.addEventListener('keydown', e => {
 });
 $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
 addEventListener('hashchange', route);
+const placed = placeBeforeReload();
 chrome(); route();
+if (placed) returnTo(placed);
 // Load local typography after the first page; never block the initial timeline on font files.
 function loadFOTFonts() {
   const root = document.documentElement;

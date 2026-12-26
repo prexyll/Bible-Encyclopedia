@@ -297,18 +297,25 @@ try {
   assert.equal(await app.locator('#offline-chip').isVisible(), false, 'A status bar over the Presentation desk');
   await app.screenshot({ path: path.join(output, 'offline-update-while-live.png') });
   await go(app, '#/about');
-  assert.match(await text(box(app, 'update')), /Update Available .*never while a projector window is open/);
+  // Nothing to read or do while it waits.
+  assert.equal(await box(app, 'update').isVisible(), false);
   await app.screenshot({ path: path.join(output, 'offline-update-about.png') });
   step('presentation ends: the new version takes over');
   await live.close();
+  // Two quiet minutes, stood in for: nobody has touched the screen since.
+  await app.evaluate(() => { lastTouch = Date.now() - 180000; document.querySelector('#view').scrollTop = 0; });
   await until('the new version', () => app.evaluate(v => window.__sameLoad !== true && document.querySelector('script[src*="js/core.js"]').src.endsWith('v=' + v), next), 60000);
   await until('offline code', () => app.evaluate(() => typeof FOTOffline === 'object' && !!FOTOffline));
   await phase(app, 'ready', 120000);
   const after = await app.evaluate(async () => ({ caches: (await caches.keys()).sort(), bible: (await (await (await caches.open('fot-content')).match('data/bible/KJV/1.js')).text()).includes('changed in the next version') }));
   assert.deepEqual(after, { caches: [`be-v${next}`, 'fot-content'].sort(), bible: true });
-  step('Update now button');
+  step('a reader is left alone, and the next page change installs it');
   await go(app, '#/about');
-  await app.evaluate(() => { document.querySelector('#view').scrollTop = 300; window.__sameLoad = true; });
+  // A real scroll: a page nobody has touched is not being read, and would update at once.
+  await app.locator('#view').hover();
+  await app.mouse.wheel(0, 300);
+  await until('the scroll', () => app.evaluate(() => document.querySelector('#view').scrollTop > 40), 5000);
+  await app.evaluate(() => { window.__sameLoad = true; });
   const newest = next + 1;
   for (const file of ['index.html', 'fot-live.html']) edit(file, s => s.replaceAll(`?v=${next}`, `?v=${newest}`));
   edit('sw.js', s => s.replace(`be-v${next}`, `be-v${newest}`));
@@ -317,7 +324,7 @@ try {
   await until('update ready', () => app.evaluate(() => FOTOffline.update.phase === 'ready'), 60000);
   await sleep(4000);
   assert.equal(await app.evaluate(() => window.__sameLoad), true, 'Updated while the reader was reading');
-  await box(app, 'update').locator('button').click();
+  await go(app, '#/time');
   await until('the newest version', () => app.evaluate(v => window.__sameLoad !== true && document.querySelector('script[src*="js/core.js"]').src.endsWith('v=' + v), newest), 30000);
   await until('offline code', () => app.evaluate(() => typeof FOTOffline === 'object' && !!FOTOffline));
   await phase(app, 'ready', 120000);

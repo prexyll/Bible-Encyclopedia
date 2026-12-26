@@ -1,0 +1,81 @@
+name: Tests on Windows
+# Checks that the three testing commands (TESTING.md) work on Windows. Run it by hand from the Actions page, or push
+# to a branch named claude/windows-... or codex/windows-...
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/windows-**', 'codex/windows-**']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser setup
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Search the path as on a developer PC (Git's extra tools are not on it)
+        shell: node {0}
+        run: |
+          const fs = require('fs');
+          const keep = process.env.PATH.split(';').filter(p => !/\\Git\\(usr|mingw64|bin)|OpenSSL|Strawberry|msys/i.test(p));
+          fs.appendFileSync(process.env.GITHUB_ENV, `PATH=${keep.join(';')}\n`);
+      - name: A failure leaves a screenshot
+        shell: node {0}
+        run: |
+          const fs = require('fs'), {spawnSync} = require('child_process');
+          fs.writeFileSync('tests/zz-browser.mjs', "import {chromium,launchOptions} from './browser-support.mjs';\n" +
+            "const b=await chromium.launch(launchOptions);try{const p=await b.newPage();await p.setContent('<h1>x</h1>');throw Error('on purpose');}finally{await b.close();}\n");
+          spawnSync(process.execPath, ['tests/run.mjs', 'only', 'zz-browser'], {stdio: 'inherit'});
+          const found = fs.readdirSync('work/test-results/failures').some(d => fs.existsSync(`work/test-results/failures/${d}/at-failure/0001.png`));
+          fs.rmSync('tests/zz-browser.mjs');
+          fs.rmSync('work', {recursive: true, force: true});
+          console.log(found ? '::notice title=Screenshot on failure::captured' : '::error title=Screenshot on failure::NOT captured');
+          process.exit(found ? 0 : 1);
+      - name: Quick Check
+        if: always()
+        run: node tests/run.mjs quick
+      - name: Targeted Check
+        if: always()
+        run: node tests/run.mjs targeted updates
+      - name: Full Regression
+        if: always()
+        run: node tests/run.mjs full
+      - name: Report
+        if: always()
+        shell: node {0}
+        run: |
+          const fs = require('fs'), dir = 'work/test-results';
+          const say = (kind, title, text) => console.log(`::${kind} title=${title}::${text.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`);
+          for (const level of ['quick', 'targeted', 'full']) {
+            const file = `${dir}/last-${level}.json`;
+            if (!fs.existsSync(file)) { say('error', level, 'no results'); continue; }
+            const r = JSON.parse(fs.readFileSync(file, 'utf8')), bad = r.results.filter(t => t.status !== 'PASS');
+            say('notice', level, `${r.results.length - bad.length} of ${r.results.length} passed in ${r.seconds} s; ${bad.map(t => t.name).join(' ')}`);
+          }
+          // The first failures, with the end of what each one said.
+          const folder = `${dir}/failures`, seen = new Set();
+          for (const d of fs.existsSync(folder) ? fs.readdirSync(folder).sort() : []) {
+            const name = d.replace(/^.{24}-/, '');
+            if (seen.has(name) || seen.size >= 9) continue;
+            seen.add(name);
+            const lines = fs.readFileSync(`${folder}/${d}/output.log`, 'utf8').split('\n').filter(l => !/^ok |^# (Subtest|duration)|^\s+(duration_ms|type):/.test(l));
+            const at = lines.findIndex(l => /not ok|Error|FAIL/.test(l));
+            say('error', name, lines.slice(Math.max(0, at), Math.max(0, at) + 25).join('\n').slice(0, 3500));
+          }
+      - name: Keep logs and screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-results
+          path: work/test-results/
+          if-no-files-found: ignore
+          retention-days: 14

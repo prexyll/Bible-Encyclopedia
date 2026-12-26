@@ -4,6 +4,7 @@
 //   node tests/run.mjs targeted print      one or more features by name
 //   node tests/run.mjs full                before a major release
 //   node tests/run.mjs only print-studio-browser ...
+// A failed test's log and screenshots are copied to work/test-results/failures/ and stay there.
 // Options: --list (say what would run, run nothing), --jobs N (1 to 4), --since REF (targeted: compare with REF, not origin/main).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -72,6 +73,16 @@ function unitJobs() {
 const virtualScreen = process.platform === 'linux' && !process.env.DISPLAY && has('xvfb-run', ['--help']);
 const browserJob = name => ({name, browser: true, cmd: [process.execPath, `tests/${name}.mjs`]});
 
+/** Git for Windows brings openssl (the offline and update tests need it) but leaves it off the search path. */
+function addGitTools() {
+  if (process.platform !== 'win32' || has('openssl', ['version'])) return;
+  const gitDir = spawnSync('git', ['--exec-path'], {encoding: 'utf8'}).stdout?.trim().replace(/[\\/](mingw64|mingw32)[\\/].*$/, '');
+  const tools = gitDir && path.join(gitDir, 'usr', 'bin');
+  // At the end, so that Windows' own tar is still the one found.
+  const key = Object.keys(process.env).find(k => k.toUpperCase() === 'PATH') || 'PATH';
+  if (tools && fs.existsSync(tools)) process.env[key] += path.delimiter + tools;
+}
+
 const running = new Set();
 const stop = child => {
   try { if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f']); else process.kill(-child.pid, 'SIGKILL'); }
@@ -81,18 +92,37 @@ function run(job, lane) {
   const log = path.join(OUT, `${job.name.replace(/\W+/g, '-').replace(/-$/, '')}.log`), shots = path.join(OUT, 'shots', job.name), start = Date.now();
   const done = (status, note) => ({name: job.name, status, seconds: Math.round((Date.now() - start) / 100) / 10, log: path.relative(ROOT, log), note});
   if (!job.cmd) return Promise.resolve(done('FAIL', 'Python was not found'));
-  if (job.browser) fs.mkdirSync(shots, {recursive: true});
-  const cmd = job.browser && virtualScreen ? ['xvfb-run', '-a', '-n', String(100 + lane * 10), ...job.cmd] : job.cmd;
+  const captured = path.join(OUT, 'capture', job.name);
+  if (job.browser) { for (const d of [shots, captured]) fs.rmSync(d, {recursive: true, force: true}); fs.mkdirSync(shots, {recursive: true}); }
+  const node = job.browser ? [job.cmd[0], '--import', pathToFileURL(path.join(ROOT, 'tests', 'capture-on-failure.mjs')).href, ...job.cmd.slice(1)] : job.cmd;
+  const cmd = job.browser && virtualScreen ? ['xvfb-run', '-a', '-n', String(100 + lane * 10), ...node] : node;
+  const env = {...process.env, VERIFY_OUTPUT: shots, ...(job.browser && {FAILURE_SHOTS: captured, FAILURE_SHOTS_AT_CLOSE: SPEED.includes(job.name) ? '0' : '1'})};
   const file = fs.openSync(log, 'w');
   return new Promise(resolve => {
     let late = false;
-    const child = spawn(cmd[0], cmd.slice(1), {cwd: ROOT, stdio: ['ignore', file, file], detached: process.platform !== 'win32', env: {...process.env, VERIFY_OUTPUT: shots}});
+    const child = spawn(cmd[0], cmd.slice(1), {cwd: ROOT, stdio: ['ignore', file, file], detached: process.platform !== 'win32', env});
     running.add(child);
     const timer = setTimeout(() => { late = true; stop(child); }, LIMIT);
-    const end = (code, note) => { clearTimeout(timer); running.delete(child); fs.closeSync(file); resolve(done(late ? 'TIMEOUT' : code === 0 ? 'PASS' : 'FAIL', note)); };
+    const end = (code, note) => {
+      clearTimeout(timer); running.delete(child); fs.closeSync(file);
+      stop(child); // anything the test left running, such as its browser
+      const result = done(late ? 'TIMEOUT' : code === 0 ? 'PASS' : 'FAIL', note);
+      if (result.status !== 'PASS') result.evidence = path.relative(ROOT, keepEvidence(job.name, log, [captured, shots]));
+      fs.rmSync(captured, {recursive: true, force: true});
+      resolve(result);
+    };
     child.on('error', e => end(1, e.message));
     child.on('exit', code => end(code));
   });
+}
+
+/** A failure that does not repeat is lost if the next run writes over it, so each one gets a folder of its own. */
+function keepEvidence(name, log, folders) {
+  const to = path.join(OUT, 'failures', `${new Date().toISOString().replace(/[:.]/g, '-')}-${name.replace(/\W+/g, '-').replace(/-$/, '')}`);
+  fs.mkdirSync(to, {recursive: true});
+  fs.copyFileSync(log, path.join(to, 'output.log'));
+  folders.forEach((from, i) => { if (fs.existsSync(from) && fs.readdirSync(from).length) fs.cpSync(from, path.join(to, i ? 'test-screenshots' : 'at-failure'), {recursive: true}); });
+  return to;
 }
 
 async function pool(jobs, lanes, report) {
@@ -104,7 +134,7 @@ async function pool(jobs, lanes, report) {
 
 /** Seconds each test took last time, so the long ones start first. */
 const lastTimes = () => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'times.json'), 'utf8')); } catch { return {}; } };
-const LONG = ['timeline-end-wide-browser', 'parallel-events-browser', 'offline-browser', 'timeline-end-narrow-browser', 'projector-text-browser', 'timeline-end-taps-browser'];
+const LONG = ['update-browser', 'timeline-end-wide-browser', 'parallel-events-browser', 'offline-browser', 'timeline-end-narrow-browser', 'projector-text-browser', 'timeline-end-taps-browser'];
 
 async function main(argv) {
   const flag = name => { const i = argv.indexOf(name); if (i < 0) return null; const [, value] = argv.splice(i, 2); return value; };
@@ -142,6 +172,7 @@ async function main(argv) {
   if (list) { console.log([...together, ...alone].join('\n') || '(no browser tests)'); return 0; }
 
   fs.mkdirSync(OUT, {recursive: true});
+  addGitTools();
   const results = [], started = Date.now();
   const report = r => { results.push(r); console.log(`${r.status.padEnd(7)} ${String(r.seconds).padStart(6)} s  ${r.name}${r.note ? '  (' + r.note + ')' : ''}`); };
   // Unit tests first and by themselves: they take seconds, and a broken build shows at once.
@@ -154,7 +185,7 @@ async function main(argv) {
   for (const r of results) if (r.status === 'PASS') times[r.name] = r.seconds;
   fs.writeFileSync(path.join(OUT, 'times.json'), JSON.stringify(times, null, 2));
   console.log(`\n${results.length - failed.length} of ${results.length} passed in ${Math.floor(seconds / 60)} min ${seconds % 60} s`);
-  for (const r of failed) console.log(`${r.status}: ${r.name}  log: ${r.log}`);
+  for (const r of failed) console.log(`${r.status}: ${r.name}  log and screenshots: ${r.evidence || r.log}`);
   const again = failed.filter(r => every.includes(r.name)).map(r => r.name);
   if (again.length) console.log(`To run the failed ones again: node tests/run.mjs only ${again.join(' ')}\nA test that passes alone but fails beside others is still a fault to look into.`);
   return failed.length ? 1 : 0;

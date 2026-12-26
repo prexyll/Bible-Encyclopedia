@@ -33,7 +33,7 @@ Measured on 2026-12-26 on a 4-core Linux computer. A slower computer takes longe
 ## Other choices
 
     node tests/run.mjs targeted print            one feature by name (print, hymnal, presentation, timeline,
-                                                 bible, lessons, map, calendar, teaching)
+                                                 bible, lessons, map, calendar, updates, teaching)
     node tests/run.mjs only print-studio-browser one or more tests by name
     node tests/run.mjs targeted --list           say what would run, and run nothing
     node tests/run.mjs full --jobs 2             fewer at a time, for a slower computer (1 to 4)

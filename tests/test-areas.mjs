@@ -61,6 +61,12 @@ export const AREAS = {
       /^data\/(calendar-lessons|bc-ad-lessons|reading-plan)\.js$/],
     tests: ['calendar-tools-browser', 'reading-calendar-browser'],
   },
+  updates: {
+    about: 'Automatic updates and offline use',
+    // js/offline.js, js/main.js and sw.js run everything (see above); this names the update tests for "targeted updates".
+    files: [/^tools\/build-offline\.mjs$/],
+    tests: ['offline-browser', 'update-browser'],
+  },
   teaching: {
     about: 'Teaching Mode',
     files: [/^js\/teaching/, /^css\/teaching\.css$/],

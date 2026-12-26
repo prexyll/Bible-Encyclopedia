@@ -73,10 +73,17 @@ If it fails, it names the biggest files. Move something to "later". Do not raise
 
 ## How updates reach a phone or computer
 
-1. The app opens from its saved copy, so it does not wait for the internet.
-2. It checks for a new version when it opens, when you come back to it, and every 30 minutes.
-3. It downloads the new version in the background. The old one stays complete and in use. A reader with the offline library also gets the changed library files first.
-4. It then switches and refreshes itself on the same page. It never switches while you teach, show slides, hold imported hymns or have a projector window open, and it waits while you type or read. Closing the app completely also opens the new version next time.
+Nobody has to do anything. No refresh, no cache clearing, no reinstalling.
+
+1. The app checks for a new version every time it opens, when you come back to it, when the internet returns, and every 30 minutes.
+2. **On opening:** if a newer version is published, “Updating Foundation of Truth. Please wait…” covers the page while it is fetched, then the new version opens. Offline, after 20 seconds on a slow connection, or if it fails, the saved version opens instead.
+3. Only the files that changed are downloaded. `sw.js` copies the rest from the version already saved, after checking each against `offline-manifest.json`.
+4. **While the app is in use:** the new version is fetched quietly and opens at the next page change, when the window is put away, or after two quiet minutes. The reader's place and the Back button are kept.
+5. It never switches while you teach, show slides, print, play music or video, hold imported hymns or have a projector window open. It does not reload a page of Bible text or a lesson in front of the reader, or discard words typed on the Presentation desk.
+6. A failed update leaves the last working version in place and is tried again (after 1, 3 and 10 minutes, then at the next check).
+7. After an update the app says “Foundation of Truth is up to date.”
+
+The rules for “safe” are `reading()` and `presenting()` in `js/main.js`. A release always uses the rules of the version the device **already has**: devices on v238 or earlier take their first update under the old rules (it opens when the app is left idle at the top of a page, or is closed completely and opened again).
 
 After a push to main, GitHub needs a minute or two, sometimes up to 10, before phones can see the update.
 The Bible text, Strong's and dictionary files have no version number: `offline-manifest.json` finds the changed ones by their hash.
@@ -85,6 +92,7 @@ The Bible text, Strong's and dictionary files have no version number: `offline-m
 
     node --test tests/offline.test.mjs
     node tests/offline-browser.mjs
+    node tests/update-browser.mjs
 
 The browser test needs Playwright and the `openssl` command, and opens real windows (on Linux without a screen, put `xvfb-run -a` before it).
 It cannot test a real iPhone, Android phone, Mac or Windows PC: check those by hand before release.

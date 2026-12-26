@@ -20,6 +20,21 @@ owner review; do not merge without approval.
   bringing it back would mean adding one "open file" control. The two sample hymn titles went with the v177 redesign;
   no note says whether that was meant.
 
+# Automatic updates for every reader - v239 (2026-12-26)
+
+Branch `claude/fot-instant-update`. For owner review; do not merge without approval.
+- Cause of "it no longer updates when opened": since v221 a new version waited until the page was not being read. Any
+  tap, key or wheel in the last 5 seconds, or any scrolling down, put it off, F5 did not help, and nothing but a thin
+  "Update Available" bar said so. Before v221 it switched at once.
+- Now: checked at every opening and fetched before use, with "Updating Foundation of Truth. Please wait…"; no button and
+  no confirmation; while in use it waits for a page change, the window being put away, or two quiet minutes.
+- Only changed files are downloaded. Saved settings, schedules, church details and media are not touched.
+- How it behaves and what stops it: SPEED.md, "How updates reach a phone or computer".
+- Test: `node tests/update-browser.mjs` (from v236 and v238, several releases in a row, desktop, emulated phones,
+  installed app). Not tried on a real iPhone, Android phone, Safari or Firefox: check those by hand before release.
+- One time only: devices on v238 or earlier take this update under the old rules (left idle at the top of a page, or
+  closed completely and opened again).
+
 # Tract typography and closing words - v238 (2026-12-26)
 
 Branch `claude/gospel-tract-typography`, on top of main `fe3ae4d` (v236). Owner approved the Scripture typography and
