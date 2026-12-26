@@ -12,7 +12,7 @@ V: Isaiah 9:6-7 "throne of David"; 1 Peter 1:10-11 "sufferings of Christ, and th
 M: "Christ is Jesus' family name." It is His title.
 M: "Jesus became the Christ at His baptism." He was born Christ the Lord.
 V: Luke 2:11 "Christ the Lord"
-L: theology:33,39,41; lesson:4; prophecy:virgin; prophecy:suffering; term:Son of God, Prophet, Anointing; term:Prophet, Priest and King
+L: theology:33,39,41; lesson:4; prophecy:virgin; prophecy:servant; term:Son of God, Prophet, Anointing; term:Prophet, Priest and King
 
 @@ term | Son of God | christology | John 3:16 "only begotten Son"; John 20:31 "Son of God"
 S: A title of Jesus Christ that declares His deity and His unique relation to the Father.
@@ -114,7 +114,7 @@ R: The Old Testament lambs pointed forward; they could not take away sins. Chris
 V: Hebrews 10:4 "not possible"; Hebrews 10:12 "one sacrifice for sins for ever"
 M: "Christ taking away the sin of the world means all are saved." The benefit is received by faith.
 V: John 3:36 "believeth not the Son"
-L: theology:41,106; lesson:4; prophecy:suffering; prophecy:cross; term:Passover, Propitiation, Sacrifice
+L: theology:41,106; lesson:4; prophecy:servant; prophecy:cross; term:Passover, Propitiation, Sacrifice
 
 @@ term | Immanuel | christology | Isaiah 7:14 "call his name Immanuel"; Matthew 1:23 "God with us"
 S: A name of Christ meaning "God with us".
@@ -248,7 +248,7 @@ R: His suffering for sin is finished and cannot be added to. Believers suffer fo
 V: John 19:30 "It is finished"; Philippians 3:10 "fellowship of his sufferings"
 M: "Our sufferings help pay for our sins." Christ purged our sins by Himself.
 V: Hebrews 1:3 "by himself purged our sins"
-L: theology:41,52; lesson:4; prophecy:suffering; event:cross; term:Cross, Blood of Christ, Substitution
+L: theology:41,52; lesson:4; prophecy:servant; event:cross; term:Cross, Blood of Christ, Substitution
 
 @@ term | Blood of Christ | christology soteriology | Ephesians 1:7 "redemption through his blood"; 1 John 1:7 "cleanseth us from all sin"
 S: Christ's life given in death as the price and cleansing for sin.

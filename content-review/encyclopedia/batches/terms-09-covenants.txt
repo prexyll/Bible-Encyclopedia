@@ -181,7 +181,7 @@ R: Christ is risen and seated with the Father now; we understand His reign on Da
 V: Revelation 3:21 "in my throne"
 M: "David's throne is now a figure for Christ's rule in hearts." The angel's words and the prophets speak of the house of Jacob.
 U: Some hold that the resurrection and ascension began the promised reign.
-L: theology:235; event:david; person:David; prophecy:davidking; term:Millennium, Kingdom of God
+L: theology:235; event:david; person:David; prophecy:millennium; term:Millennium, Kingdom of God
 
 @@ term | New Covenant | covenants soteriology | Jeremiah 31:31-34 "new covenant"; Hebrews 8:8-13 "new covenant"
 S: The covenant promised to Israel and Judah, sealed by Christ's blood, giving forgiveness and a new heart.
@@ -207,7 +207,7 @@ M: "The church is now Israel." The New Testament uses the name for the physical 
 X: Church | Israel is a nation with national promises; the church is a body gathered from all nations.
 U: Some read "the Israel of God" in Galatians 6:16 as the church; others as believing Jews.
 V: Galatians 6:16 "Israel of God"
-L: theology:231,232; lesson:46; event:israel1948; prophecy:israel; person:Jacob; term:Church, Gentiles, Replacement Theology
+L: theology:231,232; lesson:46; event:israel1948; prophecy:bones; person:Jacob; term:Church, Gentiles, Replacement Theology
 
 @@ term | Gentiles | covenants | Isaiah 49:6 "light to the Gentiles"; Ephesians 2:11-13 "Gentiles in the flesh"
 S: All peoples who are not Jews.

@@ -347,7 +347,7 @@ H: Early writers expected a future Antichrist; Francisco Ribera restated a futur
 R: It agrees with a plain reading and keeps a future for Israel.
 M: "Futurism means Revelation had nothing to say to its first readers." It comforted and warned them too.
 V: Revelation 1:3 "the time is at hand"
-L: theology:191; prophecy:tribulation; term:Preterism, Historicism, Dispensationalism
+L: theology:191; prophecy:seals; term:Preterism, Historicism, Dispensationalism
 
 @@ term | Cessationism † | comparative pneumatology | 1 Corinthians 13:8-10 "they shall cease"; Hebrews 2:3-4 "bearing them witness"
 S: The view that the sign gifts, such as tongues and miraculous healing by a gifted person, ended with the apostolic age.

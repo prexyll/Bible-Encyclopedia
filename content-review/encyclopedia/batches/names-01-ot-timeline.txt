@@ -368,7 +368,7 @@ B: He fought Amalek, was one of the two faithful spies, received Moses' charge, 
 V: Exodus 17:9-10; Numbers 14:6-9; Numbers 27:18-20; Joshua 3:17; Joshua 6:20; Joshua 10:12-13; Joshua 14:1; Joshua 24:15; Joshua 24:29
 G: Joshua gave Israel the land but not the final rest; Hebrews points to a better rest in Christ. The name "Jesus" in Hebrews 4:8 means Joshua.
 V: Hebrews 4:8-9; Acts 7:45
-L: person:Moses|Caleb|Rahab; place:Jericho|Canaan|Jordan River|Shechem; term:Land Covenant; map:wilderness
+L: person:Moses|Caleb|Rahab; place:Jericho|Canaan|Jordan River|Shechem; term:Land Covenant; map:14
 
 @@ person | Khufu | - | -
 S: The Egyptian king for whom the Great Pyramid of Giza was built.
@@ -428,7 +428,7 @@ E: Is kept from entering the land; dies on Nebo.
 V: Acts 7:22-36; Hebrews 11:24-28; Deuteronomy 32:49-52
 G: The law came by Moses; grace and truth came by Jesus Christ. Moses foretold a Prophet like himself, which the apostles apply to Christ, and the Lord said that Moses wrote of Him.
 V: John 1:17; Deuteronomy 18:15; Acts 3:22; John 5:46
-L: person:Aaron|Miriam|Joshua; place:Egypt|Sinai|Midian; term:Law, Mosaic Covenant, Passover, Tabernacle, Prophet; prophecy:passover; map:wilderness; theology:142
+L: person:Aaron|Miriam|Joshua; place:Egypt|Sinai|Midian; term:Law, Mosaic Covenant, Passover, Tabernacle, Prophet; prophecy:passover; map:14; theology:142
 
 @@ person | Nabopolassar | - | -
 S: The founder of the New Babylonian kingdom, who with the Medes destroyed Nineveh.

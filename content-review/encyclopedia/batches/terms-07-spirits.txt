@@ -158,7 +158,7 @@ H: Ancient peoples told of sea monsters opposing their gods. The prophets use su
 R: In Revelation the woman who bears the man child pictures Israel, from whom Christ came.
 V: Revelation 12:5 "rod of iron"
 M: "Every dragon in the Old Testament is Satan." Often an animal or a nation is meant.
-L: theology:177; prophecy:dragon; term:Satan, Serpent, Antichrist
+L: theology:177; prophecy:woman; term:Satan, Serpent, Antichrist
 
 @@ term | Accuser | satanology | Revelation 12:10 "accuser of our brethren"; Zechariah 3:1-2 "to resist him"
 S: A title of Satan as the one who brings charges against God's people.

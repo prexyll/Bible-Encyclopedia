@@ -65,7 +65,7 @@ R: Ordinary tribulation belongs to this age; "the tribulation" of prophecy is Go
 V: Revelation 7:14 "came out of great tribulation"
 M: "Because Christians suffer now, the church must pass through the final wrath." Persecution by men and wrath from God are different.
 V: 1 Thessalonians 5:9 "not appointed us to wrath"
-L: theology:201,203; prophecy:tribulation; term:Great Tribulation, Seventy Weeks
+L: theology:201,203; prophecy:seals; term:Great Tribulation, Seventy Weeks
 
 @@ term | Antichrist | eschatology | 1 John 2:18 "antichrist shall come"; 2 Thessalonians 2:3-4 "man of sin"
 S: One who opposes Christ or sets himself in His place; especially the final world ruler.
@@ -76,7 +76,7 @@ H: Many have been named as the Antichrist, from Roman emperors to popes and mode
 R: Keep the many antichrists of this age distinct from the final man of sin, who appears in the time of trouble.
 M: "We can identify him now by numbers or news." Scripture does not tell us to guess.
 U: Some understand these passages as fulfilled in the first century, or as a system such as the papacy, rather than one future man.
-L: theology:202; prophecy:antichrist; term:False Prophet, Mark of the Beast, Abomination of Desolation
+L: theology:202; prophecy:beasts; term:False Prophet, Mark of the Beast, Abomination of Desolation
 
 @@ term | New Jerusalem | eschatology | Revelation 21:2 "new Jerusalem"; Hebrews 12:22 "heavenly Jerusalem"
 S: The holy city that comes down from God, the home of the redeemed with Him.
@@ -88,7 +88,7 @@ R: Its gates bear the names of the tribes of Israel and its foundations those of
 V: Revelation 21:12-14 "twelve apostles"
 M: "It is only a symbol of the church." John describes a city, while also calling it the bride.
 U: Teachers differ on how literally to take the measures and materials, and on whether the city is seen during the millennium as well.
-L: theology:217; prophecy:newheaven; place:Jerusalem; term:New Heaven and New Earth, Eternal State
+L: theology:217; prophecy:newjerusalem; place:Jerusalem; term:New Heaven and New Earth, Eternal State
 
 @@ term | Eschatology † | eschatology | Acts 3:21 "times of restitution"; 2 Peter 3:13 "new heavens and a new earth"
 S: The study of last things.
@@ -236,7 +236,7 @@ M: "He returned spiritually at Pentecost, in AD 70 or in 1914." He will come as 
 M: "Signs let us fix the date." No man knows the day or the hour.
 V: Matthew 24:36 "no man"
 X: Rapture | In the rapture He receives His own in the air; at the second coming He descends to the earth.
-L: theology:197,207; lesson:39; prophecy:second; term:Rapture, Millennium, Signs of the Times
+L: theology:197,207; lesson:39; prophecy:coming; term:Rapture, Millennium, Signs of the Times
 
 @@ term | Blessed Hope | eschatology living | Titus 2:13 "blessed hope"; 1 John 3:2-3 "hath this hope"
 S: The believer's expectation of the glorious appearing of Christ.
@@ -310,7 +310,7 @@ V: Luke 21:20 "compassed with armies"
 R: Many dispensational teachers use the name for the last three and a half years of Daniel's seventieth week, with Israel at the centre.
 M: "Every hard season is the Great Tribulation." Jesus said nothing before or after would equal it.
 U: Believers differ on whether it is past, present or future, and on its length.
-L: theology:203,201; prophecy:tribulation; term:Seventy Weeks, Abomination of Desolation, Rapture
+L: theology:203,201; prophecy:seals; term:Seventy Weeks, Abomination of Desolation, Rapture
 
 @@ term | Seventy Weeks | eschatology | Daniel 9:24-27 "Seventy weeks"; Daniel 9:2 "seventy years"
 S: Daniel's prophecy of seventy "sevens" determined upon his people and holy city.
@@ -346,7 +346,7 @@ V: Deuteronomy 13:1-3 "Let us go after other gods"
 R: The final false prophet is still future; many false prophets are already gone out.
 V: 1 John 4:1 "false prophets are gone out"
 M: "Miracles prove a teacher true." Signs can deceive; test the doctrine.
-L: theology:204; prophecy:falseprophet; term:Antichrist, Mark of the Beast, False Teacher
+L: theology:204; prophecy:mark; term:Antichrist, Mark of the Beast, False Teacher
 
 @@ term | Mark of the Beast | eschatology | Revelation 13:16-18 "mark"; Revelation 14:9-11 "receive his mark"
 S: The mark required in the right hand or forehead, without which none may buy or sell, showing allegiance to the beast.
@@ -369,7 +369,7 @@ R: It occurs before the millennium and differs from the rebellion after it.
 V: Revelation 20:7-9 "Gog and Magog"
 M: "Armageddon is any world war or a nuclear disaster." It is a gathering against God that Christ Himself ends.
 U: Some take it as a symbol of the final conflict between truth and error.
-L: theology:208; prophecy:armageddon; event:merneptah; term:Gog and Magog, Second Coming
+L: theology:208; prophecy:vials; event:merneptah; term:Gog and Magog, Second Coming
 
 @@ term | Gog and Magog | eschatology | Ezekiel 38:2 "Gog, the land of Magog"; Revelation 20:8 "Gog and Magog"
 S: Names used for enemies who come against God's people: in Ezekiel 38–39 and again in Revelation 20.
@@ -383,7 +383,7 @@ R: Ezekiel's invasion comes from the north with a named alliance and is followed
 V: Ezekiel 39:12 "seven months"; Ezekiel 38:15 "out of the north parts"; Revelation 20:8 "four quarters of the earth"
 M: "Ezekiel's Gog is certainly a particular modern nation." The text does not name any modern state.
 U: Believers differ on when Ezekiel's war occurs: before, during or at the end of the tribulation, or as the same event as Revelation 20.
-L: theology:209; lesson:44; prophecy:gogmagog; term:Armageddon, Millennium
+L: theology:209; lesson:44; prophecy:gog; term:Armageddon, Millennium
 
 @@ term | Great White Throne | eschatology | Revelation 20:11-15 "great white throne"; John 12:48 "shall judge him"
 S: The final judgment of the unsaved dead after the thousand years.
@@ -407,7 +407,7 @@ V: Matthew 25:32 "as a shepherd divideth"
 R: It takes place on earth at His coming, not after the thousand years. The deeds show the faith of those who received His people in a dangerous time; no one is saved by works.
 M: "This passage teaches salvation by charity." The rest of Scripture teaches salvation by grace, and works as its evidence.
 U: Others take this to be the one general judgment of all people.
-L: theology:210; prophecy:nations; term:Great White Throne, Second Coming
+L: theology:210; prophecy:sheep; term:Great White Throne, Second Coming
 
 @@ term | New Heaven and New Earth | eschatology | Revelation 21:1-5 "new heaven and a new earth"; 2 Peter 3:10-13 "new heavens and a new earth"
 S: God's renewed creation where righteousness dwells.
@@ -418,7 +418,7 @@ H: Isaiah gave this hope to Judah long before.
 R: It follows the millennium and the last judgment.
 M: "The earth will simply continue for ever unchanged." Peter speaks of the elements melting and a new order.
 U: Some hold that the present earth is destroyed and replaced; others that it is purified and renewed.
-L: theology:217; prophecy:newheaven; term:Eternal State, New Jerusalem
+L: theology:217; prophecy:newjerusalem; term:Eternal State, New Jerusalem
 
 @@ term | Eternal State † | eschatology | Revelation 21:3-7 "God himself shall be with them"; 1 Corinthians 15:28 "God may be all in all"
 S: The unending condition after the final judgment.
@@ -448,7 +448,7 @@ W: G2540 | Luke 21:24 | times | A season, an appointed time.
 H: It is often counted from Nebuchadnezzar's taking of Jerusalem. The city has been ruled by Babylonians, Persians, Greeks, Romans, Byzantines, Muslims, Crusaders, Ottomans and British, and Israel has held the Old City since 1967.
 R: Teachers differ on the meaning of 1967; the Temple Mount and the peace Scripture promises are not yet what the prophets describe.
 X: Fulness of the Gentiles | The times of the Gentiles concern political rule over Jerusalem; the fulness of the Gentiles, the full number coming to salvation.
-L: theology:203; event:daniel_taken; event:jerusalem1967; prophecy:image; term:Seventy Weeks, Fulness of the Gentiles
+L: theology:203; event:daniel_taken; event:jerusalem1967; prophecy:statue; term:Seventy Weeks, Fulness of the Gentiles
 
 @@ term | Fulness of the Gentiles | eschatology covenants | Romans 11:25-27 "fulness of the Gentiles"; Acts 15:14 "take out of them a people"
 S: The completion of God's present gathering of Gentiles to salvation.
