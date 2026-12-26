@@ -1,0 +1,20 @@
+{
+ "js/timeline.js": [
+  [
+   "    TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));\n    if (y > 2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + PHASES.slice(FUT, -1).filter(p => y >= p[2]).length); return; }\n",
+   "    TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));\n    if (y > 2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + Math.min(3, Math.max(0, PHASES.findIndex(p => y < p[2]) - FUT))); return; }\n"
+  ]
+ ],
+ "js/main.js": [
+  [
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v228';\n",
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v227';\n"
+  ]
+ ],
+ "js/study.js": [
+  [
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v228</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v227</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n"
+  ]
+ ]
+}

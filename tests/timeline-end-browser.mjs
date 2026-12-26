@@ -15,16 +15,18 @@ const SIZES = {projector:[1920,1080],desktop:[1366,768],tabletWide:[1024,768],ta
 const browser = await chromium.launch(launchOptions), server = await serve(root), errors = [];
 await fs.mkdir(output, {recursive:true});
 
-const picture = (page, act) => page.evaluate(act => {
-  const g = document.querySelector(`#head .era[data-act="${act}"]`), box = g.querySelector('.eb').getBoundingClientRect(), head = document.querySelector('#head').getBoundingClientRect();
+const picture = (page, sel) => page.evaluate(sel => {
+  const g = document.querySelector(sel), box = g.querySelector('.eb').getBoundingClientRect(), head = document.querySelector('#head').getBoundingClientRect();
   const lines = [...g.querySelectorAll('.en tspan')], label = lines.length ? lines.map(t => t.textContent).join(' ') : g.querySelector('.en').textContent;
   return {shown: g.style.display !== 'none', left: box.left, right: box.right, top: box.top, width: box.width, headRight: head.right, label: label.replace(/\u00a0/g, ' '),
     inside: lines.every(t => { const r = t.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1 && r.top >= box.top - 1; })};
-}, act);
+}, sel);
 // Swipe the picture strip sideways until this picture stands whole in the middle.
-async function bring(page, act) {
+const era = act => `#head .era[data-act="${act}"]`;
+const bring = (page, act) => bringSel(page, era(act));
+async function bringSel(page, sel) {
   for (let i = 0; i < 40; i++) {
-    const p = await picture(page, act), view = await page.evaluate(() => { const r = document.querySelector('#rows').getBoundingClientRect(), gut = document.querySelector('#head #ticks > rect').getBoundingClientRect(); return {left: gut.right, right: r.right, y: document.querySelector('#head').getBoundingClientRect().top + 20}; });
+    const p = await picture(page, sel), view = await page.evaluate(() => { const r = document.querySelector('#rows').getBoundingClientRect(), gut = document.querySelector('#head #ticks > rect').getBoundingClientRect(); return {left: gut.right, right: r.right, y: document.querySelector('#head').getBoundingClientRect().top + 20}; });
     // Until it shows, step on by less than a screen, so a narrow screen never jumps past it.
     const step = (view.right - view.left) * .6, off = p.shown ? (p.left + p.right) / 2 - (view.left + view.right) / 2 : step;
     // A picture half off the screen is drawn narrower, so bring it to the middle, or to the end of the line.
@@ -53,7 +55,7 @@ try {
     assert.ok(!strip.above.includes('endstrip'), where + ': no button row above the Timeline');
 
     await bring(page, 'ke:1');
-    const at = await picture(page, 'ke:1'), before = await picture(page, 'ke:0'), after = await picture(page, 'rv:7');
+    const at = await picture(page, era('ke:1')), before = await picture(page, era('ke:0')), after = await picture(page, era('rv:7'));
     assert.ok(at.shown && at.width > 40 && at.right <= at.headRight + 1, where + ': the rebellion picture is not in view ' + JSON.stringify(at));
     if (before.shown && after.shown) { assert.ok(Math.abs(before.right - at.left) < 2 && Math.abs(at.right - after.left) < 2, where + ': the pictures must stand side by side'); }
     assert.equal(at.label, 'Final Gog and Magog Rebellion — Revelation 20:8–9', where);
@@ -62,15 +64,40 @@ try {
 
     for (const [act, heading, verses] of PICTURES) {
       await open(); await bring(page, act);
-      const p = await picture(page, act);
+      const p = await picture(page, era(act));
       await page.mouse.click((p.left + p.right) / 2, p.top + 20); await page.waitForTimeout(250);
       const panel = await page.evaluate(() => { const n = document.querySelector('#panel'); return n.hidden ? null : {heading: n.querySelector('h2').textContent, ref: n.querySelector('a.ref').textContent, verse: n.querySelector('[data-verse]').textContent}; });
       assert.ok(panel, where + ': tapping ' + act + ' opened nothing');
       await page.waitForTimeout(500);
-      const kept = await picture(page, act);
+      const kept = await picture(page, era(act));
       assert.ok(kept.shown && kept.width >= p.width - 2, where + ': the panel cut off the tapped picture ' + act + ' ' + Math.round(kept.width) + ' of ' + Math.round(p.width));
       assert.equal(panel.heading, heading, where);
       assert.ok(panel.ref.endsWith(verses) && panel.verse.length > 20, where + ': no Scripture for ' + act + ' ' + JSON.stringify(panel));
+    }
+    await context.close();
+  }
+  // A tap on empty space under a future part opens that part's panel, to the last pixel of the line.
+  const PARTS = [['Tribulation', 1], ['Armageddon', 2], ['Millennium', 3], ['Eternity', 4]];
+  for (const [name,[width,height]] of Object.entries(SIZES)) {
+    const context = await browser.newContext({viewport:{width,height}, hasTouch:width<1100});
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(name + ': ' + e.message));
+    for (const [part, i] of PARTS) for (const edge of part === 'Eternity' ? [false, true] : [false]) {
+      const where = name + ' under ' + part + (edge ? ', last pixel' : '');
+      await page.goto('about:blank'); await page.goto(server.url + '#/time'); await page.locator('#head .era').first().waitFor(); await frame(page);
+      await bringSel(page, `#head .era[data-era="${await page.evaluate(i => FUT + i, i)}"]`);
+      const spot = await page.evaluate(([i, edge]) => {
+        const box = document.querySelector(`#head .era[data-era="${FUT + i}"] .eb`).getBoundingClientRect(), rows = document.querySelector('#rows').getBoundingClientRect();
+        for (const x of edge ? [box.right - 1] : [.5, .3, .7, .15, .85].map(f => box.left + box.width * f))
+          for (let y = rows.bottom - 4; y > rows.top + 4; y -= 6) {
+            const el = document.elementFromPoint(x, y);
+            if (el?.closest('#rows') && !el.closest('[data-act],[data-era],button,a')) return {x, y};
+          }
+      }, [i, edge]);
+      assert.ok(spot, where + ': no empty space to tap');
+      await page.mouse.click(spot.x, spot.y);
+      await page.locator('#panel h2').waitFor();
+      assert.equal(await page.locator('#panel h2').textContent(), await page.evaluate(i => ENDS[i].t, i), where);
     }
     await context.close();
   }

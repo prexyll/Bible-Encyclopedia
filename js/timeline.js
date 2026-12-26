@@ -473,7 +473,7 @@ function viewTime(el) {
   };
   const readYear = y => {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
-    if (y > 2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + Math.min(3, Math.max(0, PHASES.findIndex(p => y < p[2]) - FUT))); return; }
+    if (y > 2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + PHASES.slice(FUT, -1).filter(p => y >= p[2]).length); return; }
     const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span));
     openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('') || '<p>No stream on the chart.</p>'}
       <h3>Nearest events</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
