@@ -427,6 +427,18 @@ try {
     await page.evaluate(() => { dispatchEvent(new Event('afterprint')); location.hash = '#/prophecy'; });
     await onVersion(page, N + 1, 20000);
   });
+  await scenario('Teaching Mode is never interrupted', '#/study/lesson/57', async page => {
+    await page.locator('#teach-enter').click();
+    await until('teaching', () => page.evaluate(() => Teaching.active));
+    await publishNext(page);
+    await waiting(page);
+    await putAway(page);
+    await untouched(page);
+    assert.equal(await page.evaluate(() => Teaching.active), true);
+    assert.equal(await page.evaluate(() => FOTOffline.apply()), false, 'The lesson was stopped');
+    await page.evaluate(async () => { await Teaching.exit(); location.hash = '#/time'; });
+    await onVersion(page, N + 1, 20000);
+  });
   await scenario('typed words are not thrown away', '#/about', async page => {
     await page.locator('#q').fill('mercy');
     await publishNext(page);
@@ -458,7 +470,7 @@ try {
   assert.deepEqual(errors, [], 'Page errors');
   fs.writeFileSync(path.join(output, 'update-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results));
-  console.log('PASS v236 and v238 update by themselves; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Bible reading, printing, typed words and music never interrupted');
+  console.log('PASS v236 and v238 update by themselves; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music never interrupted');
 } finally {
   server.closeAllConnections(); server.close();
   fs.rmSync(work, { recursive: true, force: true });

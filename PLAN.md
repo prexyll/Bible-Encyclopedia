@@ -22,18 +22,28 @@ owner review; do not merge without approval.
 
 # Automatic updates for every reader - v239 (2026-12-26)
 
-Branch `claude/fot-instant-update`. For owner review; do not merge without approval.
+Branch `claude/fot-instant-update`. Approved by the owner and merged to main on 2026-12-26.
 - Cause of "it no longer updates when opened": since v221 a new version waited until the page was not being read. Any
   tap, key or wheel in the last 5 seconds, or any scrolling down, put it off, F5 did not help, and nothing but a thin
   "Update Available" bar said so. Before v221 it switched at once.
 - Now: checked at every opening and fetched before use, with "Updating Foundation of Truth. Please wait…"; no button and
   no confirmation; while in use it waits for a page change, the window being put away, or two quiet minutes.
 - Only changed files are downloaded. Saved settings, schedules, church details and media are not touched.
-- How it behaves and what stops it: SPEED.md, "How updates reach a phone or computer".
-- Test: `node tests/update-browser.mjs` (from v236 and v238, several releases in a row, desktop, emulated phones,
-  installed app). Not tried on a real iPhone, Android phone, Safari or Firefox: check those by hand before release.
+- Permanent requirement recorded in AGENTS.md; behavior in SPEED.md, "How updates reach a phone or computer".
+- Published: main `d2b9ba4`, GitHub Pages deployment succeeded on 2026-12-26. All 572 published app files are the same
+  as in main; the site shows v239.
+- Checked on the live site with browsers that had v238 and saved data: a tab, a phone-sized screen and the installed app
+  with its offline library updated by themselves in about 8 seconds, kept the saved data and media, reloaded once and
+  worked with no internet. A LIVE presentation and a Teaching Mode session stayed untouched through the release, then
+  updated 3-4 seconds after they ended.
+- Tests: 267 JavaScript, 107 Python and all 43 browser test scripts passed before the merge; `tests/update-browser.mjs`
+  passed again on the published code with a Teaching Mode case added. It runs several releases in a row (v240 to v245)
+  on a local server; the live site itself has only had the one release, v238 to v239.
+- Open: not tried on a real iPhone, Android phone, Safari or Firefox; phones were emulated in Chromium.
+- Open: the old page can show for a moment while the check runs, before the "Updating" screen.
 - One time only: devices on v238 or earlier take this update under the old rules (left idle at the top of a page, or
-  closed completely and opened again).
+  closed completely and opened again). Those rules have no print guard, so on a phone a print preview open at that
+  moment could be interrupted (not tested). From v239 printing is protected.
 
 # Tract typography and closing words - v238 (2026-12-26)
 
