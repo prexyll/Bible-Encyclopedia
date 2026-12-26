@@ -490,7 +490,7 @@ B: He lost wealth, children and health, disputed with three friends and Elihu, w
 V: Job 1:12; Job 1:21; Job 2:7; Job 13:15; Job 19:25-26; Job 38:1; Job 42:5-6; Job 42:10
 G: Ezekiel names him for righteousness, and James holds him up for patience.
 V: Ezekiel 14:14; James 5:11
-L: person:Satan; place:Uz; term:Suffering, Providence
+L: place:Uz; term:Satan, Suffering, Providence
 
 @@ person | Ezra | ot | Ezra 7:6 "a ready scribe in the law of Moses"
 S: A priest and scribe who led a return from Babylon and taught the law.
@@ -572,3 +572,67 @@ V: Hebrews 1:6; Jude 1:9
 G: His work shows that there is a warfare behind the affairs of nations.
 V: Ephesians 6:12
 L: person:Gabriel|Daniel; term:Archangel, Satan; comparative:jehovahs-witnesses
+
+@@ person | Cain | ot | Genesis 4:1 "she conceived, and bare Cain"
+S: The first son of Adam and Eve, who killed his brother Abel.
+F: Name meaning | Linked by Eve with getting a man from the LORD | s
+F: Family | Son of Adam and Eve; brother of Abel and Seth | s
+F: Occupation | Tiller of the ground | s
+B: His offering was not accepted while Abel's was; he rose against his brother, was cursed, received a mark and went to the land of Nod.
+V: Genesis 4:3-5; Genesis 4:8; Genesis 4:11; Genesis 4:15-16
+G: The New Testament contrasts his way with Abel's faith and righteousness.
+V: Hebrews 11:4; 1 John 3:12; Jude 1:11
+L: person:Adam|Eve|Abel; term:Sin, Sacrifice
+
+@@ person | Abel | ot | Genesis 4:2 "his brother Abel"
+S: The second son of Adam, a keeper of sheep, whose offering God accepted and who was slain by Cain.
+F: Family | Son of Adam and Eve | s
+F: Occupation | Keeper of sheep | s
+B: He brought the firstlings of his flock, was accepted, and was killed by his brother; his blood cried from the ground.
+V: Genesis 4:4; Genesis 4:8; Genesis 4:10
+G: By faith he offered a more excellent sacrifice, and being dead yet speaketh. Christ's blood speaks better things.
+V: Hebrews 11:4; Hebrews 12:24; Matthew 23:35
+L: person:Cain|Adam; term:Faith, Sacrifice, Blood of Christ
+
+@@ person | Barak | ot | Judges 4:6 "called Barak the son of Abinoam"
+S: The commander whom Deborah called to fight Sisera.
+F: Family | Son of Abinoam, of Kedesh-naphtali | s
+B: He would not go without Deborah, led ten thousand down from mount Tabor and routed the chariots.
+V: Judges 4:8-9; Judges 4:14-16; Judges 5:12
+G: Hebrews names him among those who by faith waxed valiant.
+V: Hebrews 11:32
+L: person:Deborah; place:Mount Tabor; term:Judges
+
+@@ person | Baruch | ot | Jeremiah 36:4 "Baruch the son of Neriah"
+S: Jeremiah's scribe, who wrote and read the prophet's words.
+F: Family | Son of Neriah | s
+F: Occupation | Scribe | s
+B: He wrote the roll at Jeremiah's mouth, read it in the Temple, wrote it again after the king burned it and was carried with Jeremiah to Egypt.
+V: Jeremiah 36:8; Jeremiah 36:32; Jeremiah 43:6-7; Jeremiah 45:2-5
+A: Clay seal impressions bearing his name have appeared, but those without a known find spot are disputed.
+G: A faithful helper had a part in giving us a book of Scripture.
+V: Jeremiah 36:18
+L: person:Jeremiah; place:Jerusalem|Egypt; term:Inspiration
+
+@@ person | Eleazar | ot | Numbers 20:26 "put them upon Eleazar his son"
+S: The son of Aaron who followed him as high priest.
+F: Family | Son of Aaron; father of Phinehas | s
+F: Identity | High priest | s
+B: He was consecrated with his father, received the high priest's garments on mount Hor, and with Joshua divided the land.
+V: Exodus 6:25; Numbers 20:28; Joshua 14:1; Joshua 24:33
+R: Several other men in Scripture bear this name, and Eleazar ben Yair of Masada is another person.
+V: 1 Samuel 7:1
+G: The priesthood passed from man to man because of death; Christ's does not pass.
+V: Hebrews 7:23-24
+L: person:Aaron|Joshua; place:Canaan; term:High Priest
+
+@@ person | Naboth | ot | 1 Kings 21:1 "Naboth the Jezreelite"
+S: A man of Jezreel killed on false charges because he would not sell his family's vineyard.
+F: Home | Jezreel | s
+B: He refused Ahab, since the law guarded a family's inheritance; Jezebel had him stoned on false witness, and Elijah pronounced judgment.
+V: 1 Kings 21:3; 1 Kings 21:13; 1 Kings 21:19; 2 Kings 9:26
+H: The land of Israel was not to be sold for ever.
+V: Leviticus 25:23; Numbers 36:7
+G: God saw the wrong done to a man without power.
+V: Ecclesiastes 5:8
+L: person:Ahab|Jezebel|Elijah; place:Jezreel; term:Justice

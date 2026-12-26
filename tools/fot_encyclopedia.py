@@ -493,6 +493,10 @@ def all_entries():
         for key in ((kind, entry['meta']['slug']), (kind, 'name', entry['meta'].get('name', entry['meta']['title']))):
             require(key not in seen, f"{entry['where']}: {key[-1]} is written twice")
             seen.add(key)
+    # A link may use the label shown (“James (son of Zebedee)”); it is stored under the name that identifies the entry.
+    identity = {(kind, entry['meta']['title']): entry['meta'].get('name', entry['meta']['title']) for kind, entry in out}
+    for _, entry in out:
+        entry['links'] = [(type_, identity.get((type_, target), target)) for type_, target in entry['links']]
     return out
 
 
