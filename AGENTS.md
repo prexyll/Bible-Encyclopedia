@@ -1,6 +1,6 @@
 # AGENTS.md — Bible Encyclopedia
 
-Owner: Prexyll. Read PLAN.md before working.
+Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) before working. The quality and anti-AI-slop acceptance gate is mandatory for every development and content task; report evidence and unverified checks before requesting owner review.
 
 ## Rules
 - Use clear, simple, direct English with the owner.
