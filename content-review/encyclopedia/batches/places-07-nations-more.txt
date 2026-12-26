@@ -2,6 +2,7 @@
 
 @@ place | Mesopotamia | ot acts ancient | Acts 7:2 "when he was in Mesopotamia"
 S: The land between the Euphrates and the Tigris, home of the earliest cities.
+F: Today | Mostly Iraq, with parts of Syria and Turkey | h
 F: Name meaning | Greek for "between the rivers" | h
 B: Abraham was called while there; his servant went there for Isaac's wife; its Jews heard Peter at Pentecost.
 V: Genesis 24:10; Deuteronomy 23:4; Judges 3:8; Acts 2:9
@@ -12,6 +13,7 @@ L: person:Abraham|Rebekah; place:Ur|Haran|Babylon|Nineveh
 
 @@ place | Assyria | ot ancient prophecy | 2 Kings 17:6 "carried Israel away into Assyria"
 S: The empire of the upper Tigris that destroyed the northern kingdom.
+F: Today | Northern Iraq and the lands beside it | h
 F: Capitals | Asshur, Calah and Nineveh | h
 B: Tiglath-pileser, Shalmaneser, Sargon and Sennacherib pressed on Israel and Judah; Isaiah called Assyria the rod of God's anger.
 V: 2 Kings 15:19; 2 Kings 18:13; Isaiah 10:5; Isaiah 10:12; Zephaniah 2:13
@@ -32,6 +34,7 @@ L: person:Cyrus|Darius I|Esther|Ezra; place:Susa; term:Exile; prophecy:cyrus
 @@ place | Phoenicia | ot nt ancient | Acts 11:19 "as far as Phenice"
 N: Phoenicia (Phenice)
 S: The coast of Tyre and Sidon, a land of seafaring traders.
+F: Today | The coast of Lebanon and the lands beside it | h
 K: Phenice, Phenicia
 O: Phenice
 B: Hiram helped build the Temple; believers scattered by persecution preached there; Paul passed through.
@@ -44,6 +47,7 @@ L: place:Tyre|Sidon; person:Solomon
 @@ place | Philistia | ot ancient | Exodus 13:17 "the land of the Philistines"
 N: Philistia
 S: The coastal plain of five cities held by the Philistines, long enemies of Israel.
+F: Today | The southern coast of Israel and the Gaza Strip | h
 K: Palestina
 F: Chief cities | Gaza, Ashdod, Ashkelon, Gath and Ekron | s
 B: Samson, Samuel, Saul and David fought them.
@@ -55,6 +59,7 @@ L: person:Samson|David|Goliath; place:Gaza|Gath|Ashdod
 
 @@ place | Edom | ot ancient prophecy | Genesis 36:8 "Esau is Edom"
 S: The mountain land of Esau's descendants, south of the Dead Sea.
+F: Today | Southern Jordan and the land south of the Dead Sea | h
 K: Seir, Idumea
 F: Name meaning | "Red" | s
 B: Edom refused Israel passage; David put garrisons there; it rejoiced at Jerusalem's fall and was judged.
@@ -65,6 +70,7 @@ L: person:Esau|Obadiah|Herod the Great; place:Selah
 
 @@ place | Ammon | ot ancient | Deuteronomy 2:19 "the children of Ammon"
 S: The land of a people descended from Lot, east of the Jordan.
+F: Today | Jordan, around Amman | h
 B: Jephthah and Saul fought them; David took their chief city; Tobiah the Ammonite opposed Nehemiah.
 V: Genesis 19:38; Judges 11:4; 1 Samuel 11:11; 2 Samuel 12:31; Nehemiah 4:3; Ezekiel 25:2-3
 G: Those who mocked God's sanctuary were called to account.
@@ -73,6 +79,7 @@ L: person:Jephthah|David|Lot; place:Rabbah of Ammon
 
 @@ place | Uz | ot | Job 1:1 "in the land of Uz"
 S: The land where Job lived.
+F: Ancient location | Not known; somewhere east or south-east of Israel is often suggested | u
 B: Job was the greatest of all the men of the east.
 V: Job 1:3; Jeremiah 25:20; Lamentations 4:21
 U: Its place is not certain; Edom and the country east or north-east of it are proposed.
@@ -82,6 +89,7 @@ L: person:Job; term:Suffering
 
 @@ place | Brook Kidron | ot jesus | 2 Samuel 15:23 "passed over the brook Kidron"
 S: The valley stream between Jerusalem and the mount of Olives.
+F: Today | The Kidron Valley, between Jerusalem and the mount of Olives | h
 K: Kidron, Cedron
 O: Kidron
 B: David crossed it in flight; kings burned idols there; Jesus crossed it to the garden.
@@ -92,6 +100,7 @@ L: person:David|Jesus; place:Jerusalem|Gethsemane
 
 @@ place | Pool of Siloam | ot jesus | John 9:7 "the pool of Siloam"
 S: The pool in Jerusalem where a man born blind washed and saw.
+F: Today | In Jerusalem, south of the temple mount, at the outlet of Hezekiah’s tunnel | h
 K: Siloam, Shiloah
 O: Siloam
 F: Name meaning | By interpretation, Sent | s
@@ -104,6 +113,7 @@ L: person:Jesus|Hezekiah; place:Jerusalem; term:Miracle
 
 @@ place | Pool of Bethesda | jesus | John 5:2 "Bethesda, having five porches"
 S: The pool by the sheep market where Jesus healed a man infirm thirty-eight years.
+F: Today | In Jerusalem, north of the temple mount, beside St Anne’s Church | h
 K: Bethesda
 O: Bethesda
 B: The man waited for the water; Jesus said, Rise, take up thy bed, and walk, on the sabbath.
@@ -115,6 +125,7 @@ L: person:Jesus; place:Jerusalem; term:Miracle, Sabbath
 
 @@ place | Achaia | nt acts | Acts 18:12 "Gallio was the deputy of Achaia"
 S: The Roman province of southern Greece, with Corinth as its chief city.
+F: Today | Southern and central Greece | h
 B: Apollos helped believers there; the house of Stephanas was its firstfruits; its saints gave to the poor at Jerusalem.
 V: Acts 18:27; Acts 19:21; 1 Corinthians 16:15; 2 Corinthians 9:2; Romans 15:26
 A: An inscription from Delphi naming Gallio helps to date Paul's stay.
@@ -124,6 +135,7 @@ L: person:Paul|Apollos|Gallio; place:Corinth|Athens
 
 @@ place | Cenchrea | nt acts | Acts 18:18 "shorn his head in Cenchrea"
 S: The eastern harbour of Corinth, with a church served by Phebe.
+F: Today | Near Kechries in Greece, east of Corinth | h
 B: Paul sailed from it after keeping a vow; Phebe was a servant of its church.
 V: Romans 16:1-2
 G: A port town had a faithful church and a faithful helper.
@@ -132,6 +144,7 @@ L: person:Paul|Phebe; place:Corinth; term:Deacon, Vow
 
 @@ place | Hierapolis | nt acts | Colossians 4:13 "them in Hierapolis"
 S: A city of hot springs near Colosse and Laodicea.
+F: Today | Pamukkale, in western Turkey | h
 B: Epaphras laboured in prayer for its believers.
 V: Colossians 4:12-13
 H: Papias later served there.

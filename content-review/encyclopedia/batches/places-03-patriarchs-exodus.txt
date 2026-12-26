@@ -86,6 +86,7 @@ L: person:Lot|Abraham; term:Judgment
 
 @@ place | Zoar | ot | Genesis 19:22 "the name of the city was called Zoar"
 S: The little city to which Lot fled.
+F: Ancient location | South-east of the Dead Sea, often placed near Safi in Jordan | u
 F: Name meaning | "Small" | s
 B: Lot asked to flee there because it was a little one, and it was spared for a time.
 V: Genesis 19:20; Genesis 19:30

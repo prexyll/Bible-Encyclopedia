@@ -1,6 +1,6 @@
-# Proposed Biblical and Theological Glossary
+# Biblical and Theological Glossary: term list
 
-Status: **proposal for owner review**. Only the five sample entries are written. The other new terms are not in the app yet.
+Status: **written, waiting for owner review**. All 378 approved terms have an entry, and 48 more found while writing are listed at the end (426 in total).
 
 - Proposed terms: **378**
 - Already in the app (★): **28** (all kept)
@@ -12,7 +12,7 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 ## Bibliology (21)
 
 - Scripture
-- Inspiration — **sample entry written**
+- Inspiration
 - Revelation
 - Illumination †
 - Inerrancy †
@@ -36,7 +36,7 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 ## Theology Proper (22)
 
 - God
-- Trinity / Godhead ★ — **sample entry written**
+- Trinity / Godhead ★
 - LORD (Jehovah)
 - Almighty
 - Holiness
@@ -107,7 +107,7 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 
 - Man
 - Image of God
-- Soul — **sample entry written**
+- Soul
 - Spirit
 - Body
 - Flesh
@@ -147,7 +147,7 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 - Repentance ★
 - Atonement ★
 - Eternal Security ★ †
-- Justification — **sample entry written**
+- Justification
 - Sanctification
 - Redemption
 - Ransom
@@ -239,7 +239,7 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 
 ## Eschatology (40)
 
-- Hell ★ — **sample entry written**
+- Hell ★
 - Heaven ★
 - Resurrection ★
 - Rapture ★ †
@@ -437,3 +437,54 @@ A term without † appears in the KJV, but the KJV word may not carry the whole 
 - Double Reference †
 - Progressive Revelation †
 - Scripture Interpreting Scripture †
+
+## Added while writing (48)
+
+- Apologetics
+- Baal
+- Captivity Returned
+- Chapters and Verses
+- Confession
+- Covetousness
+- Date Setting
+- Divided Kingdom
+- Evangelism
+- Exile
+- Faithfulness of God
+- Flood
+- Giving
+- Great Commission
+- Hospitality
+- Israel and the Church
+- Italic Words
+- Jealousy of God
+- Jot and Tittle
+- Joy
+- Judges
+- Judgment
+- Keys of the Kingdom
+- Martyr
+- Miracle
+- Nazarite
+- Oracles of God
+- Pantheism
+- Pentecost
+- Persecution
+- Praise
+- Purim
+- Regathering of Israel
+- Reincarnation
+- Religious Liberty
+- Revival
+- Roman Catholicism
+- Seed of the Woman
+- Shekinah
+- Sinlessness of Christ
+- Suffering
+- Textual Criticism
+- Tree of Life
+- Two Witnesses
+- Vow
+- Vulgate
+- Wise Men (Magi)
+- Worldliness

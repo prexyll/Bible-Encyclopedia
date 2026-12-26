@@ -532,7 +532,7 @@ V: Daniel 3:28; Hebrews 11:34
 L: person:Meshach|Abed-nego|Daniel|Nebuchadnezzar; place:Babylon; term:Faith
 
 @@ person | Meshach | ot | Daniel 1:7 "to Mishael, of Meshach"
-S: One of the three Hebrews delivered from the fiery furnace.
+S: Daniel’s companion Mishael, delivered from the fiery furnace.
 F: Hebrew name | Mishael | s
 B: With Shadrach and Abed-nego he would not bow to the image and was delivered.
 V: Daniel 3:12; Daniel 3:26-27
@@ -542,7 +542,7 @@ L: person:Shadrach|Abed-nego|Daniel; place:Babylon
 
 @@ person | Abed-nego | ot | Daniel 1:7 "to Azariah, of Abed"
 K: Abednego
-S: One of the three Hebrews delivered from the fiery furnace.
+S: Daniel’s companion Azariah, delivered from the fiery furnace.
 F: Hebrew name | Azariah | s
 F: Babylonian name | Often explained as "servant of Nego", that is Nebo | h
 B: He stood with his two friends against the king's command and came out of the furnace without the smell of fire.
