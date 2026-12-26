@@ -1,0 +1,391 @@
+@@ term | Man | anthropology | Genesis 1:26-27 "Let us make man"; Psalms 8:4-6 "What is man"
+S: Human beings, male and female, created by God in His image.
+E: God formed man of the dust and breathed into him the breath of life. He made them male and female, gave them work and dominion, and all have since come under sin and death. Christ became man to redeem.
+V: Genesis 2:7 "breath of life"; Genesis 2:15 "dress it and to keep it"; Acts 17:26 "of one blood"; Romans 5:12 "death passed upon all men"
+W: H120 | Genesis 1:27 | man | Man, mankind; also the name Adam.
+W: G444 | 1 Timothy 2:5 | man | A human being.
+H: Ancient Near Eastern stories often say the gods made people to do their labour. Genesis gives man dignity as God's image and places him over the creatures.
+R: All people share one origin and one need. Differences of nation and period do not change that.
+V: Romans 3:22-23 "no difference"
+M: "Man is only a highly developed animal." He is a creature, but uniquely made in God's image.
+M: "Man is basically good." The heart is deceitful, and all have sinned.
+V: Jeremiah 17:9 "deceitful above all things"
+L: theology:71,74,79; lesson:5; event:creation; person:Adam; term:Image of God, Soul, Fall of Man
+
+@@ term | Image of God | anthropology | Genesis 1:26-27 "in our image"; James 3:9 "similitude of God"
+S: The likeness to God given to human beings that sets them apart from other creatures.
+E: Man was made to know God, to reason, to choose, to speak, to love and to rule the earth under Him. The image was marred by sin but not lost, so human life remains sacred. Believers are being conformed to Christ, the perfect image.
+V: Genesis 9:6 "image of God made he man"; 1 Corinthians 11:7 "image and glory of God"; Colossians 1:15 "image of the invisible God"; Colossians 3:10 "after the image of him"; Romans 8:29 "conformed to the image"
+W: H6754 | Genesis 1:27 | image | An image or likeness.
+W: G1504 | Colossians 3:10 | image | Likeness, representation.
+H: Kings of the ancient world set up images of themselves to show their rule. Scripture calls every person God's image, not only kings.
+R: The truth applies to all people in every age and is the ground for forbidding murder.
+M: "God has a physical body like ours." God is a Spirit; the Son took a body when He became man.
+V: John 4:24 "God is a Spirit"
+L: theology:72,76,77; lesson:5; term:Man, Conformity, Humanity of Christ
+
+@@ term | Spirit | anthropology pneumatology | 1 Thessalonians 5:23 "spirit and soul and body"; Job 32:8 "there is a spirit in man"
+S: The immaterial part of man that can know and respond to God; the word also means wind, breath and spiritual beings.
+E: The spirit of man knows the things of a man. At death it returns to God. The one who is born again is made alive, and God's Spirit bears witness with his spirit.
+V: 1 Corinthians 2:11 "spirit of man"; Ecclesiastes 12:7 "return unto God"; Romans 8:16 "witness with our spirit"; Acts 7:59 "receive my spirit"; James 2:26 "body without the spirit is dead"
+W: H7307 | Ecclesiastes 12:7 | spirit | Wind, breath or spirit.
+W: G4151 | 1 Thessalonians 5:23 | spirit | Wind, breath or spirit.
+H: The same Hebrew and Greek words serve for wind, breath and spirit, so Jesus could use the wind to teach the new birth.
+V: John 3:8 "The wind bloweth"
+R: Context decides whether a verse speaks of man's spirit, God's Spirit, an angel, an evil spirit or an attitude.
+V: 2 Timothy 1:7 "spirit of fear"
+M: "Every 'spirit' in Scripture is a ghost or being." It often means disposition, as a meek and quiet spirit.
+V: 1 Peter 3:4 "meek and quiet spirit"
+X: Soul | Soul often stresses the self and its life; spirit, the Godward side and the breath of life. The words overlap.
+L: theology:75; lesson:75; term:Soul, Body, Holy Spirit
+
+@@ term | Body | anthropology | 1 Corinthians 6:19-20 "your body is the temple"; 1 Corinthians 15:42-44 "spiritual body"
+S: The physical part of man, made by God and to be raised.
+E: God formed it, and Scripture does not despise it. Believers are to present their bodies a living sacrifice. The body dies because of sin, and it will be raised. "Body" is also used for the church.
+V: Romans 12:1 "living sacrifice"; Romans 8:23 "redemption of our body"; Philippians 3:21 "change our vile body"; 2 Corinthians 5:10 "done in his body"; Colossians 1:18 "head of the body"
+W: G4983 | 1 Corinthians 6:19 | body | A body, living or dead.
+H: Some Greek teaching treated the body as worthless or evil. That led some to despise it and others to indulge it; Paul rejects both.
+V: 1 Corinthians 6:13 "not for fornication"; Colossians 2:23 "neglecting of the body"
+R: The believer's future hope is not to be a spirit without a body but to have a glorified one.
+V: 1 Corinthians 15:53 "put on immortality"
+M: "The body is the source of all sin." Sin comes out of the heart; the body is its instrument.
+V: Mark 7:21-23 "from within"
+L: theology:73,75; term:Flesh, Resurrection, Body of Christ
+
+@@ term | Flesh | anthropology hamartiology | Galatians 5:16-17 "flesh lusteth"; John 1:14 "made flesh"
+S: A word for the body, for humanity, and for the sinful nature.
+E: "All flesh" means all people. Christ was made flesh without sin. In Paul's letters "the flesh" often means man's nature as fallen, in which dwells no good thing.
+V: Isaiah 40:6 "All flesh is grass"; Romans 7:18 "dwelleth no good thing"; Romans 8:5-8 "cannot please God"; John 3:6 "born of the flesh"; Galatians 5:19 "works of the flesh"
+W: H1320 | Isaiah 40:6 | flesh | Flesh; mankind.
+W: G4561 | Romans 7:18 | flesh | Flesh; human nature.
+H: The Old Testament uses flesh to contrast frail man with God.
+V: Jeremiah 17:5 "maketh flesh his arm"
+R: The believer is not to make provision for the flesh, and cannot improve it by religious rules.
+V: Romans 13:14 "make not provision"; Colossians 2:20-23 "ordinances"
+M: "Every use of 'flesh' means sin." Christ came in the flesh and was sinless.
+V: 1 John 4:2 "come in the flesh"
+L: theology:249; term:Sin Nature, Old Man and New Man, Walking in the Spirit
+
+@@ term | Heart | anthropology living | Proverbs 4:23 "Keep thy heart"; Romans 10:9-10 "with the heart man believeth"
+S: In Scripture, the inner person: thoughts, desires, will and feelings.
+E: God looks on the heart. It is naturally deceitful, yet a person believes with the heart, and God gives a new heart and writes His law in it.
+V: 1 Samuel 16:7 "looketh on the heart"; Jeremiah 17:9 "deceitful above all things"; Matthew 15:18-19 "out of the heart"; Ezekiel 36:26 "A new heart"; Matthew 22:37 "with all thy heart"
+W: H3824 | Deuteronomy 6:5 | heart | The heart; the inner man, mind and will.
+W: G2588 | Romans 10:10 | heart | The heart, as the seat of the inner life.
+H: Hebrews spoke of thinking in the heart, where English speakers would say the mind.
+V: Proverbs 23:7 "thinketh in his heart"
+R: Outward religion without the heart is rejected in every age.
+V: Isaiah 29:13 "removed their heart far from me"; Matthew 15:8 "lips"
+M: "Follow your heart." Scripture says to trust the LORD with all the heart and not lean on our own understanding.
+V: Proverbs 3:5 "lean not"; Proverbs 28:26 "trusteth in his own heart"
+L: theology:74; term:Mind, Conscience, Hardness of Heart
+
+@@ term | Mind | anthropology living | Romans 12:2 "renewing of your mind"; Philippians 4:7 "hearts and minds"
+S: The faculty that thinks, understands and judges.
+E: The unbeliever's mind is darkened and at enmity with God. The believer's mind is to be renewed, set on things above and filled with what is true and pure.
+V: Ephesians 4:17-18 "vanity of their mind"; Romans 8:7 "carnal mind is enmity"; Colossians 3:2 "things above"; Philippians 4:8 "think on these things"; 1 Peter 1:13 "loins of your mind"
+W: G3563 | Romans 12:2 | mind | The mind, understanding.
+W: G1271 | 1 Peter 1:13 | mind | Thought, understanding.
+H: Jesus added loving God with all the mind when He gave the great commandment.
+V: Matthew 22:37 "all thy mind"
+R: The mind of Christ is the pattern for the church.
+V: Philippians 2:5 "Let this mind be in you"; 1 Corinthians 2:16 "mind of Christ"
+M: "Faith means switching off the mind." God says, "Come now, and let us reason together."
+V: Isaiah 1:18 "let us reason together"
+L: theology:74,149; term:Heart, Meditation, Wisdom
+
+@@ term | Conscience | anthropology | Romans 2:14-15 "conscience also bearing witness"; 1 Timothy 1:19 "a good conscience"
+S: The inner sense that approves or accuses us about right and wrong.
+E: All people have a conscience. It can be weak, defiled or seared; it can be purged by the blood of Christ and kept clear by obedience. It is a witness, not the final rule: it must be informed by Scripture.
+V: 1 Corinthians 8:7-12 "conscience being weak"; Titus 1:15 "conscience is defiled"; 1 Timothy 4:2 "seared with a hot iron"; Hebrews 9:14 "purge your conscience"; Acts 24:16 "void of offence"; 1 Corinthians 4:4 "not hereby justified"
+W: G4893 | Acts 24:16 | conscience | Moral awareness; a knowing within oneself.
+H: Greek moralists used the word for self-awareness of wrong. The Old Testament speaks of the heart smiting a man.
+V: 2 Samuel 24:10 "David's heart smote him"
+R: Where the Bible gives liberty, do not wound a weaker believer's conscience.
+V: Romans 14:13 "stumblingblock"
+M: "Let your conscience be your guide." A conscience can be mistaken; Saul of Tarsus acted in good conscience while persecuting.
+V: Acts 23:1 "all good conscience"; Acts 26:9 "I ought to do"
+X: Conscience (dispensation) | The dispensation of Conscience is a period from the fall to the flood; conscience itself is in every age.
+L: theology:74,108; term:Heart, Conscience (dispensation), Christian Liberty
+
+@@ term | Old Man and New Man | anthropology soteriology | Ephesians 4:22-24 "put off"; Colossians 3:9-10 "new man"
+S: Paul's words for what we were in Adam and what believers are in Christ.
+E: The old man was crucified with Christ. Believers are therefore to put off the old ways and put on the new man, created in righteousness.
+V: Romans 6:6 "old man is crucified"; 2 Corinthians 5:17 "new creature"; Ephesians 2:15 "one new man"
+W: G3820 | Colossians 3:9 | old | Old, worn out.
+W: G2537 | Ephesians 4:24 | new | New in kind, fresh.
+H: The language of putting off and putting on is like changing garments.
+V: Colossians 3:12 "Put on therefore"
+R: Reckon the fact first, then act on it: the commands rest on what Christ has done.
+V: Romans 6:11 "reckon ye also yourselves"
+M: "The old nature has been removed." Believers still have to mortify sinful deeds.
+V: Colossians 3:5 "Mortify therefore"
+U: Teachers differ on whether "old man" means the sin nature itself or the former person as a whole in Adam.
+X: Inward Man | The inward man is the inner self; old and new man speak of its standing and manner of life.
+L: theology:249; term:Flesh, Regeneration, Inward Man
+
+@@ term | Inward Man | anthropology living | Romans 7:22 "inward man"; 2 Corinthians 4:16 "inward man is renewed"
+S: The inner self, which the Spirit strengthens while the body ages.
+E: Paul delighted in God's law after the inward man. He prayed that believers be strengthened by the Spirit in the inner man.
+V: Ephesians 3:16 "inner man"; 1 Peter 3:4 "hidden man of the heart"
+W: G2080 | Romans 7:22 | inward | Inside, within.
+H: Greek writers also distinguished the inner and outer person; Paul uses the idea for the life God renews.
+R: The outward man perishes; hope is set on what is not seen.
+V: 2 Corinthians 4:17-18 "eternal weight of glory"
+M: "Only the inward matters, so conduct does not." What is within shows in the walk.
+V: James 2:18 "by my works"
+L: theology:75; term:Heart, Spirit, Old Man and New Man
+
+@@ term | Death | anthropology hamartiology eschatology | Romans 6:23 "wages of sin is death"; Hebrews 9:27 "once to die"
+S: Separation: of the body from the spirit, of man from God, and finally the second death.
+E: Death came by sin. The body without the spirit is dead. People outside Christ are dead in trespasses and sins. Christ has abolished death, and at last it will be destroyed.
+V: Genesis 2:17 "surely die"; Romans 5:12 "death by sin"; Ephesians 2:1 "dead in trespasses"; 2 Timothy 1:10 "abolished death"; 1 Corinthians 15:26 "last enemy"; Revelation 20:14 "second death"; Philippians 1:21 "to die is gain"
+W: H4194 | Ezekiel 33:11 | death | Death.
+W: G2288 | Romans 6:23 | death | Death.
+H: Mourning customs in Bible lands included weeping, tearing clothes and burial the same day.
+V: Genesis 37:34 "rent his clothes"; Acts 5:6 "buried him"
+R: For the believer, to be absent from the body is to be present with the Lord. The lost await judgment.
+V: 2 Corinthians 5:8 "present with the Lord"; Luke 16:22-23 "in torments"
+M: "Death ends all existence." Jesus spoke of fearing Him who can destroy in hell after death.
+V: Matthew 10:28 "both soul and body in hell"
+L: theology:193,83; lesson:75; event:fall; term:Intermediate State, Second Death, Resurrection
+
+@@ term | Sin | hamartiology | 1 John 3:4 "sin is the transgression of the law"; Romans 3:23 "all have sinned"
+S: Every failure to meet God's standard, in nature, thought, word or deed.
+E: Sin is lawlessness, unrighteousness, unbelief, and knowing to do good and not doing it. It entered by one man, spread to all, brings death and separates from God. Christ died for our sins.
+V: 1 John 5:17 "All unrighteousness is sin"; James 4:17 "doeth it not"; Romans 14:23 "not of faith is sin"; Isaiah 59:2 "separated between you"; 1 Corinthians 15:3 "died for our sins"
+W: H2403 | Genesis 4:7 | sin | An offence; also a sin offering.
+W: G266 | Romans 6:23 | sin | Sin; the word family means to miss the mark.
+W: G264 | Romans 3:23 | sinned | To miss the mark, to do wrong.
+H: Many ancient religions thought of offence mainly as breaking ritual. The Bible treats sin first as against God Himself.
+V: Psalms 51:4 "Against thee"
+R: In every age sin is what God forbids, though some commands were given only to certain people, such as Israel's food laws.
+V: Acts 10:14-15 "cleansed"
+M: "A sin is only a sin if it harms others." David's sin was first against God.
+M: "Christians no longer sin." If we say so, we deceive ourselves.
+V: 1 John 1:8-10 "deceive ourselves"
+L: theology:80,85,86,87; lesson:5,10; event:fall; term:Transgression, Iniquity, Trespass
+
+@@ term | Transgression | hamartiology | Romans 4:15 "where no law is"; 1 John 3:4 "transgression of the law"
+S: Stepping over a line God has drawn; breaking a known command.
+E: Where there is no law there is no transgression, though there is still sin. Adam broke a plain command. The Messiah was wounded for our transgressions.
+V: Romans 5:14 "after the similitude of Adam's transgression"; 1 Timothy 2:14 "was in the transgression"; Isaiah 53:5 "wounded for our transgressions"; Psalms 32:1 "transgression is forgiven"
+W: H6588 | Psalms 32:1 | transgression | A revolt or breaking of relationship.
+W: G3847 | Romans 4:15 | transgression | A going beyond a boundary.
+H: The Hebrew word was also used of a subject's rebellion against a ruler.
+V: 2 Kings 8:20 "revolted"
+R: The law turned sin into open transgression and showed Israel, and us, our need.
+V: Galatians 3:19 "added because of transgressions"
+M: "Without a written law there is no guilt." Sin reigned from Adam to Moses.
+V: Romans 5:13-14 "death reigned"
+X: Sin | All transgression is sin; sin is wider, including what no written command names.
+L: theology:86; term:Sin, Iniquity, Law
+
+@@ term | Iniquity | hamartiology | Isaiah 53:6 "the iniquity of us all"; Psalms 51:2 "mine iniquity"
+S: Wrongness, perversity or lawlessness, with the guilt it brings.
+E: David asked to be washed from iniquity. The LORD laid on His Servant the iniquity of us all. Jesus will reject those who work iniquity while claiming His name.
+V: Psalms 51:5 "shapen in iniquity"; Matthew 7:23 "work iniquity"; Titus 2:14 "redeem us from all iniquity"; Exodus 34:7 "forgiving iniquity"
+W: H5771 | Isaiah 53:6 | iniquity | Crookedness, guilt; also its punishment.
+W: G458 | Titus 2:14 | iniquity | Lawlessness.
+H: The Hebrew word can carry both the wrong and its consequences, as when Cain spoke of his punishment.
+V: Genesis 4:13 "punishment is greater"
+R: Forgiveness of iniquity is promised to Israel in the new covenant and given to all who trust Christ.
+V: Jeremiah 31:34 "forgive their iniquity"
+M: "Iniquity means only very bad crimes." It includes self-willed religion done without God's will.
+L: theology:86; term:Sin, Transgression, Guilt
+
+@@ term | Trespass | hamartiology | Ephesians 2:1 "trespasses and sins"; Matthew 6:14-15 "forgive men their trespasses"
+S: A wrong or false step, especially one that offends another.
+E: Under the law a trespass offering was required, often with restitution and a fifth part added. Unbelievers are dead in trespasses. Believers have forgiveness and are to forgive.
+V: Leviticus 6:4-7 "trespass offering"; Colossians 2:13 "forgiven you all trespasses"; 2 Corinthians 5:19 "not imputing their trespasses"; Matthew 18:35 "from your hearts"
+W: H817 | Leviticus 6:6 | trespass offering | Guilt, and the offering made for it.
+W: G3900 | Ephesians 2:1 | trespasses | A falling beside; a lapse or offence.
+H: Restitution was part of Israel's justice, and Zacchaeus offered it freely.
+V: Luke 19:8 "fourfold"
+R: Matthew 6 concerns the Father's daily dealing with His children; our eternal pardon rests on Christ's blood.
+V: Ephesians 1:7 "forgiveness of sins"
+M: "Forgiving others earns salvation." We forgive because we have been forgiven.
+V: Ephesians 4:32 "even as God"
+L: theology:86; term:Sin, Forgiveness, Offerings
+
+@@ term | Original Sin † | hamartiology anthropology | Romans 5:12 "by one man sin entered"; Psalms 51:5 "in sin did my mother conceive me"
+S: The truth that through Adam's sin all people are born sinners and subject to death.
+E: By one man's disobedience many were made sinners. In Adam all die. We sin because we have a fallen nature, and Christ, the last Adam, is the answer.
+V: Romans 5:19 "one man's disobedience"; 1 Corinthians 15:22 "in Adam all die"; Ephesians 2:3 "by nature the children of wrath"; 1 Corinthians 15:45 "last Adam"
+H: Augustine argued against Pelagius, who held that people are born able to live without sin. The name "original sin" comes from that line of discussion.
+R: The parallel in Romans 5 is between Adam, head of a fallen race, and Christ, Head of those who receive grace.
+V: Romans 5:17 "receive abundance of grace"
+M: "Infants must be baptized to remove original sin." The Bible gives no such command; baptism follows faith.
+V: Acts 8:36-37 "If thou believest"
+M: "Because I was born a sinner, I am not responsible." Each one gives account for his own sins.
+V: Romans 14:12 "give account"
+U: Believers differ on how Adam's guilt relates to his descendants, and on the state of those who die in infancy. David spoke of going to his child who died.
+V: 2 Samuel 12:23 "I shall go to him"
+L: theology:89,88,90; lesson:5; event:fall; term:Fall of Man, Sin Nature, Imputation
+
+@@ term | Sin Nature † | hamartiology anthropology | Romans 7:17-20 "sin that dwelleth in me"; Ephesians 2:3 "by nature the children of wrath"
+S: The inborn bent toward sin in every descendant of Adam.
+E: That which is born of flesh is flesh. Paul found sin dwelling in him, warring against what he knew to be good. The new birth gives a new life, but the flesh remains until glory.
+V: John 3:6 "born of the flesh"; Romans 7:23 "another law in my members"; Galatians 5:17 "contrary the one to the other"; Jeremiah 13:23 "leopard his spots"
+W: G266 | Romans 7:17 | sin | Sin; here spoken of as a power living within.
+H: "Sin nature" is a teaching term. The Bible speaks of the flesh, the old man and sin that dwells in us.
+R: Romans 8 gives the answer: no condemnation in Christ, and power by the Spirit.
+V: Romans 8:1-2 "no condemnation"
+M: "I cannot help it, so sin is excusable." Sin need not reign over the believer.
+V: Romans 6:12-14 "not sin therefore reign"
+X: Old Man and New Man | The "old man" is what we were in Adam; the sin nature is the inward bent that still troubles us.
+L: theology:90,88; term:Flesh, Original Sin, Old Man and New Man
+
+@@ term | Fall of Man † | hamartiology anthropology | Genesis 3:6-7 "she took of the fruit"; Romans 5:12 "death passed upon all men"
+S: The first sin of Adam and Eve, by which sin, death and the curse entered the human race.
+E: The serpent deceived the woman; Adam ate knowingly. Their eyes were opened, they hid from God, and judgment followed. In the same hour God promised the seed of the woman who would bruise the serpent's head, and clothed them with skins.
+V: Genesis 3:4-5 "Ye shall not surely die"; Genesis 3:8 "hid themselves"; Genesis 3:15 "bruise thy head"; Genesis 3:17-19 "cursed is the ground"; Genesis 3:21 "coats of skins"; 1 Timothy 2:14 "Adam was not deceived"
+H: Many peoples keep stories of an early golden time that was lost. Scripture gives it as history, and Christ and Paul treat Adam as a real man.
+V: Romans 5:14 "from Adam to Moses"
+R: It ends the state of innocence and begins human history under conscience.
+M: "The fall was a step forward in knowledge." It brought death, not progress.
+L: theology:81,82,83,84; lesson:5; event:fall; prophecy:seed; person:Adam; person:Eve; place:Eden; term:Original Sin, Innocence, Serpent
+
+@@ term | Temptation | hamartiology living | 1 Corinthians 10:13 "no temptation"; James 1:13-15 "drawn away of his own lust"
+S: A testing, or an enticement to sin.
+E: God does not tempt anyone to evil. Temptation to sin works through our desires; God provides a way to escape. Christ was tempted and overcame with Scripture, and He helps those who are tempted.
+V: Matthew 4:1-11 "It is written"; Hebrews 2:18 "able to succour"; Hebrews 4:15 "tempted like as we are"; Matthew 26:41 "Watch and pray"; James 1:12 "endureth temptation"
+W: G3986 | 1 Corinthians 10:13 | temptation | A trial or test; also enticement to evil.
+H: The wilderness was where Israel tested God and failed; there Jesus was tested and did not fail.
+V: Deuteronomy 8:2 "to prove thee"; 1 Corinthians 10:6 "our examples"
+R: Distinguish God's proving of faith, as with Abraham, from Satan's enticement to sin.
+V: Genesis 22:1 "did tempt Abraham"
+M: "Being tempted is the same as sinning." Christ was tempted yet without sin; sin begins when desire is embraced.
+L: theology:95,188; term:Lust, Trial of Faith, Tempter
+
+@@ term | Lust | hamartiology | 1 John 2:16 "lust of the flesh"; James 1:15 "when lust hath conceived"
+S: Strong desire, usually for what God forbids.
+E: Lust conceives and brings forth sin. It appears as the lust of the flesh, the lust of the eyes and the pride of life. Believers are to flee youthful lusts and abstain from fleshly ones.
+V: Matthew 5:28 "lust after her"; Romans 7:7 "Thou shalt not covet"; 2 Timothy 2:22 "Flee also youthful lusts"; 1 Peter 2:11 "war against the soul"; Titus 2:12 "denying ungodliness"
+W: G1939 | 1 John 2:16 | lust | Desire, longing; most often for evil things.
+H: In older English "lust" could mean any strong desire; the context shows whether it is good or bad.
+V: Galatians 5:17 "flesh lusteth against the Spirit"
+R: The new covenant standard reaches the heart, not only the deed.
+M: "Desires are harmless if not acted upon." Jesus taught that the look of lust is already sin in the heart.
+L: theology:96; term:Temptation, Flesh, Pride
+
+@@ term | Pride | hamartiology | Proverbs 16:18 "Pride goeth before destruction"; James 4:6 "God resisteth the proud"
+S: Exalting oneself and refusing to depend on God.
+E: God hates a proud look. Pride brought down kings, and Paul warns that a novice lifted up with pride may fall into the condemnation of the devil. God gives grace to the humble.
+V: Proverbs 6:16-17 "A proud look"; Daniel 4:30-37 "walk in pride"; 1 Timothy 3:6 "lifted up with pride"; 1 Peter 5:5-6 "clothed with humility"; Luke 18:14 "exalteth himself"
+W: H1347 | Proverbs 16:18 | Pride | Loftiness, arrogance.
+W: G5244 | James 4:6 | proud | Showing oneself above others.
+H: Greek and Roman culture often praised self-glory; the gospel honours lowliness.
+R: Salvation by grace leaves no room for boasting.
+V: Romans 3:27 "Where is boasting"; Ephesians 2:9 "lest any man should boast"
+M: "Humility means thinking I am worthless." It means a true estimate and dependence on God.
+V: Romans 12:3 "think soberly"
+L: theology:96,97; term:Humility, Lucifer, Sin
+
+@@ term | Unbelief | hamartiology | Hebrews 3:12 "evil heart of unbelief"; John 3:18 "believeth not"
+S: Refusing to trust what God has said.
+E: Unbelief kept a generation of Israel out of the land. It leaves a sinner under condemnation. Even believers must guard against it.
+V: Hebrews 3:19 "because of unbelief"; John 3:36 "wrath of God abideth"; John 16:9 "believe not on me"; Mark 9:24 "help thou mine unbelief"; Romans 11:20 "Because of unbelief"
+W: G570 | Hebrews 3:12 | unbelief | Want of faith, unfaithfulness.
+H: Israel had seen the plagues and the sea divided and still did not believe.
+V: Numbers 14:11 "how long will it be ere they believe me"
+R: Hebrews warns professing believers to go on in faith; it does not teach that the truly born again are lost.
+V: Hebrews 10:39 "not of them who draw back"
+M: "Honest doubt and unbelief are the same." One who asks for help to believe is not refusing God.
+L: theology:92; term:Faith, Apostasy, Hardness of Heart
+
+@@ term | Idolatry | hamartiology | 1 Corinthians 10:14 "flee from idolatry"; Exodus 20:3-5 "graven image"
+S: Giving to any created thing the worship and trust that belong to God.
+E: The first two commandments forbid other gods and images. Paul traces idolatry to refusing to glorify God, and calls covetousness idolatry.
+V: Romans 1:21-25 "changed the glory"; Colossians 3:5 "covetousness, which is idolatry"; 1 John 5:21 "keep yourselves from idols"; Isaiah 44:15-17 "he maketh a god"
+W: G1495 | 1 Corinthians 10:14 | idolatry | The worship of images.
+H: Israel repeatedly turned to Baal and other gods of the nations, and was carried captive for it. Idol feasts and temples filled the Greek and Roman cities.
+V: 2 Kings 17:12 "served idols"; Acts 17:16 "wholly given to idolatry"
+R: Israel's captivity and the church's warnings show God's unchanged mind.
+V: 1 Corinthians 10:11 "for our admonition"
+M: "Images are only aids to worship." God forbade bowing to them.
+M: "Idolatry is only bowing to statues." Money, self and anything loved above God can take His place.
+V: Matthew 6:24 "God and mammon"
+L: theology:96; term:Jealousy of God, Worship, Covetousness
+
+@@ term | Blasphemy | hamartiology | Leviticus 24:16 "blasphemeth the name"; Colossians 3:8 "blasphemy"
+S: Speaking evil of God or His name; also slander.
+E: Under the law it carried death. Jesus was accused of blasphemy for claiming what was true. Believers are to put it away, and to live so that God's name is not blasphemed.
+V: Mark 14:64 "heard the blasphemy"; John 10:33 "for blasphemy"; 1 Timothy 6:1 "be not blasphemed"; Romans 2:24 "blasphemed among the Gentiles"; 1 Timothy 1:13 "a blasphemer"
+W: G988 | Colossians 3:8 | blasphemy | Injurious speech, slander.
+H: Stephen and Jesus were both charged with blasphemy before the council.
+V: Acts 6:11 "blasphemous words"
+R: The penalty belonged to Israel's civil law; the church answers error with truth, not violence.
+V: 2 Timothy 2:24-25 "gentle"
+M: "Blasphemy can never be forgiven." Paul had been a blasphemer and obtained mercy.
+L: theology:96,157; term:Blasphemy against the Holy Ghost, Holiness
+
+@@ term | Apostasy † | hamartiology eschatology | 2 Thessalonians 2:3 "a falling away"; 1 Timothy 4:1 "depart from the faith"
+S: Deliberately turning away from the truth once professed.
+E: Scripture foretells a falling away and men who will depart from the faith, heed seducing spirits and turn from sound doctrine. Some went out from the churches because they were not truly of them.
+V: 2 Timothy 4:3-4 "not endure sound doctrine"; 1 John 2:19 "not of us"; Hebrews 3:12 "departing from the living God"; 2 Peter 2:1 "false teachers"; Jude 1:4 "crept in unawares"
+W: G646 | 2 Thessalonians 2:3 | falling away | A standing away, a defection; from it comes "apostasy".
+H: The word was used of political revolt. Judas and Demas are warnings from the apostles' own circle.
+V: 2 Timothy 4:10 "Demas hath forsaken me"
+R: Professing faith and possessing it differ; those born of God are kept by His power.
+V: 1 Peter 1:5 "kept by the power of God"; John 10:28 "never perish"
+M: "Every believer who stumbles has apostatised." Peter denied the Lord and was restored.
+V: Luke 22:32 "when thou art converted"
+U: Believers differ on the warning passages of Hebrews 6 and 10, whether they warn true believers of loss or describe professors who were never born again.
+V: Hebrews 6:4-6 "fall away"
+X: Backsliding | Backsliding is a believer's declining walk; apostasy is rejecting the faith itself.
+L: theology:98; term:Backsliding, Eternal Security, Heresy
+
+@@ term | Backsliding | hamartiology living | Jeremiah 3:22 "I will heal your backslidings"; Hosea 14:4 "heal their backsliding"
+S: Slipping back from a walk of obedience.
+E: God called backsliding Israel to return and promised to heal them. A believer can lose his first love, joy and fruitfulness, and is called to repent.
+V: Jeremiah 2:19 "backslidings shall reprove thee"; Proverbs 14:14 "backslider in heart"; Revelation 2:4-5 "left thy first love"; 2 Peter 1:9 "forgotten that he was purged"; 1 John 1:9 "confess our sins"
+W: H4878 | Hosea 14:4 | backsliding | A turning back, faithlessness.
+H: The prophets compared Israel to a heifer that will not be led.
+V: Hosea 4:16 "backsliding heifer"
+R: The word is used chiefly of Israel in the Old Testament; the New Testament speaks of carnality and of leaving first love.
+M: "A backslider has lost salvation." He needs restoration of fellowship and will be chastened as a child.
+V: Hebrews 12:6 "whom the Lord loveth he chasteneth"
+L: theology:98,256; lesson:110; term:Apostasy, Chastening, Repentance
+
+@@ term | Hardness of Heart | hamartiology | Hebrews 3:15 "harden not your hearts"; Ephesians 4:18 "blindness of their heart"
+S: Stubborn resistance to God that grows with each refusal.
+E: Pharaoh hardened his heart, and God also hardened it in judgment. Believers are warned not to be hardened through the deceitfulness of sin.
+V: Exodus 8:15 "he hardened his heart"; Exodus 9:12 "the LORD hardened"; Hebrews 3:13 "deceitfulness of sin"; Mark 6:52 "heart was hardened"; Proverbs 29:1 "hardeneth his neck"
+W: G4457 | Ephesians 4:18 | blindness | Hardness, callousness.
+W: G4645 | Hebrews 3:15 | harden | To make hard or stiff.
+H: Israel in the wilderness is the lasting example of hearing and refusing.
+V: Psalms 95:8 "Harden not your heart"
+R: Paul speaks of a partial and temporary blindness of Israel until the fulness of the Gentiles.
+V: Romans 11:25 "blindness in part"
+M: "God hardens people who wished to believe." Pharaoh hardened himself first and repeatedly.
+U: Believers differ on how Romans 9 relates God's hardening to human choice.
+V: Romans 9:18 "whom he will he hardeneth"
+L: theology:156; term:Heart, Unbelief, Conscience
+
+@@ term | Guilt | hamartiology soteriology | Romans 3:19 "guilty before God"; James 2:10 "guilty of all"
+S: Being answerable and deserving judgment for wrong.
+E: The law shuts every mouth and shows the whole world guilty. To break one point is to be guilty of the law. Guilt is removed by Christ's blood, and the believer is justified.
+V: Hebrews 10:22 "evil conscience"; Psalms 51:14 "bloodguiltiness"; Romans 8:33-34 "Who shall lay any thing"; Leviticus 5:17 "yet is he guilty"
+W: G5267 | Romans 3:19 | guilty | Liable to judgment.
+H: Guilt in Israel could be borne even for sins done in ignorance, and required an offering.
+V: Leviticus 4:27-28 "through ignorance"
+R: Guilt is a fact before God, whether or not it is felt.
+M: "If I do not feel guilty, I am not guilty." Feelings do not decide it.
+V: 1 Corinthians 4:4 "not hereby justified"
+M: "A forgiven believer must keep punishing himself." God remembers his sins no more.
+V: Hebrews 10:17 "remember no more"
+L: theology:99,100; term:Condemnation, Justification, Conscience
+
+@@ term | Condemnation | hamartiology soteriology eschatology | Romans 8:1 "no condemnation"; John 3:18 "condemned already"
+S: The sentence of judgment against the guilty.
+E: By one offence judgment came upon all to condemnation. The unbeliever is condemned already. Those in Christ Jesus are not condemned, for Christ died and rose for them.
+V: Romans 5:16 "judgment was by one to condemnation"; John 5:24 "shall not come into condemnation"; Romans 8:34 "Who is he that condemneth"; John 3:19 "this is the condemnation"
+W: G2631 | Romans 8:1 | condemnation | A sentence against.
+H: The word belongs to the law court, like "justify", its opposite.
+V: Deuteronomy 25:1 "condemn the wicked"
+R: Chastening keeps God's children from being condemned with the world.
+V: 1 Corinthians 11:32 "not be condemned with the world"
+M: "A believer who sins is condemned again." He may lose reward and suffer chastening, not be sentenced to hell.
+V: 1 Corinthians 3:15 "he himself shall be saved"
+L: theology:100; term:Guilt, Justification, Great White Throne

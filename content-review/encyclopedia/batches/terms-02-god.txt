@@ -1,0 +1,328 @@
+@@ term | God | theology | Genesis 1:1; John 4:24 "God is a Spirit"
+S: The one living and true Being who made all things and is over all.
+E: The Bible does not argue that God exists; it begins with Him. He is one, He is Spirit, He is holy, and He is the Creator and Judge of all. He is revealed as Father, Son and Holy Ghost.
+V: Deuteronomy 6:4 "one LORD"; Isaiah 45:5 "there is no God beside me"; Jeremiah 10:10 "true God"; Matthew 28:19 "of the Father"
+W: H430 | Genesis 1:1 | God | A plural form used for the one true God with singular verbs; also used of false gods.
+W: H410 | Genesis 14:18 | God | God, the Mighty One; often joined with another name, as in El Shaddai.
+W: G2316 | John 4:24 | God | God, the usual New Testament word.
+H: Israel lived among nations that worshipped many gods of sky, storm, river and fertility. The Old Testament declares that there is one Maker, and that the others are vanities.
+V: Psalms 96:5 "idols"; 1 Corinthians 8:4-6 "there is none other God but one"
+R: God does not change, but He has dealt with people under different arrangements: with Israel under the law, with the church in this age.
+V: Malachi 3:6 "I change not"; Hebrews 1:1-2 "sundry times"
+M: "All religions worship the same God." Scripture says that whoever denies the Son does not have the Father.
+V: 1 John 2:23 "denieth the Son"
+M: "God is an impersonal force." He speaks, loves, is grieved and judges.
+L: theology:14,15,16,17; lesson:4; term:LORD (Jehovah), Trinity / Godhead, Holiness
+
+@@ term | LORD (Jehovah) | theology christology | Exodus 3:14-15 "I AM"; Psalms 83:18 "JEHOVAH"
+S: The personal name of God, written LORD in capital letters in most places.
+E: At the burning bush God named Himself "I AM THAT I AM". The related name is the covenant name of the God of Israel: He exists of Himself and keeps His promises.
+V: Exodus 6:2-3 "by my name JEHOVAH"; Isaiah 42:8 "I am the LORD: that is my name"
+E: The New Testament applies to Jesus passages that speak of the LORD.
+V: Romans 10:9-13 "call upon the name of the Lord"; John 8:58 "Before Abraham was, I am"
+W: H3068 | Exodus 3:15 | LORD | The divine name of four consonants, YHWH; often translated LORD.
+W: H1961 | Exodus 3:14 | AM | To be, to exist; the verb behind "I AM".
+H: Out of reverence, Jews came to say "Adonai" (Lord) where the name is written. "Jehovah" joins the consonants of the name with the vowels of that reading; many scholars think the old pronunciation was nearer to "Yahweh".
+R: The name is tied to God's covenant with Israel, and it is the same Lord on whom Jew and Gentile call for salvation today.
+V: Romans 10:12-13 "no difference"
+M: "Only those who pronounce the name one certain way are saved." The New Testament calls on people to call on the Lord, and it was written in Greek using the word for Lord.
+V: Acts 4:12 "none other name"
+U: The exact ancient pronunciation is not certain.
+L: theology:16; lesson:86; term:God, Deity of Christ, Lord
+
+@@ term | Almighty | theology | Genesis 17:1 "Almighty God"; Revelation 1:8 "the Almighty"
+S: A title of God: the One who has all power.
+E: God called Himself the Almighty God when He renewed His covenant with Abram, whose body was too old to father a son. In Revelation the title is heard as God judges and reigns.
+V: Exodus 6:3 "God Almighty"; Revelation 19:6 "omnipotent reigneth"; 2 Corinthians 6:18 "saith the Lord Almighty"
+W: H7706 | Genesis 17:1 | Almighty | Shaddai, the Mighty One.
+W: G3841 | Revelation 1:8 | Almighty | Ruler of all.
+H: The name Shaddai is frequent in the book of Job and in the stories of the patriarchs.
+R: God's power assures His promises to Israel and His keeping of those who trust Christ.
+V: Romans 4:21 "able also to perform"; Jude 1:24 "able to keep you from falling"
+M: "Almighty means God can lie or deny Himself." His power never acts against His own nature.
+V: Hebrews 6:18 "impossible for God to lie"; 2 Timothy 2:13 "deny himself"
+X: Omnipotence | "Almighty" is the Bible's title; "omnipotence" is the theological word for the same truth.
+L: theology:23; term:Omnipotence, God
+
+@@ term | Holiness | theology living | Isaiah 6:3 "Holy, holy, holy"; 1 Peter 1:15-16 "Be ye holy"
+S: Being set apart from all that is common and sinful; God's absolute purity.
+E: Holiness first belongs to God. He is separate from and above His creation and without any sin. Seeing Him, Isaiah confessed that he was a man of unclean lips.
+V: Isaiah 6:5 "unclean lips"; Habakkuk 1:13 "purer eyes"; Revelation 4:8 "Holy, holy, holy"
+E: God calls His people holy because they belong to Him, and then tells them to live accordingly.
+V: Leviticus 11:44-45 "ye shall be holy"; Hebrews 12:14 "holiness"
+W: H6918 | Isaiah 6:3 | Holy | Holy, set apart, sacred.
+W: G40 | 1 Peter 1:15 | holy | Holy, pure, set apart to God.
+H: In Israel places, days, vessels and priests were called holy, meaning reserved for God's use.
+V: Exodus 3:5 "holy ground"; Exodus 28:36 "HOLINESS TO THE LORD"
+R: Israel's holiness included rules of food and washing. The church's holiness is shown in separation from sin, not in those ceremonies.
+V: Colossians 2:16 "in meat"; 2 Corinthians 7:1 "perfecting holiness"
+M: "Holiness saves a person." Salvation is by grace; holiness is its fruit.
+V: Titus 3:5 "Not by works of righteousness"
+M: "Holiness means only outward dress or manner." It begins in the heart.
+L: theology:18,251; term:Sanctification, Righteousness, Holy Living
+
+@@ term | Righteousness | theology soteriology living | Psalms 11:7 "righteous LORD"; Romans 3:21-22 "righteousness of God"
+S: Being right according to God's standard; His own uprightness, and the standing He gives to believers.
+E: God is righteous in all His ways. Sinful man has no righteousness that can satisfy Him. God therefore gives righteousness to the one who believes in Jesus Christ, and then calls him to live righteously.
+V: Isaiah 64:6 "filthy rags"; Romans 4:5-6 "counted for righteousness"; Philippians 3:9 "not having mine own righteousness"; 1 John 2:29 "doeth righteousness"
+W: H6666 | Genesis 15:6 | righteousness | Rightness, justice.
+W: G1343 | Romans 3:22 | righteousness | Righteousness; being right with God.
+H: The Pharisees measured righteousness by careful observance of the law and traditions. Jesus said a righteousness exceeding theirs was needed.
+V: Matthew 5:20 "exceed the righteousness"
+R: Distinguish righteousness counted to a believer (his standing) from righteousness practised (his walk).
+V: Romans 6:13 "instruments of righteousness"
+M: "If I do more good than bad I am righteous." God's standard is His own glory, and all fall short.
+V: Romans 3:10 "none righteous"; Romans 3:23 "come short"
+X: Justice | Righteousness is what is right in character and conduct; justice is that rightness applied in judgment. The same Bible words often serve for both.
+L: theology:20,115; term:Justification, Imputation, Justice
+
+@@ term | Justice | theology living | Deuteronomy 32:4 "just and right"; Micah 6:8 "do justly"
+S: God's perfect fairness in judging, and the duty to deal rightly with others.
+E: The Judge of all the earth does right. He does not take bribes or respect persons, and He will not clear the guilty without a just ground. At the cross God showed Himself just and the justifier of the believer.
+V: Genesis 18:25 "do right"; Deuteronomy 10:17 "regardeth not persons"; Exodus 34:6-7 "by no means clear the guilty"; Romans 3:26 "just, and the justifier"
+W: H4941 | Genesis 18:25 | right | Judgment, justice.
+W: G1342 | Romans 3:26 | just | Righteous, just.
+H: Israel's law protected the poor, the widow and the stranger, and demanded honest weights. The prophets rebuked rulers who sold justice.
+V: Leviticus 19:35-36 "Just balances"; Amos 5:12 "take a bribe"
+R: Civil laws given to Israel as a nation show God's justice; the church is not a state to enforce them, but its members must be just.
+V: Romans 13:1-4 "minister of God"
+M: "A God of love cannot judge." His justice and love met at the cross.
+V: Romans 5:8-9 "saved from wrath"
+L: theology:20; term:Righteousness, Wrath of God, Mercy
+
+@@ term | Love of God | theology | John 3:16 "God so loved the world"; Romans 5:8 "commendeth his love"
+S: God's own love, shown supremely in giving His Son.
+E: God is love. He loved Israel with an everlasting love, He loved the world, and He showed it by sending His Son to die for sinners. Nothing can separate believers from His love in Christ.
+V: 1 John 4:8-10 "God is love"; Jeremiah 31:3 "everlasting love"; Romans 8:38-39 "separate us from the love of God"; 1 John 3:1 "manner of love"
+W: G26 | 1 John 4:8 | love | Love that seeks the good of the one loved.
+W: G25 | John 3:16 | loved | To love.
+W: H160 | Jeremiah 31:3 | love | Love.
+H: The gods of the nations were thought of as needing to be appeased. Scripture tells of God who loves first and provides the sacrifice Himself.
+V: 1 John 4:19 "he first loved us"
+R: God's love for the world offers salvation to all; it does not save those who reject His Son.
+V: John 3:18 "condemned already"; John 3:36 "wrath of God"
+M: "Because God is love, no one will be lost." The same chapter that tells His love warns of perishing.
+M: "Suffering shows God does not love me." He chastens those He loves.
+V: Hebrews 12:6 "he chasteneth"
+L: theology:19; lesson:58; term:Grace, Mercy, Charity (Love)
+
+@@ term | Mercy | theology soteriology living | Ephesians 2:4-5 "rich in mercy"; Titus 3:5 "according to his mercy"
+S: God's compassion that withholds the punishment deserved and helps the miserable.
+E: The LORD is merciful and gracious. Because of His mercy we are not consumed, and by His mercy He saves us. Those who receive mercy are to show it.
+V: Exodus 34:6 "merciful and gracious"; Lamentations 3:22-23 "mercies"; Luke 18:13-14 "be merciful to me a sinner"; Luke 6:36 "Be ye therefore merciful"
+W: H2617 | Exodus 34:7 | mercy | Loyal kindness, steadfast love.
+W: G1656 | Titus 3:5 | mercy | Pity, compassion that helps.
+H: The lid of the ark was called the mercy seat; there the blood was sprinkled on the Day of Atonement.
+V: Exodus 25:17-22 "mercy seat"; Leviticus 16:14-15 "mercy seat"
+R: Mercy was not unknown under the law, and it remains the ground of salvation now. Do not turn God's mercies promised to the nation of Israel into promises about every believer's circumstances.
+V: Romans 11:30-32 "mercy upon all"
+X: Grace | Mercy spares us what we deserve; grace gives us what we do not deserve.
+M: "God's mercy means sin does not matter." His mercy is found by confessing and forsaking sin, through the blood of Christ.
+V: Proverbs 28:13 "shall have mercy"
+L: theology:21; term:Grace, Mercy Seat, Forgiveness
+
+@@ term | Longsuffering | theology living | Exodus 34:6 "longsuffering"; 2 Peter 3:9 "longsuffering to us-ward"
+S: Patient endurance that holds back anger and gives time to repent.
+E: God waited in the days of Noah while the ark was preparing, and He delays judgment now because He is not willing that any should perish. His children are to bear with one another in the same way.
+V: 1 Peter 3:20 "longsuffering of God waited"; Romans 2:4 "leadeth thee to repentance"; Galatians 5:22 "longsuffering"; Ephesians 4:2 "forbearing one another"
+W: H750 | Exodus 34:6 | longsuffering | Long, that is, slow, joined with anger: slow to anger.
+W: G3115 | 2 Peter 3:15 | longsuffering | Long temper, patience with people.
+H: The Hebrew phrase is literally "long of nostrils", since anger was pictured as a flaring nose.
+R: The present delay of the Lord's coming in judgment is an opportunity for salvation, not a sign that He has forgotten.
+V: 2 Peter 3:15 "is salvation"
+M: "God's patience means He will never judge." The day of the Lord will come.
+V: 2 Peter 3:10 "day of the Lord will come"; Ecclesiastes 8:11 "not executed speedily"
+X: Mercy | Longsuffering is patience before judgment; mercy is pity that relieves or pardons.
+L: theology:17; term:Mercy, Fruit of the Spirit
+
+@@ term | Omnipotence † | theology | Jeremiah 32:17 "nothing too hard for thee"; Revelation 19:6 "omnipotent"
+S: God's unlimited power to do all His holy will.
+E: God made heaven and earth by His great power; nothing is too hard for Him, and with God all things are possible. His power raised Christ from the dead and keeps believers.
+V: Matthew 19:26 "all things are possible"; Job 42:2 "thou canst do every thing"; Ephesians 1:19-20 "exceeding greatness of his power"; 1 Peter 1:5 "kept by the power of God"
+W: G3841 | Revelation 19:6 | omnipotent | Ruler of all; elsewhere translated "Almighty".
+H: Ancient nations thought their gods ruled particular lands or forces. Elijah's test on Carmel showed that the LORD rules all.
+V: 1 Kings 20:28 "God of the hills"
+R: God can do all things, but He does what He has purposed. A promise of miracle to one person or age is not a promise to all.
+V: Acts 12:2-7 "killed James"
+M: "Can God make a stone too heavy for Him to lift?" Contradictions are not things; God's power is never against His truth.
+V: Titus 1:2 "cannot lie"
+X: Sovereignty | Omnipotence is power; sovereignty is the right to rule.
+L: theology:23; term:Almighty, Sovereignty
+
+@@ term | Omniscience † | theology | Psalms 147:5 "understanding is infinite"; 1 John 3:20 "knoweth all things"
+S: God's perfect knowledge of all things.
+E: God knows our thoughts before we speak them, counts the stars by name, and declares the end from the beginning. Nothing is hidden from Him.
+V: Psalms 139:1-4 "searched me"; Hebrews 4:13 "naked and opened"; Isaiah 46:10 "end from the beginning"; Matthew 10:29-30 "hairs of your head"
+W: G1097 | 1 John 3:20 | knoweth | To know.
+H: Heathen diviners claimed to draw secrets from their gods. The LORD challenged the idols to tell what was to come, and they could not.
+V: Isaiah 41:22-23 "shew the things"
+R: God's knowledge grounds prophecy and assures believers that He knew them when He saved them.
+V: Romans 8:29 "did foreknow"
+M: "God learns as events happen." Some teach this today; Scripture says He declares things before they spring forth.
+V: Isaiah 42:9 "before they spring forth"
+U: Believers differ on how God's foreknowledge relates to human choice. Scripture affirms both His knowledge and man's responsibility.
+X: Foreknowledge | Omniscience is all God knows; foreknowledge is His knowing beforehand.
+L: theology:24; term:Foreknowledge, Sovereignty
+
+@@ term | Omnipresence † | theology | Psalms 139:7-10 "flee from thy presence"; Jeremiah 23:23-24 "fill heaven and earth"
+S: God's presence everywhere at once.
+E: There is no place where a person can hide from God. Heaven and the heaven of heavens cannot contain Him, yet He is near to all who call on Him.
+V: 1 Kings 8:27 "cannot contain thee"; Acts 17:27-28 "not far from every one"; Matthew 18:20 "in the midst"
+H: Many peoples believed a god's power stopped at his territory. Jonah learned that he could not sail away from the LORD.
+V: Jonah 1:3 "from the presence of the LORD"
+R: God is everywhere, but He is not present in the same way everywhere: He dwelt in the temple among Israel and now indwells believers.
+V: 1 Corinthians 6:19 "temple of the Holy Ghost"
+M: "God is everything." That is pantheism. God fills creation but is distinct from it.
+V: Romans 1:25 "more than the Creator"
+L: theology:25; term:God, Indwelling
+
+@@ term | Immutability | theology | Malachi 3:6 "I change not"; Hebrews 13:8 "the same yesterday"
+S: The truth that God does not change in His being, character or promises.
+E: Creation grows old like a garment, but God remains the same. His counsel stands, so His people can trust Him.
+V: Psalms 102:25-27 "thou art the same"; James 1:17 "no variableness"; Numbers 23:19 "should lie"
+W: G276 | Hebrews 6:17 | immutability | Unchangeable.
+H: The Greek gods of myth changed moods and purposes. The God of Scripture keeps covenant through many generations.
+V: Deuteronomy 7:9 "keepeth covenant"
+R: God's unchanging faithfulness is why His promises to Israel still stand, and why the believer's salvation is secure.
+V: Romans 11:29 "without repentance"; Hebrews 6:17-19 "anchor of the soul"
+M: "Then why does the Bible say God repented?" Such verses describe His dealing changing as people change, from His side of an unchanged character.
+V: Jonah 3:10 "God repented"; Jeremiah 18:7-10 "I will repent"
+L: theology:26; term:Holiness, Eternal Security
+
+@@ term | Eternity | theology eschatology | Psalms 90:2 "from everlasting to everlasting"; Isaiah 57:15 "inhabiteth eternity"
+S: Existence without beginning or end, which belongs to God; also the never-ending state to come.
+E: God was before the mountains and will be after the heavens. He gives eternal life to those who believe, and the eternal state has no end.
+V: Isaiah 40:28 "everlasting God"; 1 Timothy 1:17 "King eternal"; 2 Corinthians 4:18 "things which are not seen are eternal"; Revelation 22:5 "for ever and ever"
+W: H5769 | Psalms 90:2 | everlasting | Long, unbounded time; for ever.
+W: G166 | 2 Corinthians 4:18 | eternal | Without end.
+H: "Eternity" appears once in the King James text, in Isaiah 57:15; "eternal" and "everlasting" are common.
+R: Keep time periods distinct: the thousand-year reign is long but ends; the eternal state does not.
+V: Revelation 20:4-7 "thousand years"
+M: "Everlasting punishment only lasts a while, though everlasting life does not end." Jesus used the same word for both.
+V: Matthew 25:46 "everlasting punishment"
+L: theology:27,217; term:Eternal Life, Eternal State
+
+@@ term | Sovereignty † | theology | Daniel 4:35 "according to his will"; 1 Timothy 6:15 "only Potentate"
+S: God's right and power to rule over all as He wills.
+E: The most High ruleth in the kingdom of men. He raises up kings and removes them, and works all things after the counsel of His own will, while holding people responsible for their deeds.
+V: Daniel 4:17 "most High ruleth"; Daniel 2:21 "removeth kings"; Ephesians 1:11 "counsel of his own will"; Psalms 115:3 "whatsoever he hath pleased"
+E: The crucifixion happened by God's determinate counsel, yet those who did it used wicked hands.
+V: Acts 2:23 "determinate counsel"
+H: Nebuchadnezzar, ruler of the greatest empire of his day, learned this truth through humbling.
+V: Daniel 4:37 "walk in pride"
+R: God's rule over history includes His program for Israel, the church and the nations.
+V: Acts 17:26 "bounds of their habitation"
+M: "If God rules all, He is the author of sin." God cannot be tempted with evil, nor does He tempt any.
+V: James 1:13 "God cannot be tempted"
+U: Believers differ on how God's sovereignty and human choice fit together. Both are taught in Scripture.
+X: Providence | Sovereignty is God's rule; providence is His ongoing care by which He carries it out.
+L: theology:22; lesson:114; term:Providence, Election, Calvinism
+
+@@ term | Providence | theology living | Romans 8:28 "work together for good"; Genesis 50:20 "meant it unto good"
+S: God's continuing care and direction of His creation and His people.
+E: God upholds all things, feeds the birds, and guides events, often through ordinary means. Joseph saw that what his brothers meant for evil God meant for good.
+V: Matthew 6:26 "heavenly Father feedeth them"; Hebrews 1:3 "upholding all things"; Proverbs 16:9 "directeth his steps"; Esther 4:14 "for such a time as this"
+W: G4307 | Acts 24:2 | providence | Forethought, provision. In the one King James use it refers to a governor's care.
+H: The book of Esther never names God, yet shows His people preserved through a chain of events.
+R: Providence is not the same as promise. God's care does not mean believers will have no trouble.
+V: John 16:33 "tribulation"; 2 Timothy 3:12 "suffer persecution"
+M: "Everything that happens is good." God works good for those who love Him even through what is evil.
+V: Romans 12:9 "Abhor that which is evil"
+M: "Open doors are always God's will." Weigh circumstances by Scripture.
+V: Jonah 1:3 "found a ship"
+L: theology:31; lesson:59; term:Sovereignty, Will of God
+
+@@ term | Glory of God | theology | Exodus 33:18-19 "shew me thy glory"; 2 Corinthians 4:6 "glory of God in the face of Jesus Christ"
+S: The splendour and worth of God's character, shown and praised.
+E: The heavens declare God's glory; it filled the tabernacle and temple; it was seen in Christ. All have come short of it, and believers are to do all to it.
+V: Psalms 19:1 "glory of God"; Exodus 40:34 "glory of the LORD filled"; John 1:14 "beheld his glory"; Romans 3:23 "glory of God"; 1 Corinthians 10:31 "to the glory of God"
+W: H3519 | Exodus 33:18 | glory | Weight, honour, splendour.
+W: G1391 | 2 Corinthians 4:6 | glory | Brightness, honour, praise.
+H: Ezekiel saw the glory leave the temple before its destruction, and saw it return to the temple of his vision.
+V: Ezekiel 10:18 "glory of the LORD departed"; Ezekiel 43:2-4 "glory of the God of Israel"
+R: The visible cloud of glory belonged to Israel. The church does not have that cloud; it shows God's glory by faith and holy living.
+V: Romans 9:4 "the glory"; Ephesians 3:21 "glory in the church"
+M: "God shares His glory with anyone who claims it." He will not give it to another.
+V: Isaiah 42:8 "glory will I not give"
+L: theology:17; term:Worship, Glorification, Holiness
+
+@@ term | Creation | theology anthropology | Genesis 1:1; Colossians 1:16 "all things were created"
+S: God's making of all things out of His own will and power.
+E: In six days God made heaven and earth and all in them, and rested the seventh. The Son and the Spirit are named in the work. Creation shows God's power and will one day be made new.
+V: Exodus 20:11 "six days"; John 1:3 "All things were made by him"; Genesis 1:2 "Spirit of God moved"; Hebrews 11:3 "not made of things which do appear"; Revelation 21:1 "new heaven"
+W: H1254 | Genesis 1:1 | created | To create; used of God's work.
+W: G2936 | Colossians 1:16 | created | To create.
+H: Babylonian and Egyptian accounts describe the world arising from struggles among gods. Genesis tells of one God who speaks and it is done.
+V: Psalms 33:9 "he spake, and it was done"
+R: The creation account is history on which later Scripture builds, including marriage and the fall.
+V: Matthew 19:4-6 "at the beginning"; Romans 5:12 "by one man"
+M: "Genesis is only poetry, not history." It is written as narrative and Christ and the apostles treat it as real.
+U: Believers differ on the age of the earth and the length of the days. This app teaches six days of creation; Ussher's date of 4004 BC is one calculation, not a statement of Scripture.
+L: theology:32,277; lesson:5,3; event:creation; term:Image of God, God
+
+@@ term | God the Father | theology | Matthew 6:9 "Our Father which art in heaven"; 1 Corinthians 8:6 "one God, the Father"
+S: The first Person of the Godhead, Father of the Lord Jesus Christ and of all who are born again.
+E: The Father sent the Son and gave the Spirit. He is Creator of all, and in a special sense Father of those who receive His Son.
+V: John 3:16 "gave his only begotten Son"; John 1:12-13 "become the sons of God"; Galatians 4:4-6 "Abba, Father"; John 14:26 "Father will send"
+W: G3962 | Matthew 6:9 | Father | Father.
+W: G5 | Romans 8:15 | Abba | Father; an Aramaic word used in prayer.
+H: God is compared to a father in the Old Testament, and called the Father of Israel. Jesus taught His disciples to address Him so in prayer.
+V: Isaiah 63:16 "our father"; Deuteronomy 32:6 "thy father"
+R: All people are God's offspring by creation; only believers are His children by new birth.
+V: Acts 17:29 "offspring of God"; John 8:42-44 "If God were your Father"
+M: "The Father is the only one who is God." The Son and the Spirit are also called God.
+V: John 20:28 "My Lord and my God"; Acts 5:3-4 "but unto God"
+M: "Father, Son and Spirit are one person with three names." The Father sends the Son and the Son prays to the Father.
+V: John 17:1 "Father, the hour is come"
+L: theology:29; term:Trinity / Godhead, Son of God, Adoption
+
+@@ term | Will of God | theology living | 1 Thessalonians 4:3 "will of God"; Romans 12:2 "perfect, will of God"
+S: What God purposes and what He desires of us.
+E: Scripture speaks of God's purpose, which will surely be done, and of His commands, which people can disobey. Much of His will for us is plainly written; for other choices we pray for wisdom.
+V: Ephesians 1:9-11 "mystery of his will"; 1 Thessalonians 5:18 "this is the will of God"; James 1:5 "lack wisdom"; 1 John 2:17 "doeth the will of God"
+W: G2307 | Romans 12:2 | will | What one wishes or has determined.
+W: H7522 | Psalms 40:8 | will | Pleasure, favour, what delights.
+H: Jesus' own words in Gethsemane are the pattern of submission.
+V: Luke 22:42 "not my will, but thine"
+R: Guidance given to Old Testament figures by dreams or signs is history, not a method promised to us.
+V: Psalms 119:105 "lamp unto my feet"
+M: "God's will is a hidden map I may miss forever." Obey what is revealed, and He directs the path.
+V: Proverbs 3:5-6 "direct thy paths"
+L: theology:30,250,266; lesson:59; term:Sovereignty, Providence, Obedience
+
+@@ term | Wrath of God | theology hamartiology eschatology | Romans 1:18 "wrath of God"; John 3:36 "wrath of God abideth"
+S: God's settled, holy anger against sin, shown in judgment.
+E: God's wrath is not a loss of temper. It is the response of His holiness to evil. It rests on the unbeliever and will be poured out in the coming day, but Christ delivers those who trust Him.
+V: Nahum 1:2-3 "slow to anger"; Romans 5:9 "saved from wrath"; 1 Thessalonians 1:10 "delivered us from the wrath to come"; Revelation 6:17 "great day of his wrath"
+W: G3709 | John 3:36 | wrath | Anger, settled indignation.
+W: H639 | Nahum 1:3 | anger | Nose, nostril; so anger.
+H: Heathen worshippers tried to buy off unpredictable gods. In Scripture God Himself provides the sacrifice that answers His wrath.
+V: Romans 3:25 "propitiation"; 1 John 4:10 "propitiation for our sins"
+R: The church is not appointed to the wrath of the tribulation. Chastening of God's children is a different thing from wrath.
+V: 1 Thessalonians 5:9 "not appointed us to wrath"; Hebrews 12:7 "chastening"
+M: "The God of the Old Testament is wrathful, the God of the New is love." Both Testaments show both.
+V: Exodus 34:6 "merciful"; Revelation 19:15 "wrath of Almighty God"
+L: theology:98; term:Propitiation, Justice, Great Tribulation
+
+@@ term | Jealousy of God | theology | Exodus 34:14 "jealous God"; 1 Corinthians 10:22 "provoke the Lord to jealousy"
+S: God's righteous refusal to share with idols the love and worship that are His.
+E: God's jealousy is like that of a faithful husband. He bound Israel to Himself by covenant and would not have them go after other gods.
+V: Exodus 20:5 "jealous God"; Deuteronomy 4:24 "consuming fire"; 2 Corinthians 11:2 "godly jealousy"
+W: H7067 | Exodus 34:14 | jealous | Jealous; used only of God.
+H: Covenants of the ancient world required exclusive loyalty to one king. God required it of Israel.
+R: The warning applies to any age: believers must not mix the Lord's worship with idols.
+V: 1 Corinthians 10:21 "cup of devils"; 1 John 5:21 "keep yourselves from idols"
+M: "Jealousy is always sin, so God cannot be jealous." Envy of another's good is sin; guarding what rightly belongs to Him is not.
+L: theology:17; term:Idolatry, Holiness
+
+@@ term | Faithfulness of God | theology living | 1 Corinthians 1:9 "God is faithful"; Lamentations 3:23 "great is thy faithfulness"
+S: God's unfailing truth in keeping every word and promise.
+E: God cannot deny Himself. He is faithful to forgive the confessing believer, to keep him from being tempted above what he can bear, and to finish what He began.
+V: 1 John 1:9 "faithful and just"; 1 Corinthians 10:13 "God is faithful"; 1 Thessalonians 5:24 "Faithful is he"; 2 Timothy 2:13 "abideth faithful"
+W: H530 | Lamentations 3:23 | faithfulness | Firmness, steadiness, fidelity.
+W: G4103 | 1 Corinthians 1:9 | faithful | Trustworthy.
+H: Jeremiah wrote of God's faithfulness while Jerusalem lay in ruins.
+R: His faithfulness to Israel despite their unbelief is Paul's proof that believers can trust Him.
+V: Romans 3:3-4 "faith of God without effect"
+M: "If I fail, God will give up on me." His faithfulness does not depend on ours.
+L: theology:26; lesson:62; term:Immutability, Eternal Security, Promise

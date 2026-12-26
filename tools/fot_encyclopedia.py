@@ -3,12 +3,14 @@
 The writing source is content-review/encyclopedia/ (see its README.md). Only new tables are added: the 28 earlier
 terms, the timeline names and the drawing records are not changed or copied.
 
+    python fot_encyclopedia.py check        # checks every reference, phrase and Strong's number in the authoring files
     python fot_encyclopedia.py generate     # writes the v45 SQL step from the authoring files
 
 After the step is released, do not regenerate it: write a new schema step instead.
 Apply it with fot_updates.py.
 """
 import argparse
+import functools
 import json
 from pathlib import Path
 import re
@@ -54,10 +56,14 @@ CREATE TABLE encyclopedia_section (kind TEXT NOT NULL, slug TEXT NOT NULL, ordin
 CREATE TABLE encyclopedia_block (kind TEXT NOT NULL, slug TEXT NOT NULL, section_ordinal INTEGER NOT NULL, ordinal INTEGER NOT NULL,
   type TEXT NOT NULL CHECK(type IN ('p','ul','ol','table','refs','words')), body TEXT NOT NULL CHECK(json_valid(body)),
   PRIMARY KEY(kind,slug,section_ordinal,ordinal), FOREIGN KEY(kind,slug,section_ordinal) REFERENCES encyclopedia_section(kind,slug,ordinal));
-CREATE TABLE encyclopedia_reference (kind TEXT NOT NULL, slug TEXT NOT NULL, section_ordinal INTEGER NOT NULL, block_ordinal INTEGER NOT NULL, ordinal INTEGER NOT NULL, label TEXT NOT NULL,
+CREATE TABLE encyclopedia_reference (kind TEXT NOT NULL, slug TEXT NOT NULL, section_ordinal INTEGER NOT NULL, block_ordinal INTEGER NOT NULL, ordinal INTEGER NOT NULL, label TEXT NOT NULL, phrase TEXT NOT NULL,
   book_id INTEGER NOT NULL, chapter INTEGER NOT NULL, verse INTEGER NOT NULL, end_chapter INTEGER NOT NULL, end_verse INTEGER NOT NULL,
   PRIMARY KEY(kind,slug,section_ordinal,block_ordinal,ordinal), FOREIGN KEY(kind,slug) REFERENCES encyclopedia_entry(kind,slug),
   FOREIGN KEY(book_id,chapter,verse) REFERENCES canonical_verse(book_id,chapter,verse), FOREIGN KEY(book_id,end_chapter,end_verse) REFERENCES canonical_verse(book_id,chapter,verse));
+CREATE TABLE encyclopedia_alias (kind TEXT NOT NULL, slug TEXT NOT NULL, ordinal INTEGER NOT NULL, alias TEXT NOT NULL CHECK(length(alias)>0),
+  PRIMARY KEY(kind,slug,ordinal), FOREIGN KEY(kind,slug) REFERENCES encyclopedia_entry(kind,slug));
+CREATE TABLE encyclopedia_map_place (kind TEXT NOT NULL, slug TEXT NOT NULL, ordinal INTEGER NOT NULL, map_id TEXT NOT NULL CHECK(length(map_id)>0),
+  PRIMARY KEY(kind,slug,ordinal), FOREIGN KEY(kind,slug) REFERENCES encyclopedia_entry(kind,slug));
 CREATE TABLE encyclopedia_word (kind TEXT NOT NULL, slug TEXT NOT NULL, ordinal INTEGER NOT NULL, strong_id TEXT NOT NULL, ref TEXT NOT NULL, english TEXT NOT NULL, meaning TEXT NOT NULL CHECK(length(meaning)>0),
   PRIMARY KEY(kind,slug,ordinal), FOREIGN KEY(kind,slug) REFERENCES encyclopedia_entry(kind,slug));
 CREATE TABLE encyclopedia_link (kind TEXT NOT NULL, slug TEXT NOT NULL, ordinal INTEGER NOT NULL,
@@ -172,10 +178,318 @@ def parse(path):
     return {'meta': meta, 'facts': facts, 'links': links, 'summary': ' '.join(summary), 'sections': sections}
 
 
-def entries():
+def slugify(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+
+
+@functools.cache
+def bible(book):
+    """The King James text of one book, from the app's own file: [chapter][verse]."""
+    source = (ROOT / 'data' / 'bible' / 'KJV' / f'{book}.js').read_text(encoding='utf-8').strip().rstrip(';')
+    return json.loads(source[source.index('[['):source.rindex(']]') + 2])
+
+
+@functools.cache
+def tagged(book):
+    """The same book with Strong's numbers, where the app has them."""
+    source = (ROOT / 'data' / 'plus' / f'{book}.js').read_text(encoding='utf-8').strip().rstrip(';')
+    return json.loads(source[source.index('[['):source.rindex(']]') + 2])
+
+
+@functools.cache
+def strong_file(name):
+    source = (ROOT / 'data' / 'strongs' / f'{name}.js').read_text(encoding='utf-8')
+    return json.loads(source[source.index('{'):source.rindex('}') + 1])
+
+
+def strong_entry(number):
+    return strong_file(f'{number[0]}{int(number[1:]) // 500}').get(number[1:])
+
+
+def verses(ref, books, source=bible):
+    book, chapter, verse, end_chapter, end_verse = coordinates(ref, books)
+    text = source(book)
+    out = []
+    for c in range(chapter, end_chapter + 1):
+        first = verse if c == chapter else 1
+        last = end_verse if c == end_chapter else len(text[c - 1])
+        out += text[c - 1][first - 1:last]
+    return ' '.join(out)
+
+
+def plain(text):
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', text.lower().replace('’', '').replace("'", '')).split())
+
+
+# ---------- the compact batch files ----------
+# letter -> (field, basis, heading). The order here is the order on the page.
+TERM_SECTIONS = {
+    'E': ('explanation', 'interpretation', 'Detailed biblical explanation'),
+    'W': ('original', 'scripture', 'Original Hebrew and Greek words'),
+    'H': ('background', 'history', 'Historical or cultural background'),
+    'R': ('rightly', 'interpretation', 'Rightly Dividing Scripture'),
+    'M': ('mistakes', 'interpretation', 'Common misunderstandings'),
+    'X': ('distinction', 'interpretation', 'Difference from similar terms'),
+    'U': ('note', 'uncertain', 'Where believers differ'),
+}
+NAME_SECTIONS = {
+    'B': ('life', 'scripture', 'What the Bible records'),
+    'Y': ('history', 'history', 'Life and history'),
+    'E': ('events', 'history', 'Important events in order'),
+    'G': ('significance', 'interpretation', 'Why it matters'),
+    'H': ('background', 'history', 'Historical background'),
+    'A': ('archaeology', 'history', 'What has been found'),
+    'T': ('tradition', 'tradition', 'Tradition'),
+    'U': ('uncertain', 'uncertain', 'What is not certain'),
+    'W': ('original', 'scripture', 'The name in the original language'),
+}
+FACT_BASIS = {'s': 'scripture', 'i': 'interpretation', 'h': 'history', 't': 'tradition', 'u': 'uncertain'}
+BIBLE_CATEGORIES = {'ot', 'nt', 'jesus', 'acts'}
+
+
+def ref_list(text):
+    """'John 3:16 "so loved"; Romans 5:8' -> [(ref, phrase)]."""
+    out = []
+    for part in re.findall(r'(?:[^;"]|"[^"]*")+', text):
+        match = re.fullmatch(r'\s*([^"]+?)\s*(?:"([^"]*)")?\s*', part)
+        require(match, f'bad reference list: {text}')
+        out.append((match[1], match[2] or ''))
+    return out
+
+
+def batch_entry(lines, where):
+    head = [x.strip() for x in lines[0][3:].split('|')]
+    require(len(head) == 4 and head[0] in FOLDERS, f'{where}: bad heading {lines[0]}')
+    kind, title, codes, main = head
+    later = title.endswith(' †')
+    name = title[:-2] if later else title
+    term = kind == 'term'
+    if codes == '-':  # the categories already given in categories.txt
+        codes = ' '.join(listed_categories().get((kind, name), []))
+        require(codes, f'{where}: {name} is not in categories.txt')
+    table = TERM_SECTIONS if term else NAME_SECTIONS
+    meta = {'kind': kind, 'title': name, 'name': name, 'categories': codes}
+    found, facts, links, summary, maps, aliases, tag_word = {}, [], [], '', [], [], None
+    order, current = [], None
+
+    def section(letter):
+        if letter not in found:
+            found[letter] = []
+            order.append(letter)
+        return found[letter]
+
+    def add(letter, type_, item):
+        blocks = section(letter)
+        if type_ in ('ul', 'table', 'words') and blocks and blocks[-1][0] == type_:
+            blocks[-1][1].append(item)
+        else:
+            blocks.append([type_, item if type_ in ('p', 'refs') else [item]])
+
+    for line in lines[1:]:
+        key, _, value = line.partition(':')
+        value = value.strip()
+        require(value and len(key) == 1, f'{where}: {name}: bad line {line}')
+        if key == 'S':
+            summary = value
+        elif key == 'N':
+            meta['title'] = value
+        elif key == 'K':
+            aliases += [x.strip() for x in value.split(',')]
+        elif key == 'O':
+            tag_word = value
+        elif key == 'P':
+            maps += [x.strip() for x in value.split(',')]
+        elif key == 'F':
+            label, text, basis = [x.strip() for x in value.split('|')]
+            facts.append([label, text, FACT_BASIS[basis]])
+        elif key == 'L':
+            for group in value.split(';'):
+                type_, _, targets = group.strip().partition(':')
+                require(type_ in LINKS and targets, f'{where}: {name}: bad link {group}')
+                links += [(type_, x.strip()) for x in targets.split('|' if type_ in ('person', 'place') else ',')]
+        elif key == 'V':
+            require(current, f'{where}: {name}: V before any section')
+            section(current).append(['refs', ref_list(value)])
+        elif key == 'W':
+            word = [x.strip() for x in value.split('|')]
+            require(len(word) == 4, f'{where}: {name}: bad word {line}')
+            current = 'W'
+            add('W', 'words', word)
+        else:
+            require(key in table or (term and key == 'D'), f'{where}: {name}: unknown line {line[:40]}')
+            if key == 'M':
+                add('M', 'ul', value)
+            elif key == 'X':
+                other, text = [x.strip() for x in value.split('|', 1)]
+                if 'X' not in found:
+                    add('X', 'table', ['Term', 'How it differs'])
+                add('X', 'table', [other, text])
+            elif key == 'E' and not term:
+                add('E', 'ul', value)
+            elif key == 'D':
+                raise ValueError(f'{where}: {name}: unknown line D')
+            else:
+                add(key, 'p', value)
+            current = key
+    require(summary, f'{where}: {name}: no summary line (S:)')
+    refs = [] if main == '-' else ref_list(main)
+    if term and later:
+        blocks = found.setdefault('W', [])
+        if 'W' not in order:
+            order.append('W')
+        blocks.insert(0, ['p', f'The words “{name}” are not found as a term in the King James Bible. It is a later word used for what the passages here teach.'
+                          if ' ' in name else f'The word “{name}” is not found in the King James Bible. It is a later word used for what the passages here teach.'])
+    if not term and BIBLE_CATEGORIES & set(codes.split()):
+        cited = [r for r, _ in refs] + [r for blocks in found.values() for type_, body in blocks if type_ == 'refs' for r, _ in body]
+        word = name_word(tag_word or re.split(r'[ (]', name)[0], cited)
+        if word:
+            found['W'] = [['words', [word]]]
+            order.append('W')
+    require(order, f'{where}: {name}: no sections')
+    sections = [{'field': table[k][0], 'basis': table[k][1], 'heading': table[k][2], 'blocks': found[k]} for k in table if k in found]
+    meta['slug'] = slugify(name)
+    return {'meta': meta, 'facts': facts, 'links': links, 'summary': summary, 'sections': sections, 'main': refs, 'maps': maps, 'aliases': aliases, 'where': where}
+
+
+def name_word(word, refs):
+    """The Strong's number tagged on a name in the passages the entry cites, with the dictionary's own words."""
+    books = book_numbers_cached()
+    for ref in refs:
+        match = re.search(rf'\b{re.escape(word)}(?:\'s|’s)?\{{(\d+)\}}', verses(ref, books, tagged))
+        if not match:
+            continue
+        book, chapter, verse, end_chapter, end_verse = coordinates(ref, books)
+        for c in range(chapter, end_chapter + 1):
+            for v, text in enumerate(tagged(book)[c - 1], 1):
+                if (c == chapter and v < verse) or (c == end_chapter and v > end_verse):
+                    continue
+                hit = re.search(rf'\b{re.escape(word)}(?:\'s|’s)?\{{(\d+)\}}', text)
+                if hit:
+                    number = ('H' if book <= 39 else 'G') + hit[1]
+                    entry = strong_entry(number)
+                    if not entry or not re.search(rf'(?i)\b{re.escape(word[:4])}', f'{entry[4]} {entry[6]}'):
+                        return None
+                    name = next(b for b, (i, _) in books.items() if i == book and b != 'Psalm')
+                    return [number, f'{name} {c}:{v}', word, f'Strong’s dictionary: {entry[4].strip().rstrip(".")}.']
+    return None
+
+
+@functools.cache
+def listed_categories():
+    return {(k, n): c for k, n, c in categories_file()}
+
+
+def problems():
+    """Checks of the authoring files against the app's King James text and Strong's numbers. Returns messages."""
+    books, out = book_numbers_cached(), []
+    positions, at = {}, 0
+    for book in range(1, 67):
+        for c, chapter in enumerate(bible(book), 1):
+            for v in range(1, len(chapter) + 1):
+                positions[(book, c, v)] = at
+                at += 1
+    for kind, entry in all_entries():
+        title = entry['meta'].get('name', entry['meta']['title'])
+        label = f"{entry['where']}: {title}"
+        if kind == 'term':
+            keys = [w[:5] for w in plain(re.sub(r'\(.*?\)', ' ', title)).split() if len(w) > 3 or len(plain(title).split()) == 1]
+        else:
+            keys = plain(re.split(r'[ (]', title)[0]).split()
+        keys += [plain(a) for a in entry['aliases']]
+        refs = [(r, q, True) for r, q in entry['main']]
+        for section in entry['sections']:
+            for type_, body in section['blocks']:
+                if type_ == 'refs':
+                    refs += [(r, q, True) for r, q in body]
+                elif type_ == 'words':
+                    for strong, ref, english, *_ in body:
+                        try:
+                            text = verses(ref, books)
+                            book, chapter, verse, _, _ = coordinates(ref, books)
+                        except (ValueError, IndexError, KeyError):
+                            out.append(f'{label}: bad reference {ref}')
+                            continue
+                        found = strong_entry(strong)
+                        if not found:
+                            out.append(f'{label}: unknown number {strong}')
+                            continue
+                        at, used = 0, set()
+                        for step in str(found[7] or '').split():
+                            at += int(step, 36)
+                            used.add(at)
+                        if positions[(book, chapter, verse)] not in used:
+                            out.append(f'{label}: {strong} is not used in {ref}')
+                        if english.lower() not in text.lower():
+                            out.append(f'{label}: "{english}" is not in {ref}: {text[:200]}')
+                        refs.append((ref, '', False))
+                else:
+                    for text in (body if isinstance(body, list) else [body]):
+                        for cell in (text if isinstance(text, list) else [text]):
+                            for ref in re.findall(r'\b((?:[1-3] )?[A-Z][a-z]+(?: of Solomon)? \d+:\d+(?:-\d+)?)', cell):
+                                refs.append((ref, '', False))
+        for ref, phrase, proof in refs:
+            try:
+                text = plain(verses(ref, books))
+            except (ValueError, IndexError, KeyError):
+                out.append(f'{label}: bad reference {ref}')
+                continue
+            if phrase and plain(phrase) not in text:
+                out.append(f'{label}: "{phrase}" is not in {ref}: {text[:260]}')
+            elif proof and not phrase and not entry.get('sample') and not any(k and k in text for k in keys):
+                out.append(f'{label}: {ref} needs a phrase: {text[:220]}')
+    return out
+
+
+@functools.cache
+def book_numbers_cached():
+    return book_numbers()
+
+
+def batches():
+    for path in sorted((SOURCE / 'batches').glob('*.txt')):
+        lines, start = [], 0
+        for number, raw in enumerate(path.read_text(encoding='utf-8').splitlines() + ['@@ '], 1):
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            if line.startswith('@@'):
+                if lines:
+                    yield batch_entry(lines, f'{path.name}:{start}')
+                lines, start = [], number
+                if line == '@@':
+                    continue
+            require(lines or line.startswith('@@ '), f'{path.name}:{number}: text outside an entry')
+            lines.append(line)
+
+
+@functools.cache
+def all_entries():
+    out = []
     for kind, folder in FOLDERS.items():
-        for ordinal, path in enumerate(sorted((SOURCE / folder).glob('*.md'))):
-            yield kind, ordinal, parse(path)
+        for path in sorted((SOURCE / folder).glob('*.md')):
+            entry = parse(path)
+            entry['main'] = [(r, '') for r in split_refs(entry['meta']['main'])]
+            for section in entry['sections']:
+                for block in section['blocks']:
+                    if block[0] == 'refs':
+                        block[1] = [(r, '') for r in block[1]]
+            entry.update(maps=[x.strip() for x in entry['meta'].get('maps', '').split(',') if x.strip()],
+                         aliases=[x.strip() for x in entry['meta'].get('aliases', '').split(',') if x.strip()], where=path.name, sample=True)
+            out.append((kind, entry))
+    out += [(e['meta']['kind'], e) for e in batches()]
+    seen = set()
+    for kind, entry in out:
+        for key in ((kind, entry['meta']['slug']), (kind, 'name', entry['meta'].get('name', entry['meta']['title']))):
+            require(key not in seen, f"{entry['where']}: {key[-1]} is written twice")
+            seen.add(key)
+    return out
+
+
+def entries():
+    count = dict.fromkeys(FOLDERS, 0)
+    for kind, entry in all_entries():
+        yield kind, count[kind], entry
+        count[kind] += 1
 
 
 def step_sql():
@@ -196,17 +510,18 @@ def step_sql():
             require(assigned[(kind, name)] == codes, f'{slug}: categories differ from categories.txt')
         else:
             out += [insert('encyclopedia_assignment', kind, name, len(assigned), code) for code in codes]
-        main = split_refs(meta['main'])
-        out.append(insert('encyclopedia_entry', kind, slug, ordinal, meta['title'], name, '|'.join(main), entry['summary']))
-        out += [insert('encyclopedia_reference', kind, slug, -1, 0, i, ref, *coordinates(ref, books)) for i, ref in enumerate(main)]
+        out.append(insert('encyclopedia_entry', kind, slug, ordinal, meta['title'], name, '|'.join(r for r, _ in entry['main']), entry['summary']))
+        out += [insert('encyclopedia_reference', kind, slug, -1, 0, i, ref, phrase, *coordinates(ref, books)) for i, (ref, phrase) in enumerate(entry['main'])]
+        out += [insert('encyclopedia_alias', kind, slug, i, alias) for i, alias in enumerate(entry['aliases'])]
+        out += [insert('encyclopedia_map_place', kind, slug, i, place) for i, place in enumerate(entry['maps'])]
         out += [insert('encyclopedia_fact', kind, slug, i, *fact) for i, fact in enumerate(entry['facts'])]
         words = 0
         for s, section in enumerate(entry['sections']):
             out.append(insert('encyclopedia_section', kind, slug, s, section['field'], section['heading'], section['basis']))
             for b, (type_, body) in enumerate(section['blocks']):
-                out.append(insert('encyclopedia_block', kind, slug, s, b, type_, audit.dump(body)))
+                out.append(insert('encyclopedia_block', kind, slug, s, b, type_, audit.dump([r for r, _ in body] if type_ == 'refs' else body)))
                 if type_ == 'refs':
-                    out += [insert('encyclopedia_reference', kind, slug, s, b, i, ref, *coordinates(ref, books)) for i, ref in enumerate(body)]
+                    out += [insert('encyclopedia_reference', kind, slug, s, b, i, ref, phrase, *coordinates(ref, books)) for i, (ref, phrase) in enumerate(body)]
                 elif type_ == 'words':
                     for strong, ref, english, meaning in body:
                         coordinates(ref, books)
@@ -251,6 +566,12 @@ def validate(db):
         require(positions[(book, chapter, verse)] in lexemes[strong], f'{strong} is not used in {ref}')
         text = db.execute("SELECT text FROM verse_text WHERE edition_id='KJV' AND book_id=? AND chapter=? AND verse=?", (book, chapter, verse)).fetchone()
         require(text and english.lower() in text[0].lower(), f'"{english}" is not in the King James text of {ref}')
+    for ref, phrase, book, chapter, verse, end_chapter, end_verse in db.execute(
+            "SELECT label,phrase,book_id,chapter,verse,end_chapter,end_verse FROM encyclopedia_reference WHERE phrase<>''").fetchall():
+        text = ' '.join(r[0] for r in db.execute(
+            "SELECT text FROM verse_text WHERE edition_id='KJV' AND book_id=? AND (chapter,verse) BETWEEN (?,?) AND (?,?) ORDER BY chapter,verse",
+            (book, chapter, verse, end_chapter, end_verse)))
+        require(plain(phrase) in plain(text), f'"{phrase}" is not in the King James text of {ref}')
     for kind, slug, s, b, body in db.execute("SELECT kind,slug,section_ordinal,ordinal,body FROM encyclopedia_block WHERE type='refs'").fetchall():
         labels = [r[0] for r in db.execute('SELECT label FROM encyclopedia_reference WHERE kind=? AND slug=? AND section_ordinal=? AND block_ordinal=? ORDER BY ordinal',
                                            (kind, slug, s, b))]
@@ -275,7 +596,19 @@ def render(db):
         index['drawings'].setdefault(str(number), []).append([target_type, target])
     details = {kind: {} for kind in FOLDERS}
     for kind, slug, title, name, main, summary in rows('SELECT kind,slug,title,name,main_refs,summary FROM encyclopedia_entry ORDER BY kind,ordinal'):
-        index['entries'][kind].append({'slug': slug, 't': title, 'n': name, 'd': summary, 'refs': main.split('|')})
+        item = {'slug': slug, 't': title, 'n': name, 'd': summary, 'refs': [x for x in main.split('|') if x]}
+        for key, sql in (('a', 'SELECT alias FROM encyclopedia_alias WHERE kind=? AND slug=? ORDER BY ordinal'),
+                         ('m', 'SELECT map_id FROM encyclopedia_map_place WHERE kind=? AND slug=? ORDER BY ordinal'),
+                         ('w', 'SELECT DISTINCT strong_id FROM encyclopedia_word WHERE kind=? AND slug=? ORDER BY ordinal')):
+            values = [r[0] for r in rows(sql, kind, slug)]
+            if values:
+                item[key] = values
+        back = {}
+        for type_, target in rows("SELECT target_type,target FROM encyclopedia_link WHERE kind=? AND slug=? AND target_type IN ('theology','lesson','prophecy') ORDER BY ordinal", kind, slug):
+            back.setdefault(type_, []).append(target)
+        if back:
+            item['l'] = back
+        index['entries'][kind].append(item)
         sections = []
         for ordinal, field, heading, basis in rows('SELECT ordinal,field,heading,basis FROM encyclopedia_section WHERE kind=? AND slug=? ORDER BY ordinal', kind, slug):
             blocks = []
@@ -306,6 +639,14 @@ def generate():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['generate'])
-    parser.parse_args()
-    generate()
+    parser.add_argument('command', choices=['generate', 'check'])
+    if parser.parse_args().command == 'generate':
+        generate()
+    else:
+        found = problems()
+        print('\n'.join(found))
+        total = dict.fromkeys(FOLDERS, 0)
+        for kind, _ in all_entries():
+            total[kind] += 1
+        print(f'{total}: {len(found)} problems')
+        raise SystemExit(bool(found))

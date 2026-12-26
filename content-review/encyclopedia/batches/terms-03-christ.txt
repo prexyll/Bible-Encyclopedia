@@ -1,0 +1,524 @@
+@@ term | Christ / Messiah | christology | John 1:41 "Messias"; Matthew 16:16 "Thou art the Christ"
+S: The Anointed One whom God promised; Jesus of Nazareth is He.
+E: "Messiah" is Hebrew and "Christ" is Greek for Anointed. Prophets, priests and kings were anointed with oil. The promised Anointed One joins all three offices, was to suffer, and is to reign. The New Testament was written that we might believe Jesus is the Christ.
+V: Daniel 9:25-26 "Messiah"; Luke 24:26 "Ought not Christ to have suffered"; Acts 2:36 "both Lord and Christ"; John 20:31 "Jesus is the Christ"; John 4:25-26 "I that speak unto thee"
+W: H4899 | Daniel 9:25 | Messiah | Anointed one; used of priests and kings, and of the coming Prince.
+W: G3323 | John 1:41 | Messias | The Greek spelling of the Hebrew word.
+W: G5547 | John 1:41 | Christ | Anointed; the Greek translation of Messiah.
+H: Many Jews of the first century looked for a deliverer who would free them from Rome. This is one reason a suffering Messiah surprised even the disciples.
+V: Luke 24:21 "should have redeemed Israel"; Acts 1:6 "restore again the kingdom"
+R: He came first to suffer for sin; He will come again to reign on David's throne. Prophecies often join both without showing the time between.
+V: Isaiah 9:6-7 "throne of David"; 1 Peter 1:10-11 "sufferings of Christ, and the glory"
+M: "Christ is Jesus' family name." It is His title.
+M: "Jesus became the Christ at His baptism." He was born Christ the Lord.
+V: Luke 2:11 "Christ the Lord"
+L: theology:33,39,41; lesson:4; prophecy:virgin; prophecy:suffering; term:Son of God, Prophet, Priest and King, Anointing
+
+@@ term | Son of God | christology | John 3:16 "only begotten Son"; John 20:31 "Son of God"
+S: A title of Jesus Christ that declares His deity and His unique relation to the Father.
+E: Jesus is the Son of God in a way no other is. His hearers understood that by calling God His own Father He made Himself equal with God. The title was spoken by the Father, confessed by disciples and admitted by Jesus under oath.
+V: John 5:18 "equal with God"; Matthew 3:17 "my beloved Son"; Matthew 16:16 "Son of the living God"; Matthew 26:63-64 "Thou hast said"; Romans 1:4 "declared to be the Son of God"; Hebrews 1:2-8 "thy throne, O God"
+W: G5207 | John 20:31 | Son | A son; also one who shares the nature of another.
+H: In the Old Testament angels, Israel and the king are sometimes called sons of God. Jesus' claim went far beyond this, as the reaction of the council shows.
+V: Job 38:7 "sons of God"; Exodus 4:22 "Israel is my son"; John 19:7 "made himself the Son of God"
+R: Believers are sons of God by new birth and adoption. He is the Son by nature, not by adoption.
+V: 1 John 3:2 "sons of God"; John 20:17 "my Father, and your Father"
+M: "Son means He had a beginning." The Son was in the beginning with God and made all things.
+V: John 1:1-3 "All things were made by him"; John 17:5 "before the world was"
+L: theology:40,34; lesson:4; term:Son of man, Deity of Christ, Only Begotten
+
+@@ term | Son of man | christology | Daniel 7:13-14 "Son of man"; Mark 10:45 "came not to be ministered unto"
+S: The title Jesus used most often of Himself; it speaks of His manhood and of the glorious Ruler Daniel saw.
+E: Daniel saw one like the Son of man receive an everlasting kingdom. Jesus used the title of His humble life, His death and resurrection, and His coming in glory.
+V: Matthew 8:20 "not where to lay his head"; Matthew 17:22-23 "betrayed into the hands"; Matthew 24:30 "coming in the clouds"; Mark 14:62 "right hand of power"; Luke 19:10 "seek and to save"
+E: God also addresses Ezekiel as "son of man", where it means a mortal man.
+V: Ezekiel 2:1 "Son of man, stand upon thy feet"
+W: G444 | Mark 10:45 | man | A human being.
+W: H606 | Daniel 7:13 | man | Man, mankind, in the Aramaic of Daniel.
+H: At His trial the high priest tore his clothes when Jesus joined this title with Daniel's vision and Psalm 110.
+V: Mark 14:63-64 "blasphemy"
+R: The Son of man's earthly kingdom is still to come; Matthew's prophecies of His coming speak especially to Israel's future.
+V: Matthew 25:31 "throne of his glory"
+M: "Son of man means He was only a man." The same Son of man forgives sins and is Lord of the sabbath.
+V: Mark 2:10 "power on earth to forgive sins"; Mark 2:28 "Lord also of the sabbath"
+L: theology:50,52; lesson:4; term:Son of God, Humanity of Christ, Second Coming
+
+@@ term | Incarnation † | christology | John 1:14 "Word was made flesh"; 1 Timothy 3:16 "manifest in the flesh"
+S: The Son of God taking a true human nature and being born as a man.
+E: Without ceasing to be God, the Son became man. He took the form of a servant and was made in the likeness of men, so that He could die for us, show us the Father and be our High Priest.
+V: Philippians 2:5-8 "likeness of men"; Hebrews 2:14-17 "partakers of flesh and blood"; Galatians 4:4 "made of a woman"; John 1:18 "declared him"
+W: G4561 | John 1:14 | flesh | Flesh; human nature with a real body.
+H: Early false teachers denied that Christ had come in real flesh. John calls this the spirit of antichrist. The word "incarnation" comes from the Latin for "in flesh".
+V: 1 John 4:2-3 "come in the flesh"; 2 John 1:7 "deceivers"
+R: The Old Testament foretold it, the Gospels record it and the epistles explain it.
+V: Isaiah 7:14 "virgin shall conceive"; Micah 5:2 "goings forth have been from of old"
+M: "God only seemed to be a man." He hungered, wept, bled and died.
+V: John 11:35 "Jesus wept"; John 19:34 "blood and water"
+M: "He stopped being God while on earth." In Him dwells all the fulness of the Godhead bodily.
+V: Colossians 2:9 "fulness of the Godhead"
+L: theology:36,35; lesson:3,87; prophecy:virgin; event:birth; term:Virgin Birth, Deity of Christ, Humanity of Christ
+
+@@ term | Virgin Birth † | christology | Isaiah 7:14 "virgin shall conceive"; Matthew 1:23 "virgin shall be with child"
+S: Jesus was conceived by the Holy Ghost and born of the virgin Mary, without a human father.
+E: Matthew and Luke both record it. Mary asked how it could be, and the angel answered that the Holy Ghost would come upon her. Joseph was told not to fear to take her as his wife.
+V: Matthew 1:18-20 "of the Holy Ghost"; Luke 1:34-35 "Holy Ghost shall come upon thee"; Matthew 1:25 "till she had brought forth"
+E: It was foreshadowed in the promise of the seed of the woman.
+V: Genesis 3:15 "her seed"
+W: H5959 | Isaiah 7:14 | virgin | A young unmarried woman.
+W: G3933 | Matthew 1:23 | virgin | A virgin.
+H: Some argue that Isaiah's Hebrew word means only a young woman. Matthew, writing by inspiration, uses the Greek word for virgin, as the Greek Old Testament had done before him.
+R: The doctrine concerns how Christ was born. The Bible does not teach that Mary was without sin or remained a virgin always.
+V: Luke 1:46-47 "my Saviour"; Matthew 13:55-56 "his brethren"
+M: "The immaculate conception is the same as the virgin birth." The first is a Roman Catholic doctrine about Mary's own conception; the second concerns Christ's.
+M: "It does not matter whether it happened." It is bound up with who He is.
+V: Luke 1:35 "called the Son of God"
+L: theology:37; lesson:3; event:birth; prophecy:virgin; person:Mary; term:Incarnation, Immanuel
+
+@@ term | Deity of Christ † | christology | John 1:1 "the Word was God"; Titus 2:13 "great God and our Saviour"
+S: The truth that Jesus Christ is fully God.
+E: Scripture calls Him God, gives Him God's works and receives worship for Him. He made all things, forgives sins, raises the dead, and existed before Abraham.
+V: John 8:58 "Before Abraham was, I am"; John 20:28 "My Lord and my God"; Colossians 1:16-17 "by him all things consist"; Hebrews 1:6-8 "let all the angels of God worship him"; Romans 9:5 "God blessed for ever"; John 5:21 "raiseth up the dead"
+W: G2316 | John 1:1 | God | God; here said of the Word.
+W: G2320 | Colossians 2:9 | Godhead | Deity, the being of God.
+H: Arius in the 300s taught that the Son was a created being. The Council of Nicaea in 325 rejected this. Some groups today teach the same as Arius.
+R: His deity is the same before His birth, on earth and in heaven now.
+V: Hebrews 13:8 "the same yesterday"
+M: "Jesus never claimed to be God." His enemies sought to stone Him for making Himself God.
+V: John 10:30-33 "makest thyself God"
+M: "Because He prayed, He cannot be God." The Son, having become man, prayed to the Father.
+V: John 17:1-5 "glorify thy Son"
+L: theology:34,279; lesson:4; event:nicaea; comparative:jehovahs-witnesses; comparative:iglesia-ni-cristo; term:Son of God, Trinity / Godhead, Incarnation
+
+@@ term | Humanity of Christ † | christology | 1 Timothy 2:5 "the man Christ Jesus"; Hebrews 4:15 "without sin"
+S: The truth that the Son of God became fully and truly man, yet without sin.
+E: He was born, grew in wisdom and stature, was weary, hungry and thirsty, was tempted, suffered and died. He had a human body and soul. He did no sin.
+V: Luke 2:52 "increased in wisdom"; John 4:6 "wearied"; John 19:28 "I thirst"; Matthew 26:38 "My soul is exceeding sorrowful"; 1 Peter 2:22 "did no sin"; Luke 24:39 "flesh and bones"
+W: G444 | 1 Timothy 2:5 | man | A human being.
+H: The Docetists, from a Greek word for "seem", held that Christ only appeared to have a body.
+R: He remains man after His resurrection and will return as the same Jesus.
+V: Acts 1:11 "this same Jesus"; Philippians 3:21 "his glorious body"
+M: "He had a sinful nature as we do." He knew no sin, and was holy, harmless and undefiled.
+V: 2 Corinthians 5:21 "knew no sin"; Hebrews 7:26 "holy, harmless, undefiled"
+X: Deity of Christ | One Person, truly God and truly man; neither truth cancels the other.
+L: theology:35; lesson:4; term:Incarnation, Son of man, High Priest
+
+@@ term | Lamb of God | christology soteriology | John 1:29 "Lamb of God"; 1 Peter 1:18-19 "as of a lamb without blemish"
+S: A title of Christ as the sacrifice God provided to take away sin.
+E: From Abel's offering and the Passover to Isaiah's servant led as a lamb, God taught that sin is answered by the death of an unblemished substitute. John pointed to Jesus as that Lamb. In Revelation the Lamb who was slain is worshipped on the throne.
+V: Genesis 22:8 "provide himself a lamb"; Exodus 12:5 "without blemish"; Isaiah 53:7 "as a lamb to the slaughter"; 1 Corinthians 5:7 "our passover"; Revelation 5:12 "Worthy is the Lamb"
+W: G286 | John 1:29 | Lamb | A lamb.
+W: G721 | Revelation 5:12 | Lamb | A lamb; John's usual word in Revelation.
+H: A lamb was offered morning and evening in the temple, and many thousands at Passover.
+V: Exodus 29:38-39 "two lambs"
+R: The Old Testament lambs pointed forward; they could not take away sins. Christ's one offering did.
+V: Hebrews 10:4 "not possible"; Hebrews 10:12 "one sacrifice for sins for ever"
+M: "Christ taking away the sin of the world means all are saved." The benefit is received by faith.
+V: John 3:36 "believeth not the Son"
+L: theology:41,106; lesson:4; prophecy:suffering; prophecy:cross; term:Passover, Propitiation, Sacrifice
+
+@@ term | Immanuel | christology | Isaiah 7:14 "call his name Immanuel"; Matthew 1:23 "God with us"
+S: A name of Christ meaning "God with us".
+E: Isaiah gave the name to the virgin's Son, and Matthew explains that it is fulfilled in Jesus. In Him God came to dwell among His people, and He promised to be with His disciples to the end.
+V: Isaiah 8:8 "O Immanuel"; John 1:14 "dwelt among us"; Matthew 28:20 "I am with you alway"
+W: H6005 | Isaiah 7:14 | Immanuel | "With us is God."
+W: G1694 | Matthew 1:23 | Emmanuel | The Greek spelling of the same name.
+H: The sign was given to the house of David when Ahaz feared two enemy kings who meant to put an end to David's line.
+V: Isaiah 7:1-2 "house of David"; Isaiah 7:5-6 "set a king"
+R: The sign had meaning for Ahaz's day, and its full meaning is in Christ. The New Testament settles that.
+M: "Mary had to use Immanuel as His everyday name." The name tells who He is; He was called Jesus.
+V: Matthew 1:21 "call his name JESUS"
+U: Teachers differ on whether Isaiah 7 also points to a child born in Ahaz's own time.
+L: theology:37; lesson:3; prophecy:virgin; term:Virgin Birth, Incarnation
+
+@@ term | Lord | christology theology | Romans 10:9 "Lord Jesus"; Philippians 2:11 "Jesus Christ is Lord"
+S: Master and owner; a title of God and of Jesus Christ.
+E: Printed "Lord", it usually stands for a word meaning master; printed "LORD", for the divine name. The New Testament calls Jesus Lord in the highest sense, applying to Him passages about Jehovah.
+V: Psalms 110:1 "The LORD said unto my Lord"; Matthew 22:43-45 "call him Lord"; Acts 2:36 "Lord and Christ"; 1 Corinthians 12:3 "Jesus is the Lord"; Luke 6:46 "do not the things which I say"
+W: H113 | Psalms 110:1 | Lord | Lord, master: the second "Lord" in the verse, whom David calls his own.
+W: G2962 | Romans 10:9 | Lord | Lord, master, owner; also a title of respect, "sir".
+H: Roman subjects were expected to honour the emperor as lord. Believers confessed that Jesus is Lord.
+V: Acts 17:7 "another king, one Jesus"
+R: Every knee will bow to Him, whether now in faith or later in judgment.
+V: Philippians 2:9-11 "every knee should bow"
+M: "A person is saved by making Christ Lord of every area of life." Salvation is by faith in the Lord Jesus; obedience follows as the fruit.
+V: Acts 16:31 "Believe on the Lord Jesus Christ"
+L: theology:51; term:LORD (Jehovah), Lordship Salvation, Deity of Christ
+
+@@ term | Saviour | christology soteriology | Luke 2:11 "a Saviour"; 1 John 4:14 "Saviour of the world"
+S: The one who delivers; a title of God and of Jesus Christ.
+E: God declared, "beside me there is no saviour". The angel announced the birth of a Saviour, and Jesus' own name means that He saves His people from their sins.
+V: Isaiah 43:11 "beside me there is no saviour"; Matthew 1:21 "save his people from their sins"; Titus 3:4-6 "Saviour"; Acts 4:12 "Neither is there salvation"; 2 Peter 3:18 "Lord and Saviour"
+W: H3467 | Isaiah 43:11 | saviour | One who saves or delivers.
+W: G4990 | Luke 2:11 | Saviour | Deliverer, preserver.
+H: Greek and Roman rulers and gods were often called "saviour". The New Testament gives the word to Christ for deliverance from sin and wrath.
+V: John 4:42 "the Saviour of the world"
+R: He saves from sin's penalty now, from its power in daily life, and from its presence when He comes.
+V: Philippians 3:20 "look for the Saviour"
+M: "He saves only those who were already good." He came to save sinners.
+V: 1 Timothy 1:15 "to save sinners"
+L: theology:43; lesson:6; term:Salvation, Redemption
+
+@@ term | Mediator | christology soteriology | 1 Timothy 2:5 "one mediator"; Hebrews 9:15 "mediator of the new testament"
+S: One who stands between two parties to bring them together; Christ between God and men.
+E: Job longed for a daysman who could lay his hand on both. Christ is that one: truly God and truly man, He gave Himself a ransom. There is only one.
+V: Job 9:33 "daysman"; 1 Timothy 2:5-6 "ransom for all"; Hebrews 8:6 "mediator of a better covenant"; Hebrews 12:24 "Jesus the mediator"
+W: G3316 | 1 Timothy 2:5 | mediator | A go-between.
+H: Moses stood between God and Israel at Sinai. Hebrews shows that Christ is far greater.
+V: Deuteronomy 5:5 "I stood between"; Galatians 3:19 "hand of a mediator"
+R: Under the law Israel came to God through priests. Now every believer has access through Christ.
+V: Ephesians 2:18 "access"
+M: "We need Mary or departed saints to carry our prayers." Scripture names one mediator.
+V: John 14:6 "no man cometh unto the Father"
+L: theology:49; comparative:knights-of-columbus; term:High Priest, Intercession
+
+@@ term | High Priest | christology places-customs | Hebrews 4:14-16 "great high priest"; Leviticus 16:32-34 "atonement"
+S: The chief priest of Israel; now a title of Christ, who offered Himself and lives to intercede.
+E: Israel's high priest entered the Holy of Holies once a year with blood for himself and the people. Christ, without sin, entered heaven itself by His own blood and sat down, His offering finished.
+V: Hebrews 9:11-12 "by his own blood"; Hebrews 7:26-27 "once, when he offered up himself"; Hebrews 2:17 "merciful and faithful high priest"; Hebrews 8:1 "set on the right hand"
+W: H3548 | Leviticus 21:10 | priest | A priest; with "great" or "high", the chief priest.
+W: G749 | Hebrews 4:14 | high priest | Chief priest.
+H: Aaron was the first. In Jesus' day the office was controlled by Rome and Herod's house; Annas and Caiaphas were involved in His trial.
+V: Exodus 28:1 "Aaron"; John 18:13 "Annas"; John 18:24 "Caiaphas"
+R: Jesus is not a priest of Levi's line but after the order of Melchisedec, so His coming meant a change in the law of priesthood.
+V: Hebrews 7:12-14 "change also of the law"
+M: "Christ must be offered again and again." He offered one sacrifice for ever.
+V: Hebrews 10:11-14 "one offering"
+L: theology:47,48,130; event:sinai; term:Intercession, Atonement, Prophet, Priest and King
+
+@@ term | Prophet, Priest and King | christology | Deuteronomy 18:15 "a Prophet"; Psalms 110:4 "a priest for ever"
+S: The three offices of Christ.
+E: As Prophet He speaks God's word; as Priest He offered Himself and intercedes; as King He will reign. In Israel these were anointed offices, usually held by different people.
+V: Acts 3:22 "a prophet shall the Lord"; Hebrews 5:5-6 "Thou art a priest"; Luke 1:32-33 "reign over the house of Jacob"; Zechariah 6:13 "priest upon his throne"; Revelation 19:16 "KING OF KINGS"
+W: H5030 | Deuteronomy 18:15 | Prophet | One who speaks for God.
+H: King Uzziah was struck with leprosy for trying to act as priest. Only in Christ are the offices joined.
+V: 2 Chronicles 26:18-19 "leprosy"
+R: His prophetic ministry was seen on earth, His priestly ministry is carried on now, and His reign on David's throne is still to come.
+V: Hebrews 10:12-13 "from henceforth expecting"; Matthew 25:31 "throne of his glory"
+M: "Christ's kingship is only spiritual, so there is no future earthly reign." He rules in believers' lives now, and Scripture also promises a reign over the earth.
+V: Zechariah 14:9 "king over all the earth"; Revelation 20:6 "reign with him a thousand years"
+L: theology:46,47,48,61; term:Christ / Messiah, High Priest, Millennium
+
+@@ term | Only Begotten | christology | John 1:14 "only begotten of the Father"; John 3:18 "only begotten Son"
+S: A title showing that Christ is the Father's one and only Son, of the same nature.
+E: John uses it to set Christ apart from all who become sons of God by faith. Abraham's offering of Isaac, called his only begotten son, pictures the Father giving His own.
+V: John 1:18 "bosom of the Father"; John 3:16 "only begotten Son"; 1 John 4:9 "sent his only begotten Son"; Hebrews 11:17 "offered up his only begotten son"
+W: G3439 | John 3:16 | only begotten | Only one of its kind; unique, used of an only child.
+H: Isaac was not Abraham's only child, yet he is called "only begotten", because he was the unique son of promise.
+V: Genesis 22:2 "thine only son"
+R: The title speaks of His relation to the Father, not of a time when He began.
+V: Micah 5:2 "from everlasting"
+M: "Begotten means created." A son is of the same nature as his father; a thing created is not.
+X: Firstborn | "Only begotten" stresses His uniqueness; "firstborn" stresses His rank and priority.
+L: theology:40; term:Son of God, Firstborn
+
+@@ term | Firstborn | christology | Colossians 1:15-18 "firstborn"; Romans 8:29 "firstborn among many brethren"
+S: A title of Christ meaning He holds the first place.
+E: In Israel the firstborn had the chief inheritance and rank. Christ is the firstborn over every creature, because all things were created by Him, and the firstborn from the dead, because He rose never to die again.
+V: Colossians 1:16 "by him were all things created"; Revelation 1:5 "first begotten of the dead"; Hebrews 1:6 "firstbegotten"; Psalms 89:27 "I will make him my firstborn"
+W: G4416 | Colossians 1:15 | firstborn | First born; also first in rank.
+W: H1060 | Psalms 89:27 | firstborn | Firstborn; chief.
+H: God could give the title to one not born first: David was the youngest son, and Ephraim is called God's firstborn.
+V: 1 Samuel 16:11 "youngest"; Jeremiah 31:9 "Ephraim is my firstborn"
+R: Israel also is called God's firstborn son among the nations; the church is called the church of the firstborn.
+V: Exodus 4:22 "my firstborn"; Hebrews 12:23 "church of the firstborn"
+M: "Firstborn of every creature means Christ is the first created being." The next verse says all things were created by Him.
+L: theology:59; comparative:jehovahs-witnesses; term:Only Begotten, Deity of Christ, First Resurrection
+
+@@ term | The Word (Logos) | christology | John 1:1-3 "In the beginning was the Word"; John 1:14 "Word was made flesh"
+S: John's title for the Son, who is God and who makes God known.
+E: The Word was with God, was God, made all things and became flesh. As our words reveal our thoughts, the Son reveals the Father.
+V: John 1:18 "he hath declared him"; 1 John 1:1 "Word of life"; Revelation 19:13 "The Word of God"
+W: G3056 | John 1:1 | Word | Word, saying, reason.
+H: Greek philosophers, and the Jewish writer Philo, used "logos" for a principle between God and the world. John does not borrow their idea: his Word is a Person who became a man. The Old Testament had already said that by the word of the LORD the heavens were made.
+V: Psalms 33:6 "word of the LORD"; Genesis 1:3 "God said"
+R: The title looks back before creation and forward to His return.
+M: "The Word was a god." The same chapter has no room for a second, lesser god; all things were made by Him, and there is one God.
+V: Isaiah 44:24 "maketh all things"
+L: theology:34,36; comparative:jehovahs-witnesses; term:Word of God, Deity of Christ, Incarnation
+
+@@ term | Sufferings of Christ | christology soteriology | 1 Peter 3:18 "once suffered for sins"; Luke 24:46 "behoved Christ to suffer"
+S: All that Christ endured, above all His death for sinners.
+E: He was despised and rejected, mocked, scourged and crucified, and He bore our sins. The prophets foretold the sufferings and the glory that should follow.
+V: Isaiah 53:3-5 "wounded for our transgressions"; 1 Peter 2:21-24 "bare our sins"; 1 Peter 1:11 "sufferings of Christ"; Hebrews 2:10 "perfect through sufferings"; Psalms 22:16-18 "pierced my hands and my feet"
+W: G3804 | 1 Peter 1:11 | sufferings | What is suffered.
+W: G3958 | 1 Peter 3:18 | suffered | To suffer.
+H: Crucifixion was a Roman punishment used on slaves and rebels, meant to shame as well as to kill.
+V: Hebrews 12:2 "despising the shame"
+R: His suffering for sin is finished and cannot be added to. Believers suffer for His sake and follow His example, but do not atone.
+V: John 19:30 "It is finished"; Philippians 3:10 "fellowship of his sufferings"
+M: "Our sufferings help pay for our sins." Christ purged our sins by Himself.
+V: Hebrews 1:3 "by himself purged our sins"
+L: theology:41,52; lesson:4; prophecy:suffering; event:cross; term:Cross, Blood of Christ, Substitution
+
+@@ term | Blood of Christ | christology soteriology | Ephesians 1:7 "redemption through his blood"; 1 John 1:7 "cleanseth us from all sin"
+S: Christ's life given in death as the price and cleansing for sin.
+E: The life of the flesh is in the blood, and God gave the blood for atonement. The blood of Christ redeems, justifies, cleanses, makes peace and opens the way into God's presence.
+V: Leviticus 17:11 "life of the flesh is in the blood"; 1 Peter 1:18-19 "precious blood of Christ"; Romans 5:9 "justified by his blood"; Colossians 1:20 "peace through the blood"; Hebrews 10:19 "enter into the holiest"; Matthew 26:28 "shed for many"
+W: G129 | Ephesians 1:7 | blood | Blood; often standing for a violent death.
+W: H1818 | Leviticus 17:11 | blood | Blood.
+H: Every Israelite knew the meaning of blood on the altar: a life had been given in place of another.
+V: Hebrews 9:22 "without shedding of blood"
+R: The blood of animals covered and pictured; Christ's blood takes away sins once for all.
+V: Hebrews 9:12-14 "purge your conscience"
+M: "Blood means only death, so the blood itself does not matter." Scripture speaks of His blood shed; do not separate it from His death, nor treat it as a charm.
+L: theology:41,105; term:Redemption, Atonement, Remission of Sins
+
+@@ term | Cross | christology soteriology | Galatians 6:14 "cross of our Lord Jesus Christ"; Colossians 2:14 "nailing it to his cross"
+S: The wooden instrument on which Christ died; also the message of His death for us.
+E: Christ humbled Himself to the death of the cross. The preaching of the cross is foolishness to those who perish but the power of God to those who are saved. Believers are to take up their cross and follow Him.
+V: Philippians 2:8 "death of the cross"; 1 Corinthians 1:18 "preaching of the cross"; Ephesians 2:16 "by the cross"; Luke 9:23 "take up his cross daily"; Galatians 3:13 "hangeth on a tree"
+W: G4716 | Galatians 6:14 | cross | A stake or cross.
+H: Rome used crucifixion widely. Jewish law regarded one hanged on a tree as cursed, which made a crucified Messiah a stumblingblock.
+V: Deuteronomy 21:23 "accursed of God"; 1 Corinthians 1:23 "stumblingblock"
+R: The cross is where the change came: the handwriting of ordinances was taken out of the way, and Jew and Gentile believers were made one.
+V: Ephesians 2:14-15 "middle wall of partition"
+M: "Wearing or venerating a cross brings God's favour." Faith rests in Christ who died, not in an object.
+M: "Taking up the cross means any trouble." It means willingness to suffer and die to self for His sake.
+L: theology:41,52; event:cross; prophecy:cross; term:Sufferings of Christ, Atonement
+
+@@ term | Ascension † | christology | Acts 1:9 "taken up"; Ephesians 4:10 "ascended up far above all heavens"
+S: Christ's bodily return to heaven forty days after His resurrection.
+E: While the disciples watched, He was taken up and a cloud received Him. He sat down at the right hand of God, gave gifts to the church and will come again as He went.
+V: Acts 1:3 "forty days"; Acts 1:11 "in like manner"; Mark 16:19 "right hand of God"; Luke 24:50-51 "carried up into heaven"; Ephesians 4:8 "gave gifts unto men"; 1 Peter 3:22 "gone into heaven"
+W: G305 | Ephesians 4:10 | ascended | To go up.
+W: G353 | Acts 1:11 | taken up | To take up.
+H: The place was near Bethany on the mount of Olives.
+V: Acts 1:12 "Olivet"
+R: His ascension began His present ministry as High Priest and Head of the church, and was followed by the coming of the Spirit.
+V: John 16:7 "if I go not away"; Hebrews 9:24 "into heaven itself"
+M: "He ascended only as a spirit." He showed His disciples flesh and bones, and the same Jesus will return.
+V: Luke 24:39 "flesh and bones"
+L: theology:45,46; lesson:4; term:Intercession, Second Coming, Resurrection
+
+@@ term | Intercession | christology living | Romans 8:34 "maketh intercession for us"; Hebrews 7:25 "ever liveth to make intercession"
+S: Pleading on behalf of another; Christ's present ministry, the Spirit's help, and the believer's prayer for others.
+E: Christ, at God's right hand, intercedes for those who come to God by Him. The Spirit makes intercession with groanings that cannot be uttered. Believers are urged to intercede for all men.
+V: Romans 8:26-27 "Spirit itself maketh intercession"; 1 Timothy 2:1 "intercessions"; 1 John 2:1 "advocate"; Isaiah 53:12 "made intercession for the transgressors"; John 17:9 "I pray for them"
+W: G1793 | Hebrews 7:25 | intercession | To meet with someone on another's behalf; to plead.
+W: H6293 | Isaiah 53:12 | intercession | To meet, to entreat.
+H: Abraham pleaded for Sodom, and Moses for Israel.
+V: Genesis 18:23-32 "Peradventure"; Exodus 32:11-14 "Moses besought"
+R: Christ's intercession keeps the believer; it does not repeat His sacrifice.
+V: Hebrews 7:27 "once"
+M: "We should ask departed saints to intercede for us." The Bible gives no such command or example.
+L: theology:47,264; term:High Priest, Mediator, Prayer
+
+@@ term | Kenosis † | christology | Philippians 2:6-8 "made himself of no reputation"; 2 Corinthians 8:9 "he became poor"
+S: A theological name, from the Greek of Philippians 2:7, for the Son's self-humbling in becoming man.
+E: Though He was in the form of God, He made Himself of no reputation, took the form of a servant and obeyed unto death. He veiled His glory and lived in dependence on the Father; He did not cease to be God. Paul's point is that believers should have the same lowly mind.
+V: Philippians 2:5 "Let this mind be in you"; John 17:5 "glory which I had"; John 5:19 "Son can do nothing of himself"; Matthew 17:2 "his face did shine"
+W: G2758 | Philippians 2:7 | of no reputation | To empty; to make of no effect.
+H: In the 1800s some theologians taught that the Son laid aside divine attributes. That view goes beyond the text and weakens His deity.
+R: The humbling was followed by exaltation.
+V: Philippians 2:9-11 "highly exalted him"
+M: "He emptied Himself of His deity." In Him dwelt all the fulness of the Godhead.
+V: Colossians 1:19 "all fulness dwell"
+L: theology:35,54; term:Incarnation, Humility, Deity of Christ
+
+@@ term | Holy Spirit | pneumatology | John 14:26 "Holy Ghost"; Acts 5:3-4 "lie to the Holy Ghost"
+S: The third Person of the Godhead, called in the King James Bible the Holy Ghost or the Spirit of God.
+E: He is a Person, not a force: He speaks, teaches, guides and can be grieved. He is God. He moved upon the waters at creation, inspired the Scriptures, convicts the world, gives new birth, indwells and seals believers and gives gifts.
+V: Genesis 1:2 "Spirit of God moved"; John 16:8 "reprove the world"; John 16:13 "guide you into all truth"; Acts 13:2 "the Holy Ghost said"; Ephesians 4:30 "grieve not"; John 3:5-6 "born of the Spirit"; 2 Peter 1:21 "moved by the Holy Ghost"
+W: G4151 | Acts 5:3 | Ghost | Spirit, wind, breath.
+W: H7307 | Genesis 1:2 | Spirit | Spirit, wind, breath.
+H: "Ghost" is an old English word for spirit.
+R: In the Old Testament the Spirit came upon people for particular service and could depart. Since Pentecost He abides in every believer.
+V: Psalms 51:11 "take not thy holy spirit"; 1 Samuel 16:14 "departed from Saul"; John 14:16-17 "for ever"; Romans 8:9 "none of his"
+M: "The Holy Spirit is only God's power." One can lie to Him and He makes intercession.
+V: Romans 8:26 "Spirit itself maketh intercession"
+L: theology:55,56; lesson:88; comparative:pentecostal-charismatic; term:Comforter, Indwelling, Sealing, Trinity / Godhead
+
+@@ term | Comforter | pneumatology | John 14:16 "another Comforter"; John 15:26 "Spirit of truth"
+S: Jesus' name for the Holy Spirit, who helps, teaches and stands by believers.
+E: Christ promised another Comforter like Himself who would abide for ever, teach, remind the apostles of His words, testify of Him and reprove the world.
+V: John 14:26 "teach you all things"; John 16:7-8 "I will send him"; John 15:26 "testify of me"; Acts 9:31 "comfort of the Holy Ghost"
+W: G3875 | John 14:16 | Comforter | One called alongside to help; the same word is translated "advocate" of Christ in 1 John 2:1.
+H: In Greek the word could be used of a helper or pleader in a legal matter.
+R: The promise that the Spirit would bring Christ's words to remembrance was given to the apostles; His abiding presence belongs to all believers.
+V: John 14:17 "shall be in you"
+M: "Comfort means only soothing." The Comforter also strengthens, teaches and convicts.
+L: theology:55,57; term:Holy Spirit, Conviction
+
+@@ term | Indwelling † | pneumatology | 1 Corinthians 6:19 "temple of the Holy Ghost"; Romans 8:9 "Spirit of God dwell in you"
+S: The Holy Spirit living in every believer.
+E: Every person who belongs to Christ has the Spirit. The body of the believer is His temple, and so it is to be kept pure.
+V: John 14:17 "dwelleth with you"; Romans 8:11 "Spirit that dwelleth in you"; 2 Timothy 1:14 "dwelleth in us"; Galatians 4:6 "into your hearts"; 1 John 4:13 "given us of his Spirit"
+W: G3611 | Romans 8:9 | dwell | To live in, as in a house.
+H: God dwelt among Israel in the tabernacle and temple. Now He dwells in His people.
+V: Exodus 25:8 "dwell among them"
+R: The Spirit given to all believers from Pentecost onward differs from His coming upon certain people for tasks before.
+V: John 7:39 "not yet given"
+M: "Only some Christians have the Spirit." Any man without the Spirit of Christ is none of His.
+M: "The Spirit leaves when a believer sins." He is grieved, but believers are sealed.
+V: Ephesians 4:30 "sealed unto the day of redemption"
+X: Filling of the Spirit | Indwelling is true of every believer at all times; filling is commanded and varies.
+L: theology:65; lesson:88; term:Holy Spirit, Sealing, Filling of the Spirit
+
+@@ term | Baptism of the Holy Ghost † | pneumatology ecclesiology | 1 Corinthians 12:13 "baptized into one body"; Acts 1:5 "baptized with the Holy Ghost"
+S: The Spirit's work, begun at Pentecost, of placing believers into the body of Christ.
+E: John foretold that Christ would baptize with the Holy Ghost, and Jesus told the apostles it would happen in a few days. Paul says that by one Spirit all believers are baptized into one body.
+V: Matthew 3:11 "baptize you with the Holy Ghost"; Acts 2:1-4 "filled with the Holy Ghost"; Acts 11:15-17 "fell on them"
+W: G907 | 1 Corinthians 12:13 | baptized | To dip or immerse.
+H: Acts records special outpourings upon Jews, Samaritans, Gentiles and disciples of John as the gospel opened to each.
+V: Acts 8:14-17 "Samaria"; Acts 10:44-46 "Gentiles"; Acts 19:1-6 "John's baptism"
+R: Those events were transitional. The epistles never command believers to seek this baptism; they say it has been done.
+V: Romans 6:3-4 "baptized into Jesus Christ"
+M: "It is a second experience shown by speaking in tongues." Not all the Corinthians spoke with tongues, yet all had been baptized into the body.
+V: 1 Corinthians 12:30 "do all speak with tongues"
+U: Pentecostal and many charismatic churches understand it as a later experience of power. Believers also differ on Romans 6:3, whether it speaks of the Spirit's baptism or water baptism.
+L: theology:58,66; lesson:116; event:pentecost; comparative:pentecostal-charismatic; term:Body of Christ, Tongues, Filling of the Spirit
+
+@@ term | Filling of the Spirit † | pneumatology living | Ephesians 5:18 "be filled with the Spirit"; Acts 4:31 "filled with the Holy Ghost"
+S: Being under the Spirit's control and supplied by Him for holy living and service.
+E: Believers are commanded to be filled. The evidence that follows in Ephesians is worship, thankfulness and submission. In Acts, filled men spoke God's word with boldness.
+V: Ephesians 5:19-21 "singing and making melody"; Acts 4:8 "Peter, filled with the Holy Ghost"; Acts 6:3 "full of the Holy Ghost"; Acts 13:52 "filled with joy"
+W: G4137 | Ephesians 5:18 | filled | To fill, to make full.
+H: Paul sets it against drunkenness, which was part of some pagan worship.
+R: One baptism, many fillings: the filling may be repeated and depends on a yielded life.
+V: Romans 6:13 "yield yourselves unto God"
+M: "Being filled means getting more of the Spirit." The believer has the Person; filling is His getting more of us.
+M: "It is proved by unusual sensations." It is proved by Christlike fruit.
+V: Galatians 5:22-23 "fruit of the Spirit"
+L: theology:59,67; lesson:88; term:Fruit of the Spirit, Walking in the Spirit, Indwelling
+
+@@ term | Sealing | pneumatology soteriology | Ephesians 1:13 "sealed with that holy Spirit of promise"; Ephesians 4:30 "sealed"
+S: God's mark of ownership and security on the believer, which is the Holy Spirit Himself.
+E: After believing the gospel, they were sealed. The seal lasts unto the day of redemption.
+V: 2 Corinthians 1:22 "sealed us"; 2 Timothy 2:19 "having this seal"
+W: G4972 | Ephesians 1:13 | sealed | To stamp with a seal, to secure.
+H: In the ancient world a seal pressed in clay or wax showed ownership, authenticity and protection.
+V: Esther 8:8 "may no man reverse"; Matthew 27:66 "sealing the stone"
+R: The sealing belongs to all who believe in this age. The sealing of the 144,000 in Revelation is a different, future event.
+V: Revelation 7:3-4 "servants of our God in their foreheads"
+M: "The seal can be broken by sin." It is God's seal, given unto the day of redemption; sin grieves the Spirit and brings chastening.
+V: Hebrews 12:6 "chasteneth"
+L: theology:68,121; term:Earnest of the Spirit, Eternal Security
+
+@@ term | Earnest of the Spirit | pneumatology soteriology | 2 Corinthians 1:22 "earnest of the Spirit"; Ephesians 1:14 "earnest of our inheritance"
+S: The Holy Spirit as God's down payment and pledge of the full inheritance to come.
+E: An earnest is a first part that guarantees the rest. God has given His Spirit as the pledge that believers will receive glorified bodies and their inheritance.
+V: 2 Corinthians 5:5 "earnest of the Spirit"; Romans 8:23 "firstfruits of the Spirit"; 1 Peter 1:4 "reserved in heaven"
+W: G728 | Ephesians 1:14 | earnest | A pledge or first instalment.
+H: The word was used in business for money paid to bind a bargain.
+R: It looks forward to the redemption of the body.
+V: Ephesians 1:14 "redemption of the purchased possession"
+M: "The believer can only hope that he will arrive." God's pledge gives confidence.
+V: Philippians 1:6 "will perform it"
+L: theology:68; term:Sealing, Glorification, Assurance
+
+@@ term | Anointing | pneumatology | 1 John 2:27 "anointing"; Acts 10:38 "God anointed Jesus"
+S: Setting apart by pouring oil; in the New Testament, God's giving of the Spirit.
+E: Priests and kings were anointed with oil for office. Jesus was anointed with the Holy Ghost. All believers have an anointing that enables them to know truth.
+V: Exodus 30:30 "anoint Aaron"; 1 Samuel 16:13 "anointed him"; Luke 4:18 "anointed me"; 2 Corinthians 1:21 "hath anointed us"; 1 John 2:20 "unction from the Holy One"
+W: G5545 | 1 John 2:27 | anointing | The thing applied; anointing.
+W: H4886 | Exodus 30:30 | anoint | To rub or pour oil on.
+H: Oil was also used for comfort, for healing and for guests.
+V: Psalms 23:5 "anointest my head"; James 5:14 "anointing him with oil"
+R: The oil of consecration belonged to Israel's priesthood. The Spirit's anointing belongs to every believer.
+M: "Some leaders have a special anointing that must not be questioned." All believers have the anointing, and all teaching is to be tested. "Touch not mine anointed" spoke of God's protection of the patriarchs.
+V: Psalms 105:15 "Touch not mine anointed"; 1 John 4:1 "try the spirits"
+L: theology:55; term:Christ / Messiah, Indwelling
+
+@@ term | Fruit of the Spirit | pneumatology living | Galatians 5:22-23 "fruit of the Spirit"; John 15:5 "much fruit"
+S: The Christlike character the Holy Spirit produces in a believer.
+E: Love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance. It is one fruit with nine marks, set against the works of the flesh.
+V: Galatians 5:19-21 "works of the flesh"; John 15:4 "Abide in me"; Ephesians 5:9 "fruit of the Spirit"; Matthew 7:20 "by their fruits"
+W: G2590 | Galatians 5:22 | fruit | Fruit; what something produces.
+H: Jesus used the vine, long a picture of Israel, to teach abiding in Himself.
+V: Isaiah 5:7 "vineyard"; John 15:1 "true vine"
+R: The fruit grows as the believer walks in the Spirit; it is not a list of laws to earn God's favour.
+V: Galatians 5:25 "walk in the Spirit"
+M: "Spiritual gifts prove spirituality." The Corinthians had many gifts and were carnal; fruit shows maturity.
+V: 1 Corinthians 3:1-3 "carnal"
+X: Spiritual Gifts | Gifts differ from believer to believer; the fruit should be seen in all.
+L: theology:64,238; term:Walking in the Spirit, Charity (Love), Spiritual Gifts
+
+@@ term | Spiritual Gifts | pneumatology ecclesiology | 1 Corinthians 12:4-11 "diversities of gifts"; Romans 12:6 "gifts differing"
+S: Abilities God gives believers for serving one another.
+E: The Spirit divides to every man severally as He will. Gifts are for the profit of all, and are to be used in love. Christ also gave gifted people to the church.
+V: 1 Corinthians 12:7 "profit withal"; 1 Peter 4:10 "minister the same one to another"; Ephesians 4:11-12 "perfecting of the saints"; 1 Corinthians 13:1-2 "have not charity"; 1 Corinthians 14:12 "edifying of the church"
+W: G5486 | 1 Corinthians 12:4 | gifts | A gift of grace.
+H: Corinth prized showy gifts, especially tongues, and Paul corrected them.
+R: Some gifts were signs confirming the apostles' message, or foundations of the church. Teaching and serving gifts continue.
+V: Hebrews 2:3-4 "signs and wonders"; 2 Corinthians 12:12 "signs of an apostle"; 1 Corinthians 13:8 "they shall cease"; Ephesians 2:20 "foundation"
+M: "Every believer should have the same gift." The body has many different members.
+V: 1 Corinthians 12:14-20 "not one member, but many"
+U: Cessationists hold that the sign gifts ended with the apostolic age; continuationists hold that they continue. We understand the sign gifts to have served their purpose.
+L: theology:61,62; lesson:117; comparative:pentecostal-charismatic; term:Tongues, Cessationism, Continuationism, Body of Christ
+
+@@ term | Tongues | pneumatology | Acts 2:4-11 "other tongues"; 1 Corinthians 14:22 "tongues are for a sign"
+S: The gift of speaking in a language one had not learned.
+E: At Pentecost the hearers understood in their own languages. Paul limited the use of tongues in church: two or three at most, in turn, with an interpreter, and silence without one. He preferred five understood words to ten thousand in a tongue.
+V: Acts 10:46 "speak with tongues"; Acts 19:6 "spake with tongues"; 1 Corinthians 14:19 "five words"; 1 Corinthians 14:27-28 "by course"; 1 Corinthians 14:39 "forbid not"
+W: G1100 | Acts 2:4 | tongues | The tongue; a language.
+H: Modern claims of tongues spread from Topeka in 1901 and the Azusa Street meetings in Los Angeles in 1906.
+R: Tongues were a sign, especially to unbelieving Jews, quoted by Paul from Isaiah. We understand that sign to have ceased with the apostolic age.
+V: 1 Corinthians 14:21 "with men of other tongues"; Isaiah 28:11-12 "another tongue"; 1 Corinthians 13:8 "tongues, they shall cease"
+M: "Tongues prove that a person has the Spirit." Paul shows that not all spoke with tongues.
+V: 1 Corinthians 12:30 "do all speak with tongues"
+U: Pentecostal and charismatic believers hold that the gift continues and that some tongues are a prayer language.
+L: theology:63; lesson:116,117; event:pentecost; event:topeka; event:azusa; comparative:pentecostal-charismatic; term:Spiritual Gifts, Baptism of the Holy Ghost
+
+@@ term | Conviction † | pneumatology soteriology | John 16:8-11 "reprove the world of sin"; Acts 2:37 "pricked in their heart"
+S: The Spirit's work of showing a person his sin and need.
+E: The Spirit reproves the world of sin, of righteousness and of judgment. Those who heard Peter were pricked in their heart and asked what to do.
+V: John 8:9 "convicted by their own conscience"; Acts 16:29-30 "what must I do to be saved"; Acts 24:25 "Felix trembled"; Hebrews 4:12 "discerner of the thoughts"
+W: G1651 | John 16:8 | reprove | To expose, to convince of wrong.
+H: Stephen's hearers were cut to the heart and hardened themselves, showing that conviction may be resisted.
+V: Acts 7:51-54 "resist the Holy Ghost"
+R: Conviction brings a sinner to see his need; salvation comes by believing the gospel.
+M: "Feeling sorry is the same as being saved." Judas was sorry, but did not turn to Christ in faith.
+V: Matthew 27:3-5 "repented himself"; 2 Corinthians 7:10 "godly sorrow"
+L: theology:69,106; term:Repentance, Holy Spirit, Conscience
+
+@@ term | Grieving the Spirit † | pneumatology living | Ephesians 4:30 "grieve not the holy Spirit"; Isaiah 63:10 "vexed his holy Spirit"
+S: Saddening the Holy Spirit by sin.
+E: The command stands among warnings against corrupt speech, bitterness, wrath and malice. Because He is a Person who loves us, our sin grieves Him.
+V: Ephesians 4:29 "corrupt communication"; Ephesians 4:31-32 "bitterness"; Psalms 78:40 "grieve him in the desert"
+W: G3076 | Ephesians 4:30 | grieve | To cause sorrow.
+H: Israel in the wilderness provoked and grieved God.
+R: The believer who grieves the Spirit remains sealed; he loses joy and fellowship until he confesses.
+V: 1 John 1:9 "confess our sins"; Psalms 51:12 "joy of thy salvation"
+M: "If I have grieved the Spirit, He is gone." The same verse says believers are sealed unto the day of redemption.
+X: Quenching the Spirit | Grieving is doing what He forbids; quenching is refusing what He prompts.
+L: theology:60; term:Sealing, Quenching the Spirit, Chastening
+
+@@ term | Quenching the Spirit † | pneumatology living | 1 Thessalonians 5:19 "Quench not the Spirit"; Romans 6:13 "yield yourselves unto God"
+S: Resisting or suppressing the Holy Spirit's leading.
+E: To quench is to put out a fire. Believers do this when they refuse what the Spirit prompts through the word. The next command is not to despise prophesyings.
+V: 1 Thessalonians 5:20 "Despise not"; Jeremiah 20:9 "burning fire"; 2 Timothy 1:6 "stir up the gift"
+W: G4570 | 1 Thessalonians 5:19 | Quench | To put out, as a fire or lamp.
+H: The Spirit is pictured with fire at Pentecost.
+V: Acts 2:3 "like as of fire"
+R: The command is to believers about daily obedience and church life.
+M: "Testing a claimed message quenches the Spirit." The next verses command testing.
+V: 1 Thessalonians 5:21 "Prove all things"
+X: Grieving the Spirit | Quenching resists His prompting; grieving saddens Him by sin.
+L: theology:60; term:Grieving the Spirit, Filling of the Spirit
+
+@@ term | Blasphemy against the Holy Ghost | pneumatology hamartiology | Matthew 12:31-32 "blasphemy against the Holy Ghost"; Mark 3:28-30 "unclean spirit"
+S: The sin Jesus warned of when His enemies credited the Spirit's work to Satan.
+E: The Pharisees saw a clear work of God and said Jesus cast out devils by Beelzebub. Jesus warned that speaking against the Holy Ghost would not be forgiven. Mark gives the reason: because they said, He hath an unclean spirit.
+V: Matthew 12:24 "Beelzebub"; Luke 12:10 "shall not be forgiven"
+W: G988 | Matthew 12:31 | blasphemy | Evil speaking, especially against God.
+H: The accusation came from leaders who had the Scriptures and had watched the miracles.
+V: John 11:47 "many miracles"
+R: The warning was given while Christ was on earth doing these works. The final unpardonable condition today is to die rejecting the Spirit's witness to Christ.
+V: John 3:36 "shall not see life"
+M: "A believer may have committed it and be lost." Whoever comes to Christ is not cast out, and His blood cleanses from all sin.
+V: John 6:37 "no wise cast out"; 1 John 1:7 "all sin"
+U: Some teach that this sin can still be committed today in the same way; others, that it required Christ's visible ministry.
+L: theology:69,157; lesson:82; term:Blasphemy, Holy Spirit
+
+@@ term | Walking in the Spirit | pneumatology living | Galatians 5:16 "Walk in the Spirit"; Romans 8:4 "walk not after the flesh"
+S: Living day by day in dependence on the Holy Spirit and obedience to His word.
+E: He who walks in the Spirit will not fulfil the lust of the flesh. The Spirit and the flesh are contrary, and the believer must choose whom to follow.
+V: Galatians 5:17 "lusteth against"; Galatians 5:25 "walk in the Spirit"; Romans 8:13-14 "led by the Spirit"; Colossians 3:16 "word of Christ dwell in you"
+W: G4043 | Galatians 5:16 | Walk | To walk about; to conduct one's life.
+H: "Walk" is a common Bible picture for a way of life, as of Enoch who walked with God.
+V: Genesis 5:24 "walked with God"
+R: It is the church-age answer to the weakness of the law: what the law could not do, God enables by His Spirit.
+V: Romans 8:3 "weak through the flesh"
+M: "Spiritual living means the old nature is gone." The conflict continues until glory.
+V: 1 John 1:8 "no sin"
+L: theology:65,249; term:Filling of the Spirit, Fruit of the Spirit, Flesh

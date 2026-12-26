@@ -1,0 +1,390 @@
+@@ term | Salvation | soteriology | Ephesians 2:8-9 "by grace are ye saved"; Acts 4:12 "Neither is there salvation in any other"
+S: God's deliverance of the sinner from sin's penalty, power and presence, through Jesus Christ.
+E: Salvation is of the Lord. It is offered to all, received by grace through faith, and found in no other name. The believer has been saved, is being kept and will be saved from wrath.
+V: Jonah 2:9 "Salvation is of the LORD"; Romans 10:9-13 "thou shalt be saved"; Titus 3:5 "according to his mercy he saved us"; Acts 16:30-31 "Believe on the Lord Jesus Christ"; Romans 5:9 "saved from wrath through him"; 1 Peter 1:5 "salvation ready to be revealed"
+W: H3444 | Jonah 2:9 | Salvation | Deliverance, help, victory.
+W: G4991 | Acts 4:12 | salvation | Rescue, safety.
+W: G4982 | Ephesians 2:8 | saved | To save, to make whole.
+H: In the Old Testament the word often means rescue from enemies or danger. The New Testament shows the greatest danger to be sin and judgment.
+V: Exodus 14:13 "salvation of the LORD"
+R: In every age God saves by His grace on the ground of Christ's death. What people were told to believe grew as God revealed more.
+V: Hebrews 11:13 "not having received the promises"; Romans 3:25 "sins that are past"
+M: "Salvation is earned by being good." It is not of works, lest any man should boast.
+M: "Every use of 'saved' means saved from hell." Peter cried "save me" from drowning; read the context.
+V: Matthew 14:30 "Lord, save me"
+L: theology:103,104,129; lesson:6,95,96,97; prophecy:cross; term:Grace, Faith, Justification
+
+@@ term | Grace | soteriology | Ephesians 2:8 "by grace are ye saved"; Titus 2:11-12 "grace of God that bringeth salvation"
+S: God's free, undeserved favour toward sinners.
+E: Grace gives what could never be earned. It brought Christ to die, saves the believer, teaches him to deny ungodliness and strengthens him to serve. If it is of works, it is no more grace.
+V: John 1:17 "grace and truth came by Jesus Christ"; Romans 3:24 "freely by his grace"; Romans 11:6 "no more of works"; 2 Corinthians 8:9 "grace of our Lord Jesus Christ"; 2 Corinthians 12:9 "My grace is sufficient"; Romans 6:1-2 "continue in sin"
+W: H2580 | Genesis 6:8 | grace | Favour, kindness.
+W: G5485 | Ephesians 2:8 | grace | Favour freely given.
+H: Greek used the word for a gracious gift and the thanks it called forth.
+R: Noah found grace, and David sang of mercy, long before the law ended at the cross. The present age is marked by the clear offer of grace apart from the law.
+V: Genesis 6:8 "Noah found grace"; Romans 6:14 "not under the law, but under grace"
+M: "Grace gives permission to sin." Grace teaches holy living.
+M: "Grace is help given to those who do their best." It is given to the undeserving.
+V: Romans 4:4-5 "reckoned of grace"
+X: Mercy | Grace gives what we do not deserve; mercy withholds what we do deserve.
+X: Law | The law demands and condemns; grace provides and saves.
+L: theology:104,105; lesson:6; term:Mercy, Law, Faith, Grace (dispensation)
+
+@@ term | Faith | soteriology | Hebrews 11:1 "substance of things hoped for"; Romans 10:17 "faith cometh by hearing"
+S: Trusting God and what He has said; for salvation, trusting Jesus Christ alone.
+E: Faith believes God's word and relies upon it. It comes by hearing the word. A person is justified by faith without the deeds of the law, and true faith shows itself in works.
+V: Romans 3:28 "justified by faith without the deeds"; John 3:16 "whosoever believeth"; Romans 4:20-21 "fully persuaded"; Hebrews 11:6 "without faith it is impossible"; James 2:17 "faith, if it hath not works"
+W: G4102 | Hebrews 11:1 | faith | Belief, trust; also faithfulness.
+W: G4100 | John 3:16 | believeth | To believe, to trust in.
+W: H539 | Genesis 15:6 | believed | To be firm, to rely upon; from it comes "Amen".
+H: Abraham is the pattern: he believed the LORD, and it was counted to him for righteousness.
+V: Genesis 15:6 "counted it to him"
+R: "The faith" can also mean the body of truth believed.
+V: Jude 1:3 "contend for the faith"
+M: "Faith is a leap in the dark." It rests on what God has said.
+M: "Strong feelings or strong faith save." Christ saves; faith receives Him.
+M: "Faith can obtain anything we name." Faith trusts God's will and word.
+V: 2 Corinthians 12:8-9 "besought the Lord thrice"
+L: theology:105,246; lesson:6; term:Repentance, Grace, Justification, Good Works
+
+@@ term | Repentance | soteriology | Acts 20:21 "repentance toward God"; Luke 13:3 "except ye repent"
+S: A change of mind toward God about sin that turns a person to Him.
+E: Repentance and faith belong together: turning from one's own way and trusting Christ. It is a change of mind that shows itself in changed conduct. It is not a work that pays for sin.
+V: Mark 1:15 "repent ye, and believe"; Acts 17:30 "commandeth all men every where to repent"; 2 Peter 3:9 "all should come to repentance"; 1 Thessalonians 1:9 "turned to God from idols"; Matthew 3:8 "fruits meet for repentance"
+W: G3341 | Acts 20:21 | repentance | A change of mind.
+W: G3340 | Luke 13:3 | repent | To change one's mind.
+W: H5162 | Job 42:6 | repent | To be sorry, to relent.
+H: The prophets' great call was "Turn". John the Baptist and Jesus began preaching with repentance.
+V: Ezekiel 18:30-32 "turn yourselves"
+R: Believers also repent, to restore fellowship, not to be saved again.
+V: Revelation 2:5 "repent, and do the first works"; 2 Corinthians 7:9-10 "sorrowed to repentance"
+M: "Repentance is penance." Penance is a set act done to satisfy for sin; Christ alone satisfied.
+M: "Repentance means reforming my life before God will accept me." Come as a sinner and believe.
+V: Luke 18:13-14 "a sinner"
+U: Teachers differ on how much turning from particular sins is included in saving repentance. All should agree that salvation is not by works.
+L: theology:106; lesson:107; term:Faith, Conversion, Conviction
+
+@@ term | Atonement | soteriology | Leviticus 17:11 "maketh an atonement for the soul"; Romans 5:11 "received the atonement"
+S: The covering and putting away of sin by a sacrifice, so that the sinner is reconciled to God.
+E: Under the law the blood of sacrifices made atonement. On the Day of Atonement the high priest dealt with the sins of the whole nation. Christ is the fulfilment: He bore our sins and reconciled us to God.
+V: Leviticus 16:30 "make an atonement for you"; Leviticus 16:34 "once a year"; Isaiah 53:10 "offering for sin"; Hebrews 9:12 "eternal redemption"; 1 John 2:2 "propitiation"
+W: H3722 | Leviticus 16:34 | atonement | To cover, to make reconciliation.
+W: G2643 | Romans 5:11 | atonement | Reconciliation.
+H: The Day of Atonement, Yom Kippur, is still kept by Jews with fasting, though without a temple no sacrifice is offered.
+V: Leviticus 23:27-32 "afflict your souls"
+R: "Atonement" occurs once in the King James New Testament, translating the word for reconciliation. The Old Testament sacrifices covered sin until Christ put it away.
+V: Hebrews 10:4 "not possible"; Hebrews 9:26 "put away sin"
+M: "Christ's death was only an example." He died for our sins.
+M: "Atonement means at-one-ment, so sacrifice is not needed." The English word speaks of being made at one, but Scripture shows it is through blood.
+V: Hebrews 9:22 "without shedding of blood"
+X: Redemption | Atonement deals with sin before God; redemption sets the slave of sin free by paying a price.
+U: Believers differ on the extent of the atonement: for all, or effectually for the elect only. Scripture says He is the propitiation for the sins of the whole world.
+L: theology:109,126; lesson:92,93; event:cross; term:Propitiation, Redemption, Reconciliation, Mercy Seat
+
+@@ term | Eternal Security † | soteriology | John 10:28-29 "they shall never perish"; Romans 8:38-39 "separate us from the love of God"
+S: The truth that one who is truly born again is kept by God and can never be lost.
+E: Christ gives eternal life, and His sheep shall never perish. They are sealed by the Spirit, kept by God's power and interceded for by Christ.
+V: John 6:37-40 "lose nothing"; Ephesians 4:30 "sealed unto the day of redemption"; 1 Peter 1:5 "kept by the power of God"; Hebrews 7:25 "save them to the uttermost"; Philippians 1:6 "will perform it"; John 5:24 "shall not come into condemnation"
+H: The question has been debated since the Reformation; those in the Calvinist line speak of the perseverance of the saints, and Arminians have held that a believer may fall away.
+R: Warnings about losing reward, or about professors who never truly believed, must be kept distinct from the security of the born again.
+V: 1 Corinthians 3:15 "suffer loss"; Matthew 7:23 "never knew you"
+M: "Once saved, I may live as I please." God chastens His children and calls them to holiness.
+V: Hebrews 12:6-8 "chasteneth"; Romans 6:2 "dead to sin"
+U: Many sincere Christians believe salvation can be lost, pointing to passages such as Hebrews 6 and 10. We hold that the promises of Christ settle it.
+V: Hebrews 6:4-9 "better things of you"
+X: Assurance | Security is the fact of being kept; assurance is knowing it.
+L: theology:121,129; lesson:96; comparative:born-again-evangelical; term:Assurance, Sealing, Calvinism, Arminianism
+
+@@ term | Sanctification | soteriology living | 1 Thessalonians 4:3 "your sanctification"; 1 Corinthians 6:11 "ye are sanctified"
+S: Being set apart to God: in standing at salvation, in practice through life, and completely at Christ's coming.
+E: Believers are already sanctified through the offering of Christ. They are also to follow holiness and grow, by the word and the Spirit. The work is completed when they see Him.
+V: Hebrews 10:10 "we are sanctified"; John 17:17 "Sanctify them through thy truth"; 2 Corinthians 3:18 "changed into the same image"; 1 Thessalonians 5:23 "sanctify you wholly"; 1 John 3:2 "we shall be like him"
+W: G38 | 1 Thessalonians 4:3 | sanctification | Holiness, the state of being set apart.
+W: G37 | 1 Corinthians 6:11 | sanctified | To set apart as holy.
+W: H6942 | Genesis 2:3 | sanctified | To set apart, to make holy.
+H: God sanctified the seventh day, the firstborn, the tabernacle and the priests: all were set apart for Him.
+V: Exodus 13:2 "Sanctify unto me all the firstborn"
+R: Israel's sanctifying included washings and ceremonies; the church's is by the Spirit and the word, not by the law of Moses.
+V: Galatians 3:3 "made perfect by the flesh"
+M: "Sanctification is a second experience that removes sin." Those who say they have no sin deceive themselves.
+V: 1 John 1:8 "deceive ourselves"
+X: Justification | Justification declares the sinner righteous once for all; sanctification makes him holy in life.
+L: theology:118,123,127,251; lesson:9,99; term:Justification, Holiness, Glorification
+
+@@ term | Redemption | soteriology | Ephesians 1:7 "redemption through his blood"; 1 Peter 1:18-19 "redeemed"
+S: Deliverance by the payment of a price.
+E: Christ paid the price with His own blood to free us from sin, from the curse of the law and from iniquity. Believers belong to Him. The redemption of the body is still to come.
+V: Galatians 3:13 "redeemed us from the curse"; Titus 2:14 "redeem us from all iniquity"; 1 Corinthians 6:20 "bought with a price"; Romans 8:23 "redemption of our body"; Revelation 5:9 "redeemed us to God"
+W: G629 | Ephesians 1:7 | redemption | A release on payment of a ransom.
+W: G3084 | 1 Peter 1:18 | redeemed | To free by ransom.
+W: H1350 | Ruth 4:4 | redeem | To act as kinsman and buy back.
+H: Slaves could be bought and freed, and in Israel a near kinsman could buy back land or a relative.
+V: Leviticus 25:47-49 "may redeem him"; Exodus 6:6 "redeem you with a stretched out arm"
+R: God redeemed Israel from Egypt as a nation; in Christ He redeems individuals of all nations from sin.
+M: "Redemption was a price paid to Satan." Scripture does not say so; Christ offered Himself to God.
+V: Hebrews 9:14 "offered himself without spot to God"
+X: Atonement | Redemption pictures a slave bought free; atonement, sin covered and removed before God.
+X: Ransom | The ransom is the price; redemption is the deliverance it obtains.
+L: theology:108,124; event:cross; term:Ransom, Atonement, Kinsman Redeemer, Blood of Christ
+
+@@ term | Ransom | soteriology | Mark 10:45 "a ransom for many"; 1 Timothy 2:6 "a ransom for all"
+S: The price paid to set someone free.
+E: Jesus said He came to give His life a ransom for many, and Paul that He gave Himself a ransom for all. No man can by riches redeem his brother; God provided the price.
+V: Psalms 49:7-8 "nor give to God a ransom"; Job 33:24 "I have found a ransom"; Isaiah 35:10 "ransomed of the LORD"
+W: G3083 | Mark 10:45 | ransom | The price of release.
+W: G487 | 1 Timothy 2:6 | ransom | A price given in another's place.
+W: H3724 | Job 33:24 | ransom | A covering, a price for a life.
+H: Ransoms freed captives of war and slaves in the Roman world.
+R: "For many" shows those who benefit by faith; "for all" shows the breadth of the provision.
+M: "The ransom theory means God bargained with the devil." The Bible names no payment to Satan.
+L: theology:124,125; comparative:jehovahs-witnesses; term:Redemption, Substitution
+
+@@ term | Propitiation | soteriology | Romans 3:25 "a propitiation through faith"; 1 John 4:10 "propitiation for our sins"
+S: The sacrifice that satisfies God's righteousness and turns away His wrath against sin.
+E: God Himself set forth Christ as the propitiation, to declare His righteousness. He can now be just and the justifier of the believer. The provision reaches the whole world.
+V: Romans 3:26 "just, and the justifier"; 1 John 2:2 "sins of the whole world"; Hebrews 2:17 "make reconciliation for the sins"; Isaiah 53:11 "shall be satisfied"
+W: G2435 | Romans 3:25 | propitiation | The means of appeasing; the same word is used for the mercy seat in Hebrews 9:5.
+W: G2434 | 1 John 4:10 | propitiation | An atoning sacrifice.
+H: Heathen worshippers tried to win over angry gods with gifts. In Scripture God, moved by love, provides the sacrifice Himself.
+V: Genesis 22:8 "God will provide"
+R: The mercy seat in Israel pictured it: blood came between the holy God and the broken law.
+V: Leviticus 16:15 "upon the mercy seat"; Hebrews 9:5 "shadowing the mercyseat"
+M: "Propitiation means a cruel God forced a kind Son." The Father loved and sent the Son, and the Son gave Himself willingly.
+V: John 10:18 "I lay it down of myself"
+X: Reconciliation | Propitiation is toward God; reconciliation restores the relationship between man and God.
+L: theology:110; term:Mercy Seat, Wrath of God, Atonement
+
+@@ term | Reconciliation | soteriology | 2 Corinthians 5:18-20 "ministry of reconciliation"; Romans 5:10 "reconciled to God"
+S: Removing enmity and restoring peace between God and man.
+E: Sinners were enemies; God reconciled us by the death of His Son. He now sends believers to plead with others to be reconciled. Christ also reconciled Jew and Gentile in one body.
+V: Colossians 1:21-22 "enemies in your mind"; Ephesians 2:16 "reconcile both unto God"; Romans 11:15 "reconciling of the world"
+W: G2643 | 2 Corinthians 5:18 | reconciliation | An exchange from enmity to friendship.
+W: G2644 | Romans 5:10 | reconciled | To change thoroughly, to reconcile.
+H: The word was used for making peace between estranged people, including husband and wife.
+V: 1 Corinthians 7:11 "be reconciled to her husband"
+R: God has provided reconciliation; each person must receive it by faith.
+V: 2 Corinthians 5:20 "be ye reconciled"
+M: "God needed to change from hating to loving." God is not the one who moved; man was alienated, and love sent the Son.
+L: theology:111; term:Propitiation, Atonement
+
+@@ term | Remission of Sins | soteriology | Matthew 26:28 "remission of sins"; Acts 10:43 "shall receive remission of sins"
+S: The sending away of sins: full pardon.
+E: Through Christ's name whoever believes receives remission. His blood was shed for it, and where it is given there is no more offering for sin.
+V: Luke 24:47 "remission of sins"; Hebrews 9:22 "without shedding of blood is no remission"; Hebrews 10:18 "no more offering"; Romans 3:25 "remission of sins that are past"
+W: G859 | Matthew 26:28 | remission | Release, dismissal, pardon.
+H: The same Greek word was used of releasing prisoners and cancelling debts.
+V: Luke 4:18 "deliverance to the captives"
+R: Acts 2:38 was preached to Israel at Pentecost; Acts 10:43 shows remission received on believing, before Cornelius was baptized.
+V: Acts 2:38 "for the remission of sins"; Acts 10:44-48 "Can any man forbid water"
+M: "Water baptism washes away sins." Cornelius and his household received the Spirit before baptism.
+U: Some churches read Acts 2:38 as making baptism a condition of forgiveness. We understand salvation to be by faith, with baptism following.
+L: theology:119; lesson:74,26; term:Forgiveness, Baptism, Baptismal Regeneration
+
+@@ term | Forgiveness | soteriology living | Ephesians 4:32 "forgiving one another"; Psalms 103:12 "removed our transgressions"
+S: Releasing an offender from the debt of his wrong.
+E: God forgives all trespasses of those in Christ and removes them as far as the east is from the west. His children confess daily sins, and forgive one another as they have been forgiven.
+V: Colossians 1:14 "forgiveness of sins"; 1 John 1:9 "to forgive us"; Matthew 18:21-22 "seventy times seven"; Micah 7:18-19 "depths of the sea"; Luke 23:34 "Father, forgive them"
+W: H5545 | Psalms 103:3 | forgiveth | To pardon; used only of God.
+W: G863 | 1 John 1:9 | forgive | To send away, to remit.
+W: G5483 | Ephesians 4:32 | forgiving | To forgive freely, to show grace.
+H: In Jesus' parable a servant forgiven an impossible debt would not forgive a small one.
+V: Matthew 18:23-35 "ten thousand talents"
+R: Distinguish judicial forgiveness, once for all in Christ, from the Father's daily restoring of fellowship.
+M: "Forgiving means saying the wrong did not matter." It admits the wrong and releases the debt.
+M: "Forgiveness always removes every consequence." David was forgiven, yet the sword did not depart from his house.
+V: 2 Samuel 12:10-13 "hath put away thy sin"
+L: theology:119,122; term:Remission of Sins, Justification
+
+@@ term | Imputation † | soteriology | Romans 4:6-8 "imputeth righteousness"; 2 Corinthians 5:21 "to be sin for us"
+S: Counting something to a person's account.
+E: Scripture speaks of three countings: Adam's sin brought condemnation upon his race; our sins were laid on Christ; and His righteousness is counted to the believer.
+V: Romans 5:18-19 "righteousness of one"; Isaiah 53:6 "laid on him"; Romans 4:3 "counted unto him for righteousness"; Romans 4:22-24 "imputed to him"; Philemon 1:18 "put that on mine account"
+W: G3049 | Romans 4:8 | impute | To reckon, to put to account.
+W: H2803 | Psalms 32:2 | imputeth | To think, to reckon.
+H: The word comes from bookkeeping.
+R: David, under the law, spoke of the blessedness of the man to whom God does not impute sin.
+V: Psalms 32:1-2 "imputeth not iniquity"
+M: "Imputed righteousness means God pretends." He judges justly on the ground of Christ's death and our union with Him.
+V: Romans 3:26 "that he might be just"
+M: "Christ became personally sinful." He knew no sin; our sin was laid to His account.
+L: theology:115; term:Justification, Original Sin, Righteousness
+
+@@ term | Regeneration | soteriology pneumatology | Titus 3:5 "washing of regeneration"; John 3:3 "born again"
+S: The new birth: God's giving of new life to one who was dead in sins.
+E: Jesus said a man must be born again to see the kingdom of God. It is the work of the Spirit, through the word, in those who receive Christ. The result is a new creature.
+V: John 3:5-7 "born of the Spirit"; John 1:12-13 "born, not of blood"; 1 Peter 1:23 "born again, not of corruptible seed"; 2 Corinthians 5:17 "new creature"; 1 John 5:1 "is born of God"; James 1:18 "begat he us"
+W: G3824 | Titus 3:5 | regeneration | A being born again; a new beginning.
+H: Jesus uses the word once for the renewal of the world in His kingdom. Nicodemus, a teacher of Israel, was expected to know of a new heart from the prophets.
+V: Matthew 19:28 "in the regeneration"; Ezekiel 36:25-27 "new spirit"; John 3:10 "Art thou a master of Israel"
+R: The new birth is personal and by faith; it is not inherited from believing parents.
+M: "Baptism causes the new birth." The word of truth and faith are named as the means; baptism testifies to it.
+V: 1 Corinthians 4:15 "begotten you through the gospel"
+M: "A better life is the same as a new life." Improvement is not birth.
+X: Reformation | Reformation changes habits from without; regeneration gives new life from God.
+X: Conversion | Conversion is the sinner's turning; regeneration is God's quickening. They come together.
+L: theology:113; lesson:6; comparative:born-again-evangelical; term:Reformation, Conversion, Adoption, Baptismal Regeneration
+
+@@ term | Reformation | soteriology | Hebrews 9:10 "until the time of reformation"; Luke 11:24-26 "swept and garnished"
+S: Amending one's ways or setting things in order; not the same as being born again.
+E: A person may give up bad habits and remain lost. Jesus told of a house swept and empty that became worse than before. Only the new birth changes the heart.
+V: John 3:3 "Except a man be born again"; Matthew 23:25-28 "clean the outside"; Galatians 6:15 "but a new creature"
+W: G1357 | Hebrews 9:10 | reformation | A setting right; used of the new order in Christ.
+H: In history "the Reformation" means the movement of the 1500s, associated with Luther and others, that challenged the doctrines and abuses of the Roman church.
+V: 2 Kings 18:4-6 "removed the high places"
+R: Hebrews uses the word for the change from Israel's ceremonies to Christ's finished work, not for self-improvement.
+M: "If I turn over a new leaf, God will accept me." Sin already done still needs the blood of Christ.
+V: Isaiah 64:6 "filthy rags"
+X: Regeneration | Reformation is what a person does to himself; regeneration is what God does in him.
+L: theology:113; event:luther; term:Regeneration, Repentance, Good Works
+
+@@ term | Conversion | soteriology | Acts 3:19 "Repent ye therefore, and be converted"; Matthew 18:3 "Except ye be converted"
+S: Turning from one's own way to God.
+E: Conversion includes repentance and faith: turning from idols to serve the living God. Peter, already a believer, was told of being converted after his fall, meaning turned back.
+V: 1 Thessalonians 1:9 "turned to God from idols"; Psalms 19:7 "converting the soul"; Luke 22:32 "when thou art converted"; James 5:19-20 "convert him"; Acts 26:18 "turn them from darkness to light"
+W: G1994 | Acts 3:19 | converted | To turn back, to turn about.
+W: H7725 | Psalms 19:7 | converting | To turn back, to restore.
+H: The book of Acts tells of many conversions: a treasurer of Ethiopia, a Pharisee on the road, a Roman officer and a jailer.
+V: Acts 8:35-37 "preached unto him Jesus"; Acts 9:3-6 "Lord, what wilt thou"
+R: Israel's future national turning is also foretold.
+V: Romans 11:26 "turn away ungodliness from Jacob"
+M: "Joining a religion is conversion." Turning must be to God through Christ.
+M: "Every conversion must be sudden and dramatic." Lydia's heart was opened as she listened.
+V: Acts 16:14 "heart the Lord opened"
+L: theology:106; term:Repentance, Faith, Regeneration
+
+@@ term | Adoption | soteriology | Romans 8:15 "Spirit of adoption"; Galatians 4:4-5 "adoption of sons"
+S: God's placing of believers as sons with full family standing and inheritance.
+E: God predestinated believers to the adoption of children. They cry "Abba, Father", are heirs of God and joint-heirs with Christ. The adoption will be shown openly at the redemption of the body.
+V: Ephesians 1:5 "adoption of children"; Romans 8:16-17 "joint-heirs with Christ"; Romans 8:23 "adoption, to wit"; Galatians 4:7 "no more a servant, but a son"
+W: G5206 | Romans 8:15 | adoption | The placing of a son.
+H: Roman law let a man adopt a son who then had full rights as his heir and was freed from former obligations.
+R: Paul also says the adoption pertains to Israel as God's nation.
+V: Romans 9:4 "to whom pertaineth the adoption"; Exodus 4:22 "my son, even my firstborn"
+M: "All people are already God's adopted children." Sonship of this kind comes by receiving Christ.
+V: John 1:12 "as many as received him"
+X: Regeneration | Regeneration makes one a child by birth; adoption gives the standing of a grown son and heir.
+L: theology:114; term:Regeneration, God the Father, Glorification
+
+@@ term | Election | soteriology | 1 Peter 1:2 "Elect according to the foreknowledge"; Ephesians 1:4 "chosen us in him"
+S: God's choosing, for His own purpose and grace.
+E: God chose Abraham's seed, chose apostles, and has chosen believers in Christ. Election is according to foreknowledge and unto holiness and service. The gospel is still to be offered to all.
+V: Romans 9:11 "purpose of God according to election"; 1 Thessalonians 1:4 "your election of God"; 2 Peter 1:10 "calling and election sure"; Deuteronomy 7:6 "chosen thee"; John 15:16 "ordained you"; Revelation 22:17 "whosoever will"
+W: G1589 | 1 Thessalonians 1:4 | election | A choosing out.
+W: G1588 | 1 Peter 1:2 | Elect | Chosen.
+W: H977 | Deuteronomy 7:6 | chosen | To choose.
+H: Israel's election was an act of love, not a reward for greatness.
+V: Deuteronomy 7:7-8 "because the LORD loved you"
+R: In Romans 9 to 11 Paul deals chiefly with God's dealings with Israel and the Gentiles. Keep national election and personal salvation distinct.
+V: Romans 11:28 "beloved for the fathers' sakes"
+M: "Election means some who want to come are turned away." Whoever comes to Christ is not cast out.
+V: John 6:37 "no wise cast out"
+U: Calvinists hold that God chose individuals to salvation without condition; others, that the choice is in Christ and according to foreseen faith or is chiefly corporate. Scripture teaches both God's choice and man's duty to believe.
+L: theology:116; lesson:112,113; term:Predestination, Foreknowledge, Calvinism, Remnant
+
+@@ term | Predestination † | soteriology | Romans 8:29-30 "did predestinate"; Ephesians 1:5 "predestinated us"
+S: God's determining beforehand what He will do for His own.
+E: In the King James Bible the verb is used of what believers are destined for: to be conformed to the image of Christ and to the adoption of children. God's counsel also determined the cross.
+V: Ephesians 1:11 "being predestinated"; Acts 4:28 "determined before"; 1 Corinthians 2:7 "ordained before the world"
+W: G4309 | Romans 8:29 | predestinate | To mark out beforehand.
+H: Augustine, and later Calvin, developed doctrines of predestination that have been widely debated.
+R: Read each passage for what is predestined. The Bible never says that God predestines a person to sin.
+V: James 1:13 "neither tempteth he any man"
+M: "Predestination makes preaching and prayer useless." God saves through preaching and tells us to pray.
+V: 1 Corinthians 1:21 "foolishness of preaching"; Romans 10:1 "my heart's desire and prayer"
+U: Some teach double predestination, to life and to death. We do not find that the Bible teaches that God predestines anyone to be lost.
+V: 1 Timothy 2:4 "will have all men to be saved"
+L: theology:116; lesson:114; term:Election, Foreknowledge, Calvinism
+
+@@ term | Foreknowledge | soteriology theology | Acts 2:23 "foreknowledge of God"; 1 Peter 1:2 "foreknowledge of God the Father"
+S: God's knowing beforehand.
+E: God knows all before it happens. The death of Christ was by His determinate counsel and foreknowledge, and believers are elect according to it.
+V: Romans 8:29 "whom he did foreknow"; Romans 11:2 "people which he foreknew"; 1 Peter 1:20 "foreordained before the foundation"; Isaiah 46:10 "declaring the end"
+W: G4268 | Acts 2:23 | foreknowledge | Knowledge beforehand.
+W: G4267 | Romans 8:29 | foreknow | To know beforehand.
+H: Prophecy shows God declaring events long before they came.
+R: God's foreknowledge does not remove human responsibility: those who crucified Christ did so with wicked hands.
+M: "God only foresees; He does not act." The same verse speaks of His determinate counsel.
+U: Some understand "foreknow" as "love beforehand"; others as simple prior knowledge.
+X: Predestination | Foreknowledge is knowing beforehand; predestination is determining beforehand.
+L: theology:116; term:Omniscience, Election, Predestination
+
+@@ term | Calling | soteriology living | Romans 8:30 "them he also called"; 2 Timothy 1:9 "called us with an holy calling"
+S: God's summons to salvation and to a holy life and service.
+E: God calls sinners by the gospel. Believers are the called, and are to walk worthy of their calling. God also calls people to particular work.
+V: 2 Thessalonians 2:14 "called you by our gospel"; Ephesians 4:1 "vocation wherewith ye are called"; Matthew 22:14 "many are called"; Acts 13:2 "called them"; 1 Corinthians 1:26 "ye see your calling"
+W: G2821 | 1 Corinthians 1:26 | calling | An invitation, a summons.
+W: G2564 | Romans 8:30 | called | To call, to invite.
+H: Jesus' parable of the marriage feast pictures a wide invitation that many refuse.
+V: Matthew 22:3 "would not come"
+R: The gifts and calling of God toward Israel are without repentance.
+V: Romans 11:29 "without repentance"
+M: "Only preachers have a calling." Every believer is called to be holy and to serve.
+U: Some distinguish a general call to all from an effectual call to the elect.
+L: theology:117; term:Election, Gospel, Missions
+
+@@ term | Glorification † | soteriology eschatology | Romans 8:30 "them he also glorified"; Philippians 3:20-21 "his glorious body"
+S: The last step of salvation, when believers receive glorified bodies and are made like Christ.
+E: Those whom God justified He also glorified; it is so certain that it is spoken as done. At Christ's coming the dead are raised incorruptible and the living are changed.
+V: 1 Corinthians 15:51-54 "we shall all be changed"; Colossians 3:4 "appear with him in glory"; 1 John 3:2 "we shall be like him"; Romans 8:18 "glory which shall be revealed"
+W: G1392 | Romans 8:30 | glorified | To give glory to.
+H: Daniel foretold that the wise would shine as the brightness of the firmament.
+V: Daniel 12:3 "shine as the brightness"
+R: It takes place for the church at the resurrection and rapture, not at death.
+V: 1 Thessalonians 4:16-17 "caught up together"
+M: "Christians become gods." They are made like Christ in character and body, never equal to God.
+V: Isaiah 43:10 "neither shall there be after me"
+L: theology:120,215,216; term:Resurrection, Rapture, Eternal State
+
+@@ term | Eternal Life | soteriology eschatology | John 17:3 "life eternal"; 1 John 5:11-13 "ye have eternal life"
+S: The life God gives through His Son, which begins at salvation and never ends.
+E: It is a gift, not a wage. It is in the Son; he who has the Son has life. It is knowing God, and it is present now as well as future.
+V: Romans 6:23 "gift of God is eternal life"; John 3:36 "hath everlasting life"; John 5:24 "passed from death unto life"; John 10:28 "I give unto them eternal life"; Titus 1:2 "In hope of eternal life"
+W: G2222 | John 17:3 | life | Life.
+W: G166 | John 17:3 | eternal | Without end.
+H: The rich young ruler asked what he must do to inherit eternal life; Jesus showed him his need.
+V: Mark 10:17 "inherit eternal life"
+R: Believers may know they have it. It is not the same as merely existing for ever, since the lost also continue.
+V: Matthew 25:46 "everlasting punishment"
+M: "Eternal life starts only after death." He that hath the Son hath life.
+M: "Life that is eternal can end if I sin." A life that ends is not eternal.
+L: theology:129; lesson:96; term:Eternal Security, Assurance, Salvation
+
+@@ term | Assurance | soteriology living | 1 John 5:13 "that ye may know"; Hebrews 10:22 "full assurance of faith"
+S: A settled confidence that one is saved, resting on God's word.
+E: John wrote so that believers may know they have eternal life. The ground is Christ's promise; the Spirit bears witness, and a changed life gives evidence.
+V: Romans 8:16 "beareth witness with our spirit"; 1 John 3:14 "we love the brethren"; 2 Timothy 1:12 "I know whom I have believed"; John 5:24 "Verily, verily"
+W: G4136 | Hebrews 10:22 | assurance | Full confidence.
+W: H983 | Isaiah 32:17 | assurance | Safety, security.
+H: Some teach that no one can know in this life whether he will be saved; the Council of Trent said so except by special revelation.
+R: Rest on what Christ has done, not on changing feelings.
+M: "It is pride to say I know I am saved." It is faith in what God said.
+V: 1 John 5:10 "made him a liar"
+M: "Doubts prove I am lost." Believers may doubt; take them back to the promises.
+V: Matthew 14:31 "wherefore didst thou doubt"
+X: Eternal Security | Security is God's keeping; assurance is the believer's confidence in it.
+L: theology:122; lesson:96; term:Eternal Security, Faith
+
+@@ term | Good Works | soteriology living | Ephesians 2:10 "created in Christ Jesus unto good works"; Titus 3:8 "careful to maintain good works"
+S: Deeds done in obedience to God, the fruit of salvation and never its price.
+E: We are not saved by works, but we are saved for them. They glorify the Father, help others, adorn doctrine and will be rewarded.
+V: Ephesians 2:9 "Not of works"; Titus 3:5 "Not by works of righteousness"; Matthew 5:16 "see your good works"; James 2:14-18 "my faith by my works"; 1 Corinthians 3:14 "receive a reward"
+W: G2041 | Ephesians 2:10 | works | Deeds.
+W: G18 | Ephesians 2:10 | good | Good, useful.
+H: Jewish piety stressed almsgiving, prayer and fasting; Jesus required that they be done sincerely.
+V: Matthew 6:1-4 "seen of them"
+R: Paul speaks of works as a ground of justification before God (excluded); James, of works as the proof of faith before people.
+M: "My good works outweigh my sins." The law knows no such balance.
+V: Galatians 3:10 "continueth not in all things"
+M: "Works do not matter at all." Faith without works is dead.
+L: theology:127,243; term:Faith, Rewards and Crowns, Justification
+
+@@ term | Substitution † | soteriology christology | 1 Peter 3:18 "the just for the unjust"; Isaiah 53:5-6 "wounded for our transgressions"
+S: Christ dying in the place of sinners.
+E: He bore our sins in His own body, was made sin for us and tasted death for every man. The ram offered instead of Isaac and the sacrifices of the law pictured it.
+V: Genesis 22:13 "in the stead of his son"; 2 Corinthians 5:21 "to be sin for us"; 1 Peter 2:24 "bare our sins"; Hebrews 2:9 "taste death for every man"; Romans 5:6-8 "died for the ungodly"; Galatians 3:13 "made a curse for us"
+H: On the Day of Atonement one goat was slain and another carried the sins away.
+V: Leviticus 16:21-22 "upon him all their iniquities"
+R: The benefit is received by faith; substitution does not mean all are saved whether they believe or not.
+M: "It is unjust for the innocent to die for the guilty." He is God the Son, who gave Himself willingly.
+V: John 10:17-18 "No man taketh it from me"
+L: theology:125; lesson:92,93; term:Atonement, Ransom, Lamb of God

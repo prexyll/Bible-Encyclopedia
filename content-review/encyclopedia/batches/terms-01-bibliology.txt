@@ -1,0 +1,296 @@
+@@ term | Scripture | bibliology | 2 Timothy 3:16 "All scripture"; John 5:39 "scriptures"
+S: The writings God gave by inspiration; the Bible.
+E: "Scripture" means a writing. In the Bible it is used for the sacred writings that carry God's own authority. Jesus said the scripture cannot be broken, and He answered the devil and His critics from what was written.
+V: John 10:35 "cannot be broken"; Matthew 4:4 "It is written"; Matthew 22:29 "not knowing the scriptures"
+E: Peter counts Paul's letters with "the other scriptures", and Paul quotes Luke's Gospel as scripture beside the law of Moses.
+V: 2 Peter 3:15-16 "other scriptures"; 1 Timothy 5:18 "the labourer is worthy"
+W: G1124 | 2 Timothy 3:16 | scripture | A writing. The New Testament uses it of the sacred writings.
+H: The Jews of Jesus' day had the Old Testament in scrolls, read aloud in the synagogue every sabbath.
+V: Luke 4:16-21 "to read"; Acts 13:15 "law and the prophets"
+R: All Scripture is profitable for us, but not all of it is addressed to us. Ask who is speaking and to whom before applying a command.
+V: 2 Timothy 2:15 "rightly dividing"; Romans 15:4 "for our learning"
+M: "Scripture means only the Old Testament." New Testament writings are also called scripture.
+M: "Church teaching stands equal with Scripture." Jesus rebuked traditions that set aside God's word.
+V: Mark 7:9-13 "your tradition"
+L: theology:3,4,10; lesson:1; term:Inspiration, Canon, Word of God
+
+@@ term | Revelation | bibliology theology | Deuteronomy 29:29 "revealed"; Galatians 1:11-12
+S: God making known what man could not discover for himself.
+E: God shows Himself in creation and conscience so that people are without excuse. He has also spoken in words, through prophets, apostles and above all in His Son.
+V: Romans 1:19-20 "clearly seen"; Psalms 19:1 "declare the glory"; Romans 2:14-15 "conscience"; Hebrews 1:1-2 "spoken unto us by his Son"
+E: The first kind is often called general revelation and the second special revelation. These are teaching names, not Bible phrases. Creation tells that God is; it does not tell the gospel.
+V: Romans 10:14-17 "hearing by the word of God"
+W: G602 | Galatians 1:12 | revelation | An uncovering, a taking away of the veil.
+W: H1540 | Deuteronomy 29:29 | revealed | To uncover, to make known.
+H: The last book of the Bible is called the Revelation because it uncovers Jesus Christ and the things to come.
+V: Revelation 1:1 "Revelation of Jesus Christ"
+R: Revelation was given step by step. Some truths, such as Jews and Gentiles in one body, were not made known in earlier ages.
+V: Ephesians 3:4-6 "not made known"; Colossians 1:25-26 "hid from ages"
+M: "Every new feeling or dream is a revelation from God." Scripture warns us to try the spirits and not to add to God's words.
+V: 1 John 4:1 "try the spirits"; Proverbs 30:5-6 "Add thou not"
+X: Inspiration | Revelation is what God makes known; inspiration is how it was written down without error.
+X: Illumination | Revelation gives new truth; illumination helps a person understand truth already given.
+L: theology:2; term:Inspiration, Illumination, Mystery
+
+@@ term | Illumination † | bibliology pneumatology | 1 Corinthians 2:12 "freely given to us of God"; Ephesians 1:17-18 "enlightened"
+S: The Holy Spirit's work of helping a person understand what God has revealed.
+E: The natural man does not receive the things of the Spirit of God. The Spirit opens the understanding so that the believer sees the meaning and value of Scripture. He uses study and teaching; He does not replace them.
+V: 1 Corinthians 2:14 "natural man"; Luke 24:45 "opened he their understanding"; Psalms 119:18 "Open thou mine eyes"; John 16:13 "guide you into all truth"
+W: G5461 | Ephesians 1:18 | enlightened | To give light, to make to see.
+W: G1272 | Luke 24:45 | opened | To open thoroughly.
+H: Reformation preachers often prayed for the Spirit's help before expounding the Bible, holding that the same Spirit who gave the word helps us understand it.
+R: The Spirit's help today is understanding of the written word, not new doctrine beside it.
+V: Acts 17:11 "searched the scriptures"
+M: "If the Spirit teaches me, I need no teacher." God also gave teachers to the church.
+V: Ephesians 4:11-12 "teachers"; Acts 8:30-31 "except some man should guide me"
+X: Inspiration | Inspiration was given to the writers of Scripture; illumination is given to its readers.
+L: theology:11; lesson:102; term:Inspiration, Revelation, Holy Spirit
+
+@@ term | Inerrancy † | bibliology | John 17:17 "thy word is truth"; Psalms 12:6 "pure words"
+S: The truth that the Scriptures, as God gave them, are without error in all they affirm.
+E: God cannot lie, and the Scriptures are His breathed-out words. Therefore what they affirm is true, in matters of faith and also where they speak of history. Jesus treated Adam, Noah and Jonah as real history.
+V: Titus 1:2 "cannot lie"; Proverbs 30:5 "Every word of God is pure"; Matthew 19:4-5 "made them male and female"; Matthew 24:37-39 "days of Noe"; Matthew 12:40 "Jonas"
+E: The Bible reports lies and wrong advice truthfully without approving them. Job's friends and the serpent are quoted, not endorsed.
+V: Genesis 3:4 "Ye shall not surely die"; Job 42:7 "ye have not spoken of me"
+H: The word "inerrancy" became common in the debates of the nineteenth and twentieth centuries, when many theological schools denied that the Bible is wholly true. The Chicago Statement on Biblical Inerrancy was issued in 1978.
+R: Read each passage according to its plain sense: history as history, poetry as poetry, and figures of speech as figures.
+V: Psalms 98:8 "clap their hands"
+M: "Inerrancy means every sentence in the Bible is good advice." Some sentences record what sinners said.
+M: "A figure of speech is an error." Ordinary language such as sunrise is not a mistake.
+V: Ecclesiastes 1:5 "sun also ariseth"
+U: Bible-believing teachers differ on whether to speak of inerrancy only of the original writings, or also of the preserved text and the King James Bible. All agree that the Scriptures are true.
+X: Infallibility | Inerrancy says Scripture contains no error; infallibility says it cannot fail or mislead.
+L: theology:5; lesson:1; term:Infallibility, Inspiration, Preservation
+
+@@ term | Infallibility † | bibliology | John 10:35 "scripture cannot be broken"; Isaiah 55:11 "not return unto me void"
+S: The truth that God's word cannot fail; it will never mislead and will always be fulfilled.
+E: Every promise and prophecy of God stands. Heaven and earth shall pass away, but Christ's words shall not. Joshua testified that not one good thing failed of all that the LORD had spoken.
+V: Matthew 24:35 "shall not pass away"; Joshua 21:45 "failed not ought"; 1 Kings 8:56 "hath not failed one word"; Matthew 5:18 "till all be fulfilled"
+H: In 1870 the First Vatican Council declared the pope infallible when he formally defines doctrine. That is a claim about a man, not about Scripture, and Bible-believing Christians reject it.
+R: Infallibility belongs to what God has spoken. It does not make every human explanation of His word infallible.
+V: Acts 17:11 "searched the scriptures"; Romans 3:4 "let God be true"
+M: "Because a preacher quotes the Bible, his view cannot be wrong." Test all teaching by the Scriptures.
+V: 1 Thessalonians 5:21 "Prove all things"
+X: Inerrancy | Infallibility stresses that Scripture cannot fail; inerrancy stresses that it has no error.
+L: theology:5; event:vatican1; term:Inerrancy, Preservation
+
+@@ term | Preservation † | bibliology | Psalms 12:6-7 "preserve them"; Matthew 24:35 "my words shall not pass away"
+S: God's care in keeping His words so that they are not lost.
+E: God promised that His word would stand for ever. He used faithful people to copy, guard and pass it on: the Levites kept the book of the law, and the Jews were trusted with the oracles of God.
+V: Isaiah 40:8 "stand for ever"; 1 Peter 1:23-25 "endureth for ever"; Deuteronomy 31:24-26 "book of the law"; Romans 3:2 "oracles of God"
+E: When a king burned the scroll of Jeremiah, God had it written again, with more words added.
+V: Jeremiah 36:23 "cast it into the fire"; Jeremiah 36:32 "were added"
+H: Scripture was copied by hand for many centuries, and printed after about 1455. Thousands of Hebrew and Greek manuscripts and early translations survive. The Dead Sea Scrolls, found from 1947, include Old Testament copies about a thousand years older than those known before.
+R: The promise is that God's words will not perish. The Bible does not name one manuscript or printing as the means, so state conclusions about particular texts as conclusions.
+M: "Preservation means no copyist ever made a mistake." Surviving copies do differ in places.
+U: Believers differ on how God preserved the text: in the traditional Hebrew and Greek texts behind the King James Bible, or across the whole body of manuscripts. Some read "them" in Psalm 12:7 of the poor of verse 5 rather than the words of verse 6.
+V: Psalms 12:5 "oppression of the poor"
+L: theology:6; lesson:79,80; event:scrolls; term:Textus Receptus, Masoretic Text, Inspiration
+
+@@ term | Canon † | bibliology | Luke 24:44 "law of Moses"; Romans 3:2 "oracles of God"
+S: The list of books that are truly Scripture: the 66 books of the Bible.
+E: A canon is a measuring rule. The word is used for the books that belong to Scripture. God gave the books; His people recognised them and did not make them Scripture by voting.
+V: 1 Thessalonians 2:13 "as the word of men"; 2 Peter 3:15-16 "other scriptures"
+E: Jesus spoke of the law of Moses, the prophets and the psalms, the three parts of the Hebrew Scriptures, and spoke of the blood from Abel to Zacharias, from the first book to the last in the Hebrew order.
+V: Luke 11:51 "blood of Abel"
+W: G2583 | Galatians 6:16 | rule | A measuring rod or standard. From it comes the English word "canon".
+H: The Hebrew Bible counts the same writings as our 39 Old Testament books in a different order. Athanasius listed our 27 New Testament books in AD 367, and councils at Hippo (393) and Carthage (397) named them.
+R: The canon is closed with the apostles' writings. Claims of new scripture must be rejected.
+V: Jude 1:3 "once delivered"; Revelation 22:18-19 "add unto these things"
+M: "A council created the Bible." The books were read and received long before the councils listed them.
+M: "The warning of Revelation 22 alone proves the canon." It speaks first of that book; the wider argument is that the apostolic foundation has been laid.
+V: Ephesians 2:20 "foundation of the apostles"
+X: Apocrypha | The Apocrypha are Jewish books outside the Hebrew canon.
+L: theology:7,8; event:athanasius; event:hippo; event:carthage; term:Scripture, Apocrypha
+
+@@ term | Authority of Scripture † | bibliology | Matthew 4:4 "every word"; 2 Timothy 3:16-17 "profitable"
+S: The right of the Scriptures, as God's word, to be believed and obeyed.
+E: Scripture has authority because God speaks in it. Jesus settled questions with "It is written", and the Bereans tested even an apostle's preaching by it.
+V: Matthew 4:7 "written again"; Matthew 21:42 "Did ye never read"; Acts 17:11 "searched the scriptures"; Isaiah 8:20 "To the law and to the testimony"
+E: Jesus taught with authority, and His words will judge those who reject them.
+V: Matthew 7:28-29 "as one having authority"; John 12:48 "shall judge him"
+H: The Reformers said "sola scriptura", Scripture alone, meaning that it is the final rule above popes and councils. Anabaptists and Baptists have also held the Bible to be the only rule of faith and practice.
+R: Its authority covers every part, while each command must be applied to those it was given to. Believers today are not under the dietary and sacrificial law of Israel.
+V: Romans 6:14 "not under the law"; Colossians 2:16-17 "in meat, or in drink"
+M: "Sola scriptura means we learn nothing from teachers or history." It means they are all judged by Scripture.
+X: Sufficiency of Scripture | Authority says Scripture must be obeyed; sufficiency says it gives all we need for faith and life.
+L: theology:4; lesson:1; event:trent; term:Scripture, Sufficiency of Scripture, Inspiration
+
+@@ term | Sufficiency of Scripture † | bibliology living | 2 Timothy 3:15-17 "throughly furnished"; 2 Peter 1:3 "all things that pertain unto life and godliness"
+S: The truth that Scripture gives all that is needed to know salvation and to live for God.
+E: The holy scriptures are able to make one wise unto salvation and to furnish the man of God for every good work. No later book or vision is needed to complete them.
+V: Psalms 19:7-9 "law of the LORD is perfect"; Psalms 119:105 "lamp unto my feet"; Galatians 1:8-9 "any other gospel"
+H: The question was central at the Reformation, when tradition was set beside Scripture as a second source of doctrine. The Council of Trent in 1546 received unwritten traditions with equal reverence.
+R: Sufficiency does not mean the Bible teaches every subject, such as medicine or engineering. It is complete for its purpose: salvation, doctrine and godly living.
+V: Deuteronomy 29:29 "secret things"; John 20:30-31 "not written in this book"
+M: "The Bible is enough, so prayer and the church are unnecessary." Scripture itself commands both.
+V: Hebrews 10:25 "assembling of ourselves"
+X: Authority of Scripture | Authority is the right to rule; sufficiency is the fullness of what it gives.
+L: theology:10; term:Authority of Scripture, Scripture
+
+@@ term | Word of God | bibliology christology | Hebrews 4:12 "word of God is quick"; John 1:1 "the Word was God"
+S: What God says; used of His spoken and written message, and as a title of Jesus Christ.
+E: God created by His word, spoke by the prophets, and gave His word in writing. His word is powerful, searches the heart and gives new birth.
+V: Psalms 33:6 "By the word of the LORD"; 1 Peter 1:23 "born again"; Ephesians 6:17 "sword of the Spirit"; Mark 7:13 "Making the word of God of none effect"
+E: Jesus Christ is called the Word, who was with God, was God, and was made flesh.
+V: John 1:14 "Word was made flesh"; Revelation 19:13 "called The Word of God"
+W: G3056 | Hebrews 4:12 | word | A word, saying or message; used of the Son in John 1.
+W: G4487 | 1 Peter 1:25 | word | A spoken word or saying.
+W: H1697 | Psalms 33:4 | word | A word, matter or thing spoken.
+H: Greek philosophers used "logos" for reason or order in the world. John uses the word of a Person who became man, which they had not taught.
+R: Keep the two uses clear: the written word tells of the living Word. Worship belongs to the Person, not to the book.
+V: John 5:39-40 "testify of me"
+M: "The Bible only contains the word of God." Scripture calls the writings themselves God-given.
+V: 2 Timothy 3:16 "inspiration of God"
+L: theology:3; term:Scripture, The Word (Logos), Inspiration
+
+@@ term | Testament | bibliology covenants | Hebrews 9:15-17 "new testament"; Matthew 26:28 "new testament"
+S: A covenant or will; also the name of the two main parts of the Bible.
+E: Jesus called His blood "the blood of the new testament". Hebrews explains that a testament takes effect through the death of the one who made it, and that Christ is the mediator of the new testament.
+V: 1 Corinthians 11:25 "new testament in my blood"; 2 Corinthians 3:6 "ministers of the new testament"
+E: Paul speaks of the reading of the "old testament", meaning the covenant given through Moses.
+V: 2 Corinthians 3:14 "old testament"
+W: G1242 | Hebrews 9:16 | testament | A covenant, arrangement or will.
+H: The English titles Old and New Testament come through Latin "testamentum". Christian writers were using them for the two collections of books by about AD 200.
+R: The Old Testament books are Scripture for our learning, but the church is not under the old covenant made with Israel at Sinai.
+V: Hebrews 8:13 "made the first old"; Romans 15:4 "for our learning"
+M: "The New Testament begins at Matthew 1, so all in the Gospels is church doctrine." The new testament took effect at Christ's death; much of His earthly ministry was under the law.
+V: Galatians 4:4 "made under the law"; Hebrews 9:17 "after men are dead"
+X: Covenant | "Testament" and "covenant" translate the same Greek word; "testament" brings out the idea of a will.
+L: theology:235; term:Covenant, New Covenant
+
+@@ term | Law and Prophets | bibliology interpretation | Matthew 5:17 "the law, or the prophets"; Romans 3:21 "witnessed by the law and the prophets"
+S: A Bible name for the Old Testament Scriptures.
+E: The law is the five books of Moses; the prophets include the historical books from Joshua and the writing prophets. Jesus came to fulfil them, and after His resurrection He showed from them the things concerning Himself.
+V: Matthew 7:12 "law and the prophets"; Luke 24:27 "beginning at Moses"; Luke 16:16 "until John"; Acts 24:14 "written in the law and in the prophets"
+W: G3551 | Matthew 7:12 | law | Law; often the law of Moses.
+W: G4396 | Matthew 7:12 | prophets | One who speaks for God.
+H: The Hebrew Bible is often called the Tanakh from the first letters of its three parts: Torah (law), Nevi'im (prophets) and Ketuvim (writings).
+R: These Scriptures look forward to Christ and to a kingdom promised to Israel. Some promises are fulfilled; others wait for His return.
+V: Acts 3:20-21 "restitution of all things"
+M: "Christ abolished the Old Testament." He said He came not to destroy but to fulfil.
+L: theology:39; term:Scripture, Law, Testament
+
+@@ term | Gospel | bibliology soteriology | 1 Corinthians 15:1-4 "died for our sins"; Romans 1:16 "power of God unto salvation"
+S: The good news that Christ died for our sins, was buried and rose again.
+E: The word means good tidings. Paul declares what the gospel is: the death of Christ for our sins, His burial and His resurrection, according to the scriptures. It is received by faith.
+V: Mark 1:15 "believe the gospel"; Acts 20:24 "gospel of the grace of God"; Ephesians 1:13 "gospel of your salvation"
+E: The first four New Testament books are called Gospels because they record the life, death and resurrection of Jesus.
+V: Mark 1:1 "beginning of the gospel"
+W: G2098 | 1 Corinthians 15:1 | gospel | Good news, a joyful message.
+W: G2097 | 1 Corinthians 15:1 | preached | To announce good news.
+H: In the Roman world the Greek word was used for public good news, such as a victory or the birth of a ruler. The English "gospel" comes from Old English "godspel", good story.
+R: The gospel of the kingdom announced that the promised King's reign was at hand; the gospel of the grace of God announces salvation through His finished work. There is one Saviour and one way of salvation by grace through faith.
+V: Matthew 4:23 "gospel of the kingdom"; Galatians 1:8 "any other gospel"
+M: "The gospel is a list of things we must do." It is what Christ has done; good works follow salvation.
+V: Ephesians 2:8-10 "not of works"
+L: theology:103; lesson:6,95,96; prophecy:cross; prophecy:resurrection; term:Salvation, Grace
+
+@@ term | Epistle | bibliology | 1 Thessalonians 5:27 "this epistle be read"; 2 Peter 3:15-16 "in all his epistles"
+S: A letter; 21 books of the New Testament are epistles.
+E: The apostles wrote letters to churches and to individuals. They were to be read aloud and passed on, and they carried the Lord's commandments.
+V: Colossians 4:16 "read also in the church"; 1 Corinthians 14:37 "commandments of the Lord"; 2 Thessalonians 2:15 "by word, or our epistle"
+E: Paul calls the believers in Corinth his epistle, read by all men.
+V: 2 Corinthians 3:2-3 "ye are our epistle"
+W: G1992 | 1 Thessalonians 5:27 | epistle | A written message, a letter.
+H: First-century letters usually opened with the writer's name, the readers and a greeting, then thanks and the main matter, and closed with greetings. Many were dictated to a secretary.
+V: Romans 16:22 "I Tertius"
+R: The epistles to the churches give the clearest direct teaching for the church age. Note who is addressed, especially in Hebrews, James and Peter, which speak much to Jewish believers.
+V: James 1:1 "twelve tribes"; 1 Peter 1:1 "strangers scattered"
+M: "Letters are only one man's opinion." Peter counts Paul's letters with the other scriptures.
+L: term:Scripture, Apostle
+
+@@ term | Prophecy | bibliology eschatology interpretation | 2 Peter 1:20-21 "prophecy of the scripture"; Revelation 19:10 "spirit of prophecy"
+S: A message from God given through a prophet, often telling things to come.
+E: A prophet speaks for God. Much prophecy calls people back to God; much also foretells what He will do. Holy men spoke as they were moved by the Holy Ghost.
+V: Deuteronomy 18:18 "my words in his mouth"; Isaiah 46:9-10 "declaring the end from the beginning"; Amos 3:7 "secret unto his servants"
+E: A prophecy that fails shows the speaker was not sent by God.
+V: Deuteronomy 18:22 "follow not"
+W: G4394 | 2 Peter 1:20 | prophecy | Speaking forth for God; prediction.
+W: H5016 | 2 Chronicles 15:8 | prophecy | A prophetic message.
+H: Israel's prophets spoke to kings and people from Moses to Malachi. Many of their words about nations, such as Babylon and Tyre, can be compared with later history.
+R: Separate what was fulfilled in history from what is still future. Promises to Israel are not to be turned into promises to the church, and no one can set the date of Christ's coming.
+V: Matthew 24:36 "knoweth no man"; Romans 11:25-27 "all Israel shall be saved"
+M: "Prophecy is only prediction." It also warns, teaches and comforts.
+V: 1 Corinthians 14:3 "edification"
+M: "Anyone who says he has a word from God must be heard." Scripture commands us to test such claims.
+V: 1 Thessalonians 5:20-21 "Prove all things"; 1 John 4:1 "false prophets"
+L: theology:191; lesson:2,37; prophecy:seventy; prophecy:tyre; term:Prophet, Revelation, Prophecy and Fulfilment
+
+@@ term | Apocrypha † | bibliology comparative | Romans 3:2 "committed the oracles of God"; Luke 24:44 "law of Moses"
+S: Jewish books written between the Testaments that are not part of the inspired Hebrew Scriptures.
+E: These books include Tobit, Judith, Wisdom, Sirach, Baruch and 1 and 2 Maccabees, with additions to Esther and Daniel. Some record useful history, but Jesus and the apostles never quote them as Scripture.
+V: Romans 3:2 "oracles of God"
+H: The word means "hidden". The books were found in copies of the Greek Old Testament and the Latin Bible. In 1546 the Council of Trent declared most of them canonical for Roman Catholics, who call them deuterocanonical. The first printings of the King James Bible placed the Apocrypha between the Testaments, and the Church of England's articles say they are not used to establish doctrine.
+R: Read them as history, not as God's word. Doctrines such as prayers for the dead must not be built on them.
+V: Hebrews 9:27 "after this the judgment"
+M: "Protestants removed books from the Bible at the Reformation." Jews had not counted them as Scripture, and early teachers such as Jerome also distinguished them.
+U: Roman Catholic and Orthodox churches accept different numbers of these books.
+X: Canon | The canon is the list of true Scripture; the Apocrypha stand outside the Hebrew canon.
+L: lesson:79; event:trent; event:maccabees; term:Canon, Scripture
+
+@@ term | Textus Receptus † | bibliology | 1 Thessalonians 2:13 "word of God which ye heard"; Matthew 24:35 "shall not pass away"
+S: "Received Text": the printed Greek New Testament text that the King James translators followed closely.
+E: The Bible does not mention printed editions; this is a term of textual history. It concerns how the New Testament's Greek words came to us.
+H: Erasmus printed the first published Greek New Testament in 1516. Robert Estienne (Stephanus) and Theodore Beza issued later editions. The name comes from the preface of the Elzevir edition of 1633, which spoke of the text "now received by all". It agrees largely with the Byzantine text found in most Greek manuscripts.
+R: Hold conclusions about texts with care and honesty. God's promise concerns His words; it does not name an edition.
+V: Psalms 12:6 "words of the LORD are pure"
+M: "The King James translators used one single Greek book." They compared several editions and earlier translations.
+M: "Every reading in the Received Text is in most manuscripts." A few readings have little Greek support.
+U: Believers and scholars differ over whether the Received Text, the majority of manuscripts or the older Alexandrian manuscripts best preserve the original wording.
+L: theology:9; lesson:79,80; event:erasmus; event:stephanus; event:beza; event:elzevir; person:Erasmus; term:Preservation, Masoretic Text
+
+@@ term | Masoretic Text † | bibliology | Romans 3:2 "committed the oracles of God"; Matthew 5:18 "one jot or one tittle"
+S: The traditional Hebrew text of the Old Testament, carefully copied by Jewish scribes.
+E: God committed His oracles to the Jews. The Masoretes were Jewish scholars who guarded the Hebrew text and added vowel signs and accents so that the traditional reading would not be lost.
+V: Romans 3:1-2 "committed the oracles of God"
+H: The Masoretes worked mainly from about the sixth to the tenth century AD, especially at Tiberias. The Leningrad Codex, copied in 1008, is the oldest complete Hebrew Bible. The King James Old Testament was translated from the Hebrew of this tradition.
+R: Jesus spoke of the smallest letter and stroke of the law being fulfilled. That shows His view of the text's authority.
+V: Luke 16:17 "one tittle of the law"
+M: "The vowel points are as old as the letters." The signs were written down much later, though the reading they record is older.
+U: The Dead Sea Scrolls mostly support this text, but some copies there show other forms of certain books.
+L: theology:6; event:leningrad; event:scrolls; term:Preservation, Septuagint, Jot and Tittle
+
+@@ term | Septuagint † | bibliology | Acts 7:14 "threescore and fifteen souls"; Hebrews 10:5 "a body hast thou prepared me"
+S: The ancient Greek translation of the Old Testament, often written LXX.
+E: The New Testament is in Greek, and its writers quote the Old Testament in Greek words. In some places the wording agrees with the Greek translation rather than the Hebrew as we have it; Hebrews 10:5 is an example, compared with Psalm 40:6.
+V: Psalms 40:6 "mine ears hast thou opened"
+H: Jews in Egypt began translating the law into Greek about 250 BC. The other books followed over the next two centuries. "Septuagint" means seventy, from the story that about seventy translators did the work; the Letter of Aristeas tells it with details many doubt.
+R: When an apostle quotes by the Spirit, his words are Scripture. That does not make every line of an ancient translation inspired.
+V: 2 Peter 1:21 "moved by the Holy Ghost"
+M: "Jesus and the apostles always quoted the Septuagint." Their quotations vary: some follow the Hebrew, some the Greek, and some give the sense.
+X: Masoretic Text | The Masoretic Text is Hebrew; the Septuagint is a Greek translation made before it took its present written form.
+L: lesson:79; event:septuagint; term:Masoretic Text, Bible Translation
+
+@@ term | Bible Translation † | bibliology | Nehemiah 8:8 "gave the sense"; Acts 2:6-8 "in his own language"
+S: Putting the words of Scripture faithfully into another language.
+E: God means His word to be understood. Ezra's helpers gave the sense to the people, the gospel was heard in many languages at Pentecost, and the New Testament itself translates Hebrew and Aramaic words for its readers.
+V: Matthew 1:23 "being interpreted"; John 1:41 "being interpreted"; Mark 5:41 "Talitha cumi"; Revelation 14:6 "every nation, and kindred, and tongue"
+H: Early translations were made into Latin, Syriac and Coptic. In English, Wycliffe's Bible appeared about 1382, Tyndale's New Testament in 1526, Coverdale's Bible in 1535, the Geneva Bible in 1560 and the King James Bible in 1611. This app also includes the Tagalog Ang Dating Biblia (1905) and the Cebuano Bugna (1917).
+R: A translation carries God's word as far as it gives the meaning of what He inspired. Check hard words against the Hebrew and Greek where you can.
+V: 1 Corinthians 14:9 "easy to be understood"
+M: "Translation is forbidden, because God spoke in Hebrew and Greek." The apostles quoted Scripture in the language of their hearers.
+L: theology:9; lesson:79; event:wycliffe; event:tyndale_nt; event:kjv; person:William Tyndale; term:Septuagint, Textus Receptus
+
+@@ term | Jot and Tittle | bibliology | Matthew 5:18 "one jot or one tittle"; Luke 16:17 "one tittle of the law"
+S: The smallest letter and the smallest stroke of the written law.
+E: Jesus said that heaven and earth would pass before the smallest part of the law failed of fulfilment. God's authority reaches to the details of what He wrote.
+V: John 10:35 "cannot be broken"
+W: G2503 | Matthew 5:18 | jot | The Greek letter iota, standing for the smallest letter.
+W: G2762 | Matthew 5:18 | tittle | A little horn or point, a small stroke of a letter.
+H: The smallest Hebrew letter is yod. Small strokes distinguish letters that look alike, such as dalet and resh.
+R: The saying is about the certainty of God's word being fulfilled. Christ fulfilled the law; it does not put the church back under it.
+V: Matthew 5:17 "to fulfil"; Romans 10:4 "end of the law"
+M: "Jesus taught that every believer must keep every ceremony of the law." He spoke of fulfilment, and He is the one who fulfils it.
+L: theology:5; term:Preservation, Inerrancy, Law
+
+@@ term | Oracles of God | bibliology | Romans 3:2 "oracles of God"; 1 Peter 4:11 "as the oracles of God"
+S: God's spoken and written messages.
+E: The Jews' great advantage was that God committed His oracles to them. Stephen called the law given to Moses "lively oracles", and those who speak in the church are to speak as God's oracles.
+V: Acts 7:38 "lively oracles"; Hebrews 5:12 "first principles of the oracles of God"
+W: G3051 | Romans 3:2 | oracles | Sayings, especially divine utterances.
+H: Greeks used the word for answers sought at shrines such as Delphi. The Bible's oracles are not riddles bought from a shrine but the plain words God gave.
+R: The trust given to Israel explains why the Old Testament canon is received from the Hebrew Scriptures.
+V: Romans 9:4 "giving of the law"
+M: "Speaking as the oracles of God means claiming new revelation." It means speaking in faithfulness to what God has said.
+L: term:Canon, Word of God, Masoretic Text

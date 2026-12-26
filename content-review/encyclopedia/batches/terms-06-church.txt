@@ -1,0 +1,323 @@
+@@ term | Church | ecclesiology | Matthew 16:18 "I will build my church"; Ephesians 1:22-23 "head over all things to the church"
+S: The assembly Christ is building: all believers of this age as His body, and local companies of baptized believers.
+E: Jesus said "I will build my church". It was formed by the Spirit, joins Jew and Gentile in one body and has Christ as its head. Most New Testament uses of the word mean a local assembly with its own members and leaders.
+V: Acts 2:41-47 "added to the church"; 1 Corinthians 1:2 "church of God which is at Corinth"; Ephesians 5:25 "Christ also loved the church"; Ephesians 3:6 "same body"; 1 Timothy 3:15 "pillar and ground of the truth"
+W: G1577 | Matthew 16:18 | church | A called-out assembly.
+H: The Greek word was used for a town meeting of citizens, and in the Greek Old Testament for Israel's congregation. The English "church" comes from a Greek word meaning "belonging to the Lord".
+V: Acts 19:39 "lawful assembly"; Acts 7:38 "church in the wilderness"
+R: The church is not Israel. It was a mystery not made known before, and God's national promises to Israel remain.
+V: Ephesians 3:4-6 "mystery"; Romans 11:1 "Hath God cast away his people"; 1 Corinthians 10:32 "Jews, nor to the Gentiles, nor to the church of God"
+M: "The church is a building." It is people.
+V: Romans 16:5 "church that is in their house"
+M: "Joining a church saves." Christ saves and adds the saved to His church.
+X: Israel | Israel is a nation descended from Jacob; the church is one body of Jewish and Gentile believers.
+U: Some hold that the church existed in the Old Testament; we understand it to have begun after Christ's death, with the coming of the Spirit.
+L: theology:131,132,133; lesson:25,46; term:Local Church, Body of Christ, Israel
+
+@@ term | Baptism | ecclesiology | Matthew 28:19 "baptizing them"; Romans 6:3-4 "buried with him by baptism"
+S: The immersion in water of a believer, picturing death, burial and resurrection with Christ.
+E: Christ commanded it. In Acts people believed and then were baptized. It does not save; it is the believer's public testimony and obedience.
+V: Acts 2:41 "gladly received his word"; Acts 8:36-38 "If thou believest"; Acts 16:31-33 "Believe on the Lord"; 1 Peter 3:21 "not the putting away of the filth of the flesh"; Matthew 3:16 "out of the water"
+W: G908 | Romans 6:4 | baptism | Immersion, dipping.
+W: G907 | Matthew 28:19 | baptizing | To dip, to immerse.
+H: Jews practised ritual washings and immersed converts. John preached a baptism of repentance to prepare Israel for the Messiah.
+V: Mark 1:4 "baptism of repentance"; John 3:23 "much water there"; Acts 19:4 "baptism of repentance"
+R: John's baptism, Christian water baptism and the baptism with the Holy Ghost are not the same thing.
+V: Acts 19:3-5 "John's baptism"; Acts 1:5 "baptized with the Holy Ghost"
+M: "Baptism washes away sin and gives new birth." Paul said Christ sent him not to baptize but to preach the gospel.
+V: 1 Corinthians 1:17 "not to baptize"
+M: "Infants should be baptized." No infant baptism is recorded; belief comes first.
+V: Acts 8:12 "when they believed"
+U: Churches differ on the mode (immersion, pouring, sprinkling) and on who is to be baptized. We understand the Bible to teach immersion of believers.
+L: theology:143,144; lesson:26,74,97; event:anabaptist; comparative:born-again-evangelical; term:Baptism of the Holy Ghost, Infant Baptism, Ordinance
+
+@@ term | Lord’s Supper | ecclesiology | 1 Corinthians 11:23-26 "This do"; Matthew 26:26-29 "this is my body"
+S: The ordinance of bread and the fruit of the vine by which the church remembers Christ's death.
+E: Jesus instituted it on the night He was betrayed. The bread and cup are a remembrance and a proclaiming of His death till He come. Each is to examine himself before taking part.
+V: Luke 22:19-20 "in remembrance of me"; 1 Corinthians 11:26 "till he come"; 1 Corinthians 11:28 "examine himself"; 1 Corinthians 10:16-17 "cup of blessing"
+W: G2960 | 1 Corinthians 11:20 | Lord’s | Belonging to the Lord.
+W: G1173 | 1 Corinthians 11:20 | supper | The evening meal.
+H: It was given at the Passover season. "Communion" comes from 1 Corinthians 10:16, and "Eucharist" from the Greek for giving thanks.
+V: Luke 22:15 "this passover"
+R: It belongs to the church and looks back to the cross and forward to His coming.
+M: "The bread and cup become Christ's literal body and blood." He spoke while bodily present, and said "This do in remembrance of me"; His sacrifice is not repeated.
+V: Hebrews 10:12 "one sacrifice for sins for ever"
+M: "Taking it gives salvation." It is for those already saved.
+U: Churches differ on the nature of Christ's presence, how often to observe it and who may partake.
+L: theology:145; lesson:27; event:lateran4; term:Ordinance, Transubstantiation, Passover
+
+@@ term | Local Church † | ecclesiology | 1 Corinthians 1:2 "church of God which is at Corinth"; Hebrews 10:24-25 "assembling of ourselves"
+S: A company of baptized believers in one place who meet, serve and observe the ordinances together.
+E: Paul wrote to churches in named places and houses, with pastors and deacons. They received members, disciplined them, sent missionaries and collected money.
+V: Philippians 1:1 "bishops and deacons"; Acts 13:1-3 "sent them away"; Acts 14:23 "ordained them elders in every church"; Revelation 2:1 "church of Ephesus"
+H: Early churches usually met in homes; large buildings came much later.
+V: Colossians 4:15 "church which is in his house"
+R: The epistles give the church's pattern; Israel's temple worship is not that pattern.
+M: "Watching preaching at home takes the place of the church." We are told not to forsake assembling.
+X: Body of Christ | The body includes all believers of this age; a local church is its visible expression in one place.
+U: Some Baptists hold that the word "church" means only local assemblies; others also speak of the universal body.
+L: theology:131,134,141; term:Church, Church Membership, Church Autonomy
+
+@@ term | Body of Christ | ecclesiology | 1 Corinthians 12:27 "ye are the body of Christ"; Ephesians 4:15-16 "the head"
+S: A picture of the church: many members joined to Christ the head.
+E: As a body has many parts, so believers have different gifts yet one life. Christ directs and nourishes it; members are to care for one another.
+V: Romans 12:4-5 "one body in Christ"; Colossians 1:18 "head of the body"; 1 Corinthians 12:25-26 "no schism"; Ephesians 5:30 "members of his body"
+W: G4983 | 1 Corinthians 12:27 | body | A body.
+H: Greek and Roman speakers compared a city to a body; Paul uses the picture for a living union with Christ.
+R: The body was formed by the Spirit's baptism and is distinct from Israel.
+V: 1 Corinthians 12:13 "into one body"
+M: "Each member can live without the others." The eye cannot say to the hand, I have no need of thee.
+V: 1 Corinthians 12:21 "no need of thee"
+L: theology:135; term:Church, Spiritual Gifts, Fellowship
+
+@@ term | Bride of Christ † | ecclesiology eschatology | Ephesians 5:25-32 "Christ also loved the church"; Revelation 19:7 "his wife hath made herself ready"
+S: A picture of the loving union between Christ and His redeemed people.
+E: Christ loved the church and gave Himself for it, to present it glorious. Paul espoused the Corinthians to one husband. Revelation tells of the marriage of the Lamb, and shows the holy city as a bride.
+V: 2 Corinthians 11:2 "espoused you to one husband"; Revelation 19:8-9 "marriage supper"; Revelation 21:2 "as a bride adorned"; John 3:29 "friend of the bridegroom"
+H: A Jewish marriage began with a binding betrothal; later the bridegroom came to take the bride to his house with celebration.
+V: Matthew 25:6 "the bridegroom cometh"
+R: In the Old Testament Israel is pictured as the LORD's wife. Keep the two pictures in their own settings.
+V: Hosea 2:19-20 "betroth thee unto me"; Isaiah 54:5 "thy Maker is thine husband"
+M: "The exact phrase 'bride of Christ' is in the Bible." The idea is taught, but the words are a summary.
+U: Teachers differ on whether the bride in Revelation includes all the redeemed or the church alone, and some limit it to certain churches. We understand it of the church.
+L: theology:136,207; term:Marriage Supper of the Lamb, Church
+
+@@ term | Apostle | ecclesiology | Ephesians 2:20 "foundation of the apostles"; Acts 1:21-26 "witness with us of his resurrection"
+S: One sent with authority; especially the men Christ chose as witnesses of His resurrection.
+E: Jesus chose twelve and named them apostles. They had seen the risen Lord, worked signs and laid the foundation of the church. Paul was called later. Others are sometimes called apostles in the sense of messengers.
+V: Luke 6:13 "named apostles"; 1 Corinthians 9:1 "have I not seen Jesus"; 2 Corinthians 12:12 "signs of an apostle"; Acts 14:14 "apostles, Barnabas and Paul"; Revelation 21:14 "twelve apostles of the Lamb"
+W: G652 | Luke 6:13 | apostles | One sent forth, a delegate.
+H: The word could mean an envoy carrying the authority of the sender.
+R: The foundation is laid once. Claims to be apostles today must be tested.
+V: Revelation 2:2 "say they are apostles, and are not"
+M: "Apostles are still being appointed with equal authority." The qualifications included having seen the Lord.
+U: Some churches speak of apostles today, meaning church planters or ruling leaders; Latter-day Saints hold to twelve living apostles.
+L: theology:137; comparative:mormonism; term:Prophet, Evangelist
+
+@@ term | Prophet | ecclesiology bibliology | Deuteronomy 18:18 "a Prophet from among their brethren"; 1 Corinthians 14:3 "speaketh unto men"
+S: A spokesman for God.
+E: Prophets received God's message and delivered it, sometimes telling future things. In the early church some prophesied for edification before the New Testament was complete. False prophets are warned against throughout.
+V: Exodus 7:1 "thy brother shall be thy prophet"; Jeremiah 1:7-9 "my words in thy mouth"; Acts 11:27-28 "Agabus"; Ephesians 2:20 "prophets"; Matthew 7:15 "false prophets"
+W: H5030 | Deuteronomy 18:18 | Prophet | One who speaks for another, especially for God.
+W: G4396 | Matthew 1:22 | prophet | One who speaks forth for God.
+H: Earlier a prophet was also called a seer. Israel had schools or companies of prophets in the days of Samuel and Elisha.
+V: 1 Samuel 9:9 "called a Seer"; 2 Kings 6:1 "sons of the prophets"
+R: A prophet's message must be read first as addressed to his own hearers.
+M: "A prophet is only a foreteller." Most of the prophets' words call to repentance.
+L: theology:138; lesson:117; term:Prophecy, Apostle, False Prophet
+
+@@ term | Evangelist | ecclesiology | Ephesians 4:11 "evangelists"; 2 Timothy 4:5 "work of an evangelist"
+S: A preacher given to carry the gospel and win the lost.
+E: Philip is called an evangelist; he preached in Samaria and to the Ethiopian. Timothy was told to do the work of an evangelist while serving a church.
+V: Acts 21:8 "Philip the evangelist"; Acts 8:5 "preached Christ unto them"; Acts 8:35 "preached unto him Jesus"
+W: G2099 | Ephesians 4:11 | evangelists | A bringer of good news.
+H: The word is also used for the four Gospel writers by later custom.
+R: The evangelist's message is the gospel of the grace of God.
+M: "Only evangelists need to witness." All believers are witnesses.
+V: Acts 8:4 "went every where preaching the word"
+L: theology:139; term:Missions, Witnessing, Gospel
+
+@@ term | Pastor, Elder and Bishop | ecclesiology | 1 Timothy 3:1-2 "office of a bishop"; 1 Peter 5:1-4 "Feed the flock"
+S: Three words for the leader who shepherds and oversees a local church.
+E: In Acts 20 the elders are told that the Holy Ghost made them overseers, to feed the church. Peter likewise tells elders to feed the flock and take oversight. The office requires godly character and ability to teach.
+V: Acts 20:17 "elders of the church"; Acts 20:28 "overseers, to feed"; Ephesians 4:11 "pastors and teachers"; Titus 1:5-7 "ordain elders"; Hebrews 13:17 "Obey them that have the rule"
+W: G4166 | Ephesians 4:11 | pastors | A shepherd.
+W: G4245 | Titus 1:5 | elders | An older man; a leader.
+W: G1985 | 1 Timothy 3:2 | bishop | An overseer.
+H: Synagogues had elders. By the second century some churches set one bishop over the elders, and later over many churches.
+R: Christ is the chief Shepherd; no man is head of the church.
+V: 1 Peter 5:3-4 "being lords over God's heritage"; Ephesians 5:23 "head of the church"
+M: "A bishop is a ruler over many churches." In the New Testament a single church had bishops.
+U: Churches govern themselves by bishops over regions, by boards of elders, or congregationally.
+L: theology:140; event:ignatius; term:Deacon, Church Autonomy
+
+@@ term | Deacon | ecclesiology | 1 Timothy 3:8-13 "deacons"; Philippians 1:1 "bishops and deacons"
+S: A servant of the church appointed to care for practical needs.
+E: The word means servant. Deacons must be grave, sincere, sound in faith and well proved. The seven chosen in Acts 6 to serve tables are often seen as the first, though they are not there called deacons.
+V: Acts 6:1-6 "serve tables"; Romans 16:1 "servant of the church"; 1 Timothy 3:10 "first be proved"
+W: G1249 | 1 Timothy 3:8 | deacons | A servant, a minister.
+H: Stephen and Philip, two of the seven, were also powerful witnesses.
+V: Acts 6:8 "did great wonders"
+R: The office belongs to local churches.
+M: "Deacons rule the pastor." Their title is that of servants.
+U: Churches differ on whether women may serve as deacons, since Phebe is called a servant of the church with the same Greek word.
+L: theology:142; term:Pastor, Elder and Bishop
+
+@@ term | Ordinance | ecclesiology | 1 Corinthians 11:2 "keep the ordinances"; Colossians 2:14 "handwriting of ordinances"
+S: A command or appointed practice; for the church, baptism and the Lord's Supper.
+E: Christ gave the church two symbolic acts to keep: baptism once for each believer, and the Supper repeatedly. They picture the gospel; they do not give saving grace. The law also had many ordinances.
+V: Matthew 28:19-20 "teaching them to observe"; 1 Corinthians 11:25 "as oft as ye drink it"; Hebrews 9:1 "ordinances of divine service"
+W: G3862 | 1 Corinthians 11:2 | ordinances | A tradition handed down.
+H: "Sacrament" comes from a Latin word for a sacred oath and is used by churches that hold these acts convey grace.
+R: The handwriting of ordinances of the law was taken out of the way at the cross.
+V: Ephesians 2:15 "commandments contained in ordinances"
+M: "There are seven ordinances necessary for salvation." Scripture gives the church no such list.
+U: Some Christians also observe footwashing as an ordinance.
+V: John 13:14 "wash one another's feet"
+L: theology:143,145; term:Baptism, Lord’s Supper, Sacrament
+
+@@ term | Church Membership † | ecclesiology | Acts 2:41 "added unto them"; Acts 2:47 "the Lord added to the church"
+S: Belonging to a local church as a committed part of it.
+E: Believers were baptized and added. Churches knew who belonged to them: they could count, choose from among themselves and put out an offender. Members serve, give and watch over one another.
+V: Acts 6:3 "look ye out among you"; 1 Corinthians 5:12-13 "them that are within"; 2 Corinthians 2:6 "inflicted of many"; Acts 9:26 "join himself to the disciples"
+H: Early churches gave letters of commendation to members travelling.
+V: Romans 16:1-2 "commend unto you Phebe"
+R: Membership is for those who profess faith in Christ.
+M: "Membership is not mentioned, so it does not matter." The duties of church life assume it.
+X: Body of Christ | Union with Christ comes at salvation; membership in a local church is a step of obedience that follows.
+L: theology:141; term:Local Church, Church Discipline
+
+@@ term | Church Discipline † | ecclesiology | Matthew 18:15-17 "tell it unto the church"; 1 Corinthians 5:11-13 "put away"
+S: The church's loving correction of a member in open sin or false teaching.
+E: Go first alone, then with one or two, then to the church. The aim is to win the brother back and keep the church pure. A repentant offender is to be forgiven and comforted.
+V: Galatians 6:1 "restore such an one"; 2 Thessalonians 3:14-15 "admonish him as a brother"; Titus 3:10 "after the first and second admonition"; 2 Corinthians 2:7-8 "forgive him"
+H: Synagogues could put members out.
+V: John 9:22 "put out of the synagogue"
+R: The church's discipline is spiritual; it has no power of civil punishment.
+M: "Judge not means no discipline." Jesus condemned hypocritical judging; the church is told to judge those within.
+V: Matthew 7:1-5 "beam"
+L: theology:141; term:Church Membership, Restoration, Holiness
+
+@@ term | Fellowship | ecclesiology living | Acts 2:42 "apostles' doctrine and fellowship"; 1 John 1:3 "fellowship with us"
+S: Sharing together in Christ: partnership with God and with His people.
+E: Believers have fellowship with the Father and the Son and with one another as they walk in the light. It includes worship, prayer, giving and labour together.
+V: 1 John 1:6-7 "walk in the light"; 1 Corinthians 1:9 "fellowship of his Son"; Philippians 1:5 "fellowship in the gospel"; 2 Corinthians 6:14 "what fellowship"
+W: G2842 | Acts 2:42 | fellowship | Sharing, partnership.
+H: The same word was used for a business partnership.
+V: Luke 5:10 "partners with Simon"
+R: Fellowship is broken by sin and restored by confession; sonship is not lost.
+M: "Fellowship means eating together." It is sharing in the things of Christ.
+L: theology:258; term:Separation, Worship
+
+@@ term | Worship | ecclesiology living | John 4:23-24 "worship him in spirit and in truth"; Psalms 95:6 "let us worship"
+S: Bowing before God to give Him the honour due to His name.
+E: True worshippers worship the Father in spirit and truth. It includes praise, thanksgiving, prayer, hearing the word and offering our lives. God alone is to be worshipped.
+V: Matthew 4:10 "him only shalt thou serve"; Romans 12:1 "reasonable service"; Hebrews 13:15 "sacrifice of praise"; Revelation 22:8-9 "worship God"; Colossians 3:16 "psalms and hymns"
+W: H7812 | Psalms 95:6 | worship | To bow down.
+W: G4352 | John 4:24 | worship | To do reverence, to bow before.
+H: Jews and Samaritans disputed where to worship; Jesus showed that the question of place was passing.
+V: John 4:20-21 "in this mountain"
+R: The temple order with its sacrifices and instruments was given to Israel; the church's worship is described in the epistles.
+M: "Worship is only singing." It is the response of the whole life.
+M: "Any sincere worship is accepted." Cain's offering and strange fire show otherwise.
+V: Matthew 15:9 "in vain they do worship me"; Leviticus 10:1-2 "strange fire"
+L: theology:259; lesson:122,128; term:Praise, Idolatry, Prayer
+
+@@ term | Preaching | ecclesiology | 2 Timothy 4:2 "Preach the word"; 1 Corinthians 1:21 "foolishness of preaching"
+S: Proclaiming God's word with authority.
+E: God has chosen preaching to bring people to faith and to build believers. It is to be the word, in season and out, with reproof, rebuke and exhortation.
+V: Romans 10:14-15 "without a preacher"; Mark 16:15 "preach the gospel to every creature"; Nehemiah 8:8 "gave the sense"; 1 Corinthians 2:1-4 "demonstration of the Spirit"
+W: G2784 | 2 Timothy 4:2 | Preach | To proclaim as a herald.
+W: G2782 | 1 Corinthians 1:21 | preaching | The message proclaimed.
+H: A herald announced a ruler's message without altering it.
+R: Preach the message suited to this age, the gospel of the grace of God, from all the Scriptures rightly divided.
+V: Acts 20:27 "all the counsel of God"
+M: "Preaching is giving opinions or entertaining." It is delivering what God said.
+L: theology:262; term:Gospel, Word of God, Evangelist
+
+@@ term | Tithe | ecclesiology places-customs | Leviticus 27:30-32 "all the tithe"; Malachi 3:10 "all the tithes"
+S: A tenth part, given in Israel to support the Levites and worship.
+E: Abraham gave tithes to Melchizedek and Jacob vowed a tenth, before the law. The law required tithes of produce and flocks. The New Testament teaches giving that is regular, proportionate, willing and cheerful.
+V: Genesis 14:20 "tithes of all"; Genesis 28:22 "tenth unto thee"; Numbers 18:21 "children of Levi all the tenth"; Matthew 23:23 "pay tithe of mint"; 1 Corinthians 16:2 "as God hath prospered him"; 2 Corinthians 9:7 "cheerful giver"
+W: H4643 | Malachi 3:10 | tithes | A tenth.
+W: G586 | Matthew 23:23 | pay tithe | To give a tenth.
+H: Israel had more than one tithe, including one shared at the feasts and one for the poor every third year.
+V: Deuteronomy 14:22-29 "end of three years"
+R: Malachi 3 was spoken to Israel under the law. Its promises are not a contract for the church.
+M: "Tithing buys God's blessing or salvation." Giving is an act of love.
+U: Many churches teach the tithe as a continuing pattern; others teach free proportionate giving. Both agree that believers should give generously.
+L: theology:261; term:Offering, Stewardship
+
+@@ term | Offering | ecclesiology places-customs | 2 Corinthians 9:7 "cheerful giver"; Exodus 35:29 "willing offering"
+S: Something presented to God, in Israel on the altar and also as gifts for His work.
+E: Israel brought willing gifts for the tabernacle. Churches gave for poor saints and for gospel workers. God looks at the heart and the sacrifice, not only the amount.
+V: Exodus 36:5-7 "much more than enough"; Mark 12:41-44 "two mites"; 2 Corinthians 8:1-5 "their own selves"; Philippians 4:16-18 "sweet smell"; 1 Corinthians 9:14 "live of the gospel"
+W: H5071 | Exodus 35:29 | offering | A freewill gift.
+H: The temple treasury received gifts in chests; Jesus watched people give.
+V: Luke 21:1 "into the treasury"
+R: Sacrificial offerings for sin ceased with Christ's death; believers give gifts and spiritual sacrifices.
+V: Hebrews 13:16 "with such sacrifices"
+M: "Those who give much will surely become rich." Paul warned against supposing that gain is godliness.
+V: 1 Timothy 6:5-6 "gain is godliness"
+L: theology:261; term:Tithe, Offerings, Stewardship
+
+@@ term | Missions † | ecclesiology | Matthew 28:19-20 "teach all nations"; Acts 1:8 "uttermost part of the earth"
+S: The church's work of sending the gospel to all peoples.
+E: Christ commanded His followers to go to all the world. The church at Antioch sent Barnabas and Saul, and churches supported them.
+V: Mark 16:15 "Go ye into all the world"; Acts 13:2-4 "Separate me Barnabas and Saul"; Romans 15:20 "not where Christ was named"; 3 John 1:8 "fellowhelpers to the truth"
+H: The modern missionary movement is often dated from William Carey's sailing to India in 1793, though believers had carried the gospel abroad in every century.
+R: The Twelve were first sent only to Israel; after the resurrection the commission was to all nations.
+V: Matthew 10:5-7 "Go not into the way of the Gentiles"
+M: "Missions is only for a few specialists." Every church and believer has a part by going, giving and praying.
+L: theology:142; lesson:65; event:carey; person:William Carey; term:Evangelist, Witnessing
+
+@@ term | Discipleship † | ecclesiology living | Matthew 28:19-20 "teaching them to observe all things"; Luke 14:26-27 "cannot be my disciple"
+S: Following Christ as a learner, and helping others to follow Him.
+E: A disciple continues in Christ's word, loves His people and bears His cross. Churches are to teach those who are baptized; faithful men are to teach others.
+V: John 8:31 "continue in my word"; John 13:35 "love one to another"; 2 Timothy 2:2 "teach others also"; Luke 9:23 "follow me"
+H: Jewish teachers gathered disciples who learned by living with them.
+V: Mark 3:14 "that they should be with him"
+R: Salvation is a gift; discipleship has a cost. Do not make the cost of discipleship the condition of receiving the gift.
+V: Romans 6:23 "gift of God"
+M: "Only full-time workers are disciples." The believers were called disciples.
+V: Acts 11:26 "called Christians"
+L: theology:256; lesson:60; term:Disciple, Obedience, Spiritual Growth
+
+@@ term | Separation | ecclesiology living | 2 Corinthians 6:14-18 "be ye separate"; Romans 12:2 "be not conformed"
+S: Keeping apart from sin and false teaching in order to belong wholly to God.
+E: Believers are not to be unequally yoked with unbelievers, nor to have fellowship with works of darkness, nor to receive false teachers. It is separation to God as well as from evil, with love for the lost.
+V: Ephesians 5:11 "unfruitful works of darkness"; 2 John 1:10-11 "receive him not"; John 17:15-18 "keep them from the evil"; 1 Corinthians 5:9-10 "go out of the world"
+H: Israel was separated from the nations by laws of food, dress and marriage.
+V: Leviticus 20:26 "severed you from other people"
+R: The church's separation is moral and doctrinal, not by Israel's ceremonial marks.
+M: "Separation means having nothing to do with unbelievers." Jesus ate with sinners to call them.
+V: Luke 15:2 "receiveth sinners"
+U: Churches differ on how far separation should extend between believers who disagree.
+L: theology:252; term:Holiness, Fellowship, Worldliness
+
+@@ term | Church Autonomy † | ecclesiology | Acts 6:3-5 "the whole multitude"; 1 Corinthians 5:4-5 "when ye are gathered together"
+S: The self-government of each local church under Christ.
+E: New Testament churches chose their own servants, exercised discipline and sent messengers, under the teaching of the apostles. Christ is the head, and His word the rule.
+V: Acts 13:1-3 "ministered to the Lord"; 2 Corinthians 8:19 "chosen of the churches"; Revelation 3:22 "saith unto the churches"; Colossians 1:18 "preeminence"
+H: Baptists and Anabaptists stressed that no king, pope or council rules the church's faith. Thomas Helwys wrote in 1612 that the king has no power over men's souls.
+R: Autonomy does not mean independence from Scripture or lack of fellowship among churches. Acts 15 shows churches conferring.
+V: Acts 15:2 "go up to Jerusalem"
+M: "Independent means accountable to no one." Every church answers to Christ.
+U: Presbyterian and episcopal churches believe Scripture allows authority over several congregations.
+L: theology:141; event:helwys; term:Local Church, Pastor, Elder and Bishop
+
+@@ term | Priesthood of Believers † | ecclesiology soteriology | 1 Peter 2:5 "holy priesthood"; Revelation 1:6 "kings and priests"
+S: The truth that every believer has direct access to God and offers spiritual sacrifices.
+E: Believers are a royal priesthood. They come boldly by Christ's blood, offer praise, their bodies and their goods, and intercede for others.
+V: 1 Peter 2:9 "royal priesthood"; Hebrews 10:19-22 "boldness to enter"; Hebrews 4:16 "boldly unto the throne of grace"; Romans 12:1 "living sacrifice"
+H: In Israel only Aaron's sons could serve as priests, and only the high priest entered the Holy of Holies. The vail was rent at Christ's death.
+V: Matthew 27:51 "veil of the temple was rent"
+R: Israel was promised to be a kingdom of priests; the church's priesthood is through Christ.
+V: Exodus 19:6 "kingdom of priests"
+M: "Priesthood of believers means no pastors are needed." God gave pastors to feed the flock.
+L: theology:135; term:High Priest, Prayer, Mediator
+
+@@ term | Saint | ecclesiology soteriology | Romans 1:7 "called to be saints"; Ephesians 1:1 "to the saints which are at Ephesus"
+S: A holy one: every believer in Christ.
+E: The apostles addressed living members of churches as saints, even those needing correction. The Old Testament also speaks of God's saints.
+V: 1 Corinthians 1:2 "called to be saints"; Philippians 4:21 "Salute every saint"; Psalms 116:15 "death of his saints"; Jude 1:3 "delivered unto the saints"
+W: G40 | Romans 1:7 | saints | Holy, set apart.
+W: H2623 | Psalms 116:15 | saints | Godly, faithful one.
+H: In later church usage "saint" came to mean a person officially honoured after death.
+R: "Saints" in prophecy, as in Daniel and Revelation, must be identified from the context.
+V: Daniel 7:18 "saints of the most High"
+M: "Only a few exceptional Christians are saints, and we should pray to them." All believers are saints, and prayer is to God.
+V: 1 Timothy 2:5 "one mediator"
+L: theology:135; term:Sanctification, Church
+
+@@ term | Disciple | ecclesiology living | John 8:31 "are ye my disciples indeed"; Acts 11:26 "disciples were called Christians"
+S: A learner and follower of a teacher; in the New Testament especially of Christ.
+E: Jesus had many disciples, twelve of whom He named apostles. After Pentecost "disciples" is a common name for believers.
+V: Luke 6:13 "he called unto him his disciples"; John 6:66 "walked no more with him"; Matthew 10:24-25 "disciple is not above his master"; Acts 6:1 "number of the disciples"
+W: G3101 | John 8:31 | disciples | A learner, a pupil.
+H: John the Baptist and the Pharisees also had disciples.
+V: Mark 2:18 "disciples of John and of the Pharisees"
+R: Some who followed for a time were not true believers; Judas is the example.
+V: John 6:64 "some of you that believe not"
+X: Apostle | All apostles were disciples; not all disciples were apostles.
+L: theology:256; term:Discipleship, Apostle
