@@ -78,7 +78,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 42), "Expected FOT schema-v2 through v41 master")
+    audit.require(version in range(2, 43), "Expected FOT schema-v2 through v42 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -350,7 +350,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/history.js": 40, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
              "data/related-studies.js": 33, "data/topic-lessons.js": 38,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
-             "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 41}
+             "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 42}
 
 
 def require_current(version,root):

@@ -109,7 +109,7 @@ function comparativeStudy(el, s) {
     ${body}
     <nav aria-label="Related studies">${LessonView.linkPanel('Related studies in this app', s.links.map(l => ({ href: `#/${comparativeLinkRoute[l.kind]}/${l.target}`, label: l.label, description: { lesson: 'Lesson', theology: 'Theology', story: 'History story', term: 'Term' }[l.kind] || 'History' })))}</nav>
     <h3>Sources</h3><ol class="cmp-sources">${s.sources.map(x => `<li><b>${esc(x.title)}</b>. ${esc(x.publisher)}. ${esc(x.published)}. <span class="hint">(${esc(x.kind)}; ${comparativeCheck[x.check]})</span></li>`).join('')}</ol>
-    <p class="hint">Links open an outside website and need internet. An outside source is listed to show where a fact or teaching was checked. Listing it does not mean that we agree with it.</p>
+    <p class="hint">The sources are named so that you can see where a fact or teaching was checked. Listing a source does not mean that we agree with it.</p>
     ${LessonView.navigation(all[i - 1] && { href: comparativeRoute(all[i - 1]), label: '← ' + all[i - 1].title.split(':')[0] }, all[i + 1] && { href: comparativeRoute(all[i + 1]), label: all[i + 1].title.split(':')[0] + ' →' })}</div>`;
   for (const nav of el.querySelectorAll('.cmp-jump')) nav.onclick = e => { const { section, doctrine: d } = e.target.dataset; if (!section && !d) return; const h = $(section ? '#cmp-s' + section : '#cmp-d-' + d, el); h.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true }); };
   fillVerses(el);

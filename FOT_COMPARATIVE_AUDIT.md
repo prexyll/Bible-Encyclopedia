@@ -20,6 +20,8 @@ The counts in section 3 come from a script over the published data. The judgment
 
 ## 3. Problems that need correction
 
+**Update:** sections 3.1 to 3.4 and the first point of 3.5 are corrected on the review branch by schema v42. See section 9.
+
 ### 3.1 "Official teaching" without an official source
 
 196 entries are marked as official teaching. 56 of them cite no primary or official source.
@@ -264,3 +266,32 @@ python fot_updates.py --master ../work/v40.sqlite --output ../work/v41.sqlite
 ```
 
 The data file on this branch was built from the repository's SQL, not from your master. Export from v41 and compare before approving.
+
+## 9. Claim verification (schema v42)
+
+The count of 56 was too low. It counted only entries with no official source. Another 33 cited an official source that had never been opened. So 89 entries needed checking. None is now left: each "Official teaching" label cites a primary or official source that was read, and the build fails if one does not.
+
+What was done, without removing any Scripture reference:
+
+- Official pages were added and checked for Iglesia ni Cristo, MCGI, Jehovah's Witnesses, Mormonism, Freemasonry, Islam and Catholic teaching.
+- What could not be confirmed from the group is now labelled "Reported by others; not confirmed from the group".
+- Our answer now has its own paragraph, marked Biblical Truth — Rightly Divided.
+- MCGI "Those outside the church": the founder's own articles were found. They say that salvation begins outside the church. This replaces the disputed reports.
+
+Still not confirmed from the group's own material:
+
+| Study | Statements labelled as reported |
+|---|---|
+| Iglesia ni Cristo | Baptism; Continuing faithfulness; Death and judgment; Authority and unity; The Father alone is God; Bible and messenger; table row "Jesus did not live before Bethlehem"; table row "Baptism is required for salvation" |
+| Members Church of God International | Baptism; Giving; Christmas; What MCGI teaches; God the Father; Jesus Christ; Crucifixion, resurrection and Scripture; table row "God does not know all future choices" |
+| Freemasonry | Degrees; Obligations; Jesus Christ; table row "Secrets are kept from outsiders" |
+| Islam | The text and the hadith; Festivals and law; Other wonders; The crucifixion; table row "Ishmael, not Isaac, was the son of the promise in most Muslim teaching" |
+| Atheism and Agnosticism | God; Materialism and naturalism; table row "There is no God, or no reason to believe in one"; table row "No one can know whether God exists" |
+
+Sources read only as search extracts, because the site blocks automated reading: adventist.org, the Adventist Biblical Research Institute page on Michael, the Assemblies of God paper on assurance, the Urshan page on Oneness Christology, and the United Grand Lodge Book of Constitutions. The Kingdom of Jesus Christ website did not answer this time; its entries rest on pages opened earlier.
+
+The master database needs both steps, in this order:
+
+```
+python fot_updates.py --master ../work/v40.sqlite --output ../work/v42.sqlite
+```

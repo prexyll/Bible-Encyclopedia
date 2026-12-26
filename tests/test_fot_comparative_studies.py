@@ -38,7 +38,11 @@ def fixture():
     after = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in before}
     assert after['comparative_point'] == before['comparative_point'] and after['comparative_comparison'] == before['comparative_comparison'] == 94
     assert before['comparative_source'] == 88 < after['comparative_source']
+    # The owner's master has the v24 label wording, so later steps are written against it.
+    db.executescript(''.join(line for line in (ROOT / 'tools/fot_labels_v24.sql').read_text(encoding='utf-8').splitlines(True)
+                             if line.startswith('UPDATE comparative_')))
     db.executescript((ROOT / 'tools/fot_comparative_v41.sql').read_text(encoding='utf-8'))
+    db.executescript((ROOT / 'tools/fot_comparative_v42.sql').read_text(encoding='utf-8'))
     db.commit()
     return db
 
@@ -93,6 +97,17 @@ class ComparativeStudyTests(unittest.TestCase):
 
     def test_doctrine_sql_is_generated_from_the_drafts(self):
         self.assertEqual(fot_doctrine.doctrine_sql(), fot_doctrine.SQL_41.read_text(encoding='utf-8'))
+        self.assertEqual(fot_doctrine.update_sql(), fot_doctrine.SQL_42.read_text(encoding='utf-8'))
+
+    def test_every_official_claim_cites_a_source_that_was_read(self):
+        for sql in ("DELETE FROM comparative_point_source WHERE point_id=(SELECT id FROM comparative_point WHERE basis_id='official')",
+                    "DELETE FROM comparative_comparison_source WHERE comparison_id=(SELECT id FROM comparative_comparison WHERE basis_id='official')"):
+            with self.subTest(sql=sql):
+                self.assertGreater(self.db.execute(sql).rowcount, 0)
+                with self.assertRaises(ValueError):
+                    comparative.validate(self.db)
+                self.db.rollback()
+        comparative.validate(self.db)
 
     def test_daniel_and_gospel_assets_are_exports_of_the_master(self):
         first = lessons.render(self.db)

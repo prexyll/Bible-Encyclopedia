@@ -5,9 +5,10 @@ A comparison belongs either to one of the comparative studies or to a tradition 
 the Scripture that clarifies it, rightly dividing, and the biblical conclusion. Existing study text is not changed.
 The owner-readable drafts are content-review/comparative-doctrine/*.md.
 
-    python fot_doctrine.py generate     # writes the v41 SQL step from the drafts
+    python fot_doctrine.py generate     # writes the v41 and v42 SQL steps from the drafts
 
-After the step is released, do not regenerate it: write a new schema step instead.
+v41 holds the first comparisons. v42 holds the claim corrections (claim-corrections.md) and the comparisons of the other
+studies. After a step is released, do not regenerate it: write a new schema step instead.
 Apply it with fot_updates.py. fot_comparative_studies.py validates and exports the result.
 """
 import argparse
@@ -22,6 +23,9 @@ DRAFTS = HERE.parent / 'content-review' / 'comparative-doctrine'
 SQL_41 = HERE / 'fot_comparative_v41.sql'
 # Draft files, in the order their comparisons are shown.
 FILES = ('sabbath.md', 'roman-catholicism.md')
+SQL_42 = HERE / 'fot_comparative_v42.sql'
+CORRECTIONS = DRAFTS / 'claim-corrections.md'
+FILES_42 = ()
 PARTS = ('teaching', 'used', 'clarifies', 'divide', 'conclusion')
 BASIS = {'teaching': 'official', 'used': 'official', 'clarifies': 'scripture', 'divide': 'baptist', 'conclusion': 'baptist'}
 RIGHTS = 'External reference. Facts are summarized in original words; only short phrases are quoted.'
@@ -65,8 +69,8 @@ def parse(path):
             require(len(fields) == 8, f'{path.name}: a source needs 8 fields: {line[:60]}')
             sources.append(fields)
         elif line.startswith(':: doctrine '):
-            slug, title = (x.strip() for x in line[len(':: doctrine '):].split('|', 1))
-            doctrines.append({'slug': slug, 'title': title, 'parts': []})
+            slug, title, *section = (x.strip() for x in line[len(':: doctrine '):].split('|'))
+            doctrines.append({'slug': slug, 'title': title, 'parts': [], **({'section': int(section[0])} if section else {})})
             kind = None
         elif line.startswith(':: '):
             key, value = line[3:].split(' ', 1)
@@ -97,44 +101,168 @@ def parse(path):
     return meta, sources, doctrines
 
 
+def doctrine_rows(name, ident, tradition, books, out):
+    """Appends the SQL of one draft file; returns the last comparison and tradition numbers used."""
+    meta, sources, doctrines = parse(DRAFTS / name)
+    if 'study' in meta:
+        study = f"(SELECT id FROM comparative_study WHERE slug={quote(meta['study'])})"
+        owner, section = f'{study},NULL', int(meta['section'])
+        for ordinal, kind, title, publisher, published, url, status, checked_on in sources:
+            out += source_sql(study, ordinal, kind, title, publisher, published, url, status, checked_on)
+    else:
+        tradition += 1
+        owner, section = f'NULL,{tradition}', None
+        out.append(insert('comparative_tradition', tradition, meta['tradition'], meta['name'], meta['summary'], meta['note']))
+        for ordinal, kind, title, publisher, published, url, status, checked_on in sources:
+            out.append(insert('comparative_tradition_source', tradition, int(ordinal), kind, title, publisher, published,
+                              None if url == '-' else url, RIGHTS, status, checked_on))
+    for d in doctrines:
+        ident += 1
+        values = ','.join(quote(x) for x in (d['slug'], d.get('section', section), d['title']))
+        out.append(f'INSERT INTO comparative_doctrine VALUES({ident},{owner},{values});')
+        for i, part in enumerate(d['parts'], 1):
+            out.append(insert('comparative_doctrine_part', ident, i, part['part'], part['heading'], ' '.join(part['body']), part['basis']))
+            for j, ref in enumerate(part['refs'], 1):
+                book, chapter, verse, end_chapter, end_verse = coordinates(ref, books)
+                require(chapter == end_chapter, f'{name}: a reference must stay in one chapter: {ref}')
+                out.append(insert('comparative_doctrine_reference', ident, i, j, book, chapter, verse, end_verse))
+            for source in part['sources']:
+                out.append(insert('comparative_doctrine_source', ident, i, source))
+    return ident, tradition
+
+
+def source_sql(study, ordinal, kind, title, publisher, published, url, status, checked_on):
+    values = ','.join(quote(x) for x in (kind, title, publisher, published, None if url == '-' else url, RIGHTS))
+    return [f'INSERT INTO comparative_source VALUES({study},{int(ordinal)},{values});',
+            f'INSERT INTO comparative_source_check VALUES({study},{int(ordinal)},{quote(status)},{quote(checked_on)});']
+
+
+def parse_corrections(path=CORRECTIONS):
+    """The studies of claim-corrections.md, each with its new sources, source checks and entry changes."""
+    studies, entry, basis = [], None, []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not studies and not line.startswith(':: '):
+            continue
+        if not line:
+            continue
+        if line.startswith(':: basis '):
+            basis.append([x.strip() for x in line[len(':: basis '):].split('|')])
+        elif line.startswith(':: study ') or line == ':: shared':
+            studies.append({'slug': line[len(':: study '):] if line != ':: shared' else None, 'sources': [], 'checks': [], 'entries': [], 'new': []})
+            entry = None
+        elif line.startswith(':: source '):
+            studies[-1]['sources'].append([x.strip() for x in line[len(':: source '):].split('|')])
+        elif line.startswith(':: checked '):
+            studies[-1]['checks'].append([x.strip() for x in line[len(':: checked '):].split('|')])
+        elif line.startswith('~ '):
+            fields = [x.strip() for x in line[2:].split('|')]
+            entry = {'type': fields[0], 'key': fields[1:], 'add': [], 'basis': None, 'text': None, 'changes': [], 'answers': []}
+            require(entry['type'] in ('point', 'row', 'shared'), f'Unknown entry: {line}')
+            studies[-1]['entries'].append(entry)
+        else:
+            require(entry, f'Directive before an entry: {line[:60]}')
+            if line.startswith('= '):
+                entry['add'] = [int(x) for x in line[2:].split(',')]
+            elif line.startswith('! '):
+                entry['basis'] = line[2:]
+            elif line.startswith('> '):
+                entry['text'] = line[2:]
+            elif line.startswith('% '):
+                old, new = (x.strip() for x in line[2:].split('=>'))
+                entry['changes'].append((old, new))
+            elif line.startswith('split: '):
+                moved, _, answer = (x.strip() for x in line[len('split: '):].partition('=>'))
+                entry['changes'].append((moved, ''))
+                entry['answers'].append((f"{entry['key'][1]}: our answer", 'baptist', answer or moved))
+            elif line.startswith('report: '):
+                moved = line[len('report: '):]
+                entry['changes'].append((moved, ''))
+                entry['answers'].append((f"{entry['key'][1]}: what others report", 'reported', 'Reports say: ' + moved))
+            elif line.startswith('+ answer | '):
+                heading, kind, body = (x.strip() for x in line[len('+ answer | '):].split('|', 2))
+                entry['answers'].append((heading, kind, body))
+            else:
+                raise ValueError(f'Unknown directive: {line[:60]}')
+    return basis, studies
+
+
+def correction_sql(out):
+    basis, studies = parse_corrections()
+    for ident, label in basis:
+        out.append(f'INSERT INTO comparative_basis SELECT {quote(ident)},max(ordinal)+1,{quote(label)},0 FROM comparative_basis;')
+    for block in studies:
+        study = 'NULL' if block['slug'] is None else f"(SELECT id FROM comparative_study WHERE slug={quote(block['slug'])})"
+        for source in block['sources']:
+            out += source_sql(study, *source)
+        for ordinal, status, checked_on in block['checks']:
+            out.append(f'UPDATE comparative_source_check SET status={quote(status)},checked_on={quote(checked_on)} '
+                       f'WHERE study_id={study} AND source_ordinal={int(ordinal)};')
+        for entry in block['entries']:
+            if entry['type'] == 'row':
+                table, key = 'comparative_comparison', 'comparison_id'
+                ident = f"(SELECT id FROM comparative_comparison WHERE study_id={study} AND ordinal={int(entry['key'][0])})"
+            else:
+                section, heading = int(entry['key'][0]), entry['key'][1]
+                table, key = 'comparative_point', 'point_id'
+                ident = f'(SELECT id FROM comparative_point WHERE study_id IS {study} AND section={section} AND heading={quote(heading)})'
+            column = 'teaching' if entry['type'] == 'row' else 'body'
+            for old, new in entry['changes']:
+                out.append(f"UPDATE {table} SET {column}=trim(replace(replace({column},{quote(old)},{quote(new)}),'  ',' ')) WHERE id={ident};")
+            # Answers go right after the paragraph they came from, and keep its Scripture; a reported one also keeps its sources.
+            for offset, (heading_, kind, body) in enumerate(entry['answers'], 1):
+                require(entry['type'] == 'point', 'Only a study paragraph can be split')
+                out += [f'UPDATE comparative_point SET ordinal=ordinal+1000 WHERE study_id IS {study} AND section={section} '
+                        f'AND ordinal>(SELECT ordinal FROM comparative_point WHERE id={ident})+{offset - 1};',
+                        f'UPDATE comparative_point SET ordinal=ordinal-999 WHERE study_id IS {study} AND section={section} AND ordinal>1000;',
+                        f'INSERT INTO comparative_point SELECT (SELECT max(id)+1 FROM comparative_point),study_id,section,ordinal+{offset},'
+                        f'{quote(heading_)},{quote(body)},{quote(kind)} FROM comparative_point WHERE id={ident};',
+                        'INSERT INTO comparative_point_reference SELECT (SELECT max(id) FROM comparative_point),ordinal,book_id,chapter,'
+                        f'first_verse,last_verse FROM comparative_point_reference WHERE point_id={ident};']
+                if kind == 'reported':
+                    out.append('INSERT INTO comparative_point_source SELECT (SELECT max(id) FROM comparative_point),study_id,source_ordinal '
+                               f'FROM comparative_point_source WHERE point_id={ident};')
+            for source in entry['add']:
+                out.append(f'INSERT OR IGNORE INTO {table}_source SELECT id,study_id,{source} FROM {table} WHERE id={ident};')
+            if entry['basis']:
+                out.append(f"UPDATE {table} SET basis_id={quote(entry['basis'])} WHERE id={ident};")
+            if entry['text']:
+                out.append(f"UPDATE comparative_comparison SET teaching={quote(entry['text'])} WHERE id={ident};")
+
+
 def doctrine_sql():
     books = book_numbers()
     out = ['-- Schema v41: doctrinal comparisons in Comparative Religion. New tables and new source rows only.',
            '-- Generated by tools/fot_doctrine.py from content-review/comparative-doctrine/.', SCHEMA_41]
     ident = tradition = 0
     for name in FILES:
-        meta, sources, doctrines = parse(DRAFTS / name)
-        if 'study' in meta:
-            study = f"(SELECT id FROM comparative_study WHERE slug={quote(meta['study'])})"
-            owner, section = f'{study},NULL', int(meta['section'])
-            for ordinal, kind, title, publisher, published, url, status, checked_on in sources:
-                values = ','.join(quote(x) for x in (kind, title, publisher, published, None if url == '-' else url, RIGHTS))
-                out.append(f'INSERT INTO comparative_source VALUES({study},{int(ordinal)},{values});')
-                out.append(f'INSERT INTO comparative_source_check VALUES({study},{int(ordinal)},{quote(status)},{quote(checked_on)});')
-        else:
-            tradition += 1
-            owner, section = f'NULL,{tradition}', None
-            out.append(insert('comparative_tradition', tradition, meta['tradition'], meta['name'], meta['summary'], meta['note']))
-            for ordinal, kind, title, publisher, published, url, status, checked_on in sources:
-                out.append(insert('comparative_tradition_source', tradition, int(ordinal), kind, title, publisher, published,
-                                  None if url == '-' else url, RIGHTS, status, checked_on))
-        for d in doctrines:
-            ident += 1
-            values = ','.join(quote(x) for x in (d['slug'], section, d['title']))
-            out.append(f'INSERT INTO comparative_doctrine VALUES({ident},{owner},{values});')
-            for i, part in enumerate(d['parts'], 1):
-                out.append(insert('comparative_doctrine_part', ident, i, part['part'], part['heading'], ' '.join(part['body']), part['basis']))
-                for j, ref in enumerate(part['refs'], 1):
-                    book, chapter, verse, end_chapter, end_verse = coordinates(ref, books)
-                    require(chapter == end_chapter, f'{name}: a reference must stay in one chapter: {ref}')
-                    out.append(insert('comparative_doctrine_reference', ident, i, j, book, chapter, verse, end_verse))
-                for source in part['sources']:
-                    out.append(insert('comparative_doctrine_source', ident, i, source))
+        ident, tradition = doctrine_rows(name, ident, tradition, books, out)
+    return '\n'.join(out) + '\n'
+
+
+def update_sql():
+    books = book_numbers()
+    out = ['-- Schema v42: claim corrections and the doctrinal comparisons of the other studies.',
+           '-- Generated by tools/fot_doctrine.py from content-review/comparative-doctrine/.']
+    correction_sql(out)
+    ident = tradition = 0
+    for name in FILES:  # number on from the v41 comparisons
+        meta, _, doctrines = parse(DRAFTS / name)
+        ident, tradition = ident + len(doctrines), tradition + ('tradition' in meta)
+    for name in FILES_42:
+        ident, tradition = doctrine_rows(name, ident, tradition, books, out)
     return '\n'.join(out) + '\n'
 
 
 def validate(db):
     """Checks for a master at v41 or later. fot_comparative_studies.validate calls this."""
+    if db.execute("SELECT 1 FROM comparative_basis WHERE id='reported'").fetchone():  # v42: every official claim is backed
+        for table, key in (('comparative_point', 'point_id'), ('comparative_comparison', 'comparison_id')):
+            unbacked = db.execute(f'''SELECT t.id,t.study_id FROM {table} t WHERE t.basis_id='official' AND NOT EXISTS(
+                SELECT 1 FROM {table}_source x JOIN comparative_source s ON s.study_id=x.study_id AND s.ordinal=x.source_ordinal
+                JOIN comparative_source_check c ON c.study_id=x.study_id AND c.source_ordinal=x.source_ordinal
+                WHERE x.{key}=t.id AND s.kind IN ('primary','official') AND c.status<>'not-opened')''').fetchall()
+            require(not unbacked, f'Official teaching without an official source that was read: {table} {unbacked}')
     doctrines = db.execute('SELECT id,study_id,tradition_id,slug FROM comparative_doctrine ORDER BY id').fetchall()
     require(doctrines, 'No doctrinal comparison')
     used = set()
@@ -197,9 +325,9 @@ def traditions(db, reference_labels):
     return result
 
 def generate():
-    text = doctrine_sql()
-    SQL_41.write_text(text, encoding='utf-8', newline='\n')
-    print(f'{SQL_41.name}: {len(text):,} characters')
+    for path, text in ((SQL_41, doctrine_sql()), (SQL_42, update_sql())):
+        path.write_text(text, encoding='utf-8', newline='\n')
+        print(f'{path.name}: {len(text):,} characters')
 
 
 if __name__ == '__main__':
