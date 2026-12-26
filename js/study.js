@@ -45,7 +45,7 @@ const STUDY = [['term', 'Terms'], ['story', 'History stories'], ['bc-ad', 'Histo
 const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point({title:p[0], text:p[1], refs:p[2], rows:p[3] || [], number:i+1}, quotes)).join('');
 // Teaching drawings for a lesson, when that group is loaded.
 const drawings = (kind, key) => typeof FOTVisuals === 'undefined' ? '' : FOTVisuals.section(kind, key);
-function viewStudy(el, [tab = '', id, at]) {
+function viewStudy(el, [tab = '', id, at, sub]) {
   if (!tab) {
     const groups = [
       ['Bible study', [['term','Biblical terms and meanings'], ['word','Search the original-language dictionaries'], ['lesson','New Believers course, Bible lessons and study notes'], ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study'], ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], {href:'#/study/visuals',label:'Bible drawings',description:'78 teaching drawings with Scripture references'}]],
@@ -61,8 +61,8 @@ function viewStudy(el, [tab = '', id, at]) {
   if (tab === 'word') return viewWords(el, []);
   if (tab === 'notes') { location.replace('#/study/lesson/bible-notes'); return; } // links to the removed Bible Notes page
   // Comparative studies are their own Study category; the older links under Lessons still open the same pages.
-  if (tab === 'comparative') return viewComparative(el, [id]);
-  if (tab === 'lesson' && id === 'comparative') return viewComparative(el, [at]);
+  if (tab === 'comparative') return viewComparative(el, [id, at]);
+  if (tab === 'lesson' && id === 'comparative') return viewComparative(el, [at, sub]);
   if (tab === 'lesson' && id?.startsWith('jesus')) return viewJesusLessons(el, [id]);
   if (tab === 'lesson' && typeof RELATED_STUDIES !== 'undefined' && RELATED_STUDIES.some(s => s.id === id)) return viewRelatedStudy(el, id);
   if (tab === 'lesson' && typeof TopicLessons !== 'undefined' && TopicLessons.has(id)) return TopicLessons.open(el, id);
@@ -213,7 +213,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v229</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v230</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

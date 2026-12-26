@@ -1,0 +1,28 @@
+{
+ "js/presentation.js": [
+  [
+   "worldviews|roman-catholicism)$",
+   "worldviews)$"
+  ],
+  [
+   "        const from=result.length;\n",
+   ""
+  ],
+  [
+   "        // A doctrinal comparison names its part on every slide, so a projected verse is never mistaken for the other side.\n        if(el.dataset.part)for(let i=from;i<result.length;i++)result[i]={...result[i],event:el.dataset.part};\n",
+   ""
+  ]
+ ],
+ "js/main.js": [
+  [
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v230';\n",
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v229';\n"
+  ]
+ ],
+ "js/study.js": [
+  [
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v230</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v229</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n"
+  ]
+ ]
+}

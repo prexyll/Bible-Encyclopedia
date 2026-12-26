@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from approved_labels import relabel
 import fot_comparative_studies as comparative
+import fot_doctrine
 import fot_lessons_v14 as lessons
 import fot_updates as updates
 
@@ -37,6 +38,12 @@ def fixture():
     after = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in before}
     assert after['comparative_point'] == before['comparative_point'] and after['comparative_comparison'] == before['comparative_comparison'] == 94
     assert before['comparative_source'] == 88 < after['comparative_source']
+    # The owner's master has the v24 label wording, so later steps are written against it.
+    db.executescript(''.join(line for line in (ROOT / 'tools/fot_labels_v24.sql').read_text(encoding='utf-8').splitlines(True)
+                             if line.startswith('UPDATE comparative_')))
+    db.executescript((ROOT / 'tools/fot_comparative_v41.sql').read_text(encoding='utf-8'))
+    db.executescript((ROOT / 'tools/fot_comparative_v42.sql').read_text(encoding='utf-8'))
+    db.commit()
     return db
 
 
@@ -68,6 +75,33 @@ class ComparativeStudyTests(unittest.TestCase):
                     "DELETE FROM comparative_source_check WHERE study_id=3 AND source_ordinal=1",
                     "UPDATE comparative_section SET title='Miracles' WHERE number=5",
                     "UPDATE comparative_point SET body=replace(body,'before me there was no God formed','before me there was no god made') WHERE body LIKE '%before me there was no God formed%'"):
+            with self.subTest(sql=sql):
+                self.assertGreater(self.db.execute(sql).rowcount, 0)
+                with self.assertRaises(ValueError):
+                    comparative.validate(self.db)
+                self.db.rollback()
+        comparative.validate(self.db)
+
+    def test_damaged_doctrinal_comparison_fails_closed(self):
+        for sql in ("DELETE FROM comparative_doctrine_reference WHERE doctrine_id=1",  # the group's verses or the clarifying verses
+                    "DELETE FROM comparative_doctrine_source WHERE doctrine_id=2 AND part_ordinal=1",  # teaching without its source
+                    "UPDATE comparative_doctrine_source SET source_ordinal=source_ordinal+90 WHERE doctrine_id=2 AND part_ordinal=1",
+                    "UPDATE comparative_doctrine_part SET basis_id='scripture' WHERE doctrine_id=2 AND part='conclusion'",
+                    "UPDATE comparative_tradition_source SET status='not-opened'"):
+            with self.subTest(sql=sql):
+                self.assertGreater(self.db.execute(sql).rowcount, 0)
+                with self.assertRaises(ValueError):
+                    comparative.validate(self.db)
+                self.db.rollback()
+        comparative.validate(self.db)
+
+    def test_doctrine_sql_is_generated_from_the_drafts(self):
+        self.assertEqual(fot_doctrine.doctrine_sql(), fot_doctrine.SQL_41.read_text(encoding='utf-8'))
+        self.assertEqual(fot_doctrine.update_sql(), fot_doctrine.SQL_42.read_text(encoding='utf-8'))
+
+    def test_every_official_claim_cites_a_source_that_was_read(self):
+        for sql in ("DELETE FROM comparative_point_source WHERE point_id=(SELECT id FROM comparative_point WHERE basis_id='official')",
+                    "DELETE FROM comparative_comparison_source WHERE comparison_id=(SELECT id FROM comparative_comparison WHERE basis_id='official')"):
             with self.subTest(sql=sql):
                 self.assertGreater(self.db.execute(sql).rowcount, 0)
                 with self.assertRaises(ValueError):

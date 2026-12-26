@@ -1,3 +1,13 @@
+# Update in v230 (approved 2026-12-26 and published)
+
+The "Official teaching" labels were checked against the groups' own sources (schema v42), and the five-part comparisons were added to the other studies. Drafts are in `content-review/comparative-doctrine/`; `python tools/fot_doctrine.py generate` writes the SQL. Details and open points are in `FOT_COMPARATIVE_AUDIT.md`, sections 9 and 10.
+
+# Earlier update: the first comparisons (published with v230)
+
+- Doctrinal comparisons in five parts: doctrine taught, Scripture used, Scripture that clarifies, rightly dividing, conclusion. See FOT_COMPARATIVE_AUDIT.md.
+- Seventh-day Adventist study: the Sabbath. Roman Catholicism: 21 comparisons, one page each (`#/study/comparative/roman-catholicism`).
+- Edit the drafts in `content-review/comparative-doctrine/`, then `python tools/fot_doctrine.py generate` (schema v41, `tools/fot_comparative_v41.sql`). After v41 is applied to the master, write a new schema step instead of regenerating it.
+
 # Update in v175
 
 - Entry: Study > Comparative Religion and Doctrinal Studies (`#/study/comparative`). It replaces the v167 entry inside Lessons below. Content is unchanged.
