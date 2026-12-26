@@ -336,3 +336,27 @@ Still needs you:
 - **Doctrinal review.** The clarifying passages, the "Rightly Dividing" notes and the conclusions are this study's work and have not been reviewed.
 - **Review by someone who knows each group.** No member of any group has checked the teaching parts.
 - The claim that Muslim writers point to Deuteronomy 18 and John 14 is labelled as reported; no Muslim source for it was opened.
+
+## 11. More subjects (v231, schema v43, review branch)
+
+Eleven comparisons were added, making 75. Nothing earlier was changed.
+
+| Study | Subjects added |
+|---|---|
+| Jehovah's Witnesses | Water baptism; Salvation, faith and works; Can salvation be lost? |
+| Mormonism | Water baptism and salvation; Kingdoms of glory and hell; Scripture and living prophets |
+| Seventh-day Adventist | Salvation, grace and the law; The Second Coming and the millennium |
+| Iglesia ni Cristo | The resurrection and the Day of Judgment |
+| Islam | Judgment, the scales and Paradise; Prayer and worship |
+
+- Verses under "Scripture Used to Support the Doctrine" are cited on the group's own page. Adventist verses come from the Sabbath School Net copy of the 28 Fundamental Beliefs.
+- Not reviewed: the clarifying passages, the "Rightly Dividing" notes and the conclusions. They include interpretation, for example the pretribulational order, the end of new revelation, and the reading of Hebrews 6 and 10.
+
+Subjects still not compared, and why:
+
+- **Pentecostal and Charismatic:** ag.org blocks automated reading, so no further subject can be checked from here.
+- **Kingdom of Jesus Christ:** its site could not be reached; only search extracts were read.
+- **MCGI:** its beliefs page covers only indoctrination and baptism. Further subjects need pages from elisoriano.com or mcgi.org that state them.
+- **Oneness Pentecostalism, Born-again and Evangelical:** not yet done. Atheism, Marxism and Freemasonry take no position on most of these subjects.
+
+To bring a database up to date, run the updater once more: v42 to v43.

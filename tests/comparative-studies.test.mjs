@@ -25,7 +25,7 @@ test('every doctrinal comparison has the five parts in order, with sources and a
   // Every study has comparisons except the Knights of Columbus, which links to the Roman Catholic ones.
   assert.deepEqual(D.studies.filter(s => s.doctrines).map(s => s.slug), slugs.filter(s => s !== 'knights-of-columbus'));
   // These rest on an authority that is not the Bible, so their supporting part lists no verse.
-  const ownAuthority = ['lds-godhead', 'islam-god', 'islam-jesus', 'islam-cross', 'islam-scripture', 'islam-salvation', 'atheism-knowledge', 'atheism-ethics', 'marx-religion', 'mason-god', 'mason-oath'];
+  const ownAuthority = ['lds-godhead', 'islam-god', 'islam-jesus', 'islam-cross', 'islam-scripture', 'islam-salvation', 'atheism-knowledge', 'atheism-ethics', 'marx-religion', 'mason-god', 'mason-oath', 'islam-judgment', 'islam-prayer'];
   assert.deepEqual(comparisons.filter(([, d]) => d.parts.some(p => p.part === 'used' && !p.refs.length)).map(([, d]) => d.slug).sort(), ownAuthority.sort());
   for (const [owner, d] of comparisons) {
     assert.deepEqual([...new Set(d.parts.map(p => p.part))], PARTS, d.slug);

@@ -43,6 +43,7 @@ def fixture():
                              if line.startswith('UPDATE comparative_')))
     db.executescript((ROOT / 'tools/fot_comparative_v41.sql').read_text(encoding='utf-8'))
     db.executescript((ROOT / 'tools/fot_comparative_v42.sql').read_text(encoding='utf-8'))
+    db.executescript((ROOT / 'tools/fot_comparative_v43.sql').read_text(encoding='utf-8'))
     db.commit()
     return db
 
@@ -98,6 +99,7 @@ class ComparativeStudyTests(unittest.TestCase):
     def test_doctrine_sql_is_generated_from_the_drafts(self):
         self.assertEqual(fot_doctrine.doctrine_sql(), fot_doctrine.SQL_41.read_text(encoding='utf-8'))
         self.assertEqual(fot_doctrine.update_sql(), fot_doctrine.SQL_42.read_text(encoding='utf-8'))
+        self.assertEqual(fot_doctrine.more_sql(), fot_doctrine.SQL_43.read_text(encoding='utf-8'))
 
     def test_every_official_claim_cites_a_source_that_was_read(self):
         for sql in ("DELETE FROM comparative_point_source WHERE point_id=(SELECT id FROM comparative_point WHERE basis_id='official')",

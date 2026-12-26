@@ -1,4 +1,4 @@
-/* Generated from the Foundation of Truth SQLite master, schema v42. Do not edit. */
+/* Generated from the Foundation of Truth SQLite master, schema v43. Do not edit. */
 const FOT_COMPARATIVE = {
  "comparisonSection": 4,
  "categories": [
@@ -681,6 +681,46 @@ const FOT_COMPARATIVE = {
      "publisher": "The Church of Jesus Christ of Latter-day Saints",
      "published": "Official website",
      "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/salvation?lang=eng",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Baptism",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints",
+     "published": "Gospel Topics",
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/baptism?lang=eng",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Kingdoms of Glory",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints",
+     "published": "Topics and Questions, 2023",
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/kingdoms-of-glory?lang=eng",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Hell",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints",
+     "published": "Topics and Questions, 2023",
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/hell?lang=eng",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Scriptures",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints",
+     "published": "Topics and Questions, 2026",
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/scriptures?lang=eng",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Prophets",
+     "publisher": "The Church of Jesus Christ of Latter-day Saints",
+     "published": "Topics and Questions, 2023",
+     "url": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/prophets?lang=eng",
      "check": "opened"
     }
    ],
@@ -1369,6 +1409,295 @@ const FOT_COMPARATIVE = {
        "refs": []
       }
      ]
+    },
+    {
+     "slug": "lds-baptism",
+     "section": 7,
+     "title": "Water baptism and salvation",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Latter-day Saints teach",
+       "body": "Baptism by immersion by one who has priesthood authority is the first ordinance of salvation. It is necessary to become a member of the Church and to receive eternal salvation. Children are baptized from the age of eight. The manner of baptism and the need for authority are also drawn from Latter-day scripture, chiefly the Doctrine and Covenants and the Book of Mormon, which Christians outside the Church do not receive as Scripture.",
+       "basis": "official",
+       "sources": [
+        15
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Buried and raised",
+       "body": "The page points to these verses: immersion pictures the death of the old life and rebirth, and death and resurrection.",
+       "basis": "official",
+       "sources": [
+        15
+       ],
+       "refs": [
+        "Romans 6:3-6"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Received before baptism",
+       "body": "Those in the house of Cornelius received the Holy Ghost and had their hearts purified by faith before they were baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-48",
+        "Acts 15:8-9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Believe and be saved",
+       "body": "The jailor was told to believe. The thief was promised paradise without baptism.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 3:16",
+        "Acts 16:30-31",
+        "Luke 23:42-43"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What Romans 6 describes",
+       "body": "Paul reminds baptized believers of their union with Christ, so that they will not continue in sin. Water pictures that union.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Romans 6:11",
+        "Galatians 3:27"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Which authority",
+       "body": "Every believer belongs to a royal priesthood, and Christ’s own priesthood does not pass to another. That no special priesthood is needed to baptize is this study’s reading.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Peter 2:9",
+        "Hebrews 7:24"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Salvation is by grace through faith. Paul distinguishes baptizing from the gospel that he was sent to preach.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:8-9",
+        "1 Corinthians 1:17"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion is commanded of every believer and follows salvation. It does not give eternal life, and it is for those old enough to repent and believe for themselves.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "lds-judgment",
+     "section": 7,
+     "title": "Kingdoms of glory and hell",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Latter-day Saints teach",
+       "body": "All people will be raised and judged, and nearly all will receive one of three kingdoms of glory: celestial, terrestrial or telestial. Those who did not know the gospel may accept it in spirit prison. Only the sons of perdition receive no glory. The three kingdoms and the temporary spirit prison are drawn chiefly from Doctrine and Covenants sections 76 and 138, which Christians outside the Church do not receive as Scripture.",
+       "basis": "official",
+       "sources": [
+        16,
+        17
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Many mansions",
+       "body": "Christ’s words about many mansions are cited as teaching that people receive different kingdoms.",
+       "basis": "official",
+       "sources": [
+        16
+       ],
+       "refs": [
+        "John 14:2"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Two ends",
+       "body": "The Lord speaks of everlasting punishment and life eternal. He that does not believe the Son shall not see life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 25:46",
+        "John 3:36",
+        "Revelation 20:15"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "After death the judgment",
+       "body": "It is appointed unto men once to die, and between the saved and the lost in the account of the rich man there is a great gulf that cannot be crossed.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 9:27",
+        "Luke 16:26"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The Father’s house",
+       "body": "Jesus is comforting His own disciples. All the mansions are in one house, the Father’s, and He promises to receive them to Himself. The verse does not speak of lower kingdoms.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "John 14:1-3"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Differences of reward",
+       "body": "Scripture does teach that believers differ in reward. That is a difference among the saved, not a lesser heaven for those who reject Christ.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 3:14-15"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "All in the graves shall be raised, some to life and some to damnation. Whoever is not found written in the book of life is cast into the lake of fire.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 5:28-29",
+        "Revelation 20:11-15"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "There is no second offer of salvation after death. Those who trust Christ are with Him for ever, and those who die without Him are lost for ever. The time to believe is now.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "lds-scripture",
+     "section": 7,
+     "title": "Scripture and living prophets",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Latter-day Saints teach",
+       "body": "The Church’s scriptures are the Bible, the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price. The President of the Church is sustained as prophet, seer and revelator, the only one who receives revelation to guide the whole Church. The page on prophets rests the duty to follow the living President of the Church on the Doctrine and Covenants, and speaks of prophets today as like Moses, Isaiah, Peter and Paul.",
+       "basis": "official",
+       "sources": [
+        18,
+        19
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Scriptures that testify of Christ",
+       "body": "The purpose of all the scriptures is to testify of Jesus Christ.",
+       "basis": "official",
+       "sources": [
+        18
+       ],
+       "refs": [
+        "John 5:39"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Throughly furnished",
+       "body": "Scripture makes wise unto salvation and furnishes the man of God unto all good works. The faith was once delivered unto the saints.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Timothy 3:15-17",
+        "Jude 1:3"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Try the message",
+       "body": "The Bereans tested even an apostle’s preaching by the Scriptures. No other gospel is to be received, though an angel preach it.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 17:11",
+        "Galatians 1:8-9",
+        "1 John 4:1"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Son speaks",
+       "body": "God, who spoke by the prophets, has in these last days spoken by His Son.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 1:1-2"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Which scriptures Jesus meant",
+       "body": "Jesus spoke of the writings the Jews already had, the Old Testament. The verse does not promise further books.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "John 5:39",
+        "Luke 24:44-45"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Prophets and foundation",
+       "body": "The apostles and prophets are a foundation, and a foundation is laid once. That new revelation ended with the completed Scripture is this study’s interpretation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:20",
+        "1 Corinthians 13:8-10"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "All scripture is inspired of God and is sufficient to furnish His servant. Adding to the words of the book of Revelation is forbidden with a solemn warning.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Timothy 3:16-17",
+        "Revelation 22:18-19"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "The sixty-six books of the Bible are the whole written word of God and the final authority. Every prophet, preacher and church is to be tested by them.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
     }
    ]
   },
@@ -2045,6 +2374,30 @@ const FOT_COMPARATIVE = {
      "publisher": "jw.org",
      "published": "Official website",
      "url": "https://www.jw.org/en/jehovahs-witnesses/faq/jehovahs-witnesses-blood-transfusions/",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "What Is Baptism?",
+     "publisher": "jw.org",
+     "published": "Official website",
+     "url": "https://www.jw.org/en/bible-teachings/questions/what-is-baptism/",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "What Is Salvation?",
+     "publisher": "jw.org",
+     "published": "Official website",
+     "url": "https://www.jw.org/en/bible-teachings/questions/what-is-salvation/",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Does the Bible Teach Once Saved, Always Saved?",
+     "publisher": "jw.org",
+     "published": "Official website",
+     "url": "https://www.jw.org/en/bible-teachings/questions/once-saved-always-saved/",
      "check": "opened"
     }
    ],
@@ -2966,6 +3319,388 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "Christ has not yet returned. Believers are to watch and work, and not to set or calculate dates.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "jw-baptism",
+     "section": 7,
+     "title": "Water baptism",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Jehovah’s Witnesses teach",
+       "body": "Baptism is complete immersion in water and is a requirement for Christ’s followers. It shows that a person has repented and dedicated himself to God. Infants are not to be baptized, and a baptism based on teaching that conflicts with the Bible is not accepted.",
+       "basis": "official",
+       "sources": [
+        22
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "A requirement for disciples",
+       "body": "Jesus told His apostles to make disciples and baptize them, and Peter says that baptism saves.",
+       "basis": "official",
+       "sources": [
+        22
+       ],
+       "refs": [
+        "Matthew 28:19-20",
+        "1 Peter 3:21"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Repentance and faith come first",
+       "body": "Those baptized had heard the word, repented and believed, which infants cannot do.",
+       "basis": "official",
+       "sources": [
+        22
+       ],
+       "refs": [
+        "Acts 2:38",
+        "Acts 2:41",
+        "Acts 8:12"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "A burial, and baptism again",
+       "body": "Going under the water pictures dying to the old life. Paul baptized some again who had been baptized without a full understanding.",
+       "basis": "official",
+       "sources": [
+        22
+       ],
+       "refs": [
+        "Romans 6:4",
+        "Acts 19:1-5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Saved before baptism",
+       "body": "Cornelius and his house received the Holy Ghost when they believed, before they were baptized. The jailor was told to believe in order to be saved.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-48",
+        "Acts 16:30-31"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The figure, not the washing",
+       "body": "Peter calls baptism a figure and says that it is not the putting away of the filth of the flesh. Paul could separate baptizing from the gospel he was sent to preach.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Peter 3:21",
+        "1 Corinthians 1:17"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What is agreed",
+       "body": "Immersion of those who can believe, and no baptism of infants, are taught here too. The difference is what baptism does and into whose authority it brings a person.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "divide",
+       "heading": "One name of three",
+       "body": "The command names the Father, the Son and the Holy Ghost in one name. Their page reads the holy spirit as God’s active force and does not read this as naming one God in three persons.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19",
+        "John 1:1"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Philip required belief with all the heart before baptizing. Salvation is by grace through faith and not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:36-37",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion in water follows salvation. It confesses Christ publicly and pictures His death and resurrection, but it is not the means of receiving eternal life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "jw-salvation",
+     "section": 7,
+     "title": "Salvation, faith and works",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Jehovah’s Witnesses teach",
+       "body": "Salvation is God’s gift and cannot be earned. To gain it a person must exercise faith in Jesus and show that faith by obeying His commands.",
+       "basis": "official",
+       "sources": [
+        23
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Faith shown by obedience",
+       "body": "There is salvation in no one but Christ, and He is the author of salvation to all who obey Him.",
+       "basis": "official",
+       "sources": [
+        23
+       ],
+       "refs": [
+        "Acts 4:12",
+        "Romans 10:9-10",
+        "Hebrews 5:9"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Faith without works is dead",
+       "body": "Acts of obedience are read as needed to prove that faith is alive.",
+       "basis": "official",
+       "sources": [
+        23
+       ],
+       "refs": [
+        "James 2:24",
+        "James 2:26"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "A gift",
+       "body": "Their page quotes this passage to say that salvation is God’s gift and cannot be earned.",
+       "basis": "official",
+       "sources": [
+        23
+       ],
+       "refs": [
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "To him that worketh not",
+       "body": "Paul says that the one who does not work but believes has his faith counted for righteousness. Grace and works cannot both be the ground of it.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 4:4-5",
+        "Romans 11:6"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Works follow",
+       "body": "We are not saved by works of righteousness, and those who have believed should then be careful to maintain good works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:10",
+        "Titus 3:5-8"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What James is asking",
+       "body": "James writes of showing faith to another person. Abraham was counted righteous when he believed, years before he offered Isaac.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "James 2:18",
+        "James 2:21-23",
+        "Genesis 15:6"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Obey Him",
+       "body": "Asked what works God requires, Jesus answered that they believe on Him whom God sent. The gospel itself calls for the obedience of faith.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "John 6:28-29",
+        "Romans 1:5"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Salvation is by grace through faith, not of works, and God’s people are created unto good works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:8-10",
+        "Titus 3:5"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A person is saved by trusting Christ alone. Obedience is the fruit of that salvation and the measure of service and reward, not a condition for keeping or earning eternal life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "jw-security",
+     "section": 7,
+     "title": "Can salvation be lost?",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Jehovah’s Witnesses teach",
+       "body": "The Bible does not teach once saved, always saved. A person who has been saved by faith in Christ can lose that faith and the salvation that comes with it, by serious sin or by not enduring to the end.",
+       "basis": "official",
+       "sources": [
+        23,
+        24
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Keep on to the end",
+       "body": "Believers must put up a hard fight for the faith and endure, and Paul feared that he himself could be disapproved.",
+       "basis": "official",
+       "sources": [
+        24
+       ],
+       "refs": [
+        "Jude 1:3",
+        "Philippians 2:12",
+        "Matthew 24:13",
+        "1 Corinthians 9:27"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Warnings about falling away",
+       "body": "If salvation could not be lost, these warnings are said to be meaningless.",
+       "basis": "official",
+       "sources": [
+        24
+       ],
+       "refs": [
+        "Hebrews 6:4-6",
+        "Hebrews 10:26",
+        "2 Peter 2:20-22",
+        "1 Corinthians 6:9-10"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Branches removed",
+       "body": "Fruitless branches are thrown away, and branches that do not remain in faith are cut off.",
+       "basis": "official",
+       "sources": [
+        24
+       ],
+       "refs": [
+        "John 15:1-6",
+        "Romans 11:17-22"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Never perish",
+       "body": "Christ gives His sheep eternal life, they shall never perish, and the believer has already passed from death unto life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 10:27-29",
+        "John 5:24"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Kept and sealed",
+       "body": "The believer is sealed until the redemption, kept by the power of God, and God will perform the work that He began.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 1:13-14",
+        "1 Peter 1:3-5",
+        "Philippians 1:6"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Nothing shall separate",
+       "body": "Those whom God justified He also glorified, and nothing can separate them from His love.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 8:30",
+        "Romans 8:38-39"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Work out, not work for",
+       "body": "The next verse says that it is God who works in the believer. Salvation is worked out in daily life because it is already possessed.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Philippians 2:12-13"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Paul’s race",
+       "body": "The passage is about running for a prize. A believer can lose reward and still be saved.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 9:24-27",
+        "1 Corinthians 3:14-15"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Nations and fruit",
+       "body": "In Romans 11 the branches are Israel and the Gentiles as peoples. John 15 speaks of bearing fruit. The warnings in Hebrews are read in different ways by Bible students, so that reading is interpretation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Romans 11:25-26"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christ’s sheep shall never perish, and believers may know that they have eternal life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 10:28",
+        "1 John 5:13"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Salvation received by faith is eternal. Sin in a believer brings God’s chastening and loss of fellowship and reward, and it is never a permission to live carelessly.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -4485,6 +5220,140 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "None of the passages used names Felix Manalo, and each has a clear setting of its own. No living or recent man is needed to unlock the Bible. Every teacher, in every church, must be tested by what is written.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "inc-coming",
+     "section": 7,
+     "title": "The resurrection and the Day of Judgment",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Iglesia ni Cristo teaches",
+       "body": "The dead will be raised. Members of the Church who have died are raised when Christ returns, and the faithful who are alive meet Him in the air. Those who have done evil rise to be condemned. The day of His return is the Day of Judgment, and no one knows when it will be.",
+       "basis": "official",
+       "sources": [
+        16,
+        17
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Two resurrections",
+       "body": "There is a resurrection of life and one of condemnation, ending in the lake of fire.",
+       "basis": "official",
+       "sources": [
+        16
+       ],
+       "refs": [
+        "John 5:28-29",
+        "Revelation 20:14",
+        "1 Corinthians 15:12-13"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "His own at His coming",
+       "body": "These are applied to members of the Church who have died and to the faithful who are still alive.",
+       "basis": "official",
+       "sources": [
+        16
+       ],
+       "refs": [
+        "1 Corinthians 15:23",
+        "1 Thessalonians 4:16-17"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The day of the Lord",
+       "body": "Christ promised to return at an hour no one knows, and the heavens and earth will then be dissolved with fire.",
+       "basis": "official",
+       "sources": [
+        17
+       ],
+       "refs": [
+        "John 14:1-3",
+        "Matthew 24:36",
+        "2 Peter 3:7",
+        "2 Peter 3:10"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "They that are Christ’s",
+       "body": "The promise is for those who are Christ’s. Everyone who has His Spirit is His, and by one Spirit all believers are baptized into one body.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 15:51-52",
+        "Romans 8:9",
+        "1 Corinthians 12:13"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "A thousand years between",
+       "body": "Those in the first resurrection reign with Christ a thousand years, and the rest of the dead do not live again until the years are finished.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Revelation 20:4-6"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Passed from death unto life",
+       "body": "The one who hears and believes does not come into condemnation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 5:24",
+        "Romans 8:1"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Who the church is",
+       "body": "The church is Christ’s body, and the Lord knows them that are His. The verses do not limit His own to the registered members of one organization founded in the Philippines.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Ephesians 1:22-23",
+        "2 Timothy 2:19"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Order of events",
+       "body": "This study holds that the church is caught up before the tribulation and returns with Christ to reign. The order is interpretation, on which Christians differ.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Revelation 3:10",
+        "Matthew 24:29-31"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "All the dead will be raised, and the dead in Christ rise first at His coming.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 5:28-29",
+        "1 Thessalonians 4:16"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Everyone who trusts Christ belongs to Him and shares in His coming, whatever congregation he once belonged to. The lost will stand before the Great White Throne after the thousand years.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -7887,6 +8756,249 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "No writer after the apostles carries authority over the conscience. Her books may be read and tested like those of any teacher.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "sda-salvation",
+     "section": 7,
+     "title": "Salvation, grace and the law",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Adventists teach",
+       "body": "Salvation is all of grace and not of works, received through faith in Christ, and believers may have assurance. The Ten Commandments are binding on all people in every age, are the standard in God’s judgment, and obedience is the fruit of salvation.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Faith that receives salvation",
+       "body": "These are cited to show that salvation is the gift of God’s grace.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": [
+        "John 3:16",
+        "Ephesians 2:5-10",
+        "Romans 3:21-26"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The commandments",
+       "body": "These are cited to show that the Ten Commandments remain and that love for God keeps them.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": [
+        "Exodus 20:1-17",
+        "Matthew 5:17-20",
+        "1 John 5:3",
+        "Romans 8:3-4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not under the law",
+       "body": "Believers are not under the law but under grace. They are dead to the law and are no longer under the schoolmaster.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 6:14",
+        "Romans 7:4-6",
+        "Galatians 3:24-25"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The sabbath and the shadow",
+       "body": "No one is to judge a believer about sabbath days, which were a shadow of things to come.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Colossians 2:16-17",
+        "Romans 14:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Justified by faith",
+       "body": "We have peace with God through faith, and no flesh is justified by the works of the law.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 5:1",
+        "Galatians 2:16"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Given to Israel",
+       "body": "The Sabbath is called a sign between God and the children of Israel. The covenant at Horeb was made with them.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Exodus 31:16-17",
+        "Deuteronomy 5:2-3"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The law of Christ",
+       "body": "Believers are not lawless. The New Testament repeats moral commands and calls them the law of Christ. That the seventh-day Sabbath is not among the duties laid on the church is this study’s reading.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Romans 13:8-10",
+        "1 Corinthians 9:21",
+        "Galatians 6:2"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "A man is justified by faith without the deeds of the law, and salvation is not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:8-9",
+        "Romans 3:28"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Both agree that salvation is by grace. The believer obeys God out of love, led by the Spirit and by the commands given to the church, and keeping a day does not decide his salvation or his standing in judgment.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "sda-coming",
+     "section": 7,
+     "title": "The Second Coming and the millennium",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Adventists teach",
+       "body": "Christ will come literally and visibly. The righteous dead are raised and taken to heaven with the living, and the wicked die. For a thousand years the saints reign in heaven while the earth lies desolate with Satan on it. Then the wicked are raised and destroyed.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The blessed hope",
+       "body": "These are cited for a personal, visible return and the gathering of His people.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": [
+        "Titus 2:13",
+        "John 14:1-3",
+        "Acts 1:9-11",
+        "1 Thessalonians 4:13-18"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The thousand years",
+       "body": "The saints judge during the thousand years, the earth is read as empty and desolate, and the wicked are at last burned up.",
+       "basis": "official",
+       "sources": [
+        2
+       ],
+       "refs": [
+        "Revelation 20:1-6",
+        "1 Corinthians 6:2-3",
+        "Jeremiah 4:23-26",
+        "Malachi 4:1"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The King reigns on the earth",
+       "body": "His feet stand on the mount of Olives, the LORD is king over all the earth, and the earth is full of the knowledge of the LORD.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Zechariah 14:4",
+        "Zechariah 14:9",
+        "Isaiah 11:6-9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Promises to Israel",
+       "body": "The Son receives the throne of David and reigns over the house of Jacob, and all Israel shall be saved.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Luke 1:32-33",
+        "Romans 11:25-27"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Nations in the thousand years",
+       "body": "When the thousand years are expired, Satan is loosed and deceives the nations on the earth, so people are living there.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Revelation 20:7-9"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Jeremiah’s desolation",
+       "body": "The prophet is warning Judah of an invader from the north. God says that the whole land shall be desolate, yet He will not make a full end. It is not said to describe the millennium.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Jeremiah 4:5-7",
+        "Jeremiah 4:27"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Caught up, then coming with Him",
+       "body": "This study distinguishes the catching up of the church before the tribulation from Christ’s return to reign. That order is interpretation, on which Christians differ.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Thessalonians 4:16-17",
+        "Revelation 19:11-14"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The same Jesus shall come again, and His people shall reign with Him a thousand years.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 1:11",
+        "Revelation 20:4-6"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Christ will come for His church, and after the tribulation will return and reign on the earth for a thousand years, keeping His promises to Israel. The Great White Throne and the eternal state follow.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -12765,6 +13877,14 @@ const FOT_COMPARATIVE = {
      "published": "Online edition",
      "url": "https://sunnah.com/bukhari:8",
      "check": "opened"
+    },
+    {
+     "kind": "primary",
+     "title": "The Quran, surah 23:102-103",
+     "publisher": "Quran.com",
+     "published": "Translation shown on the page",
+     "url": "https://quran.com/23/102-103",
+     "check": "opened"
     }
    ],
    "links": [
@@ -13301,6 +14421,211 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "The Bible does not foretell a later prophet who would correct the gospel. It is to be trusted as God’s preserved word.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "islam-judgment",
+     "section": 7,
+     "title": "Judgment, the scales and Paradise",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Quran says",
+       "body": "On the Last Day people’s deeds are weighed. Those whose scale is heavy with good deeds are successful. Those whose scale is light have ruined themselves and stay in Hell.",
+       "basis": "official",
+       "sources": [
+        10
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The Quran is the source",
+       "body": "Muslims rest this doctrine on the Quran, here surah 23:102-103, and not on the Bible.",
+       "basis": "official",
+       "sources": [
+        10
+       ],
+       "refs": []
+      },
+      {
+       "part": "clarifies",
+       "heading": "All have come short",
+       "body": "There is none righteous, and whoever offends in one point of the law is guilty of all.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 3:10",
+        "Romans 3:23",
+        "James 2:10"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not by deeds",
+       "body": "Our righteousnesses are as filthy rags before God, and no flesh is justified by works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Isaiah 64:6",
+        "Galatians 2:16",
+        "Titus 3:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Christ bore our sins",
+       "body": "The LORD laid on Him the iniquity of us all, so that believers are made righteous in Him.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Isaiah 53:5-6",
+        "2 Corinthians 5:21",
+        "1 Peter 2:24"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Both hold a real judgment",
+       "body": "The Bible agrees that every person will answer to God. The question is how a sinner can stand in that day.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Ecclesiastes 12:14",
+        "Romans 14:12"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Books and the book of life",
+       "body": "Works are examined at the Great White Throne, yet what decides a person’s end is whether his name is in the book of life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Revelation 20:12",
+        "Revelation 20:15"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "He who hears Christ’s word and believes has everlasting life and shall not come into condemnation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 5:24",
+        "Romans 5:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "No one’s good deeds can outweigh his sin. A sinner is saved through the death and resurrection of Jesus Christ, received by faith, and may know it before the Day of Judgment.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "islam-prayer",
+     "section": 7,
+     "title": "Prayer and worship",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What Islam teaches",
+       "body": "Islam is built on five duties: the testimony that there is no god but Allah and that Muhammad is his messenger, the set prayers, the required charity, the pilgrimage to Mecca and the fast of Ramadan.",
+       "basis": "official",
+       "sources": [
+        9
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The hadith is the source",
+       "body": "Muslims rest these duties on the Quran and on reports of Muhammad’s words, here Sahih al-Bukhari 8, and not on the Bible.",
+       "basis": "official",
+       "sources": [
+        9
+       ],
+       "refs": []
+      },
+      {
+       "part": "clarifies",
+       "heading": "Come to the Father through the Son",
+       "body": "There is one mediator, and through Him the believer comes boldly to the throne of grace.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 14:6",
+        "1 Timothy 2:5",
+        "Hebrews 4:14-16"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "In spirit and in truth",
+       "body": "Jesus taught that worship is no longer tied to one holy place or city.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 4:21-24"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Children speaking to their Father",
+       "body": "The believer prays in secret to a Father who sees, without vain repetitions.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 8:15",
+        "Matthew 6:6-9"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Pilgrimage and feasts",
+       "body": "God commanded Israel to appear before Him at set feasts. The church is given no holy city and no required pilgrimage.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Deuteronomy 16:16",
+        "Galatians 4:9-10"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Fasting and giving",
+       "body": "Christians also give and fast, to their Father in secret, and not to earn acceptance.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 6:1-4",
+        "Matthew 6:16-18"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Through Christ we have access by one Spirit unto the Father.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Timothy 2:5",
+        "Ephesians 2:18"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Prayer and worship that God receives come through faith in His Son. Sincere devotion does not take the place of the Mediator.",
        "basis": "baptist",
        "sources": [],
        "refs": []

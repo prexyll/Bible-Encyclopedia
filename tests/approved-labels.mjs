@@ -33,6 +33,12 @@ const V203 = JSON.parse(fs.readFileSync(new URL('./approved-v203.json', import.m
 // Owner approval 2026-12-24 (v204): Gospel chronology. A data file loaded later, the why-it-is-here slide and the version
 // number. Put the v203 lines back; all other code must match.
 const V204 = JSON.parse(fs.readFileSync(new URL('./approved-v204.json', import.meta.url), 'utf8'));
+// v231 (waiting for owner approval): more doctrinal comparisons. Only the version number changes in the frozen files.
+const V231 = JSON.parse(fs.readFileSync(new URL('./approved-v231.json', import.meta.url), 'utf8'));
+export const beforeV231 = (file, source) => (V231[file] || []).reduce((text, [now, before]) => {
+  if (text.split(now).length !== 2) throw new Error('Approved v231 change missing in ' + file);
+  return text.replace(now, () => before);
+}, source.replaceAll('\r\n', '\n'));
 // Owner approval 2026-12-26 (v230): the doctrinal comparisons of Comparative Religion. Presentation names the part of a
 // comparison on each of its slides and treats the list of Roman Catholic subjects as a list, not a lesson. The version
 // number is raised. Put the v229 lines back; all other code must match.
@@ -40,7 +46,7 @@ const V230 = JSON.parse(fs.readFileSync(new URL('./approved-v230.json', import.m
 export const beforeV230 = (file, source) => (V230[file] || []).reduce((text, [now, before]) => {
   if (text.split(now).length !== 2) throw new Error('Approved v230 change missing in ' + file);
   return text.replace(now, () => before);
-}, source.replaceAll('\r\n', '\n'));
+}, beforeV231(file, source));
 // v229 (waiting for owner approval): Back and Next go through the end of the story in order: Millennium, Satan
 // released, the rebellion and its end, the Great White Throne, Eternity. Put the v228 lines back; all else must match.
 const V229 = JSON.parse(fs.readFileSync(new URL('./approved-v229.json', import.meta.url), 'utf8'));
