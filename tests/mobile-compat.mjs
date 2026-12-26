@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,output,fileURL,frame,launchOptions} from './browser-support.mjs';
-const baseline=process.env.V99_ROOT||'/tmp/bible-v99',browser=await chromium.launch(launchOptions),results=[],errors=[];
+import {chromium,root,output,fileURL,frame,launchOptions,copyOf,APPROVED,fontReady} from './browser-support.mjs';
+const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED),browser=await chromium.launch(launchOptions),results=[],errors=[];
 await fs.mkdir(output,{recursive:true});
-const snap=page=>page.evaluate(()=>({
+const snap=async page=>{await fontReady(page);return page.evaluate(()=>({
   typography:['body','h1','#view .lead','#text .vrow'].map(selector=>{const e=document.querySelector(selector);if(!e)return null;const c=getComputedStyle(e);return[c.fontFamily,c.fontSize,c.lineHeight];}),
   header:['top','nav','find','langs','theme-picker','back'].map(id=>{const el=document.getElementById(id),r=el.getBoundingClientRect();return[id,+r.x.toFixed(3),+r.y.toFixed(3),+r.width.toFixed(3),+r.height.toFixed(3),el.hidden];}),
   text:document.querySelector('#text')?.textContent||null,
   arcs:[...document.querySelectorAll('#chart .arc,#chart .atx')].map(e=>e.outerHTML)
-}));
+}));};
 try{
  for(const [device,width,height]of [['phone',390,844],['landscape',844,390],['tablet',768,1024]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),old=await context.newPage(),page=await context.newPage();page.on('pageerror',e=>errors.push(e.stack));
@@ -18,7 +18,7 @@ try{
   assert.equal(await page.locator('#teaching-toolbar,#teaching-reader,#teaching-measure').count(),0,'Mobile initialized teaching UI');
   await page.evaluate(()=>Teaching.enter());assert.equal(await page.evaluate(()=>Teaching.active),false,'Programmatic mobile teaching entry was not blocked');
   await page.keyboard.press('Alt+Enter');assert.equal(await page.evaluate(()=>Teaching.active),false);
-  assert.deepEqual(await snap(page),await snap(old),device+' timeline or header differs from v99');
+  assert.deepEqual(await snap(page),await snap(old),device+' timeline or header differs from the approved release');
   for(const p of [old,page]){await p.locator('#zi').tap();await frame(p);}
   assert.deepEqual(await snap(page),await snap(old),device+' normal timeline zoom differs');
   for(const [p,dir]of [[old,baseline],[page,root]]){await p.goto(fileURL(dir)+'#/bible/43/3');await p.locator('#text .vrow').first().waitFor();await frame(p);}
@@ -30,7 +30,7 @@ try{
   await page.screenshot({path:path.join(output,'mobile-'+device+'-lesson.png')});
   for(const theme of ['olive','classic','navy','burgundy','white']){await page.locator('#theme-toggle').tap();await page.locator('[data-theme-choice="'+theme+'"]').tap();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);}
   for(const lang of ['tl','ceb','en']){await page.locator('[data-lang="'+lang+'"]').tap();assert.equal(await page.locator('html').getAttribute('lang'),lang==='tl'?'fil':lang);assert.equal(await page.locator('#teach-enter').isHidden(),true);}
-  assert.equal(await page.locator('#teaching-toolbar').count(),0);results.push({device,width,height,v99Layout:'identical',normalTypography:true,normalBible:true,normalLessons:true,originalTimelineZoom:true,themes:5,languages:3,teachingHidden:true,teachingEntryBlocked:true});
+  assert.equal(await page.locator('#teaching-toolbar').count(),0);results.push({device,width,height,approvedLayout:'identical',normalTypography:true,normalBible:true,normalLessons:true,originalTimelineZoom:true,themes:5,languages:3,teachingHidden:true,teachingEntryBlocked:true});
   console.log('PASS mobile compatibility '+device);await context.close();
  }
  assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'mobile-compatibility-results.json'),JSON.stringify({results,errors},null,2));

@@ -46,7 +46,7 @@ try{
  const walk=await page.evaluate(()=>{
   const seen=[];
   for(;;){
-   seen.push(parseInt(document.querySelector('#pbody h2').textContent,10));
+   seen.push(parseInt(document.querySelector('#pbody h2.gospel-sticky-title').textContent,10));
    const next=document.querySelector('#gospel-next-event');
    if(next.disabled||seen.length>400)break;next.click();
   }
@@ -54,7 +54,7 @@ try{
  });
  assert.deepEqual(walk.seen,walk.order);assert.equal(walk.seen.length,320);assert.equal(walk.seen.at(-1),304);
  await page.locator('#gospel-prev-event').click();
- assert.match(await page.locator('#pbody h2').innerText(),/^303\./);
+ assert.match(await page.locator('#pbody h2.gospel-sticky-title').innerText(),/^303\./);
  await closePanel(page);
  done.push('computer: all 320 panels open; Next goes through all of them in reading order and ends at the ascension');
 
@@ -73,7 +73,7 @@ try{
  await page.locator('[data-gospel-period="5"]').click();
  await page.waitForFunction(()=>Math.abs(document.querySelector('#gospel-period-5').getBoundingClientRect().top)<200);
  await page.locator('.gospel-marker [data-gospel-goto="128"]').first().click();
- assert.match(await page.locator('#pbody h2').innerText(),/^129\./);
+ assert.match(await page.locator('#pbody h2.gospel-sticky-title').innerText(),/^129\./);
  await closePanel(page);
  done.push('computer: search, thread filter, uncertain filter ('+unsure+'), period jump and marker buttons work');
 
@@ -116,7 +116,7 @@ try{
  await page.locator('#pbody .gospel-passage [data-verse] .vs').first().waitFor();
  await settle(page);await shot(page,'teaching-mode');
  await page.locator('#gospel-next-event').click();
- assert.match(await page.locator('#pbody h2').innerText(),/^18\./);
+ assert.match(await page.locator('#pbody h2.gospel-sticky-title').innerText(),/^18\./);
  await page.locator('#pbody .gospel-passage [data-verse] .vs').first().click();
  await page.locator('#pbody').waitFor();
  done.push('Teaching Mode: event panel, reason, passages, Next and verse click work');

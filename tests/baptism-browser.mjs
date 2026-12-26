@@ -30,6 +30,8 @@ async function open(options = { viewport: { width: 1366, height: 768 } }) {
   return { context, page };
 }
 const filled = page => page.waitForFunction(() => { const v = [...document.querySelectorAll('#view [data-verse]')]; return v.length && v.every(x => x.textContent.trim() && !x.textContent.includes('could not be loaded')); });
+// Lesson pages have since gained a "Related in the encyclopedia" box below them: compare the lesson itself.
+const lessonText = page => page.evaluate(() => { document.querySelector('#view #related')?.remove(); return document.querySelector('#view').innerText; });
 const visit = async (page, url, marker = '#view .lpt') => { await page.goto(url); await page.locator(marker).first().waitFor(); await filled(page); };
 const fits = (page, what) => page.evaluate(() => Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth,
   document.querySelector('#view').scrollWidth - document.querySelector('#view').clientWidth)).then(wide => assert.ok(wide <= 1, `${what}: ${wide}px too wide`));
@@ -46,7 +48,7 @@ try {
   await visit(page, fileURL(before) + STEP);
   const old = await lines(page), oldDrawings = await page.locator('#view .fot-visual').count();
   await visit(page, fileURL(before) + '#/study/lesson/26');
-  const oldLesson = await page.locator('#view').innerText();
+  const oldLesson = await lessonText(page);
 
   await visit(page, fileURL(root) + STEP);
   const now = await lines(page);
@@ -74,7 +76,7 @@ try {
   for (const [i, name] of [[0, 'candidate'], [1, 'mode'], [2, 'authority'], [6, 'spirit']]) await page.locator('#view .lpt').nth(i).screenshot({ path: `${output}/baptism-${name}.png` });
 
   await visit(page, fileURL(root) + '#/study/lesson/26');
-  assert.equal(await page.locator('#view').innerText(), oldLesson);
+  assert.equal(await lessonText(page), oldLesson);
   await page.goto(fileURL(root) + '#/study/lesson/discipleship'); await page.locator('#view a[href="' + STEP + '"]').first().waitFor();
   assert.equal(await page.evaluate(() => DISCIPLESHIP.steps.length), 14);
   ok('Lesson 26 reads exactly as before; 14 steps');

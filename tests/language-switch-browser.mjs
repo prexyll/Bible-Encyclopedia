@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { launch, REPO } from './cdp-support.mjs';
 
+// The running version, so the check holds after every release.
+const VERSION = fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8').match(/be-v(\d+)/)[1];
 const out = path.join(REPO, 'screenshots');
 fs.mkdirSync(out, { recursive: true });
 const browser = await launch({ width: 1366, height: 768 });
@@ -35,7 +37,7 @@ try {
     await open('#/bible/43/3');
     const reader = await run(`await until(() => q('#v16')); const book = await loadBook('${ed}', 43);
       return { h1: q('#view h1').textContent, lang: q('#v16 span').lang, same: q('#v16 span').textContent.includes(book[2][15]),
-        translate: q('#text').getAttribute('translate'), pressed: q('.ebar [aria-pressed=true]').dataset.ed, note: !!q('.ed-override'), version: document.documentElement.innerHTML.includes('?v=232') }`);
+        translate: q('#text').getAttribute('translate'), pressed: q('.ebar [aria-pressed=true]').dataset.ed, note: !!q('.ed-override'), version: document.documentElement.innerHTML.includes('?v=${VERSION}') }`);
     assert.deepEqual(reader, { h1: john + ' 3', lang: tag, same: true, translate: 'no', pressed: ed, note: false, version: true }, lang + ' reader');
 
     for (const hash of PAGES) {
@@ -73,7 +75,7 @@ try {
     await open('#/about');
     const testimony = await run(`await until(() => all('#about-prexyll [data-verse]').every(d => d.querySelector('.vs')));
       return { langs: [...new Set(all('#about-prexyll .vs').map(p => p.lang))], tags: [...new Set(all('#about-prexyll .ed-tag').map(p => p.textContent))], version: q('#fot-version').textContent }`);
-    assert.deepEqual(testimony, { langs: ['en'], tags: lang === 'en' ? [] : ['King James (English)'], version: 'v232' }, lang + ' testimony');
+    assert.deepEqual(testimony, { langs: ['en'], tags: lang === 'en' ? [] : ['King James (English)'], version: 'v' + VERSION }, lang + ' testimony');
 
     // Strong's word page starts in the language's Bible (KJV+ for English).
     await open('#/words/G26');

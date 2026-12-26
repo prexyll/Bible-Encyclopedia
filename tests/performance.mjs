@@ -1,11 +1,13 @@
 // Three alternating trials against approved v99. Browser tooling is for development only.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,baseline,output,frame,fileURL,launchOptions} from './browser-support.mjs';
+import {chromium,root,output,frame,fileURL,launchOptions,copyOf} from './browser-support.mjs';
+// Speed is measured against v99, the last release before Teaching Mode.
+const v99=process.env.V99_ROOT||copyOf('9a12a3e');
 const browser=await chromium.launch(launchOptions),raw=[];
 const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
 try{
- for(const slowLaptop of [false,true])for(let trial=0;trial<3;trial++)for(const [version,dir]of [['v99',process.env.V99_ROOT||'/tmp/bible-v99'],['teaching',root]]){
+ for(const slowLaptop of [false,true])for(let trial=0;trial<3;trial++)for(const [version,dir]of [['v99',v99],['teaching',root]]){
   const context=await browser.newContext({viewport:slowLaptop?{width:1366,height:768}:{width:1440,height:1000},isMobile:false,hasTouch:false,reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage(),cdp=await context.newCDPSession(page),errors=[];
   page.on('pageerror',e=>errors.push(e.message));

@@ -16,6 +16,6 @@
 - Calendar tools and Live window: the tests did not wait for the page. The same failure occurred on v166.
 
 ## Known limits
-- `tests/browser.mjs` and `tests/mobile-compat.mjs` compare fonts and header with v87 and v99. They fail in the same way on v166, because the owner approved a new font in v137 and later header changes.
+- Resolved 2026-12-26: `tests/browser.mjs` and `tests/mobile-compat.mjs` used to compare with v87 and v99, and failed because the owner approved a new font in v137 and later header changes. They now compare with the approved release (`APPROVED` in `tests/browser-support.mjs`). The prophecy chart differs from v87 through v174 (theme colours), v189 (room for whole names), v226 and v227 (final Gog and Magog rebellion).
 - A real second monitor cannot be tested here. A separate Live window and its full-screen mode were tested.
 - The Control Center lesson list has the 102 short lessons only. Theology, comparative, Daniel and Gospel studies are presented from their own pages.

@@ -43,8 +43,9 @@ try {
   await search(page,"father");assert.ok(await page.locator('a.srow[href="#/words/H2"]').count());
   await page.locator('a.srow[href="#/words/H2"]').click();await page.locator('.sdef').waitFor();
   assert.equal(await page.locator('.sdef .dictionary-language').textContent(),'Aramaic');
-  assert.ok(await page.locator('#wl a').count());
-  await page.locator('#wl a').first().click();await page.waitForTimeout(300);
+  // The word page shows the current verse, then every verse with this word; the current verse's name opens it.
+  await page.locator('.wv-list li').first().waitFor();
+  await page.locator('.wv-current h3 a').first().click();await page.waitForTimeout(300);
   assert.ok(await page.locator('#panel:not([hidden])').count() || page.url().includes('/bible/'),'Scripture link opens shared reader/panel');
   await page.goto(fileURL(root)+'#/words/find/grace');await ready(page);
   await page.locator('#dictionary-webster-results .web').first().waitFor();
