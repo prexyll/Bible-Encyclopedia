@@ -496,6 +496,9 @@ def all_entries():
         for key in ((kind, entry['meta']['slug']), (kind, 'name', entry['meta'].get('name', entry['meta']['title']))):
             require(key not in seen, f"{entry['where']}: {key[-1]} is written twice")
             seen.add(key)
+    # People and places share one directory, so a name may belong to only one of the two.
+    shared = {e['meta'].get('name', e['meta']['title']) for k, e in out if k == 'person'} & {e['meta'].get('name', e['meta']['title']) for k, e in out if k == 'place'}
+    require(not shared, f'a person and a place share a name: {sorted(shared)}')
     # A link may use the label shown (“James (son of Zebedee)”); it is stored under the name that identifies the entry.
     identity = {(kind, entry['meta']['title']): entry['meta'].get('name', entry['meta']['title']) for kind, entry in out}
     names = {(kind, entry['meta'].get('name', entry['meta']['title'])) for kind, entry in out}

@@ -2573,7 +2573,7 @@ const FOT_LIBRARY = {"subs":[["The Bible and God","Salvation","Heaven, Hell and 
 ["place:riblah",11,4,"Riblah","town syria used headquarters egypt babylon","75qjy"],
 ["place:tahpanhes",11,4,"Tahpanhes","frontier city egypt remnant judah fled taking jeremiah","ebbpb"],
 ["place:gilgal",11,4,"Gilgal","israels first camp west jordan reproach egypt rolled away","3koqb"],
-["place:adam",11,4,"Adam (city by Jordan)","beside waters stood israel crossed","3knyg"],
+["place:adam-city-by-jordan",11,4,"Adam (city by Jordan)","beside waters stood israel crossed","3knyg"],
 ["place:ai",11,4,"Ai","town israel first defeated because achan victorious","3krsx"],
 ["place:gibeon",11,4,"Gibeon","city whose people made peace israel ruse stood still","3ktcs"],
 ["place:beth-horon",11,4,"Beth-horon","twin towns guarding pass down coast","3ktcr"],

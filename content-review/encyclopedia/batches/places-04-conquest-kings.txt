@@ -11,8 +11,8 @@ G: A place of beginnings that later became a place of empty worship.
 V: Hosea 9:15; Amos 5:5
 L: person:Joshua|Samuel|Saul; place:Jericho|Jordan River
 
-@@ place | Adam | ot | Joshua 3:16 "the city Adam"
-N: Adam (city by Jordan)
+@@ place | Adam (city by Jordan) | ot | Joshua 3:16 "the city Adam"
+O: Adam
 S: The city beside which the waters of Jordan stood up when Israel crossed.
 P: adam
 B: The waters rose in a heap very far from the city Adam, that is beside Zaretan.
