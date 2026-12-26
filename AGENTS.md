@@ -31,6 +31,8 @@ Owner: Prexyll. Read PLAN.md before working.
 - Work on a review branch; never merge to main before the
   owner tests and explicitly approves.
 - GitHub calls sequentially; stop and report on rate limit.
+- Testing (see TESTING.md): `node tests/run.mjs quick` during work, `node tests/run.mjs targeted` before asking for
+  review, `node tests/run.mjs full` before a major release. Never skip or loosen a failing test to finish a release.
 
 - Lessons live in db/lessons.txt (format at its top); tools/build-data.py makes data/lessons.js and checks every verse. Write lessons in our own words: never copy a book's text, titles or numbering.
 - Never put private lesson-folder links in the repo.
