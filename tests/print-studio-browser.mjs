@@ -16,8 +16,8 @@ fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch(launchOptions);
 const errors = [], outside = [];
 const ok = text => console.log('PASS', text);
-const TRACTS = ['five-things', 'three-requirements', 'romans-road'], LANGS = ['en', 'tl', 'ceb'];
-const BASE = { lang: 'en', back: '', design: 'olive', format: 'double', paper: 'a4', customW: 210, customH: 330, orient: 'portrait', mode: 'count', count: 4, cols: 2, rows: 2, tractW: 90, tractH: 140, margin: 8, gap: 0, bleed: 0, guides: 'marks', level: 'auto', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0, wanted: 100, appLang: 'en' };
+const TRACTS = ['five-things', 'three-requirements', 'romans-road'], LANGS = ['en', 'tl', 'ceb'], EDITIONS = ['full', 'compact', 'card'];
+const BASE = { lang: 'en', back: '', design: 'olive', format: 'double', paper: 'a4', customW: 210, customH: 330, orient: 'portrait', mode: 'count', count: 4, cols: 2, rows: 2, tractW: 90, tractH: 140, margin: 8, gap: 0, bleed: 0, guides: 'marks', edition: 'compact', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0, wanted: 100, appLang: 'en' };
 
 async function open(options = { viewport: { width: 1366, height: 768 } }) {
   const context = await browser.newContext(options);
@@ -53,32 +53,108 @@ try {
   const { page, context } = await open();
   await visit(page, 'five-things');
 
-  for (const slug of TRACTS) for (const lang of LANGS) {
-    for (const count of [2, 4, 6, 8]) {
-      const r = await sheets(page, slug, { ...BASE, lang, count });
-      assert.equal(r.error, undefined, `${slug} ${lang} ${count}`);
-      assert.equal(r.over, 0, `${slug} ${lang} ${count}: text is cut off`);
-      assert.equal(r.spots[0].length, count);
-      assert.ok(r.size >= (count <= 4 ? 6.5 : 6), `${slug} ${lang} ${count}: ${r.size} pt`);
-    }
-    for (const [format, count, orient] of [['single', 2, 'portrait'], ['bifold', 2, 'portrait'], ['trifold', 1, 'landscape'], ['booklet', 2, 'portrait']]) {
-      const r = await sheets(page, slug, { ...BASE, lang, format, count, orient });
-      assert.equal(r.over, 0, `${slug} ${lang} ${format}: text is cut off`);
-      if (format !== 'single') assert.ok(r.size >= 8, `${slug} ${lang} ${format}: ${r.size} pt`);
-    }
+  // The layouts each format is meant for must be comfortable to read (6.5 is the warning limit).
+  const meant = { full: [['trifold', 1, 'landscape', 8], ['booklet', 2, 'portrait', 8], ['bifold', 1, 'portrait', 8], ['double', 2, 'portrait', 6.5]],
+    compact: [['double', 2, 'portrait', 8], ['double', 4, 'portrait', 6.5], ['single', 2, 'portrait', 6], ['bifold', 2, 'portrait', 8], ['booklet', 2, 'portrait', 8], ['trifold', 1, 'landscape', 8]],
+    card: [['double', 4, 'portrait', 7.5], ['double', 6, 'portrait', 6.5], ['single', 2, 'portrait', 7]] };
+  for (const slug of TRACTS) for (const lang of LANGS) for (const edition of EDITIONS) for (const [format, count, orient, least] of meant[edition]) {
+    const r = await sheets(page, slug, { ...BASE, lang, edition, format, count, orient }), name = `${slug} ${lang} ${edition} ${format} ${count}`;
+    assert.equal(r.error, undefined, name);
+    assert.equal(r.over, 0, `${name}: text is cut off`);
+    assert.equal(r.spots[0].length, count);
+    assert.ok(r.size >= least, `${name}: ${r.size} pt`);
   }
-  ok('three tracts in three languages fit 2, 4, 6 and 8 per A4 and every format');
+  ok('three tracts, three languages, three formats: the suggested layouts fit and are readable');
 
-  for (const duplex of ['long', 'short']) for (const orient of ['portrait', 'landscape']) {
-    const r = await sheets(page, 'romans-road', { ...BASE, duplex, orient, count: 4, gap: 4, margin: 10 });
+  // However many are on a sheet, a tract carries the same verses and drawings, or no page is made at all.
+  const contents = await page.evaluate(async ({ BASE, TRACTS, LANGS, EDITIONS }) => {
+    const out = [];
+    for (const slug of TRACTS) for (const lang of LANGS) for (const edition of EDITIONS) {
+      const want = PrintStudio.scriptureOf(slug, edition, lang), seen = [];
+      for (const count of [1, 2, 4, 6, 8, 9, 12]) {
+        const made = await PrintStudio.compose(slug, { ...BASE, lang, edition, count });
+        if (made.error) { seen.push({ count, error: made.error }); continue; }
+        const host = document.createElement('div'); host.innerHTML = made.faces.join('');
+        const texts = q => [...host.querySelectorAll(q)].map(x => x.textContent);
+        seen.push({ count, size: made.size, written: texts('blockquote.v cite').sort(), named: texts('.also .refs').flatMap(x => x.split(' · ')).sort(),
+          empty: texts('blockquote.v span').filter(x => x.trim().length < 10).length,
+          cover: host.querySelectorAll('.u-cover .art-box svg.scene').length, marks: host.querySelectorAll('.mk svg').length });
+      }
+      out.push({ slug, lang, edition, written: want.printed.sort(), named: want.named.sort(), seen });
+    }
+    return out;
+  }, { BASE, TRACTS, LANGS, EDITIONS });
+  const art = {};
+  for (const c of contents) for (const r of c.seen) {
+    const name = `${c.slug} ${c.lang} ${c.edition} ${r.count} per sheet`;
+    if (r.error) { assert.match(r.error, /nothing is left out/, name); continue; }
+    assert.deepEqual(r.written, c.written, `${name}: verses written out`);
+    assert.deepEqual(r.named, c.named, `${name}: verses named`);
+    assert.equal(r.empty, 0, `${name}: an empty verse`);
+    assert.equal(r.cover, 1, `${name}: the cover drawing`);
+    // The same drawings in English, Tagalog and Cebuano.
+    art[`${c.slug} ${c.edition}`] ??= r.marks;
+    assert.equal(r.marks, art[`${c.slug} ${c.edition}`], `${name}: round drawings`);
+  }
+  assert.ok(contents.every(c => c.seen.filter(r => !r.error).length >= 4));
+  ok('the number per sheet never changes the Scripture or the drawings');
+
+  for (const edition of ['compact', 'card']) for (const count of edition === 'card' ? [6, 8] : [4]) for (const duplex of ['long', 'short']) for (const orient of ['portrait', 'landscape']) {
+    const r = await sheets(page, 'romans-road', { ...BASE, edition, duplex, orient, count, gap: 4, margin: 10 });
     const [front, back] = r.spots, sideways = (orient === 'portrait') !== (duplex === 'long');
     front.forEach(([x, y, w, h], i) => {
       const [bx, by, bw, bh] = back[i];
       const [tx, ty] = sideways ? [bx, r.H - by - bh] : [r.W - bx - bw, by];
-      assert.ok(Math.abs(tx - x) < .3 && Math.abs(ty - y) < .3 && Math.abs(bw - w) < .3 && Math.abs(bh - h) < .3, `${duplex} ${orient} piece ${i}`);
+      assert.ok(Math.abs(tx - x) < .3 && Math.abs(ty - y) < .3 && Math.abs(bw - w) < .3 && Math.abs(bh - h) < .3, `${edition} ${duplex} ${orient} piece ${i}`);
     });
   }
-  ok('each back lines up with its front, long and short edge');
+  ok('each back lines up with its front, long and short edge, also for cards');
+
+  // The real PDF, turned into pixels: cut marks stand at the tract edges and the backs sit behind the fronts.
+  const havePoppler = (() => { try { execFileSync('pdftoppm', ['-v'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+  if (!havePoppler) console.log('SKIP printed-page check (needs pdftoppm)');
+  else {
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-marks-')), DPI = 127, px = mm => Math.round(mm * DPI / 25.4);
+    const pages = async html => {
+      await page.evaluate(html => {
+        let style = document.getElementById('ps-page'); if (!style) { style = document.createElement('style'); style.id = 'ps-page'; document.head.append(style); }
+        style.textContent = '@page{size:210mm 297mm;margin:0}';
+        const host = document.createElement('div'); host.id = 'ps-print'; host.innerHTML = html; document.body.append(host); document.body.classList.add('ps-printing');
+      }, html);
+      fs.writeFileSync(path.join(work, 'p.pdf'), await page.pdf({ preferCSSPageSize: true, printBackground: true }));
+      await page.evaluate(() => { document.getElementById('ps-print')?.remove(); document.body.classList.remove('ps-printing'); });
+      execFileSync('pdftoppm', ['-gray', '-r', String(DPI), path.join(work, 'p.pdf'), path.join(work, 'p')]);
+      return ['p-1.pgm', 'p-2.pgm'].map(name => {
+        const raw = fs.readFileSync(path.join(work, name)), head = raw.subarray(0, 40).toString('latin1').match(/^P5\s+(\d+)\s+(\d+)\s+255\s/);
+        const width = Number(head[1]), data = raw.subarray(head[0].length);
+        // Is there a dark pixel within half a millimetre of this point?
+        return { dark: (x, y) => [-2, -1, 0, 1, 2].some(dx => [-2, -1, 0, 1, 2].some(dy => data[(px(y) + dy) * width + px(x) + dx] < 170)) };
+      });
+    };
+    const made = await page.evaluate(async s => {
+      const made = await PrintStudio.compose('five-things', s);
+      return { html: PrintStudio.allSheets(made).join(''), cells: made.layout.cells.map(c => [c.x, c.y, c.w, c.h]) };
+    }, { ...BASE, edition: 'card', count: 6, margin: 12 });
+    const [front, back] = await pages(made.html);
+    for (const [x, y, w, h] of made.cells) {
+      for (const edge of [x, x + w]) assert.ok(front.dark(edge, 8) && !front.dark(edge + 3, 8), `cut mark at ${edge.toFixed(1)} mm across`);
+      for (const edge of [y, y + h]) assert.ok(front.dark(8, edge) && !front.dark(8, edge + 3), `cut mark at ${edge.toFixed(1)} mm down`);
+    }
+    assert.ok(!back.dark(made.cells[0][0], 8), 'no cut marks on the back');
+    // The alignment sheet has an outline round every piece, front and back, mirrored on the long edge.
+    await visit(page, 'five-things');
+    await page.click('summary:has-text("Front and back")');
+    await page.click('[data-act=test]');
+    await page.waitForFunction(() => document.querySelector('#ps-print .cell.test'));
+    const test = await page.evaluate(() => document.getElementById('ps-print').innerHTML);
+    await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+    const [f, k] = await pages(test);
+    for (const [x, y, w, h] of [[8, 8, 97, 140.5], [105, 8, 97, 140.5], [8, 148.5, 97, 140.5], [105, 148.5, 97, 140.5]]) for (const sheet of [f, k])
+      for (const [ex, ey] of [[x + .1, y + h / 4], [x + w - .1, y + h / 4], [x + w / 4, y + .1], [x + w / 4, y + h - .1]]) assert.ok(sheet.dark(ex, ey), `outline at ${ex}, ${ey}`);
+    fs.rmSync(work, { recursive: true, force: true });
+    await page.reload(); await ready(page);
+    ok('printed pages: cut marks stand on the tract edges, and the backs sit behind the fronts');
+  }
 
   for (const [settings, w, h] of [[{}, 210, 297], [{ paper: 'letter' }, 215.9, 279.4], [{ paper: 'a3', orient: 'landscape', count: 8 }, 420, 297], [{ paper: 'custom', customW: 210, customH: 330, count: 6 }, 210, 330]]) {
     const s = { ...BASE, ...settings };
@@ -127,6 +203,41 @@ try {
     ok('the QR code on the tract reads back');
   }
   ok('church details are shown as plain text and saved on this device');
+
+  // A card carries every church detail, at the card's own starting layout.
+  await change(page, async () => {
+    for (const [key, value] of Object.entries({ pastor: 'Pastor Sample', address: 'Sample Street', contact: '0900 000 0000', website: 'www.example.org', services: 'Sunday 9:00 AM' })) await page.fill(`[data-church=${key}]`, value);
+    await page.selectOption('[data-set=edition]', 'card');
+  });
+  assert.equal(await page.inputValue('[data-set=per]'), '6');
+  assert.equal(await page.inputValue('[data-set=format]'), 'double');
+  assert.deepEqual(await page.locator('[data-set=format] option:disabled').evaluateAll(x => x.map(o => o.value)), ['bifold', 'trifold', 'booklet']);
+  const branded = await page.locator('.ps-view .u-church').first().textContent();
+  for (const words of ['Grace Bible Church', 'Pastor Sample', 'Sample Street', '0900 000 0000', 'www.example.org', 'Sunday 9:00 AM', 'see']) assert.ok(branded.includes(words), words);
+  assert.equal(await page.locator('.ps-view .u-church .qr').count() > 0, true);
+  assert.equal(await page.locator('.ps-warn.bad, .ps-banner').count(), 0);
+  ok('a pocket card carries all the church details and is readable at 6 per sheet');
+
+  // Too many on a sheet: a red warning, a banner on the preview, and Print asks first. The verses stay.
+  const listed = await page.locator('.ps-scripture summary').textContent();
+  await change(page, () => page.selectOption('[data-set=per]', '12'));
+  assert.match(await page.locator('.ps-warn.bad').textContent(), /Too small to read.*Nothing has been left out/);
+  assert.equal(await page.locator('.ps-banner').count(), 1);
+  assert.equal(await page.locator('.ps-scripture summary').textContent(), listed);
+  const printedBefore = await page.evaluate(() => window.printed.length);
+  page.once('dialog', d => d.dismiss());
+  await page.click('[data-act=print]');
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => window.printed.length), printedBefore);
+  page.once('dialog', d => d.accept());
+  await page.click('[data-act=print]');
+  await page.waitForFunction(n => window.printed.length === n + 1, printedBefore);
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  await change(page, () => page.selectOption('[data-set=edition]', 'full'));
+  assert.deepEqual([await page.inputValue('[data-set=format]'), await page.inputValue('[data-set=per]')], ['trifold', '1']);
+  await change(page, () => page.selectOption('[data-set=edition]', 'compact'));
+  assert.deepEqual([await page.inputValue('[data-set=format]'), await page.inputValue('[data-set=per]')], ['double', '4']);
+  ok('unreadable layouts are warned about before printing; each format starts with its own layout');
 
   await page.click('summary:has-text("Saved print settings")');
   await page.fill('#ps-preset', 'Mine'); await page.click('[data-act=save-preset]');
@@ -189,7 +300,10 @@ try {
     down = true;
     await context.setOffline(true);
     await page.reload(); await ready(page);
-    for (const lang of LANGS) assert.equal((await sheets(page, 'romans-road', { ...BASE, lang })).over, 0);
+    for (const lang of LANGS) for (const edition of EDITIONS) {
+      const r = await sheets(page, 'romans-road', { ...BASE, lang, edition });
+      assert.deepEqual([r.error, r.over], [undefined, 0], `offline ${lang} ${edition}`);
+    }
     await visit(page, 'five-things', site + 'index.html');
     ok('offline: after a visit the studio prints in all three languages with no server');
   } finally { await secure.close(); server.close(); fs.rmSync(work, { recursive: true, force: true }); }

@@ -14,7 +14,7 @@ Bible verses are printed from the app's own KJV, Ang Dating Biblia and Bugna, so
 - Tagalog: Limang Bagay na Dapat Malaman ng Bawat Tao
 - Cebuano: Lima ka Butang nga Kinahanglang Mahibaloan sa Tanan
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: You can know that you have eternal life.
 - Tagalog: Maaari mong matiyak na may buhay kang walang hanggan.
@@ -26,7 +26,7 @@ Bible verses are printed from the app's own KJV, Ang Dating Biblia and Bugna, so
 - Tagalog: Sinabi sa atin ng Dios ang katotohanan, at gumawa Siya ng daan upang ikaw ay maligtas.
 - Cebuano: Gisultihan kita sa Dios sa kamatuoran, ug naghimo Siya og dalan aron ikaw maluwas.
 
-Scripture: 1 John 5:13
+Scripture. Printed: 1 John 5:13
 
 ### God is holy, and He loves you
 
@@ -36,7 +36,7 @@ Scripture: 1 John 5:13
 - Tagalog: Banal ang Dios, at mahal ka Niya
 - Cebuano: Balaan ang Dios, ug gihigugma ka Niya
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: God made you. He is holy and righteous, and He has told you what you need to know.
 - Tagalog: Nilikha ka ng Dios. Siya ay banal at matuwid, at sinabi Niya ang kailangan mong malaman.
@@ -48,7 +48,7 @@ Scripture: 1 John 5:13
 - Tagalog: Nilikha ka ng Dios. Siya ay banal at matuwid: hindi Siya nagkakamali, at hindi Niya matatawag na mabuti ang kasalanan. Mahal ka rin Niya, at sa Kanyang Salita ay sinabi Niya ang kailangan mong malaman.
 - Cebuano: Gibuhat ka sa Dios. Siya balaan ug matarong: dili gayod Siya masayop, ug dili Niya matawag nga maayo ang sala. Gihigugma ka usab Niya, ug sa Iyang Pulong gisulti Niya ang kinahanglan nimong mahibaloan.
 
-Scripture: Psalm 145:17. Also: 1 Peter 1:16
+Scripture. Printed: Psalm 145:17. Supporting (printed only in Full): 1 Peter 1:16
 
 ### You are a sinner
 
@@ -58,7 +58,7 @@ Scripture: Psalm 145:17. Also: 1 Peter 1:16
 - Tagalog: Ikaw ay makasalanan
 - Cebuano: Ikaw usa ka makasasala
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Every one of us has broken God's law.
 - Tagalog: Ang bawat isa sa atin ay lumabag sa utos ng Dios.
@@ -70,7 +70,7 @@ Scripture: Psalm 145:17. Also: 1 Peter 1:16
 - Tagalog: Ang kasalanan ay paggawa ng ipinagbabawal ng Dios, at hindi paggawa ng Kanyang iniuutos. Ang pagsisinungaling, pagnanakaw, pagkapoot, kahalayan at pagsasawalang-bahala sa Dios ay pawang kasalanan. Walang isa man sa atin ang nakaaabot sa Kanyang pamantayan.
 - Cebuano: Ang sala mao ang pagbuhat sa gidili sa Dios, ug ang wala pagbuhat sa Iyang gisugo. Ang pagbakak, pagpangawat, pagdumot, mahugaw nga tinguha ug pagbalewala sa Dios puros sala. Walay usa kanato nga nakaabot sa Iyang sukdanan.
 
-Scripture: Romans 3:23. Also: James 2:10
+Scripture. Printed: Romans 3:23. Supporting (printed only in Full): James 2:10
 
 ### Sin brings death
 
@@ -80,7 +80,7 @@ Scripture: Romans 3:23. Also: James 2:10
 - Tagalog: Ang kasalanan ay nagbubunga ng kamatayan
 - Cebuano: Ang sala nagdala og kamatayon
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Sin must be paid for, and its wages is death.
 - Tagalog: May kabayaran ang kasalanan, at ito ay kamatayan.
@@ -92,7 +92,7 @@ Scripture: Romans 3:23. Also: James 2:10
 - Tagalog: Makatarungan ang Dios, kaya dapat pagbayaran ang kasalanan. Nagdudulot ito ng kamatayan ng katawan, at inihihiwalay nito ang makasalanan sa Dios. Hindi mabubura ang utang na iyon ng pagpapakabait mula ngayon.
 - Cebuano: Makatarunganon ang Dios, busa kinahanglang bayran ang sala. Nagdala kini og kamatayon sa lawas, ug nagpahimulag sa makasasala gikan sa Dios. Dili mapapas kanang utanga pinaagi sa pagpakamaayo sukad karon.
 
-Scripture: Romans 6:23. Also: Isaiah 59:2
+Scripture. Printed: Romans 6:23. Supporting (printed only in Full): Isaiah 59:2
 
 ### God will judge
 
@@ -102,7 +102,7 @@ Scripture: Romans 6:23. Also: Isaiah 59:2
 - Tagalog: Hahatol ang Dios
 - Cebuano: Maghukom ang Dios
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: After death comes judgment.
 - Tagalog: Pagkatapos ng kamatayan ay ang paghuhukom.
@@ -114,7 +114,7 @@ Scripture: Romans 6:23. Also: Isaiah 59:2
 - Tagalog: Hindi ang kamatayan ang katapusan. Matuwid humatol ang Dios, at walang maitatago sa Kanya. Ang hindi sumasampalataya sa Kanyang Anak ay hinatulan na, at kailangang maligtas ngayon.
 - Cebuano: Dili ang kamatayon ang katapusan. Matarong maghukom ang Dios, ug walay matago gikan Kaniya. Ang wala motoo sa Iyang Anak gihukman na, ug kinahanglang maluwas karon.
 
-Scripture: Hebrews 9:27. Also: John 3:18
+Scripture. Printed: Hebrews 9:27. Supporting (printed only in Full): John 3:18
 
 ### Hell is real
 
@@ -124,7 +124,7 @@ Scripture: Hebrews 9:27. Also: John 3:18
 - Tagalog: Totoo ang impiyerno
 - Cebuano: Tinuod ang impiyerno
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Whoever dies without Christ is lost for ever. God does not want you to perish.
 - Tagalog: Ang namatay na wala kay Cristo ay mapapahamak magpakailanman. Ayaw ng Dios na mapahamak ka.
@@ -136,7 +136,7 @@ Scripture: Hebrews 9:27. Also: John 3:18
 - Tagalog: Ang Panginoong Jesus mismo ang nagbabala tungkol sa impiyerno. Ang mamamatay na wala sa Kanya ay ibubulid sa dagatdagatang apoy. Binabalaan ka ng Dios sapagkat ayaw Niyang mapahamak ka.
 - Cebuano: Ang Ginoong Jesus mismo nagpasidaan mahitungod sa impiyerno. Ang mamatay nga wala Kaniya itambog sa linaw nga kalayo. Gipasidan-an ka sa Dios kay dili Niya buot nga malaglag ka.
 
-Scripture: Revelation 20:15. Also: 2 Peter 3:9
+Scripture. Printed: Revelation 20:15. Supporting (printed only in Full): 2 Peter 3:9
 
 ### Heaven is God's gift
 
@@ -146,7 +146,7 @@ Scripture: Revelation 20:15. Also: 2 Peter 3:9
 - Tagalog: Ang langit ay kaloob ng Dios
 - Cebuano: Ang langit gasa sa Dios
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Heaven is not earned by good works. The way there is Christ alone.
 - Tagalog: Hindi nakakamit ang langit sa mabubuting gawa. Si Cristo lamang ang daan.
@@ -158,7 +158,7 @@ Scripture: Revelation 20:15. Also: 2 Peter 3:9
 - Tagalog: Naghanda ang Dios ng tahanang wala nang kamatayan, dalamhati o sakit. Walang makakamit nito sa pamamagitan ng mabubuting gawa, relihiyon o pagiging kaanib ng iglesia. Si Jesu-Cristo lamang ang daan patungo roon.
 - Cebuano: Nag-andam ang Dios og puloy-anan nga wala nay kamatayon, kasubo o kasakit. Walay makaangkon niini pinaagi sa maayong buhat, relihiyon o pagkamiyembro sa iglesia. Si Jesu-Cristo lamang ang dalan paingon didto.
 
-Scripture: Revelation 21:4. Also: John 14:6
+Scripture. Printed: Revelation 21:4. Supporting (printed only in Full): John 14:6
 
 ### Christ died for you and rose again
 
@@ -168,7 +168,7 @@ Scripture: Revelation 21:4. Also: John 14:6
 - Tagalog: Namatay si Cristo para sa iyo at muling nabuhay
 - Cebuano: Si Cristo namatay alang kanimo ug nabanhaw
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Jesus took your place on the cross, shed His blood, was buried and rose again.
 - Tagalog: Inako ni Jesus ang lugar mo sa krus, ibinuhos ang Kanyang dugo, inilibing at muling nabuhay.
@@ -180,7 +180,7 @@ Scripture: Revelation 21:4. Also: John 14:6
 - Tagalog: Si Jesu-Cristo, ang Anak ng Dios, ay hindi nagkasala kailanman. Namatay Siya bilang kahalili natin at ibinuhos ang Kanyang dugo upang bayaran ang ating mga kasalanan. Inilibing Siya, at muling nabuhay nang ikatlong araw. Buhay Siya at kaya ka Niyang iligtas.
 - Cebuano: Si Jesu-Cristo, ang Anak sa Dios, wala gayod makasala. Namatay Siya puli kanato ug giula ang Iyang dugo aron bayran ang atong mga sala. Gilubong Siya, ug nabanhaw sa ikatulong adlaw. Buhi Siya ug makaluwas kanimo.
 
-Scripture: 1 Corinthians 15:3-4. Also: Romans 5:8; 1 Peter 1:18-19
+Scripture. Printed: 1 Corinthians 15:3-4. Supporting (printed only in Full): Romans 5:8; 1 Peter 1:18-19
 
 ### Believe on the Lord Jesus Christ
 
@@ -190,7 +190,7 @@ Scripture: 1 Corinthians 15:3-4. Also: Romans 5:8; 1 Peter 1:18-19
 - Tagalog: Sumampalataya ka sa Panginoong Jesu-Cristo
 - Cebuano: Tuohi ang Ginoong Jesu-Cristo
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Turn to God and trust Christ alone. God saves by grace through faith.
 - Tagalog: Manumbalik ka sa Dios at kay Cristo lamang magtiwala. Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya.
@@ -202,7 +202,7 @@ Scripture: 1 Corinthians 15:3-4. Also: Romans 5:8; 1 Peter 1:18-19
 - Tagalog: Huwag ka nang magtiwala sa sarili mong kabutihan. Manumbalik ka sa Dios at kay Jesu-Cristo lamang magtiwala. Nagliligtas ang Dios sa Kanyang biyaya, sa pamamagitan ng pananampalataya, at hindi sa mga gawa. Maaari mo itong sabihin sa Kanya sa sarili mong salita. Hindi nakapagliligtas ang pagbigkas ng panalangin; si Cristo ang nagliligtas sa mga sumasampalataya sa Kanya.
 - Cebuano: Ayaw na pagsalig sa imong kaugalingong kaayo. Balik sa Dios ug kang Jesu-Cristo lamang pagsalig. Ang Dios nagluwas pinaagi sa Iyang grasya, pinaagi sa pagtuo, ug dili pinaagi sa mga buhat. Mahimo nimo kining isulti Kaniya sa imong kaugalingong pulong. Ang paglitok og pag-ampo dili makaluwas; si Cristo ang moluwas sa mga motoo Kaniya.
 
-Scripture: Acts 16:31. Also: Ephesians 2:8-9
+Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 ### Saved and kept
 
@@ -212,7 +212,7 @@ Scripture: Acts 16:31. Also: Ephesians 2:8-9
 - Tagalog: Ligtas at iniingatan
 - Cebuano: Naluwas ug gibantayan
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Whoever believes has everlasting life, and Christ keeps him.
 - Tagalog: Ang sumasampalataya ay may buhay na walang hanggan, at iniingatan siya ni Cristo.
@@ -224,7 +224,7 @@ Scripture: Acts 16:31. Also: Ephesians 2:8-9
 - Tagalog: Kung nagtiwala ka na kay Cristo, hawak mo ang Kanyang pangako: buhay na walang hanggan, at walang hatol. Nakasalalay ang iyong kaligtasan sa ginawa Niya, hindi sa ginagawa mo, at hindi ka Niya pababayaang mapahamak.
 - Cebuano: Kung misalig ka na kang Cristo, anaa kanimo ang Iyang saad: kinabuhi nga walay katapusan, ug walay silot. Ang imong kaluwasan nagsandig sa Iyang gibuhat, dili sa imong buhaton, ug dili gayod Niya itugot nga malaglag ka.
 
-Scripture: John 5:24. Also: John 10:28
+Scripture. Printed: John 5:24. Supporting (printed only in Full): John 10:28
 
 ### After you are saved
 
@@ -234,7 +234,7 @@ Scripture: John 5:24. Also: John 10:28
 - Tagalog: Pagkatapos mong maligtas
 - Cebuano: Human ikaw maluwas
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Be baptized, read the Bible, pray, and join a Bible-believing church.
 - Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
@@ -246,7 +246,137 @@ Scripture: John 5:24. Also: John 10:28
 - Tagalog: Hindi nakapagliligtas ang bautismo. Ito ay hakbang ng pagsunod ng taong sumampalataya na: ang paglubog sa tubig at pag-ahon ay larawan ng kamatayan, paglilibing at muling pagkabuhay ni Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang nangangaral ng Biblia.
 - Cebuano: Dili makaluwas ang bautismo. Lakang kini sa pagtuman sa tawo nga mituo na: ang pagtuslob sa tubig ug paghaw-as naghulagway sa kamatayon, paglubong ug pagkabanhaw ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagwali sa Biblia.
 
-Scripture: Acts 2:41. Also: 2 Timothy 3:16
+Scripture. Printed: Acts 2:41. Supporting (printed only in Full): 2 Timothy 3:16
+
+## 1. Five Things Everyone Needs to Know: Pocket Gospel Card
+
+### Five Things Everyone Needs to Know
+
+**Heading**
+
+- English: Five Things Everyone Needs to Know
+- Tagalog: Limang Bagay na Dapat Malaman ng Bawat Tao
+- Cebuano: Lima ka Butang nga Kinahanglang Mahibaloan sa Tanan
+
+**Short line (Compact and Card)**
+
+- English: You can know that you have eternal life.
+- Tagalog: Maaari mong matiyak na may buhay kang walang hanggan.
+- Cebuano: Mahimo kang makasiguro nga duna kay kinabuhi nga walay katapusan.
+
+### You are a sinner
+
+**Heading**
+
+- English: You are a sinner
+- Tagalog: Ikaw ay makasalanan
+- Cebuano: Ikaw usa ka makasasala
+
+Scripture. Printed: Romans 3:23
+
+### Sin brings death
+
+**Heading**
+
+- English: Sin brings death
+- Tagalog: Ang kasalanan ay nagbubunga ng kamatayan
+- Cebuano: Ang sala nagdala og kamatayon
+
+Scripture. Printed: Romans 6:23
+
+### God will judge
+
+**Heading**
+
+- English: God will judge
+- Tagalog: Hahatol ang Dios
+- Cebuano: Maghukom ang Dios
+
+Scripture. Printed: Hebrews 9:27
+
+### Hell is real
+
+**Heading**
+
+- English: Hell is real
+- Tagalog: Totoo ang impiyerno
+- Cebuano: Tinuod ang impiyerno
+
+Scripture. Printed: Revelation 20:15
+
+### Heaven is God's gift
+
+**Heading**
+
+- English: Heaven is God's gift
+- Tagalog: Ang langit ay kaloob ng Dios
+- Cebuano: Ang langit gasa sa Dios
+
+**Short line (Compact and Card)**
+
+- English: Heaven is not earned by good works. The way there is Christ alone.
+- Tagalog: Hindi nakakamit ang langit sa mabubuting gawa. Si Cristo lamang ang daan.
+- Cebuano: Dili maangkon ang langit pinaagi sa maayong buhat. Si Cristo lamang ang dalan.
+
+Scripture. Printed: John 14:6
+
+### Christ died for you and rose again
+
+**Heading**
+
+- English: Christ died for you and rose again
+- Tagalog: Namatay si Cristo para sa iyo at muling nabuhay
+- Cebuano: Si Cristo namatay alang kanimo ug nabanhaw
+
+**Short line (Compact and Card)**
+
+- English: Jesus took your place on the cross, shed His blood, was buried and rose again.
+- Tagalog: Inako ni Jesus ang lugar mo sa krus, ibinuhos ang Kanyang dugo, inilibing at muling nabuhay.
+- Cebuano: Gipulihan ka ni Jesus didto sa krus, giula ang Iyang dugo, gilubong ug nabanhaw.
+
+Scripture. Printed: Romans 5:8
+
+### Believe on the Lord Jesus Christ
+
+**Heading**
+
+- English: Believe on the Lord Jesus Christ
+- Tagalog: Sumampalataya ka sa Panginoong Jesu-Cristo
+- Cebuano: Tuohi ang Ginoong Jesu-Cristo
+
+**Short line (Compact and Card)**
+
+- English: Turn to God and trust Christ alone. God saves by grace through faith.
+- Tagalog: Manumbalik ka sa Dios at kay Cristo lamang magtiwala. Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya.
+- Cebuano: Balik sa Dios ug kang Cristo lamang pagsalig. Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtuo.
+
+Scripture. Printed: Acts 16:31; Ephesians 2:8-9
+
+### Saved and kept
+
+**Heading**
+
+- English: Saved and kept
+- Tagalog: Ligtas at iniingatan
+- Cebuano: Naluwas ug gibantayan
+
+Scripture. Printed: John 10:28
+
+### After you are saved
+
+**Heading**
+
+- English: After you are saved
+- Tagalog: Pagkatapos mong maligtas
+- Cebuano: Human ikaw maluwas
+
+**Short line (Compact and Card)**
+
+- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+
+Scripture. Named only: Acts 2:41
 
 ## 2. Three Things God Requires
 
@@ -258,7 +388,7 @@ Scripture: Acts 2:41. Also: 2 Timothy 3:16
 - Tagalog: Tatlong Bagay na Hinihingi ng Dios
 - Cebuano: Tulo ka Butang nga Gipangayo sa Dios
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: What God requires, He has provided in His Son.
 - Tagalog: Ang hinihingi ng Dios, ibinigay Niya sa Kanyang Anak.
@@ -270,7 +400,7 @@ Scripture: Acts 2:41. Also: 2 Timothy 3:16
 - Tagalog: Hindi ito tatlong mabuting gawa na dapat mong gawin. Ito ay tatlong pangangailangan na si Jesu-Cristo lamang ang makatutugon.
 - Cebuano: Dili kini tulo ka maayong buhat nga imong himoon. Tulo kini ka panginahanglan nga si Jesu-Cristo lamang ang makatubag.
 
-Scripture: Acts 4:12
+Scripture. Printed: Acts 4:12
 
 ### Why everyone needs a Saviour
 
@@ -280,7 +410,7 @@ Scripture: Acts 4:12
 - Tagalog: Bakit kailangan ng lahat ang Tagapagligtas
 - Cebuano: Nganong kinahanglan sa tanan ang Manluluwas
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: God is holy and righteous. All of us are sinners and cannot reach His standard.
 - Tagalog: Banal at matuwid ang Dios. Lahat tayo ay makasalanan at hindi makaaabot sa Kanyang pamantayan.
@@ -292,7 +422,7 @@ Scripture: Acts 4:12
 - Tagalog: Banal at matuwid ang Dios, at hindi Niya ibinababa ang Kanyang pamantayan upang tanggapin tayo. Lahat tayo ay makasalanan. Ipinakikita ng Kanyang Salita ang tatlong bagay na hinihingi Niya, at kung paano Niya mismo ibinigay ang mga ito.
 - Cebuano: Balaan ug matarong ang Dios, ug dili Niya ipaubos ang Iyang sukdanan aron dawaton kita. Makasasala kitang tanan. Gipakita sa Iyang Pulong ang tulo ka butang nga Iyang gipangayo, ug giunsa Niya mismo pagtagana niini.
 
-Scripture: Romans 3:23. Also: Isaiah 64:6
+Scripture. Printed: Romans 3:23. Supporting (printed only in Full): Isaiah 64:6
 
 ### Holiness
 
@@ -302,7 +432,7 @@ Scripture: Romans 3:23. Also: Isaiah 64:6
 - Tagalog: Kabanalan
 - Cebuano: Pagkabalaan
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: God requires a perfect life. None of us has lived it.
 - Tagalog: Sakdal na buhay ang hinihingi ng Dios. Wala sa atin ang nakagawa nito.
@@ -326,7 +456,7 @@ Scripture: Romans 3:23. Also: Isaiah 64:6
 - Tagalog: Namuhay si Jesu-Cristo nang walang kasalanan. Ginawa Siya ng Dios na kasalanan dahil sa atin, upang ang sumasampalataya ay tumayo sa harap ng Dios sa Kanyang katuwiran, hindi sa sarili niya.
 - Cebuano: Nagkinabuhi si Jesu-Cristo nga walay sala. Gihimo Siya sa Dios nga sala alang kanato, aron ang motoo motindog atubangan sa Dios diha sa Iyang pagkamatarong, dili sa iyang kaugalingon.
 
-Scripture: 1 Peter 1:16. Also: James 2:10. God provides: 2 Corinthians 5:21
+Scripture. Printed: 1 Peter 1:16. God provides: 2 Corinthians 5:21. Supporting (printed only in Full): James 2:10
 
 ### Blood shed for sin
 
@@ -336,7 +466,7 @@ Scripture: 1 Peter 1:16. Also: James 2:10. God provides: 2 Corinthians 5:21
 - Tagalog: Dugong ibinuhos para sa kasalanan
 - Cebuano: Dugo nga giula alang sa sala
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Sin earns death. Without the shedding of blood there is no forgiveness.
 - Tagalog: Kamatayan ang bunga ng kasalanan. Kung walang pagbubuhos ng dugo ay walang kapatawaran.
@@ -360,7 +490,7 @@ Scripture: 1 Peter 1:16. Also: James 2:10. God provides: 2 Corinthians 5:21
 - Tagalog: Si Jesu-Cristo, ang Cordero ng Dios, ay nagbuhos ng sarili Niyang mahalagang dugo. Namatay Siya bilang kahalili mo, inilibing, at muling nabuhay. Tapos na ang Kanyang handog, at wala nang dapat idagdag dito.
 - Cebuano: Si Jesu-Cristo, ang Cordero sa Dios, nag-ula sa Iyang kaugalingong bililhong dugo. Namatay Siya puli kanimo, gilubong, ug nabanhaw. Nahuman na ang Iyang halad, ug wala nay angay idugang niini.
 
-Scripture: Hebrews 9:22. Also: Romans 6:23. God provides: 1 Peter 1:18-19
+Scripture. Printed: Hebrews 9:22. God provides: 1 Peter 1:18-19. Supporting (printed only in Full): Romans 6:23
 
 ### Faith
 
@@ -370,7 +500,7 @@ Scripture: Hebrews 9:22. Also: Romans 6:23. God provides: 1 Peter 1:18-19
 - Tagalog: Pananampalataya
 - Cebuano: Pagtoo
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Without faith no one can please God.
 - Tagalog: Kung walang pananampalataya ay walang makalulugod sa Dios.
@@ -394,7 +524,7 @@ Scripture: Hebrews 9:22. Also: Romans 6:23. God provides: 1 Peter 1:18-19
 - Tagalog: Ang kaligtasan ay kaloob ng Dios sa biyaya, tinatanggap sa pananampalataya lamang. Walang gawa, bautismo, iglesia o inuulit na mga salita ang makakamit nito, kaya walang makapagmamalaki.
 - Cebuano: Ang kaluwasan gasa sa Dios pinaagi sa grasya, madawat pinaagi sa pagtoo lamang. Walay buhat, bautismo, iglesia o gisubli-subling pulong nga makaangkon niini, busa walay makapasigarbo.
 
-Scripture: Hebrews 11:6. Also: Romans 4:5. God provides: Ephesians 2:8-9
+Scripture. Printed: Hebrews 11:6. God provides: Ephesians 2:8-9. Supporting (printed only in Full): Romans 4:5
 
 ### Trust Christ today
 
@@ -404,7 +534,7 @@ Scripture: Hebrews 11:6. Also: Romans 4:5. God provides: Ephesians 2:8-9
 - Tagalog: Magtiwala kay Cristo ngayon
 - Cebuano: Salig kang Cristo karon
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Turn to God and trust Christ alone to save you.
 - Tagalog: Manumbalik ka sa Dios at kay Cristo lamang magtiwala para sa iyong kaligtasan.
@@ -416,7 +546,7 @@ Scripture: Hebrews 11:6. Also: Romans 4:5. God provides: Ephesians 2:8-9
 - Tagalog: Manumbalik ka sa Dios, huwag nang magtiwala sa sarili, at kay Jesu-Cristo lamang magtiwala. Maaari kang tumawag sa Kanya sa sarili mong salita. Hindi ang mga salita ang nagliligtas; ang Panginoon ang nagliligtas sa sumasampalataya.
 - Cebuano: Balik sa Dios, ayaw na pagsalig sa kaugalingon, ug kang Jesu-Cristo lamang pagsalig. Mahimo kang motawag Kaniya sa imong kaugalingong pulong. Dili ang mga pulong ang makaluwas; ang Ginoo ang moluwas sa motoo.
 
-Scripture: Romans 10:13. Also: 2 Corinthians 6:2
+Scripture. Printed: Romans 10:13. Supporting (printed only in Full): 2 Corinthians 6:2
 
 ### Safe for ever
 
@@ -426,7 +556,7 @@ Scripture: Romans 10:13. Also: 2 Corinthians 6:2
 - Tagalog: Ligtas magpakailanman
 - Cebuano: Luwas sa kahangtoran
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Christ gives eternal life, and His sheep shall never perish.
 - Tagalog: Si Cristo ay nagbibigay ng buhay na walang hanggan, at hindi mapapahamak kailanman ang Kanyang mga tupa.
@@ -438,7 +568,7 @@ Scripture: Romans 10:13. Also: 2 Corinthians 6:2
 - Tagalog: Kung nagtiwala ka na kay Cristo, iyo na ang buhay na walang hanggan ngayon. Hindi ito nakasalalay sa lakas mong kumapit sa Kanya, kundi sa Kanyang kapangyarihang hawakan ka.
 - Cebuano: Kung misalig ka na kang Cristo, imo na ang kinabuhi nga walay katapusan karon. Wala kini magsandig sa imong kusog sa pagkupot Kaniya, kondili sa Iyang gahom sa pagkupot kanimo.
 
-Scripture: John 10:28. Also: John 5:24
+Scripture. Printed: John 10:28. Supporting (printed only in Full): John 5:24
 
 ### Follow the Lord
 
@@ -448,7 +578,7 @@ Scripture: John 10:28. Also: John 5:24
 - Tagalog: Sumunod sa Panginoon
 - Cebuano: Sunda ang Ginoo
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Be baptized, read the Bible, pray, and join a Bible-believing church.
 - Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
@@ -460,7 +590,141 @@ Scripture: John 10:28. Also: John 5:24
 - Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
 - Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
 
-Scripture: Acts 2:41. Also: Hebrews 10:25
+Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+
+## 2. Three Things God Requires: Pocket Gospel Card
+
+### Three Things God Requires
+
+**Heading**
+
+- English: Three Things God Requires
+- Tagalog: Tatlong Bagay na Hinihingi ng Dios
+- Cebuano: Tulo ka Butang nga Gipangayo sa Dios
+
+**Short line (Compact and Card)**
+
+- English: What God requires, He has provided in His Son.
+- Tagalog: Ang hinihingi ng Dios, ibinigay Niya sa Kanyang Anak.
+- Cebuano: Ang gipangayo sa Dios, gitagana Niya diha sa Iyang Anak.
+
+### Why everyone needs a Saviour
+
+**Heading**
+
+- English: Why everyone needs a Saviour
+- Tagalog: Bakit kailangan ng lahat ang Tagapagligtas
+- Cebuano: Nganong kinahanglan sa tanan ang Manluluwas
+
+**Short line (Compact and Card)**
+
+- English: God is holy and righteous. All of us are sinners and cannot reach His standard.
+- Tagalog: Banal at matuwid ang Dios. Lahat tayo ay makasalanan at hindi makaaabot sa Kanyang pamantayan.
+- Cebuano: Balaan ug matarong ang Dios. Makasasala kitang tanan ug dili makaabot sa Iyang sukdanan.
+
+Scripture. Printed: Romans 3:23
+
+### Holiness
+
+**Heading**
+
+- English: Holiness
+- Tagalog: Kabanalan
+- Cebuano: Pagkabalaan
+
+**Short line (Compact and Card)**
+
+- English: God requires a perfect life. None of us has lived it.
+- Tagalog: Sakdal na buhay ang hinihingi ng Dios. Wala sa atin ang nakagawa nito.
+- Cebuano: Hingpit nga kinabuhi ang gipangayo sa Dios. Walay usa kanato nga nakahimo niini.
+
+**God provides (short)**
+
+- English: Christ never sinned. God counts His righteousness to the believer.
+- Tagalog: Hindi nagkasala si Cristo. Ibinibilang ng Dios ang Kanyang katuwiran sa sumasampalataya.
+- Cebuano: Wala makasala si Cristo. Giisip sa Dios ang Iyang pagkamatarong ngadto sa motoo.
+
+Scripture. Printed: 1 Peter 1:16. God provides: 2 Corinthians 5:21
+
+### Blood shed for sin
+
+**Heading**
+
+- English: Blood shed for sin
+- Tagalog: Dugong ibinuhos para sa kasalanan
+- Cebuano: Dugo nga giula alang sa sala
+
+**God provides (short)**
+
+- English: Jesus, the Lamb of God, shed His blood for you and rose again.
+- Tagalog: Si Jesus, ang Cordero ng Dios, ay nagbuhos ng Kanyang dugo para sa iyo at muling nabuhay.
+- Cebuano: Si Jesus, ang Cordero sa Dios, nag-ula sa Iyang dugo alang kanimo ug nabanhaw.
+
+Scripture. Printed: Hebrews 9:22. God provides: Ephesians 1:7
+
+### Faith
+
+**Heading**
+
+- English: Faith
+- Tagalog: Pananampalataya
+- Cebuano: Pagtoo
+
+**Short line (Compact and Card)**
+
+- English: Without faith no one can please God.
+- Tagalog: Kung walang pananampalataya ay walang makalulugod sa Dios.
+- Cebuano: Kung walay pagtoo walay makapahimuot sa Dios.
+
+**God provides (short)**
+
+- English: God saves by grace through faith, not by works.
+- Tagalog: Inililigtas tayo ng Dios sa biyaya sa pamamagitan ng pananampalataya, hindi sa gawa.
+- Cebuano: Giluwas kita sa Dios pinaagi sa grasya tungod sa pagtoo, dili sa buhat.
+
+Scripture. God provides: Ephesians 2:8-9. Named only: Hebrews 11:6
+
+### Trust Christ today
+
+**Heading**
+
+- English: Trust Christ today
+- Tagalog: Magtiwala kay Cristo ngayon
+- Cebuano: Salig kang Cristo karon
+
+**Short line (Compact and Card)**
+
+- English: Turn to God and trust Christ alone to save you.
+- Tagalog: Manumbalik ka sa Dios at kay Cristo lamang magtiwala para sa iyong kaligtasan.
+- Cebuano: Balik sa Dios ug kang Cristo lamang pagsalig alang sa imong kaluwasan.
+
+Scripture. Printed: Romans 10:13
+
+### Safe for ever
+
+**Heading**
+
+- English: Safe for ever
+- Tagalog: Ligtas magpakailanman
+- Cebuano: Luwas sa kahangtoran
+
+Scripture. Printed: John 10:28
+
+### Follow the Lord
+
+**Heading**
+
+- English: Follow the Lord
+- Tagalog: Sumunod sa Panginoon
+- Cebuano: Sunda ang Ginoo
+
+**Short line (Compact and Card)**
+
+- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+
+Scripture. Named only: Acts 2:41
 
 ## 3. The Romans Road to Salvation
 
@@ -472,7 +736,7 @@ Scripture: Acts 2:41. Also: Hebrews 10:25
 - Tagalog: Ang Daan ng Roma Patungo sa Kaligtasan
 - Cebuano: Ang Dalan sa Roma Paingon sa Kaluwasan
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: God's letter to the Romans shows the way to be saved.
 - Tagalog: Ipinakikita ng sulat sa mga Taga-Roma ang daan ng kaligtasan.
@@ -484,7 +748,7 @@ Scripture: Acts 2:41. Also: Hebrews 10:25
 - Tagalog: Daanan ang limang hintuan sa sulat ng Dios sa mga Taga-Roma at tingnan kung paano maliligtas ang makasalanan.
 - Cebuano: Laktawa ang lima ka hunonganan sa sulat sa Dios ngadto sa mga Taga-Roma ug tan-awa kung unsaon pagluwas sa makasasala.
 
-Scripture: Romans 1:16
+Scripture. Printed: Romans 1:16
 
 ### God is righteous
 
@@ -494,7 +758,7 @@ Scripture: Romans 1:16
 - Tagalog: Matuwid ang Dios
 - Cebuano: Matarong ang Dios
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: God is holy, and He must deal justly with sin.
 - Tagalog: Banal ang Dios, at dapat Niyang hatulan nang makatarungan ang kasalanan.
@@ -506,7 +770,7 @@ Scripture: Romans 1:16
 - Tagalog: Ipinakikita ng Roma na banal at matuwid ang Dios, na hindi tayo gayon, at kung paano Niya maililigtas ang makasalanan at mananatili pa ring ganap na makatarungan.
 - Cebuano: Gipakita sa Roma nga balaan ug matarong ang Dios, nga dili kita ingon niana, ug kung giunsa Niya pagluwas ang makasasala samtang nagpabiling hingpit nga makatarunganon.
 
-Scripture: Romans 1:18
+Scripture. Printed: Romans 1:18
 
 ### All have sinned
 
@@ -516,7 +780,7 @@ Scripture: Romans 1:18
 - Tagalog: Ang lahat ay nagkasala
 - Cebuano: Ang tanan nakasala
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: No one is righteous by his own goodness.
 - Tagalog: Walang matuwid dahil sa sariling kabutihan.
@@ -528,7 +792,7 @@ Scripture: Romans 1:18
 - Tagalog: Kasama ka rito. Maaaring mas mabuti ka kaysa sa iba, ngunit ang panukat ay ang kaluwalhatian ng Dios, at bawat isa sa atin ay hindi nakaabot dito.
 - Cebuano: Apil ka niini. Mahimong mas maayo ka kay sa uban, apan ang sukdanan mao ang himaya sa Dios, ug ang matag usa kanato wala makaabot niini.
 
-Scripture: Romans 3:23. Also: Romans 3:10
+Scripture. Printed: Romans 3:23. Supporting (printed only in Full): Romans 3:10
 
 ### The wages of sin is death
 
@@ -538,7 +802,7 @@ Scripture: Romans 3:23. Also: Romans 3:10
 - Tagalog: Ang kabayaran ng kasalanan ay kamatayan
 - Cebuano: Ang bayad sa sala mao ang kamatayon
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Sin earns death, but eternal life is God's free gift.
 - Tagalog: Kamatayan ang bayad ng kasalanan, ngunit ang buhay na walang hanggan ay kaloob ng Dios.
@@ -550,7 +814,7 @@ Scripture: Romans 3:23. Also: Romans 3:10
 - Tagalog: Ang kabayaran ay ang ating pinaghirapan. Ang ating kasalanan ay nagbunga ng kamatayan at pagkahiwalay sa Dios. Ngunit may iniaalok na kaloob ang talata ring iyon: buhay na walang hanggan kay Jesu-Cristo.
 - Cebuano: Ang bayad mao ang atong nahago. Ang atong sala nagbunga og kamatayon ug pagkahimulag sa Dios. Apan ang mao gihapong bersikulo naghalad og gasa: kinabuhi nga walay katapusan diha kang Jesu-Cristo.
 
-Scripture: Romans 6:23. Also: Romans 5:12
+Scripture. Printed: Romans 6:23. Supporting (printed only in Full): Romans 5:12
 
 ### Christ died for sinners
 
@@ -560,7 +824,7 @@ Scripture: Romans 6:23. Also: Romans 5:12
 - Tagalog: Namatay si Cristo para sa mga makasalanan
 - Cebuano: Si Cristo namatay alang sa mga makasasala
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: He took your place, shed His blood, and rose again.
 - Tagalog: Inako Niya ang lugar mo, ibinuhos ang Kanyang dugo, at muling nabuhay.
@@ -572,7 +836,7 @@ Scripture: Romans 6:23. Also: Romans 5:12
 - Tagalog: Hindi hinintay ng Dios na bumuti ka muna. Nang tayo ay makasalanan pa, namatay si Cristo bilang kahalili natin at ibinuhos ang Kanyang dugo. Binuhay Siyang muli ng Dios mula sa mga patay.
 - Cebuano: Wala maghulat ang Dios nga mouswag ka una. Sa makasasala pa kita, si Cristo namatay puli kanato ug giula ang Iyang dugo. Gibanhaw Siya sa Dios gikan sa mga patay.
 
-Scripture: Romans 5:8. Also: Romans 5:9; Romans 4:25
+Scripture. Printed: Romans 5:8. Supporting (printed only in Full): Romans 5:9; Romans 4:25
 
 ### Believe with your heart
 
@@ -582,11 +846,11 @@ Scripture: Romans 5:8. Also: Romans 5:9; Romans 4:25
 - Tagalog: Sumampalataya ka nang buong puso
 - Cebuano: Toohi sa imong kasingkasing
 
-**Short line**
+**Short line (Compact and Card)**
 
-- English: Trust the risen Lord from your heart; your mouth confesses what you believe.
-- Tagalog: Magtiwala sa nabuhay na Panginoon mula sa puso; inaamin ng bibig ang iyong pinaniniwalaan.
-- Cebuano: Saligi ang nabanhaw nga Ginoo sa imong kasingkasing; isugid sa baba ang imong gituohan.
+- English: God saves by grace through faith, not by works. Trust the risen Lord from your heart.
+- Tagalog: Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya, hindi sa gawa. Magtiwala mula sa puso sa nabuhay na Panginoon.
+- Cebuano: Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtoo, dili sa buhat. Saligi sa imong kasingkasing ang nabanhaw nga Ginoo.
 
 **Full text**
 
@@ -594,7 +858,7 @@ Scripture: Romans 5:8. Also: Romans 5:9; Romans 4:25
 - Tagalog: Nagliligtas ang Dios sa biyaya. Ibinibilang Niyang matuwid ang hindi gumagawa upang makamit ito kundi sumasampalataya. Magtiwala mula sa puso na nabuhay ang Panginoong Jesus. Ang pagpapahayag sa Kanya ay tinig ng pananampalatayang iyon, hindi gawang idinaragdag dito.
 - Cebuano: Nagluwas ang Dios pinaagi sa grasya. Giisip Niya nga matarong ang wala magbuhat aron maangkon kini kondili motoo. Toohi sa kasingkasing nga nabanhaw ang Ginoong Jesus. Ang pagsugid Kaniya mao ang tingog niana nga pagtoo, dili buhat nga gidugang niini.
 
-Scripture: Romans 10:9-10. Also: Romans 4:5
+Scripture. Printed: Romans 10:9-10; Romans 4:5
 
 ### Call upon the Lord
 
@@ -604,7 +868,7 @@ Scripture: Romans 10:9-10. Also: Romans 4:5
 - Tagalog: Tumawag sa Panginoon
 - Cebuano: Tawag sa Ginoo
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Call on Him in faith. He will save you.
 - Tagalog: Tumawag sa Kanya nang may pananampalataya. Ililigtas ka Niya.
@@ -616,7 +880,7 @@ Scripture: Romans 10:9-10. Also: Romans 4:5
 - Tagalog: Ang pagtawag sa Panginoon ay daing ng pusong sumasampalataya, hindi isang pormula. Sabihin mo sa Kanya sa sarili mong salita. Hindi nakapagliligtas ang pag-uulit ng panalangin; ang Panginoon mismo ang nagliligtas sa lahat ng tumatawag sa Kanya nang may pananampalataya.
 - Cebuano: Ang pagtawag sa Ginoo mao ang pagtu-aw sa kasingkasing nga nagatoo, dili usa ka pormula. Sultihi Siya sa imong kaugalingong pulong. Ang pagsubli og pag-ampo dili makaluwas; ang Ginoo mismo ang moluwas sa tanang motawag Kaniya uban ang pagtoo.
 
-Scripture: Romans 10:13
+Scripture. Printed: Romans 10:13
 
 ### Nothing shall separate you
 
@@ -626,7 +890,7 @@ Scripture: Romans 10:13
 - Tagalog: Walang makapaghihiwalay sa iyo
 - Cebuano: Walay makapahimulag kanimo
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: The believer can never be separated from God's love in Christ.
 - Tagalog: Ang sumasampalataya ay hindi maihihiwalay kailanman sa pag-ibig ng Dios kay Cristo.
@@ -638,7 +902,7 @@ Scripture: Romans 10:13
 - Tagalog: Kung sumampalataya ka na kay Cristo, sa Kanya ka na magpakailanman. Ni kamatayan, ni buhay, ni anuman ay hindi makapaghihiwalay sa iyo sa pag-ibig ng Dios.
 - Cebuano: Kung mituo ka na kang Cristo, Iya ka na sa kahangtoran. Bisan kamatayon, bisan kinabuhi, o bisan unsa pa dili makapahimulag kanimo sa gugma sa Dios.
 
-Scripture: Romans 8:38-39
+Scripture. Printed: Romans 8:38-39
 
 ### Your next steps
 
@@ -648,7 +912,7 @@ Scripture: Romans 8:38-39
 - Tagalog: Ang susunod mong hakbang
 - Cebuano: Ang imong sunod nga lakang
 
-**Short line**
+**Short line (Compact and Card)**
 
 - English: Be baptized, read the Bible, pray, and join a Bible-believing church.
 - Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
@@ -660,7 +924,123 @@ Scripture: Romans 8:38-39
 - Tagalog: Magpabautismo sa paglubog sa tubig. Hindi ang bautismo ang daan ng kaligtasan; ito ang pagsunod ng taong ligtas na at pagpapakitang siya ay kay Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
 - Cebuano: Pabautismo pinaagi sa pagtuslob sa tubig. Dili ang bautismo ang dalan sa kaluwasan; mao kini ang pagtuman sa tawo nga naluwas na ug pagpakita nga iya siya ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
 
-Scripture: Acts 2:41. Also: Romans 10:17
+Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Romans 10:17
+
+## 3. The Romans Road to Salvation: Pocket Gospel Card
+
+### The Romans Road to Salvation
+
+**Heading**
+
+- English: The Romans Road to Salvation
+- Tagalog: Ang Daan ng Roma Patungo sa Kaligtasan
+- Cebuano: Ang Dalan sa Roma Paingon sa Kaluwasan
+
+**Short line (Compact and Card)**
+
+- English: God's letter to the Romans shows the way to be saved.
+- Tagalog: Ipinakikita ng sulat sa mga Taga-Roma ang daan ng kaligtasan.
+- Cebuano: Gipakita sa sulat ngadto sa mga Taga-Roma ang dalan sa kaluwasan.
+
+### All have sinned
+
+**Heading**
+
+- English: All have sinned
+- Tagalog: Ang lahat ay nagkasala
+- Cebuano: Ang tanan nakasala
+
+Scripture. Printed: Romans 3:23
+
+### The wages of sin is death
+
+**Heading**
+
+- English: The wages of sin is death
+- Tagalog: Ang kabayaran ng kasalanan ay kamatayan
+- Cebuano: Ang bayad sa sala mao ang kamatayon
+
+Scripture. Printed: Romans 6:23
+
+### Christ died for sinners
+
+**Heading**
+
+- English: Christ died for sinners
+- Tagalog: Namatay si Cristo para sa mga makasalanan
+- Cebuano: Si Cristo namatay alang sa mga makasasala
+
+**Short line (Compact and Card)**
+
+- English: He took your place, shed His blood, and rose again.
+- Tagalog: Inako Niya ang lugar mo, ibinuhos ang Kanyang dugo, at muling nabuhay.
+- Cebuano: Gipulihan ka Niya, giula ang Iyang dugo, ug nabanhaw.
+
+Scripture. Printed: Romans 5:8
+
+### Believe with your heart
+
+**Heading**
+
+- English: Believe with your heart
+- Tagalog: Sumampalataya ka nang buong puso
+- Cebuano: Toohi sa imong kasingkasing
+
+**Short line (Compact and Card)**
+
+- English: God saves by grace through faith, not by works. Trust the risen Lord from your heart.
+- Tagalog: Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya, hindi sa gawa. Magtiwala mula sa puso sa nabuhay na Panginoon.
+- Cebuano: Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtoo, dili sa buhat. Saligi sa imong kasingkasing ang nabanhaw nga Ginoo.
+
+Scripture. Printed: Romans 4:5. Named only: Romans 10:9-10
+
+### Call upon the Lord
+
+**Heading**
+
+- English: Call upon the Lord
+- Tagalog: Tumawag sa Panginoon
+- Cebuano: Tawag sa Ginoo
+
+**Short line (Compact and Card)**
+
+- English: Call on Him in faith. He will save you.
+- Tagalog: Tumawag sa Kanya nang may pananampalataya. Ililigtas ka Niya.
+- Cebuano: Tawag Kaniya uban ang pagtoo. Luwason ka Niya.
+
+Scripture. Printed: Romans 10:13
+
+### Nothing shall separate you
+
+**Heading**
+
+- English: Nothing shall separate you
+- Tagalog: Walang makapaghihiwalay sa iyo
+- Cebuano: Walay makapahimulag kanimo
+
+**Short line (Compact and Card)**
+
+- English: The believer can never be separated from God's love in Christ.
+- Tagalog: Ang sumasampalataya ay hindi maihihiwalay kailanman sa pag-ibig ng Dios kay Cristo.
+- Cebuano: Ang motoo dili gayod mahimulag sa gugma sa Dios diha kang Cristo.
+
+Scripture. Named only: Romans 8:38-39
+
+### Your next steps
+
+**Heading**
+
+- English: Your next steps
+- Tagalog: Ang susunod mong hakbang
+- Cebuano: Ang imong sunod nga lakang
+
+**Short line (Compact and Card)**
+
+- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+
+Scripture. Named only: Acts 2:41
 
 ## Printed labels
 
@@ -668,6 +1048,7 @@ Scripture: Acts 2:41. Also: Romans 10:17
 |---|---|---|---|
 | scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna |
 | good-news | The good news | Ang mabuting balita | Ang maayong balita |
+| also | See also | Tingnan din | Tan-awa usab |
 | respond | Your response | Ang tugon mo | Ang imong tubag |
 | requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios |
 | provides | God provides | Ibinigay ng Dios | Gitagana sa Dios |

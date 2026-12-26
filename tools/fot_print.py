@@ -65,7 +65,7 @@ CREATE TABLE print_label (key TEXT NOT NULL, ordinal INTEGER NOT NULL, lang TEXT
 CREATE TABLE print_tract (slug TEXT PRIMARY KEY CHECK(length(slug)>0), number INTEGER NOT NULL UNIQUE CHECK(number>0), category TEXT NOT NULL CHECK(category IN ('salvation','assurance','christian-life','eternity','prophecy')),
   status TEXT NOT NULL CHECK(status IN ('ready','planned')), cover_art TEXT REFERENCES print_art(key), CHECK((status='ready')=(cover_art IS NOT NULL)));
 CREATE TABLE print_tract_title (slug TEXT NOT NULL REFERENCES print_tract(slug), lang TEXT NOT NULL CHECK(lang IN ('en','tl','ceb')), title TEXT NOT NULL CHECK(length(title)>0), PRIMARY KEY(slug,lang));
-CREATE TABLE print_block (slug TEXT NOT NULL REFERENCES print_tract(slug), ordinal INTEGER NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('cover','intro','point','gospel','respond','assurance','next')),
+CREATE TABLE print_block (slug TEXT NOT NULL REFERENCES print_tract(slug), ordinal INTEGER NOT NULL, edition TEXT NOT NULL CHECK(edition IN ('tract','card')), kind TEXT NOT NULL CHECK(kind IN ('cover','intro','point','gospel','respond','assurance','next')),
   art TEXT REFERENCES print_art(key), PRIMARY KEY(slug,ordinal));
 CREATE TABLE print_block_text (slug TEXT NOT NULL, ordinal INTEGER NOT NULL, lang TEXT NOT NULL CHECK(lang IN ('en','tl','ceb')), field TEXT NOT NULL CHECK(field IN ('head','brief','text','abrief','answer')),
   body TEXT NOT NULL CHECK(length(body)>0), PRIMARY KEY(slug,ordinal,lang,field), FOREIGN KEY(slug,ordinal) REFERENCES print_block(slug,ordinal));
@@ -103,20 +103,26 @@ def labels():
 
 
 def tract(slug):
-    """One .tract file: ':: key value' heading lines, '== kind | art' blocks, 'field.lang: words' and references."""
+    """One .tract file: ':: key value' heading lines, '== kind | art' blocks, 'field.lang: words' and references.
+
+    The tract's blocks make the Full and Compact formats. Blocks written '== card:kind' make the Pocket Gospel Card.
+    """
     path = SOURCES / f'{slug}.tract'
     meta, blocks = {}, []
     for line in path.read_text(encoding='utf-8').splitlines():
         line = line.strip()
-        if not line:
+        if not line or line.startswith('#'):
             continue
         if line.startswith(':: '):
             key, value = line[3:].split(' ', 1)
             meta[key] = value
         elif line.startswith('== '):
             kind, _, art = [x.strip() for x in line[3:].partition('|')]
+            edition = 'card' if kind.startswith('card:') else 'tract'
+            kind = kind.removeprefix('card:')
             require(kind in KINDS, f'{path.name}: unknown block {kind}')
-            blocks.append({'kind': kind, 'art': art or None, 'text': {}, 'refs': []})
+            require(edition == 'card' or not blocks or blocks[-1]['edition'] == 'tract', f'{path.name}: card blocks come last')
+            blocks.append({'edition': edition, 'kind': kind, 'art': art or None, 'text': {}, 'refs': []})
         elif m := re.match(r'(ref|more|aref): (.+)$', line):
             role = {'ref': 'main', 'more': 'more', 'aref': 'answer'}[m[1]]
             blocks[-1]['refs'] += [(role, label.strip()) for label in m[2].split(';')]
@@ -127,16 +133,20 @@ def tract(slug):
             blocks[-1]['text'][m[1], m[2]] = m[3]
     require(meta.get('slug') == slug and meta.get('cover'), f'{path.name}: missing heading lines')
     require(blocks and blocks[0]['kind'] == 'cover', f'{path.name}: the first block is the cover')
-    require({'intro', 'point', 'respond', 'assurance', 'next'} <= {b['kind'] for b in blocks}, f'{path.name}: a part is missing')
+    require({'intro', 'point', 'respond', 'assurance', 'next'} <= {b['kind'] for b in blocks if b['edition'] == 'tract'}, f'{path.name}: a part is missing')
+    card = [b for b in blocks if b['edition'] == 'card']
+    require(card and card[0]['kind'] == 'cover' and {'respond', 'assurance', 'next'} <= {b['kind'] for b in card}, f'{path.name}: the card needs a cover, a response, assurance and next steps')
     for i, block in enumerate(blocks):
         fields = {f for f, _ in block['text']}
-        require({'head', 'brief', 'text'} <= fields, f'{path.name} block {i}: head, brief and text are needed')
+        is_card = block['edition'] == 'card'
+        require(({'head'} if is_card else {'head', 'brief', 'text'}) <= fields, f'{path.name} block {i}: words are missing')
         # The same teaching in all three languages: every part is written in each of them.
         require(set(block['text']) == {(f, lang) for f in fields for lang in LANGS}, f'{path.name} block {i}: a language is missing')
         has_answer = bool(fields & {'answer', 'abrief'})
-        require(not has_answer or {'answer', 'abrief'} <= fields, f'{path.name} block {i}: answer needs abrief')
+        require(not has_answer or ({'abrief'} if is_card else {'answer', 'abrief'}) <= fields, f'{path.name} block {i}: answer needs abrief')
         require(has_answer == any(r == 'answer' for r, _ in block['refs']), f'{path.name} block {i}: answer needs its reference')
-        require(any(r == 'main' for r, _ in block['refs']), f'{path.name} block {i}: a Scripture reference is needed')
+        require(block['refs'] if is_card and block['kind'] != 'cover' else is_card or any(r == 'main' for r, _ in block['refs']),
+                f'{path.name} block {i}: a Scripture reference is needed')
     return meta, blocks
 
 
@@ -160,7 +170,7 @@ def step_sql():
             require(all(blocks[0]['text']['head', lang] == entry['title'][lang] for lang in LANGS), f'{slug}: cover title differs from library.txt')
         for ordinal, block in enumerate(blocks):
             require(block['art'] is None or block['art'] in drawn, f'{slug}: unknown drawing {block["art"]}')
-            out.append(insert('print_block', slug, ordinal, block['kind'], block['art']))
+            out.append(insert('print_block', slug, ordinal, block['edition'], block['kind'], block['art']))
             out += [insert('print_block_text', slug, ordinal, lang, field, block['text'][field, lang])
                     for lang in LANGS for field in FIELDS if (field, lang) in block['text']]
             for seq, (role, label) in enumerate(block['refs']):
@@ -177,11 +187,16 @@ def validate(db):
             'A tract title is missing in a language')
     require(not db.execute('SELECT 1 FROM print_block_text GROUP BY slug,ordinal,field HAVING count(*)<>3').fetchone(),
             'A tract part is missing in a language')
-    require(not db.execute('''SELECT 1 FROM print_block b WHERE
+    require(not db.execute('''SELECT 1 FROM print_block b WHERE edition='tract' AND (
         (SELECT count(*) FROM print_block_text x WHERE x.slug=b.slug AND x.ordinal=b.ordinal AND field IN ('head','brief','text'))<>9
-        OR NOT EXISTS (SELECT 1 FROM print_block_reference r WHERE r.slug=b.slug AND r.ordinal=b.ordinal AND r.role='main')''').fetchone(),
+        OR NOT EXISTS (SELECT 1 FROM print_block_reference r WHERE r.slug=b.slug AND r.ordinal=b.ordinal AND r.role='main'))''').fetchone(),
             'A tract part has no words or no Scripture reference')
-    require(not db.execute("SELECT 1 FROM print_tract t WHERE status='ready' AND NOT EXISTS (SELECT 1 FROM print_block b WHERE b.slug=t.slug AND kind='cover')").fetchone(),
+    require(not db.execute('''SELECT 1 FROM print_block b WHERE edition='card' AND (
+        (SELECT count(*) FROM print_block_text x WHERE x.slug=b.slug AND x.ordinal=b.ordinal AND field='head')<>3
+        OR (kind<>'cover' AND NOT EXISTS (SELECT 1 FROM print_block_reference r WHERE r.slug=b.slug AND r.ordinal=b.ordinal)))''').fetchone(),
+            'A card part has no words or no Scripture reference')
+    require(not db.execute('''SELECT 1 FROM print_tract t CROSS JOIN (SELECT 'tract' AS edition UNION ALL SELECT 'card') e WHERE status='ready'
+        AND NOT EXISTS (SELECT 1 FROM print_block b WHERE b.slug=t.slug AND b.edition=e.edition AND kind='cover')''').fetchone(),
             'A ready tract has no cover')
 
 
@@ -196,14 +211,14 @@ def render(db):
                         'title': dict(all_rows('SELECT lang,title FROM print_tract_title WHERE slug=? ORDER BY lang', slug))})
         if status != 'ready':
             continue
-        blocks = []
-        for ordinal, kind, art in all_rows('SELECT ordinal,kind,art FROM print_block WHERE slug=? ORDER BY ordinal', slug):
+        parts = {'tract': [], 'card': []}
+        for ordinal, edition, kind, art in all_rows('SELECT ordinal,edition,kind,art FROM print_block WHERE slug=? ORDER BY ordinal', slug):
             block = {'kind': kind, 'art': art}
             for lang in LANGS:
                 block[lang] = dict(all_rows('SELECT field,body FROM print_block_text WHERE slug=? AND ordinal=? AND lang=? ORDER BY field', slug, ordinal, lang))
             block['refs'] = [list(r) for r in all_rows('SELECT role,book_id,chapter,verse,end_verse FROM print_block_reference WHERE slug=? AND ordinal=? ORDER BY seq', slug, ordinal)]
-            blocks.append(block)
-        tracts[slug] = {'cover': cover, 'blocks': blocks}
+            parts[edition].append(block)
+        tracts[slug] = {'cover': cover, 'blocks': parts['tract'], 'card': parts['card']}
     data = {'designs': [list(r) for r in all_rows('SELECT id,name,note FROM print_design ORDER BY ordinal')],
             'labels': words, 'library': catalog, 'tracts': tracts}
     return ('/* Generated from the Foundation of Truth SQLite master (schema v46). Do not edit. */\n'
@@ -225,7 +240,7 @@ def memory_database(sql=None):
 def review():
     """The words of every ready tract, the three languages under each other, for a person to proofread."""
     names = {'en': 'English', 'tl': 'Tagalog', 'ceb': 'Cebuano'}
-    fields = {'head': 'Heading', 'brief': 'Short line', 'text': 'Full text', 'abrief': 'God provides (short)', 'answer': 'God provides'}
+    fields = {'head': 'Heading', 'brief': 'Short line (Compact and Card)', 'text': 'Full text', 'abrief': 'God provides (short)', 'answer': 'God provides'}
     out = ['# Gospel tracts: review copy', '',
            'Generated by `python tools/fot_print.py review` from the `.tract` files. Do not edit this file; edit the `.tract` files.',
            'The Tagalog and Cebuano words still need a native speaker to proofread them.',
@@ -235,13 +250,17 @@ def review():
             continue
         _, blocks = tract(entry['slug'])
         out += ['', f"## {entry['number']}. {entry['title']['en']}"]
-        for block in blocks:
+        for i, block in enumerate(blocks):
+            if block['edition'] == 'card' and blocks[i - 1]['edition'] == 'tract':
+                out += ['', f"## {entry['number']}. {entry['title']['en']}: Pocket Gospel Card"]
             out += ['', f"### {block['text']['head', 'en']}"]
             for field, title in fields.items():
                 if (field, 'en') in block['text']:
                     out += ['', f'**{title}**', ''] + [f"- {names[lang]}: {block['text'][field, lang]}" for lang in LANGS]
             refs = lambda role: '; '.join(label for r, label in block['refs'] if r == role)
-            out += ['', 'Scripture: ' + refs('main') + (f". Also: {refs('more')}" if refs('more') else '') + (f". God provides: {refs('answer')}" if refs('answer') else '')]
+            named = [('Printed', refs('main')), ('God provides', refs('answer')), ('Supporting (printed only in Full)' if block['edition'] == 'tract' else 'Named only', refs('more'))]
+            if block['refs']:
+                out += ['', 'Scripture. ' + '. '.join(f'{label}: {value}' for label, value in named if value)]
     out += ['', '## Printed labels', '', '| Label | English | Tagalog | Cebuano |', '|---|---|---|---|']
     out += [f"| {key} | {words['en']} | {words['tl']} | {words['ceb']} |" for key, words in labels()]
     out += ['', '## Titles of all 20 tracts', '', '| No. | Status | English | Tagalog | Cebuano |', '|---|---|---|---|---|']

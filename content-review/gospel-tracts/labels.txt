@@ -1,6 +1,7 @@
 # Words printed on the tracts besides the tract text. key | English | Tagalog | Cebuano
 scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna
 good-news | The good news | Ang mabuting balita | Ang maayong balita
+also | See also | Tingnan din | Tan-awa usab
 respond | Your response | Ang tugon mo | Ang imong tubag
 requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios
 provides | God provides | Ibinigay ng Dios | Gitagana sa Dios

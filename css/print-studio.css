@@ -56,6 +56,8 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .ps-status p{margin:.25em 0}
 .ps-warn{border-left:4px solid var(--gold);padding-left:9px}
 .ps-warn.bad{border-color:var(--red);color:var(--red);font-weight:700}
+.ps-scripture{margin:.3em 0}.ps-scripture summary{cursor:pointer}
+.ps-banner{grid-column:1/-1;margin:0 0 4px;background:#8d1f17;color:#fff;font-weight:700;text-align:center;border-radius:6px;padding:8px}
 .ps-view{margin-top:10px;background:#7d7f78;border-radius:8px;padding:14px;min-height:240px}
 .ps-one,.ps-sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .ps-one.wide{grid-template-columns:minmax(0,1fr)}
@@ -109,7 +111,14 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf .u-cover{justify-content:center}
 .u-cover .cover-words{flex:none}
 .pf .t-title{font-family:var(--hf);font-size:2.15em;line-height:1.04;color:var(--pa);text-wrap:balance;font-weight:700;margin:0!important}
-.pf.lv-brief .t-title{font-size:1.65em}.pf.lv-brief .t-sub{font-size:1.05em}.pf.lv-brief .divider{display:none}.pf.lv-brief .pf-in,.pf.lv-brief .pf-col{gap:.3em}
+/* Compact and Pocket Gospel Card are set closer, so more fits at a readable size. Full keeps the open spacing. */
+.pf.ed-compact,.pf.ed-card{line-height:1.17}
+.pf:is(.ed-compact,.ed-card) .t-title{font-size:1.65em}.pf:is(.ed-compact,.ed-card) .t-sub{font-size:1.05em}.pf:is(.ed-compact,.ed-card) .divider{height:.6em;margin:.08em auto}
+.pf:is(.ed-compact,.ed-card) .pf-in,.pf:is(.ed-compact,.ed-card) .pf-col{gap:.3em}
+.pf:is(.ed-compact,.ed-card) .u h2{font-size:1.08em;margin-bottom:.06em!important}.pf:is(.ed-compact,.ed-card) .u p{margin-top:.06em!important}
+.pf:is(.ed-compact,.ed-card) blockquote.v{margin-top:.1em!important}.pf:is(.ed-compact,.ed-card) .answer{margin-top:.15em;padding:.15em .4em .2em}
+.pf:is(.ed-compact,.ed-card) .u-church{font-size:.9em}.pf:is(.ed-compact,.ed-card) .u-church .ch-lead{font-size:1.05em}.pf:is(.ed-compact,.ed-card) .u-church .ch-head,.pf:is(.ed-compact,.ed-card) .u-church .ch-body{margin-top:0}
+.pf:is(.ed-compact,.ed-card) .u-church .qr{width:14mm;height:14mm}
 .pf .t-sub{font-size:1.16em;line-height:1.2;font-style:italic;text-wrap:balance;margin:.1em 0 0!important}
 .pf .t-lead{margin:.3em 0 0!important;text-wrap:balance}
 .u-cover blockquote.v{border:0;padding:0!important}

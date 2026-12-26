@@ -124,3 +124,82 @@ brief.ceb: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagat
 text.en: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
 text.tl: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
 text.ceb: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+
+# The Pocket Gospel Card: every "ref" and "aref" is printed in full, every "more" is named.
+
+== card:cover
+head.en: Three Things God Requires
+head.tl: Tatlong Bagay na Hinihingi ng Dios
+head.ceb: Tulo ka Butang nga Gipangayo sa Dios
+brief.en: What God requires, He has provided in His Son.
+brief.tl: Ang hinihingi ng Dios, ibinigay Niya sa Kanyang Anak.
+brief.ceb: Ang gipangayo sa Dios, gitagana Niya diha sa Iyang Anak.
+
+== card:intro | sin
+ref: Romans 3:23
+head.en: Why everyone needs a Saviour
+head.tl: Bakit kailangan ng lahat ang Tagapagligtas
+head.ceb: Nganong kinahanglan sa tanan ang Manluluwas
+brief.en: God is holy and righteous. All of us are sinners and cannot reach His standard.
+brief.tl: Banal at matuwid ang Dios. Lahat tayo ay makasalanan at hindi makaaabot sa Kanyang pamantayan.
+brief.ceb: Balaan ug matarong ang Dios. Makasasala kitang tanan ug dili makaabot sa Iyang sukdanan.
+
+== card:point | holy
+ref: 1 Peter 1:16
+aref: 2 Corinthians 5:21
+head.en: Holiness
+head.tl: Kabanalan
+head.ceb: Pagkabalaan
+brief.en: God requires a perfect life. None of us has lived it.
+brief.tl: Sakdal na buhay ang hinihingi ng Dios. Wala sa atin ang nakagawa nito.
+brief.ceb: Hingpit nga kinabuhi ang gipangayo sa Dios. Walay usa kanato nga nakahimo niini.
+abrief.en: Christ never sinned. God counts His righteousness to the believer.
+abrief.tl: Hindi nagkasala si Cristo. Ibinibilang ng Dios ang Kanyang katuwiran sa sumasampalataya.
+abrief.ceb: Wala makasala si Cristo. Giisip sa Dios ang Iyang pagkamatarong ngadto sa motoo.
+
+== card:point | passover
+ref: Hebrews 9:22
+aref: Ephesians 1:7
+head.en: Blood shed for sin
+head.tl: Dugong ibinuhos para sa kasalanan
+head.ceb: Dugo nga giula alang sa sala
+abrief.en: Jesus, the Lamb of God, shed His blood for you and rose again.
+abrief.tl: Si Jesus, ang Cordero ng Dios, ay nagbuhos ng Kanyang dugo para sa iyo at muling nabuhay.
+abrief.ceb: Si Jesus, ang Cordero sa Dios, nag-ula sa Iyang dugo alang kanimo ug nabanhaw.
+
+== card:point | faith
+more: Hebrews 11:6
+aref: Ephesians 2:8-9
+head.en: Faith
+head.tl: Pananampalataya
+head.ceb: Pagtoo
+brief.en: Without faith no one can please God.
+brief.tl: Kung walang pananampalataya ay walang makalulugod sa Dios.
+brief.ceb: Kung walay pagtoo walay makapahimuot sa Dios.
+abrief.en: God saves by grace through faith, not by works.
+abrief.tl: Inililigtas tayo ng Dios sa biyaya sa pamamagitan ng pananampalataya, hindi sa gawa.
+abrief.ceb: Giluwas kita sa Dios pinaagi sa grasya tungod sa pagtoo, dili sa buhat.
+
+== card:respond | cross
+ref: Romans 10:13
+head.en: Trust Christ today
+head.tl: Magtiwala kay Cristo ngayon
+head.ceb: Salig kang Cristo karon
+brief.en: Turn to God and trust Christ alone to save you.
+brief.tl: Manumbalik ka sa Dios at kay Cristo lamang magtiwala para sa iyong kaligtasan.
+brief.ceb: Balik sa Dios ug kang Cristo lamang pagsalig alang sa imong kaluwasan.
+
+== card:assurance | keep
+ref: John 10:28
+head.en: Safe for ever
+head.tl: Ligtas magpakailanman
+head.ceb: Luwas sa kahangtoran
+
+== card:next | water
+more: Acts 2:41
+head.en: Follow the Lord
+head.tl: Sumunod sa Panginoon
+head.ceb: Sunda ang Ginoo
+brief.en: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+brief.tl: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+brief.ceb: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.

@@ -1,3 +1,14 @@
+# Print Studio content formats - v235 review (2026-12-26)
+
+Same branch, `claude/gospel-tract-print-studio`. The owner approved the studio and the five designs for further work and
+asked for this before the other 17 tracts. For owner review; do not merge or deploy without approval.
+- **Full**, **Compact** and **Pocket Gospel Card** replace the automatic wording. The number per sheet no longer
+  changes any words or verses; unreadable layouts are warned about and Print asks first.
+- Card words and verses are in each `.tract` file. SQLite step v46 was regenerated (it is not yet on the owner's
+  master). Three tract changes for grace through faith: Ephesians 2:8-9 and Romans 4:5 are now main verses, and the
+  Romans Road short line at faith states it.
+- New label "See also" in three languages. Sizes and the rules of each format: `FOT_PRINT_STUDIO.md`.
+
 # Gospel Tract & Print Studio - v234 review (2026-12-26)
 
 Branch `claude/gospel-tract-print-studio`, from main `6b4a63a` (v233). For owner review; do not merge or deploy without approval.

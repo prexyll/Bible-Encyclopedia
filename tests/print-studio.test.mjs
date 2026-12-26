@@ -99,11 +99,26 @@ test('twenty tracts are listed; three are complete in all three languages', () =
   for (const lang of ['tl', 'ceb']) assert.deepEqual(Object.keys(DATA.labels[lang]).sort(), keys);
   for (const [slug, tract] of Object.entries(plain(DATA.tracts))) {
     assert.ok(Art.has(tract.cover), slug);
-    for (const block of tract.blocks) {
+    assert.equal(tract.card[0].kind, 'cover', slug);
+    for (const block of [...tract.blocks, ...tract.card]) {
       assert.ok(!block.art || Art.has(block.art), `${slug} ${block.art}`);
       const fields = Object.keys(block.en).sort();
       for (const lang of ['tl', 'ceb']) assert.deepEqual(Object.keys(block[lang]).sort(), fields, `${slug} ${lang}`);
-      assert.ok(block.refs.length, `${slug}: a part has no Scripture`);
+      assert.ok(block.refs.length || block.kind === 'cover', `${slug}: a part has no Scripture`);
+    }
+  }
+});
+
+test('every format of every tract teaches salvation by grace through faith, in all three languages', () => {
+  const grace = { en: /grace/i, tl: /biyaya/i, ceb: /grasya/i }, faith = { en: /faith/i, tl: /pananampalataya/i, ceb: /pagtoo|pagtuo/i };
+  // Ephesians 2:8-9 or Romans 4:5, written out (not only named) by the format.
+  const stated = ([role, b, c, v]) => role !== 'more' && ((b === 49 && c === 2 && v === 8) || (b === 45 && c === 4 && v === 5));
+  for (const [slug, tract] of Object.entries(plain(DATA.tracts))) for (const [format, blocks] of [['tract', tract.blocks], ['card', tract.card]]) {
+    assert.ok(blocks.some(block => block.refs.some(stated)), `${slug} ${format}: no verse on grace and faith is written out`);
+    for (const lang of ['en', 'tl', 'ceb']) {
+      // In the short lines the Compact and Card formats print, not only in the Full explanations.
+      const short = blocks.flatMap(block => [block[lang].brief, block[lang].abrief]).filter(Boolean);
+      assert.ok(short.some(words => grace[lang].test(words) && faith[lang].test(words)), `${slug} ${format} ${lang}`);
     }
   }
 });
@@ -114,7 +129,7 @@ test('every verse a tract prints exists in all three Bibles', () => {
     let got; vm.runInNewContext(read(`data/bible/${ed}/${b}.js`), { BE_BOOK: (e, id, chapters) => { got = chapters; } });
     return got;
   })();
-  for (const tract of Object.values(plain(DATA.tracts))) for (const block of tract.blocks) for (const [, b, c, v, end] of block.refs)
+  for (const tract of Object.values(plain(DATA.tracts))) for (const block of [...tract.blocks, ...tract.card]) for (const [, b, c, v, end] of block.refs)
     for (const ed of ['KJV', 'ADB', 'BUGNA']) for (let verse = v; verse <= end; verse++) assert.ok(book(ed, b)?.[c - 1]?.[verse - 1], `${ed} ${b} ${c}:${verse}`);
 });
 

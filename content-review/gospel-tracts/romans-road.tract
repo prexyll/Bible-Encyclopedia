@@ -65,14 +65,13 @@ text.tl: Hindi hinintay ng Dios na bumuti ka muna. Nang tayo ay makasalanan pa, 
 text.ceb: Wala maghulat ang Dios nga mouswag ka una. Sa makasasala pa kita, si Cristo namatay puli kanato ug giula ang Iyang dugo. Gibanhaw Siya sa Dios gikan sa mga patay.
 
 == point | faith
-ref: Romans 10:9-10
-more: Romans 4:5
+ref: Romans 10:9-10; Romans 4:5
 head.en: Believe with your heart
 head.tl: Sumampalataya ka nang buong puso
 head.ceb: Toohi sa imong kasingkasing
-brief.en: Trust the risen Lord from your heart; your mouth confesses what you believe.
-brief.tl: Magtiwala sa nabuhay na Panginoon mula sa puso; inaamin ng bibig ang iyong pinaniniwalaan.
-brief.ceb: Saligi ang nabanhaw nga Ginoo sa imong kasingkasing; isugid sa baba ang imong gituohan.
+brief.en: God saves by grace through faith, not by works. Trust the risen Lord from your heart.
+brief.tl: Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya, hindi sa gawa. Magtiwala mula sa puso sa nabuhay na Panginoon.
+brief.ceb: Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtoo, dili sa buhat. Saligi sa imong kasingkasing ang nabanhaw nga Ginoo.
 text.en: God saves by grace. He counts righteous the one who does not work for it but believes. Trust from the heart that the Lord Jesus is risen. Confessing Him is the voice of that faith, not a work added to it.
 text.tl: Nagliligtas ang Dios sa biyaya. Ibinibilang Niyang matuwid ang hindi gumagawa upang makamit ito kundi sumasampalataya. Magtiwala mula sa puso na nabuhay ang Panginoong Jesus. Ang pagpapahayag sa Kanya ay tinig ng pananampalatayang iyon, hindi gawang idinaragdag dito.
 text.ceb: Nagluwas ang Dios pinaagi sa grasya. Giisip Niya nga matarong ang wala magbuhat aron maangkon kini kondili motoo. Toohi sa kasingkasing nga nabanhaw ang Ginoong Jesus. Ang pagsugid Kaniya mao ang tingog niana nga pagtoo, dili buhat nga gidugang niini.
@@ -113,3 +112,71 @@ brief.ceb: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagat
 text.en: Be baptized by immersion. Baptism is not the way to be saved; it is how a saved person obeys and shows that he belongs to Christ. Read the Bible, pray, and join a Bible-believing church.
 text.tl: Magpabautismo sa paglubog sa tubig. Hindi ang bautismo ang daan ng kaligtasan; ito ang pagsunod ng taong ligtas na at pagpapakitang siya ay kay Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
 text.ceb: Pabautismo pinaagi sa pagtuslob sa tubig. Dili ang bautismo ang dalan sa kaluwasan; mao kini ang pagtuman sa tawo nga naluwas na ug pagpakita nga iya siya ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+
+# The Pocket Gospel Card: every "ref" and "aref" is printed in full, every "more" is named.
+
+== card:cover
+head.en: The Romans Road to Salvation
+head.tl: Ang Daan ng Roma Patungo sa Kaligtasan
+head.ceb: Ang Dalan sa Roma Paingon sa Kaluwasan
+brief.en: God's letter to the Romans shows the way to be saved.
+brief.tl: Ipinakikita ng sulat sa mga Taga-Roma ang daan ng kaligtasan.
+brief.ceb: Gipakita sa sulat ngadto sa mga Taga-Roma ang dalan sa kaluwasan.
+
+== card:point | sin
+ref: Romans 3:23
+head.en: All have sinned
+head.tl: Ang lahat ay nagkasala
+head.ceb: Ang tanan nakasala
+
+== card:point | death
+ref: Romans 6:23
+head.en: The wages of sin is death
+head.tl: Ang kabayaran ng kasalanan ay kamatayan
+head.ceb: Ang bayad sa sala mao ang kamatayon
+
+== card:point | cross
+ref: Romans 5:8
+head.en: Christ died for sinners
+head.tl: Namatay si Cristo para sa mga makasalanan
+head.ceb: Si Cristo namatay alang sa mga makasasala
+brief.en: He took your place, shed His blood, and rose again.
+brief.tl: Inako Niya ang lugar mo, ibinuhos ang Kanyang dugo, at muling nabuhay.
+brief.ceb: Gipulihan ka Niya, giula ang Iyang dugo, ug nabanhaw.
+
+== card:point | faith
+ref: Romans 4:5
+more: Romans 10:9-10
+head.en: Believe with your heart
+head.tl: Sumampalataya ka nang buong puso
+head.ceb: Toohi sa imong kasingkasing
+brief.en: God saves by grace through faith, not by works. Trust the risen Lord from your heart.
+brief.tl: Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya, hindi sa gawa. Magtiwala mula sa puso sa nabuhay na Panginoon.
+brief.ceb: Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtoo, dili sa buhat. Saligi sa imong kasingkasing ang nabanhaw nga Ginoo.
+
+== card:respond | call
+ref: Romans 10:13
+head.en: Call upon the Lord
+head.tl: Tumawag sa Panginoon
+head.ceb: Tawag sa Ginoo
+brief.en: Call on Him in faith. He will save you.
+brief.tl: Tumawag sa Kanya nang may pananampalataya. Ililigtas ka Niya.
+brief.ceb: Tawag Kaniya uban ang pagtoo. Luwason ka Niya.
+
+== card:assurance | keep
+more: Romans 8:38-39
+head.en: Nothing shall separate you
+head.tl: Walang makapaghihiwalay sa iyo
+head.ceb: Walay makapahimulag kanimo
+brief.en: The believer can never be separated from God's love in Christ.
+brief.tl: Ang sumasampalataya ay hindi maihihiwalay kailanman sa pag-ibig ng Dios kay Cristo.
+brief.ceb: Ang motoo dili gayod mahimulag sa gugma sa Dios diha kang Cristo.
+
+== card:next | water
+more: Acts 2:41
+head.en: Your next steps
+head.tl: Ang susunod mong hakbang
+head.ceb: Ang imong sunod nga lakang
+brief.en: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+brief.tl: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+brief.ceb: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.

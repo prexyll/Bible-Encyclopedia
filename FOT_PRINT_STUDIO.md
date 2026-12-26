@@ -18,25 +18,42 @@ Addresses: `#/print`, `#/print/tracts`, `#/print/tracts/<name>`.
   the device.
 - Saved print settings.
 
-## How the text is fitted
+## Three content formats
 
-The studio picks the largest text that fits. With **Automatic** it shortens the wording only when it must:
+You choose the format. The format alone decides the words and the verses. The number on a sheet never changes them:
+a smaller piece only gets smaller text. The studio lists the verses on the page, under **Scripture**.
 
-| Wording | What is printed |
-|---|---|
-| Full | All explanation and all verses |
-| Standard | Explanation, main verses, other references named |
-| Short | Short lines and main verses |
-| Brief | Short lines, verse references, and the Gospel verse |
+| Format | Words | Verses written out | Verses only named ("See also") | Starts as |
+|---|---|---|---|---|
+| Full | All explanation | All | None | Tri-fold, 1 per sheet |
+| Compact | One short line for each part | The main verse of each part and the "God provides" verses | Front verse, next-step verse, supporting verses | Front and back, 4 per sheet |
+| Pocket Gospel Card | The Gospel in a few steps | Its own key verses | A few, listed on the card | Front and back, 6 per sheet |
 
-It warns when the text is small, and again when it is too small to read.
+- All three carry the cover drawing. Full also has the round drawings; Compact has them on folded layouts.
+- All three state salvation by grace through faith, with Ephesians 2:8-9 or Romans 4:5 written out.
+- The card is for one side or front and back. It is not folded.
+- Each format starts with the layout in the last column. You can then change it.
 
-## What to expect on A4
+## Text size on A4
 
-- 2 or 4 per sheet: the normal choice. Four per sheet is A6 size.
-- 6 or 8 per sheet: readable, but small. 8 per sheet uses Brief wording.
-- 9 and 12 per sheet: for most tracts the studio warns that the text is too small.
-- One-sided, 4 per sheet: too small for a whole tract. Use 2, or print front and back.
+The studio picks the largest text that fits. Below 8 it says the text is small. Below 6.5 it shows a red warning, puts a
+banner on the preview and asks before printing. If the words do not fit at all, no page is made. These sizes are
+measured in FOT Sans points; the serif designs print about a tenth larger.
+
+Front and back, portrait, no church details, smallest and largest over the three tracts and three languages:
+
+| Per sheet | Full | Compact | Pocket Gospel Card |
+|---|---|---|---|
+| 2 | 6.5-8.7 | 9.4-13.1 | - |
+| 4 | 4.5-6.0 (too small) | 7.0-9.1 | 7.7-11.2 |
+| 6 | 3.8-5.3 (too small) | 6.1-7.9 (some Tagalog and Cebuano warn) | 6.6-10.2 |
+| 8 | too small | 4.7-6.7 (mostly warns) | 5.4-8.8 (warns in Tagalog and Cebuano for two tracts) |
+| 9, 12 | too small | too small | 4.0-7.5 (mostly warns) |
+
+- Full is comfortable as a tri-fold (9.5 or more), a bi-fold (10 or more) or a booklet (9.3 or more).
+- Full on one side of A4 is too small. Use front and back, a fold, or larger paper.
+- Cards: 6 per A4 is about 65 x 141 mm. 8 per A4 is 97 x 70 mm. One side: use 2 per sheet.
+- Filling in every church field takes room. Compact at 4 and cards at 6 still stay at 6.5 or above.
 
 ## Printing
 
@@ -69,7 +86,7 @@ loads its own files: about 122 KB compressed, including three fonts for printing
 | `css/print-studio.css` | Studio pages and the five designs |
 
 - A new tract: add `<name>.tract` in all three languages, set it to `ready` in `library.txt`, then run `generate`,
-  `build` and `review`. Until v46 is applied to the owner's master, step 46 may be regenerated. After that, new tracts
+  `build` and `review`. Card parts are written `== card:kind` at the end of the file. Until v46 is applied to the owner's master, step 46 may be regenerated. After that, new tracts
   need a new schema step.
 - Tests: `node --test tests/print-studio.test.mjs`, `python -m unittest tests.test_fot_print`,
   `node tests/print-studio-browser.mjs`.

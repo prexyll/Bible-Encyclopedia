@@ -33,9 +33,10 @@ class PrintStep(unittest.TestCase):
         # Every ready tract speaks of the blood, the resurrection, faith and eternal security, in English.
         for slug in ('five-things', 'three-requirements', 'romans-road'):
             _, blocks = printing.tract(slug)
-            words = ' '.join(body for block in blocks for (field, lang), body in block['text'].items() if lang == 'en').lower()
-            for idea in ('blood', 'rose', 'faith', 'baptism', 'sin', 'holy'):
-                self.assertIn(idea, words, f'{slug}: {idea}')
+            for edition, ideas in (('tract', ('blood', 'rose', 'faith', 'grace', 'baptism', 'sin', 'holy')), ('card', ('blood', 'rose', 'faith', 'grace', 'baptism', 'sin'))):
+                words = ' '.join(body for block in blocks if block['edition'] == edition for (field, lang), body in block['text'].items() if lang == 'en').lower()
+                for idea in ideas:
+                    self.assertIn(idea, words, f'{slug} {edition}: {idea}')
 
 
 if __name__ == '__main__':

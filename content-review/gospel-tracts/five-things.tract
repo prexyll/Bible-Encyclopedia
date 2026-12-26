@@ -105,8 +105,7 @@ text.tl: Si Jesu-Cristo, ang Anak ng Dios, ay hindi nagkasala kailanman. Namatay
 text.ceb: Si Jesu-Cristo, ang Anak sa Dios, wala gayod makasala. Namatay Siya puli kanato ug giula ang Iyang dugo aron bayran ang atong mga sala. Gilubong Siya, ug nabanhaw sa ikatulong adlaw. Buhi Siya ug makaluwas kanimo.
 
 == respond | faith
-ref: Acts 16:31
-more: Ephesians 2:8-9
+ref: Acts 16:31; Ephesians 2:8-9
 head.en: Believe on the Lord Jesus Christ
 head.tl: Sumampalataya ka sa Panginoong Jesu-Cristo
 head.ceb: Tuohi ang Ginoong Jesu-Cristo
@@ -142,3 +141,79 @@ brief.ceb: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagat
 text.en: Baptism does not save. It is a step of obedience for one who has believed: going under the water and coming up shows Christ's death, burial and resurrection. Read your Bible, pray, and join a church that preaches the Bible.
 text.tl: Hindi nakapagliligtas ang bautismo. Ito ay hakbang ng pagsunod ng taong sumampalataya na: ang paglubog sa tubig at pag-ahon ay larawan ng kamatayan, paglilibing at muling pagkabuhay ni Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang nangangaral ng Biblia.
 text.ceb: Dili makaluwas ang bautismo. Lakang kini sa pagtuman sa tawo nga mituo na: ang pagtuslob sa tubig ug paghaw-as naghulagway sa kamatayon, paglubong ug pagkabanhaw ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagwali sa Biblia.
+
+# The Pocket Gospel Card: every "ref" and "aref" is printed in full, every "more" is named.
+
+== card:cover
+head.en: Five Things Everyone Needs to Know
+head.tl: Limang Bagay na Dapat Malaman ng Bawat Tao
+head.ceb: Lima ka Butang nga Kinahanglang Mahibaloan sa Tanan
+brief.en: You can know that you have eternal life.
+brief.tl: Maaari mong matiyak na may buhay kang walang hanggan.
+brief.ceb: Mahimo kang makasiguro nga duna kay kinabuhi nga walay katapusan.
+
+== card:point | sin
+ref: Romans 3:23
+head.en: You are a sinner
+head.tl: Ikaw ay makasalanan
+head.ceb: Ikaw usa ka makasasala
+
+== card:point | death
+ref: Romans 6:23
+head.en: Sin brings death
+head.tl: Ang kasalanan ay nagbubunga ng kamatayan
+head.ceb: Ang sala nagdala og kamatayon
+
+== card:point | judgment
+ref: Hebrews 9:27
+head.en: God will judge
+head.tl: Hahatol ang Dios
+head.ceb: Maghukom ang Dios
+
+== card:point | hell
+ref: Revelation 20:15
+head.en: Hell is real
+head.tl: Totoo ang impiyerno
+head.ceb: Tinuod ang impiyerno
+
+== card:point | heaven
+ref: John 14:6
+head.en: Heaven is God's gift
+head.tl: Ang langit ay kaloob ng Dios
+head.ceb: Ang langit gasa sa Dios
+brief.en: Heaven is not earned by good works. The way there is Christ alone.
+brief.tl: Hindi nakakamit ang langit sa mabubuting gawa. Si Cristo lamang ang daan.
+brief.ceb: Dili maangkon ang langit pinaagi sa maayong buhat. Si Cristo lamang ang dalan.
+
+== card:gospel | tomb
+ref: Romans 5:8
+head.en: Christ died for you and rose again
+head.tl: Namatay si Cristo para sa iyo at muling nabuhay
+head.ceb: Si Cristo namatay alang kanimo ug nabanhaw
+brief.en: Jesus took your place on the cross, shed His blood, was buried and rose again.
+brief.tl: Inako ni Jesus ang lugar mo sa krus, ibinuhos ang Kanyang dugo, inilibing at muling nabuhay.
+brief.ceb: Gipulihan ka ni Jesus didto sa krus, giula ang Iyang dugo, gilubong ug nabanhaw.
+
+== card:respond | faith
+ref: Acts 16:31; Ephesians 2:8-9
+head.en: Believe on the Lord Jesus Christ
+head.tl: Sumampalataya ka sa Panginoong Jesu-Cristo
+head.ceb: Tuohi ang Ginoong Jesu-Cristo
+brief.en: Turn to God and trust Christ alone. God saves by grace through faith.
+brief.tl: Manumbalik ka sa Dios at kay Cristo lamang magtiwala. Nagliligtas ang Dios sa biyaya, sa pamamagitan ng pananampalataya.
+brief.ceb: Balik sa Dios ug kang Cristo lamang pagsalig. Nagluwas ang Dios pinaagi sa grasya, pinaagi sa pagtuo.
+
+== card:assurance | keep
+ref: John 10:28
+head.en: Saved and kept
+head.tl: Ligtas at iniingatan
+head.ceb: Naluwas ug gibantayan
+
+== card:next | water
+more: Acts 2:41
+head.en: After you are saved
+head.tl: Pagkatapos mong maligtas
+head.ceb: Human ikaw maluwas
+brief.en: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
+brief.tl: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
+brief.ceb: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
