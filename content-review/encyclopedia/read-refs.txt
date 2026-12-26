@@ -730,3 +730,90 @@ Eleazar|Hebrews 7:23-24
 Naboth|Ecclesiastes 5:8
 Naboth|Leviticus 25:23
 Naboth|Numbers 36:7
+Ararat|2 Kings 19:37
+Ararat|Genesis 8:18-19
+Babel|Genesis 11:2-4
+Babel|Genesis 11:7-8
+Babel|Acts 2:6
+Caesarea|Acts 24:27
+Caesarea|Acts 10:44-45
+Canaan|Genesis 15:18
+Canaan|Amos 9:15
+Eden|Revelation 22:2
+Egypt|Exodus 1:11
+Galilee|Matthew 4:13
+Israel|Romans 11:29
+Jericho|Joshua 6:20
+Jericho|2 Kings 2:19-22
+Jordan River|2 Kings 2:8
+Jordan River|John 3:23
+Mount Carmel|1 Kings 18:30
+Mount Carmel|1 Kings 18:38
+Mount Carmel|1 Kings 18:21
+Patmos|Revelation 1:10-13
+Patmos|Revelation 1:1
+Samaria|1 Kings 22:39
+Samaria|Amos 3:15
+Shechem|Joshua 24:15
+Smyrna|Revelation 2:9-10
+Smyrna|Revelation 2:11
+Thessalonica|Acts 17:2-6
+Thessalonica|1 Thessalonians 1:1
+Thessalonica|1 Thessalonians 1:9-10
+Thessalonica|1 Thessalonians 4:16-17
+Thessalonica|2 Thessalonians 2:1
+Tyre|Ezekiel 26:14
+Masada|1 Samuel 24:22
+Modein|Daniel 11:32
+Qumran|Isaiah 40:8
+Roman Empire|Luke 3:1
+Roman Empire|Acts 25:12
+Roman Empire|Galatians 4:4
+Roman Empire|Daniel 2:40
+Roman Empire|Daniel 7:23
+Rome|Acts 28:30-31
+Rome|Romans 1:16
+Rome|1 Peter 5:13
+Rome|Revelation 17:9
+Amsterdam|Acts 8:12
+Antwerp|Psalms 68:11
+Armenia|Matthew 24:9
+Asperen|Matthew 5:44
+Basel|Romans 10:17
+Beziers|John 16:2
+Boston|Acts 5:29
+Cairo|Psalms 119:89
+Carthage|Revelation 2:10
+Chicago|Acts 17:22-23
+China|Isaiah 49:12
+China|Revelation 7:9
+Constance|John 16:2
+Constantinople|Psalms 12:7
+Corinth|Acts 18:11-12
+Corinth|1 Corinthians 1:11
+Corinth|1 Corinthians 15:12
+Corinth|1 Corinthians 6:11
+England|Psalms 68:11
+Europe|Acts 16:11-12
+Europe|Acts 28:16
+Europe|Romans 15:24
+Europe|Acts 16:10
+Geneva|Nehemiah 8:8
+India|Mark 16:15
+London|Romans 10:15
+Lyons|Hebrews 11:36-38
+Marathon|Daniel 8:20-21
+Mecca|John 4:21-24
+Merindol|Psalms 44:22
+Montsegur|Luke 9:55-56
+Nicaea|John 1:1
+Nicaea|Colossians 2:9
+Olympia|1 Corinthians 9:24-27
+Philippines|Acts 2:8
+Phrygia|Colossians 2:8
+Piedmont|Psalms 121:1-2
+Providence|Galatians 5:1
+Speyer|John 16:2
+Vilvoorde|2 Timothy 2:9
+Wittenberg|Romans 1:17
+Worms|Acts 4:20

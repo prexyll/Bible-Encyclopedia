@@ -3,6 +3,7 @@
 :: title Bethlehem
 :: name Bethlehem
 :: categories ot nt jesus prophecy
+:: maps bethlehem
 :: main Micah 5:2; Luke 2:4-7
 :: fact Also called | Ephrath, Ephratah, Bethlehem-judah, the city of David | scripture
 :: fact Name meaning | "House of bread" (Strong's H1035) | scripture

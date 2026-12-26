@@ -3,6 +3,7 @@
 :: title Mount Sinai
 :: name Sinai
 :: categories ot jewish
+:: maps sinai
 :: main Exodus 19:18-20; Exodus 20:1-3
 :: fact Also called | Horeb, the mount of God | scripture
 :: fact Name meaning | Sinai: derivation uncertain. Horeb: "desolate" (Strong's H2722) | uncertain

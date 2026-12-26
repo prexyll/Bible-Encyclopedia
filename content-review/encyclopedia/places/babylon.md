@@ -3,6 +3,7 @@
 :: title Babylon
 :: name Babylon
 :: categories ot ancient jewish prophecy
+:: maps babylon
 :: main Daniel 4:30; Jeremiah 29:10
 :: fact Also called | Babel; it stood in the land of Shinar, later called the land of the Chaldeans | scripture
 :: fact Name meaning | Hebrew Babel; Genesis 11:9 links it with the confounding of languages (Strong's H894: "confusion") | scripture

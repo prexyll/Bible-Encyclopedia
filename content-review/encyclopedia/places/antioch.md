@@ -3,6 +3,7 @@
 :: title Antioch (in Syria)
 :: name Antioch
 :: categories nt acts church ancient
+:: maps antioch
 :: main Acts 11:25-26; Acts 13:1-3
 :: fact Name meaning | Named after a man called Antiochus (Strong's G490) | history
 :: fact Ancient location | On the river Orontes in Syria | history

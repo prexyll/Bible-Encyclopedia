@@ -1,0 +1,567 @@
+# Places of church history, world history and other religions on the timeline
+
+@@ place | Alexandria | - | Acts 18:24 "born at Alexandria"
+S: The great port of Egypt founded by Alexander, home of a large Jewish community and of early Christian learning.
+P: Alexandria
+F: Founded | 331 BC | h
+B: Men of Alexandria disputed with Stephen; Apollos came from there; Paul sailed in ships of Alexandria.
+V: Acts 6:9; Acts 27:6; Acts 28:11
+Y: The Greek Old Testament began there. It was the city of Origen, Arius and Athanasius.
+G: Its schools favoured allegory, which shaped much later interpretation; its copies of the text are prized by modern editors.
+L: person:Apollos|Athanasius|Arius|Origen; term:Septuagint, Allegorical Interpretation; event:septuagint, athanasius
+
+@@ place | Amsterdam | - | -
+S: The Dutch city where John Smyth's church of baptized believers met in 1609.
+P: Amsterdam
+F: Land | Netherlands | h
+Y: English Separatists found shelter there. Smyth's and Helwys's company practised believers' baptism in the city before Helwys returned to England.
+G: It is a landmark in Baptist history.
+V: Acts 8:12
+L: person:John Smyth|Thomas Helwys; term:Believer’s Baptism; event:baptists, smyth1610
+
+@@ place | Antwerp | - | -
+S: The Flemish port where English Bibles were printed and Tyndale was betrayed.
+P: Antwerp
+F: Land | Belgium | h
+Y: Tyndale lived among English merchants there until his arrest in 1535. Matthew's Bible of 1537 was printed at Antwerp.
+G: A trading city served to carry Scripture across the sea.
+V: Psalms 68:11
+L: person:William Tyndale|John Rogers; event:matthewbible
+
+@@ place | Armenia | - | 2 Kings 19:37 "into the land of Armenia"
+S: A mountain land east of Asia Minor, one of the first to receive Christianity as its religion.
+P: Armenia
+F: Bible name | The King James name for the land of Ararat in two places | s
+B: The sons of Sennacherib escaped there.
+V: Isaiah 37:38
+Y: Its king adopted the faith about AD 301 to 314; its Bible was translated in the fifth century. The Paulicians taught in the region.
+G: An old Christian land that has suffered much.
+V: Matthew 24:9
+L: person:Constantine-Silvanus|Sennacherib; place:Ararat; event:paulicians
+
+@@ place | Asperen | - | -
+S: The Dutch town where Dirk Willems was burned.
+P: Asperen
+F: Land | Netherlands | h
+Y: In 1569 Willems, after saving his pursuer from the ice, was held and put to death there.
+G: The town is remembered for his act of love toward an enemy.
+V: Matthew 5:44
+L: person:Dirk Willems; event:willems
+
+@@ place | Basel | - | -
+S: The Swiss city where Erasmus published his Greek New Testament.
+P: Basel
+F: Land | Switzerland | h
+Y: Printers there issued the edition of 1516. Erasmus died in the city in 1536.
+G: Printing there put the Greek text into many hands.
+V: Romans 10:17
+L: person:Erasmus; term:Received Text; event:erasmus
+
+@@ place | Battle Creek | - | -
+S: The town in Michigan where the Seventh-day Adventists organised their General Conference.
+P: Battle Creek
+F: Land | United States | h
+Y: It was the centre of the movement's publishing, health and school work until the early twentieth century.
+G: A centre of Adventist history.
+L: person:James White|Ellen White|John Byington; comparative:seventh-day-adventist; event:sda1863
+
+@@ place | Beziers | - | -
+S: The town of southern France sacked in the war against the Albigenses in 1209.
+P: Beziers
+F: Land | France | h
+Y: Crusaders took the town and killed a great part of its people, without sparing those who had taken refuge in churches.
+G: It shows the evil of using the sword in the name of Christ.
+V: John 16:2
+L: person:Innocent III; place:Montsegur; term:Persecution; event:albigenses
+
+@@ place | Boston | - | -
+S: The chief town of Massachusetts Bay, where Baptists were fined and whipped.
+P: Boston
+F: Land | United States | h
+Y: In 1651 Obadiah Holmes was whipped there for holding a Baptist meeting. The colony's laws joined church and government.
+G: The sufferings there fed the American case for religious liberty.
+V: Acts 5:29
+L: person:Obadiah Holmes|John Clarke; place:Providence; term:Religious Liberty; event:holmes
+
+@@ place | Cairo | - | -
+S: The capital of Egypt, where the Leningrad Codex was copied.
+P: Cairo
+F: Founded | AD 969 | h
+Y: Jewish scribes worked in the area; an old synagogue store room there yielded a great collection of early Hebrew manuscripts.
+G: Much material for the history of the Old Testament text came from this city.
+V: Psalms 119:89
+L: person:Samuel ben Jacob; place:Egypt; term:Masoretic Text; event:leningrad
+
+@@ place | Carthage | - | -
+S: The chief city of Roman North Africa, home of Tertullian, Cyprian and important councils.
+P: Carthage
+F: Today | Near Tunis, Tunisia | h
+Y: Perpetua and Felicity died there; Cyprian was beheaded; the Donatist dispute centred there; a council in 397 listed the books of Scripture.
+G: One of the main centres of early Latin Christianity.
+V: Revelation 2:10
+L: person:Tertullian|Cyprian|Perpetua|Donatus|Augustine; term:Canon; event:carthage, perpetua, cyprian, donatists
+
+@@ place | Chicago | - | -
+S: The American city where the World's Parliament of Religions met in 1893.
+P: Chicago
+F: Land | United States | h
+Y: Representatives of many faiths spoke; Vivekananda's addresses drew wide notice.
+G: It marked a new meeting of Eastern religions with the West.
+V: Acts 17:22-23
+L: person:Vivekananda; event:vivekananda
+
+@@ place | China | - | -
+S: The great land of East Asia, where Buddhism arrived about the first century and where missionaries later laboured.
+P: China
+F: Note | The name Sinim in Isaiah is often linked with China, but this is uncertain | u
+B: Isaiah speaks of people coming from the land of Sinim.
+V: Isaiah 49:12
+Y: Buddhism was noticed at the court about AD 65. Hudson Taylor, Lottie Moon and many others carried the gospel there.
+G: A vast field for the gospel.
+V: Revelation 7:9
+L: person:Hudson Taylor|Lottie Moon; term:Great Commission; event:buddha_china
+
+@@ place | Columbus | - | -
+N: Columbus, Ohio
+S: The capital of Ohio, where Rutherford announced the name Jehovah's Witnesses in 1931.
+P: Columbus
+F: Land | United States | h
+Y: The name was adopted at a convention there on 26 July 1931.
+G: It is named for Christopher Columbus and has no place in Scripture.
+L: person:Joseph Rutherford; comparative:jehovahs-witnesses; event:jw1931
+
+@@ place | Constance | - | -
+S: The city by the lake where a general council burned Jan Hus.
+P: Constance
+F: Land | Germany | h
+Y: The council of 1414 to 1418 ended a split in the papacy, condemned Wycliffe and burned Hus in 1415.
+G: A council that claimed to speak for the church put a preacher of Scripture to death.
+V: John 16:2
+L: person:Jan Hus|John Wycliffe; event:hus
+
+@@ place | Constantinople | - | -
+S: The city Constantine made his capital, centre of the eastern church and empire.
+P: Constantinople
+F: Older and later names | Byzantium; today Istanbul, Turkey | h
+Y: Chrysostom preached there; East and West broke in 1054; crusaders plundered it in 1204; the Ottomans took it in 1453.
+G: Many Greek manuscripts were copied in its lands, which is why the common Greek text is often called Byzantine.
+V: Psalms 12:7
+L: person:Constantine|John Chrysostom|Mehmed II|Constantine XI; term:Received Text; event:schism, constantinople1204, constantinople1453, chrysostom
+
+@@ place | Corinth | - | 1 Corinthians 1:2 "the church of God which is at Corinth"
+S: The busy port city of Greece where Paul laboured eighteen months and to whose church he wrote.
+P: corinth
+F: Position | On the narrow neck of land between two seas | h
+B: Paul worked with Aquila, was brought before Gallio and saw many believe. His letters deal with division, immorality, gifts and the resurrection.
+V: Acts 18:1; Acts 18:8; Acts 18:11-12; 1 Corinthians 1:11; 1 Corinthians 15:12
+H: Rome destroyed the old city in 146 BC and refounded it in 44 BC.
+G: Grace reached a city known for vice.
+V: 1 Corinthians 6:11
+L: person:Paul|Aquila|Apollos|Gallio|Lucius Mummius; term:Spiritual Gifts, Resurrection; event:corinth146
+
+@@ place | England | - | -
+S: The land where the English Bible was translated and Baptist churches took root.
+P: England
+F: Land | Southern Britain | h
+Y: Wycliffe, Tyndale, the King James translators, Helwys and Carey all belong to its story.
+G: From it the King James Bible went through the world.
+V: Psalms 68:11
+L: person:John Wycliffe|William Tyndale|James I|William Carey; place:London; term:Translation
+
+@@ place | Europe | - | Acts 16:9 "Come over into Macedonia, and help us"
+S: The continent to which the gospel crossed with Paul's call into Macedonia.
+P: Europe
+F: Note | The name Europe does not occur in the Bible | h
+B: Paul sailed from Troas to Philippi and preached in Macedonia and Greece, and reached Rome.
+V: Acts 16:11-12; Acts 28:16; Romans 15:24
+Y: Its history includes the Reformation, the world wars and the Holocaust.
+G: The westward move of the gospel was led by the Spirit.
+V: Acts 16:10
+L: person:Paul; term:Great Commission; event:ww1, holocaust
+
+@@ place | Geneva | - | -
+S: The Swiss city of Calvin and Beza, where the Geneva Bible was made.
+P: Geneva
+F: Land | Switzerland | h
+Y: English exiles printed their Bible there in 1560; Stephanus and Beza published Greek New Testaments there.
+G: A centre of Bible printing and Reformed teaching.
+V: Nehemiah 8:8
+L: person:John Calvin|Theodore Beza|Robert Estienne|William Whittingham; event:genevabible, stephanus, beza
+
+@@ place | Hippo | - | -
+S: The North African port where Augustine was bishop.
+P: Hippo
+F: Today | Annaba, Algeria | h
+Y: A council there in 393 listed the books of Scripture. Augustine died as the Vandals besieged the city in 430.
+G: Known through the man who served there.
+L: person:Augustine; term:Canon; event:hippo, augustine
+
+@@ place | Hot Springs | - | -
+S: The town in Arkansas where the Assemblies of God was formed in 1914.
+P: Hot Springs
+F: Land | United States | h
+Y: Pentecostal ministers met there in April 1914 to organise a fellowship.
+G: A landmark of the Pentecostal movement.
+L: comparative:pentecostal-charismatic; event:assemblies
+
+@@ place | India | - | Esther 1:1 "from India even unto Ethiopia"
+S: The great land of South Asia, named as the eastern edge of the Persian empire; home of Hinduism and Buddhism.
+P: India
+F: In the Bible | Named twice, both in Esther | s
+B: Ahasuerus reigned from India to Ethiopia.
+V: Esther 8:9
+Y: The Vedas and Upanishads arose there, and Buddha taught there. Carey and Judson sailed to India, and Carey laboured there for forty years.
+G: A great field of missions.
+V: Mark 16:15
+L: person:Siddhartha Gautama|Ashoka|Shankara|William Carey; term:Great Commission
+
+@@ place | Karbala | - | -
+S: The city in Iraq where Husayn was killed, a chief shrine of Shia Muslims.
+P: Karbala
+F: Land | Iraq | h
+Y: The battle of AD 680 is mourned each year.
+G: It marks the lasting division within Islam.
+L: person:Husayn; comparative:islam; event:karbala
+
+@@ place | Leiden | - | -
+S: The Dutch university town where the Elzevirs printed their Greek Testament.
+P: Leiden
+F: Land | Netherlands | h
+Y: The 1633 edition gave the name Textus Receptus. The Pilgrims lived there before sailing to America.
+G: A centre of printing and learning.
+L: person:Elzevir; term:Received Text; event:elzevir
+
+@@ place | London | - | -
+S: The capital of England, scene of much in the history of the English Bible and of the Baptists.
+P: London
+F: Land | England | h
+Y: The final review of the 1611 Bible was made there; Helwys led a church at Spitalfields; Baptists issued their confession of 1644; Spurgeon preached there.
+G: A centre from which Bibles and missionaries went out.
+V: Romans 10:15
+L: person:Thomas Helwys|William Kiffin|Charles Spurgeon|Matthew Parker; event:kjv, london1644, helwys
+
+@@ place | Los Angeles | - | -
+S: The California city of the Azusa Street meetings.
+P: Los Angeles
+F: Land | United States | h
+Y: From April 1906 meetings at 312 Azusa Street drew visitors from many lands.
+G: A turning point in the spread of Pentecostalism.
+L: person:William Seymour; comparative:pentecostal-charismatic; event:azusa
+
+@@ place | Lumbini | - | -
+S: The traditional birthplace of the Buddha, in southern Nepal.
+P: Lumbini
+F: Land | Nepal | h
+Y: A pillar set up by Ashoka marks the place as the Buddha's birthplace.
+G: A place of Buddhist pilgrimage.
+L: person:Siddhartha Gautama|Ashoka; event:buddha
+
+@@ place | Lyons | - | -
+S: The city of Gaul where believers suffered in 177, where Irenaeus served and where the Waldensians began.
+P: Lyons
+F: Ancient name | Lugdunum | h
+Y: Blandina and Pothinus died there; Peter Waldo was a merchant of the city.
+G: A place of early and medieval witness.
+V: Hebrews 11:36-38
+L: person:Irenaeus|Blandina|Pothinus|Peter Waldo; event:lyons, irenaeus, waldo
+
+@@ place | Mainz | - | -
+S: The German city where Gutenberg printed his Bible.
+P: Mainz
+F: Land | Germany | h
+Y: About 1455 the 42-line Bible was completed there.
+G: The craft of printing spread from here over Europe.
+L: person:Johannes Gutenberg; event:gutenberg
+
+@@ place | Marathon | - | -
+S: The plain near Athens where the Greeks defeated a Persian army in 490 BC.
+P: Marathon
+F: Land | Greece | h
+Y: The victory over the forces of Darius checked Persia's advance into Greece.
+G: The Bible does not name it; the struggle of Persia and Greece is the theme of Daniel's ram and he goat.
+V: Daniel 8:20-21
+L: person:Darius I; event:marathon; prophecy:ramgoat
+
+@@ place | Mecca | - | -
+S: The city of Arabia where Muhammad was born, the holiest city of Islam.
+P: Mecca
+F: Land | Saudi Arabia | h
+Y: Muslims turn toward it in prayer and make pilgrimage to the Kaaba. Muhammad took the city in 630.
+G: True worship is not tied to a city: the Father is worshipped in spirit and in truth.
+V: John 4:21-24
+L: person:Muhammad; place:Medina; comparative:islam; event:muhammad, mecca630
+
+@@ place | Medina | - | -
+S: The second holy city of Islam, to which Muhammad moved in 622.
+P: Medina
+F: Older name | Yathrib | h
+Y: The move, the Hijra, begins the Islamic calendar; Muhammad was buried there.
+G: It was the first seat of Muslim rule.
+L: person:Muhammad|Abu Bakr|Uthman; place:Mecca; comparative:islam; event:islam, caliphs
+
+@@ place | Merindol | - | -
+S: A Waldensian village of Provence destroyed in 1545.
+P: Merindol
+F: Land | France | h
+Y: Royal troops burned it and many other villages and killed their people.
+G: A witness to what believers paid for their faith.
+V: Psalms 44:22
+L: person:Francis I; term:Persecution; event:merindol
+
+@@ place | Milan | - | -
+S: The city of northern Italy where freedom of worship was agreed in 313.
+P: Milan
+F: Ancient name | Mediolanum | h
+Y: Constantine and Licinius agreed there; Ambrose was bishop and Augustine was converted nearby.
+G: A turning point in the legal standing of Christians.
+L: person:Constantine|Licinius|Augustine; event:milan
+
+@@ place | Montsegur | - | -
+S: A mountain fortress in southern France, last great refuge of the Albigenses.
+P: Montsegur
+F: Land | France | h
+Y: It fell in 1244 and about two hundred who would not recant were burned.
+R: The Albigenses held teachings far from Scripture as well as protesting against Rome; their suffering does not prove their doctrine.
+G: Persecution by fire is no way of Christ.
+V: Luke 9:55-56
+L: person:Innocent III; place:Beziers; event:montsegur
+
+@@ place | New Bedford | - | -
+S: The Massachusetts port where Joseph Bates taught the seventh-day sabbath.
+P: New Bedford
+F: Land | United States | h
+Y: Bates lived near the town and issued his sabbath tract in 1846.
+G: A minor landmark in Adventist history.
+L: person:Joseph Bates; comparative:seventh-day-adventist; event:bates
+
+@@ place | New York | - | -
+S: The American state and city connected with Miller's movement and the Watch Tower society.
+P: New York
+F: Land | United States | h
+Y: Miller preached in the state; the Watch Tower headquarters was moved to Brooklyn in 1909.
+G: A centre of several movements named on the timeline.
+L: person:William Miller|Hiram Edson|Nathan Knorr; event:miller, disappointment, nwt
+
+@@ place | Nicaea | - | -
+S: The town of Asia Minor where the council of 325 affirmed that the Son is of one substance with the Father.
+P: Nicaea
+F: Today | Iznik, Turkey | h
+Y: Constantine called about three hundred bishops there to judge the teaching of Arius.
+R: The council did not choose the books of the Bible.
+G: Its confession states what Scripture teaches of the deity of Christ.
+V: John 1:1; Colossians 2:9
+L: person:Constantine|Athanasius|Arius; term:Deity of Christ, Arianism; event:nicaea
+
+@@ place | Olympia | - | -
+S: The sanctuary in Greece where the ancient games were held.
+P: Olympia
+F: Land | Greece | h
+Y: The games, counted from 776 BC, honoured Zeus.
+G: Paul draws on the running and prizes of Greek games to teach self-control and reward.
+V: 1 Corinthians 9:24-27
+L: term:Crowns, Rewards; event:olympics
+
+@@ place | Philippines | - | -
+S: The island nation where the Tagalog and Cebuano Bibles in this app were published.
+P: Philippines
+F: Land | Southeast Asia | h
+Y: The Ang Dating Biblia in Tagalog appeared in 1905 and the Cebuano Ang Biblia in 1917.
+G: God's word in the people's own language.
+V: Acts 2:8
+L: term:Translation; event:tagalog, cebuano
+
+@@ place | Phrygia | - | Acts 16:6 "gone throughout Phrygia"
+S: A region of central Asia Minor visited by Paul, later the home of Montanism.
+P: Phrygia
+F: Land | Turkey | h
+B: Jews of Phrygia heard Peter at Pentecost; Paul passed through, strengthening the disciples.
+V: Acts 2:10; Acts 18:23
+H: Colossae, Laodicea and Hierapolis lay in or beside it.
+G: A field of early churches and also of early error.
+V: Colossians 2:8
+L: person:Paul|Montanus; event:montanus
+
+@@ place | Piedmont | - | -
+S: The Alpine region of north Italy whose valleys sheltered the Waldensians.
+P: Piedmont
+F: Land | Italy | h
+Y: The valleys suffered repeated attacks, the worst at Easter 1655.
+G: A long witness kept alive among the mountains.
+V: Psalms 121:1-2
+L: person:Peter Waldo|Duke of Savoy|Oliver Cromwell; event:piedmont1655
+
+@@ place | Pittsburgh | - | -
+S: The Pennsylvania city where Russell began his Bible class and magazine.
+P: Pittsburgh
+F: Land | United States | h
+Y: The class began about 1870 and Zion's Watch Tower in 1879, in neighbouring Allegheny.
+G: The starting place of the movement later called Jehovah's Witnesses.
+L: person:Charles Taze Russell; comparative:jehovahs-witnesses; event:russell, watchtower
+
+@@ place | Portland | - | -
+S: The city in Maine where Ellen Harmon reported her first vision.
+P: Portland
+F: Land | United States | h
+Y: The vision was reported in December 1844.
+G: An early scene of Adventist history.
+L: person:Ellen White; comparative:seventh-day-adventist; event:ellenwhite
+
+@@ place | Providence | - | -
+S: The town Roger Williams founded with liberty of conscience.
+P: Providence
+F: Land | Rhode Island, United States | h
+Y: Founded in 1636; a church of baptized believers was formed there in 1639.
+G: A haven for those driven out for conscience.
+V: Galatians 5:1
+L: person:Roger Williams|John Clarke; term:Religious Liberty; event:providence
+
+@@ place | Saint-Gilles | - | -
+S: The town in southern France where Peter of Bruys was burned.
+P: Saint-Gilles
+F: Land | France | h
+Y: About 1131 a crowd threw him into a fire there.
+G: A place of early protest and its price.
+L: person:Peter of Bruys; event:petrobrus
+
+@@ place | Sarnath | - | -
+S: The place near Varanasi where the Buddha is said to have first taught.
+P: Sarnath
+F: Land | India | h
+Y: A deer park there is honoured as the place of the first sermon.
+G: A place of Buddhist pilgrimage.
+L: person:Siddhartha Gautama; event:buddha_teaches
+
+@@ place | Schleitheim | - | -
+S: The Swiss village where Anabaptists agreed on seven articles in 1527.
+P: Schleitheim
+F: Land | Switzerland | h
+Y: The meeting set out their common stand on baptism, discipline and separation.
+G: Remembered for one of the earliest believers' church confessions.
+L: person:Michael Sattler; event:schleitheim
+
+@@ place | Speyer | - | -
+S: The German city where the imperial diet ordered death for rebaptism in 1529.
+P: Speyer
+F: Land | Germany | h
+Y: The same diet drew the protest from which the name Protestant comes.
+G: A law agreed by both great parties fell on the Anabaptists.
+V: John 16:2
+L: person:Charles V; event:speyer1529
+
+@@ place | Sri Lanka | - | -
+S: The island off India where the Buddhist Pali scriptures were written down.
+P: Sri Lanka
+F: Older name | Ceylon | h
+Y: Monks committed the teaching to writing about 29 BC.
+G: A centre of the Theravada school.
+L: person:Mahinda|Ashoka; event:palicanon
+
+@@ place | St. Louis | - | -
+S: The Missouri city connected with the Oneness separation from the Assemblies of God.
+P: St. Louis
+F: Land | United States | h
+Y: At a council there in 1916 the Assemblies of God affirmed the Trinity, and Oneness ministers left.
+G: The dispute turned on who God is.
+V: Matthew 28:19
+L: term:Trinity / Godhead; comparative:oneness-pentecostalism; event:oneness
+
+@@ place | Tel Aviv | - | -
+S: The city where the State of Israel was proclaimed in 1948.
+P: Tel Aviv
+F: Land | Israel | h
+Y: Founded in 1909 beside Joppa; Ben-Gurion read the declaration there.
+R: The name is taken from Ezekiel's Tel-abib, a different place in Babylonia.
+V: Ezekiel 3:15
+G: A modern city tied to the return to the land.
+L: person:David Ben-Gurion; place:Israel; event:israel1948
+
+@@ place | Texas | - | -
+S: The American state where J. M. Carroll preached and The Trail of Blood was published.
+P: Texas
+F: Land | United States | h
+Y: Carroll's lectures were printed after his death in 1931.
+G: A landmark in popular Baptist history writing.
+L: person:James Milton Carroll; event:trailofblood
+
+@@ place | Topeka | - | -
+S: The Kansas city where Parham's school reported speaking in tongues in 1901.
+P: Topeka
+F: Land | United States | h
+Y: Parham's Bethel Bible School met there.
+G: The starting point of the modern Pentecostal movement.
+L: person:Charles Parham|Agnes Ozman; comparative:pentecostal-charismatic; event:topeka
+
+@@ place | Tours | - | -
+S: The French city near which Charles Martel defeated an Arab army in 732.
+P: Tours
+F: Land | France | h
+Y: The battle is also named after Poitiers, nearer the field.
+G: A much told turning point of European history.
+L: person:Charles Martel; event:tours
+
+@@ place | Trent | - | -
+S: The city of northern Italy where the Roman Catholic council met from 1545 to 1563.
+P: Trent
+F: Land | Italy | h
+Y: The council defined Roman teaching against the reformers.
+G: Its decrees remain in force for Rome.
+L: person:Paul III; term:Roman Catholicism; event:trent
+
+@@ place | Van Nuys | - | -
+S: The district of Los Angeles where Dennis Bennett announced that he had spoken in tongues.
+P: Van Nuys
+F: Land | United States | h
+Y: The announcement in 1960 at Saint Mark's church drew wide attention.
+G: The start of the charismatic movement in older churches.
+L: person:Dennis Bennett; comparative:pentecostal-charismatic; event:charismatic
+
+@@ place | Verona | - | -
+S: The Italian city where the pope and emperor condemned the Waldensians in 1184.
+P: Verona
+F: Land | Italy | h
+Y: The decree against unlicensed preachers was issued there.
+G: A landmark in the history of persecution.
+L: person:Lucius III; event:verona1184
+
+@@ place | Vienna | - | -
+S: The Austrian capital where Hubmaier was burned and the Holy Roman Empire was laid down.
+P: Vienna
+F: Land | Austria | h
+Y: Hubmaier died there in 1528; Francis II gave up the imperial title there in 1806.
+G: A seat of imperial power for centuries.
+L: person:Balthasar Hubmaier|Francis II; event:hubmaier, hre1806
+
+@@ place | Vilvoorde | - | -
+S: The town near Brussels where William Tyndale was held and put to death.
+P: Vilvoorde
+F: Land | Belgium | h
+Y: After more than a year in its castle he was strangled and burned in 1536.
+G: A place that English Bible readers remember.
+V: 2 Timothy 2:9
+L: person:William Tyndale; event:tyndale
+
+@@ place | Wittenberg | - | -
+S: The German town where Martin Luther taught and posted his theses.
+P: Wittenberg
+F: Land | Germany | h
+Y: The university there became the centre of the Lutheran reform.
+G: The traditional starting point of the Reformation.
+V: Romans 1:17
+L: person:Martin Luther; term:Justification; event:luther
+
+@@ place | Worms | - | -
+S: The German city where Luther stood before the emperor and where Tyndale's New Testament was printed.
+P: Worms
+F: Land | Germany | h
+Y: Luther refused to recant in 1521; the first complete printed English New Testament came from a press there in 1526.
+G: A city of two great moments for the Bible.
+V: Acts 4:20
+L: person:Martin Luther|William Tyndale|Charles V; event:tyndale_nt
+
+@@ place | Zurich | - | -
+S: The Swiss city of Zwingli and of the first Anabaptist baptisms.
+P: Zurich
+F: Land | Switzerland | h
+Y: Grebel and Manz began believers' baptism there in 1525; Manz was drowned there in 1527.
+G: Reform and persecution of reformers both happened in this city.
+L: person:Ulrich Zwingli|Felix Manz|Conrad Grebel; term:Believer’s Baptism; event:anabaptist, manz

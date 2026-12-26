@@ -1,0 +1,335 @@
+# Places of the Bible that are on the timeline
+
+@@ place | Ararat | - | Genesis 8:4 "upon the mountains of Ararat"
+S: The mountain land where Noah's ark came to rest.
+P: ararat, judi, durupinar
+F: Ancient land | A kingdom and region north of Assyria, known in Assyrian records as Urartu | h
+B: The ark rested on the mountains of Ararat. The sons of Sennacherib fled to the land of Armenia, which is Ararat in Hebrew, and Jeremiah calls its kingdom against Babylon.
+V: 2 Kings 19:37; Jeremiah 51:27
+U: The Bible names a range, not one peak. Mount Ararat in Turkey, Mount Judi and the Durupinar site are later proposals. No remains of the ark have been proved.
+G: The place marks a new beginning for the world after the judgment.
+V: Genesis 8:18-19
+L: person:Noah|Sennacherib; term:Flood
+
+@@ place | Babel | - | Genesis 11:9 "is the name of it called Babel"
+S: The city and tower in the land of Shinar where God confused the language of mankind.
+P: babel
+F: Name meaning | The Bible links it with confusion; in Babylonian the name means "gate of the god" | s
+F: Ancient land | Shinar, in Mesopotamia | s
+B: Men said, Let us build us a city and a tower, and make us a name. The LORD confounded their speech and scattered them. Nimrod's kingdom began at Babel.
+V: Genesis 11:2-4; Genesis 11:7-8; Genesis 10:10
+A: Mesopotamia had great stepped temple towers of brick. No ruin can be identified with certainty as the tower of Genesis.
+G: Human pride united against God was broken up; at Pentecost men of many tongues heard one message.
+V: Acts 2:6
+L: person:Nimrod; place:Babylon; term:Babylon
+
+@@ place | Caesarea | - | Acts 10:1 "called Cornelius"
+K: Cæsarea
+O: Cæsarea
+S: The Roman capital of Judaea on the sea coast, built by Herod the Great.
+P: caesarea
+F: Named for | Caesar Augustus | h
+B: Philip made his home there; Cornelius received the gospel; Herod Agrippa died there; Paul was held two years and made his defence before Felix, Festus and Agrippa.
+V: Acts 8:40; Acts 12:19; Acts 21:8; Acts 23:33; Acts 24:27; Acts 25:13
+A: Herod's harbour works, theatre and aqueduct can be seen; a stone with Pilate's name was found there.
+G: The gospel first opened to a Gentile household here.
+V: Acts 10:44-45
+L: person:Cornelius (centurion)|Peter|Paul|Philip (the evangelist)|Felix|Festus; term:Gentiles
+
+@@ place | Canaan | - | Genesis 17:8 "all the land of Canaan"
+S: The land promised to Abraham and his seed, named for Canaan the son of Ham.
+P: Canaan
+F: Extent | From Sidon to Gaza and inland to the Jordan valley and the Dead Sea cities | s
+B: Abraham dwelt in it as a stranger; God swore it to him, Isaac and Jacob; Israel entered under Joshua and divided it by tribes.
+V: Genesis 10:19; Genesis 12:5-7; Exodus 6:4; Joshua 14:1; Psalms 105:10-11
+G: The land grant is part of the covenant with Abraham, which dispensational teaching holds will yet be fully enjoyed by Israel.
+V: Genesis 15:18; Amos 9:15
+L: person:Abraham|Isaac|Jacob|Joshua; place:Israel; term:Promised Land, Abrahamic Covenant
+
+@@ place | Damascus | - | Acts 9:3 "he came near Damascus"
+S: The ancient city of Syria, near which Saul met the risen Christ.
+P: damascus
+F: Ancient kingdom | Capital of the Syrian kingdom that often fought Israel | s
+B: It is named in Abraham's day. David put garrisons there; Elisha foretold Hazael's rule; Isaiah spoke its burden. Saul was struck down on the road, baptized and preached there, and escaped in a basket.
+V: Genesis 14:15; 2 Samuel 8:6; 2 Kings 8:7; Isaiah 17:1; Acts 9:18-22; 2 Corinthians 11:32-33
+G: One of the oldest lived-in cities; it was the scene of the conversion that changed the course of the church.
+V: Acts 22:6
+L: person:Paul|Ananias (of Damascus)|Elisha; term:Conversion; event:paul_saved
+
+@@ place | Eden | - | Genesis 2:8 "a garden eastward in Eden"
+S: The land where God planted the garden for the first man and woman.
+P: Eden, eden1, eden2
+F: Name meaning | "Delight" | h
+F: Rivers named | Pison, Gihon, Hiddekel and Euphrates | s
+B: God placed Adam in the garden with the tree of life and the tree of knowledge; after the fall man was driven out and cherubims kept the way.
+V: Genesis 2:9-14; Genesis 3:23-24
+U: Its place cannot be found. The Flood would have changed the land, and the river names may not mark the same streams today.
+G: Ezekiel and Isaiah use Eden as a picture of fruitfulness; Revelation shows the tree of life again.
+V: Isaiah 51:3; Ezekiel 36:35; Revelation 22:2
+L: person:Adam|Eve; term:Fall of Man, Tree of Life
+
+@@ place | Egypt | - | Genesis 12:10 "Abram went down into Egypt"
+S: The great land of the Nile, where Israel grew into a nation and was brought out by God.
+P: Egypt
+F: Hebrew name | Mizraim | h
+F: Ancient kingdom | Ruled by Pharaohs for some three thousand years | h
+B: Joseph rose to power there; Israel was enslaved and delivered with plagues and the passover; later kings leaned on Egypt for help; the infant Jesus was taken there.
+V: Genesis 41:41; Exodus 1:11; Exodus 12:51; 1 Kings 11:40; Isaiah 31:1; Matthew 2:13-15
+G: Deliverance from Egypt is the great Old Testament picture of redemption.
+V: Exodus 20:2; Hosea 11:1
+L: person:Joseph (son of Jacob)|Moses|Jacob; term:Passover, Redemption, Bondage
+
+@@ place | Galilee | - | Matthew 4:23 "Jesus went about all Galilee"
+S: The northern region of the land, where Jesus spent most of His ministry.
+P: Galilee
+F: Name meaning | "Circle" or "district" | h
+B: Jesus grew up at Nazareth, worked His first miracle at Cana, made Capernaum His city, chose disciples by the sea and met them there after rising.
+V: Matthew 2:22-23; John 2:11; Matthew 4:13; Matthew 4:18; Matthew 28:16; Acts 1:11
+H: Its people were mixed and were looked down on in Judaea.
+V: John 7:52
+G: Isaiah foretold that great light would shine there.
+V: Isaiah 9:1-2; Matthew 4:15-16
+L: person:Jesus|Peter|Andrew; term:Messiah
+
+@@ place | Giza | - | -
+S: The plateau near Cairo where the Great Pyramid stands.
+P: Giza
+F: Land | Egypt | h
+Y: The pyramids of Khufu, Khafre and Menkaure and the Great Sphinx stand on the plateau, built as royal monuments of the Fourth Dynasty.
+G: The Bible does not mention Giza. Claims that the pyramid holds a hidden prophetic calendar have no ground in Scripture.
+L: person:Khufu; place:Egypt|Cairo
+
+@@ place | Israel | - | Joshua 11:23 "gave it for an inheritance unto Israel"
+S: The land and nation of the people descended from Jacob.
+P: Israel
+F: Name meaning | Given to Jacob, explained by his prevailing with God | s
+F: Periods | United kingdom under Saul, David and Solomon; northern kingdom to 722 BC; the modern state from 1948 | h
+B: The tribes received the land, became a kingdom, divided, went into captivity and partly returned. The prophets foretell a final regathering.
+V: 1 Samuel 13:1; 1 Kings 12:19-20; 2 Kings 17:23; Ezra 2:70; Ezekiel 37:21-22
+R: The church is not called Israel in place of the nation; God's gifts and calling to Israel are without repentance.
+V: Romans 11:1-2; Romans 11:29
+G: The land stands at the centre of Bible history and of prophecy still to be fulfilled.
+V: Jeremiah 31:10
+L: person:Jacob|David|David Ben-Gurion; place:Canaan|Judea|Jerusalem; term:Israel, Israel and the Church, Regathering of Israel
+
+@@ place | Jericho | - | Joshua 6:2 "I have given into thine hand Jericho"
+S: The city of palm trees near the Jordan, the first city taken by Israel in Canaan.
+P: jericho
+F: Also called | The city of palm trees | s
+B: Rahab hid the spies; the walls fell before the ark; a curse on rebuilding came to pass in Ahab's day; Elisha healed its waters; Jesus gave sight to the blind and saved Zacchaeus there.
+V: Deuteronomy 34:3; Joshua 2:1; Joshua 6:20; 1 Kings 16:34; 2 Kings 2:19-22; Luke 18:35; Luke 19:1
+A: The mound of Tell es-Sultan is one of the oldest town sites known. Excavators disagree on the date of its fallen walls.
+G: By faith the walls fell down.
+V: Hebrews 11:30
+L: person:Joshua|Rahab|Zacchaeus|Bartimaeus; term:Faith; event:jericho
+
+@@ place | Jordan River | - | Joshua 3:17 "clean over Jordan"
+S: The river of the land, flowing from Hermon to the Dead Sea; Israel crossed it, and Jesus was baptized in it.
+P: jordan, jordan_x, crossing
+K: Jordan
+O: Jordan
+F: Name meaning | Usually explained as "the descender" | h
+B: Israel passed over dry shod; Elijah and Elisha divided it; Naaman was cleansed in it; John baptized there.
+V: Joshua 4:22-23; 2 Kings 2:8; 2 Kings 5:14; Matthew 3:6; Mark 1:9; John 1:28; John 3:23
+U: The exact fords of the crossing and of the baptism are not named with certainty.
+G: Its crossing marks entrance into the promise.
+V: Psalms 114:3
+L: person:Joshua|John the Baptist|Jesus|Elisha; term:Baptism; event:baptism
+
+@@ place | Judea | - | Matthew 2:1 "Bethlehem of Judaea"
+S: The southern district of the land in New Testament times, with Jerusalem at its heart.
+P: Judea
+K: Judaea, Judah
+O: Judaea
+F: Name | From Judah, the tribe and kingdom | h
+B: Jesus was born in it; John preached in its wilderness; the disciples were to witness there; the believers were scattered through it.
+V: Matthew 3:1; Acts 1:8; Acts 8:1; Acts 9:31; 1 Thessalonians 2:14
+G: The Lord told those in Judaea to flee to the mountains when they see the sign He gave.
+V: Matthew 24:16
+L: person:Jesus|John the Baptist|Herod the Great; place:Jerusalem|Bethlehem; term:Great Tribulation
+
+@@ place | Mount Carmel | - | 1 Kings 18:19 "unto mount Carmel"
+S: The wooded ridge by the sea where Elijah called down fire before the prophets of Baal.
+P: carmel
+K: Carmel
+O: Carmel
+F: Name meaning | "Garden land" or "fruitful field" | h
+B: Elijah repaired the altar, the fire fell, and rain ended the drought. Elisha also stayed there.
+V: 1 Kings 18:30; 1 Kings 18:38; 1 Kings 18:42; 2 Kings 4:25
+G: The question put there still stands: How long halt ye between two opinions?
+V: 1 Kings 18:21
+L: person:Elijah|Ahab|Elisha; term:Idolatry; event:elijah
+
+@@ place | Nineveh | - | Jonah 1:2 "go to Nineveh, that great city"
+S: The great capital of Assyria, which repented at Jonah's preaching and later fell as Nahum foretold.
+P: nineveh
+F: Founder | Named with Asshur in Genesis | s
+F: Fell | 612 BC to the Medes and Babylonians | h
+B: Sennacherib dwelt there and was slain there. Jonah preached; Nahum and Zephaniah foretold its ruin.
+V: Genesis 10:11; 2 Kings 19:36-37; Jonah 3:4-5; Nahum 3:7; Zephaniah 2:13
+A: Its mounds by Mosul, explored from the 1840s, yielded palaces and the great library of Ashurbanipal.
+G: The men of Nineveh shall rise in judgment against those who refused a greater than Jonah.
+V: Matthew 12:41
+L: person:Jonah|Nahum|Sennacherib; place:Babylon; term:Repentance; prophecy:nineveh
+
+@@ place | Patmos | - | Revelation 1:9 "the isle that is called Patmos"
+S: The small Aegean island where John received the Revelation.
+P: patmos
+F: Today | A Greek island off the coast of Turkey | h
+B: John was there for the word of God and for the testimony of Jesus Christ, and saw the glorified Lord.
+V: Revelation 1:10-13
+H: Romans used small islands as places of banishment.
+G: Man's confinement became the place of a great unveiling.
+V: Revelation 1:1
+L: person:John; term:Revelation; event:patmos
+
+@@ place | Samaria | - | 1 Kings 16:24 "he bought the hill Samaria"
+S: The capital of the northern kingdom, and later the name of the region around it.
+P: samaria
+F: Founder | Omri | s
+F: Later name | Sebaste, under Herod | h
+B: Ahab built a Baal temple there; Elisha saw it delivered from siege; Assyria took it; Jesus spoke with a woman of Samaria; Philip preached there.
+V: 1 Kings 16:32; 2 Kings 7:1; 2 Kings 17:6; John 4:5-9; Acts 8:5
+A: Ivory carvings and the royal quarter of Omri's city have been excavated.
+V: 1 Kings 22:39; Amos 3:15
+G: The gospel crossed an old hatred there.
+V: Acts 1:8; Acts 8:14
+L: person:Ahab|Elisha|Hoshea|Philip (the evangelist); term:Samaritans; event:samaria
+
+@@ place | Shechem | - | Genesis 12:6 "the place of Sichem"
+S: The city between Ebal and Gerizim where Abraham built an altar and Joshua renewed the covenant.
+P: shechem
+K: Sichem, Sychem
+F: Name meaning | "Shoulder" | h
+B: God first promised the land to Abram there; Jacob bought ground; Joseph's bones were buried there; Joshua gathered Israel; the kingdom divided there.
+V: Genesis 33:18-19; Joshua 24:1; Joshua 24:25; Joshua 24:32; 1 Kings 12:1
+G: A place of covenant and of decision.
+V: Joshua 24:15
+L: person:Abraham|Jacob|Joshua|Rehoboam; term:Covenant; event:split
+
+@@ place | Smyrna | - | Revelation 2:8 "the church in Smyrna"
+S: The port city in Asia whose church was told to be faithful unto death.
+P: smyrna
+F: Today | Izmir, Turkey | h
+B: The risen Lord knew its tribulation and poverty, called it rich, and promised a crown of life.
+V: Revelation 1:11; Revelation 2:9-10
+H: Polycarp led the church there and was burned in the city.
+G: It is one of two churches of the seven with no rebuke.
+V: Revelation 2:11
+L: person:Polycarp|John; term:Persecution; event:polycarp; prophecy:candlesticks
+
+@@ place | Susa | - | Esther 1:2 "in Shushan the palace"
+S: The winter capital of the Persian kings, called Shushan in the King James Bible.
+P: susa
+K: Shushan
+O: Shushan
+F: Ancient land | Elam | s
+B: Daniel saw a vision there; Nehemiah served there; the events of Esther took place there.
+V: Daniel 8:2; Nehemiah 1:1; Esther 3:15; Esther 8:14-15
+A: The palace of Darius has been excavated; the law stone of Hammurabi was found there.
+G: God's people were preserved even at the heart of a foreign empire.
+V: Esther 9:12
+L: person:Esther|Mordecai|Nehemiah|Daniel; event:esther
+
+@@ place | Thebes | - | Nahum 3:8 "populous No"
+N: Thebes (Egypt)
+S: The great southern city of ancient Egypt, called No in the Bible.
+P: Thebes
+K: No
+O: No
+F: Today | Luxor | h
+B: Jeremiah and Ezekiel foretold judgment on it, and Nahum reminded Nineveh that even No was carried away.
+V: Jeremiah 46:25; Ezekiel 30:14-16; Nahum 3:10
+H: Assyria sacked it in 663 BC. Its temples at Karnak and Luxor still stand in part. Thebes in Greece is a different city.
+G: No city's strength keeps it from God's judgment.
+V: Nahum 3:19
+L: person:Merneptah|Nahum; place:Egypt|Nineveh
+
+@@ place | Thessalonica | - | Acts 17:1 "they came to Thessalonica"
+S: The chief city of Macedonia, where Paul founded a church amid opposition.
+P: thessalonica
+F: Today | Thessaloniki, Greece | h
+B: Paul reasoned three sabbaths in the synagogue; some believed; a mob accused them of turning the world upside down. Two letters were written to the church.
+V: Acts 17:2-6; 1 Thessalonians 1:1; 1 Thessalonians 1:9-10
+H: In AD 380 the emperor Theodosius issued from this city the edict on religion.
+G: The letters teach much on the Lord's coming.
+V: 1 Thessalonians 4:16-17; 2 Thessalonians 2:1
+L: person:Paul|Silas|Theodosius I; term:Rapture, Second Coming
+
+@@ place | Tyre | - | Ezekiel 26:3 "I am against thee, O Tyrus"
+S: The great Phoenician sea port, rich in trade, against which the prophets spoke.
+P: tyre
+K: Tyrus
+O: Tyre
+F: Name meaning | "Rock" | h
+F: Today | Sur, Lebanon | h
+B: Hiram of Tyre helped David and Solomon; Jezebel came from the neighbouring Sidonians; Ezekiel foretold its ruin; Jesus visited its coasts.
+V: 2 Samuel 5:11; 1 Kings 5:1; Ezekiel 26:4-5; Ezekiel 28:2; Matthew 15:21; Acts 21:3
+H: Nebuchadnezzar besieged it thirteen years; Alexander built a causeway to the island in 332 BC.
+G: Its history is often set beside Ezekiel's words of scraping it like a rock.
+V: Ezekiel 26:14
+L: person:Alexander the Great|Solomon; place:Sidon; event:alexander; prophecy:tyre
+
+@@ place | Ur | - | Genesis 11:31 "Ur of the Chaldees"
+S: The city of southern Mesopotamia from which God called Abram.
+P: ur
+F: Today | Commonly Tell el-Muqayyar in Iraq | h
+B: Terah's family left it to go to Canaan; God declares that He brought Abraham out of it.
+V: Genesis 11:28; Genesis 15:7; Nehemiah 9:7
+A: Excavations revealed royal tombs and a great ziggurat. Some place Abraham's Ur farther north; the point is debated.
+G: The call out of Ur is the start of the history of the chosen people.
+V: Acts 7:2-4
+L: person:Abraham|Terah; term:Election, Faith; event:abraham
+
+@@ place | Masada | - | -
+S: A flat-topped rock fortress by the Dead Sea, the last stronghold of the Jewish revolt.
+P: Masada
+F: Builder of its palaces | Herod the Great | h
+Y: Rebels held it after Jerusalem fell; in AD 73 or 74 the Romans broke in by a ramp. Josephus says the defenders died by their own plan.
+A: Herod's palaces, the store rooms and the Roman camps and ramp remain.
+G: The Bible does not name it, though the word strong hold in David's story may refer to such heights in the region.
+V: 1 Samuel 24:22
+L: person:Eleazar ben Yair|Flavius Silva|Herod the Great; event:masada
+
+@@ place | Modein | - | -
+S: The village of Judaea where the Maccabean revolt began.
+P: Modein
+F: Land | The hill country west of Jerusalem | h
+Y: Here Mattathias refused to offer the king's sacrifice and raised the revolt; his family was buried there.
+G: It marks the stand of those who would not give up the law.
+V: Daniel 11:32
+L: person:Mattathias|Judas Maccabeus; event:maccabees
+
+@@ place | Qumran | - | -
+S: The site by the Dead Sea near which the Dead Sea Scrolls were found.
+P: Qumran
+F: Land | The north-west shore of the Dead Sea | h
+Y: A community lived there in the last centuries before Christ and the first century after. From 1947 scrolls were found in caves nearby, including copies of nearly every Old Testament book.
+A: The great Isaiah scroll is about a thousand years older than the copies known before and agrees closely with them.
+G: The finds show the care with which the text was copied.
+V: Isaiah 40:8
+L: term:Preservation, Masoretic Text, Textual Criticism; event:scrolls
+
+@@ place | Roman Empire | - | Luke 2:1 "all the world should be taxed"
+S: The empire that ruled the Mediterranean world in New Testament times.
+P: Roman Empire
+F: Period | Emperors from 27 BC; the west fell in AD 476, the east in 1453 | h
+B: Christ was born under Augustus and crucified under Tiberius's governor; Paul used his Roman citizenship and appealed to Caesar.
+V: Luke 3:1; Acts 22:25-28; Acts 25:12
+R: The fourth kingdom of Daniel is commonly identified with Rome, with a last form of it still to come. The chapter does not name Rome.
+V: Daniel 2:40; Daniel 7:23
+G: Its peace, roads and common language served the spread of the gospel.
+V: Galatians 4:4
+L: person:Augustus|Paul|Constantine; place:Rome; term:Times of the Gentiles; prophecy:statue
+
+@@ place | Rome | - | Romans 1:7 "all that be in Rome"
+S: The capital of the empire, to whose believers Paul wrote and where he was held a prisoner.
+P: rome
+F: Founded | 753 BC by tradition | t
+B: Strangers of Rome heard Peter at Pentecost; Aquila and Priscilla were driven from it; Paul longed to see it, was brought there and preached in his own hired house.
+V: Acts 2:10; Acts 18:2; Romans 1:15; Acts 28:16; Acts 28:30-31; 2 Timothy 1:17
+R: Babylon in Peter's letter and in Revelation is taken by some as a name for Rome; readers differ.
+V: 1 Peter 5:13; Revelation 17:9
+G: The letter to the Romans is the fullest statement of the gospel.
+V: Romans 1:16
+L: person:Paul|Nero|Clement of Rome; place:Roman Empire; term:Roman Catholicism, Justification; event:nero

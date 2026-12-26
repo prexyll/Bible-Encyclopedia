@@ -3,6 +3,7 @@
 :: title Jerusalem
 :: name Jerusalem
 :: categories ot nt jesus acts jewish prophecy
+:: maps jerusalem
 :: main Psalms 122:6; Luke 21:24
 :: fact Also called | Salem, Jebus, Jebusi, Zion, the city of David, Ariel | scripture
 :: fact Name meaning | Hebrew Yerushalaim; Strong's gives "founded peaceful" (H3389) | history
