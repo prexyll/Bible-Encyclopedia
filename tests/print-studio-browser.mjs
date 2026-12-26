@@ -94,6 +94,24 @@ try {
   assert.ok(await page.evaluate(() => [...document.fonts].some(f => f.family.includes('FOT Print Verse') && f.status === 'loaded')), 'the Scripture font loaded');
   ok('all twenty tracts, three languages, three formats and five designs fit, are readable, keep every verse and set it upright');
 
+  // The closing "See also" line reads exactly as the owner gave it, in every format.
+  const closings = await page.evaluate(async ({ BASE, LANGS, EDITIONS }) => {
+    const out = [];
+    for (const lang of LANGS) for (const edition of EDITIONS) {
+      const made = await PrintStudio.compose('five-things', { ...BASE, lang, edition, format: 'double', count: 2, orient: 'portrait' });
+      const faces = document.createElement('div'); faces.innerHTML = made.faces.join('');
+      const part = faces.querySelector('.u-next');
+      out.push([lang, part.querySelector('h2').textContent, part.querySelector('.also').textContent, part.querySelectorAll('blockquote.v').length]);
+    }
+    return out;
+  }, { BASE, LANGS, EDITIONS });
+  const WANT = { en: ['After You Are Saved', 'See also: Acts 2:42 · 2 Timothy 3:16\u201317 · Hebrews 10:25'],
+    tl: ['Pagkatapos Mong Maligtas', 'Basahin din: Mga Gawa 2:42 · II Timoteo 3:16\u201317 · Mga Hebreo 10:25'],
+    ceb: ['Human Ikaw Maluwas', 'Tan-awa usab: Mga Buhat 2:42 · II Kang Timoteo 3:16\u201317 · Hebreohanon 10:25'] };
+  assert.equal(closings.length, 9);
+  for (const [lang, head, also, quotes] of closings) assert.deepEqual([head, also, quotes], [...WANT[lang], 0], lang);
+  ok('the closing words and their verses read as written, in three languages and three formats');
+
   // However many are on a sheet, a tract carries the same verses and drawings, or no page is made at all.
   const contents = await page.evaluate(async ({ BASE, TRACTS, LANGS, EDITIONS }) => {
     const out = [];

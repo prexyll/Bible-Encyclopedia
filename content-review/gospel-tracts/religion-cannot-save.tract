@@ -98,17 +98,16 @@ text.tl: Ang hindi kailanman maibibigay ng relihiyon ay ibinibigay ni Cristo: bu
 text.ceb: Ang dili gayod mahatag sa relihiyon, gihatag ni Cristo: kinabuhi nga walay katapusan nga dili maagaw gikan kanimo.
 
 == next | water
-ref: Acts 2:41
-more: Hebrews 10:25
-head.en: Follow the Lord
-head.tl: Sumunod sa Panginoon
-head.ceb: Sunda ang Ginoo
-brief.en: Be baptized, read the Bible, pray, and join a Bible-believing church.
-brief.tl: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-brief.ceb: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
-text.en: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-text.tl: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-text.ceb: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+more: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
+head.en: After You Are Saved
+head.tl: Pagkatapos Mong Maligtas
+head.ceb: Human Ikaw Maluwas
+brief.en: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+brief.tl: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+brief.ceb: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
+text.en: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+text.tl: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+text.ceb: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 # The Pocket Gospel Card: every "ref" and "aref" is printed in full, every "more" is named.
 
@@ -166,10 +165,10 @@ head.tl: Iniingatan Niya, hindi ng ritwal
 head.ceb: Gibantayan Niya, dili sa ritwal
 
 == card:next | water
-more: Acts 2:41
-head.en: Follow the Lord
-head.tl: Sumunod sa Panginoon
-head.ceb: Sunda ang Ginoo
-brief.en: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-brief.tl: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-brief.ceb: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+more: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
+head.en: After You Are Saved
+head.tl: Pagkatapos Mong Maligtas
+head.ceb: Human Ikaw Maluwas
+brief.en: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+brief.tl: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+brief.ceb: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.

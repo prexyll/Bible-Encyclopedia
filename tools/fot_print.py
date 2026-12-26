@@ -161,7 +161,7 @@ def tract(slug):
         has_answer = bool(fields & {'answer', 'abrief'})
         require(not has_answer or ({'abrief'} if is_card else {'answer', 'abrief'}) <= fields, f'{path.name} block {i}: answer needs abrief')
         require(has_answer == any(r == 'answer' for r, _ in block['refs']), f'{path.name} block {i}: answer needs its reference')
-        require(block['refs'] if is_card and block['kind'] != 'cover' else is_card or any(r == 'main' for r, _ in block['refs']),
+        require(block['refs'] if block['kind'] == 'next' or is_card and block['kind'] != 'cover' else is_card or any(r == 'main' for r, _ in block['refs']),
                 f'{path.name} block {i}: a Scripture reference is needed')
     return meta, blocks
 
@@ -205,7 +205,7 @@ def validate(db):
             'A tract part is missing in a language')
     require(not db.execute('''SELECT 1 FROM print_block b WHERE edition='tract' AND (
         (SELECT count(*) FROM print_block_text x WHERE x.slug=b.slug AND x.ordinal=b.ordinal AND field IN ('head','brief','text'))<>9
-        OR NOT EXISTS (SELECT 1 FROM print_block_reference r WHERE r.slug=b.slug AND r.ordinal=b.ordinal AND r.role='main'))''').fetchone(),
+        OR NOT EXISTS (SELECT 1 FROM print_block_reference r WHERE r.slug=b.slug AND r.ordinal=b.ordinal AND (r.role='main' OR b.kind='next')))''').fetchone(),
             'A tract part has no words or no Scripture reference')
     require(not db.execute('''SELECT 1 FROM print_block b WHERE edition='card' AND (
         (SELECT count(*) FROM print_block_text x WHERE x.slug=b.slug AND x.ordinal=b.ordinal AND field='head')<>3

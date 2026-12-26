@@ -226,27 +226,27 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24. Supporting (printed only in Full): John 10:28
 
-### After you are saved
+### After You Are Saved
 
 **Heading**
 
-- English: After you are saved
-- Tagalog: Pagkatapos mong maligtas
-- Cebuano: Human ikaw maluwas
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Baptism does not save. It is a step of obedience for one who has believed: going under the water and coming up shows Christ's death, burial and resurrection. Read your Bible, pray, and join a church that preaches the Bible.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Ito ay hakbang ng pagsunod ng taong sumampalataya na: ang paglubog sa tubig at pag-ahon ay larawan ng kamatayan, paglilibing at muling pagkabuhay ni Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang nangangaral ng Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Lakang kini sa pagtuman sa tawo nga mituo na: ang pagtuslob sa tubig ug paghaw-as naghulagway sa kamatayon, paglubong ug pagkabanhaw ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): 2 Timothy 3:16
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 1. Five Things Everyone Needs to Know: Pocket Gospel Card
 
@@ -362,21 +362,21 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: John 10:28
 
-### After you are saved
+### After You Are Saved
 
 **Heading**
 
-- English: After you are saved
-- Tagalog: Pagkatapos mong maligtas
-- Cebuano: Human ikaw maluwas
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 2. Three Things God Requires
 
@@ -570,27 +570,27 @@ Scripture. Printed: Romans 10:13. Supporting (printed only in Full): 2 Corinthia
 
 Scripture. Printed: John 10:28. Supporting (printed only in Full): John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 2. Three Things God Requires: Pocket Gospel Card
 
@@ -710,21 +710,21 @@ Scripture. Printed: Romans 10:13
 
 Scripture. Printed: John 10:28
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 3. The Romans Road to Salvation
 
@@ -904,27 +904,27 @@ Scripture. Printed: Romans 10:13
 
 Scripture. Printed: Romans 8:38-39
 
-### Your next steps
+### After You Are Saved
 
 **Heading**
 
-- English: Your next steps
-- Tagalog: Ang susunod mong hakbang
-- Cebuano: Ang imong sunod nga lakang
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Be baptized by immersion. Baptism is not the way to be saved; it is how a saved person obeys and shows that he belongs to Christ. Read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo sa paglubog sa tubig. Hindi ang bautismo ang daan ng kaligtasan; ito ang pagsunod ng taong ligtas na at pagpapakitang siya ay kay Cristo. Magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo pinaagi sa pagtuslob sa tubig. Dili ang bautismo ang dalan sa kaluwasan; mao kini ang pagtuman sa tawo nga naluwas na ug pagpakita nga iya siya ni Cristo. Basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Romans 10:17
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 3. The Romans Road to Salvation: Pocket Gospel Card
 
@@ -1026,21 +1026,21 @@ Scripture. Printed: Romans 10:13
 
 Scripture. Named only: Romans 8:38-39
 
-### Your next steps
+### After You Are Saved
 
 **Heading**
 
-- English: Your next steps
-- Tagalog: Ang susunod mong hakbang
-- Cebuano: Ang imong sunod nga lakang
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 4. The John Road to Salvation
 
@@ -1198,27 +1198,27 @@ Scripture. Printed: John 1:12; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24. Supporting (printed only in Full): John 10:28
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 4. The John Road to Salvation: Pocket Gospel Card
 
@@ -1308,21 +1308,21 @@ Scripture. Printed: John 1:12; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 5. Are You Sure You Are Going to Heaven?
 
@@ -1480,27 +1480,27 @@ Scripture. Printed: Romans 10:13; Romans 4:5
 
 Scripture. Printed: 1 John 5:11-12. Supporting (printed only in Full): 1 John 5:13
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 5. Are You Sure You Are Going to Heaven?: Pocket Gospel Card
 
@@ -1586,21 +1586,21 @@ Scripture. Printed: Romans 10:13
 
 Scripture. Printed: 1 John 5:11-12
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 6. Why Did Jesus Die for You?
 
@@ -1758,27 +1758,27 @@ Scripture. Printed: Acts 16:31; Romans 3:24
 
 Scripture. Printed: Romans 5:9
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 6. Why Did Jesus Die for You?: Pocket Gospel Card
 
@@ -1868,21 +1868,21 @@ Scripture. Printed: Acts 16:31; Romans 3:24
 
 Scripture. Printed: Romans 5:9
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 7. Religion Cannot Save You
 
@@ -2062,27 +2062,27 @@ Scripture. Printed: Matthew 11:28; Ephesians 2:8-9
 
 Scripture. Printed: John 10:28
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 7. Religion Cannot Save You: Pocket Gospel Card
 
@@ -2178,21 +2178,21 @@ Scripture. Printed: Matthew 11:28; Ephesians 2:8-9
 
 Scripture. Printed: John 10:28
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 8. Salvation by Faith Alone
 
@@ -2372,27 +2372,27 @@ Scripture. Printed: Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 8. Salvation by Faith Alone: Pocket Gospel Card
 
@@ -2500,21 +2500,21 @@ Scripture. Printed: Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 9. You Must Be Born Again
 
@@ -2694,27 +2694,27 @@ Scripture. Printed: Titus 3:5; Ephesians 2:8-9
 
 Scripture. Printed: 2 Corinthians 5:17. Supporting (printed only in Full): John 10:28
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 9. You Must Be Born Again: Pocket Gospel Card
 
@@ -2822,21 +2822,21 @@ Scripture. Printed: Titus 3:5; Ephesians 2:8-9
 
 Scripture. Printed: 2 Corinthians 5:17
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 10. Heaven or Hell?
 
@@ -3016,27 +3016,27 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 10. Heaven or Hell?: Pocket Gospel Card
 
@@ -3154,21 +3154,21 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 11. The Blood of Jesus Christ
 
@@ -3348,27 +3348,27 @@ Scripture. Printed: Romans 3:24-25
 
 Scripture. Printed: Hebrews 10:14
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 11. The Blood of Jesus Christ: Pocket Gospel Card
 
@@ -3464,21 +3464,21 @@ Scripture. Printed: Romans 3:24-25
 
 Scripture. Printed: Hebrews 10:14
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 12. God's Gift of Eternal Life
 
@@ -3636,27 +3636,27 @@ Scripture. Printed: Revelation 22:17
 
 Scripture. Printed: 1 John 5:11-12
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 12. God's Gift of Eternal Life: Pocket Gospel Card
 
@@ -3752,21 +3752,21 @@ Scripture. Printed: Revelation 22:17
 
 Scripture. Printed: 1 John 5:11-12
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 13. Can You Lose Your Salvation?
 
@@ -3946,27 +3946,27 @@ Scripture. Printed: Romans 4:5
 
 Scripture. Printed: Romans 8:38-39
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 13. Can You Lose Your Salvation?: Pocket Gospel Card
 
@@ -4084,21 +4084,21 @@ Scripture. Printed: Romans 4:5
 
 Scripture. Named only: Romans 8:38-39
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 14. Why Good Works Cannot Save You
 
@@ -4256,27 +4256,27 @@ Scripture. Printed: Ephesians 2:8-9. Supporting (printed only in Full): Ephesian
 
 Scripture. Printed: Philippians 1:6
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 14. Why Good Works Cannot Save You: Pocket Gospel Card
 
@@ -4378,21 +4378,21 @@ Scripture. Printed: Ephesians 2:8-9
 
 Scripture. Printed: Philippians 1:6
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 15. The Thief on the Cross
 
@@ -4572,27 +4572,27 @@ Scripture. Printed: Romans 10:13; Ephesians 2:8-9
 
 Scripture. Printed: John 6:37
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 15. The Thief on the Cross: Pocket Gospel Card
 
@@ -4694,21 +4694,21 @@ Scripture. Printed: Romans 10:13; Ephesians 2:8-9
 
 Scripture. Printed: John 6:37
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 16. The Rich Man and Lazarus
 
@@ -4910,27 +4910,27 @@ Scripture. Printed: 2 Corinthians 6:2; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 16. The Rich Man and Lazarus: Pocket Gospel Card
 
@@ -5042,21 +5042,21 @@ Scripture. Printed: 2 Corinthians 6:2; Ephesians 2:8-9
 
 Scripture. Printed: John 5:24
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 17. What Happens After Death?
 
@@ -5258,27 +5258,27 @@ Scripture. Printed: John 11:25-26; Ephesians 2:8-9
 
 Scripture. Printed: 2 Corinthians 5:1
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 17. What Happens After Death?: Pocket Gospel Card
 
@@ -5390,21 +5390,21 @@ Scripture. Printed: John 11:25-26; Ephesians 2:8-9
 
 Scripture. Printed: 2 Corinthians 5:1
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 18. Why Should Believers Be Baptized?
 
@@ -5606,27 +5606,27 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: Romans 5:1
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 18. Why Should Believers Be Baptized?: Pocket Gospel Card
 
@@ -5738,21 +5738,21 @@ Scripture. Printed: Acts 16:31; Ephesians 2:8-9
 
 Scripture. Printed: Romans 5:1
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 19. Jesus Is Coming Again
 
@@ -5932,27 +5932,27 @@ Scripture. Printed: Romans 10:9; Ephesians 2:8-9
 
 Scripture. Printed: Titus 2:13
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 19. Jesus Is Coming Again: Pocket Gospel Card
 
@@ -6064,21 +6064,21 @@ Scripture. Printed: Romans 10:9; Ephesians 2:8-9
 
 Scripture. Printed: Titus 2:13
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 20. Today Is the Day of Salvation
 
@@ -6258,27 +6258,27 @@ Scripture. Printed: Romans 10:9; Ephesians 2:8-9
 
 Scripture. Printed: John 6:47
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Be baptized, read the Bible, pray, and join a Bible-believing church.
-- Tagalog: Magpabautismo, magbasa ng Biblia, manalangin, at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Pabautismo, basaha ang Biblia, pag-ampo, ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
 **Full text**
 
-- English: Now be baptized by immersion in water. Baptism does not save; it is obedience after salvation. Read your Bible, pray, and meet with a church that preaches the Bible.
-- Tagalog: Magpabautismo ka ngayon sa paglubog sa tubig. Hindi nakapagliligtas ang bautismo; ito ay pagsunod pagkatapos maligtas. Magbasa ng Biblia, manalangin, at dumalo sa iglesiang nangangaral ng Biblia.
-- Cebuano: Karon, pabautismo pinaagi sa pagtuslob sa tubig. Dili makaluwas ang bautismo; pagtuman kini human maluwas. Basaha ang Biblia, pag-ampo, ug pakigtigom sa iglesia nga nagwali sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Printed: Acts 2:41. Supporting (printed only in Full): Hebrews 10:25
+Scripture. Supporting (printed only in Full): Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## 20. Today Is the Day of Salvation: Pocket Gospel Card
 
@@ -6384,21 +6384,21 @@ Scripture. Printed: Romans 10:9; Ephesians 2:8-9
 
 Scripture. Printed: John 6:47
 
-### Follow the Lord
+### After You Are Saved
 
 **Heading**
 
-- English: Follow the Lord
-- Tagalog: Sumunod sa Panginoon
-- Cebuano: Sunda ang Ginoo
+- English: After You Are Saved
+- Tagalog: Pagkatapos Mong Maligtas
+- Cebuano: Human Ikaw Maluwas
 
 **Short line (Compact and Card)**
 
-- English: Baptism does not save. Once saved, obey the Lord in it and join a Bible-believing church.
-- Tagalog: Hindi nakapagliligtas ang bautismo. Kapag ligtas ka na, sundin ang Panginoon dito at umanib sa iglesiang naniniwala sa Biblia.
-- Cebuano: Dili makaluwas ang bautismo. Kon naluwas ka na, tumana ang Ginoo niini ug apil sa iglesia nga nagatoo sa Biblia.
+- English: It is important to grow in your faith and in the knowledge of God's Word. Find a sound, Bible-believing local church that faithfully teaches the truth of Scripture, where you can learn, worship God, and fellowship with other believers. Continue reading your Bible and praying.
+- Tagalog: Mahalagang lumago ka sa pananampalataya at sa kaalaman ng Salita ng Dios. Humanap ng isang maayos na lokal na simbahan na naniniwala at nagtuturo ng tamang aral ayon sa Biblia, kung saan maaari kang matuto, sumamba sa Dios, at makisama sa ibang mga mananampalataya. Patuloy na magbasa ng Biblia at manalangin.
+- Cebuano: Importante nga motubo ka sa imong pagtuo ug sa kahibalo sa Pulong sa Dios. Pangitaa ang usa ka maayong pundok sa mga magtutuo nga nagtudlo sa husto nga doktrina sumala sa Biblia, diin ikaw makakat-on, makasimba, ug makapakig-uban sa ubang mga magtutuo. Padayon sa pagbasa sa Biblia ug pag-ampo.
 
-Scripture. Named only: Acts 2:41
+Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 
 ## Printed labels
 
@@ -6407,6 +6407,10 @@ Scripture. Named only: Acts 2:41
 | scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna |
 | good-news | The good news | Ang mabuting balita | Ang maayong balita |
 | also | See also | Tingnan din | Tan-awa usab |
+| also-next | See also | Basahin din | Tan-awa usab |
+| next-book-44 | Acts | Mga Gawa | Mga Buhat |
+| next-book-55 | 2 Timothy | II Timoteo | II Kang Timoteo |
+| next-book-58 | Hebrews | Mga Hebreo | Hebreohanon |
 | respond | Your response | Ang tugon mo | Ang imong tubag |
 | requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios |
 | provides | God provides | Ibinigay ng Dios | Gitagana sa Dios |

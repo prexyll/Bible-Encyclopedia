@@ -126,6 +126,14 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf:is(.ed-compact,.ed-card) .u-church{font-size:.9em}.pf:is(.ed-compact,.ed-card) .u-church .ch-lead{font-size:1.05em}.pf:is(.ed-compact,.ed-card) .u-church .ch-head,.pf:is(.ed-compact,.ed-card) .u-church .ch-body{margin-top:0}
 .pf:is(.ed-compact,.ed-card) .u-church .qr{width:14mm;height:14mm}
 .pf.ed-card .t-title{font-size:1.5em}.pf.ed-card .t-sub{font-size:.98em}.pf.ed-card .u-church{font-size:.86em}
+/* Closer setting, used only for a piece whose words would otherwise be too small to read. */
+.pf.tight.ed-compact{line-height:1.15;--vl:1.26}
+.pf.tight.ed-compact .t-title{font-size:1.5em}.pf.tight.ed-compact .t-sub{font-size:.98em}
+.pf.tight.ed-compact .pf-in,.pf.tight.ed-compact .pf-col{gap:.2em}.pf.tight.ed-compact .u h2{margin-bottom:0!important}
+.pf.tight.ed-compact .u-intro p:first-of-type::first-letter{font-size:1em}
+.pf.tight:is(.ed-compact,.ed-card) .u-church{font-size:.82em;line-height:1.1}
+.pf.tight:is(.ed-compact,.ed-card) .u-church .qr{width:13mm;height:13mm}
+.pf.tight:is(.ed-compact,.ed-card) .u-church .ch-note{font-size:.74em;margin-top:.2em!important}
 .pf .t-sub{font-size:1.16em;line-height:1.2;font-style:italic;text-wrap:balance;margin:.1em 0 0!important}
 .pf .t-lead{margin:.3em 0 0!important;text-wrap:balance}
 .u-cover blockquote.v{border:0;padding:0!important}

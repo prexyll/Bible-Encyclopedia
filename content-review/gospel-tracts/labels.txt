@@ -2,6 +2,11 @@
 scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna
 good-news | The good news | Ang mabuting balita | Ang maayong balita
 also | See also | Tingnan din | Tan-awa usab
+# The closing words "After You Are Saved": their own "See also" and the book names exactly as the owner writes them.
+also-next | See also | Basahin din | Tan-awa usab
+next-book-44 | Acts | Mga Gawa | Mga Buhat
+next-book-55 | 2 Timothy | II Timoteo | II Kang Timoteo
+next-book-58 | Hebrews | Mga Hebreo | Hebreohanon
 respond | Your response | Ang tugon mo | Ang imong tubag
 requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios
 provides | God provides | Ibinigay ng Dios | Gitagana sa Dios

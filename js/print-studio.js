@@ -16,8 +16,8 @@ const PrintStudio = (() => {
   // The three content formats. The format alone decides the words and the Scripture; the number on a sheet never does.
   // layout: the paper layout chosen with the format. per and single: how many on a sheet, front and back or one side.
   const EDITIONS = {
-    full: { name: 'Full', layout: 'trifold', per: 2, single: 1, about: 'Every explanation, and every verse written out. Starts as a tri-fold.' },
-    compact: { name: 'Compact', layout: 'double', per: 4, single: 2, about: 'Short lines, with the main verses written out. The front verse, next-step verse and supporting verses are named by reference.' },
+    full: { name: 'Full', layout: 'trifold', per: 2, single: 1, about: 'Every explanation, and every verse written out; the closing reading verses are named. Starts as a tri-fold.' },
+    compact: { name: 'Compact', layout: 'double', per: 4, single: 2, about: 'Short lines, with the main verses written out. The front verse, closing verses and supporting verses are named by reference.' },
     card: { name: 'Pocket Gospel Card', layout: 'double', per: 6, single: 2, about: 'The Gospel in a few steps with its own key verses. One side, or front and back.' },
   };
   const flat = format => format === 'single' || format === 'double';
@@ -46,33 +46,38 @@ const PrintStudio = (() => {
   // Which verses of a part are written out and which are only named. The pages and the Scripture list both use this.
   function verses(block, edition) {
     const by = role => block.refs.filter(r => r[0] === role);
+    // The closing words give the new believer verses to read. They are named, never written out, in every format.
+    if (block.kind === 'next') return { main: [], answer: [], named: [...by('main'), ...by('more')] };
     if (edition === 'full') return { main: [...by('main'), ...by('more')], answer: by('answer'), named: [] };
-    if (block.kind === 'cover' || block.kind === 'next') return { main: [], answer: [], named: [...by('main'), ...by('more')] };
+    if (block.kind === 'cover') return { main: [], answer: [], named: [...by('main'), ...by('more')] };
     return { main: by('main'), answer: by('answer'), named: by('more') };
   }
   function scriptureOf(slug, edition, lang) {
     const parts = blocksOf(slug, edition).map(b => verses(b, edition));
-    const names = refs => refs.map(r => verseName(LANG_ED[lang], r));
-    return { printed: names(parts.flatMap(v => [...v.main, ...v.answer])), named: names(parts.flatMap(v => v.named)) };
+    const kinds = blocksOf(slug, edition).map(b => b.kind);
+    const names = (refs, kind) => refs.map(r => kind === 'next' ? closingName(lang, r) : verseName(LANG_ED[lang], r));
+    return { printed: parts.flatMap(v => names([...v.main, ...v.answer])), named: parts.flatMap((v, i) => names(v.named, kinds[i])) };
   }
   const loadVerses = list => Promise.all(list.map(([ed, id]) => loadBook(ed, id)));
   const verseText = (ed, [, b, c, v, v2]) => bibleCache[`${ed}/${b}`][c - 1].slice(v - 1, v2).join(' ');
   const verseName = (ed, [, b, c, v, v2]) => refName({ b, c, v, c2: c, v2 }, ed);
+  // The closing verses are written the way the owner gave them: their book names and a long dash in a range.
+  const closingName = (lang, [, b, c, v, v2]) => `${DATA.labels[lang][`next-book-${b}`] || refName({ b, c, v: 0, c2: c, v2: 0 }, LANG_ED[lang]).replace(/ \d+$/, '')} ${c}:${v}${v2 > v ? '\u2013' + v2 : ''}`;
 
   // ---------- The parts of a tract ----------
   const wrap = (kind, html, style = '') => `<section class="u u-${kind}"${style ? ` style="${style}"` : ''}>${html}</section>`;
   const quote = (ed, ref) => `<blockquote class="v"><span lang="${ED_LANG[ed]}">${esc(verseText(ed, ref))}</span> <cite>${esc(verseName(ed, ref))}</cite></blockquote>`;
   // Verses that are only named say so, or a bare reference would read as the source of the quotation above it.
-  const also = (ed, refs, lang) => refs.length ? `<p class="also">${esc(DATA.labels[lang].also)}: <span class="refs">${refs.map(r => esc(verseName(ed, r))).join(' · ')}</span></p>` : '';
+  const also = (ed, refs, lang, closing) => refs.length ? `<p class="also">${esc(DATA.labels[lang][closing ? 'also-next' : 'also'])}: <span class="refs">${refs.map(r => esc(closing ? closingName(lang, r) : verseName(ed, r))).join(' · ')}</span></p>` : '';
   const DIVIDER = `<svg class="divider" viewBox="0 0 120 14" aria-hidden="true"><path d="M8,7H46M74,7H112" class="d-line"/>${[-1, 1].map(side => [0, 1, 2].map(i => `<ellipse cx="${60 + side * (4 + i * 5)}" cy="${i % 2 ? 9.6 : 4.4}" rx="4.2" ry="1.7" transform="rotate(${side * (i % 2 ? 28 : -28)} ${60 + side * (4 + i * 5)} ${i % 2 ? 9.6 : 4.4})" class="d-leaf"/>`).join('')).join('')}<circle cx="60" cy="7" r="2.2" class="d-dot"/></svg>`;
   const picture = (html, cls = 'art-box', style = '') => `<div class="${cls}"${style ? ` style="${style}"` : ''}>${html}</div>`;
 
-  function coverUnit(tract, block, lang, edition, panel, folded) {
+  function coverUnit(tract, block, lang, edition, panel, folded, tight) {
     const t = block[lang], ed = LANG_ED[lang], full = edition === 'full';
     const head = `<h1 class="t-title">${esc(t.head)}</h1>${DIVIDER}${t.brief ? `<p class="t-sub">${esc(t.brief)}</p>` : ''}`;
     const v = verses(block, edition), words = (full ? `<p class="t-lead">${esc(t.text)}</p>` : '') + v.main.map(r => quote(ed, r)).join('') + also(ed, v.named, lang);
     // The drawing keeps at least this height; spare room on the face makes it taller.
-    const least = panel[1] * (folded ? (full ? .38 : .3) : full ? .2 : edition === 'card' ? .14 : .11);
+    const least = panel[1] * (folded ? (full ? .38 : .3) : full ? (tight ? .15 : .2) : edition === 'card' ? (tight ? .114 : .14) : tight ? .064 : .11);
     const most = (panel[0] - 2 * padOf(panel, edition)) / PrintArt.narrowest(tract.cover);
     return wrap('cover', `${picture(PrintArt.scene(tract.cover), 'art-box', `min-height:${Math.min(least, most).toFixed(1)}mm;max-height:${most.toFixed(1)}mm`)}<div class="cover-words">${head}${words}</div>`);
   }
@@ -81,7 +86,7 @@ const PrintStudio = (() => {
     const marked = block.art && (edition === 'full' || (edition === 'compact' && folded)) ? picture(PrintArt.mark(block.art), 'mk') : '';
     const line = full ? t.text : t.brief;
     let html = `${marked}<h2>${number ? `<span class="num">${number}</span>` : ''}${esc(t.head)}</h2>${line ? `<p>${esc(line)}</p>` : ''}`;
-    html += v.main.map(r => quote(ed, r)).join('') + also(ed, v.named, lang);
+    html += v.main.map(r => quote(ed, r)).join('') + also(ed, v.named, lang, block.kind === 'next');
     if (v.answer.length) html += `<div class="answer"><p><b>${esc(DATA.labels[lang].provides)}:</b> ${esc(full ? t.answer : t.abrief)}</p>${v.answer.map(r => quote(ed, r)).join('')}</div>`;
     return wrap(block.kind, html);
   }
@@ -101,10 +106,10 @@ const PrintStudio = (() => {
     return wrap('church', `${body}<p class="ch-note">${esc(label['read-more'])}. ${esc(label.scripture)}. · Biblical Truth — Rightly Divided</p>`);
   }
   // Every part of one tract in one language and format, in reading order. The church block is always last.
-  function units(slug, lang, edition, panel, folded, info) {
+  function units(slug, lang, edition, panel, folded, info, tight) {
     const tract = DATA.tracts[slug];
     let number = 0;
-    const list = blocksOf(slug, edition).map(b => ({ kind: b.kind, art: b.art, html: b.kind === 'cover' ? coverUnit(tract, b, lang, edition, panel, folded) : partUnit(b, lang, edition, b.kind === 'point' ? ++number : 0, folded) }));
+    const list = blocksOf(slug, edition).map(b => ({ kind: b.kind, art: b.art, html: b.kind === 'cover' ? coverUnit(tract, b, lang, edition, panel, folded, tight) : partUnit(b, lang, edition, b.kind === 'point' ? ++number : 0, folded) }));
     if (info) list.push({ kind: 'church', art: null, html: churchUnit(lang, info) });
     return list;
   }
@@ -178,13 +183,21 @@ const PrintStudio = (() => {
 
   // The largest text size at which every part fits its faces. 'bilingual' puts one language on each side.
   // Nothing is ever dropped to make a piece fit: the text gets smaller, and below 3 points no page is made.
+  // A piece that would come out too small to read is set once more with closer spacing and a lower picture.
+  // The words and verses are the same; only pieces that need it change.
   function fit(cfg, piece) {
+    const open = fitAt(cfg, piece, false);
+    if (open && open.size >= L.READ.tiny) return open;
+    const close = fitAt(cfg, piece, true);
+    return close && (!open || close.size > open.size) ? close : open;
+  }
+  function fitAt(cfg, piece, tight) {
     const panel = [Math.min(...piece.widths), piece.height];
     const { slug, design, format, edition } = cfg, f = L.FORMATS[format], folded = f.faces > 2, info = church();
     const bilingual = format === 'double' && cfg.back && cfg.back !== cfg.lang;
     // A card is small, so its title and spacing are smaller too.
-    const col = { ...columnsOf(panel, folded, edition), cls: ` ed-${edition}` }, words = [col.width + 2 * col.pad, panel[1]];
-    const sets = bilingual ? [units(slug, cfg.lang, edition, words, false, null), units(slug, cfg.back, edition, words, false, info)] : [units(slug, cfg.lang, edition, words, folded, info)];
+    const col = { ...columnsOf(panel, folded, edition), cls: ` ed-${edition}${tight ? ' tight' : ''}` }, words = [col.width + 2 * col.pad, panel[1]];
+    const sets = bilingual ? [units(slug, cfg.lang, edition, words, false, null, tight), units(slug, cfg.back, edition, words, false, info, tight)] : [units(slug, cfg.lang, edition, words, folded, info, tight)];
     const capacity = capacityOf(panel, edition);
     const spread = (set, columns, size, coverAlone) => {
       const { heights, gap } = measure(design, col, size, set);
