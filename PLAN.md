@@ -1,7 +1,7 @@
-# Tract typography and closing words - v238 review (2026-12-26)
+# Tract typography and closing words - v238 (2026-12-26)
 
 Branch `claude/gospel-tract-typography`, on top of main `fe3ae4d` (v236). Owner approved the Scripture typography and
-closing words in principle and asked for final changes. For owner review; do not merge without approval.
+closing words in principle and asked for final changes. Approved and merged to main on 2026-12-26.
 - Bible quotations are set in Source Serif 4 Medium Italic, larger than the explanations, beside a gold rule with a
   bold upright reference. Modern and Ink Saving verses are stronger still. Verse wording is unchanged.
 - All 20 tracts and cards close with "After You Are Saved" in three languages (owner's words). No baptism sentence and
@@ -11,9 +11,10 @@ closing words in principle and asked for final changes. For owner review; do not
 - SQLite step v47 (`tools/fot_print_v47.sql`); v46 is frozen. Tried by upgrading a rebuilt v45 master (and the v46 made
   from it), not the owner's own file: no existing row is lost or changed; only print tables and `schema_migration` change.
 - Fixed: the released code (main `fe3ae4d`) refuses step v46 on an existing master, because four older validators stopped
-  at schema v45. Upgrade from this branch.
-- Open: the rebuilt master lacks `data/fot-english-hymns.js`, so `fot_sync_master.py` says NOT SAFE for that one file,
-  before and after the upgrade alike. Read its message on the owner's file before using the result.
+  at schema v45. Upgrade with v238 or later.
+- Fixed: a master first built before the hymn file existed did not export `data/fot-english-hymns.js`, so
+  `fot_sync_master.py` said NOT SAFE. It now writes the file from the hymn tables. Upgrades from v45 of both an old and a
+  new rebuilt master report SAFE, with all 292 hymns and no row lost or changed.
 - Offline: an installed v236 moves to v238 by itself and then works with no internet.
 - Owner to do: print a sheet on a real printer and let an older reader try it; have a native speaker read the Tagalog
   and Cebuano.
