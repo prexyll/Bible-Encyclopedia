@@ -32,10 +32,14 @@ a smaller piece only gets smaller text. The studio lists the verses on the page,
 
 - All three carry the cover drawing. Full also has the round drawings; Compact has them on folded layouts.
 - All three state salvation by grace through faith, with Ephesians 2:8-9, Romans 3:24 or Romans 4:5 written out.
-- The card is for one side or front and back. It is not folded.
+- The card is for one side or front and back. It is folded only for larger print (below).
 - Each format starts with the layout in the last column. You can then change it.
 - Every tract and card closes with "After You Are Saved": find a sound, Bible-believing local church, read the Bible and
-  pray, with Acts 2:42, 2 Timothy 3:16-17 and Hebrews 10:25 named. Baptism is taught in its own tract.
+  pray, with Acts 2:42, 2 Timothy 3:16-17 and Hebrews 10:25 named. No picture stands beside these words; where their
+  column has room, they are set up to a tenth larger. Baptism is taught, and pictured, in its own tract.
+- The foot of every tract is the same when no church details are filled in: "Given to you by:", a line to write on, and
+  "Read the Bible for yourself. Scripture: King James Version. · Biblical Truth — Rightly Divided" (in Tagalog and
+  Cebuano with their own Bible).
 
 ## Scripture and explanation
 
@@ -44,7 +48,9 @@ The reader should see at once which words are the Bible's.
 - Bible quotations, and only they: Source Serif 4 Medium Italic, darker than the other words, beside a gold rule (grey
   in Ink Saving), with a bold upright reference.
 - Everything a person wrote is upright, including the line under the cover title.
-- Verse letters are taller than the explanation's: about 19% in the three serif designs and 11% in the two sans designs.
+- Verse letters are about 20% taller than the explanation's, in all five designs.
+- Modern and Ink Saving have a heavier verse rule and smaller section headings; Modern also has a soft gold ground
+  behind each verse.
 
 ## Text size on A4
 
@@ -61,7 +67,7 @@ how many of the 60 get the red warning.
 |---|---|---|---|
 | 2 | 6.5-10.2 | 9.0-13.1 | - |
 | 4 | 4.6-7.3 (32 warn) | 6.6-9.5 | 7.6-10.6 |
-| 6 | 4.0-6.6 (58 warn) | 6.0-8.1 (4 warn) | 6.6-9.3 |
+| 6 | 4.0-6.7 (58 warn) | 6.0-8.1 (4 warn) | 6.6-9.3 |
 | 8 | 3.4-5.5 (all warn) | 4.8-6.9 (52 warn) | 5.2-7.3 (32 warn) |
 | 9 | 3.0-5.1 (all warn) | 4.6-6.9 (55 warn) | 5.4-7.1 (45 warn) |
 | 12 | 3.2-4.2 (all warn; 8 make no page) | 3.7-5.5 (all warn) | 4.4-6.0 (all warn) |
@@ -72,9 +78,14 @@ how many of the 60 get the red warning.
 - With every church field filled in, the usual layouts stay readable.
 - Printing two languages back to back puts a whole tract on each side. Use 2 per sheet.
 
-**For older readers** choose Full as a tri-fold or booklet, or Compact at 2 per sheet: verses print at about 12 to 13
-points on average (10 at the least). A card at 6 per sheet prints verses at about 8 points (7 at the least), which is
-small for weak eyes.
+### Larger print
+
+In the Pocket Gospel Card format, tick **Larger print**. The card is printed on both sides, 2 per A4 sheet, cut and
+folded once to about 97 x 141 mm. Every verse stays. Verses print at about 13 points (10.5 at the least), against 8.6
+(7 at the least) for 6 per sheet.
+
+The page shows the verse size beside the size of the other text. For older readers choose the large card, Full as a
+tri-fold or booklet, or Compact at 2 per sheet: verses print at about 12 to 14 points.
 
 ## Printing
 
@@ -93,7 +104,7 @@ app. Verses are saved after the app has already been visited once, or with **off
 
 Nothing is added to the first page beyond a few lines (334 KB of the 340 KB limit, as before). Opening Print Studio
 loads its own files: about 160 KB compressed, including three fonts for printing. Against the approved app, the saved
-app grows by 450 KB (about 160 KB compressed): 7.07 MB to 7.52 MB.
+app grows by 453 KB (about 160 KB compressed): 7.07 MB to 7.52 MB.
 
 Opening a tract also saves the Bible books that all 20 tracts quote, a few at a time: 25 books in three versions,
 5.8 MB (about 1.7 MB compressed). They are part of the app already, so the app does not grow.

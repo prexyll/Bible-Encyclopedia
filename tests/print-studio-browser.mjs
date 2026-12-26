@@ -120,6 +120,22 @@ try {
   for (const [lang, head, also, quotes] of closings) assert.deepEqual([head, also, quotes], [...WANT[lang], 0], lang);
   ok('the closing words and their verses read as written, in three languages and three formats');
 
+  // The footer stays simple, and the closing words have no picture.
+  const given = { en: ['Given to you by:', 'Read the Bible for yourself. Scripture: King James Version. · Biblical Truth — Rightly Divided'],
+    tl: ['Ibinigay sa iyo ni:', 'Basahin mo mismo ang Biblia.'], ceb: ['Gihatag kanimo ni:', 'Basaha mismo ang Biblia.'] };
+  for (const design of ['olive', 'illustrated', 'storybook', 'modern', 'ink']) for (const lang of LANGS) for (const [edition, format, orient, count] of [['full', 'trifold', 'landscape', 1], ['compact', 'double', 'portrait', 4], ['card', 'bifold', 'portrait', 2]]) {
+    const seen = await page.evaluate(async s => {
+      const made = await PrintStudio.compose('five-things', s), box = document.createElement('div'); box.innerHTML = made.faces.join('');
+      const church = box.querySelector('.u-church'), next = box.querySelector('.u-next');
+      return { parts: [...church.children].map(x => [x.className, x.textContent]), pictures: next.querySelectorAll('svg, img').length, extra: church.querySelectorAll('svg, img, figure').length };
+    }, { ...BASE, lang, design, edition, format, orient, count });
+    assert.deepEqual(seen.parts.map(x => x[0]), ['ch-given', 'ch-rule', 'ch-note'], `${design} ${lang} ${edition} footer`);
+    assert.equal(seen.parts[0][1], given[lang][0]);
+    assert.ok(seen.parts[2][1].startsWith(given[lang][1]) && seen.parts[2][1].endsWith('· Biblical Truth — Rightly Divided'), seen.parts[2][1]);
+    assert.deepEqual([seen.pictures, seen.extra], [0, 0], `${design} ${lang} ${edition} pictures`);
+  }
+  ok('the simple footer is unchanged in all five designs and three languages, and the closing words have no picture');
+
   // However many are on a sheet, a tract carries the same verses and drawings, or no page is made at all.
   const contents = await page.evaluate(async ({ BASE, TRACTS, LANGS, EDITIONS }) => {
     const out = [];
@@ -265,12 +281,27 @@ try {
   });
   assert.equal(await page.inputValue('[data-set=per]'), '6');
   assert.equal(await page.inputValue('[data-set=format]'), 'double');
-  assert.deepEqual(await page.locator('[data-set=format] option:disabled').evaluateAll(x => x.map(o => o.value)), ['bifold', 'trifold', 'booklet']);
+  assert.deepEqual(await page.locator('[data-set=format] option:disabled').evaluateAll(x => x.map(o => o.value)), ['trifold', 'booklet']);
   const branded = await page.locator('.ps-view .u-church').first().textContent();
   for (const words of ['Grace Bible Church', 'Pastor Sample', 'Sample Street', '0900 000 0000', 'www.example.org', 'Sunday 9:00 AM', 'see']) assert.ok(branded.includes(words), words);
   assert.equal(await page.locator('.ps-view .u-church .qr').count() > 0, true);
   assert.equal(await page.locator('.ps-warn.bad, .ps-banner').count(), 0);
   ok('a pocket card carries all the church details and is readable at 6 per sheet');
+
+  // Larger print: the same card, folded, two on a sheet. Every verse stays and prints at least a third larger.
+  const verses = async () => Number((await page.locator('.ps-status').textContent()).match(/Verses: ([\d.]+) pt/)[1]);
+  const small = await verses(), wrote = await page.locator('.ps-scripture summary').textContent();
+  assert.match(await page.locator('.ps-status').textContent(), /For older readers/);
+  await change(page, () => page.check('[data-set=large]'));
+  assert.equal(await page.inputValue('[data-set=format]'), 'bifold');
+  assert.equal(await page.inputValue('[data-set=per]'), '2');
+  assert.ok(await verses() >= small * 1.33 && await verses() >= 10, `verses ${small} to ${await verses()} pt`);
+  assert.equal(await page.locator('.ps-scripture summary').textContent(), wrote);
+  assert.equal(await page.locator('.ps-warn.bad, .ps-banner').count(), 0);
+  await change(page, () => page.uncheck('[data-set=large]'));
+  assert.equal(await page.inputValue('[data-set=format]'), 'double');
+  assert.equal(await page.inputValue('[data-set=per]'), '6');
+  ok('larger print folds the card, two per sheet, with every verse and much larger type');
 
   // Too many on a sheet: a red warning, a banner on the preview, and Print asks first. The verses stay.
   const listed = await page.locator('.ps-scripture summary').textContent();

@@ -1,13 +1,16 @@
-# Tract typography and closing words - v237 review (2026-12-26)
+# Tract typography and closing words - v238 review (2026-12-26)
 
-Branch `claude/gospel-tract-typography`, on top of main `fe3ae4d` (v236). For owner review; do not merge without approval.
-- Bible quotations on tracts are set in Source Serif 4 Medium Italic, larger than the explanations, beside a gold rule
-  with a bold upright reference. Explanations and the cover subtitle are upright. Verse wording is unchanged.
-- All 20 tracts and cards close with "After You Are Saved" in three languages (owner's words), replacing the
-  baptism-first lines. Only the Baptism tract (and a line in Thief on the Cross) now speaks of baptism. The small
-  water picture beside the closing words was kept, as artwork was to be preserved.
-- Smaller formats have lower cover pictures, to make room for the larger verses.
-- New SQLite step v47 (`tools/fot_print_v47.sql`); v46 is frozen. Tried on a new master, not on the owner's.
+Branch `claude/gospel-tract-typography`, on top of main `fe3ae4d` (v236). Owner approved the Scripture typography and
+closing words in principle and asked for final changes. For owner review; do not merge without approval.
+- Bible quotations are set in Source Serif 4 Medium Italic, larger than the explanations, beside a gold rule with a
+  bold upright reference. Modern and Ink Saving verses are stronger still. Verse wording is unchanged.
+- All 20 tracts and cards close with "After You Are Saved" in three languages (owner's words). No baptism sentence and
+  no picture beside them; the paragraph is set larger where there is room. The Baptism tract keeps its baptism cover.
+- The simple footer is unchanged.
+- New: **Larger print** for the Pocket Card (folded, 2 per sheet, about 13-point verses).
+- SQLite step v47 (`tools/fot_print_v47.sql`); v46 is frozen. Tried by upgrading rebuilt v45 and v46 masters, not the
+  owner's own file.
+- Offline: an installed v236 moves to v238 by itself and then works with no internet.
 - Owner to do: print a sheet on a real printer and let an older reader try it; have a native speaker read the Tagalog
   and Cebuano.
 

@@ -19,7 +19,14 @@ class PrintStep(unittest.TestCase):
 
     def test_new_step_changes_only_print_rows(self):
         for line in printing.SQL_47.read_text(encoding='utf-8').splitlines():
-            self.assertRegex(line, r'^(--|DELETE FROM print_(block_text|block_reference|label) WHERE |INSERT INTO print_(block_text|block_reference|label) VALUES)')
+            self.assertRegex(line, r'^(--|DELETE FROM print_block_reference WHERE |INSERT INTO print_(label|block_reference|block_text) VALUES'
+                                   r'|UPDATE print_(block|block_text|block_reference) SET )')
+
+    def test_closing_words_have_no_picture(self):
+        with closing(printing.memory_database()) as db:
+            self.assertEqual(db.execute("SELECT DISTINCT art FROM print_block WHERE kind='next'").fetchall(), [(None,)])
+            # The tract about baptism keeps its baptism cover.
+            self.assertEqual(db.execute("SELECT cover_art FROM print_tract WHERE slug='baptism'").fetchone(), ('jordan',))
 
     def test_step_only_adds_its_own_tables(self):
         for line in printing.SQL_46.read_text(encoding='utf-8').splitlines():

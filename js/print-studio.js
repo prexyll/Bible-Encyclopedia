@@ -18,16 +18,19 @@ const PrintStudio = (() => {
   const EDITIONS = {
     full: { name: 'Full', layout: 'trifold', per: 2, single: 1, about: 'Every explanation, and every verse written out; the closing reading verses are named. Starts as a tri-fold.' },
     compact: { name: 'Compact', layout: 'double', per: 4, single: 2, about: 'Short lines, with the main verses written out. The front verse, closing verses and supporting verses are named by reference.' },
-    card: { name: 'Pocket Gospel Card', layout: 'double', per: 6, single: 2, about: 'The Gospel in a few steps with its own key verses. One side, or front and back.' },
+    card: { name: 'Pocket Gospel Card', layout: 'double', per: 6, single: 2, about: 'The Gospel in a few steps with its own key verses. One side, front and back, or folded for larger print.' },
   };
   const flat = format => format === 'single' || format === 'double';
+  // A Pocket Gospel Card is not folded, except for larger print: front and back of a half sheet, folded once.
+  const cardTakes = format => flat(format) || format === 'bifold';
+  const largeCard = s => s.edition === 'card' && s.format === 'bifold' && s.mode === 'count' && s.count === L.FORMATS.bifold.per;
   // Folded formats have their own count.
   const perSheet = (edition, format) => format === 'double' ? EDITIONS[edition].per : format === 'single' ? EDITIONS[edition].single : L.FORMATS[format].per;
 
   function clean(o) {
     const s = Object.fromEntries(Object.entries(DEFAULTS).map(([k, d]) => [k, o && typeof o[k] === typeof d ? o[k] : d]));
     if (!EDITIONS[s.edition]) s.edition = DEFAULTS.edition;
-    if (!L.FORMATS[s.format] || (s.edition === 'card' && !flat(s.format))) s.format = 'double';
+    if (!L.FORMATS[s.format] || (s.edition === 'card' && !cardTakes(s.format))) s.format = 'double';
     return s;
   }
   let settings = clean(store.get(SETTINGS, {}));
@@ -140,11 +143,21 @@ const PrintStudio = (() => {
     return { heights: [...inner.children].map(x => x.getBoundingClientRect().height + gap), gap };
   }
   // A wide drawing for spare room follows the subject of the part above it.
-  const BAND = { gospel: 'tomb', respond: 'ways', assurance: 'fold', next: 'jordan', church: 'light' };
+  const BAND = { gospel: 'tomb', respond: 'ways', assurance: 'fold', church: 'light' };
   const LIKE = { sin: 'scales', judgment: 'books', hell: 'destiny', holy: 'mercyseat', faith: 'stars', cross: 'golgotha', keep: 'fold', water: 'jordan', call: 'publican', death: 'sunrise' };
   const FILLERS = ['ways', 'tomb', 'gift', 'light'];
+  // The closing words have no picture. They are set larger where their column has the room, and still smaller than
+  // Scripture. A tight piece has no room to give.
+  function closingColumn(design, col, size, group, capacity) {
+    for (const cls of col.cls.includes(' tight') ? [] : ['roomy', 'roomier']) {
+      const larger = group.map(u => u.kind === 'next' ? { ...u, html: u.html.replace('class="u u-next"', `class="u u-next ${cls === 'roomy' ? 'roomy' : 'roomy less'}"`) } : u);
+      if (measure(design, col, size, larger).heights.reduce((a, b) => a + b, 0) <= capacity * .98) return larger.map(u => u.html).join('');
+    }
+    return group.map(u => u.html).join('');
+  }
   // The parts of one column, with a wide drawing where much room is left over.
   function column(design, col, size, group, capacity, used) {
+    if (group.some(u => u.kind === 'next')) return closingColumn(design, col, size, group, capacity);
     const heights = group.length ? measure(design, col, size, group).heights : [], spare = capacity - heights.reduce((a, b) => a + b, 0);
     let html = group.map(u => u.html).join('');
     if (group.some(u => u.kind === 'cover') || spare <= capacity * .2 || spare <= 24 * MM) return html;
@@ -179,6 +192,8 @@ const PrintStudio = (() => {
     });
     return [...box.children].map(x => x.outerHTML);
   }
+  // The size of the Bible verses as they print, read from the finished faces on the bench.
+  const versePoints = () => { const q = benchEl().querySelector('blockquote.v'); return q ? parseFloat(getComputedStyle(q).fontSize) * .75 : 0; };
   const overflows = html => { const box = benchEl(); box.innerHTML = html.join(''); return [...box.querySelectorAll('.pf-in, .pf-col')].some(x => x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1); };
 
   // The largest text size at which every part fits its faces. 'bilingual' puts one language on each side.
@@ -217,7 +232,7 @@ const PrintStudio = (() => {
     let size = low;
     for (let tries = 0; tries < 8; tries++) {
       const out = faces(design, panel, col, size, found.groups, capacity + measure(design, col, size, sets[0].slice(0, 1)).gap, DATA.tracts[slug].cover);
-      if (!overflows(out)) return { size, edition, faces: cropped(out), bilingual };
+      if (!overflows(out)) return { size, edition, faces: cropped(out), verse: versePoints(), bilingual };
       size *= .97; found = split(size);
     }
     return null;
@@ -336,6 +351,8 @@ const PrintStudio = (() => {
     const info = church();
     return group('Content and language', `${select('edition', 'Content format', Object.entries(EDITIONS).map(([k, e]) => [k, e.name]))}
         <p class="hint" data-note="edition"></p>
+        <label class="ps-check" data-when="card"><input type="checkbox" data-set="large"> Larger print (for older readers)</label>
+        <p class="hint" data-when="large">A folded card, 2 on an A4 sheet, about 97 × 141 mm when closed. Print both sides, cut, then fold. No verse is left out.</p>
         ${select('lang', 'Language', Object.entries(LANG_NAMES))}
         <div data-when="double">${select('back', 'Back side in another language', [['', 'Same language on both sides'], ...Object.entries(LANG_NAMES)])}</div>`) +
       group('Design', `<div class="ps-designs" role="radiogroup" aria-label="Design">${DATA.designs.map(([id, name, note]) => `<label title="${esc(note)}"><input type="radio" name="design" data-set="design" value="${id}"${settings.design === id ? ' checked' : ''}><span class="thumb-art t-${id}">${PrintArt.own(PrintArt.scene(DATA.tracts[slug].cover))}</span><span>${esc(name)}</span></label>`).join('')}</div>`) +
@@ -382,9 +399,10 @@ const PrintStudio = (() => {
 
     function toggle() {
       const f = L.FORMATS[settings.format], two = Boolean(f.pieces[0].back);
-      const on = { double: settings.format === 'double', custom: settings.paper === 'custom', grid: settings.mode === 'grid', size: settings.mode === 'size', folded: f.pieces[0].front.length > 1, duplex: two, single: !two };
+      const on = { double: settings.format === 'double', custom: settings.paper === 'custom', grid: settings.mode === 'grid', size: settings.mode === 'size', folded: f.pieces[0].front.length > 1, duplex: two, single: !two, card: settings.edition === 'card', large: largeCard(settings) };
       $$('[data-when]', el).forEach(x => { x.hidden = !on[x.dataset.when]; });
-      $$('[data-set=format] option', el).forEach(o => { o.disabled = settings.edition === 'card' && !flat(o.value); });
+      $$('[data-set=format] option', el).forEach(o => { o.disabled = settings.edition === 'card' && !cardTakes(o.value); });
+      $('[data-set=large]', el).checked = largeCard(settings);
       $('[data-note=edition]', el).textContent = EDITIONS[settings.edition].about;
       const axis = L.flipAxis(...L.paperSize(settings), settings.duplex);
       const note = $('[data-note=manual]', el);
@@ -448,7 +466,7 @@ const PrintStudio = (() => {
       const counts = scriptureOf(slug, edition, s.lang);
       const edge = s.margin < 4 ? '<p class="ps-warn">Margins under 4 mm may be cut off by the printer.</p>' : '';
       const overBleed = s.bleed > 0 && s.gap < 2 * s.bleed && layout.count > 1 ? '<p class="hint">Bleed is applied on the outside only; add space between tracts for bleed on every edge.</p>' : '';
-      status.innerHTML = `<p><b>Finished size:</b> ${finished}${open} · <b>${per}</b></p><p><b>Text:</b> ${pointsOf()} pt · <b>Format:</b> ${EDITIONS[edition].name}${made.bilingual ? ' · two languages' : ''} · <b>For ${esc(s.wanted)} tracts:</b> set Copies to ${y.copies}${format.pieces[0].back && s.sides === 'both' ? ' with two-sided printing on' : ''}.</p>${warn ? `<p class="ps-warn ${warn[0]}">${warn[1]}</p>` : ''}${edge}${overBleed}<details class="ps-scripture"><summary>Scripture: ${counts.printed.length} passages written out${counts.named.length ? `, ${counts.named.length} named by reference` : ''}</summary>${scripture}</details>`;
+      status.innerHTML = `<p><b>Finished size:</b> ${finished}${open} · <b>${per}</b></p><p><b>Verses:</b> ${made.verse.toFixed(1)} pt · <b>Other text:</b> ${pointsOf()} pt · <b>Format:</b> ${EDITIONS[edition].name}${made.bilingual ? ' · two languages' : ''} · <b>For ${esc(s.wanted)} tracts:</b> set Copies to ${y.copies}${format.pieces[0].back && s.sides === 'both' ? ' with two-sided printing on' : ''}.</p>${warn ? `<p class="ps-warn ${warn[0]}">${warn[1]}</p>` : ''}${edition === 'card' && !largeCard(s) && made.verse < 10 ? '<p class="hint">For older readers, tick “Larger print”.</p>' : ''}${edge}${overBleed}<details class="ps-scripture"><summary>Scripture: ${counts.printed.length} passages written out${counts.named.length ? `, ${counts.named.length} named by reference` : ''}</summary>${scripture}</details>`;
       buttons.forEach(b => { b.disabled = false; }); if (test) test.disabled = false;
     }
     async function update() {
@@ -483,6 +501,8 @@ const PrintStudio = (() => {
       } else if (key === 'format') {
         // Each format starts with the count that suits it.
         pickFormat(value); pickCount();
+      } else if (key === 'large') {
+        pickFormat(value ? 'bifold' : 'double'); pickCount();
       } else if (key === 'edition') {
         settings.edition = value;
         pickFormat(EDITIONS[value].layout); pickCount();
@@ -496,7 +516,7 @@ const PrintStudio = (() => {
     }
     function onChange(e) {
       const t = e.target;
-      if (t.dataset.set && t.type !== 'number') set(t.dataset.set, t.value, t);
+      if (t.dataset.set && t.type !== 'number') set(t.dataset.set, t.type === 'checkbox' ? t.checked : t.value, t);
       else if (t.matches('[data-logo]') && t.files[0]) readLogo(t.files[0]).then(logo => {
         const info = church(); info.logo = logo;
         if (store.set(CHURCH, info)) { logoView(); later(0); }

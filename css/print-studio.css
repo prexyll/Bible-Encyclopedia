@@ -14,6 +14,8 @@ a.ps-section:hover{border-color:var(--gold);background:var(--p2)}
 .thumb-art{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
 .ps .art{display:block;width:100%;height:100%}
 
+.ps .ps-check{flex-direction:row;align-items:center;gap:8px;min-height:40px;color:var(--ink);font-size:1rem;cursor:pointer}
+.ps .ps-check input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
 .ps-filter{display:flex;flex-wrap:wrap;gap:10px 18px;margin:.6em 0}
 .ps label{display:flex;flex-direction:column;gap:3px;font-size:.9rem;color:var(--mut)}
 .ps input[type=text],.ps input[type=search],.ps input[type=number],.ps select,.ps textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:16px;color:var(--ink);min-width:0;width:100%}
@@ -110,6 +112,10 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf .filler{flex:1 1 0;min-height:0}
 .pf .u-cover{flex:1 1 auto;display:flex;flex-direction:column;gap:.45em;text-align:center}
 .pf.measuring .u-cover{display:block}
+/* The closing words, where their column has room: larger and more open, but smaller than the verses. */
+.pf .u-next.roomy{font-size:1.1em;line-height:1.34}
+.pf .u-next.roomy.less{font-size:1.05em;line-height:1.28}
+.pf .u-next.roomy h2{font-size:1.1em}
 .u-cover .art-box{flex:1 1 auto}
 .pf .u-cover{justify-content:center}
 .u-cover .cover-words{flex:none}
@@ -139,7 +145,7 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf.tight.ed-card .pf-in,.pf.tight.ed-card .pf-col{gap:.2em}.pf.tight.ed-card .u h2{margin-bottom:0!important}
 .pf.tight .v cite{font-size:calc(.84em/var(--vz))}
 /* Verses stay larger than the explanations here too. */
-.pf.tight:is(.t-olive,.t-illustrated,.t-storybook){--vz:.94}.pf.tight:is(.t-modern,.t-ink){--vz:1.1}
+.pf.tight:is(.t-olive,.t-illustrated,.t-storybook){--vz:.94}.pf.tight:is(.t-modern,.t-ink){--vz:1.12}
 .pf.tight:is(.ed-compact,.ed-card) .u-church p.ch-note{font-size:.74em;margin-top:.3em!important}
 .pf .t-sub{font-size:1.16em;line-height:1.2;text-wrap:balance;margin:.1em 0 0!important}
 .pf .t-lead{margin:.3em 0 0!important;text-wrap:balance}
@@ -168,9 +174,9 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
   --a-sky1:#4a6ea8;--a-sky2:#f7d3a1;--a-night1:#141c3c;--a-night2:#4b3f6e;--a-light:#fff5d2;--a-cloud:#ffffff;--a-far:#8291b6;--a-land:#7c9c48;--a-land2:#4d6d33;--a-sand:#e5c98c;--a-rock:#b5a288;--a-rock2:#7c6a55;--a-rock3:#998970;--a-stone:#d6c9aa;--a-wood:#8c5a2d;--a-wood2:#5a371a;--a-robe:#b5453a;--a-robe2:#2c6d90;--a-skin:#c99a6f;--a-hair:#3f2c1e;--a-blood:#a52721;--a-water:#4f97b0;--a-water2:#235570;--a-dark:#241f30;--a-gold:#e5ad36;--a-fire:#ea7029;--a-leaf:#3d6a34}
 .t-storybook{--pp:#fcefd6;--pp-solid:#fcefd6;--pi:#3a2316;--pa:#8f3218;--pg:#c9832b;--pt:#f6dfb4;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#241308;--vz:1;--ar:.3em;
   --a-sky1:#ee9e55;--a-sky2:#fde6ac;--a-night1:#2b2350;--a-night2:#7a4a6a;--a-light:#fff3c4;--a-cloud:#fff6e2;--a-far:#c98f6b;--a-land:#9aa645;--a-land2:#66772f;--a-sand:#eac27c;--a-rock:#c9a57c;--a-rock2:#96714f;--a-rock3:#b28c66;--a-stone:#e0c79c;--a-wood:#97562a;--a-wood2:#643515;--a-robe:#c2472c;--a-robe2:#3d7486;--a-skin:#d6a273;--a-hair:#4a2c17;--a-blood:#a82a1c;--a-water:#5fa3a8;--a-water2:#2f6470;--a-dark:#38213a;--a-gold:#efb53a;--a-fire:#ee6c22;--a-leaf:#557a2f}
-.t-modern{--pp:#ffffff;--pp-solid:#ffffff;--pi:#15212c;--pa:#0c655a;--pg:#d99a00;--pt:#eef5f3;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#08121c;--vz:1.14;--ar:0;
+.t-modern{--pp:#ffffff;--pp-solid:#ffffff;--pi:#15212c;--pa:#0c655a;--pg:#d99a00;--pt:#eef5f3;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#08121c;--vz:1.23;--ar:0;
   --a-sky1:#e3efec;--a-sky2:#e3efec;--a-night1:#15212c;--a-night2:#15212c;--a-light:#ffffff;--a-cloud:#ffffff;--a-far:#bcd5d0;--a-land:#0f7266;--a-land2:#0a5249;--a-sand:#f0d58a;--a-rock:#9db9b3;--a-rock2:#62867f;--a-rock3:#83a39d;--a-stone:#c3d6d2;--a-wood:#15212c;--a-wood2:#15212c;--a-robe:#d99a00;--a-robe2:#0f7266;--a-skin:#d9a878;--a-hair:#15212c;--a-blood:#c0392b;--a-water:#6fb0a6;--a-water2:#2f6f66;--a-dark:#15212c;--a-gold:#e3a600;--a-fire:#e3a600;--a-leaf:#0f7266}
-.t-ink{--pp:#ffffff;--pp-solid:#ffffff;--pi:#000000;--pa:#000000;--pg:#555555;--pt:transparent;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#000000;--vz:1.14;--ar:.4em;
+.t-ink{--pp:#ffffff;--pp-solid:#ffffff;--pi:#000000;--pa:#000000;--pg:#555555;--pt:transparent;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#000000;--vz:1.23;--ar:.4em;
   --a-sky1:#ffffff;--a-sky2:#ffffff;--a-night1:#ffffff;--a-night2:#ffffff;--a-light:#ffffff;--a-cloud:#ffffff;--a-far:#ffffff;--a-land:#ffffff;--a-land2:#e9e9e9;--a-sand:#ffffff;--a-rock:#ffffff;--a-rock2:#dcdcdc;--a-rock3:#f1f1f1;--a-stone:#ffffff;--a-wood:#e2e2e2;--a-wood2:#777777;--a-robe:#ffffff;--a-robe2:#d5d5d5;--a-skin:#ffffff;--a-hair:#444444;--a-blood:#666666;--a-water:#eeeeee;--a-water2:#cccccc;--a-dark:#555555;--a-gold:#ffffff;--a-fire:#d0d0d0;--a-leaf:#bbbbbb}
 
 /* Paper and frames of each design */
@@ -186,6 +192,13 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .t-illustrated .u h2,.t-storybook .u h2{letter-spacing:.005em}
 .t-storybook .u-intro p:first-of-type::first-letter{font-size:1.7em;line-height:.9;font-weight:700;color:var(--pa)}
 .t-modern .num{border-radius:.2em}
+/* The two sans designs have heavy, wide letters around the verses, so Scripture is made stronger here: larger still,
+   a heavier rule, and in Modern a soft gold ground. Headings step down so they do not compete with it. */
+.pf:is(.t-modern,.t-ink) blockquote.v{border-left-width:.24em}
+.pf.t-modern blockquote.v{background:#fbf1d6;padding:.05em .15em .05em .5em!important;border-radius:0 .25em .25em 0}
+.pf.t-ink blockquote.v{border-left-color:#000}
+.pf:is(.t-modern,.t-ink) .u h2{font-size:1.06em}
+.pf:is(.t-modern,.t-ink):is(.ed-compact,.ed-card) .u h2{font-size:1em}
 
 /* Drawing colours: one class for fill (f-), line (s-) and gradient stop (g-) of each token. */
 .f-sky1{fill:var(--a-sky1)}.f-night1{fill:var(--a-night1)}.f-night2{fill:var(--a-night2)}.f-light{fill:var(--a-light)}.f-cloud{fill:var(--a-cloud)}.f-far{fill:var(--a-far)}.f-land{fill:var(--a-land)}.f-land2{fill:var(--a-land2)}.f-sand{fill:var(--a-sand)}.f-rock{fill:var(--a-rock)}.f-rock2{fill:var(--a-rock2)}.f-rock3{fill:var(--a-rock3)}.f-stone{fill:var(--a-stone)}.f-wood{fill:var(--a-wood)}.f-wood2{fill:var(--a-wood2)}.f-robe{fill:var(--a-robe)}.f-robe2{fill:var(--a-robe2)}.f-skin{fill:var(--a-skin)}.f-hair{fill:var(--a-hair)}.f-blood{fill:var(--a-blood)}.f-water{fill:var(--a-water)}.f-dark{fill:var(--a-dark)}.f-gold{fill:var(--a-gold)}.f-fire{fill:var(--a-fire)}.f-leaf{fill:var(--a-leaf)}
