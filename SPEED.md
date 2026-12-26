@@ -42,9 +42,9 @@ Example: a section named `martyrs`.
 
        node tools/build-offline.mjs
 
-3. Run the tests:
+3. Run the tests (see TESTING.md):
 
-       node --test tests/*.test.mjs
+       node tests/run.mjs targeted
 
 4. Open `index.html`, look at the timeline, and open the new part once.
 

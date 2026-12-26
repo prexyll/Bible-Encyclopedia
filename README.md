@@ -57,9 +57,9 @@ mysword.info, unzipped):
     python tools/build-tsk.py path/to/tsk.sqlite
 
 The build stops if a verse does not exist or an event has no source.
-Check everything (needs Node):
+Check your change (needs Node and Python; see [TESTING.md](TESTING.md) for the three levels):
 
-    node --test tests/data.test.mjs tests/app.test.mjs tests/speed.test.mjs
+    node tests/run.mjs quick
 
 ## Adding something new without making it slow
 

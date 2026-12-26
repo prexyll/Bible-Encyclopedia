@@ -9,7 +9,10 @@ const browser=await chromium.launch(launchOptions),errors=[],done={push:x=>conso
 await fs.mkdir(output,{recursive:true});
 const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});return page;};
 const shot=(page,name)=>page.screenshot({path:path.join(output,'gospel-'+name+'.png')});
-const openGospel=async(page,base)=>{await page.goto(base+'#/gospel');await page.locator('.gospel-period').first().waitFor();};
+const openGospel=async(page,base)=>{const from=page.url().split('#')[1];await page.goto(base+'#/gospel');
+ // This hung once with other tests running, cause not yet known. If it does again, say what was on screen.
+ await page.locator('.gospel-period').first().waitFor().catch(async e=>{const seen=await page.evaluate(()=>({hash:location.hash,page:document.body.dataset.view,text:document.querySelector('#view').innerText.slice(0,200)})).catch(()=>null);
+  throw Error(`the Gospel page did not appear after #${from}: ${JSON.stringify(seen)}; page errors ${JSON.stringify(errors)}\n${e.message}`);});};
 const noSideScroll=async(page,where)=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),where+' scrolls sideways');
 const closePanel=page=>page.evaluate(()=>closePanel());
 try{
