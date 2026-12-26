@@ -73,7 +73,7 @@ try {
     await open('#/about');
     const testimony = await run(`await until(() => all('#about-prexyll [data-verse]').every(d => d.querySelector('.vs')));
       return { langs: [...new Set(all('#about-prexyll .vs').map(p => p.lang))], tags: [...new Set(all('#about-prexyll .ed-tag').map(p => p.textContent))], version: q('#fot-version').textContent }`);
-    assert.deepEqual(testimony, { langs: ['en'], tags: lang === 'en' ? [] : ['King James (English)'], version: 'v228' }, lang + ' testimony');
+    assert.deepEqual(testimony, { langs: ['en'], tags: lang === 'en' ? [] : ['King James (English)'], version: 'v229' }, lang + ' testimony');
 
     // Strong's word page starts in the language's Bible (KJV+ for English).
     await open('#/words/G26');

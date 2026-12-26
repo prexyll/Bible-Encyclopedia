@@ -293,5 +293,44 @@ Sources read only as search extracts, because the site blocks automated reading:
 The master database needs both steps, in this order:
 
 ```
-python fot_updates.py --master ../work/v40.sqlite --output ../work/v42.sqlite
+python fot_updates.py --master ../work/v40.sqlite --output ../work/v41.sqlite
 ```
+
+```
+python fot_updates.py --master ../work/v41.sqlite --output ../work/v42.sqlite
+```
+
+## 10. The five-part comparisons for the other studies (v229)
+
+43 comparisons were added to the studies, besides the 21 Roman Catholic ones. No existing lesson, reference or ID was removed.
+
+| Study | Subjects compared |
+|---|---|
+| Mormonism | Baptism for the dead; Grace and works; The apostasy and the Restoration; The Godhead; Becoming like God |
+| Jehovah's Witnesses | Death, the soul and hell; The 144,000 and the two hopes; Blood and blood transfusion; Is Jesus God or a created being?; The Holy Spirit and the Trinity; The year 1914 and the return of Christ |
+| Iglesia ni Cristo | The church and salvation; Water baptism and salvation; Church authority and the Administration; The deity of Jesus Christ; Felix Manalo as God’s messenger |
+| Kingdom of Jesus Christ, The Name Above Every Name | The Appointed Son |
+| Members Church of God International | Water baptism and salvation; The church and salvation; The Son, the Father and the Trinity; Is God present everywhere? |
+| Seventh-day Adventist Church | The state of the dead; The final punishment of the wicked; The Seventh-day Sabbath; 1844 and the investigative judgment; Ellen G. White and the gift of prophecy |
+| Oneness Pentecostalism | The new birth: repentance, Jesus’ name and tongues; One God and Jesus Christ |
+| Pentecostal and Charismatic Churches | Can a believer lose salvation?; Spirit baptism and speaking in tongues; Healing in the atonement |
+| Born-again and Evangelical Churches | Christ the only Saviour; The authority of the Bible |
+| Communism and Marxism | Religion and truth |
+| Freemasonry | Solemn obligations; The Supreme Being and the way to God |
+| Knights of Columbus | Links to the 21 Roman Catholic comparisons |
+| Islam | Sin, deeds and forgiveness; The oneness of God and the Trinity; Who Jesus is; The crucifixion; The Bible and Muhammad |
+| Atheism and Agnosticism | How can we know?; Human life and morals |
+
+How the group's own verses were chosen:
+
+- A verse is listed under "Scripture Used to Support the Doctrine" only if the group's page cites it. This was checked by program against the saved pages for every group except those below.
+- Read only as search extracts, so please confirm these verses on the official page: the Assemblies of God (Statement of Fundamental Truths and the assurance paper) and the Kingdom of Jesus Christ (Revelation 21:7). The UPCI page on Oneness Christology was also read only as an extract.
+- No Bible verse is listed where the group does not argue from one: Islam, atheism, Marxism, Freemasonry, and the Latter-day Saint page on the Godhead. That part is headed "The Group's Own Source of Authority".
+- Jehovah's Witness wording comes from jw.org. The verses there are quoted by the group from its own translation; this app shows them in the King James Version.
+- Adventist verse lists come from the 28 Fundamental Beliefs as reproduced by Sabbath School Net, because adventist.org blocks automated reading.
+
+Still needs you:
+
+- **Doctrinal review.** The clarifying passages, the "Rightly Dividing" notes and the conclusions are this study's work and have not been reviewed.
+- **Review by someone who knows each group.** No member of any group has checked the teaching parts.
+- The claim that Muslim writers point to Deuteronomy 18 and John 14 is labelled as reported; no Muslim source for it was opened.

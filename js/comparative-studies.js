@@ -76,8 +76,11 @@ function comparativeLabel(x, shared) {
 }
 const comparativePoint = (p, shared) => LessonView.point({ title: p.heading, text: p.body, refs: p.refs, variant: 'theology' }, refs => LessonView.passages(refs, { max: null })).replace('</h3>', '</h3>' + comparativeLabel(p, shared));
 // data-part names the part on every projected slide of that block.
-const comparativeParts = d => COMPARATIVE_PARTS.map(([kind, name]) => `<h2 class="cmp-part cmp-${kind}">${name}</h2>`
-  + d.parts.filter(p => p.part === kind).map(p => comparativePoint(p).replace('class="lpt"', `class="lpt cmp-${kind}" data-part="${name}"`)).join('')).join('');
+// A group whose authority is not the Bible has no supporting verses to list, so that part is headed by what it really is.
+const comparativeParts = d => COMPARATIVE_PARTS.map(([kind, title]) => {
+  const parts = d.parts.filter(p => p.part === kind), name = kind === 'used' && !parts.some(p => p.refs.length) ? 'The Group’s Own Source of Authority' : title;
+  return `<h2 class="cmp-part cmp-${kind}">${name}</h2>` + parts.map(p => comparativePoint(p).replace('class="lpt"', `class="lpt cmp-${kind}" data-part="${name}"`)).join('');
+}).join('');
 const comparativeSource = (x, n) => `<li value="${n}"><b>${esc(x.title)}</b>. ${esc(x.publisher)}. ${esc(x.published)}. <span class="hint">(${esc(x.kind)}; ${comparativeCheck[x.check]})</span></li>`;
 function traditionPage(el, t) {
   el.innerHTML = `<div class="page">${LessonView.crumb(COMPARATIVE_HOME, 'Comparative Studies')}<h1>${esc(t.name)}</h1><p class="meta">Doctrinal comparisons · Biblical Truth — Rightly Divided</p><p class="lead">${esc(t.summary)}</p><p class="hint">${esc(t.note)}</p>
@@ -107,6 +110,7 @@ function comparativeStudy(el, s) {
     ${doctrines.length ? `<nav class="row cmp-jump" aria-label="Doctrinal comparisons">${doctrines.map(d => `<button type="button" class="chip" data-doctrine="${d.slug}">Doctrinal comparison: ${esc(d.title)}</button>`).join('')}</nav>` : ''}
     <p class="hint">The label under each heading shows what kind of statement it is. Facts and official teachings are kept apart from Biblical Truth — Rightly Divided, which gives this study’s reading of Scripture, including interpretive conclusions. The source list shows whether a teaching was checked in the group's own material or in a report by others. ${scriptureTitle('Scripture is KJV.','Scripture is shown in the Bible of your language. The explanations were written from the King James Bible.')}</p>
     ${body}
+    ${s.slug === 'knights-of-columbus' ? comparativeTraditions().filter(t => t.slug === 'roman-catholicism').map(t => `<nav aria-label="Doctrinal comparisons">${LessonView.linkPanel('Catholic doctrine compared with Scripture', [{ href: `${COMPARATIVE_HOME}/${t.slug}`, label: t.name, description: t.doctrines.length + ' subjects' }])}</nav>`).join('') : ''}
     <nav aria-label="Related studies">${LessonView.linkPanel('Related studies in this app', s.links.map(l => ({ href: `#/${comparativeLinkRoute[l.kind]}/${l.target}`, label: l.label, description: { lesson: 'Lesson', theology: 'Theology', story: 'History story', term: 'Term' }[l.kind] || 'History' })))}</nav>
     <h3>Sources</h3><ol class="cmp-sources">${s.sources.map(x => `<li><b>${esc(x.title)}</b>. ${esc(x.publisher)}. ${esc(x.published)}. <span class="hint">(${esc(x.kind)}; ${comparativeCheck[x.check]})</span></li>`).join('')}</ol>
     <p class="hint">The sources are named so that you can see where a fact or teaching was checked. Listing a source does not mean that we agree with it.</p>

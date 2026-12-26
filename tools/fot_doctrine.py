@@ -25,7 +25,13 @@ SQL_41 = HERE / 'fot_comparative_v41.sql'
 FILES = ('sabbath.md', 'roman-catholicism.md')
 SQL_42 = HERE / 'fot_comparative_v42.sql'
 CORRECTIONS = DRAFTS / 'claim-corrections.md'
-FILES_42 = ()
+FILES_42 = ('iglesia-ni-cristo.md', 'mcgi-ang-dating-daan.md', 'jehovahs-witnesses.md', 'kingdom-of-jesus-christ.md', 'seventh-day-adventist.md',
+            'mormonism.md', 'oneness-pentecostalism.md', 'pentecostal-charismatic.md', 'born-again-evangelical.md', 'islam.md',
+            'atheism-agnosticism.md', 'communism-marxism.md', 'freemasonry.md')
+# These comparisons rest on an authority that is not the Bible (or on a page that offers no verse): their 'used' part
+# names that authority and lists no passage. Every other comparison must list the verses the group uses.
+OWN_AUTHORITY = ('lds-godhead', 'islam-god', 'islam-jesus', 'islam-cross', 'islam-scripture', 'islam-salvation', 'atheism-knowledge',
+                 'atheism-ethics', 'marx-religion', 'mason-god', 'mason-oath')
 PARTS = ('teaching', 'used', 'clarifies', 'divide', 'conclusion')
 BASIS = {'teaching': 'official', 'used': 'official', 'clarifies': 'scripture', 'divide': 'baptist', 'conclusion': 'baptist'}
 RIGHTS = 'External reference. Facts are summarized in original words; only short phrases are quoted.'
@@ -68,6 +74,8 @@ def parse(path):
             fields = [x.strip() for x in line[len(':: source '):].split('|')]
             require(len(fields) == 8, f'{path.name}: a source needs 8 fields: {line[:60]}')
             sources.append(fields)
+        elif line.startswith(':: checked '):
+            continue
         elif line.startswith(':: doctrine '):
             slug, title, *section = (x.strip() for x in line[len(':: doctrine '):].split('|'))
             doctrines.append({'slug': slug, 'title': title, 'parts': [], **({'section': int(section[0])} if section else {})})
@@ -107,6 +115,11 @@ def doctrine_rows(name, ident, tradition, books, out):
     if 'study' in meta:
         study = f"(SELECT id FROM comparative_study WHERE slug={quote(meta['study'])})"
         owner, section = f'{study},NULL', int(meta['section'])
+        for line in (DRAFTS / name).read_text(encoding='utf-8').splitlines():
+            if line.startswith(':: checked '):
+                ordinal, status, checked_on = (x.strip() for x in line[len(':: checked '):].split('|'))
+                out.append(f'UPDATE comparative_source_check SET status={quote(status)},checked_on={quote(checked_on)} '
+                           f'WHERE study_id={study} AND source_ordinal={int(ordinal)};')
         for ordinal, kind, title, publisher, published, url, status, checked_on in sources:
             out += source_sql(study, ordinal, kind, title, publisher, published, url, status, checked_on)
     else:
@@ -278,7 +291,7 @@ def validate(db):
             where = f'{slug}: {part}: {heading}'
             require(heading.strip() and len(body.strip()) >= 60, f'Incomplete text: {where}')
             refs = db.execute('SELECT count(*) FROM comparative_doctrine_reference WHERE doctrine_id=? AND part_ordinal=?', (ident, ordinal)).fetchone()[0]
-            require(refs or part not in ('used', 'clarifies'), f'No Scripture: {where}')
+            require(refs or part not in ('used', 'clarifies') or (part == 'used' and slug in OWN_AUTHORITY), f'No Scripture: {where}')
             cited = [n for n, in db.execute('SELECT source_ordinal FROM comparative_doctrine_source WHERE doctrine_id=? AND part_ordinal=?', (ident, ordinal))]
             require(all(n in listed for n in cited), f'Citation is not in the source list: {where}')
             used |= {(study, tradition, n) for n in cited}

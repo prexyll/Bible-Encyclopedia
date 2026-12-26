@@ -1,3 +1,7 @@
+# Update in v229 (review branch, not approved)
+
+The "Official teaching" labels were checked against the groups' own sources (schema v42), and the five-part comparisons were added to the other studies. Drafts are in `content-review/comparative-doctrine/`; `python tools/fot_doctrine.py generate` writes the SQL. Details and open points are in `FOT_COMPARATIVE_AUDIT.md`, sections 9 and 10.
+
 # Update in v228 (review branch, not approved)
 
 - Doctrinal comparisons in five parts: doctrine taught, Scripture used, Scripture that clarifies, rightly dividing, conclusion. See FOT_COMPARATIVE_AUDIT.md.

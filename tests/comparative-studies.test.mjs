@@ -22,11 +22,15 @@ const comparisons = [...D.traditions.flatMap(t => t.doctrines.map(d => [t, d])),
 test('every doctrinal comparison has the five parts in order, with sources and a two-part conclusion', () => {
   assert.equal(D.traditions.map(t => t.slug).join(), 'roman-catholicism');
   assert.equal(D.traditions[0].doctrines.length, 21);
-  assert.deepEqual(D.studies.filter(s => s.doctrines).map(s => s.slug), ['seventh-day-adventist']);
+  // Every study has comparisons except the Knights of Columbus, which links to the Roman Catholic ones.
+  assert.deepEqual(D.studies.filter(s => s.doctrines).map(s => s.slug), slugs.filter(s => s !== 'knights-of-columbus'));
+  // These rest on an authority that is not the Bible, so their supporting part lists no verse.
+  const ownAuthority = ['lds-godhead', 'islam-god', 'islam-jesus', 'islam-cross', 'islam-scripture', 'islam-salvation', 'atheism-knowledge', 'atheism-ethics', 'marx-religion', 'mason-god', 'mason-oath'];
+  assert.deepEqual(comparisons.filter(([, d]) => d.parts.some(p => p.part === 'used' && !p.refs.length)).map(([, d]) => d.slug).sort(), ownAuthority.sort());
   for (const [owner, d] of comparisons) {
     assert.deepEqual([...new Set(d.parts.map(p => p.part))], PARTS, d.slug);
     for (const p of d.parts) {
-      if (p.part === 'used' || p.part === 'clarifies') assert.ok(p.refs.length, `${d.slug}: ${p.heading} has no Scripture`);
+      if (p.part === 'clarifies' || p.part === 'used' && !ownAuthority.includes(d.slug)) assert.ok(p.refs.length, `${d.slug}: ${p.heading} has no Scripture`);
       if (p.part === 'teaching' || p.part === 'used') assert.ok(p.sources.some(n => ['official', 'primary'].includes(owner.sources[n - 1].kind)), `${d.slug}: ${p.heading} has no official source`);
       for (const n of p.sources) assert.ok(owner.sources[n - 1], `${d.slug}: source ${n}`);
     }
