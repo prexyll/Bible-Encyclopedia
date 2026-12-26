@@ -102,6 +102,15 @@ class InventoryTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         audit.validate_inventory(db)
 
+    def test_export_writes_the_hymns_from_v23_even_when_the_master_predates_the_file(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE source_asset(path TEXT, scope TEXT)")
+        db.execute("INSERT INTO source_asset VALUES('data/meta.js','browser')")
+        self.assertEqual(master.export_paths(db, 22), ["data/meta.js"])
+        self.assertEqual(master.export_paths(db, 23), [audit.HYMN_ASSET, "data/meta.js"])
+        db.execute("INSERT INTO source_asset VALUES(?,'browser')", (audit.HYMN_ASSET,))
+        self.assertEqual(master.export_paths(db, 47), [audit.HYMN_ASSET, "data/meta.js"])
+
     def test_structured_hymnal_export_and_parity(self):
         db = self.database(2)
         raw = master.render_asset(db, audit.HYMN_ASSET).decode()

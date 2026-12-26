@@ -64,6 +64,17 @@ def source_paths(db):
     return [p for p, in db.execute("SELECT path FROM source_asset WHERE scope='browser' ORDER BY path")]
 
 
+def export_paths(db, version):
+    """The files rendered from the master's own inventory, and from v23 the English Hymnal.
+
+    A master built before the hymn file existed does not list it, but step v23 gives it the hymn tables,
+    so the export still has to write the file: without it the app would lose its hymns."""
+    paths = source_paths(db)
+    if version >= 23 and audit.HYMN_ASSET not in paths:
+        paths = sorted([*paths, audit.HYMN_ASSET])
+    return paths
+
+
 def validate_writers(db):
     """v35: every Bible Survey book names its human writer, or says that the book does not."""
     from fot_lessons_v14 import check_reference
@@ -382,7 +393,7 @@ def export(master,dest,root,allow_older=False):
             if not allow_older:
                 require_current(version,root)
             manifest = {"baseline_commit":baseline,"schema_version":version,"mode":"structured SQL export","assets":[]}
-            for path in source_paths(db):
+            for path in export_paths(db,version):
                 if version >= 23 and path == audit.HYMN_ASSET:
                     # The legacy 12 title records stay in the master as history; the hymn tables are authoritative.
                     from fot_english_hymnal import render as render_hymnal

@@ -106,6 +106,10 @@ remain next steps; the audit is not deleted just because an export passed.
 
 `fot_master.py verify` reports a difference in `data/fot-english-hymns.js` from v23 on; compare with `fot_semantic_parity.mjs` instead.
 
+A master first built from an app older than the hymn file (441 assets) does not list `data/fot-english-hymns.js`.
+From v23 the export writes it from the hymn tables all the same, so no hymn is left out. Before this, `fot_sync_master.py`
+reported NOT SAFE for that one file, and the check itself is unchanged.
+
 ## Schema v26 (v188 review)
 
     python fot_updates.py --master ../work/v25.sqlite --output ../work/v26.sqlite   # curriculum tables, lessons 103-129
