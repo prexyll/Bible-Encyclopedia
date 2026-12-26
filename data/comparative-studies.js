@@ -10437,6 +10437,14 @@ const FOT_COMPARATIVE = {
      "published": "Position paper, adopted 1977",
      "url": "https://upci.org/wp-content/uploads/2022/10/Holiness.pdf",
      "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Articles of Faith",
+     "publisher": "United Pentecostal Church International",
+     "published": "Official document, 2023",
+     "url": "https://dmc.upci.org/wp-content/uploads/2023/03/2023-UPCI-ARTICLES-OF-FAITH.pdf",
+     "check": "opened"
     }
    ],
    "links": [
@@ -10766,11 +10774,11 @@ const FOT_COMPARATIVE = {
       {
        "part": "teaching",
        "heading": "What the United Pentecostal Church teaches",
-       "body": "Salvation is by grace through faith, based on Christ’s atoning sacrifice. The gospel is obeyed by repentance, water baptism in the name of Jesus Christ and the baptism of the Holy Spirit with the initial sign of tongues, and this is how a person receives the new birth.",
+       "body": "Salvation is by grace through faith, based on Christ’s atoning sacrifice, and a person is justified by faith. The Bible standard of full salvation is repentance, baptism by immersion in the name of the Lord Jesus Christ for the remission of sins, and the baptism of the Holy Ghost with the initial sign of speaking with other tongues.",
        "basis": "official",
        "sources": [
         1,
-        9
+        11
        ],
        "refs": []
       },
@@ -10888,25 +10896,51 @@ const FOT_COMPARATIVE = {
       {
        "part": "teaching",
        "heading": "What the United Pentecostal Church teaches",
-       "body": "Believers are to be baptized in water in the name of Jesus Christ. It pictures burial with Christ and is part of obeying the gospel.",
+       "body": "The scriptural mode is immersion, only for those who have fully repented, given by a minister in the name of the Lord Jesus Christ for the remission of sins. The church says this obeys and fulfils Matthew 28:19.",
        "basis": "official",
        "sources": [
         1,
-        9
+        11
        ],
        "refs": []
       },
       {
        "part": "used",
        "heading": "The pattern in Acts",
-       "body": "The church’s page points to Acts 2, 8, 10 and 19, where people are baptized in the Lord’s name, and to being buried with Him in baptism.",
+       "body": "These are cited for believers being baptized in the name of the Lord Jesus in the book of Acts.",
        "basis": "official",
        "sources": [
         1,
-        9
+        11
        ],
        "refs": [
         "Acts 2:38",
+        "Acts 8:16",
+        "Acts 10:48",
+        "Acts 19:5"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Fulfilling the commission",
+       "body": "This command is read as fulfilled when the name of Jesus is used.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": [
+        "Matthew 28:19"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Buried with Him",
+       "body": "This is cited for baptism as a burial with Christ and a rising to walk in newness of life.",
+       "basis": "official",
+       "sources": [
+        1
+       ],
+       "refs": [
         "Romans 6:3-4"
        ]
       },
@@ -10933,8 +10967,8 @@ const FOT_COMPARATIVE = {
       },
       {
        "part": "clarifies",
-       "heading": "Saved before the water",
-       "body": "Those in Cornelius’s house had received the Holy Ghost before Peter commanded them to be baptized.",
+       "heading": "Remission of sins by believing",
+       "body": "Peter preached that whosoever believeth in Him shall receive remission of sins, and those listening received the Holy Ghost before he commanded them to be baptized.",
        "basis": "scripture",
        "sources": [],
        "refs": [
@@ -10992,26 +11026,41 @@ const FOT_COMPARATIVE = {
       {
        "part": "teaching",
        "heading": "What the United Pentecostal Church teaches",
-       "body": "Speaking in tongues is the initial sign of receiving the Holy Spirit. The supernatural gifts of the Spirit, including healing, are for the church today, and the promise of Pentecost still holds.",
+       "body": "All who receive the baptism of the Holy Ghost are expected to speak with other tongues as the initial sign. The sign and the gift of tongues are called the same in essence but different in use. Divine healing for the body is in the atonement, and supernatural gifts are for the church today.",
        "basis": "official",
        "sources": [
         1,
-        9
+        11
        ],
        "refs": []
       },
       {
        "part": "used",
        "heading": "The sign at Pentecost",
-       "body": "These are cited for tongues at the Spirit’s coming and for a promise to all whom God calls.",
+       "body": "These are cited for tongues when the Spirit was received and for a promise to all whom God calls.",
        "basis": "official",
        "sources": [
-        1,
-        9
+        11
        ],
        "refs": [
         "Acts 2:4",
+        "Acts 10:46",
+        "Acts 19:6",
         "Acts 2:39"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Healing in the atonement",
+       "body": "These are cited to show that Christ’s suffering paid for healing of the body and that the sick should be prayed for.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": [
+        "Isaiah 53:5",
+        "Matthew 8:17",
+        "James 5:14-16"
        ]
       },
       {
@@ -11039,6 +11088,17 @@ const FOT_COMPARATIVE = {
       },
       {
        "part": "clarifies",
+       "heading": "With His stripes",
+       "body": "Peter applies the stripes to sins: that we, being dead to sins, should live unto righteousness. Matthew applies Isaiah’s words to the healings Jesus performed in His earthly ministry.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Peter 2:24",
+        "Matthew 8:16-17"
+       ]
+      },
+      {
+       "part": "clarifies",
        "heading": "A sign with a purpose",
        "body": "Tongues are called a sign to them that believe not, and at Pentecost they were known languages.",
        "basis": "scripture",
@@ -11057,6 +11117,16 @@ const FOT_COMPARATIVE = {
        "refs": [
         "Acts 8:36-39",
         "Acts 16:30-34"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Sign and gift",
+       "body": "The difference between tongues as a sign and tongues as a gift is the church’s explanation. Paul’s question whether all speak with tongues makes no such division.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 14:5"
        ]
       },
       {
@@ -11107,11 +11177,12 @@ const FOT_COMPARATIVE = {
       {
        "part": "teaching",
        "heading": "What the United Pentecostal Church teaches",
-       "body": "Holiness is part of salvation and is inward and outward. It includes modest dress, distinction between men’s and women’s clothing and hair, avoiding make-up and ornamental jewelry, and separation from worldliness. Believers worship God passionately.",
+       "body": "Holiness is part of salvation and is inward and outward. The church disapproves of theaters, dances, mixed swimming, women cutting their hair, make-up, immodest clothing, worldly sports and television. Members worship God passionately, keep communion and may wash one another’s feet.",
        "basis": "official",
        "sources": [
         9,
-        10
+        10,
+        11
        ],
        "refs": []
       },
@@ -11128,6 +11199,20 @@ const FOT_COMPARATIVE = {
         "2 Corinthians 5:17",
         "2 Corinthians 7:1",
         "1 Thessalonians 4:3"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Communion and footwashing",
+       "body": "These are cited for the bread and the fruit of the vine and for following the Lord’s example of washing feet.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": [
+        "Luke 22:19-20",
+        "John 13:4-5",
+        "John 13:14-15"
        ]
       },
       {
@@ -11154,6 +11239,16 @@ const FOT_COMPARATIVE = {
        "refs": [
         "Romans 14:3-4",
         "Colossians 2:20-23"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The meaning of the basin",
+       "body": "Jesus explains His act as an example for servants who are not greater than their Lord, a lesson in humble service.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 13:12-17"
        ]
       },
       {
@@ -11220,42 +11315,54 @@ const FOT_COMPARATIVE = {
     {
      "slug": "oneness-security",
      "section": 7,
-     "title": "Holiness and whether salvation can be lost",
+     "title": "Whether salvation can be lost",
      "parts": [
       {
        "part": "teaching",
-       "heading": "What the official pages say",
-       "body": "Holiness is described as an integral part of the salvation of the whole person, and a Christian who commits fornication or adultery loses his or her sanctification. No official position paper on eternal security was found, so the church’s formal wording on losing salvation is not confirmed here.",
+       "heading": "What the United Pentecostal Church teaches",
+       "body": "A Christian must walk with God and keep himself in the love and grace of God. A person who sins against God and does not repent will eventually be lost and cast into the lake of fire. Holiness is therefore bound up with final salvation.",
        "basis": "official",
        "sources": [
-        9,
-        10
+        11
        ],
        "refs": []
       },
       {
        "part": "used",
-       "heading": "Holiness required",
-       "body": "These are cited to show that sins of the old life are not to be continued.",
+       "heading": "Keep yourselves",
+       "body": "This is cited for the believer’s duty to keep himself in the love of God.",
        "basis": "official",
        "sources": [
-        10
+        11
        ],
        "refs": [
-        "1 Thessalonians 4:3",
-        "1 Corinthians 6:9-11",
-        "2 Corinthians 7:1"
+        "Jude 1:21"
        ]
       },
       {
-       "part": "clarifies",
-       "heading": "Washed and justified",
-       "body": "Paul tells believers that they are washed, sanctified and justified. Even a grossly sinning member was to be disciplined so that his spirit may be saved.",
-       "basis": "scripture",
-       "sources": [],
+       "part": "used",
+       "heading": "Branches and backsliders",
+       "body": "These are cited to show that one who does not repent will be lost.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
        "refs": [
-        "1 Corinthians 6:11",
-        "1 Corinthians 5:5"
+        "John 15:2",
+        "John 15:6",
+        "2 Peter 2:20-21"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Hebrews 6",
+       "body": "The statement also points to this passage about those who were once enlightened and fell away.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": [
+        "Hebrews 6:4-6"
        ]
       },
       {
@@ -11271,14 +11378,59 @@ const FOT_COMPARATIVE = {
        ]
       },
       {
+       "part": "clarifies",
+       "heading": "The vine and fruit",
+       "body": "Jesus speaks of bearing fruit by abiding in Him, and says He chose His disciples to bring forth fruit that remains.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 15:1-5",
+        "John 15:16"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Those who turn back",
+       "body": "Peter is writing about false teachers and compares them to a dog and a sow returning to their nature. John says those who went out were not of us.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Peter 2:1",
+        "2 Peter 2:22",
+        "1 John 2:19"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Hebrews 6 in its place",
+       "body": "The writer is rebuking slowness to grow, and says he is persuaded better things of his readers, things that accompany salvation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 5:11-12",
+        "Hebrews 6:9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Hebrews 10 in its place",
+       "body": "The warning against sinning willfully stands between the one offering that perfects for ever and the words, we are not of them who draw back unto perdition.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:14",
+        "Hebrews 10:26-29",
+        "Hebrews 10:39"
+       ]
+      },
+      {
        "part": "divide",
-       "heading": "Sanctification in two senses",
-       "body": "Believers are set apart once by Christ’s offering, and are also to be sanctified in daily living. Failure in the second does not undo the first.",
+       "heading": "Who was warned",
+       "body": "Hebrews addresses Jewish readers who had suffered for their profession and were tempted to go back to the old sacrifices.",
        "basis": "baptist",
        "sources": [],
        "refs": [
-        "Hebrews 10:10",
-        "1 Thessalonians 5:23"
+        "Hebrews 10:32-34"
        ]
       },
       {
@@ -11306,7 +11458,7 @@ const FOT_COMPARATIVE = {
       {
        "part": "conclusion",
        "heading": "What this study concludes",
-       "body": "Sin costs a believer fellowship, joy, usefulness and reward, and brings God’s correction. It does not take away the eternal life that Christ gives.",
+       "body": "Sin costs a believer fellowship, joy, usefulness and reward, and brings God’s correction. It does not take away the eternal life that Christ gives. How the warning passages are explained is interpretation.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -13335,6 +13487,14 @@ const FOT_COMPARATIVE = {
      "published": "1974",
      "url": "https://lausanne.org/statement/lausanne-covenant",
      "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "The Baptist Faith and Message 2000",
+     "publisher": "Southern Baptist Convention",
+     "published": "Statement of faith, amended 2023",
+     "url": "https://bfm.sbc.net/bfm2000/",
+     "check": "opened"
     }
    ],
    "links": [
@@ -13935,6 +14095,330 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "The new birth is received by faith. The sign gifts served the apostolic age, and tongues are not a test of being born again; that they have ceased is interpretation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-security",
+     "section": 7,
+     "title": "Can a saved person be lost?",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Southern Baptist statement teaches",
+       "body": "All true believers endure to the end. Those God has accepted in Christ will never fall away from the state of grace. They may fall into sin and suffer for it, yet are kept by the power of God through faith. This is one body of born-again believers; others, such as the Assemblies of God, teach differently.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Held and kept",
+       "body": "These are among the verses listed with the statement on God’s purpose of grace.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "John 10:27-29",
+        "Romans 8:28-39",
+        "1 Peter 1:2-5"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Those who went out",
+       "body": "These are also listed: those who left were not of us, and the believer shall not come into condemnation.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "1 John 2:19",
+        "John 5:24"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Hebrews 5 and 6 together",
+       "body": "The warning follows a rebuke for slowness to grow. It describes ground that bears only thorns, and then says, we are persuaded better things of you, and things that accompany salvation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 5:11-14",
+        "Hebrews 6:4-9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Hebrews 10 as a whole",
+       "body": "One offering has perfected for ever them that are sanctified. Readers are to hold fast and keep assembling; despising the Son of God brings sorer punishment; and they are not of them who draw back unto perdition.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:14",
+        "Hebrews 10:23-31",
+        "Hebrews 10:35-39"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Sin is still serious",
+       "body": "A believer’s work can be burned and reward lost while he himself is saved, and God chastens His own.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 3:13-15",
+        "1 Corinthians 11:30-32"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Security is not license",
+       "body": "Grace does not permit continuing in sin. It teaches holy living.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Romans 6:1-2",
+        "Titus 2:11-12"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Profession and possession",
+       "body": "Some who profess were never known by the Lord. This differs from saying that a known sheep is later lost.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 7:21-23"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christ gives His sheep eternal life and they shall never perish; by one offering He has perfected the sanctified for ever.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 10:28",
+        "Hebrews 10:14"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A born-again believer is eternally secure. The warnings are to be taken seriously, and the explanation of each warning passage is interpretation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-baptism",
+     "section": 7,
+     "title": "Water baptism",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Southern Baptist statement teaches",
+       "body": "Baptism is the immersion of a believer in water in the name of the Father, the Son and the Holy Spirit. It is an act of obedience that pictures the believer’s faith and new life, and it comes before church membership and the Lord’s Supper.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The command and the examples",
+       "body": "These are listed for the command to baptize and for believers baptized after believing.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "Matthew 28:19-20",
+        "Acts 8:35-39",
+        "Acts 16:30-33"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The picture",
+       "body": "These are listed for burial with Christ and rising to walk in newness of life.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "Romans 6:3-5",
+        "Colossians 2:12"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Received before baptized",
+       "body": "Cornelius received the Holy Ghost on believing, and only then was he baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-48"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not the gospel that saves",
+       "body": "Paul distinguishes baptizing from the gospel by which people are saved.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 1:17",
+        "1 Corinthians 15:1-4"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Agreement",
+       "body": "This statement agrees with what is taught here: believers only, by immersion, as obedience after salvation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 2:41"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Other born-again churches",
+       "body": "Some churches whose members call themselves born again baptize infants or sprinkle. Their own statements should be read before saying what they teach.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The eunuch was to believe with all his heart before he was baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:36-37"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion of a believer is the first step of obedience. It is not needed to receive eternal life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-worship",
+     "section": 7,
+     "title": "The Lord’s Day and worship",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Southern Baptist statement teaches",
+       "body": "The first day of the week is the Lord’s Day, commemorating the resurrection of Christ. It should include public and private worship, and activities on that day should agree with the Christian’s conscience under the Lordship of Christ.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The first day",
+       "body": "These are listed for Christians meeting and giving on the first day.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "Acts 20:7",
+        "1 Corinthians 16:1-2",
+        "Revelation 1:10"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Worship and conscience",
+       "body": "These are listed for spiritual worship, singing, liberty of conscience and the principle of a day given to God.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "John 4:21-24",
+        "Colossians 3:16",
+        "Romans 14:5-10",
+        "Exodus 20:8-11"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Sabbath days",
+       "body": "Let no man judge you in respect of the sabbath days, which were a shadow of things to come.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Colossians 2:16-17",
+        "Romans 14:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The sign to Israel",
+       "body": "The sabbath is called a sign between the LORD and the children of Israel.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Exodus 31:16-17"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Israel and the church",
+       "body": "The fourth commandment was given to Israel. The church gathers on the day the Lord rose, not as a transferred law of Sinai.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Exodus 20:8-11",
+        "Galatians 3:24-25"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Manner of worship",
+       "body": "The article names the day and the duty of worship. It does not settle musical style or order of service.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Disciples met on the first day of the week, and Christians are not to forsake assembling together.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 20:7",
+        "Hebrews 10:25"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Believers should worship together faithfully on the Lord’s Day in spirit and in truth. Doing so does not save.",
        "basis": "baptist",
        "sources": [],
        "refs": []

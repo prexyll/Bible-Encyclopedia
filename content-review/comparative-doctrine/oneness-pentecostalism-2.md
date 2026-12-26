@@ -2,12 +2,13 @@
 :: section 7
 :: checked 1 | opened | 2026-12-26
 :: source 10 | official | Holiness | United Pentecostal Church International | Position paper, adopted 1977 | https://upci.org/wp-content/uploads/2022/10/Holiness.pdf | opened | 2026-12-26
+:: source 11 | official | Articles of Faith | United Pentecostal Church International | Official document, 2023 | https://dmc.upci.org/wp-content/uploads/2023/03/2023-UPCI-ARTICLES-OF-FAITH.pdf | opened | 2026-12-26
 :: doctrine oneness-salvation | Salvation by grace and obeying the gospel | 7
 
 # teaching
 ## What the United Pentecostal Church teaches
-= 1,9
-Salvation is by grace through faith, based on Christ’s atoning sacrifice. The gospel is obeyed by repentance, water baptism in the name of Jesus Christ and the baptism of the Holy Spirit with the initial sign of tongues, and this is how a person receives the new birth.
+= 11,1
+Salvation is by grace through faith, based on Christ’s atoning sacrifice, and a person is justified by faith. The Bible standard of full salvation is repentance, baptism by immersion in the name of the Lord Jesus Christ for the remission of sins, and the baptism of the Holy Ghost with the initial sign of speaking with other tongues.
 
 # used
 ## Grace through faith
@@ -51,14 +52,22 @@ A person is saved by faith alone in Christ crucified and risen. Baptism follows 
 
 # teaching
 ## What the United Pentecostal Church teaches
-= 1,9
-Believers are to be baptized in water in the name of Jesus Christ. It pictures burial with Christ and is part of obeying the gospel.
+= 11,1
+The scriptural mode is immersion, only for those who have fully repented, given by a minister in the name of the Lord Jesus Christ for the remission of sins. The church says this obeys and fulfils Matthew 28:19.
 
 # used
 ## The pattern in Acts
-= 9,1
-@ Acts 2:38; Romans 6:3-4
-The church’s page points to Acts 2, 8, 10 and 19, where people are baptized in the Lord’s name, and to being buried with Him in baptism.
+= 11,1
+@ Acts 2:38; Acts 8:16; Acts 10:48; Acts 19:5
+These are cited for believers being baptized in the name of the Lord Jesus in the book of Acts.
+## Fulfilling the commission
+= 11
+@ Matthew 28:19
+This command is read as fulfilled when the name of Jesus is used.
+## Buried with Him
+= 1
+@ Romans 6:3-4
+This is cited for baptism as a burial with Christ and a rising to walk in newness of life.
 
 # clarifies
 ## The Lord’s own words
@@ -67,9 +76,9 @@ Jesus commanded baptism in the name of the Father, and of the Son, and of the Ho
 ## What the Acts phrase marks
 @ Acts 19:3-5; Acts 4:10-12
 The name of Jesus marked faith in Him as Messiah, in contrast with John’s baptism, and is the only name by which we are saved.
-## Saved before the water
+## Remission of sins by believing
 @ Acts 10:43-48
-Those in Cornelius’s house had received the Holy Ghost before Peter commanded them to be baptized.
+Peter preached that whosoever believeth in Him shall receive remission of sins, and those listening received the Holy Ghost before he commanded them to be baptized.
 
 # divide
 ## Authority and formula
@@ -92,14 +101,18 @@ Immersion of a believer in the name of the Father, the Son and the Holy Ghost ho
 
 # teaching
 ## What the United Pentecostal Church teaches
-= 1,9
-Speaking in tongues is the initial sign of receiving the Holy Spirit. The supernatural gifts of the Spirit, including healing, are for the church today, and the promise of Pentecost still holds.
+= 11,1
+All who receive the baptism of the Holy Ghost are expected to speak with other tongues as the initial sign. The sign and the gift of tongues are called the same in essence but different in use. Divine healing for the body is in the atonement, and supernatural gifts are for the church today.
 
 # used
 ## The sign at Pentecost
-= 1,9
-@ Acts 2:4; Acts 2:39
-These are cited for tongues at the Spirit’s coming and for a promise to all whom God calls.
+= 11
+@ Acts 2:4; Acts 10:46; Acts 19:6; Acts 2:39
+These are cited for tongues when the Spirit was received and for a promise to all whom God calls.
+## Healing in the atonement
+= 11
+@ Isaiah 53:5; Matthew 8:17; James 5:14-16
+These are cited to show that Christ’s suffering paid for healing of the body and that the sick should be prayed for.
 ## The gifts
 = 1
 @ 1 Corinthians 12:8-10
@@ -109,6 +122,9 @@ This list is cited for gifts, including healing, in the church today.
 ## Not all speak with tongues
 @ 1 Corinthians 12:13; 1 Corinthians 12:29-30
 All believers are baptized by one Spirit into one body, yet Paul shows that not all speak with tongues or have gifts of healing.
+## With His stripes
+@ 1 Peter 2:24; Matthew 8:16-17
+Peter applies the stripes to sins: that we, being dead to sins, should live unto righteousness. Matthew applies Isaiah’s words to the healings Jesus performed in His earthly ministry.
 ## A sign with a purpose
 @ 1 Corinthians 14:21-22; Acts 2:6-11
 Tongues are called a sign to them that believe not, and at Pentecost they were known languages.
@@ -117,6 +133,9 @@ Tongues are called a sign to them that believe not, and at Pentecost they were k
 The eunuch and the jailor believed and rejoiced, and no tongues are recorded.
 
 # divide
+## Sign and gift
+@ 1 Corinthians 14:5
+The difference between tongues as a sign and tongues as a gift is the church’s explanation. Paul’s question whether all speak with tongues makes no such division.
 ## What happened and what is commanded
 Acts records what took place as the gospel went to Jews, Samaritans and Gentiles. A narrative is not by itself a rule for every believer.
 ## Gifts and prayer for healing
@@ -136,14 +155,18 @@ Tongues are not the evidence of salvation or of the Spirit’s presence. That th
 
 # teaching
 ## What the United Pentecostal Church teaches
-= 9,10
-Holiness is part of salvation and is inward and outward. It includes modest dress, distinction between men’s and women’s clothing and hair, avoiding make-up and ornamental jewelry, and separation from worldliness. Believers worship God passionately.
+= 11,10,9
+Holiness is part of salvation and is inward and outward. The church disapproves of theaters, dances, mixed swimming, women cutting their hair, make-up, immodest clothing, worldly sports and television. Members worship God passionately, keep communion and may wash one another’s feet.
 
 # used
 ## Be holy
 = 10
 @ Leviticus 19:2; 2 Corinthians 5:17; 2 Corinthians 7:1; 1 Thessalonians 4:3
 These are cited for the command to be holy, inwardly and outwardly.
+## Communion and footwashing
+= 11
+@ Luke 22:19-20; John 13:4-5; John 13:14-15
+These are cited for the bread and the fruit of the vine and for following the Lord’s example of washing feet.
 ## Dress and hair
 = 10
 @ Deuteronomy 22:5; 1 Timothy 2:8-9; 1 Peter 3:3-4; 1 Corinthians 11:4-7
@@ -153,6 +176,9 @@ These are cited for modest clothing, distinct dress and hair, and against costly
 ## Liberty and conscience
 @ Romans 14:3-4; Colossians 2:20-23
 Believers are not to judge one another in matters God has not commanded, and man-made rules have only a show of wisdom.
+## The meaning of the basin
+@ John 13:12-17
+Jesus explains His act as an example for servants who are not greater than their Lord, a lesson in humble service.
 ## The heart of the passages
 @ 1 Peter 3:4; 1 Samuel 16:7
 The ornament God prizes is a meek and quiet spirit, and the LORD looks on the heart.
@@ -176,31 +202,48 @@ Christians are to dress in modest apparel and to follow peace with all men, and 
 ! baptist
 Holy and modest living is the duty of every believer and the fruit of salvation. Particular rules beyond Scripture should not be made a test of being saved.
 
-:: doctrine oneness-security | Holiness and whether salvation can be lost | 7
+:: doctrine oneness-security | Whether salvation can be lost | 7
 
 # teaching
-## What the official pages say
-= 9,10
-Holiness is described as an integral part of the salvation of the whole person, and a Christian who commits fornication or adultery loses his or her sanctification. No official position paper on eternal security was found, so the church’s formal wording on losing salvation is not confirmed here.
+## What the United Pentecostal Church teaches
+= 11
+A Christian must walk with God and keep himself in the love and grace of God. A person who sins against God and does not repent will eventually be lost and cast into the lake of fire. Holiness is therefore bound up with final salvation.
 
 # used
-## Holiness required
-= 10
-@ 1 Thessalonians 4:3; 1 Corinthians 6:9-11; 2 Corinthians 7:1
-These are cited to show that sins of the old life are not to be continued.
+## Keep yourselves
+= 11
+@ Jude 1:21
+This is cited for the believer’s duty to keep himself in the love of God.
+## Branches and backsliders
+= 11
+@ John 15:2; John 15:6; 2 Peter 2:20-21
+These are cited to show that one who does not repent will be lost.
+## Hebrews 6
+= 11
+@ Hebrews 6:4-6
+The statement also points to this passage about those who were once enlightened and fell away.
 
 # clarifies
-## Washed and justified
-@ 1 Corinthians 6:11; 1 Corinthians 5:5
-Paul tells believers that they are washed, sanctified and justified. Even a grossly sinning member was to be disciplined so that his spirit may be saved.
 ## Kept by Christ
 @ John 10:27-29; Jude 1:24; Ephesians 4:30
 His sheep shall never perish, He is able to keep them from falling, and they are sealed unto the day of redemption.
+## The vine and fruit
+@ John 15:1-5; John 15:16
+Jesus speaks of bearing fruit by abiding in Him, and says He chose His disciples to bring forth fruit that remains.
+## Those who turn back
+@ 2 Peter 2:1; 2 Peter 2:22; 1 John 2:19
+Peter is writing about false teachers and compares them to a dog and a sow returning to their nature. John says those who went out were not of us.
+## Hebrews 6 in its place
+@ Hebrews 5:11-12; Hebrews 6:9
+The writer is rebuking slowness to grow, and says he is persuaded better things of his readers, things that accompany salvation.
+## Hebrews 10 in its place
+@ Hebrews 10:14; Hebrews 10:26-29; Hebrews 10:39
+The warning against sinning willfully stands between the one offering that perfects for ever and the words, we are not of them who draw back unto perdition.
 
 # divide
-## Sanctification in two senses
-@ Hebrews 10:10; 1 Thessalonians 5:23
-Believers are set apart once by Christ’s offering, and are also to be sanctified in daily living. Failure in the second does not undo the first.
+## Who was warned
+@ Hebrews 10:32-34
+Hebrews addresses Jewish readers who had suffered for their profession and were tempted to go back to the old sacrifices.
 ## Chastening
 @ Hebrews 12:6-11; 1 Corinthians 11:30-32
 God chastens His children for sin, so that they should not be condemned with the world.
@@ -212,4 +255,4 @@ God chastens His children for sin, so that they should not be condemned with the
 Christ’s sheep shall never perish, and believers are chastened of the Lord so that they are not condemned with the world.
 ## What this study concludes
 ! baptist
-Sin costs a believer fellowship, joy, usefulness and reward, and brings God’s correction. It does not take away the eternal life that Christ gives.
+Sin costs a believer fellowship, joy, usefulness and reward, and brings God’s correction. It does not take away the eternal life that Christ gives. How the warning passages are explained is interpretation.
