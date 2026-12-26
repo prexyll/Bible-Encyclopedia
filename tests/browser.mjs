@@ -1,15 +1,16 @@
-// Compare the restored chart directly with an untouched v87 checkout.
+// Compare the Timeline and its actions directly with an untouched copy of the approved release.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,baseline,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
+import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
+const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED);
 const browser=await chromium.launch(launchOptions),errors=[],failed=[],report=[];
 const server=await serve(root);
 await fs.mkdir(output,{recursive:true});
 const shot=(p,n)=>p.screenshot({path:path.join(output,n+'.png')});
 async function activate(locator){await locator.page().bringToFront();await locator.dispatchEvent('pointerdown',{pointerId:1,pointerType:'mouse',button:0,clientX:100,clientY:100});await locator.dispatchEvent('pointerup',{pointerId:1,pointerType:'mouse',button:0,clientX:100,clientY:100});}
 async function full(page){await page.locator('[data-go="all"]').click();await frame(page);}
-async function snapshot(page){return page.evaluate(()=>({
+async function snapshot(page){await fontReady(page);return page.evaluate(()=>({
   width:document.querySelector('#chart').getAttribute('width'),height:document.querySelector('#chart').getAttribute('height'),
   // This includes original arcs, endpoint dots/arrows, label paths, names, links and row positions.
   arcs:[...document.querySelectorAll('#chart .arc')].map(e=>e.outerHTML),
@@ -30,8 +31,8 @@ try{
     await full(old);await full(page);
     const approved=await snapshot(old);
     assert.equal(approved.arcs.length,50);
-    assert.deepEqual(await snapshot(page),approved,name+' full chart must equal v87');
-    await shot(old,name+'-v87');
+    assert.deepEqual(await snapshot(page),approved,name+' full chart must equal the approved release');
+    await shot(old,name+'-approved');
     for(const theme of ['olive','classic','navy','burgundy','white']){
       await page.locator('#theme-toggle').click();await page.locator('[data-theme-choice="'+theme+'"]').click();await frame(page);
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
@@ -83,7 +84,7 @@ try{
       if(hash.includes('bible')){await page.locator('#text .vrow').first().waitFor();await page.locator('#text button[data-ref]').first().click();}
       assert.equal(await page.locator('[data-mark],[data-note],[data-savenote],a[href="#/notes"]').count(),0);
     }
-    report.push({device:name,baselineChart:'equal',connectionsChecked:name==='desktop'?50:3,themes:5,back:boxes,viewport:{width,height}});
+    report.push({device:name,approvedChart:'equal',connectionsChecked:name==='desktop'?50:3,themes:5,back:boxes,viewport:{width,height}});
     console.log("PASS "+name);await context.close();
   }
   // Direct index.html operation, with storage denied and no server.
@@ -106,5 +107,5 @@ try{
   await offline.close();
   assert.deepEqual(errors,[],'Browser exceptions');assert.deepEqual(failed,[],'Missing relative assets');
   await fs.writeFile(path.join(output,'browser-results.json'),JSON.stringify({report,errors,failed,directFile:true,blockedStorage:true,offline:true},null,2));
-  console.log('PASS: v87 chart equality, 56 selected connections, 15 theme screenshots, navigation, original checkboxes, Back, languages, removed personal UI, file://, blocked storage and offline.');
+  console.log('PASS: approved chart equality, 56 selected connections, 15 theme screenshots, navigation, original checkboxes, Back, languages, removed personal UI, file://, blocked storage and offline.');
 }finally{await browser.close();await server.close();}
