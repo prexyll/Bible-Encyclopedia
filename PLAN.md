@@ -16,6 +16,15 @@ closing words in principle and asked for final changes. Approved and merged to m
   `fot_sync_master.py` said NOT SAFE. It now writes the file from the hymn tables. Upgrades from v45 of both an old and a
   new rebuilt master report SAFE, with all 292 hymns and no row lost or changed.
 - Offline: an installed v236 moves to v238 by itself and then works with no internet.
+- Release checks on the merged code: 267 JavaScript, 107 Python and all 42 browser tests pass. Offline: after the update
+  from v236, 240 tracts in three languages were made and three PDFs printed with no internet; saved church details,
+  settings, schedules and media stayed.
+- Test fixes merged with it (`claude/fix-stale-browser-tests`): old expectations only. The prophecy charts and the
+  hymnal are not changed.
+- Open: no screen imports a plain hymn JSON, so a file made by "Export hymn JSON" cannot be read back (import was
+  removed from Presentation in v200). The two sample hymn titles in the old editor went with the v177 redesign; no
+  note says whether that was meant.
+- Open: the slowest browser tests (`prophecy-lines`, `timeline-end`) take about 8 minutes each.
 - Owner to do: print a sheet on a real printer and let an older reader try it; have a native speaker read the Tagalog
   and Cebuano.
 
