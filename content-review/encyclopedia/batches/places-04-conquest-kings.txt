@@ -1,0 +1,626 @@
+# Bible Map places: the conquest, the judges and the kingdom
+
+@@ place | Gilgal | ot | Joshua 4:19 "encamped in Gilgal"
+S: Israel's first camp west of the Jordan, where the reproach of Egypt was rolled away.
+P: gilgal
+F: Name meaning | Explained by the rolling away of the reproach | s
+B: Twelve stones were set up, the men were circumcised and the passover kept; Saul was made king there; Samuel judged there.
+V: Joshua 4:20; Joshua 5:9-10; 1 Samuel 7:16; 1 Samuel 11:15
+U: More than one place bears the name; the exact site near Jericho is not certain.
+G: A place of beginnings that later became a place of empty worship.
+V: Hosea 9:15; Amos 5:5
+L: person:Joshua|Samuel|Saul; place:Jericho|Jordan River
+
+@@ place | Adam | ot | Joshua 3:16 "the city Adam"
+N: Adam (city by Jordan)
+S: The city beside which the waters of Jordan stood up when Israel crossed.
+P: adam
+B: The waters rose in a heap very far from the city Adam, that is beside Zaretan.
+U: It is usually placed at Tell ed-Damiyeh, but this is not certain.
+G: God's work at the crossing reached far upstream.
+V: Joshua 3:17
+L: person:Joshua; place:Jordan River
+
+@@ place | Ai | ot | Joshua 8:1 "the king of Ai"
+S: The town where Israel was first defeated because of Achan, then victorious.
+P: ai
+B: Abram pitched near it; sin in the camp brought defeat; an ambush took the city.
+V: Genesis 12:8; Joshua 7:4-5; Joshua 8:19; Joshua 8:28
+U: The site commonly proposed shows no occupation at the expected time, and other sites have been suggested.
+G: Hidden sin weakens all God's people.
+V: Joshua 7:11-12
+L: person:Joshua|Achan; term:Sin
+
+@@ place | Gibeon | ot | Joshua 10:12 "Sun, stand thou still upon Gibeon"
+S: The city whose people made peace with Israel by a ruse, and where the sun stood still.
+P: gibeon
+B: The Gibeonites became hewers of wood; Solomon was given wisdom at the great high place there.
+V: Joshua 9:3; Joshua 9:27; 2 Samuel 2:13; 1 Kings 3:5; 2 Samuel 21:6
+A: Jar handles stamped with the name and a great rock-cut pool were found at el-Jib.
+G: Israel kept its oath, even though it was obtained by deceit.
+V: Joshua 9:19
+L: person:Joshua|Solomon
+
+@@ place | Beth-horon | ot | Joshua 10:11 "the going down to Beth-horon"
+S: Twin towns guarding the pass down to the coast.
+P: bethhoron
+B: Great stones fell from heaven on the fleeing Amorites there; Solomon built both towns.
+V: Joshua 10:10; 1 Kings 9:17; 1 Chronicles 7:24
+G: The LORD fought for Israel.
+V: Joshua 10:14
+L: person:Joshua
+
+@@ place | Azekah | ot | Joshua 10:10 "smote them to Azekah"
+S: A fortified town of the lowland of Judah.
+P: azekah
+B: The pursuit reached it; the Philistines camped near it against David's people; it was one of the last to resist Babylon.
+V: 1 Samuel 17:1; Jeremiah 34:7
+A: A letter found at Lachish speaks of watching for the signals of Azekah.
+G: Its mention in Jeremiah fits the time of the kingdom's fall.
+V: Jeremiah 34:7
+L: person:David|Joshua; place:Lachish
+
+@@ place | Makkedah | ot | Joshua 10:16 "in a cave at Makkedah"
+S: The place where five Amorite kings hid in a cave.
+P: makkedah
+B: Joshua shut them in, then brought them out and slew them, and took the city.
+V: Joshua 10:17-18; Joshua 10:28
+U: Its site is uncertain.
+G: No hiding place serves against God.
+V: Joshua 10:25
+L: person:Joshua
+
+@@ place | Eglon | ot | Joshua 10:34 "passed unto Eglon"
+S: A southern Canaanite city taken by Joshua.
+P: eglon
+B: Its king was among the five; the city fell in a day.
+V: Joshua 10:3; Joshua 10:35; Joshua 15:39
+U: The site is uncertain.
+G: Part of the southern campaign.
+V: Joshua 10:40
+L: person:Joshua; place:Lachish
+
+@@ place | Debir | ot | Joshua 10:38 "returned, and all Israel with him, to Debir"
+S: A hill city of Judah, also called Kirjath-sepher.
+P: debir
+B: Othniel took it and received Achsah, Caleb's daughter, as wife.
+V: Joshua 15:15-17; Judges 1:11-13
+G: Caleb's faith passed to the next generation.
+V: Judges 1:15
+L: person:Othniel|Caleb|Joshua
+
+@@ place | Libnah | ot | Joshua 10:29 "unto Libnah"
+S: A town of the Judean lowland, later a city of the priests.
+P: libnah
+B: Joshua took it; it revolted from Jehoram; Sennacherib warred against it.
+V: Joshua 10:30; Joshua 21:13; 2 Kings 8:22; 2 Kings 19:8
+U: Its site is debated.
+G: A small town that appears at several turns of the history.
+V: 2 Kings 23:31
+L: person:Joshua|Sennacherib
+
+@@ place | Hazor | ot | Joshua 11:10 "took Hazor"
+S: The chief city of northern Canaan, burned by Joshua.
+P: hazor
+B: Jabin led the northern kings; later another Jabin oppressed Israel; Solomon fortified the city.
+V: Joshua 11:11; Judges 4:2; 1 Kings 9:15; 2 Kings 15:29
+A: A very large mound with a burnt palace and gates of the monarchy period has been excavated.
+G: Head of those kingdoms, yet brought down.
+V: Joshua 11:10
+L: person:Joshua|Barak|Deborah|Solomon
+
+@@ place | Kedesh | ot | Joshua 20:7 "Kedesh in Galilee"
+N: Kedesh in Galilee
+S: A city of refuge in Naphtali and the home of Barak.
+P: kedesh
+B: It was appointed for the man who killed unawares; Barak gathered his army there.
+V: Joshua 21:32; Judges 4:6; Judges 4:10
+G: The city of refuge pictures the sinner's flight to safety.
+V: Hebrews 6:18
+L: person:Barak|Deborah; term:City of Refuge
+
+@@ place | Golan | ot | Joshua 20:8 "Golan in Bashan"
+S: A city of refuge east of Jordan, in Bashan.
+P: golan
+B: It belonged to Manasseh and was given to the Levites.
+V: Deuteronomy 4:43; Joshua 21:27
+U: The town's site is not certain; the Golan heights take their name from it.
+G: Refuge was set within reach on both sides of the river.
+V: Deuteronomy 4:42
+L: term:City of Refuge
+
+@@ place | Ramoth-gilead | ot | 1 Kings 22:3 "Ramoth in Gilead"
+S: A city of refuge east of Jordan, long fought over by Israel and Syria.
+P: ramothgilead
+K: Ramoth
+O: Ramoth
+B: Ahab died in battle for it; Jehu was anointed king there.
+V: Deuteronomy 4:43; 1 Kings 22:29; 1 Kings 22:34-37; 2 Kings 9:4-6
+G: Ahab went against the word of the prophet and fell.
+V: 1 Kings 22:28
+L: person:Ahab|Jehu|Micaiah; term:City of Refuge
+
+@@ place | Bezer | ot | Joshua 20:8 "they assigned Bezer in the wilderness"
+S: The city of refuge for Reuben, on the eastern plateau.
+P: bezer
+B: Moses set it apart, and it was later a Levite city.
+V: Deuteronomy 4:43; Joshua 21:36
+U: Its site is uncertain.
+G: Mercy was provided by law.
+V: Numbers 35:11
+L: term:City of Refuge
+
+@@ place | Shiloh | ot | Joshua 18:1 "assembled together at Shiloh"
+S: The place where the tabernacle stood in the days of the judges.
+P: shiloh
+B: The land was divided there; Hannah prayed there; Samuel was called there; the ark was taken and the place later made a warning.
+V: Joshua 19:51; 1 Samuel 1:3; 1 Samuel 3:21; 1 Samuel 4:3-4; Jeremiah 7:12
+A: Remains at Khirbet Seilun show occupation and destruction in the early Iron Age.
+G: God is not bound to a holy place when His people sin.
+V: Psalms 78:60
+L: person:Samuel|Eli|Hannah; term:Tabernacle
+
+@@ place | Mount Tabor | ot | Judges 4:6 "toward mount Tabor"
+S: The rounded hill of the plain of Jezreel from which Barak charged.
+P: tabor
+K: Tabor
+O: Tabor
+B: Ten thousand men went down from it; the psalmist names it with Hermon as rejoicing in God's name.
+V: Judges 4:14; Psalms 89:12; Jeremiah 46:18
+T: An old tradition makes it the mount of Transfiguration; the Gospels do not name the mountain.
+G: Creation praises its Maker.
+V: Psalms 89:12
+L: person:Barak|Deborah
+
+@@ place | Well of Harod | ot | Judges 7:1 "beside the well of Harod"
+S: The spring where Gideon's army was reduced to three hundred.
+P: harod
+B: Those who lapped were kept, the rest sent home.
+V: Judges 7:5-7
+G: God will not have man boast of saving himself.
+V: Judges 7:2
+L: person:Gideon
+
+@@ place | Hill of Moreh | ot | Judges 7:1 "by the hill of Moreh"
+S: The hill beside which the Midianites camped before Gideon.
+P: moreh
+B: The host of Midian lay north of Israel by it in the valley.
+V: Judges 6:33; Judges 7:8
+G: The great host fell to three hundred.
+V: Judges 7:22
+L: person:Gideon; place:Well of Harod
+
+@@ place | Gaza | ot acts | Judges 16:1 "Then went Samson to Gaza"
+S: A chief Philistine city on the coast road to Egypt.
+P: gaza
+B: Samson carried off its gates and died there; the prophets foretold its judgment; Philip met the Ethiopian on the way to it.
+V: Judges 16:3; Judges 16:21; Judges 16:30; Amos 1:6-7; Zephaniah 2:4; Acts 8:26
+G: The gospel went south along this road.
+V: Acts 8:35
+L: person:Samson|Philip (the evangelist)
+
+@@ place | Ashkelon | ot | Judges 14:19 "went down to Ashkelon"
+S: A Philistine sea port.
+P: ashkelon
+B: Samson slew thirty men there; David's lament names it; prophets spoke against it.
+V: 2 Samuel 1:20; Jeremiah 47:5; Zechariah 9:5
+A: Excavations show a large walled port city.
+G: Its end came as foretold.
+V: Zephaniah 2:4
+L: person:Samson
+
+@@ place | Ashdod | ot acts | 1 Samuel 5:1 "unto Ashdod"
+S: A Philistine city where Dagon fell before the ark; called Azotus in Acts.
+P: ashdod
+K: Azotus
+O: Ashdod
+B: The ark was brought to Dagon's house; Uzziah broke its wall; Sargon's general took it; Philip was found at Azotus.
+V: 1 Samuel 5:3-4; 2 Chronicles 26:6; Isaiah 20:1; Nehemiah 13:23; Acts 8:40
+G: No idol stands before the living God.
+V: 1 Samuel 5:4
+L: person:Uzziah|Philip (the evangelist); term:Idolatry
+
+@@ place | Gath | ot | 1 Samuel 17:4 "of Gath"
+S: The Philistine city of Goliath, where David later sought refuge.
+P: gath
+B: David feigned madness before its king and later lived under Achish; Hazael took it.
+V: 1 Samuel 21:12-13; 1 Samuel 27:2-4; 2 Kings 12:17; Micah 1:10
+A: Tell es-Safi, the usual site, shows a great city destroyed about the time of Hazael.
+G: David learned to trust God in a hard place.
+V: Psalms 56:3
+L: person:David|Goliath
+
+@@ place | Ekron | ot | 1 Samuel 5:10 "sent the ark of God to Ekron"
+S: The northern Philistine city, whose god Ahaziah sought.
+P: ekron
+B: The ark was sent there; Ahaziah inquired of Baal-zebub of Ekron.
+V: 2 Kings 1:2; 2 Kings 1:6
+A: An inscription naming its rulers and the city was found at Tel Miqne.
+G: Seeking other gods brought judgment.
+V: 2 Kings 1:16
+L: person:Ahaziah|Elijah
+
+@@ place | Beth-shemesh | ot | 1 Samuel 6:12 "to the way of Beth-shemesh"
+S: The town where the ark came back from the Philistines.
+P: bethshemesh
+F: Name meaning | "House of the sun" | h
+B: The reapers rejoiced, but many died for looking into the ark; Amaziah was taken there.
+V: 1 Samuel 6:13; 1 Samuel 6:19; 2 Kings 14:11-13
+G: Holy things must not be treated lightly.
+V: 1 Samuel 6:20
+L: person:Samuel|Amaziah; term:Ark of the Covenant
+
+@@ place | Kirjath-jearim | ot | 1 Samuel 7:1 "the men of Kirjath-jearim"
+S: The town where the ark rested for many years.
+P: kirjath
+F: Name meaning | "City of forests" | h
+B: David brought the ark up from there.
+V: 1 Samuel 7:2; 1 Chronicles 13:5-6; Jeremiah 26:20
+G: The ark waited there until David sought it.
+V: 1 Chronicles 13:3
+L: person:David; term:Ark of the Covenant
+
+@@ place | Zorah | ot | Judges 13:2 "a certain man of Zorah"
+S: The town of Samson's family.
+P: zorah
+B: Samson was born of Manoah there and buried near it.
+V: Judges 13:25; Judges 16:31
+G: God raised a deliverer from a Danite household.
+V: Judges 13:5
+L: person:Samson
+
+@@ place | Timnath | ot | Judges 14:1 "went down to Timnath"
+S: The Philistine town where Samson sought a wife.
+P: timnah
+B: Samson slew a lion on the way and later set a riddle at the feast.
+V: Judges 14:5-6; Judges 14:12
+G: God turned even a wilful choice to His purpose.
+V: Judges 14:4
+L: person:Samson
+
+@@ place | Gibeah | ot | 1 Samuel 10:26 "went home to Gibeah"
+S: Saul's home town and seat of rule, earlier the scene of a terrible sin.
+P: gibeah
+B: The crime at Gibeah led to war with Benjamin; Saul reigned from it.
+V: Judges 19:14; Judges 20:13; 1 Samuel 11:4; 1 Samuel 15:34
+G: When every man did what was right in his own eyes.
+V: Judges 21:25
+L: person:Saul (first king)
+
+@@ place | Ramah | ot | 1 Samuel 7:17 "his return was to Ramah"
+S: Samuel's home, where he was buried.
+P: ramah
+B: Samuel judged from there and built an altar; David fled to him there.
+V: 1 Samuel 1:19; 1 Samuel 8:4; 1 Samuel 19:18; 1 Samuel 25:1; Jeremiah 31:15
+U: Several towns are called Ramah, and Samuel's is not certainly placed.
+G: Jeremiah's weeping in Ramah is quoted at the slaughter in Bethlehem.
+V: Matthew 2:18
+L: person:Samuel|Hannah
+
+@@ place | Mizpah | ot | 1 Samuel 7:5 "Gather all Israel to Mizpeh"
+S: A gathering place of Israel in Benjamin.
+P: mizpah
+K: Mizpeh
+O: Mizpeh
+F: Name meaning | "Watchtower" | h
+B: Israel repented there under Samuel; Saul was chosen there; Gedaliah governed from it.
+V: 1 Samuel 7:6; 1 Samuel 10:17; Jeremiah 40:6; Jeremiah 41:1-2
+G: A place of confession and help.
+V: 1 Samuel 7:6
+L: person:Samuel|Saul (first king)
+
+@@ place | Eben-ezer | ot | 1 Samuel 7:12 "called the name of it Eben-ezer"
+S: The stone of help Samuel set up after God routed the Philistines.
+P: ebenezer
+F: Name meaning | "Stone of help" | s
+B: An earlier camp of this name saw the ark captured.
+V: 1 Samuel 4:1; 1 Samuel 5:1
+G: Hitherto hath the LORD helped us.
+V: 1 Samuel 7:12
+L: person:Samuel
+
+@@ place | Michmash | ot | 1 Samuel 13:23 "the passage of Michmash"
+S: The pass where Jonathan and his armourbearer routed a Philistine garrison.
+P: michmash
+B: The Philistines camped there; Jonathan climbed the crag; Isaiah names it in the Assyrian advance.
+V: 1 Samuel 13:5; 1 Samuel 14:4-6; 1 Samuel 14:13-15; Isaiah 10:28
+G: There is no restraint to the LORD to save by many or by few.
+V: 1 Samuel 14:6
+L: person:Jonathan|Saul (first king)
+
+@@ place | Valley of Elah | ot | 1 Samuel 17:2 "by the valley of Elah"
+S: The valley where David slew Goliath.
+P: elah
+B: The armies stood on two mountains with a valley between.
+V: 1 Samuel 17:3; 1 Samuel 17:19; 1 Samuel 21:9
+G: The battle is the LORD's.
+V: 1 Samuel 17:47
+L: person:David|Goliath
+
+@@ place | Adullam | ot | 1 Samuel 22:1 "to the cave Adullam"
+S: The cave where David gathered the distressed.
+P: adullam
+B: About four hundred came to him; three mighty men brought him water from Bethlehem.
+V: 1 Samuel 22:2; 2 Samuel 23:13-16
+G: A rejected king gathers those in need.
+V: 1 Samuel 22:2
+L: person:David
+
+@@ place | Keilah | ot | 1 Samuel 23:1 "fight against Keilah"
+S: A town David saved from the Philistines.
+P: keilah
+B: David asked the LORD, delivered the town and left when told its men would give him up.
+V: 1 Samuel 23:5; 1 Samuel 23:12-13; Nehemiah 3:17
+G: David sought counsel before each step.
+V: 1 Samuel 23:2
+L: person:David
+
+@@ place | Ziph | ot | 1 Samuel 23:14 "in the wilderness of Ziph"
+S: A town and wilderness south of Hebron where David hid.
+P: ziph
+B: Jonathan strengthened David there; the Ziphites betrayed him.
+V: 1 Samuel 23:15-16; 1 Samuel 23:19; 1 Samuel 26:2
+G: A friend strengthened his hand in God.
+V: 1 Samuel 23:16
+L: person:David|Jonathan
+
+@@ place | En-gedi | ot | 1 Samuel 24:1 "the wilderness of En-gedi"
+S: The oasis by the Dead Sea where David spared Saul.
+P: engedi
+F: Name meaning | "Spring of the kid" | h
+B: David cut off Saul's skirt in a cave but would not harm the LORD's anointed.
+V: 1 Samuel 23:29; 1 Samuel 24:4-6; 2 Chronicles 20:2; Song of Solomon 1:14; Ezekiel 47:10
+G: David would not take the kingdom by his own hand.
+V: 1 Samuel 24:12
+L: person:David|Saul (first king)
+
+@@ place | Ziklag | ot | 1 Samuel 27:6 "Then Achish gave him Ziklag"
+S: The town given to David by the Philistine king.
+P: ziklag
+B: Amalekites burned it; David recovered all; he heard there of Saul's death.
+V: 1 Samuel 30:1-2; 1 Samuel 30:18; 2 Samuel 1:1
+U: Its site is debated.
+G: David encouraged himself in the LORD his God.
+V: 1 Samuel 30:6
+L: person:David
+
+@@ place | Shunem | ot | 1 Samuel 28:4 "pitched in Shunem"
+S: The town of the woman who lodged Elisha.
+P: shunem
+B: The Philistines camped there before Saul's last battle; Elisha raised the woman's son.
+V: 1 Kings 1:3; 2 Kings 4:8; 2 Kings 4:32-37
+G: Kindness to God's servant was rewarded.
+V: 2 Kings 4:16
+L: person:Elisha|Saul (first king)
+
+@@ place | En-dor | ot | 1 Samuel 28:7 "at Endor"
+K: Endor
+S: The place where Saul sought a woman with a familiar spirit.
+P: endor
+B: Saul, forsaken, turned to what God had forbidden and heard his doom.
+V: 1 Samuel 28:11-19; Deuteronomy 18:10-12
+G: God forbids seeking the dead.
+V: Isaiah 8:19
+L: person:Saul (first king)|Samuel
+
+@@ place | Mount Gilboa | ot | 1 Samuel 31:1 "fell down slain in mount Gilboa"
+S: The mountain where Saul and Jonathan died.
+P: gilboa
+K: Gilboa
+O: Gilboa
+B: Israel fled before the Philistines; David lamented over the mountain.
+V: 1 Samuel 31:8; 2 Samuel 1:21; 1 Chronicles 10:1
+G: How are the mighty fallen.
+V: 2 Samuel 1:25
+L: person:Saul (first king)|Jonathan|David
+
+@@ place | Beth-shan | ot | 1 Samuel 31:10 "to the wall of Beth-shan"
+S: The fortress town on whose wall the Philistines fastened Saul's body.
+P: bethshan
+B: Men of Jabesh took the bodies down by night.
+V: Joshua 17:11; 1 Samuel 31:12; 2 Samuel 21:12
+A: The high mound shows Egyptian and later occupation.
+G: Gratitude moved brave men to give honour.
+V: 2 Samuel 2:5
+L: person:Saul (first king)
+
+@@ place | Jabesh-gilead | ot | 1 Samuel 11:1 "encamped against Jabesh-gilead"
+S: The town east of Jordan that Saul delivered and that later honoured him.
+P: jabesh
+B: Saul saved it from Nahash; its men buried him.
+V: 1 Samuel 11:9-11; 1 Samuel 31:11-13; 2 Samuel 2:4
+G: Kindness remembered.
+V: 2 Samuel 2:5
+L: person:Saul (first king)
+
+@@ place | Jezreel | ot | 1 Kings 21:1 "which was in Jezreel"
+S: The town with Ahab's palace, beside Naboth's vineyard.
+P: jezreel
+F: Name meaning | "God will sow" | h
+B: Naboth was killed; Jezebel died there; Hosea gave the name to his son as a sign.
+V: 1 Kings 21:23; 2 Kings 9:30-33; Hosea 1:4; 1 Samuel 29:1
+G: The word of the LORD by Elijah was fulfilled.
+V: 2 Kings 9:36
+L: person:Ahab|Jezebel|Naboth|Jehu|Elijah
+
+@@ place | Dan | ot | Judges 18:29 "called the name of the city Dan"
+S: The northernmost town of Israel, formerly Laish.
+P: dan
+K: Laish
+B: Danites took it; Jeroboam set a golden calf there.
+V: Genesis 14:14; Judges 18:30; 1 Kings 12:29-30; 1 Kings 15:20
+A: A stone found there in 1993 names the house of David.
+G: From Dan to Beersheba meant the whole land.
+V: 2 Samuel 24:2
+L: person:Jeroboam|David; term:Idolatry
+
+@@ place | Joppa | ot acts | Jonah 1:3 "went down to Joppa"
+S: The ancient port of the land, where Jonah fled and where Peter saw a vision.
+P: joppa
+K: Japho
+B: Timber for both temples came by it; Peter raised Tabitha and received the vision of the sheet there.
+V: 2 Chronicles 2:16; Ezra 3:7; Acts 9:36-42; Acts 10:9-16
+G: God sent His messengers from here to the Gentiles.
+V: Acts 10:34-35
+L: person:Jonah|Peter|Dorcas; term:Gentiles
+
+@@ place | Lachish | ot | 2 Kings 18:14 "to the king of Assyria to Lachish"
+S: A great fortified city of Judah, besieged by Sennacherib.
+P: lachish
+B: Joshua took it; Amaziah was slain there; Hezekiah sent tribute there; it was among the last to fall to Babylon.
+V: Joshua 10:32; 2 Kings 14:19; 2 Kings 18:17; Jeremiah 34:7
+A: Assyrian reliefs of the siege from Nineveh and letters written in the last days of Judah have been found.
+G: Stones and letters agree with the Bible's account of these sieges.
+V: 2 Kings 19:8
+L: person:Hezekiah|Sennacherib|Amaziah
+
+@@ place | Sidon | ot nt | Genesis 10:19 "from Sidon"
+S: The ancient Phoenician city north of Tyre.
+P: sidon
+K: Zidon
+O: Sidon
+B: Named for Canaan's firstborn; Jezebel came of a Sidonian king; Jesus passed through its coasts; Paul touched there.
+V: Genesis 10:15; 1 Kings 16:31; Matthew 15:21; Luke 10:13-14; Acts 27:3
+G: It will rise in judgment more lightly than cities that saw Christ's works.
+V: Luke 10:14
+L: person:Jezebel|Jesus|Paul; place:Tyre
+
+@@ place | Zarephath | ot nt | 1 Kings 17:9 "get thee to Zarephath"
+S: The town near Sidon where a widow fed Elijah.
+P: zarephath
+K: Sarepta
+B: Her meal and oil did not fail, and her son was raised.
+V: 1 Kings 17:14-16; 1 Kings 17:22; Luke 4:26
+G: Christ cited it to show God's grace to a Gentile.
+V: Luke 4:25-26
+L: person:Elijah
+
+@@ place | Brook Cherith | ot | 1 Kings 17:3 "hide thyself by the brook Cherith"
+S: The stream where ravens fed Elijah.
+P: cherith
+K: Cherith
+O: Cherith
+B: Elijah drank of the brook until it dried.
+V: 1 Kings 17:4-7
+U: The stream has not been identified with certainty.
+G: God supplies His servant in famine.
+V: 1 Kings 17:6
+L: person:Elijah
+
+@@ place | Abel-meholah | ot | 1 Kings 19:16 "Elisha the son of Shaphat of Abel-meholah"
+S: The home of Elisha.
+P: abelmeholah
+B: Elijah cast his mantle on Elisha as he ploughed.
+V: Judges 7:22; 1 Kings 4:12; 1 Kings 19:19
+U: Its site in the Jordan valley is not certain.
+G: God calls from daily work.
+V: 1 Kings 19:21
+L: person:Elisha|Elijah
+
+@@ place | Tirzah | ot | 1 Kings 15:33 "over all Israel in Tirzah"
+S: A capital of the northern kingdom before Samaria.
+P: tirzah
+B: Baasha, Elah and Zimri ruled there; Omri moved the capital.
+V: 1 Kings 14:17; 1 Kings 16:8; 1 Kings 16:17-18; Joshua 12:24
+G: Its story is one of plots and short reigns.
+V: 1 Kings 16:15
+L: person:Baasha|Omri|Zimri
+
+@@ place | Rabbah of Ammon | ot ancient | 2 Samuel 12:26 "against Rabbah of the children of Ammon"
+S: The chief city of the Ammonites, now Amman in Jordan.
+P: rabbah
+K: Rabbah
+O: Rabbah
+B: Uriah died in its siege; prophets foretold its desolation.
+V: 2 Samuel 11:1; 2 Samuel 11:16-17; Jeremiah 49:2; Ezekiel 25:5
+G: David's sin was done while this siege went on.
+V: 2 Samuel 11:1
+L: person:David|Uriah|Joab
+
+@@ place | Zobah | ot ancient | 2 Samuel 8:3 "king of Zobah"
+S: A Syrian kingdom defeated by David.
+P: zobah
+B: Saul and David fought its kings; David took much brass from it.
+V: 1 Samuel 14:47; 2 Samuel 8:5-8; 1 Kings 11:23
+U: Its exact bounds are not known.
+G: David dedicated the spoil to the LORD.
+V: 2 Samuel 8:11
+L: person:David
+
+@@ place | Sheba | ot ancient | 1 Kings 10:1 "when the queen of Sheba heard"
+S: A far trading land whose queen came to hear Solomon.
+P: sheba
+F: Today | Usually placed in southern Arabia, around Yemen | h
+B: The queen tested Solomon with hard questions and gave great gifts; Christ cited her.
+V: 1 Kings 10:6-10; Psalms 72:10; Isaiah 60:6; Matthew 12:42
+G: She came from far to hear wisdom; a greater than Solomon is here.
+V: Luke 11:31
+L: person:Solomon
+
+@@ place | Elath | ot | 2 Kings 14:22 "He built Elath"
+S: A port at the head of the Gulf of Aqaba.
+P: elath
+K: Eloth
+B: Israel passed by it; Uzziah recovered it; Syria later took it.
+V: Deuteronomy 2:8; 1 Kings 9:26; 2 Kings 16:6
+G: Judah's gate to the southern seas.
+V: 2 Chronicles 26:2
+L: person:Uzziah|Solomon; place:Ezion-geber
+
+@@ place | Kir-haraseth | ot ancient | 2 Kings 3:25 "in Kir-haraseth"
+S: A stronghold of Moab besieged by Israel, Judah and Edom.
+P: kirhareseth
+K: Kir-hareseth
+B: The king of Moab offered his son on the wall; Isaiah mourns for the city.
+V: 2 Kings 3:26-27; Isaiah 16:7; Isaiah 16:11
+G: The horror of heathen sacrifice.
+V: 2 Kings 3:27
+L: person:Mesha|Elisha|Jehoshaphat; place:Moab
+
+@@ place | Tekoa | ot | Amos 1:1 "among the herdmen of Tekoa"
+S: The home of the prophet Amos.
+P: tekoa
+B: Joab fetched a wise woman from there; Jehoshaphat's victory was in its wilderness.
+V: 2 Samuel 14:2; 2 Chronicles 20:20; Jeremiah 6:1
+G: God took a herdman to speak to a kingdom.
+V: Amos 7:14-15
+L: person:Amos|Jehoshaphat
+
+@@ place | Anathoth | ot | Jeremiah 1:1 "the priests that were in Anathoth"
+S: The priestly town where Jeremiah was born.
+P: anathoth
+B: Abiathar was sent there; its men sought Jeremiah's life; he bought a field there as a pledge of return.
+V: Joshua 21:18; 1 Kings 2:26; Jeremiah 11:21; Jeremiah 32:9
+G: A field bought in siege was a sign of hope.
+V: Jeremiah 32:15
+L: person:Jeremiah|Abiathar
+
+@@ place | Moresheth-gath | ot | Micah 1:14 "presents to Moresheth-gath"
+S: A town of the lowland, the home of the prophet Micah.
+P: moresheth
+B: Micah is called the Morasthite; elders recalled his words in Jeremiah's day.
+V: Micah 1:1; Jeremiah 26:18
+G: His words saved another prophet's life a century later.
+V: Jeremiah 26:19
+L: person:Micah|Jeremiah
+
+@@ place | Gath-hepher | ot | 2 Kings 14:25 "which was of Gath-hepher"
+S: The Galilean town of the prophet Jonah.
+P: gathhepher
+B: Jonah the son of Amittai foretold the restoring of Israel's border.
+V: Joshua 19:13
+G: A prophet did come out of Galilee.
+V: John 7:52
+L: person:Jonah
+
+@@ place | Selah | ot ancient | 2 Kings 14:7 "took Selah by war"
+S: A rock stronghold of Edom.
+P: sela
+K: Sela
+F: Name meaning | "Rock" | h
+B: Amaziah took it and called it Joktheel; Isaiah speaks of it.
+V: Isaiah 16:1; Isaiah 42:11; Obadiah 1:3
+U: Some identify it with Petra and others with a height farther north.
+G: Pride in a secure dwelling is brought down.
+V: Obadiah 1:4
+L: person:Amaziah

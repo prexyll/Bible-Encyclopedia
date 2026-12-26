@@ -885,3 +885,72 @@ Tel-abib|Ezekiel 3:16-17
 Carchemish|2 Kings 24:7
 Tahpanhes|Ezekiel 30:18
 Tahpanhes|Jeremiah 42:19
+Adam|Joshua 3:17
+Ai|Joshua 8:19
+Ai|Joshua 7:11-12
+Gibeon|Joshua 9:27
+Gibeon|2 Samuel 21:6
+Gibeon|Joshua 9:19
+Beth-horon|Joshua 10:14
+Makkedah|Joshua 10:25
+Eglon|Joshua 10:35
+Eglon|Joshua 10:40
+Debir|Judges 1:15
+Libnah|Joshua 10:30
+Kedesh|Hebrews 6:18
+Golan|Deuteronomy 4:42
+Ramoth-gilead|1 Kings 22:34-37
+Ramoth-gilead|1 Kings 22:28
+Bezer|Numbers 35:11
+Well of Harod|Judges 7:5-7
+Well of Harod|Judges 7:2
+Hill of Moreh|Judges 6:33
+Hill of Moreh|Judges 7:8
+Hill of Moreh|Judges 7:22
+Gaza|Judges 16:3
+Gaza|Judges 16:30
+Gaza|Acts 8:35
+Ashkelon|2 Samuel 1:20
+Ashdod|1 Samuel 5:4
+Gath|Psalms 56:3
+Kirjath-jearim|1 Chronicles 13:3
+Zorah|Judges 13:5
+Timnath|Judges 14:12
+Timnath|Judges 14:4
+Gibeah|Judges 21:25
+Ramah|Matthew 2:18
+Michmash|1 Samuel 14:13-15
+Michmash|1 Samuel 14:6
+Valley of Elah|1 Samuel 17:3
+Valley of Elah|1 Samuel 17:47
+Adullam|1 Samuel 22:2
+Ziph|1 Samuel 23:16
+Ziklag|1 Samuel 30:18
+Ziklag|1 Samuel 30:6
+Shunem|1 Kings 1:3
+Shunem|2 Kings 4:32-37
+Shunem|2 Kings 4:16
+Mount Gilboa|2 Samuel 1:25
+Beth-shan|2 Samuel 2:5
+Joppa|Acts 10:9-16
+Joppa|Acts 10:34-35
+Zarephath|1 Kings 17:14-16
+Zarephath|1 Kings 17:22
+Brook Cherith|1 Kings 17:6
+Abel-meholah|1 Kings 19:19
+Abel-meholah|1 Kings 19:21
+Rabbah of Ammon|2 Samuel 11:16-17
+Zobah|2 Samuel 8:11
+Sheba|Matthew 12:42
+Sheba|Luke 11:31
+Kir-haraseth|2 Kings 3:26-27
+Kir-haraseth|2 Kings 3:27
+Tekoa|Amos 7:14-15
+Anathoth|Jeremiah 32:15
+Moresheth-gath|Micah 1:1
+Moresheth-gath|Jeremiah 26:18
+Moresheth-gath|Jeremiah 26:19
+Gath-hepher|John 7:52
+Selah|Isaiah 42:11
+Selah|Obadiah 1:3
+Selah|Obadiah 1:4
