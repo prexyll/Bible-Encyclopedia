@@ -12,7 +12,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function launch({ width = 1366, height = 768 } = {}) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-cdp-'));
-  const child = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--disable-popup-blocking', `--window-size=${width},${height}`, 'about:blank'], { stdio: 'ignore' });
+  const child = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--disable-popup-blocking',
+    // A desktop computer has a mouse; headless Chrome on Linux reports none, which hides Teaching Mode.
+    '--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2', `--window-size=${width},${height}`, 'about:blank'], { stdio: 'ignore' });
   const portFile = path.join(profile, 'DevToolsActivePort');
   let lines;
   for (let i = 0; i < 100; i++) { if (fs.existsSync(portFile)) { lines = fs.readFileSync(portFile, 'utf8').split('\n'); if (lines[1]) break; } await sleep(100); }

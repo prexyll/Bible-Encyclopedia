@@ -11,7 +11,8 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
   const fits=async what=>assert.ok(await page.evaluate(()=>{const v=document.querySelector('#view');return v.scrollWidth<=v.clientWidth+1;}),what+' is too wide on '+name);
   await page.goto(base+'#/study');assert.equal(await page.locator('#view a[href*="comparative"]').count(),1);await fits('Study');await page.screenshot({path:`${output}/${name}-menu.png`,fullPage:true});
   await page.locator('#view a[href="#/study/lesson"]').click();await page.locator('#lesson-notes li').nth(7).waitFor();
-  assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'not repeated in Lessons');assert.equal(await page.locator('#ll li a[href^="#/study/lesson/"]:not([href*="bible-notes"])').count(),129,'every Bible lesson stays');
+  assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'not repeated in Lessons');// Numbered Bible lessons only: the page also lists discipleship, topic and related studies, which keep growing.
+  assert.equal(await page.locator('#ll li a[href^="#/study/lesson/"]').evaluateAll(a=>new Set(a.map(x=>x.getAttribute('href')).filter(h=>/^#\/study\/lesson\/\d+$/.test(h))).size),129,'every Bible lesson stays');
   await fits('Lessons');await page.screenshot({path:`${output}/${name}-lessons.png`});
   await page.locator('.lesson-back a').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
   assert.match(await page.locator('.lesson-back').innerText(),/Back to Study/);
@@ -49,7 +50,7 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
   await page.locator('[data-r="nt"]').click();await page.locator('#cmp-found').waitFor();assert.equal(await page.locator('#cmp-found').count(),1);
   await page.goto(base+'#/study/lesson/five-things-to-know-to-be-saved');await page.locator('#three-requirements').waitFor();
   await page.waitForFunction(()=>[...document.querySelectorAll('#view [data-verse]')].every(x=>x.textContent.trim()));
-  assert.deepEqual((await page.locator('#view h2').allTextContents()),['1. Sin',"God's Three Requirements for Heaven",'2. Death','3. Judgment','4. Hell','5. Heaven','6. How to Respond to the Gospel']);
+  assert.deepEqual((await page.locator('#view h2').allTextContents()).filter(h=>h!=='Drawings'&&h!=='Related in the encyclopedia'),['1. Sin','Three Requirements of God','2. Death','3. Judgment','4. Hell','5. Heaven','6. How to Respond to the Gospel']);
   await page.locator('#three-requirements').scrollIntoViewIfNeeded();await page.screenshot({path:`${output}/${name}-gospel.png`});
   let slides=0;
   if(!mobile){

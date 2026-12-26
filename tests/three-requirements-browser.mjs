@@ -52,7 +52,9 @@ try {
   await page.locator('#three-requirements').scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${output}/three-short.png` });
   await page.getByRole('link', { name: /Complete lesson: Three Standards of God/ }).click();
-  await page.waitForFunction(h => location.hash === h, LESSON); await filled(page);
+  await page.waitForFunction(h => location.hash === h, LESSON);
+  // The address changes before the lesson has replaced the short section: wait for the lesson itself.
+  await page.waitForFunction(t => document.querySelector('#view h2')?.textContent === t, THREE[0][0]); await filled(page);
   assert.deepEqual(await page.locator('#view h2').allTextContents(), THREE.map(t => t[0]));
   assert.equal(await page.locator('#view h3').count(), 12);
   await fits(page, 'complete lesson'); await page.screenshot({ path: `${output}/three-lesson.png` });
