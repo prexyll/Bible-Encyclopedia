@@ -689,3 +689,38 @@ Agabus|Deuteronomy 18:22
 Epaphroditus|Philippians 2:26-30
 Epaphroditus|Philippians 2:29
 Tychicus|1 Corinthians 4:2
+Papias|Revelation 20:6
+Ulfilas|Romans 10:17
+Ulfilas|John 1:1
+Patrick|Romans 12:21
+Patrick|Romans 1:16
+Boniface|2 Timothy 3:12
+Boniface|1 Corinthians 3:12-13
+Ulrich Zwingli|1 Corinthians 11:24-25
+Ulrich Zwingli|Acts 8:36-37
+John Calvin|1 Timothy 2:4
+John Calvin|2 Peter 3:9
+John Knox|Acts 4:29
+Menno Simons|1 Corinthians 3:11
+Menno Simons|John 1:14
+Menno Simons|Hebrews 2:14
+John Bunyan|Hebrews 11:13-16
+Jonathan Edwards|1 John 2:3
+Jonathan Edwards|Matthew 24:12
+George Whitefield|John 3:7
+David Brainerd|2 Corinthians 12:9
+Andrew Fuller|Acts 17:30
+John Gill|Mark 16:15
+Isaac Backus|Matthew 22:21
+John Leland|Galatians 5:13
+Shubal Stearns|1 Thessalonians 1:8
+Adoniram Judson|2 Timothy 2:10
+Ann Judson|Mark 8:35
+Luther Rice|Romans 10:15
+David Livingstone|John 10:16
+Hudson Taylor|Matthew 6:33
+George Muller|Philippians 4:19
+Lottie Moon|2 Corinthians 12:15
+John Nelson Darby|1 Thessalonians 4:16-17
+Clarence Larkin|Habakkuk 2:2
+Clarence Larkin|2 Timothy 3:16

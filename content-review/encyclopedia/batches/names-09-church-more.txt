@@ -1,0 +1,305 @@
+# Further people of church history, missions and Baptist history
+
+@@ person | Papias | church | -
+S: An early church writer at Hierapolis who collected sayings from those who had known the apostles.
+F: Period | About AD 60 to 130 | u
+F: Identity | Overseer at Hierapolis | h
+Y: His five books on the sayings of the Lord survive only in quotations. He reported that Mark wrote down Peter's preaching and that Matthew composed in the Hebrew tongue, and he expected a kingdom on earth.
+R: His reports are early testimony, not Scripture, and Eusebius judged some of them fanciful.
+G: He is a witness to how the Gospels were received and to early premillennial hope.
+V: Revelation 20:6
+L: person:Polycarp|Eusebius|John; place:Hierapolis; term:Premillennialism, Canon
+
+@@ person | Ulfilas | church bible martyr | -
+K: Wulfila
+S: The missionary to the Goths who made an alphabet and put the Bible into their language.
+F: Born | About 311 | u
+F: Died | About 383 | u
+F: Identity | Bishop, missionary and translator | h
+Y: He laboured among the Goths for about forty years. Much of his Gothic New Testament survives, notably in the Silver Codex at Uppsala.
+R: He held a form of Arian teaching, which the Goths received through him.
+V: John 1:1
+G: His is one of the earliest examples of missions giving a people the written word.
+V: Romans 10:17
+L: place:Roman Empire; term:Translation, Arianism
+
+@@ person | Patrick | church martyr | -
+S: A Briton once enslaved in Ireland who returned as a missionary to its people.
+F: Born | Late fourth or early fifth century, in Britain | u
+F: Died | Fifth century | u
+F: Identity | Missionary bishop | h
+Y: His own Confession tells how he was carried off at sixteen, turned to God while herding, escaped and later went back to preach and baptize.
+R: Many later stories, such as driving out snakes, are legend. His own writings are full of Scripture and say nothing of the pope sending him.
+V: Romans 1:16
+G: He returned good for evil to the people who had enslaved him.
+V: Romans 12:21
+L: term:Great Commission
+
+@@ person | Boniface | church martyr | -
+S: The English missionary who worked among the German peoples under the pope's authority and was killed in Frisia.
+F: Born | About 675 | u
+F: Died | 754 | h
+F: Identity | Monk, missionary and archbishop | h
+Y: He felled a sacred oak in Hesse, organised churches under Rome and died when his camp was attacked.
+R: He spread both the name of Christ and the authority of the papacy.
+V: 1 Corinthians 3:12-13
+G: His death shows the dangers missionaries faced.
+V: 2 Timothy 3:12
+L: person:Stephen II|Pepin; term:Roman Catholicism
+
+@@ person | Ulrich Zwingli | church | -
+S: The reformer of Zurich who preached through the New Testament and broke with Rome.
+F: Born | 1484 | h
+F: Died | 1531, in battle at Kappel | h
+F: Identity | Pastor and reformer | h
+Y: From 1519 he expounded Matthew verse by verse. He rejected the mass and images and held the supper to be a memorial.
+R: He defended infant baptism and approved the drowning of Anabaptists.
+V: Acts 8:36-37
+G: His view of the supper as remembrance is close to that of Baptists.
+V: 1 Corinthians 11:24-25
+L: person:Felix Manz|Conrad Grebel|Martin Luther; place:Zurich; term:Lord’s Supper, Believer’s Baptism
+
+@@ person | John Calvin | church | -
+S: The French reformer of Geneva whose Institutes and commentaries shaped the Reformed churches.
+F: Born | 1509, at Noyon | h
+F: Died | 1564, at Geneva | h
+F: Identity | Pastor, teacher and writer | h
+Y: He fled France, settled at Geneva, organised its church and wrote on nearly all the Bible.
+R: He taught infant baptism, a union of church and magistrate and a strict doctrine of predestination, and consented to the burning of Servetus.
+V: 1 Timothy 2:4; 2 Peter 3:9
+G: His careful exposition influenced many, including English Puritans and some Baptists.
+L: person:Martin Luther|Theodore Beza|John Knox; place:Geneva; term:Calvinism, Predestination, Election
+
+@@ person | John Knox | church | -
+S: The preacher of the Reformation in Scotland.
+F: Born | About 1514 | u
+F: Died | 1572, at Edinburgh | h
+F: Identity | Priest turned preacher and reformer | h
+Y: He rowed as a galley slave, preached in England and Geneva and returned to lead Scotland from Rome to a Reformed church.
+G: His boldness before rulers is remembered.
+V: Acts 4:29
+L: person:John Calvin|Mary I; place:Geneva; term:Preaching
+
+@@ person | Menno Simons | church baptist martyr | -
+S: A Dutch priest who became the chief teacher of the peaceable Anabaptists, later called Mennonites.
+F: Born | 1496, in Friesland | h
+F: Died | 1561 | h
+F: Identity | Former priest and elder | h
+Y: Moved by the death of a man executed for rebaptism and by study of Scripture, he left Rome in 1536 and gathered scattered believers under constant danger.
+R: He taught believers' baptism and non-resistance; his view of Christ's flesh was peculiar and is not held by Baptists.
+V: John 1:14; Hebrews 2:14
+G: His motto was that no one can lay another foundation than Christ.
+V: 1 Corinthians 3:11
+L: person:Felix Manz|John Smyth; term:Believer’s Baptism, Persecution
+
+@@ person | John Bunyan | church baptist | -
+S: A tinker of Bedford who was imprisoned for preaching and wrote The Pilgrim's Progress.
+F: Born | 1628, at Elstow | h
+F: Died | 1688, in London | h
+F: Identity | Preacher, pastor and writer | h
+Y: Converted after long struggle, he preached without licence and spent about twelve years in Bedford jail, where much of his writing was done.
+R: He admitted to fellowship some not baptized as believers, and disputed with other Baptists on it.
+G: His allegory of the Christian life has been read in many languages.
+V: Hebrews 11:13-16
+L: person:William Kiffin|Charles II; place:England; term:Grace, Perseverance and Preservation
+
+@@ person | Jonathan Edwards | church | -
+S: The New England preacher and thinker of the Great Awakening.
+F: Born | 1703 | h
+F: Died | 1758 | h
+F: Identity | Congregational pastor, missionary and college president | h
+Y: His church at Northampton saw revival; he later served the Indians at Stockbridge and wrote on religious affections.
+R: He held infant baptism and a postmillennial hope.
+V: Matthew 24:12
+G: He taught that true religion is seen in changed affections and life.
+V: 1 John 2:3
+L: person:George Whitefield|David Brainerd|Isaac Backus; term:Revival, Conviction
+
+@@ person | George Whitefield | church | -
+S: The English evangelist who preached to vast crowds in Britain and America.
+F: Born | 1714, at Gloucester | h
+F: Died | 1770, at Newburyport | h
+F: Identity | Church of England minister and travelling preacher | h
+Y: He preached in the open air thousands of times and crossed the Atlantic often; his theme was the new birth.
+G: His preaching stirred many who later became Baptists.
+V: John 3:7
+L: person:John Wesley|Jonathan Edwards|Shubal Stearns; place:England; term:New Birth, Evangelism
+
+@@ person | David Brainerd | church martyr | -
+S: A young missionary to the Indians of New England and the middle colonies whose diary stirred many to missions.
+F: Born | 1718 | h
+F: Died | 1747, of tuberculosis | h
+F: Identity | Missionary | h
+Y: He laboured in weakness and prayer and saw an awakening among the Delaware. Edwards published his life.
+G: William Carey and others read it and went.
+V: 2 Corinthians 12:9
+L: person:Jonathan Edwards|William Carey; term:Prayer, Great Commission
+
+@@ person | Andrew Fuller | church baptist | -
+S: The English Baptist pastor whose writing answered hyper-Calvinism and who led the missionary society.
+F: Born | 1754 | h
+F: Died | 1815 | h
+F: Identity | Pastor at Kettering and writer | h
+Y: His book The Gospel Worthy of All Acceptation urged that all who hear are bound to believe. He served as secretary of the society that sent Carey.
+G: He held the ropes at home for those abroad.
+V: Acts 17:30
+L: person:William Carey|John Gill; place:England; term:Evangelism, Great Commission
+
+@@ person | John Gill | church baptist bible | -
+S: A learned London Baptist pastor who wrote an exposition of the whole Bible.
+F: Born | 1697, at Kettering | h
+F: Died | 1771 | h
+F: Identity | Pastor and Hebrew scholar | h
+Y: He pastored in Southwark for over fifty years in the line later led by Spurgeon.
+R: His high Calvinism made him hesitate over offering the gospel to all; the Scripture commands it.
+V: Mark 16:15
+G: His commentary is still consulted.
+L: person:Charles Spurgeon|Andrew Fuller; place:London; term:Exposition, Predestination
+
+@@ person | Isaac Backus | church baptist | -
+S: The New England Baptist who pleaded for religious liberty and wrote Baptist history.
+F: Born | 1724 | h
+F: Died | 1806 | h
+F: Identity | Pastor, historian and advocate | h
+Y: Converted in the Awakening, he became a Baptist, opposed church taxes and spoke for liberty before the leaders of the new nation.
+G: He argued that the church and the state have separate charges.
+V: Matthew 22:21
+L: person:John Leland|Jonathan Edwards; term:Religious Liberty
+
+@@ person | John Leland | church baptist | -
+S: A Baptist preacher of Virginia and Massachusetts who worked for freedom of religion.
+F: Born | 1754 | h
+F: Died | 1841 | h
+F: Identity | Travelling preacher | h
+Y: He preached widely and pressed for a guarantee of liberty of conscience; he corresponded with James Madison on it.
+G: His labour was one influence toward the First Amendment.
+V: Galatians 5:13
+L: person:Isaac Backus; term:Religious Liberty
+
+@@ person | Shubal Stearns | church baptist | -
+S: The preacher whose church at Sandy Creek, North Carolina, began a wide Baptist growth in the South.
+F: Born | 1706, in Boston | h
+F: Died | 1771 | h
+F: Identity | Separate Baptist pastor | h
+Y: He came to Sandy Creek in 1755 with a small band; the church grew rapidly and sent out preachers and new churches.
+G: His work shows how a small church may multiply.
+V: 1 Thessalonians 1:8
+L: person:George Whitefield; term:Local Church, Revival
+
+@@ person | Adoniram Judson | church baptist martyr bible | -
+S: The first great American Baptist missionary, who laboured in Burma and translated the Bible into Burmese.
+F: Born | 1788, in Massachusetts | h
+F: Died | 1850, at sea | h
+F: Family | Married Ann Hasseltine; later Sarah Boardman and Emily Chubbuck | h
+F: Identity | Missionary and translator | h
+Y: On the voyage to India he studied baptism and became a Baptist. He waited six years for the first convert, suffered a cruel imprisonment and finished the Burmese Bible.
+G: His endurance opened a lasting work.
+V: 2 Timothy 2:10
+L: person:Ann Judson|Luther Rice|William Carey; place:India; term:Translation, Great Commission
+
+@@ person | Ann Judson | church baptist martyr | -
+S: Missionary wife who sustained her husband in prison and served the women of Burma.
+F: Born | 1789 | h
+F: Died | 1826, in Burma | h
+F: Identity | Missionary, teacher and translator | h
+Y: While Adoniram was imprisoned she went daily to plead for him and carried food, and wrote accounts that stirred believers at home.
+G: Her life was given for the gospel in a foreign land.
+V: Mark 8:35
+L: person:Adoniram Judson; term:Great Commission
+
+@@ person | Luther Rice | church baptist | -
+S: A missionary volunteer who returned home to rally American Baptists for missions.
+F: Born | 1783 | h
+F: Died | 1836 | h
+F: Identity | Preacher and organiser | h
+Y: Sailing to India he too became a Baptist, came back to raise support and helped to form a national missionary convention in 1814.
+G: He served the work by stirring those who send.
+V: Romans 10:15
+L: person:Adoniram Judson; term:Great Commission
+
+@@ person | David Livingstone | church martyr | -
+S: The Scottish missionary and explorer of Africa who fought the slave trade.
+F: Born | 1813 | h
+F: Died | 1873, in what is now Zambia | h
+F: Identity | Physician, missionary and explorer | h
+Y: He crossed much of southern and central Africa, opening it to knowledge at home and exposing the traffic in slaves.
+G: He opened roads that others used to preach.
+V: John 10:16
+L: term:Great Commission
+
+@@ person | Hudson Taylor | church martyr | -
+S: The founder of the China Inland Mission.
+F: Born | 1832, in Yorkshire | h
+F: Died | 1905, in China | h
+F: Identity | Missionary | h
+Y: He went to China in 1854, adopted Chinese dress and in 1865 formed a mission that looked to God for its support and went to the inland provinces.
+G: His trust in God's provision has been a pattern to many.
+V: Matthew 6:33
+L: person:George Muller; place:China; term:Faith, Great Commission
+
+@@ person | George Muller | church | -
+S: A German-born pastor at Bristol who cared for thousands of orphans by prayer.
+F: Born | 1805 | h
+F: Died | 1898 | h
+F: Identity | Pastor and founder of orphan homes | h
+Y: He asked no one for money and recorded answers to prayer over many years.
+G: His life is a witness that God hears.
+V: Philippians 4:19
+L: person:Hudson Taylor|Charles Spurgeon; place:England; term:Prayer, Faith
+
+@@ person | Lottie Moon | church baptist martyr | -
+S: A Southern Baptist missionary in China for almost forty years.
+F: Born | 1840, in Virginia | h
+F: Died | 1912 | h
+F: Identity | Teacher and missionary | h
+Y: She served in Shandong, pleaded in letters for more workers and gave away her food in famine. A yearly missions offering bears her name.
+G: She spent herself for those she served.
+V: 2 Corinthians 12:15
+L: place:China; term:Great Commission
+
+@@ person | D. L. Moody | church | -
+S: The American evangelist who preached to great numbers on two continents.
+F: Born | 1837 | h
+F: Died | 1899 | h
+F: Identity | Lay evangelist and founder of schools | h
+Y: A shoe salesman turned Sunday school worker, he held campaigns in Britain and America with the singer Ira Sankey.
+G: He preached simply of ruin, redemption and regeneration.
+V: John 3:16
+L: term:Evangelism, Soul Winning
+
+@@ person | John Nelson Darby | church prophecy | -
+K: J. N. Darby
+O: Darby
+S: A leader of the Brethren who set out dispensational teaching and a pretribulation rapture.
+F: Born | 1800 | h
+F: Died | 1882 | h
+F: Identity | Former Church of Ireland clergyman; writer and translator | h
+Y: He travelled widely, translated the Bible into several languages and taught a clear distinction between Israel and the church.
+R: His system is to be judged by Scripture, as all are; the hope of Christ's coming for His own is older than any modern teacher.
+V: 1 Thessalonians 4:16-17
+G: His teaching strongly influenced later dispensational study.
+L: person:C. I. Scofield; term:Dispensationalism, Rapture, Israel and the Church
+
+@@ person | C. I. Scofield | church prophecy bible | -
+S: The editor of the reference Bible that spread dispensational study.
+F: Born | 1843 | h
+F: Died | 1921 | h
+F: Identity | Lawyer turned pastor and teacher | h
+Y: His Reference Bible of 1909, revised 1917, printed notes and headings with the King James text.
+R: Notes are a man's help, not Scripture.
+V: Acts 17:11
+G: His phrase rightly dividing shaped much Bible teaching.
+V: 2 Timothy 2:15
+L: person:John Nelson Darby|Clarence Larkin; term:Dispensationalism, Rightly Dividing
+
+@@ person | Clarence Larkin | church prophecy | -
+S: A Baptist pastor and draftsman known for his charts of the dispensations and prophecy.
+F: Born | 1850 | h
+F: Died | 1924 | h
+F: Identity | Mechanical draftsman, pastor and writer | h
+Y: His book Dispensational Truth explained prophecy with detailed drawings.
+R: A chart is a teaching aid; the text of Scripture must decide each point.
+V: 2 Timothy 3:16
+G: His drawings are still widely used in teaching.
+V: Habakkuk 2:2
+L: person:C. I. Scofield; term:Dispensationalism, Seventy Weeks
