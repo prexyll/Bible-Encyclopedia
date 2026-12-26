@@ -2,6 +2,7 @@
 from contextlib import closing
 import hashlib
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -13,6 +14,17 @@ import fot_print as printing  # noqa: E402
 class PrintStep(unittest.TestCase):
     def test_step_is_current(self):
         self.assertEqual(printing.SQL_47.read_text(encoding='utf-8'), printing.step_sql())
+
+    def test_every_validator_accepts_the_latest_schema(self):
+        # A step cannot be applied to a real master if one older check still stops below its number.
+        import fot_historical_studies
+        import fot_updates
+        for version in range(24, fot_updates.LATEST + 1):
+            self.assertIn(version, fot_historical_studies.COUNTS)
+        limits = [(f.name, int(high)) for f in (ROOT / 'tools').glob('fot_*.py')
+                  for high in re.findall(r'(?:not in range\(\d+,|version in range\(2, )(\d+)\)', f.read_text(encoding='utf-8'))]
+        self.assertEqual(len(limits), 5, limits)
+        self.assertEqual([x for x in limits if x[1] <= fot_updates.LATEST], [])
 
     def test_released_step_is_frozen(self):
         self.assertEqual(hashlib.sha256(printing.SQL_46.read_bytes()).hexdigest(), 'bb50600e6a486e556132ca2c7d538855f2a4421604502337657a7624cfe21940')
