@@ -1,0 +1,528 @@
+# Bible Map places: the Acts and the letters
+
+@@ place | Tarsus | nt acts | Acts 22:3 "born in Tarsus"
+S: The chief city of Cilicia, where Paul was born.
+P: tarsus
+B: Paul called it no mean city; after his first visit to Jerusalem he went there, and Barnabas fetched him to Antioch.
+V: Acts 9:30; Acts 11:25; Acts 21:39
+H: It was a university town of the Greek world.
+G: God prepared His apostle in a city of many peoples.
+V: Galatians 1:15
+L: person:Paul|Barnabas
+
+@@ place | Seleucia | nt acts | Acts 13:4 "departed unto Seleucia"
+S: The port of Antioch from which the first missionary journey sailed.
+P: seleucia
+B: Barnabas and Saul, sent by the Holy Ghost, embarked there for Cyprus.
+V: Acts 13:2-4
+G: The first planned mission to the Gentiles left this harbour.
+V: Acts 14:26-27
+L: person:Paul|Barnabas; place:Antioch|Cyprus
+
+@@ place | Cyprus | nt acts | Acts 13:4 "they sailed to Cyprus"
+S: The island home of Barnabas and first field of the first journey.
+P: cyprus
+F: Old Testament name | Often identified with Chittim | u
+B: Believers preached there early; Paul and Barnabas crossed it; Barnabas and Mark returned to it.
+V: Acts 4:36; Acts 11:19-20; Acts 15:39; Acts 27:4
+G: A son of the island became a son of consolation to the churches.
+V: Acts 4:36
+L: person:Barnabas|John Mark|Sergius Paulus
+
+@@ place | Salamis | nt acts | Acts 13:5 "when they were at Salamis"
+S: The chief port of eastern Cyprus.
+P: salamis
+B: Paul and Barnabas preached the word of God there in the synagogues.
+V: Acts 13:5
+G: They began with the synagogue, to the Jew first.
+V: Romans 1:16
+L: person:Paul|Barnabas|John Mark; place:Cyprus
+
+@@ place | Paphos | nt acts | Acts 13:6 "through the isle unto Paphos"
+S: The seat of the Roman governor of Cyprus.
+P: paphos
+B: Elymas the sorcerer was struck blind and Sergius Paulus believed.
+V: Acts 13:7-12
+G: From here the account calls Saul by the name Paul.
+V: Acts 13:9
+L: person:Paul|Sergius Paulus; place:Cyprus
+
+@@ place | Perga | nt acts | Acts 13:13 "they came to Perga in Pamphylia"
+S: A city of Pamphylia where John Mark turned back.
+P: perga
+B: Mark departed there; on the return Paul preached the word in it.
+V: Acts 14:25; Acts 15:38
+G: A failure there was later repaired.
+V: 2 Timothy 4:11
+L: person:Paul|John Mark
+
+@@ place | Antioch in Pisidia | nt acts | Acts 13:14 "came to Antioch in Pisidia"
+S: The city where Paul preached a full recorded sermon in the synagogue.
+P: pisidia
+B: He preached forgiveness and justification; the next sabbath almost the whole city came; opposition drove them out.
+V: Acts 13:38-39; Acts 13:44; Acts 13:46-50; 2 Timothy 3:11
+G: Lo, we turn to the Gentiles.
+V: Acts 13:46
+L: person:Paul|Barnabas; term:Justification
+
+@@ place | Iconium | nt acts | Acts 14:1 "it came to pass in Iconium"
+S: A city of central Asia Minor where many believed.
+P: iconium
+F: Today | Konya, Turkey | h
+B: The apostles spoke boldly there until an assault forced them to flee.
+V: Acts 14:3-6; Acts 16:2
+G: The Lord gave testimony to the word of his grace.
+V: Acts 14:3
+L: person:Paul|Barnabas
+
+@@ place | Lystra | nt acts | Acts 14:8 "a certain man at Lystra"
+S: The town where Paul healed a lame man, was taken for a god and then stoned.
+P: lystra
+B: Timothy lived there.
+V: Acts 14:11-12; Acts 14:19-20; Acts 16:1
+G: Praise and stones came from the same crowd.
+V: 2 Timothy 3:11
+L: person:Paul|Timothy|Barnabas
+
+@@ place | Derbe | nt acts | Acts 14:20 "he departed with Barnabas to Derbe"
+S: The farthest town of the first journey.
+P: derbe
+B: Many were taught there; Gaius of Derbe later travelled with Paul.
+V: Acts 14:21; Acts 16:1; Acts 20:4
+G: From here they turned back to strengthen the young churches.
+V: Acts 14:22-23
+L: person:Paul|Timothy
+
+@@ place | Troas | nt acts | Acts 16:8 "came down to Troas"
+S: The port where Paul saw the vision of the man of Macedonia.
+P: troas
+B: Paul later preached there until midnight and raised Eutychus; he left a cloak and parchments there.
+V: Acts 16:9; Acts 20:6-10; 2 Corinthians 2:12; 2 Timothy 4:13
+G: A door opened toward Europe.
+V: Acts 16:10
+L: person:Paul|Luke|Eutychus
+
+@@ place | Samothracia | nt acts | Acts 16:11 "a straight course to Samothracia"
+S: The mountainous island passed on the way to Macedonia.
+P: samothrace
+K: Samothrace
+B: The ship from Troas stopped there on the way to Neapolis.
+V: Acts 16:11
+G: The wind served the Lord's call.
+V: Acts 16:10
+L: person:Paul|Silas
+
+@@ place | Neapolis | nt acts | Acts 16:11 "the next day to Neapolis"
+S: The harbour of Philippi.
+P: neapolis
+F: Today | Kavala, Greece | h
+B: Here Paul first landed in Macedonia.
+V: Acts 16:12
+G: The first step of the gospel into that province.
+V: Acts 16:10
+L: person:Paul; place:Philippi
+
+@@ place | Philippi | nt acts | Acts 16:12 "from thence to Philippi"
+S: The Roman colony where Lydia and the jailer believed, and a beloved church began.
+P: philippi
+B: Paul and Silas were beaten and imprisoned, sang at midnight and saw the keeper saved. Paul later wrote to the church.
+V: Acts 16:14-15; Acts 16:25-31; Philippians 1:1; Philippians 4:15
+G: Believe on the Lord Jesus Christ, and thou shalt be saved.
+V: Acts 16:31
+L: person:Paul|Silas|Lydia|Epaphroditus; term:Salvation, Joy
+
+@@ place | Amphipolis | nt acts | Acts 17:1 "passed through Amphipolis"
+S: A town on the Roman road between Philippi and Thessalonica.
+P: amphipolis
+B: Paul and Silas passed through it.
+V: Acts 17:1
+G: The road system carried the messengers onward.
+V: Romans 10:15
+L: person:Paul|Silas
+
+@@ place | Apollonia | nt acts | Acts 17:1 "Amphipolis and Apollonia"
+S: A stage on the road to Thessalonica.
+P: apollonia
+B: Paul and Silas passed through it.
+V: Acts 17:1
+G: One of the brief stops of the second journey.
+V: Acts 17:2
+L: person:Paul|Silas
+
+@@ place | Berea | nt acts | Acts 17:10 "by night unto Berea"
+S: The Macedonian town whose hearers searched the scriptures daily.
+P: berea
+B: They received the word readily and tested it; many believed until men from Thessalonica stirred up the people.
+V: Acts 17:11-13; Acts 20:4
+G: The pattern for every hearer.
+V: Acts 17:11
+L: person:Paul|Silas|Timothy; term:Exposition
+
+@@ place | Athens | nt acts | Acts 17:16 "waited for them at Athens"
+S: The famed Greek city where Paul preached on Mars' hill.
+P: athens
+B: Moved by its idols, he disputed with philosophers and declared the unknown God, the resurrection and coming judgment.
+V: Acts 17:18-19; Acts 17:22-23; Acts 17:30-31; Acts 17:34; 1 Thessalonians 3:1
+G: Learning without the revelation of God left the city in ignorance.
+V: 1 Corinthians 1:21
+L: person:Paul|Dionysius; term:Idolatry, Resurrection
+
+@@ place | Ephesus | nt acts | Acts 19:1 "came to Ephesus"
+S: The chief city of Asia, where Paul laboured about three years.
+P: ephesus
+B: Twelve disciples were taught, books of magic were burned, the silversmiths rioted; Paul charged the elders; John's first letter of Revelation is addressed to its church.
+V: Acts 18:19; Acts 19:10; Acts 19:19; Acts 19:28; Acts 20:17; Ephesians 1:1; Revelation 2:1-5
+A: The great theatre and the site of the temple of Diana can be seen.
+G: It was warned that it had left its first love.
+V: Revelation 2:4
+L: person:Paul|Apollos|Timothy|John; term:First Love, Local Church; prophecy:candlesticks
+
+@@ place | Miletus | nt acts | Acts 20:17 "from Miletus he sent to Ephesus"
+S: The port where Paul took leave of the Ephesian elders.
+P: miletus
+K: Miletum
+B: He reviewed his ministry, warned of wolves and prayed with them; Trophimus was later left there sick.
+V: Acts 20:28-31; Acts 20:36-38; 2 Timothy 4:20
+G: Feed the church of God.
+V: Acts 20:28
+L: person:Paul; term:Pastor, Elder
+
+@@ place | Assos | nt acts | Acts 20:13 "sailed unto Assos"
+S: The coast town where Paul joined the ship after going on foot.
+P: assos
+B: Luke's company sailed round while Paul walked from Troas.
+V: Acts 20:14
+G: A small detail from an eye-witness account.
+V: Acts 20:13
+L: person:Paul|Luke
+
+@@ place | Mitylene | nt acts | Acts 20:14 "came to Mitylene"
+S: The chief town of the island of Lesbos.
+P: mitylene
+B: A stop on Paul's voyage toward Jerusalem.
+V: Acts 20:14
+G: Paul pressed on to be at Jerusalem for Pentecost.
+V: Acts 20:16
+L: person:Paul|Luke
+
+@@ place | Patara | nt acts | Acts 21:1 "from thence unto Patara"
+S: A port of Lycia where Paul changed ship.
+P: patara
+B: He found a ship there going over to Phenicia.
+V: Acts 21:2
+G: One link in the way God led him.
+V: Acts 20:22
+L: person:Paul
+
+@@ place | Ptolemais | nt acts | Acts 21:7 "we came to Ptolemais"
+S: The port now called Acre, known in the Old Testament as Accho.
+P: ptolemais
+K: Accho, Acre
+B: Paul saluted the brethren and stayed a day.
+V: Judges 1:31; Acts 21:7
+G: Fellowship with believers at each port.
+V: Acts 21:4
+L: person:Paul
+
+@@ place | Antipatris | nt acts | Acts 23:31 "by night to Antipatris"
+S: The fortress town where Paul's night guard rested on the way to Caesarea.
+P: antipatris
+B: Soldiers brought him there from Jerusalem to escape a plot.
+V: Acts 23:23-24; Acts 23:32-33
+G: God used Roman power to keep His servant.
+V: Acts 23:11
+L: person:Paul|Claudius Lysias
+
+@@ place | Myra | nt acts | Acts 27:5 "came to Myra, a city of Lycia"
+S: The port where Paul was moved to a grain ship bound for Italy.
+P: myra
+B: The centurion found a ship of Alexandria there.
+V: Acts 27:6
+G: The path to Rome was laid through storm.
+V: Acts 27:23-24
+L: person:Paul|Julius
+
+@@ place | Cnidus | nt acts | Acts 27:7 "were come over against Cnidus"
+S: A headland city of south-west Asia Minor.
+P: cnidus
+B: The ship sailed slowly and could scarcely come near it because of the wind.
+V: Acts 27:7
+G: Contrary winds did not cancel God's word to Paul.
+V: Acts 23:11
+L: person:Paul
+
+@@ place | Salmone | nt acts | Acts 27:7 "over against Salmone"
+S: The eastern cape of Crete.
+P: salmone
+B: The ship passed under Crete by this point.
+V: Acts 27:7
+G: A sailor's detail that marks an exact account.
+V: Acts 27:8
+L: person:Paul; place:Crete
+
+@@ place | Fair Havens | nt acts | Acts 27:8 "The fair havens"
+S: An anchorage on the south of Crete.
+P: fairhavens
+B: Paul advised wintering there; the centurion believed the master of the ship instead.
+V: Acts 27:9-12
+G: Wise counsel was passed over.
+V: Acts 27:21
+L: person:Paul|Julius; place:Crete
+
+@@ place | Clauda | nt acts | Acts 27:16 "a certain island which is called Clauda"
+S: A small island south of Crete where the crew secured the ship's boat.
+P: clauda
+B: Running under its lee, they undergirded the ship.
+V: Acts 27:17
+G: Human effort could not save them without God's mercy.
+V: Acts 27:20
+L: person:Paul
+
+@@ place | Melita (Malta) | nt acts | Acts 28:1 "the island was called Melita"
+S: The island where Paul was shipwrecked and healed many.
+P: melita_i
+K: Melita, Malta
+O: Melita
+B: A viper fastened on his hand without harm; the father of Publius was healed.
+V: Acts 27:44; Acts 28:2-6; Acts 28:8-10
+G: All the souls were saved as God had promised.
+V: Acts 27:24
+L: person:Paul|Publius
+
+@@ place | Melita | nt acts | Acts 28:11 "after three months we departed"
+N: Melita (harbour of departure)
+S: The point from which Paul's company left the island for Syracuse.
+P: melita
+B: After wintering there they sailed in a ship of Alexandria whose sign was Castor and Pollux.
+V: Acts 28:11
+U: The map marks the departure separately from the landing; Scripture does not name the harbour.
+G: The journey to Rome resumed.
+V: Acts 28:12
+L: person:Paul; place:Melita (Malta)
+
+@@ place | Syracuse | nt acts | Acts 28:12 "landing at Syracuse"
+S: The great city of Sicily where the ship stayed three days.
+P: syracuse
+B: A stop between Malta and Italy.
+V: Acts 28:12
+G: Paul neared the city he had longed to see.
+V: Romans 1:11
+L: person:Paul
+
+@@ place | Rhegium | nt acts | Acts 28:13 "came to Rhegium"
+S: A port at the toe of Italy.
+P: rhegium
+B: The ship waited there for a south wind.
+V: Acts 28:13
+G: The wind that had wrecked plans now served them.
+V: Acts 28:13
+L: person:Paul
+
+@@ place | Puteoli | nt acts | Acts 28:13 "the next day to Puteoli"
+S: The port near Naples where Paul landed in Italy.
+P: puteoli
+B: He found brethren there and stayed seven days.
+V: Acts 28:14
+G: The gospel had reached Italy before him.
+V: Romans 1:8
+L: person:Paul
+
+@@ place | Appii forum | nt acts | Acts 28:15 "as far as Appii forum"
+S: A market town on the Appian Way where brethren from Rome met Paul.
+P: appii
+B: When Paul saw them he thanked God and took courage.
+V: Acts 28:15
+G: A few faithful friends can renew courage.
+V: Acts 28:15
+L: person:Paul; place:Rome
+
+@@ place | The three taverns | nt acts | Acts 28:15 "The three taverns"
+S: A stopping place on the road into Rome.
+P: taverns
+B: Believers came this far to meet the apostle.
+V: Acts 28:15
+G: They had read his letter and came to welcome him.
+V: Romans 15:24
+L: person:Paul; place:Rome
+
+@@ place | Colosse | nt acts | Colossians 1:2 "which are at Colosse"
+S: A small town of the Lycus valley whose church received a letter from Paul.
+P: colossae
+K: Colossae
+B: Epaphras had taught the believers; Philemon's house was evidently there.
+V: Colossians 1:7; Colossians 4:9; Colossians 2:1
+G: The letter exalts Christ above every power against error.
+V: Colossians 1:18
+L: person:Paul|Epaphras|Philemon|Onesimus; term:Preeminence of Christ
+
+@@ place | Laodicea | nt acts prophecy | Revelation 3:14 "the church of the Laodiceans"
+S: The wealthy city of the Lycus valley whose church was lukewarm.
+P: laodicea
+B: Paul strove for it in prayer; Christ rebuked its self-satisfaction and stood at the door.
+V: Colossians 2:1; Colossians 4:15-16; Revelation 1:11; Revelation 3:15-20
+G: Behold, I stand at the door, and knock.
+V: Revelation 3:20
+L: person:John; prophecy:candlesticks; term:Repentance
+
+@@ place | Pergamos | nt prophecy | Revelation 2:12 "the church in Pergamos"
+S: A royal city of Asia where Satan's seat was said to be.
+P: pergamos
+B: Antipas was slain there; the church was warned about false teaching.
+V: Revelation 1:11; Revelation 2:13-15
+A: The acropolis held great altars and temples.
+G: Faithfulness in one point does not excuse tolerating error.
+V: Revelation 2:16
+L: person:Antipas; prophecy:candlesticks
+
+@@ place | Thyatira | nt acts prophecy | Revelation 2:18 "the church in Thyatira"
+S: A trading town, home of Lydia, with a church warned against Jezebel.
+P: thyatira
+B: Lydia was a seller of purple from it; the church grew in works but suffered a false prophetess.
+V: Acts 16:14; Revelation 2:19-20
+G: He which searcheth the reins and hearts.
+V: Revelation 2:23
+L: person:Lydia|John; prophecy:candlesticks
+
+@@ place | Sardis | nt prophecy | Revelation 3:1 "the church in Sardis"
+S: The old capital of Lydia, whose church had a name to live but was dead.
+P: sardis
+B: Christ called it to watch and strengthen what remained.
+V: Revelation 1:11; Revelation 3:2-5
+G: A few had not defiled their garments.
+V: Revelation 3:4
+L: person:John; prophecy:candlesticks
+
+@@ place | Philadelphia | nt prophecy | Revelation 3:7 "the church in Philadelphia"
+S: A city of Asia whose church received an open door and no rebuke.
+P: philadelphia
+F: Name meaning | "Brotherly love" | h
+B: With little strength it kept Christ's word and was promised keeping from the hour of temptation.
+V: Revelation 3:8-12
+R: Many premillennial teachers see in Revelation 3:10 a promise of removal before the tribulation; others read it differently.
+V: Revelation 3:10
+G: I have set before thee an open door.
+V: Revelation 3:8
+L: person:John; term:Rapture; prophecy:candlesticks
+
+@@ place | Asia | nt acts | Acts 19:10 "all they which dwelt in Asia"
+N: Asia (Roman province)
+S: The Roman province in western Asia Minor, with Ephesus at its head.
+P: asia
+F: Note | In the New Testament Asia does not mean the continent | h
+B: Paul's word went through it; its seven churches received the Revelation.
+V: Acts 16:6; 1 Corinthians 16:19; 2 Timothy 1:15; 1 Peter 1:1; Revelation 1:4
+G: A whole province heard the word in two years.
+V: Acts 19:10
+L: person:Paul|John; place:Ephesus
+
+@@ place | Galatia | nt acts | Galatians 1:2 "unto the churches of Galatia"
+S: A region of central Asia Minor to whose churches Paul defended justification by faith.
+P: galatia
+B: Paul travelled through it strengthening disciples and wrote against adding the law to faith.
+V: Acts 16:6; Acts 18:23; 1 Corinthians 16:1; Galatians 3:1
+U: Scholars differ whether the letter went to the northern district or to the southern cities of the first journey.
+G: A man is not justified by the works of the law.
+V: Galatians 2:16
+L: person:Paul; term:Justification, Law
+
+@@ place | Cappadocia | nt acts | Acts 2:9 "in Judaea, and Cappadocia"
+S: A highland region of eastern Asia Minor.
+P: cappadocia
+B: Its Jews heard Peter at Pentecost and Peter addressed believers there.
+V: 1 Peter 1:1
+G: Strangers scattered, yet elect.
+V: 1 Peter 1:2
+L: person:Peter
+
+@@ place | Pontus | nt acts | Acts 18:2 "born in Pontus"
+S: A region along the Black Sea, the birthland of Aquila.
+P: pontus
+B: Jews of Pontus were at Pentecost; Peter wrote to believers there.
+V: Acts 2:9; 1 Peter 1:1
+G: The gospel reached the northern shore early.
+V: 1 Peter 1:12
+L: person:Aquila|Peter
+
+@@ place | Bithynia | nt acts | Acts 16:7 "to go into Bithynia"
+S: The province of north-west Asia Minor that the Spirit did not then allow Paul to enter.
+P: bithynia
+B: It later had believers to whom Peter wrote.
+V: 1 Peter 1:1
+G: God directs where His servants go and when.
+V: Acts 16:7
+L: person:Paul|Peter
+
+@@ place | Macedonia | nt acts | Acts 16:9 "Come over into Macedonia"
+S: The northern land of Greece where churches at Philippi, Thessalonica and Berea began.
+P: macedonia
+B: Its churches gave generously out of deep poverty.
+V: Acts 18:5; Acts 20:1; Romans 15:26; 2 Corinthians 8:1-2; 1 Thessalonians 4:10
+H: It was the homeland of Alexander the Great.
+G: They first gave their own selves to the Lord.
+V: 2 Corinthians 8:5
+L: person:Paul|Alexander the Great; place:Philippi|Thessalonica|Berea; term:Giving
+
+@@ place | Crete | nt acts | Titus 1:5 "left I thee in Crete"
+S: The large island where Titus was to ordain elders.
+P: crete
+B: Cretes were at Pentecost; Paul's ship passed along it.
+V: Acts 2:11; Acts 27:7; Acts 27:13; Titus 1:10-13
+G: Order and sound doctrine were needed in every city.
+V: Titus 2:1
+L: person:Titus (companion of Paul)|Paul; term:Elder
+
+@@ place | Nicopolis | nt acts | Titus 3:12 "to come unto me to Nicopolis"
+S: The town where Paul meant to spend a winter.
+P: nicopolis
+F: Today | Near Preveza, Greece | u
+B: Paul asked Titus to meet him there.
+V: Titus 3:12
+U: Several towns had this name, which means city of victory.
+G: Even late plans served the churches.
+V: Titus 3:13
+L: person:Paul|Titus (companion of Paul)
+
+@@ place | Cyrene | nt acts | Matthew 27:32 "a man of Cyrene"
+S: A Greek city of North Africa, home of Simon who bore the cross.
+P: cyrene
+B: Its Jews were at Pentecost; men of Cyrene preached to Greeks at Antioch; Lucius was a teacher there.
+V: Mark 15:21; Acts 2:10; Acts 11:20; Acts 13:1
+G: Africa had an early part in the gospel.
+V: Acts 11:20-21
+L: person:Jesus; place:Antioch
+
+@@ place | Arabia | nt acts | Galatians 1:17 "I went into Arabia"
+S: The lands east and south of Judea, to which Paul withdrew after his conversion.
+P: arabia
+B: Kings of Arabia brought gifts to Solomon and Jehoshaphat; Paul places Sinai in Arabia.
+V: 1 Kings 10:15; 2 Chronicles 17:11; Isaiah 21:13; Acts 2:11; Galatians 4:25
+U: The part where Paul stayed is not stated.
+G: Paul received his gospel from Christ, not from men.
+V: Galatians 1:12
+L: person:Paul; place:Sinai
+
+@@ place | Abel of Beth-maachah | ot | 2 Samuel 20:15 "in Abel of Beth-maachah"
+S: A northern town saved by a wise woman.
+P: abelbeth
+K: Abel
+O: Beth-maachah
+B: Joab besieged Sheba the son of Bichri there; a woman's counsel ended it. Later invaders took the town.
+V: 2 Samuel 20:18-22; 1 Kings 15:20; 2 Kings 15:29
+G: Wisdom is better than weapons of war.
+V: Ecclesiastes 9:18
+L: person:Joab
+
+@@ place | Armageddon (Megiddo) | ot prophecy | Revelation 16:16 "in the Hebrew tongue Armageddon"
+S: The plain and fortress of Megiddo, scene of ancient battles and the name of the last gathering of kings.
+P: megiddo
+K: Megiddo, Armageddon
+O: Megiddo
+F: Name meaning | Armageddon is commonly explained as "the hill of Megiddo" | h
+B: Deborah's song names its waters; Solomon built it; Ahaziah and Josiah died there.
+V: Judges 5:19; 1 Kings 9:15; 2 Kings 9:27; 2 Kings 23:29; Zechariah 12:11
+A: The mound holds many layers of cities, with gates and water works.
+R: Premillennial teaching looks for a real gathering against the Lord before He returns; no date can be set.
+V: Revelation 16:14; Revelation 19:19
+G: The King of kings will end man's last war.
+V: Revelation 19:16
+L: person:Josiah|Solomon|Deborah; term:Armageddon, Second Coming

@@ -954,3 +954,142 @@ Gath-hepher|John 7:52
 Selah|Isaiah 42:11
 Selah|Obadiah 1:3
 Selah|Obadiah 1:4
+Nazareth|Luke 4:28-29
+Capernaum|Mark 1:29-31
+Capernaum|Matthew 9:9
+Cana|John 4:50
+Nain|Luke 7:12-15
+Nain|Luke 7:16
+Magdala|Mark 8:10
+Magdala|Luke 8:2
+Magdala|John 20:16
+Land of Gennesaret|Matthew 14:36
+Country of the Gadarenes|Mark 5:8-9
+Country of the Gadarenes|Mark 5:13
+Country of the Gadarenes|Mark 5:15
+Country of the Gadarenes|Mark 5:19-20
+Country of the Gadarenes|Luke 8:35
+Across the Sea of Galilee|John 6:2
+Across the Sea of Galilee|John 6:9-13
+Across the Sea of Galilee|John 6:17-19
+Across the Sea of Galilee|John 6:35
+Caesarea Philippi|Matthew 16:16
+Caesarea Philippi|Matthew 16:18
+Caesarea Philippi|Matthew 16:21
+Caesarea Philippi|1 Corinthians 3:11
+Bethany|John 11:43-44
+Bethany|John 11:25
+Bethphage|Matthew 21:2
+Bethphage|Matthew 21:4-5
+Bethphage|Zechariah 9:9
+Bethphage|Matthew 21:5
+Mount of Olives|Acts 1:11
+Gethsemane|Matthew 26:39
+Gethsemane|Luke 22:44
+Gethsemane|Mark 14:43
+Gethsemane|John 18:1-2
+Gethsemane|Hebrews 5:7-8
+Golgotha (Calvary)|John 19:41
+Golgotha (Calvary)|Hebrews 13:12
+Golgotha (Calvary)|1 Corinthians 15:3
+Golgotha (Calvary)|Galatians 6:14
+Emmaus|Luke 24:15
+Emmaus|Luke 24:27
+Emmaus|Luke 24:30-32
+Emmaus|Luke 24:32
+Ephraim|John 7:30
+Wilderness of Judaea|Matthew 3:3
+Wilderness of Judaea|Mark 1:4
+Wilderness of Judaea|Matthew 4:1
+Wilderness of Judaea|Psalms 63:1
+Wilderness of Judaea|Isaiah 40:3
+Tarsus|Galatians 1:15
+Seleucia|Acts 14:26-27
+Salamis|Romans 1:16
+Paphos|Acts 13:7-12
+Paphos|Acts 13:9
+Perga|Acts 15:38
+Perga|2 Timothy 4:11
+Antioch in Pisidia|Acts 13:38-39
+Antioch in Pisidia|Acts 13:44
+Antioch in Pisidia|Acts 13:46-50
+Antioch in Pisidia|Acts 13:46
+Iconium|Acts 14:3-6
+Iconium|Acts 14:3
+Lystra|Acts 14:11-12
+Lystra|Acts 14:19-20
+Derbe|Acts 14:21
+Derbe|Acts 14:22-23
+Troas|Acts 16:9
+Troas|Acts 16:10
+Samothracia|Acts 16:10
+Neapolis|Acts 16:12
+Neapolis|Acts 16:10
+Philippi|Acts 16:14-15
+Philippi|Acts 16:25-31
+Philippi|Acts 16:31
+Amphipolis|Romans 10:15
+Apollonia|Acts 17:2
+Berea|Acts 17:11
+Athens|Acts 17:18-19
+Athens|Acts 17:30-31
+Athens|Acts 17:34
+Athens|1 Corinthians 1:21
+Ephesus|Acts 19:10
+Ephesus|Acts 19:19
+Ephesus|Acts 19:28
+Ephesus|Revelation 2:4
+Miletus|Acts 20:28-31
+Miletus|Acts 20:36-38
+Miletus|Acts 20:28
+Mitylene|Acts 20:16
+Patara|Acts 21:2
+Patara|Acts 20:22
+Ptolemais|Acts 21:4
+Antipatris|Acts 23:23-24
+Antipatris|Acts 23:32-33
+Antipatris|Acts 23:11
+Myra|Acts 27:6
+Myra|Acts 27:23-24
+Cnidus|Acts 23:11
+Salmone|Acts 27:8
+Fair Havens|Acts 27:9-12
+Fair Havens|Acts 27:21
+Clauda|Acts 27:17
+Clauda|Acts 27:20
+Melita (Malta)|Acts 27:44
+Melita (Malta)|Acts 28:2-6
+Melita (Malta)|Acts 28:8-10
+Melita (Malta)|Acts 27:24
+Melita|Acts 28:11
+Melita|Acts 28:12
+Syracuse|Romans 1:11
+Puteoli|Acts 28:14
+Puteoli|Romans 1:8
+The three taverns|Romans 15:24
+Colosse|Colossians 1:7
+Colosse|Colossians 4:9
+Colosse|Colossians 2:1
+Colosse|Colossians 1:18
+Laodicea|Revelation 3:15-20
+Laodicea|Revelation 3:20
+Pergamos|Revelation 2:13-15
+Pergamos|Revelation 2:16
+Thyatira|Revelation 2:19-20
+Thyatira|Revelation 2:23
+Philadelphia|Revelation 3:8-12
+Philadelphia|Revelation 3:8
+Philadelphia|Revelation 3:10
+Galatia|Galatians 2:16
+Cappadocia|1 Peter 1:2
+Pontus|1 Peter 1:12
+Macedonia|2 Corinthians 8:5
+Crete|Titus 1:10-13
+Crete|Titus 2:1
+Nicopolis|Titus 3:13
+Cyrene|Mark 15:21
+Arabia|Galatians 1:12
+Abel of Beth-maachah|Ecclesiastes 9:18
+Armageddon (Megiddo)|Revelation 19:16
+Armageddon (Megiddo)|Revelation 16:14
+Armageddon (Megiddo)|Revelation 19:19

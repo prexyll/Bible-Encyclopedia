@@ -1,0 +1,206 @@
+# Bible Map places: the life and ministry of Jesus
+
+@@ place | Nazareth | nt jesus | Matthew 2:23 "a city called Nazareth"
+S: The Galilean town where Jesus was brought up.
+P: nazareth
+B: Gabriel came to Mary there; Jesus lived there with Joseph and Mary, read Isaiah in its synagogue and was rejected by its people.
+V: Luke 1:26-27; Luke 2:39-40; Luke 4:16; Luke 4:28-29; John 1:46
+H: It was a small place, not named in the Old Testament.
+G: He was called a Nazarene and bore the reproach of a despised town.
+V: John 1:46
+L: person:Jesus|Mary (mother of Jesus)|Joseph (husband of Mary); place:Galilee
+
+@@ place | Capernaum | nt jesus | Matthew 4:13 "he came and dwelt in Capernaum"
+S: The town on the Sea of Galilee that Jesus made His base.
+P: capernaum
+B: He taught in its synagogue, healed Peter's wife's mother, the centurion's servant and the paralytic, and called Matthew there.
+V: Mark 1:21; Mark 1:29-31; Matthew 8:5-13; Mark 2:1-5; Matthew 9:9; John 6:59
+A: Remains of a later synagogue stand over older foundations at Tell Hum.
+G: Much light brought a heavy account.
+V: Matthew 11:23
+L: person:Jesus|Peter|Matthew; place:Galilee
+
+@@ place | Cana | nt jesus | John 2:1 "a marriage in Cana of Galilee"
+S: The Galilean village where Jesus turned water into wine.
+P: cana
+B: There He did His first miracle and later healed the nobleman's son with a word. Nathanael came from there.
+V: John 2:11; John 4:46; John 4:50; John 21:2
+U: Two or three sites near Nazareth are proposed.
+G: The miracle manifested His glory and His disciples believed.
+V: John 2:11
+L: person:Jesus|Nathanael; term:Miracle
+
+@@ place | Nain | nt jesus | Luke 7:11 "a city called Nain"
+S: The town where Jesus raised a widow's only son.
+P: nain
+B: He met the funeral at the gate, had compassion, and gave the young man back to his mother.
+V: Luke 7:12-15
+G: Christ has power over death.
+V: Luke 7:16
+L: person:Jesus; term:Compassion, Resurrection
+
+@@ place | Magdala | nt jesus | Matthew 15:39 "into the coasts of Magdala"
+S: A town on the west shore of the Sea of Galilee, linked with Mary Magdalene.
+P: magdala
+B: Jesus came by ship into its coasts after feeding the four thousand.
+V: Mark 8:10; Luke 8:2
+U: The parallel account names Dalmanutha. Mary Magdalene's name is usually taken to mean that she came from this town.
+A: A first century synagogue was uncovered at the site.
+G: One of the Lord's most faithful followers bears its name.
+V: John 20:16
+L: person:Mary Magdalene|Jesus; place:Galilee
+
+@@ place | Bethsaida | nt jesus | John 1:44 "Philip was of Bethsaida"
+S: A fishing town by the Sea of Galilee, home of Philip, Andrew and Peter.
+P: bethsaida
+F: Name meaning | "House of fishing" | h
+B: Jesus healed a blind man there and fed the multitude nearby.
+V: Mark 8:22-25; Luke 9:10; Matthew 11:21
+U: Its site, at or near the north shore, is debated.
+G: Privilege without repentance brought woe.
+V: Luke 10:13
+L: person:Peter|Andrew|Philip
+
+@@ place | Land of Gennesaret | nt jesus | Matthew 14:34 "into the land of Gennesaret"
+S: The fertile plain on the north-west shore of the Sea of Galilee.
+P: gennesaret
+K: Gennesaret
+O: Gennesaret
+B: Crowds brought their sick and as many as touched were made whole; the lake is also called the lake of Gennesaret.
+V: Mark 6:53-56; Luke 5:1
+G: Faith reached for even the hem of His garment.
+V: Matthew 14:36
+L: person:Jesus; place:Galilee
+
+@@ place | Country of the Gadarenes | nt jesus | Mark 5:1 "into the country of the Gadarenes"
+S: The district east of the lake where Jesus delivered a man possessed with a legion of devils.
+P: gergesa
+F: Also called | Country of the Gergesenes in Matthew | s
+B: The devils entered the swine; the man sat clothed and in his right mind and told Decapolis.
+V: Mark 5:8-9; Mark 5:13; Mark 5:15; Mark 5:19-20; Matthew 8:28
+U: The exact spot on the eastern shore is not certain.
+G: Christ's power frees those no chain could hold.
+V: Luke 8:35
+L: person:Jesus; place:Decapolis; term:Demon
+
+@@ place | Across the Sea of Galilee | nt jesus | John 6:1 "over the sea of Galilee"
+S: The far side of the lake, where Jesus withdrew and fed the five thousand.
+P: sea_x
+B: The crowds followed; He fed them with five loaves and two fishes, then walked on the sea by night.
+V: John 6:2; John 6:9-13; John 6:17-19
+G: He is the bread of life.
+V: John 6:35
+L: person:Jesus; place:Galilee
+
+@@ place | Decapolis | nt jesus | Mark 5:20 "to publish in Decapolis"
+S: A league of ten Greek cities, mostly east of the Jordan.
+P: decapolis
+F: Name meaning | "Ten cities" | h
+B: The delivered man proclaimed there what Jesus had done; crowds followed from it; Jesus healed a deaf man in its region.
+V: Matthew 4:25; Mark 7:31-35
+G: The first witness in a Gentile district was a man set free.
+V: Mark 5:20
+L: person:Jesus; term:Gentiles
+
+@@ place | Caesarea Philippi | nt jesus | Matthew 16:13 "into the coasts of Caesarea Philippi"
+S: The town at the foot of mount Hermon where Peter confessed Jesus as the Christ.
+P: hermon
+F: Older name | Paneas; today Banias | h
+B: There Christ said He would build His church and first spoke plainly of His death.
+V: Matthew 16:16; Matthew 16:18; Matthew 16:21; Mark 8:27
+T: Mount Hermon nearby is held by many to be the mount of Transfiguration; the Gospels do not name it.
+G: The confession that Jesus is the Christ is the rock of the church's faith.
+V: 1 Corinthians 3:11
+L: person:Peter|Jesus; term:Local Church, Confession
+
+@@ place | Bethany | nt jesus | John 11:1 "of Bethany, the town of Mary"
+S: The village on the slope of Olivet where Mary, Martha and Lazarus lived.
+P: bethany
+B: Jesus raised Lazarus there, was anointed in the house of Simon and led His disciples out to it at the ascension.
+V: John 11:43-44; John 12:1; Matthew 26:6; Luke 24:50-51
+G: A home that welcomed Him saw His power over death.
+V: John 11:25
+L: person:Lazarus|Martha|Mary of Bethany; place:Mount of Olives|Jerusalem
+
+@@ place | Bethphage | nt jesus | Matthew 21:1 "were come to Bethphage"
+S: The village near Bethany from which the colt was brought for the entry into Jerusalem.
+P: bethphage
+B: Jesus sent two disciples for the ass and colt, fulfilling Zechariah.
+V: Matthew 21:2; Matthew 21:4-5; Mark 11:1; Zechariah 9:9
+U: Its exact site on the mount is not fixed.
+G: The King came meek.
+V: Matthew 21:5
+L: person:Jesus; place:Mount of Olives
+
+@@ place | Mount of Olives | nt jesus prophecy | Acts 1:12 "the mount called Olivet"
+S: The ridge east of Jerusalem, scene of the discourse on the last things and of the ascension.
+P: olivet
+K: Olivet
+O: Olives
+B: David wept going up it; Jesus taught there, prayed at its foot and ascended from it. Zechariah says the Lord's feet shall stand upon it.
+V: 2 Samuel 15:30; Matthew 24:3; Luke 21:37; Luke 22:39; Acts 1:9-12; Zechariah 14:4
+G: This same Jesus shall so come in like manner.
+V: Acts 1:11
+L: person:Jesus|David; place:Jerusalem|Gethsemane; term:Second Coming, Ascension; prophecy:olivet
+
+@@ place | Gethsemane | nt jesus | Matthew 26:36 "a place called Gethsemane"
+S: The garden where Jesus prayed and was betrayed.
+P: gethsemane
+F: Name meaning | Usually explained as "oil press" | h
+B: He prayed that the cup might pass, yet submitted to the Father; the disciples slept; Judas came with a multitude.
+V: Matthew 26:39; Luke 22:44; Mark 14:43; John 18:1-2
+G: His obedience began to be paid in agony.
+V: Hebrews 5:7-8
+L: person:Jesus|Judas Iscariot|Peter; term:Atonement, Prayer
+
+@@ place | Golgotha (Calvary) | nt jesus prophecy | John 19:17 "in the Hebrew Golgotha"
+S: The place of a skull outside Jerusalem where Jesus was crucified.
+P: golgotha
+K: Calvary, Golgotha
+O: Golgotha
+F: Name meaning | The place of a skull | s
+B: He was crucified between two thieves, outside the gate, near a garden with a new tomb.
+V: Luke 23:33; John 19:41; Hebrews 13:12
+T: The Church of the Holy Sepulchre marks the site honoured since the fourth century; the Garden Tomb area is a later proposal. Neither is proved by Scripture.
+G: Here Christ died for our sins according to the scriptures.
+V: 1 Corinthians 15:3; Galatians 6:14
+L: person:Jesus; place:Jerusalem; term:Cross, Atonement; event:cross
+
+@@ place | Emmaus | nt jesus | Luke 24:13 "a village called Emmaus"
+S: The village to which two disciples walked when the risen Lord joined them.
+P: emmaus
+B: He expounded the scriptures concerning Himself and was known in the breaking of bread.
+V: Luke 24:15; Luke 24:27; Luke 24:30-32
+U: Several villages have been proposed; the site is not known.
+G: Did not our heart burn within us?
+V: Luke 24:32
+L: person:Jesus|Cleopas; term:Resurrection, Exposition
+
+@@ place | Ephraim | nt jesus | John 11:54 "a city called Ephraim"
+S: The town near the wilderness where Jesus withdrew before the last passover.
+P: ephraim
+B: After the raising of Lazarus He no longer walked openly among the Jews but stayed there.
+V: John 11:53-54
+U: It is usually placed north of Jerusalem, but this is not certain.
+G: He went to His death at His own appointed time.
+V: John 7:30
+L: person:Jesus
+
+@@ place | Wilderness of Judaea | nt jesus | Matthew 3:1 "in the wilderness of Judaea"
+S: The barren land west of the Dead Sea where John preached.
+P: judaea_w
+B: John cried there as Isaiah foretold; David had hidden in such places; Jesus was tempted in the wilderness.
+V: Matthew 3:3; Mark 1:4; Matthew 4:1; Psalms 63:1; Isaiah 40:3
+G: A voice preparing the way of the Lord.
+V: Isaiah 40:3
+L: person:John the Baptist|Jesus; place:Judea; term:Temptation, Repentance
+
+@@ place | Lydda | nt acts | Acts 9:32 "which dwelt at Lydda"
+S: The town on the plain where Peter healed Aeneas.
+P: lydda
+K: Lod
+B: Aeneas rose after eight years in bed, and the district turned to the Lord.
+V: Acts 9:33-35; Ezra 2:33
+G: One healing opened many hearts.
+V: Acts 9:35
+L: person:Peter
