@@ -26,39 +26,55 @@ a smaller piece only gets smaller text. The studio lists the verses on the page,
 
 | Format | Words | Verses written out | Verses only named ("See also") | Starts as |
 |---|---|---|---|---|
-| Full | All explanation | All | None | Tri-fold, 1 per sheet |
-| Compact | One short line for each part | The main verse of each part and the "God provides" verses | Front verse, next-step verse, supporting verses | Front and back, 4 per sheet |
+| Full | All explanation | All but the closing ones | The closing reading verses | Tri-fold, 1 per sheet |
+| Compact | One short line for each part | The main verse of each part and the "God provides" verses | Front verse, closing verses, supporting verses | Front and back, 4 per sheet |
 | Pocket Gospel Card | The Gospel in a few steps | Its own key verses | A few, listed on the card | Front and back, 6 per sheet |
 
 - All three carry the cover drawing. Full also has the round drawings; Compact has them on folded layouts.
 - All three state salvation by grace through faith, with Ephesians 2:8-9, Romans 3:24 or Romans 4:5 written out.
 - The card is for one side or front and back. It is not folded.
 - Each format starts with the layout in the last column. You can then change it.
+- Every tract and card closes with "After You Are Saved": find a sound, Bible-believing local church, read the Bible and
+  pray, with Acts 2:42, 2 Timothy 3:16-17 and Hebrews 10:25 named. Baptism is taught in its own tract.
+
+## Scripture and explanation
+
+The reader should see at once which words are the Bible's.
+
+- Bible quotations, and only they: Source Serif 4 Medium Italic, darker than the other words, beside a gold rule (grey
+  in Ink Saving), with a bold upright reference.
+- Everything a person wrote is upright, including the line under the cover title.
+- Verse letters are taller than the explanation's: about 19% in the three serif designs and 11% in the two sans designs.
 
 ## Text size on A4
 
 The studio picks the largest text that fits. Below 8 it says the text is small. Below 6.5 it shows a red warning, puts a
 banner on the preview and asks before printing. If the words do not fit at all, no page is made. These sizes are
-measured in FOT Sans points; the serif designs print about a tenth larger.
+measured in FOT Sans points; the serif designs print about a tenth larger. They are the size of the explanation; verses
+are printed taller. A piece that would fall below 6.5 is set once more with closer spacing and a lower picture; its
+words and verses stay the same.
 
 Front and back, portrait, no church details, smallest and largest over the 20 tracts and three languages. "Warn" is
 how many of the 60 get the red warning.
 
 | Per sheet | Full | Compact | Pocket Gospel Card |
 |---|---|---|---|
-| 2 | 6.5-10.9 | 9.4-13.1 | - |
-| 4 | 4.5-7.8 (44 warn) | 7.0-10.5 | 7.7-11.3 |
-| 6 | 3.8-6.4 (all warn) | 6.1-9.1 (6 warn) | 6.6-10.2 |
-| 8 | 3.3-5.5 (all warn) | 4.7-7.8 (49 warn) | 5.4-8.8 (29 warn) |
-| 9 | 3.0-5.2 (all warn) | 4.6-7.0 (55 warn) | 5.1-7.6 (46 warn) |
-| 12 | 3.1-4.1 (all warn; 8 make no page) | 3.8-5.8 (all warn) | 4.0-6.1 (all warn) |
+| 2 | 6.5-10.2 | 9.0-13.1 | - |
+| 4 | 4.6-7.3 (32 warn) | 6.6-9.5 | 7.6-10.6 |
+| 6 | 4.0-6.6 (58 warn) | 6.0-8.1 (4 warn) | 6.6-9.3 |
+| 8 | 3.4-5.5 (all warn) | 4.8-6.9 (52 warn) | 5.2-7.3 (32 warn) |
+| 9 | 3.0-5.1 (all warn) | 4.6-6.9 (55 warn) | 5.4-7.1 (45 warn) |
+| 12 | 3.2-4.2 (all warn; 8 make no page) | 3.7-5.5 (all warn) | 4.4-6.0 (all warn) |
 
-- Full is comfortable as a tri-fold (9.5 or more), a bi-fold (10 or more) or a booklet (9.3 or more).
+- Full is comfortable as a tri-fold, a bi-fold or a booklet (9 or more).
 - Full on one side of A4 is too small. Use front and back, a fold, or larger paper.
 - Cards: 6 per A4 is about 65 x 141 mm. 8 per A4 is 97 x 70 mm. One side: use 2 per sheet.
-- With every church field filled in, the usual layouts stay readable. One exception: the Tagalog Compact "Five Things"
-  at 4 per sheet drops to 6.47 and shows the warning.
+- With every church field filled in, the usual layouts stay readable.
 - Printing two languages back to back puts a whole tract on each side. Use 2 per sheet.
+
+**For older readers** choose Full as a tri-fold or booklet, or Compact at 2 per sheet: verses print at about 12 to 13
+points on average (10 at the least). A card at 6 per sheet prints verses at about 8 points (7 at the least), which is
+small for weak eyes.
 
 ## Printing
 
@@ -76,8 +92,8 @@ app. Verses are saved after the app has already been visited once, or with **off
 ## Size
 
 Nothing is added to the first page beyond a few lines (334 KB of the 340 KB limit, as before). Opening Print Studio
-loads its own files: about 162 KB compressed, including three fonts for printing. Against the approved app, the saved
-app grows by 418 KB (about 160 KB compressed): 7.07 MB to 7.49 MB.
+loads its own files: about 160 KB compressed, including three fonts for printing. Against the approved app, the saved
+app grows by 450 KB (about 160 KB compressed): 7.07 MB to 7.52 MB.
 
 Opening a tract also saves the Bible books that all 20 tracts quote, a few at a time: 25 books in three versions,
 5.8 MB (about 1.7 MB compressed). They are part of the app already, so the app does not grow.
@@ -87,7 +103,7 @@ Opening a tract also saves the Bible books that all 20 tracts quote, a few at a 
 | File | Job |
 |---|---|
 | `content-review/gospel-tracts/*.tract`, `library.txt`, `labels.txt` | The words. Edit these. |
-| `tools/fot_print.py` | `generate` writes the SQLite step v46, `build` writes `data/print-tracts.js`, `review` writes `REVIEW.md` |
+| `tools/fot_print.py` | `generate` writes the SQLite step v47, `build` writes `data/print-tracts.js`, `review` writes `REVIEW.md` |
 | `js/print-studio.js` | Pages, fitting the text, sheets, printing |
 | `js/print-layout.js` | Paper, grids, front-to-back positions, folds, guides (no page code) |
 | `js/print-art.js` | Original drawings; colours come from the design |
@@ -95,8 +111,8 @@ Opening a tract also saves the Bible books that all 20 tracts quote, a few at a 
 | `css/print-studio.css` | Studio pages and the five designs |
 
 - A new tract: add `<name>.tract` in all three languages, set it to `ready` in `library.txt`, then run `generate`,
-  `build` and `review`. Card parts are written `== card:kind` at the end of the file. Until v46 is applied to the
-  owner's master, step 46 may be regenerated. After that, new tracts need a new schema step.
+  `build` and `review`. Card parts are written `== card:kind` at the end of the file. Step 46 is released and frozen;
+  step 47 may be regenerated until it is released.
 - Tests: `node --test tests/print-studio.test.mjs`, `python -m unittest tests.test_fot_print`,
   `node tests/print-studio-browser.mjs`.
 
