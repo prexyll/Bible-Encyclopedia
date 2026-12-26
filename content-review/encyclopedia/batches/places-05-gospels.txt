@@ -8,7 +8,7 @@ V: Luke 1:26-27; Luke 2:39-40; Luke 4:16; Luke 4:28-29; John 1:46
 H: It was a small place, not named in the Old Testament.
 G: He was called a Nazarene and bore the reproach of a despised town.
 V: John 1:46
-L: person:Jesus|Mary (mother of Jesus)|Joseph (husband of Mary); place:Galilee
+L: person:Jesus|Mary (mother of Jesus)|Joseph of Nazareth; place:Galilee
 
 @@ place | Capernaum | nt jesus | Matthew 4:13 "he came and dwelt in Capernaum"
 S: The town on the Sea of Galilee that Jesus made His base.

@@ -124,19 +124,6 @@ G: His stone tells the war from Moab's side and confirms persons in the Bible.
 V: 2 Kings 3:4
 L: person:Omri|Jehoshaphat|Elisha; place:Moab|Kir-haraseth|Dibon-gad
 
-@@ person | Joseph (husband of Mary) | nt jesus | Matthew 1:16 "Joseph the husband of Mary"
-S: The just man of David's line who took Mary as his wife and cared for the child Jesus.
-F: Family | Of the house of David; husband of Mary | s
-F: Occupation | Carpenter | s
-F: Home | Nazareth | s
-B: An angel told him in dreams to take Mary, to flee to Egypt and to return.
-V: Matthew 1:19-21; Matthew 1:24-25; Matthew 2:13-14; Luke 2:4-5; Matthew 13:55
-R: Jesus was not his son by birth: He was conceived of the Holy Ghost.
-V: Matthew 1:18; Luke 3:23
-G: He obeyed promptly at cost to himself.
-V: Matthew 1:24
-L: person:Mary (mother of Jesus)|Jesus|David; place:Nazareth|Bethlehem|Egypt; term:Virgin Birth
-
 @@ person | Nathanael | nt jesus | John 1:45 "Philip findeth Nathanael"
 S: The Galilean whom Jesus called an Israelite indeed.
 F: Home | Cana of Galilee | s
