@@ -156,7 +156,7 @@ B: They received the word readily and tested it; many believed until men from Th
 V: Acts 17:11-13; Acts 20:4
 G: The pattern for every hearer.
 V: Acts 17:11
-L: person:Paul|Silas|Timothy; term:Exposition
+L: person:Paul|Silas|Timothy; term:Exegesis
 
 @@ place | Athens | nt acts | Acts 17:16 "waited for them at Athens"
 S: The famed Greek city where Paul preached on Mars' hill.
@@ -175,7 +175,7 @@ V: Acts 18:19; Acts 19:10; Acts 19:19; Acts 19:28; Acts 20:17; Ephesians 1:1; Re
 A: The great theatre and the site of the temple of Diana can be seen.
 G: It was warned that it had left its first love.
 V: Revelation 2:4
-L: person:Paul|Apollos|Timothy|John; term:First Love, Local Church; prophecy:candlesticks
+L: person:Paul|Apollos|Timothy|John; term:Charity (Love), Local Church; prophecy:candlesticks
 
 @@ place | Miletus | nt acts | Acts 20:17 "from Miletus he sent to Ephesus"
 S: The port where Paul took leave of the Ephesian elders.
@@ -185,7 +185,7 @@ B: He reviewed his ministry, warned of wolves and prayed with them; Trophimus wa
 V: Acts 20:28-31; Acts 20:36-38; 2 Timothy 4:20
 G: Feed the church of God.
 V: Acts 20:28
-L: person:Paul; term:Pastor, Elder
+L: person:Paul; term:Pastor, Elder and Bishop
 
 @@ place | Assos | nt acts | Acts 20:13 "sailed unto Assos"
 S: The coast town where Paul joined the ship after going on foot.
@@ -353,7 +353,7 @@ B: Epaphras had taught the believers; Philemon's house was evidently there.
 V: Colossians 1:7; Colossians 4:9; Colossians 2:1
 G: The letter exalts Christ above every power against error.
 V: Colossians 1:18
-L: person:Paul|Epaphras|Philemon|Onesimus; term:Preeminence of Christ
+L: person:Paul|Epaphras|Philemon|Onesimus; term:Deity of Christ
 
 @@ place | Laodicea | nt acts prophecy | Revelation 3:14 "the church of the Laodiceans"
 S: The wealthy city of the Lycus valley whose church was lukewarm.
@@ -469,7 +469,7 @@ B: Cretes were at Pentecost; Paul's ship passed along it.
 V: Acts 2:11; Acts 27:7; Acts 27:13; Titus 1:10-13
 G: Order and sound doctrine were needed in every city.
 V: Titus 2:1
-L: person:Titus (companion of Paul)|Paul; term:Elder
+L: person:Titus (companion of Paul)|Paul; term:Pastor, Elder and Bishop
 
 @@ place | Nicopolis | nt acts | Titus 3:12 "to come unto me to Nicopolis"
 S: The town where Paul meant to spend a winter.

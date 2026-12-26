@@ -71,7 +71,7 @@ R: The rock on which Christ builds His church is read by many Baptists as Christ
 V: 1 Corinthians 3:11; 1 Peter 2:6-7; 1 Peter 5:1-3
 G: His life shows how the Lord keeps and restores a true disciple who falls.
 V: Luke 22:31-32
-L: person:Jesus|Andrew|James|John|Paul|Cornelius (centurion); place:Galilee|Jerusalem|Rome|Antioch; term:Apostle, Pentecost, Keys of the Kingdom, Restoration; event:pentecost, nero
+L: person:Jesus|Andrew|James|John|Paul|Cornelius (centurion); place:Galilee|Jerusalem|Rome|Antioch; term:Apostle, Pentecost, Keys of the Kingdom, Backsliding; event:pentecost, nero
 
 @@ person | John | - | John 21:20 "the disciple whom Jesus loved"; Revelation 1:9 "I John"
 N: John (the apostle)
@@ -124,7 +124,7 @@ H: He enlarged the Temple in great splendour and built Caesarea, Masada and Hero
 V: John 2:20
 A: Remains of his buildings stand today, including the platform of the Temple Mount and the harbour works at Caesarea.
 G: His hatred could not hinder God's promise. His death date is the chief reason the Lord's birth is placed a few years before AD 1.
-L: person:Jesus|Herod Antipas|Herod Agrippa I; place:Jerusalem|Bethlehem|Caesarea|Masada; term:Magi
+L: person:Jesus|Herod Antipas|Herod Agrippa I; place:Jerusalem|Bethlehem|Caesarea|Masada; term:Wise Men (Magi)
 
 @@ person | Herod Agrippa I | - | Acts 12:1 "Herod the king"; Acts 12:23 "he was eaten of worms"
 S: The grandson of Herod the Great who killed James, imprisoned Peter and was struck down by God.

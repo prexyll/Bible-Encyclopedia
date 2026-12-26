@@ -158,7 +158,7 @@ Y: He held that baptism must follow faith, that churches are not holy buildings,
 R: His teaching is known from the writing of Peter of Cluny against him.
 G: He is one of the earlier voices calling for believers' baptism.
 V: Mark 16:16
-L: person:Peter Waldo; place:Saint-Gilles; term:Believer’s Baptism, Persecution; event:petrobrus
+L: person:Peter Waldo; place:Saint-Gilles; term:Baptism, Persecution; event:petrobrus
 
 @@ person | Peter Waldo | - | -
 S: A merchant of Lyons who gave away his goods, had Scripture put into the common speech, and began the Waldensians.
@@ -169,7 +169,7 @@ Y: About 1173 he began to live in poverty and to preach. His followers learned S
 R: His early followers still held much Roman teaching; their views changed over time, and in the sixteenth century many joined the Reformed.
 G: He shows the power of the Bible in the people's own tongue.
 V: Nehemiah 8:8; Mark 16:15
-L: person:Lucius III|Peter of Bruys; place:Lyons|Piedmont; term:Preaching, Translation; event:waldo, verona1184
+L: person:Lucius III|Peter of Bruys; place:Lyons|Piedmont; term:Preaching, Bible Translation; event:waldo, verona1184
 
 @@ person | Lucius III | - | -
 S: The pope who condemned the Waldensians and other groups at Verona in 1184.
@@ -199,7 +199,7 @@ Y: He attacked the wealth and claims of the clergy and transubstantiation. He an
 R: His version was made from the Latin Vulgate and copied by hand, before printing.
 G: He is often called the morning star of the Reformation.
 V: Psalms 119:105
-L: person:Jan Hus|William Tyndale|Jerome; place:England; term:Sola Scriptura, Translation, Vulgate; event:wycliffe
+L: person:Jan Hus|William Tyndale|Jerome; place:England; term:Sufficiency of Scripture, Bible Translation, Vulgate; event:wycliffe
 
 @@ person | Jan Hus | - | -
 S: A preacher of Prague who held to the authority of Scripture and was burned at Constance.
@@ -209,7 +209,7 @@ F: Identity | Priest, preacher and university rector | h
 Y: Influenced by Wycliffe, he preached in the Czech tongue against abuses. Given a safe conduct to the council, he was seized, refused to recant and was burned.
 G: His death stirred Bohemia and was remembered by Luther a century later.
 V: Acts 4:19-20
-L: person:John Wycliffe|Martin Luther; place:Constance; term:Martyr, Sola Scriptura; event:hus
+L: person:John Wycliffe|Martin Luther; place:Constance; term:Martyr, Sufficiency of Scripture; event:hus
 
 @@ person | Mehmed II | - | -
 S: The Ottoman sultan who took Constantinople in 1453.

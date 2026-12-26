@@ -9,7 +9,7 @@ Y: His Greek New Testament of 1516 with a new Latin translation was revised in 1
 R: He worked from a few late manuscripts and supplied some verses at the end of Revelation from the Latin. Later editors corrected the text further.
 G: His text stands at the head of the line called the Received Text, which the King James translators' editions continued.
 V: Romans 10:17
-L: person:Martin Luther|Theodore Beza|Robert Estienne|William Tyndale; place:Basel; term:Received Text, Textual Criticism; event:erasmus
+L: person:Martin Luther|Theodore Beza|Robert Estienne|William Tyndale; place:Basel; term:Textus Receptus, Textual Criticism; event:erasmus
 
 @@ person | Martin Luther | - | -
 S: The German monk and professor whose protest began the Reformation; he preached justification by faith and translated the Bible into German.
@@ -23,7 +23,7 @@ R: He kept infant baptism, a state church and a real presence in the supper, sup
 V: Romans 11:25-26
 G: He brought the question of how a sinner is made right with God to the front again.
 V: Romans 3:28; Galatians 2:16
-L: person:Jan Hus|Erasmus|Charles V|William Tyndale; place:Wittenberg|Worms; term:Justification, Sola Fide, Sola Scriptura; event:luther
+L: person:Jan Hus|Erasmus|Charles V|William Tyndale; place:Wittenberg|Worms; term:Justification, Sufficiency of Scripture; event:luther
 
 @@ person | Felix Manz | - | -
 S: One of the first Anabaptists at Zurich, drowned for baptizing believers.
@@ -33,7 +33,7 @@ F: Identity | Scholar, preacher and martyr | h
 Y: A former friend of Zwingli, he held that baptism follows repentance and faith. The council forbade it; he continued and was put to death.
 G: He is counted the first of his people to die at the hand of fellow reformers.
 V: Matthew 28:19; Acts 2:38
-L: person:Conrad Grebel|Michael Sattler|Balthasar Hubmaier; place:Zurich; term:Believer’s Baptism, Martyr; event:anabaptist, manz
+L: person:Conrad Grebel|Michael Sattler|Balthasar Hubmaier; place:Zurich; term:Baptism, Martyr; event:anabaptist, manz
 
 @@ person | Conrad Grebel | - | -
 S: A leader of the first believers' baptisms at Zurich in 1525.
@@ -43,7 +43,7 @@ F: Identity | Scholar and preacher | h
 Y: In January 1525, after the council ordered all infants baptized, he baptized George Blaurock, who then baptized others. He was imprisoned, escaped and soon died.
 G: That evening is often taken as the beginning of the Swiss Anabaptists.
 V: Acts 8:12
-L: person:Felix Manz; place:Zurich; term:Believer’s Baptism; event:anabaptist
+L: person:Felix Manz; place:Zurich; term:Baptism; event:anabaptist
 
 @@ person | Michael Sattler | - | -
 S: A former prior who drew up the Schleitheim articles of the Swiss Brethren and was burned.
@@ -64,7 +64,7 @@ Y: He wrote clearly for believers' baptism and against burning heretics, led man
 R: Unlike many Anabaptists he allowed a Christian to bear the sword as a ruler.
 G: His motto was "Truth is unkillable".
 V: 2 Corinthians 13:8
-L: person:Felix Manz; place:Vienna; term:Believer’s Baptism, Religious Liberty; event:hubmaier
+L: person:Felix Manz; place:Vienna; term:Baptism, Religious Liberty; event:hubmaier
 
 @@ person | Charles V | - | -
 S: Holy Roman Emperor who opposed the Reformation and whose empire made rebaptism a capital crime.
@@ -84,7 +84,7 @@ F: Identity | Translator, preacher and for a time bishop of Exeter | h
 Y: Working abroad, he issued the whole Bible in 1535, using Tyndale where he could and Latin and German versions elsewhere. He also prepared the Great Bible of 1539.
 G: His wording of the Psalms has been much loved.
 V: Psalms 119:130
-L: person:William Tyndale|John Rogers|Henry VIII; place:England; term:Translation; event:coverdale, greatbible
+L: person:William Tyndale|John Rogers|Henry VIII; place:England; term:Bible Translation; event:coverdale, greatbible
 
 @@ person | John Rogers | - | -
 S: Tyndale's friend, who printed Matthew's Bible and was the first Protestant burned under Mary.
@@ -94,7 +94,7 @@ F: Identity | Priest, editor and martyr | h
 Y: In 1537 he published Tyndale's work, completed with Coverdale's, under the name Thomas Matthew. Under Mary he was condemned as a heretic and burned.
 G: His Bible carried Tyndale's words into the line that led to 1611.
 V: Hebrews 11:4 "yet speaketh"
-L: person:William Tyndale|Miles Coverdale|Mary I; place:Antwerp|London; term:Translation, Martyr; event:matthewbible
+L: person:William Tyndale|Miles Coverdale|Mary I; place:Antwerp|London; term:Bible Translation, Martyr; event:matthewbible
 
 @@ person | Henry VIII | - | -
 S: King of England who broke with Rome and ordered an English Bible placed in every church.
@@ -106,7 +106,7 @@ R: His motives were largely political, and no king is head of Christ's church.
 V: Colossians 1:18
 G: Yet the Bible was opened to English readers in his reign. The king's heart is in the hand of the LORD.
 V: Proverbs 21:1
-L: person:William Tyndale|Miles Coverdale|Mary I; place:England|London; term:Translation; event:matthewbible, greatbible
+L: person:William Tyndale|Miles Coverdale|Mary I; place:England|London; term:Bible Translation; event:matthewbible, greatbible
 
 @@ person | Paul III | - | -
 S: The pope who called the Council of Trent to answer the Reformation.
@@ -117,7 +117,7 @@ Y: He approved the Jesuit order, renewed the Roman inquisition and opened the co
 R: Trent placed tradition beside Scripture and condemned justification by faith alone.
 V: Mark 7:7-9; Romans 3:28
 G: Its decrees still define Roman doctrine.
-L: person:Martin Luther; place:Trent|Rome; term:Roman Catholicism, Sola Fide; event:trent
+L: person:Martin Luther; place:Trent|Rome; term:Roman Catholicism, Justification; event:trent
 
 @@ person | Francis I | - | -
 S: King of France under whom the Waldensians of Provence were massacred.
@@ -138,7 +138,7 @@ Y: His edition of 1550 was long a standard of the Received Text in England; in 1
 R: Chapter and verse numbers are a help to finding places; they are not part of the inspired text.
 G: The numbering he made is still used in our Bibles.
 V: Luke 4:17
-L: person:Theodore Beza|Erasmus; place:Geneva; term:Received Text, Chapter and Verse; event:stephanus
+L: person:Theodore Beza|Erasmus; place:Geneva; term:Textus Receptus, Chapters and Verses; event:stephanus
 
 @@ person | Hugh Latimer | - | -
 S: An English preacher and bishop burned at Oxford under Mary.
@@ -179,7 +179,7 @@ F: Identity | Scholar, preacher and later dean of Durham | h
 Y: He issued an English New Testament in 1557 and helped produce the whole Geneva Bible in 1560.
 G: The Geneva Bible was the household Bible of English believers, with numbered verses and marginal notes.
 V: Deuteronomy 6:6-7
-L: person:Mary I|Theodore Beza; place:Geneva; term:Translation; event:genevabible
+L: person:Mary I|Theodore Beza; place:Geneva; term:Bible Translation; event:genevabible
 
 @@ person | Matthew Parker | - | -
 S: Archbishop of Canterbury who had the Bishops' Bible made.
@@ -189,7 +189,7 @@ F: Identity | Archbishop from 1559 | h
 Y: He shared the revision of the Great Bible among the bishops; it appeared in 1568.
 G: The rules of 1604 told the new translators to follow the Bishops' Bible as far as the original would permit.
 V: Psalms 12:6
-L: place:London|England; term:Translation; event:bishops
+L: place:London|England; term:Bible Translation; event:bishops
 
 @@ person | Dirk Willems | - | -
 S: A Dutch Anabaptist who turned back to save the man pursuing him, and was then burned.
@@ -198,7 +198,7 @@ F: Identity | Believer and martyr | h
 Y: Imprisoned for his rebaptism and for holding meetings, he escaped across thin ice. His pursuer broke through; Dirk returned and pulled him out, was seized again and put to death.
 G: He did what the Lord commanded toward enemies.
 V: Matthew 5:44; Romans 12:20-21
-L: place:Asperen; term:Martyr, Love; event:willems
+L: place:Asperen; term:Martyr, Charity (Love); event:willems
 
 @@ person | Theodore Beza | - | -
 S: Calvin's successor at Geneva, who edited the Greek New Testament the King James translators often followed.
@@ -209,7 +209,7 @@ Y: He published several editions of the Greek New Testament with a Latin version
 R: His strong doctrine of predestination goes beyond what many Baptists hold.
 V: 1 Timothy 2:3-4; 2 Peter 3:9
 G: Scholars have found that the 1611 text agrees with his editions more than with any other.
-L: person:Robert Estienne|Erasmus|James I; place:Geneva; term:Received Text, Predestination; event:beza
+L: person:Robert Estienne|Erasmus|James I; place:Geneva; term:Textus Receptus, Predestination; event:beza
 
 @@ person | James I | - | -
 S: King of England and Scotland who authorised the translation that bears his name.
@@ -221,7 +221,7 @@ Y: At Hampton Court in 1604 he accepted John Reynolds's proposal for a new trans
 R: The king did not translate the Bible, and his own life and views do not add to or take from its authority.
 G: His approval gathered the best scholars of the kingdom to the work.
 V: Proverbs 25:2
-L: person:John Reynolds|Richard Bancroft|Lancelot Andrewes; place:London|England; term:Translation; event:hampton, kjv_rules, kjv
+L: person:John Reynolds|Richard Bancroft|Lancelot Andrewes; place:London|England; term:Bible Translation; event:hampton, kjv_rules, kjv
 
 @@ person | John Reynolds | - | -
 S: The Puritan scholar who asked for a new translation at Hampton Court and worked on the Prophets.
@@ -231,7 +231,7 @@ F: Identity | President of Corpus Christi College, Oxford | h
 Y: His request was made in January 1604. He joined the first Oxford company, which met in his rooms.
 G: From one request at a conference came the most widely used English Bible.
 V: Isaiah 34:16
-L: person:James I|Miles Smith; place:London|England; term:Translation; event:hampton, kjv_companies
+L: person:James I|Miles Smith; place:London|England; term:Bible Translation; event:hampton, kjv_companies
 
 @@ person | Richard Bancroft | - | -
 S: Bishop of London, then archbishop, who oversaw the rules and progress of the 1611 translation.
@@ -242,7 +242,7 @@ Y: He sent the translators their rules, which kept the old church words and requ
 R: He was a firm opponent of the Puritans; the version was nevertheless made by men of both parties.
 G: His rules made the translation a work of many hands checking one another.
 V: Proverbs 11:14
-L: person:James I; place:London; term:Translation; event:kjv_rules
+L: person:James I; place:London; term:Bible Translation; event:kjv_rules
 
 @@ person | Lancelot Andrewes | - | -
 S: A scholar of many languages who directed the company that translated Genesis to 2 Kings.
@@ -252,7 +252,7 @@ F: Identity | Dean of Westminster, later bishop | h
 Y: Famous for learning, preaching and long hours of prayer, he led the first Westminster company.
 G: The opening books of the English Bible owe much to his company.
 V: 2 Timothy 2:15
-L: person:James I; place:London; term:Translation; event:kjv_companies
+L: person:James I; place:London; term:Bible Translation; event:kjv_companies
 
 @@ person | John Bois | - | -
 S: A Cambridge scholar who worked on the Apocrypha and the final review, and whose notes survive.
@@ -263,7 +263,7 @@ Y: He sat with the reviewers in London and wrote down their discussions of the l
 A: A copy of his notes was found and published in the twentieth century.
 G: The notes show how carefully single words were weighed.
 V: Proverbs 30:5
-L: person:Andrew Downes|Miles Smith; place:London|England; term:Translation; event:kjv_companies, kjv_review
+L: person:Andrew Downes|Miles Smith; place:London|England; term:Bible Translation; event:kjv_companies, kjv_review
 
 @@ person | Andrew Downes | - | -
 S: The Cambridge professor of Greek who served on the final review of the 1611 Bible.
@@ -272,7 +272,7 @@ F: Died | 1628 | h
 Y: A leading Greek scholar of his day, he taught John Bois and worked with him on the review.
 G: The review drew on men of the highest skill in the original tongue.
 V: Proverbs 22:29
-L: person:John Bois; place:London; term:Translation; event:kjv_review
+L: person:John Bois; place:London; term:Bible Translation; event:kjv_review
 
 @@ person | Miles Smith | - | -
 S: A translator of the 1611 Bible who wrote its preface, The Translators to the Reader.
@@ -282,7 +282,7 @@ F: Identity | Scholar, later bishop of Gloucester | h
 Y: He worked in the Oxford company on the Prophets, took part in the final revision and explained the aim: not to make a new translation from nothing, but to make a good one better.
 G: His preface is the translators' own account of their work and their reverence for Scripture.
 V: John 5:39
-L: person:John Reynolds|Thomas Bilson; place:London|England; term:Translation; event:kjv_review
+L: person:John Reynolds|Thomas Bilson; place:London|England; term:Bible Translation; event:kjv_review
 
 @@ person | Thomas Bilson | - | -
 S: Bishop of Winchester, who with Miles Smith saw the 1611 Bible through its last revision.
@@ -291,7 +291,7 @@ F: Died | 1616 | h
 Y: He gave the work its final touches before printing.
 G: His share was the finishing of what six companies had done.
 V: Ecclesiastes 7:8
-L: person:Miles Smith; place:London; term:Translation; event:kjv_review
+L: person:Miles Smith; place:London; term:Bible Translation; event:kjv_review
 
 @@ person | Elzevir | - | -
 N: The Elzevirs
@@ -302,4 +302,4 @@ Y: In the preface of their 1633 edition they wrote that the reader now had the t
 R: The name began as a printer's commendation; the text itself is older than the name and is judged by its sources.
 G: The King James New Testament rests on editions of this family of texts.
 V: Romans 3:2
-L: person:Erasmus|Theodore Beza|Robert Estienne; place:Leiden; term:Received Text; event:elzevir
+L: person:Erasmus|Theodore Beza|Robert Estienne; place:Leiden; term:Textus Receptus; event:elzevir

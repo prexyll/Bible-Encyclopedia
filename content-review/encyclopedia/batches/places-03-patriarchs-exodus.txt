@@ -49,7 +49,7 @@ B: Sarah died there; Abraham bought the cave of Machpelah; Caleb received it; Da
 V: Genesis 23:2; Genesis 23:19; Joshua 14:13-14; 2 Samuel 2:3-4; 2 Samuel 5:5; 2 Samuel 15:10
 G: It holds the fathers' tombs, a pledge of the land promised.
 V: Genesis 49:29-31
-L: person:Abraham|Sarah|Caleb|David|Absalom; term:Promised Land
+L: person:Abraham|Sarah|Caleb|David|Absalom; term:Land Covenant
 
 @@ place | Beersheba | ot | Genesis 21:31 "called that place Beer-sheba"
 S: The southern town of the land, known for its wells and oaths.
@@ -140,7 +140,7 @@ B: The Egyptians made Israel serve with rigour to build it.
 V: Exodus 1:13-14
 G: A monument of the bondage from which God delivered.
 V: Exodus 3:7-8
-L: place:Egypt|Rameses; term:Bondage
+L: place:Egypt|Rameses
 
 @@ place | Memphis | ot ancient | Hosea 9:6 "Memphis shall bury them"
 S: The old capital of northern Egypt, also called Noph.
@@ -207,7 +207,7 @@ B: Moses struck the rock in Horeb; while his hands were held up Joshua prevailed
 V: Exodus 17:6; Exodus 17:8-13
 G: Paul says that Rock was Christ.
 V: 1 Corinthians 10:4
-L: person:Moses|Joshua|Aaron; term:Prayer, Type
+L: person:Moses|Joshua|Aaron; term:Prayer, Type and Antitype
 
 @@ place | Kibroth-hattaavah | ot | Numbers 11:34 "Kibroth-hattaavah"
 S: The camp where the people who lusted for flesh were buried.

@@ -247,6 +247,7 @@ NAME_SECTIONS = {
 FACT_BASIS = {'s': 'scripture', 'i': 'interpretation', 'h': 'history', 't': 'tradition', 'u': 'uncertain'}
 BIBLE_CATEGORIES = {'ot', 'nt', 'jesus', 'acts'}
 # Words in a label that are not the name itself.
+COMMA_TITLES = ('Pastor, Elder and Bishop', 'Prophet, Priest and King')
 NOT_A_NAME = {'the', 'of', 'son', 'sons', 'mount', 'mountains', 'sea', 'river', 'city', 'valley', 'land', 'pool', 'brook', 'plain', 'plains', 'wilderness', 'king', 'and', 'in', 'at', 'apostle', 'prophet', 'priest'}
 
 
@@ -309,7 +310,9 @@ def batch_entry(lines, where):
             for group in value.split(';'):
                 type_, _, targets = group.strip().partition(':')
                 require(type_ in LINKS and targets, f'{where}: {name}: bad link {group}')
-                links += [(type_, x.strip()) for x in targets.split('|' if type_ in ('person', 'place') else ',')]
+                for title_ in COMMA_TITLES:  # a glossary title may hold a comma of its own
+                    targets = targets.replace(title_, title_.replace(',', '\0'))
+                links += [(type_, x.strip().replace('\0', ',')) for x in targets.split('|' if type_ in ('person', 'place') else ',')]
         elif key == 'V':
             require(current, f'{where}: {name}: V before any section')
             section(current).append(['refs', ref_list(value)])

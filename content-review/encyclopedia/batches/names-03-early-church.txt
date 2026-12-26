@@ -8,7 +8,7 @@ Y: His letter, called 1 Clement, urges the Corinthians to end a quarrel in which
 R: Later writers identify him with the Clement of Philippians 4:3; this cannot be proved.
 V: Philippians 4:3 "with Clement also"
 G: His letter is one of the oldest Christian writings outside the New Testament and shows how early Paul's letters were known.
-L: person:Paul|Ignatius; place:Rome|Corinth; term:Elder, Bishop; event:clement
+L: person:Paul|Ignatius; place:Rome|Corinth; term:Pastor, Elder and Bishop; event:clement
 
 @@ person | Ignatius | - | -
 S: A leader of the church at Antioch who wrote letters to churches on his way to be put to death at Rome.
@@ -20,7 +20,7 @@ V: 1 John 4:2-3
 R: His strong stress on obeying one bishop goes beyond the New Testament, where elders and bishops are the same office, several to a church.
 V: Acts 20:17; Acts 20:28; Titus 1:5-7
 G: He is an early witness to faith in Christ as truly God and truly man, and to courage in death.
-L: person:Polycarp; place:Antioch|Rome|Smyrna; term:Bishop, Martyr, Humanity of Christ; event:ignatius
+L: person:Polycarp; place:Antioch|Rome|Smyrna; term:Martyr, Humanity of Christ; term:Pastor, Elder and Bishop; event:ignatius
 
 @@ person | Justin Martyr | - | -
 S: A philosopher who became a Christian, defended the faith in writing and was beheaded at Rome.
@@ -146,7 +146,7 @@ R: He often turned plain statements into allegory and held that souls existed be
 V: Hebrews 9:27; Matthew 25:46
 G: His life warns that learning without submission to the plain word leads astray.
 V: 2 Peter 1:20
-L: person:Decius|Eusebius|Jerome; place:Alexandria|Caesarea; term:Allegorical Interpretation, Septuagint, Textual Criticism; event:origen
+L: person:Decius|Eusebius|Jerome; place:Alexandria|Caesarea; term:Allegory, Septuagint, Textual Criticism; event:origen
 
 @@ person | Decius | - | -
 S: The Roman emperor who first ordered sacrifice to the gods across the whole empire.
@@ -165,7 +165,7 @@ Y: He wrote a sound book on the Trinity. When Cornelius was chosen bishop of Rom
 R: Scripture calls for a holy church and also for restoring the penitent. Peter denied the Lord and was restored. Some Baptist writers count the Novatians among forerunners; this is a historical judgment, not a proven line.
 V: Galatians 6:1; 2 Corinthians 2:6-8
 G: The dispute shows the long struggle over church discipline.
-L: person:Cornelius (bishop of Rome)|Cyprian|Decius; place:Rome; term:Church Discipline, Restoration; event:novatian
+L: person:Cornelius (bishop of Rome)|Cyprian|Decius; place:Rome; term:Church Discipline, Backsliding; event:novatian
 
 @@ person | Cornelius | - | -
 N: Cornelius (bishop of Rome)
@@ -187,7 +187,7 @@ Y: A wealthy teacher of rhetoric converted in middle life, he was soon made bish
 R: His teaching that there is no salvation outside the visible church under its bishops, and that infants should be baptized early, is not what Scripture teaches.
 V: Acts 16:31; Ephesians 2:8-9
 G: His letters give a close view of a church under trial.
-L: person:Novatian|Valerian|Tertullian; place:Carthage; term:Martyr, Infant Baptism, Universal Church; event:cyprian
+L: person:Novatian|Valerian|Tertullian; place:Carthage; term:Martyr, Infant Baptism, Church; event:cyprian
 
 @@ person | Valerian | - | -
 S: The Roman emperor under whom Cyprian and other leaders were put to death.
@@ -262,7 +262,7 @@ Y: He said that there was a time when the Son was not. The Council of Nicaea con
 R: Scripture says all things were made by Him, and He is before all things. Modern teaching that Christ is a creature repeats this error.
 V: John 1:3; Colossians 1:16-17; John 20:28
 G: The controversy forced a clear statement of who Christ is.
-L: person:Athanasius|Constantine; place:Alexandria|Nicaea; term:Arianism, Deity of Christ, Eternal Sonship; comparative:jehovahs-witnesses; event:nicaea
+L: person:Athanasius|Constantine; place:Alexandria|Nicaea; term:Arianism, Deity of Christ, Son of God; comparative:jehovahs-witnesses; event:nicaea
 
 @@ person | Eusebius | - | -
 S: Bishop of Caesarea, the first great historian of the church.
@@ -305,7 +305,7 @@ Y: His plain, direct preaching won crowds. At Constantinople he rebuked luxury a
 R: His verse-by-verse method is a good example. Some sermons speak harshly of the Jews, which is contrary to the spirit of Romans 11.
 V: Romans 11:18; 2 Timothy 4:2
 G: He showed the power of preaching the text in its order.
-L: place:Antioch|Constantinople; term:Exposition, Preaching; event:chrysostom
+L: place:Antioch|Constantinople; term:Exegesis, Preaching; event:chrysostom
 
 @@ person | Jerome | - | -
 S: The scholar who translated the Bible into Latin in the version called the Vulgate.
@@ -316,7 +316,7 @@ Y: Asked to revise the Latin Gospels, he went on to translate the Old Testament 
 R: He distinguished the Hebrew books from the Apocrypha. He also praised celibacy and relic honour beyond anything Scripture teaches.
 V: 1 Timothy 4:1-3
 G: He showed the value of going to the original tongues.
-L: person:Augustine|Origen; place:Bethlehem|Rome; term:Vulgate, Apocrypha, Translation; event:vulgate
+L: person:Augustine|Origen; place:Bethlehem|Rome; term:Vulgate, Apocrypha, Bible Translation; event:vulgate
 
 @@ person | Alaric | - | -
 S: The king of the Visigoths whose army plundered Rome in AD 410.
@@ -338,7 +338,7 @@ Y: He wrote a letter on the two natures of Christ that was received at Chalcedon
 R: The claim that one bishop rules all churches is not found in Scripture. Christ is the head, and Peter called himself a fellow elder.
 V: Ephesians 5:23; 1 Peter 5:1; Matthew 23:8-10
 G: Many historians see in him a turning point in the rise of the papacy.
-L: person:Gaiseric|Gregory I; place:Rome; term:Head of the Church, Roman Catholicism; event:leo, vandals455
+L: person:Gaiseric|Gregory I; place:Rome; term:Body of Christ, Roman Catholicism; event:leo, vandals455
 
 @@ person | Gaiseric | - | -
 S: The king of the Vandals who ruled North Africa and plundered Rome in 455.

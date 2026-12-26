@@ -12,7 +12,7 @@ V: Isaiah 9:6-7 "throne of David"; 1 Peter 1:10-11 "sufferings of Christ, and th
 M: "Christ is Jesus' family name." It is His title.
 M: "Jesus became the Christ at His baptism." He was born Christ the Lord.
 V: Luke 2:11 "Christ the Lord"
-L: theology:33,39,41; lesson:4; prophecy:virgin; prophecy:suffering; term:Son of God, Prophet, Priest and King, Anointing
+L: theology:33,39,41; lesson:4; prophecy:virgin; prophecy:suffering; term:Son of God, Prophet, Anointing; term:Prophet, Priest and King
 
 @@ term | Son of God | christology | John 3:16 "only begotten Son"; John 20:31 "Son of God"
 S: A title of Jesus Christ that declares His deity and His unique relation to the Father.
@@ -183,7 +183,7 @@ R: Jesus is not a priest of Levi's line but after the order of Melchisedec, so H
 V: Hebrews 7:12-14 "change also of the law"
 M: "Christ must be offered again and again." He offered one sacrifice for ever.
 V: Hebrews 10:11-14 "one offering"
-L: theology:47,48,130; event:sinai; term:Intercession, Atonement, Prophet, Priest and King
+L: theology:47,48,130; event:sinai; term:Intercession, Atonement, Prophet; term:Prophet, Priest and King
 
 @@ term | Prophet, Priest and King | christology | Deuteronomy 18:15 "a Prophet"; Psalms 110:4 "a priest for ever"
 S: The three offices of Christ.

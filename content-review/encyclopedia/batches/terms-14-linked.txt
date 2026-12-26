@@ -1,0 +1,354 @@
+# Further terms that the people and places entries refer to
+
+@@ term | Exile † | places-customs covenants | 2 Kings 25:21 "carried away out of their land"; Jeremiah 29:10 "after seventy years"
+S: The carrying of Israel and Judah out of their land into foreign rule.
+E: Moses warned that disobedience would end in scattering. The north fell to Assyria and Judah to Babylon, where the prophets called the people back to God and promised return.
+V: Deuteronomy 28:64 "scatter thee"; 2 Chronicles 36:20-21 "threescore and ten years"; Ezekiel 36:24 "gather you out of all countries"
+H: Judah's people were taken in several stages; many returned under Cyrus and his successors.
+R: The exile shows that God keeps both His warnings and His promises to Israel.
+L: term:Captivity Returned, Remnant, Land Covenant; person:Daniel|Ezekiel; place:Babylon|Assyria
+
+@@ term | Captivity Returned † | places-customs covenants | Ezra 1:3 "let him go up to Jerusalem"; Psalms 126:1 "turned again the captivity"
+S: The return of Jews from Babylon to rebuild the Temple, the city and its wall.
+E: Cyrus gave leave to go up; Zerubbabel and Jeshua led the first company, Ezra a later one, and Nehemiah rebuilt the wall.
+V: Ezra 2:1 "came again unto Jerusalem"; Ezra 6:15 "this house was finished"; Nehemiah 6:15 "So the wall was finished"
+H: The second Temple stood until AD 70.
+R: This return was real but partial; many prophecies of a final regathering reach beyond it.
+L: term:Exile, Regathering of Israel; person:Cyrus|Ezra|Nehemiah|Zerubbabel
+
+@@ term | Judges | places-customs | Judges 2:16 "the LORD raised up judges"; Acts 13:20 "he gave unto them judges"
+S: The leaders God raised up to deliver and rule Israel before there was a king.
+E: The book of Judges shows a repeated round of sin, oppression, crying to God and deliverance.
+V: Judges 2:18-19 "the LORD was with the judge"; Judges 21:25 "no king in Israel"; Ruth 1:1 "when the judges ruled"
+H: The period runs from Joshua's death to Samuel; its exact length is debated.
+R: Deliverance came by God's mercy, not by the worth of the people or their leaders.
+L: term:Repentance, Mercy; person:Deborah|Gideon|Samson|Samuel
+
+@@ term | Two Witnesses | eschatology | Revelation 11:3 "my two witnesses"
+S: Two prophets who testify in Jerusalem during the coming tribulation.
+E: They prophesy 1,260 days with power, are slain, lie in the street three and a half days, rise and ascend.
+V: Revelation 11:6 "power to shut heaven"; Revelation 11:7-12 "Come up hither"; Zechariah 4:14 "two anointed ones"
+H: Readers have proposed Elijah with Moses or with Enoch.
+R: Scripture does not name them.
+M: "A living teacher or movement is one of the two witnesses." Their work is public, miraculous and bound to a set time.
+L: term:Great Tribulation, Prophet; person:Elijah|Moses
+
+@@ term | Purim | places-customs | Esther 9:26 "they called these days Purim"
+S: The Jewish feast that remembers deliverance from Haman's plot.
+E: Haman cast Pur, the lot, to choose a day of destruction; God turned it, and the Jews kept the fourteenth and fifteenth of Adar with gladness.
+V: Esther 3:7 "they cast Pur, that is, the lot"; Esther 9:21-22 "days of feasting and joy"; Proverbs 16:33 "whole disposing thereof is of the LORD"
+H: Jews still keep it by reading the book of Esther.
+R: It is not one of the feasts of the LORD given through Moses.
+L: term:Feasts of the LORD, Providence; person:Esther|Mordecai
+
+@@ term | Seed of the Woman † | christology | Genesis 3:15 "thy seed and her seed"; Galatians 4:4 "made of a woman"
+S: The first promise of a Deliverer who would bruise the serpent's head.
+E: God spoke it in the hearing of the fallen pair. Christ, born of a woman, destroyed the works of the devil by His death and rising.
+V: 1 John 3:8 "destroy the works of the devil"; Hebrews 2:14 "destroy him that had the power of death"; Romans 16:20 "bruise Satan under your feet"
+H: It has long been called the first gospel.
+R: The promise narrows through Seth, Abraham, Judah and David to Christ.
+L: term:Virgin Birth, Serpent, Promise; person:Eve|Jesus
+
+@@ term | Shekinah † | theology | Exodus 40:34 "the glory of the LORD filled the tabernacle"; 1 Kings 8:11 "the glory of the LORD had filled the house"
+S: A Jewish word for the dwelling presence of God seen in glory.
+E: The cloud and glory filled the tabernacle and Temple. Ezekiel saw the glory depart, and later saw it return.
+V: Exodus 13:21 "pillar of fire"; Ezekiel 10:18 "the glory of the LORD departed"; Ezekiel 43:4 "came into the house"; John 1:14 "we beheld his glory"
+H: The word comes from a Hebrew verb meaning to dwell and is found in later Jewish writings.
+R: Use the word for what the text shows, without adding to it.
+L: term:Glory of God, Tabernacle, Temple
+
+@@ term | Divided Kingdom † | places-customs | 1 Kings 12:19 "Israel rebelled against the house of David"
+S: The split of Solomon's kingdom into Israel in the north and Judah in the south.
+E: Rehoboam answered roughly, and ten tribes followed Jeroboam. The north had several houses of kings; Judah kept David's line.
+V: 1 Kings 11:31 "I will rend the kingdom"; 1 Kings 12:16 "What portion have we in David"; Ezekiel 37:22 "I will make them one nation"
+H: Israel fell to Assyria about 722 BC and Judah to Babylon about 586 BC.
+R: God kept the promise to David through the division, and foretells one nation again.
+L: term:Exile, Davidic Covenant; person:Rehoboam|Jeroboam; place:Samaria|Jerusalem
+
+@@ term | Flood | anthropology eschatology | Genesis 7:17 "the flood was forty days upon the earth"; 2 Peter 3:6 "being overflowed with water, perished"
+S: The judgment of water in Noah's day, from which eight souls were saved in the ark.
+E: Man's wickedness was great; God warned, Noah built and preached, and the waters covered the earth. God then made a covenant never again to destroy it so.
+V: Genesis 6:5 "wickedness of man was great"; Genesis 9:11 "neither shall all flesh be cut off"; 1 Peter 3:20 "eight souls were saved by water"; Matthew 24:37-39 "the days of Noe"
+H: Many peoples keep stories of a great flood.
+R: Christ and the apostles speak of it as real, and as a warning of judgment to come.
+L: term:Noahic Covenant, Judgment; person:Noah; place:Ararat
+
+@@ term | Nazarite | places-customs living | Numbers 6:2 "vow of a Nazarite"
+S: One set apart to God by a special vow.
+E: The Nazarite took no wine or anything of the grape, let the hair grow and touched no dead body. Samson, Samuel and John the Baptist show lives set apart from birth or early.
+V: Numbers 6:3-8 "holy unto the LORD"; Judges 13:5 "a Nazarite unto God"; 1 Samuel 1:11 "there shall no razor come upon his head"; Luke 1:15 "neither wine nor strong drink"
+H: The word means one separated.
+R: A Nazarite is not the same as a man of Nazareth.
+L: term:Vow, Separation, Holiness; person:Samson|Samuel|John the Baptist
+
+@@ term | Pentecost | pneumatology places-customs | Acts 2:1 "when the day of Pentecost was fully come"
+S: The feast fifty days after the firstfruits, on which the Holy Ghost was given to the church.
+E: Israel kept the feast of weeks with two loaves. On that day after Christ rose, the Spirit came, Peter preached and about three thousand were added.
+V: Leviticus 23:15-17 "fifty days"; Acts 2:4 "filled with the Holy Ghost"; Acts 2:41 "about three thousand souls"
+H: The name is from the Greek for fiftieth.
+R: The coming of the Spirit was a once-for-all event foretold by Christ.
+V: John 14:16 "abide with you for ever"
+L: term:Feasts of the LORD, Baptism of the Holy Ghost, Holy Spirit; event:pentecost; person:Peter
+
+@@ term | Keys of the Kingdom | ecclesiology interpretation | Matthew 16:19 "the keys of the kingdom of heaven"
+S: The authority Christ gave to open the door by declaring His word.
+E: Peter preached first to Jews at Pentecost and then to Gentiles in the house of Cornelius.
+V: Acts 2:38 "Repent"; Acts 10:43-44 "remission of sins"; Matthew 18:18 "bound in heaven"; Revelation 3:7 "the key of David"
+H: Rome reads the words as giving Peter and the popes a supreme office.
+R: Binding and loosing was also spoken to the other disciples, and Christ keeps the key of David Himself.
+L: term:Local Church, Gospel, Papacy; person:Peter|Cornelius (centurion)
+
+@@ term | Martyr | ecclesiology living | Acts 22:20 "the blood of thy martyr Stephen"
+S: A witness who is put to death for faithfulness to Christ.
+E: The Greek word means witness. Stephen, James and Antipas sealed their testimony with their blood, and many since have done so.
+V: Acts 7:59-60 "lay not this sin to their charge"; Revelation 2:13 "my faithful martyr"; Revelation 6:9 "slain for the word of God"
+H: Accounts of martyrs were gathered in books such as Foxe's and the Martyrs Mirror.
+R: Suffering does not prove a doctrine true; Scripture does.
+L: term:Persecution, Witnessing; person:Stephen|Antipas|Polycarp
+
+@@ term | Wise Men (Magi) | christology places-customs | Matthew 2:1 "there came wise men from the east"
+S: The men from the east who followed the star to worship the child born King of the Jews.
+E: They inquired at Jerusalem, were sent to Bethlehem, offered gold, frankincense and myrrh and returned another way.
+V: Matthew 2:2 "his star in the east"; Matthew 2:11 "fell down, and worshipped him"; Matthew 2:12 "another way"
+H: The word magi was used of learned men of Persia and Babylonia.
+R: Scripture does not say there were three, nor that they were kings, and it places them in a house with the young child.
+L: person:Jesus|Herod the Great; place:Bethlehem
+
+@@ term | Persecution | living ecclesiology | 2 Timothy 3:12 "shall suffer persecution"; Acts 8:1 "a great persecution against the church"
+S: Suffering brought on believers because of their faith.
+E: Christ foretold it and called the persecuted blessed. It scattered the early believers, who went preaching.
+V: Matthew 5:10-12 "persecuted for righteousness"; John 15:20 "they will also persecute you"; Acts 8:4 "preaching the word"; Romans 12:14 "Bless them which persecute you"
+H: Rome persecuted at times under several emperors; state churches later persecuted dissenters.
+R: Believers are to endure it and are never told to persecute others.
+V: Luke 9:54-56 "not come to destroy men's lives"
+L: term:Martyr, Religious Liberty; person:Nero|Diocletian
+
+@@ term | Reincarnation † | anthropology comparative | Hebrews 9:27 "once to die, but after this the judgment"
+S: The belief that the soul is born again and again in new bodies.
+E: Scripture teaches one life, one death and then judgment, and a resurrection of the same persons.
+V: Luke 16:22-26 "a great gulf fixed"; John 5:28-29 "resurrection of life"; 2 Corinthians 5:8 "present with the Lord"
+H: The idea is central to Hinduism and Buddhism in differing forms and appeared among some Greeks.
+R: The new birth is a spiritual birth in this life, not another earthly life.
+V: John 3:3-6 "born of the Spirit"
+L: term:Resurrection, Regeneration, Death
+
+@@ term | Apologetics † | interpretation living | 1 Peter 3:15 "be ready always to give an answer"
+S: The reasoned defence of the faith.
+E: The word translated answer is apologia, a defence. Paul reasoned from the scriptures and from what his hearers knew.
+V: Acts 17:2-3 "reasoned with them"; Philippians 1:17 "defence of the gospel"; Jude 1:3 "earnestly contend for the faith"; 2 Timothy 2:24-25 "in meekness instructing"
+H: Justin Martyr and others wrote defences to emperors in the second century.
+R: Answers are to be given with meekness and fear; God's word, not cleverness, saves.
+L: term:Witnessing, Word of God; person:Justin Martyr|Paul
+
+@@ term | Textual Criticism † | bibliology | Jeremiah 36:32 "wrote therein from the mouth of Jeremiah"
+S: The study that compares copies of a writing to settle its wording.
+E: The Bible was copied by hand for many centuries. Copies differ in places, and scholars weigh the manuscripts, versions and quotations.
+V: Psalms 12:6-7 "Thou shalt preserve them"; Matthew 5:18 "one jot or one tittle"; Deuteronomy 17:18 "write him a copy"
+H: Printed Greek editions from Erasmus onward, and later critical editions, rest on differing choices.
+R: The King James Bible follows the Hebrew Masoretic text and the Greek Textus Receptus; believers differ on method, and facts should be stated fairly.
+L: term:Preservation, Textus Receptus, Masoretic Text
+
+@@ term | Religious Liberty † | ecclesiology living | Matthew 22:21 "Render therefore unto Cæsar"
+S: Freedom to believe and worship as conscience directs, without force from the state.
+E: Christ's kingdom is not spread by the sword. Believers obey rulers, but must obey God when the two conflict.
+V: John 18:36 "My kingdom is not of this world"; Acts 5:29 "obey God rather than men"; Romans 13:1 "higher powers"; 2 Corinthians 10:4 "not carnal"
+H: Baptists were among early pleaders for liberty for all, including those they opposed.
+R: Liberty of conscience does not make all beliefs true.
+L: term:Conscience, Persecution, Church Autonomy; person:Roger Williams|John Leland|Isaac Backus
+
+@@ term | Vulgate † | bibliology | Romans 15:4 "written for our learning"
+S: The Latin Bible that came chiefly from Jerome's work and served the Western church for centuries.
+E: Jerome revised the Latin Gospels and translated the Old Testament from Hebrew about AD 382 to 405.
+H: The name means common. The Council of Trent declared it the authoritative Latin text in 1546, and Wycliffe's English Bible was made from it.
+R: A translation is judged by the Hebrew and Greek it renders.
+L: term:Bible Translation, Apocrypha; person:Jerome|John Wycliffe
+
+@@ term | Roman Catholicism † | comparative ecclesiology | 1 Timothy 2:5 "one mediator between God and men"
+S: The church body headed by the bishop of Rome.
+E: It teaches that tradition and the church's teaching office stand with Scripture, that grace comes through sacraments and that the pope is Peter's successor.
+H: Its claims grew over centuries; Trent answered the reformers, and papal infallibility was defined in 1870.
+R: Scripture teaches one mediator, salvation by grace through faith without works and Christ as head of the church. Speak truthfully of what Rome teaches and kindly to its people.
+V: Ephesians 2:8-9 "not of works"; Colossians 1:18 "the head of the body"; Hebrews 10:10-14 "once for all"
+L: term:Papacy, Justification, Transubstantiation, Purgatory
+
+@@ term | Pantheism † | theology comparative | Genesis 1:1 "God created the heaven and the earth"
+S: The belief that all is God and God is all.
+E: Scripture distinguishes the Creator from what He made. He fills heaven and earth yet is not the world.
+V: Isaiah 40:22 "sitteth upon the circle of the earth"; Jeremiah 23:24 "Do not I fill heaven and earth"; Romans 1:25 "the creature more than the Creator"; Acts 17:24 "God that made the world"
+H: Forms of the idea appear in Hindu thought and in some Western philosophy.
+R: If all is God, there is no one to be reconciled to and no real difference of good and evil.
+L: term:Creation, God, Omnipresence
+
+@@ term | Chapters and Verses † | bibliology interpretation | Acts 13:33 "written in the second psalm"
+S: The numbered divisions added to help readers find places in the Bible.
+E: The original writings had no such numbers, though the psalms were distinct.
+H: Chapter divisions are usually credited to Stephen Langton about 1200; Robert Estienne numbered New Testament verses in 1551, and the Geneva Bible used them in English.
+R: A division can cut a thought in two; read on across it.
+V: Isaiah 52:13 "my servant shall deal prudently"; Isaiah 53:1 "Who hath believed our report"
+L: term:Context; person:Robert Estienne; event:stephanus
+
+@@ term | Italic Words † | bibliology interpretation | 2 Samuel 21:19 "slew the brother of Goliath"
+S: Words printed in italics in the King James Bible to show they have no direct word in the original at that place.
+E: Translators supplied them so the English would make sense. Some come from a parallel passage.
+V: 1 Chronicles 20:5 "the brother of Goliath"
+H: The practice was followed in the Geneva Bible and regularised in later printings of 1611's text.
+R: Italics are part of careful translation and are not mistakes.
+L: term:Bible Translation; person:Benjamin Blayney
+
+@@ term | Great Commission † | ecclesiology living | Matthew 28:19 "teach all nations"; Mark 16:15 "preach the gospel to every creature"
+S: The risen Lord's charge to take the gospel to all nations.
+E: It joins preaching, baptizing those who believe and teaching them to observe what Christ commanded, with His promise to be with them.
+V: Matthew 28:20 "I am with you alway"; Luke 24:47 "among all nations"; Acts 1:8 "witnesses unto me"
+H: William Carey's appeal of 1792 stirred many to see the command as still binding.
+R: It belongs to the churches in this age.
+L: term:Missions, Gospel, Baptism
+
+@@ term | Sinlessness of Christ † | christology | Hebrews 4:15 "yet without sin"; 1 Peter 2:22 "Who did no sin"
+S: Christ never sinned in thought, word or deed.
+E: He was holy from His birth, was tempted yet without sin, and so could bear the sins of others.
+V: 2 Corinthians 5:21 "who knew no sin"; 1 John 3:5 "in him is no sin"; Hebrews 7:26 "holy, harmless, undefiled"; John 8:46 "Which of you convinceth me of sin"
+H: Some teachers, such as Edward Irving, were censured for saying He had a sinful nature.
+R: His true manhood did not include sin.
+L: term:Humanity of Christ, Atonement, Temptation
+
+@@ term | Date Setting † | eschatology interpretation | Matthew 24:36 "of that day and hour knoweth no man"
+S: Naming a day or year for the Lord's return or the end.
+E: Christ forbade the claim to know it, and told His people to watch and be ready.
+V: Matthew 24:42 "Watch therefore"; Acts 1:7 "not for you to know the times"; 1 Thessalonians 5:2 "as a thief in the night"
+H: William Miller's dates of 1843 and 1844, and several Watch Tower dates, failed.
+R: A failed date is a warning; it does not cancel the promise of His coming.
+L: term:Second Coming, Signs of the Times; person:William Miller|Charles Taze Russell
+
+@@ term | Regathering of Israel † | eschatology covenants | Ezekiel 36:24 "gather you out of all countries"; Jeremiah 31:10 "He that scattered Israel will gather him"
+S: God's promise to bring scattered Israel again to the land and to Himself.
+E: The prophets join return to the land with cleansing and a new heart.
+V: Deuteronomy 30:3-5 "gather thee from all the nations"; Ezekiel 37:21-22 "I will make them one nation"; Romans 11:26-27 "all Israel shall be saved"
+H: Many Jews have returned since the late 1800s, and the State of Israel began in 1948.
+R: Dispensational teaching looks for the full fulfilment in connection with Christ's return; present events should not be made into a timetable.
+L: term:Israel, Exile, Millennium; place:Israel
+
+@@ term | Covetousness | hamartiology living | Luke 12:15 "beware of covetousness"; Colossians 3:5 "covetousness, which is idolatry"
+S: A grasping desire for what God has not given.
+E: The law forbids coveting. It moved Achan, Gehazi and Judas, and the love of money is a root of evil.
+V: Exodus 20:17 "Thou shalt not covet"; Joshua 7:21 "I coveted them"; 1 Timothy 6:10 "root of all evil"; Hebrews 13:5 "be content"
+R: Paul says the command against it showed him his sin.
+V: Romans 7:7 "Thou shalt not covet"
+L: term:Contentment, Idolatry, Sin; person:Achan|Balaam
+
+@@ term | Miracle | theology christology | Acts 2:22 "miracles and wonders and signs"
+S: A mighty work of God beyond the ordinary course of nature, given as a sign.
+E: Miracles gathered about Moses, Elijah and Elisha, Christ and the apostles, confirming the word spoken.
+V: John 2:11 "beginning of miracles"; John 20:30-31 "that ye might believe"; Hebrews 2:3-4 "bearing them witness"; 2 Thessalonians 2:9 "lying wonders"
+R: God may work as He wills; not every wonder is from God, so it must be tested by His word.
+V: Deuteronomy 13:1-3 "that dreamer of dreams"
+L: term:Cessationism, Continuationism, Signs of the Times
+
+@@ term | Praise | living | Psalms 150:6 "praise the LORD"; Hebrews 13:15 "the sacrifice of praise"
+S: Speaking or singing the worth and works of God.
+E: Praise answers who God is and what He has done. It is fitting in trouble as well as in joy.
+V: Psalms 34:1 "continually be in my mouth"; 2 Chronicles 20:21-22 "Praise the LORD"; Acts 16:25 "sang praises"; 1 Peter 2:9 "shew forth the praises"
+R: It is offered through Christ and from the heart.
+V: Matthew 15:8 "their heart is far from me"
+L: term:Worship, Thanksgiving
+
+@@ term | Revival † | living ecclesiology | Psalms 85:6 "Wilt thou not revive us again"
+S: A renewal of God's people to repentance, faith and obedience.
+E: Under Asa, Hezekiah, Josiah and Ezra the word was heard again, idols were put away and worship restored.
+V: 2 Chronicles 7:14 "humble themselves, and pray"; Habakkuk 3:2 "revive thy work"; 2 Kings 23:2-3 "to walk after the LORD"
+H: The word is used of seasons such as the Great Awakening of the 1700s.
+R: The promise of 2 Chronicles 7:14 was given to Israel about the land; its call to humility and prayer remains a sound example.
+L: term:Repentance, Prayer, Preaching; person:Josiah|Jonathan Edwards
+
+@@ term | Suffering | living | 1 Peter 4:12-13 "partakers of Christ's sufferings"; Romans 8:18 "sufferings of this present time"
+S: Pain and trouble in a fallen world, which God is able to use for good.
+E: Some suffering follows sin, some comes for righteousness, and some has a purpose not told to the sufferer, as with Job.
+V: Job 1:21 "blessed be the name of the LORD"; John 9:2-3 "Neither hath this man sinned"; Romans 8:28 "work together for good"; 2 Corinthians 1:4 "comforteth us"; Revelation 21:4 "no more death"
+R: One should not judge that a sufferer has sinned more than others.
+V: Luke 13:2-3 "sinners above all"
+L: term:Trial of Faith, Chastening, Sufferings of Christ; person:Job
+
+@@ term | Hospitality | living | Romans 12:13 "given to hospitality"; Hebrews 13:2 "entertain strangers"
+S: Welcoming others into one's home and care.
+E: Abraham, the Shunammite and Lydia opened their homes. It is a duty of all and a mark required of overseers.
+V: Genesis 18:2-5 "fetch a morsel of bread"; Acts 16:15 "come into my house"; 1 Timothy 3:2 "given to hospitality"; 1 Peter 4:9 "without grudging"
+R: It is not to be given to promote false teaching.
+V: 2 John 1:10 "receive him not into your house"
+L: term:Fellowship, Charity (Love); person:Lydia|Abraham
+
+@@ term | Evangelism † | ecclesiology living | Acts 21:8 "Philip the evangelist"; 2 Timothy 4:5 "do the work of an evangelist"
+S: Telling the good news of Christ so that people may believe.
+E: The gospel is that Christ died for our sins, was buried and rose again. It is preached to all, and each believer may bear witness.
+V: 1 Corinthians 15:3-4 "Christ died for our sins"; Acts 8:35 "preached unto him Jesus"; Proverbs 11:30 "he that winneth souls is wise"; Romans 10:14 "without a preacher"
+R: People plant and water; God gives the increase.
+V: 1 Corinthians 3:6 "God gave the increase"
+L: term:Gospel, Witnessing, Evangelist, Great Commission
+
+@@ term | Israel and the Church † | ecclesiology interpretation | 1 Corinthians 10:32 "to the Jews, nor to the Gentiles, nor to the church of God"
+S: The distinction between the nation God chose and the body Christ is building now.
+E: Israel received land and national covenants. The church began after Christ's work, joining Jew and Gentile in one body; national promises to Israel still stand.
+V: Matthew 16:18 "I will build my church"; Ephesians 3:5-6 "fellowheirs"; Romans 11:1-2 "God hath not cast away his people"; Romans 11:25 "blindness in part"
+R: Saved people in every age are saved by grace through faith.
+L: term:Israel, Church, Replacement Theology, Dispensationalism
+
+@@ term | Tree of Life | anthropology eschatology | Genesis 2:9 "the tree of life also in the midst of the garden"; Revelation 22:2 "the tree of life"
+S: The tree in Eden that stood for unending life, seen again in the holy city.
+E: After the fall man was barred from it. The overcomer is promised to eat of it, and it bears fruit beside the river of life.
+V: Genesis 3:22-24 "live for ever"; Revelation 2:7 "eat of the tree of life"; Proverbs 3:18 "a tree of life"
+R: What sin lost is restored through Christ.
+L: term:Eternal Life, Paradise, Fall of Man; place:Eden
+
+@@ term | Judgment | theology eschatology | Acts 17:31 "he will judge the world in righteousness"
+S: God's righteous verdict and action upon people and nations.
+E: Scripture speaks of several judgments: of sin at the cross, of believers' works, of the nations and of the lost at the great white throne.
+V: John 5:24 "shall not come into condemnation"; 2 Corinthians 5:10 "judgment seat of Christ"; Matthew 25:31-32 "all nations"; Revelation 20:11-12 "great white throne"; Genesis 18:25 "Judge of all the earth do right"
+R: These are to be distinguished, not merged into one.
+L: term:Judgment Seat of Christ, Great White Throne, Judgment of the Nations
+
+@@ term | Confession | soteriology living | Romans 10:9-10 "confess with thy mouth"; 1 John 1:9 "If we confess our sins"
+S: Saying openly and truly what is so, about Christ or about one's sin.
+E: The sinner who believes confesses the Lord Jesus; the believer confesses sins to God for restored fellowship.
+V: Matthew 10:32 "confess me before men"; Psalms 32:5 "I acknowledged my sin"; Proverbs 28:13 "confesseth and forsaketh"; James 5:16 "Confess your faults one to another"
+R: No passage requires confession to a priest for forgiveness.
+V: 1 Timothy 2:5 "one mediator"
+L: term:Repentance, Forgiveness, Faith
+
+@@ term | Joy | living pneumatology | Galatians 5:22 "love, joy, peace"; Philippians 4:4 "Rejoice in the Lord alway"
+S: Gladness that rests in God and does not depend on circumstances.
+E: It is fruit of the Spirit, filled the early believers in trouble and was in Christ as He faced the cross.
+V: Nehemiah 8:10 "joy of the LORD is your strength"; John 15:11 "that your joy might be full"; 1 Peter 1:8 "joy unspeakable"; Hebrews 12:2 "for the joy that was set before him"
+R: Sorrow and joy may be present together.
+V: 2 Corinthians 6:10 "sorrowful, yet alway rejoicing"
+L: term:Fruit of the Spirit, Hope, Contentment
+
+@@ term | Giving | living ecclesiology | 2 Corinthians 9:7 "God loveth a cheerful giver"
+S: Sharing money and goods for God's work and people's needs.
+E: In this age giving is to be willing, regular, proportioned to what one has and from love, after the pattern of Christ.
+V: 1 Corinthians 16:2 "as God hath prospered him"; 2 Corinthians 8:9 "he became poor"; 2 Corinthians 8:12 "according to that a man hath"; Acts 20:35 "more blessed to give"
+R: Giving does not purchase salvation or guarantee wealth.
+V: Acts 8:20 "purchased with money"
+L: term:Stewardship, Tithe, Prosperity Gospel
+
+@@ term | Vow | living places-customs | Numbers 30:2 "If a man vow a vow unto the LORD"
+S: A solemn promise made to God.
+E: A vow was free to make but binding once made. Jacob, Hannah and Paul are seen with vows.
+V: Ecclesiastes 5:4-5 "Better is it that thou shouldest not vow"; Genesis 28:20 "Jacob vowed a vow"; 1 Samuel 1:11 "she vowed a vow"; Acts 18:18 "he had a vow"
+R: Christ and James warn against rash oaths.
+V: Matthew 5:33-37 "Swear not at all"; James 5:12 "swear not"
+L: term:Nazarite, Obedience
+
+@@ term | Worldliness † | living hamartiology | 1 John 2:15 "Love not the world"; James 4:4 "friendship of the world is enmity with God"
+S: Loving the values and desires of a world that is against God.
+E: John names the lust of the flesh, the lust of the eyes and the pride of life.
+V: 1 John 2:16-17 "the pride of life"; Romans 12:2 "be not conformed to this world"; 2 Timothy 4:10 "having loved this present world"
+R: Believers live in the world and bear witness to it without sharing its sin.
+V: John 17:15-16 "They are not of the world"
+L: term:Separation, Lust, Holy Living
+
+@@ term | Baal | places-customs comparative | Judges 2:11 "served Baalim"; 1 Kings 18:21 "if Baal, then follow him"
+S: The chief false god of Canaan, whose worship repeatedly drew Israel away from the LORD.
+E: The name means lord or master. Jezebel promoted the worship; Elijah challenged its prophets on Carmel, and Jehu destroyed Ahab's house of Baal.
+V: Judges 2:13 "served Baal and Ashtaroth"; 1 Kings 18:26 "O Baal, hear us"; 2 Kings 10:28 "destroyed Baal out of Israel"; Jeremiah 19:5 "burn their sons"; Romans 11:4 "not bowed the knee"
+H: Texts from ancient Ugarit show Baal honoured as a god of storm and fertility.
+R: The living God will not share His worship.
+V: Exodus 20:3 "no other gods before me"
+L: term:Idolatry, High Place; person:Elijah|Ahab|Jezebel

@@ -22,7 +22,7 @@ H: Kings of the ancient world set up images of themselves to show their rule. Sc
 R: The truth applies to all people in every age and is the ground for forbidding murder.
 M: "God has a physical body like ours." God is a Spirit; the Son took a body when He became man.
 V: John 4:24 "God is a Spirit"
-L: theology:72,76,77; lesson:5; term:Man, Conformity, Humanity of Christ
+L: theology:72,76,77; lesson:5; term:Man, Sanctification, Humanity of Christ
 
 @@ term | Spirit | anthropology pneumatology | 1 Thessalonians 5:23 "spirit and soul and body"; Job 32:8 "there is a spirit in man"
 S: The immaterial part of man that can know and respond to God; the word also means wind, breath and spiritual beings.

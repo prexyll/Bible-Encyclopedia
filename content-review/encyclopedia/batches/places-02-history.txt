@@ -8,7 +8,7 @@ B: Men of Alexandria disputed with Stephen; Apollos came from there; Paul sailed
 V: Acts 6:9; Acts 27:6; Acts 28:11
 Y: The Greek Old Testament began there. It was the city of Origen, Arius and Athanasius.
 G: Its schools favoured allegory, which shaped much later interpretation; its copies of the text are prized by modern editors.
-L: person:Apollos|Athanasius|Arius|Origen; term:Septuagint, Allegorical Interpretation; event:septuagint, athanasius
+L: person:Apollos|Athanasius|Arius|Origen; term:Septuagint, Allegory; event:septuagint, athanasius
 
 @@ place | Amsterdam | - | -
 S: The Dutch city where John Smyth's church of baptized believers met in 1609.
@@ -17,7 +17,7 @@ F: Land | Netherlands | h
 Y: English Separatists found shelter there. Smyth's and Helwys's company practised believers' baptism in the city before Helwys returned to England.
 G: It is a landmark in Baptist history.
 V: Acts 8:12
-L: person:John Smyth|Thomas Helwys; term:Believer’s Baptism; event:baptists, smyth1610
+L: person:John Smyth|Thomas Helwys; term:Baptism; event:baptists, smyth1610
 
 @@ place | Antwerp | - | -
 S: The Flemish port where English Bibles were printed and Tyndale was betrayed.
@@ -55,7 +55,7 @@ F: Land | Switzerland | h
 Y: Printers there issued the edition of 1516. Erasmus died in the city in 1536.
 G: Printing there put the Greek text into many hands.
 V: Romans 10:17
-L: person:Erasmus; term:Received Text; event:erasmus
+L: person:Erasmus; term:Textus Receptus; event:erasmus
 
 @@ place | Battle Creek | - | -
 S: The town in Michigan where the Seventh-day Adventists organised their General Conference.
@@ -146,7 +146,7 @@ F: Older and later names | Byzantium; today Istanbul, Turkey | h
 Y: Chrysostom preached there; East and West broke in 1054; crusaders plundered it in 1204; the Ottomans took it in 1453.
 G: Many Greek manuscripts were copied in its lands, which is why the common Greek text is often called Byzantine.
 V: Psalms 12:7
-L: person:Constantine|John Chrysostom|Mehmed II|Constantine XI; term:Received Text; event:schism, constantinople1204, constantinople1453, chrysostom
+L: person:Constantine|John Chrysostom|Mehmed II|Constantine XI; term:Textus Receptus; event:schism, constantinople1204, constantinople1453, chrysostom
 
 @@ place | Corinth | - | 1 Corinthians 1:2 "the church of God which is at Corinth"
 S: The busy port city of Greece where Paul laboured eighteen months and to whose church he wrote.
@@ -166,7 +166,7 @@ F: Land | Southern Britain | h
 Y: Wycliffe, Tyndale, the King James translators, Helwys and Carey all belong to its story.
 G: From it the King James Bible went through the world.
 V: Psalms 68:11
-L: person:John Wycliffe|William Tyndale|James I|William Carey; place:London; term:Translation
+L: person:John Wycliffe|William Tyndale|James I|William Carey; place:London; term:Bible Translation
 
 @@ place | Europe | - | Acts 16:9 "Come over into Macedonia, and help us"
 S: The continent to which the gospel crossed with Paul's call into Macedonia.
@@ -229,7 +229,7 @@ P: Leiden
 F: Land | Netherlands | h
 Y: The 1633 edition gave the name Textus Receptus. The Pilgrims lived there before sailing to America.
 G: A centre of printing and learning.
-L: person:Elzevir; term:Received Text; event:elzevir
+L: person:Elzevir; term:Textus Receptus; event:elzevir
 
 @@ place | London | - | -
 S: The capital of England, scene of much in the history of the English Bible and of the Baptists.
@@ -359,7 +359,7 @@ F: Land | Greece | h
 Y: The games, counted from 776 BC, honoured Zeus.
 G: Paul draws on the running and prizes of Greek games to teach self-control and reward.
 V: 1 Corinthians 9:24-27
-L: term:Crowns, Rewards; event:olympics
+L: term:Rewards and Crowns; event:olympics
 
 @@ place | Philippines | - | -
 S: The island nation where the Tagalog and Cebuano Bibles in this app were published.
@@ -368,7 +368,7 @@ F: Land | Southeast Asia | h
 Y: The Ang Dating Biblia in Tagalog appeared in 1905 and the Cebuano Ang Biblia in 1917.
 G: God's word in the people's own language.
 V: Acts 2:8
-L: term:Translation; event:tagalog, cebuano
+L: term:Bible Translation; event:tagalog, cebuano
 
 @@ place | Phrygia | - | Acts 16:6 "gone throughout Phrygia"
 S: A region of central Asia Minor visited by Paul, later the home of Montanism.
@@ -564,4 +564,4 @@ P: Zurich
 F: Land | Switzerland | h
 Y: Grebel and Manz began believers' baptism there in 1525; Manz was drowned there in 1527.
 G: Reform and persecution of reformers both happened in this city.
-L: person:Ulrich Zwingli|Felix Manz|Conrad Grebel; term:Believer’s Baptism; event:anabaptist, manz
+L: person:Ulrich Zwingli|Felix Manz|Conrad Grebel; term:Baptism; event:anabaptist, manz

@@ -16,7 +16,7 @@ E: Dies on mount Hor; Eleazar takes his place.
 V: Exodus 4:27-30; Leviticus 8:12; Numbers 20:28 "Aaron died there"; Deuteronomy 9:20 "I prayed for Aaron also"
 G: Aaron's priesthood is the pattern that Hebrews sets beside Christ. Aaron was called of God, offered for his own sins and died; Christ, a priest after the order of Melchisedec, had no sin and lives for ever.
 V: Hebrews 5:4-5; Hebrews 7:23-24; Hebrews 7:27
-L: person:Moses|Miriam|Eleazar; place:Egypt|Sinai; term:Priest, High Priest, Levites; theology:145
+L: person:Moses|Miriam|Eleazar; place:Egypt|Sinai; term:Priest, High Priest, Levite; theology:145
 
 @@ person | Adam | - | Genesis 2:7 "man became a living soul"; 1 Corinthians 15:45 "The first man Adam"
 S: The first man, formed by God from the dust, through whose disobedience sin and death entered the world.
@@ -34,7 +34,7 @@ E: Clothed by God and sent out of the garden.
 V: Genesis 2:8; Genesis 3:15 "her seed"; Genesis 3:19; Genesis 3:21
 G: Paul sets Adam and Christ side by side. By one man sin entered and death passed upon all men; by one Man comes the gift of righteousness. The Bible treats Adam as a real man, listed in the genealogies down to Christ.
 V: Romans 5:12; Romans 5:19; 1 Corinthians 15:22; Luke 3:38
-L: person:Eve|Noah; place:Eden; term:Adam, Fall of Man, Original Sin, Image of God; theology:45
+L: person:Eve|Noah; place:Eden; term:Fall of Man, Original Sin, Image of God; theology:45
 
 @@ person | Ahab | - | 1 Kings 16:30 "Ahab the son of Omri did evil"
 S: King of the northern kingdom of Israel who married Jezebel and served Baal, and was opposed by the prophet Elijah.
@@ -149,7 +149,7 @@ V: 2 Samuel 7:12-16; Psalms 51:1-4; 1 Chronicles 22:5; 1 Kings 2:10-12
 A: A stela found at Tel Dan, written about a century after him or more, speaks of the "house of David".
 G: God's covenant with David promises a seed and a throne for ever. The New Testament opens by calling Jesus Christ the Son of David, and the angel says He shall have David's throne.
 V: Matthew 1:1; Luke 1:32-33; Acts 2:29-30
-L: person:Samuel|Saul|Solomon|Jesus; place:Bethlehem|Jerusalem; term:Davidic Covenant, Messiah, Kingdom of God; prophecy:sceptre
+L: person:Samuel|Saul|Solomon|Jesus; place:Bethlehem|Jerusalem; term:Davidic Covenant, Christ / Messiah, Kingdom of God; prophecy:sceptre
 
 @@ person | Deborah | - | Judges 4:4 "Deborah, a prophetess"
 S: A prophetess who judged Israel and called Barak to deliver the nation from Jabin's army.
@@ -240,7 +240,7 @@ F: Identity | King of Babylon | h
 Y: Hammurabi made Babylon the leading city of Mesopotamia. Near the end of his reign he published a collection of nearly three hundred judgments on trade, property, family and injury, carved on a tall stone.
 A: The stone was found at Susa in 1901 and 1902 and is kept in the Louvre in Paris.
 G: Some of its cases resemble laws given to Israel. The likeness shows a shared world of customs; the law of Moses claims to come from God and differs in its worship of one God and in treating all people as made in His image. The Bible does not mention Hammurabi; an old proposal that he is Amraphel of Genesis 14 is not accepted today.
-L: place:Babylon; term:Law of Moses; theology:142
+L: place:Babylon; term:Law; theology:142
 
 @@ person | Hezekiah | - | 2 Kings 18:5 "He trusted in the LORD God of Israel"
 S: A king of Judah who cleansed the Temple, trusted God against Assyria, and was given fifteen more years of life.
@@ -265,7 +265,7 @@ B: He took the throne by conspiracy, paid tribute to Assyria, then sought help f
 V: 2 Kings 15:30; 2 Kings 17:1-5
 G: Scripture gives the cause of the fall plainly: Israel had sinned against the LORD and rejected His prophets.
 V: 2 Kings 17:7; 2 Kings 17:13-14
-L: person:Shalmaneser|Sargon; place:Samaria; term:Exile, Northern Kingdom
+L: person:Shalmaneser|Sargon; place:Samaria; term:Exile, Divided Kingdom
 
 @@ person | Isaac | - | Genesis 21:3 "called the name of his son"; Romans 9:7 "In Isaac shall thy seed be called"
 S: The son promised to Abraham and Sarah, heir of the covenant and father of Jacob and Esau.
@@ -290,7 +290,7 @@ B: In the year king Uzziah died he saw the Lord high and lifted up and answered,
 V: Isaiah 6:1-8; Isaiah 7:3; Isaiah 7:14; Isaiah 8:3; Isaiah 37:21; Isaiah 53:5; Isaiah 65:17
 G: The New Testament quotes him often. Matthew applies the virgin birth to Jesus, and Philip preached Jesus from Isaiah 53.
 V: Matthew 1:22-23; Luke 4:17-21; Acts 8:32-35
-L: person:Hezekiah|Sennacherib|Jesus; place:Jerusalem; term:Messiah, Virgin Birth, Substitution, Prophet; prophecy:virgin, servant
+L: person:Hezekiah|Sennacherib|Jesus; place:Jerusalem; term:Christ / Messiah, Virgin Birth, Substitution, Prophet; prophecy:virgin, servant
 
 @@ person | Jacob | - | Genesis 32:28 "but Israel"
 S: The son of Isaac whom God named Israel, father of the twelve tribes.
@@ -331,7 +331,7 @@ B: A capable servant of Solomon, he was told by the prophet Ahijah that he would
 V: 1 Kings 11:28-31; 1 Kings 11:40; 1 Kings 12:28-30
 G: Later kings are measured by his sin, "wherewith he made Israel to sin". A second king of the same name, Jeroboam the son of Joash, reigned in the days of Jonah and Amos.
 V: 1 Kings 14:16; 2 Kings 14:23-25; Amos 1:1
-L: person:Rehoboam|Solomon|Ahab; place:Shechem|Samaria; term:Idolatry, Northern Kingdom
+L: person:Rehoboam|Solomon|Ahab; place:Shechem|Samaria; term:Idolatry, Divided Kingdom
 
 @@ person | Jonah | - | 2 Kings 14:25 "Jonah, the son of Amittai, the prophet"
 S: The prophet who fled from God's command, was three days in the great fish, and preached repentance to Nineveh.
@@ -368,7 +368,7 @@ B: He fought Amalek, was one of the two faithful spies, received Moses' charge, 
 V: Exodus 17:9-10; Numbers 14:6-9; Numbers 27:18-20; Joshua 3:17; Joshua 6:20; Joshua 10:12-13; Joshua 14:1; Joshua 24:15; Joshua 24:29
 G: Joshua gave Israel the land but not the final rest; Hebrews points to a better rest in Christ. The name "Jesus" in Hebrews 4:8 means Joshua.
 V: Hebrews 4:8-9; Acts 7:45
-L: person:Moses|Caleb|Rahab; place:Jericho|Canaan|Jordan River|Shechem; term:Canaan, Promised Land; map:wilderness
+L: person:Moses|Caleb|Rahab; place:Jericho|Canaan|Jordan River|Shechem; term:Land Covenant; map:wilderness
 
 @@ person | Khufu | - | -
 S: The Egyptian king for whom the Great Pyramid of Giza was built.
@@ -428,7 +428,7 @@ E: Is kept from entering the land; dies on Nebo.
 V: Acts 7:22-36; Hebrews 11:24-28; Deuteronomy 32:49-52
 G: The law came by Moses; grace and truth came by Jesus Christ. Moses foretold a Prophet like himself, which the apostles apply to Christ, and the Lord said that Moses wrote of Him.
 V: John 1:17; Deuteronomy 18:15; Acts 3:22; John 5:46
-L: person:Aaron|Miriam|Joshua; place:Egypt|Sinai|Midian; term:Law of Moses, Mosaic Covenant, Passover, Tabernacle, Prophet; prophecy:passover; map:wilderness; theology:142
+L: person:Aaron|Miriam|Joshua; place:Egypt|Sinai|Midian; term:Law, Mosaic Covenant, Passover, Tabernacle, Prophet; prophecy:passover; map:wilderness; theology:142
 
 @@ person | Nabopolassar | - | -
 S: The founder of the New Babylonian kingdom, who with the Medes destroyed Nineveh.
@@ -488,7 +488,7 @@ V: Genesis 10:11-12; 1 Chronicles 1:10; Micah 5:6
 H: Genesis does not say that Nimrod built the tower of Babel, founded a religion or married Semiramis. These come from later tradition and nineteenth-century writers. Scripture links only the start of his kingdom with Babel.
 G: He stands at the head of the Babel story of human power gathered apart from God.
 V: Genesis 11:4
-L: person:Noah|Ham; place:Babel|Nineveh; term:Babylon
+L: person:Noah|Ham; place:Babel|Nineveh|Babylon
 
 @@ person | Noah | - | Genesis 6:8 "Noah found grace"; Hebrews 11:7 "moved with fear"
 S: The righteous man who built the ark and through whom God preserved life in the Flood.
@@ -522,7 +522,7 @@ V: 1 Kings 12:13-16; 1 Kings 14:21; 1 Kings 14:25-26; 2 Chronicles 12:6
 A: A wall relief of Shoshenq I at Karnak lists towns he took in the land.
 G: The division was from the LORD in judgment for Solomon's idolatry, yet God kept a lamp for David's house.
 V: 1 Kings 11:11-13; 1 Kings 12:15
-L: person:Solomon|Jeroboam|David; place:Shechem|Jerusalem; term:Southern Kingdom
+L: person:Solomon|Jeroboam|David; place:Shechem|Jerusalem; term:Divided Kingdom
 
 @@ person | Samson | - | Judges 13:24 "called his name Samson"
 S: A Nazarite judge of great strength who began to deliver Israel from the Philistines.
@@ -630,7 +630,7 @@ B: In night visions he saw the horsemen, the measuring line, Joshua the priest c
 V: Zechariah 1:8; Zechariah 3:4; Zechariah 4:6; Zechariah 9:9; Zechariah 11:12-13; Zechariah 12:10; Zechariah 14:4; Ezra 5:1
 G: The Gospels apply several of these to the Lord's first coming; the rest await His return.
 V: Matthew 21:4-5; Matthew 27:9; John 19:37
-L: person:Haggai|Zerubbabel|Jesus; place:Jerusalem; term:Messiah, Second Coming
+L: person:Haggai|Zerubbabel|Jesus; place:Jerusalem; term:Christ / Messiah, Second Coming
 
 @@ person | Zedekiah | - | 2 Kings 24:17 "changed his name to Zedekiah"
 S: The last king of Judah, in whose reign Jerusalem and the Temple were destroyed.

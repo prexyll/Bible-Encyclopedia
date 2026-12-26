@@ -21,7 +21,7 @@ R: He held a form of Arian teaching, which the Goths received through him.
 V: John 1:1
 G: His is one of the earliest examples of missions giving a people the written word.
 V: Romans 10:17
-L: place:Roman Empire; term:Translation, Arianism
+L: place:Roman Empire; term:Bible Translation, Arianism
 
 @@ person | Patrick | church martyr | -
 S: A Briton once enslaved in Ireland who returned as a missionary to its people.
@@ -57,7 +57,7 @@ R: He defended infant baptism and approved the drowning of Anabaptists.
 V: Acts 8:36-37
 G: His view of the supper as remembrance is close to that of Baptists.
 V: 1 Corinthians 11:24-25
-L: person:Felix Manz|Conrad Grebel|Martin Luther; place:Zurich; term:Lord’s Supper, Believer’s Baptism
+L: person:Felix Manz|Conrad Grebel|Martin Luther; place:Zurich; term:Lord’s Supper, Baptism
 
 @@ person | John Calvin | church | -
 S: The French reformer of Geneva whose Institutes and commentaries shaped the Reformed churches.
@@ -90,7 +90,7 @@ R: He taught believers' baptism and non-resistance; his view of Christ's flesh w
 V: John 1:14; Hebrews 2:14
 G: His motto was that no one can lay another foundation than Christ.
 V: 1 Corinthians 3:11
-L: person:Felix Manz|John Smyth; term:Believer’s Baptism, Persecution
+L: person:Felix Manz|John Smyth; term:Baptism, Persecution
 
 @@ person | John Bunyan | church baptist | -
 S: A tinker of Bedford who was imprisoned for preaching and wrote The Pilgrim's Progress.
@@ -101,7 +101,7 @@ Y: Converted after long struggle, he preached without licence and spent about tw
 R: He admitted to fellowship some not baptized as believers, and disputed with other Baptists on it.
 G: His allegory of the Christian life has been read in many languages.
 V: Hebrews 11:13-16
-L: person:William Kiffin|Charles II; place:England; term:Grace, Perseverance and Preservation
+L: person:William Kiffin|Charles II; place:England; term:Grace, Perseverance
 
 @@ person | Jonathan Edwards | church | -
 S: The New England preacher and thinker of the Great Awakening.
@@ -123,7 +123,7 @@ F: Identity | Church of England minister and travelling preacher | h
 Y: He preached in the open air thousands of times and crossed the Atlantic often; his theme was the new birth.
 G: His preaching stirred many who later became Baptists.
 V: John 3:7
-L: person:John Wesley|Jonathan Edwards|Shubal Stearns; place:England; term:New Birth, Evangelism
+L: person:John Wesley|Jonathan Edwards|Shubal Stearns; place:England; term:Regeneration, Evangelism
 
 @@ person | David Brainerd | church martyr | -
 S: A young missionary to the Indians of New England and the middle colonies whose diary stirred many to missions.
@@ -154,7 +154,7 @@ Y: He pastored in Southwark for over fifty years in the line later led by Spurge
 R: His high Calvinism made him hesitate over offering the gospel to all; the Scripture commands it.
 V: Mark 16:15
 G: His commentary is still consulted.
-L: person:Charles Spurgeon|Andrew Fuller; place:London; term:Exposition, Predestination
+L: person:Charles Spurgeon|Andrew Fuller; place:London; term:Exegesis, Predestination
 
 @@ person | Isaac Backus | church baptist | -
 S: The New England Baptist who pleaded for religious liberty and wrote Baptist history.
@@ -195,7 +195,7 @@ F: Identity | Missionary and translator | h
 Y: On the voyage to India he studied baptism and became a Baptist. He waited six years for the first convert, suffered a cruel imprisonment and finished the Burmese Bible.
 G: His endurance opened a lasting work.
 V: 2 Timothy 2:10
-L: person:Ann Judson|Luther Rice|William Carey; place:India; term:Translation, Great Commission
+L: person:Ann Judson|Luther Rice|William Carey; place:India; term:Bible Translation, Great Commission
 
 @@ person | Ann Judson | church baptist martyr | -
 S: Missionary wife who sustained her husband in prison and served the women of Burma.
@@ -265,7 +265,7 @@ F: Identity | Lay evangelist and founder of schools | h
 Y: A shoe salesman turned Sunday school worker, he held campaigns in Britain and America with the singer Ira Sankey.
 G: He preached simply of ruin, redemption and regeneration.
 V: John 3:16
-L: term:Evangelism, Soul Winning
+L: term:Evangelism
 
 @@ person | John Nelson Darby | church prophecy | -
 K: J. N. Darby

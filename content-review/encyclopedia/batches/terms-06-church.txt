@@ -176,7 +176,7 @@ V: John 9:22 "put out of the synagogue"
 R: The church's discipline is spiritual; it has no power of civil punishment.
 M: "Judge not means no discipline." Jesus condemned hypocritical judging; the church is told to judge those within.
 V: Matthew 7:1-5 "beam"
-L: theology:141; term:Church Membership, Restoration, Holiness
+L: theology:141; term:Church Membership, Backsliding, Holiness
 
 @@ term | Fellowship | ecclesiology living | Acts 2:42 "apostles' doctrine and fellowship"; 1 John 1:3 "fellowship with us"
 S: Sharing together in Christ: partnership with God and with His people.
@@ -284,7 +284,7 @@ R: Autonomy does not mean independence from Scripture or lack of fellowship amon
 V: Acts 15:2 "go up to Jerusalem"
 M: "Independent means accountable to no one." Every church answers to Christ.
 U: Presbyterian and episcopal churches believe Scripture allows authority over several congregations.
-L: theology:141; event:helwys; term:Local Church, Pastor, Elder and Bishop
+L: theology:141; event:helwys; term:Local Church; term:Pastor, Elder and Bishop
 
 @@ term | Priesthood of Believers † | ecclesiology soteriology | 1 Peter 2:5 "holy priesthood"; Revelation 1:6 "kings and priests"
 S: The truth that every believer has direct access to God and offers spiritual sacrifices.

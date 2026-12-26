@@ -9,7 +9,7 @@ Y: Convinced that infant baptism was no baptism, he baptized himself and then ot
 R: Smyth is one beginning of English Baptist history, not the source of believers' baptism itself, which is in the New Testament. Later London Baptists said they did not derive their baptism from him.
 V: Acts 2:41; Acts 8:12
 G: His church was the first English congregation to practise believers' baptism in that period.
-L: person:Thomas Helwys|Hercules Collins; place:Amsterdam; term:Believer’s Baptism, Local Church; event:baptists, smyth1610
+L: person:Thomas Helwys|Hercules Collins; place:Amsterdam; term:Baptism, Local Church; event:baptists, smyth1610
 
 @@ person | Thomas Helwys | - | -
 S: The leader of the first Baptist church on English soil and an early champion of liberty of conscience.
@@ -21,7 +21,7 @@ R: This church held that Christ died for all, and became known as General Baptis
 V: 1 Timothy 2:4-6
 G: His plea for freedom for all, even those he thought in error, was far ahead of its time.
 V: Matthew 22:21; Romans 14:12
-L: person:John Smyth; place:London|Amsterdam; term:Religious Liberty, Believer’s Baptism; event:baptists, smyth1610, helwys
+L: person:John Smyth; place:London|Amsterdam; term:Religious Liberty, Baptism; event:baptists, smyth1610, helwys
 
 @@ person | John Spilsbury | - | -
 S: The first known pastor of a Particular Baptist church in London.
@@ -31,7 +31,7 @@ F: Identity | Cobbler and preacher | h
 Y: His church was joined in 1638 by members of an independent congregation who held believers' baptism. He signed the London Confession of 1644.
 G: From such churches came the Particular Baptists, who held a Calvinistic view of redemption.
 V: Acts 2:41-42
-L: person:William Kiffin; place:London; term:Believer’s Baptism, Local Church; event:spilsbury, london1644
+L: person:William Kiffin; place:London; term:Baptism, Local Church; event:spilsbury, london1644
 
 @@ person | William Kiffin | - | -
 S: A London merchant and Baptist pastor who served his people through times of danger.
@@ -81,7 +81,7 @@ F: Identity | Pastor at Wapping and writer | h
 Y: He was imprisoned for preaching, wrote for the instruction of his people and in 1691 denied that the English Baptists had their baptism from Smyth.
 G: He is a witness to how the early Baptists understood their own history.
 V: Matthew 28:19-20
-L: person:John Smyth|William Kiffin; place:London; term:Believer’s Baptism; event:collins1691
+L: person:John Smyth|William Kiffin; place:London; term:Baptism; event:collins1691
 
 @@ person | Duke of Savoy | - | -
 S: The ruler under whose authority the Waldensians of Piedmont were massacred in 1655.
@@ -111,7 +111,7 @@ F: Identity | King from 1660 | h
 Y: His parliament passed laws against worship outside the Church of England. The Prayer Book of 1662 took its Gospel and Epistle readings from the 1611 Bible. John Bunyan was imprisoned in these years.
 G: The King James text became the common Bible of church and chapel alike.
 V: Psalms 76:10
-L: person:James I|Oliver Cromwell; place:England|London; term:Persecution, Translation; event:kjv1662
+L: person:James I|Oliver Cromwell; place:England|London; term:Persecution, Bible Translation; event:kjv1662
 
 @@ person | John Wesley | - | -
 S: The English evangelist whose open-air preaching led to the Methodist movement.
@@ -134,7 +134,7 @@ Y: He corrected printing errors, made spelling and punctuation regular and revie
 R: His work was editing, not a new translation.
 G: Most King James Bibles printed today follow an edition descended from his.
 V: Psalms 119:89
-L: place:England; term:Translation, Italic Words in the Bible; event:kjv1769
+L: place:England; term:Bible Translation, Italic Words; event:kjv1769
 
 @@ person | William Carey | - | -
 S: The Baptist shoemaker and pastor who went to India and became a father of modern missions.
@@ -146,7 +146,7 @@ R: His motto, Expect great things, attempt great things, answered the idea that 
 V: Isaiah 54:2-3; Romans 10:15
 G: His example stirred a century of missionary labour.
 V: Mark 16:15
-L: place:India; term:Great Commission, Translation; event:carey
+L: place:India; term:Great Commission, Bible Translation; event:carey
 
 @@ person | Francis II | - | -
 S: The last Holy Roman Emperor, who gave up the title in 1806.
@@ -179,7 +179,7 @@ Y: His eloquence drew crowds. After members spoke in unknown utterances he was r
 R: Scripture says Christ knew no sin. Claimed gifts must be tried by the rules given for them.
 V: 2 Corinthians 5:21; 1 Corinthians 14:27-28
 G: His movement is an early forerunner of later claims of restored gifts.
-L: place:London; term:Speaking in Tongues, Sinlessness of Christ; comparative:pentecostal-charismatic; event:irving
+L: place:London; term:Tongues, Sinlessness of Christ; comparative:pentecostal-charismatic; event:irving
 
 @@ person | William Miller | - | -
 S: A Baptist farmer who predicted that Christ would return about 1843 to 1844.
@@ -299,7 +299,7 @@ Y: He taught that speaking in tongues is the evidence of the baptism of the Holy
 R: The New Testament says that all believers are baptized by one Spirit into one body, and asks, do all speak with tongues?
 V: 1 Corinthians 12:13; 1 Corinthians 12:30
 G: His teaching passed through William Seymour to Los Angeles and the world.
-L: person:Agnes Ozman|William Seymour; place:Topeka; term:Speaking in Tongues, Baptism of the Spirit; comparative:pentecostal-charismatic; event:topeka
+L: person:Agnes Ozman|William Seymour; place:Topeka; term:Tongues, Baptism of the Holy Ghost; comparative:pentecostal-charismatic; event:topeka
 
 @@ person | Agnes Ozman | - | -
 S: The student at Topeka reported as the first to speak in tongues in the movement.
@@ -310,7 +310,7 @@ Y: On the first day of 1901, after hands were laid on her, she was said to speak
 R: The tongues of Acts 2 were languages that the hearers understood. Claims today are to be tested by that.
 V: Acts 2:6-8; 1 Corinthians 14:19
 G: Her experience was taken as proof of the new teaching.
-L: person:Charles Parham; place:Topeka; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:topeka
+L: person:Charles Parham; place:Topeka; term:Tongues; comparative:pentecostal-charismatic; event:topeka
 
 @@ person | William Seymour | - | -
 S: The preacher who led the Azusa Street meetings in Los Angeles from 1906.
@@ -322,7 +322,7 @@ Y: Having heard Parham's teaching, he led long meetings at 312 Azusa Street that
 R: Fervour is not the test of teaching; the word is.
 V: 1 Thessalonians 5:21
 G: Most Pentecostal bodies trace something to these meetings.
-L: person:Charles Parham; place:Los Angeles; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:azusa
+L: person:Charles Parham; place:Los Angeles; term:Tongues; comparative:pentecostal-charismatic; event:azusa
 
 @@ person | Joseph Rutherford | - | -
 S: Russell's successor, who gave Jehovah's Witnesses their name and central organisation.
@@ -367,7 +367,7 @@ Y: He organised training for preachers and published the society's own Bible fro
 R: That version renders John 1:1 to make the Word a god. The King James Bible reads that the Word was God.
 V: John 1:1; Isaiah 43:10
 G: The version supports the group's doctrines at disputed places.
-L: person:Joseph Rutherford|Fred Franz; place:New York; term:Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
+L: person:Joseph Rutherford|Fred Franz; place:New York; term:Bible Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
 
 @@ person | Fred Franz | - | -
 S: The chief scholar among the Witnesses' leaders, closely linked with the New World Translation.
@@ -378,7 +378,7 @@ Y: He is widely reported to have done much of the translating, though the commit
 R: Colossians says that all things were created by Christ; the word "other" added there by that version is not in the Greek.
 V: Colossians 1:16-17
 G: He shaped the teaching of the movement for many years.
-L: person:Nathan Knorr; place:New York; term:Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
+L: person:Nathan Knorr; place:New York; term:Bible Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
 
 @@ person | Dennis Bennett | - | -
 S: The Episcopal priest whose announcement in 1960 is taken as the start of the charismatic movement.
@@ -389,7 +389,7 @@ Y: He told his church at Van Nuys that he had spoken in tongues, resigned under 
 R: Unity of experience without unity of doctrine is not the unity of the Spirit that Scripture describes.
 V: Ephesians 4:3-5
 G: The movement spread into many churches, including the Roman Catholic.
-L: place:Van Nuys; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:charismatic
+L: place:Van Nuys; term:Tongues; comparative:pentecostal-charismatic; event:charismatic
 
 @@ person | John XXIII | - | -
 S: The pope who called the Second Vatican Council.

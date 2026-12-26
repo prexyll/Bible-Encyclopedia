@@ -21,7 +21,7 @@ V: Genesis 11:2-4; Genesis 11:7-8; Genesis 10:10
 A: Mesopotamia had great stepped temple towers of brick. No ruin can be identified with certainty as the tower of Genesis.
 G: Human pride united against God was broken up; at Pentecost men of many tongues heard one message.
 V: Acts 2:6
-L: person:Nimrod; place:Babylon; term:Babylon
+L: person:Nimrod; place:Babylon
 
 @@ place | Caesarea | - | Acts 10:1 "called Cornelius"
 K: Cæsarea
@@ -44,7 +44,7 @@ B: Abraham dwelt in it as a stranger; God swore it to him, Isaac and Jacob; Isra
 V: Genesis 10:19; Genesis 12:5-7; Exodus 6:4; Joshua 14:1; Psalms 105:10-11
 G: The land grant is part of the covenant with Abraham, which dispensational teaching holds will yet be fully enjoyed by Israel.
 V: Genesis 15:18; Amos 9:15
-L: person:Abraham|Isaac|Jacob|Joshua; place:Israel; term:Promised Land, Abrahamic Covenant
+L: person:Abraham|Isaac|Jacob|Joshua; place:Israel; term:Land Covenant, Abrahamic Covenant
 
 @@ place | Damascus | - | Acts 9:3 "he came near Damascus"
 S: The ancient city of Syria, near which Saul met the risen Christ.
@@ -77,7 +77,7 @@ B: Joseph rose to power there; Israel was enslaved and delivered with plagues an
 V: Genesis 41:41; Exodus 1:11; Exodus 12:51; 1 Kings 11:40; Isaiah 31:1; Matthew 2:13-15
 G: Deliverance from Egypt is the great Old Testament picture of redemption.
 V: Exodus 20:2; Hosea 11:1
-L: person:Joseph (son of Jacob)|Moses|Jacob; term:Passover, Redemption, Bondage
+L: person:Joseph (son of Jacob)|Moses|Jacob; term:Passover, Redemption
 
 @@ place | Galilee | - | Matthew 4:23 "Jesus went about all Galilee"
 S: The northern region of the land, where Jesus spent most of His ministry.
@@ -89,7 +89,7 @@ H: Its people were mixed and were looked down on in Judaea.
 V: John 7:52
 G: Isaiah foretold that great light would shine there.
 V: Isaiah 9:1-2; Matthew 4:15-16
-L: person:Jesus|Peter|Andrew; term:Messiah
+L: person:Jesus|Peter|Andrew; term:Christ / Messiah
 
 @@ place | Giza | - | -
 S: The plateau near Cairo where the Great Pyramid stands.

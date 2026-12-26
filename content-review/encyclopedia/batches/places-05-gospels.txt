@@ -37,7 +37,7 @@ B: He met the funeral at the gate, had compassion, and gave the young man back t
 V: Luke 7:12-15
 G: Christ has power over death.
 V: Luke 7:16
-L: person:Jesus; term:Compassion, Resurrection
+L: person:Jesus; term:Mercy, Resurrection
 
 @@ place | Magdala | nt jesus | Matthew 15:39 "into the coasts of Magdala"
 S: A town on the west shore of the Sea of Galilee, linked with Mary Magdalene.
@@ -81,7 +81,7 @@ V: Mark 5:8-9; Mark 5:13; Mark 5:15; Mark 5:19-20; Matthew 8:28
 U: The exact spot on the eastern shore is not certain.
 G: Christ's power frees those no chain could hold.
 V: Luke 8:35
-L: person:Jesus; place:Decapolis; term:Demon
+L: person:Jesus; place:Decapolis; term:Demon / Devil
 
 @@ place | Across the Sea of Galilee | nt jesus | John 6:1 "over the sea of Galilee"
 S: The far side of the lake, where Jesus withdrew and fed the five thousand.
@@ -174,7 +174,7 @@ V: Luke 24:15; Luke 24:27; Luke 24:30-32
 U: Several villages have been proposed; the site is not known.
 G: Did not our heart burn within us?
 V: Luke 24:32
-L: person:Jesus|Cleopas; term:Resurrection, Exposition
+L: person:Jesus|Cleopas; term:Resurrection, Exegesis
 
 @@ place | Ephraim | nt jesus | John 11:54 "a city called Ephraim"
 S: The town near the wilderness where Jesus withdrew before the last passover.

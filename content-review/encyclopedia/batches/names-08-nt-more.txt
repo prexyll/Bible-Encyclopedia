@@ -154,7 +154,7 @@ B: He heard of the new birth and of God's love, later asked that Jesus be heard 
 V: John 3:3; John 3:16; John 7:50-51; John 19:39-40
 G: Religion and learning do not give life; one must be born of the Spirit.
 V: John 3:5-7
-L: person:Joseph of Arimathaea; place:Jerusalem; term:New Birth, Pharisees
+L: person:Joseph of Arimathaea; place:Jerusalem; term:Regeneration, Pharisees
 
 @@ person | Lazarus | nt jesus | John 11:43 "Lazarus, come forth"
 S: The brother of Martha and Mary whom Jesus raised after four days.
@@ -209,7 +209,7 @@ B: Though rebuked, he cried the more, cast off his garment, came to Jesus and fo
 V: Mark 10:47-48; Mark 10:50-52
 G: His persistence is a picture of faith.
 V: Mark 10:52
-L: place:Jericho; term:Faith, Messiah
+L: place:Jericho; term:Faith, Christ / Messiah
 
 @@ person | Joseph of Arimathaea | nt jesus | Matthew 27:57 "named Joseph"
 O: Joseph
@@ -232,7 +232,7 @@ V: John 11:49-52; John 18:13; Matthew 26:65; Acts 4:6
 A: An ornamented bone box bearing the name Joseph son of Caiaphas was found in Jerusalem in 1990; it is widely taken to be his.
 G: He spoke more truth than he knew: Christ died for the people.
 V: John 11:51
-L: person:Annas|Pontius Pilate; place:Jerusalem; term:High Priest, Sanhedrin, Substitution
+L: person:Annas|Pontius Pilate; place:Jerusalem; term:High Priest, Council (Sanhedrin), Substitution
 
 @@ person | Annas | nt jesus | John 18:13 "to Annas first"
 S: A former high priest who kept great influence and first examined Jesus.
@@ -279,7 +279,7 @@ B: He did not believe during the ministry, saw the risen Lord, was with the disc
 V: John 7:5; 1 Corinthians 15:7; Acts 1:14; Acts 15:13; Acts 21:18; James 1:1
 G: His letter shows that living faith bears works.
 V: James 2:17
-L: person:Peter|Paul|Jude; place:Jerusalem; term:Elder, Faith; event:james
+L: person:Peter|Paul|Jude; place:Jerusalem; term:Faith; term:Pastor, Elder and Bishop; event:james
 
 @@ person | Jude | nt | Jude 1:1 "Jude, the servant of Jesus Christ, and brother of James"
 S: The writer of the short letter urging believers to contend for the faith.
@@ -299,7 +299,7 @@ B: He sold land for the poor, brought Saul to the apostles, was sent to Antioch,
 V: Acts 4:37; Acts 9:27; Acts 11:22-24; Acts 13:2; Acts 15:39; Colossians 4:10
 G: He was a good man, full of the Holy Ghost and of faith.
 V: Acts 11:24
-L: person:Paul|John Mark; place:Cyprus|Antioch|Jerusalem; term:Missionary
+L: person:Paul|John Mark; place:Cyprus|Antioch|Jerusalem; term:Missions
 
 @@ person | Silas | nt acts | Acts 15:40 "Paul chose Silas"
 K: Silvanus
@@ -310,7 +310,7 @@ B: He carried the council's letter, was beaten and jailed with Paul at Philippi,
 V: Acts 15:22; Acts 15:32; Acts 16:23-25; Acts 16:37; 1 Thessalonians 1:1; 1 Peter 5:12
 G: He praised God in prison and the jailer was saved.
 V: Acts 16:30-31
-L: person:Paul|Timothy; place:Philippi|Corinth; term:Missionary, Prophet
+L: person:Paul|Timothy; place:Philippi|Corinth; term:Missions, Prophet
 
 @@ person | Timothy | nt acts | Acts 16:1 "named Timotheus"
 K: Timotheus
@@ -322,7 +322,7 @@ B: Taught the Scriptures from a child, he joined Paul, was sent to churches, and
 V: 2 Timothy 1:5; 2 Timothy 3:15; Acts 19:22; 1 Corinthians 4:17; 1 Timothy 1:3; 2 Timothy 4:2
 G: Paul said he had no man likeminded.
 V: Philippians 2:19-22
-L: person:Paul|Silas; place:Ephesus|Lystra; term:Pastor, Inspiration
+L: person:Paul|Silas; place:Ephesus|Lystra; term:Inspiration; term:Pastor, Elder and Bishop
 
 @@ person | Luke | nt acts | Colossians 4:14 "Luke, the beloved physician"
 S: The physician and companion of Paul; the third Gospel and Acts bear his name.
@@ -344,7 +344,7 @@ B: He went with Paul and Barnabas, left them in Pamphylia, sailed with Barnabas,
 V: Acts 13:13; Acts 15:37-39; 2 Timothy 4:11; 1 Peter 5:13; Philemon 1:24
 G: Failure in service need not be final.
 V: 2 Timothy 4:11
-L: person:Barnabas|Paul|Peter; place:Jerusalem|Cyprus; term:Restoration
+L: person:Barnabas|Paul|Peter; place:Jerusalem|Cyprus; term:Backsliding
 
 @@ person | Titus (companion of Paul) | nt acts | Titus 1:4-5 "Titus, mine own son"
 O: Titus
@@ -355,7 +355,7 @@ V: Galatians 2:1-3; 2 Corinthians 7:6-7; 2 Corinthians 8:23; Titus 1:5
 R: He is not Titus the Roman general.
 G: His case showed that Gentiles are not put under the law.
 V: Galatians 2:3-5
-L: person:Paul|Titus (Roman general); place:Crete|Corinth; term:Elder, Grace
+L: person:Paul|Titus (Roman general); place:Crete|Corinth; term:Grace; term:Pastor, Elder and Bishop
 
 @@ person | Ananias (of Damascus) | nt acts | Acts 9:10 "disciple at Damascus, named Ananias"
 O: Ananias
@@ -393,7 +393,7 @@ B: He prayed and gave alms, was told to send for Peter, heard of Christ, receive
 V: Acts 10:3-6; Acts 10:43-48; Acts 11:14
 G: God granted repentance unto life to the Gentiles also. Good works had not saved him; he needed words whereby he should be saved.
 V: Acts 11:14; Acts 11:18; Acts 15:7-9
-L: person:Peter; place:Caesarea; term:Gentiles, Believer’s Baptism
+L: person:Peter; place:Caesarea; term:Gentiles, Baptism
 
 @@ person | Gamaliel | nt acts | Acts 5:34 "a Pharisee, named Gamaliel"
 S: A respected teacher of the law who counselled the council to let the apostles alone; Paul's teacher.
@@ -403,7 +403,7 @@ V: Acts 5:35-39; Acts 22:3
 H: Jewish writings honour him as a grandson of Hillel.
 G: His advice spared the apostles, but waiting to see is not believing.
 V: Acts 5:40
-L: person:Paul|Peter|Judas of Galilee; place:Jerusalem; term:Sanhedrin, Pharisees
+L: person:Paul|Peter|Judas of Galilee; place:Jerusalem; term:Council (Sanhedrin), Pharisees
 
 @@ person | Philip (the evangelist) | nt acts | Acts 21:8 "Philip the evangelist"
 O: Philip
@@ -414,7 +414,7 @@ B: He served the widows, preached Christ in Samaria, joined the chariot, preache
 V: Acts 6:5; Acts 8:5-8; Acts 8:29-38; Acts 21:9
 G: He shows personal witness and believer's baptism together.
 V: Acts 8:36-37
-L: person:Stephen; place:Samaria|Caesarea|Gaza; term:Evangelist, Believer’s Baptism
+L: person:Stephen; place:Samaria|Caesarea|Gaza; term:Evangelist, Baptism
 
 @@ person | Dorcas | nt acts | Acts 9:36 "named Tabitha, which by interpretation is called Dorcas"
 K: Tabitha
