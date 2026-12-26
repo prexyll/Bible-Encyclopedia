@@ -1,3 +1,12 @@
+# Updating screen after a failed install - v240 review (2026-12-26)
+
+Branch `claude/fix-update-screen-race` (issue #14). For owner review; do not merge without approval.
+- When an install failed while the app was asking whether another window was busy, "Updating Foundation of Truth" was
+  still put up and stayed until the 20-second safety timer. The app now looks at the new version after that question,
+  and shows nothing if the install has failed (`openUpdated` in `js/main.js`). Nothing else in updating changed.
+- `tests/update-browser.mjs` makes the install fail at that exact moment (fails on v239, passes now) and checks that a
+  failure with the screen already up takes it down within 3 seconds. v239 is added to the released versions.
+
 # Quality and anti-AI-slop acceptance gate — documentation review (2026-12-26)
 
 The owner requested a permanent quality standard for Foundation of Truth. See [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md); AGENTS.md requires it before development or content work. Its purpose is to verify the real outcome, Biblical accuracy, integration, regression and visual evidence, not to add new features. No runtime, data, version or existing lesson change; documentation-only review. Do not merge or deploy without explicit owner approval.

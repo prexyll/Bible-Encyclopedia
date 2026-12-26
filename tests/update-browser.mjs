@@ -12,7 +12,7 @@ import { chromium, root, output, copyOf } from './browser-support.mjs';
 const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
-const RELEASED = { v236: 'fe3ae4d', v238: 'db83413' };
+const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4' };
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-update-'));
 fs.mkdirSync(output, { recursive: true });
 const ITEMS = ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'tools/build-offline.mjs'];
@@ -52,7 +52,7 @@ const next = release[N + 1];
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], { stdio: 'ignore' });
 const cert = fs.readFileSync(path.join(work, 'cert.pem'));
 const spki = crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' })).digest('base64');
-const net = { dir: now, down: false, delay: null, stale: null, requests: [] };
+const net = { dir: now, down: false, delay: null, stale: null, hold: null, requests: [] };
 const types = { '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const server = https.createServer({ key: fs.readFileSync(path.join(work, 'key.pem')), cert }, (req, res) => {
   const url = new URL(req.url, 'https://localhost');
@@ -61,12 +61,16 @@ const server = https.createServer({ key: fs.readFileSync(path.join(work, 'key.pe
   const name = decodeURIComponent(url.pathname).replace(/\/$/, '/index.html');
   // stale: the server still hands out the previous page right after a release.
   const file = path.join(net.stale && name === '/index.html' ? net.stale : net.dir, name);
-  setTimeout(() => {
+  const send = () => setTimeout(() => {
     if (!fs.existsSync(file)) { res.statusCode = 404; return res.end(); }
     res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
     res.setHeader('Cache-Control', 'max-age=600');
     res.end(fs.readFileSync(file));
   }, net.delay?.(url) || 0);
+  // hold: the new version's own request for index.html waits until the test lets it through, so that an install can be
+  // made to fail at one exact moment. The page being opened is not held.
+  if (net.hold && name === '/index.html' && req.headers['sec-fetch-dest'] !== 'document') net.hold.then(send);
+  else send();
 });
 await new Promise(r => server.listen(0, r));
 const base = `https://localhost:${server.address().port}/`, home = base + 'index.html';
@@ -284,17 +288,18 @@ try {
 
   // ---------- 4. Opening when the update cannot be had ----------
   // The device has this release; a newer one is published while the app is closed.
-  const closedThenPublished = async (name, publishWith, body) => {
+  const closedThenPublished = async (name, publishWith, body, prepare) => {
     step(name);
-    net.dir = now; net.down = false; net.delay = null; net.stale = null;
+    net.dir = now; net.down = false; net.delay = null; net.stale = null; net.hold = null;
     const profile = name.replace(/\W+/g, '-');
     let context = await launch(profile), page = await open(context);
     await context.close();
     publishWith();
     context = await launch(profile);
+    await prepare?.(context);
     page = watch(context.pages()[0] || await context.newPage());
     await page.goto(home);
-    try { await body(page, context); } finally { net.delay = null; net.stale = null; net.down = false; await context.close(); }
+    try { await body(page, context); } finally { net.delay = null; net.stale = null; net.hold = null; net.down = false; await context.close(); }
   };
   const usable = async page => {
     assert.equal(await page.locator('#updating').count(), 0, 'The Updating screen stayed');
@@ -339,6 +344,56 @@ try {
     results['opened again after a failed update seconds'] = +((Date.now() - start) / 1000).toFixed(1);
     await sleep(4000);
     assert.equal(await version(page), N + 1);
+  });
+
+  // The app sees a new version installing, asks whether another window is busy, and only then puts up the screen. In
+  // the next two cases the install fails (the server still sends the old page) exactly before and after that point.
+  let letThrough, asked = 0;
+  const holdInstall = () => { let release; net.hold = new Promise(ok => { release = ok; }); return () => { net.hold = null; release(); }; };
+
+  await closedThenPublished('the install fails while the app asks about other windows: no Updating screen', () => {
+    net.dir = next; net.stale = now; letThrough = holdInstall();
+  }, async page => {
+    await ready(page);
+    await until('the install to fail during the question', () => page.evaluate(() => window.testFailedMidway));
+    await sleep(1000);
+    assert.equal(asked, 1);
+    assert.equal(await screenSeen(page), 0, 'The Updating screen showed for an install that had already failed');
+    assert.equal(await version(page), N);
+    await usable(page);
+    // The last working version also still opens with no internet.
+    net.down = true;
+    await page.reload();
+    await ready(page);
+    assert.equal(await version(page), N);
+    await usable(page);
+  }, async context => {
+    await context.exposeFunction('testLetInstallFail', () => { asked++; letThrough(); });
+    await context.addInitScript(() => {
+      const query = navigator.locks.query.bind(navigator.locks);
+      navigator.locks.query = async () => {
+        navigator.locks.query = query; // the first question only
+        const worker = (await navigator.serviceWorker.getRegistration()).installing;
+        if (worker) {
+          const failed = new Promise(ok => worker.addEventListener('statechange', () => worker.state === 'redundant' && ok()));
+          testLetInstallFail();
+          await failed;
+          window.testFailedMidway = true;
+        }
+        return query();
+      };
+    });
+  });
+
+  await closedThenPublished('the install fails while the screen is up: the saved version opens at once', () => {
+    net.dir = next; net.stale = now; letThrough = holdInstall();
+  }, async page => {
+    await until('the screen', () => page.locator('#updating').isVisible(), 15000);
+    letThrough();
+    // Well inside the 20-second safety timer: it is the failure itself that takes the screen down.
+    await until('the screen to come down', async () => !(await page.locator('#updating').count()), 3000);
+    assert.equal(await version(page), N);
+    await usable(page);
   });
 
   await closedThenPublished('too many switches in ten minutes: no reload loop', () => {}, async (page, context) => {
@@ -470,7 +525,7 @@ try {
   assert.deepEqual(errors, [], 'Page errors');
   fs.writeFileSync(path.join(output, 'update-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results));
-  console.log('PASS v236 and v238 update by themselves; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music never interrupted');
+  console.log('PASS v236, v238 and v239 update by themselves; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music never interrupted');
 } finally {
   server.closeAllConnections(); server.close();
   fs.rmSync(work, { recursive: true, force: true });

@@ -94,9 +94,11 @@ function openingScreen(on) {
 }
 async function openUpdated(reg, checked) {
   if (!reg.waiting) await Promise.race([checked, new Promise(ok => setTimeout(ok, 8000))]);
-  // Not over a page already in use, and not while another window teaches or presents.
-  if (!(reg.installing || reg.waiting) || lastTouch || switchedTooOften() || presenting()) return;
-  if (navigator.locks && (await navigator.locks.query()).held.some(l => l.name === 'fot-busy')) return;
+  const locks = navigator.locks ? (await navigator.locks.query()).held : [];
+  // Read the new version only after those waits: its install can fail during them, and the message that would take
+  // the screen down has then already passed. Not over a page in use, and not while another window teaches or presents.
+  const coming = [reg.installing, reg.waiting].some(worker => worker && worker.state !== 'redundant');
+  if (!coming || lastTouch || switchedTooOften() || presenting() || locks.some(l => l.name === 'fot-busy')) return;
   openingScreen(true);
   setTimeout(openingScreen, 20000, false);
   loadLater(['offline']).catch(() => openingScreen(false)); // it prepares the new version and switches to it
@@ -112,7 +114,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v239';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v240';
   for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
