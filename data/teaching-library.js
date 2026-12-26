@@ -2411,7 +2411,6 @@ const FOT_LIBRARY = {"subs":[["The Bible and God","Salvation","Heaven, Hell and 
 ["person:ahaziah",11,3,"Ahaziah","ahab reigned years sent inquire baal zebub","6k8o3"],
 ["person:amaziah",11,3,"Amaziah","king judah began well turned edoms gods","75i29"],
 ["person:mesha",11,3,"Mesha","king moab rebelled against israel after ahabs death","759ks"],
-["person:joseph-husband-of-mary",11,3,"Joseph (husband of Mary)","just davids line took wife cared child","ntczc"],
 ["person:nathanael",11,3,"Nathanael","galilean whom called israelite indeed","plnth"],
 ["person:antipas",11,3,"Antipas","believer pergamos whom names faithful martyr","13anh9"],
 ["person:claudius-lysias",11,3,"Claudius Lysias","chief captain rescued paul jerusalem sent caesarea","q7kdu"],

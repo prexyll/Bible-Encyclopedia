@@ -71,6 +71,17 @@ function comparativeResults(v, q = '') {
   const page = location.hash, add = () => loadLater(['comparative']).then(() => { if (location.hash === page) comparativeSearch(v, q); }).catch(() => {});
   add(); v.onclick = e => { if (location.hash !== page) v.onclick = null; else if (e.target.closest('[data-r]')) add(); };
 }
+// Related people, places and terms, added below the pages the encyclopedia points at.
+function relatedBelow(view, [a, b, c]) {
+  const to = a === 'study' && b === 'theo' && +c ? ['theology', +c] : a === 'study' && b === 'lesson' && c ? ['lesson', c]
+    : a === 'study' && b === 'word' && c ? ['word', c] : a === 'words' && strongNo(b || '') ? ['word', strongNo(b)] : a === 'survey' && +b ? ['survey', +b] : null;
+  const page = to && view.querySelector('.page');
+  if (!page || page.querySelector(':scope > #related')) return;
+  const box = document.createElement('div');
+  box.id = 'related';
+  page.append(box);
+  connectStudy(box, ...to);
+}
 function route() {
   if (refreshIfReady(true)) return;
   Teaching.routeRequested();
@@ -89,6 +100,7 @@ function route() {
   if (!Teaching.restoreLesson(v)) leave = ROUTES[name](v, parts.slice(1)) || null;
   if (name === 'study') fullStudyLink(v, parts);
   if (name === 'search') comparativeResults(v, parts[1]);
+  relatedBelow(v, parts);
   Teaching.afterRoute();
   if (pageScroll.has(currentPage)) {
     const key = currentPage;

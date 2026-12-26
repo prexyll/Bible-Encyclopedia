@@ -144,9 +144,11 @@ const laterReady = groups => groups.every(g => laterDone.has(g));
 // In one group the files run in order, because js/theology.js reads data/theology.js.
 const loadLater = groups => Promise.all(groups.map(async g => { for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
 
-// Drawings and other records connected to a verse, a prophecy or an event, filled in after they load.
+// Drawings and encyclopedia entries connected to a verse, prophecy, event, lesson, word or book, filled in after they load.
 function connectStudy(box, kind, id) {
-  if (box) loadLater(['encyclopedia', 'visuals']).then(() => { if (box.isConnected) Encyclopedia.connect(box, kind, id); }).catch(() => {});
+  // A verse needs only the small index; the other links are read from the long entries.
+  const files = ['encyclopedia', 'visuals', ...(kind === 'verse' ? [] : kind === 'map' ? ['encTerms', 'encNames', 'atlas'] : ['encTerms', 'encNames'])];
+  if (box) loadLater(files).then(() => { if (box.isConnected) Encyclopedia.connect(box, kind, id); }).catch(() => {});
 }
 
 // ---------- Cross references, both directions ----------

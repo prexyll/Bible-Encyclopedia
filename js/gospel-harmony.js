@@ -112,6 +112,8 @@ function gospelEventPanel(index){
  document.body.classList.add('gospel-detail-open');
  openPanel(html);
  const body=document.getElementById('pbody');
+ // People and places this event names, added under the panel after it opens.
+ if(typeof connectStudy==='function'&&body.insertAdjacentHTML){body.insertAdjacentHTML('beforeend','<div id="gcon"></div>');connectStudy(body.querySelector('#gcon'),'gospel',{who:info?.who,at:info?.at,title});}
  body.querySelector('#gospel-present-event').onclick=()=>{closePanel();Presentation.presentGospelEvent(index);};
  body.querySelector('#gospel-prev-event').onclick=()=>{if(at>0)gospelEventPanel(order[at-1]);};
  body.querySelector('#gospel-next-event').onclick=()=>{if(at<order.length-1)gospelEventPanel(order[at+1]);};

@@ -124,7 +124,69 @@ const Encyclopedia = (() => {
     return { drawings: verseIndex.drawings.filter(hit).map(x => x.id), entries: verseIndex.entries.filter(hit) };
   }
 
-  // Fill a waiting box: a verse, a prophecy, a timeline event or a map event.
+  // ---------- Connections the other way: from a lesson, word, map or prophecy back to the entries ----------
+  // Worked out from the entries themselves, so there is no second list to keep.
+  const KINDS = ['term', 'person', 'place'];
+  const every = () => KINDS.flatMap(kind => data().entries[kind].map(e => ({ kind, e })));
+  let backLinks;
+  function backIndex_() {
+    if (backLinks) return backLinks;
+    backLinks = new Map();
+    const add = (key, x) => { if (!backLinks.has(key)) backLinks.set(key, new Set()); backLinks.get(key).add(x); };
+    for (const x of every()) {
+      const d = detail(x.kind, x.e.slug);
+      if (!d) continue;
+      for (const [type, target] of d.links) add(type + ':' + target, x);
+      // A number given beside a name's meaning, such as “(H3389)”.
+      for (const fact of d.facts || []) for (const m of String(fact[1]).matchAll(/\(([HG]\d+)\)/g)) add('word:' + m[1], x);
+      for (const s of d.sections) for (const [type, body] of s.blocks) if (type === 'words') for (const w of body) add('word:' + w[0], x);
+    }
+    // The earlier terms keep their Strong's numbers in data/terms.js.
+    for (const x of every()) if (x.kind === 'term') for (const n of TERMS.find(y => slug(y.t) === x.e.slug)?.w || []) add('word:' + n, x);
+    return backLinks;
+  }
+  const linking = (type, target) => [...(backIndex_().get(type + ':' + target) || [])];
+  // Entries whose main Scripture is in one book of the Bible.
+  const inBook = b => every().filter(x => x.e.refs.some(r => parseRef(r)?.b === +b));
+  function fromMap(id) {
+    const event = Atlas.list().find(e => String(e.id) === String(id)), places = new Set(event?.p || []);
+    const here = every().filter(x => x.kind === 'place' && x.e.m?.some(p => places.has(p)));
+    return [...new Set([...here, ...linking('map', id)])];
+  }
+  // The people and places a Gospel Chronology event names in its own record ({who, at, title}).
+  function fromGospel({ who = '', at = '', title = '' }) {
+    const people = data().entries.person, places = data().entries.place, found = [];
+    const person = name => { const e = people.find(x => x.n === name || x.t === name || x.a?.includes(name)); if (e) found.push({ kind: 'person', e }); };
+    const names = who.split(/[,;]/).map(x => x.trim().replace(/^(A|An|The) /, '')).filter(Boolean);
+    const circle = /\b(Peter|James|beloved)\b/.test(who) || /not against us/.test(title);
+    for (const name of names) {
+      if (name === 'John') person(circle ? 'John' : 'John the Baptist');
+      else if (name === 'James') person(/John|Peter/.test(who) ? 'James' : 'James (brother of the Lord)');
+      else if (name === 'Mary') person(/Martha|Lazarus/.test(who) ? 'Mary of Bethany' : 'Mary');
+      else if (name === 'Joseph') person(/Arimath/.test(title) ? 'Joseph of Arimathaea' : 'Joseph of Nazareth');
+      else if (name === 'Simon') { if (!/anoint/i.test(title)) person('Peter'); }
+      else if (name === 'Herod') person(/wise men|Egypt/i.test(title) ? 'Herod the Great' : 'Herod Antipas');
+      else person({ Judas: 'Judas Iscariot', Pilate: 'Pontius Pilate', Centurion: '' }[name] ?? name);
+    }
+    for (const e of places) {
+      const forms = [e.n, ...(e.a || [])].map(x => x.replace(/ \(.*/, ''));
+      if (forms.some(x => new RegExp('\\b' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(at))) found.push({ kind: 'place', e });
+    }
+    return [...new Map(found.map(x => [x.kind + x.e.slug, x])).values()];
+  }
+  const entryChip = ({ kind, e }) => kind === 'term' ? `<a class="chip" href="#/study/term/${e.slug}">${esc(e.t)}</a>` : `<a class="chip" href="#/study/name/${encodeURIComponent(e.n)}">${esc(e.t)}</a>`;
+  // Related entries, grouped; a long group shows the first forty and opens for the rest.
+  function entryGroups(all) {
+    const found = [...new Map(all.map(x => [x.kind + ':' + x.e.slug, x])).values()];
+    return [['person', 'People'], ['place', 'Places'], ['term', 'Biblical terms']].map(([kind, title]) => {
+      const list = found.filter(x => x.kind === kind).sort((a, b) => a.e.t.localeCompare(b.e.t));
+      if (!list.length) return '';
+      const rest = list.slice(40);
+      return `<section class="verse-section"><h3>${title} (${list.length})</h3><div>${list.slice(0, 40).map(entryChip).join('')}</div>${rest.length ? `<details><summary>Show ${rest.length} more</summary><div>${rest.map(entryChip).join('')}</div></details>` : ''}</section>`;
+    }).join('');
+  }
+
+  // Fill a waiting box: a verse, a prophecy, a timeline or map event, a lesson, a word, a book or a Gospel event.
   function connect(box, kind, id) {
     const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
     if (kind === 'verse') {
@@ -135,8 +197,10 @@ const Encyclopedia = (() => {
       box.innerHTML = list(`Drawings (${found.drawings.length})`, thumbs(found.drawings)) + list('More terms', newTerms.map(termChip).join('')) + list('People and places', names);
       return;
     }
-    const ids = drawingIds(kind, id);
-    box.innerHTML = ids.length ? `<h3>${ids.length > 1 ? 'Drawings' : 'Drawing'}</h3>${thumbs(ids)}` : '';
+    const ids = ['map', 'prophecy', 'event'].includes(kind) ? drawingIds(kind, id) : [];
+    const found = kind === 'survey' ? inBook(id) : kind === 'gospel' ? fromGospel(id) : kind === 'map' ? fromMap(id) : linking(kind, id);
+    const groups = entryGroups(found);
+    box.innerHTML = (ids.length ? `<h3>${ids.length > 1 ? 'Drawings' : 'Drawing'}</h3>${thumbs(ids)}` : '') + (groups ? `<h2>Related in the encyclopedia</h2>${groups}` : '');
   }
 
   // ---------- Term page ----------
@@ -242,8 +306,8 @@ const Encyclopedia = (() => {
   function search(hit) {
     const known = new Set(TERMS.map(x => x.t));
     return {
-      terms: data().entries.term.filter(e => !known.has(e.t) && hit(e.t, e.d)).map(e => `<a class="chip" href="#/study/term/${e.slug}">${esc(e.t)}</a>`),
-      names: ['person', 'place'].flatMap(kind => data().entries[kind]).filter(e => hit(e.t, e.n, e.d)).map(e => `<a class="chip" href="#/study/name/${encodeURIComponent(e.n)}">${esc(e.t)}</a>`),
+      terms: data().entries.term.filter(e => !known.has(e.t) && hit(e.t, e.d, (e.a || []).join(' '))).map(e => `<a class="chip" href="#/study/term/${e.slug}">${esc(e.t)}</a>`),
+      names: ['person', 'place'].flatMap(kind => data().entries[kind]).filter(e => hit(e.t, e.n, e.d, (e.a || []).join(' '))).map(e => `<a class="chip" href="#/study/name/${encodeURIComponent(e.n)}">${esc(e.t)}</a>`),
     };
   }
 
