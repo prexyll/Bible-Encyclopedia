@@ -122,8 +122,8 @@ Opening a tract also saves the Bible books that all 20 tracts quote, a few at a 
 | `css/print-studio.css` | Studio pages and the five designs |
 
 - A new tract: add `<name>.tract` in all three languages, set it to `ready` in `library.txt`, then run `generate`,
-  `build` and `review`. Card parts are written `== card:kind` at the end of the file. Step 46 is released and frozen;
-  step 47 may be regenerated until it is released.
+  `build` and `review`. Card parts are written `== card:kind` at the end of the file. Steps 46 (v236) and 47
+  (v238) are released and frozen: a change to the words now needs a new step (48) before `generate`.
 - Tests: `node --test tests/print-studio.test.mjs`, `python -m unittest tests.test_fot_print`,
   `node tests/print-studio-browser.mjs`.
 

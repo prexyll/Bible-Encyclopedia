@@ -28,6 +28,10 @@ computer and on a phone, upright (portrait) or sideways (landscape).
   and the teaching view. Also one end-times chart.
 - **Bible**: KJV, Ang Dating Biblia, Bugna. Compare all three.
   Tap a verse for cross references, prophecy and lessons.
+- **Print Studio**: 20 Gospel tracts in English, Tagalog and Cebuano,
+  as full tracts, compact tracts or pocket cards, in five designs.
+  Choose the paper and how many go on a sheet, then print or save as
+  PDF, also without internet. See `FOT_PRINT_STUDIO.md`.
 - **Links**: 19,671 MySword cross references and about 376,000 from the
   Treasury of Scripture Knowledge, as a moving map.
 - **History stories**: Jewish revolts and Masada, church fathers, how we

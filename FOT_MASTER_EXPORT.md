@@ -182,5 +182,5 @@ Every tract and Pocket Card now closes with "After You Are Saved", naming Acts 2
 with no picture beside it, and four printed labels are added. Only rows of `print_block`, `print_block_text`,
 `print_block_reference` and `print_label` change.
 Apply with `fot_sync_master.py`, which runs v46 first where needed. The words are in `content-review/gospel-tracts/`;
-until v47 is released, edit those files and run `python tools/fot_print.py generate`, `build` and `review`. After that,
-write a new step.
+v47 is released (main, v238) and frozen, so a change to the words needs a new step before `python tools/fot_print.py
+generate`, `build` and `review`.
