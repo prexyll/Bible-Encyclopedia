@@ -174,7 +174,7 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .cell.test span{font-size:9pt}
 .cross-h,.cross-v{position:absolute;left:50%;top:50%;background:#000}
 .cross-h{width:14mm;height:.2mm;margin:-.1mm 0 0 -7mm}.cross-v{width:.2mm;height:14mm;margin:-7mm 0 0 -.1mm}
-.ruler{position:absolute;left:15mm;bottom:1.5mm;border-top:.3mm solid #000;border-left:.3mm solid #000;border-right:.3mm solid #000;height:1.5mm;font:7pt Arial,sans-serif;color:#000}
+.ruler{position:absolute;left:15mm;bottom:14mm;border-top:.3mm solid #000;border-left:.3mm solid #000;border-right:.3mm solid #000;height:1.5mm;font:7pt Arial,sans-serif;color:#000}
 .ruler span{position:absolute;bottom:2mm;left:1mm;white-space:nowrap}
 
 @media print{
