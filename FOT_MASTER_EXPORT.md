@@ -170,6 +170,12 @@ It also widens the version checks of the earlier validators, which had stopped a
 Adds `print_art`, `print_design`, `print_label`, `print_tract`, `print_tract_title`, `print_block`, `print_block_text`
 and `print_block_reference`; no existing table or row changes. Verses are stored only as references to
 `canonical_verse`. Exports `data/print-tracts.js`, which loads only in the Print Studio. Apply with
-`fot_sync_master.py` as above. The words are in `content-review/gospel-tracts/`; to change them before v46 is applied to
-the master, edit those files and run `python tools/fot_print.py generate`, `build` and `review`. After v46 is released,
+`fot_sync_master.py` as above. v46 is released (main, v236) and frozen.
+
+## Schema v47 (Print Studio: closing words)
+
+Every tract and Pocket Card now closes with "After You Are Saved", naming Acts 2:42, 2 Timothy 3:16-17 and Hebrews 10:25,
+and four printed labels are added. Only rows of `print_block_text`, `print_block_reference` and `print_label` change.
+Apply with `fot_sync_master.py`, which runs v46 first where needed. The words are in `content-review/gospel-tracts/`;
+until v47 is released, edit those files and run `python tools/fot_print.py generate`, `build` and `review`. After that,
 write a new step.

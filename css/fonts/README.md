@@ -6,8 +6,8 @@ Upstream: https://github.com/adobe-fonts/source-sans/tree/release/WOFF2/TTF (Reg
 
 # Print Studio serif
 
-`print-serif-*.woff2` are EB Garamond (regular, bold, italic), Latin subset, unchanged from the `@fontsource/eb-garamond` 6.0.0 package (upstream https://github.com/octaviopardo/EBGaramond12). SIL Open Font License, see LICENSE.md. Used only on printed tracts, so that lines break the same way on every device. They load when Print Studio opens and are saved for offline use.
+`print-serif-regular.woff2` and `print-serif-bold.woff2` are EB Garamond, Latin subset, unchanged from the `@fontsource/eb-garamond` 6.0.0 package (upstream https://github.com/octaviopardo/EBGaramond12). SIL Open Font License, see LICENSE.md. Used only on printed tracts, so that lines break the same way on every device. They load when Print Studio opens and are saved for offline use.
 
 # Print Studio Scripture face
 
-`print-verse-medium.woff2` is Noto Serif Medium (500), Latin subset, unchanged from the `@fontsource/noto-serif` 6.0.0 package (upstream https://github.com/notofonts/latin-greek-cyrillic). SIL Open Font License, see LICENSE.md. Every Bible verse on a printed tract is set in it: upright, with tall small letters, so it stays readable at small sizes. It covers every character in the verses the tracts quote (English, Tagalog and Cebuano).
+`print-verse-italic.woff2` is Source Serif 4 Medium Italic (500), Latin subset, unchanged from the `@fontsource/source-serif-4` 6.0.0 package (upstream https://github.com/adobe-fonts/source-serif). SIL Open Font License, see LICENSE.md. Only Bible quotations on a printed tract are set in it; explanations are upright. It covers every character in the verses the tracts quote (English, Tagalog and Cebuano).

@@ -2,8 +2,7 @@
    First the studio's own pages, which follow the app's theme; then the printed tracts, which have their own colours. */
 @font-face{font-family:"FOT Print Serif";src:url("fonts/print-serif-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"FOT Print Serif";src:url("fonts/print-serif-bold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:block}
-@font-face{font-family:"FOT Print Serif";src:url("fonts/print-serif-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:block}
-@font-face{font-family:"FOT Print Verse";src:url("fonts/print-verse-medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"FOT Print Verse";src:url("fonts/print-verse-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:block}
 
 .ps h1{margin-top:.3em}
 .ps-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -95,10 +94,11 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .u h2{font-family:var(--hf);font-size:1.2em;line-height:1.12;color:var(--pa);margin:0 0 .18em!important}
 .u p{margin:.14em 0 0!important}
 .num{display:inline-block;width:1.3em;height:1.3em;line-height:1.3em;margin-right:.35em;border-radius:50%;background:var(--pa);color:var(--pp-solid);text-align:center;font-size:.86em;vertical-align:.08em}
-/* Scripture: an upright serif with tall small letters, darker than the other words, with open lines.
-   --vz is its size beside the other words; the references keep the size they had (.84 of the words). */
-.pf blockquote.v{margin:.24em 0 0!important;padding:.05em 0 .05em .55em!important;border:0;border-left:.16em solid var(--pg);font-family:"FOT Print Verse",Georgia,serif;font-style:normal;font-weight:500;font-size:calc(var(--vz)*1em);line-height:var(--vl);color:var(--pv);quotes:none;background:none}
-.v cite{font-family:var(--bf);font-style:normal;font-weight:700;font-size:calc(.84em/var(--vz));white-space:nowrap;color:var(--pa)}
+/* Scripture, and only Scripture, is set this way: a clear serif italic of medium weight, larger and darker than the
+   explanations, beside a gold rule. Everything a person wrote is upright. --vz is the verse size beside the other
+   words; the reference is bold and upright. */
+.pf blockquote.v{margin:.24em 0 0!important;padding:.05em 0 .05em .55em!important;border:0;border-left:.16em solid var(--pg);font-family:"FOT Print Verse",Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--vz)*1em);line-height:var(--vl);color:var(--pv);quotes:none;background:none}
+.v cite{font-family:var(--bf);font-style:normal;font-weight:700;font-size:calc(.9em/var(--vz));white-space:nowrap;color:var(--pa)}
 .pf .ref{margin:0;font-size:.86em;font-weight:700;color:var(--pa);white-space:nowrap}
 .pf .also{font-size:.84em;color:var(--pa);font-weight:700}
 .answer{margin-top:.3em;padding:.32em .5em .38em;border-radius:.4em;background:var(--pt)}
@@ -125,18 +125,25 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf:is(.ed-compact,.ed-card) blockquote.v{margin-top:.1em!important}.pf:is(.ed-compact,.ed-card) .answer{margin-top:.15em;padding:.15em .4em .2em}
 .pf:is(.ed-compact,.ed-card) .u-church{font-size:.9em}.pf:is(.ed-compact,.ed-card) .u-church .ch-lead{font-size:1.05em}.pf:is(.ed-compact,.ed-card) .u-church .ch-head,.pf:is(.ed-compact,.ed-card) .u-church .ch-body{margin-top:0}
 .pf:is(.ed-compact,.ed-card) .u-church .qr{width:14mm;height:14mm}
+/* Keeps the footer words clear of the writing line above them. */
+.pf:is(.ed-compact,.ed-card) .u-church p.ch-note{margin-top:.4em!important}
 .pf.ed-card .t-title{font-size:1.5em}.pf.ed-card .t-sub{font-size:.98em}.pf.ed-card .u-church{font-size:.86em}
 /* Closer setting, used only for a piece whose words would otherwise be too small to read. */
-.pf.tight.ed-compact{line-height:1.15;--vl:1.26}
+.pf.tight.ed-compact{line-height:1.15}
 .pf.tight.ed-compact .t-title{font-size:1.5em}.pf.tight.ed-compact .t-sub{font-size:.98em}
 .pf.tight.ed-compact .pf-in,.pf.tight.ed-compact .pf-col{gap:.2em}.pf.tight.ed-compact .u h2{margin-bottom:0!important}
 .pf.tight.ed-compact .u-intro p:first-of-type::first-letter{font-size:1em}
-.pf.tight:is(.ed-compact,.ed-card) .u-church{font-size:.82em;line-height:1.1}
-.pf.tight:is(.ed-compact,.ed-card) .u-church .qr{width:13mm;height:13mm}
-.pf.tight:is(.ed-compact,.ed-card) .u-church .ch-note{font-size:.74em;margin-top:.2em!important}
-.pf .t-sub{font-size:1.16em;line-height:1.2;font-style:italic;text-wrap:balance;margin:.1em 0 0!important}
+.pf.tight:is(.ed-compact,.ed-card) .u-church{font-size:.78em;line-height:1.08}
+.pf.tight:is(.ed-compact,.ed-card) .u-church .qr{width:12.5mm;height:12.5mm}
+.pf.tight.ed-card{line-height:1.15;--vl:1.23}.pf.tight.ed-compact{--vl:1.24}
+.pf.tight.ed-card .pf-in,.pf.tight.ed-card .pf-col{gap:.2em}.pf.tight.ed-card .u h2{margin-bottom:0!important}
+.pf.tight .v cite{font-size:calc(.84em/var(--vz))}
+/* Verses stay larger than the explanations here too. */
+.pf.tight:is(.t-olive,.t-illustrated,.t-storybook){--vz:.94}.pf.tight:is(.t-modern,.t-ink){--vz:1.1}
+.pf.tight:is(.ed-compact,.ed-card) .u-church p.ch-note{font-size:.74em;margin-top:.3em!important}
+.pf .t-sub{font-size:1.16em;line-height:1.2;text-wrap:balance;margin:.1em 0 0!important}
 .pf .t-lead{margin:.3em 0 0!important;text-wrap:balance}
-.u-cover blockquote.v{border:0;padding:0!important}
+.u-cover blockquote.v{text-align:left}
 .divider{display:block;width:8em;height:.95em;margin:.12em auto}
 .d-line{stroke:var(--pg);stroke-width:1.3;fill:none}.d-leaf{fill:var(--pa)}.d-dot{fill:var(--pg)}
 .u-church{text-align:center;border-top:.12em solid var(--pg);padding-top:.35em}
@@ -155,15 +162,15 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .u-church .ch-note{font-size:.8em;margin-top:.45em!important;opacity:.85}
 
 /* Design tokens. --p*: page colours and lettering. --a-*: drawing colours. */
-.t-olive{--pp:#f5eed8;--pp-solid:#f5eed8;--pi:#28301c;--pa:#4a5a22;--pg:#a8832e;--pt:#e9dfbb;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#161c0d;--vz:.9;--ar:45% 45% .5em .5em/22% 22% .5em .5em;
+.t-olive{--pp:#f5eed8;--pp-solid:#f5eed8;--pi:#28301c;--pa:#4a5a22;--pg:#a8832e;--pt:#e9dfbb;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#161c0d;--vz:1;--ar:45% 45% .5em .5em/22% 22% .5em .5em;
   --a-sky1:#c8bd8c;--a-sky2:#f6eecb;--a-night1:#2c361d;--a-night2:#6c7140;--a-light:#fff8da;--a-cloud:#fbf4dc;--a-far:#a2a872;--a-land:#7f8c4c;--a-land2:#566330;--a-sand:#d9c48b;--a-rock:#bcab78;--a-rock2:#8b7a4d;--a-rock3:#a39262;--a-stone:#cfbf8c;--a-wood:#6e4c25;--a-wood2:#48301a;--a-robe:#8d6c2c;--a-robe2:#55662a;--a-skin:#c89a6a;--a-hair:#3f2c1e;--a-blood:#8c3322;--a-water:#8aa492;--a-water2:#4d6650;--a-dark:#2d321c;--a-gold:#c59f42;--a-fire:#c46a26;--a-leaf:#4c5c28}
-.t-illustrated{--pp:#fffcf3;--pp-solid:#fffcf3;--pi:#1f2733;--pa:#1c527a;--pg:#c8861c;--pt:#f6ebd0;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#0d141f;--vz:.9;--ar:.5em;
+.t-illustrated{--pp:#fffcf3;--pp-solid:#fffcf3;--pi:#1f2733;--pa:#1c527a;--pg:#c8861c;--pt:#f6ebd0;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#0d141f;--vz:1;--ar:.5em;
   --a-sky1:#4a6ea8;--a-sky2:#f7d3a1;--a-night1:#141c3c;--a-night2:#4b3f6e;--a-light:#fff5d2;--a-cloud:#ffffff;--a-far:#8291b6;--a-land:#7c9c48;--a-land2:#4d6d33;--a-sand:#e5c98c;--a-rock:#b5a288;--a-rock2:#7c6a55;--a-rock3:#998970;--a-stone:#d6c9aa;--a-wood:#8c5a2d;--a-wood2:#5a371a;--a-robe:#b5453a;--a-robe2:#2c6d90;--a-skin:#c99a6f;--a-hair:#3f2c1e;--a-blood:#a52721;--a-water:#4f97b0;--a-water2:#235570;--a-dark:#241f30;--a-gold:#e5ad36;--a-fire:#ea7029;--a-leaf:#3d6a34}
-.t-storybook{--pp:#fcefd6;--pp-solid:#fcefd6;--pi:#3a2316;--pa:#8f3218;--pg:#c9832b;--pt:#f6dfb4;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#241308;--vz:.9;--ar:.3em;
+.t-storybook{--pp:#fcefd6;--pp-solid:#fcefd6;--pi:#3a2316;--pa:#8f3218;--pg:#c9832b;--pt:#f6dfb4;--hf:"FOT Print Serif",Georgia,serif;--bf:"FOT Print Serif",Georgia,serif;--pv:#241308;--vz:1;--ar:.3em;
   --a-sky1:#ee9e55;--a-sky2:#fde6ac;--a-night1:#2b2350;--a-night2:#7a4a6a;--a-light:#fff3c4;--a-cloud:#fff6e2;--a-far:#c98f6b;--a-land:#9aa645;--a-land2:#66772f;--a-sand:#eac27c;--a-rock:#c9a57c;--a-rock2:#96714f;--a-rock3:#b28c66;--a-stone:#e0c79c;--a-wood:#97562a;--a-wood2:#643515;--a-robe:#c2472c;--a-robe2:#3d7486;--a-skin:#d6a273;--a-hair:#4a2c17;--a-blood:#a82a1c;--a-water:#5fa3a8;--a-water2:#2f6470;--a-dark:#38213a;--a-gold:#efb53a;--a-fire:#ee6c22;--a-leaf:#557a2f}
-.t-modern{--pp:#ffffff;--pp-solid:#ffffff;--pi:#15212c;--pa:#0c655a;--pg:#d99a00;--pt:#eef5f3;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#08121c;--vz:.94;--ar:0;
+.t-modern{--pp:#ffffff;--pp-solid:#ffffff;--pi:#15212c;--pa:#0c655a;--pg:#d99a00;--pt:#eef5f3;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#08121c;--vz:1.14;--ar:0;
   --a-sky1:#e3efec;--a-sky2:#e3efec;--a-night1:#15212c;--a-night2:#15212c;--a-light:#ffffff;--a-cloud:#ffffff;--a-far:#bcd5d0;--a-land:#0f7266;--a-land2:#0a5249;--a-sand:#f0d58a;--a-rock:#9db9b3;--a-rock2:#62867f;--a-rock3:#83a39d;--a-stone:#c3d6d2;--a-wood:#15212c;--a-wood2:#15212c;--a-robe:#d99a00;--a-robe2:#0f7266;--a-skin:#d9a878;--a-hair:#15212c;--a-blood:#c0392b;--a-water:#6fb0a6;--a-water2:#2f6f66;--a-dark:#15212c;--a-gold:#e3a600;--a-fire:#e3a600;--a-leaf:#0f7266}
-.t-ink{--pp:#ffffff;--pp-solid:#ffffff;--pi:#000000;--pa:#000000;--pg:#555555;--pt:transparent;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#000000;--vz:.94;--ar:.4em;
+.t-ink{--pp:#ffffff;--pp-solid:#ffffff;--pi:#000000;--pa:#000000;--pg:#555555;--pt:transparent;--hf:"FOT Sans",Arial,sans-serif;--bf:"FOT Sans",Arial,sans-serif;--pv:#000000;--vz:1.14;--ar:.4em;
   --a-sky1:#ffffff;--a-sky2:#ffffff;--a-night1:#ffffff;--a-night2:#ffffff;--a-light:#ffffff;--a-cloud:#ffffff;--a-far:#ffffff;--a-land:#ffffff;--a-land2:#e9e9e9;--a-sand:#ffffff;--a-rock:#ffffff;--a-rock2:#dcdcdc;--a-rock3:#f1f1f1;--a-stone:#ffffff;--a-wood:#e2e2e2;--a-wood2:#777777;--a-robe:#ffffff;--a-robe2:#d5d5d5;--a-skin:#ffffff;--a-hair:#444444;--a-blood:#666666;--a-water:#eeeeee;--a-water2:#cccccc;--a-dark:#555555;--a-gold:#ffffff;--a-fire:#d0d0d0;--a-leaf:#bbbbbb}
 
 /* Paper and frames of each design */
@@ -175,7 +182,7 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 .pf.t-ink::after{content:"";position:absolute;inset:1.3mm;border:.25mm solid #000;pointer-events:none}
 .t-storybook .art-box{border:.55mm solid var(--a-wood)}
 .t-ink .art-box{border:.25mm solid #000}
-.t-modern .u-cover{text-align:left}.t-modern .divider{margin-left:0}.t-modern .u-cover blockquote.v{text-align:left}
+.t-modern .u-cover{text-align:left}.t-modern .divider{margin-left:0}
 .t-illustrated .u h2,.t-storybook .u h2{letter-spacing:.005em}
 .t-storybook .u-intro p:first-of-type::first-letter{font-size:1.7em;line-height:.9;font-weight:700;color:var(--pa)}
 .t-modern .num{border-radius:.2em}

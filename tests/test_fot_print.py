@@ -1,5 +1,6 @@
-"""The v46 step and data/print-tracts.js must match the tract sources, and the step must only add its own tables."""
+"""Steps v46 and v47 and data/print-tracts.js must match the tract sources, and touch only the print tables."""
 from contextlib import closing
+import hashlib
 from pathlib import Path
 import sys
 import unittest
@@ -11,7 +12,14 @@ import fot_print as printing  # noqa: E402
 
 class PrintStep(unittest.TestCase):
     def test_step_is_current(self):
-        self.assertEqual(printing.SQL_46.read_text(encoding='utf-8'), printing.step_sql())
+        self.assertEqual(printing.SQL_47.read_text(encoding='utf-8'), printing.step_sql())
+
+    def test_released_step_is_frozen(self):
+        self.assertEqual(hashlib.sha256(printing.SQL_46.read_bytes()).hexdigest(), 'bb50600e6a486e556132ca2c7d538855f2a4421604502337657a7624cfe21940')
+
+    def test_new_step_changes_only_print_rows(self):
+        for line in printing.SQL_47.read_text(encoding='utf-8').splitlines():
+            self.assertRegex(line, r'^(--|DELETE FROM print_(block_text|block_reference|label) WHERE |INSERT INTO print_(block_text|block_reference|label) VALUES)')
 
     def test_step_only_adds_its_own_tables(self):
         for line in printing.SQL_46.read_text(encoding='utf-8').splitlines():

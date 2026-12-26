@@ -6407,10 +6407,6 @@ Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 | scripture | Scripture: King James Version | Kasulatan: Ang Dating Biblia | Kasulatan: Ang Biblia, Bugna |
 | good-news | The good news | Ang mabuting balita | Ang maayong balita |
 | also | See also | Tingnan din | Tan-awa usab |
-| also-next | See also | Basahin din | Tan-awa usab |
-| next-book-44 | Acts | Mga Gawa | Mga Buhat |
-| next-book-55 | 2 Timothy | II Timoteo | II Kang Timoteo |
-| next-book-58 | Hebrews | Mga Hebreo | Hebreohanon |
 | respond | Your response | Ang tugon mo | Ang imong tubag |
 | requires | God requires | Hinihingi ng Dios | Gipangayo sa Dios |
 | provides | God provides | Ibinigay ng Dios | Gitagana sa Dios |
@@ -6422,6 +6418,10 @@ Scripture. Named only: Acts 2:42; 2 Timothy 3:16-17; Hebrews 10:25
 | scan | Scan to learn more | I-scan para sa dagdag | I-scan alang sa dugang |
 | given-by | Given to you by | Ibinigay sa iyo ni | Gihatag kanimo ni |
 | read-more | Read the Bible for yourself | Basahin mo mismo ang Biblia | Basaha mismo ang Biblia |
+| also-next | See also | Basahin din | Tan-awa usab |
+| next-book-44 | Acts | Mga Gawa | Mga Buhat |
+| next-book-55 | 2 Timothy | II Timoteo | II Kang Timoteo |
+| next-book-58 | Hebrews | Mga Hebreo | Hebreohanon |
 
 ## Titles of all 20 tracts
 

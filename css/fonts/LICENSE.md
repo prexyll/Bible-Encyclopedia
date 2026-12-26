@@ -193,13 +193,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ---
 
-# Noto Serif (print-verse-medium.woff2, Print Studio)
+# Source Serif 4 (print-verse-italic.woff2, Print Studio)
 
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------

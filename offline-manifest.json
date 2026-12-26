@@ -29,11 +29,10 @@
   ["css/gospel-harmony.css?v=237",3876,"734f66d39bd38b31"],
   ["css/reading-calendar.css?v=237",1320,"7e3613d52f5ed06e"],
   ["css/jesus.css?v=237",1485,"81bd43eb9bf8fe3d"],
-  ["css/print-studio.css?v=237",20758,"a9d232f6942fe1d0"],
+  ["css/print-studio.css?v=237",21133,"9dc4afee12fcf095"],
   ["css/fonts/print-serif-regular.woff2",24080,"3de6dd924317f7c5"],
   ["css/fonts/print-serif-bold.woff2",25612,"9dc8f130bcf06732"],
-  ["css/fonts/print-serif-italic.woff2",25604,"e4834c4c2c62bc6f"],
-  ["css/fonts/print-verse-medium.woff2",14944,"ca9e8ff4046a67bd"],
+  ["css/fonts/print-verse-italic.woff2",22288,"73a23c5b5de19cfc"],
   ["data/fot-daniel-lesson.js?v=237",8116,"4c4129974895a4b2"],
   ["data/fot-gospel-five-things.js?v=237",3762,"3d2d91b8113fbedf"],
   ["data/fot-gospel-roads.js?v=237",8314,"5d810da53cf9f4e6"],
@@ -75,7 +74,7 @@
   ["data/theology.js?v=237",803906,"5dcc6412624d2fc8"],
   ["data/strongs.js?v=237",4875,"5c717c72df4f6016"],
   ["data/xrefs.js?v=237",349493,"645119ab255b44f2"],
-  ["data/print-tracts.js?v=237",249968,"5a5356cc2f0309cd"],
+  ["data/print-tracts.js?v=237",249968,"cc47c48d2df7aef0"],
   ["js/topic-lessons.js?v=237",2869,"e18965a661519517"],
   ["js/discipleship.js?v=237",6849,"315963fa0225c044"],
   ["js/bible-notes.js?v=237",11547,"6a25074efc4f7d97"],
@@ -144,7 +143,7 @@
   ["js/print-art.js?v=237",39692,"ddbf041b40821025"],
   ["js/print-qr.js?v=237",6769,"5762a6ba7e58790a"],
   ["js/print-layout.js?v=237",9804,"4373f2cb0918139d"],
-  ["js/print-studio.js?v=237",50440,"07b58c042bf97a23"]
+  ["js/print-studio.js?v=237",50410,"1867dafa79761fbf"]
 ],
 "library":[
   ["data/bible/ADB/1.js",231859,"ec8e80941ea9ce28"],

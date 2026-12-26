@@ -39,7 +39,7 @@ const PrintStudio = (() => {
     loadStyle('print-studio');
     const link = document.querySelector('link[href^="css/print-studio.css"]');
     if (!link.sheet) await new Promise((ok, bad) => { link.addEventListener('load', ok, { once: true }); link.addEventListener('error', () => { link.remove(); bad(new Error('styles')); }, { once: true }); });
-    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 400 16px "FOT Print Serif"', '500 16px "FOT Print Verse"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
+    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 500 16px "FOT Print Verse"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
   }
   const blocksOf = (slug, edition) => DATA.tracts[slug][edition === 'card' ? 'card' : 'blocks'];
   const booksOf = (slug, lang) => [...new Set([...blocksOf(slug, 'full'), ...blocksOf(slug, 'card')].flatMap(b => b.refs.map(r => r[1])))].map(id => [LANG_ED[lang], id]);

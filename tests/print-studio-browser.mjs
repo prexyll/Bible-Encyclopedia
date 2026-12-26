@@ -80,11 +80,19 @@ try {
       const faces = document.createElement('div'); faces.innerHTML = made.faces.join('');
       const want = PrintStudio.scriptureOf(slug, edition, lang), words = faces.textContent;
       if (faces.querySelectorAll('blockquote.v').length !== want.printed.length || [...want.printed, ...want.named].some(v => !words.includes(v))) bad.push(`${name}: a verse is missing`);
-      // Scripture is set upright in its own serif, with open lines, in every design.
+      // Scripture, and only Scripture, is in the italic verse serif beside a rule; its reference is bold and upright.
+      const note = stage.querySelector('.pf-in p:not(.also)'), plain = parseFloat(getComputedStyle(note).fontSize);
       for (const q of stage.querySelectorAll('blockquote.v')) {
-        const c = getComputedStyle(q);
-        if (!c.fontFamily.includes('FOT Print Verse') || c.fontStyle !== 'normal' || c.fontWeight !== '500' || parseFloat(c.lineHeight) / parseFloat(c.fontSize) < 1.24) { bad.push(`${name}: verse face ${c.fontFamily} ${c.fontStyle}`); break; }
+        const c = getComputedStyle(q), ref = getComputedStyle(q.querySelector('cite'));
+        if (!c.fontFamily.includes('FOT Print Verse') || c.fontStyle !== 'italic' || c.fontWeight !== '500' || parseFloat(c.lineHeight) / parseFloat(c.fontSize) < 1.22
+          || parseFloat(c.borderLeftWidth) < .5 || ref.fontStyle !== 'normal' || ref.fontWeight !== '700') { bad.push(`${name}: verse style ${c.fontFamily} ${c.fontStyle} ${c.borderLeftWidth}`); break; }
+        // Taller letters than the explanations: Source Serif stands .475 of its size, EB Garamond .4, FOT Sans .486.
+        if (parseFloat(c.fontSize) * .475 < plain * (/Serif/.test(getComputedStyle(note).fontFamily) ? .4 : .486) * 1.06) { bad.push(`${name}: the verse is not larger`); break; }
       }
+      // The footer words keep clear of the writing line above them.
+      for (const rule of stage.querySelectorAll('.ch-rule')) if (rule.nextElementSibling && rule.nextElementSibling.getBoundingClientRect().top - rule.getBoundingClientRect().bottom < 1) { bad.push(`${name}: the footer touches the writing line`); break; }
+      const slanted = [...stage.querySelectorAll('.pf *:not(blockquote.v):not(blockquote.v *)')].find(x => !(x instanceof SVGElement) && getComputedStyle(x).fontStyle !== 'normal');
+      if (slanted) bad.push(`${name}: italic outside Scripture (${slanted.className})`);
     }
     stage.remove();
     return { count, bad };
@@ -92,7 +100,7 @@ try {
   assert.deepEqual(all.bad, []);
   assert.equal(all.count, 900);
   assert.ok(await page.evaluate(() => [...document.fonts].some(f => f.family.includes('FOT Print Verse') && f.status === 'loaded')), 'the Scripture font loaded');
-  ok('all twenty tracts, three languages, three formats and five designs fit, are readable, keep every verse and set it upright');
+  ok('all twenty tracts, three languages, three formats and five designs fit, are readable, keep every verse and set Scripture apart');
 
   // The closing "See also" line reads exactly as the owner gave it, in every format.
   const closings = await page.evaluate(async ({ BASE, LANGS, EDITIONS }) => {
