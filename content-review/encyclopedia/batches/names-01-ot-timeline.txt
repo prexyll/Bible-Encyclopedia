@@ -1,0 +1,656 @@
+# People of the Old Testament who are on the timeline
+
+@@ person | Aaron | - | Exodus 4:14 "Aaron the Levite"; Exodus 28:1 "the priest's office"
+S: The elder brother of Moses, his spokesman before Pharaoh, and the first high priest of Israel.
+F: Family | Son of Amram and Jochebed, of the tribe of Levi; brother of Moses and Miriam; married Elisheba; sons Nadab, Abihu, Eleazar and Ithamar | s
+F: Period | The Exodus, about 1446 BC on the date from 1 Kings 6:1 | i
+F: Died | On mount Hor, aged 123, in the fortieth year after leaving Egypt | s
+F: Identity | Levite, spokesman for Moses, first high priest | s
+B: Aaron met Moses in the wilderness, spoke the words of the LORD to the elders, and stood with him before Pharaoh. At Sinai he made the golden calf while Moses was on the mount. He was consecrated to offer sacrifice for the people, and his rod that budded showed that the LORD had chosen him.
+V: Exodus 6:20; Exodus 6:23 "Elisheba"; Exodus 32:4; Numbers 17:8 "was budded"; Numbers 33:39 "an hundred and twenty and three years"
+E: Sent to meet Moses and speaks for him.
+E: Stands before Pharaoh during the plagues.
+E: Makes the golden calf, and Moses intercedes.
+E: Consecrated high priest with his sons.
+E: Dies on mount Hor; Eleazar takes his place.
+V: Exodus 4:27-30; Leviticus 8:12; Numbers 20:28 "Aaron died there"; Deuteronomy 9:20 "I prayed for Aaron also"
+G: Aaron's priesthood is the pattern that Hebrews sets beside Christ. Aaron was called of God, offered for his own sins and died; Christ, a priest after the order of Melchisedec, had no sin and lives for ever.
+V: Hebrews 5:4-5; Hebrews 7:23-24; Hebrews 7:27
+L: person:Moses|Miriam|Eleazar; place:Egypt|Sinai; term:Priest, High Priest, Levites; theology:145
+
+@@ person | Adam | - | Genesis 2:7 "man became a living soul"; 1 Corinthians 15:45 "The first man Adam"
+S: The first man, formed by God from the dust, through whose disobedience sin and death entered the world.
+F: Name meaning | The Hebrew word for man, or mankind; close to the word for ground | h
+F: Family | Husband of Eve; father of Cain, Abel, Seth and other sons and daughters | s
+F: Period | The beginning; 4004 BC in Ussher's chronology | i
+F: Age at death | 930 years | s
+F: Identity | The first man and head of the human race | s
+B: God made Adam in His own image, put him in the garden of Eden to dress and keep it, and gave him one command. Adam named the living creatures, received the woman as his wife, ate of the forbidden tree, and was driven from the garden.
+V: Genesis 1:27; Genesis 2:15-17; Genesis 2:20; Genesis 3:6; Genesis 3:23; Genesis 5:5
+E: Formed from the dust and given life.
+E: Placed in Eden and given the command.
+E: Disobeys; hears the sentence and the first promise of a Redeemer.
+E: Clothed by God and sent out of the garden.
+V: Genesis 2:8; Genesis 3:15 "her seed"; Genesis 3:19; Genesis 3:21
+G: Paul sets Adam and Christ side by side. By one man sin entered and death passed upon all men; by one Man comes the gift of righteousness. The Bible treats Adam as a real man, listed in the genealogies down to Christ.
+V: Romans 5:12; Romans 5:19; 1 Corinthians 15:22; Luke 3:38
+L: person:Eve|Noah; place:Eden; term:Adam, Fall of Man, Original Sin, Image of God; theology:45
+
+@@ person | Ahab | - | 1 Kings 16:30 "Ahab the son of Omri did evil"
+S: King of the northern kingdom of Israel who married Jezebel and served Baal, and was opposed by the prophet Elijah.
+F: Family | Son of Omri; husband of Jezebel; father of Ahaziah, Joram and Athaliah's line | s
+F: Period | Reigned about 874 to 853 BC | h
+F: Capital | Samaria | s
+F: Identity | Seventh king of the northern kingdom | s
+B: Ahab built an altar and a house for Baal in Samaria. Elijah told him there would be no rain, and on Carmel the LORD answered by fire. Later Ahab took Naboth's vineyard after Jezebel had Naboth killed, and Elijah pronounced judgment. He died of an arrow at Ramoth-gilead, as the prophet Micaiah had said.
+V: 1 Kings 16:31-33; 1 Kings 17:1; 1 Kings 18:38-39; 1 Kings 21:19; 1 Kings 22:34
+H: Assyrian records of Shalmaneser III name "Ahab the Israelite" among the kings who fought him at Qarqar in 853 BC, with a large force of chariots.
+G: Ahab shows how a ruler's sin spreads to a nation. Yet when he humbled himself, God delayed the judgment.
+V: 1 Kings 21:25; 1 Kings 21:27-29
+L: person:Elijah|Jezebel|Naboth; place:Samaria|Mount Carmel; term:Idolatry, Baal
+
+@@ person | Ahasuerus | - | Esther 1:1 "which reigned, from India even unto Ethiopia"
+S: The Persian king who made Esther his queen; through them God preserved the Jews.
+F: Name meaning | The Hebrew form of a Persian royal name; most scholars identify him with Xerxes I | h
+F: Period | Xerxes I reigned 486 to 465 BC | h
+F: Identity | King of Persia over 127 provinces | s
+F: Family | Husband of Vashti, then of Esther | s
+B: In his third year he made a great feast and put away queen Vashti. In his seventh year he took Esther. Haman obtained his decree to destroy the Jews; after Esther's plea the king hanged Haman and allowed the Jews to defend themselves.
+V: Esther 1:3; Esther 1:19; Esther 2:16-17; Esther 3:10-11; Esther 7:10; Esther 8:11
+H: Ezra names a king Ahasuerus who received an accusation against the Jews, and Daniel names an earlier Ahasuerus as the father of Darius the Mede. The name is therefore not proof that all three are one man.
+V: Ezra 4:6; Daniel 9:1
+G: God is not named in Esther, yet the king's sleepless night and each turn of events show His care for His people.
+V: Esther 6:1; Esther 4:14
+L: person:Esther|Mordecai|Haman; place:Susa; term:Providence
+
+@@ person | Artaxerxes | - | Ezra 7:11-12 "king of kings"; Nehemiah 2:1 "twentieth year of Artaxerxes"
+S: The Persian king who sent Ezra to teach the law and Nehemiah to rebuild Jerusalem.
+F: Period | Artaxerxes I reigned about 465 to 424 BC | h
+F: Identity | King of Persia | s
+F: Family | Commonly identified as the son of Xerxes | h
+B: In his seventh year he sent Ezra with silver, gold and authority to appoint judges. In his twentieth year he let Nehemiah, his cupbearer, go to rebuild the city, with letters for timber. Earlier in Ezra a king Artaxerxes stopped the work after enemies wrote to him.
+V: Ezra 7:7-8; Nehemiah 2:5-8; Ezra 4:21
+G: Many premillennial teachers count Daniel's seventy weeks from the decree of his twentieth year; others count from Cyrus or from Ezra's commission. The verses name the event; the starting point is an interpretation.
+V: Daniel 9:25
+L: person:Ezra|Nehemiah; place:Susa|Jerusalem; term:Seventy Weeks; prophecy:weeks
+
+@@ person | Belshazzar | - | Daniel 5:30 "Belshazzar the king of the Chaldeans slain"
+S: The ruler of Babylon who saw the writing on the wall the night the city fell.
+F: Name meaning | Babylonian, "Bel protect the king" | h
+F: Family | Son of Nabonidus, the last king; the Bible calls Nebuchadnezzar his father in the sense of forefather or predecessor | h
+F: Died | 539 BC, the night Babylon was taken | s
+F: Identity | Co-regent ruling in Babylon | h
+B: He drank from the vessels of the Temple and praised idols. A hand wrote on the wall; Daniel read it and told him that God had numbered his kingdom and finished it. That night he was slain and Darius the Median took the kingdom.
+V: Daniel 5:2-4; Daniel 5:5; Daniel 5:26-28
+A: Critics once said no such king existed. Babylonian cuneiform texts now name Bel-shar-usur, son of Nabonidus, who governed in Babylon while his father was away. This fits the offer to make Daniel the "third ruler".
+V: Daniel 5:29 "third ruler"
+G: His fall shows that God rules over kingdoms and weighs rulers.
+V: Daniel 5:21; Daniel 5:27
+L: person:Daniel|Cyrus|Nebuchadnezzar; place:Babylon; prophecy:statue
+
+@@ person | Cyrus | - | Isaiah 44:28 "He is my shepherd"; Ezra 1:1-2 "stirred up the spirit of Cyrus"
+S: The Persian king who conquered Babylon and let the Jews return to build the Temple; Isaiah named him beforehand.
+F: Period | Ruled Persia about 559 to 530 BC; took Babylon in 539 BC | h
+F: Identity | Founder of the Persian empire | h
+F: Died | About 530 BC, on campaign | h
+B: In his first year over Babylon Cyrus proclaimed that the LORD had charged him to build Him a house at Jerusalem. He returned the Temple vessels and the exiles went up under Sheshbazzar and Zerubbabel.
+V: Ezra 1:7; 2 Chronicles 36:22-23; Daniel 1:21
+A: The Cyrus Cylinder, a clay record now in the British Museum, tells how Cyrus took Babylon and sent peoples and their gods back to their homes. It does not name the Jews, but shows the same policy.
+G: Isaiah spoke of Cyrus by name and called him the LORD's anointed for this work, though Cyrus did not know Him. Conservative readers take this as prophecy given about 150 years before; many modern scholars date these chapters to the exile.
+V: Isaiah 45:1; Isaiah 45:4 "thou hast not known me"
+L: person:Isaiah|Zerubbabel|Daniel; place:Babylon|Jerusalem; term:Prophecy, Exile; prophecy:cyrus, seventy
+
+@@ person | Daniel | - | Daniel 1:6 "Daniel"; Matthew 24:15 "Daniel the prophet"
+S: A young man of Judah carried to Babylon who served its kings, stayed faithful to God, and was given visions of the kingdoms to the end.
+F: Name meaning | "God is my judge" | h
+F: Period | Taken in 605 BC; still serving in the third year of Cyrus | s
+F: Identity | Prophet and chief official under Babylon and Persia | s
+F: Babylonian name | Belteshazzar | s
+B: Daniel would not defile himself with the king's meat. He told and explained Nebuchadnezzar's dream, read the writing for Belshazzar, and was cast into the lions' den for praying. He received the visions of the four beasts, the ram and goat, and the seventy weeks.
+V: Daniel 1:8; Daniel 2:28; Daniel 5:17; Daniel 6:10; Daniel 6:22; Daniel 7:3; Daniel 9:24
+E: Taken captive and trained for the king's service.
+E: Explains the dream of the great image.
+E: Explains the tree dream and the writing on the wall.
+E: Delivered from the lions.
+E: Prays about the seventy years and hears of the seventy weeks.
+V: Daniel 2:48; Daniel 4:24; Daniel 9:2-3; Daniel 10:1
+G: His prophecies give the order of the Gentile kingdoms and the framework for Israel's future. Ezekiel names him with Noah and Job for righteousness, and the Lord Jesus calls him a prophet.
+V: Ezekiel 14:14; Matthew 24:15
+L: person:Nebuchadnezzar|Belshazzar|Cyrus; place:Babylon; term:Seventy Weeks, Antichrist, Times of the Gentiles; prophecy:statue, weeks, ramgoat, kings; theology:181
+
+@@ person | Darius I | - | Ezra 6:14-15 "Darius"; Haggai 1:1 "second year of Darius"
+S: The Persian king under whom the second Temple was finished; history also remembers his defeat at Marathon.
+F: Period | Reigned 522 to 486 BC | h
+F: Identity | King of Persia, called Darius the Great | h
+B: When enemies questioned the builders, Darius searched the records, found the decree of Cyrus, ordered the work to go on and paid its costs from the royal revenue. The house was finished in the sixth year of his reign.
+V: Ezra 6:1-3; Ezra 6:7-8; Ezra 6:15
+H: In 490 BC his army was defeated by Athens at Marathon. He is not the same man as Darius the Median of Daniel.
+V: Daniel 5:31
+G: Haggai and Zechariah date their messages by his reign, fixing the rebuilding of the Temple in real history.
+V: Zechariah 1:1
+L: person:Zerubbabel|Haggai|Zechariah; place:Susa|Jerusalem|Marathon; term:Temple
+
+@@ person | David | - | 1 Samuel 16:13 "anointed him"; Acts 13:22 "a man after mine own heart"
+S: The shepherd of Bethlehem who became Israel's great king, wrote many Psalms, and received the promise of an everlasting throne.
+F: Name meaning | Usually explained as "beloved" | h
+F: Family | Youngest son of Jesse, of Judah; wives included Michal, Abigail and Bathsheba; sons included Absalom and Solomon | s
+F: Period | Reigned about 1010 to 970 BC, forty years in all | i
+F: Identity | Shepherd, psalmist, soldier, king and prophet | s
+B: Samuel anointed him as a youth. He killed Goliath, served Saul and then fled from him, was made king of Judah at Hebron and then of all Israel, took Jerusalem and brought up the ark. He sinned greatly with Bathsheba and against Uriah, repented, and suffered trouble in his house.
+V: 1 Samuel 17:49-50; 2 Samuel 2:4; 2 Samuel 5:4-7; 2 Samuel 6:12; 2 Samuel 11:4; 2 Samuel 12:13
+E: Anointed by Samuel.
+E: Kills Goliath.
+E: Flees from Saul.
+E: Reigns at Hebron, then at Jerusalem.
+E: Receives God's covenant.
+E: Sins, repents and is chastened.
+E: Prepares for the Temple and names Solomon.
+V: 2 Samuel 7:12-16; Psalms 51:1-4; 1 Chronicles 22:5; 1 Kings 2:10-12
+A: A stela found at Tel Dan, written about a century after him or more, speaks of the "house of David".
+G: God's covenant with David promises a seed and a throne for ever. The New Testament opens by calling Jesus Christ the Son of David, and the angel says He shall have David's throne.
+V: Matthew 1:1; Luke 1:32-33; Acts 2:29-30
+L: person:Samuel|Saul|Solomon|Jesus; place:Bethlehem|Jerusalem; term:Davidic Covenant, Messiah, Kingdom of God; prophecy:sceptre
+
+@@ person | Deborah | - | Judges 4:4 "Deborah, a prophetess"
+S: A prophetess who judged Israel and called Barak to deliver the nation from Jabin's army.
+F: Name meaning | Hebrew for "bee" | h
+F: Family | Wife of Lapidoth | s
+F: Period | The judges; before the monarchy | s
+F: Identity | Prophetess and judge | s
+B: She judged under a palm tree between Ramah and Bethel. She gave Barak the LORD's command, went with him to Kedesh, and foretold that a woman would have the honour: Sisera fell by the hand of Jael. The victory is sung in the song of Deborah and Barak.
+V: Judges 4:5-7; Judges 4:9; Judges 4:21; Judges 5:1; Judges 5:7
+G: God raised her up in a time of weakness and used her faith to stir the army.
+V: Judges 5:12; Judges 5:31
+L: person:Barak|Gideon; place:Canaan; term:Judges, Prophet
+
+@@ person | Elijah | - | 1 Kings 17:1 "Elijah the Tishbite"; James 5:17-18 "a man subject to like passions"
+S: The prophet who confronted Ahab and the worship of Baal, and was taken up into heaven without dying.
+F: Name meaning | "My God is the LORD" | h
+F: Home | Tishbe in Gilead | s
+F: Period | Reign of Ahab, ninth century BC | s
+F: Identity | Prophet | s
+B: Elijah announced a drought, was fed by ravens and by a widow at Zarephath, raised her son, called down fire on Carmel, fled to Horeb where God spoke in a still small voice, anointed successors, and went up by a whirlwind.
+V: 1 Kings 17:6; 1 Kings 17:22; 1 Kings 18:36-39; 1 Kings 19:12; 1 Kings 19:19; 2 Kings 2:11
+G: Malachi promised Elijah before the great day of the LORD. John the Baptist came in the spirit and power of Elias, and Moses and Elias appeared with Christ on the mount. Some expect Elijah to be one of the two witnesses; the verse does not name them.
+V: Malachi 4:5-6; Luke 1:17; Matthew 17:3; Revelation 11:3
+L: person:Elisha|Ahab|John the Baptist; place:Mount Carmel|Sinai; term:Prophet, Two Witnesses
+
+@@ person | Esther | - | Esther 2:7 "Hadassah, that is, Esther"
+S: The Jewish orphan who became queen of Persia and risked her life to save her people.
+F: Name meaning | Her Hebrew name Hadassah means "myrtle"; Esther is Persian, often explained as "star" | h
+F: Family | Daughter of Abihail; raised by her cousin Mordecai; wife of Ahasuerus | s
+F: Period | Persian empire, fifth century BC | h
+F: Identity | Queen | s
+B: Taken into the king's house, she kept her people secret at Mordecai's word. When Haman obtained a decree against the Jews, she fasted, went in unbidden, made her request at a banquet and exposed Haman. The Jews were delivered and the feast of Purim was set.
+V: Esther 2:10; Esther 4:16; Esther 5:2; Esther 7:3-6; Esther 9:26
+G: Her story shows God's providence over Israel even when His name is not spoken, and it guards the line through which Christ would come.
+V: Esther 4:14
+L: person:Mordecai|Ahasuerus|Haman; place:Susa; term:Providence, Purim
+
+@@ person | Eve | - | Genesis 3:20 "the mother of all living"
+S: The first woman, made by God from Adam's side to be his help, who was deceived by the serpent.
+F: Name meaning | "Life" or "living", because she is the mother of all living | s
+F: Family | Wife of Adam; mother of Cain, Abel, Seth and others | s
+F: Period | The beginning | s
+B: God made her from a rib taken from the man. The serpent deceived her, she ate and gave to her husband, and she heard both the sentence of sorrow and the promise that the seed of the woman would bruise the serpent's head.
+V: Genesis 2:21-22; Genesis 3:4-6; Genesis 3:15-16; Genesis 4:1; Genesis 4:25
+G: Paul uses her deception as a warning to the church, and the first promise of the Redeemer is linked to her seed.
+V: 2 Corinthians 11:3; 1 Timothy 2:13-14
+L: person:Adam; place:Eden; term:Fall of Man, Seed of the Woman
+
+@@ person | Ezekiel | - | Ezekiel 1:3 "Ezekiel the priest, the son of Buzi"
+S: A priest carried to Babylon who prophesied to the captives of judgment, cleansing and the restoration of Israel.
+F: Name meaning | "God strengthens" | h
+F: Family | Son of Buzi; married; his wife died as a sign | s
+F: Period | Called about 593 BC; last dated message about 571 BC | s
+F: Identity | Priest and prophet of the exile | s
+B: By the river Chebar he saw the glory of God. He acted out the siege of Jerusalem, saw the glory leave the Temple, declared that the soul that sinneth shall die, and foretold a new heart, the valley of dry bones, Gog and Magog, and a new house of the LORD.
+V: Ezekiel 1:1; Ezekiel 4:1-3; Ezekiel 10:18; Ezekiel 18:4; Ezekiel 24:18; Ezekiel 36:26; Ezekiel 37:1-14; Ezekiel 38:2; Ezekiel 40:2
+G: His promises of Israel's regathering and new heart are central to the dispensational view that God has a future for the nation.
+V: Ezekiel 36:24; Ezekiel 37:21-22
+L: person:Daniel|Jeremiah|Nebuchadnezzar; place:Babylon|Jerusalem; term:Exile, Gog and Magog, Shekinah; prophecy:bones
+
+@@ person | Gideon | - | Judges 6:12 "thou mighty man of valour"
+S: The judge whom God used with three hundred men to save Israel from Midian.
+F: Name meaning | Usually explained as "one who cuts down" | h
+F: Family | Son of Joash, of Manasseh; father of many sons, including Abimelech | s
+F: Also called | Jerubbaal | s
+F: Identity | Judge and deliverer | s
+B: The angel of the LORD called him as he threshed wheat in hiding. He threw down Baal's altar, sought signs with the fleece, reduced his army as God told him, and routed Midian with trumpets, pitchers and lamps. He refused to be king, yet made an ephod that became a snare.
+V: Judges 6:11; Judges 6:25-27; Judges 6:36-40; Judges 7:7; Judges 7:20; Judges 8:23; Judges 8:27
+G: God chose a small force so that Israel could not boast. Hebrews counts Gideon among those who acted by faith.
+V: Judges 7:2; Hebrews 11:32
+L: person:Deborah|Samson; place:Canaan; term:Judges, Faith
+
+@@ person | Haggai | - | Haggai 1:1 "Haggai the prophet"
+S: A prophet after the exile who stirred the people to finish the house of the LORD.
+F: Name meaning | "Festive" | h
+F: Period | 520 BC, the second year of Darius | s
+F: Identity | Prophet | s
+B: In a few months he delivered short, dated messages: consider your ways; be strong, for I am with you; the glory of this latter house shall be greater; and a promise to Zerubbabel.
+V: Haggai 1:5-8; Haggai 2:4; Haggai 2:9; Haggai 2:23; Ezra 5:1
+G: The work began again through his preaching. Hebrews quotes his word that God will shake heaven and earth.
+V: Ezra 6:14; Haggai 2:6; Hebrews 12:26
+L: person:Zechariah|Zerubbabel|Darius I; place:Jerusalem; term:Temple, Prophet
+
+@@ person | Hammurabi | - | -
+S: A king of Babylon famous for his law code, who ruled before the time of Moses.
+F: Period | Reigned about 1792 to 1750 BC | h
+F: Identity | King of Babylon | h
+Y: Hammurabi made Babylon the leading city of Mesopotamia. Near the end of his reign he published a collection of nearly three hundred judgments on trade, property, family and injury, carved on a tall stone.
+A: The stone was found at Susa in 1901 and 1902 and is kept in the Louvre in Paris.
+G: Some of its cases resemble laws given to Israel. The likeness shows a shared world of customs; the law of Moses claims to come from God and differs in its worship of one God and in treating all people as made in His image. The Bible does not mention Hammurabi; an old proposal that he is Amraphel of Genesis 14 is not accepted today.
+L: place:Babylon; term:Law of Moses; theology:142
+
+@@ person | Hezekiah | - | 2 Kings 18:5 "He trusted in the LORD God of Israel"
+S: A king of Judah who cleansed the Temple, trusted God against Assyria, and was given fifteen more years of life.
+F: Name meaning | "The LORD strengthens" | h
+F: Family | Son of Ahaz; father of Manasseh | s
+F: Period | Late eighth and early seventh century BC | h
+F: Identity | King of Judah | s
+B: He removed the high places and broke the brasen serpent, held a great passover, spread the Assyrian letter before the LORD and was delivered, was healed when sick, and showed his treasures to Babylon, for which Isaiah warned him.
+V: 2 Kings 18:4; 2 Chronicles 30:1; 2 Kings 19:14-15; 2 Kings 19:35; 2 Kings 20:5-6; 2 Kings 20:12-18
+A: The Siloam tunnel, with its inscription, brought water inside Jerusalem. Sennacherib's own prism says he shut Hezekiah up "like a bird in a cage", but does not claim to have taken the city.
+V: 2 Kings 20:20; 2 Chronicles 32:30
+G: He is an example of prayer and reform, and also a warning against pride.
+V: 2 Chronicles 32:25-26
+L: person:Isaiah|Sennacherib; place:Jerusalem; term:Prayer, Faith
+
+@@ person | Hoshea | - | 2 Kings 17:6 "the king of Assyria took Samaria"
+S: The last king of the northern kingdom of Israel, in whose reign Samaria fell.
+F: Name meaning | "Salvation" | h
+F: Family | Son of Elah | s
+F: Period | About 732 to 722 BC | h
+B: He took the throne by conspiracy, paid tribute to Assyria, then sought help from Egypt and withheld payment. Assyria besieged Samaria three years, took it and carried Israel away.
+V: 2 Kings 15:30; 2 Kings 17:1-5
+G: Scripture gives the cause of the fall plainly: Israel had sinned against the LORD and rejected His prophets.
+V: 2 Kings 17:7; 2 Kings 17:13-14
+L: person:Shalmaneser|Sargon; place:Samaria; term:Exile, Northern Kingdom
+
+@@ person | Isaac | - | Genesis 21:3 "called the name of his son"; Romans 9:7 "In Isaac shall thy seed be called"
+S: The son promised to Abraham and Sarah, heir of the covenant and father of Jacob and Esau.
+F: Name meaning | "He laughs" | s
+F: Family | Son of Abraham and Sarah; husband of Rebekah; father of Esau and Jacob | s
+F: Age at death | 180 years | s
+F: Identity | Patriarch | s
+B: Born when Abraham was a hundred, he was laid on the altar at Moriah and spared by a ram. He married Rebekah, prayed for sons, dug again his father's wells, and blessed Jacob and Esau.
+V: Genesis 17:19; Genesis 21:5-6; Genesis 22:9-13; Genesis 24:67; Genesis 25:21; Genesis 26:18; Genesis 27:27-29; Genesis 35:28
+G: Isaac is the child of promise. Paul uses him to show that the children of God are counted by promise, and Hebrews says Abraham received him back in a figure.
+V: Galatians 4:28; Romans 9:8; Hebrews 11:17-19
+L: person:Abraham|Sarah|Jacob|Rebekah|Esau; place:Canaan; term:Abrahamic Covenant; prophecy:abraham; map:4
+
+@@ person | Isaiah | - | Isaiah 1:1 "Isaiah the son of Amoz"; John 12:41 "when he saw his glory"
+S: The prophet in Jerusalem who saw the Lord's glory and foretold the virgin's Son, the suffering Servant and the coming kingdom.
+F: Name meaning | "The LORD is salvation" | h
+F: Family | Son of Amoz; his wife is called the prophetess; sons Shear-jashub and Maher-shalal-hash-baz | s
+F: Period | Reigns of Uzziah, Jotham, Ahaz and Hezekiah, about 740 to after 700 BC | s
+F: Identity | Prophet | s
+F: Death | Jewish tradition says he was sawn asunder under Manasseh | t
+B: In the year king Uzziah died he saw the Lord high and lifted up and answered, Here am I; send me. He counselled Ahaz and Hezekiah and prophesied of judgment on Judah and the nations, of redemption, and of new heavens and a new earth.
+V: Isaiah 6:1-8; Isaiah 7:3; Isaiah 7:14; Isaiah 8:3; Isaiah 37:21; Isaiah 53:5; Isaiah 65:17
+G: The New Testament quotes him often. Matthew applies the virgin birth to Jesus, and Philip preached Jesus from Isaiah 53.
+V: Matthew 1:22-23; Luke 4:17-21; Acts 8:32-35
+L: person:Hezekiah|Sennacherib|Jesus; place:Jerusalem; term:Messiah, Virgin Birth, Substitution, Prophet; prophecy:virgin, servant
+
+@@ person | Jacob | - | Genesis 32:28 "but Israel"
+S: The son of Isaac whom God named Israel, father of the twelve tribes.
+F: Name meaning | Linked to "heel", one who takes by the heel or supplants; Israel is explained by his prevailing with God | s
+F: Family | Son of Isaac and Rebekah; twin of Esau; wives Leah and Rachel, with Bilhah and Zilpah; twelve sons and Dinah | s
+F: Age at death | 147 years | s
+F: Identity | Patriarch | s
+B: He obtained the birthright and the blessing, saw the ladder at Bethel, served Laban for his wives, wrestled at Peniel, was reconciled to Esau, mourned for Joseph, and went down to Egypt where he blessed his sons.
+V: Genesis 25:26; Genesis 25:33; Genesis 27:36; Genesis 28:12-15; Genesis 29:20; Genesis 32:24-30; Genesis 33:4; Genesis 47:28; Genesis 49:28
+E: Born holding Esau's heel.
+E: Flees to Haran after receiving the blessing.
+E: Sees the ladder at Bethel.
+E: Returns with a large family and is named Israel.
+E: Goes down to Egypt and dies there; buried in Canaan.
+V: Genesis 35:10; Genesis 46:3-4; Genesis 50:13
+G: The nation bears his new name. God's choice of Jacob shows His promise and grace, and Jacob's blessing on Judah points to the coming ruler.
+V: Genesis 49:10; Malachi 1:2; Romans 9:13
+L: person:Isaac|Esau|Joseph|Judah|Rachel|Leah; place:Canaan|Egypt|Shechem; term:Israel; prophecy:sceptre
+
+@@ person | Jeremiah | - | Jeremiah 1:5 "I ordained thee a prophet unto the nations"
+S: The prophet who warned Judah for forty years, saw Jerusalem fall, and foretold the new covenant.
+F: Name meaning | Usually explained as "the LORD exalts" or "the LORD appoints" | u
+F: Family | Son of Hilkiah, of the priests of Anathoth; told not to marry | s
+F: Period | Called in the thirteenth year of Josiah, about 627 BC, until after 586 BC | s
+F: Identity | Prophet | s
+B: He preached in the Temple, was put in the stocks and in a miry dungeon, saw the king burn his roll and had it written again by Baruch, told of seventy years in Babylon, and was taken to Egypt after the city fell.
+V: Jeremiah 1:1-2; Jeremiah 7:2; Jeremiah 16:2; Jeremiah 20:2; Jeremiah 25:11; Jeremiah 36:23; Jeremiah 36:32; Jeremiah 38:6; Jeremiah 43:6-7
+G: He announced the new covenant, which the Lord's blood ratified and which Hebrews quotes. His seventy years moved Daniel to pray.
+V: Jeremiah 31:31-34; Hebrews 8:8-12; Daniel 9:2
+L: person:Zedekiah|Nebuchadnezzar|Baruch|Daniel; place:Jerusalem|Egypt; term:New Covenant, Exile; prophecy:seventy
+
+@@ person | Jeroboam | - | 1 Kings 12:20 "made him king over all Israel"
+S: The first king of the northern kingdom, who set up golden calves at Bethel and Dan.
+F: Family | Son of Nebat, of Ephraim; father of Nadab and Abijah | s
+F: Period | About 931 to 910 BC | h
+F: Identity | First king of the ten tribes | s
+B: A capable servant of Solomon, he was told by the prophet Ahijah that he would rule ten tribes, and fled to Egypt. After the division he made two calves so the people would not go up to Jerusalem.
+V: 1 Kings 11:28-31; 1 Kings 11:40; 1 Kings 12:28-30
+G: Later kings are measured by his sin, "wherewith he made Israel to sin". A second king of the same name, Jeroboam the son of Joash, reigned in the days of Jonah and Amos.
+V: 1 Kings 14:16; 2 Kings 14:23-25; Amos 1:1
+L: person:Rehoboam|Solomon|Ahab; place:Shechem|Samaria; term:Idolatry, Northern Kingdom
+
+@@ person | Jonah | - | 2 Kings 14:25 "Jonah, the son of Amittai, the prophet"
+S: The prophet who fled from God's command, was three days in the great fish, and preached repentance to Nineveh.
+F: Name meaning | "Dove" | h
+F: Family | Son of Amittai, of Gath-hepher in Galilee | s
+F: Period | Reign of Jeroboam II, eighth century BC | s
+F: Identity | Prophet | s
+B: Sent to Nineveh, he took ship the other way, was cast into the sea and swallowed, prayed, and was vomited out. The city repented at his preaching; Jonah was angry, and God taught him by a gourd His compassion for the people.
+V: Jonah 1:2-3; Jonah 1:17; Jonah 2:1; Jonah 2:10; Jonah 3:5; Jonah 3:10; Jonah 4:6-11
+G: The Lord Jesus treated Jonah's history as real and made it the sign of His own burial and rising.
+V: Matthew 12:39-41; Luke 11:30
+L: person:Nahum|Jesus; place:Nineveh; term:Repentance; prophecy:nineveh
+
+@@ person | Joseph | - | Genesis 37:3 "Israel loved Joseph"; Genesis 50:20 "God meant it unto good"
+N: Joseph (son of Jacob)
+S: Jacob's son who was sold by his brothers, rose to rule Egypt, and saved his family in famine.
+F: Name meaning | "May He add" | s
+F: Family | Son of Jacob and Rachel; married Asenath; father of Manasseh and Ephraim | s
+F: Age at death | 110 years | s
+F: Identity | Patriarch and governor of Egypt | s
+B: Hated for his father's favour and his dreams, he was sold to Egypt, served Potiphar, was falsely accused and imprisoned, explained Pharaoh's dreams, was set over the land, forgave his brothers and brought his father down.
+V: Genesis 30:24; Genesis 37:28; Genesis 39:20; Genesis 41:39-41; Genesis 45:4-8; Genesis 50:26
+G: His life shows God's providence turning evil to good. Many preachers see him as a picture of Christ, rejected by his brethren and later their saviour; the New Testament does not call him a type, so this is an interpretation.
+V: Genesis 45:5; Acts 7:9-14; Hebrews 11:22
+L: person:Jacob|Judah|Benjamin; place:Egypt|Canaan; term:Providence, Forgiveness; map:5
+
+@@ person | Joshua | - | Joshua 1:1-2 "Moses' minister"
+S: Moses' successor, who led Israel over Jordan and divided the land of Canaan among the tribes.
+F: Name meaning | "The LORD is salvation"; the same name as Jesus in Greek form | h
+F: Family | Son of Nun, of Ephraim | s
+F: Age at death | 110 years | s
+F: Identity | Servant of Moses, commander and leader | s
+B: He fought Amalek, was one of the two faithful spies, received Moses' charge, crossed Jordan, took Jericho and Ai, fought the kings of the south and north, shared out the land, and called Israel to choose whom they would serve.
+V: Exodus 17:9-10; Numbers 14:6-9; Numbers 27:18-20; Joshua 3:17; Joshua 6:20; Joshua 10:12-13; Joshua 14:1; Joshua 24:15; Joshua 24:29
+G: Joshua gave Israel the land but not the final rest; Hebrews points to a better rest in Christ. The name "Jesus" in Hebrews 4:8 means Joshua.
+V: Hebrews 4:8-9; Acts 7:45
+L: person:Moses|Caleb|Rahab; place:Jericho|Canaan|Jordan River|Shechem; term:Canaan, Promised Land; map:wilderness
+
+@@ person | Khufu | - | -
+S: The Egyptian king for whom the Great Pyramid of Giza was built.
+F: Period | Fourth Dynasty, about 2560 BC in the usual Egyptian chronology | h
+F: Also called | Cheops, the Greek form of his name | h
+F: Identity | King of Egypt | h
+Y: Little is known of his reign apart from his monument. The Great Pyramid was the tallest building made by man for nearly four thousand years.
+G: The Bible does not mention Khufu. His date in the usual Egyptian chronology is earlier than Ussher's date for the Flood; the two schemes do not agree, and the timeline says so.
+K: Cheops
+L: place:Giza|Egypt
+
+@@ person | Malachi | - | Malachi 1:1 "by Malachi"
+S: The last of the writing prophets of the Old Testament, who rebuked careless worship and foretold the messenger before the Lord.
+F: Name meaning | "My messenger" | h
+F: Period | After the exile, about 430 BC | h
+F: Identity | Prophet; nothing is told of his family | s
+B: He reproved priests who offered the blind and the lame, men who dealt treacherously with their wives, and people who robbed God in tithes and offerings, and he spoke of a book of remembrance for those who feared the LORD.
+V: Malachi 1:8; Malachi 2:14-16; Malachi 3:8-10; Malachi 3:16
+G: His promise of the messenger and of Elijah is taken up at the opening of the Gospels, after about four hundred years.
+V: Malachi 3:1; Malachi 4:5-6; Matthew 11:10; Mark 1:2
+L: person:Elijah|John the Baptist|Nehemiah; place:Jerusalem; term:Prophet, Tithe
+
+@@ person | Merneptah | - | -
+S: A king of Egypt whose victory stone gives the oldest widely accepted mention of Israel outside the Bible.
+F: Period | Reigned about 1213 to 1203 BC | h
+F: Family | Son and successor of Rameses II | h
+Y: In his fifth year he set up a stela praising his victories over Libya and in Canaan, with a line saying that Israel is laid waste and his seed is not.
+A: The stela was found at Thebes in 1896 and is in the Egyptian Museum in Cairo. The sign used with "Israel" marks a people rather than a city.
+G: It shows that a people called Israel was in Canaan by about 1208 BC. The boast that Israel's seed was gone was not true. The Bible does not name Merneptah.
+L: place:Egypt|Canaan|Thebes; term:Israel
+
+@@ person | Mordecai | - | Esther 2:5-7 "Mordecai"
+S: The Jew at Susa who raised Esther, uncovered a plot against the king, would not bow to Haman, and became great in the kingdom.
+F: Name meaning | Probably formed from the name of the Babylonian god Marduk | h
+F: Family | Son of Jair, of Benjamin; cousin and guardian of Esther | s
+F: Period | Persian empire, fifth century BC | h
+B: He saved the king's life, refused to reverence Haman, mourned at the decree, urged Esther to act, was honoured on the king's horse, and wrote the letters that delivered the Jews.
+V: Esther 2:21-22; Esther 3:2; Esther 4:1; Esther 4:13-14; Esther 6:11; Esther 8:9-10; Esther 10:3
+G: His words to Esther are a classic statement of trust that God will not let His people be destroyed.
+V: Esther 4:14
+L: person:Esther|Ahasuerus|Haman; place:Susa; term:Providence, Purim
+
+@@ person | Moses | - | Exodus 3:10 "I will send thee unto Pharaoh"; Deuteronomy 34:10 "whom the LORD knew face to face"
+S: The prophet through whom God brought Israel out of Egypt and gave the law.
+F: Name meaning | Explained in the Bible as "drawn out" of the water | s
+F: Family | Son of Amram and Jochebed, of Levi; brother of Aaron and Miriam; husband of Zipporah; sons Gershom and Eliezer | s
+F: Life | 120 years; Exodus about 1446 BC on the date from 1 Kings 6:1 | i
+F: Identity | Prophet, lawgiver, mediator and leader | s
+B: Saved as a baby and raised by Pharaoh's daughter, he fled to Midian, was called at the burning bush, brought Israel through the sea, received the law at Sinai, set up the Tabernacle, led forty years in the wilderness, and died in sight of the land.
+V: Exodus 2:10; Exodus 2:15; Exodus 3:2-4; Exodus 14:21-22; Exodus 20:1; Exodus 40:17; Numbers 20:12; Deuteronomy 34:5-7
+E: Born and hidden, then adopted.
+E: Flees to Midian.
+E: Called at the burning bush.
+E: Leads the Exodus and passes through the sea.
+E: Receives the law at Sinai and builds the Tabernacle.
+E: Is kept from entering the land; dies on Nebo.
+V: Acts 7:22-36; Hebrews 11:24-28; Deuteronomy 32:49-52
+G: The law came by Moses; grace and truth came by Jesus Christ. Moses foretold a Prophet like himself, which the apostles apply to Christ, and the Lord said that Moses wrote of Him.
+V: John 1:17; Deuteronomy 18:15; Acts 3:22; John 5:46
+L: person:Aaron|Miriam|Joshua|Pharaoh; place:Egypt|Sinai|Midian; term:Law of Moses, Mosaic Covenant, Passover, Tabernacle, Prophet; prophecy:passover; map:wilderness; theology:142
+
+@@ person | Nabopolassar | - | -
+S: The founder of the New Babylonian kingdom, who with the Medes destroyed Nineveh.
+F: Period | Reigned 626 to 605 BC | h
+F: Family | Father of Nebuchadnezzar II | h
+Y: He threw off Assyrian rule, joined the Medes, and in 612 BC took Nineveh. His son Nebuchadnezzar won at Carchemish and succeeded him the same year.
+A: The Babylonian Chronicle tablets record the fall of Nineveh year by year.
+G: The Bible does not name him, but his victory fulfilled what Nahum and Zephaniah had said of Nineveh.
+V: Nahum 3:7; Zephaniah 2:13
+L: person:Nebuchadnezzar|Nahum; place:Babylon|Nineveh; prophecy:nineveh
+
+@@ person | Nahum | - | Nahum 1:1 "Nahum the Elkoshite"
+S: The prophet who declared the fall of Nineveh.
+F: Name meaning | "Comfort" | h
+F: Home | Elkosh; its place is not certain | u
+F: Period | After the fall of Thebes (663 BC) and before the fall of Nineveh (612 BC) | h
+F: Identity | Prophet | s
+B: His short book opens with the character of God, slow to anger yet not clearing the wicked, and then pictures the siege and ruin of the Assyrian capital.
+V: Nahum 1:3; Nahum 1:7; Nahum 2:6; Nahum 3:1; Nahum 3:8
+G: A century after Nineveh repented at Jonah's word, it had returned to cruelty, and God's judgment came.
+V: Nahum 3:19
+L: person:Jonah|Nabopolassar; place:Nineveh|Thebes; prophecy:nineveh
+
+@@ person | Nebuchadnezzar | - | Daniel 4:30 "this great Babylon"; 2 Kings 25:1 "Nebuchadnezzar king of Babylon"
+S: The king of Babylon who destroyed Jerusalem and the Temple, dreamed of the great image, and was humbled until he praised God.
+F: Name meaning | Babylonian, "Nabu, guard my heir" | h
+F: Family | Son of Nabopolassar | h
+F: Period | Reigned 605 to 562 BC | h
+F: Identity | King of Babylon, the head of gold | s
+B: He carried away captives, made Zedekiah king and then burned Jerusalem, set up an image and cast three Hebrews into the furnace, and lived as a beast until he knew that the most High rules.
+V: Daniel 1:1-2; Daniel 2:37-38; Daniel 3:19-27; Daniel 4:33-37; Jeremiah 39:5-7
+H: Jeremiah spells the name Nebuchadrezzar, nearer the Babylonian form.
+V: Jeremiah 25:9
+G: God calls him His servant in judging Judah. With him begin the times of the Gentiles shown in Daniel's image.
+V: Jeremiah 27:6; Luke 21:24
+L: person:Daniel|Jeremiah|Zedekiah|Belshazzar; place:Babylon|Jerusalem; term:Exile, Times of the Gentiles; prophecy:statue, seventy
+
+@@ person | Nehemiah | - | Nehemiah 1:11 "the king's cupbearer"
+S: The king's cupbearer who rebuilt the wall of Jerusalem and led reforms after the exile.
+F: Name meaning | "The LORD comforts" | h
+F: Family | Son of Hachaliah | s
+F: Period | From the twentieth year of Artaxerxes, about 445 BC | s
+F: Identity | Cupbearer, then governor | s
+B: He wept and prayed over the ruined city, obtained leave to build, finished the wall in fifty-two days despite enemies, joined Ezra in the public reading of the law, and later corrected abuses in Temple, sabbath and marriage.
+V: Nehemiah 1:4; Nehemiah 4:17; Nehemiah 6:15; Nehemiah 8:8-9; Nehemiah 13:15; Nehemiah 13:25
+G: His work joins prayer with action, and many count the seventy weeks of Daniel from the decree given to him.
+V: Nehemiah 2:8; Daniel 9:25
+L: person:Ezra|Artaxerxes|Zerubbabel; place:Jerusalem|Susa; term:Prayer; prophecy:weeks
+
+@@ person | Nimrod | - | Genesis 10:8-10 "a mighty one in the earth"
+S: A descendant of Ham, a mighty hunter whose kingdom began at Babel.
+F: Family | Son of Cush, grandson of Ham | s
+F: Period | After the Flood | s
+F: Identity | The first mighty ruler named in Scripture | s
+B: The beginning of his kingdom was Babel, Erech, Accad and Calneh in the land of Shinar; Assyria and Nineveh are named next.
+V: Genesis 10:11-12; 1 Chronicles 1:10; Micah 5:6
+H: Genesis does not say that Nimrod built the tower of Babel, founded a religion or married Semiramis. These come from later tradition and nineteenth-century writers. Scripture links only the start of his kingdom with Babel.
+G: He stands at the head of the Babel story of human power gathered apart from God.
+V: Genesis 11:4
+L: person:Noah|Ham; place:Babel|Nineveh; term:Babylon
+
+@@ person | Noah | - | Genesis 6:8 "Noah found grace"; Hebrews 11:7 "moved with fear"
+S: The righteous man who built the ark and through whom God preserved life in the Flood.
+F: Name meaning | Linked with "rest" or "comfort" | s
+F: Family | Son of Lamech; father of Shem, Ham and Japheth | s
+F: Life | 950 years; the Flood came in his six hundredth year | s
+F: Identity | Patriarch and preacher of righteousness | s
+B: In a violent age Noah walked with God. He built the ark as commanded, entered with his family and the creatures, came out on the mountains of Ararat, offered sacrifice, and received God's covenant with the rainbow as its token.
+V: Genesis 5:29; Genesis 6:9; Genesis 6:22; Genesis 7:6-7; Genesis 8:4; Genesis 8:20; Genesis 9:11-13; Genesis 9:29
+G: The Lord compares the days of Noah with the time of His coming, and Peter uses the Flood to show that God judges and also saves.
+V: Matthew 24:37-39; 2 Peter 2:5; 1 Peter 3:20-21
+L: person:Adam|Shem|Ham|Japheth; place:Ararat; term:Flood, Noahic Covenant, Grace; theology:242
+
+@@ person | Rahab | - | Joshua 2:1 "an harlot's house, named Rahab"; Hebrews 11:31 "By faith the harlot Rahab"
+S: A woman of Jericho who hid the spies, believed in the God of Israel, and was saved with her household.
+F: Family | Commonly identified with Rachab, mother of Boaz in Matthew's genealogy | i
+F: Period | The entry into Canaan | s
+B: She hid the two spies, confessed that the LORD is God in heaven above and earth beneath, tied the scarlet line in her window, and was spared when the city fell.
+V: Joshua 2:4; Joshua 2:11; Joshua 2:18; Joshua 6:25; Matthew 1:5 "Rachab"
+G: A Gentile with a sinful past was saved by faith, and her faith was shown by what she did.
+V: James 2:25; Hebrews 11:31
+L: person:Joshua|Boaz; place:Jericho; term:Faith, Grace
+
+@@ person | Rehoboam | - | 1 Kings 12:1 "Rehoboam went to Shechem"
+S: Solomon's son, whose harsh answer led ten tribes to break away.
+F: Family | Son of Solomon and Naamah an Ammonitess; father of Abijah | s
+F: Period | Reigned seventeen years, about 931 to 913 BC | i
+F: Identity | King of Judah | s
+B: He refused the old men's counsel to lighten the yoke and followed the young men. The kingdom divided. In his fifth year Shishak of Egypt came against Jerusalem and took the treasures.
+V: 1 Kings 12:13-16; 1 Kings 14:21; 1 Kings 14:25-26; 2 Chronicles 12:6
+A: A wall relief of Shoshenq I at Karnak lists towns he took in the land.
+G: The division was from the LORD in judgment for Solomon's idolatry, yet God kept a lamp for David's house.
+V: 1 Kings 11:11-13; 1 Kings 12:15
+L: person:Solomon|Jeroboam|David; place:Shechem|Jerusalem; term:Southern Kingdom
+
+@@ person | Samson | - | Judges 13:24 "called his name Samson"
+S: A Nazarite judge of great strength who began to deliver Israel from the Philistines.
+F: Family | Son of Manoah, of the tribe of Dan | s
+F: Period | Judged Israel twenty years in the days of the Philistines | s
+F: Identity | Judge and Nazarite | s
+B: Announced before birth, he killed a lion, slew many Philistines, carried off the gates of Gaza, told Delilah the secret of his strength, was blinded and made to grind, and pulled down the house of Dagon at his death.
+V: Judges 13:5; Judges 14:6; Judges 15:15; Judges 16:3; Judges 16:17; Judges 16:21; Judges 16:30-31
+G: His strength came from the Spirit of the LORD, not from his hair as a charm. His life warns of gifts misused; Hebrews still names him among men of faith.
+V: Judges 16:20; Hebrews 11:32
+L: person:Gideon|Samuel; place:Canaan|Gaza; term:Judges, Nazarite
+
+@@ person | Samuel | - | 1 Samuel 3:20 "established to be a prophet of the LORD"
+S: The last of the judges and a prophet, who anointed Saul and David.
+F: Name meaning | Explained by his mother: asked of the LORD | s
+F: Family | Son of Elkanah and Hannah; sons Joel and Abiah | s
+F: Period | Eleventh century BC | i
+F: Identity | Judge, prophet and priestly servant at Shiloh and Ramah | s
+B: Given to the LORD as a child, he heard God's call in the night, led Israel back from idols, warned them about a king, anointed Saul, told him God had rejected him, and anointed David.
+V: 1 Samuel 1:20; 1 Samuel 3:10; 1 Samuel 7:3; 1 Samuel 8:6-7; 1 Samuel 10:1; 1 Samuel 15:22-23; 1 Samuel 16:13; 1 Samuel 25:1
+G: Samuel stands at the turn from judges to kings, and the New Testament counts him as the first in the line of prophets after Moses.
+V: Acts 3:24; Acts 13:20; Hebrews 11:32
+L: person:Saul|David|Hannah|Eli; place:Israel; term:Prophet, Judges
+
+@@ person | Sarah | - | Genesis 17:15 "Sarah shall her name be"
+S: Abraham's wife, who in old age bore Isaac, the son of promise.
+F: Name meaning | "Princess"; first called Sarai | h
+F: Family | Wife of Abraham; mother of Isaac | s
+F: Age at death | 127 years | s
+B: She left Ur and Haran with Abraham, was barren, gave Hagar to him, laughed at the promise, bore Isaac at ninety, and was buried in the cave of Machpelah.
+V: Genesis 11:30-31; Genesis 16:3; Genesis 18:12; Genesis 21:2; Genesis 23:1-2; Genesis 23:19
+G: Hebrews praises her faith in Him who had promised, and Paul uses her as a figure of the covenant of freedom.
+V: Hebrews 11:11; Galatians 4:22-31; 1 Peter 3:6
+L: person:Abraham|Isaac|Hagar; place:Canaan; term:Abrahamic Covenant; prophecy:abraham
+
+@@ person | Sargon | - | Isaiah 20:1 "Sargon the king of Assyria"
+S: A king of Assyria who claimed the capture of Samaria and sent his commander against Ashdod.
+F: Name meaning | "The true king" | h
+F: Period | Reigned 722 to 705 BC | h
+F: Identity | King of Assyria; Sargon II | h
+B: Scripture names him once, when his commander took Ashdod and Isaiah walked as a sign against trust in Egypt.
+V: Isaiah 20:2-6
+A: He was once unknown outside the Bible. His palace at Khorsabad was dug from 1843, and his inscriptions claim that he carried off more than 27,000 people from Samaria.
+G: His discovery confirmed a name that critics had doubted. The siege of Samaria was begun by Shalmaneser; 2 Kings does not name who finished it.
+V: 2 Kings 17:6
+L: person:Shalmaneser|Sennacherib|Hoshea; place:Samaria; term:Exile
+
+@@ person | Saul | - | 1 Samuel 10:24 "him whom the LORD hath chosen"
+N: Saul (first king)
+S: The first king of Israel, who began humbly, disobeyed God, and was rejected in favour of David.
+F: Name meaning | "Asked for" | h
+F: Family | Son of Kish, of Benjamin; father of Jonathan, Michal and others | s
+F: Period | Reigned about forty years, eleventh century BC | s
+F: Identity | King of Israel | s
+B: Anointed by Samuel, he delivered Jabesh-gilead, offered sacrifice unlawfully, spared Agag and the best spoil, became jealous of David, consulted a woman with a familiar spirit, and fell on mount Gilboa.
+V: 1 Samuel 9:2; 1 Samuel 11:11; 1 Samuel 13:9-13; 1 Samuel 15:9; 1 Samuel 18:8-9; 1 Samuel 28:7; 1 Samuel 31:4; Acts 13:21
+G: To obey is better than sacrifice. Saul shows that outward stature and a good start do not take the place of a heart that obeys.
+V: 1 Samuel 15:22; 1 Chronicles 10:13
+L: person:Samuel|David|Jonathan; place:Israel; term:Obedience
+
+@@ person | Sennacherib | - | 2 Kings 18:13 "Sennacherib king of Assyria"
+S: The Assyrian king who invaded Judah in Hezekiah's time and failed to take Jerusalem.
+F: Name meaning | Assyrian, "Sin has replaced the brothers" | h
+F: Family | Son of Sargon II; succeeded by Esarhaddon | h
+F: Period | Reigned 705 to 681 BC | h
+B: He took the fenced cities of Judah, sent Rabshakeh to mock the living God, and lost his army in one night by the angel of the LORD. He returned to Nineveh and was killed by his sons while worshipping.
+V: 2 Kings 18:19-35; 2 Kings 19:35-37
+A: His palace reliefs show the siege of Lachish, and his prism lists the towns he took and says he shut up Hezekiah, without claiming Jerusalem's fall.
+V: 2 Kings 18:14
+G: God answered the boast of the strongest empire of the day for His own name and for David's sake.
+V: 2 Kings 19:34
+L: person:Hezekiah|Isaiah|Sargon; place:Jerusalem|Nineveh; term:Providence
+
+@@ person | Shalmaneser | - | 2 Kings 17:3 "Shalmaneser king of Assyria"
+S: The Assyrian king who made Hoshea his servant and besieged Samaria.
+F: Period | Shalmaneser V reigned 727 to 722 BC | h
+F: Identity | King of Assyria | s
+B: When Hoshea conspired with Egypt, Shalmaneser imprisoned him and besieged Samaria three years.
+V: 2 Kings 17:4-6; 2 Kings 18:9-11
+H: He died about the time the city fell, and Sargon II claims the capture. Another Shalmaneser, the third, fought Ahab's coalition a century earlier and is not named in the Bible.
+G: He was the instrument of the judgment that ended the northern kingdom.
+V: 2 Kings 18:12
+L: person:Hoshea|Sargon|Sennacherib; place:Samaria; term:Exile
+
+@@ person | Solomon | - | 1 Kings 3:12 "a wise and an understanding heart"
+S: David's son, famed for wisdom, who built the first Temple and whose heart was later turned to other gods.
+F: Name meaning | Linked with "peace" | s
+F: Family | Son of David and Bathsheba; father of Rehoboam | s
+F: Period | Reigned forty years, about 970 to 931 BC | i
+F: Identity | King, builder, and writer of Proverbs, Ecclesiastes and the Song | s
+B: He asked for wisdom rather than riches, judged the two mothers, built and dedicated the Temple, received the queen of Sheba, gathered great wealth and many wives, and was turned after their gods in old age.
+V: 1 Kings 3:9; 1 Kings 3:25-27; 1 Kings 6:1; 1 Kings 8:22-23; 1 Kings 10:1; 1 Kings 11:3-4; 1 Chronicles 22:9
+G: His peaceful reign and Temple picture a greater reign to come; the Lord said, a greater than Solomon is here. His fall shows that wisdom without obedience does not keep the heart.
+V: Matthew 12:42; 1 Kings 11:9-11; Nehemiah 13:26
+L: person:David|Rehoboam|Bathsheba; place:Jerusalem; term:Temple, Wisdom
+
+@@ person | Zechariah | - | Zechariah 1:1 "Zechariah, the son of Berechiah"
+N: Zechariah (the prophet)
+S: A prophet after the exile whose visions encouraged the builders and foretold the coming King.
+F: Name meaning | "The LORD remembers" | h
+F: Family | Son of Berechiah, grandson of Iddo | s
+F: Period | From 520 BC, the second year of Darius | s
+F: Identity | Prophet, of a priestly house | i
+B: In night visions he saw the horsemen, the measuring line, Joshua the priest cleansed and the golden candlestick. Later chapters foretell the King riding on an ass, thirty pieces of silver, the pierced One, and the LORD's feet on the mount of Olives.
+V: Zechariah 1:8; Zechariah 3:4; Zechariah 4:6; Zechariah 9:9; Zechariah 11:12-13; Zechariah 12:10; Zechariah 14:4; Ezra 5:1
+G: The Gospels apply several of these to the Lord's first coming; the rest await His return.
+V: Matthew 21:4-5; Matthew 27:9; John 19:37
+L: person:Haggai|Zerubbabel|Jesus; place:Jerusalem; term:Messiah, Second Coming
+
+@@ person | Zedekiah | - | 2 Kings 24:17 "changed his name to Zedekiah"
+S: The last king of Judah, in whose reign Jerusalem and the Temple were destroyed.
+F: Name meaning | "The LORD is righteousness" | h
+F: Family | Son of Josiah; uncle of Jehoiachin; first called Mattaniah | s
+F: Period | About 597 to 586 BC | h
+B: Made king by Nebuchadnezzar, he rebelled, would not obey Jeremiah, fled when the wall was broken, saw his sons killed, was blinded and taken to Babylon.
+V: 2 Kings 24:20; 2 Kings 25:4-7; Jeremiah 38:17-19; 2 Chronicles 36:12-13
+G: Jeremiah and Ezekiel's words about him both came true: he would be taken to Babylon, yet not see it.
+V: Jeremiah 32:4; Ezekiel 12:13
+L: person:Jeremiah|Nebuchadnezzar|Ezekiel; place:Jerusalem|Babylon; term:Exile
+
+@@ person | Zerubbabel | - | Ezra 3:8 "Zerubbabel the son of Shealtiel"
+S: A prince of David's line who led the first return and laid the foundation of the second Temple.
+F: Name meaning | Usually explained as "offspring of Babylon" | h
+F: Family | Son of Shealtiel (or of his brother Pedaiah), descended from David | s
+F: Period | From 538 BC | s
+F: Identity | Governor of Judah | s
+B: He returned with Jeshua the priest, set up the altar, laid the foundation, stopped under opposition, and finished the house with the encouragement of Haggai and Zechariah.
+V: Ezra 2:2; Ezra 3:2; Ezra 3:10; Ezra 4:3; Ezra 6:14-15; Haggai 1:1; 1 Chronicles 3:19 "Pedaiah"
+G: The word to him was "Not by might, nor by power, but by my spirit". He appears in both genealogies of the Lord.
+V: Zechariah 4:6; Haggai 2:23; Matthew 1:12-13; Luke 3:27
+L: person:Haggai|Zechariah|Cyrus; place:Jerusalem|Babylon; term:Temple; prophecy:seventy

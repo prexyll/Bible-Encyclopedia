@@ -170,26 +170,52 @@ const Encyclopedia = (() => {
   // The timeline names, with the new written people and places added. One record for each name.
   function directory(names) {
     const list = new Map(names.map(x => [x.n, { n: x.n, k: x.k, ev: x.ev }]));
-    for (const kind of ['person', 'place']) for (const e of data().entries[kind]) {
-      const found = list.get(e.n);
-      if (found) found.written = e; else list.set(e.n, { n: e.n, k: kind, ev: [], written: e });
+    const entries = ['person', 'place'].flatMap(kind => data().entries[kind].map(e => [kind, e]));
+    const own = new Set(entries.map(([, e]) => e.n));
+    for (const [kind, e] of entries) {
+      const x = list.get(e.n) || { n: e.n, k: kind, ev: [] };
+      x.written = e; list.set(e.n, x);
     }
-    return [...list.values()].sort((a, b) => a.n.localeCompare(b.n));
+    // One person under two spellings in the timeline is one profile; the old address still opens it.
+    for (const [, e] of entries) for (const other of e.a || []) {
+      const x = list.get(e.n), old = list.get(other);
+      if (!old || old === x || own.has(other)) continue;
+      x.ev = [...x.ev, ...old.ev.filter(v => !x.ev.includes(v))];
+      x.also = [...(x.also || []), other];
+      list.delete(other);
+    }
+    return [...list.values()].sort((a, b) => label(a).localeCompare(label(b)));
   }
-  const nameChip = (all, n) => all.some(x => x.n === n) ? `<a class="chip" href="#/study/name/${encodeURIComponent(n)}">${esc(n)}</a>` : `<span class="chip enc-later">${esc(n)}</span>`;
-  const around = (all, i) => LessonView.navigation(all[i - 1] && { href: '#/study/name/' + encodeURIComponent(all[i - 1].n), label: '← ' + all[i - 1].n }, all[i + 1] && { href: '#/study/name/' + encodeURIComponent(all[i + 1].n), label: all[i + 1].n + ' →' });
+  // The name shown: two people who share a name carry different labels.
+  const label = x => x.written?.t || x.n;
+  const findName = (all, n) => { const i = all.findIndex(x => x.n === n); return i < 0 ? all.findIndex(x => x.also?.includes(n)) : i; };
+  // Where a place is today and the journeys that pass it, read from the Bible map's own records.
+  function placeWhere(root) {
+    const box = $('[data-places]', root);
+    if (!box) return;
+    loadLater(['atlas']).then(() => {
+      const list = Atlas.list(), ids = box.dataset.places.split(' ');
+      const rows = ids.map(mapPlace).filter(Boolean).map(p => `<li><b>${esc(p.n)}</b>: ${esc([p.now, p.near, p.land].filter(Boolean).join(', '))} <span class="basis basis-${p.sure === 'sure' ? 'history' : 'uncertain'}">${esc({ sure: 'Location certain', likely: 'Location likely', debated: 'Location debated', region: 'A region' }[p.sure] || p.sure)}</span></li>`).join('');
+      const seen = list.filter(e => e.p.some(p => ids.includes(p)));
+      box.innerHTML = `${rows ? `<h2>On the map</h2><ul class="enc-where">${rows}</ul><p class="hint">From the Bible map’s own records.</p>` : ''}${group('Bible map and journeys', seen.slice(0, 40).map(e => `<a class="chip" href="#/map/bible/${encodeURIComponent(e.id)}">${esc(e.t)}</a>`).join('') + (seen.length > 40 ? `<span class="hint">and ${seen.length - 40} more on the map</span>` : ''))}`;
+    }).catch(() => {});
+  }
+  const nameChip = (all, n) => { const i = findName(all, n); return i < 0 ? `<span class="chip enc-later">${esc(n)}</span>` : `<a class="chip" href="#/study/name/${encodeURIComponent(all[i].n)}">${esc(label(all[i]))}</a>`; };
+  const around = (all, i) => LessonView.navigation(all[i - 1] && { href: '#/study/name/' + encodeURIComponent(all[i - 1].n), label: '← ' + label(all[i - 1]) }, all[i + 1] && { href: '#/study/name/' + encodeURIComponent(all[i + 1].n), label: label(all[i + 1]) + ' →' });
 
   // Returns false when there is no written profile.
   function namePage(el, name, names) {
-    const all = directory(names), i = all.findIndex(x => x.n === name), x = all[i];
+    const all = directory(names), i = findName(all, name), x = all[i];
     const e = x?.written, d = e && detail(x.k, e.slug);
     if (!d) return false;
     const events = [...new Set([...linked(d, 'event'), ...x.ev.sort((a, b) => a.year - b.year).map(v => v.id)])];
     const prophecies = [...new Set([...linked(d, 'prophecy'), ...x.ev.map(v => v.prophecy).filter(Boolean)])];
     LessonView.mount(el, `<h1>${esc(e.t)}</h1><p class="meta">${x.k === 'person' ? 'Person' : 'Place'}</p>${catChips(x.k, x.n)}<p class="lead">${esc(e.d)}</p>${langNote()}
       <div class="tblw"><table class="ltbl enc-facts"><tbody>${d.facts.map(([label, value, b]) => `<tr><th>${esc(label)}</th><td>${linkify(value)} ${basis(b)}</td></tr>`).join('')}</tbody></table></div>
-      <h2>Main Scripture</h2>${quotes(e.refs, 8)}
+      ${x.also?.length || e.a?.length ? `<p class="hint">Also called: ${esc([...new Set([...(e.a || []), ...(x.also || [])])].join(', '))}</p>` : ''}
+      ${e.refs.length ? `<h2>Main Scripture</h2>${quotes(e.refs, 8)}` : ''}
       ${sections(d)}
+      ${e.m ? `<div data-places="${esc(e.m.join(' '))}"></div>` : ''}
       ${group('Related people', linked(d, 'person').map(n => nameChip(all, n)).join(''))}
       ${group(x.k === 'person' ? 'Places' : 'Related places', linked(d, 'place').map(n => nameChip(all, n)).join(''))}
       ${group('On the timeline', eventChips(events))}
@@ -200,9 +226,9 @@ const Encyclopedia = (() => {
       ${group(t('lessons'), lessonChips(linked(d, 'lesson')))}
       ${group('Comparative Religion', studyChips(linked(d, 'comparative')))}
       ${drawingSection(drawingIds(x.k, x.n))}
-      <p><a class="btn" href="#/search/${encodeURIComponent(x.n)}">Search the Bible for ${esc(x.n)}</a></p>
+      <p><a class="btn" href="#/search/${encodeURIComponent(x.n.replace(/ \(.*/, ''))}">Search the Bible for ${esc(x.n.replace(/ \(.*/, ''))}</a></p>
       ${around(all, i)}`, LessonView.crumb('#/study/name', 'People and places'));
-    wireTime(el); nameMaps(el); nameStudies(el);
+    wireTime(el); nameMaps(el); nameStudies(el); placeWhere(el);
     return true;
   }
   // Added below a name that has only its timeline events.
@@ -245,5 +271,5 @@ const Encyclopedia = (() => {
 @media(max-width:650px){.enc-controls,.enc-controls.four{grid-template-columns:repeat(2,minmax(0,1fr))}.enc-controls label:first-child{grid-column:1/-1}.enc-facts th{width:7.5em}}`;
     document.head.append(style);
   }
-  return Object.freeze({ data, terms, termList, termPage, termExtras, directory, namePage, nameExtras, search, connect, drawingLinks, catsOf, catTitle, nameMaps });
+  return Object.freeze({ data, terms, termList, termPage, termExtras, directory, label, namePage, nameExtras, search, connect, drawingLinks, catsOf, catTitle, nameMaps });
 })();

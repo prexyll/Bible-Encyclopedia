@@ -237,6 +237,7 @@ NAME_SECTIONS = {
     'Y': ('history', 'history', 'Life and history'),
     'E': ('events', 'history', 'Important events in order'),
     'G': ('significance', 'interpretation', 'Why it matters'),
+    'R': ('rightly', 'interpretation', 'Read with care'),
     'H': ('background', 'history', 'Historical background'),
     'A': ('archaeology', 'history', 'What has been found'),
     'T': ('tradition', 'tradition', 'Tradition'),
@@ -245,6 +246,8 @@ NAME_SECTIONS = {
 }
 FACT_BASIS = {'s': 'scripture', 'i': 'interpretation', 'h': 'history', 't': 'tradition', 'u': 'uncertain'}
 BIBLE_CATEGORIES = {'ot', 'nt', 'jesus', 'acts'}
+# Words in a label that are not the name itself.
+NOT_A_NAME = {'the', 'of', 'son', 'sons', 'mount', 'mountains', 'sea', 'river', 'city', 'valley', 'land', 'pool', 'brook', 'plain', 'plains', 'wilderness', 'king', 'and', 'in', 'at', 'apostle', 'prophet', 'priest'}
 
 
 def ref_list(text):
@@ -341,7 +344,8 @@ def batch_entry(lines, where):
                           if ' ' in name else f'The word “{name}” is not found in the King James Bible. It is a later word used for what the passages here teach.'])
     if not term and BIBLE_CATEGORIES & set(codes.split()):
         cited = [r for r, _ in refs] + [r for blocks in found.values() for type_, body in blocks if type_ == 'refs' for r, _ in body]
-        word = name_word(tag_word or re.split(r'[ (]', name)[0], cited)
+        words = [w for w in re.split(r'[ -]', re.sub(r'\(.*?\)', ' ', name)) if w and w.lower() not in NOT_A_NAME]
+        word = name_word(tag_word or words[0], cited) if words or tag_word else None
         if word:
             found['W'] = [['words', [word]]]
             order.append('W')
@@ -379,10 +383,17 @@ def listed_categories():
     return {(k, n): c for k, n, c in categories_file()}
 
 
+def read_refs():
+    """Passages that do not repeat the entry's name, read by the author and confirmed to support it. Lines: name|reference."""
+    path = SOURCE / 'read-refs.txt'
+    lines = path.read_text(encoding='utf-8').splitlines() if path.exists() else []
+    return {tuple(line.split('|', 1)) for line in lines if '|' in line and not line.startswith('#')}
+
+
 def problems():
     """Checks of the authoring files against the app's King James text and Strong's numbers. Returns messages."""
     books, out = book_numbers_cached(), []
-    positions, at = {}, 0
+    positions, at, read = {}, 0, read_refs()
     for book in range(1, 67):
         for c, chapter in enumerate(bible(book), 1):
             for v in range(1, len(chapter) + 1):
@@ -394,7 +405,7 @@ def problems():
         if kind == 'term':
             keys = [w[:5] for w in plain(re.sub(r'\(.*?\)', ' ', title)).split() if len(w) > 3 or len(plain(title).split()) == 1]
         else:
-            keys = plain(re.split(r'[ (]', title)[0]).split()
+            keys = [w for w in plain(re.sub(r'\(.*?\)', ' ', title)).split() if w not in NOT_A_NAME]
         keys += [plain(a) for a in entry['aliases']]
         refs = [(r, q, True) for r, q in entry['main']]
         for section in entry['sections']:
@@ -435,7 +446,7 @@ def problems():
                 continue
             if phrase and plain(phrase) not in text:
                 out.append(f'{label}: "{phrase}" is not in {ref}: {text[:260]}')
-            elif proof and not phrase and not entry.get('sample') and not any(k and k in text for k in keys):
+            elif proof and not phrase and not entry.get('sample') and (title, ref) not in read and not any(k and k in text for k in keys):
                 out.append(f'{label}: {ref} needs a phrase: {text[:220]}')
     return out
 

@@ -182,14 +182,14 @@ function viewStudy(el, [tab = '', id, at, sub]) {
   const pageSize = 30;
   const render = () => {
     const q = search.value.trim().toLocaleLowerCase();
-    const entries = names.filter(y => (type.value === 'all' || y.k === type.value) && y.n.toLocaleLowerCase().includes(q)
+    const entries = names.filter(y => (type.value === 'all' || y.k === type.value) && `${y.n} ${y.written?.t || ''} ${(y.written?.a || []).join(' ')}`.toLocaleLowerCase().includes(q)
       && (!category?.value || glossary.catsOf(y.k, y.n).includes(category.value)));
     if (sort.value === 'desc') entries.reverse();
     const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
     current = Math.min(current, totalPages);
     const first = (current - 1) * pageSize;
     count.textContent = entries.length ? `Showing ${first + 1}–${Math.min(first + pageSize, entries.length)} of ${entries.length} entries` : 'No matching entries';
-    results.innerHTML = entries.length ? `<div class="name-grid">${entries.slice(first, first + pageSize).map(y => `<a class="name-entry" href="#/study/name/${encodeURIComponent(y.n)}"><span>${esc(y.n)}</span><small>${y.k === 'person' ? 'Person' : 'Place'}</small></a>`).join('')}</div>` : '<p class="hint">Try another name or choose All entries.</p>';
+    results.innerHTML = entries.length ? `<div class="name-grid">${entries.slice(first, first + pageSize).map(y => `<a class="name-entry" href="#/study/name/${encodeURIComponent(y.n)}"><span>${esc(y.written?.t || y.n)}</span><small>${y.k === 'person' ? 'Person' : 'Place'}</small></a>`).join('')}</div>` : '<p class="hint">Try another name or choose All entries.</p>';
     pages.innerHTML = entries.length > pageSize ? `<button type="button" class="btn" data-page="prev" ${current === 1 ? 'disabled' : ''}>Previous</button><span>Page ${current} of ${totalPages}</span><button type="button" class="btn" data-page="next" ${current === totalPages ? 'disabled' : ''}>Next</button>` : '';
   };
   for (const control of [search, type, sort, category].filter(Boolean)) control.addEventListener(control === search ? 'input' : 'change', () => { current = 1; render(); });

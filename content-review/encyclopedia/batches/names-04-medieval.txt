@@ -1,0 +1,243 @@
+# Medieval people, and people of the rise of Islam, who are on the timeline
+
+@@ person | Muhammad | - | -
+S: The founder of Islam, born at Mecca, who said that God gave him messages through the angel Gabriel.
+F: Born | About AD 570, at Mecca | h
+F: Died | 632, at Medina | h
+F: Identity | Founder of Islam; religious, political and military leader | h
+Y: An orphan who became a trader, he began to speak of his messages about 610, moved to Medina in 622, took Mecca in 630 and brought most of Arabia under his rule. The messages were gathered as the Quran.
+R: The Quran honours Jesus as a prophet but denies that He is the Son of God and that He was crucified. The Bible declares both, and warns against any other gospel, even from an angel.
+V: John 3:16; 1 Corinthians 15:3-4; Galatians 1:8
+G: Islam is now one of the largest religions. Christians are to speak the truth to Muslims with love.
+V: Ephesians 4:15
+L: person:Abu Bakr; place:Mecca|Medina; term:Trinity / Godhead, Son of God; comparative:islam; event:muhammad, quran_begins, islam, mecca630, caliphs
+
+@@ person | Abu Bakr | - | -
+S: Muhammad's close companion and the first caliph, or successor.
+F: Born | About 573 | u
+F: Died | 634 | h
+F: Family | Father of Aisha, a wife of Muhammad | h
+Y: He led the Muslims from 632, held the Arab tribes together by force and began the conquests beyond Arabia. Shia Muslims hold that Ali should have led instead.
+G: The question of who should succeed still divides Sunni and Shia.
+L: person:Muhammad|Umar; place:Medina|Mecca; comparative:islam; event:caliphs
+
+@@ person | Umar | - | -
+S: The second caliph, under whom Muslim armies took Syria, Egypt and Persia, and Jerusalem surrendered.
+F: Born | About 584 | u
+F: Died | 644, assassinated | h
+F: Identity | Caliph from 634 | h
+Y: He organised the new empire. Writers say he received the surrender of Jerusalem from the patriarch Sophronius about 637.
+G: From that time Jerusalem was long under rulers of another faith, within the times of the Gentiles of which the Lord spoke.
+V: Luke 21:24
+L: person:Abu Bakr|Sophronius|Uthman; place:Jerusalem|Medina; comparative:islam; event:umar
+
+@@ person | Sophronius | - | -
+S: The patriarch of Jerusalem who handed the city to the caliph Umar.
+F: Born | About 560, at Damascus | u
+F: Died | About 638 | u
+F: Identity | Monk, writer and patriarch of Jerusalem | h
+Y: After a siege he agreed to terms that left the Christians their lives and churches in return for tribute.
+G: His surrender marks the change of rule over the city.
+V: Psalms 122:6
+L: person:Umar; place:Jerusalem; event:umar
+
+@@ person | Uthman | - | -
+S: The third caliph, who had one standard text of the Quran made and the others destroyed.
+F: Died | 656, killed at Medina | h
+F: Identity | Caliph from 644 | h
+Y: As differing recitations spread, he had a committee copy one text and sent it to the chief cities.
+R: The history of the Bible text is different: many thousands of copies and early translations were kept by many hands, with no one ruler able to gather and burn the rest.
+V: Psalms 12:6-7; Matthew 24:35
+G: The event matters in discussions between Christians and Muslims about how each book was passed on.
+L: person:Umar|Muhammad; place:Medina; term:Preservation, Textual Criticism; comparative:islam; event:uthman
+
+@@ person | Husayn | - | -
+S: Muhammad's grandson, killed at Karbala, whose death is mourned by Shia Muslims.
+F: Born | 626 | h
+F: Died | 680, at Karbala | h
+F: Family | Son of Ali and Fatima | h
+Y: Refusing to acknowledge the caliph Yazid, he set out with a small band and was surrounded and killed.
+G: The yearly mourning of Ashura shapes Shia faith and identity.
+L: person:Muhammad; place:Karbala; comparative:islam; event:karbala
+
+@@ person | Constantine-Silvanus | - | -
+S: A teacher in Armenia who began a Paulician congregation from the Gospels and Paul's letters, and was stoned.
+F: Name | Born Constantine of Mananalis; he took the name of Paul's helper Silvanus | h
+F: Period | Taught from about 657; put to death about 684 | u
+Y: He preached for some twenty-seven years until the imperial officer sent against him ordered his own followers to stone him.
+R: What is known of the Paulicians comes mostly from their enemies, who charged them with holding two gods. Some Baptist writers count them among believers who kept to Scripture. The evidence does not settle it.
+G: His death shows the cost of gathering outside the state church.
+V: 2 Timothy 3:12
+L: place:Armenia; term:Persecution, Separation; event:paulicians
+
+@@ person | Abd al-Malik | - | -
+S: The Umayyad caliph who built the Dome of the Rock on the temple mount.
+F: Period | Caliph AD 685 to 705 | h
+Y: He made Arabic the language of government, struck Islamic coins and completed the Dome of the Rock about 691.
+R: Its inscriptions deny that God has a Son. The Bible declares Jesus to be the Son of God.
+V: 1 John 4:15
+G: The building still stands where the Temple stood, a centre of dispute in Jerusalem.
+V: Daniel 8:13-14
+L: place:Jerusalem; comparative:islam; term:Temple, Son of God; event:dome
+
+@@ person | Charles Martel | - | -
+S: The Frankish leader who defeated a Muslim army near Tours in 732.
+F: Name meaning | Martel means "the hammer" | h
+F: Born | About 688 | u
+F: Died | 741 | h
+F: Family | Father of Pepin and grandfather of Charlemagne | h
+Y: As chief minister of the Frankish kingdom he held real power. His victory checked raids from Spain.
+G: Historians differ on how great a turning point the battle was. Wars of nations do not advance the gospel by the sword.
+V: 2 Corinthians 10:4
+L: person:Pepin|Charlemagne; place:Tours; event:tours
+
+@@ person | Pepin | - | -
+S: King of the Franks whose gift of land in Italy began the pope's rule as a temporal prince.
+F: Also called | Pepin the Short | h
+F: Period | King from 751 to 768 | h
+F: Family | Son of Charles Martel; father of Charlemagne | h
+Y: With the pope's approval he became king; he then defeated the Lombards and granted the conquered lands to the bishop of Rome in 756.
+R: Christ said His kingdom is not of this world. A church ruling lands and armies is foreign to the New Testament.
+V: John 18:36; Matthew 20:25-26
+G: The Papal States lasted until 1870.
+L: person:Stephen II|Charlemagne|Charles Martel; place:Rome; comparative:born-again-evangelical; event:papalstates
+
+@@ person | Stephen II | - | -
+S: The bishop of Rome who sought the protection of Pepin and received the Papal States.
+F: Period | Pope 752 to 757 | h
+Y: He travelled to the Frankish kingdom, anointed Pepin and his sons, and received lands taken from the Lombards.
+R: The later forged Donation of Constantine was used to support such claims; its falseness was shown in the fifteenth century.
+G: Peter said, Silver and gold have I none.
+V: Acts 3:6
+L: person:Pepin|Leo III; place:Rome; event:papalstates
+
+@@ person | Shankara | - | -
+S: A Hindu teacher who taught that only Brahman is real and that the self is one with it.
+F: Born | Usually dated about AD 788; some place him earlier | u
+F: Home | Born in Kerala, in south India | t
+F: Identity | Teacher of Advaita Vedanta | h
+Y: He wrote commentaries on the Upanishads and the Gita, debated widely and is said to have founded monastic centres.
+R: The Bible teaches that the Creator is distinct from His creation, and that man is not God.
+V: Genesis 1:1; Isaiah 45:5; Romans 1:25
+G: His school strongly shapes modern presentations of Hinduism.
+L: place:India; term:Pantheism, God, Reincarnation; event:shankara
+
+@@ person | Charlemagne | - | -
+S: King of the Franks, crowned emperor at Rome by the pope on Christmas Day 800.
+F: Born | About 747 | u
+F: Died | 814 | h
+F: Family | Son of Pepin; grandson of Charles Martel | h
+Y: He ruled much of western Europe, encouraged learning and the copying of books, and forced baptism on the conquered Saxons.
+R: Baptism forced by the sword is no baptism of the New Testament, which is for those who believe.
+V: Acts 8:36-37; Acts 2:41
+G: His coronation joined pope and emperor, the pattern of the later Holy Roman Empire.
+L: person:Leo III|Pepin; place:Rome; term:Baptism, Religious Liberty; event:charlemagne
+
+@@ person | Leo III | - | -
+S: The bishop of Rome who crowned Charlemagne emperor.
+F: Period | Pope 795 to 816 | h
+Y: Attacked by opponents in Rome, he fled to Charlemagne, was restored, and crowned him in 800.
+G: The act was later used to claim that popes may give and take crowns.
+V: John 19:11 "from above"
+L: person:Charlemagne; place:Rome; event:charlemagne
+
+@@ person | Samuel ben Jacob | - | -
+S: The scribe who copied the Leningrad Codex, the oldest complete Hebrew Bible still in existence.
+F: Period | Finished the work about AD 1008, probably at Cairo | h
+F: Identity | Masoretic scribe | h
+Y: His note says that he copied, pointed and corrected the manuscript from the books prepared by Aaron ben Asher.
+A: The codex is kept in the National Library of Russia at Saint Petersburg and underlies the usual printed Hebrew text of today. The King James translators used an earlier printed Masoretic text, very close to it.
+G: His careful work is one link in the keeping of the Old Testament.
+V: Matthew 5:18
+L: place:Cairo; term:Masoretic Text, Preservation, Jot and Tittle; event:leningrad
+
+@@ person | Peter of Bruys | - | -
+S: A preacher in southern France who rejected infant baptism and other practices of the church of his day.
+F: Period | Preached from about 1117; burned about 1131 | u
+Y: He held that baptism must follow faith, that churches are not holy buildings, that crosses should not be worshipped and that prayers for the dead are useless. A mob burned him.
+R: His teaching is known from the writing of Peter of Cluny against him.
+G: He is one of the earlier voices calling for believers' baptism.
+V: Mark 16:16
+L: person:Peter Waldo; place:Saint-Gilles; term:Believer’s Baptism, Persecution; event:petrobrus
+
+@@ person | Peter Waldo | - | -
+S: A merchant of Lyons who gave away his goods, had Scripture put into the common speech, and began the Waldensians.
+F: Born | About 1140 | u
+F: Died | About 1205 | u
+F: Home | Lyons, France | h
+Y: About 1173 he began to live in poverty and to preach. His followers learned Scripture by heart and preached without permission, and were condemned in 1184.
+R: His early followers still held much Roman teaching; their views changed over time, and in the sixteenth century many joined the Reformed.
+G: He shows the power of the Bible in the people's own tongue.
+V: Nehemiah 8:8; Mark 16:15
+L: person:Lucius III|Peter of Bruys; place:Lyons|Piedmont; term:Preaching, Translation; event:waldo, verona1184
+
+@@ person | Lucius III | - | -
+S: The pope who condemned the Waldensians and other groups at Verona in 1184.
+F: Period | Pope 1181 to 1185 | h
+Y: With the emperor he issued a decree against unlicensed preaching that became a basis of the later inquisitions.
+G: The apostles answered such a ban: We ought to obey God rather than men.
+V: Acts 5:29
+L: person:Peter Waldo|Innocent III; place:Verona; event:verona1184
+
+@@ person | Innocent III | - | -
+S: One of the most powerful popes, who called a crusade against the Albigenses and held the Fourth Lateran Council.
+F: Born | About 1160 | u
+F: Died | 1216 | h
+F: Identity | Pope from 1198 | h
+Y: He made kings submit, launched the war in southern France in 1209, and in 1215 the council defined transubstantiation and required yearly confession.
+R: Scripture says Christ's one sacrifice is finished and that sins are confessed to God. No believer may be put to the sword for his faith.
+V: Hebrews 10:12; 1 John 1:9
+G: His reign marks the height of papal power.
+L: person:Lucius III; place:Rome|Beziers; term:Transubstantiation, Persecution, Roman Catholicism; event:albigenses, lateran4
+
+@@ person | John Wycliffe | - | -
+S: An Oxford scholar who taught that Scripture is the chief authority and led the first complete English Bible.
+F: Born | About 1328 | u
+F: Died | 31 December 1384 | h
+F: Identity | Priest, scholar and reformer | h
+Y: He attacked the wealth and claims of the clergy and transubstantiation. He and his helpers turned the Latin Bible into English, and his poor preachers carried it. In 1428 his bones were dug up and burned.
+R: His version was made from the Latin Vulgate and copied by hand, before printing.
+G: He is often called the morning star of the Reformation.
+V: Psalms 119:105
+L: person:Jan Hus|William Tyndale|Jerome; place:England; term:Sola Scriptura, Translation, Vulgate; event:wycliffe
+
+@@ person | Jan Hus | - | -
+S: A preacher of Prague who held to the authority of Scripture and was burned at Constance.
+F: Born | About 1370 | u
+F: Died | 6 July 1415 | h
+F: Identity | Priest, preacher and university rector | h
+Y: Influenced by Wycliffe, he preached in the Czech tongue against abuses. Given a safe conduct to the council, he was seized, refused to recant and was burned.
+G: His death stirred Bohemia and was remembered by Luther a century later.
+V: Acts 4:19-20
+L: person:John Wycliffe|Martin Luther; place:Constance; term:Martyr, Sola Scriptura; event:hus
+
+@@ person | Mehmed II | - | -
+S: The Ottoman sultan who took Constantinople in 1453.
+F: Also called | Mehmed the Conqueror | h
+F: Born | 1432 | h
+F: Died | 1481 | h
+Y: At twenty-one he took the city with great cannon, made it his capital and turned its chief church into a mosque.
+G: The eastern Roman empire ended. Greek scholars and manuscripts moving west helped the study of the Greek Bible.
+V: Daniel 2:21
+L: person:Constantine XI; place:Constantinople; comparative:islam; event:constantinople1453
+
+@@ person | Constantine XI | - | -
+S: The last emperor of the eastern Roman empire, who died defending Constantinople.
+F: Born | 1405 | h
+F: Died | 29 May 1453 | h
+F: Family | Of the Palaiologos house | h
+Y: He refused to surrender and fell in the fighting when the walls were taken.
+G: With him ended a line that reached back to Augustus.
+V: Daniel 2:42
+L: person:Mehmed II; place:Constantinople; event:constantinople1453
+
+@@ person | Johannes Gutenberg | - | -
+S: The German craftsman whose movable type produced the first great printed Bible.
+F: Born | About 1400, at Mainz | u
+F: Died | 1468 | h
+F: Occupation | Goldsmith and printer | h
+Y: About 1455 he finished a Latin Bible of 42 lines to the page.
+A: About fifty copies, whole or in part, survive.
+G: Printing let Scripture be multiplied faster and more exactly than hand copying, and served the translators who followed.
+V: Psalms 68:11
+L: person:Erasmus|William Tyndale; place:Mainz; term:Vulgate, Preservation; event:gutenberg

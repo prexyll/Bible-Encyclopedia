@@ -1,0 +1,386 @@
+# People of the New Testament era and before it who are on the timeline
+
+@@ person | Jesus | - | Matthew 1:21 "shalt call his name JESUS"; John 1:14 "the Word was made flesh"; 1 Corinthians 15:3-4 "Christ died for our sins"
+S: The Lord Jesus Christ, the eternal Son of God made flesh, born of a virgin, who died for our sins, rose again and will come again.
+F: Name meaning | Jesus means that He saves His people from their sins; Christ means the Anointed, the Messiah | s
+F: Family | Born of Mary, without a human father; Joseph was His legal father; brothers James, Joses, Simon and Judas, and sisters, are named or mentioned | s
+F: Born | At Bethlehem, before the death of Herod; about 6 to 4 BC | i
+F: Died and rose | At Jerusalem at Passover under Pontius Pilate; AD 30 or 33. This app uses AD 33 | u
+F: Identity | Son of God, Son of man, Christ, Prophet, Priest and King | s
+B: The Word who was with God and was God took flesh. He grew up in Nazareth, was baptized by John, was tempted, preached the kingdom, worked miracles, chose twelve apostles, was rejected, gave His life on the cross, rose the third day, was seen by many witnesses and ascended to the right hand of the Father.
+V: John 1:1; Luke 2:51-52; Matthew 3:16-17; Matthew 4:1; Mark 1:14-15; Luke 6:13; Mark 10:45; Acts 1:3; Acts 1:9; Hebrews 1:3
+E: Born of the virgin Mary at Bethlehem.
+E: Taken to Egypt and brought up at Nazareth.
+E: Baptized in Jordan and tempted in the wilderness.
+E: Ministers in Galilee and Judaea.
+E: Enters Jerusalem, keeps the passover and is crucified.
+E: Rises, appears to His disciples and ascends.
+V: Luke 2:4-7; Matthew 2:14-15; Matthew 21:9; Matthew 27:35; Matthew 28:6
+G: There is salvation in no other. His death is the one sacrifice for sins, received by faith, and His resurrection is the assurance that believers shall also rise. He shall come again as He went.
+V: Acts 4:12; Hebrews 10:12; Romans 10:9; John 14:3; Acts 1:11
+L: person:Mary|Joseph of Nazareth|John the Baptist|Peter|Paul; place:Bethlehem|Galilee|Jerusalem|Jordan River; term:Christ / Messiah, Son of God, Atonement, Resurrection, Second Coming; theology:61; event:birth, baptism, cross; prophecy:virgin, cross, resurrection
+
+@@ person | Mary | - | Luke 1:30-31 "thou hast found favour with God"
+N: Mary (mother of Jesus)
+S: The virgin of Nazareth chosen to be the mother of the Lord Jesus.
+F: Name meaning | The Greek form of the Hebrew Miriam; the meaning is uncertain | u
+F: Family | Espoused and married to Joseph; kin to Elisabeth; mother of Jesus and of other children named with Him | s
+F: Home | Nazareth in Galilee | s
+F: Death | Not told in Scripture | s
+B: The angel Gabriel told her she would bear the Son of the Highest by the Holy Ghost, and she submitted to the word. She visited Elisabeth and sang of God her Saviour, gave birth at Bethlehem, pondered these things in her heart, stood by the cross, and was with the disciples in the upper room.
+V: Luke 1:35; Luke 1:38; Luke 1:46-47; Luke 2:19; John 19:25-27; Acts 1:14
+R: Scripture calls her blessed among women. It does not teach that she was born without sin, remained always a virgin, was taken up to heaven, or is to be prayed to. She rejoiced in God her Saviour, and there is one mediator.
+V: Luke 1:28; Matthew 13:55-56; 1 Timothy 2:5
+G: She is an example of humble faith. Her words at Cana point others to her Son: whatsoever he saith unto you, do it.
+V: John 2:5; Luke 1:45
+L: person:Joseph of Nazareth|Jesus|Elisabeth|Gabriel; place:Nazareth|Bethlehem|Jerusalem; term:Virgin Birth, Incarnation; prophecy:virgin
+
+@@ person | Joseph of Nazareth | - | Matthew 1:19 "Joseph her husband, being a just man"
+S: The carpenter of David's house who married Mary and cared for Jesus as his own son.
+F: Family | Descended from David; husband of Mary | s
+F: Occupation | Carpenter | s
+F: Home | Nazareth | s
+F: Death | Not told; he is not mentioned during the public ministry after Jesus was twelve | i
+B: Told in a dream that the child was of the Holy Ghost, he took Mary to wife. He went to Bethlehem for the taxing, took the child and His mother into Egypt when warned, returned to Nazareth, and brought the family up to the passover.
+V: Matthew 1:20; Luke 2:4; Matthew 2:13-14; Matthew 2:22-23; Matthew 13:55; Luke 2:41-42
+G: His quick obedience protected the child, and through him Jesus stood in the legal line of David's throne.
+V: Matthew 1:24; Luke 1:32
+L: person:Mary|Jesus|Herod the Great; place:Nazareth|Bethlehem|Egypt; term:Virgin Birth
+
+@@ person | John the Baptist | - | John 1:6-7 "sent from God, whose name was John"
+S: The forerunner who preached repentance, baptized in Jordan and pointed to the Lamb of God.
+F: Name meaning | "The LORD is gracious" | h
+F: Family | Son of the priest Zacharias and Elisabeth | s
+F: Period | His ministry began in the fifteenth year of Tiberius | s
+F: Identity | Prophet and forerunner | s
+B: Born to aged parents, he lived in the deserts, preached the baptism of repentance, baptized Jesus, declared Him the Lamb of God and said that he must decrease. Herod Antipas imprisoned him for rebuking his marriage and had him beheaded.
+V: Luke 1:13; Luke 1:80; Mark 1:4; Matthew 3:13-15; John 1:29; John 3:30; Mark 6:17-18; Mark 6:27
+G: The Lord said that among those born of women there had not risen a greater. He fulfilled the promise of the messenger before the Lord.
+V: Matthew 11:9-11; Isaiah 40:3; Malachi 3:1
+L: person:Jesus|Elijah|Herod Antipas|Elisabeth|Zacharias; place:Jordan River|Judea; term:Repentance, Baptism; event:baptism
+
+@@ person | Peter | - | Matthew 16:18 "thou art Peter"; John 21:17 "Feed my sheep"
+S: The fisherman whom Jesus called to be an apostle, a leader among the twelve, who denied Him, was restored and preached at Pentecost.
+F: Name meaning | Peter (Greek) and Cephas (Aramaic) mean a stone | s
+F: Family | Son of Jonas; brother of Andrew; married | s
+F: Occupation | Fisherman of Bethsaida and Capernaum | s
+F: Death | The Lord foretold a death by which he should glorify God; early tradition says he was crucified at Rome under Nero | t
+B: He confessed Jesus as the Christ, walked on the water, saw the transfiguration, denied the Lord three times and wept, was restored by the sea, preached on the day of Pentecost, healed the lame man, opened the gospel to the house of Cornelius, was freed from prison, and wrote two letters.
+V: Matthew 16:16; Matthew 14:29; Matthew 17:1; Luke 22:61-62; John 21:15-19; Acts 2:14; Acts 3:6; Acts 10:34-35; Acts 12:7; 1 Peter 1:1; 2 Peter 1:1
+R: The rock on which Christ builds His church is read by many Baptists as Christ Himself, or the truth Peter confessed; Peter calls Christ the chief corner stone and calls himself an elder among elders. Scripture gives no line of popes after him.
+V: 1 Corinthians 3:11; 1 Peter 2:6-7; 1 Peter 5:1-3
+G: His life shows how the Lord keeps and restores a true disciple who falls.
+V: Luke 22:31-32
+L: person:Jesus|Andrew|James|John|Paul|Cornelius (centurion); place:Galilee|Jerusalem|Rome|Antioch; term:Apostle, Pentecost, Keys of the Kingdom, Restoration; event:pentecost, nero
+
+@@ person | John | - | John 21:20 "the disciple whom Jesus loved"; Revelation 1:9 "I John"
+N: John (the apostle)
+S: A son of Zebedee, one of the closest disciples of Jesus, and by long testimony the writer of a Gospel, three letters and Revelation.
+F: Name meaning | "The LORD is gracious" | h
+F: Family | Son of Zebedee; brother of James | s
+F: Occupation | Fisherman, then apostle | s
+F: Death | Early writers say he lived to old age at Ephesus, the only apostle not martyred | t
+B: He left his nets, was with Jesus on the mount and in the garden, leaned on Him at the last supper, was given care of the Lord's mother, ran to the empty tomb, laboured with Peter, and was on the isle of Patmos for the word of God when he received the Revelation.
+V: Matthew 4:21-22; Mark 9:2; John 13:23; John 19:26-27; John 20:3-4; Acts 3:1; Acts 8:14; Galatians 2:9; Revelation 1:1
+R: The Gospel does not name its writer but points to the disciple whom Jesus loved. Early Christians understood this to be John the son of Zebedee.
+V: John 21:24
+G: His writings declare that Jesus is the Christ, the Son of God, so that readers may believe and know that they have eternal life.
+V: John 20:31; 1 John 5:13
+L: person:James|Peter|Jesus|Polycarp; place:Patmos|Jerusalem|Galilee; term:Apostle, Revelation; event:patmos; prophecy:candlesticks
+
+@@ person | James | - | Acts 12:1-2 "he killed James the brother of John"
+N: James (son of Zebedee)
+S: The apostle, brother of John, who was the first of the twelve to die for Christ.
+F: Family | Son of Zebedee; brother of John | s
+F: Occupation | Fisherman, then apostle | s
+F: Died | About AD 44, by the sword under Herod Agrippa I | s
+B: Called from mending nets, he and John were named Boanerges. With Peter and John he saw Jairus's daughter raised, the transfiguration and the agony in the garden. He asked for a place beside the throne and was told he would drink of the Lord's cup.
+V: Mark 1:19-20; Mark 3:17; Mark 5:37; Matthew 26:37; Mark 10:35-39
+R: Three men in the New Testament are commonly distinguished: this James, James the son of Alphaeus, and James the Lord's brother, who led at Jerusalem and wrote the letter. This one died too early to have written it.
+V: Matthew 10:2-3; Galatians 1:19
+G: His early death beside Peter's deliverance shows that God may release one servant and take another home.
+V: Acts 12:11
+L: person:John|Peter|James (brother of the Lord)|James (son of Alphaeus)|Herod Agrippa I; place:Jerusalem|Galilee; term:Apostle, Martyr; event:james
+
+@@ person | Stephen | - | Acts 6:5 "Stephen, a man full of faith"; Acts 7:59-60 "lay not this sin to their charge"
+S: One of the seven chosen to serve at Jerusalem, a bold witness and the first martyr of the church.
+F: Name meaning | Greek for "crown" | h
+F: Identity | One of the seven; preacher | s
+F: Died | About AD 34, stoned at Jerusalem | i
+B: He did great wonders, disputed so that his foes could not resist his wisdom, was falsely accused before the council, answered with the history of Israel, saw Jesus standing on the right hand of God, and was stoned while praying for his killers. A young man named Saul kept the witnesses' clothes.
+V: Acts 6:8-10; Acts 6:13; Acts 7:2; Acts 7:55-56; Acts 7:58
+G: His death scattered the believers, who preached the word wherever they went.
+V: Acts 8:1; Acts 8:4; Acts 11:19; Acts 22:20
+L: person:Paul|Philip (the evangelist); place:Jerusalem; term:Martyr, Deacon; event:stephen
+
+@@ person | Herod the Great | - | Matthew 2:16 "slew all the children that were in Bethlehem"
+S: The king of Judaea under Rome when Jesus was born, a great builder and a cruel ruler.
+F: Family | An Idumean, son of Antipater; father of Archelaus, Antipas and Philip | h
+F: Period | Named king by Rome in 40 BC, ruled from 37 to 4 BC | h
+F: Identity | King of Judaea | s
+B: Wise men came asking for the born King of the Jews; Herod was troubled, sought to destroy the child and killed the young children of Bethlehem.
+V: Matthew 2:1-3; Matthew 2:7-8; Matthew 2:13; Matthew 2:19
+H: He enlarged the Temple in great splendour and built Caesarea, Masada and Herodium. Josephus records that he put to death his wife Mariamne and several of his sons.
+V: John 2:20
+A: Remains of his buildings stand today, including the platform of the Temple Mount and the harbour works at Caesarea.
+G: His hatred could not hinder God's promise. His death date is the chief reason the Lord's birth is placed a few years before AD 1.
+L: person:Jesus|Herod Antipas|Herod Agrippa I; place:Jerusalem|Bethlehem|Caesarea|Masada; term:Magi
+
+@@ person | Herod Agrippa I | - | Acts 12:1 "Herod the king"; Acts 12:23 "he was eaten of worms"
+S: The grandson of Herod the Great who killed James, imprisoned Peter and was struck down by God.
+F: Family | Grandson of Herod the Great; father of Agrippa II, Bernice and Drusilla | h
+F: Period | Ruled from AD 37 over parts, and all Judaea from 41 to 44 | h
+B: To please the Jews he killed James with the sword and seized Peter, whom an angel delivered. At Caesarea he received the people's praise as a god and gave not God the glory, and he died.
+V: Acts 12:3; Acts 12:11; Acts 12:21-22
+H: Josephus also tells of his sudden illness at Caesarea after being hailed as more than a man.
+G: God judged his pride, and the word of God grew and multiplied.
+V: Acts 12:24
+L: person:James|Peter|Herod the Great|Agrippa II; place:Jerusalem|Caesarea; event:james
+
+@@ person | Pontius Pilate | - | Matthew 27:24 "washed his hands before the multitude"; 1 Timothy 6:13 "before Pontius Pilate"
+S: The Roman governor of Judaea who examined Jesus, found no fault in Him, and gave Him up to be crucified.
+F: Period | Governor about AD 26 to 36 | h
+F: Identity | Roman prefect of Judaea | h
+F: Later life | Recalled to Rome; later stories of his end are not certain | u
+B: The council brought Jesus to him. He declared Him without fault, sent Him to Herod, offered Barabbas, scourged Him, yielded to the crowd, wrote the title over the cross and gave the body to Joseph of Arimathaea.
+V: Matthew 27:2; John 18:38; Luke 23:7; Matthew 27:26; Luke 23:24; John 19:19; John 19:38
+A: An inscription found at Caesarea in 1961 bears his name with the title prefect of Judaea. Josephus, Philo and Tacitus also mention him.
+G: His name fixes the crucifixion in real history. He knew the right and did the wrong for fear of the people.
+V: John 19:12-13; Acts 4:27
+L: person:Jesus|Herod Antipas|Barabbas|Joseph of Arimathaea; place:Jerusalem|Caesarea; event:cross
+
+@@ person | Augustus | - | Luke 2:1 "Augustus"
+S: The first Roman emperor, whose decree brought Joseph and Mary to Bethlehem.
+F: Name meaning | A title given by the Senate, "revered"; born Octavian | h
+F: Family | Great-nephew and adopted heir of Julius Caesar | h
+F: Period | Ruled 27 BC to AD 14 | h
+B: His decree that all the world should be taxed set the journey to Bethlehem, where the Saviour was born as Micah had foretold.
+V: Luke 2:4-7; Micah 5:2 "ruler in Israel"
+H: Before he was emperor he defeated Antony and Cleopatra in 31 and 30 BC, and took Egypt, the last Greek kingdom.
+G: God used the order of an emperor to fulfil His word.
+L: person:Jesus|Cleopatra; place:Rome|Bethlehem; term:Providence; event:egypt30, birth
+
+@@ person | Nero | - | -
+S: The Roman emperor under whom believers at Rome were killed; tradition places the deaths of Peter and Paul in his reign.
+F: Family | Last emperor of the family of Augustus | h
+F: Period | Ruled AD 54 to 68 | h
+B: Scripture does not name him. He is the Caesar to whom Paul appealed, and Paul sent greetings from saints of Caesar's household.
+V: Acts 25:11-12; Philippians 4:22
+Y: After the fire of Rome in AD 64, the historian Tacitus says, Nero blamed the Christians and put many to cruel death.
+R: Some read the beast of Revelation as Nero. A futurist reading holds that the beast is still to come, and that Nero is at most a foreshadowing.
+V: Revelation 13:1; Revelation 13:18
+G: His persecution was the first by the Roman state.
+L: person:Paul|Peter; place:Rome; term:Antichrist, Persecution
+
+@@ person | Vespasian | - | -
+S: The Roman general who led the war against Judaea and then became emperor.
+F: Family | Father of Titus and Domitian | h
+F: Period | Emperor AD 69 to 79 | h
+Y: Sent by Nero in AD 67, he subdued Galilee. When he was proclaimed emperor in 69 he left the siege of Jerusalem to his son Titus. He began the great amphitheatre at Rome.
+G: The Bible does not name him. The war he led brought the destruction of the Temple that the Lord had foretold.
+V: Matthew 24:1-2; Luke 19:43-44
+L: person:Titus|Josephus|Nero; place:Jerusalem|Rome; event:revolt66, temple70; prophecy:temple70
+
+@@ person | Titus | - | -
+N: Titus (Roman general)
+S: The son of Vespasian who took Jerusalem in AD 70, when the Temple was burned, and later became emperor.
+F: Family | Elder son of Vespasian | h
+F: Period | Born AD 39; emperor 79 to 81 | h
+Y: He besieged Jerusalem in AD 70 and destroyed the city and the Temple. The Arch of Titus at Rome still shows the Temple vessels carried in triumph.
+R: He is not the Titus of the New Testament, Paul's companion. Jesus had said that not one stone would be left upon another; Daniel had spoken of a people who would destroy the city and the sanctuary.
+V: Luke 21:20; Luke 21:24; Daniel 9:26 "destroy the city and the sanctuary"
+G: His victory is a plain fulfilment of the Lord's words about the Temple.
+V: Matthew 24:2
+L: person:Vespasian|Josephus|Titus (companion of Paul); place:Jerusalem|Rome; event:temple70; prophecy:temple70
+
+@@ person | Josephus | - | -
+S: A Jewish priest and commander who went over to the Romans and became the chief historian of the Jews of his time.
+F: Born | About AD 37, at Jerusalem | h
+F: Died | About AD 100, at Rome | h
+F: Identity | Priest, soldier and historian | h
+Y: He commanded in Galilee in the revolt, surrendered, and saw the siege of Jerusalem from the Roman side. He wrote The Jewish War, Antiquities of the Jews and other works.
+G: His books are a main outside source for the Herods, Pilate, John the Baptist, James the brother of Jesus and the fall of Jerusalem. He is not Scripture; he wrote to please Roman readers, and his figures are often high.
+R: One passage about Jesus in the Antiquities has plainly been touched by later Christian copyists; many scholars hold that a shorter original stood there.
+L: person:Vespasian|Titus|Herod the Great|John the Baptist; place:Jerusalem|Rome|Masada; event:temple70, masada
+
+@@ person | John of Gischala | - | -
+S: One of the rebel leaders who fought the Romans and also one another inside besieged Jerusalem.
+F: Home | Gischala in Galilee | h
+F: Period | The revolt of AD 66 to 70 | h
+Y: He fled from Galilee to Jerusalem, gained power among the Zealots and held the Temple courts against rivals. After the city fell he was taken and imprisoned for life. What is known comes mostly from Josephus, his enemy.
+G: The strife inside the city hastened its ruin.
+V: Matthew 12:25; Luke 19:43-44
+L: person:Simon bar Giora|Josephus|Titus; place:Jerusalem|Galilee; event:zealots
+
+@@ person | Simon bar Giora | - | -
+S: A leader of the Jewish revolt who entered Jerusalem with his own army and fought there until it fell.
+F: Period | The revolt of AD 66 to 70 | h
+Y: He gathered followers by promising liberty to slaves, was let into Jerusalem in AD 69, and led the largest force in the siege. Captured, he was shown in the triumph at Rome and put to death.
+G: His story, told by Josephus, shows the divided state of the city in its last days. He is not the apostle Simon the Zealot.
+V: Luke 6:15
+L: person:John of Gischala|Josephus; place:Jerusalem|Rome; event:zealots
+
+@@ person | Eleazar ben Yair | - | -
+S: The leader of the rebels who held the fortress of Masada after Jerusalem had fallen.
+F: Period | The revolt of AD 66 to 73 | h
+F: Family | A kinsman of the founders of the Zealot movement, according to Josephus | h
+Y: He commanded at Masada until the Romans breached the wall. Josephus gives his speeches and says that the defenders chose to die rather than be taken.
+R: The speeches are Josephus's own composition, and scholars debate how much of his account of the end happened as told.
+G: Masada has become a national symbol in modern Israel.
+L: person:Flavius Silva|Josephus|Judas of Galilee; place:Masada; event:masada
+
+@@ person | Flavius Silva | - | -
+S: The Roman governor who besieged and took Masada.
+F: Full name | Lucius Flavius Silva | h
+F: Period | Governor of Judaea about AD 73 to 81 | h
+Y: He surrounded Masada with a wall and camps and built a great ramp up to the fortress.
+A: The siege camps, the wall and the ramp can still be seen around Masada.
+G: His victory ended the last stronghold of the revolt.
+L: person:Eleazar ben Yair|Josephus; place:Masada; event:masada
+
+@@ person | Judas of Galilee | - | Acts 5:37 "Judas of Galilee in the days of the taxing"
+S: A man who led a revolt against the Roman tax, named by Gamaliel before the council.
+F: Home | Galilee; Josephus also calls him a Gaulonite | h
+F: Period | About AD 6 | h
+B: Gamaliel recalled that he drew away much people after him, that he perished, and that his followers were dispersed.
+Y: Josephus says he taught that God alone should be called ruler, and links him with the beginning of the Zealot spirit.
+G: Gamaliel used his example to counsel patience with the apostles.
+V: Acts 5:38-39
+L: person:Gamaliel; place:Galilee|Jerusalem; event:judas_galilee
+
+@@ person | Alexander | - | -
+N: Alexander the Great
+S: The king of Macedon who overthrew the Persian empire; Daniel's vision of the he goat pictures such a conqueror from Greece.
+F: Born | 356 BC, at Pella | h
+F: Family | Son of Philip II of Macedon | h
+F: Died | 323 BC at Babylon, aged 32 | h
+Y: In about twelve years he conquered from Greece to India, took Tyre by building a causeway to the island, and founded Alexandria. His generals later divided the empire.
+B: Scripture does not use his name in Daniel, but the interpretation given there names the king of Grecia, whose great horn is broken and four kingdoms stand up in its place.
+V: Daniel 8:5; Daniel 8:21-22; Daniel 11:3-4
+H: Other men named Alexander appear in the New Testament and are different persons.
+V: Mark 15:21; Acts 19:33; 1 Timothy 1:20
+G: The spread of Greek through his conquests prepared the language in which the New Testament was written.
+L: person:Daniel|Antiochus IV; place:Tyre|Babylon; event:alexander, alex_dies; prophecy:statue, ramgoat, kings, tyre
+
+@@ person | Antiochus IV | - | -
+S: The Greek king of Syria who defiled the Temple and persecuted the Jews, provoking the Maccabean revolt.
+F: Also called | Antiochus Epiphanes, "God manifest" | h
+F: Period | Ruled the Seleucid kingdom 175 to 164 BC | h
+Y: He forbade the law, set a pagan altar in the Temple in 167 BC and offered unclean sacrifice. The Maccabees cleansed the house in 164, the year he died.
+B: Daniel's visions of the little horn from the Grecian kingdom and of the vile person are widely understood of him. The Bible does not use his name.
+V: Daniel 8:9-11; Daniel 11:21; Daniel 11:31
+R: The Lord Jesus, about two hundred years after him, spoke of the abomination of desolation as still to come. Antiochus is a foreshadowing, not the fulfilment.
+V: Matthew 24:15
+G: His persecution shows the sort of ruler the last days will bring, and how God preserved His people.
+L: person:Judas Maccabeus|Mattathias|Daniel; place:Jerusalem|Antioch; term:Antichrist, Abomination of Desolation; event:antiochus; prophecy:ramgoat, kings
+
+@@ person | Mattathias | - | -
+S: The priest of Modein whose refusal to sacrifice to idols began the Maccabean revolt.
+F: Family | Father of five sons, among them Judas and Simon | h
+F: Died | About 166 BC | h
+Y: When the king's officer ordered sacrifice, he refused and struck down the apostate and the officer, then fled to the hills with his sons.
+G: The account is in 1 Maccabees, a book of history that is not part of the Hebrew Bible or of the King James canon of sixty-six books.
+L: person:Judas Maccabeus|Simon Maccabeus|Antiochus IV; place:Modein; event:maccabees
+
+@@ person | Judas Maccabeus | - | -
+S: The son of Mattathias who led the Jews to victory and cleansed the Temple.
+F: Name meaning | Maccabeus is often explained as "the hammer" | h
+F: Family | Son of Mattathias | h
+F: Died | About 160 BC in battle | h
+Y: With small forces he defeated Syrian armies and in 164 BC rededicated the altar. The yearly Feast of Dedication remembers it.
+B: The New Testament records that Jesus walked in the Temple at the feast of the dedication.
+V: John 10:22-23
+G: God preserved His people, the law and the Temple in the years between the Testaments.
+L: person:Mattathias|Simon Maccabeus|Antiochus IV; place:Jerusalem|Modein; term:Feasts of the LORD; event:maccabees, hanukkah
+
+@@ person | Simon Maccabeus | - | -
+S: The brother of Judas who won the freedom of Judaea and founded the Hasmonean house.
+F: Family | Son of Mattathias | h
+F: Period | Led from 142 to 135 BC | h
+Y: He obtained freedom from tribute in 142 BC and was made high priest and ruler. He was murdered at a banquet by his son-in-law, and his son John Hyrcanus followed him.
+G: Under his house Judaea was independent until Rome took control in 63 BC.
+L: person:Judas Maccabeus|Mattathias|Pompey; place:Jerusalem; event:hasmonean
+
+@@ person | Lucius Mummius | - | -
+S: The Roman commander who destroyed Corinth in 146 BC.
+F: Period | Consul in 146 BC | h
+Y: He defeated the Achaean League, killed or enslaved the people of Corinth and sent its art to Rome. The city lay largely waste until Julius Caesar founded it again in 44 BC.
+G: The new Roman city that grew from the ruins is the Corinth to which Paul preached.
+V: Acts 18:1
+L: place:Corinth|Rome; event:corinth146
+
+@@ person | Cleopatra | - | -
+S: The last ruler of the Greek house that governed Egypt after Alexander.
+F: Full name | Cleopatra VII Philopator | h
+F: Family | Of the line of Ptolemy, Alexander's general | h
+F: Died | 30 BC at Alexandria | h
+Y: She sought to keep Egypt free through alliances with Julius Caesar and then Mark Antony, lost the war with Octavian and took her own life.
+G: With her death the last kingdom from Alexander's empire ended. Some readers connect the earlier wars of the Ptolemies and Seleucids with Daniel 11.
+V: Daniel 11:5-6 "king of the south"
+L: person:Augustus|Alexander; place:Alexandria|Egypt; event:egypt30
+
+@@ person | Pompey | - | -
+S: The Roman general who took Jerusalem in 63 BC and brought Judaea under Rome.
+F: Full name | Gnaeus Pompeius Magnus | h
+F: Born | 106 BC | h
+F: Died | 48 BC, murdered in Egypt | h
+Y: Called into a quarrel between two Hasmonean brothers, he took the city and entered the Most Holy Place, though he did not rob the treasury.
+G: From this time Rome ruled the land, the fourth kingdom of Daniel's image as it is commonly read.
+V: Daniel 2:40
+L: person:Simon Maccabeus|Augustus; place:Jerusalem|Rome; event:pompey; prophecy:statue
+
+@@ person | Bar Kokhba | - | -
+S: The leader of the second great Jewish revolt against Rome.
+F: Name meaning | "Son of the star", a title; letters found give his name as Simon bar Kosiba | h
+F: Period | AD 132 to 135 | h
+Y: Rabbi Akiba is said to have hailed him as the Messiah. He set up a government and struck coins, but Rome crushed the revolt with great loss of life.
+A: Letters from his officers were found in caves by the Dead Sea.
+G: He is an example of the false hope of a deliverer whom God had not sent. The Lord had warned of false Christs.
+V: Matthew 24:5; John 5:43
+L: person:Hadrian; place:Judea|Jerusalem; term:Antichrist; event:barkokhba
+
+@@ person | Hadrian | - | -
+S: The Roman emperor who put down the Bar Kokhba revolt and barred the Jews from Jerusalem.
+F: Full name | Publius Aelius Hadrianus | h
+F: Period | Ruled AD 117 to 138 | h
+Y: He refounded Jerusalem as a Roman city called Aelia Capitolina, with a temple to Jupiter, and Jews were forbidden to enter. He also built the wall across Britain that bears his name.
+G: The long scattering of the Jewish people became complete. Scripture had foretold both dispersion and return.
+V: Deuteronomy 28:64 "scatter thee among all people"; Luke 21:24
+L: person:Bar Kokhba; place:Jerusalem|Judea|Rome; event:barkokhba
+
+@@ person | Romulus | - | -
+S: The legendary founder and first king of Rome.
+F: Period | The traditional founding date is 753 BC | t
+Y: Roman legend says that he and his brother Remus were suckled by a wolf, and that he killed Remus and built the city.
+R: This is legend, not history. Archaeology shows that villages on the site grew into a town over a long time.
+G: Rome became the empire under which Christ was born and crucified.
+V: Luke 2:1
+L: place:Rome; event:rome_found
+
+@@ person | Siddhartha Gautama | - | -
+S: The teacher called the Buddha, "the awakened one", whose teaching became Buddhism.
+F: Born | About 563 BC by the older reckoning; many scholars now put it near 480 BC | u
+F: Home | Born at Lumbini, of a ruling family near the border of India and Nepal | t
+F: Identity | Founder of Buddhism | h
+Y: He left home to seek an end to suffering, taught for many years and died at Kushinagar. His teaching was handed on by memory for centuries before it was written.
+R: He taught no Creator and no Saviour; deliverance is by one's own path of right view and conduct. The Bible teaches that salvation is the gift of God through Jesus Christ, who alone died for sins and rose again.
+V: Ephesians 2:8-9; John 14:6
+G: His religion spread across Asia and is one of the great faiths a Christian will meet.
+L: person:Ashoka|Mahinda; place:Lumbini|Sarnath|India; term:Reincarnation, Salvation; event:buddha, buddha_teaches
+
+@@ person | Ashoka | - | -
+S: The Indian emperor who turned to Buddhism and spread it widely.
+F: Period | Ruled about 268 to 232 BC | h
+F: Family | Grandson of Chandragupta, founder of the Maurya empire | h
+Y: After a bloody conquest of Kalinga he professed remorse, taught a way of duty and mercy, set up inscriptions on rocks and pillars, and sent teachers abroad.
+A: His rock and pillar edicts still stand in India and nearby lands.
+G: Through his missions Buddhism became more than a local teaching.
+L: person:Siddhartha Gautama|Mahinda; place:India|Sri Lanka; event:ashoka
+
+@@ person | Mahinda | - | -
+S: The monk, by tradition Ashoka's son, who brought Buddhism to Sri Lanka.
+F: Family | Called the son of Ashoka in the chronicles of Sri Lanka | t
+F: Period | Third century BC | t
+Y: The island's chronicles say he preached to the king, who received the teaching with his people.
+G: Sri Lanka became the home of the oldest surviving written form of the Buddhist scriptures.
+L: person:Ashoka|Siddhartha Gautama; place:Sri Lanka|India; event:ashoka, palicanon

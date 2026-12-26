@@ -1,0 +1,414 @@
+# People from the Baptist, mission and modern periods who are on the timeline
+
+@@ person | John Smyth | - | -
+S: An English preacher in Amsterdam who began a church of baptized believers in 1609.
+F: Born | About 1570 | u
+F: Died | 1612, at Amsterdam | h
+F: Identity | Separatist minister | h
+Y: Convinced that infant baptism was no baptism, he baptized himself and then others. He later doubted this step and sought to join the Mennonites; Thomas Helwys and others would not follow.
+R: Smyth is one beginning of English Baptist history, not the source of believers' baptism itself, which is in the New Testament. Later London Baptists said they did not derive their baptism from him.
+V: Acts 2:41; Acts 8:12
+G: His church was the first English congregation to practise believers' baptism in that period.
+L: person:Thomas Helwys|Hercules Collins; place:Amsterdam; term:Believer’s Baptism, Local Church; event:baptists, smyth1610
+
+@@ person | Thomas Helwys | - | -
+S: The leader of the first Baptist church on English soil and an early champion of liberty of conscience.
+F: Born | About 1575 | u
+F: Died | About 1616, in prison or after it | u
+F: Identity | Layman, preacher and writer | h
+Y: He went to Amsterdam with Smyth, returned in 1612 to lead a church at Spitalfields and wrote that the king had no power over the souls of his subjects. He was imprisoned.
+R: This church held that Christ died for all, and became known as General Baptist.
+V: 1 Timothy 2:4-6
+G: His plea for freedom for all, even those he thought in error, was far ahead of its time.
+V: Matthew 22:21; Romans 14:12
+L: person:John Smyth; place:London|Amsterdam; term:Religious Liberty, Believer’s Baptism; event:baptists, smyth1610, helwys
+
+@@ person | John Spilsbury | - | -
+S: The first known pastor of a Particular Baptist church in London.
+F: Born | 1593 | u
+F: Died | About 1668 | u
+F: Identity | Cobbler and preacher | h
+Y: His church was joined in 1638 by members of an independent congregation who held believers' baptism. He signed the London Confession of 1644.
+G: From such churches came the Particular Baptists, who held a Calvinistic view of redemption.
+V: Acts 2:41-42
+L: person:William Kiffin; place:London; term:Believer’s Baptism, Local Church; event:spilsbury, london1644
+
+@@ person | William Kiffin | - | -
+S: A London merchant and Baptist pastor who served his people through times of danger.
+F: Born | 1616 | h
+F: Died | 1701 | h
+F: Identity | Merchant and pastor | h
+Y: He signed the confessions of 1644 and 1689, suffered arrest, and used his wealth to help others. Two of his grandsons were executed after Monmouth's rising.
+G: He showed steadiness across the whole of the Baptists' first century.
+V: 1 Corinthians 15:58
+L: person:John Spilsbury|Hercules Collins; place:London; term:Stewardship, Persecution; event:spilsbury, london1644
+
+@@ person | Roger Williams | - | -
+S: A preacher who founded Providence with freedom of conscience and a Baptist church there.
+F: Born | About 1603, in London | h
+F: Died | 1683 | h
+F: Identity | Minister and founder of Rhode Island | h
+Y: Banished from Massachusetts, he bought land from the Narragansett and founded Providence in 1636. In 1639 he was baptized as a believer, but soon left the church, doubting that any had right authority.
+R: His lasting contribution is liberty of conscience. He did not remain a Baptist.
+G: He argued that forced worship is hateful to God.
+V: John 4:23-24
+L: person:John Clarke|Obadiah Holmes; place:Providence; term:Religious Liberty; event:providence
+
+@@ person | Obadiah Holmes | - | -
+S: A Baptist whipped in Boston for preaching and baptizing.
+F: Born | About 1610, in England | u
+F: Died | 1682 | h
+F: Identity | Glassmaker and preacher | h
+Y: In 1651 he was arrested with John Clarke and another, refused to let friends pay his fine, and was given thirty lashes. He told his judges that they had struck him as with roses. He later pastored at Newport.
+G: His suffering was told widely and helped the cause of religious liberty.
+V: Acts 5:40-41
+L: person:John Clarke|Roger Williams; place:Boston; term:Persecution, Religious Liberty; event:holmes
+
+@@ person | John Clarke | - | -
+S: A physician and pastor who obtained Rhode Island's charter of religious liberty.
+F: Born | 1609 | h
+F: Died | 1676 | h
+F: Identity | Physician, pastor and agent of the colony | h
+Y: He led the Baptist church at Newport, was fined at Boston in 1651, and spent years in England until the charter of 1663 was granted.
+G: The charter allowed a lively experiment in full liberty of religion.
+V: Galatians 5:1
+L: person:Obadiah Holmes|Roger Williams; place:Boston|Providence; term:Religious Liberty; event:holmes
+
+@@ person | Hercules Collins | - | -
+S: A London Baptist pastor who wrote catechisms and answered the claim that the Baptists' baptism came from John Smyth.
+F: Died | 1702 | h
+F: Identity | Pastor at Wapping and writer | h
+Y: He was imprisoned for preaching, wrote for the instruction of his people and in 1691 denied that the English Baptists had their baptism from Smyth.
+G: He is a witness to how the early Baptists understood their own history.
+V: Matthew 28:19-20
+L: person:John Smyth|William Kiffin; place:London; term:Believer’s Baptism; event:collins1691
+
+@@ person | Duke of Savoy | - | -
+S: The ruler under whose authority the Waldensians of Piedmont were massacred in 1655.
+F: Name | Charles Emmanuel II, born 1634, died 1675 | h
+F: Identity | Duke of Savoy from 1638 | h
+Y: Troops enforcing an order to the Waldensians to leave the lower valleys or conform killed many at Easter 1655. Protest from Protestant states, led by Cromwell, forced a settlement.
+G: The event moved John Milton to write his sonnet on the slaughtered saints.
+V: Psalms 116:15
+L: person:Oliver Cromwell; place:Piedmont; term:Persecution; event:piedmont1655
+
+@@ person | Oliver Cromwell | - | -
+S: The English Lord Protector who took up the cause of the persecuted Waldensians.
+F: Born | 1599 | h
+F: Died | 1658 | h
+F: Identity | General, then Lord Protector from 1653 | h
+Y: After the civil war he ruled England, allowed wider liberty to many Protestant bodies and raised money and diplomatic pressure for the Piedmont sufferers.
+R: His own wars, especially in Ireland, were harsh; he is not a model in all things.
+G: Under him Baptists had more freedom than before or for long after.
+V: Proverbs 24:11
+L: person:Duke of Savoy|Charles II; place:England|London; term:Religious Liberty; event:piedmont1655
+
+@@ person | Charles II | - | -
+S: King of England restored in 1660, under whom dissenters were harshly restricted.
+F: Born | 1630 | h
+F: Died | 1685 | h
+F: Identity | King from 1660 | h
+Y: His parliament passed laws against worship outside the Church of England. The Prayer Book of 1662 took its Gospel and Epistle readings from the 1611 Bible. John Bunyan was imprisoned in these years.
+G: The King James text became the common Bible of church and chapel alike.
+V: Psalms 76:10
+L: person:James I|Oliver Cromwell; place:England|London; term:Persecution, Translation; event:kjv1662
+
+@@ person | John Wesley | - | -
+S: The English evangelist whose open-air preaching led to the Methodist movement.
+F: Born | 1703, at Epworth | h
+F: Died | 1791, in London | h
+F: Identity | Church of England minister and preacher | h
+Y: At a meeting in Aldersgate Street in 1738 he felt his heart strangely warmed and trusted Christ alone for salvation. He travelled and preached for half a century.
+R: He taught that a believer may fall away and be lost, and a second work of perfection. Scripture teaches that those who believe shall never perish.
+V: John 10:28; 1 John 1:8
+G: His zeal reached great numbers of working people.
+V: Romans 10:14-15
+L: place:London|England; term:Eternal Security, Sanctification; comparative:pentecostal-charismatic; event:wesley
+
+@@ person | Benjamin Blayney | - | -
+S: The Oxford scholar who prepared the 1769 standard edition of the King James Bible.
+F: Born | 1728 | h
+F: Died | 1801 | h
+F: Identity | Hebrew scholar and clergyman | h
+Y: He corrected printing errors, made spelling and punctuation regular and reviewed italics and references.
+R: His work was editing, not a new translation.
+G: Most King James Bibles printed today follow an edition descended from his.
+V: Psalms 119:89
+L: place:England; term:Translation, Italic Words in the Bible; event:kjv1769
+
+@@ person | William Carey | - | -
+S: The Baptist shoemaker and pastor who went to India and became a father of modern missions.
+F: Born | 1761, in Northamptonshire | h
+F: Died | 1834, at Serampore | h
+F: Identity | Pastor, missionary and translator | h
+Y: He urged his fellow Baptists to send the gospel to the heathen, sailed in 1793 and with his colleagues translated the Scriptures into many languages of India.
+R: His motto, Expect great things, attempt great things, answered the idea that God would save the nations without sending preachers.
+V: Isaiah 54:2-3; Romans 10:15
+G: His example stirred a century of missionary labour.
+V: Mark 16:15
+L: place:India; term:Great Commission, Translation; event:carey
+
+@@ person | Francis II | - | -
+S: The last Holy Roman Emperor, who gave up the title in 1806.
+F: Born | 1768 | h
+F: Died | 1835 | h
+F: Identity | Emperor 1792 to 1806; then Francis I of Austria | h
+Y: After defeat by Napoleon he laid down the imperial crown.
+G: An institution that claimed to continue Rome for a thousand years came to an end.
+V: Daniel 2:43
+L: person:Napoleon|Charlemagne; place:Vienna; term:Times of the Gentiles; event:hre1806
+
+@@ person | Napoleon | - | -
+S: The French emperor who remade the map of Europe and brought the Holy Roman Empire to an end.
+F: Born | 1769, in Corsica | h
+F: Died | 1821, on Saint Helena | h
+F: Identity | General, then emperor of the French from 1804 | h
+Y: His armies overran much of Europe. In 1798 his general took the pope captive, and in 1806 his power ended the old empire.
+R: Some in his time thought him the Antichrist; he was not. Guessing at names has often misled.
+V: 1 John 2:18
+G: Earthly conquerors rise and fall while God's kingdom stands.
+V: Daniel 2:44
+L: person:Francis II; place:Europe|Rome; term:Antichrist; event:hre1806
+
+@@ person | Edward Irving | - | -
+S: A Scottish preacher in London in whose church tongues and prophecy were claimed in 1831.
+F: Born | 1792 | h
+F: Died | 1834 | h
+F: Identity | Presbyterian minister | h
+Y: His eloquence drew crowds. After members spoke in unknown utterances he was removed from his pulpit and later deposed for teaching that Christ took a fallen nature.
+R: Scripture says Christ knew no sin. Claimed gifts must be tried by the rules given for them.
+V: 2 Corinthians 5:21; 1 Corinthians 14:27-28
+G: His movement is an early forerunner of later claims of restored gifts.
+L: place:London; term:Speaking in Tongues, Sinlessness of Christ; comparative:pentecostal-charismatic; event:irving
+
+@@ person | William Miller | - | -
+S: A Baptist farmer who predicted that Christ would return about 1843 to 1844.
+F: Born | 1782 | h
+F: Died | 1849 | h
+F: Identity | Farmer and lay preacher | h
+Y: Reading the 2,300 days of Daniel 8:14 as years, he set a time for the Lord's coming. Tens of thousands followed. When the date passed he acknowledged his disappointment.
+R: The Lord said that no man knows the day or hour. Date-setting has always failed.
+V: Matthew 24:36; Acts 1:7
+G: The Adventist bodies grew from the remnant of his movement.
+L: person:Hiram Edson|Ellen White|Joseph Bates; place:New York; term:Date Setting, Second Coming; comparative:seventh-day-adventist; event:miller, disappointment
+
+@@ person | Hiram Edson | - | -
+S: A follower of Miller who explained the failed date as an event in heaven.
+F: Born | 1806 | h
+F: Died | 1882 | h
+F: Identity | Farmer in western New York | h
+Y: The morning after 22 October 1844 he concluded that Christ had entered the most holy place in heaven instead of coming to earth.
+R: Hebrews teaches that Christ entered into heaven itself once, at His ascension, having obtained eternal redemption.
+V: Hebrews 9:12; Hebrews 9:24; Hebrews 10:12
+G: His idea became the Adventist teaching of an investigative judgment.
+L: person:William Miller|Ellen White; place:New York; term:Ascension, Atonement; comparative:seventh-day-adventist; event:disappointment
+
+@@ person | Ellen White | - | -
+S: The woman whose claimed visions guided the Seventh-day Adventist movement.
+F: Born | 1827, in Maine, as Ellen Harmon | h
+F: Died | 1915 | h
+F: Family | Married James White in 1846 | h
+F: Identity | Writer and teacher of the Adventists | h
+Y: From December 1844 she reported visions, wrote many books and shaped Adventist teaching on the sabbath, health and judgment.
+R: Scripture is complete and is the standard for every claimed vision. The believer is not judged for sabbath days.
+V: Colossians 2:16-17; Isaiah 8:20
+G: Her writings remain highly honoured among Adventists.
+L: person:James White|William Miller|Joseph Bates; place:Portland|Battle Creek; term:Sabbath, Revelation; comparative:seventh-day-adventist; event:ellenwhite
+
+@@ person | James White | - | -
+S: Husband of Ellen White and an organiser and publisher of the Seventh-day Adventists.
+F: Born | 1821 | h
+F: Died | 1881 | h
+F: Identity | Preacher, editor and administrator | h
+Y: He started the movement's papers and publishing house and led in forming its General Conference in 1863.
+G: His organising gave the movement its lasting form.
+V: Galatians 3:24-25
+L: person:Ellen White|John Byington|Joseph Bates; place:Battle Creek|Portland; comparative:seventh-day-adventist; event:ellenwhite, sda1863
+
+@@ person | Joseph Bates | - | -
+S: A retired sea captain who brought the seventh-day sabbath into the Adventist movement.
+F: Born | 1792 | h
+F: Died | 1872 | h
+F: Identity | Seaman, reformer and preacher | h
+Y: He learned of the sabbath through Adventists in touch with Seventh Day Baptists and wrote a tract in 1846 that persuaded the Whites.
+R: The sabbath was a sign between God and the children of Israel; believers gathered on the first day of the week.
+V: Exodus 31:16-17; Acts 20:7
+G: His teaching became a mark of the movement.
+L: person:Ellen White|James White; place:New Bedford; term:Sabbath; comparative:seventh-day-adventist; event:bates
+
+@@ person | John Byington | - | -
+S: The first president of the General Conference of Seventh-day Adventists.
+F: Born | 1798 | h
+F: Died | 1887 | h
+F: Identity | Former Methodist lay preacher; farmer | h
+Y: When James White declined the office in 1863, Byington was chosen and served two years.
+G: His election marks the formal organising of the body.
+V: 1 Corinthians 14:40
+L: person:James White; place:Battle Creek; comparative:seventh-day-adventist; event:sda1863
+
+@@ person | Charles Spurgeon | - | -
+S: The London Baptist preacher whose sermons were read around the world.
+F: Born | 1834, in Essex | h
+F: Died | 1892 | h
+F: Identity | Pastor of the Metropolitan Tabernacle | h
+Y: He preached to thousands from his youth, founded a college and an orphanage and contended against doubt of Scripture in the Downgrade dispute.
+R: He spoke of Baptist principles as older than the Reformation; this is a historical judgment, on which Baptist historians differ.
+G: He is an example of preaching Christ plainly from every text.
+V: 1 Corinthians 2:2
+L: place:London; term:Preaching, Inerrancy; event:spurgeon1861
+
+@@ person | Pius IX | - | -
+S: The pope under whom the doctrines of the immaculate conception and papal infallibility were defined.
+F: Born | 1792 | h
+F: Died | 1878 | h
+F: Identity | Pope from 1846 | h
+Y: He declared Mary conceived without sin in 1854, and in 1870 the First Vatican Council declared the pope infallible when defining doctrine. The same year Rome was taken and the Papal States ended.
+R: All have sinned; Mary rejoiced in her Saviour. Peter himself was once rebuked to his face.
+V: Romans 3:23; Luke 1:47; Galatians 2:11
+G: Both decrees are still binding on Roman Catholics.
+L: place:Rome; term:Roman Catholicism, Sinlessness of Christ; event:vatican1
+
+@@ person | Charles Taze Russell | - | -
+S: The founder of the Bible Student movement from which Jehovah's Witnesses came.
+F: Born | 1852, near Pittsburgh | h
+F: Died | 1916 | h
+F: Identity | Shopkeeper turned teacher and publisher | h
+Y: Influenced by Adventist teachers, he rejected the Trinity and eternal punishment, began Zion's Watch Tower in 1879 and taught that 1914 would end the Gentile times with the fall of earthly governments.
+R: The Bible declares that the Word was God, and that the punishment of the lost is everlasting. Set dates have failed.
+V: John 1:1; Matthew 25:46; Matthew 24:36
+G: His writings spread very widely.
+L: person:Joseph Rutherford; place:Pittsburgh; term:Trinity / Godhead, Hell, Date Setting; comparative:jehovahs-witnesses; event:russell, watchtower, jw1914
+
+@@ person | Vivekananda | - | -
+S: The Hindu monk who presented Hindu teaching to the West at Chicago in 1893.
+F: Born | 1863, at Calcutta | h
+F: Died | 1902 | h
+F: Identity | Monk, disciple of Ramakrishna | h
+Y: His addresses at the Parliament of Religions taught that all religions lead to the same goal and that the soul is divine. He founded the Ramakrishna Mission.
+R: Christ said that no man comes to the Father except by Him.
+V: John 14:6; Acts 4:12
+G: His visit began a wide interest in Indian thought in the West.
+L: place:Chicago|India; term:Pantheism, Salvation; event:vivekananda
+
+@@ person | Charles Parham | - | -
+S: The teacher in Topeka whose school began the modern Pentecostal movement.
+F: Born | 1873 | h
+F: Died | 1929 | h
+F: Identity | Holiness preacher | h
+Y: He taught that speaking in tongues is the evidence of the baptism of the Holy Ghost. A student spoke so in January 1901.
+R: The New Testament says that all believers are baptized by one Spirit into one body, and asks, do all speak with tongues?
+V: 1 Corinthians 12:13; 1 Corinthians 12:30
+G: His teaching passed through William Seymour to Los Angeles and the world.
+L: person:Agnes Ozman|William Seymour; place:Topeka; term:Speaking in Tongues, Baptism of the Spirit; comparative:pentecostal-charismatic; event:topeka
+
+@@ person | Agnes Ozman | - | -
+S: The student at Topeka reported as the first to speak in tongues in the movement.
+F: Born | 1870 | h
+F: Died | 1937 | h
+F: Identity | Bible school student and later worker | h
+Y: On the first day of 1901, after hands were laid on her, she was said to speak in an unknown tongue.
+R: The tongues of Acts 2 were languages that the hearers understood. Claims today are to be tested by that.
+V: Acts 2:6-8; 1 Corinthians 14:19
+G: Her experience was taken as proof of the new teaching.
+L: person:Charles Parham; place:Topeka; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:topeka
+
+@@ person | William Seymour | - | -
+S: The preacher who led the Azusa Street meetings in Los Angeles from 1906.
+F: Born | 1870, in Louisiana | h
+F: Died | 1922 | h
+F: Family | Son of former slaves | h
+F: Identity | Holiness preacher | h
+Y: Having heard Parham's teaching, he led long meetings at 312 Azusa Street that drew people of many races and sent workers abroad.
+R: Fervour is not the test of teaching; the word is.
+V: 1 Thessalonians 5:21
+G: Most Pentecostal bodies trace something to these meetings.
+L: person:Charles Parham; place:Los Angeles; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:azusa
+
+@@ person | Joseph Rutherford | - | -
+S: Russell's successor, who gave Jehovah's Witnesses their name and central organisation.
+F: Born | 1869 | h
+F: Died | 1942 | h
+F: Identity | Lawyer; president of the Watch Tower society from 1917 | h
+Y: He taught that the patriarchs would rise in 1925, which did not happen, and in 1931 adopted the name Jehovah's Witnesses at Columbus, Ohio.
+R: Believers were first called Christians, and the Lord told His disciples to be witnesses unto Him.
+V: Acts 1:8; Acts 11:26; Deuteronomy 18:22
+G: Under him the movement became strictly directed from headquarters.
+L: person:Charles Taze Russell|Nathan Knorr; place:New York|Columbus; term:Date Setting; comparative:jehovahs-witnesses; event:jw1925, jw1931
+
+@@ person | James Milton Carroll | - | -
+S: A Texas Baptist preacher whose lectures were printed as The Trail of Blood.
+F: Born | 1852 | h
+F: Died | 1931 | h
+F: Identity | Pastor, educator and writer | h
+Y: He traced churches holding New Testament practice through the centuries of persecution. The booklet appeared in 1931 and has been reprinted many times.
+R: The church has never ceased, for Christ promised to build it. But the groups he names differed much in doctrine, and a visible unbroken succession cannot be proved from the records; many Baptist historians do not hold it.
+V: Matthew 16:18; Jude 1:3
+G: The booklet has made many Baptists mindful of those who suffered for their faith.
+L: place:Texas; term:Local Church, Persecution; event:trailofblood
+
+@@ person | David Ben-Gurion | - | -
+S: The first prime minister of Israel, who read its declaration of independence in 1948.
+F: Born | 1886, in Poland | h
+F: Died | 1973 | h
+F: Identity | Zionist leader and statesman | h
+Y: He went to the land in 1906, led the Jewish community before statehood and proclaimed the state on 14 May 1948.
+R: Many premillennial readers see the return of Jews to the land as preparing for prophecies not yet fulfilled; the national restoration in faith which the prophets describe is still to come.
+V: Ezekiel 36:24-27; Romans 11:26
+G: After nearly nineteen centuries the nation had a state again.
+V: Jeremiah 31:35-36
+L: place:Tel Aviv|Israel; term:Israel, Regathering of Israel; event:israel1948
+
+@@ person | Nathan Knorr | - | -
+S: The third president of the Watch Tower society, under whom the New World Translation was made.
+F: Born | 1905 | h
+F: Died | 1977 | h
+F: Identity | President from 1942 | h
+Y: He organised training for preachers and published the society's own Bible from 1950, without naming the translators.
+R: That version renders John 1:1 to make the Word a god. The King James Bible reads that the Word was God.
+V: John 1:1; Isaiah 43:10
+G: The version supports the group's doctrines at disputed places.
+L: person:Joseph Rutherford|Fred Franz; place:New York; term:Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
+
+@@ person | Fred Franz | - | -
+S: The chief scholar among the Witnesses' leaders, closely linked with the New World Translation.
+F: Born | 1893 | h
+F: Died | 1992 | h
+F: Identity | Writer; president of the society from 1977 | h
+Y: He is widely reported to have done much of the translating, though the committee was not named.
+R: Colossians says that all things were created by Christ; the word "other" added there by that version is not in the Greek.
+V: Colossians 1:16-17
+G: He shaped the teaching of the movement for many years.
+L: person:Nathan Knorr; place:New York; term:Translation, Deity of Christ; comparative:jehovahs-witnesses; event:nwt
+
+@@ person | Dennis Bennett | - | -
+S: The Episcopal priest whose announcement in 1960 is taken as the start of the charismatic movement.
+F: Born | 1917 | h
+F: Died | 1991 | h
+F: Identity | Episcopal priest | h
+Y: He told his church at Van Nuys that he had spoken in tongues, resigned under protest and carried the practice into older denominations.
+R: Unity of experience without unity of doctrine is not the unity of the Spirit that Scripture describes.
+V: Ephesians 4:3-5
+G: The movement spread into many churches, including the Roman Catholic.
+L: place:Van Nuys; term:Speaking in Tongues; comparative:pentecostal-charismatic; event:charismatic
+
+@@ person | John XXIII | - | -
+S: The pope who called the Second Vatican Council.
+F: Born | 1881 | h
+F: Died | 1963 | h
+F: Identity | Pope from 1958 | h
+Y: He opened the council in 1962 to bring the church up to date, and died before it finished.
+R: The council changed manner and language more than doctrine.
+V: 2 Corinthians 6:17
+G: It opened friendlier relations with other churches and religions.
+L: person:Paul VI; place:Rome; term:Roman Catholicism, Ecumenism; event:vatican2
+
+@@ person | Paul VI | - | -
+S: The pope who completed the Second Vatican Council.
+F: Born | 1897 | h
+F: Died | 1978 | h
+F: Identity | Pope from 1963 to 1978 | h
+Y: He guided the council to its close in 1965 and issued the new order of the mass in the common languages.
+R: The mass remains defined as a sacrifice; Scripture says there remains no more offering for sin.
+V: Hebrews 10:18
+G: Catholics were encouraged to read the Bible more.
+L: person:John XXIII; place:Rome; term:Roman Catholicism, Ecumenism; event:vatican2

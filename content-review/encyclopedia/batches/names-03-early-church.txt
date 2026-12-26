@@ -1,0 +1,367 @@
+# Early church and late Roman people who are on the timeline
+
+@@ person | Clement of Rome | - | -
+S: A leader of the church at Rome near the end of the first century, whose letter to Corinth still survives.
+F: Period | Wrote about AD 96 | h
+F: Identity | Elder or bishop at Rome | h
+Y: His letter, called 1 Clement, urges the Corinthians to end a quarrel in which elders had been put out, and to walk in humility. It quotes the Old Testament often and refers to Paul's letter to Corinth.
+R: Later writers identify him with the Clement of Philippians 4:3; this cannot be proved.
+V: Philippians 4:3 "with Clement also"
+G: His letter is one of the oldest Christian writings outside the New Testament and shows how early Paul's letters were known.
+L: person:Paul|Ignatius; place:Rome|Corinth; term:Elder, Bishop; event:clement
+
+@@ person | Ignatius | - | -
+S: A leader of the church at Antioch who wrote letters to churches on his way to be put to death at Rome.
+F: Also called | Theophorus, "God-bearer" | h
+F: Died | At Rome, about AD 108 to 117 | u
+F: Identity | Bishop of Antioch; martyr | h
+Y: Taken under guard to Rome, he wrote to churches at Ephesus, Magnesia, Tralles, Rome, Philadelphia and Smyrna, and to Polycarp. He warned against teaching that denied that Christ truly came in the flesh.
+V: 1 John 4:2-3
+R: His strong stress on obeying one bishop goes beyond the New Testament, where elders and bishops are the same office, several to a church.
+V: Acts 20:17; Acts 20:28; Titus 1:5-7
+G: He is an early witness to faith in Christ as truly God and truly man, and to courage in death.
+L: person:Polycarp; place:Antioch|Rome|Smyrna; term:Bishop, Martyr, Humanity of Christ; event:ignatius
+
+@@ person | Justin Martyr | - | -
+S: A philosopher who became a Christian, defended the faith in writing and was beheaded at Rome.
+F: Born | About AD 100, in Samaria | h
+F: Died | About AD 165, at Rome | h
+F: Identity | Teacher and apologist | h
+Y: After searching the schools of philosophy he was won by the prophets and Christ. He wrote two Apologies to the emperor and a Dialogue with Trypho the Jew, and described the Sunday meetings of believers.
+R: He is a valuable witness to early practice, but some of his ideas came from Greek philosophy and are to be tested by Scripture.
+V: 1 Thessalonians 5:21; Colossians 2:8
+G: He showed that the faith could be answered for openly before rulers.
+V: 1 Peter 3:15
+L: place:Rome|Samaria; term:Apologetics, Martyr; event:justin
+
+@@ person | Marcion | - | -
+S: A teacher who rejected the Old Testament and made his own shortened New Testament.
+F: Home | Pontus on the Black Sea | h
+F: Period | Active at Rome about AD 140 to 160 | h
+Y: He taught that the God of the Old Testament was not the Father of Jesus, kept only an edited Luke and ten letters of Paul, and was put out of the church at Rome in AD 144.
+R: The Lord and the apostles received all the Old Testament as the word of God. No man may cut out what he dislikes.
+V: Luke 24:44; 2 Timothy 3:16; Revelation 22:19
+G: His error pushed churches to state clearly which books they had received.
+L: person:Polycarp|Irenaeus|Tertullian; place:Rome; term:Canon, Inspiration; event:marcion
+
+@@ person | Montanus | - | -
+S: The founder of a movement in Phrygia that claimed new prophecy from the Spirit.
+F: Home | Phrygia, in Asia Minor | h
+F: Period | From about AD 170 | h
+Y: With two women, Priscilla and Maximilla, he said the Holy Spirit was speaking new messages through them and that the end was very near at Pepuza. Churches judged the movement false, though Tertullian later joined it.
+R: Claims of new revelation are to be tried by the written word; foretold ends that do not come show a message not from God.
+V: 1 John 4:1; Deuteronomy 18:22
+G: The dispute made churches think carefully about prophecy and the finished apostolic witness.
+V: Jude 1:3
+L: person:Priscilla (Montanist)|Maximilla|Tertullian; place:Phrygia; term:Prophet, Revelation; event:montanus
+
+@@ person | Priscilla | - | -
+N: Priscilla (Montanist)
+S: One of the two women who prophesied with Montanus in Phrygia; not the Priscilla of the New Testament.
+F: Period | Second century | h
+F: Home | Phrygia | h
+Y: She and Maximilla spoke as prophetesses and were honoured by the movement. Their sayings are known mainly from those who opposed them.
+R: She is a different woman from Priscilla the wife of Aquila, who helped Paul and taught Apollos more perfectly.
+V: Acts 18:26
+G: The movement shows the danger of placing new messages beside Scripture.
+L: person:Montanus|Maximilla|Priscilla (wife of Aquila); place:Phrygia; event:montanus
+
+@@ person | Maximilla | - | -
+S: A prophetess of the Montanist movement in Phrygia.
+F: Period | Second century; died about AD 179 | h
+Y: She spoke as a prophetess with Montanus and Priscilla. A saying reported of her was that after her there would be no more prophecy but the end. The end did not come at her death.
+G: A failed expectation is a test that Scripture itself gives.
+V: Deuteronomy 18:22
+L: person:Montanus|Priscilla (Montanist); place:Phrygia; event:montanus
+
+@@ person | Blandina | - | -
+S: A slave woman of Lyons who endured torture and death rather than deny Christ.
+F: Died | AD 177, at Lyons | h
+F: Identity | Slave and martyr | h
+Y: A letter from the churches of Lyons and Vienne, preserved by Eusebius, tells how she answered, "I am a Christian, and nothing wicked is done among us", and outlasted her tormentors before being killed in the arena.
+G: God made the weakest in worldly rank a pattern of strength for the whole church.
+V: 1 Corinthians 1:27; Revelation 12:11
+L: person:Pothinus|Irenaeus|Eusebius; place:Lyons; term:Martyr, Persecution; event:lyons
+
+@@ person | Pothinus | - | -
+S: The aged leader of the church at Lyons who died in the persecution of AD 177.
+F: Age at death | Over ninety, according to the account | h
+F: Identity | Bishop of Lyons | h
+Y: Beaten by the crowd when brought before the governor, he died in prison two days later. Irenaeus followed him as overseer.
+G: He stood firm at the end of a long life.
+V: 2 Timothy 4:7
+L: person:Blandina|Irenaeus; place:Lyons; term:Martyr; event:lyons
+
+@@ person | Irenaeus | - | -
+S: Overseer at Lyons who wrote against false teachers and defended the four Gospels.
+F: Born | About AD 130, probably at Smyrna | u
+F: Died | About AD 202 | u
+F: Identity | Elder and bishop of Lyons; writer | h
+Y: As a youth he heard Polycarp. His great work Against Heresies answers the Gnostics from Scripture and names four Gospels and no more.
+R: He appealed also to the succession of bishops and held views of Mary that go beyond Scripture. His witness is history; Scripture alone is the rule.
+V: Acts 17:11
+G: He shows that the New Testament books were being quoted as Scripture in the second century. He also expected a future Antichrist and a kingdom on earth.
+V: Revelation 20:4
+L: person:Polycarp|Marcion|Pothinus; place:Lyons|Smyrna; term:Canon, Millennium; event:irenaeus
+
+@@ person | Tertullian | - | -
+S: A writer at Carthage, the first great Christian author in Latin.
+F: Born | About AD 155, at Carthage | h
+F: Died | After AD 220 | u
+F: Identity | Teacher and apologist | h
+Y: Trained in law and rhetoric, he defended the believers, attacked false teachers and used the Latin word trinitas of the Godhead. Later he followed the Montanists.
+R: He opposed hasty baptism of little children. Some of his strict rules and later views are not from Scripture.
+V: Acts 8:36-37
+G: His saying that the blood of Christians is seed reflects how the church grew under persecution.
+V: John 12:24
+L: person:Montanus|Cyprian|Marcion; place:Carthage; term:Trinity / Godhead, Persecution; event:tertullian
+
+@@ person | Perpetua | - | -
+S: A young mother of Carthage put to death for her faith in AD 203.
+F: Age | About twenty-two | h
+F: Died | AD 203, at Carthage | h
+F: Identity | Martyr | h
+Y: Still learning the faith when arrested, she was baptized, refused her father's pleas to sacrifice, and kept a prison diary that survives within the account of her death.
+R: The account includes dreams and visions; these are not Scripture.
+G: She chose Christ above life and family.
+V: Matthew 10:37-39
+L: person:Felicity|Tertullian; place:Carthage; term:Martyr; event:perpetua
+
+@@ person | Felicity | - | -
+S: A slave woman who gave birth in prison and died with Perpetua at Carthage.
+F: Died | AD 203 | h
+F: Identity | Slave and martyr | h
+Y: She was with child when arrested, bore a daughter a few days before the games, and went to her death with Perpetua.
+G: In Christ there is neither bond nor free.
+V: Galatians 3:28; Revelation 2:10
+L: person:Perpetua; place:Carthage; term:Martyr; event:perpetua
+
+@@ person | Origen | - | -
+S: A scholar of Alexandria and Caesarea who compared Bible texts on a great scale and also taught serious errors.
+F: Born | About AD 185, at Alexandria | h
+F: Died | About AD 254 | h
+F: Identity | Teacher and writer | h
+Y: His father died a martyr. He set the Hebrew and several Greek texts of the Old Testament in six columns, the Hexapla, wrote vast commentaries, and suffered torture under Decius.
+R: He often turned plain statements into allegory and held that souls existed before birth and that all might at last be restored. Churches later condemned these teachings. They contradict Scripture.
+V: Hebrews 9:27; Matthew 25:46
+G: His life warns that learning without submission to the plain word leads astray.
+V: 2 Peter 1:20
+L: person:Decius|Eusebius|Jerome; place:Alexandria|Caesarea; term:Allegorical Interpretation, Septuagint, Textual Criticism; event:origen
+
+@@ person | Decius | - | -
+S: The Roman emperor who first ordered sacrifice to the gods across the whole empire.
+F: Period | Emperor AD 249 to 251 | h
+Y: His edict required all to sacrifice and obtain a certificate. Many believers suffered; some gave way. He was killed in battle against the Goths.
+A: Some of the certificates of sacrifice have been found on papyrus in Egypt.
+G: The crisis raised the question of how to treat those who fell, which led to the Novatian separation.
+V: Revelation 2:10 "be thou faithful unto death"
+L: person:Cyprian|Novatian|Origen; place:Roman Empire; term:Persecution; event:decius
+
+@@ person | Novatian | - | -
+S: An elder at Rome who formed separate churches that would not readmit those who had denied Christ.
+F: Period | Third century; active about AD 250 | h
+F: Identity | Elder and writer | h
+Y: He wrote a sound book on the Trinity. When Cornelius was chosen bishop of Rome and received the fallen back, Novatian's party separated and lasted for centuries, seeking a pure membership.
+R: Scripture calls for a holy church and also for restoring the penitent. Peter denied the Lord and was restored. Some Baptist writers count the Novatians among forerunners; this is a historical judgment, not a proven line.
+V: Galatians 6:1; 2 Corinthians 2:6-8
+G: The dispute shows the long struggle over church discipline.
+L: person:Cornelius (bishop of Rome)|Cyprian|Decius; place:Rome; term:Church Discipline, Restoration; event:novatian
+
+@@ person | Cornelius | - | -
+N: Cornelius (bishop of Rome)
+S: The bishop of Rome from AD 251 who received back believers who had fallen under persecution.
+F: Period | AD 251 to 253 | h
+Y: His election was disputed by Novatian. He died in exile.
+R: He is not Cornelius the centurion of Acts 10, who lived two hundred years earlier.
+V: Acts 10:1
+G: His side of the dispute upheld the restoring of penitent believers.
+V: Galatians 6:1
+L: person:Novatian|Cyprian|Cornelius (centurion); place:Rome; event:novatian
+
+@@ person | Cyprian | - | -
+S: The overseer of Carthage who guided the church through persecution and was beheaded.
+F: Born | About AD 200 to 210 | u
+F: Died | 14 September 258, at Carthage | h
+F: Identity | Bishop, writer and martyr | h
+Y: A wealthy teacher of rhetoric converted in middle life, he was soon made bishop. He wrote on unity, the fallen and baptism, and was executed under Valerian.
+R: His teaching that there is no salvation outside the visible church under its bishops, and that infants should be baptized early, is not what Scripture teaches.
+V: Acts 16:31; Ephesians 2:8-9
+G: His letters give a close view of a church under trial.
+L: person:Novatian|Valerian|Tertullian; place:Carthage; term:Martyr, Infant Baptism, Universal Church; event:cyprian
+
+@@ person | Valerian | - | -
+S: The Roman emperor under whom Cyprian and other leaders were put to death.
+F: Period | Emperor AD 253 to 260 | h
+Y: His edicts of 257 and 258 struck at church leaders. He was later captured by the Persians and died their prisoner.
+G: Rulers pass; the church endured.
+V: Matthew 16:18
+L: person:Cyprian; place:Roman Empire|Carthage; term:Persecution; event:cyprian
+
+@@ person | Diocletian | - | -
+S: The emperor who began the last and fiercest general persecution of Christians by Rome.
+F: Period | Emperor AD 284 to 305 | h
+Y: In 303 he ordered churches torn down and Scriptures burned, and later that leaders and then all should sacrifice. He gave up the throne in 305; the persecution went on for some years in the east.
+G: Believers died rather than hand over the Scriptures. The word of God was not destroyed.
+V: Matthew 24:35; 1 Peter 1:25
+L: person:Constantine|Eusebius|Donatus; place:Roman Empire; term:Persecution, Preservation; event:diocletian
+
+@@ person | Donatus | - | -
+S: The leader of a large separate body of churches in North Africa.
+F: Period | Bishop at Carthage from about AD 313; died about 355 | h
+Y: His party held that ministers who had surrendered Scriptures in persecution had lost their right to act, rejected Caecilian, and rebaptized those who joined them. They were pressed by the state for generations.
+R: They rightly asked what the state has to do with the church; yet they too claimed to be the one true church and some followers turned to violence.
+V: John 18:36
+G: The controversy led Augustine to defend the use of force in religion, with long and harmful results.
+V: 2 Corinthians 10:4
+L: person:Caecilian|Augustine|Constantine; place:Carthage; term:Separation, Local Church; event:donatists
+
+@@ person | Caecilian | - | -
+S: The bishop of Carthage whose appointment the Donatists refused.
+F: Period | Bishop from about AD 311 | h
+Y: His opponents said that one of those who ordained him had given up the Scriptures. Councils and the emperor Constantine decided for him.
+G: The case was the first great church quarrel that an emperor was asked to settle.
+V: 1 Corinthians 6:1
+L: person:Donatus|Constantine; place:Carthage; event:donatists
+
+@@ person | Constantine | - | -
+S: The first Roman emperor to favour the Christians; he called the Council of Nicaea.
+F: Born | About AD 272 | h
+F: Died | 337; baptized near the end of his life | h
+F: Identity | Emperor from 306, sole ruler from 324 | h
+Y: After his victory at the Milvian bridge in 312 he granted freedom of worship with Licinius in 313, gave gifts and privileges to churches, called the council in 325 and moved the capital to Constantinople.
+R: Freedom from persecution was a mercy. The joining of church and state that grew from his favour brought the world into the churches. The common claim that he chose the books of the Bible is false.
+V: John 18:36; James 4:4
+G: His reign changed the standing of Christianity more than any other ruler's.
+L: person:Licinius|Athanasius|Arius|Eusebius; place:Nicaea|Constantinople|Milan|Rome; term:Religious Liberty, Canon; event:milan, nicaea
+
+@@ person | Licinius | - | -
+S: The emperor who ruled the east and joined Constantine in granting freedom of worship.
+F: Period | Emperor AD 308 to 324 | h
+Y: He agreed with Constantine at Milan in 313, later turned against the Christians, was defeated by Constantine and put to death.
+G: The liberty of 313 was given by rulers and could be taken by rulers; the gospel does not depend on them.
+V: 2 Timothy 2:9
+L: person:Constantine; place:Milan; event:milan
+
+@@ person | Athanasius | - | -
+S: Bishop of Alexandria who stood for the full deity of Christ against Arius, often alone and in exile.
+F: Born | About AD 296 | h
+F: Died | 373 | h
+F: Identity | Bishop and writer | h
+Y: He attended Nicaea as a young deacon, was exiled five times, and in his Easter letter of 367 listed the twenty-seven books of the New Testament.
+R: His defence of Christ's deity is scriptural; he also held views on sacraments and monks that are not.
+G: The Word was God. Much turned on holding that truth when many in power gave it up.
+V: John 1:1; John 1:14; Titus 2:13
+L: person:Arius|Constantine; place:Alexandria|Nicaea; term:Deity of Christ, Arianism, Canon; event:nicaea, athanasius
+
+@@ person | Arius | - | -
+S: A preacher of Alexandria who taught that the Son of God was a created being.
+F: Born | About AD 256 | u
+F: Died | 336 | h
+F: Identity | Elder at Alexandria | h
+Y: He said that there was a time when the Son was not. The Council of Nicaea condemned the teaching in 325, but it spread widely for decades.
+R: Scripture says all things were made by Him, and He is before all things. Modern teaching that Christ is a creature repeats this error.
+V: John 1:3; Colossians 1:16-17; John 20:28
+G: The controversy forced a clear statement of who Christ is.
+L: person:Athanasius|Constantine; place:Alexandria|Nicaea; term:Arianism, Deity of Christ, Eternal Sonship; comparative:jehovahs-witnesses; event:nicaea
+
+@@ person | Eusebius | - | -
+S: Bishop of Caesarea, the first great historian of the church.
+F: Born | About AD 260 to 265 | u
+F: Died | About 339 | h
+F: Identity | Bishop and historian | h
+Y: He used the library at Caesarea to write his Church History, which preserves many early records that would otherwise be lost. He also wrote of Constantine with high praise.
+R: His history is a source, not Scripture; he admired the emperor and passes on some legends.
+G: Much of what is known of the first three centuries comes through him, including which books were received and which were disputed.
+L: person:Origen|Constantine|Polycarp; place:Caesarea; term:Canon; event:eusebius
+
+@@ person | Theodosius I | - | -
+S: The emperor who made the Nicene church the religion of the Roman state.
+F: Period | Ruled AD 379 to 395 | h
+Y: By an edict of 380 he required his subjects to hold the faith as taught at Rome and Alexandria, and later laws struck at heathen worship and at dissenters.
+R: Faith cannot be commanded by law. The gospel is received by hearing and believing.
+V: Romans 10:17; John 4:24
+G: From this union of throne and church came centuries of persecution of those who differed.
+L: person:Constantine; place:Thessalonica|Constantinople|Rome; term:Religious Liberty; event:theodosius
+
+@@ person | Augustine | - | -
+S: Bishop of Hippo whose writings shaped western Christian thought more than those of any other after the apostles.
+F: Born | 354, at Thagaste in North Africa | h
+F: Died | 430, at Hippo | h
+F: Identity | Bishop and writer | h
+Y: After a restless youth he was converted at Milan, reading Romans 13. He wrote the Confessions and The City of God, contended with Donatists and Pelagians, and took part in councils that listed the books of Scripture.
+V: Romans 13:13-14
+R: He taught much on sin and grace from Paul. He also taught that infant baptism removes guilt, defended force against dissenters, and taught that the thousand years are the present age. Each must be weighed by Scripture.
+V: Ephesians 2:8-9; Revelation 20:4-6
+G: Both Roman Catholic theology and much Reformation thought draw on him.
+L: person:Donatus|Jerome|Alaric; place:Hippo|Carthage|Milan|Rome; term:Amillennialism, Original Sin, Grace; event:hippo, augustine, carthage, rome410
+
+@@ person | John Chrysostom | - | -
+S: A preacher of Antioch and bishop of Constantinople, famous for expounding whole books of the Bible.
+F: Name meaning | Chrysostom is Greek for "golden mouth", a title given later | h
+F: Born | About 347, at Antioch | h
+F: Died | 407, in exile | h
+F: Identity | Preacher and archbishop | h
+Y: His plain, direct preaching won crowds. At Constantinople he rebuked luxury and the court, was deposed and banished, and died on a forced march.
+R: His verse-by-verse method is a good example. Some sermons speak harshly of the Jews, which is contrary to the spirit of Romans 11.
+V: Romans 11:18; 2 Timothy 4:2
+G: He showed the power of preaching the text in its order.
+L: place:Antioch|Constantinople; term:Exposition, Preaching; event:chrysostom
+
+@@ person | Jerome | - | -
+S: The scholar who translated the Bible into Latin in the version called the Vulgate.
+F: Born | About 342 to 347, at Stridon | u
+F: Died | 420, at Bethlehem | h
+F: Identity | Scholar, translator and monk | h
+Y: Asked to revise the Latin Gospels, he went on to translate the Old Testament from Hebrew, living at Bethlehem. His work became the Bible of western Europe.
+R: He distinguished the Hebrew books from the Apocrypha. He also praised celibacy and relic honour beyond anything Scripture teaches.
+V: 1 Timothy 4:1-3
+G: He showed the value of going to the original tongues.
+L: person:Augustine|Origen; place:Bethlehem|Rome; term:Vulgate, Apocrypha, Translation; event:vulgate
+
+@@ person | Alaric | - | -
+S: The king of the Visigoths whose army plundered Rome in AD 410.
+F: Born | About 370 | u
+F: Died | 410, soon after the sack | h
+Y: A former ally of Rome, he besieged the city three times and took it on 24 August 410. It was the first time in about eight hundred years that a foreign enemy had entered it.
+G: The shock moved Augustine to write The City of God, setting the lasting city of God above earthly ones.
+V: Hebrews 13:14
+L: person:Augustine; place:Rome; event:rome410
+
+@@ person | Leo I | - | -
+N: Leo I (bishop of Rome)
+K: Leo, Leo the Great
+S: Bishop of Rome from 440 to 461, who claimed authority over the whole church as Peter's heir and met the invaders of Italy.
+F: Born | About 400 | u
+F: Died | 461 | h
+F: Identity | Bishop of Rome | h
+Y: He wrote a letter on the two natures of Christ that was received at Chalcedon in 451. He is said to have turned Attila back in 452, and in 455 asked Gaiseric to spare life when the Vandals plundered Rome.
+R: The claim that one bishop rules all churches is not found in Scripture. Christ is the head, and Peter called himself a fellow elder.
+V: Ephesians 5:23; 1 Peter 5:1; Matthew 23:8-10
+G: Many historians see in him a turning point in the rise of the papacy.
+L: person:Gaiseric|Gregory I; place:Rome; term:Head of the Church, Roman Catholicism; event:leo, vandals455
+
+@@ person | Gaiseric | - | -
+S: The king of the Vandals who ruled North Africa and plundered Rome in 455.
+F: Period | Ruled about 428 to 477 | h
+Y: He led his people from Spain to Africa, took Carthage in 439 and built a sea power. In 455 his men stripped Rome for about two weeks. He favoured the Arian teaching and pressed those who held Nicaea.
+G: The western empire was plainly breaking up, as earlier believers had seen that no earthly kingdom lasts.
+V: Daniel 2:41-43
+L: person:Leo I|Augustine; place:Rome|Carthage; term:Arianism; event:vandals455
+
+@@ person | Romulus Augustulus | - | -
+S: The boy who was the last emperor of the western Roman empire.
+F: Name meaning | Augustulus, "little Augustus", a mocking form | h
+F: Period | Reigned 475 to 476 | h
+Y: His father Orestes set him on the throne. Odoacer removed him in 476 and let him live in retirement.
+G: The date is often taken as the end of the western empire. Readers of Daniel's image see the iron kingdom passing into a divided state.
+V: Daniel 2:42
+L: person:Odoacer; place:Rome; event:rome_falls; prophecy:statue
+
+@@ person | Odoacer | - | -
+S: The Germanic commander who ended the western line of Roman emperors and ruled Italy as king.
+F: Born | About 433 | u
+F: Died | 493 | h
+Y: He deposed Romulus Augustulus in 476 and ruled until Theodoric the Ostrogoth defeated and killed him.
+G: With him the west passed to many kingdoms, while the eastern empire went on for a thousand years.
+V: Daniel 2:43
+L: person:Romulus Augustulus; place:Rome; event:rome_falls
