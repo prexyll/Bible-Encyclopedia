@@ -1,3 +1,7 @@
+# Quality and anti-AI-slop acceptance gate — documentation review (2026-12-26)
+
+The owner requested a permanent quality standard for Foundation of Truth. See [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md); AGENTS.md requires it before development or content work. Its purpose is to verify the real outcome, Biblical accuracy, integration, regression and visual evidence, not to add new features. No runtime, data, version or existing lesson change; documentation-only review. Do not merge or deploy without explicit owner approval.
+
 # Automatic updates for every reader - v239 (2026-12-26)
 
 Branch `claude/fot-instant-update`. Approved by the owner and merged to main on 2026-12-26.
