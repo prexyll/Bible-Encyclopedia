@@ -1,6 +1,6 @@
 // Offline support when the app is served over https. This saves the app itself. The large library (Bibles,
 // dictionaries, cross references) is downloaded by js/offline.js, or saved as each book is opened.
-const V = 'be-v238';
+const V = 'be-v239';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'offline-manifest.json', 'css/offline.css', 'js/offline.js',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/fot-stage.css', 'css/fot-hymnal.css', 'css/fot-control.css', 'css/word-verses.css', 'css/links-map.css', 'js/word-verses.js', 'css/gospel-harmony.css', 'css/reading-calendar.css', 'css/jesus.css', 'css/print-studio.css',
@@ -14,13 +14,37 @@ const LIBRARY = 'fot-content', STAGED = 'fot-content-next', CONTENT = /\/(?:data
 // Same ?v= address as index.html, so files the page already downloaded are not downloaded twice.
 const PAGE = ['./', 'index.html'], LIST = 'offline-manifest.json';
 const FILES = CORE.filter(f => !PAGE.includes(f) && f !== LIST).map(f => /^(js|css|data)\/.*\.(?:css|js)$/.test(f) ? `${f}?v=${N}` : f);
+// Files that did not change are copied from the version already on the device, so an update downloads only what is new.
+// That keeps it short on a slow connection. A copy is used only if it matches the new file list byte for byte.
+async function reuse(files, listed, into) {
+  const earlier = (await caches.keys()).filter(k => /^be-v\d+$/.test(k) && k !== V), missing = [];
+  const hashes = new Map(listed.map(([url, , hash]) => [url.split('?')[0], hash]));
+  for (const file of files) {
+    const path = file.split('?')[0];
+    let found = false;
+    for (const name of earlier) {
+      const kept = await (await caches.open(name)).match(path, { ignoreSearch: true, ignoreVary: true });
+      if (!kept) continue;
+      let bytes = new Uint8Array(await kept.clone().arrayBuffer());
+      // Windows line ends do not change a file (tools/build-offline.mjs).
+      if (!/\.(?:png|woff2)$/.test(path) && bytes.includes(13)) bytes = bytes.filter((b, i) => b !== 13 || bytes[i + 1] !== 10);
+      const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hash !== hashes.get(path)) continue;
+      await into.put(file, kept); found = true; break;
+    }
+    if (!found) missing.push(file);
+  }
+  return missing;
+}
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(V), page = await fetch(new Request('index.html', { cache: 'reload' })), html = await page.clone().text();
   // Right after a release the server can still send the old page. Stop here; the browser tries again on the next visit.
   if (!page.ok || !html.includes(`?v=${N}"`)) throw new Error('index.html is not version ' + N);
   const list = await fetch(new Request(`${LIST}?v=${N}`, { cache: 'reload' }));
-  if (!list.ok || (await list.clone().json()).version !== +N) throw new Error('The offline file list is not version ' + N);
-  await c.addAll(FILES);
+  const listed = list.ok && await list.clone().json();
+  if (listed?.version !== +N) throw new Error('The offline file list is not version ' + N);
+  // Files without a version number are checked with the server, not taken from the browser's ten-minute memory.
+  await c.addAll((await reuse(FILES, listed.shell || [], c)).map(f => f.includes('?') ? f : new Request(f, { cache: 'no-cache' })));
   await c.put(`${LIST}?v=${N}`, list);
   for (const p of PAGE) await c.put(p, page.clone());
   // A new version waits until the app says it is safe (js/offline.js), so nothing changes under a presentation.
@@ -55,6 +79,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
     }
     await caches.delete(name);
   }
+  // The page says once that it was updated (js/offline.js). A first install has nothing to say.
+  if (previous.length) await (await caches.open(V)).put('fot-updated', new Response(''));
   await self.clients.claim();
 })()));
 async function libraryFile(e, url) {
