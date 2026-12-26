@@ -283,3 +283,8 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 /* New Believers course: the step progress bar and the label on each responsibility. On Lessons it looks like any other section. */
 .course-progress{display:block;width:100%;height:10px;accent-color:var(--gold);margin:0 0 8px}
 .course-kind{margin:.1em 0;font-size:.82em;font-weight:600;color:var(--gold)}.course-refs{margin-top:.2em;font-size:.93em}
+/* Over the old page while a new version is fetched at opening (js/main.js). */
+#updating{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:var(--bg);color:var(--ink);font-size:1.4rem;line-height:1.5;text-align:center}
+#updating::before{content:"";width:48px;height:48px;border:5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:fot-spin 1s linear infinite}
+@keyframes fot-spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#updating::before{animation:none}}

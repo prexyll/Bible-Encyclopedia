@@ -62,7 +62,7 @@ Owner: Prexyll. Read PLAN.md before working.
 - The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.
 - New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
 - Content per Bible book goes in one file per book, loaded only when that book opens.
-- Raising the version number is what sends an update to phones. The app then refreshes itself.
+- Raising the version number is what sends an update to phones. The app then refreshes itself. Before release, run `node tests/update-browser.mjs`.
 
 ## Foundation of Truth migration (owner-approved identity)
 - Read FOT_ROADMAP.md, FOT_ARCHITECTURE_STUDY.md and FOT_SQLITE_MIGRATION.md before architecture work; historical claims may be superseded by newer records.

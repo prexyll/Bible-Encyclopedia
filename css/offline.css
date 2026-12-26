@@ -5,6 +5,7 @@
 #offline-chip .offline-install{background:var(--gold);color:var(--bg);border:0;border-radius:16px;margin:4px 0;padding:6px 18px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
 #offline-chip .offline-size{color:var(--mut);white-space:nowrap;padding:0 4px}
 #offline-chip[hidden],#offline-chip [hidden]{display:none}
+#offline-chip.offline-update a,#offline-chip.offline-updated a{white-space:normal;text-align:center;text-decoration:none}
 #offline-chip.offline-failed{border-bottom-color:var(--red)}
 /* Never on a teaching screen, a slide or the Presentation desk. About already shows all of it. */
 body.teaching #offline-chip,body.presenting #offline-chip,body[data-view=control] #offline-chip,body[data-view=about] #offline-chip{display:none}
