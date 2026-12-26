@@ -1,0 +1,477 @@
+@@ term | Heaven | eschatology | 2 Corinthians 5:1 "eternal in the heavens"; John 14:2-3 "I go to prepare a place for you"
+S: The dwelling place of God and the eternal home of the redeemed; the word also names the sky.
+E: Scripture speaks of the sky where birds fly, the heavens of sun and stars, and the third heaven, God's presence. Christ is there preparing a place. Believers who die are with Him, and their citizenship is there.
+V: Genesis 1:8 "called the firmament Heaven"; 2 Corinthians 12:2-4 "third heaven"; Matthew 6:9 "Our Father which art in heaven"; Philippians 3:20 "conversation is in heaven"; Revelation 21:4 "wipe away all tears"
+W: H8064 | Genesis 1:1 | heaven | The heavens, the sky.
+W: G3772 | Matthew 6:9 | heaven | Heaven, the sky, the abode of God.
+H: The Sadducees denied a life to come, while many Jews expected the resurrection and a future world.
+V: Matthew 22:23 "no resurrection"
+R: God promised Israel an earthly kingdom and speaks to the church of a heavenly hope. Both end in the new heaven and new earth.
+V: Matthew 5:5 "inherit the earth"; 1 Peter 1:4 "reserved in heaven for you"
+M: "Good people go to heaven." Christ is the way; it is for those who trust Him.
+V: John 14:6 "no man cometh unto the Father"
+M: "In heaven we float as spirits for ever." The hope includes resurrection bodies and a new earth.
+L: theology:194; lesson:13; term:Paradise, New Jerusalem, New Heaven and New Earth, Hell
+
+@@ term | Resurrection | eschatology christology soteriology | 1 Corinthians 15:20-23 "firstfruits"; John 5:28-29 "resurrection of life"
+S: The raising of the dead bodily to life.
+E: Christ rose bodily on the third day and was seen by many. Because He lives, all the dead will be raised: believers to life, the lost to damnation. Without the resurrection faith is vain.
+V: 1 Corinthians 15:3-8 "rose again the third day"; Luke 24:39 "handle me, and see"; 1 Corinthians 15:14 "preaching vain"; Acts 24:15 "both of the just and unjust"; John 11:25 "I am the resurrection"
+W: G386 | John 11:25 | resurrection | A standing up again.
+W: G1453 | 1 Corinthians 15:20 | risen | To raise up, to awaken.
+H: Greeks mocked the idea at Athens. The Old Testament already spoke of it.
+V: Acts 17:32 "some mocked"; Daniel 12:2 "shall awake"; Job 19:25-27 "in my flesh shall I see God"
+R: There is an order: Christ the firstfruits, then those who are His at His coming; the rest of the dead after the thousand years.
+V: Revelation 20:5-6 "first resurrection"
+M: "The resurrection is only spiritual." The tomb was empty and the risen Lord ate with His disciples.
+V: Luke 24:41-43 "did eat before them"
+M: "Resurrection and reincarnation are alike." It is appointed to men once to die.
+V: Hebrews 9:27 "once to die"
+L: theology:215,216; lesson:4; event:cross; prophecy:resurrection; term:First Resurrection, Glorification, Ascension
+
+@@ term | Rapture † | eschatology | 1 Thessalonians 4:16-17 "caught up"; 1 Corinthians 15:51-52 "we shall all be changed"
+S: The catching up of believers to meet the Lord in the air.
+E: The Lord Himself will descend, the dead in Christ will rise first, and living believers will be caught up with them to be for ever with the Lord. Those living are changed in a moment. It is a comfort and a hope.
+V: 1 Thessalonians 4:18 "comfort one another"; John 14:3 "receive you unto myself"; Titus 2:13 "blessed hope"; Philippians 3:20-21 "change our vile body"
+W: G726 | 1 Thessalonians 4:17 | caught up | To seize, to snatch away.
+H: The English word comes from the Latin Bible's verb for "caught up". The teaching that it comes before the tribulation was widely spread in the 1800s by John Nelson Darby and others; believers debate how much earlier writers held it.
+R: We understand it to come before the seven-year tribulation: the church is not appointed to wrath, and the Lord promised to keep faithful believers from the hour of temptation.
+V: 1 Thessalonians 5:9 "not appointed us to wrath"; 1 Thessalonians 1:10 "wrath to come"; Revelation 3:10 "hour of temptation"
+M: "We can work out the date." No man knows the day or hour.
+V: Matthew 24:36 "that day and hour"
+X: Second Coming | At the rapture Christ comes for His saints and meets them in the air; at the second coming to earth He comes with them to judge and reign.
+U: Some believers place the catching up in the middle or at the end of the tribulation, and many see one single coming.
+V: Revelation 19:11-14 "armies which were in heaven"; Zechariah 14:4-5 "all the saints with thee"
+L: theology:198,197; lesson:38; prophecy:rapture; term:Second Coming, Great Tribulation, Blessed Hope
+
+@@ term | Millennium † | eschatology | Revelation 20:1-7 "thousand years"; Isaiah 11:6-9 "wolf also shall dwell with the lamb"
+S: The thousand-year reign of Christ on earth.
+E: After His coming, Satan is bound, the raised saints reign with Christ, and the earth knows peace and the knowledge of the Lord. At the end Satan is released, a last rebellion is crushed and final judgment follows.
+V: Revelation 20:4 "reigned with Christ a thousand years"; Zechariah 14:9 "king over all the earth"; Isaiah 2:2-4 "learn war any more"; Zechariah 14:16 "keep the feast of tabernacles"
+H: "Millennium" is Latin for a thousand years. Some early writers expected a literal reign; from the time of Augustine many taught that the thousand years is the present age.
+R: We understand it to be the literal fulfilment of God's promises to David and Israel, with Christ reigning from Jerusalem.
+V: 2 Samuel 7:12-16 "throne of his kingdom"; Luke 1:32-33 "throne of his father David"; Romans 11:26-29 "without repentance"
+M: "The church must bring in the kingdom before Christ can return." In Revelation He comes first.
+U: Premillennialists expect a future reign after His coming; amillennialists take the thousand years as a figure of the present age; postmillennialists expect a golden age before He returns.
+L: theology:211,212; prophecy:millennium; term:Premillennialism, Amillennialism, Davidic Covenant, Kingdom of God
+
+@@ term | Tribulation | eschatology living | John 16:33 "ye shall have tribulation"; Matthew 24:21 "great tribulation"
+S: Affliction and distress; also the coming time of judgment before Christ's return.
+E: All who follow Christ can expect tribulation from the world. Scripture also foretells a unique time of trouble, unlike any before it.
+V: Acts 14:22 "through much tribulation"; Romans 5:3 "tribulation worketh patience"; Daniel 12:1 "time of trouble"; Jeremiah 30:7 "time of Jacob's trouble"; Deuteronomy 4:30 "latter days"
+W: G2347 | John 16:33 | tribulation | Pressure, distress.
+H: The Latin word behind the English referred to a threshing sledge that pressed out grain.
+R: Ordinary tribulation belongs to this age; "the tribulation" of prophecy is God's judgment on the world and His dealing with Israel.
+V: Revelation 7:14 "came out of great tribulation"
+M: "Because Christians suffer now, the church must pass through the final wrath." Persecution by men and wrath from God are different.
+V: 1 Thessalonians 5:9 "not appointed us to wrath"
+L: theology:201,203; prophecy:tribulation; term:Great Tribulation, Seventy Weeks
+
+@@ term | Antichrist | eschatology | 1 John 2:18 "antichrist shall come"; 2 Thessalonians 2:3-4 "man of sin"
+S: One who opposes Christ or sets himself in His place; especially the final world ruler.
+E: John says many antichrists were already present, denying the Father and the Son, and that one was to come. Paul describes a man of sin who exalts himself in the temple and is destroyed at Christ's coming. Revelation shows a beast given authority over the nations.
+V: 1 John 2:22 "denieth the Father and the Son"; 1 John 4:3 "spirit of antichrist"; Daniel 7:25 "speak great words"; Revelation 13:1-8 "blasphemies"; 2 Thessalonians 2:8 "brightness of his coming"
+W: G500 | 1 John 2:18 | antichrist | Against or instead of Christ.
+H: Many have been named as the Antichrist, from Roman emperors to popes and modern rulers. Every such date or name has failed or remains unproved.
+R: Keep the many antichrists of this age distinct from the final man of sin, who appears in the time of trouble.
+M: "We can identify him now by numbers or news." Scripture does not tell us to guess.
+U: Some understand these passages as fulfilled in the first century, or as a system such as the papacy, rather than one future man.
+L: theology:202; prophecy:antichrist; term:False Prophet, Mark of the Beast, Abomination of Desolation
+
+@@ term | New Jerusalem | eschatology | Revelation 21:2 "new Jerusalem"; Hebrews 12:22 "heavenly Jerusalem"
+S: The holy city that comes down from God, the home of the redeemed with Him.
+E: John saw it prepared as a bride. It has walls of jasper, gates of pearl and a street of gold, a river of life and the tree of life. God and the Lamb are its temple and light, and nothing defiled enters.
+V: Revelation 3:12 "city of my God"; Revelation 21:10-23 "Lamb is the light thereof"; Revelation 22:1-5 "tree of life"; Hebrews 11:10 "city which hath foundations"
+H: The earthly Jerusalem was the city of David and of the temple; prophets looked for its glory.
+V: Isaiah 65:17-19 "create new heavens"
+R: Its gates bear the names of the tribes of Israel and its foundations those of the apostles.
+V: Revelation 21:12-14 "twelve apostles"
+M: "It is only a symbol of the church." John describes a city, while also calling it the bride.
+U: Teachers differ on how literally to take the measures and materials, and on whether the city is seen during the millennium as well.
+L: theology:217; prophecy:newheaven; place:Jerusalem; term:New Heaven and New Earth, Eternal State
+
+@@ term | Eschatology † | eschatology | Acts 3:21 "times of restitution"; 2 Peter 3:13 "new heavens and a new earth"
+S: The study of last things.
+E: It gathers what Scripture teaches about death, the coming of Christ, the judgments, the kingdom and the eternal state. God declares the end from the beginning.
+V: Isaiah 46:10 "end from the beginning"; 1 Corinthians 15:24 "Then cometh the end"; 2 Timothy 3:1 "last days"
+H: The word comes from the Greek for "last". Christians have differed widely on the millennium while confessing together that Christ will come again.
+R: Let clear passages guide hard ones, keep Israel and the church distinct and set no dates.
+V: Acts 1:7 "not for you to know the times"
+M: "Prophecy is too hard, so leave it alone." A blessing is promised to those who read and keep it.
+V: Revelation 1:3 "Blessed is he that readeth"
+L: theology:191,192; lesson:2; prophecy:seventy; term:Prophecy, Second Coming, Millennium
+
+@@ term | Intermediate State † | eschatology anthropology | Luke 16:22-23 "Abraham's bosom"; Philippians 1:23 "depart, and to be with Christ"
+S: The condition of a person between death and resurrection.
+E: The dead are conscious. Jesus told of comfort and torment; the believer who dies is with Christ; the lost are held until the last judgment.
+V: Luke 23:43 "To day shalt thou be with me"; 2 Corinthians 5:6-8 "absent from the body"; Revelation 6:9-10 "souls of them that were slain"; 2 Peter 2:9 "reserve the unjust"
+H: Old Testament saints spoke of going to their fathers and of Sheol.
+V: Genesis 25:8 "gathered to his people"
+R: More was made clear after Christ's resurrection. It is not the final state: the body is yet to be raised.
+V: 2 Timothy 1:10 "brought life and immortality to light"
+M: "There is a purgatory where believers are cleansed by suffering." Christ purged our sins.
+V: Hebrews 1:3 "purged our sins"
+M: "The dead know nothing until resurrection." Ecclesiastes speaks of what is seen "under the sun"; other Scriptures show awareness beyond death.
+V: Ecclesiastes 9:5-6 "under the sun"
+L: theology:193; lesson:75,111; term:Sheol, Hades, Paradise, Soul Sleep, Purgatory
+
+@@ term | Paradise | eschatology | Luke 23:43 "in paradise"; 2 Corinthians 12:4 "caught up into paradise"
+S: A place of blessedness in God's presence.
+E: Jesus promised the dying thief that he would be with Him that day in paradise. Paul was caught up into it, and the overcomer is promised the tree of life there.
+V: Revelation 2:7 "paradise of God"
+W: G3857 | Luke 23:43 | paradise | A park or garden.
+H: The word came into Greek from Persian for an enclosed royal garden, and the Greek Old Testament used it for the garden of Eden.
+V: Genesis 2:8 "garden eastward in Eden"
+R: Paul links paradise with the third heaven. The promise to the thief was for that same day.
+M: "The comma should read 'I say to you today, you will be with me' at a later time." Jesus often said "Verily I say unto you" without adding "today"; the natural sense is that the thief would be with Him that day.
+U: Some teach that paradise was a compartment of Hades before the resurrection and is now in heaven.
+L: theology:193,194; place:Eden; term:Abraham’s Bosom, Heaven
+
+@@ term | Abraham’s Bosom | eschatology | Luke 16:22 "Abraham's bosom"; Luke 16:25-26 "great gulf"
+S: The place of comfort where Lazarus was carried at death.
+E: In Jesus' account the beggar was carried by angels to Abraham's side while the rich man was in torment. A great gulf was fixed, and neither could cross.
+V: Luke 16:23-24 "in torments"
+W: G2859 | Luke 16:22 | bosom | The front of the body where one reclines; a place of closeness.
+H: To lie in someone's bosom at a feast was the place of honour and intimacy.
+V: John 13:23 "leaning on Jesus' bosom"
+R: The account belongs to the time before the cross.
+M: "This is only a parable, so it teaches nothing about the dead." Jesus named Lazarus and Abraham and did not call it a parable; in any case His pictures do not teach falsehood.
+U: Teachers differ on whether it is a part of Hades or another name for heaven.
+L: theology:193; term:Paradise, Hades, Intermediate State
+
+@@ term | Sheol † | eschatology | Psalms 16:10 "leave my soul in hell"; Genesis 37:35 "into the grave"
+S: The Old Testament Hebrew word for the grave and the unseen world of the dead.
+E: The King James Bible renders it "grave", "hell" and "pit". Both righteous and wicked are spoken of as going there, yet God's people hoped to be delivered from it.
+V: Psalms 9:17 "turned into hell"; Psalms 49:14-15 "redeem my soul from the power of the grave"; Jonah 2:2 "belly of hell"; Hosea 13:14 "power of the grave"
+W: H7585 | Psalms 16:10 | hell | Sheol: the grave, the place of the dead.
+H: Neighbouring peoples imagined a dim underworld. Scripture says God is there also and can bring up from it.
+V: Psalms 139:8 "if I make my bed in hell"
+R: Christ's soul was not left there; His resurrection changed the believer's outlook.
+V: Acts 2:31 "not left in hell"
+M: "Sheol always means only a hole in the ground." At times it plainly means more than a tomb.
+X: Hades | Hades is the Greek word that answers to Sheol in the New Testament.
+L: theology:193,196; term:Hades, Gehenna, Hell
+
+@@ term | Hades † | eschatology | Matthew 16:18 "gates of hell"; Revelation 1:18 "keys of hell and of death"
+S: The New Testament Greek word for the unseen place of the dead, translated "hell" and once "grave".
+E: The rich man was in torment there. Christ holds its keys, and at the last judgment it gives up its dead and is cast into the lake of fire.
+V: Luke 16:23 "in hell he lift up his eyes"; Acts 2:27 "leave my soul in hell"; 1 Corinthians 15:55 "O grave"; Revelation 20:13-14 "death and hell delivered up"
+W: G86 | Luke 16:23 | hell | Hades: the unseen world of the dead.
+H: In Greek religion Hades was both a god and his realm; the Bible uses the word without the myths.
+R: Hades is temporary; the lake of fire is final.
+M: "Hades and Gehenna are the same word." They are different words with different uses.
+X: Gehenna | Hades receives the dead now; Gehenna is the place of final punishment.
+L: theology:196; term:Sheol, Gehenna, Lake of Fire
+
+@@ term | Gehenna † | eschatology | Matthew 10:28 "destroy both soul and body in hell"; Mark 9:43-48 "fire that never shall be quenched"
+S: The Greek word Jesus used for the place of final punishment, translated "hell".
+E: He warned that it is better to lose a hand or eye than to be cast whole into it. It concerns body and soul.
+V: Matthew 5:22 "hell fire"; Matthew 23:33 "damnation of hell"; Matthew 18:9 "hell fire"; James 3:6 "set on fire of hell"
+W: G1067 | Matthew 10:28 | hell | Gehenna, from the Valley of Hinnom.
+H: The Valley of Hinnom south of Jerusalem was where children were once burned to idols. Josiah defiled it, and it became a picture of judgment.
+V: 2 Kings 23:10 "valley of the children of Hinnom"; Jeremiah 7:31-32 "valley of slaughter"
+R: Jesus used it to warn His hearers of judgment; the warning applies to all who die unforgiven.
+M: "Jesus meant only the city rubbish dump." His words speak of fire not quenched and of God's power after death.
+V: Luke 12:5 "power to cast into hell"
+L: theology:196; term:Hades, Lake of Fire, Hell
+
+@@ term | Tartarus † | eschatology angelology | 2 Peter 2:4 "cast them down to hell"; Jude 1:6 "reserved in everlasting chains"
+S: A Greek word used once, for the place where certain sinning angels are held for judgment.
+E: God did not spare the angels that sinned but delivered them into chains of darkness to await judgment.
+V: 2 Peter 2:4 "chains of darkness"
+W: G5020 | 2 Peter 2:4 | cast them down to hell | To send to Tartarus.
+H: In Greek myth Tartarus was the deep prison of the Titans. Peter uses the word without adopting the myths.
+R: These angels are confined, while other evil spirits are still active.
+M: "Tartarus is where lost people go." The one use concerns angels.
+U: Teachers differ on which sin of angels is meant, some linking it with Genesis 6.
+V: Genesis 6:1-4 "sons of God"
+L: theology:196; term:Hell, Angel
+
+@@ term | Lake of Fire | eschatology | Revelation 20:10-15 "lake of fire"; Matthew 25:41 "everlasting fire"
+S: The final place of punishment for Satan, his angels and all not found in the book of life.
+E: The beast and false prophet are cast in first; after the thousand years the devil; then death and hell and the lost. It is called the second death.
+V: Revelation 19:20 "cast alive into a lake of fire"; Revelation 21:8 "second death"; Revelation 14:10-11 "for ever and ever"
+W: G3041 | Revelation 20:14 | lake | A lake.
+W: G4442 | Revelation 20:14 | fire | Fire.
+H: It was prepared for the devil and his angels, not first for man.
+R: It follows the Great White Throne and is distinct from the present Hades.
+M: "The fire simply ends the existence of the lost." The beast and false prophet are still there a thousand years later.
+V: Revelation 20:10 "where the beast and the false prophet are"
+M: "God will finally release all who are in it." No such release is ever promised.
+L: theology:214; term:Second Death, Great White Throne, Annihilationism, Universalism
+
+@@ term | Second Death | eschatology | Revelation 20:6 "second death"; Revelation 21:8 "second death"
+S: The final separation from God in the lake of fire.
+E: It comes after the resurrection and judgment of the lost. It has no power over those who share the first resurrection, and the overcomer shall not be hurt by it.
+V: Revelation 2:11 "not be hurt of the second death"; Revelation 20:14 "This is the second death"
+H: John writes to churches facing death: the first death cannot separate them from Christ.
+R: The born-again believer will never taste it.
+V: John 11:26 "shall never die"
+M: "Second death means ceasing to exist." Death in Scripture is separation, not nothingness.
+V: Ephesians 2:1 "dead in trespasses"
+L: theology:214; term:Death, Lake of Fire
+
+@@ term | First Resurrection | eschatology | Revelation 20:4-6 "first resurrection"; 1 Corinthians 15:23 "every man in his own order"
+S: The raising of the righteous to life, completed before the thousand years.
+E: Those who have part in it are blessed and holy, the second death has no power over them, and they reign with Christ. It includes an order: Christ the firstfruits, those who are His at His coming, and the martyred of the tribulation.
+V: 1 Thessalonians 4:16 "dead in Christ shall rise first"; John 5:29 "resurrection of life"; Luke 14:14 "resurrection of the just"
+W: G4413 | Revelation 20:5 | first | First in time or rank.
+H: A harvest in Israel had firstfruits, the main reaping and gleanings.
+V: Leviticus 23:10 "firstfruits of your harvest"
+R: The rest of the dead live not again until the thousand years are finished.
+V: Revelation 20:5 "rest of the dead"
+M: "The first resurrection is only the new birth." John speaks of people who were beheaded living and reigning.
+U: Amillennial teachers understand it as regeneration or the soul's life with Christ.
+L: theology:215; term:Resurrection, Millennium, Great White Throne
+
+@@ term | Second Coming † | eschatology christology | Acts 1:11 "shall so come in like manner"; Matthew 24:29-31 "coming in the clouds"
+S: Christ's personal, visible return to the earth in power and glory.
+E: Every eye shall see Him. He comes to judge His enemies, to deliver Israel and to set up His kingdom, with His saints and angels.
+V: Revelation 1:7 "every eye shall see him"; Zechariah 14:3-4 "mount of Olives"; Revelation 19:11-16 "KING OF KINGS"; 2 Thessalonians 1:7-10 "flaming fire"; Jude 1:14 "ten thousands of his saints"
+W: G3952 | Matthew 24:27 | coming | Presence, arrival.
+H: The hope was confessed from the earliest churches.
+V: 1 Corinthians 16:22 "Maranatha"
+R: We distinguish the catching up of the church from His coming in judgment to the earth after the tribulation.
+M: "He returned spiritually at Pentecost, in AD 70 or in 1914." He will come as He went, visibly.
+M: "Signs let us fix the date." No man knows the day or the hour.
+V: Matthew 24:36 "no man"
+X: Rapture | In the rapture He receives His own in the air; at the second coming He descends to the earth.
+L: theology:197,207; lesson:39; prophecy:second; term:Rapture, Millennium, Signs of the Times
+
+@@ term | Blessed Hope | eschatology living | Titus 2:13 "blessed hope"; 1 John 3:2-3 "hath this hope"
+S: The believer's expectation of the glorious appearing of Christ.
+E: Grace teaches us to live godly while looking for Him. The hope purifies, comforts and steadies.
+V: Titus 2:11-12 "teaching us"; 1 Thessalonians 4:18 "comfort one another"; Hebrews 6:19 "anchor of the soul"; 2 Timothy 4:8 "love his appearing"
+W: G1680 | Titus 2:13 | hope | Confident expectation.
+H: The word "blessed" means happy; it was written to believers living among pagans with no such hope.
+V: 1 Thessalonians 4:13 "others which have no hope"
+R: The church looks for Christ Himself, not first for a sign or a world ruler.
+V: Philippians 3:20 "look for the Saviour"
+M: "Hope means a wish that may not happen." It rests on His promise.
+L: theology:197; term:Rapture, Hope
+
+@@ term | Day of the Lord | eschatology | Joel 2:31 "day of the LORD"; 2 Peter 3:10 "day of the Lord will come"
+S: The time when God openly intervenes in judgment and afterwards in blessing.
+E: The prophets used it of judgments near at hand and of the final day. It comes as a thief, brings destruction on the careless and ends with the heavens passing away.
+V: Isaiah 13:6 "day of the LORD is at hand"; Zephaniah 1:14-15 "day of wrath"; 1 Thessalonians 5:2-4 "as a thief in the night"; Malachi 4:5 "great and dreadful day"
+W: H3117 | Joel 2:31 | day | A day; also a period of time.
+H: Israel expected it to bring victory; Amos warned that for sinners it would be darkness.
+V: Amos 5:18 "darkness, and not light"
+R: In its final sense it covers the tribulation, the coming of Christ and the kingdom, to the new heavens and earth.
+M: "It is always one twenty-four hour day." The context shows an extended time of God's action.
+X: Day of Christ | The Day of Christ looks to believers' presentation and reward; the Day of the Lord, to judgment on the world.
+L: theology:201; term:Day of Christ, Great Tribulation
+
+@@ term | Day of Christ | eschatology | Philippians 1:6 "day of Jesus Christ"; Philippians 2:16 "day of Christ"
+S: The time when believers stand before Christ at His coming.
+E: Paul uses it of completion and reward: God will finish His work in believers, who are to be sincere and without offence, and faithful workers will rejoice.
+V: Philippians 1:10 "till the day of Christ"; 1 Corinthians 1:8 "blameless in the day"; 2 Corinthians 1:14 "day of the Lord Jesus"
+H: The phrase occurs in Paul's letters to Gentile churches.
+R: It is a day of hope for the church. In 2 Thessalonians 2:2 the King James reads "day of Christ" where the subject is the coming judgment; compare the context there.
+V: 2 Thessalonians 2:2-3 "falling away"
+M: "Believers will be judged for condemnation on that day." It concerns service and reward.
+V: Romans 8:1 "no condemnation"
+U: Some teachers treat the Day of Christ and the Day of the Lord as the same.
+L: theology:200; term:Judgment Seat of Christ, Day of the Lord
+
+@@ term | Judgment Seat of Christ | eschatology living | 2 Corinthians 5:10 "judgment seat of Christ"; 1 Corinthians 3:12-15 "work shall be made manifest"
+S: Christ's review of believers' service for reward or loss.
+E: Every believer will give account. Works built on Christ are tried as by fire; those that remain are rewarded, the rest burned, yet the worker himself is saved.
+V: Romans 14:10-12 "give account"; 1 Corinthians 4:5 "praise of God"; 2 John 1:8 "full reward"; Revelation 22:12 "my reward is with me"
+W: G968 | 2 Corinthians 5:10 | judgment seat | A raised platform where a judge or official sat.
+H: At the Greek games the judge's seat was where crowns were awarded; Roman governors also judged from such a seat.
+V: Acts 18:12 "brought him to the judgment seat"
+R: It is for the saved only, at Christ's coming, and settles reward, not salvation.
+M: "My sins will be judged again to decide heaven or hell." That was settled at the cross.
+V: John 5:24 "shall not come into condemnation"
+X: Great White Throne | The Judgment Seat is for believers' service; the Great White Throne is the judgment of the unsaved dead after the thousand years.
+L: theology:200,126; term:Great White Throne, Rewards and Crowns
+
+@@ term | Marriage Supper of the Lamb | eschatology | Revelation 19:7-9 "marriage supper of the Lamb"; Matthew 25:10 "went in with him to the marriage"
+S: The joyful celebration of Christ's union with His redeemed.
+E: Heaven rejoices because the marriage of the Lamb is come and His wife has made herself ready, clothed in fine linen. Blessed are those who are called to it.
+V: Luke 12:37 "sit down to meat"; Matthew 8:11 "sit down with Abraham"
+H: Jewish wedding feasts could last many days.
+V: Judges 14:12 "seven days of the feast"
+R: In Revelation it is announced just before Christ comes forth to judge.
+V: Revelation 19:11 "heaven opened"
+M: "The supper of the great God is the same feast." That is the judgment on the armies of the beast.
+V: Revelation 19:17-18 "supper of the great God"
+U: Teachers differ on whether it is held in heaven or on earth at the start of the kingdom.
+L: theology:207; term:Bride of Christ, Second Coming
+
+@@ term | Great Tribulation | eschatology | Matthew 24:21 "great tribulation"; Revelation 7:14 "great tribulation"
+S: The unequalled time of trouble before Christ's return.
+E: Jesus linked it with Daniel's abomination of desolation and said that unless the days were shortened no flesh would be saved. Revelation shows judgments on the earth and a multitude saved out of it.
+V: Matthew 24:15-22 "abomination of desolation"; Daniel 9:27 "midst of the week"; Jeremiah 30:7 "saved out of it"; Revelation 6:16-17 "wrath of the Lamb"; Revelation 13:5 "forty and two months"
+W: G3173 | Matthew 24:21 | great | Great.
+H: Some hold that it was the siege of Jerusalem in AD 70, which was indeed terrible.
+V: Luke 21:20 "compassed with armies"
+R: Many dispensational teachers use the name for the last three and a half years of Daniel's seventieth week, with Israel at the centre.
+M: "Every hard season is the Great Tribulation." Jesus said nothing before or after would equal it.
+U: Believers differ on whether it is past, present or future, and on its length.
+L: theology:203,201; prophecy:tribulation; term:Seventy Weeks, Abomination of Desolation, Rapture
+
+@@ term | Seventy Weeks | eschatology | Daniel 9:24-27 "Seventy weeks"; Daniel 9:2 "seventy years"
+S: Daniel's prophecy of seventy "sevens" determined upon his people and holy city.
+E: Gabriel told Daniel of seven weeks and sixty-two weeks to Messiah the Prince, after which Messiah would be cut off, and of one more week in which a coming prince makes and breaks a covenant.
+V: Daniel 9:25 "Messiah the Prince"; Daniel 9:26 "cut off"; Matthew 24:15 "spoken of by Daniel"
+W: H7620 | Daniel 9:24 | weeks | A period of seven.
+H: The "weeks" are commonly taken as sevens of years. Counting from a decree to rebuild Jerusalem, many calculations reach the time of Christ; they differ on the starting decree and the length of the year.
+V: Nehemiah 2:1-8 "send me unto Judah"
+R: The prophecy concerns Daniel's people and city. We understand the seventieth week to be still future, after a gap that includes the church age.
+M: "The exact day can be proved from any calendar." Sound calculations involve assumptions that should be stated.
+U: Many teachers hold that all seventy weeks were fulfilled in the first century.
+L: theology:203; lesson:41; event:decree; prophecy:seventy; person:Daniel; term:Great Tribulation, Antichrist, Times of the Gentiles
+
+@@ term | Abomination of Desolation | eschatology | Matthew 24:15 "abomination of desolation"; Daniel 12:11 "abomination that maketh desolate"
+S: A detestable thing set up in the holy place, foretold by Daniel and by Jesus.
+E: Daniel spoke of it, and Jesus told those in Judaea who saw it to flee. It is linked with the man who sits in the temple showing himself as God.
+V: Daniel 9:27 "overspreading of abominations"; Daniel 11:31 "place the abomination"; Mark 13:14 "standing where it ought not"; 2 Thessalonians 2:4 "sitteth in the temple of God"
+W: G946 | Matthew 24:15 | abomination | A detestable thing, often of idols.
+H: In 167 BC Antiochus IV set up a pagan altar in the temple, a fulfilment or foreshadowing in Daniel 11. Jesus, long after, still spoke of it as ahead.
+R: His warning is directed to people in Judaea with a holy place and the sabbath in view.
+V: Matthew 24:20 "neither on the sabbath day"
+M: "It was completely fulfilled before Jesus spoke." He used it of the future.
+U: Some see its fulfilment in AD 70; others await a future event in a rebuilt temple.
+L: theology:203; event:antiochus; event:temple70; prophecy:seventy; term:Antichrist, Great Tribulation
+
+@@ term | False Prophet | eschatology | Revelation 13:11-14 "another beast"; Revelation 19:20 "false prophet"
+S: One who speaks falsely in God's name; especially the second beast who supports the Antichrist.
+E: He looks like a lamb but speaks as a dragon, works signs, leads the world to worship the first beast and enforces the mark. He is cast into the lake of fire. False prophets in general are warned against.
+V: Revelation 16:13 "false prophet"; Revelation 20:10 "false prophet"; Matthew 7:15 "false prophets"; Matthew 24:24 "great signs and wonders"
+W: G5578 | Revelation 19:20 | false prophet | One who falsely claims to speak for God.
+H: Israel was to reject a prophet who led to other gods even if his sign came true.
+V: Deuteronomy 13:1-3 "Let us go after other gods"
+R: The final false prophet is still future; many false prophets are already gone out.
+V: 1 John 4:1 "false prophets are gone out"
+M: "Miracles prove a teacher true." Signs can deceive; test the doctrine.
+L: theology:204; prophecy:falseprophet; term:Antichrist, Mark of the Beast, False Teacher
+
+@@ term | Mark of the Beast | eschatology | Revelation 13:16-18 "mark"; Revelation 14:9-11 "receive his mark"
+S: The mark required in the right hand or forehead, without which none may buy or sell, showing allegiance to the beast.
+E: Those who receive it and worship the beast come under God's wrath. Those who refuse it reign with Christ. Its number is six hundred threescore and six.
+V: Revelation 15:2 "victory over the beast"; Revelation 16:2 "mark of the beast"; Revelation 20:4 "neither had received his mark"
+W: G5480 | Revelation 13:16 | mark | A stamp or brand.
+H: Ancient slaves, soldiers and devotees could be branded or tattooed. Proposed solutions of 666 have included the name of Nero.
+R: It is tied to open worship of the beast during the time of trouble; no one takes it by accident today.
+M: "A card, a vaccine or a chip is already the mark." The mark in Revelation goes with worshipping the beast.
+L: theology:205; prophecy:mark; term:Antichrist, False Prophet
+
+@@ term | Armageddon | eschatology | Revelation 16:16 "Armageddon"; Revelation 19:19-21 "make war against him"
+S: The place named for the gathering of the world's armies against God at the end.
+E: Unclean spirits gather the kings of the earth to the battle of that great day. Christ comes and destroys the armies with the sword of His mouth.
+V: Revelation 16:14 "battle of that great day"; Joel 3:2 "valley of Jehoshaphat"; Zechariah 14:2 "gather all nations"; Zechariah 12:9-11 "valley of Megiddon"
+W: G717 | Revelation 16:16 | Armageddon | From Hebrew words usually taken as "mount of Megiddo".
+H: Megiddo overlooks a great plain in northern Israel where many battles were fought.
+V: Judges 5:19 "waters of Megiddo"; 2 Kings 23:29 "slew him at Megiddo"
+R: It occurs before the millennium and differs from the rebellion after it.
+V: Revelation 20:7-9 "Gog and Magog"
+M: "Armageddon is any world war or a nuclear disaster." It is a gathering against God that Christ Himself ends.
+U: Some take it as a symbol of the final conflict between truth and error.
+L: theology:208; prophecy:armageddon; event:merneptah; term:Gog and Magog, Second Coming
+
+@@ term | Gog and Magog | eschatology | Ezekiel 38:2 "Gog, the land of Magog"; Revelation 20:8 "Gog and Magog"
+S: Names used for enemies who come against God's people: in Ezekiel 38–39 and again in Revelation 20.
+E: Ezekiel foretells Gog leading many peoples against Israel dwelling in the land, and God destroying them. John uses the names for the nations deceived by Satan after the thousand years, devoured by fire from heaven.
+V: Ezekiel 38:8-16 "against my people of Israel"; Ezekiel 39:4-6 "fall upon the mountains"; Revelation 20:7-9 "fire came down"
+W: H1463 | Ezekiel 38:2 | Gog | A leader's name or title.
+W: H4031 | Ezekiel 38:2 | Magog | A land; also a son of Japheth.
+H: Magog is listed among Japheth's descendants. Ancient and modern writers have offered many identifications, none certain.
+V: Genesis 10:2 "Magog"
+R: Ezekiel's invasion comes from the north with a named alliance and is followed by months of burying; Revelation's comes from the four quarters of the earth after the millennium and ends at once.
+V: Ezekiel 39:12 "seven months"; Ezekiel 38:15 "out of the north parts"; Revelation 20:8 "four quarters of the earth"
+M: "Ezekiel's Gog is certainly a particular modern nation." The text does not name any modern state.
+U: Believers differ on when Ezekiel's war occurs: before, during or at the end of the tribulation, or as the same event as Revelation 20.
+L: theology:209; lesson:44; prophecy:gogmagog; term:Armageddon, Millennium
+
+@@ term | Great White Throne | eschatology | Revelation 20:11-15 "great white throne"; John 12:48 "shall judge him"
+S: The final judgment of the unsaved dead after the thousand years.
+E: The dead stand before God and the books are opened. They are judged according to their works, and whoever is not found written in the book of life is cast into the lake of fire.
+V: Romans 2:5-6 "according to his deeds"; John 5:22 "committed all judgment unto the Son"; Acts 17:31 "judge the world in righteousness"; Hebrews 9:27 "after this the judgment"
+W: G2362 | Revelation 20:11 | throne | A seat of authority.
+H: Daniel saw thrones set and books opened before the Ancient of days.
+V: Daniel 7:9-10 "books were opened"
+R: Believers do not stand there to be condemned; their sins were judged at the cross.
+V: Romans 8:1 "no condemnation"
+M: "God will weigh good deeds against bad and let many in." Works show their guilt and degree; the book of life decides.
+M: "There is only one general judgment." Scripture distinguishes several judgments.
+L: theology:213; lesson:42; prophecy:whitethrone; term:Judgment Seat of Christ, Lake of Fire
+
+@@ term | Judgment of the Nations † | eschatology | Matthew 25:31-34 "all nations"; Joel 3:2 "gather all nations"
+S: Christ's judgment of the living Gentiles when He comes to reign.
+E: The Son of man sits on the throne of His glory and separates them as sheep from goats, according to their treatment of "these my brethren". The sheep enter the kingdom.
+V: Matthew 25:40 "these my brethren"; Matthew 25:46 "everlasting punishment"; Joel 3:12 "judge all the heathen"
+H: Shepherds in Israel kept sheep and goats together by day and divided them at night.
+V: Matthew 25:32 "as a shepherd divideth"
+R: It takes place on earth at His coming, not after the thousand years. The deeds show the faith of those who received His people in a dangerous time; no one is saved by works.
+M: "This passage teaches salvation by charity." The rest of Scripture teaches salvation by grace, and works as its evidence.
+U: Others take this to be the one general judgment of all people.
+L: theology:210; prophecy:nations; term:Great White Throne, Second Coming
+
+@@ term | New Heaven and New Earth | eschatology | Revelation 21:1-5 "new heaven and a new earth"; 2 Peter 3:10-13 "new heavens and a new earth"
+S: God's renewed creation where righteousness dwells.
+E: The former things pass away: no more death, sorrow or pain. God dwells with His people, and He makes all things new.
+V: Isaiah 65:17 "new heavens and a new earth"; Isaiah 66:22 "shall remain before me"; Revelation 22:3 "no more curse"
+W: G2537 | Revelation 21:1 | new | New in kind, fresh.
+H: Isaiah gave this hope to Judah long before.
+R: It follows the millennium and the last judgment.
+M: "The earth will simply continue for ever unchanged." Peter speaks of the elements melting and a new order.
+U: Some hold that the present earth is destroyed and replaced; others that it is purified and renewed.
+L: theology:217; prophecy:newheaven; term:Eternal State, New Jerusalem
+
+@@ term | Eternal State † | eschatology | Revelation 21:3-7 "God himself shall be with them"; 1 Corinthians 15:28 "God may be all in all"
+S: The unending condition after the final judgment.
+E: The redeemed serve God and see His face in the new creation; the lost are apart from Him in punishment. There is no passing from one to the other.
+V: Revelation 22:3-5 "see his face"; Matthew 25:46 "life eternal"; Revelation 22:11 "let him be unjust still"
+H: The phrase is a teaching name for what Revelation 21 and 22 describe.
+R: Distinguish it from the millennium, in which death still occurs.
+V: Isaiah 65:20 "die an hundred years old"
+M: "Heaven will be idle and dull." His servants shall serve Him and reign.
+L: theology:217; term:New Heaven and New Earth, Eternal Life, Lake of Fire
+
+@@ term | Signs of the Times | eschatology | Matthew 16:3 "signs of the times"; Matthew 24:3-14 "what shall be the sign"
+S: Events that show what God is doing and that His promises are moving toward fulfilment.
+E: Jesus rebuked leaders who could read the sky but not the signs of His first coming. Of the end He named deception, wars, famines, earthquakes, persecution and the preaching of the gospel, warning that these are the beginning of sorrows.
+V: Matthew 24:8 "beginning of sorrows"; 2 Timothy 3:1-5 "perilous times"; Luke 21:28 "look up"
+H: Every century has thought its troubles the last.
+R: The signs of Matthew 24 are given chiefly for the time leading to His coming to earth; the church watches for Christ Himself.
+M: "An earthquake or eclipse proves the date." The signs call us to watch, not to calculate.
+V: Matthew 24:42 "Watch therefore"
+L: theology:201; term:Second Coming, Blessed Hope
+
+@@ term | Times of the Gentiles | eschatology covenants | Luke 21:24 "times of the Gentiles"; Daniel 2:36-45 "set up a kingdom"
+S: The long period in which Gentile powers hold rule over Jerusalem.
+E: Jesus said Jerusalem would be trodden down of the Gentiles until their times are fulfilled. Daniel's image and beasts show successive empires ending in God's kingdom.
+V: Daniel 2:44 "never be destroyed"; Daniel 7:13-14 "everlasting dominion"; Revelation 11:2 "tread under foot"
+W: G2540 | Luke 21:24 | times | A season, an appointed time.
+H: It is often counted from Nebuchadnezzar's taking of Jerusalem. The city has been ruled by Babylonians, Persians, Greeks, Romans, Byzantines, Muslims, Crusaders, Ottomans and British, and Israel has held the Old City since 1967.
+R: Teachers differ on the meaning of 1967; the Temple Mount and the peace Scripture promises are not yet what the prophets describe.
+X: Fulness of the Gentiles | The times of the Gentiles concern political rule over Jerusalem; the fulness of the Gentiles, the full number coming to salvation.
+L: theology:203; event:daniel_taken; event:jerusalem1967; prophecy:image; term:Seventy Weeks, Fulness of the Gentiles
+
+@@ term | Fulness of the Gentiles | eschatology covenants | Romans 11:25-27 "fulness of the Gentiles"; Acts 15:14 "take out of them a people"
+S: The completion of God's present gathering of Gentiles to salvation.
+E: Blindness in part has happened to Israel until the fulness of the Gentiles has come in; then all Israel shall be saved, as it is written.
+V: Romans 11:11-12 "salvation is come unto the Gentiles"; Romans 11:26 "all Israel shall be saved"
+W: G4138 | Romans 11:25 | fulness | That which fills; completeness.
+H: Paul wrote to a church of Jews and Gentiles in Rome, warning Gentiles against pride.
+V: Romans 11:18-20 "Boast not"
+R: It shows that God has not cast away Israel.
+M: "The church has replaced Israel for ever." Paul says the blindness is partial and until a set point.
+U: Some take "all Israel" to mean all the saved, Jew and Gentile.
+L: theology:234,231; term:Israel, Gentiles, Remnant
+
+@@ term | Remnant | eschatology covenants | Romans 11:5 "remnant according to the election of grace"; Isaiah 10:20-22 "remnant shall return"
+S: The part of a people that God preserves and that remains faithful.
+E: In Elijah's day God kept seven thousand. The prophets foretold a returning remnant of Israel, and Paul saw a remnant of Jewish believers in his day as proof that God had not cast them off.
+V: 1 Kings 19:18 "seven thousand"; Zephaniah 3:13 "remnant of Israel"; Romans 9:27 "remnant shall be saved"; Micah 5:7 "remnant of Jacob"
+W: H7611 | Zephaniah 3:13 | remnant | What is left.
+W: G3005 | Romans 11:5 | remnant | A remainder.
+H: After the Babylonian exile only a portion of the people returned.
+V: Ezra 9:8 "leave us a remnant to escape"
+R: A future remnant will look to the Messiah in the time of trouble.
+V: Zechariah 13:8-9 "third part"
+M: "Our group alone is the remnant church." Scripture does not give that title to any modern organisation.
+V: Revelation 12:17 "remnant of her seed"
+L: theology:231; comparative:seventh-day-adventist; term:Israel, Election

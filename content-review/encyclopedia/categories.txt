@@ -11,10 +11,10 @@ term|Christ / Messiah|christology
 term|Church|ecclesiology
 term|Covenant|covenants
 term|Demon / Devil|demonology
-term|Dispensation|covenants
+term|Dispensation|covenants interpretation
 term|Eternal Security|soteriology
 term|Faith|soteriology
-term|Feasts of the LORD|places-customs
+term|Feasts of the LORD|places-customs covenants
 term|Grace|soteriology
 term|Heaven|eschatology
 term|Hell|eschatology
@@ -22,13 +22,13 @@ term|Holy Spirit|pneumatology
 term|Lord’s Supper|ecclesiology
 term|Millennium|eschatology
 term|New Jerusalem|eschatology
-term|Passover|places-customs
+term|Passover|places-customs christology
 term|Rapture|eschatology
 term|Repentance|soteriology
-term|Resurrection|eschatology
+term|Resurrection|eschatology christology soteriology
 term|Sabbath|places-customs
 term|Salvation|soteriology
-term|Tribulation|eschatology
+term|Tribulation|eschatology living
 term|Trinity / Godhead|theology christology pneumatology
 person|Aaron|ot jewish
 person|Abd al-Malik|compare

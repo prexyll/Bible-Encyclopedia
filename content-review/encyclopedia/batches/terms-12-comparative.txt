@@ -1,0 +1,462 @@
+@@ term | Cult † | comparative | Matthew 7:15-16 "false prophets"; 1 John 4:1 "try the spirits"
+S: A word now used for a group that departs from essential Bible doctrine, often under a controlling leader.
+E: The Bible speaks of false prophets, false teachers and heresies. The modern word "cult" is used in different ways; judge any group by what it teaches about God, Christ, Scripture and salvation, and speak of its people with respect.
+V: 2 Peter 2:1-3 "damnable heresies"; Galatians 1:8-9 "any other gospel"; 2 John 1:9 "doctrine of Christ"; 2 Timothy 2:24-25 "gentle unto all men"
+H: Originally "cult" meant worship or religious practice. In the twentieth century it took on the sense of a deviant group.
+R: The test is doctrine compared with Scripture, rightly divided.
+M: "Any church I disagree with is a cult." Sincere Christians differ on secondary matters.
+M: "Members are enemies." They are people for whom Christ died.
+L: theology:285; lesson:83; term:Heresy, Sect, False Teacher
+
+@@ term | Sect | comparative | Acts 24:14 "which they call heresy"; Acts 28:22 "this sect"
+S: A party or group distinct within or apart from a larger religion.
+E: The Sadducees and Pharisees are called sects, and early Christians were called the sect of the Nazarenes. The word alone does not say whether the group is right.
+V: Acts 5:17 "sect of the Sadducees"; Acts 15:5 "sect of the Pharisees"; Acts 24:5 "sect of the Nazarenes"; Acts 26:5 "most straitest sect"
+W: G139 | Acts 28:22 | sect | A choice, a party; the word also translated "heresy".
+H: Josephus described Jewish parties with a similar word.
+R: Faithfulness is measured by Scripture, not by size or popularity.
+M: "A small group must be wrong, a large one right." The first believers were few.
+V: Matthew 7:13-14 "few there be"
+L: term:Heresy, Cult
+
+@@ term | Heresy | comparative | Titus 3:10 "heretick"; 2 Peter 2:1 "damnable heresies"
+S: Teaching chosen against the truth that divides and endangers.
+E: Paul lists heresies among works of the flesh, Peter warns of destructive ones, and a heretic is to be rejected after two admonitions.
+V: 1 Corinthians 11:19 "heresies among you"; Galatians 5:20 "heresies"; Acts 24:14 "they call heresy"
+W: G139 | 1 Corinthians 11:19 | heresies | A choosing; a party or self-chosen opinion.
+H: Early churches faced errors about Christ's nature. Later, state churches punished as "heretics" many who held to believers' baptism and the Bible's authority.
+V: John 16:2 "doeth God service"
+R: Error is answered with Scripture and church discipline, never with violence.
+M: "Whatever a council condemned is heresy." Scripture is the judge.
+L: theology:285; term:Apostasy, Sect, False Teacher
+
+@@ term | False Gospel † | comparative soteriology | Galatians 1:6-9 "another gospel"; 2 Corinthians 11:4 "another gospel"
+S: A message claiming to be good news that changes the gospel of Christ.
+E: Paul pronounced a curse on any who preach another gospel, even an angel. In Galatia it added law keeping to faith.
+V: Galatians 2:16 "not justified by the works of the law"; Galatians 5:2-4 "fallen from grace"; Acts 15:1 "Except ye be circumcised"
+H: The first great council of the church met over this very question.
+V: Acts 15:11 "through the grace"
+R: The true gospel is that Christ died for our sins, was buried and rose again, received by faith.
+V: 1 Corinthians 15:1-4 "died for our sins"
+M: "Small additions to faith are harmless." A gospel of grace plus works is another gospel.
+V: Romans 11:6 "no more grace"
+L: theology:105,285; lesson:8,83; term:Gospel, Legalism, Grace
+
+@@ term | False Teacher † | comparative | 2 Peter 2:1-3 "false teachers"; Matthew 7:15 "sheep's clothing"
+S: One who teaches error as God's truth.
+E: Scripture warns of those who creep in unawares, use good words to deceive, make merchandise of people and deny the Lord.
+V: Jude 1:4 "crept in unawares"; Romans 16:17-18 "mark them"; Acts 20:29-30 "grievous wolves"; 1 Timothy 6:3-5 "gain is godliness"; 2 Timothy 4:3 "heap to themselves teachers"
+W: G5572 | 2 Peter 2:1 | false teachers | A teacher of falsehood.
+H: Paul named some who had erred, and John warned of Diotrephes who loved the preeminence.
+V: 2 Timothy 2:17-18 "Hymenaeus and Philetus"; 3 John 1:9-10 "Diotrephes"
+R: Test teaching by what Scripture says to us today and by the fruit of life.
+M: "Anyone who makes a mistake is a false teacher." Apollos was corrected and served well.
+V: Acts 18:26 "more perfectly"
+L: theology:285; term:False Prophet, Heresy, Apostasy
+
+@@ term | Legalism † | comparative soteriology living | Galatians 3:1-3 "made perfect by the flesh"; Colossians 2:20-23 "ordinances"
+S: Seeking to gain or keep standing with God by law keeping and rules.
+E: The word is not in the Bible, but the error is: going about to establish one's own righteousness, teaching commandments of men as doctrine and judging others by them.
+V: Romans 10:3 "their own righteousness"; Matthew 15:9 "commandments of men"; Galatians 4:9-10 "days, and months"; Luke 18:9 "trusted in themselves"
+H: The churches of Galatia were being pressed to keep circumcision and days.
+R: Grace teaches holiness; obeying God's commands to the church is not legalism.
+V: 1 John 5:3 "keep his commandments"
+M: "Any standard of conduct is legalism." The New Testament gives many commands.
+M: "Keeping rules will save me." By the works of the law no flesh is justified.
+V: Romans 3:20 "no flesh be justified"
+L: theology:108,255; term:Law, Christian Liberty, Antinomianism
+
+@@ term | Antinomianism † | comparative soteriology | Romans 6:1-2 "continue in sin"; Jude 1:4 "lasciviousness"
+S: The idea that grace sets believers free from any duty to obey God.
+E: The word means "against law". Paul rejected the thought firmly: those dead to sin are not to live in it. Some turned grace into licence.
+V: Romans 3:8 "Let us do evil"; Galatians 5:13 "occasion to the flesh"; Titus 2:11-12 "denying ungodliness"; 1 Corinthians 9:21 "under the law to Christ"
+H: The name was used in disputes of the Reformation period.
+R: Not being under the Mosaic law does not mean being without God's will; we are under the law to Christ.
+M: "Preaching free grace is antinomian." Paul was slandered that way while preaching holiness.
+M: "Obedience is optional for the saved." God chastens His children.
+V: Hebrews 12:6 "he chasteneth"
+L: theology:104,251; term:Grace, Legalism, Holy Living
+
+@@ term | Gnosticism † | comparative | 1 Timothy 6:20 "science falsely so called"; Colossians 2:8 "philosophy and vain deceit"
+S: Ancient teachings that offered salvation through secret knowledge and despised the material world.
+E: Such ideas denied a true incarnation and bodily resurrection. Early forms seem to lie behind some warnings of the New Testament.
+V: 1 John 4:2-3 "come in the flesh"; Colossians 2:18 "worshipping of angels"; 2 Timothy 2:18 "resurrection is past"
+W: G1108 | 1 Timothy 6:20 | science | Knowledge; from it comes the name "Gnostic".
+H: Developed Gnostic systems flourished in the second century. Irenaeus wrote against them, and writings found at Nag Hammadi in 1945 show them first hand.
+R: God made the material world good, the Son took flesh and the body will rise.
+M: "Gnostic gospels are lost books of the Bible." They are later works with different teaching.
+L: theology:36; event:irenaeus; term:Incarnation, Humanity of Christ
+
+@@ term | Arianism † | comparative christology | John 1:1-3 "the Word was God"; Colossians 1:16-17 "by him were all things created"
+S: The teaching that the Son is a created being and not equal with the Father.
+E: Scripture says all things were made by Him and calls Him God. A creature cannot be the creator of all created things.
+V: Hebrews 1:8 "Thy throne, O God"; John 5:23 "honour the Son"; John 20:28 "My God"
+H: Arius of Alexandria taught it in the early 300s. The Council of Nicaea rejected it in 325, though it kept power for decades. Jehovah's Witnesses hold a similar view today.
+R: The Son's submission as man does not make Him less than God.
+V: John 14:28 "my Father is greater than I"
+M: "Firstborn means first created." It speaks of rank; all things were created by Him.
+L: theology:34; event:nicaea; comparative:jehovahs-witnesses; term:Deity of Christ, Firstborn, Trinity / Godhead
+
+@@ term | Modalism (Oneness) † | comparative theology | Matthew 3:16-17 "This is my beloved Son"; John 17:1-5 "Father, the hour is come"
+S: The teaching that Father, Son and Spirit are one Person in different roles or manifestations.
+E: At Christ's baptism the Son stands in the water, the Spirit descends and the Father speaks. The Son prays to the Father and was with Him before the world was.
+V: John 14:16 "I will pray the Father"; John 8:17-18 "two men is true"; 2 John 1:9 "both the Father and the Son"
+H: Sabellius taught a form of it in the third century. Oneness Pentecostals arose about 1914 to 1916 and baptize in the name of Jesus only.
+R: God is one, and the Persons are truly distinct; both must be held.
+M: "Rejecting modalism means believing in three gods." There is one God.
+V: Deuteronomy 6:4 "one LORD"
+L: theology:28; event:oneness; comparative:oneness-pentecostalism; term:Trinity / Godhead, Deity of Christ
+
+@@ term | Unitarianism † | comparative theology | John 1:1 "the Word was God"; Acts 5:3-4 "but unto God"
+S: The belief that God is one Person only, denying the deity of the Son and the Spirit.
+E: Scripture insists God is one and also calls the Son and the Holy Ghost God.
+V: Isaiah 9:6 "The mighty God"; Matthew 28:19 "name of the Father"; 1 Corinthians 2:10-11 "Spirit searcheth all things"
+H: Such views revived in the sixteenth century, and Unitarian churches formed in Europe and America.
+R: The New Testament reveals what the Old prepared for: one God, Father, Son and Spirit.
+M: "The Trinity was invented at Nicaea." The council answered a dispute about what Scripture already taught.
+L: theology:28; event:nicaea; term:Trinity / Godhead, Deity of Christ
+
+@@ term | Universalism † | comparative eschatology | Matthew 25:46 "everlasting punishment"; John 3:36 "shall not see life"
+S: The teaching that all people will finally be saved.
+E: Christ died for all and God desires all to be saved, yet those who reject the Son remain under wrath. Jesus spoke of punishment with the same word He used for life.
+V: Matthew 7:13-14 "leadeth to destruction"; Revelation 20:15 "not found written in the book of life"; 2 Thessalonians 1:8-9 "everlasting destruction"; 1 Timothy 2:4 "all men to be saved"
+H: Origen speculated about a final restoration; a later church council condemned the idea, and it has returned in modern times.
+R: Verses about "all" must be read with the plain teaching that salvation is by faith.
+V: Romans 5:17 "they which receive"
+M: "A loving God would never condemn anyone." He gave His Son so that none need perish.
+V: John 3:16-18 "condemned already"
+L: theology:196,214; term:Annihilationism, Lake of Fire, Love of God
+
+@@ term | Annihilationism † | comparative eschatology | Revelation 20:10 "tormented day and night for ever and ever"; Matthew 25:46 "everlasting punishment"
+S: The teaching that the lost cease to exist.
+E: Its holders point to words like "perish" and "destroy". Yet Scripture speaks of everlasting punishment, unquenched fire and torment for ever.
+V: Mark 9:44 "worm dieth not"; Revelation 14:11 "no rest day nor night"; Daniel 12:2 "everlasting contempt"; Luke 16:23-25 "tormented"
+H: It is held by Seventh-day Adventists, Jehovah's Witnesses and some evangelicals, often called conditional immortality.
+R: Perishing in Scripture is ruin and loss, not necessarily non-existence.
+V: Luke 15:4 "lose one of them"
+M: "Destruction must mean going out of existence." The beast is still in the lake a thousand years after being cast in.
+V: Revelation 19:20 "cast alive"
+L: theology:196,214; comparative:seventh-day-adventist; comparative:jehovahs-witnesses; term:Lake of Fire, Second Death, Universalism
+
+@@ term | Soul Sleep † | comparative anthropology | Philippians 1:23 "depart, and to be with Christ"; Luke 23:43 "To day shalt thou be with me"
+S: The teaching that the dead know nothing until the resurrection.
+E: The Bible uses sleep as a gentle word for the death of believers, speaking of the body. It also shows the dead conscious: with Christ, comforted or in torment.
+V: 1 Thessalonians 4:14 "sleep in Jesus"; Acts 7:59-60 "receive my spirit"; 2 Corinthians 5:8 "present with the Lord"; Revelation 6:9-10 "cried with a loud voice"; Matthew 17:3 "Moses and Elias"
+H: Some at the Reformation and several modern groups have held it.
+R: Passages from Ecclesiastes and Psalms describe death as seen from life on earth.
+V: Psalms 146:4 "thoughts perish"
+M: "Sleep proves unconsciousness." The sleeper is the body, which will wake at the resurrection.
+L: theology:193; lesson:111; comparative:seventh-day-adventist; term:Intermediate State, Death
+
+@@ term | Transubstantiation † | comparative ecclesiology | 1 Corinthians 11:24-26 "in remembrance of me"; John 6:63 "the flesh profiteth nothing"
+S: The Roman Catholic teaching that the bread and wine become the actual body and blood of Christ.
+E: Jesus said "This is my body" while bodily present, as He called Himself a door and a vine. The Supper is a remembrance; Christ was offered once.
+V: John 10:9 "I am the door"; John 15:1 "I am the true vine"; Hebrews 10:12 "one sacrifice"; 1 Corinthians 11:26 "eat this bread"
+H: The term was adopted at the Fourth Lateran Council in 1215 and defined again at Trent.
+R: John 6 speaks of believing on Christ for eternal life; the Supper had not yet been instituted.
+V: John 6:35 "believeth on me"
+M: "Without receiving the literal body no one has life." Life is received by faith.
+V: John 6:47 "He that believeth on me"
+L: theology:145; event:lateran4; comparative:knights-of-columbus; term:Lord’s Supper, Sacrament
+
+@@ term | Baptismal Regeneration † | comparative soteriology | 1 Peter 3:21 "not the putting away of the filth of the flesh"; 1 Corinthians 1:17 "not to baptize"
+S: The teaching that water baptism gives new birth or washes away sin.
+E: Salvation is by grace through faith. Cornelius received the Spirit before baptism. Baptism shows what has happened.
+V: Ephesians 2:8-9 "through faith"; Acts 10:44-48 "Holy Ghost fell"; Romans 4:5 "worketh not"; Luke 23:42-43 "To day"
+H: The idea appears early in church history and is held by several churches today.
+R: Verses joining baptism and remission speak to those repenting and believing; read them with the many verses that name faith alone.
+V: Acts 2:38 "Repent, and be baptized"; Mark 16:16 "believeth not shall be damned"
+M: "John 3:5 'born of water' must mean baptism." Jesus does not name baptism there; water may speak of natural birth or of cleansing by the word.
+U: Churches that hold it read these texts differently; we understand baptism to follow salvation.
+L: theology:144; lesson:74; term:Baptism, Regeneration, Remission of Sins
+
+@@ term | Infant Baptism † | comparative ecclesiology | Acts 8:36-37 "If thou believest"; Acts 2:41 "gladly received his word"
+S: The baptizing of babies.
+E: Every clear example of baptism in the New Testament follows hearing and believing. No command or example of baptizing an infant is given.
+V: Mark 16:16 "believeth and is baptized"; Acts 8:12 "when they believed"; Acts 18:8 "believed, and were baptized"
+H: It was practised by the third century, when Tertullian questioned it, and became general with state churches. Anabaptists and Baptists rejected it.
+R: Children were brought to Jesus for blessing, not baptism.
+V: Mark 10:13-16 "blessed them"
+M: "Household baptisms prove infants were included." The accounts speak of households that heard and believed.
+V: Acts 16:32-34 "believing in God with all his house"
+U: Many Protestant churches baptize infants of believers as a covenant sign.
+L: theology:144; event:anabaptist; term:Baptism, Circumcision
+
+@@ term | Sacrament † | comparative ecclesiology | Ephesians 2:8-9 "not of works"; 1 Corinthians 11:2 "ordinances"
+S: A religious rite held to convey grace.
+E: The Bible does not use the word. Baptism and the Lord's Supper picture the gospel; grace is received by faith.
+V: Romans 4:16 "of faith, that it might be by grace"; 1 Corinthians 1:14-17 "Christ sent me not to baptize"
+H: The Latin sacramentum meant a soldier's oath. The Roman Catholic Church counts seven sacraments; Trent defended that number.
+R: An ordinance is obeyed by the saved; it does not make a sinner saved.
+M: "Without sacraments there is no salvation." The dying thief was saved without them.
+V: Luke 23:43 "paradise"
+L: theology:143; event:trent; term:Ordinance, Grace
+
+@@ term | Purgatory † | comparative eschatology | Hebrews 1:3 "purged our sins"; Luke 23:43 "To day shalt thou be with me in paradise"
+S: The Roman Catholic teaching of a state where saved souls are purified after death before heaven.
+E: Christ purged our sins by Himself, and to be absent from the body is to be present with the Lord. There is no more offering for sin.
+V: 2 Corinthians 5:8 "present with the Lord"; Hebrews 10:14 "perfected for ever"; 1 John 1:7 "all sin"; Romans 8:1 "no condemnation"
+H: The idea developed over centuries and was defined at councils of Florence and Trent. Support is drawn from 2 Maccabees, outside the Hebrew canon.
+R: The fire of 1 Corinthians 3 tests works, not souls.
+V: 1 Corinthians 3:13-15 "every man's work"
+M: "Money or masses can shorten another's suffering." No one can redeem his brother.
+V: Psalms 49:7 "redeem his brother"
+L: theology:193; comparative:knights-of-columbus; term:Intermediate State, Indulgence, Apocrypha
+
+@@ term | Indulgence † | comparative | Acts 8:20 "Thy money perish with thee"; Ephesians 1:7 "forgiveness of sins"
+S: In Roman Catholic teaching, a remission of temporal punishment for sins already forgiven, granted by the church.
+E: Scripture gives forgiveness in Christ through grace; no church has a store of merit to distribute, and God's gift cannot be bought.
+V: 1 Peter 1:18-19 "not redeemed with corruptible things"; Ephesians 2:9 "lest any man should boast"; Isaiah 55:1 "without money"
+H: The sale of indulgences in Germany moved Luther to write his Ninety-five Theses in 1517.
+R: Forgiveness is complete for those in Christ; chastening is the Father's own work.
+V: Hebrews 10:17 "remember no more"
+M: "An indulgence forgives sin itself." Catholic teaching says it concerns punishment; Scripture knows neither a purchased nor a granted remission of this kind.
+L: event:luther; comparative:knights-of-columbus; term:Purgatory, Papacy
+
+@@ term | Papacy † | comparative ecclesiology | Matthew 16:18 "upon this rock"; 1 Peter 5:1-4 "also an elder"
+S: The office of the pope, claimed by the Roman Catholic Church to be Peter's successor and head of the church.
+E: Christ is the head of the church and the foundation. Peter called himself a fellow elder, was rebuked by Paul and did not rule the other apostles.
+V: Ephesians 5:23 "head of the church"; 1 Corinthians 3:11 "other foundation"; Galatians 2:11 "withstood him to the face"; Matthew 23:8-10 "call no man your father"
+H: The bishop of Rome's claims grew over centuries; Leo I in the fifth century pressed them strongly, and Vatican I defined papal infallibility in 1870.
+R: In Matthew 16 the rock is best understood of Christ or of Peter's confession of Him; 1 Peter 2 calls Christ the chief stone.
+V: 1 Peter 2:6-8 "chief corner stone"
+M: "Disputing the papacy means hating Catholics." Truth is spoken in love.
+V: Ephesians 4:15 "speaking the truth in love"
+L: theology:132; event:leo; event:vatican1; comparative:knights-of-columbus; term:Church, Apostle
+
+@@ term | Veneration of Mary † | comparative | Luke 1:46-48 "my Saviour"; 1 Timothy 2:5 "one mediator"
+S: The honouring of Mary with prayers and titles beyond what Scripture gives.
+E: Mary was blessed among women, believed God and obeyed. She called God her Saviour. Scripture gives no prayer to her; her own counsel was to do whatever Jesus says.
+V: Luke 1:28 "highly favoured"; John 2:5 "Whatsoever he saith unto you"; Luke 11:27-28 "blessed are they that hear"; Acts 1:14 "Mary the mother of Jesus"; Revelation 19:10 "worship God"
+H: Titles and doctrines grew over time: "mother of God" at Ephesus in 431, the immaculate conception defined in 1854 and the assumption in 1950.
+R: Honour her as a godly servant and worship God alone.
+M: "Not praying to Mary dishonours her." True honour follows her faith.
+M: "Mary had no other children." The Gospels speak of Jesus' brothers and sisters.
+V: Mark 6:3 "brother of James"
+L: comparative:knights-of-columbus; person:Mary; term:Mediator, Virgin Birth, Worship
+
+@@ term | Calvinism † | comparative soteriology | Ephesians 1:4-5 "chosen us"; John 3:16 "whosoever"
+S: The system of doctrine associated with John Calvin, especially on God's sovereignty in salvation.
+E: It stresses election and grace. Its "five points" are total depravity, unconditional election, limited atonement, irresistible grace and perseverance of the saints.
+V: Romans 9:15-16 "I will have mercy"; 1 John 2:2 "sins of the whole world"; Acts 7:51 "resist the Holy Ghost"; John 6:44 "draw him"
+H: The five points were set out in answer to the followers of Arminius at the Synod of Dort, 1618 to 1619.
+R: We affirm that salvation is all of grace and the believer secure, and also that Christ died for all and calls all to believe.
+V: 1 Timothy 2:6 "ransom for all"; Revelation 22:17 "whosoever will"
+M: "All who believe in eternal security are Calvinists." Many hold security without the other points.
+U: Sincere believers differ here; represent each side by its own words.
+L: theology:116; lesson:82,112,113; term:Election, Predestination, Arminianism
+
+@@ term | Arminianism † | comparative soteriology | 1 Timothy 2:4 "all men to be saved"; Hebrews 3:12-14 "hold the beginning"
+S: The system following Jacobus Arminius, stressing God's grace offered to all and man's free response.
+E: It holds that election is according to foreknowledge, that Christ died for all and that grace can be resisted; many Arminians hold that a believer may fall away.
+V: 1 Peter 1:2 "foreknowledge"; Hebrews 2:9 "every man"; Matthew 23:37 "ye would not"
+H: Arminius taught at Leiden; his followers issued their articles in 1610. John Wesley's preaching spread a form of it.
+R: We agree that the call is to all, but hold that the born again cannot be lost.
+V: John 10:28 "never perish"
+M: "Arminians teach salvation by works." They affirm grace through faith; the dispute is over its keeping.
+L: theology:116,121; event:wesley; term:Calvinism, Eternal Security, Election
+
+@@ term | Covenant Theology † | comparative interpretation | Romans 11:28-29 "without repentance"; Hebrews 8:8 "house of Israel"
+S: A system that reads Bible history as one covenant of grace and usually one people of God.
+E: It speaks of covenants of redemption, works and grace, and commonly sees the church as continuing Israel, with infant baptism as the covenant sign in many of its churches.
+V: Romans 9:4 "the covenants"; Jeremiah 31:36 "for ever"; Ephesians 2:15 "one new man"
+H: It was developed in the Reformed churches in the sixteenth and seventeenth centuries.
+R: We hold that God's covenants must be kept as He made them, with Israel and the church distinct.
+M: "Covenant theologians deny salvation by grace." They strongly affirm it.
+U: Baptists who hold forms of covenant theology baptize believers only.
+L: theology:226; term:Dispensationalism, Replacement Theology, Covenant
+
+@@ term | Dispensationalism † | comparative interpretation | Ephesians 3:2-6 "dispensation"; 2 Timothy 2:15 "rightly dividing"
+S: An approach that reads the Bible plainly, distinguishes God's administrations and keeps Israel and the church distinct.
+E: It takes prophecies to Israel as still to be fulfilled, expects Christ's coming before the tribulation and millennium, and teaches salvation by grace in every age.
+V: Romans 11:1-2 "cast away"; 1 Corinthians 10:32 "church of God"; Acts 1:6-7 "kingdom to Israel"
+H: John Nelson Darby gave it wide form in the 1800s, and the Scofield Reference Bible of 1909 spread it.
+R: Rightly dividing does not remove any Scripture; all is profitable.
+V: 2 Timothy 3:16 "All scripture"
+M: "Dispensationalism teaches two ways of salvation." It should not; salvation is by grace through faith.
+M: "Only Paul's letters are for today." Christ's words and all Scripture instruct us.
+U: There are classic, revised and progressive forms.
+L: theology:226; lesson:45,103; term:Dispensation, Rightly Dividing, Covenant Theology
+
+@@ term | Replacement Theology † | comparative covenants | Romans 11:1 "Hath God cast away his people"; Jeremiah 31:35-37 "seed of Israel"
+S: The teaching that the church has permanently replaced Israel in God's plan.
+E: Paul denies that God has cast away His people and warns Gentile believers against boasting over the branches.
+V: Romans 11:18-25 "Boast not against the branches"; Romans 11:29 "gifts and calling"; Zechariah 12:10 "look upon me whom they have pierced"
+H: Such views became common in the early church, and have at times been used to justify cruelty to Jews.
+R: Gentile believers share Israel's spiritual things without taking her national promises.
+V: Romans 15:27 "spiritual things"
+M: "Galatians 3:29 cancels Israel." Being Abraham's seed by faith does not erase the nation.
+U: Many who hold that the church fulfils Israel prefer to call it fulfilment theology and reject the word "replacement".
+L: theology:231,232; term:Israel, Church, Covenant Theology
+
+@@ term | Amillennialism † | comparative eschatology | Revelation 20:1-6 "thousand years"; Zechariah 14:9 "king over all the earth"
+S: The view that there will be no future earthly thousand-year reign.
+E: It understands the thousand years as the present age, with Satan restrained and Christ reigning from heaven, followed by one general resurrection and judgment.
+V: John 5:28-29 "hour is coming"; Ephesians 2:6 "sit together"
+H: Augustine's writing made it dominant for centuries; many Catholic and Reformed churches hold it.
+R: We understand Revelation 20 as a future reign after Christ's visible return, matching the prophets.
+V: Revelation 19:11-16 "faithful and true"; Isaiah 2:4 "neither shall they learn war"
+M: "Amillennialists do not believe Christ will return." They do.
+L: theology:211; term:Millennium, Premillennialism, Postmillennialism
+
+@@ term | Postmillennialism † | comparative eschatology | Matthew 13:30 "both grow together"; 2 Timothy 3:13 "wax worse"
+S: The view that Christ will return after a long golden age brought by the gospel.
+E: It expects the world to be largely won before His coming. Its holders point to the growth parables and the great commission.
+V: Matthew 13:31-33 "mustard seed"; Matthew 28:19 "all nations"; Matthew 24:37 "days of Noe"
+H: It was popular among many in the eighteenth and nineteenth centuries; the world wars weakened it.
+R: We understand Scripture to foretell increasing evil and Christ's coming to set up the kingdom.
+V: Luke 18:8 "find faith on the earth"
+M: "Those who expect Christ first have no care for the world." Believers are to do good while they wait.
+V: Luke 19:13 "Occupy till I come"
+L: theology:211; term:Millennium, Premillennialism, Amillennialism
+
+@@ term | Premillennialism † | comparative eschatology | Revelation 20:4 "lived and reigned with Christ"; Acts 3:19-21 "times of refreshing"
+S: The view that Christ returns before the thousand years and reigns on earth.
+E: It reads Revelation 19 and 20 in order: His coming, the binding of Satan, the reign, the last revolt and the final judgment.
+V: Zechariah 14:4-9 "his feet shall stand"; Matthew 19:28 "twelve thrones"; 1 Corinthians 15:23-25 "till he hath put all enemies"
+H: Several early writers, such as Papias, Justin Martyr and Irenaeus, expected an earthly reign.
+V: Revelation 5:10 "reign on the earth"
+R: It fits a plain reading of the promises to Israel.
+M: "Premillennialism and pretribulationism are the same." One concerns the coming before the kingdom; the other, the rapture before the tribulation.
+L: theology:211; prophecy:millennium; term:Millennium, Rapture, Dispensationalism
+
+@@ term | Preterism † | comparative interpretation eschatology | Matthew 24:34 "This generation"; Acts 1:11 "in like manner"
+S: A view that many or all end-time prophecies were fulfilled in the first century.
+E: Partial preterists see much fulfilled in the fall of Jerusalem in AD 70 and still await Christ's return; full preterists deny a future coming and resurrection.
+V: Luke 21:20-24 "compassed with armies"; 2 Timothy 2:17-18 "resurrection is past"; 1 Corinthians 15:52 "trumpet shall sound"
+H: A Jesuit, Luis de Alcazar, gave it early systematic form in the early 1600s.
+R: Some words of Jesus did speak of AD 70; His visible return, the resurrection and the judgment are still ahead.
+M: "Christ returned spiritually in AD 70." The angels said He would come as He was seen to go.
+L: theology:197; event:temple70; term:Futurism, Historicism, Second Coming
+
+@@ term | Historicism † | comparative interpretation eschatology | Revelation 1:19 "things which shall be hereafter"; Daniel 2:44 "set up a kingdom"
+S: The view that Revelation unfolds across the whole of church history.
+E: Its holders match seals, trumpets and vials with events from the apostles to the present, often seeing the papacy in the beast.
+V: Revelation 4:1 "must be hereafter"
+H: Many Reformers held it. Date calculations within it, such as William Miller's for 1844, failed.
+V: Daniel 8:14 "two thousand and three hundred days"
+R: We understand Revelation 4 onward chiefly as future.
+M: "Current news always identifies the next trumpet." Such matching has had to be redrawn again and again.
+L: theology:191; event:miller; event:disappointment; term:Futurism, Preterism
+
+@@ term | Futurism † | comparative interpretation eschatology | Revelation 1:19 "which shall be hereafter"; Daniel 9:27 "one week"
+S: The view that most of Revelation from chapter 4 and Daniel's seventieth week are still to come.
+E: It reads the judgments, the beast and the kingdom as future events, while applying the letters and lessons to every age.
+V: Revelation 4:1 "Come up hither"; Matthew 24:29-30 "after the tribulation"; 2 Thessalonians 2:8 "brightness of his coming"
+H: Early writers expected a future Antichrist; Francisco Ribera restated a futurist reading in the late 1500s, and dispensational teachers developed it further.
+R: It agrees with a plain reading and keeps a future for Israel.
+M: "Futurism means Revelation had nothing to say to its first readers." It comforted and warned them too.
+V: Revelation 1:3 "the time is at hand"
+L: theology:191; prophecy:tribulation; term:Preterism, Historicism, Dispensationalism
+
+@@ term | Cessationism † | comparative pneumatology | 1 Corinthians 13:8-10 "they shall cease"; Hebrews 2:3-4 "bearing them witness"
+S: The view that the sign gifts, such as tongues and miraculous healing by a gifted person, ended with the apostolic age.
+E: Signs confirmed the apostles' message while the New Testament was being given. God still answers prayer and may heal.
+V: 2 Corinthians 12:12 "signs of an apostle"; Ephesians 2:20 "foundation"; 2 Timothy 4:20 "left at Miletum sick"
+H: Many Reformers and Baptists have held it.
+R: It distinguishes what God did at the founding of the church from what He commands all churches.
+M: "Cessationists deny God's power." They deny that the sign gifts continue as gifts, not that God works.
+U: The meaning of "that which is perfect" in 1 Corinthians 13 is debated: the completed Scripture, or Christ's coming.
+L: theology:63; comparative:pentecostal-charismatic; term:Continuationism, Tongues, Spiritual Gifts
+
+@@ term | Continuationism † | comparative pneumatology | 1 Corinthians 14:39 "forbid not to speak with tongues"; 1 Corinthians 13:10 "that which is perfect"
+S: The view that all the spiritual gifts continue until Christ returns.
+E: Its holders argue that the perfect state has not yet come and that no verse plainly ends the gifts.
+V: 1 Corinthians 1:7 "come behind in no gift"; Acts 2:39 "afar off"; 1 Corinthians 12:7-10 "gifts of healing"
+H: Pentecostal and charismatic movements of the twentieth century made it widespread.
+R: Claims must be tested by Scripture, including the rules of 1 Corinthians 14.
+V: 1 Corinthians 14:33 "not the author of confusion"
+M: "Experience settles the question." Scripture judges experience.
+L: theology:63; event:azusa; event:charismatic; comparative:pentecostal-charismatic; term:Cessationism, Tongues
+
+@@ term | Ecumenism † | comparative ecclesiology | John 17:21 "that they all may be one"; 2 John 1:9-11 "receive him not"
+S: The movement to unite churches and denominations.
+E: Christ prayed for the unity of His own, grounded in the truth. Scripture also commands separation from false teaching.
+V: John 17:17 "thy word is truth"; Ephesians 4:3-6 "unity of the Spirit"; Amos 3:3 "except they be agreed"; Romans 16:17 "avoid them"
+H: The World Council of Churches was formed in 1948.
+R: True unity is in the Spirit and the faith; organisational union at the cost of the gospel is not unity.
+M: "Separation from error means no love for other believers." Both love and truth are commanded.
+U: Churches differ on how far to cooperate in good works and witness.
+L: theology:252; term:Separation, Fellowship, Syncretism
+
+@@ term | Syncretism † | comparative | 2 Kings 17:33 "feared the LORD, and served their own gods"; 1 Corinthians 10:21 "cup of devils"
+S: Blending the worship of the true God with other religions.
+E: Israel tried to serve the LORD and Baal. Elijah demanded a choice. No one can serve two masters.
+V: 1 Kings 18:21 "halt ye between two opinions"; Zephaniah 1:5 "swear by Malcham"; Matthew 6:24 "two masters"; 2 Corinthians 6:16 "temple of God with idols"
+H: It was common in the Roman world to add new gods to old ones; believers were hated for refusing.
+R: The exclusive claim of Christ stands in every culture.
+V: John 14:6 "I am the way"
+M: "Using any local custom is syncretism." Customs that carry no false worship may be used.
+L: term:Idolatry, Religious Pluralism, Separation
+
+@@ term | Prosperity Gospel † | comparative | 1 Timothy 6:5-10 "gain is godliness"; Luke 12:15 "abundance of the things"
+S: The teaching that faith and giving guarantee health and wealth.
+E: God cares for needs, but the apostles knew want, sickness and persecution. Christ warned against covetousness.
+V: Philippians 4:12 "suffer need"; 2 Timothy 3:12 "suffer persecution"; Matthew 6:19-21 "treasures upon earth"; 2 Corinthians 12:9-10 "infirmities"
+H: It grew in the twentieth century through healing revivals and religious broadcasting.
+R: Material blessings promised to Israel for obedience under the law are not promises of riches to the church.
+V: Deuteronomy 28:1-2 "all these blessings"
+M: "Poverty or sickness shows weak faith." Paul left a companion sick and had a thorn himself.
+L: theology:246; term:Contentment, Stewardship, Faith
+
+@@ term | Lordship Salvation † | comparative soteriology | Acts 16:31 "Believe on the Lord Jesus Christ"; Luke 14:33 "forsaketh not all"
+S: The name given to the view that saving faith includes submission to Christ's rule.
+E: Its holders stress that true faith obeys; others answer that making surrender a condition adds works to grace. Both sides claim salvation by grace.
+V: Ephesians 2:8-10 "not of works"; James 2:17 "faith"; Romans 4:5 "worketh not"; John 8:31 "continue in my word"
+H: The name came from a controversy among American evangelicals in the late twentieth century.
+R: Distinguish the free gift received by faith from the cost of discipleship that follows.
+M: "Rejecting it means obedience does not matter." Obedience is the expected fruit.
+U: The difference is often one of definition; let each side state its own view.
+L: theology:105,256; term:Faith, Discipleship, Repentance
+
+@@ term | Religious Pluralism † | comparative | John 14:6 "no man cometh unto the Father, but by me"; Acts 4:12 "none other name"
+S: The view that many religions are equally true ways to God.
+E: Scripture declares one God, one mediator and one name by which we must be saved. Christians may live peaceably among other faiths while holding this.
+V: 1 Timothy 2:5 "one God, and one mediator"; Acts 17:22-31 "unknown God"; Romans 12:18 "live peaceably"
+H: Paul preached among many religions in Athens with courtesy and without compromise.
+V: Acts 17:30 "commandeth all men"
+R: The offer is universal, the way is one.
+M: "Claiming one way is hatred." A physician who names the one cure is not unkind.
+L: theology:274; lesson:49; term:Syncretism, Salvation
+
+@@ term | Atheism † | comparative | Psalms 14:1 "no God"; Romans 1:19-20 "without excuse"
+S: The denial or lack of belief in God.
+E: Scripture does not argue with it at length; it points to creation and conscience and calls the denial foolish.
+V: Psalms 19:1 "declare the glory of God"; Romans 2:15 "conscience"; Hebrews 11:6 "must believe that he is"
+W: G112 | Ephesians 2:12 | without God | Godless.
+H: In the Roman empire Christians were themselves called atheists for refusing the gods.
+R: Answer with meekness and the gospel.
+V: 1 Peter 3:15 "meekness and fear"
+M: "Atheists cannot do good things." They have conscience; the issue is standing before God.
+L: theology:277; comparative:atheism-agnosticism; term:Agnosticism, Secular Humanism
+
+@@ term | Agnosticism † | comparative | Acts 17:23 "TO THE UNKNOWN GOD"; John 17:3 "that they might know thee"
+S: The view that it cannot be known whether God exists.
+E: God has made Himself known in creation, in Scripture and above all in His Son, so that He may be known.
+V: Romans 1:19 "manifest in them"; John 1:18 "he hath declared him"; 1 John 5:20 "we may know him"; John 7:17 "If any man will do his will"
+H: T. H. Huxley coined the word in 1869.
+R: Point the doubter to Christ and the evidence of His resurrection.
+V: Acts 17:31 "raised him from the dead"
+M: "Not knowing is the only humble position." It is humble to listen when God has spoken.
+L: theology:277; comparative:atheism-agnosticism; term:Atheism, Revelation
+
+@@ term | Secular Humanism † | comparative | Romans 1:25 "served the creature more than the Creator"; Colossians 2:8 "tradition of men"
+S: A view of life that puts man at the centre and leaves God out.
+E: It trusts human reason to decide right and wrong. Scripture teaches that the fear of the LORD is the beginning of wisdom and that man needs a Saviour.
+V: Proverbs 14:12 "seemeth right"; Jeremiah 10:23 "not in man that walketh"; 1 Corinthians 1:20-21 "wisdom of this world"
+H: "Humanism" in the Renaissance often meant the study of classical learning by Christians; secular humanism is a modern statement of life without God.
+R: Human dignity rests on God's image.
+V: Genesis 1:27 "image"
+M: "Christians are against human good." Love of neighbour is commanded.
+L: theology:277; comparative:atheism-agnosticism; term:Atheism, Image of God
+
+@@ term | Evolution † | comparative anthropology | Genesis 1:24-27 "after his kind"; 1 Corinthians 15:39 "All flesh is not the same flesh"
+S: The theory that living things descended from common ancestors through natural change.
+E: Genesis says God made living things after their kinds and made man in His image from the dust. Small changes within kinds are observed; the Bible does not teach that man came from animals.
+V: Genesis 2:7 "dust of the ground"; Matthew 19:4 "made them male and female"; Romans 5:12 "death by sin"
+H: Charles Darwin published On the Origin of Species in 1859.
+R: The fall and redemption rest on a real first man.
+V: 1 Corinthians 15:45 "first man Adam"
+M: "Faith must reject all science." Believers study God's works; they test theories.
+U: Some Christians accept common descent under God's direction, and others hold to an old earth without it. This app teaches direct creation.
+L: theology:277; lesson:3; event:creation; term:Creation, Man

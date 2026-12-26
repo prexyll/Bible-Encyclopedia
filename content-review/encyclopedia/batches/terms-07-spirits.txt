@@ -1,0 +1,350 @@
+@@ term | Angel | angelology | Hebrews 1:14 "ministering spirits"; Psalms 103:20 "Bless the LORD, ye his angels"
+S: A created spirit being who serves God; the word means messenger.
+E: Angels were created, are very many, excel in strength and do God's commandments. They announced Christ's birth and resurrection, ministered to Him and serve those who shall be heirs of salvation. They are not to be worshipped.
+V: Colossians 1:16 "all things created"; Daniel 7:10 "thousand thousands"; Luke 2:9-14 "multitude of the heavenly host"; Matthew 4:11 "angels came and ministered"; Revelation 22:8-9 "See thou do it not"; 2 Peter 2:4 "angels that sinned"
+W: H4397 | Genesis 16:7 | angel | A messenger.
+W: G32 | Hebrews 1:4 | angels | A messenger; used of angels and sometimes of men.
+H: Jewish writings between the Testaments developed many names and ranks of angels that the Bible does not give. The Sadducees denied angels.
+V: Acts 23:8 "neither angel, nor spirit"
+R: Angels appear often at turning points: the giving of the law, the birth and resurrection of Christ and the events of Revelation.
+V: Acts 7:53 "disposition of angels"
+M: "People become angels when they die." Angels are a separate creation.
+V: Hebrews 12:22-23 "spirits of just men"
+M: "Every believer has one named guardian angel who receives prayer." Angels care for God's people, but prayer is to God alone.
+V: Matthew 18:10 "their angels"; Colossians 2:18 "worshipping of angels"
+L: theology:158,159,160; lesson:94; term:Archangel, Cherubims, Seraphims, Angel of the LORD
+
+@@ term | Archangel | angelology | Jude 1:9 "Michael the archangel"; 1 Thessalonians 4:16 "voice of the archangel"
+S: A chief angel; the only one the King James Bible calls by this title is Michael.
+E: Michael contended with the devil about the body of Moses, stands for Daniel's people and fights against the dragon. The voice of the archangel will be heard at Christ's coming for His own.
+V: Daniel 10:13 "Michael, one of the chief princes"; Daniel 12:1 "the great prince"; Revelation 12:7 "Michael and his angels"
+W: G743 | Jude 1:9 | archangel | A chief angel.
+H: Jewish books such as Enoch name several archangels; the Bible names Michael with this title and names Gabriel as an angel sent with messages.
+V: Daniel 8:16 "Gabriel"; Luke 1:19 "I am Gabriel"
+R: Michael's special charge in Daniel is Israel.
+M: "Jesus is Michael the archangel." Michael would not bring a railing accusation but said, The Lord rebuke thee; the Son is worshipped by all the angels.
+V: Hebrews 1:5-6 "let all the angels of God worship him"
+L: theology:163,164; person:Michael; comparative:jehovahs-witnesses; term:Angel, Deity of Christ
+
+@@ term | Cherubims | angelology | Genesis 3:24 "Cherubims, and a flaming sword"; Ezekiel 10:20 "cherubims"
+S: Heavenly beings associated with God's throne and holiness.
+E: They guarded the way to the tree of life. Golden figures of them overshadowed the mercy seat, and Ezekiel saw them bearing the glory of God.
+V: Exodus 25:18-20 "two cherubims of gold"; 1 Samuel 4:4 "dwelleth between the cherubims"; Ezekiel 10:1-4 "glory of the LORD"; Hebrews 9:5 "cherubims of glory"
+W: H3742 | Genesis 3:24 | Cherubims | Cherubs; the Hebrew word cherub with its plural.
+H: Winged guardian figures are found in the art of neighbouring peoples. The Bible's cherubim are servants of the one God, and Israel was not to worship any image of them.
+R: Their figures in the tabernacle belonged to Israel's worship.
+M: "Cherubs are chubby baby angels." The Bible shows mighty and awe-inspiring beings.
+V: Ezekiel 1:5-10 "four faces"
+L: theology:162; place:Eden; term:Seraphims, Living Creatures, Mercy Seat
+
+@@ term | Seraphims | angelology | Isaiah 6:2-3 "seraphims"; Isaiah 6:6-7 "live coal"
+S: Six-winged beings Isaiah saw above God's throne, crying "Holy, holy, holy".
+E: With two wings they covered their faces, with two their feet and with two they flew. One brought a coal from the altar to cleanse Isaiah's lips. This chapter is the only place they are named.
+V: Isaiah 6:5 "unclean lips"
+W: H8314 | Isaiah 6:2 | seraphims | "Burning ones"; the same word is used of the fiery serpents.
+H: Isaiah saw this vision in the year that king Uzziah died.
+V: Isaiah 6:1 "king Uzziah died"
+R: The vision's lesson for all ages is God's holiness and the need of cleansing before service.
+M: "We know the full order of angel ranks." The Bible does not rank seraphim above or below cherubim.
+L: theology:162; term:Cherubims, Holiness, Living Creatures
+
+@@ term | Living Creatures | angelology | Ezekiel 1:5 "four living creatures"; Revelation 4:6-9 "four beasts"
+S: The beings around God's throne seen by Ezekiel and, as "four beasts", by John.
+E: Ezekiel saw four living creatures with four faces, and later knew them to be cherubims. John saw four beasts, full of eyes, who rest not day and night praising God.
+V: Ezekiel 10:15 "living creature"; Ezekiel 10:20 "knew that they were the cherubims"; Revelation 5:8-9 "sung a new song"
+W: H2416 | Ezekiel 1:5 | living | A living thing.
+W: G2226 | Revelation 4:6 | beasts | A living being, a living creature.
+H: The faces of man, lion, ox and eagle were later used in Christian art as symbols of the four Gospels; the Bible makes no such link.
+R: "Beasts" in Revelation 4 is a different word from the word for the beast of Revelation 13.
+V: Revelation 13:1 "a beast rise up out of the sea"
+M: "These beasts are evil monsters." They worship God continually.
+L: theology:162; term:Cherubims, Seraphims
+
+@@ term | Angel of the LORD | angelology christology | Genesis 16:7-13 "angel of the LORD"; Exodus 3:2-6 "I am the God"
+S: A special messenger in the Old Testament who speaks as God and is at times identified with Him.
+E: He appeared to Hagar, Abraham, Moses, Gideon and Manoah's family. In several passages He speaks as the LORD Himself and receives the honour due to God. Many Bible teachers understand these as appearances of the Son before His birth.
+V: Genesis 22:11-18 "By myself have I sworn"; Judges 6:11-24 "Gideon"; Judges 13:18-22 "seen God"; Zechariah 1:12 "angel of the LORD"
+W: H4397 | Genesis 16:7 | angel | A messenger.
+H: In the ancient world a messenger could speak in the first person for his master, which some offer as an explanation of the wording.
+R: Note that in the New Testament "an angel of the Lord" announces the birth of Christ, and there is a created angel, not Christ.
+V: Matthew 1:20 "angel of the Lord"; Luke 2:9 "angel of the Lord"
+M: "Every angel in the Old Testament is Christ." Only certain appearances carry divine titles.
+U: The identification with the pre-incarnate Christ is an interpretation; the text does not state it in so many words.
+L: theology:159; term:Angel, Deity of Christ, The Word (Logos)
+
+@@ term | Host of Heaven | angelology | 1 Kings 22:19 "host of heaven"; Deuteronomy 4:19 "host of heaven"
+S: An army of heaven: sometimes God's angels, sometimes the sun, moon and stars.
+E: Micaiah saw all the host of heaven standing by God's throne. Elsewhere the phrase means the stars, which Israel was forbidden to worship. God is called the LORD of hosts.
+V: Nehemiah 9:6 "host of heaven worshippeth thee"; Psalms 148:2-3 "all his hosts"; 2 Kings 21:3 "worshipped all the host of heaven"; Luke 2:13 "heavenly host"
+W: H6635 | 1 Kings 22:19 | host | An army; a great organised number.
+H: Star worship was common in Assyria and Babylon and entered Judah under Manasseh.
+V: Jeremiah 19:13 "incense unto all the host of heaven"
+R: Decide from the passage whether angels or heavenly bodies are meant.
+M: "Astrology is harmless." Looking to the stars for guidance is condemned.
+V: Isaiah 47:13-14 "astrologers"
+L: theology:160; term:Angel, Idolatry, Divination
+
+@@ term | Principalities and Powers | angelology satanology | Ephesians 6:12 "principalities, against powers"; Colossians 2:15 "spoiled principalities and powers"
+S: Ranks of authority among spirit beings, both holy and evil.
+E: All were created by and for Christ. Some are hostile; He triumphed over them at the cross. God shows His wisdom to them through the church.
+V: Colossians 1:16 "principalities, or powers"; Ephesians 3:10 "manifold wisdom of God"; Ephesians 1:21 "Far above all principality"; Romans 8:38 "nor principalities, nor powers"
+W: G746 | Ephesians 6:12 | principalities | A first place; rule.
+W: G1849 | Ephesians 6:12 | powers | Authority.
+H: The same words are used of human rulers, as in Titus 3:1.
+V: Titus 3:1 "subject to principalities and powers"
+R: The believer's struggle is spiritual, and he stands in Christ's victory.
+M: "Believers must learn the names of territorial spirits and command them." Scripture tells us to stand, pray and use God's armour.
+V: Ephesians 6:13-18 "whole armour of God"
+L: theology:187; lesson:100; term:Spiritual Warfare, Armour of God
+
+@@ term | Watchers | angelology | Daniel 4:13 "a watcher and an holy one"; Daniel 4:17 "decree of the watchers"
+S: Heavenly beings mentioned in Nebuchadnezzar's dream as announcing God's decree.
+E: The king saw a watcher and holy one come down from heaven. The decree was to show that the most High rules in the kingdom of men.
+V: Daniel 4:23 "a watcher and an holy one"
+W: H5894 | Daniel 4:13 | watcher | A wakeful one, a watcher.
+H: Later Jewish writings, especially 1 Enoch, use "Watchers" for fallen angels. Daniel's watchers are holy.
+R: Daniel 4 is a message to a Gentile king about God's rule over nations.
+V: Daniel 4:25 "till thou know"
+M: "The Bible gives the Enoch story of the Watchers." That story is in a book outside the Bible.
+L: term:Angel, Sovereignty
+
+@@ term | Satan | satanology | Job 1:6-7 "Satan came also"; Revelation 12:9 "called the Devil, and Satan"
+S: The adversary: the chief fallen spirit who opposes God and accuses and deceives people.
+E: He is a real person, not merely an idea of evil. He tempted Eve and Christ, accuses the brethren, blinds minds and seeks whom he may devour. He is limited by God, was defeated at the cross and will be cast into the lake of fire.
+V: Matthew 4:10 "Get thee hence, Satan"; 2 Corinthians 4:4 "blinded the minds"; 1 Peter 5:8 "roaring lion"; Hebrews 2:14 "destroy him that had the power of death"; Revelation 20:10 "cast into the lake of fire"; 2 Corinthians 11:14 "angel of light"
+W: H7854 | Job 1:6 | Satan | An adversary.
+W: G4567 | Revelation 12:9 | Satan | The adversary, from the Hebrew.
+W: G1228 | Revelation 12:9 | Devil | A slanderer, a false accuser.
+H: Many religions picture two equal powers of good and evil. Scripture does not: Satan is a creature under God.
+V: Job 2:6 "save his life"
+R: He is bound during the thousand years and released for a little while before the final judgment.
+V: Revelation 20:1-3 "bound him a thousand years"; Revelation 20:7 "loosed out of his prison"
+M: "Satan is as powerful as God." Greater is He that is in you.
+V: 1 John 4:4 "greater is he"
+M: "Satan rules hell." The lake of fire is his punishment.
+L: theology:170,171,174,180; lesson:108,100; comparative:seventh-day-adventist; term:Lucifer, Serpent, Dragon, Spiritual Warfare
+
+@@ term | Lucifer | satanology | Isaiah 14:12-15 "O Lucifer, son of the morning"; Ezekiel 28:14-15 "anointed cherub"
+S: "Day star", a name in Isaiah 14 that many understand to speak of Satan's fall behind the king of Babylon.
+E: The chapter is a taunt against the king of Babylon. Its language of one who said "I will ascend into heaven" reaches beyond a man, and many teachers see Satan's pride pictured there and in Ezekiel 28.
+V: Isaiah 14:4 "king of Babylon"; Isaiah 14:13-14 "I will be like the most High"; Ezekiel 28:12 "king of Tyrus"
+W: H1966 | Isaiah 14:12 | Lucifer | Shining one, the morning star.
+H: "Lucifer" is a Latin word for the morning star, taken into English from the Latin Bible.
+R: Read the passage first about the king it names, then consider what it shows of the spirit behind such pride.
+M: "Lucifer is plainly stated to be Satan's name before he fell." The link is an inference, though an old and reasonable one.
+V: Luke 10:18 "Satan as lightning fall"
+U: Some hold that Isaiah 14 speaks only of the human king.
+L: theology:172,173; term:Satan, Pride
+
+@@ term | Serpent | satanology | Genesis 3:1-5 "serpent was more subtil"; Revelation 12:9 "that old serpent"
+S: The creature used in Eden, and a name for Satan.
+E: The serpent questioned God's word and denied His warning. God cursed it and promised that the woman's seed would bruise its head. Revelation identifies that old serpent as the Devil and Satan.
+V: Genesis 3:14-15 "bruise thy head"; 2 Corinthians 11:3 "serpent beguiled Eve"; Romans 16:20 "bruise Satan"; Numbers 21:8-9 "serpent of brass"; John 3:14 "Moses lifted up the serpent"
+W: H5175 | Genesis 3:1 | serpent | A snake.
+W: G3789 | Revelation 12:9 | serpent | A snake.
+H: Serpents were worshipped in several ancient lands. Israel burned incense to Moses' brazen serpent until Hezekiah broke it.
+V: 2 Kings 18:4 "brasen serpent"
+R: The first promise of the Redeemer was given in judging the serpent.
+M: "The serpent in Eden is only a symbol in a fable." The New Testament treats the event as real.
+L: theology:176; prophecy:seed; event:fall; term:Satan, Fall of Man, Dragon
+
+@@ term | Dragon | satanology eschatology | Revelation 12:3-9 "great red dragon"; Revelation 20:2 "the dragon"
+S: A picture of Satan in Revelation; in the Old Testament also a great sea or desert creature.
+E: John sees a great red dragon who seeks to devour the man child, is cast out of heaven and persecutes the woman. He gives power to the beast and is bound for a thousand years.
+V: Revelation 12:13 "persecuted the woman"; Revelation 13:2 "dragon gave him his power"; Revelation 16:13 "mouth of the dragon"; Isaiah 27:1 "slay the dragon"; Ezekiel 29:3 "great dragon that lieth"
+W: G1404 | Revelation 12:3 | dragon | A great serpent.
+W: H8577 | Isaiah 27:1 | dragon | A sea or land monster; also used of jackals in places.
+H: Ancient peoples told of sea monsters opposing their gods. The prophets use such pictures for proud kingdoms that the LORD overthrows.
+R: In Revelation the woman who bears the man child pictures Israel, from whom Christ came.
+V: Revelation 12:5 "rod of iron"
+M: "Every dragon in the Old Testament is Satan." Often an animal or a nation is meant.
+L: theology:177; prophecy:dragon; term:Satan, Serpent, Antichrist
+
+@@ term | Accuser | satanology | Revelation 12:10 "accuser of our brethren"; Zechariah 3:1-2 "to resist him"
+S: A title of Satan as the one who brings charges against God's people.
+E: He charged Job with serving God only for gain and stood to resist Joshua the high priest. No charge can stand against God's elect, for Christ intercedes.
+V: Job 1:9-11 "fear God for nought"; Romans 8:33-34 "maketh intercession"; 1 John 2:1 "advocate with the Father"
+W: G2725 | Revelation 12:10 | accuser | One who brings an accusation.
+H: In a court the accuser stood opposite the defender.
+R: His accusing access to heaven ends when he is cast out, as Revelation 12 foretells.
+M: "When my conscience accuses me, God has rejected me." Confess sin and rest in Christ's advocacy.
+V: 1 John 3:20 "greater than our heart"
+L: theology:177; term:Satan, Intercession, Guilt
+
+@@ term | Tempter | satanology | Matthew 4:3 "when the tempter came"; 1 Thessalonians 3:5 "lest by some means the tempter"
+S: A title of Satan as the one who entices to sin.
+E: He came to Christ in the wilderness and was answered with Scripture. Paul feared lest the tempter had troubled new believers.
+V: Matthew 4:4 "It is written"; 1 Corinthians 7:5 "Satan tempt you not"; James 4:7 "Resist the devil"
+W: G3985 | Matthew 4:3 | tempter | To try or tempt; here "the one tempting".
+H: His method in Eden and in the wilderness was to question what God had said.
+V: Genesis 3:1 "hath God said"; Matthew 4:6 "If thou be the Son of God"
+R: Resist him by submission to God and by the word.
+M: "The devil made me do it." Each one is drawn away of his own lust.
+V: James 1:14 "his own lust"
+L: theology:178,188; term:Temptation, Satan
+
+@@ term | God of this World | satanology | 2 Corinthians 4:4 "god of this world"; John 12:31 "prince of this world"
+S: A title of Satan as the ruler of the present evil system that opposes God.
+E: He blinds the minds of unbelievers lest the gospel should shine to them. Jesus called him the prince of this world and said he was to be cast out. The whole world lies in wickedness.
+V: John 14:30 "prince of this world cometh"; John 16:11 "is judged"; 1 John 5:19 "lieth in wickedness"; Galatians 1:4 "present evil world"
+W: G2316 | 2 Corinthians 4:4 | god | A god; here one who is served as god.
+W: G165 | 2 Corinthians 4:4 | world | An age.
+H: The word translated "world" here means the age, the present order of things.
+R: The earth and its fulness still belong to the Lord.
+V: Psalms 24:1 "The earth is the LORD'S"
+M: "Satan owns creation." He is a usurper whose time is limited.
+L: theology:179; term:Satan, Prince of the Power of the Air
+
+@@ term | Prince of the Power of the Air | satanology | Ephesians 2:2 "prince of the power of the air"; Ephesians 6:12 "high places"
+S: A title of Satan as ruler of evil spiritual authority that works in the disobedient.
+E: Paul says believers once walked according to him. God made them alive and seated them with Christ, above that realm.
+V: Ephesians 2:4-6 "sit together in heavenly places"; Colossians 1:13 "power of darkness"
+W: G758 | Ephesians 2:2 | prince | A ruler.
+W: G109 | Ephesians 2:2 | air | The air.
+H: Ancient writers spoke of spirits dwelling in the air between earth and the heavens.
+R: The present activity of evil spirits continues until Christ's judgment of them.
+M: "He controls the weather and every event." God rules; Job shows Satan could act only as permitted.
+L: theology:179,187; term:God of this World, Principalities and Powers
+
+@@ term | Demon / Devil | demonology | James 2:19 "the devils also believe"; Mark 5:8-9 "unclean spirit"
+S: An evil spirit under Satan; the King James Bible says "devil" where many speak of demons.
+E: Demons are real spirit beings. They know who Christ is and tremble, can afflict and possess people, and teach false doctrine. Christ cast them out with a word.
+V: Matthew 8:28-32 "possessed with devils"; Mark 1:24 "I know thee who thou art"; Matthew 25:41 "the devil and his angels"; 1 Corinthians 10:20 "sacrifice to devils"; 1 Timothy 4:1 "doctrines of devils"
+W: G1140 | James 2:19 | devils | A demon, an evil spirit.
+W: G1228 | Revelation 12:9 | Devil | A slanderer; the devil, Satan.
+W: H7700 | Deuteronomy 32:17 | devils | A demon.
+H: Greeks used "demon" for lesser divine beings, good or bad. In the New Testament they are always evil.
+R: The great outbreak of demon activity in the Gospels met the presence of the King, whose power over them showed His kingdom.
+V: Matthew 12:28 "kingdom of God is come unto you"
+M: "Demons are only old names for illness." The Gospels distinguish healing the sick from casting out devils.
+V: Matthew 10:8 "cast out devils"
+M: "A demon is behind every problem." Sin, weakness and ordinary causes are real.
+L: theology:181,182,183,189; lesson:109; term:Unclean Spirit, Possessed with Devils, Satan
+
+@@ term | Unclean Spirit | demonology | Mark 1:23-27 "unclean spirit"; Matthew 12:43-45 "unclean spirit is gone out"
+S: A name for a demon that stresses its moral filthiness.
+E: Unclean spirits cried out before Christ and obeyed Him. He gave His apostles power over them.
+V: Mark 3:11 "unclean spirits, when they saw him"; Mark 6:7 "power over unclean spirits"; Revelation 16:13-14 "unclean spirits like frogs"
+W: G169 | Mark 1:23 | unclean | Impure.
+H: "Clean" and "unclean" were basic divisions of Israel's life; an unclean spirit is opposed to all that is holy.
+R: The empty house of Matthew 12 was a warning to that generation, which was rid of much evil yet rejected its King.
+V: Matthew 12:45 "wicked generation"
+M: "Cleaning up one's life is enough protection." An empty life needs the Spirit of God.
+L: theology:181; term:Demon / Devil, Reformation
+
+@@ term | Possessed with Devils | demonology | Matthew 8:16 "possessed with devils"; Luke 8:27-36 "devils"
+S: The condition of being controlled by an evil spirit.
+E: The Gospels tell of people made violent, mute or tormented, and of their deliverance by Christ, clothed and in their right mind. A believer is indwelt by the Holy Spirit and belongs to God.
+V: Matthew 9:32-33 "dumb man possessed"; Mark 5:15 "in his right mind"; 1 John 4:4 "greater is he"; 1 Corinthians 6:19-20 "not your own"
+W: G1139 | Matthew 8:16 | possessed | To be under the power of a demon.
+H: Ancient exorcists used charms and long formulas. Jesus simply commanded.
+V: Acts 19:13-16 "vagabond Jews, exorcists"
+R: Affliction by Satan, as of Job or Paul, is not the same as possession.
+V: 2 Corinthians 12:7 "messenger of Satan"
+M: "A true believer can be possessed." Scripture gives no example, and the Spirit dwells in him; he can still be tempted and harassed.
+U: Some teach that believers may be "demonised" in part.
+L: theology:183,189; term:Casting out Devils, Demon / Devil
+
+@@ term | Casting out Devils | demonology | Mark 16:17 "cast out devils"; Luke 10:17-20 "names are written in heaven"
+S: Expelling evil spirits, which Christ did by His own authority and His apostles in His name.
+E: Jesus cast out spirits with His word. The seventy rejoiced that devils were subject to them, but He told them to rejoice rather in salvation.
+V: Mark 1:34 "cast out many devils"; Acts 16:16-18 "come out of her"; Matthew 7:22-23 "never knew you"; Acts 8:7 "unclean spirits"
+W: G1544 | Mark 1:34 | cast | To throw out.
+H: Jesus was accused of casting out devils by Beelzebub and answered that a divided kingdom cannot stand.
+V: Matthew 12:25-27 "divided against itself"
+R: These works were signs that confirmed Christ and His apostles. The epistles to churches teach believers to stand against the devil by faith, prayer and truth.
+V: James 4:7 "Resist the devil"
+M: "Success in casting out spirits proves a ministry is from God." Jesus warned that some who claim it are unknown to Him.
+U: Some churches practise deliverance ministry; others hold that the sign passed with the apostles, while God still answers prayer.
+L: theology:189; lesson:108; term:Demon / Devil, Spiritual Warfare
+
+@@ term | Familiar Spirit | demonology | Leviticus 19:31 "familiar spirits"; 1 Samuel 28:7-8 "familiar spirit"
+S: A spirit consulted by a medium; Scripture forbids all such contact.
+E: God told Israel not to seek those with familiar spirits, and Saul's consulting the woman at Endor was one of the sins for which he died.
+V: Deuteronomy 18:10-12 "consulter with familiar spirits"; 1 Chronicles 10:13 "familiar spirit"; Isaiah 8:19 "seek unto their God"
+W: H178 | 1 Samuel 28:7 | familiar spirit | A medium or the spirit consulted; the word also means a skin bottle.
+H: Mediums and ghost consultation were widespread in the ancient Near East.
+R: The warning stands in every age; believers seek God by His word and prayer.
+M: "A medium really brings back the dead at will." Saul's case was exceptional; the woman herself was terrified.
+V: 1 Samuel 28:12 "cried with a loud voice"
+U: Teachers differ on whether God allowed Samuel himself to appear to Saul; the passage speaks of him as Samuel.
+L: theology:185; term:Necromancy, Witchcraft, Divination
+
+@@ term | Witchcraft | demonology | Deuteronomy 18:10-12 "a witch"; Galatians 5:20 "witchcraft"
+S: Seeking supernatural power or knowledge apart from God by magic arts.
+E: It was forbidden to Israel and is listed among the works of the flesh. Those in Ephesus who believed burned their books of curious arts.
+V: Exodus 22:18 "witch to live"; 1 Samuel 15:23 "sin of witchcraft"; Acts 19:19 "burned them before all men"; Revelation 21:8 "sorcerers"
+W: H3784 | Deuteronomy 18:10 | witch | One who practises magic.
+W: G5331 | Galatians 5:20 | witchcraft | Sorcery, the use of potions and magic.
+H: Egypt and Babylon had professional magicians who confronted Moses and Daniel.
+V: Exodus 7:11 "magicians of Egypt"; Daniel 2:27 "magicians"
+R: The civil penalty belonged to Israel's law; the church overcomes such things by the gospel.
+M: "Good-luck charms and horoscopes are harmless." They belong to the same search for power apart from God.
+L: theology:185; term:Divination, Familiar Spirit, Idolatry
+
+@@ term | Divination | demonology | Deuteronomy 18:10 "useth divination"; Acts 16:16 "spirit of divination"
+S: Trying to learn hidden things or the future by occult means.
+E: God forbade it and gave Israel His prophets instead. Paul cast out the spirit from a slave girl whose fortune telling enriched her masters.
+V: Deuteronomy 18:14-15 "a Prophet"; Ezekiel 21:21 "to use divination"; Jeremiah 27:9 "diviners"; Micah 3:11 "divine for money"
+W: H7081 | Deuteronomy 18:10 | divination | Telling fortunes, deciding by omens.
+W: G4436 | Acts 16:16 | divination | A spirit of Python, linked with the oracle at Delphi.
+H: Babylonian diviners examined livers, shot arrows and read omens.
+R: Casting lots in Israel and before Pentecost was not divination; it looked to the LORD. The church is guided by the word and the Spirit.
+V: Proverbs 16:33 "lot is cast into the lap"; Acts 1:24-26 "gave forth their lots"
+M: "Using cards or signs to find God's will is spiritual." God has spoken in His word.
+L: theology:185; term:Witchcraft, Familiar Spirit
+
+@@ term | Necromancy † | demonology | Deuteronomy 18:11 "a necromancer"; Isaiah 8:19 "for the living to the dead"
+S: Seeking knowledge or help from the dead.
+E: God forbade it. The people are to seek their God, not the dead. The rich man's request that Lazarus be sent back was refused: they have Moses and the prophets.
+V: Luke 16:27-31 "Moses and the prophets"; 1 Samuel 28:15-18 "Why hast thou disquieted me"
+W: H1875 | Deuteronomy 18:11 | necromancer | One who inquires; here, of the dead.
+H: Spiritism in modern times claims contact with departed persons.
+R: The believer's hope of reunion is at the Lord's coming, not through mediums.
+V: 1 Thessalonians 4:17-18 "comfort one another"
+M: "Speaking to departed loved ones or saints for help is harmless." Scripture directs prayer to God alone.
+V: 1 Timothy 2:5 "one mediator"
+L: theology:185; term:Familiar Spirit, Intermediate State
+
+@@ term | Seducing Spirits | demonology | 1 Timothy 4:1-3 "seducing spirits"; 1 John 4:1-3 "try the spirits"
+S: Deceiving spirits who draw people from the faith by false teaching.
+E: The Spirit expressly warned that in latter times some would heed them. Teaching is tested by what it says of Christ and by Scripture.
+V: 1 John 4:6 "spirit of error"; 2 Corinthians 11:13-15 "ministers of righteousness"; 2 Thessalonians 2:9-11 "strong delusion"
+W: G4108 | 1 Timothy 4:1 | seducing | Leading astray, deceiving.
+H: The examples Paul gives are forbidding to marry and commanding to abstain from foods.
+R: Such warnings look to "the latter times" and to present churches alike.
+M: "False teaching is only honest mistake." Some of it has a spiritual source and must be refused.
+L: theology:186; term:Apostasy, False Teacher, Demon / Devil
+
+@@ term | Spiritual Warfare † | demonology living | Ephesians 6:10-18 "we wrestle not against flesh and blood"; 2 Corinthians 10:3-5 "weapons of our warfare"
+S: The believer's struggle against Satan, evil spirits, the world and the flesh.
+E: The weapons are not carnal. Believers stand in the Lord's strength, clothed in God's armour, watching and praying, and casting down false reasonings by the truth.
+V: 1 Timothy 6:12 "Fight the good fight"; 2 Timothy 2:3-4 "good soldier"; 1 Peter 5:8-9 "resist stedfast in the faith"
+H: Paul wrote while a prisoner, familiar with a soldier's equipment.
+V: Ephesians 6:20 "ambassador in bonds"
+R: The church wages no holy war with physical weapons.
+V: John 18:36 "then would my servants fight"
+M: "Warfare means shouting commands at spirits." The armour is truth, righteousness, the gospel, faith, salvation, the word and prayer.
+M: "The victory depends on us." Christ has already triumphed.
+V: Colossians 2:15 "triumphing over them"
+L: theology:187,188,190; lesson:100; term:Armour of God, Strong Holds, Satan
+
+@@ term | Armour of God | demonology living | Ephesians 6:11 "whole armour of God"; Romans 13:12 "armour of light"
+S: God's provision for standing against the devil.
+E: Truth, the breastplate of righteousness, the preparation of the gospel of peace, the shield of faith, the helmet of salvation and the sword of the Spirit, which is the word of God, with prayer.
+V: Ephesians 6:14-17 "shield of faith"; 1 Thessalonians 5:8 "breastplate of faith and love"; Isaiah 59:17 "righteousness as a breastplate"
+W: G3833 | Ephesians 6:11 | whole armour | All the armour of a heavy soldier.
+H: A Roman soldier wore belt, breastplate, shoes and helmet and carried a large shield and short sword.
+R: The believer puts it on to stand, holding ground Christ has won.
+M: "The armour is put on by reciting a formula." It is worn by believing and obeying the truth.
+L: theology:190; lesson:100; term:Spiritual Warfare
+
+@@ term | Strong Holds | demonology living | 2 Corinthians 10:4-5 "pulling down of strong holds"; Proverbs 21:22 "casteth down the strength"
+S: Fortified ways of thinking that resist the knowledge of God.
+E: Paul explains them in the next verse: imaginations and every high thing that exalts itself against God. They are overcome by truth, bringing thoughts into captivity to Christ.
+V: Romans 12:2 "renewing of your mind"; 2 Timothy 2:25-26 "snare of the devil"
+W: G3794 | 2 Corinthians 10:4 | strong holds | A fortress.
+H: Ancient cities trusted in high walls and strong towers.
+R: Paul was answering those in Corinth who opposed his teaching.
+M: "Strongholds are places held by named spirits that must be bound." The passage speaks of arguments and thoughts.
+L: theology:188; term:Spiritual Warfare, Mind

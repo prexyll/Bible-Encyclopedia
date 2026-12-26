@@ -1,0 +1,292 @@
+@@ term | Holy Living † | living | 1 Peter 1:15-16 "all manner of conversation"; Titus 2:12 "live soberly, righteously, and godly"
+S: A daily life that reflects God's holiness.
+E: Because believers are saved and bought with a price, they are to live differently: putting off the old ways, walking in love and in the Spirit, with clean speech and conduct.
+V: Romans 12:1-2 "living sacrifice"; Ephesians 4:1 "walk worthy"; 1 Thessalonians 4:7 "unto holiness"; 2 Peter 3:11 "what manner of persons"
+H: In the King James Bible "conversation" means manner of life.
+V: Philippians 1:27 "let your conversation be as it becometh the gospel"
+R: Holy living is the fruit of salvation and obedience to the teaching given to the church, not a return to the ceremonial law.
+M: "Holiness is a list of outward rules." It begins with the heart and shows in all of life.
+M: "Holy living earns heaven." It follows grace.
+L: theology:251,237; lesson:61; term:Holiness, Sanctification, Separation
+
+@@ term | Prayer | living | Matthew 6:6-13 "pray to thy Father"; 1 Thessalonians 5:17 "Pray without ceasing"
+S: Speaking to God: worship, confession, thanksgiving and request.
+E: Believers pray to the Father, in the name of the Son, helped by the Spirit. God invites them to ask with faith and according to His will, with persistence and thanksgiving.
+V: John 14:13-14 "ask any thing in my name"; Philippians 4:6-7 "with thanksgiving"; Romans 8:26 "helpeth our infirmities"; 1 John 5:14 "according to his will"; Luke 18:1 "always to pray"; Hebrews 4:16 "throne of grace"
+W: G4336 | 1 Thessalonians 5:17 | Pray | To pray to God.
+W: H6419 | 1 Samuel 1:12 | praying | To intercede, to pray.
+H: Devout Jews prayed at set hours, as Daniel did three times a day.
+V: Daniel 6:10 "three times a day"; Acts 3:1 "hour of prayer"
+R: The pattern prayer was given to disciples; pray its requests from the heart, not as a charm.
+V: Matthew 6:7 "vain repetitions"
+M: "God answers every request as asked." He answers as a wise Father; Paul's thorn remained.
+V: 2 Corinthians 12:8-9 "My grace is sufficient"
+L: theology:246,247,248; lesson:53; term:Intercession, Fasting, Thanksgiving
+
+@@ term | Fasting | living places-customs | Matthew 6:16-18 "when ye fast"; Acts 13:2-3 "fasted and prayed"
+S: Going without food for a time to seek God in earnest.
+E: It accompanied repentance, mourning and urgent prayer. Jesus taught that it should not be for show. Early believers fasted when sending workers.
+V: Joel 2:12 "with fasting"; Nehemiah 1:4 "fasted, and prayed"; Esther 4:16 "fast ye for me"; Matthew 4:2 "fasted forty days"; Acts 14:23 "prayed with fasting"
+W: H6684 | Nehemiah 1:4 | fasted | To abstain from food.
+W: G3522 | Matthew 6:16 | fast | To abstain from food.
+H: The law required affliction of soul on the Day of Atonement; other fasts were added in Israel's history.
+V: Zechariah 8:19 "fast of the fourth month"
+R: The New Testament commends it but sets no church calendar of fasts.
+M: "Fasting obliges God to act." It humbles us; it does not buy His answer.
+V: Isaiah 58:3-7 "fast that I have chosen"; Luke 18:12 "I fast twice in the week"
+L: theology:254; term:Prayer, Repentance
+
+@@ term | Meditation | living | Psalms 1:2 "meditate day and night"; Joshua 1:8 "meditate therein"
+S: Thinking deeply and repeatedly on God's word and works.
+E: The blessed person delights in the law of the LORD and meditates in it. Timothy was told to meditate on Paul's instructions.
+V: Psalms 119:97 "my meditation all the day"; 1 Timothy 4:15 "Meditate upon these things"; Psalms 19:14 "meditation of my heart"
+W: H1897 | Joshua 1:8 | meditate | To murmur, to ponder.
+W: G3191 | 1 Timothy 4:15 | Meditate | To attend to carefully.
+H: Hebrews often read aloud or murmured while pondering.
+R: Christian meditation fills the mind with truth.
+V: Philippians 4:8 "think on these things"
+M: "Meditation means emptying the mind." Biblical meditation is occupied with God's word.
+L: theology:253; term:Mind, Scripture, Spiritual Growth
+
+@@ term | Obedience | living | 1 Samuel 15:22 "to obey is better than sacrifice"; John 14:15 "keep my commandments"
+S: Hearing God's word and doing it.
+E: Christ obeyed unto death, and believers show love by obeying Him. There is also the obedience of faith, believing the gospel.
+V: Philippians 2:8 "obedient unto death"; Romans 1:5 "obedience to the faith"; James 1:22 "doers of the word"; Acts 5:29 "obey God"; 1 Peter 1:14 "obedient children"; Ephesians 6:1 "obey your parents"
+W: H8085 | 1 Samuel 15:22 | obey | To hear, to listen and do.
+W: G5218 | Romans 1:5 | obedience | Attentive hearing, submission.
+H: In Hebrew the same word means to hear and to obey.
+R: Obey what is addressed to you; honour the rest as Scripture for learning.
+M: "Obedience is legalism." Legalism seeks to earn standing; loving obedience follows grace.
+V: 1 John 5:3 "not grievous"
+L: theology:256,257; lesson:60; term:Submission, Discipleship, Legalism
+
+@@ term | Submission † | living | James 4:7 "Submit yourselves therefore to God"; Ephesians 5:21 "Submitting yourselves one to another"
+S: Willingly placing oneself under another's rightful authority.
+E: Believers submit to God first, then in the order He has given: to one another, to rulers, to church leaders, wives to husbands and servants to masters, while husbands love sacrificially and leaders do not lord it.
+V: Romans 13:1 "subject unto the higher powers"; Hebrews 13:17 "submit yourselves"; Ephesians 5:22-25 "love your wives"; 1 Peter 2:13 "every ordinance of man"; Luke 2:51 "subject unto them"
+W: G5293 | James 4:7 | Submit | To arrange oneself under.
+H: Household duties were often listed by ancient moralists; the New Testament adds mutual love and accountability to the Lord.
+V: Colossians 4:1 "Master in heaven"
+R: No human authority may require sin.
+V: Acts 4:19-20 "but speak the things"
+M: "Submission means inferiority." The Son is subject to the Father without being less God.
+V: 1 Corinthians 11:3 "head of Christ is God"
+M: "Submission requires enduring abuse in silence." Scripture condemns cruelty and gives rulers to punish evildoers.
+V: Romans 13:4 "revenger to execute wrath"
+L: theology:237; lesson:70; term:Obedience, Humility, Marriage
+
+@@ term | Humility | living | Philippians 2:3-8 "lowliness of mind"; 1 Peter 5:5-6 "be clothed with humility"
+S: A lowly and true estimate of oneself before God and others.
+E: Christ humbled Himself. God dwells with the contrite, gives grace to the humble and exalts them in due time.
+V: Micah 6:8 "walk humbly"; Isaiah 57:15 "contrite and humble spirit"; Matthew 18:4 "humble himself as this little child"; John 13:14-15 "wash one another's feet"; Numbers 12:3 "very meek"
+W: H6038 | Proverbs 15:33 | humility | Lowliness, meekness.
+W: G5012 | 1 Peter 5:5 | humility | Lowliness of mind.
+H: Greek writers generally despised lowliness as servile; Christ made it a virtue.
+R: It is required of every believer and especially of leaders.
+M: "Humility is putting oneself down aloud." It forgets self in serving others.
+V: Colossians 2:18 "voluntary humility"
+L: theology:237; term:Pride, Submission, Kenosis
+
+@@ term | Wisdom | living | Proverbs 9:10 "beginning of wisdom"; James 1:5 "If any of you lack wisdom"
+S: Skill to see life as God sees it and to act rightly.
+E: Wisdom begins with the fear of the LORD. It is given to those who ask, comes from above and shows itself in pure, peaceable conduct. Christ is made to us wisdom.
+V: Proverbs 4:7 "principal thing"; James 3:17 "wisdom that is from above"; 1 Corinthians 1:30 "made unto us wisdom"; Colossians 2:3 "treasures of wisdom"; 1 Kings 3:9-12 "understanding heart"
+W: H2451 | Proverbs 9:10 | wisdom | Skill, wisdom.
+W: G4678 | James 1:5 | wisdom | Wisdom, insight.
+H: Egypt and Babylon also had wise men and collections of sayings; Israel's wisdom is rooted in the LORD.
+V: 1 Kings 4:30-32 "three thousand proverbs"
+R: Proverbs gives general truths about how life usually goes; they are not unconditional guarantees.
+V: Proverbs 26:4-5 "Answer not a fool"
+M: "Wisdom is the same as much knowledge." Knowledge puffs up; wisdom applies truth.
+V: 1 Corinthians 8:1 "Knowledge puffeth up"
+L: theology:237; term:Fear of the LORD, Will of God
+
+@@ term | Fear of the LORD | living theology | Proverbs 1:7 "fear of the LORD"; Psalms 111:10 "beginning of wisdom"
+S: Reverent awe of God that hates evil and keeps one in His ways.
+E: It is the beginning of knowledge and wisdom. It is to hate evil. The early churches walked in it with comfort.
+V: Proverbs 8:13 "hate evil"; Proverbs 14:27 "fountain of life"; Ecclesiastes 12:13 "Fear God"; Acts 9:31 "walking in the fear of the Lord"; 2 Corinthians 7:1 "in the fear of God"
+W: H3374 | Proverbs 1:7 | fear | Fear, reverence.
+H: "God-fearer" described Gentiles who attended the synagogue.
+V: Acts 13:16 "ye that fear God"
+R: The believer's fear is that of a child, not the dread of condemnation.
+V: Romans 8:15 "spirit of bondage again to fear"
+M: "Perfect love means no reverence is needed." Love casts out tormenting fear, not godly reverence.
+V: 1 John 4:18 "fear hath torment"; Hebrews 12:28 "reverence and godly fear"
+L: theology:237; term:Wisdom, Holiness, Obedience
+
+@@ term | Charity (Love) | living | 1 Corinthians 13:1-13 "charity"; John 13:34-35 "love one another"
+S: Self-giving love that seeks another's good.
+E: It is the greatest of faith, hope and charity. Without it gifts and sacrifices profit nothing. It sums up the law.
+V: Matthew 22:37-39 "Thou shalt love"; Romans 13:8-10 "fulfilling of the law"; Colossians 3:14 "bond of perfectness"; 1 Peter 4:8 "charity shall cover"; Matthew 5:44 "Love your enemies"
+W: G26 | 1 Corinthians 13:13 | charity | Love.
+H: "Charity" in 1611 meant dear love, from the Latin caritas; today it often means only gifts to the poor.
+R: It is the fruit of the Spirit and the mark of disciples.
+V: Galatians 5:22 "love"
+M: "Charity is giving money." Paul says one can give all his goods and still lack it.
+V: 1 Corinthians 13:3 "bestow all my goods"
+M: "Love never warns or corrects." Love rejoices in the truth.
+V: 1 Corinthians 13:6 "rejoiceth in the truth"
+L: theology:240; lesson:58; term:Love of God, Fruit of the Spirit, Hope
+
+@@ term | Hope | living eschatology | Romans 5:2-5 "hope maketh not ashamed"; Hebrews 6:19 "anchor of the soul"
+S: Confident expectation of what God has promised.
+E: It is built on Christ's resurrection and looks to His coming. It steadies the soul in trouble.
+V: 1 Peter 1:3 "lively hope"; Romans 15:13 "God of hope"; Colossians 1:27 "hope of glory"; Titus 1:2 "hope of eternal life"; Romans 8:24-25 "patience wait"
+W: G1680 | Romans 5:2 | hope | Confident expectation.
+W: H8615 | Jeremiah 29:11 | end | Expectation, hope.
+H: In Hebrew one word for hope also means a cord, something to hold to.
+V: Joshua 2:18 "line of scarlet thread"
+R: God's "expected end" in Jeremiah 29 was spoken to the captives in Babylon.
+V: Jeremiah 29:10-11 "seventy years"
+M: "Hope means maybe." Bible hope is certain, though not yet seen.
+L: theology:237; term:Blessed Hope, Faith, Assurance
+
+@@ term | Contentment | living | Philippians 4:11-13 "to be content"; 1 Timothy 6:6-8 "godliness with contentment"
+S: A settled satisfaction in God, whatever one's circumstances.
+E: Paul learned it in plenty and in want, through Christ who strengthened him. It rests on God's promise never to forsake His own.
+V: Hebrews 13:5 "be content with such things"; Luke 12:15 "Take heed, and beware of covetousness"; Proverbs 30:8-9 "neither poverty nor riches"
+W: G842 | Philippians 4:11 | content | Sufficient in oneself; here, satisfied.
+H: Stoics prized self-sufficiency; Paul's sufficiency was from Christ.
+R: Contentment does not forbid honest work or lawful improvement.
+V: 1 Corinthians 7:21 "use it rather"
+M: "Philippians 4:13 means I can achieve any goal." In context it is strength to be content and faithful.
+L: theology:237; term:Stewardship, Providence
+
+@@ term | Stewardship | living | 1 Corinthians 4:1-2 "stewards"; 1 Peter 4:10 "good stewards"
+S: Managing faithfully what belongs to God.
+E: Time, abilities, money and the gospel are entrusted to us. A steward must be found faithful and will give account.
+V: Luke 16:1-12 "faithful in that which is least"; Matthew 25:14-30 "good and faithful servant"; Romans 14:12 "give account"; Ephesians 5:16 "Redeeming the time"; Psalms 24:1 "earth is the LORD'S"
+W: G3623 | 1 Corinthians 4:2 | stewards | A household manager.
+H: A steward in a great house managed goods and servants for the master.
+V: Genesis 39:4-6 "overseer over his house"
+R: The church's stewardship includes the truths revealed for this age.
+M: "Stewardship is only about money." It covers all of life.
+L: theology:261; term:Tithe, Offering, Dispensation
+
+@@ term | Christian Liberty † | living | Galatians 5:1 "Stand fast therefore in the liberty"; 1 Corinthians 8:9 "liberty"
+S: Freedom in Christ from the law's condemnation and ceremonies, used to serve in love.
+E: Believers are free, but not to indulge the flesh. In matters God has not commanded, they are to act from faith, thank God and avoid making others stumble.
+V: Galatians 5:13 "by love serve one another"; Romans 14:5 "fully persuaded"; Romans 14:13-23 "not of faith is sin"; 1 Corinthians 10:23 "edify not"; 1 Peter 2:16 "cloke of maliciousness"; Colossians 2:16 "judge you in meat"
+W: G1657 | Galatians 5:1 | liberty | Freedom.
+H: Meat offered to idols and the keeping of days were the burning questions of Paul's churches.
+R: Liberty covers doubtful things, never what God forbids.
+M: "Liberty means no one may question my conduct." Love limits liberty.
+M: "Godliness is measured by our extra rules." Do not bind what God has left free.
+L: theology:255; term:Conscience, Legalism, Separation
+
+@@ term | Chastening | living soteriology | Hebrews 12:5-11 "chastening of the Lord"; Revelation 3:19 "rebuke and chasten"
+S: The Father's correcting and training of His children.
+E: Whom the Lord loves He chastens. It is grievous at the time but yields the fruit of righteousness. It proves sonship.
+V: Proverbs 3:11-12 "despise not the chastening"; 1 Corinthians 11:30-32 "chastened of the Lord"; Psalms 94:12 "Blessed is the man"; Psalms 119:67 "Before I was afflicted"
+W: G3809 | Hebrews 12:5 | chastening | Child training, discipline.
+H: The word was used of the whole upbringing of a child.
+V: Ephesians 6:4 "nurture and admonition"
+R: Chastening is for God's children; wrath is for the unbeliever.
+M: "All suffering is punishment for a particular sin." Job and the man born blind show otherwise.
+V: John 9:3 "Neither hath this man sinned"
+L: theology:237; term:Backsliding, Trial of Faith, Eternal Security
+
+@@ term | Trial of Faith † | living | 1 Peter 1:6-7 "trial of your faith"; James 1:2-4 "trying of your faith"
+S: Testing that proves and strengthens faith.
+E: God allows trials; faith tried by fire is found to praise and honour. Patience and maturity grow through them.
+V: 1 Peter 4:12-13 "fiery trial"; Romans 5:3-4 "patience, experience"; Genesis 22:1-12 "now I know that thou fearest God"; Job 23:10 "come forth as gold"
+W: G1383 | 1 Peter 1:7 | trial | Proving, testing as of metal.
+H: Gold was purified in a furnace; the refiner's picture was well known.
+V: Malachi 3:3 "refiner and purifier"
+R: Peter wrote to scattered believers facing real persecution.
+M: "Trials mean God is displeased." They may be the proof of real faith.
+L: theology:237; term:Temptation, Perseverance, Chastening
+
+@@ term | Perseverance | living soteriology | Ephesians 6:18 "with all perseverance"; Hebrews 12:1 "run with patience"
+S: Continuing steadfastly in faith, prayer and obedience.
+E: Believers are to endure, holding fast and not growing weary. They are upheld by God who keeps them.
+V: Galatians 6:9 "weary in well doing"; 1 Corinthians 15:58 "stedfast, unmoveable"; James 1:12 "endureth temptation"; Jude 1:21 "Keep yourselves in the love of God"; Jude 1:24 "able to keep you"
+W: G4343 | Ephesians 6:18 | perseverance | Steadfast attention, persistence.
+H: In theology "the perseverance of the saints" is one of the points associated with Calvinism.
+R: Matthew 24:13 speaks of enduring to the end in the time of trouble; it does not make salvation depend on our stamina.
+V: Matthew 24:13 "endure unto the end"
+M: "We are saved if we manage to hold on." We are kept by the power of God through faith.
+V: 1 Peter 1:5 "kept by the power of God"
+L: theology:121; term:Eternal Security, Trial of Faith, Calvinism
+
+@@ term | Spiritual Growth † | living | 2 Peter 3:18 "grow in grace"; 1 Peter 2:2 "desire the sincere milk of the word"
+S: A believer's increase in knowledge, grace and likeness to Christ.
+E: New birth is the beginning. Growth comes by the word, prayer, fellowship, obedience and trials, as we behold the Lord.
+V: Ephesians 4:15 "grow up into him"; 2 Peter 1:5-8 "add to your faith"; Colossians 1:10 "increasing in the knowledge of God"; 2 Corinthians 3:18 "from glory to glory"; Philippians 3:12-14 "press toward the mark"
+H: The New Testament often pictures growth from infancy to manhood and from seed to harvest.
+V: Mark 4:28 "first the blade"
+R: Growth changes the walk, not the standing before God.
+M: "Time in church equals maturity." The Hebrews had been taught long and still needed milk.
+V: Hebrews 5:12-14 "need of milk"
+L: theology:250; lesson:57; term:Maturity, Sanctification, Meditation
+
+@@ term | Maturity † | living | Hebrews 5:14 "full age"; Ephesians 4:13 "a perfect man"
+S: Full-grown Christian character and discernment.
+E: The King James Bible often uses "perfect" for mature. The mature can take strong meat, discern good and evil, are not tossed by every doctrine and speak with self-control.
+V: Ephesians 4:14 "no more children"; 1 Corinthians 14:20 "be men"; James 3:2 "perfect man"; Hebrews 6:1 "go on unto perfection"
+W: G5046 | Ephesians 4:13 | perfect | Complete, full-grown.
+H: The word was used of adults as against children.
+R: Churches are given pastors and teachers to bring believers to it.
+V: Ephesians 4:11-12 "perfecting of the saints"
+M: "Perfect means sinless." Paul said he had not already attained.
+V: Philippians 3:12 "already perfect"
+L: theology:250; term:Spiritual Growth, Discipleship
+
+@@ term | Witnessing | living ecclesiology | Acts 1:8 "ye shall be witnesses"; 1 Peter 3:15 "ready always to give an answer"
+S: Telling others what God has done and said concerning Christ.
+E: The apostles were eyewitnesses of the resurrection. Every believer can tell the gospel with meekness, and live so that it is believed.
+V: Acts 4:20 "seen and heard"; Acts 8:4 "preaching the word"; 2 Corinthians 5:20 "ambassadors for Christ"; Proverbs 11:30 "winneth souls"; Matthew 5:14-16 "light of the world"
+W: G3144 | Acts 1:8 | witnesses | A witness; from it comes "martyr".
+H: The word for witness came to mean one who died for the testimony.
+V: Acts 22:20 "blood of thy martyr Stephen"
+R: The message now is the grace of God in the crucified and risen Christ.
+M: "Witnessing is only giving my experience." Testimony helps; the gospel saves.
+V: Romans 1:16 "power of God unto salvation"
+L: theology:260,263; lesson:65; term:Evangelist, Missions, Gospel
+
+@@ term | Thanksgiving | living | 1 Thessalonians 5:18 "In every thing give thanks"; Psalms 100:4 "enter into his gates with thanksgiving"
+S: Gratitude expressed to God.
+E: It is God's will in every circumstance, a part of prayer and the fruit of a filled heart. Unthankfulness marks a falling world.
+V: Ephesians 5:20 "Giving thanks always"; Colossians 3:15 "be ye thankful"; Romans 1:21 "neither were thankful"; Luke 17:15-18 "Where are the nine"; Leviticus 7:12 "for a thanksgiving"
+W: H8426 | Psalms 100:4 | thanksgiving | Thanks, a thank offering.
+W: G2168 | 1 Thessalonians 5:18 | give thanks | To thank; from it comes "Eucharist".
+H: Israel brought thank offerings and sang thanks at the temple.
+R: We give thanks in all things, trusting God; we do not call evil good.
+M: "Thankfulness means pretending to be happy." Believers may sorrow and still give thanks.
+L: theology:237; term:Prayer, Worship, Contentment
+
+@@ term | Marriage | living places-customs | Genesis 2:24 "one flesh"; Hebrews 13:4 "Marriage is honourable"
+S: The lifelong union of a man and a woman, established by God.
+E: God made male and female and joined them. Husbands are to love as Christ loved the church; wives to respect and submit. It pictures Christ and His people.
+V: Matthew 19:4-6 "let not man put asunder"; Ephesians 5:31-33 "great mystery"; 1 Corinthians 7:2-5 "own husband"; 1 Corinthians 7:39 "only in the Lord"; Malachi 2:14-16 "putting away"
+W: G1062 | Hebrews 13:4 | Marriage | A wedding, marriage.
+H: In Bible lands marriage was usually arranged, with a betrothal, a bride price and a feast.
+V: Genesis 24:58 "Wilt thou go with this man"; John 2:1-2 "marriage in Cana"
+R: Some patriarchs and kings had several wives; Scripture records it, and Christ points back to the beginning.
+M: "Singleness is inferior." Paul commends it as a gift.
+V: 1 Corinthians 7:7-8 "proper gift"
+U: Believers differ on divorce and remarriage.
+V: Matthew 19:9 "except it be for fornication"
+L: theology:272; lesson:70; term:Parenting, Submission, Bride of Christ
+
+@@ term | Parenting † | living | Ephesians 6:4 "bring them up"; Deuteronomy 6:6-7 "teach them diligently"
+S: Bringing up children in the knowledge and ways of God.
+E: Children are a heritage from the LORD. Parents are to teach God's words, correct in love, set an example and not provoke to anger. Children are to obey and honour.
+V: Psalms 127:3 "heritage of the LORD"; Proverbs 22:6 "Train up a child"; Colossians 3:21 "lest they be discouraged"; 2 Timothy 3:15 "from a child"; Ephesians 6:1-3 "Honour thy father and mother"
+H: In Israel the home was the first school, and feasts prompted children's questions.
+V: Exodus 12:26-27 "What mean ye by this service"
+R: Proverbs states the usual fruit of training; each child still answers to God.
+M: "Correction permits harshness or cruelty." Scripture forbids provoking and discouraging children.
+L: theology:273; term:Marriage, Obedience
+
+@@ term | Rewards and Crowns | living eschatology | 1 Corinthians 3:14 "receive a reward"; 2 Timothy 4:8 "crown of righteousness"
+S: God's recompense to believers for faithful service.
+E: Salvation is a gift; rewards are for work. Crowns named include the incorruptible crown, the crown of rejoicing, of righteousness, of life and of glory.
+V: 1 Corinthians 9:24-27 "incorruptible"; 1 Thessalonians 2:19 "crown of rejoicing"; James 1:12 "crown of life"; 1 Peter 5:4 "crown of glory"; Revelation 4:10 "cast their crowns"; Revelation 3:11 "no man take thy crown"
+W: G4735 | 2 Timothy 4:8 | crown | A victor's wreath.
+H: Winners at the Greek games received wreaths of leaves that soon withered.
+R: Rewards are given at Christ's judgment seat; they can be lost, salvation cannot.
+V: 1 Corinthians 3:15 "suffer loss"
+M: "Serving for reward is wrong." God Himself offers it as an encouragement.
+V: Hebrews 11:6 "rewarder"
+L: theology:126,200; term:Judgment Seat of Christ, Good Works

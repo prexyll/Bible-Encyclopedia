@@ -70,7 +70,7 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');
   // v233: the terms with a written glossary entry have new pages; tests/test_fot_encyclopedia.py pins their text.
   const written=new Set(JSON.parse(read('data/encyclopedia-index.js').match(/const ENCYCLOPEDIA=(.*);/)[1]).entries.term.map(e=>e.slug));
-  assert.ok(current.termIds.includes('hell')&&written.has('hell')&&written.has('trinity-godhead'));
+  assert.deepEqual(current.termIds.filter(id=>!written.has(id)),[]);
   for(const lang of ['en','tl','ceb']){
     prior.setLang(lang);current.setLang(lang);
     for(const [tab,ids] of [['lesson',prior.lessonIds],['theo',current.theologyIds],['term',current.termIds.filter(id=>!written.has(id))]]){

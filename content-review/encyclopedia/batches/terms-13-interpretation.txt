@@ -1,0 +1,154 @@
+@@ term | Rightly Dividing | interpretation | 2 Timothy 2:15 "rightly dividing the word of truth"; 1 Corinthians 10:32 "church of God"
+S: Handling God's word accurately, noting to whom, when and why each part was spoken.
+E: The workman is to study so as not to be ashamed. This means reading in context, distinguishing Israel, the Gentiles and the church, and separating what was for a time from what abides.
+V: Nehemiah 8:8 "gave the sense"; 2 Peter 3:16 "wrest"; Luke 24:27 "expounded"
+W: G3718 | 2 Timothy 2:15 | rightly dividing | To cut straight.
+H: The picture may be of cutting a straight road or a straight furrow.
+R: All Scripture is for us and profitable, though not all is addressed to us.
+V: Romans 15:4 "for our learning"; 2 Timothy 3:16 "profitable"
+M: "Rightly dividing means discarding the Old Testament or the Gospels." It means understanding them in place.
+M: "It justifies making any hard command belong to someone else." Let the text, not preference, decide.
+L: theology:13; lesson:103,104,105; term:Dispensation, Context, Hermeneutics
+
+@@ term | Hermeneutics † | interpretation | Luke 24:27 "expounded unto them"; 2 Peter 1:20 "private interpretation"
+S: The principles of interpreting Scripture.
+E: Sound principles ask what the words say in their grammar, context and history, read figures as figures, compare Scripture with Scripture and apply after understanding.
+V: Nehemiah 8:7-8 "caused the people to understand"; 2 Timothy 2:15 "Study"; 1 Corinthians 2:13 "comparing spiritual things"
+H: The word comes from the Greek for "interpret". The church has long debated how far to read allegorically.
+R: Who speaks, to whom and under what covenant are basic questions.
+M: "Each reader's own meaning is equally valid." The text has the meaning God gave it.
+L: theology:12,13; lesson:103; term:Exegesis, Context, Literal Interpretation
+
+@@ term | Exegesis † | interpretation | Nehemiah 8:8 "caused them to understand the reading"; Acts 8:30-35 "Understandest thou what thou readest"
+S: Drawing out the meaning that is in the text.
+E: It studies words, grammar, the flow of thought and the setting, so that the passage itself speaks. Philip began at the same scripture and preached Jesus.
+V: Luke 24:32 "opened to us the scriptures"
+W: G1834 | John 1:18 | declared | To lead out, to explain; from it comes "exegesis".
+H: Jewish and Christian teachers have written commentaries on Scripture since ancient times.
+R: Exegesis comes before application.
+M: "Knowing original languages is all that is needed." Tools help; a humble, obedient heart matters too.
+V: James 1:22 "doers of the word"
+L: theology:12; term:Eisegesis, Hermeneutics, Context
+
+@@ term | Eisegesis † | interpretation | 2 Peter 3:16 "wrest"; Jeremiah 23:16 "vision of their own heart"
+S: Reading one's own ideas into the text.
+E: It starts with the conclusion and hunts for words to support it. Scripture warns against wresting it and against speaking from one's own heart.
+V: Deuteronomy 4:2 "not add unto the word"; Ezekiel 13:2-3 "out of their own hearts"; Matthew 4:6-7 "written again"
+H: The word means "leading in".
+R: Ask whether the first readers could have understood the meaning proposed.
+M: "A verse means whatever it brings to my mind." Impressions are to be tested by what it says.
+L: theology:12; term:Exegesis, Context
+
+@@ term | Context † | interpretation | Matthew 4:6-7 "written again"; 2 Peter 1:20-21 "private interpretation"
+S: The surrounding words, book, occasion and whole Bible that fix a passage's meaning.
+E: Satan quoted a psalm out of its setting; Jesus answered with Scripture that guarded its meaning. Read the paragraph, the book, the writer's purpose and the covenant.
+V: Psalms 91:11-12 "give his angels charge"; Acts 17:11 "searched the scriptures daily"; 1 Corinthians 2:13 "spiritual things with spiritual"
+H: Verse numbers, added in the 1500s, help in finding places but can break thoughts apart.
+R: "A text without its context" can be made to say almost anything, as in isolating "There is no God" from "The fool hath said".
+V: Psalms 14:1 "The fool hath said"
+M: "A favourite verse stands alone." Read what comes before and after.
+L: theology:12,13; event:stephanus; term:Rightly Dividing, Eisegesis
+
+@@ term | Literal Interpretation † | interpretation | Luke 24:25-27 "all that the prophets have spoken"; Daniel 9:2 "seventy years"
+S: Taking words in their normal, intended sense, including ordinary figures of speech.
+E: Daniel read Jeremiah's seventy years as years. The prophecies of Christ's birth, death and resurrection were fulfilled plainly.
+V: Micah 5:2 "ruler in Israel"; Zechariah 9:9 "riding upon an ass"; John 19:36-37 "that the scripture should be fulfilled"
+H: Some ancient and medieval interpreters sought hidden allegorical senses; the Reformers stressed the plain sense.
+R: Apply the same plain method to promises to Israel as to other prophecy.
+M: "Literal means ignoring symbols." Symbols are read as symbols, and their meaning is often explained.
+V: Revelation 1:20 "mystery of the seven stars"
+L: theology:12; lesson:103; term:Figure of Speech, Symbol, Allegory
+
+@@ term | Figure of Speech † | interpretation | John 10:6 "parable"; John 16:25 "proverbs"
+S: A way of speaking in which words carry a sense beyond their ordinary one to make truth vivid.
+E: The Bible uses simile, metaphor, personification, hyperbole and more. Christ is a door and a vine; trees clap their hands.
+V: Isaiah 55:12 "clap their hands"; John 15:5 "ye are the branches"; Matthew 23:24 "swallow a camel"; Psalms 91:4 "under his wings"
+W: G3942 | John 10:6 | parable | A wayside saying, a figure.
+H: Hebrew poetry often says a thing twice in parallel lines.
+V: Psalms 19:1 "heavens declare"
+R: Decide from the context whether words are figurative; do not call something a figure merely because it is hard to believe.
+M: "Figurative means untrue." Figures tell the truth vividly.
+L: theology:12; term:Literal Interpretation, Parable, Symbol
+
+@@ term | Type and Antitype † | interpretation | Romans 5:14 "figure of him that was to come"; 1 Peter 3:21 "like figure"
+S: A person, object or event that God designed or used to foreshadow a greater reality, and that reality.
+E: Adam was a figure of Christ; the tabernacle a figure of heavenly things; Israel's history gives examples for us.
+V: 1 Corinthians 10:11 "for ensamples"; Hebrews 9:24 "figures of the true"; John 3:14-15 "so must the Son of man be lifted up"; Colossians 2:17 "shadow"
+W: G5179 | Romans 5:14 | figure | A pattern, an imprint.
+W: G499 | 1 Peter 3:21 | like figure | A counterpart, an antitype.
+H: Early preachers often found types freely, sometimes without warrant.
+R: Be confident where the New Testament names a type; hold other suggestions modestly.
+M: "Because it is a type, the history did not happen." Types are real events and people.
+L: theology:12; term:Lamb of God, Tabernacle, Allegory
+
+@@ term | Parable | interpretation | Matthew 13:3 "spake many things unto them in parables"; Mark 4:33-34 "parables"
+S: A story or comparison from ordinary life that teaches spiritual truth.
+E: Jesus used parables to reveal truth to disciples and to veil it from the hardened. He often explained them. Look for the main point the setting calls for.
+V: Matthew 13:10-15 "Why speakest thou unto them in parables"; Matthew 13:18-23 "parable of the sower"; Luke 15:1-7 "this parable"; 2 Samuel 12:1-7 "Thou art the man"
+W: G3850 | Matthew 13:3 | parables | A placing beside, a comparison.
+W: H4912 | Psalms 78:2 | parable | A proverb or comparison.
+H: Jewish teachers also taught by comparisons.
+R: The parables of the kingdom in Matthew 13 belong to their setting after Israel's leaders rejected the King.
+M: "Every detail stands for something." Some details only complete the story.
+L: theology:12; term:Figure of Speech, Allegory, Kingdom of Heaven
+
+@@ term | Allegory | interpretation | Galatians 4:22-26 "allegory"; 2 Corinthians 3:6 "the letter killeth"
+S: An account in which persons or things stand for other realities.
+E: Paul calls the story of Hagar and Sarah an allegory for two covenants, while treating it as real history. Judges and prophets also used allegories.
+V: Judges 9:8-15 "trees went forth"; Ezekiel 17:2 "put forth a riddle"
+W: G238 | Galatians 4:24 | allegory | To speak with another meaning.
+H: Philo and later Christian writers such as Origen allegorised widely.
+R: The inspired writer may draw an allegory; the reader must not use allegory to remove what a passage plainly says.
+M: "The letter killeth" means literal reading is deadly." Paul contrasts the old covenant written on stone with the Spirit's new covenant.
+V: 2 Corinthians 3:7 "written and engraven in stones"
+L: theology:12; event:origen; term:Type and Antitype, Literal Interpretation
+
+@@ term | Symbol † | interpretation | Revelation 1:20 "seven candlesticks"; Daniel 8:20-21 "kings of Media and Persia"
+S: An object or number that stands for something else.
+E: Scripture often explains its own symbols: stars for angels, candlesticks for churches, a ram for Media and Persia, waters for peoples.
+V: Revelation 17:15 "peoples, and multitudes"; Daniel 7:17 "four kings"; Genesis 41:25-27 "seven years"
+H: Prophetic books of Israel's age commonly used visions full of symbols.
+R: Let the Bible interpret the symbol; where it does not, speak with caution.
+M: "Revelation is all symbols, so nothing in it is literal." Its symbols point to real persons and events.
+L: theology:12; term:Figure of Speech, Prophecy
+
+@@ term | Prophecy and Fulfilment | interpretation bibliology | Matthew 1:22 "that it might be fulfilled"; Acts 3:18 "he hath so fulfilled"
+S: The relation between what God foretold and what He brings to pass.
+E: The Gospels repeatedly show Christ fulfilling Scripture. Some prophecies are fulfilled, some partly, and some await His return.
+V: Luke 4:21 "This day is this scripture fulfilled"; Matthew 2:5-6 "Bethlehem"; John 19:24 "parted my raiment"; 1 Kings 13:2 "Josiah by name"; 2 Kings 23:15-16 "Josiah"
+W: G4137 | Matthew 1:22 | fulfilled | To fill up, to complete.
+H: Jesus stopped reading Isaiah 61 before the words about the day of vengeance, showing that one sentence can span both comings.
+V: Isaiah 61:1-2 "day of vengeance"
+R: Keep what has come to pass distinct from what has not, and set no dates.
+M: "Any striking resemblance is a fulfilment." Scripture or clear history must warrant it.
+L: theology:39,191; lesson:37; prophecy:seventy; term:Prophecy, Double Reference
+
+@@ term | Double Reference † | interpretation | Psalms 16:8-11 "not leave my soul in hell"; Acts 2:25-31 "David speaketh concerning him"
+S: A passage that speaks of a near person or event and also reaches to Christ or a later day.
+E: David wrote of his own hope, yet Peter shows that the words find their full meaning in Christ. Isaiah's and Hosea's words have also a later fulfilment shown in the New Testament.
+V: Hosea 11:1 "called my son out of Egypt"; Matthew 2:15 "Out of Egypt"; 2 Samuel 7:12-14 "I will be his father"; Hebrews 1:5 "a Son"
+H: Teachers use names such as "double fulfilment" or "near and far view".
+R: Claim a second reference where Scripture itself indicates it.
+M: "Every prophecy has two or more fulfilments." Many have one.
+U: Some prefer to say the passage has one meaning that reaches its goal in Christ.
+L: theology:39; term:Prophecy and Fulfilment, Type and Antitype
+
+@@ term | Progressive Revelation † | interpretation bibliology | Hebrews 1:1-2 "sundry times and in divers manners"; Ephesians 3:5 "as it is now revealed"
+S: The truth that God made His will known step by step over time.
+E: Later revelation adds to and fulfils earlier revelation without contradicting it. What was hidden in one age is made plain in another.
+V: Colossians 1:26 "now is made manifest"; 1 Peter 1:10-12 "searched diligently"; John 16:12-13 "many things to say"; Isaiah 28:10 "line upon line"
+H: The phrase is modern, but the idea is as old as Hebrews 1.
+R: Do not read the full light of the New Testament back into what earlier people knew.
+M: "Newer revelation cancels God's earlier truthfulness." All of it is true.
+M: "Revelation is still progressing with new books." The faith was once delivered.
+V: Jude 1:3 "once delivered"
+L: theology:2,226; term:Revelation, Dispensation, Mystery
+
+@@ term | Scripture Interpreting Scripture † | interpretation | 1 Corinthians 2:13 "comparing spiritual things with spiritual"; 2 Peter 1:20 "private interpretation"
+S: Letting clear passages of the Bible explain harder ones.
+E: Because God is the author of all Scripture, it agrees with itself. New Testament writers explain Old Testament texts, and one Gospel throws light on another.
+V: Acts 17:11 "searched the scriptures"; Isaiah 34:16 "none shall want her mate"; Matthew 4:7 "It is written again"; Acts 2:16 "spoken by the prophet Joel"
+H: The Reformers summed it up by saying that Scripture is its own interpreter.
+R: Compare passages within their own settings; do not join verses only because they share a word.
+M: "A chain of cross references proves a doctrine." Each link must mean what it is used to mean.
+L: theology:12; term:Context, Hermeneutics, Rightly Dividing

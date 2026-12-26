@@ -1,0 +1,260 @@
+@@ term | Dispensation | covenants interpretation | Ephesians 3:2 "dispensation of the grace of God"; Ephesians 1:10 "dispensation of the fulness of times"
+S: A stewardship or arrangement by which God deals with people in a particular period.
+E: The Bible word means the management of a household. Paul speaks of the dispensation committed to him. Teachers use it for the stages in which God has given different responsibilities: Innocence, Conscience, Human Government, Promise, Law, Grace and Kingdom.
+V: 1 Corinthians 9:17 "dispensation of the gospel"; Colossians 1:25-26 "dispensation of God"; Hebrews 1:1-2 "sundry times"; John 1:17 "law was given by Moses"
+W: G3622 | Ephesians 3:2 | dispensation | Household management, stewardship.
+H: The sevenfold outline was spread by the Scofield Reference Bible of 1909, following writers such as John Nelson Darby; other outlines were offered earlier.
+R: Dispensations are different ways of administration, not different ways of salvation. Salvation is always by God's grace through faith.
+V: Romans 4:3-6 "counted unto him"
+M: "People in each age were saved in a different way." The ground is always Christ.
+U: Not all evangelicals divide history this way; some speak of one covenant of grace in several forms. The number and names of dispensations are a teaching outline, not a Bible list.
+X: Covenant | A covenant is an agreement or promise of God; a dispensation is a period of His administration.
+L: theology:218,226; lesson:45; term:Covenant, Grace (dispensation), Dispensationalism
+
+@@ term | Covenant | covenants | Genesis 9:9-17 "covenant"; Hebrews 8:6-13 "better covenant"
+S: A solemn agreement or promise; God's binding word to people.
+E: God made covenants with Noah, Abraham, Israel at Sinai and David, and promised a new covenant. Some depend on man's obedience; others rest on God's promise alone.
+V: Genesis 17:7 "everlasting covenant"; Exodus 19:5 "keep my covenant"; 2 Samuel 23:5 "everlasting covenant"; Jeremiah 31:31-34 "new covenant"; Galatians 3:17 "cannot disannul"
+W: H1285 | Genesis 9:9 | covenant | A compact, solemn agreement.
+W: G1242 | Hebrews 8:6 | covenant | A covenant, arrangement or will.
+H: Ancient covenants were often confirmed by sacrifice, an oath and a sign. Treaties between a great king and lesser kings have been compared with Sinai.
+V: Genesis 15:9-18 "passed between those pieces"
+R: Note to whom each covenant was made. Paul says the covenants pertain to Israel.
+V: Romans 9:4 "the covenants"
+M: "All God's covenants are one and the same." They differ in parties, terms and signs.
+U: Covenant theology speaks of a covenant of works and of grace; these names are not found in Scripture.
+L: theology:235,219; term:New Covenant, Abrahamic Covenant, Testament, Dispensation
+
+@@ term | Innocence † | covenants anthropology | Genesis 2:16-17 "thou shalt not eat"; Genesis 2:25 "not ashamed"
+S: The first period, from man's creation to the fall.
+E: Adam and Eve were placed in the garden without sin, with one prohibition. They disobeyed, and were put out.
+V: Genesis 2:8 "garden"; Genesis 3:6-7 "eyes of them both were opened"; Genesis 3:23-24 "drove out the man"
+H: The name "Innocence" is a teaching label for Genesis 2 and 3.
+R: It shows that a perfect setting did not keep man from sin.
+M: "Adam was created with a sinful leaning." God saw that all He made was very good.
+V: Genesis 1:31 "very good"
+L: theology:219; event:creation; event:fall; place:Eden; person:Adam; term:Fall of Man, Edenic Covenant, Dispensation
+
+@@ term | Conscience (dispensation) | covenants | Genesis 3:22-24 "to know good and evil"; Genesis 6:5 "wickedness of man"
+S: The period from the fall to the flood, when man was responsible to do the good he knew.
+E: Cain and Abel brought offerings, and Enoch and Noah walked with God, while the race grew corrupt until God sent the flood.
+V: Genesis 4:3-5 "had respect unto Abel"; Genesis 5:24 "Enoch walked with God"; Genesis 6:8 "Noah found grace"; Genesis 6:11 "earth also was corrupt"; Romans 2:14-15 "conscience also bearing witness"
+H: The label comes from dispensational teachers; Genesis does not name the period.
+R: Conscience was not the only light: God spoke to Cain, Enoch prophesied and Noah preached righteousness.
+V: Jude 1:14 "prophesied"; 2 Peter 2:5 "preacher of righteousness"
+M: "People were saved by following their conscience." Abel and Noah were accepted by faith.
+V: Hebrews 11:4 "By faith Abel"; Hebrews 11:7 "By faith Noah"
+L: theology:220; event:flood; person:Cain; person:Noah; term:Conscience, Adamic Covenant
+
+@@ term | Human Government † | covenants | Genesis 9:6 "by man shall his blood be shed"; Romans 13:1 "powers that be"
+S: The period after the flood in which God gave man responsibility to restrain violence and govern.
+E: God blessed Noah, gave the rainbow covenant and committed the punishment of murder to man. The nations failed by uniting in rebellion at Babel.
+V: Genesis 9:1 "replenish the earth"; Genesis 11:4-9 "scatter them abroad"
+H: The name is a teaching label for Genesis 8:15 to 11:9. Government itself continues.
+R: Believers obey rulers as ministers of God, while obeying God first.
+V: Romans 13:4 "minister of God"; Acts 5:29 "obey God rather than men"
+M: "Government is only a human invention that believers may ignore." God ordains it.
+V: 1 Peter 2:13-14 "Submit yourselves"
+L: theology:221; event:flood; event:babel; place:Babel; term:Noahic Covenant
+
+@@ term | Promise | covenants interpretation | Genesis 12:1-3 "make of thee a great nation"; Galatians 3:16-18 "promise"
+S: God's pledged word; also the period from Abraham's call to the giving of the law.
+E: God promised Abraham a land, a nation, a name and blessing to all families of the earth. Believers inherit the promise of blessing through Christ, his seed.
+V: Romans 4:13-16 "of faith, that it might be by grace"; Hebrews 6:13-15 "obtained the promise"; 2 Corinthians 1:20 "all the promises of God"; 2 Peter 3:9 "slack concerning his promise"; Galatians 3:29 "heirs according to the promise"
+W: G1860 | Galatians 3:18 | promise | An announcement, a pledge.
+H: The patriarchs lived as strangers in tents in the land promised to them.
+V: Hebrews 11:9 "land of promise"
+R: The law, coming 430 years after, did not cancel the promise.
+V: Galatians 3:17 "four hundred and thirty years"
+M: "Every promise in the Bible is mine." See to whom each was made.
+L: theology:222; event:abraham; person:Abraham; term:Abrahamic Covenant, Law, Faithfulness of God
+
+@@ term | Law | covenants interpretation | Exodus 20:1-17 "Thou shalt"; Galatians 3:24 "schoolmaster"
+S: God's commandments given through Moses to Israel; the word also means a principle or the books of Moses.
+E: The law is holy, just and good. It shows sin, shuts every mouth and leads to Christ. No one is justified by it. It was added until the Seed should come, and Christ fulfilled it.
+V: Romans 7:12 "law is holy"; Romans 3:20 "knowledge of sin"; Galatians 2:16 "not justified by the works of the law"; Galatians 3:19 "till the seed should come"; Romans 10:4 "end of the law for righteousness"; Matthew 22:37-40 "two commandments"
+W: H8451 | Deuteronomy 4:44 | law | Instruction, teaching, law.
+W: G3551 | Romans 7:12 | law | Law.
+H: Ancient law codes such as Hammurabi's also dealt with theft and injury. Israel's law began with the LORD who redeemed them.
+V: Exodus 20:2 "brought thee out of the land of Egypt"
+R: The church is not under the law of Moses but under grace; moral truths in it are restated for believers, while its ceremonies and civil rules belonged to Israel.
+V: Romans 6:14 "not under the law"; Colossians 2:14-17 "shadow of things to come"
+M: "Keeping the Ten Commandments saves." The law condemns every one who breaks a point.
+V: James 2:10 "guilty of all"
+M: "Without the law, believers may sin." The righteousness of the law is fulfilled in those who walk after the Spirit.
+V: Romans 8:4 "righteousness of the law"
+X: Grace (dispensation) | The law demanded righteousness; grace provides it in Christ.
+L: theology:225,108; lesson:84; event:sinai; person:Moses; term:Grace, Mosaic Covenant, Sabbath
+
+@@ term | Grace (dispensation) | covenants soteriology | John 1:17 "grace and truth came by Jesus Christ"; Ephesians 3:2 "dispensation of the grace of God"
+S: The present age, in which the gospel of God's grace is preached to all nations and the church is formed.
+E: Christ died and rose, the Spirit came, and Jew and Gentile who believe are made one body. This mystery was revealed especially through Paul.
+V: Romans 3:21-22 "without the law is manifested"; Acts 20:24 "gospel of the grace of God"; Ephesians 3:5-6 "fellowheirs"; Romans 6:14 "under grace"; Titus 2:11 "appeared to all men"
+H: It began about AD 30 to 33 with the death and resurrection of Christ and Pentecost.
+R: Grace did not begin here; Noah, Abraham and David received it. What marks this age is its full revelation and offer to all.
+V: Genesis 6:8 "found grace"
+M: "In this age there are no commands." Grace teaches obedience.
+V: Titus 2:12 "Teaching us"
+L: theology:224; event:pentecost; term:Grace, Church, Mystery
+
+@@ term | Kingdom (dispensation) | covenants eschatology | Ephesians 1:10 "fulness of times"; Revelation 20:4 "reigned with Christ a thousand years"
+S: The coming age in which Christ reigns on earth.
+E: God will gather all things in Christ. The Son of David will rule in righteousness, Israel will be restored and the nations will learn war no more. At the end man's heart is tested once more.
+V: Isaiah 11:1-10 "rest shall be glorious"; Jeremiah 23:5-6 "righteous Branch"; Zechariah 14:9 "king over all the earth"; Revelation 20:7-9 "deceive the nations"
+H: The hope of this reign filled the prophets and was still in the disciples' question before the ascension.
+V: Acts 1:6-7 "restore again the kingdom"
+R: We understand it as literal and future.
+M: "The church is now bringing in this kingdom by social progress." Christ brings it at His coming.
+U: Amillennial teachers see the kingdom wholly in the present reign of Christ from heaven.
+L: theology:227,211; prophecy:millennium; term:Millennium, Davidic Covenant, Kingdom of God
+
+@@ term | Edenic Covenant † | covenants | Genesis 1:28-30 "Be fruitful, and multiply"; Genesis 2:15-17 "surely die"
+S: A teaching name for God's arrangement with man in Eden before sin.
+E: God gave man fruitfulness, dominion, food, work and one command with a warning.
+V: Genesis 2:8 "garden"
+H: Genesis does not call it a covenant.
+R: It belongs to the time before sin; some of its gifts, such as marriage and work, continue.
+V: Matthew 19:4-6 "one flesh"
+M: "The Bible names this the Edenic covenant." The name is supplied by teachers.
+U: Some see Hosea 6:7 as speaking of a covenant with Adam; the King James reads "like men".
+V: Hosea 6:7 "like men"
+L: theology:219; place:Eden; term:Innocence, Adamic Covenant
+
+@@ term | Adamic Covenant † | covenants | Genesis 3:14-19 "cursed"; Genesis 3:15 "enmity"
+S: A teaching name for God's words after the fall: curse, sorrow, toil, death and the promise of a Redeemer.
+E: The serpent was cursed, the woman given sorrow, the man toil, and the ground thorns. Yet God promised the seed of the woman.
+V: Genesis 3:16 "multiply thy sorrow"; Genesis 3:19 "unto dust shalt thou return"; Romans 8:20-22 "whole creation groaneth"
+H: Genesis 3:15 has long been called the first gospel.
+R: Its conditions remain until creation is delivered.
+V: Romans 8:21 "delivered from the bondage of corruption"
+M: "It was an agreement man negotiated." God declared it.
+L: theology:220; prophecy:seed; event:fall; term:Fall of Man, Edenic Covenant
+
+@@ term | Noahic Covenant † | covenants | Genesis 9:8-17 "my covenant"; Genesis 8:22 "seedtime and harvest"
+S: God's covenant with Noah and every living creature never again to destroy the earth by a flood.
+E: The rainbow is its sign. Seasons will continue while the earth remains, and human life is protected.
+V: Genesis 9:11 "neither shall all flesh be cut off"; Genesis 9:13 "I do set my bow"; Isaiah 54:9 "waters of Noah"
+W: H7198 | Genesis 9:13 | bow | A bow; here the rainbow.
+H: Flood accounts are found among several ancient peoples; Genesis gives God's covenant as its end.
+R: It is with all mankind and is still in force.
+M: "It promises God will never judge the world again." It concerns a flood; a judgment by fire is foretold.
+V: 2 Peter 3:6-7 "reserved unto fire"
+L: theology:221; event:flood; person:Noah; place:Ararat; term:Human Government, Covenant
+
+@@ term | Abrahamic Covenant † | covenants | Genesis 12:1-3 "bless them that bless thee"; Genesis 15:18 "made a covenant with Abram"
+S: God's promise to Abraham of seed, land and blessing for all nations.
+E: God confirmed it by passing alone between the pieces, gave circumcision as its sign and repeated it to Isaac and Jacob. In Abraham's seed, Christ, blessing comes to all who believe.
+V: Genesis 17:4-11 "token of the covenant"; Genesis 26:3-4 "oath which I sware"; Genesis 28:13-15 "land whereon thou liest"; Galatians 3:14-16 "blessing of Abraham"; Psalms 105:8-11 "everlasting covenant"
+H: God's passing between the divided pieces followed a known way of confirming an oath.
+V: Jeremiah 34:18 "passed between the parts"
+R: The land promise was made to Abraham's natural seed through Isaac and Jacob; the blessing of justification reaches Gentiles by faith without making them Israel.
+M: "All its promises now belong only to the church." Paul says God's gifts to Israel are without repentance.
+V: Romans 11:28-29 "without repentance"
+L: theology:222; event:abraham; person:Abraham; prophecy:abraham; place:Canaan; term:Promise, Land Covenant, Circumcision
+
+@@ term | Mosaic Covenant † | covenants | Exodus 19:5-8 "if ye will obey my voice"; Exodus 24:7-8 "blood of the covenant"
+S: The covenant God made with Israel at Sinai through Moses.
+E: Israel promised to obey. The covenant included the commandments, judgments and worship, with blessings and curses. The sabbath was its sign. Israel broke it, and it was made old by the new.
+V: Exodus 31:13-17 "sign between me and the children of Israel"; Deuteronomy 5:2-3 "not this covenant with our fathers"; Jeremiah 31:32 "which my covenant they brake"; Hebrews 8:13 "made the first old"; 2 Corinthians 3:7-11 "done away"
+H: Moses sprinkled blood on altar and people to seal it.
+R: It was made with Israel, not with the fathers before or with the church.
+M: "The ceremonial part ended but the covenant still binds the church." Hebrews calls the covenant itself old.
+L: theology:223; event:sinai; person:Moses; place:Mount Sinai; term:Law, Sabbath, New Covenant
+
+@@ term | Land Covenant † | covenants | Deuteronomy 30:1-9 "gather thee"; Genesis 17:8 "all the land of Canaan"
+S: A teaching name (sometimes "Palestinian Covenant") for God's promise concerning Israel's possession of the land.
+E: Moses foretold scattering for disobedience and regathering when Israel returns to the LORD, with a circumcised heart.
+V: Deuteronomy 29:1 "covenant"; Deuteronomy 30:6 "circumcise thine heart"; Ezekiel 36:24-28 "bring you into your own land"; Amos 9:14-15 "no more be pulled up"
+H: Israel was carried away by Assyria and Babylon and scattered after AD 70. The modern state was declared in 1948.
+R: The full promise, with a changed heart, awaits the Messiah's reign; present events do not by themselves fulfil it.
+M: "The promise was cancelled by disobedience." The same passage promises return.
+U: Teachers differ on whether it is a separate covenant or part of the Abrahamic and Mosaic.
+L: theology:222,231; event:israel1948; place:Canaan; term:Abrahamic Covenant, Israel
+
+@@ term | Davidic Covenant † | covenants | 2 Samuel 7:12-16 "throne shall be established for ever"; Psalms 89:3-4 "made a covenant"
+S: God's promise to David of a house, a throne and a kingdom for ever.
+E: Solomon built the temple, but the promise looks beyond him. The angel told Mary her Son would receive the throne of His father David.
+V: Psalms 89:34-37 "will I not break"; Isaiah 9:6-7 "upon the throne of David"; Jeremiah 33:17 "David shall never want a man"; Luke 1:32-33 "no end"; Acts 2:30 "sit on his throne"
+H: The Davidic line ruled in Jerusalem until 586 BC.
+V: 2 Kings 25:7 "carried him to Babylon"
+R: Christ is risen and seated with the Father now; we understand His reign on David's throne to begin at His return.
+V: Revelation 3:21 "in my throne"
+M: "David's throne is now a figure for Christ's rule in hearts." The angel's words and the prophets speak of the house of Jacob.
+U: Some hold that the resurrection and ascension began the promised reign.
+L: theology:235; event:david; person:David; prophecy:davidking; term:Millennium, Kingdom of God
+
+@@ term | New Covenant | covenants soteriology | Jeremiah 31:31-34 "new covenant"; Hebrews 8:8-13 "new covenant"
+S: The covenant promised to Israel and Judah, sealed by Christ's blood, giving forgiveness and a new heart.
+E: God would write His law in their hearts, be their God and remember sin no more. Christ said His blood was the blood of the new testament. Believers now receive its saving blessings.
+V: Ezekiel 36:26-27 "new spirit"; Luke 22:20 "new testament in my blood"; 2 Corinthians 3:6 "ministers of the new testament"; Hebrews 9:15 "mediator of the new testament"; Romans 11:27 "my covenant unto them"
+H: Jeremiah gave the promise as Jerusalem was about to fall.
+R: It is made with Israel and Judah; the church enjoys its blessings through Christ, while the national fulfilment is still to come.
+M: "The church has taken Israel's place in it." The promise names the house of Israel and Judah and ties it to Israel's continuance.
+V: Jeremiah 31:35-37 "seed of Israel also shall cease"
+U: Some hold one new covenant now fulfilled in the church; others, two aspects or a future fulfilment only for Israel.
+L: theology:235; prophecy:cross; term:Covenant, Testament, Israel
+
+@@ term | Israel | covenants comparative | Genesis 32:28 "Israel"; Romans 11:1-2 "Hath God cast away his people"
+S: The name God gave Jacob, and the nation descended from him.
+E: God chose Israel to bring His word and the Messiah into the world. Many of them rejected Him, yet God has not cast them away and will yet save them.
+V: Deuteronomy 7:6 "holy people"; Romans 9:3-5 "Israelites"; Romans 11:25-29 "all Israel shall be saved"; Jeremiah 31:35-36 "nation before me for ever"; 1 Corinthians 10:32 "Jews, nor to the Gentiles, nor to the church of God"
+W: H3478 | Genesis 32:28 | Israel | "He will rule as God" or "a prince with God".
+W: G2474 | Romans 11:2 | Israel | The Greek spelling.
+H: The northern kingdom was also called Israel; it fell in 722 BC and Judah in 586 BC. The modern State of Israel was declared in 1948.
+R: Distinguish national Israel from the church. In Christ there is neither Jew nor Greek as to salvation.
+V: Galatians 3:28 "neither Jew nor Greek"
+M: "The church is now Israel." The New Testament uses the name for the physical people; believing Gentiles are fellowheirs, not replacements.
+X: Church | Israel is a nation with national promises; the church is a body gathered from all nations.
+U: Some read "the Israel of God" in Galatians 6:16 as the church; others as believing Jews.
+V: Galatians 6:16 "Israel of God"
+L: theology:231,232; lesson:46; event:israel1948; prophecy:israel; person:Jacob; term:Church, Gentiles, Replacement Theology
+
+@@ term | Gentiles | covenants | Isaiah 49:6 "light to the Gentiles"; Ephesians 2:11-13 "Gentiles in the flesh"
+S: All peoples who are not Jews.
+E: Gentiles were once without Christ and strangers from the covenants of promise, but are now brought near by His blood. The prophets foretold their blessing.
+V: Genesis 10:5 "isles of the Gentiles"; Isaiah 11:10 "Gentiles seek"; Luke 2:32 "light to lighten the Gentiles"; Acts 13:46-47 "we turn to the Gentiles"; Romans 3:29 "also of the Gentiles"
+W: H1471 | Isaiah 49:6 | Gentiles | A nation; in the plural, the nations.
+W: G1484 | Ephesians 2:11 | Gentiles | A nation, people.
+H: A wall in Herod's temple barred Gentiles from the inner courts.
+V: Acts 21:28-29 "brought Greeks also into the temple"
+R: The gospel goes to Gentiles without requiring circumcision or the law.
+V: Acts 15:19 "trouble not them"
+M: "Gentile believers become Jews." They remain Gentiles, one in Christ.
+L: theology:232; term:Israel, Fulness of the Gentiles, Proselyte
+
+@@ term | Mystery | covenants bibliology | Ephesians 3:3-6 "mystery"; 1 Corinthians 15:51 "I shew you a mystery"
+S: A truth once hidden and now made known by God.
+E: It is not a puzzle but a secret revealed: Jew and Gentile in one body, Christ in you, the change of living saints, the blindness of Israel in part and the kingdom's present form in parables.
+V: Matthew 13:11 "mysteries of the kingdom"; Romans 11:25 "ignorant of this mystery"; Colossians 1:26-27 "hid from ages"; Ephesians 5:32 "great mystery"; 2 Thessalonians 2:7 "mystery of iniquity"; 1 Timothy 3:16 "mystery of godliness"
+W: G3466 | Ephesians 3:3 | mystery | A secret made known to the initiated; here, revealed truth.
+H: Greek mystery religions kept their rites secret; the Bible's mysteries are to be proclaimed.
+V: Romans 16:25-26 "made known to all nations"
+R: The church as one body is a chief example of truth not made known in earlier ages.
+M: "A mystery is something no one can understand." Paul explains them.
+L: theology:233; term:Church, Revelation
+
+@@ term | Kingdom of God | covenants eschatology | Mark 1:14-15 "kingdom of God is at hand"; John 3:3-5 "see the kingdom of God"
+S: God's rule, and the realm of those who submit to it.
+E: God rules over all. He also speaks of a kingdom entered by the new birth and of a kingdom to be set up visibly on earth. Christ preached it, and the apostles continued to preach it.
+V: Psalms 103:19 "his kingdom ruleth over all"; Romans 14:17 "not meat and drink"; Luke 17:20-21 "within you"; Acts 28:31 "Preaching the kingdom of God"; 1 Corinthians 15:50 "flesh and blood cannot inherit"; Revelation 11:15 "kingdoms of our Lord"
+W: G932 | Mark 1:15 | kingdom | Reign, royal rule.
+H: Jews looked for God's kingdom to overthrow foreign rule.
+V: Luke 19:11 "immediately appear"
+R: Read whether a passage speaks of God's universal rule, the present spiritual realm or the future reign of Christ.
+M: "The kingdom is only the church." The church preaches the kingdom; the two words are not exchanged for each other.
+X: Kingdom of Heaven | Matthew's phrase; often parallel to "kingdom of God" in the other Gospels.
+L: theology:236; term:Kingdom of Heaven, Millennium, Regeneration
+
+@@ term | Kingdom of Heaven | covenants eschatology | Matthew 3:2 "kingdom of heaven is at hand"; Matthew 13:24 "kingdom of heaven is likened"
+S: Matthew's usual phrase for the rule from heaven, promised to be established on earth.
+E: John and Jesus announced it as at hand. After Israel's leaders rejected the King, the parables of Matthew 13 show it in a mixed form until the end of the age. It will be manifested when He returns.
+V: Matthew 4:17 "at hand"; Matthew 5:3 "theirs is the kingdom of heaven"; Matthew 13:47-49 "end of the world"; Daniel 2:44 "God of heaven set up a kingdom"
+W: G3772 | Matthew 3:2 | heaven | Heaven; here, the source of the rule.
+H: Jews often said "heaven" out of reverence in place of God's name, which may explain the wording in the Gospel written with Jewish readers in view.
+V: Luke 15:18 "sinned against heaven"
+R: Compare Matthew 19:23 and 24, where the two phrases are used side by side.
+V: Matthew 19:23-24 "kingdom of God"
+M: "The two phrases must always mean different things." In parallel passages the Gospels exchange them.
+V: Matthew 8:11 "kingdom of heaven"; Luke 13:29 "kingdom of God"
+U: Some dispensational teachers distinguish them sharply; others, including many dispensationalists, treat them as largely the same with attention to context.
+L: theology:236; term:Kingdom of God, Millennium, Parable

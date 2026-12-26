@@ -1,0 +1,438 @@
+@@ term | Sabbath | places-customs | Exodus 20:8-11 "Remember the sabbath day"; Colossians 2:16-17 "sabbath days"
+S: The seventh day, given to Israel as a day of rest and a sign of God's covenant.
+E: God rested on the seventh day and sanctified it. Israel was commanded to keep it at Sinai as a sign between God and them. Jesus, Lord of the sabbath, showed it was made for man and did good on it.
+V: Genesis 2:2-3 "rested on the seventh day"; Exodus 31:13-17 "sign between me and the children of Israel"; Deuteronomy 5:15 "keep the sabbath day"; Mark 2:27-28 "made for man"; Hebrews 4:9-10 "rest"
+W: H7676 | Exodus 20:8 | sabbath | Cessation, rest.
+W: G4521 | Colossians 2:16 | sabbath | The sabbath, or the week.
+H: It runs from Friday evening to Saturday evening. Later tradition added many rules about what counted as work.
+V: Leviticus 23:32 "from even unto even"; Luke 13:14 "indignation"
+R: The church meets on the first day, the day Christ rose. The New Testament forbids judging believers about sabbath days.
+V: Acts 20:7 "first day of the week"; 1 Corinthians 16:2 "first day of the week"; Romans 14:5 "one day above another"
+M: "Sunday is the Christian sabbath." The sabbath is the seventh day; the Lord's day is not called the sabbath.
+V: Revelation 1:10 "Lord's day"
+M: "Keeping the seventh day is required for salvation." No one is justified by the law.
+L: theology:275; lesson:84; comparative:seventh-day-adventist; term:Law, Mosaic Covenant
+
+@@ term | Passover | places-customs christology | Exodus 12:11-13 "LORD'S passover"; 1 Corinthians 5:7 "Christ our passover"
+S: The feast remembering God's sparing of Israel's firstborn and their deliverance from Egypt.
+E: Each house killed a lamb without blemish and put its blood on the doorposts; God passed over them. It was to be kept for ever in Israel. Christ was crucified at Passover time and is called our passover.
+V: Exodus 12:3-7 "lamb"; Exodus 12:26-27 "sacrifice of the LORD'S passover"; Exodus 12:46 "break a bone"; John 19:36 "A bone of him shall not be broken"; Luke 22:15 "eat this passover"
+W: H6453 | Exodus 12:11 | passover | A passing over; also the lamb.
+W: G3957 | 1 Corinthians 5:7 | passover | The Greek form, pascha.
+H: In Jesus' day pilgrims filled Jerusalem and lambs were killed at the temple. Jews still keep the Seder meal.
+V: Luke 2:41 "every year"; 2 Chronicles 35:1 "Josiah kept a passover"
+R: The church does not keep Israel's Passover as law; it remembers Christ in the Lord's Supper.
+M: "Passover and the Lord's Supper are the same ordinance." The Supper was instituted at that season but remembers Christ's death.
+L: theology:275; lesson:90,92; event:exodus; term:Feasts of the LORD, Lamb of God, Lord’s Supper, Firstfruits
+
+@@ term | Feasts of the LORD | places-customs covenants | Leviticus 23:2 "feasts of the LORD"; Colossians 2:16-17 "shadow of things to come"
+S: The appointed times of Israel's year.
+E: Leviticus 23 names the sabbath, Passover and unleavened bread, firstfruits, weeks (Pentecost), trumpets, the day of atonement and tabernacles. Three times a year the men were to appear before God.
+V: Leviticus 23:4-8 "unleavened bread"; Leviticus 23:15-17 "fifty days"; Leviticus 23:24 "blowing of trumpets"; Leviticus 23:34 "tabernacles"; Deuteronomy 16:16 "Three times in a year"; John 7:2 "feast of tabernacles"
+W: H4150 | Leviticus 23:2 | feasts | An appointed time or meeting.
+H: The spring feasts went with the barley and wheat harvests, the autumn feasts with the fruit harvest. Purim and the dedication were added later.
+V: Esther 9:26-28 "Purim"; John 10:22 "feast of the dedication"
+R: They were given to Israel. Many teachers see the spring feasts fulfilled in Christ's death, resurrection and the Spirit's coming, and the autumn feasts as pointing to events yet future.
+V: Acts 2:1 "day of Pentecost"; 1 Corinthians 15:20 "firstfruits"
+M: "Christians must keep the feasts." They were a shadow; the body is of Christ.
+U: The prophetic pattern of the autumn feasts is an interpretation, not a stated timetable.
+L: theology:275; lesson:90; term:Passover, Firstfruits, Sabbath
+
+@@ term | Tabernacle | places-customs | Exodus 25:8-9 "make me a sanctuary"; Hebrews 9:1-12 "tabernacle"
+S: The tent where God dwelt among Israel in the wilderness and afterward.
+E: God gave Moses the pattern: a court with the altar and laver, a holy place with candlestick, table and incense altar, and the most holy place with the ark. It taught that a holy God is approached by sacrifice and a priest.
+V: Exodus 26:33 "most holy"; Exodus 40:34-35 "glory of the LORD filled the tabernacle"; Hebrews 8:5 "shadow of heavenly things"; John 1:14 "dwelt among us"
+W: H4908 | Exodus 25:9 | tabernacle | A dwelling place.
+W: G4633 | Hebrews 9:2 | tabernacle | A tent.
+H: It could be taken down and carried. It stood at Shiloh in the days of the judges and later at Gibeon.
+V: Joshua 18:1 "Shiloh"; 2 Chronicles 1:3 "Gibeon"
+R: Its worship belonged to Israel; its pictures are explained in Hebrews.
+M: "Every peg and colour has a hidden meaning." Keep to the meanings Scripture gives.
+L: theology:130; lesson:129; event:sinai; term:Temple, Ark of the Covenant, Holy of Holies
+
+@@ term | Temple | places-customs | 1 Kings 8:10-13 "house of the LORD"; John 2:19-21 "temple of his body"
+S: The house of God in Jerusalem; also used of Christ's body, the believer and the church.
+E: Solomon built it on the pattern of the tabernacle. Babylon destroyed it; Zerubbabel rebuilt it; Herod enlarged it; Rome destroyed it in AD 70. God does not dwell only in houses made with hands.
+V: 1 Kings 6:1 "he began to build"; 2 Kings 25:9 "burnt the house of the LORD"; Ezra 6:15 "house was finished"; Matthew 24:1-2 "not be left here one stone"; Acts 7:48 "temples made with hands"; 1 Corinthians 3:16 "ye are the temple of God"
+W: H1964 | 1 Samuel 3:3 | temple | A palace or temple.
+W: G2411 | Matthew 24:1 | temple | The temple with its courts.
+W: G3485 | 1 Corinthians 3:16 | temple | The inner sanctuary.
+H: The Western Wall in Jerusalem is part of the retaining wall of Herod's temple platform.
+R: Ezekiel describes a temple yet to be seen; believers now are God's temple.
+V: Ezekiel 43:4-7 "place of my throne"
+M: "A church building is the temple of God." God dwells in His people.
+U: Believers differ on whether Ezekiel's temple will be a literal building.
+L: theology:130; event:temple1; event:temple2; event:temple70; place:Jerusalem; term:Tabernacle, Synagogue, Vail
+
+@@ term | Synagogue | places-customs | Luke 4:16 "synagogue on the sabbath day"; Acts 15:21 "read in the synagogues"
+S: A Jewish meeting place for reading Scripture, prayer and teaching.
+E: Jesus taught in synagogues, and Paul went first to them in city after city. Believers from them were sometimes beaten or put out.
+V: Matthew 4:23 "teaching in their synagogues"; Acts 13:14-15 "reading of the law"; Acts 17:1-2 "as his manner was"; John 16:2 "put you out of the synagogues"
+W: G4864 | Luke 4:16 | synagogue | A gathering; then the place of gathering.
+H: Synagogues grew up after the exile among Jews far from the temple. Remains from the first century are known, as at Masada and Gamla.
+R: The synagogue is not the church, though early believers met first among its hearers.
+V: James 2:2 "your assembly"
+M: "Moses ordained synagogues." The law does not mention them.
+L: theology:130; term:Temple, Scribes, Pharisees
+
+@@ term | Ark of the Covenant | places-customs | Exodus 25:10-22 "ark"; Hebrews 9:4 "ark of the covenant"
+S: The gold-covered chest holding the tables of the law, set in the most holy place.
+E: It held the tables of testimony, and Hebrews adds the golden pot of manna and Aaron's rod. Its cover was the mercy seat. It went before Israel through Jordan and at Jericho.
+V: Deuteronomy 10:5 "put the tables in the ark"; Joshua 3:17 "stood firm on dry ground"; Joshua 6:6-7 "Take up the ark"; 1 Samuel 4:11 "ark of God was taken"; 2 Samuel 6:6-7 "Uzzah"; 1 Kings 8:9 "nothing in the ark"
+W: H727 | Exodus 25:10 | ark | A chest; not the word used for Noah's ark.
+H: It disappears from the record around the Babylonian destruction. Claims to have found it are unproved.
+V: 2 Chronicles 35:3 "Put the holy ark in the house"; Jeremiah 3:16 "neither shall it come to mind"
+R: It belonged to Israel's worship; Christ is our way into God's presence.
+M: "The ark is a charm that brings victory." Israel was defeated when they trusted it in place of God.
+V: 1 Samuel 4:3 "it may save us"
+L: event:sinai; term:Mercy Seat, Tabernacle, Holy of Holies
+
+@@ term | Mercy Seat | places-customs soteriology | Exodus 25:17-22 "mercy seat"; Romans 3:25 "propitiation"
+S: The golden cover of the ark, where atoning blood was sprinkled and God met with His people.
+E: Two cherubim overshadowed it. On the day of atonement the high priest sprinkled blood there. The New Testament word for it is used of Christ's propitiation.
+V: Leviticus 16:14-15 "mercy seat"; Hebrews 9:5 "mercyseat"; Numbers 7:89 "from off the mercy seat"
+W: H3727 | Exodus 25:17 | mercy seat | A covering; from the word for making atonement.
+W: G2435 | Hebrews 9:5 | mercyseat | The place of propitiation.
+H: No one might approach it except the high priest once a year.
+V: Leviticus 16:2 "not at all times"
+R: It pictured how a holy God could meet sinners over a broken law: by blood.
+M: "We still need an earthly mercy seat." We come boldly to the throne of grace.
+V: Hebrews 4:16 "throne of grace"
+L: term:Propitiation, Ark of the Covenant, Atonement
+
+@@ term | Altar | places-customs | Genesis 8:20 "builded an altar"; Exodus 27:1-8 "altar"
+S: A raised place for sacrifice or incense.
+E: Noah, Abraham and Jacob built altars. The tabernacle had a brazen altar for burnt offerings and a golden altar for incense. Hebrews says believers have an altar, pointing to Christ's sacrifice.
+V: Genesis 12:7-8 "builded he an altar"; Exodus 30:1-8 "altar to burn incense"; Leviticus 6:12-13 "never go out"; Hebrews 13:10 "We have an altar"
+W: H4196 | Genesis 8:20 | altar | A place of slaughter.
+W: G2379 | Hebrews 13:10 | altar | A place of sacrifice.
+H: Altars of earth or unhewn stone were required, unlike the carved altars of the nations.
+V: Exodus 20:24-26 "An altar of earth"
+R: No altar of sacrifice is needed in the church, since Christ offered Himself once.
+M: "The front of a church building is an altar where grace is received." Grace is received by faith anywhere.
+L: term:Sacrifice, Tabernacle, Offerings
+
+@@ term | Vail | places-customs christology | Exodus 26:31-33 "vail"; Matthew 27:51 "veil of the temple was rent"
+S: The curtain that separated the holy place from the most holy.
+E: Only the high priest passed it, once a year with blood. When Christ died it was torn from top to bottom. Hebrews calls His flesh the veil through which we enter.
+V: Leviticus 16:2 "within the vail"; Hebrews 10:19-20 "veil, that is to say, his flesh"; Hebrews 9:8 "not yet made manifest"
+W: H6532 | Exodus 26:31 | vail | A separating curtain.
+W: G2665 | Matthew 27:51 | veil | A curtain.
+H: Jewish writings describe the temple curtain as very large and heavy.
+R: The torn veil marks the end of the old way of approach and the opening of a new and living way.
+M: "Men can restore a veil by priestly rituals." The way is open to every believer.
+L: event:cross; term:Holy of Holies, High Priest, Priesthood of Believers
+
+@@ term | Holy of Holies † | places-customs | Exodus 26:33-34 "most holy"; Hebrews 9:3 "Holiest of all"
+S: The innermost room of the tabernacle and temple, where the ark stood.
+E: The King James Bible calls it "the most holy place" and "the Holiest of all". God's presence was manifested there. It was entered only by the high priest, once a year.
+V: 1 Kings 8:6 "most holy place"; Leviticus 16:17 "no man in the tabernacle"; Hebrews 9:7 "once every year"; Hebrews 10:19 "enter into the holiest"
+W: G39 | Hebrews 9:3 | Holiest | Holy places; with "of all", the holiest.
+H: In Herod's temple the room is said to have been empty, the ark being long gone.
+R: Believers now have boldness to enter the holiest by the blood of Jesus.
+M: "Some person must enter it for us today." Christ has entered heaven itself.
+V: Hebrews 9:24 "into heaven itself"
+L: term:Vail, Ark of the Covenant, High Priest
+
+@@ term | Shewbread | places-customs | Exodus 25:30 "shewbread"; Matthew 12:3-4 "shewbread"
+S: The twelve loaves set before the LORD on the table in the holy place.
+E: They were renewed each sabbath and eaten by the priests. David and his men once ate them in need, and Jesus used this against the Pharisees.
+V: Leviticus 24:5-9 "twelve cakes"; 1 Samuel 21:6 "hallowed bread"; Hebrews 9:2 "shewbread"
+W: H3899 | Exodus 25:30 | shewbread | Bread; the phrase is "bread of the face", set in God's presence.
+H: The twelve loaves stood for the twelve tribes before God continually.
+R: It belonged to the tabernacle service.
+M: "It was food to feed God." God needs no food; it was eaten by the priests.
+V: Psalms 50:12-13 "If I were hungry"
+L: term:Tabernacle, Candlestick
+
+@@ term | Candlestick | places-customs | Exodus 25:31-40 "candlestick"; Revelation 1:20 "seven churches"
+S: The golden lampstand of the holy place; in Revelation a picture of a church.
+E: It had seven lamps fed with olive oil, kept burning before the LORD. John saw Christ among seven golden candlesticks, which are seven churches.
+V: Exodus 27:20-21 "oil olive"; Zechariah 4:2-6 "by my spirit"; Revelation 1:12-13 "in the midst"; Revelation 2:5 "remove thy candlestick"
+W: H4501 | Exodus 25:31 | candlestick | A lampstand.
+W: G3087 | Revelation 1:20 | candlesticks | A lampstand.
+H: It was an oil lamp, not wax candles. The Arch of Titus shows a lampstand carried from Jerusalem. The seven-branched menorah differs from the nine-branched one of Hanukkah.
+R: The church's light is Christ's; a church that leaves Him can lose its testimony.
+M: "The candlestick held candles." Its lamps burned oil.
+L: event:temple70; term:Tabernacle, Shewbread
+
+@@ term | Urim and Thummim | places-customs | Exodus 28:30 "Urim and the Thummim"; Ezra 2:63 "Urim and with Thummim"
+S: Objects in the high priest's breastplate used to seek God's decision.
+E: Scripture says they were put in the breastplate of judgment and used to inquire of the LORD, but does not describe their form or how they answered.
+V: Numbers 27:21 "judgment of Urim"; Deuteronomy 33:8 "thy Thummim"; 1 Samuel 28:6 "nor by Urim"
+W: H224 | Exodus 28:30 | Urim | "Lights".
+W: H8550 | Exodus 28:30 | Thummim | "Perfections".
+H: They seem to have fallen out of use; after the exile some waited for a priest who had them.
+R: They belonged to Israel's priesthood; believers seek guidance through the word and prayer.
+M: "Latter-day objects or seer stones continue them." Nothing in Scripture gives the church such a tool.
+U: Their shape and use are unknown; many suggest sacred lots.
+L: term:Ephod, High Priest, Divination
+
+@@ term | Ephod | places-customs | Exodus 28:6-14 "ephod"; 1 Samuel 23:9-12 "Bring hither the ephod"
+S: A priestly garment, especially the richly made one of the high priest.
+E: The high priest's ephod bore two stones with the names of the tribes and held the breastplate. Simpler linen ephods were worn by priests, the boy Samuel and David. Gideon's ephod became a snare.
+V: 1 Samuel 2:18 "linen ephod"; 2 Samuel 6:14 "linen ephod"; Judges 8:27 "became a snare"
+W: H646 | Exodus 28:6 | ephod | A sacred vest or apron.
+H: It was woven of gold, blue, purple, scarlet and fine linen.
+R: It was part of Aaron's dress, not a pattern for church clothing.
+M: "Sacred garments confer power." Gideon's costly ephod led Israel astray.
+L: term:Urim and Thummim, High Priest
+
+@@ term | Priest | places-customs soteriology | Exodus 28:1 "priest's office"; Hebrews 5:1 "ordained for men"
+S: One who offers sacrifice and stands between people and God.
+E: In Israel the priests were Aaron's sons. They offered sacrifices, burned incense, taught the law and blessed the people. Christ is our High Priest, and believers are a holy priesthood.
+V: Leviticus 1:5 "priests, Aaron's sons"; Numbers 6:23-27 "bless the children of Israel"; Malachi 2:7 "priest's lips"; 1 Peter 2:5 "holy priesthood"
+W: H3548 | Leviticus 1:5 | priests | A priest.
+W: G2409 | Hebrews 7:15 | priest | A priest.
+H: Melchizedek was priest before Aaron; the nations had priests of their idols.
+V: Genesis 14:18 "priest of the most high God"
+R: The New Testament church has pastors and deacons but no order of sacrificing priests.
+M: "The church needs priests to offer Christ again." His one sacrifice is finished.
+V: Hebrews 10:11-12 "one sacrifice"
+L: theology:47; term:High Priest, Levite, Priesthood of Believers
+
+@@ term | Levite | places-customs | Numbers 3:6-9 "tribe of Levi"; Deuteronomy 10:8-9 "no part nor inheritance"
+S: A member of the tribe of Levi, set apart to serve the sanctuary.
+E: The Levites assisted the priests, carried the tabernacle, sang and taught. They received cities and tithes instead of a tribal territory.
+V: Numbers 18:21 "all the tenth"; 1 Chronicles 23:28-30 "praise the LORD"; 2 Chronicles 17:8-9 "had the book of the law"; Joshua 21:2-3 "cities"; Luke 10:32 "Levite"
+W: H3881 | Numbers 18:23 | Levites | A descendant of Levi.
+H: Barnabas was a Levite of Cyprus.
+V: Acts 4:36 "a Levite"
+R: All priests were Levites, but not all Levites were priests.
+M: "Pastors are today's Levites with the same rights under the law." The church is not under the Levitical order.
+L: term:Priest, Tithe, Tabernacle
+
+@@ term | Sacrifice | places-customs soteriology | Genesis 22:13 "burnt offering"; Hebrews 10:10-14 "one sacrifice for sins"
+S: An offering given to God, especially by the death of an animal on an altar.
+E: From Abel onward sacrifice expressed worship and the need of atonement. The law ordered daily and yearly sacrifices. They could not take away sins; Christ's sacrifice did.
+V: Genesis 4:4 "firstlings"; Leviticus 1:4 "make atonement for him"; Hebrews 10:4 "not possible"; Ephesians 5:2 "sacrifice to God"; Romans 12:1 "living sacrifice"
+W: H2077 | 1 Samuel 15:22 | sacrifice | A slaughtered offering.
+W: G2378 | Hebrews 10:12 | sacrifice | An offering.
+H: Nearly all ancient peoples sacrificed, some even their children, which God abhorred.
+V: Deuteronomy 12:31 "burnt in the fire to their gods"
+R: Believers offer praise, good works and their bodies, not sacrifices for sin.
+V: Hebrews 13:15-16 "sacrifice of praise"
+M: "The Old Testament sacrifices saved the offerers by themselves." They pointed to Christ.
+L: term:Offerings, Lamb of God, Atonement, Altar
+
+@@ term | Offerings | places-customs | Leviticus 1:3 "burnt sacrifice"; Leviticus 7:37 "law of the burnt offering"
+S: The kinds of offerings appointed under the law: burnt, meat, peace, sin and trespass.
+E: The burnt offering was wholly given to God; the meat offering was flour and oil; the peace offering was shared in a meal; the sin and trespass offerings dealt with guilt.
+V: Leviticus 2:1 "meat offering"; Leviticus 3:1 "peace offering"; Leviticus 4:3 "sin offering"; Leviticus 5:15 "trespass offering"
+W: H5930 | Leviticus 1:3 | burnt sacrifice | That which goes up; a burnt offering.
+W: H4503 | Leviticus 2:1 | offering | A gift; in the law, the grain offering.
+H: In 1611 "meat" meant food in general, so the meat offering had no flesh.
+R: Many teachers see in them different aspects of Christ's work; keep to what Hebrews states.
+V: Hebrews 10:5-9 "He taketh away the first"
+M: "The meat offering was an animal." It was of fine flour.
+L: term:Sacrifice, Atonement
+
+@@ term | Jubile | places-customs | Leviticus 25:8-13 "jubile"; Isaiah 61:1-2 "liberty to the captives"
+S: The fiftieth year, when liberty was proclaimed and land returned to its families.
+E: Slaves went free and sold land reverted, for the land was the LORD's. Jesus read Isaiah's proclamation of the acceptable year in Nazareth.
+V: Leviticus 25:23 "land is mine"; Leviticus 25:40 "year of jubile"; Luke 4:18-21 "acceptable year of the Lord"
+W: H3104 | Leviticus 25:10 | jubile | A ram's horn; its blast announced the year.
+H: There is little record of its being observed.
+R: Its law belonged to Israel in the land; its picture of release looks to redemption and restoration.
+M: "Jubile promises cancel every Christian's debts." Pay what you owe.
+V: Romans 13:8 "Owe no man"
+L: term:Redemption, Sabbath, Kinsman Redeemer
+
+@@ term | Circumcision | places-customs covenants | Genesis 17:10-14 "circumcised"; Colossians 2:11 "circumcision made without hands"
+S: The sign of God's covenant with Abraham, done to Jewish males on the eighth day.
+E: It marked the people of the covenant. Moses and the prophets spoke of the circumcision of the heart. Paul taught that Gentile believers need not be circumcised.
+V: Leviticus 12:3 "eighth day"; Deuteronomy 10:16 "foreskin of your heart"; Acts 15:1-5 "Except ye be circumcised"; Romans 4:10-11 "sign of circumcision"; Galatians 5:6 "availeth any thing"
+W: G4061 | Colossians 2:11 | circumcision | A cutting around.
+W: H4135 | Genesis 17:10 | circumcised | To cut around.
+H: Some other ancient peoples practised it; the Philistines did not.
+V: 1 Samuel 17:26 "uncircumcised Philistine"
+R: Abraham was justified before he was circumcised.
+M: "Baptism replaces circumcision, so infants should be baptized." The New Testament baptizes believers.
+U: Paedobaptist churches understand baptism as the covenant sign that takes its place.
+L: term:Abrahamic Covenant, Law, Baptism
+
+@@ term | Firstfruits | places-customs eschatology | Leviticus 23:10-11 "firstfruits"; 1 Corinthians 15:20-23 "firstfruits"
+S: The first part of a harvest given to God as a pledge of the whole.
+E: Israel waved a sheaf before the LORD. Christ is the firstfruits of the resurrection; believers have the firstfruits of the Spirit.
+V: Exodus 23:19 "first of the firstfruits"; Proverbs 3:9 "firstfruits of all thine increase"; Romans 8:23 "firstfruits of the Spirit"; James 1:18 "kind of firstfruits"
+W: H7225 | Leviticus 23:10 | firstfruits | Beginning, first part.
+W: G536 | 1 Corinthians 15:20 | firstfruits | The first offering of a harvest.
+H: The first sheaf was offered in the Passover week.
+R: Christ's rising guarantees that those who are His will rise.
+M: "Firstfruits is a required payment to a church leader for blessing." It was part of Israel's harvest law.
+L: term:Feasts of the LORD, First Resurrection, Tithe
+
+@@ term | Phylacteries | places-customs | Matthew 23:5 "phylacteries"; Deuteronomy 6:8 "frontlets"
+S: Small cases containing Scripture, bound on the forehead and arm.
+E: Jesus rebuked those who made them broad to be seen. The custom rests on the command to bind God's words as a sign.
+V: Exodus 13:9 "sign unto thee upon thine hand"; Deuteronomy 11:18 "bind them"
+W: G5440 | Matthew 23:5 | phylacteries | A safeguard; a worn case.
+H: Jews call them tefillin. Examples from around the time of Christ were found near the Dead Sea.
+R: The rebuke was of display, not of treasuring God's words.
+M: "Wearing Scripture protects like a charm." God's words are to be in the heart.
+V: Deuteronomy 6:6 "in thine heart"
+L: term:Pharisees, Scribes
+
+@@ term | Pharisees | places-customs | Matthew 23:1-7 "Pharisees"; Acts 23:6-8 "Pharisees"
+S: A Jewish party devoted to strict keeping of the law and of traditions.
+E: They believed in resurrection, angels and spirits, unlike the Sadducees. Many opposed Jesus, who rebuked hypocrisy and tradition that set aside God's word. Nicodemus and Paul were Pharisees.
+V: Mark 7:3-9 "tradition of the elders"; John 3:1 "man of the Pharisees"; Philippians 3:5 "a Pharisee"; Luke 18:10-14 "Pharisee"; Acts 15:5 "sect of the Pharisees"
+W: G5330 | Matthew 23:2 | Pharisees | Usually explained as "separated ones".
+H: They arose in the time of the Maccabees or soon after and led the synagogues. Rabbinic Judaism grew largely from them.
+R: The Gospels' rebukes are aimed at hypocrisy, which can be found anywhere, not at Jewish people as such.
+M: "All Pharisees were wicked." Some were sincere and some believed.
+L: term:Sadducees, Scribes, Legalism, Council (Sanhedrin)
+
+@@ term | Sadducees | places-customs | Matthew 22:23 "Sadducees"; Acts 23:8 "Sadducees"
+S: A Jewish party of priestly and wealthy families who denied resurrection, angels and spirits.
+E: They questioned Jesus about the resurrection, and He answered that they knew neither the Scriptures nor the power of God. They opposed the apostles' preaching of the risen Christ.
+V: Matthew 22:29-32 "not knowing the scriptures"; Acts 4:1-2 "resurrection from the dead"; Acts 5:17 "sect of the Sadducees"
+W: G4523 | Matthew 22:23 | Sadducees | Often linked with the priest Zadok.
+H: They held much of the temple's power and disappear from history after AD 70.
+R: Their error shows what follows from doubting God's power.
+M: "They and the Pharisees were the same." They differed sharply.
+L: term:Pharisees, Council (Sanhedrin), Resurrection
+
+@@ term | Scribes | places-customs | Ezra 7:6 "ready scribe"; Matthew 7:29 "not as the scribes"
+S: Trained writers and teachers of the law.
+E: Ezra was a scribe skilled in the law. In the Gospels scribes interpret it, often alongside the Pharisees; Jesus taught with an authority they did not have.
+V: Ezra 7:10 "prepared his heart"; Jeremiah 36:32 "Baruch the scribe"; Matthew 13:52 "scribe which is instructed"; Luke 20:46 "Beware of the scribes"
+W: H5608 | Ezra 7:6 | scribe | One who counts and writes.
+W: G1122 | Matthew 7:29 | scribes | A writer, a scholar of the law.
+H: Scribes copied Scripture and drew up legal documents.
+R: Knowledge of Scripture without faith did not save them.
+V: Matthew 2:4-6 "Bethlehem"
+M: "Scribes were only copyists." By the first century they were teachers and judges.
+L: term:Pharisees, Masoretic Text
+
+@@ term | Council (Sanhedrin) | places-customs | Matthew 26:59 "all the council"; Acts 5:27 "council"
+S: The chief Jewish court in Jerusalem, led by the high priest.
+E: It tried Jesus, questioned Peter and John, heard Gamaliel's advice and condemned Stephen. Joseph of Arimathaea was a member who had not consented.
+V: Luke 23:50-51 "counsellor"; Acts 4:15 "council"; Acts 5:34-39 "Gamaliel"; Acts 6:12 "council"; Acts 23:1 "council"
+W: G4892 | Matthew 26:59 | council | A sitting together.
+H: Jewish writings give it seventy-one members. Under Rome its power to put to death was limited.
+V: John 18:31 "not lawful for us to put any man to death"; Numbers 11:16 "seventy men of the elders"
+R: Its rejection of Christ and His witnesses is a turning point in Acts.
+M: "Moses founded this very court." The seventy elders were an earlier arrangement.
+L: event:cross; event:stephen; term:Sadducees, Pharisees, High Priest
+
+@@ term | Publican | places-customs | Luke 18:13 "publican"; Matthew 9:10-11 "publicans and sinners"
+S: A collector of taxes and tolls for the Romans.
+E: Publicans were hated as greedy and as serving foreigners. Jesus received them: Matthew left the tax office, and Zacchaeus repented.
+V: Matthew 9:9 "receipt of custom"; Luke 19:2-10 "chief among the publicans"; Luke 3:12-13 "Exact no more"; Matthew 21:31 "publicans and the harlots"
+W: G5057 | Luke 18:13 | publican | A tax collector.
+H: Rome let out the collecting of tolls, and collectors could enrich themselves by taking extra.
+R: Their welcome shows that grace reaches those others despise.
+M: "Publican means a keeper of a public house." In the Bible it is a tax collector.
+L: person:Matthew; term:Repentance, Grace
+
+@@ term | Samaritans | places-customs | 2 Kings 17:24-34 "Samaria"; John 4:9 "Samaritans"
+S: People of Samaria whom Jews of Jesus' day despised and avoided.
+E: After Israel fell, Assyria settled foreigners there who mixed worship of the LORD with idols. Jesus spoke with a Samaritan woman, told of a good Samaritan and sent witnesses there.
+V: John 4:20-22 "in this mountain"; Luke 10:33 "a certain Samaritan"; Luke 9:52-56 "did not receive him"; Acts 1:8 "Samaria"; Acts 8:5-8 "city of Samaria"
+W: G4541 | John 4:9 | Samaritans | A person of Samaria.
+H: They held to their own form of the five books of Moses and worshipped on Mount Gerizim. A small community still does.
+R: The gospel crossed this barrier early, showing Christ's purpose for all.
+M: "Samaritans were simply Gentiles." They claimed descent from Jacob and followed the law of Moses in their way.
+V: John 4:12 "our father Jacob"
+L: place:Samaria; term:Gentiles, Proselyte
+
+@@ term | Proselyte | places-customs | Acts 2:10 "Jews and proselytes"; Matthew 23:15 "one proselyte"
+S: A Gentile who fully joined the Jewish faith.
+E: Proselytes were at Pentecost, and Nicolas of Antioch, one of the seven, was one. The law provided for strangers who would keep the Passover.
+V: Acts 6:5 "a proselyte of Antioch"; Acts 13:43 "religious proselytes"; Exodus 12:48 "keep the passover"
+W: G4339 | Acts 2:10 | proselytes | One who has come over.
+H: A male convert was circumcised; later writings also mention immersion and an offering.
+R: Believers do not become proselytes to Judaism in order to be saved.
+V: Acts 15:10-11 "we shall be saved, even as they"
+M: "Every God-fearing Gentile was a proselyte." Many, like Cornelius, had not been circumcised.
+V: Acts 10:28 "one of another nation"
+L: term:Gentiles, Circumcision, Synagogue
+
+@@ term | Kinsman Redeemer † | places-customs soteriology | Ruth 4:1-10 "redeem"; Leviticus 25:25 "redeem"
+S: A near relative with the right and duty to buy back land or persons.
+E: Boaz redeemed the land and took Ruth, becoming an ancestor of David and of Christ. The redeemer had to be a kinsman, able and willing. Christ took flesh and blood and redeemed us.
+V: Ruth 2:20 "next kinsmen"; Ruth 3:12-13 "nearer than I"; Ruth 4:14-17 "father of David"; Hebrews 2:14-16 "flesh and blood"; Job 19:25 "my redeemer liveth"
+W: H1350 | Ruth 4:4 | redeem | To redeem as kinsman.
+H: The law sought to keep land within the family and to protect widows.
+V: Numbers 36:7 "keep himself to the inheritance"
+R: Ruth is history first; its picture of Christ is a fitting application.
+M: "Every detail of Ruth is an allegory." Keep the history and the main likeness.
+L: person:Ruth; person:Boaz; term:Redemption, Levirate Marriage
+
+@@ term | Levirate Marriage † | places-customs | Deuteronomy 25:5-10 "husband's brother"; Matthew 22:24 "his brother shall marry his wife"
+S: The duty of a man to marry his dead brother's childless widow to raise up an heir.
+E: The custom appears with Judah's family before the law and was written into it. The Sadducees used it to question the resurrection.
+V: Genesis 38:8 "raise up seed"; Ruth 4:10 "raise up the name of the dead"; Matthew 22:28-30 "in the resurrection"
+W: H2992 | Deuteronomy 25:5 | duty | To perform the duty of a husband's brother.
+H: "Levirate" comes from the Latin for a husband's brother.
+R: It belonged to Israel's inheritance laws.
+M: "The law forced the brother in every case." He could refuse, with public disgrace.
+L: term:Kinsman Redeemer, Marriage
+
+@@ term | City of Refuge | places-customs | Numbers 35:11-15 "cities of refuge"; Hebrews 6:18 "fled for refuge"
+S: One of six cities where a person who had killed unintentionally could flee for safety.
+E: It protected him from the avenger of blood until judged; a murderer was not protected. He stayed until the high priest's death. Hebrews speaks of fleeing for refuge to the hope set before us.
+V: Deuteronomy 19:4-6 "avenger of the blood"; Joshua 20:7-8 "Kedesh"; Numbers 35:25 "death of the high priest"
+W: H4733 | Numbers 35:11 | refuge | A taking in, asylum.
+H: Three cities lay on each side of Jordan.
+R: The law balanced justice and mercy; Christ is a better refuge for the guilty who flee to Him.
+M: "The cities sheltered any criminal." Deliberate murder received no shelter.
+V: Exodus 21:14 "take him from mine altar"
+L: term:Justice, Mercy
+
+@@ term | High Place | places-customs | 1 Kings 3:2-4 "high places"; 2 Kings 23:8 "high places"
+S: A raised shrine used for worship, often of idols.
+E: Before the temple some worshipped the LORD at high places; afterward they became centres of idolatry that good kings removed.
+V: Numbers 33:52 "high places"; 1 Kings 12:31 "house of high places"; 2 Kings 18:4 "removed the high places"; Jeremiah 7:31 "high places of Tophet"
+W: H1116 | 1 Kings 3:2 | high places | A height; a shrine.
+H: Excavations in the land have found platforms and standing stones at cult sites.
+R: God chose one place for Israel's sacrifices; convenient religion of their own choosing was judged.
+V: Deuteronomy 12:11-14 "place which the LORD your God shall choose"
+M: "Any sincere place and way is acceptable." God set the terms.
+L: term:Idolatry, Temple, Altar
+
+@@ term | Sackcloth and Ashes | places-customs | Daniel 9:3 "sackcloth, and ashes"; Matthew 11:21 "sackcloth and ashes"
+S: Signs of mourning and repentance.
+E: People wore coarse cloth and sat in ashes in grief or humbling. Nineveh repented this way. God looks for a torn heart, not only torn garments.
+V: Jonah 3:5-8 "sackcloth"; Esther 4:1 "sackcloth with ashes"; Job 42:6 "repent in dust and ashes"; Joel 2:13 "rend your heart"
+W: H8242 | Daniel 9:3 | sackcloth | A coarse cloth, as of sacks.
+W: H665 | Daniel 9:3 | ashes | Ashes.
+H: Sackcloth was often woven of goats' hair.
+R: The sign belonged to the custom of the time; repentance itself is required.
+M: "Outward signs are repentance." Without a changed heart they are nothing.
+V: Isaiah 58:5 "sackcloth and ashes"
+L: term:Repentance, Fasting
+
+@@ term | Yoke | places-customs | Matthew 11:29-30 "Take my yoke"; Galatians 5:1 "yoke of bondage"
+S: A wooden frame joining work animals; a picture of rule or burden.
+E: Kings laid heavy yokes, the law was a yoke the fathers could not bear, and Christ's yoke is easy. Believers are not to be unequally yoked.
+V: 1 Kings 12:4 "grievous"; Jeremiah 28:13 "yokes of iron"; Acts 15:10 "put a yoke"; 2 Corinthians 6:14 "unequally yoked"; Deuteronomy 22:10 "ox and an ass together"
+W: G2218 | Matthew 11:29 | yoke | A yoke; a bond.
+W: H4133 | Jeremiah 28:13 | yokes | A yoke or bar of a yoke.
+H: Jewish teachers spoke of taking the yoke of the law.
+R: Christ invites the weary to Himself, not to a new system of rules.
+M: "Unequal yoke applies only to marriage." It includes it but concerns any binding partnership with unbelief.
+L: term:Separation, Law, Christian Liberty
+
+@@ term | Talent | places-customs | Matthew 25:14-30 "talents"; 1 Chronicles 29:4 "talents of gold"
+S: A large weight and sum of money.
+E: In Jesus' parable servants were given talents to trade with; from this comes the English use for abilities. The unforgiving servant owed ten thousand talents, an impossible sum.
+V: Matthew 18:24 "ten thousand talents"; Exodus 38:24-25 "talents"
+W: G5007 | Matthew 25:15 | talents | A weight, and the money of that weight.
+W: H3603 | 1 Chronicles 29:4 | talents | A round weight, a talent.
+H: A talent was roughly thirty-four kilograms in Old Testament reckoning, though standards varied; as money it equalled years of a labourer's wages.
+R: The parable concerns faithful service while the Lord is away.
+M: "Talent in the parable means a natural skill." It was money entrusted; skills are a fair application.
+L: term:Stewardship, Shekel
+
+@@ term | Shekel | places-customs | Genesis 23:16 "shekels of silver"; Exodus 30:13 "shekel of the sanctuary"
+S: A unit of weight, and then of money.
+E: Abraham weighed out silver for a burial place. Each man gave half a shekel for the sanctuary. God required honest weights.
+V: Leviticus 27:25 "shekel of the sanctuary"; Ezekiel 45:12 "twenty gerahs"; Amos 8:5 "making the ephah small"
+W: H8255 | Genesis 23:16 | shekels | A weight.
+H: A shekel was about eleven grams, varying by period. Coins came into use in the region only later; before that silver was weighed.
+R: These measures help in reading the history; honesty in trade is required in every age.
+V: Proverbs 11:1 "false balance"
+M: "Abraham paid in coins." He weighed silver.
+L: term:Talent, Offering
