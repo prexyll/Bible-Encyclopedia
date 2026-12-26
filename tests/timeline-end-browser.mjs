@@ -1,9 +1,10 @@
 // The end of the story is drawn inside the Timeline's picture strip: Millennium, Satan released, the final Gog and
 // Magog rebellion, the Great White Throne, Eternity. Every picture is checked where the reader sees it.
+// Then the taps and the Back and Next buttons, in every size and language, and from a file.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,output,serve,frame,launchOptions} from './browser-support.mjs';
+import {chromium,root,output,serve,frame,launchOptions,fileURL} from './browser-support.mjs';
 
 const ORDER = ['Millennium · 1,000 years', 'Satan Released', 'Final Gog and Magog Rebellion', 'Great White Throne', 'Eternity'];
 const PICTURES = [ // [what the picture opens, panel heading, verses]
@@ -35,6 +36,72 @@ async function bringSel(page, sel) {
     await page.mouse.wheel(Math.max(-step, Math.min(step, off)), 0);
     await page.waitForTimeout(120); await frame(page);
   }
+}
+
+// The end of the story in order, as the Back and Next buttons must give it.
+const ACTS = ['end:0', 'end:1', 'end:2', 'end:3', 'ke:0', 'ke:1', 'ke:2', 'ke:3', 'rv:7', 'end:4'];
+const STORY = ['The Rapture', 'The Tribulation', 'Armageddon', 'The Millennium', 'Satan released', 'Final Gog and Magog Rebellion',
+  'Fire from God destroys the rebellion', 'Satan cast into the lake of fire', 'The Great White Throne', 'Eternity'];
+const titles = page => page.evaluate(() => [...ENDS.slice(0, 4).map(e => e.t), ...KINGDOM_END.map(o => o[3] || o[0]), REV_ORDER[7][0], ENDS[4].t]);
+const heading = page => page.locator('#pbody h2').textContent();
+async function openTime(page, base) { await page.goto('about:blank'); await page.goto(base + '#/time'); await page.locator('#head .era').first().waitFor(); await frame(page); }
+// Tap empty space under future part i.
+async function tapUnder(page, i, edge, where) {
+  await bringSel(page, `#head .era[data-era="${await page.evaluate(i => FUT + i, i)}"]`);
+  const spot = await page.evaluate(([i, edge]) => {
+    const box = document.querySelector(`#head .era[data-era="${FUT + i}"] .eb`).getBoundingClientRect(), rows = document.querySelector('#rows').getBoundingClientRect();
+    for (const x of edge ? [box.right - 1] : [.5, .3, .7, .15, .85].map(f => box.left + box.width * f))
+      for (let y = rows.bottom - 4; y > rows.top + 4; y -= 6) {
+        const el = document.elementFromPoint(x, y);
+        if (el?.closest('#rows') && !el.closest('[data-act],[data-era],button,a')) return {x, y};
+      }
+  }, [i, edge]);
+  assert.ok(spot, where + ': no empty space to tap');
+  await page.mouse.click(spot.x, spot.y);
+  await page.locator('#pbody h2').waitFor();
+}
+// Tap the bar or chip in the rows that opens this panel.
+async function tapRow(page, act, where) {
+  await bringSel(page, act.startsWith('end:') ? `#head .era[data-era="${await page.evaluate(i => FUT + i, +act.slice(4))}"]` : era(act));
+  // On a short screen the row can be below the fold: scroll down to it, as a reader does.
+  await page.evaluate(act => {
+    const rows = document.querySelector('#rows'), box = rows.getBoundingClientRect(), r = document.querySelector(`#rows [data-act="${act}"]`)?.getBoundingClientRect();
+    if (r && r.bottom > box.bottom) rows.scrollTop += r.bottom - box.bottom + 8;
+  }, act);
+  await page.waitForTimeout(120); await frame(page);
+  const spot = await page.evaluate(act => {
+    const rows = document.querySelector('#rows').getBoundingClientRect(), gut = document.querySelector('#head #ticks > rect').getBoundingClientRect().right;
+    for (const el of document.querySelectorAll(`#rows [data-act="${act}"]`)) {
+      const r = el.getBoundingClientRect(), left = Math.max(r.left, gut), right = Math.min(r.right, rows.right);
+      for (const f of [.5, .2, .8]) {
+        const x = left + (right - left) * f, y = r.top + r.height / 2;
+        if (right > left && document.elementFromPoint(x, y)?.closest('[data-act]')?.dataset.act === act) return {x, y};
+      }
+    }
+  }, act);
+  assert.ok(spot, where + ': nothing to tap');
+  await page.mouse.click(spot.x, spot.y);
+  await page.locator('#pbody h2').waitFor();
+}
+// From the Rapture press Next to the end, then Back to the start. Nothing is skipped.
+async function walk(page, where) {
+  await tapUnder(page, 0, false, where);
+  const want = await titles(page), button = mark => page.locator('#pbody .row.between button', {hasText: mark});
+  const step = async (mark, i) => {
+    await button(mark).click();
+    assert.equal(await heading(page), want[i], `${where}: ${mark === '›' ? 'Next' : 'Back'} to ${STORY[i]}`);
+    assert.ok(await page.locator('#pbody a.ref, #pbody .bks').count(), `${where}: no Scripture for ${STORY[i]}`);
+  };
+  assert.equal(await heading(page), want[0], where);
+  for (let i = 1; i < want.length; i++) await step('›', i);
+  assert.equal(await button('›').count(), 0, where + ': Eternity is the last one');
+  // The arrow at the top of the panel returns to the panel seen before.
+  await page.locator('#pback').click();
+  assert.equal(await heading(page), want.at(-2), where + ': the top arrow');
+  await step('›', want.length - 1);
+  for (let i = want.length - 2; i >= 0; i--) await step('‹', i);
+  await button('‹').click(); // before the Rapture comes the last chapter of the story so far
+  assert.match(await heading(page), /^15\. /, where + ': Back from the Rapture');
 }
 
 try {
@@ -77,30 +144,44 @@ try {
     await context.close();
   }
   // A tap on empty space under a future part opens that part's panel, to the last pixel of the line.
-  const PARTS = [['Tribulation', 1], ['Armageddon', 2], ['Millennium', 3], ['Eternity', 4]];
+  const PARTS = [['Rapture', 0], ['Tribulation', 1], ['Armageddon', 2], ['Millennium', 3], ['Eternity', 4]];
   for (const [name,[width,height]] of Object.entries(SIZES)) {
     const context = await browser.newContext({viewport:{width,height}, hasTouch:width<1100});
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(name + ': ' + e.message));
     for (const [part, i] of PARTS) for (const edge of part === 'Eternity' ? [false, true] : [false]) {
       const where = name + ' under ' + part + (edge ? ', last pixel' : '');
-      await page.goto('about:blank'); await page.goto(server.url + '#/time'); await page.locator('#head .era').first().waitFor(); await frame(page);
-      await bringSel(page, `#head .era[data-era="${await page.evaluate(i => FUT + i, i)}"]`);
-      const spot = await page.evaluate(([i, edge]) => {
-        const box = document.querySelector(`#head .era[data-era="${FUT + i}"] .eb`).getBoundingClientRect(), rows = document.querySelector('#rows').getBoundingClientRect();
-        for (const x of edge ? [box.right - 1] : [.5, .3, .7, .15, .85].map(f => box.left + box.width * f))
-          for (let y = rows.bottom - 4; y > rows.top + 4; y -= 6) {
-            const el = document.elementFromPoint(x, y);
-            if (el?.closest('#rows') && !el.closest('[data-act],[data-era],button,a')) return {x, y};
-          }
-      }, [i, edge]);
-      assert.ok(spot, where + ': no empty space to tap');
-      await page.mouse.click(spot.x, spot.y);
-      await page.locator('#panel h2').waitFor();
-      assert.equal(await page.locator('#panel h2').textContent(), await page.evaluate(i => ENDS[i].t, i), where);
+      await openTime(page, server.url);
+      await tapUnder(page, i, edge, where);
+      assert.equal(await heading(page), await page.evaluate(i => ENDS[i].t, i), where);
+    }
+    // A tap on a bar or chip in the rows opens its own panel.
+    for (const act of ['end:0', 'end:1', 'end:2', 'end:3', 'end:4', 'ke:0', 'ke:1', 'rv:7']) {
+      await openTime(page, server.url);
+      await tapRow(page, act, name + ' row ' + act);
+      assert.equal(await heading(page), (await titles(page))[ACTS.indexOf(act)], name + ' row ' + act);
     }
     await context.close();
   }
+  // Every Back and Next button, in every size and language.
+  for (const [name,[width,height]] of Object.entries(SIZES)) for (const lang of ['en','tl','ceb']) {
+    const context = await browser.newContext({viewport:{width,height}, hasTouch:width<1100});
+    await context.addInitScript(l => { if (location.protocol !== 'about:') localStorage.setItem('be-lang', l); }, lang);
+    const page = await context.newPage(), where = name + ' ' + lang;
+    page.on('pageerror', e => errors.push(where + ': ' + e.message));
+    await openTime(page, server.url);
+    if (lang === 'en') assert.deepEqual(await titles(page), STORY, where);
+    await walk(page, where);
+    await context.close();
+  }
+  // The same from a double-clicked file, which has no network. (Installed offline use needs https: offline-browser.mjs.)
+  {
+    const context = await browser.newContext({viewport:{width:390,height:844}, hasTouch:true}), page = await context.newPage(), where = 'phone file';
+    page.on('pageerror', e => errors.push(where + ': ' + e.message));
+    await openTime(page, fileURL(root));
+    await walk(page, where);
+    await context.close();
+  }
   assert.deepEqual(errors, []);
-  console.log('Timeline end of story: ' + Object.keys(SIZES).length + ' sizes x 5 themes passed');
+  console.log('Timeline end of story: ' + Object.keys(SIZES).length + ' sizes x 5 themes, taps, Back and Next in 3 languages and from a file passed');
 } finally { await browser.close(); await server.close(); }
