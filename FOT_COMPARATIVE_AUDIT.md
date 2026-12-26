@@ -360,3 +360,33 @@ Subjects still not compared, and why:
 - **Oneness Pentecostalism, Born-again and Evangelical:** not yet done. Atheism, Marxism and Freemasonry take no position on most of these subjects.
 
 To bring a database up to date, run the updater once more: v42 to v43.
+
+## 12. The remaining studies (v232, schema v44, review branch)
+
+Twenty-three comparisons were added, making 98. Nothing earlier was changed.
+
+| Study | Subjects added |
+|---|---|
+| Pentecostal and Charismatic | Salvation; Water baptism; The Trinity; Hebrews 6 and 10 in context; Apostles, prophets and signs; Worship |
+| Oneness Pentecostalism | Salvation and obeying the gospel; Baptism in Jesus' name; Tongues and healing; Holiness, dress and worship; Whether salvation can be lost |
+| MCGI | Salvation, the gospel and miracles; The old covenant; Gatherings and thanksgiving; The Lord's Supper |
+| Kingdom of Jesus Christ | Salvation and repentance; Water baptism; The voice of God in these last days; Tithes and blessing; God and the Trinity |
+| Born-again and Evangelical | Salvation by faith; The Trinity; The new birth, gifts and signs |
+
+Sources:
+
+- Assemblies of God: the Statement of Fundamental Truths and the position papers on assurance, apostles and prophets, divine healing and worship, read on ag.org.
+- United Pentecostal Church International: "Our Beliefs", "Oneness Pentecostalism" and the Holiness position paper, read on upci.org. Some upci.org page footers carry gambling links that do not belong to the church; nothing from them was used.
+- MCGI: the church services page on mcgi.org and two articles on elisoriano.com.
+- Born-again: the Lausanne Covenant, read on lausanne.org.
+- Kingdom of Jesus Christ: search extracts only. Its site could not be opened.
+
+Unconfirmed, and marked as such in the lessons where it applies:
+
+- Kingdom of Jesus Christ: all Scripture references for its salvation, baptism, revelation and tithing teaching come from search extracts. No verse was confirmed for its teaching about God. No official teaching on tongues, miracles or eternal security was found.
+- MCGI: no official teaching on eternal security or tongues was found.
+- Oneness: no position paper on eternal security was found.
+- Born-again churches differ on eternal security and on tongues. No one view is given as the view of all of them.
+- Not reviewed: the clarifying passages, the "Rightly Dividing" notes and the conclusions. They include interpretation, for example the reading of Hebrews 6 and 10 and when the sign gifts ceased.
+
+To bring a database up to date, run the updater once more: v43 to v44.

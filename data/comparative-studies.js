@@ -1,4 +1,4 @@
-/* Generated from the Foundation of Truth SQLite master, schema v43. Do not edit. */
+/* Generated from the Foundation of Truth SQLite master, schema v44. Do not edit. */
 const FOT_COMPARATIVE = {
  "comparisonSection": 4,
  "categories": [
@@ -5848,6 +5848,22 @@ const FOT_COMPARATIVE = {
      "published": "Official website",
      "url": "https://kingdomofjesuschrist.org/the-invasion-of-light/",
      "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "What We Believe",
+     "publisher": "Kingdom of Jesus Christ",
+     "published": "Official website",
+     "url": "https://kingdomofjesuschrist.org/what-we-believe/",
+     "check": "excerpt"
+    },
+    {
+     "kind": "official",
+     "title": "The Financial Revolution",
+     "publisher": "Kingdom of Jesus Christ",
+     "published": "Official website",
+     "url": "https://kingdomofjesuschrist.org/manna/the-financial-revolution/",
+     "check": "excerpt"
     }
    ],
    "links": [
@@ -5992,6 +6008,507 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "No man after Jesus is appointed as a second Son through whom salvation comes. This study judges the teaching; the courts alone judge the charges reported elsewhere in this lesson.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "kojc-salvation",
+     "section": 7,
+     "title": "Salvation, repentance and obedience",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the group teaches",
+       "body": "Salvation is attained only through genuine repentance, understood as a covenant in which a person gives up his own will for the Father’s will. Obedience to the Word of God after repentance, following the Appointed Son, is central.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Repent",
+       "body": "These are cited for repentance and for doing the Father’s will. The church’s page could not be opened, so these references come from search extracts and are not confirmed.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": [
+        "Acts 2:38",
+        "Matthew 7:21"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "A model of obedience",
+       "body": "This is cited for righteousness through the obedience of one. The reference comes from a search extract and is not confirmed.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": [
+        "Romans 5:19"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "What the Father’s will is",
+       "body": "The work God requires is to believe on Him whom He sent, and His will is that everyone who sees the Son and believes has everlasting life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 6:28-29",
+        "John 6:40"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "By the obedience of one",
+       "body": "The one whose obedience makes many righteous is Jesus Christ, who was obedient unto the death of the cross.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 5:18-19",
+        "Philippians 2:8"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not by our works",
+       "body": "God saves by His mercy, not by works of righteousness which we have done.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Titus 3:5",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The end of the Sermon on the Mount",
+       "body": "Those rejected point to their own works, and the Lord says He never knew them. The warning is against profession without new birth.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 7:22-23"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Repentance and faith",
+       "body": "Repentance toward God goes with faith toward our Lord Jesus Christ, not toward another leader.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 20:21"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Salvation is in no other than Jesus Christ, and whoever believes on Him has everlasting life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 4:12",
+        "John 6:40"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A sinner is saved by repentant faith in Jesus Christ alone. No living leader is added as a model that must be followed for salvation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "kojc-baptism",
+     "section": 7,
+     "title": "Water baptism",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the group teaches",
+       "body": "Water baptism follows repentance. It is the burial of the old life of sin, after which a person is born again into obedience, and it is the first step of the spiritual journey.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Burial and new birth",
+       "body": "These are cited for burial of the old life and being born of water and the Spirit. The references come from search extracts and are not confirmed from the page itself.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": [
+        "Romans 6:3-4",
+        "John 3:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Born of God by believing",
+       "body": "Those who receive Christ are born of God, and whosoever believes that Jesus is the Christ is born of God.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 1:12-13",
+        "1 John 5:1"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Cleansed before baptism",
+       "body": "Cornelius received the Holy Ghost on believing and was baptized afterwards.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-47"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Water and Spirit",
+       "body": "Jesus goes on to speak of flesh and spirit and of believing on the Son of man lifted up. Baptism in Jesus’ name is not mentioned in that talk. What water means there is interpreted in different ways.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "John 3:6-7",
+        "John 3:14-16"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What Romans 6 is for",
+       "body": "Paul reminds those already saved to reckon themselves dead to sin.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Romans 6:11"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Whosoever believes on the Son of God should not perish but has everlasting life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 3:16",
+        "John 3:36"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion follows the new birth as a picture of it. It does not bring a person into the family of God.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "kojc-revelation",
+     "section": 7,
+     "title": "The voice of God in these last days",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the group teaches",
+       "body": "Pastor Apollo C. Quiboloy is the Appointed Son, the Almighty Father’s audible voice in these last days, through whom the Father now speaks.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Spoken by His Son",
+       "body": "This is applied to the Appointed Son. The reference comes from a search extract and is not confirmed from the page itself.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": [
+        "Hebrews 1:1-2"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Who that Son is",
+       "body": "The Son who speaks in Hebrews 1 purged our sins and sat down on the right hand of the Majesty, and His word was confirmed by those who heard Him.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 1:2-4",
+        "Hebrews 2:3-4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Once delivered",
+       "body": "The faith was once delivered to the saints, and no other gospel is to be received.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Jude 1:3",
+        "Galatians 1:8-9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "False christs",
+       "body": "The Lord warned that many would come in His name, and that His return would be as visible as lightning.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 24:4-5",
+        "Matthew 24:23-27"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "These last days in Hebrews",
+       "body": "The letter was written in the first century and says that God has already spoken by His Son, who appeared once to put away sin.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Hebrews 1:1-2",
+        "Hebrews 9:26"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Test every claim",
+       "body": "Any claim to speak for God is to be tried by the written Scriptures.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 John 4:1-3",
+        "Acts 17:11"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "God has spoken by the Son who sits at His right hand, and there is one mediator, the man Christ Jesus.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 1:1-3",
+        "1 Timothy 2:5"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Jesus Christ is the only Son who reveals and saves. No man living today holds His place.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "kojc-giving",
+     "section": 7,
+     "title": "Tithes, covenant and blessing",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the group teaches",
+       "body": "Members give tithes, ten per cent of income, into the Kingdom as the storehouse, as part of a covenant of blessing through the Appointed Son. The offerings are said to be used to spread his message.",
+       "basis": "official",
+       "sources": [
+        14
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Bring the tithes",
+       "body": "These are cited as the foundation of the group’s teaching on giving and blessing. The references come from a search extract and are not confirmed from the page itself.",
+       "basis": "official",
+       "sources": [
+        14
+       ],
+       "refs": [
+        "Malachi 3:10",
+        "Luke 6:38"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Who Malachi addressed",
+       "body": "The LORD speaks to the sons of Jacob about the tithe He gave to the Levites.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Malachi 3:6-9",
+        "Numbers 18:21"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Giving in the church",
+       "body": "Each gives as he purposes in his heart and as God has prospered him, not of necessity.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Corinthians 9:7",
+        "1 Corinthians 16:2"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Grace is not bought",
+       "body": "The gift of God cannot be purchased with money. We are redeemed with the blood of Christ.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:20",
+        "1 Peter 1:18-19"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The setting of Luke 6:38",
+       "body": "The words come in a passage about mercy, not judging and forgiving. They set no rate and name no organization.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Luke 6:35-37"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Generosity remains",
+       "body": "Christians are to give generously and will reap accordingly. That is a promise of God’s care, not a way to obtain salvation or escape a curse.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "2 Corinthians 9:6"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Giving is to be willing and cheerful, and Christ has redeemed us from the curse of the law.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Corinthians 9:7",
+        "Galatians 3:13"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Believers should support the Lord’s work freely and faithfully. A tithe is a good pattern, but giving through a leader is never the condition of blessing or salvation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "kojc-god",
+     "section": 7,
+     "title": "God, Jesus Christ and the Trinity",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the group teaches",
+       "body": "The group’s statement of belief, as quoted in search extracts, says it believes in one true God, the Almighty Father, our Lord Jesus Christ, the Creator of all. A reference article reports that the Trinity is not accepted and that Jesus is now called the Almighty Father.",
+       "basis": "official",
+       "sources": [
+        4,
+        13
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "No passage confirmed",
+       "body": "This study could not open the statement of belief, so no Scripture that the group cites for this doctrine about God has been confirmed, and none is listed here.",
+       "basis": "official",
+       "sources": [
+        13
+       ],
+       "refs": []
+      },
+      {
+       "part": "clarifies",
+       "heading": "Father and Son distinct",
+       "body": "The Son prays to the Father and speaks of glory shared with Him before the world was.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 17:1-5",
+        "Hebrews 1:1-3"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Son remains the Son",
+       "body": "God addresses the Son as God, whose throne is for ever, and Jesus Christ is the same yesterday, and to day, and for ever.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 1:8",
+        "Hebrews 13:8"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The three together",
+       "body": "Father, Son and Holy Ghost are named together, and are shown distinct at the Lord’s baptism.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19",
+        "Matthew 3:16-17"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Titles and persons",
+       "body": "Jesus reveals the Father and shares His nature. The same Gospel shows the Son sent by the Father and returning to Him.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Isaiah 9:6",
+        "John 14:9-10"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The Word was with God and was God, and the Son had glory with the Father before the world was.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 1:1",
+        "John 17:5"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "There is one God in Father, Son and Holy Spirit. Jesus Christ is fully God and is the eternal Son, not the Father.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -6630,6 +7147,30 @@ const FOT_COMPARATIVE = {
      "published": "28 March 2010",
      "url": "https://mcgi.org/mcgi-remembers-the-lords-supper/",
      "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Church Services and Events",
+     "publisher": "Members Church of God International",
+     "published": "mcgi.org",
+     "url": "https://mcgi.org/about-us/church-services/",
+     "check": "opened"
+    },
+    {
+     "kind": "primary",
+     "title": "Salvation is in the Gospel, and More Questions Answered",
+     "publisher": "EliSoriano.com",
+     "published": "February 2017",
+     "url": "https://elisoriano.com/bible-exposition-salvation-gospel-2017/",
+     "check": "opened"
+    },
+    {
+     "kind": "primary",
+     "title": "The Faulty Covenant of the Seventh Day Adventist Church",
+     "publisher": "Eli Soriano",
+     "published": "EliSoriano.com",
+     "url": "https://elisoriano.com/the-faulty-covenant-of-the-seventh-day-adventist-church-2/",
+     "check": "opened"
     }
    ],
    "links": [
@@ -7236,6 +7777,443 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "God is present everywhere while remaining distinct from what He made. This is a comfort to the believer, who is never left alone, and a warning to the sinner, who cannot hide.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "mcgi-gospel",
+     "section": 7,
+     "title": "Salvation, the gospel and miracles",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the founder taught",
+       "body": "Salvation is in the gospel which Christ taught, and it must be followed in its entirety. Miracles are not the basis of salvation. A person is to be taught and to accept the gospel fully before being baptized into the Church. No official page on eternal security was found, so that teaching is not confirmed here.",
+       "basis": "official",
+       "sources": [
+        19
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The gospel saves",
+       "body": "These are cited to show that salvation is found in the gospel.",
+       "basis": "official",
+       "sources": [
+        19
+       ],
+       "refs": [
+        "1 Corinthians 15:1-2",
+        "Romans 1:16"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Teaching before baptism",
+       "body": "This account is cited to show that the eunuch was taught by Philip before he was baptized.",
+       "basis": "official",
+       "sources": [
+        19
+       ],
+       "refs": [
+        "Acts 8:27-37"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Against seeking spirits",
+       "body": "This is cited in warning against religions that consult spirits.",
+       "basis": "official",
+       "sources": [
+        19
+       ],
+       "refs": [
+        "Deuteronomy 18:10"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "What the gospel is",
+       "body": "The gospel by which we are saved is that Christ died for our sins, was buried and rose again.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 15:3-4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Believe",
+       "body": "The jailor was told to believe on the Lord Jesus Christ, and faith, not working, is counted for righteousness.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 16:30-31",
+        "Romans 4:4-5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Signs did not save",
+       "body": "Some who claim wonderful works were never known by the Lord.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 7:22-23"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Keep in memory",
+       "body": "Paul adds, unless ye have believed in vain. He goes on to say that faith would be vain if Christ had not risen. He is not making salvation depend on keeping every teaching of one organization.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 15:2",
+        "1 Corinthians 15:14"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The whole of Scripture and the ground of salvation",
+       "body": "Every teaching of Christ is to be obeyed. Obedience follows salvation and is not its ground.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Titus 3:5-8"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christ died and rose again for us, and salvation is by grace through faith, not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 15:3-4",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Trust in the crucified and risen Christ saves. Agreement on this point against miracle-seeking is welcome, but no course of lessons or church membership is added to faith.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "mcgi-law",
+     "section": 7,
+     "title": "The old covenant and the Ten Commandments",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the founder taught",
+       "body": "The Ten Commandments were the old covenant given to Israel at Sinai. It has been replaced by the new covenant, with a new priesthood and a change of law, so Christians are not under the Sabbath law.",
+       "basis": "official",
+       "sources": [
+        20
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "A new covenant",
+       "body": "These are cited to show that the first covenant, the ten commandments, gave way to a better one.",
+       "basis": "official",
+       "sources": [
+        20
+       ],
+       "refs": [
+        "Hebrews 8:6-13",
+        "Hebrews 7:12",
+        "Deuteronomy 4:13"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The letter and the spirit",
+       "body": "The ministration written in stones is contrasted with the Spirit writing on hearts.",
+       "basis": "official",
+       "sources": [
+        20
+       ],
+       "refs": [
+        "2 Corinthians 3:6-8",
+        "2 Corinthians 3:3"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not under the law",
+       "body": "Believers are not under the law and are not to be judged about sabbath days.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 6:14",
+        "Romans 7:4-6",
+        "Colossians 2:16-17"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Still righteous living",
+       "body": "The righteousness of the law is fulfilled in those who walk after the Spirit, and love fulfils the law.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 8:3-4",
+        "Romans 13:8-10"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Agreement",
+       "body": "This study agrees that the church is not under the covenant made at Sinai.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:9"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Israel’s new covenant",
+       "body": "Hebrews 8 quotes a promise made to the house of Israel and Judah. Believers now share its blessing through Christ, and the promise to the nation still stands. That distinction is this study’s reading.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Jeremiah 31:31-34",
+        "Romans 11:26-27"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "God has made the first covenant old, and believers are not under the law but under grace.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 8:13",
+        "Romans 6:14"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "The Christian is bound by the teaching of Christ given to the church, not by the Sinai covenant. Freedom from that covenant also means that no one is saved by keeping a church’s rules.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "mcgi-worship",
+     "section": 7,
+     "title": "Gatherings and thanksgiving",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the church practises",
+       "body": "The church holds a weekly worship service on the first day of the week with hymns, Bible reading and a biblical topic, a mid-week prayer meeting, weekly and quarterly thanksgiving gatherings, and other services, all described as prescribed by the Bible.",
+       "basis": "official",
+       "sources": [
+        18
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "First day and mid-week",
+       "body": "These are cited for the weekly gathering and for not forsaking the assembly.",
+       "basis": "official",
+       "sources": [
+        18
+       ],
+       "refs": [
+        "1 Corinthians 16:2",
+        "Hebrews 10:24-25"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Thanksgiving",
+       "body": "These are cited for offering thanksgiving songs before the congregation.",
+       "basis": "official",
+       "sources": [
+        18
+       ],
+       "refs": [
+        "Colossians 3:15",
+        "Psalms 107:22",
+        "Psalms 116:14"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Worship in spirit and in truth",
+       "body": "Worship that God seeks is from the spirit and according to truth, not bound to a place.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 4:23-24"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "No day is a test",
+       "body": "Believers are not to judge one another over days and feasts.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 14:5-6",
+        "Colossians 2:16"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Sing and give thanks at all times",
+       "body": "Singing and giving thanks always belong to every day of the believer’s life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 5:19-20"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What 1 Corinthians 16:2 says",
+       "body": "The verse is about laying by a collection for the saints on the first day. Acts 20:7 shows disciples meeting that day to break bread.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 16:1-2",
+        "Acts 20:7"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Agreement and difference",
+       "body": "Gathering on the first day, singing and studying Scripture are shared with other churches. The difference is the claim that the one true church with these gatherings is needed for salvation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christians are not to forsake assembling together, but to exhort one another.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:25"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Believers should be faithful members of a Bible-preaching local church. Attendance expresses salvation and fellowship; it does not obtain them.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "mcgi-supper",
+     "section": 7,
+     "title": "The Lord’s Supper",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the church practises",
+       "body": "The Lord’s Supper is kept once a year at the time of the Passover, in the month Nisan by Israel’s reckoning.",
+       "basis": "official",
+       "sources": [
+        17,
+        18
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The Passover evening",
+       "body": "These are cited to tie the Supper to the evening when the Lord instituted it at the Passover.",
+       "basis": "official",
+       "sources": [
+        17,
+        18
+       ],
+       "refs": [
+        "Luke 22:19-20",
+        "Exodus 12:1-14",
+        "1 Corinthians 11:20",
+        "1 Corinthians 11:24"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "As often as",
+       "body": "Paul writes, as oft as ye drink it, and as often as ye eat, ye do shew the Lord’s death till he come. No yearly limit is set.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 11:25-26"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Christ our passover",
+       "body": "The Passover lamb pointed to Christ, who has been sacrificed for us.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 5:7-8"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Israel’s feast and the church’s memorial",
+       "body": "The yearly date was appointed to Israel for the Passover. The church was given the memorial of Christ’s death without a calendar rule.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Exodus 12:14",
+        "Galatians 4:9-11"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The heart of the matter",
+       "body": "The warning is against eating unworthily, not about the date.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 11:27-29"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "As often as believers eat and drink, they shew the Lord’s death till He come.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 11:26"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A church may set how often it observes the Supper. It is a memorial for believers and gives no saving grace.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -9451,6 +10429,14 @@ const FOT_COMPARATIVE = {
      "published": "Official website",
      "url": "https://upci.org/oneness-pentecostalism/",
      "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Holiness",
+     "publisher": "United Pentecostal Church International",
+     "published": "Position paper, adopted 1977",
+     "url": "https://upci.org/wp-content/uploads/2022/10/Holiness.pdf",
+     "check": "opened"
     }
    ],
    "links": [
@@ -9766,6 +10752,561 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "There is one God eternally existing as Father, Son and Holy Ghost. Oneness believers rightly honour Jesus as God, but the denial of the distinct persons does not fit these passages.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "oneness-salvation",
+     "section": 7,
+     "title": "Salvation by grace and obeying the gospel",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the United Pentecostal Church teaches",
+       "body": "Salvation is by grace through faith, based on Christ’s atoning sacrifice. The gospel is obeyed by repentance, water baptism in the name of Jesus Christ and the baptism of the Holy Spirit with the initial sign of tongues, and this is how a person receives the new birth.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Grace through faith",
+       "body": "These are cited to show that all have sinned and that salvation is by grace through faith.",
+       "basis": "official",
+       "sources": [
+        1
+       ],
+       "refs": [
+        "Romans 3:23-25",
+        "Romans 6:23",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Obeying the gospel",
+       "body": "The death, burial and resurrection are read as obeyed in repentance, water baptism and Spirit baptism.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": [
+        "1 Corinthians 15:1-4",
+        "2 Thessalonians 1:8",
+        "1 Peter 4:17",
+        "Acts 2:37-39"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "To him that worketh not",
+       "body": "The sinner who does not work but believes has his faith counted for righteousness.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 4:4-5",
+        "Romans 3:28"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "How one obeys the gospel",
+       "body": "Paul explains that they have not all obeyed the gospel by saying, Lord, who hath believed our report? Obeying it is believing it.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 10:16",
+        "John 6:28-29"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The gospel Paul preached",
+       "body": "Paul’s gospel saves those who receive it, and he distinguishes baptizing from preaching that gospel.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 1:17",
+        "1 Corinthians 15:1-2"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Acts 2 in its setting",
+       "body": "Peter addressed men of Israel who had taken part in crucifying their Messiah, during the transition that began at Pentecost.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 2:22-23",
+        "Acts 2:36-38"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Later Gentile pattern",
+       "body": "Cornelius received the Holy Ghost on believing, before baptism, and Peter later said that God purified their hearts by faith.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-47",
+        "Acts 15:7-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "He that believeth on the Son hath everlasting life; salvation is not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 3:36",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A person is saved by faith alone in Christ crucified and risen. Baptism follows as obedience, and no particular sign is required to prove the new birth.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "oneness-baptism",
+     "section": 7,
+     "title": "Baptism in Jesus’ name",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the United Pentecostal Church teaches",
+       "body": "Believers are to be baptized in water in the name of Jesus Christ. It pictures burial with Christ and is part of obeying the gospel.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The pattern in Acts",
+       "body": "The church’s page points to Acts 2, 8, 10 and 19, where people are baptized in the Lord’s name, and to being buried with Him in baptism.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": [
+        "Acts 2:38",
+        "Romans 6:3-4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Lord’s own words",
+       "body": "Jesus commanded baptism in the name of the Father, and of the Son, and of the Holy Ghost.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "What the Acts phrase marks",
+       "body": "The name of Jesus marked faith in Him as Messiah, in contrast with John’s baptism, and is the only name by which we are saved.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 19:3-5",
+        "Acts 4:10-12"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Saved before the water",
+       "body": "Those in Cornelius’s house had received the Holy Ghost before Peter commanded them to be baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 10:43-48"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Authority and formula",
+       "body": "To act in Jesus’ name is to act by His authority. Acts does not record the words spoken over each person, so it does not cancel Matthew 28.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 3:6",
+        "Colossians 3:17"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Three, not one title",
+       "body": "The Father, the Son and the Spirit are shown distinct from one another, so the one name in Matthew 28 does not make them one person.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 3:16-17",
+        "John 14:26"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Believers are to be baptized, and the Lord gave the words naming Father, Son and Holy Ghost.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19",
+        "Acts 8:36-38"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion of a believer in the name of the Father, the Son and the Holy Ghost honours both passages. It follows salvation and is not the means of it.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "oneness-gifts",
+     "section": 7,
+     "title": "Tongues, spiritual gifts and healing",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the United Pentecostal Church teaches",
+       "body": "Speaking in tongues is the initial sign of receiving the Holy Spirit. The supernatural gifts of the Spirit, including healing, are for the church today, and the promise of Pentecost still holds.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The sign at Pentecost",
+       "body": "These are cited for tongues at the Spirit’s coming and for a promise to all whom God calls.",
+       "basis": "official",
+       "sources": [
+        1,
+        9
+       ],
+       "refs": [
+        "Acts 2:4",
+        "Acts 2:39"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The gifts",
+       "body": "This list is cited for gifts, including healing, in the church today.",
+       "basis": "official",
+       "sources": [
+        1
+       ],
+       "refs": [
+        "1 Corinthians 12:8-10"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not all speak with tongues",
+       "body": "All believers are baptized by one Spirit into one body, yet Paul shows that not all speak with tongues or have gifts of healing.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:13",
+        "1 Corinthians 12:29-30"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "A sign with a purpose",
+       "body": "Tongues are called a sign to them that believe not, and at Pentecost they were known languages.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 14:21-22",
+        "Acts 2:6-11"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Conversions without tongues mentioned",
+       "body": "The eunuch and the jailor believed and rejoiced, and no tongues are recorded.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:36-39",
+        "Acts 16:30-34"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "What happened and what is commanded",
+       "body": "Acts records what took place as the gospel went to Jews, Samaritans and Gentiles. A narrative is not by itself a rule for every believer.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "divide",
+       "heading": "Gifts and prayer for healing",
+       "body": "God hears prayer for the sick, yet He left Paul’s thorn and gave grace instead.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "James 5:14-16",
+        "2 Corinthians 12:7-10"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Every believer is in the one body by the Spirit, and tongues were to cease.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:13",
+        "1 Corinthians 13:8"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Tongues are not the evidence of salvation or of the Spirit’s presence. That the sign gifts ceased with the apostolic age is interpretation that this study holds.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "oneness-holiness",
+     "section": 7,
+     "title": "Holiness, dress and worship",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the United Pentecostal Church teaches",
+       "body": "Holiness is part of salvation and is inward and outward. It includes modest dress, distinction between men’s and women’s clothing and hair, avoiding make-up and ornamental jewelry, and separation from worldliness. Believers worship God passionately.",
+       "basis": "official",
+       "sources": [
+        9,
+        10
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Be holy",
+       "body": "These are cited for the command to be holy, inwardly and outwardly.",
+       "basis": "official",
+       "sources": [
+        10
+       ],
+       "refs": [
+        "Leviticus 19:2",
+        "2 Corinthians 5:17",
+        "2 Corinthians 7:1",
+        "1 Thessalonians 4:3"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Dress and hair",
+       "body": "These are cited for modest clothing, distinct dress and hair, and against costly adornment.",
+       "basis": "official",
+       "sources": [
+        10
+       ],
+       "refs": [
+        "Deuteronomy 22:5",
+        "1 Timothy 2:8-9",
+        "1 Peter 3:3-4",
+        "1 Corinthians 11:4-7"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Liberty and conscience",
+       "body": "Believers are not to judge one another in matters God has not commanded, and man-made rules have only a show of wisdom.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Romans 14:3-4",
+        "Colossians 2:20-23"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The heart of the passages",
+       "body": "The ornament God prizes is a meek and quiet spirit, and the LORD looks on the heart.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Peter 3:4",
+        "1 Samuel 16:7"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Grace teaches holiness",
+       "body": "The grace that brings salvation teaches us to live soberly, righteously and godly.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Titus 2:11-12"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Israel’s law and the church",
+       "body": "The chapter that speaks of clothing also forbids mixed seed and mixed cloth. These laws were given to Israel; their principle of modesty and distinction is repeated in the New Testament, their whole code is not.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Deuteronomy 22:9-11",
+        "Galatians 3:24-25"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "A principle and its application",
+       "body": "How a principle of modesty applies in dress is a matter for Scripture-guided conscience and the local church. It is not the ground of salvation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christians are to dress in modest apparel and to follow peace with all men, and holiness.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Timothy 2:9",
+        "Hebrews 12:14"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Holy and modest living is the duty of every believer and the fruit of salvation. Particular rules beyond Scripture should not be made a test of being saved.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "oneness-security",
+     "section": 7,
+     "title": "Holiness and whether salvation can be lost",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the official pages say",
+       "body": "Holiness is described as an integral part of the salvation of the whole person, and a Christian who commits fornication or adultery loses his or her sanctification. No official position paper on eternal security was found, so the church’s formal wording on losing salvation is not confirmed here.",
+       "basis": "official",
+       "sources": [
+        9,
+        10
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Holiness required",
+       "body": "These are cited to show that sins of the old life are not to be continued.",
+       "basis": "official",
+       "sources": [
+        10
+       ],
+       "refs": [
+        "1 Thessalonians 4:3",
+        "1 Corinthians 6:9-11",
+        "2 Corinthians 7:1"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Washed and justified",
+       "body": "Paul tells believers that they are washed, sanctified and justified. Even a grossly sinning member was to be disciplined so that his spirit may be saved.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 6:11",
+        "1 Corinthians 5:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Kept by Christ",
+       "body": "His sheep shall never perish, He is able to keep them from falling, and they are sealed unto the day of redemption.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 10:27-29",
+        "Jude 1:24",
+        "Ephesians 4:30"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Sanctification in two senses",
+       "body": "Believers are set apart once by Christ’s offering, and are also to be sanctified in daily living. Failure in the second does not undo the first.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:10",
+        "1 Thessalonians 5:23"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Chastening",
+       "body": "God chastens His children for sin, so that they should not be condemned with the world.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Hebrews 12:6-11",
+        "1 Corinthians 11:30-32"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Christ’s sheep shall never perish, and believers are chastened of the Lord so that they are not condemned with the world.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 10:28",
+        "1 Corinthians 11:32"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Sin costs a believer fellowship, joy, usefulness and reward, and brings God’s correction. It does not take away the eternal life that Christ gives.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -10247,7 +11788,39 @@ const FOT_COMPARATIVE = {
      "publisher": "The General Council of the Assemblies of God",
      "published": "August 2017",
      "url": "https://ag.org/-/media/AGORG/Beliefs/Position-Papers/Assurance-of-Salvation.pdf",
-     "check": "excerpt"
+     "check": "opened"
+    },
+    {
+     "kind": "primary",
+     "title": "Statement of Fundamental Truths",
+     "publisher": "General Council of the Assemblies of God",
+     "published": "Official document",
+     "url": "https://ag.org/-/media/AGORG/Beliefs/Fundamental-Truths/Statement-of-Fundamental-Truths.pdf",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Apostles and Prophets",
+     "publisher": "General Council of the Assemblies of God",
+     "published": "Position paper, 2001",
+     "url": "https://ag.org/-/media/AGORG/Beliefs/Position-Papers/Apostles-and-Prophets.pdf",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Divine Healing",
+     "publisher": "General Council of the Assemblies of God",
+     "published": "Position paper, 2010",
+     "url": "https://ag.org/-/media/AGORG/Beliefs/Position-Papers/PP_Divine_Healing.pdf",
+     "check": "opened"
+    },
+    {
+     "kind": "official",
+     "title": "Worship in the Bible",
+     "publisher": "General Council of the Assemblies of God",
+     "published": "Position paper, 2008",
+     "url": "https://ag.org/-/media/AGORG/Beliefs/Position-Papers/Worship_20080911.pdf",
+     "check": "opened"
     }
    ],
    "links": [
@@ -10679,6 +12252,681 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "Pray for the sick and use medical help. Sickness that remains is not proof of weak faith.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-salvation",
+     "section": 7,
+     "title": "Salvation by grace through faith",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "Salvation is received through repentance toward God and faith toward the Lord Jesus Christ. A person is justified by grace through faith. The inward evidence is the witness of the Spirit, and the outward evidence is a righteous and holy life.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Grace, faith and the new birth",
+       "body": "These are cited for the conditions of salvation: repentance and faith, a new birth, and justification by grace.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": [
+        "Luke 24:47",
+        "John 3:3",
+        "Romans 10:13-15",
+        "Ephesians 2:8",
+        "Titus 3:5-7"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The evidence",
+       "body": "These are cited for the witness of the Spirit and a holy life.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": [
+        "Romans 8:16",
+        "Ephesians 4:24",
+        "Titus 2:12"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not of works",
+       "body": "Salvation is the gift of God, not earned by any work of righteousness.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:8-9",
+        "Romans 4:4-5",
+        "Titus 3:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Repentance and faith are one turning",
+       "body": "Paul preached repentance toward God and faith toward Christ together. Turning to God from idols is the same step as believing.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 16:30-31",
+        "Acts 20:21",
+        "1 Thessalonians 1:9"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Where there is agreement",
+       "body": "This statement of salvation is close to what is taught here. The differences come afterwards: whether a saved person can be lost, and whether tongues must follow as a second experience.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "divide",
+       "heading": "Evidence is not a condition",
+       "body": "A changed life shows that faith is real. It follows salvation and does not purchase or preserve it.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:10",
+        "James 2:18"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Whoever believes on the Son has everlasting life, by grace through faith and not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 3:16",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A sinner is saved the moment he trusts Christ, with repentance included in that faith. Holiness is the fruit of the new birth and matters for fellowship, service and reward.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-water",
+     "section": 7,
+     "title": "Water baptism",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "Baptism by immersion is commanded. All who repent and believe on Christ are to be baptized, declaring to the world that they have died with Christ and been raised with Him to walk in newness of life.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The command and the picture",
+       "body": "These are cited for the command to baptize believers and for the meaning of immersion.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": [
+        "Matthew 28:19",
+        "Mark 16:16",
+        "Acts 10:47-48",
+        "Romans 6:4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Believers received first",
+       "body": "The eunuch confessed faith before baptism, and Cornelius received the Holy Ghost before he was baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:36-37",
+        "Acts 10:43-48"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "What condemns",
+       "body": "In the verse cited, the one who believes not is condemned. John says the same without naming baptism.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Mark 16:16",
+        "John 3:18"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Agreement",
+       "body": "This official statement agrees with what is taught here: immersion of believers, as a public declaration and a picture of burial and resurrection.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Colossians 2:12"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Do not confuse the two baptisms",
+       "body": "Water baptism is done by a minister. The Spirit’s baptism into the one body happens to every believer.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:13"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The eunuch was to believe with all his heart before he was baptized.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 8:36-37"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Immersion is the first step of obedience after salvation. It is not needed to receive eternal life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-trinity",
+     "section": 7,
+     "title": "The Trinity",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "The one true God has revealed Himself as Father, Son and Holy Spirit: one Being of three persons, distinct and not confused, equal in the Godhead. The Son is eternal and did not become the Son only at His birth.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "One God, three persons",
+       "body": "These are cited for the oneness of God and the distinction of Father, Son and Holy Spirit.",
+       "basis": "official",
+       "sources": [
+        8
+       ],
+       "refs": [
+        "Deuteronomy 6:4",
+        "Matthew 28:19",
+        "Luke 3:22",
+        "2 Corinthians 13:14",
+        "John 14:16-17"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Son was with God",
+       "body": "The Word was God and was with God, and had glory with the Father before the world was.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 1:1-2",
+        "John 17:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Spirit is a person",
+       "body": "Lying to the Holy Ghost is lying to God, and the Holy Ghost speaks and calls.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 5:3-4",
+        "Acts 13:2"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Not all Pentecostals agree",
+       "body": "Oneness Pentecostals reject this doctrine. At the Lord’s baptism the Son is in the water, the Spirit descends and the Father speaks.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Matthew 3:16-17"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Words and truth",
+       "body": "The word Trinity is not in the Bible, as this statement itself says. It is used to gather what the Bible does say.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The Father, the Son and the Holy Ghost are named together in one name and one blessing.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19",
+        "2 Corinthians 13:14"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "There is one God in three persons. On this doctrine the Assemblies of God and this study agree.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-hebrews",
+     "section": 7,
+     "title": "Hebrews 6 and 10 in their context",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "Salvation is received and kept through faith. A believer may forfeit it by willfully turning away from Christ, and the Assemblies of God rejects the view that a saved person can never be lost.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The warning of Hebrews 6",
+       "body": "This is cited as speaking of believers who have fallen away.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "Hebrews 6:4-6"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "The warning of Hebrews 10",
+       "body": "These are cited as warning believers against sinning willfully and drawing back.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "Hebrews 10:26-27",
+        "Hebrews 10:38"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Other texts",
+       "body": "These are also cited to show that one who believed can fall away.",
+       "basis": "official",
+       "sources": [
+        7
+       ],
+       "refs": [
+        "John 15:6",
+        "Luke 8:13",
+        "2 Peter 2:20",
+        "Revelation 22:19"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Before Hebrews 6:4",
+       "body": "The writer is rebuking Jewish readers who were slow to grow. He urges them to leave the first principles and go on to maturity, instead of laying the foundation again.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 5:11-14",
+        "Hebrews 6:1-3"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "After Hebrews 6:6",
+       "body": "He compares ground that bears fruit with ground that bears thorns, and then says that he is persuaded better things of them, things that accompany salvation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 6:7-9",
+        "Hebrews 6:10-12"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The anchor that follows",
+       "body": "God confirmed His promise with an oath, so that those who fled for refuge have a sure and stedfast anchor of the soul.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 6:17-20"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Before Hebrews 10:26",
+       "body": "By one offering Christ has perfected for ever them that are sanctified. So the readers are to draw near in full assurance and not forsake assembling.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:10",
+        "Hebrews 10:14",
+        "Hebrews 10:19-25"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "After Hebrews 10:27",
+       "body": "The warning compares despising Moses’ law with treading under foot the Son of God. The writer then says that the Lord shall judge his people, recalls their endurance, and ends: we are not of them who draw back unto perdition.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 10:28-31",
+        "Hebrews 10:32-39"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Who is addressed and what was at stake",
+       "body": "The letter speaks to Hebrews who professed Christ and were tempted to go back to the temple system, which was ready to vanish away. Returning to it meant turning from the only sacrifice for sins.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Hebrews 3:1",
+        "Hebrews 8:13"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "The main readings",
+       "body": "Bible students read these warnings in three chief ways: true believers who lose salvation; people who came very near and professed but were never born again; or true believers who face severe discipline and loss of service and reward. The last two keep the promises of security. This study holds that no reading may overturn Hebrews 10:14, and that the choice between those two is interpretation.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "divide",
+       "heading": "What the passages cannot mean for a returning sinner",
+       "body": "If Hebrews 6 meant that any fallen believer is lost, it would also say that he can never be renewed. It gives no hope to teach that he is lost today and saved again tomorrow.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 John 1:9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The writer expected better things of his readers, declared the sanctified perfected for ever by one offering, and said that believers are not of them who draw back unto perdition.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 6:9",
+        "Hebrews 10:14",
+        "Hebrews 10:39"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "The warnings are real and serious, and no one should presume on grace. They do not undo Christ’s promise that His sheep shall never perish.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-apostles",
+     "section": 7,
+     "title": "Apostles, prophets and miraculous signs",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "The gifts of the Spirit, including miracles and healing, continue today and were not limited to the apostles. The church is apostolic by holding the apostles’ teaching and sharing the Spirit’s power. Appointing new apostles is not essential, and none adds to Scripture.",
+       "basis": "official",
+       "sources": [
+        9,
+        10
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "Gifts given to the church",
+       "body": "These are cited for the ministries Christ gave to build up His church.",
+       "basis": "official",
+       "sources": [
+        9
+       ],
+       "refs": [
+        "Ephesians 4:11-12",
+        "1 Corinthians 12:28"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Signs that accompany the message",
+       "body": "These are cited for preaching with supernatural signs and for miracles by others than the apostles.",
+       "basis": "official",
+       "sources": [
+        8,
+        10
+       ],
+       "refs": [
+        "Mark 16:15-20",
+        "Acts 4:29-31",
+        "Hebrews 2:3-4",
+        "John 14:12-14"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The signs of an apostle",
+       "body": "An apostle of Christ had seen the risen Lord, and signs, wonders and mighty deeds marked him. Paul says he saw the Lord last of all.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Corinthians 12:12",
+        "Acts 1:21-22",
+        "1 Corinthians 15:8"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Confirmed, in the past tense",
+       "body": "The salvation first spoken by the Lord was confirmed to the writer’s generation by those that heard Him, God bearing them witness with signs.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 2:3-4"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not all do all",
+       "body": "Paul asks whether all are apostles, all work miracles or all speak with tongues. The answer expected is no.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:29-30"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The foundation",
+       "body": "The apostles and prophets are part of the foundation, and a foundation is laid once.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:20"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "God still heals",
+       "body": "Christians should pray for the sick, and God answers as He wills. That differs from a person holding a gift of healing at will.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "James 5:14-16"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Trophimus and Timothy",
+       "body": "Late in the apostles’ ministry a companion was left sick, and Timothy was advised to take care of frequent infirmities.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "2 Timothy 4:20",
+        "1 Timothy 5:23"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "God confirmed the message with signs, and Paul says that tongues shall cease and prophecies shall fail.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Hebrews 2:3-4",
+        "1 Corinthians 13:8"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "The sign gifts served to confirm the apostles and their message while the New Testament was being given, and there are no apostles today. When they ceased is interpretation; that God can still work miracles is not in question.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "pent-worship",
+     "section": 7,
+     "title": "Worship",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Assemblies of God teaches",
+       "body": "Worship is given to God alone, the Triune God, with Jesus worshipped as God. It is offered in spirit and truth, which the paper reads as with the help of the Spirit of truth. The paper does not argue for any one musical style.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "In spirit and in truth",
+       "body": "These are cited for worshipping God alone, with reverence and by the Spirit.",
+       "basis": "official",
+       "sources": [
+        11
+       ],
+       "refs": [
+        "John 4:23-24",
+        "Matthew 4:10",
+        "Psalms 95:6",
+        "Philippians 3:3"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Decently and in order",
+       "body": "In the gathering all things are to edify. Tongues were limited to two or three, in turn, with an interpreter, or else silence.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 14:26-28",
+        "1 Corinthians 14:33",
+        "1 Corinthians 14:40"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Truth governs worship",
+       "body": "God’s word is truth, and singing flows from the word of Christ dwelling richly.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 17:17",
+        "Colossians 3:16"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Judge worship by the word",
+       "body": "Paul preferred five words with understanding to ten thousand in an unknown tongue. Feeling is not the measure of worship.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 14:19"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Spirit and truth together",
+       "body": "The verse does not set warmth against doctrine. Both are required.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "God is a Spirit, to be worshipped in spirit and in truth, and all things are to be done decently and in order.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 4:24",
+        "1 Corinthians 14:40"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "Worship is reverent, understood and governed by Scripture: preaching, prayer, singing and the ordinances. Speaking in unknown tongues is not part of the worship this study holds the church should practise today.",
        "basis": "baptist",
        "sources": [],
        "refs": []
@@ -11376,6 +13624,317 @@ const FOT_COMPARATIVE = {
        "part": "conclusion",
        "heading": "What this study concludes",
        "body": "The Bible is the final authority. On this point there is real common ground with Evangelicals.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-salvation",
+     "section": 7,
+     "title": "Salvation by faith in Christ alone",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Lausanne Covenant states",
+       "body": "There is only one Saviour and one gospel. Forgiveness of sins is offered to all who repent and believe. No one is saved by general knowledge of God or by another religion, and those who reject Christ are separated from God.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "One Saviour",
+       "body": "These are cited for the uniqueness of Christ and of the gospel.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": [
+        "Acts 4:12",
+        "John 3:16-19",
+        "1 Timothy 2:5-6",
+        "Galatians 1:6-9"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Repent and believe",
+       "body": "These are cited for the good news and its offer to all who repent and believe.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": [
+        "1 Corinthians 15:3-4",
+        "Acts 2:32-39"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Faith without works",
+       "body": "The Covenant speaks of repenting and believing. Scripture adds plainly that works have no part in the ground of salvation.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Ephesians 2:8-9",
+        "Romans 4:4-5",
+        "Titus 3:5"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Believe",
+       "body": "The Lord says that he that believeth on Him hath everlasting life.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 6:47",
+        "Acts 16:30-31"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Repentance and the cost of discipleship",
+       "body": "The Covenant says that the cost of discipleship is not to be hidden. That cost belongs to following Christ; it is not a price for receiving eternal life.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Acts 20:21",
+        "Luke 14:25-33"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "One movement, many churches",
+       "body": "The Covenant unites many denominations. Each church’s own statement should be read, since some add conditions that the Covenant does not.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Salvation is in Christ alone, by grace through faith and not of works.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Acts 4:12",
+        "Ephesians 2:8-9"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "A sinner is saved by trusting Christ and nothing else. Discipleship, baptism and service follow as fruit.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-trinity",
+     "section": 7,
+     "title": "The Trinity",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Lausanne Covenant states",
+       "body": "There is one eternal God, Creator and Lord of the world, Father, Son and Holy Spirit. Jesus Christ is the only God-Man.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "One God",
+       "body": "These are cited with the statement of one eternal God, Father, Son and Holy Spirit.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": [
+        "Matthew 28:19",
+        "Isaiah 40:28"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The Word was God",
+       "body": "The Word was with God and was God, and the same Word was made flesh.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 1:1",
+        "John 1:14"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "The three together",
+       "body": "The Father, the Son and the Spirit are distinct and are joined in one blessing.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 3:16-17",
+        "2 Corinthians 13:14"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Agreement",
+       "body": "This study agrees with this confession. The Lord our God is one Lord.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "Deuteronomy 6:4"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Where movements differ",
+       "body": "Some groups that call themselves born again reject the Trinity, as Oneness churches do. The new birth does not rest on a label but on the Christ of Scripture.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "The Father, the Son and the Holy Ghost share one name, and the Word was God.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "Matthew 28:19",
+        "John 1:1"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "There is one God in three persons, and the Son is fully God and fully man.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      }
+     ]
+    },
+    {
+     "slug": "evan-spirit",
+     "section": 7,
+     "title": "The new birth, spiritual gifts and signs",
+     "parts": [
+      {
+       "part": "teaching",
+       "heading": "What the Lausanne Covenant states",
+       "body": "Conviction of sin, faith in Christ, new birth and Christian growth are the Holy Spirit’s work. The Covenant prays that all His fruit may appear and all His gifts enrich the body of Christ. It does not rule on tongues or miraculous signs.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": []
+      },
+      {
+       "part": "used",
+       "heading": "The Spirit’s work",
+       "body": "These are cited for new birth, confession of Christ and conviction as the Spirit’s work.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": [
+        "John 3:6-8",
+        "1 Corinthians 12:3",
+        "John 16:8-11"
+       ]
+      },
+      {
+       "part": "used",
+       "heading": "Fruit and gifts",
+       "body": "These are cited for the fruit of the Spirit and the gifts in the body.",
+       "basis": "official",
+       "sources": [
+        6
+       ],
+       "refs": [
+        "Galatians 5:22-23",
+        "1 Corinthians 12:4-31",
+        "Romans 12:3-8"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "All are baptized into one body",
+       "body": "Every believer has the Spirit. There is no born-again person without Him.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:13",
+        "Romans 8:9"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Not all have every gift",
+       "body": "Not all speak with tongues or work miracles, and tongues shall cease.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 12:29-31",
+        "1 Corinthians 13:8"
+       ]
+      },
+      {
+       "part": "clarifies",
+       "heading": "Signs of an apostle",
+       "body": "Signs and wonders marked the apostles and confirmed their message.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "2 Corinthians 12:12",
+        "Hebrews 2:3-4"
+       ]
+      },
+      {
+       "part": "divide",
+       "heading": "Born-again churches differ",
+       "body": "Some expect tongues and healing as at Pentecost, others hold that the sign gifts ended with the apostles. The Covenant leaves this open, so no one position should be attributed to all who call themselves born again.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": []
+      },
+      {
+       "part": "divide",
+       "heading": "Fruit before gifts",
+       "body": "Gifts without love profit nothing, and claimed wonders do not prove that a person is known by Christ.",
+       "basis": "baptist",
+       "sources": [],
+       "refs": [
+        "1 Corinthians 13:1-2",
+        "Matthew 7:22-23"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What Scripture states plainly",
+       "body": "Ye must be born again, and every believer is in the one body by the Spirit.",
+       "basis": "scripture",
+       "sources": [],
+       "refs": [
+        "John 3:7",
+        "1 Corinthians 12:13"
+       ]
+      },
+      {
+       "part": "conclusion",
+       "heading": "What this study concludes",
+       "body": "The new birth is received by faith. The sign gifts served the apostolic age, and tongues are not a test of being born again; that they have ceased is interpretation.",
        "basis": "baptist",
        "sources": [],
        "refs": []

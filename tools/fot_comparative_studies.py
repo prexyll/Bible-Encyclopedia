@@ -186,7 +186,8 @@ def render(db):
         data['traditions'] = traditions
     if version >= 15:
         data = {'comparisonSection': layout(db)[0], **data}
-    stamp = (43 if has_table(db, 'comparative_doctrine') and db.execute("SELECT 1 FROM comparative_doctrine WHERE slug='jw-baptism'").fetchone() else
+    stamp = (44 if has_table(db, 'comparative_doctrine') and db.execute("SELECT 1 FROM comparative_doctrine WHERE slug='pent-hebrews'").fetchone() else
+             43 if has_table(db, 'comparative_doctrine') and db.execute("SELECT 1 FROM comparative_doctrine WHERE slug='jw-baptism'").fetchone() else
              42 if db.execute("SELECT 1 FROM comparative_basis WHERE id='reported'").fetchone() else
              41 if has_table(db, 'comparative_doctrine') else 15 if version >= 15 else 13)
     return (f'/* Generated from the Foundation of Truth SQLite master, schema v{stamp}. Do not edit. */\nconst FOT_COMPARATIVE = '

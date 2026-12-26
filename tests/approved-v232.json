@@ -1,0 +1,14 @@
+{
+ "js/main.js": [
+  [
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v232';\n",
+   "  const sw = navigator.serviceWorker;\n  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v231';\n"
+  ]
+ ],
+ "js/study.js": [
+  [
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v232</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
+   "function viewAbout(el) {\n  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v231</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n"
+  ]
+ ]
+}
