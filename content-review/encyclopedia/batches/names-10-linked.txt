@@ -1,0 +1,222 @@
+# People named by place profiles
+
+@@ person | Abiathar | ot | 1 Samuel 22:20 "named Abiathar, escaped"
+S: The priest who escaped Saul's slaughter and served David.
+F: Family | Son of Ahimelech | s
+F: Identity | Priest | s
+B: He fled to David with the ephod, carried the ark, stayed loyal against Absalom, sided with Adonijah and was sent to Anathoth.
+V: 1 Samuel 23:6; 2 Samuel 15:29; 1 Kings 1:7; 1 Kings 2:26-27
+G: His removal fulfilled the word spoken against Eli's house.
+V: 1 Kings 2:27
+L: person:David|Solomon|Eli; place:Anathoth; term:High Priest
+
+@@ person | Achan | ot | Joshua 7:1 "for Achan, the son of Carmi"
+S: The man of Judah who hid spoil from Jericho and brought defeat on Israel.
+F: Family | Son of Carmi, of the tribe of Judah | s
+B: He saw, coveted, took and hid; he was found out by lot and put to death in the valley of Achor.
+V: Joshua 7:20-21; Joshua 7:24-26; 1 Chronicles 2:7
+G: Secret sin is not hidden from God and harms others.
+V: Numbers 32:23
+L: person:Joshua; place:Jericho|Ai; term:Covetousness, Sin
+
+@@ person | Othniel | ot | Judges 3:9 "Othniel the son of Kenaz"
+S: The first judge of Israel after Joshua.
+F: Family | Son of Kenaz, Caleb's younger brother; husband of Achsah | s
+B: He took Kirjath-sepher; the Spirit of the LORD came upon him and he delivered Israel; the land had rest forty years.
+V: Joshua 15:17; Judges 3:10-11
+G: God raises a deliverer when His people cry to Him.
+V: Judges 3:9
+L: person:Caleb; place:Debir; term:Judges
+
+@@ person | Joab | ot | 2 Samuel 8:16 "Joab the son of Zeruiah"
+S: David's nephew and commander of the army, able and ruthless.
+F: Family | Son of Zeruiah, David's sister; brother of Abishai and Asahel | s
+F: Identity | Captain of the host | s
+B: He took Jerusalem's stronghold, killed Abner and Amasa, carried out David's order against Uriah, slew Absalom and was executed under Solomon.
+V: 1 Chronicles 11:6; 2 Samuel 3:27; 2 Samuel 11:14-15; 2 Samuel 18:14; 1 Kings 2:5; 1 Kings 2:34
+G: Zeal and skill without obedience ended in judgment.
+V: 1 Kings 2:32
+L: person:David|Absalom|Uriah|Solomon; place:Jerusalem|Rabbah of Ammon
+
+@@ person | Uriah | ot | 2 Samuel 11:3 "the wife of Uriah the Hittite"
+S: A faithful soldier of David whose death the king arranged.
+F: Identity | A Hittite, one of David's mighty men | s
+F: Family | Husband of Bath-sheba | s
+B: He would not go to his house while the ark and army were in the field; he carried the letter that sealed his death.
+V: 2 Samuel 11:11; 2 Samuel 11:17; 2 Samuel 23:39; Matthew 1:6
+R: Urijah the priest in the days of Ahaz and Urijah the prophet are different men.
+V: 2 Kings 16:10
+G: The account records the sin of a great man without excuse.
+V: 1 Kings 15:5
+L: person:David|Bathsheba|Joab|Nathan; place:Rabbah of Ammon; term:Sin, Repentance
+
+@@ person | Baasha | ot | 1 Kings 15:27 "Baasha the son of Ahijah"
+S: A king of Israel who took the throne by killing Nadab.
+F: Family | Son of Ahijah, of Issachar | s
+F: Reigned | Twenty-four years, at Tirzah | s
+B: He destroyed Jeroboam's house, warred with Asa and walked in Jeroboam's sin; Jehu the prophet foretold the end of his house.
+V: 1 Kings 15:28-29; 1 Kings 15:32-33; 1 Kings 16:1-3; 1 Kings 16:6
+G: Being used to judge another did not excuse the same sin.
+V: 1 Kings 16:7
+L: person:Jeroboam; place:Tirzah
+
+@@ person | Omri | ot | 1 Kings 16:16 "made Omri, the captain of the host, king"
+S: The king of Israel who founded Samaria.
+F: Reigned | Twelve years | s
+F: Family | Father of Ahab | s
+B: He prevailed over Tibni, bought the hill of Samaria and did worse than all before him.
+V: 1 Kings 16:22-25; 1 Kings 16:28
+A: The Moabite Stone names him; Assyrian records call Israel the house of Omri.
+G: Worldly strength is not God's measure of a king.
+V: Micah 6:16
+L: person:Ahab|Mesha; place:Samaria|Tirzah
+
+@@ person | Zimri | ot | 1 Kings 16:9 "his servant Zimri"
+S: A captain who killed king Elah and reigned seven days.
+F: Identity | Captain of half the chariots | s
+B: He struck Elah down at Tirzah, was besieged by Omri and burned the king's house over himself.
+V: 1 Kings 16:10; 1 Kings 16:15; 1 Kings 16:18; 2 Kings 9:31
+R: Another Zimri, a prince of Simeon, was slain in the matter of Peor.
+V: Numbers 25:14
+G: Treachery brought a short and bitter end.
+V: 1 Kings 16:19
+L: person:Omri; place:Tirzah
+
+@@ person | Micaiah | ot | 1 Kings 22:8 "Micaiah the son of Imlah"
+S: The prophet who spoke the truth to Ahab when four hundred flattered him.
+F: Family | Son of Imlah | s
+B: He foretold Israel scattered without a shepherd, was struck and imprisoned, and was proved true.
+V: 1 Kings 22:14; 1 Kings 22:17; 1 Kings 22:24; 1 Kings 22:26-28
+G: What the LORD saith unto me, that will I speak.
+V: 1 Kings 22:14
+L: person:Ahab|Jehoshaphat; place:Ramoth-gilead
+
+@@ person | Ahaziah | ot | 1 Kings 22:51 "Ahaziah the son of Ahab"
+S: The son of Ahab who reigned two years and sent to inquire of Baal-zebub.
+F: Family | Son of Ahab and brother of Jehoram | s
+B: He fell through a lattice, sent to Ekron, and was told by Elijah that he would not rise from his bed.
+V: 1 Kings 22:52-53; 2 Kings 1:2-4; 2 Kings 1:17
+R: A king of Judah also bore this name, and was slain by Jehu.
+V: 2 Kings 9:27
+G: There is a God in Israel to be sought.
+V: 2 Kings 1:3
+L: person:Ahab|Elijah; place:Ekron
+
+@@ person | Amaziah | ot | 2 Kings 14:1 "Amaziah the son of Joash"
+S: A king of Judah who began well, then turned to Edom's gods.
+F: Family | Son of Joash and father of Azariah (Uzziah) | s
+F: Reigned | Twenty-nine years | s
+B: He defeated Edom, challenged Israel and was beaten at Beth-shemesh, and was slain at Lachish.
+V: 2 Kings 14:7; 2 Kings 14:11-13; 2 Chronicles 25:14; 2 Kings 14:19
+R: Amaziah the priest of Bethel who opposed Amos is another man.
+V: Amos 7:10
+G: He did right, but not with a perfect heart.
+V: 2 Chronicles 25:2
+L: person:Uzziah; place:Selah|Lachish|Beth-shemesh
+
+@@ person | Mesha | ot ancient | 2 Kings 3:4 "Mesha king of Moab"
+S: The king of Moab who rebelled against Israel after Ahab's death.
+F: Identity | King of Moab and sheep breeder | s
+B: Israel, Judah and Edom marched against him; in Kir-haraseth he offered his son.
+V: 2 Kings 3:5; 2 Kings 3:26-27
+A: The Moabite Stone is his own account and names Omri and the God of Israel.
+G: His stone tells the war from Moab's side and confirms persons in the Bible.
+V: 2 Kings 3:4
+L: person:Omri|Jehoshaphat|Elisha; place:Moab|Kir-haraseth|Dibon-gad
+
+@@ person | Joseph (husband of Mary) | nt jesus | Matthew 1:16 "Joseph the husband of Mary"
+S: The just man of David's line who took Mary as his wife and cared for the child Jesus.
+F: Family | Of the house of David; husband of Mary | s
+F: Occupation | Carpenter | s
+F: Home | Nazareth | s
+B: An angel told him in dreams to take Mary, to flee to Egypt and to return.
+V: Matthew 1:19-21; Matthew 1:24-25; Matthew 2:13-14; Luke 2:4-5; Matthew 13:55
+R: Jesus was not his son by birth: He was conceived of the Holy Ghost.
+V: Matthew 1:18; Luke 3:23
+G: He obeyed promptly at cost to himself.
+V: Matthew 1:24
+L: person:Mary (mother of Jesus)|Jesus|David; place:Nazareth|Bethlehem|Egypt; term:Virgin Birth
+
+@@ person | Nathanael | nt jesus | John 1:45 "Philip findeth Nathanael"
+S: The Galilean whom Jesus called an Israelite indeed.
+F: Home | Cana of Galilee | s
+B: He doubted that good could come from Nazareth, came and saw, and confessed the Son of God.
+V: John 1:46-49; John 21:2
+T: Many identify him with Bartholomew; the Gospels do not say so.
+G: Come and see is still the answer to doubt.
+V: John 1:46
+L: person:Philip|Jesus; place:Cana; term:Disciple
+
+@@ person | Antipas | nt martyr | Revelation 2:13 "Antipas was my faithful martyr"
+S: A believer of Pergamos whom Christ names as His faithful martyr.
+F: Identity | Martyr at Pergamos | s
+B: Nothing more is told of him in Scripture than that he was slain there.
+V: Revelation 2:13
+R: Herod Antipas the tetrarch is a different person.
+V: Luke 3:1
+G: The Lord remembers by name those faithful to death.
+V: Revelation 2:10
+L: place:Pergamos; term:Persecution
+
+@@ person | Claudius Lysias | acts | Acts 23:26 "Claudius Lysias unto the most excellent governor Felix"
+S: The chief captain who rescued Paul at Jerusalem and sent him to Caesarea.
+F: Identity | Roman chief captain | s
+B: He took Paul from the mob, learned he was a Roman, heard of the plot and sent him by night with a strong guard.
+V: Acts 21:32-33; Acts 22:28-29; Acts 23:23-24; Acts 24:22
+G: God used a Roman officer to protect His witness.
+V: Acts 23:11
+L: person:Paul|Felix; place:Jerusalem|Antipatris
+
+@@ person | Dionysius | acts | Acts 17:34 "Dionysius the Areopagite"
+S: A member of the Athenian council who believed Paul's preaching.
+F: Identity | Areopagite | s
+B: He clave to Paul and believed, with Damaris and others.
+V: Acts 17:34
+T: Later tradition makes him the first overseer of Athens; writings bearing his name are from centuries later and are not his.
+G: Some learned men believed also.
+V: 1 Corinthians 1:26
+L: person:Paul; place:Athens
+
+@@ person | Epaphras | nt acts | Colossians 1:7 "Epaphras our dear fellowservant"
+S: The faithful minister from Colosse who prayed fervently for the churches.
+F: Home | Colosse | s
+B: He brought Paul word of the believers and was Paul's fellowprisoner.
+V: Colossians 1:8; Colossians 4:12-13; Philemon 1:23
+G: He laboured in prayer that others might stand complete.
+V: Colossians 4:12
+L: person:Paul|Philemon; place:Colosse|Laodicea|Hierapolis; term:Prayer
+
+@@ person | Eutychus | acts | Acts 20:9 "a certain young man named Eutychus"
+S: The young man who fell from a window at Troas during Paul's long sermon and was restored.
+B: Sunk with sleep he fell from the third loft; Paul embraced him, and they brought him alive.
+V: Acts 20:10-12
+G: God comforted the gathered church.
+V: Acts 20:12
+L: person:Paul; place:Troas
+
+@@ person | Julius | acts | Acts 27:1 "one named Julius, a centurion"
+S: The centurion who escorted Paul to Rome and treated him kindly.
+F: Identity | Centurion of Augustus' band | s
+B: He let Paul visit friends at Sidon, trusted the shipmaster over Paul at Fair Havens, and later saved Paul from the soldiers.
+V: Acts 27:3; Acts 27:11; Acts 27:31-32; Acts 27:43
+G: He learned to heed the prisoner.
+V: Acts 27:43
+L: person:Paul; place:Sidon|Fair Havens
+
+@@ person | Publius | acts | Acts 28:7 "whose name was Publius"
+S: The chief man of Melita who lodged Paul's company.
+F: Identity | Chief man of the island | s
+B: He received them three days courteously, and Paul healed his father.
+V: Acts 28:8-10
+G: Hospitality was repaid with mercy.
+V: Acts 28:7
+L: person:Paul; place:Melita (Malta)
+
+@@ person | Sergius Paulus | acts | Acts 13:7 "Sergius Paulus, a prudent man"
+S: The Roman deputy of Cyprus who believed.
+F: Identity | Deputy of the country | s
+B: He desired to hear the word of God; Elymas opposed, was struck blind, and the deputy believed.
+V: Acts 13:8; Acts 13:12
+G: The first recorded convert of rank in the missionary journeys.
+V: Acts 13:12
+L: person:Paul|Barnabas; place:Paphos|Cyprus

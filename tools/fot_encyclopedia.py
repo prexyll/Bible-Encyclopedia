@@ -495,6 +495,15 @@ def all_entries():
             seen.add(key)
     # A link may use the label shown (“James (son of Zebedee)”); it is stored under the name that identifies the entry.
     identity = {(kind, entry['meta']['title']): entry['meta'].get('name', entry['meta']['title']) for kind, entry in out}
+    names = {(kind, entry['meta'].get('name', entry['meta']['title'])) for kind, entry in out}
+    # An alias works the same way when only one entry of that kind carries it.
+    aliased = {}
+    for kind, entry in out:
+        for alias in entry['aliases']:
+            aliased.setdefault((kind, alias), set()).add(entry['meta'].get('name', entry['meta']['title']))
+    for key, owners in aliased.items():
+        if len(owners) == 1 and key not in names:
+            identity.setdefault(key, next(iter(owners)))
     for _, entry in out:
         entry['links'] = [(type_, identity.get((type_, target), target)) for type_, target in entry['links']]
     return out

@@ -1,0 +1,140 @@
+# Lands, nations and places named by the Bible that the map and timeline do not list
+
+@@ place | Mesopotamia | ot acts ancient | Acts 7:2 "when he was in Mesopotamia"
+S: The land between the Euphrates and the Tigris, home of the earliest cities.
+F: Name meaning | Greek for "between the rivers" | h
+B: Abraham was called while there; his servant went there for Isaac's wife; its Jews heard Peter at Pentecost.
+V: Genesis 24:10; Deuteronomy 23:4; Judges 3:8; Acts 2:9
+A: Sumer, Akkad, Babylonia and Assyria arose in this land.
+G: The Bible story begins in this region and returns to it in the exile.
+V: Psalms 137:1
+L: person:Abraham|Rebekah; place:Ur|Haran|Babylon|Nineveh
+
+@@ place | Assyria | ot ancient prophecy | 2 Kings 17:6 "carried Israel away into Assyria"
+S: The empire of the upper Tigris that destroyed the northern kingdom.
+F: Capitals | Asshur, Calah and Nineveh | h
+B: Tiglath-pileser, Shalmaneser, Sargon and Sennacherib pressed on Israel and Judah; Isaiah called Assyria the rod of God's anger.
+V: 2 Kings 15:19; 2 Kings 18:13; Isaiah 10:5; Isaiah 10:12; Zephaniah 2:13
+A: Royal inscriptions and palace reliefs name several kings of Israel and Judah.
+G: God uses nations to correct His people and then judges their pride.
+V: Isaiah 10:15
+L: person:Sennacherib|Hezekiah|Isaiah|Jonah; place:Nineveh|Calah; term:Exile
+
+@@ place | Persia | ot ancient prophecy | Ezra 1:1 "Cyrus king of Persia"
+S: The empire that overthrew Babylon and let the Jews return to build the Temple.
+F: Today | Iran | h
+B: Cyrus gave the decree; Darius confirmed it; Esther's events took place under Ahasuerus; Daniel saw its ram.
+V: 2 Chronicles 36:22-23; Ezra 6:14; Esther 1:3; Daniel 6:28; Daniel 8:20
+G: God stirred a heathen king to keep His word.
+V: Isaiah 44:28
+L: person:Cyrus|Darius I|Esther|Ezra; place:Susa; term:Exile; prophecy:cyrus
+
+@@ place | Phoenicia | ot nt ancient | Acts 11:19 "as far as Phenice"
+N: Phoenicia (Phenice)
+S: The coast of Tyre and Sidon, a land of seafaring traders.
+K: Phenice, Phenicia
+O: Phenice
+B: Hiram helped build the Temple; believers scattered by persecution preached there; Paul passed through.
+V: 1 Kings 5:6; Acts 15:3; Acts 21:2; Mark 7:26
+H: The alphabet used by Greeks and Romans came from Phoenician letters.
+G: The gospel reached the old neighbours of Israel early.
+V: Acts 11:19
+L: place:Tyre|Sidon; person:Solomon
+
+@@ place | Philistia | ot ancient | Exodus 13:17 "the land of the Philistines"
+N: Philistia
+S: The coastal plain of five cities held by the Philistines, long enemies of Israel.
+K: Palestina
+F: Chief cities | Gaza, Ashdod, Ashkelon, Gath and Ekron | s
+B: Samson, Samuel, Saul and David fought them.
+V: Joshua 13:3; 1 Samuel 4:1; 2 Samuel 5:25; Psalms 60:8; Amos 1:8
+H: The later name Palestine comes from this people.
+G: The pressure of the Philistines showed Israel its need of God.
+V: 1 Samuel 7:3
+L: person:Samson|David|Goliath; place:Gaza|Gath|Ashdod
+
+@@ place | Edom | ot ancient prophecy | Genesis 36:8 "Esau is Edom"
+S: The mountain land of Esau's descendants, south of the Dead Sea.
+K: Seir, Idumea
+F: Name meaning | "Red" | s
+B: Edom refused Israel passage; David put garrisons there; it rejoiced at Jerusalem's fall and was judged.
+V: Genesis 25:30; Numbers 20:21; 2 Samuel 8:14; Obadiah 1:10-12; Ezekiel 35:15
+G: Pride and hatred of a brother bring ruin.
+V: Obadiah 1:15
+L: person:Esau|Obadiah|Herod the Great; place:Selah
+
+@@ place | Ammon | ot ancient | Deuteronomy 2:19 "the children of Ammon"
+S: The land of a people descended from Lot, east of the Jordan.
+B: Jephthah and Saul fought them; David took their chief city; Tobiah the Ammonite opposed Nehemiah.
+V: Genesis 19:38; Judges 11:4; 1 Samuel 11:11; 2 Samuel 12:31; Nehemiah 4:3; Ezekiel 25:2-3
+G: Those who mocked God's sanctuary were called to account.
+V: Ezekiel 25:6-7
+L: person:Jephthah|David|Lot; place:Rabbah of Ammon
+
+@@ place | Uz | ot | Job 1:1 "in the land of Uz"
+S: The land where Job lived.
+B: Job was the greatest of all the men of the east.
+V: Job 1:3; Jeremiah 25:20; Lamentations 4:21
+U: Its place is not certain; Edom and the country east or north-east of it are proposed.
+G: A man outside Israel knew and feared God.
+V: Job 1:8
+L: person:Job; term:Suffering
+
+@@ place | Brook Kidron | ot jesus | 2 Samuel 15:23 "passed over the brook Kidron"
+S: The valley stream between Jerusalem and the mount of Olives.
+K: Kidron, Cedron
+O: Kidron
+B: David crossed it in flight; kings burned idols there; Jesus crossed it to the garden.
+V: 1 Kings 15:13; 2 Kings 23:6; John 18:1
+G: The Son of David went the way of rejection to win the throne.
+V: John 18:1
+L: person:David|Jesus; place:Jerusalem|Gethsemane
+
+@@ place | Pool of Siloam | ot jesus | John 9:7 "the pool of Siloam"
+S: The pool in Jerusalem where a man born blind washed and saw.
+K: Siloam, Shiloah
+O: Siloam
+F: Name meaning | By interpretation, Sent | s
+B: Hezekiah brought water into the city; Isaiah spoke of the waters of Shiloah.
+V: 2 Kings 20:20; Isaiah 8:6; Nehemiah 3:15; John 9:11
+A: Hezekiah's tunnel and its inscription, and a stepped pool of the first century, have been found.
+G: The blind man obeyed and came seeing.
+V: John 9:25
+L: person:Jesus|Hezekiah; place:Jerusalem; term:Miracle
+
+@@ place | Pool of Bethesda | jesus | John 5:2 "Bethesda, having five porches"
+S: The pool by the sheep market where Jesus healed a man infirm thirty-eight years.
+K: Bethesda
+O: Bethesda
+B: The man waited for the water; Jesus said, Rise, take up thy bed, and walk, on the sabbath.
+V: John 5:5; John 5:8-9
+A: Twin pools with remains of porches were excavated near Saint Anne's church.
+G: He healed the helpless by His word.
+V: John 5:6
+L: person:Jesus; place:Jerusalem; term:Miracle, Sabbath
+
+@@ place | Achaia | nt acts | Acts 18:12 "Gallio was the deputy of Achaia"
+S: The Roman province of southern Greece, with Corinth as its chief city.
+B: Apollos helped believers there; the house of Stephanas was its firstfruits; its saints gave to the poor at Jerusalem.
+V: Acts 18:27; Acts 19:21; 1 Corinthians 16:15; 2 Corinthians 9:2; Romans 15:26
+A: An inscription from Delphi naming Gallio helps to date Paul's stay.
+G: Its readiness to give stirred others.
+V: 2 Corinthians 9:2
+L: person:Paul|Apollos|Gallio; place:Corinth|Athens
+
+@@ place | Cenchrea | nt acts | Acts 18:18 "shorn his head in Cenchrea"
+S: The eastern harbour of Corinth, with a church served by Phebe.
+B: Paul sailed from it after keeping a vow; Phebe was a servant of its church.
+V: Romans 16:1-2
+G: A port town had a faithful church and a faithful helper.
+V: Romans 16:2
+L: person:Paul|Phebe; place:Corinth; term:Deacon, Vow
+
+@@ place | Hierapolis | nt acts | Colossians 4:13 "them in Hierapolis"
+S: A city of hot springs near Colosse and Laodicea.
+B: Epaphras laboured in prayer for its believers.
+V: Colossians 4:12-13
+H: Papias later served there.
+G: Faithful prayer for a church is work.
+V: Colossians 4:12
+L: person:Epaphras|Papias; place:Colosse|Laodicea; term:Prayer
