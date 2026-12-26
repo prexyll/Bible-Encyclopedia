@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {AREAS, SPEED} from './test-areas.mjs';
+import {browserTests, select, versionOnly, QUICK} from './run.mjs';
+
+const every = browserTests();
+
+test('every browser test belongs to a feature, so a Targeted Check cannot forget it', () => {
+  const listed = new Set(Object.values(AREAS).flatMap(a => a.tests));
+  assert.deepEqual(every.filter(t => !listed.has(t)), []);
+});
+
+test('no list names a test that does not exist', () => {
+  for (const name of [...Object.values(AREAS).flatMap(a => a.tests), ...QUICK, ...SPEED]) assert.ok(every.includes(name), name);
+});
+
+test('a change selects its own feature', () => {
+  const print = select(['js/print-studio.js', 'css/print-studio.css']);
+  assert.equal(print.full, false);
+  assert.deepEqual(print.tests, ['offline-browser', 'print-studio-browser']);
+  assert.ok(select(['js/fot-hymnal-app.js']).tests.includes('fot-hymnal-browser'));
+  assert.ok(select(['data/prophecy.js', 'js/prophecy.js']).tests.includes('prophecy-lines-browser'));
+  assert.deepEqual(select(['tests/baptism-browser.mjs']).tests, ['baptism-browser']);
+});
+
+test('a shared or unknown file runs everything; documents run no browser test', () => {
+  for (const file of ['js/core.js', 'index.html', 'css/app.css', 'js/something-new.js', 'data/something-new.js', 'tests/browser-support.mjs'])
+    assert.equal(select([file]).full, true, file);
+  const docs = select(['PLAN.md', 'tools/fot_master.py', 'offline-manifest.json']);
+  assert.deepEqual([docs.full, docs.tests], [false, []]);
+});
+
+test('a change of version number alone is ignored; any other change is not', () => {
+  const moved = '--- a/sw.js\n+++ b/sw.js\n-const V = "be-v238";\n+const V = "be-v239";\n-<link href="a.css?v=238">\n+<link href="a.css?v=239">';
+  assert.equal(versionOnly(moved), true);
+  assert.equal(versionOnly(moved + '\n+const extra = 1;'), false);
+  assert.equal(versionOnly('-let limit = 5;\n+let limit = 6;'), false);
+  assert.equal(versionOnly(''), false);
+});

@@ -1,0 +1,73 @@
+// Which tests belong to which part of the app. Used by tests/run.mjs, and checked by tests/run.test.mjs.
+// When you add a browser test, list it in an area here. When in doubt, a change runs everything.
+
+// Speed measurements: never run beside another test, or their timings mean nothing.
+export const SPEED = ['performance', 'teaching-performance'];
+
+// A change here can affect any page, so it runs the Full Regression.
+export const EVERYTHING = [
+  /^index\.html$/, /^sw\.js$/, /^js\/(core|main|themes|offline)\.js$/, /^css\/(app|themes|offline|fonts)\.css$/, /^css\/fonts\/(?!print-)/,
+  /^data\/books\.js$/, /^tests\/(browser-support|cdp-support)\.mjs$/, /^tests\/(run|test-areas)\.mjs$/,
+];
+
+export const AREAS = {
+  print: {
+    about: 'Print Studio and Gospel tracts',
+    files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-tracts\.js$/, /^content-review\/gospel-tracts\//, /^tools\/fot_print/],
+    tests: ['print-studio-browser', 'offline-browser'],
+  },
+  hymnal: {
+    about: 'Hymnal',
+    files: [/^js\/fot-(hymn|hymnal|private-hymn)/, /^css\/fot-hymnal\.css$/, /^data\/fot-english-hymns\.js$/],
+    tests: ['fot-hymnal-browser', 'fot-hymnal-hosted-browser', 'fot-hymn-sheet-browser', 'fot-hymn-verify-browser', 'fot-session-import-browser',
+      'fot-control-editor-browser', 'fot-presentation-browser'],
+  },
+  presentation: {
+    about: 'Presentation and projector',
+    files: [/^fot-live\.html$/, /^js\/fot-(control-center|content|show|slides|media|office|translate|library|service-schedule|bible-search)/,
+      /^js\/presentation\.js$/, /^css\/(fot-control|fot-stage|presentation)\.css$/, /^data\/(teaching-library|related-studies)\.js$/],
+    tests: ['fot-control-editor-browser', 'fot-control-live-browser', 'fot-display-verify-browser', 'fot-library-browser', 'fot-presentation-browser',
+      'fot-session-import-browser', 'presentation-browser', 'projector-text-browser', 'related-study-browser'],
+  },
+  timeline: {
+    about: 'Timeline and prophecy charts',
+    files: [/^js\/(timeline|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|history)\.js$/, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
+    tests: ['browser', 'mobile-compat', 'prophecy-lines-browser', 'teaching-browser', 'timeline-end-wide-browser', 'timeline-end-narrow-browser',
+      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'performance'],
+  },
+  bible: {
+    about: 'Bible reading, links and dictionary',
+    files: [/^js\/(bible|bible-notes|words|word-verses|ceb)\.js$/, /^css\/(links-map|word-verses)\.css$/, /^data\/(bible|plus|strongs|tsk|webster)\//,
+      /^data\/(strongs|xrefs|passage-notes|terms)\.js$/],
+    tests: ['reading-browser', 'strongs-verses-browser', 'dictionary-browser', 'connection-map-browser', 'bible-notes-browser', 'pdf-note-browser', 'mobile-compat'],
+  },
+  lessons: {
+    about: 'Lessons, theology, history and survey',
+    files: [/^js\/(study|lesson-view|lesson-figures|curriculum|discipleship|theology|topic-lessons|comparative-studies|survey|church-history|bible-history-lessons|encyclopedia|jesus-lessons|visuals|visual-art)\.js$/,
+      /^css\/jesus\.css$/, /^data\/(lessons|curriculum-lessons|discipleship|theology|topic-lessons|comparative-studies|historical-studies|survey|church-history|bible-history-lessons|jesus-lessons|visuals|places|encyclopedia-[a-z]+|fot-daniel-lesson|fot-gospel-[a-z-]+)\.js$/,
+      /^db\/lessons\.txt$/],
+    tests: ['lesson-renderer-browser', 'three-requirements-browser', 'baptism-browser', 'prayer-lesson-browser', 'comparative-browser', 'jesus-lessons-browser',
+      'jesus-menu-browser', 'related-study-browser', 'history-browser', 'survey-writer-browser', 'pdf-note-browser', 'presentation-browser',
+      'language-switch-browser', 'parallel-events-browser', 'fot-library-browser'],
+  },
+  map: {
+    about: 'Gospel chronology and Bible maps',
+    files: [/^js\/(gospel-harmony|map|atlas)\.js$/, /^css\/gospel-harmony\.css$/, /^data\/(gospel-chronology|gospel-harmony|atlas|atlas-hills|atlas-holy|map-study|map-wild)\.js$/],
+    tests: ['gospel-chronology-browser', 'jesus-lessons-browser', 'jesus-menu-browser', 'parallel-events-browser'],
+  },
+  calendar: {
+    about: 'Calendar and reading plan',
+    files: [/^js\/(calendar|calendar-tools|calendar-lessons|reading-calendar|reading-calendar-view|bc-ad-lessons)\.js$/, /^css\/reading-calendar\.css$/,
+      /^data\/(calendar-lessons|bc-ad-lessons|reading-plan)\.js$/],
+    tests: ['calendar-tools-browser', 'reading-calendar-browser'],
+  },
+  teaching: {
+    about: 'Teaching Mode',
+    files: [/^js\/teaching/, /^css\/teaching\.css$/],
+    tests: ['teaching-browser', 'mobile-compat', 'teaching-performance'],
+  },
+};
+
+// Changed files that no browser test needs: the unit and database tests still run.
+export const NO_BROWSER = [/\.md$/, /^offline-manifest\.json$/, /^tools\//, /^content-review\//, /^tests\/.*\.(test\.mjs|py|json)$/, /^tests\/approved-/,
+  /^\.gitignore$/, /^\.nojekyll$/, /^\.github\//];

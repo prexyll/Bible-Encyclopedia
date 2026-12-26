@@ -22,9 +22,14 @@ try{for(const [name,width,height] of [['desktop',1440,900],['portrait',390,844],
   assert.equal(await page.evaluate(()=>location.hash),'#/time','a tap opens the panel, not the drawing page');assert.ok(await page.locator('#panel h2').isVisible());
   await clear('selected');assert.ok(await page.locator('#chart .guide').count());await shot('selected');
   await page.locator('#pclose').click();
-  // Zoom in, then pan.
-  const chart=await page.locator('#rows').boundingBox();await page.getByRole('button',{name:'+',exact:true}).or(page.locator('[data-zoom="1"]')).first().click().catch(()=>{});await page.waitForTimeout(700);
-  if(name==='desktop'){await page.mouse.move(chart.x+700,chart.y+300);await page.mouse.down();await page.mouse.move(chart.x+400,chart.y+300,{steps:6});await page.mouse.up();await page.waitForTimeout(900);}
+  // Zoom in, then pan, and prove that both happened: the widest prophecy line must grow, then move with the drag.
+  const chart=await page.locator('#rows').boundingBox();
+  const act=await page.evaluate(()=>[...document.querySelectorAll('#chart .arc')].map(g=>[g.dataset.act,g.querySelector('.hit').getBoundingClientRect().width]).sort((a,b)=>b[1]-a[1])[0][0]);
+  const line=()=>page.evaluate(a=>{const r=document.querySelector(`#chart .arc[data-act="${a}"] .hit`).getBoundingClientRect();return{left:r.left,width:r.width};},act);
+  const before=await line();await page.locator('#zi').click();await page.waitForTimeout(700);
+  const zoomed=await line();assert.ok(zoomed.width>before.width*1.5,`${theme} ${name}: zoom in did not widen the line (${before.width} to ${zoomed.width})`);
+  if(name==='desktop'){await page.mouse.move(chart.x+700,chart.y+300);await page.mouse.down();await page.mouse.move(chart.x+400,chart.y+300,{steps:6});await page.mouse.up();await page.waitForTimeout(900);
+    const moved=await line();assert.ok(zoomed.left-moved.left>200,`${theme} ${name}: the drag did not move the chart (${zoomed.left} to ${moved.left})`);}
   await clear('zoomed and moved');await shot('zoom');
   // End Times chart
   await page.goto(base+'#/end');const end=page.locator('.escroll');await end.waitFor();await end.scrollIntoViewIfNeeded();await end.evaluate(x=>x.scrollTo(1150,0));await page.waitForTimeout(500);
