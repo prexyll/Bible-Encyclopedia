@@ -8,8 +8,12 @@ closing words in principle and asked for final changes. For owner review; do not
   no picture beside them; the paragraph is set larger where there is room. The Baptism tract keeps its baptism cover.
 - The simple footer is unchanged.
 - New: **Larger print** for the Pocket Card (folded, 2 per sheet, about 13-point verses).
-- SQLite step v47 (`tools/fot_print_v47.sql`); v46 is frozen. Tried by upgrading rebuilt v45 and v46 masters, not the
-  owner's own file.
+- SQLite step v47 (`tools/fot_print_v47.sql`); v46 is frozen. Tried by upgrading a rebuilt v45 master (and the v46 made
+  from it), not the owner's own file: no existing row is lost or changed; only print tables and `schema_migration` change.
+- Fixed: the released code (main `fe3ae4d`) refuses step v46 on an existing master, because four older validators stopped
+  at schema v45. Upgrade from this branch.
+- Open: the rebuilt master lacks `data/fot-english-hymns.js`, so `fot_sync_master.py` says NOT SAFE for that one file,
+  before and after the upgrade alike. Read its message on the owner's file before using the result.
 - Offline: an installed v236 moves to v238 by itself and then works with no internet.
 - Owner to do: print a sheet on a real printer and let an older reader try it; have a native speaker read the Tagalog
   and Cebuano.
