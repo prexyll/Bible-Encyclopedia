@@ -1,3 +1,12 @@
+# Updating screen after a failed install - v240 review (2026-12-26)
+
+Branch `claude/fix-update-screen-race` (issue #14). For owner review; do not merge without approval.
+- When an install failed while the app was asking whether another window was busy, "Updating Foundation of Truth" was
+  still put up and stayed until the 20-second safety timer. The app now looks at the new version after that question,
+  and shows nothing if the install has failed (`openUpdated` in `js/main.js`). Nothing else in updating changed.
+- `tests/update-browser.mjs` makes the install fail at that exact moment (fails on v239, passes now) and checks that a
+  failure with the screen already up takes it down within 3 seconds. v239 is added to the released versions.
+
 # Faster browser tests (2026-12-26)
 
 Approved by the owner and merged into main on 2026-12-26 (`4b062d5`, same content as the tested `6854e57`). Tests,
