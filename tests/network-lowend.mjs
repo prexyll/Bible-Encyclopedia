@@ -45,13 +45,12 @@ try {
     await go(page, '#/search/shepherd');
     for (let i = 0; books() === before && i < 400; i++) await page.waitForTimeout(50); // until the first books are asked for
     assert.ok(books() > before, 'the search had started');
-    await go(page, '#/about');
-    await page.locator('#view #fot-version').waitFor({timeout: 20000});
-    const atLeaving = books() - before;
+    await go(page, '#/more'); // a page that quotes no verses, so any further book is the search's
+    await page.waitForFunction(() => document.body.dataset.view === 'more' && document.querySelector('#view .cards'), null, {timeout: 20000});
     await page.waitForTimeout(8000);
-    const after = books() - before - atLeaving;
-    assert.ok(after <= 2, `${after} more books were asked for after the search was left`);
-    assert.ok(atLeaving <= 16, `${atLeaving} books were asked for at once`);
+    // The few already queued in the browser still arrive; a search that kept going would ask for all 66.
+    const asked = books() - before;
+    assert.ok(asked <= 16, `a search left at once went on to ask for ${asked} books`);
     // Searching again after that still finds everything.
     server.use('fast');
     await go(page, '#/search/shepherd');
