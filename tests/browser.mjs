@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED);
+const SAME_HEADER='#top{height:150px!important;flex:none!important;overflow:hidden}#sub{display:none!important}';
 const browser=await chromium.launch(launchOptions),errors=[],failed=[],report=[];
 const server=await serve(root);
 await fs.mkdir(output,{recursive:true});
@@ -32,6 +33,9 @@ try{
     await old.goto(fileURL(baseline)+'#/time');await old.locator('#chart .arc').first().waitFor();
     await page.goto(server.url+'#/time');await page.locator('#chart .arc').first().waitFor();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'classic');
+    // v243 (owner request 2026-12-27): the header has new menus. Both get one header height and the section page
+    // button is left out, so the Timeline is still compared like for like. tests/navigation-browser.mjs checks the header.
+    for(const p of [old,page])await p.addStyleTag({content:SAME_HEADER});
     await full(old);await full(page);
     const approved=await snapshot(old);
     assert.equal(approved.arcs.length,50);
@@ -44,7 +48,7 @@ try{
       assert.deepEqual(await snapshot(page),approved,name+' '+theme+' changed chart geometry');
       await shot(page,name+'-'+theme);
     }
-    await page.reload();await page.locator('#chart .arc').first().waitFor();
+    await page.reload();await page.locator('#chart .arc').first().waitFor();await page.addStyleTag({content:SAME_HEADER});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'white');
     await full(page);
     // Exercise the same zoom, pan and true-year actions in both versions.
@@ -75,7 +79,7 @@ try{
     await shot(page,name+'-prophecy');
     await page.goto(server.url+'#/study/theo/1');await page.locator('#view .lvl').first().waitFor();
     await page.locator('#back:not([hidden])').waitFor();
-    if(name==='landscape')assert.ok(await page.evaluate(()=>document.querySelector('#nav').getBoundingClientRect().right<=document.querySelector('#find').getBoundingClientRect().left),'Landscape navigation overlaps search');
+    if(name==='landscape')assert.ok(await page.evaluate(()=>(()=>{const a=document.querySelector('#nav').getBoundingClientRect(),b=document.querySelector('#find').getBoundingClientRect();return a.right<=b.left||a.bottom<=b.top;})()),'Landscape navigation overlaps search');
     const boxes=await page.evaluate(()=>Object.fromEntries(['back','langs','theme-picker','top'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];})));
     assert.ok(Math.abs((boxes.langs.y+boxes.langs.bottom)-(boxes['theme-picker'].y+boxes['theme-picker'].bottom))<2,name+' language and theme must share a row');
     assert.ok(boxes.back.right<=width+1,name+' Back outside viewport');

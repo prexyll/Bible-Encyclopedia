@@ -23,6 +23,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/guide.js',
   // v242 (owner approval 2026-12-27): the front page, loaded apart from the first page.
   'js/home.js',
+  // v243 (owner request 2026-12-27, waiting for owner approval): the Teach and More pages and the section page button.
+  'js/menus.js',
   // v241: Tagalog and Cebuano interface words, loaded only for those languages.
   'js/ui-words.js',
   // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.

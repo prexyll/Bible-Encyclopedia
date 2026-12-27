@@ -19,6 +19,11 @@ export const AREAS = {
     files: [/^js\/home\.js$/],
     tests: ['home-browser', 'first-use-browser', 'offline-browser'],
   },
+  navigation: {
+    about: 'The six menus and the header',
+    files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
+    tests: ['navigation-browser', 'home-browser', 'fot-control-editor-browser'],
+  },
   print: {
     about: 'Print Studio and Gospel tracts',
     files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-tracts\.js$/, /^content-review\/gospel-tracts\//, /^tools\/fot_print/],

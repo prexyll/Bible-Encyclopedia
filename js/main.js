@@ -1,6 +1,12 @@
 // Routes: #/home  #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, more: viewMore, search: viewSearch };
-const NAV = ['home', 'time', 'prophecy', 'bible', 'links', 'calendar', 'study', 'hymnal', 'control', 'print', 'about'];
+const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: el => viewTeach(el), more: el => viewMore(el), search: viewSearch };
+const NAV = ['home', 'bible', 'time', 'study', 'teach', 'about'];
+// Which menu each page belongs to.
+const MENU = {
+  home: ['home'], bible: ['bible', 'links', 'survey', 'gospel', 'reading'], time: ['time', 'prophecy', 'story', 'dispensations', 'end', 'map'],
+  study: ['study', 'words', 'lines', 'trail', 'calendar', 'calendar-lessons', 'calendar-tools', 'bc-ad', 'bible-history', 'church-history', 'missionary-history', 'philippine-history'],
+  teach: ['teach', 'control', 'hymnal', 'print'], about: ['about']
+};
 let leave = null;
 // Back button: remembers the pages visited in this app, so it never leaves the app.
 const VISITED = [];
@@ -12,7 +18,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { home: () => ['home'], print: () => ['printStudio'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : p[2] === 'biblical-prayer' ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: () => ['printStudio'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : p[2] === 'biblical-prayer' ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 let wordsFailed = false; // without the Tagalog or Cebuano words the page still opens, with English labels
 function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [];
@@ -93,7 +99,7 @@ function returnTo({ hash, top }, tries = 50, since = 0) {
 // For "Continue where you stopped"; blocked saving only loses the button.
 const saveStop = s => { try { localStorage.setItem('be-stop', JSON.stringify(s)); } catch {} };
 function remember(name, part, view) {
-  if (/^(home|more|search|about)$/.test(name) || (name === 'study' && !part)) return; // menus
+  if (/^(home|more|search|about|teach)$/.test(name) || (name === 'study' && !part)) return; // menus
   const last = name === 'bible' && store.get('be-last', null);
   saveStop({ h: last ? `#/bible/${last.b}/${last.c}` : currentPage, at: currentPage, v: name, n: $('h1', view)?.textContent || '', top: 0 });
 }
@@ -136,7 +142,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v242';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v243';
   for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
@@ -216,14 +222,18 @@ function route() {
         v.scrollTop = pageScroll.get(key);
     });
   }
-  const on = ['bc-ad','bible-history','church-history','missionary-history','philippine-history'].includes(name) ? 'study' : ['calendar-lessons','calendar-tools','reading'].includes(name) ? 'calendar' : name === 'gospel' ? 'bible' : name === 'end' ? 'prophecy' : name === 'story' || name === 'dispensations' || name === 'map' || name === 'trail' ? 'time' : name === 'words' || name === 'survey' || name === 'lines' ? 'bible' : name;
-  $$('#nav a').forEach(a => a.dataset.to === on || (a.dataset.to === 'more' && !['home', 'time', 'prophecy', 'bible', 'links'].includes(on)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  // Older Study addresses for the reading calendar and the Gospel events belong to the Bible menu.
+  const page = name === 'study' && (parts[1] === 'reading' || parts[1] === 'gospel') ? parts[1] : name;
+  const on = Object.keys(MENU).find(k => MENU[k].includes(page));
+  $$('#nav a').forEach(a => a.dataset.to === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#sub').hidden = true;
+  if (on === 'bible' || on === 'time') loadLater(['menus']).then(() => { if (currentPage === (location.hash || HOME)) sectionBar(page, on); }).catch(() => {});
   document.title = name === 'home' ? 'Foundation of Truth' : `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
 const HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>';
 function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;
-  $('#nav').innerHTML = [...NAV, 'more'].map(n => `<a href="#/${n}" data-to="${n}" class="${NAV.indexOf(n) > 4 ? 'wide' : n === 'more' ? 'narrow' : ''}">${n === 'home' ? HOUSE : ''}${n === 'print' ? 'Print Studio' : n === 'hymnal' ? 'Hymnal' : n === 'control' ? 'Presentation' : t(n)}</a>`).join('');
+  $('#nav').innerHTML = NAV.map(n => `<a href="#/${n}" data-to="${n}">${n === 'home' ? HOUSE : ''}${t(n)}</a>`).join('');
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }

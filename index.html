@@ -9,20 +9,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/fonts.css?v=242">
-<link rel="stylesheet" href="css/app.css?v=242">
-<link rel="stylesheet" href="css/themes.css?v=242">
-<script src="js/themes.js?v=242"></script>
-<link rel="stylesheet" href="css/teaching.css?v=242">
-<link rel="stylesheet" href="css/presentation.css?v=242">
-<link rel="stylesheet" href="css/gospel-harmony.css?v=242">
-<link rel="stylesheet" href="css/reading-calendar.css?v=242">
+<link rel="stylesheet" href="css/fonts.css?v=243">
+<link rel="stylesheet" href="css/app.css?v=243">
+<link rel="stylesheet" href="css/themes.css?v=243">
+<script src="js/themes.js?v=243"></script>
+<link rel="stylesheet" href="css/teaching.css?v=243">
+<link rel="stylesheet" href="css/presentation.css?v=243">
+<link rel="stylesheet" href="css/gospel-harmony.css?v=243">
+<link rel="stylesheet" href="css/reading-calendar.css?v=243">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <header id="top">
   <a class="brand" href="#/home"><img src="icon.svg" alt="" width="28" height="28"><span>Foundation of Truth</span></a>
   <nav id="nav" aria-label="Main"></nav>
+  <nav id="sub" aria-label="Section pages" hidden></nav>
   <form id="find" role="search"><input id="q" type="search" autocomplete="off"><button type="submit"></button></form>
   <div id="preferences"><div id="langs" role="group" aria-label="Language"></div>
   <div id="theme-picker"><button id="theme-toggle" type="button" aria-label="Color theme" title="Color theme" aria-expanded="false" aria-controls="theme-menu">🎨</button><div id="theme-menu" hidden role="group" aria-label="Color themes"></div></div></div>
@@ -35,124 +36,125 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This app needs JavaScript turned on.</noscript>
-<script src="data/books.js?v=242"></script>
-<script src="data/gospel-harmony.js?v=242"></script>
-<script src="data/history.js?v=242"></script>
-<script src="data/timeline.js?v=242"></script>
-<script src="data/places.js?v=242"></script>
-<script src="data/terms.js?v=242"></script>
-<script src="data/lessons.js?v=242"></script>
-<script src="data/fot-daniel-lesson.js?v=242"></script>
-<script src="data/fot-gospel-five-things.js?v=242"></script>
-<script src="data/fot-gospel-roads.js?v=242"></script>
-<script src="data/fot-gospel-three-standards.js?v=242"></script>
-<script src="data/strongs.js?v=242"></script>
-<script src="js/art.js?v=242"></script>
-<script src="js/scenes.js?v=242"></script>
-<script src="js/stories.js?v=242"></script>
-<script src="js/calendar.js?v=242"></script>
-<script src="js/core.js?v=242"></script>
-<script src="js/lesson-view.js?v=242"></script>
-<script src="js/timeline.js?v=242"></script>
-<script src="js/biblestory.js?v=242"></script>
-<script src="js/dispensations.js?v=242"></script>
-<script src="js/ceb.js?v=242"></script>
-<script src="js/map.js?v=242"></script>
-<script src="js/prophecy.js?v=242"></script>
-<script src="js/lines.js?v=242"></script>
-<script src="js/words.js?v=242"></script>
-<script src="js/bible.js?v=242"></script>
+<script src="data/books.js?v=243"></script>
+<script src="data/gospel-harmony.js?v=243"></script>
+<script src="data/history.js?v=243"></script>
+<script src="data/timeline.js?v=243"></script>
+<script src="data/places.js?v=243"></script>
+<script src="data/terms.js?v=243"></script>
+<script src="data/lessons.js?v=243"></script>
+<script src="data/fot-daniel-lesson.js?v=243"></script>
+<script src="data/fot-gospel-five-things.js?v=243"></script>
+<script src="data/fot-gospel-roads.js?v=243"></script>
+<script src="data/fot-gospel-three-standards.js?v=243"></script>
+<script src="data/strongs.js?v=243"></script>
+<script src="js/art.js?v=243"></script>
+<script src="js/scenes.js?v=243"></script>
+<script src="js/stories.js?v=243"></script>
+<script src="js/calendar.js?v=243"></script>
+<script src="js/core.js?v=243"></script>
+<script src="js/lesson-view.js?v=243"></script>
+<script src="js/timeline.js?v=243"></script>
+<script src="js/biblestory.js?v=243"></script>
+<script src="js/dispensations.js?v=243"></script>
+<script src="js/ceb.js?v=243"></script>
+<script src="js/map.js?v=243"></script>
+<script src="js/prophecy.js?v=243"></script>
+<script src="js/lines.js?v=243"></script>
+<script src="js/words.js?v=243"></script>
+<script src="js/bible.js?v=243"></script>
 <!-- Loaded after the first page shows, or when a page needs them (LATER in js/core.js). See SPEED.md. -->
 <template id="later">
-<script src="js/home.js?v=242"></script>
-<script src="js/guide.js?v=242"></script>
-<script src="js/ui-words.js?v=242"></script>
-<script src="data/gospel-chronology.js?v=242"></script>
-<script src="data/curriculum-lessons.js?v=242"></script>
-<script src="js/curriculum.js?v=242"></script>
-<script src="data/related-studies.js?v=242"></script>
-<script src="data/jesus-lessons.js?v=242"></script>
-<script src="js/jesus-lessons.js?v=242"></script>
-<script src="js/lesson-figures.js?v=242"></script>
-<script src="data/visuals.js?v=242"></script>
-<script src="js/visual-art.js?v=242"></script>
-<script src="js/visuals.js?v=242"></script>
-<script src="data/encyclopedia-index.js?v=242"></script>
-<script src="js/encyclopedia.js?v=242"></script>
-<script src="data/encyclopedia-terms.js?v=242"></script>
-<script src="data/encyclopedia-people.js?v=242"></script>
-<script src="data/encyclopedia-places.js?v=242"></script>
-<script src="data/atlas.js?v=242"></script>
-<script src="data/map-study.js?v=242"></script>
-<script src="js/atlas.js?v=242"></script>
-<script src="data/map-wild.js?v=242"></script>
-<script src="data/atlas-hills.js?v=242"></script>
-<script src="data/atlas-holy.js?v=242"></script>
-<script src="data/survey.js?v=242"></script>
-<script src="js/survey.js?v=242"></script>
-<script src="js/bible-notes.js?v=242"></script>
-<script src="data/comparative-studies.js?v=242"></script>
-<script src="js/comparative-studies.js?v=242"></script>
-<script src="data/historical-studies.js?v=242"></script>
-<script src="data/church-history.js?v=242"></script>
-<script src="js/church-history.js?v=242"></script>
-<script src="data/bible-history-lessons.js?v=242"></script>
-<script src="js/bible-history-lessons.js?v=242"></script>
-<script src="data/bc-ad-lessons.js?v=242"></script>
-<script src="js/bc-ad-lessons.js?v=242"></script>
-<script src="data/calendar-lessons.js?v=242"></script>
-<script src="js/calendar-lessons.js?v=242"></script>
-<script src="js/calendar-tools.js?v=242"></script>
-<script src="js/fot-service-schedule.js?v=242"></script>
-<script src="js/fot-hymn-editor.js?v=242"></script>
-<script src="js/fot-media.js?v=242"></script>
-<script src="js/fot-media-player.js?v=242"></script>
-<script src="js/fot-slides.js?v=242"></script>
-<script src="js/fot-translate.js?v=242"></script>
-<script src="js/fot-content.js?v=242"></script>
-<script src="js/fot-bible-search.js?v=242"></script>
-<script src="js/word-verses.js?v=242"></script>
-<script src="js/fot-hymn-vault.js?v=242"></script>
-<script src="js/fot-office.js?v=242"></script>
-<script src="js/fot-hymn-sheet.js?v=242"></script>
-<script src="js/fot-show.js?v=242"></script>
-<script src="js/fot-library-art.js?v=242"></script>
-<script src="js/fot-library.js?v=242"></script>
-<script src="js/fot-library-view.js?v=242"></script>
-<script src="data/teaching-library.js?v=242"></script>
-<script src="js/fot-control-center.js?v=242"></script>
-<script src="data/fot-english-hymns.js?v=242"></script>
-<script src="js/fot-hymnal.js?v=242"></script>
-<script src="js/fot-hymn-slides.js?v=242"></script>
-<script src="js/fot-private-hymn-slides.js?v=242"></script>
-<script src="js/fot-hymn-crypto.js?v=242"></script>
-<script src="js/fot-hymnal-view.js?v=242"></script>
-<script src="js/fot-hymnal-app.js?v=242"></script>
-<script src="data/topic-lessons.js?v=242"></script>
-<script src="js/topic-lessons.js?v=242"></script>
-<script src="data/discipleship.js?v=242"></script>
-<script src="js/discipleship.js?v=242"></script>
-<script src="data/passage-notes.js?v=242"></script>
-<script src="data/xrefs.js?v=242"></script>
-<script src="data/theology.js?v=242"></script>
-<script src="js/theology.js?v=242"></script>
-<script src="data/reading-plan.js?v=242"></script>
-<script src="js/reading-calendar.js?v=242"></script>
-<script src="js/reading-calendar-view.js?v=242"></script>
-<script src="js/offline.js?v=242"></script>
-<script src="data/print-tracts.js?v=242"></script>
-<script src="js/print-art.js?v=242"></script>
-<script src="js/print-qr.js?v=242"></script>
-<script src="js/print-layout.js?v=242"></script>
-<script src="js/print-studio.js?v=242"></script>
+<script src="js/menus.js?v=243"></script>
+<script src="js/home.js?v=243"></script>
+<script src="js/guide.js?v=243"></script>
+<script src="js/ui-words.js?v=243"></script>
+<script src="data/gospel-chronology.js?v=243"></script>
+<script src="data/curriculum-lessons.js?v=243"></script>
+<script src="js/curriculum.js?v=243"></script>
+<script src="data/related-studies.js?v=243"></script>
+<script src="data/jesus-lessons.js?v=243"></script>
+<script src="js/jesus-lessons.js?v=243"></script>
+<script src="js/lesson-figures.js?v=243"></script>
+<script src="data/visuals.js?v=243"></script>
+<script src="js/visual-art.js?v=243"></script>
+<script src="js/visuals.js?v=243"></script>
+<script src="data/encyclopedia-index.js?v=243"></script>
+<script src="js/encyclopedia.js?v=243"></script>
+<script src="data/encyclopedia-terms.js?v=243"></script>
+<script src="data/encyclopedia-people.js?v=243"></script>
+<script src="data/encyclopedia-places.js?v=243"></script>
+<script src="data/atlas.js?v=243"></script>
+<script src="data/map-study.js?v=243"></script>
+<script src="js/atlas.js?v=243"></script>
+<script src="data/map-wild.js?v=243"></script>
+<script src="data/atlas-hills.js?v=243"></script>
+<script src="data/atlas-holy.js?v=243"></script>
+<script src="data/survey.js?v=243"></script>
+<script src="js/survey.js?v=243"></script>
+<script src="js/bible-notes.js?v=243"></script>
+<script src="data/comparative-studies.js?v=243"></script>
+<script src="js/comparative-studies.js?v=243"></script>
+<script src="data/historical-studies.js?v=243"></script>
+<script src="data/church-history.js?v=243"></script>
+<script src="js/church-history.js?v=243"></script>
+<script src="data/bible-history-lessons.js?v=243"></script>
+<script src="js/bible-history-lessons.js?v=243"></script>
+<script src="data/bc-ad-lessons.js?v=243"></script>
+<script src="js/bc-ad-lessons.js?v=243"></script>
+<script src="data/calendar-lessons.js?v=243"></script>
+<script src="js/calendar-lessons.js?v=243"></script>
+<script src="js/calendar-tools.js?v=243"></script>
+<script src="js/fot-service-schedule.js?v=243"></script>
+<script src="js/fot-hymn-editor.js?v=243"></script>
+<script src="js/fot-media.js?v=243"></script>
+<script src="js/fot-media-player.js?v=243"></script>
+<script src="js/fot-slides.js?v=243"></script>
+<script src="js/fot-translate.js?v=243"></script>
+<script src="js/fot-content.js?v=243"></script>
+<script src="js/fot-bible-search.js?v=243"></script>
+<script src="js/word-verses.js?v=243"></script>
+<script src="js/fot-hymn-vault.js?v=243"></script>
+<script src="js/fot-office.js?v=243"></script>
+<script src="js/fot-hymn-sheet.js?v=243"></script>
+<script src="js/fot-show.js?v=243"></script>
+<script src="js/fot-library-art.js?v=243"></script>
+<script src="js/fot-library.js?v=243"></script>
+<script src="js/fot-library-view.js?v=243"></script>
+<script src="data/teaching-library.js?v=243"></script>
+<script src="js/fot-control-center.js?v=243"></script>
+<script src="data/fot-english-hymns.js?v=243"></script>
+<script src="js/fot-hymnal.js?v=243"></script>
+<script src="js/fot-hymn-slides.js?v=243"></script>
+<script src="js/fot-private-hymn-slides.js?v=243"></script>
+<script src="js/fot-hymn-crypto.js?v=243"></script>
+<script src="js/fot-hymnal-view.js?v=243"></script>
+<script src="js/fot-hymnal-app.js?v=243"></script>
+<script src="data/topic-lessons.js?v=243"></script>
+<script src="js/topic-lessons.js?v=243"></script>
+<script src="data/discipleship.js?v=243"></script>
+<script src="js/discipleship.js?v=243"></script>
+<script src="data/passage-notes.js?v=243"></script>
+<script src="data/xrefs.js?v=243"></script>
+<script src="data/theology.js?v=243"></script>
+<script src="js/theology.js?v=243"></script>
+<script src="data/reading-plan.js?v=243"></script>
+<script src="js/reading-calendar.js?v=243"></script>
+<script src="js/reading-calendar-view.js?v=243"></script>
+<script src="js/offline.js?v=243"></script>
+<script src="data/print-tracts.js?v=243"></script>
+<script src="js/print-art.js?v=243"></script>
+<script src="js/print-qr.js?v=243"></script>
+<script src="js/print-layout.js?v=243"></script>
+<script src="js/print-studio.js?v=243"></script>
 </template>
-<script src="js/study.js?v=242"></script>
-<script src="js/trail.js?v=242"></script>
-<script src="js/teaching-reader.js?v=242"></script>
-<script src="js/teaching.js?v=242"></script>
-<script src="js/gospel-harmony.js?v=242"></script>
-<script src="js/main.js?v=242"></script>
-<script src="js/presentation.js?v=242"></script>
+<script src="js/study.js?v=243"></script>
+<script src="js/trail.js?v=243"></script>
+<script src="js/teaching-reader.js?v=243"></script>
+<script src="js/teaching.js?v=243"></script>
+<script src="js/gospel-harmony.js?v=243"></script>
+<script src="js/main.js?v=243"></script>
+<script src="js/presentation.js?v=243"></script>
 </body>
 </html>
 

@@ -1,0 +1,8 @@
+/* Bible and Timeline: one button lists their other pages, the same on every screen. Prophecy stays in view. */
+#sub{display:flex;flex-wrap:wrap;gap:6px;flex:none;max-width:100%}#sub[hidden]{display:none}
+#sublist{display:none;flex-wrap:wrap;gap:6px}#sub.open{flex:1 0 100%}#sub.open #sublist{display:flex;flex:1 0 100%}
+#sub a,#sub button{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);font-size:.93rem;text-decoration:none;cursor:pointer}
+#sub a.quick{border-color:var(--gold);font-weight:700}#sub a[aria-current]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+@media(max-width:700px){#sub{order:5}}
+@media (max-height:500px) and (orientation:landscape){#sub a,#sub button{min-height:40px}}
+@media (max-width:600px){#subtoggle span{display:none}#subtoggle{justify-content:center;min-width:44px;font-size:0}#subtoggle::before{content:'☰';font-size:1.2rem}#sub a,#sub button{padding:4px 8px}}

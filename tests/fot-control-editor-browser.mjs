@@ -7,11 +7,9 @@ await fs.mkdir(output,{recursive:true});
 const host=await serve(root),browser=await chromium.launch(launchOptions);const errors=[];
 
 // A direct deep-link alone cannot detect stale route pages; use the actual navigation links.
-// Below 1580px the menu keeps some pages under More. Both ways must reach Hymnal and Presentation.
+// v243 (six menus): Hymnal and Presentation are reached through Teach.
 async function openMenu(page,name){
-  const link=page.locator('#nav [data-to="'+name+'"]');
-  if(await link.isVisible())return link.click();
-  await page.locator('#nav [data-to="more"]').click();await page.locator('#view a.card[href="#/'+name+'"]').click();
+  await page.locator('#nav [data-to="teach"]').click();await page.locator('#view a[href="#/'+name+'"]').click();
 }
 async function verifyMenuSwitching(page,url){
   await page.goto(url+'#/time');
@@ -37,7 +35,7 @@ try{
   const context=await browser.newContext({viewport:{width:1600,height:1000},acceptDownloads:true}),p=await context.newPage();
   p.on('pageerror',e=>errors.push(e.message));
   await verifyMenuSwitching(p,host.url);
-  assert.ok(await p.locator('#nav [data-to="control"]').isVisible());
+  assert.ok(await p.locator('#nav [data-to="teach"]').isVisible());
   await p.setViewportSize({width:1366,height:768});await verifyMenuSwitching(p,host.url);
   await p.setViewportSize({width:1440,height:1000});
 
