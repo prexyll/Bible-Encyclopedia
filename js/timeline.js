@@ -90,6 +90,8 @@ function viewTime(el) {
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
   let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0;
+  const waits = new Set(); // delayed moves still to come; leaving the page cancels them
+  const later = (fn, ms) => { const id = setTimeout(() => { waits.delete(id); fn(); }, ms); waits.add(id); };
   const minK = () => (W - G) / SPAN, maxK = () => TL.scale === 'true' ? 60 : 24;
   const startK = () => minK() * Math.max(1, SEGS.length * (W < 700 ? 120 : 190) / (W - G));
   const clamp = () => { TL.k = Math.max(minK(), Math.min(maxK(), TL.k)); TL.x = Math.max(0, Math.min(SPAN - (W - G) / TL.k, TL.x)); };
@@ -208,7 +210,7 @@ function viewTime(el) {
     out.h = y + 6; return out;
   }
   function paint() {
-    if (!el.isConnected || !W) return;
+    if (!chart.isConnected || !W) return; // el is the app's own page holder and stays; the chart goes with this page
     if (!lay || layK !== TL.k) { lay = layout(); layK = TL.k; }
     const sx = TL.x * TL.k - G, vis = (a, b) => b - sx > G - 4 && a - sx < W, o = [], cx = X(crossYear());
     const H = Math.max(lay.h, rows.clientHeight); // whole column, so year lines reach the bottom
@@ -469,7 +471,7 @@ function viewTime(el) {
     draw();
     // The panel narrows the chart: keep the tapped step's picture whole, clear of the right arrow.
     const n = STEPS.findIndex(o => o.act === a);
-    if (n >= 0) setTimeout(() => { if (!el.isConnected) return; const s = SEGS[STEP1 + n], over = Math.min(X(s[2]) - (W - 44), X(s[1]) - G); if (over > 0) fly(TL.k, TL.x + over / TL.k, 260); }, 120);
+    if (n >= 0) later(() => { const s = SEGS[STEP1 + n], over = Math.min(X(s[2]) - (W - 44), X(s[1]) - G); if (over > 0) fly(TL.k, TL.x + over / TL.k, 260); }, 120);
   };
   const readYear = y => {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
@@ -530,8 +532,9 @@ function viewTime(el) {
   const unsel = () => { TL.sel = null; TL.year = null; draw(); };
   document.addEventListener('panelclosed', unsel);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size();
-  if (TL.goto) { const g = TL.goto; TL.goto = null; setTimeout(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
-  return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
+  if (TL.goto) { const g = TL.goto; TL.goto = null; later(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
+  // The hidden scroll bar still sends one scroll event after the page is gone. Heard, it reads 0 and throws the view to the start.
+  return () => { hbar.onscroll = null; waits.forEach(clearTimeout); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
 }
 // Where each prophecy step lands on the timeline (from the links in db/prophecies.txt).
 const LINK_COL = { fulfil: 'var(--pr-messiah)', part: 'var(--pr-church)', shadow: 'var(--pr-nations)', age: 'var(--pr-end)', future: 'var(--pr-daniel)', given: 'var(--pr-given)', lesson: 'var(--pr-lesson)' };
