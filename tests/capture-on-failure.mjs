@@ -3,6 +3,7 @@
 // without closing them. The runner keeps the pictures only when the test fails. The tests themselves are not changed.
 import fs from 'node:fs';
 import path from 'node:path';
+import './error-guard.mjs'; // first: it must see every window the test opens
 
 const dir = process.env.FAILURE_SHOTS;
 if (dir) {

@@ -7,7 +7,7 @@ export const SPEED = ['performance', 'teaching-performance'];
 // A change here can affect any page, so it runs the Full Regression.
 export const EVERYTHING = [
   /^index\.html$/, /^sw\.js$/, /^js\/(core|main|themes|offline)\.js$/, /^css\/(app|themes|offline|fonts)\.css$/, /^css\/fonts\/(?!print-)/,
-  /^data\/books\.js$/, /^tests\/(browser-support|cdp-support)\.mjs$/, /^tests\/(run|test-areas)\.mjs$/,
+  /^data\/books\.js$/, /^tests\/(browser-support|cdp-support|error-guard|capture-on-failure)\.mjs$/, /^tests\/(run|test-areas)\.mjs$/,
 ];
 
 export const AREAS = {
@@ -61,6 +61,11 @@ export const AREAS = {
       /^data\/(calendar-lessons|bc-ad-lessons|reading-plan)\.js$/],
     tests: ['calendar-tools-browser', 'reading-calendar-browser'],
   },
+  testing: {
+    about: 'The test system itself',
+    files: [],
+    tests: ['error-guard-browser'],
+  },
   updates: {
     about: 'Automatic updates and offline use',
     // js/offline.js, js/main.js and sw.js run everything (see above); this names the update tests for "targeted updates".
@@ -76,4 +81,4 @@ export const AREAS = {
 
 // Changed files that no browser test needs: the unit and database tests still run.
 export const NO_BROWSER = [/\.md$/, /^offline-manifest\.json$/, /^tools\//, /^content-review\//, /^tests\/.*\.(test\.mjs|py|json)$/, /^tests\/approved-/,
-  /^\.gitignore$/, /^\.nojekyll$/, /^\.github\//];
+  /^tests\/.*-(lowend|stress)\.mjs$/, /^tests\/slow-network-support\.mjs$/, /^\.gitignore$/, /^\.nojekyll$/, /^\.github\//];

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {AREAS, SPEED} from './test-areas.mjs';
-import {browserTests, select, versionOnly, QUICK} from './run.mjs';
+import fs from 'node:fs';
+import {browserTests, select, versionOnly, levelTests, LEVELS, QUICK} from './run.mjs';
 
 const every = browserTests();
 
@@ -36,4 +37,21 @@ test('a change of version number alone is ignored; any other change is not', () 
   assert.equal(versionOnly(moved + '\n+const extra = 1;'), false);
   assert.equal(versionOnly('-let limit = 5;\n+let limit = 6;'), false);
   assert.equal(versionOnly(''), false);
+});
+
+test('the low-end and stress levels have tests, kept out of the Full Regression', () => {
+  for (const level of LEVELS) {
+    assert.ok(levelTests(level).length, level);
+    assert.deepEqual(levelTests(level).filter(t => every.includes(t)), []);
+  }
+});
+
+// A test that goes on after a click or a key press failed has checked nothing (this happened to the prophecy zoom).
+test('no browser test swallows a failed action', () => {
+  const action = /\.(click|dblclick|tap|fill|press|type|check|uncheck|selectOption|hover|dragTo|setInputFiles|goto|goBack)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*\.catch\b/;
+  const silent = /\?\.(click|focus|submit)\(\)|\?\.dispatchEvent\(/; // does nothing when the thing is not there
+  const bad = [];
+  for (const file of fs.readdirSync(new URL('.', import.meta.url)).filter(f => f.endsWith('.mjs') && !f.endsWith('.test.mjs')))
+    fs.readFileSync(new URL(file, import.meta.url), 'utf8').split('\n').forEach((line, i) => { if (action.test(line) || silent.test(line)) bad.push(`${file}:${i + 1}`); });
+  assert.deepEqual(bad, []);
 });

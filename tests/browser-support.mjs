@@ -5,6 +5,8 @@ import os from 'node:os';
 import fsSync from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import './error-guard.mjs'; // any uncaught page error fails the test
+export {expectPageError} from './error-guard.mjs';
 export const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 export const root=process.cwd();
 // An untouched copy of the app as it was at a commit, taken from git history and removed when the test ends.

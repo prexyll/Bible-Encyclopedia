@@ -39,6 +39,9 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
 - Routine development: `node tests/run.mjs quick`.
 - Changing a feature: `node tests/run.mjs targeted` (it reads what changed), or name it: `node tests/run.mjs targeted print`.
 - Before a major release: `node tests/run.mjs full`.
+- Before any release: also `node tests/run.mjs lowend` (old devices, poor internet) and `node tests/run.mjs stress`.
+- Every test follows "What every test must do" in TESTING.md: no uncaught page error, no ignored action, and every
+  confirmed bug gets a test that fails without the fix.
 - Before releasing any new version number: `node tests/run.mjs targeted updates` (automatic updates and offline use).
 - Run tests through `tests/run.mjs`. It runs the two speed tests alone and keeps the log and screenshots of every
   failure in `work/test-results/failures/`.
@@ -46,6 +49,25 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
   folder, look into it and tell the owner.
 - A new browser test goes into a feature in `tests/test-areas.mjs`.
 - The owner works on Windows: keep the three commands working there (TESTING.md, "On Windows").
+
+## Development direction: maturity phase (permanent until the owner changes it; owner, 2026-12-27)
+The app is feature-rich enough. Work, in this order, on: existing bugs and hidden errors; older computers and low-end
+phones; slow internet and offline use; less processor and memory use; reliable automatic updates; faster start and page
+changes; biblical accuracy and sound doctrine; readability and ease of use for elderly people; removing needless
+complexity and "AI slop"; stronger automated tests.
+- No new feature and no redesign of a working one without the owner's approval. Keep approved content, designs,
+  functions and user data.
+- Measure before and after. Never call something faster, lighter or easier without figures or screenshots, and say what
+  was not measured.
+
+## Low-end devices and slow internet (permanent requirement, owner 2026-12-27)
+- The app must stay usable with the processor 4× and 6× slower, in little memory, on a weak or broken connection and
+  offline: no blank screen, freeze, endless waiting or repeated reload.
+- Load large data only when it is needed. Background work never blocks page changes, and is cancelled when its page is
+  left (every page returns a clean-up function that stops timers, animations, handlers and pending work).
+- An update downloads only what changed; a failed update keeps the last working version. Never interrupt teaching, a
+  presentation or printing.
+- Run `node tests/run.mjs lowend` and `stress` before a release (TESTING.md).
 
 ## Doctrine (permanent, for every lesson, theology entry and explanation)
 - Teaching identity: "Biblical Truth — Rightly Divided" (2 Timothy 2:15). Bible-believing; the Bible is the final authority for faith, doctrine and practice.

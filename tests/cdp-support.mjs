@@ -24,7 +24,7 @@ export async function launch({ width = 1366, height = 768 } = {}) {
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.id) { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w.bad(Error(m.error.message)) : w.ok(m.result); return; }
-    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === 'Runtime.exceptionThrown') { const text = m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text; errors.push(text); globalThis.recordPageError?.(text); }
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
     if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }, m.sessionId);
   };
