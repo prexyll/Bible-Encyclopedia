@@ -1,16 +1,34 @@
-# v241 usability and consistency - on review, not merged (2026-12-27)
+# Next: Children and Youth Ministry - to be planned with the owner (2026-12-27)
 
-Branch `claude/v241-usability`, built from `aedbde3` (v240 app `f589232`). Waiting for the owner's test and approval.
+The owner stopped the current development work after v241. The next, and final, major content expansion will be
+**Children and Youth Ministry**, planned separately. Nothing of it is designed or started. When it is planned: the first
+page is 339 KB of its 340 KB limit, so all of it must load later (SPEED.md).
+
+# v241 usability and consistency - released (2026-12-27)
+
+**Released as v241.** The owner approved it in principle (up to about 40 ms slower accepted, with no noticeable
+slowdown, freezing or growth in memory) and asked for the merge once the remaining checks passed. `main` was
+fast-forwarded to `2c7a7f1` (branch `claude/v241-usability`, built from `aedbde3`), so the published app is exactly the
+tested commit.
+
+Release record:
+- Tests on `2c7a7f1`, Linux: Full 56/56, Low-End 2/2, Stress 1/1, Targeted updates 4/4. Windows (one run, branch
+  `claude/windows-v241`): Quick 5/5, Targeted updates 4/4, Full 56/56, Low-End 2/2, Stress 1/1.
+- GitHub Pages deployment succeeded; all 575 files compared on the live site are byte-identical to `2c7a7f1`.
+- A real v240 installed app and browser tab, set up from the live site before publishing, updated by themselves (6 s
+  each, the two approved messages, nothing clicked). Saved settings and the media file were unchanged; 292 hymns and 20
+  Gospel Tracts before and after.
+- With no network at all the updated app opened 27 pages with no error.
+- A new visitor to the live site on a phone-sized screen got the welcome, the four starting rows and the legend.
+- Not checked: a real phone or old computer.
 
 Task (owner, from using v240): a first-open welcome, a Timeline legend and fewer rows for new readers; one AD 33 /
 AD 30 chronology everywhere; a true Timeline Reset; no endless "Loading"; Tagalog and Cebuano interface words.
-Accept when: each has a browser test, the five themes and the prophecy charts are unchanged, no row or function is
-removed, saved choices stay, and Full Regression passes.
 
 Done:
 - Welcome (new readers only, not when a link is opened): title, motto, short explanation, Bible, Study, Timeline and
   Presentation. New readers start with four Timeline rows (Bible, Prophecy, Israel, Church); saved choices stay.
-  "Legend" button on the Timeline.
+  "Legend" button on the Timeline ("?" on phones).
 - One rule in `js/core.js` moves every date that hangs on the year of the Cross. Daniel's Seventy Weeks stays
   AD 33 and says so. Under the default AD 33 some map dates that were written for AD 30 now read AD 33 too.
 - Reset: AD 33, even eras, the four rows, all of time, from the top. It touches no other setting.
@@ -18,15 +36,38 @@ Done:
   the Bible reader has "Try again"; the "Loading" note goes as soon as the page is ready.
 - Tagalog and Cebuano: controls, buttons, headings and menus (`js/ui-words.js`, loaded only for those languages).
 
+Found while testing and fixed before release, each with a test:
+- "How the whole Bible connects" could redraw after it was left and raise a page error (also in v240).
+- The moving Timeline glided on during the first change of language.
+- The Legend button pushed Reset off a phone held sideways and squeezed "All time" away; longer Tagalog words added a
+  third toolbar row on upright phones. Seen in the screenshots, not caught by any test then.
+
 Changed protected checks: the exact edits to `js/bible.js`, `js/timeline.js`, `js/prophecy.js` and
 `js/biblestory.js` are listed in `tests/approved-v241.mjs`. Two older tests changed only their setup
 (`tests/browser.mjs` opens as a returning reader; `tests/timeline-leave-browser.mjs` zooms in before an arrow key).
+
+Measured (v240 against v241, same Linux computer, processor slowed by Chrome, medians; not a real phone):
+
+| | v240 | v241 |
+|---|---|---|
+| Start to Timeline, 6x slower, new reader (20 runs each) | 990 ms | 958 ms |
+| Start to Timeline, 6x slower, returning reader (20 runs each) | 933 ms | 936 ms |
+| Open Prophecy, 6x slower (5 runs each) | 353 ms | 387 ms |
+| Open a Bible chapter, 6x slower (5 runs each) | 191 ms | 193 ms |
+| First visit, slow / very slow connection (5 runs each) | 3.6 s / 10.2 s | 3.6 s / 10.7 s |
+| First page | 337 KB | 339 KB (limit 340) |
+| Memory after a tour and a search | 18 MB | 18 MB |
+
+A 94 ms difference in start time in the five-run sample did not appear in the 20-run one. The update from v240 is about
+300 KB compressed (worked out from the changed files, not measured); 136 KB of it is the regenerated teaching library.
 
 Not done, and limits:
 - Article titles, story part names, the drawings' own text and many Study and About sentences are still English in
   Tagalog and Cebuano. Scripture and hymn lyrics are not translated by design. The new wording needs a native check.
 - Someone who opens the downloaded folder by double-click and never saved anything is treated as new.
 - Not tried on a real phone or old computer.
+- Open issues #10 (chronology test hang), #12 (hymn JSON import) and #18 (Windows offline test) are not part of this
+  release.
 
 # v240 stabilization: hidden faults, slow devices and slow internet - released (2026-12-27)
 
