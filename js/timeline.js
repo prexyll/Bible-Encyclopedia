@@ -41,7 +41,7 @@ const toY = (u, s = TL.scale) => {
 };
 // Round book dates are estimates, so 760 BC is shown as 760, not 761.
 const bookYear = y => y <= 0 && y % 10 === 0 ? `${-y} BC` : fy(y);
-const evYear = e => { const c = crossYear(); if (c === 30) { if (e.id === 'cross' || e.id === 'pentecost') return 30; if (e.id === 'baptism') return 26; } return astro(e.year); };
+const evYear = e => astro(histYear(e));
 // Dark or light letters, whichever is easier to read on a bar of this colour.
 const inkOn = hex => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -57,7 +57,7 @@ const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date
 // The unseen world. A bar with no years (null) is undated: it is never placed on the years.
 // Its bars that begin or end at the Cross or at the baptism of Jesus follow the Cross AD 33 / AD 30 choice.
 const SPIRIT = ['angels', 'satan', 'demons'];
-const streamYears = s => !SPIRIT.includes(s[0]) ? [s[1], s[2]] : [s[1], s[2]].map(y => y === 33 ? crossYear() : y === 29 ? evYear(HISTORY.find(e => e.id === 'baptism')) : y);
+const streamYears = s => !SPIRIT.includes(s[0]) ? [s[1], s[2]] : [s[1], s[2]].map(storyYear);
 
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];
 const ERA_ART = (() => {
@@ -134,13 +134,13 @@ function viewTime(el) {
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
     if (!off.has('bible')) {
-      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(h.a)), b: p(astro(h.b)) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: ceb(s.chip), when: ceb('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
+      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(storyYear(h.a))), b: p(astro(storyYear(h.b))) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: ceb(s.chip), when: ceb('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
       const evs = HISTORY.filter(e => e.layer === 'bible');
       let mid0 = null, tb = null;
       const build = short => {
         const items = []; mid0 = null; tb = null;
         BOOK_STORY.forEach(([s0, s1], i) => {
-          const a = p(astro(s0)), b = i === 65 ? p(PHASES[FUT][1]) - 4 : Math.max(p(astro(s1)), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy)));
+          const a = p(astro(storyYear(s0))), b = i === 65 ? p(PHASES[FUT][1]) - 4 : Math.max(p(astro(storyYear(s1))), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy)));
           const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[i].replace(/^(\d)/, '$1 ') : LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
           const yr = short ? '' : '✎ ' + bookYear(wy), tw = s.length * 7 + 17 + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);
           items.push({ k: 'book', i, a, b, wx, wy, s, yr, tw, x: Math.min(a, wx - 7), e: Math.max(b, wx + 7, a + tw), act: 'book:' + i });
@@ -547,11 +547,11 @@ const linkList = p => `<h3>${ceb('On the timeline')}</h3><ul class="plain lks">$
 const shortRef = r => { const m = r.trim().match(/^(.+) (\d+:[\d-]+)$/); return m ? `${(LANG === 'ceb' ? CEB_CODES : CODES)[bookId(m[1]) - 1]} ${m[2]}` : r; };
 const givenRef = q => q.key ? q.key[0] : q.steps[0].r.split(';')[0].trim();
 const doneRef = q => { if (q.key) return q.key[1]; const y = pEnds(q).b, s = [...q.steps].reverse().find(s => s.at.some(a => a.k !== 'given' && a.k !== 'shadow' && Math.abs((linkYear(a) ?? 1e9) - y) < 1.5)) || q.steps.at(-1), r = s.r.split(';'); return r.at(-1).trim(); };
-const timesOf = p => `<p class="meta">${t('given')}: ${p.given != null ? 'about ' + fy(astro(p.given)) : 'see steps'}${p.done != null ? ` · ${t('done')}${p.status === 'partly' ? ' in part' : ''}: ${fy(astro(p.done))}` : ''} · <span class="tag ${p.status}">${t(p.status)}</span></p>`;
+const timesOf = p => `<p class="meta">${t('given')}: ${p.given != null ? 'about ' + fy(astro(prophecyYear(p, p.given))) : 'see steps'}${p.done != null ? ` · ${t('done')}${p.status === 'partly' ? ' in part' : ''}: ${fy(astro(prophecyYear(p, p.done)))}` : ''} · <span class="tag ${p.status}">${t(p.status)}</span></p>`;
 function eventPanel(e) {
   const p = e.prophecy && pById(e.prophecy), y = evYear(e), span = e.end_year ? ` to ${fy(astro(e.end_year))}` : '';
   openPanel(`<h2>${esc(e.title)}</h2><p class="meta">${fy(y)}${span} · ${certain[e.certainty]} · ${fromCross(y)}${['cross', 'pentecost'].includes(e.id) ? ` · ${crossYear() === 33 ? 'AD 30 is the other main date' : 'AD 33 is the app’s main date'}` : ''}</p>
-    ${p ? pThumb(p) : ''}<p>${esc(e.text)}</p>${(f => f.length ? `<h3>${ceb('Prophecy that points here')}</h3>${f.map(([q, s, a]) => `<button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span><i class="lkdot" style="background:${LINK_COL[linkKind(a)]}"></i>${esc(s.t)}: ${LINK_NAME[linkKind(a)].toLowerCase()}</span></button>`).join('')}` : '')(PROPHECIES.flatMap(q => q.steps.flatMap(s => s.at.filter(a => a.e === e.id).map(a => [q, s, a]))))}${e.refs ? `<h3>Read</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
+    ${p ? pThumb(p) : ''}<p>${esc(crossGaps(e.text))}</p>${(f => f.length ? `<h3>${ceb('Prophecy that points here')}</h3>${f.map(([q, s, a]) => `<button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span><i class="lkdot" style="background:${LINK_COL[linkKind(a)]}"></i>${esc(s.t)}: ${LINK_NAME[linkKind(a)].toLowerCase()}</span></button>`).join('')}` : '')(PROPHECIES.flatMap(q => q.steps.flatMap(s => s.at.filter(a => a.e === e.id).map(a => [q, s, a]))))}${e.refs ? `<h3>Read</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
     ${e.place || e.people ? `<h3>People and places</h3>${[...e.people.split(','), ...e.place.split(',')].map(s => s.trim()).filter(Boolean).map(s => `<a class="chip" href="#/study/name/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}` : ''}
     ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">Story: ${esc(s.t)}</a>`).join(' ')}
     ${mapPlace(e.place.split(',')[0].trim()) ? `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>` : ''}
@@ -563,7 +563,7 @@ function eventPanel(e) {
 function bookPanel(i) {
   const [name, y, about] = BOOK_DATES[i], id = bookId(name), les = BOOKLESSONS[name] || BOOKLESSONS[name.replace('Psalms', 'Psalm')] || [];
   const same = BOOK_DATES.map((b, j) => ({ b, j })).filter(o => o.j !== i && Math.abs(o.b[1] - y) <= 5), pr = prophecyRefs.filter(x => x.refs.some(q => q.r.b === id)).map(x => x.p);
-  openPanel(`<h2>${esc(bookName(id))}</h2><p class="meta">${((a, b) => a === b ? '' : `Its story: about ${a < 0 && b < 0 ? -a : fy(astro(a))} to ${fy(astro(b))}. `)(...BOOK_STORY[i])}Written about ${bookYear(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>
+  openPanel(`<h2>${esc(bookName(id))}</h2><p class="meta">${((a, b) => a === b ? '' : `Its story: about ${a < 0 && b < 0 ? -a : fy(astro(storyYear(a)))} to ${fy(astro(storyYear(b)))}. `)(...BOOK_STORY[i])}Written about ${bookYear(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>
     <div class="row"><a class="btn main" href="#/bible/${id}/1">${t('openBible')}</a><a class="btn" href="#/survey/${id}">${ceb('Bible survey')}</a>${i ? `<button class="btn" data-act="book:${i - 1}">← ${esc(bookName(i))}</button>` : ''}${i < 65 ? `<button class="btn" data-act="book:${i + 1}">${esc(bookName(i + 2))} →</button>` : ''}</div>
     ${pr.length ? `<h3>${t('prophecy')}</h3>${pr.map(pChip).join('')}` : ''}${same.length ? `<h3>Written near the same time</h3>${same.map(o => `<button class="chip" data-act="book:${o.j}">${esc(bookName(o.j + 1))}</button>`).join('')}` : ''}
     ${les.length ? `<h3>${t('lessons')}</h3>${les.map(([n, title, c]) => `<a class="chip" href="#/study/lesson/${n}">${n}. ${esc(title)} (${c} verses)</a>`).join('')}` : ''}`);
@@ -571,5 +571,5 @@ function bookPanel(i) {
 function streamPanel(s) {
   const I = STREAM_INFO[s[5]], p = I.pr && pById(I.pr);
   const [y0, y1] = streamYears(s);
-  openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > 2026 ? 'the future' : y1 === 2026 ? 'today' : fy(y1)}`}</p>${p ? pThumb(p) : ''}<p>${linkify(I.d)}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
+  openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > 2026 ? 'the future' : y1 === 2026 ? 'today' : fy(y1)}`}</p>${p ? pThumb(p) : ''}<p>${linkify(crossGaps(I.d))}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
 }

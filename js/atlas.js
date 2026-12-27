@@ -70,13 +70,14 @@ const Atlas = (() => {
     // Every event, with the study layer applied. The first 57 keep their numbers, so earlier links still work.
     list() {
       Object.assign(PLACES, MAP_STUDY.places);
-      const list = MAP_EVENTS.map((e, i) => ({ ...e, ...MAP_STUDY.patch[i + 1], id: String(i + 1) }));
+      // The first events are written with the Cross in AD 33 and the study events with AD 30: both follow the choice.
+      const list = MAP_EVENTS.map((e, i) => ({ ...e, ...MAP_STUDY.patch[i + 1], id: String(i + 1) })).map(e => ({ ...e, y: crossWords(e.y, 33) }));
       for (const e of MAP_STUDY.events) {
         // After its anchor and after everything already hung on that anchor.
         let at = list.findIndex(x => x.id === e.a);
         const under = new Set([e.a]);
         while (under.has(list[at + 1]?.a)) under.add(list[++at].id);
-        list.splice(at + 1, 0, { ...e });
+        list.splice(at + 1, 0, { ...e, y: crossWords(e.y, 30) });
       }
       return list.map(e => ({ ...e, t: LANG === 'ceb' ? e.c : e.t }));
     },

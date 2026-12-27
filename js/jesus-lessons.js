@@ -17,7 +17,9 @@ const studyBlock = ([kind, level, body]) => {
   }
   if (kind === 'link') { const [href, label] = body.split('|'); return LessonView.linkRow({ href, label }); }
   if (kind === 'passage') return LessonView.passages(body.split('|').flatMap(r => refList(r)), { max: 1000 });
-  const [map, title, note = ''] = body.split('|');
+  const [map, title, saved = ''] = body.split('|');
+  // The saved note that a map entry uses the other year of the Cross is out of date: the maps now follow the choice.
+  const note = saved.replace(/^This map entry says "about AD [^"]*"(; it uses the other dating, with the Cross in AD 30\.|\. This app places the Cross in AD 33 \(others say AD 30\)\.) ?/, '');
   return `<p class="hint"><a class="btn" href="#/map/bible/${esc(map)}">Map: ${esc(title)}</a> ${studyInline(note)}</p>`;
 };
 // Under a heading that several Gospels tell (lesson.events, from the SQLite master): one occasion is named

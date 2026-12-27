@@ -38,6 +38,32 @@ const langNote = () => t('english') ? `<p class="hint">${t('english')}</p>` : ''
 const astro = y => y < 0 ? y + 1 : y;
 const fy = a => { a = Math.round(a); return a <= 0 ? `${1 - a} BC` : `AD ${a}`; };
 const crossYear = () => store.get('be-cross', 33);
+// The one rule for dates that hang on the year of the Cross. AD 33 is the app's date and AD 30 the other main view.
+// The Cross and Pentecost are that year and the baptism of Jesus four years before it. `basis` is the choice a
+// date was written with: a date of the life of Jesus, or of the first days of the church, moves with the choice.
+const atCross = (y, basis = 33) => y + crossYear() - basis;
+// Only years up to `basis` move: what was written as later than the Cross, such as AD 34, does not hang on it.
+const crossWords = (text, basis) => {
+  const other = text.match(/^AD (33|30) \(others say AD (?:30|33)\)$/);
+  if (other) return `AD ${crossYear()} (others say AD ${crossYear() === 33 ? 30 : 33})`;
+  const move = y => +y >= 24 && +y <= basis ? atCross(+y, basis) : y;
+  return text.replace(/AD (\d+)( to (\d+))?/g, (all, a, to, b) => `AD ${move(a)}${to ? ' to ' + move(b) : ''}`);
+};
+// The calendar year of a history event and of a year in the story parts and book spans, after the choice.
+const histYear = e => e.id === 'cross' || e.id === 'pentecost' || e.id === 'baptism' ? atCross(e.year) : e.year;
+const storyYear = y => y === 33 || y === 29 ? atCross(y) : y;
+// Words that count years from the Cross.
+const crossGaps = text => {
+  const gap = 33 - crossYear();
+  return gap ? String(text).replace(/([\d,]+) years before the Cross/g, (all, n) => `${(n.replace(/,/g, '') - gap).toLocaleString('en-US')} years before the Cross`)
+    .replace(/\b37 years (after the Cross|before)/g, (all, rest) => `${37 + gap} years ${rest}`) : text;
+};
+// Daniel's Seventy Weeks is worked out with the Cross in AD 33, so that one prophecy keeps its own dates.
+const prophecyYear = (p, y) => p.id === 'weeks' ? y : storyYear(y);
+const prophecyWords = (p, text) => p.id === 'weeks' ? text : crossGaps(crossWords(text, 33));
+// Words that name both years, such as "died AD 33 (or AD 30)": the chosen year comes first.
+const bothYears = text => crossYear() === 33 ? text : String(text).replace('AD 33 (or AD 30)', 'AD 30 (or AD 33)');
+// End of the Cross rule.
 const fromCross = a => { const d = Math.round(a) - crossYear(); return d === 0 ? 'the year of the Cross' : `${Math.abs(d)} year${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'before' : 'after'} the Cross`; };
 
 // ---------- Verse references ----------

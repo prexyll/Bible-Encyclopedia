@@ -38,8 +38,8 @@ function viewTrail(el) {
     const y = yOf(k) + sh, b = X(g[2]), up = y < MID + sh, ry = MID + sh + Math.sin(g[1] / 90) * 9;
     o.push(`<path class="branch" d="M${a + 8},${ry} C${a + 8},${(ry + y + 15) / 2} ${a + 8},${(ry + y + 15) / 2} ${a + 8},${up ? y + 30 : y}" style="stroke:${g[7]}"/>`);
     o.push(`<g class="tgrp${b - a < w - 4 ? ' out' : ''}" data-g="${i}" tabindex="0" role="button" aria-label="${esc(g[0])}, about AD ${g[1]} to ${g[2] >= 2026 ? 'today' : 'AD ' + g[2]}"><rect class="tbar" x="${a}" y="${y}" width="${b - a}" height="30" rx="6" style="fill:${g[7]}"/><rect class="thit" x="${a}" y="${y}" width="${w}" height="30"/><text x="${a + 10}" y="${y + 20}"><tspan class="tn">${esc(g[0])}</tspan> <tspan class="ty">${g[1]}–${g[2] >= 2026 ? ceb('today') : g[2]}</tspan></text>`);
-    for (const id of g[6]) { const e = ev(id); if (!e) continue; const x = X(e.year), red = TRAIL_SEEN.includes(e.layer) || /persecut|burned|drowned|whipped|death law|destroyed|killed|stoned/i.test(e.title);
-      o.push(red ? `<path class="drop" d="M${x},${y + 31} c-5,7 -6,10 -6,13 a6,6 0 0 0 12,0 c0,-3 -1,-6 -6,-13z"><title>${esc(e.title)}, ${fy(e.year)}</title></path>` : `<circle class="tdot" cx="${x}" cy="${y + 36}" r="4"><title>${esc(e.title)}, ${fy(e.year)}</title></circle>`); }
+    for (const id of g[6]) { const e = ev(id); if (!e) continue; const x = X(histYear(e)), red = TRAIL_SEEN.includes(e.layer) || /persecut|burned|drowned|whipped|death law|destroyed|killed|stoned/i.test(e.title);
+      o.push(red ? `<path class="drop" d="M${x},${y + 31} c-5,7 -6,10 -6,13 a6,6 0 0 0 12,0 c0,-3 -1,-6 -6,-13z"><title>${esc(e.title)}, ${fy(histYear(e))}</title></path>` : `<circle class="tdot" cx="${x}" cy="${y + 36}" r="4"><title>${esc(e.title)}, ${fy(histYear(e))}</title></circle>`); }
     o.push('</g>');
   }
   el.innerHTML = `<div class="page wide trailp"><p class="crumbs"><a href="#/study/story/baptist">${ceb('The Trail of Blood: Baptist history')}</a> <span>›</span></p>
@@ -54,7 +54,7 @@ function viewTrail(el) {
     const g = TRAIL[i];
     $$('.tgrp', el).forEach((n, j) => n.classList.toggle('on', i === j));
     openPanel(`<h2>${esc(g[0])}</h2><p class="meta">${ceb('About')} AD ${g[1]} ${ceb('to')} ${g[2] >= 2026 ? ceb('today') : 'AD ' + g[2]} · ${esc(g[3])}</p><p>${esc(g[4])}</p>
-      ${g[6].length ? `<h3>${ceb('On the timeline')}</h3>${g[6].map(ev).filter(Boolean).map(e => `<a class="rowb stack" href="#/study/story/baptist/${e.id}"><b>${esc(e.title)}</b><span>${fy(e.year)} · ${esc(e.text)}</span></a>`).join('')}` : ''}
+      ${g[6].length ? `<h3>${ceb('On the timeline')}</h3>${g[6].map(ev).filter(Boolean).map(e => `<a class="rowb stack" href="#/study/story/baptist/${e.id}"><b>${esc(e.title)}</b><span>${fy(histYear(e))} · ${esc(e.text)}</span></a>`).join('')}` : ''}
       <h3>John T. Christian, <i>A History of the Baptists</i></h3><ul>${g[5].map(n => `<li>${ceb('Chapter')} ${n}: ${esc(CHRISTIAN_CH[n - 1])}</li>`).join('')}</ul>
       <p class="hint">${ceb('A view of history: historians differ on how these groups are linked.')}</p>`);
   };

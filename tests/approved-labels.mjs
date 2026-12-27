@@ -5,10 +5,11 @@ import {execFileSync} from 'node:child_process';
 const PAIRS = JSON.parse(fs.readFileSync(new URL('./approved-labels.json', import.meta.url), 'utf8'));
 export const relabel = s => PAIRS.reduce((t, [from, to]) => t.replaceAll(from, () => to), s);
 const lf = s => s.replaceAll('\r\n', '\n');
-export const onlyRelabelled = (commit, file) => {
+// `undo` takes back a file's recorded approved changes first, so that only a label may differ beyond them.
+export const onlyRelabelled = (commit, file, undo = (f, source) => source) => {
   try {
     const old = execFileSync('git', ['show', commit + ':' + file], {encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore']});
-    return lf(beforeV194(file, fs.readFileSync(file, 'utf8'))) === relabel(lf(old));
+    return beforeV194(file, undo(file, lf(fs.readFileSync(file, 'utf8')))) === relabel(lf(old));
   } catch { return false; }
 };
 // Owner request 2026-12-22: Genesis does not name the forbidden fruit, so the two Eden drawings show it purple, not apple-red.

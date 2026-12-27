@@ -34,7 +34,8 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
     '<h3>Related existing Foundation of Truth studies</h3><p>' + relatedStudies[item.id].map(([key,title]) =>
       '<a class="btn" href="#/study/story/' + key + '">' + esc(title) + '</a>').join(' ') + '</p>' : '';
   const data = FOT_CHURCH_HISTORY, eras = data.eras;
-  const events = studies.length ? studies.map(x=>({...x,year:x.year,dateNote:x.date_note,place:x.locations.map(p=>p.name).join('; '),narrative:x.sections[0].body,evidence:x.sources.map(s=>s.kind).join(', ')})) : data.events;
+  const events = studies.length ? studies.map(x=>({...x,year:x.year,dateNote:x.date_note,place:x.locations.map(p=>p.name).join('; '),narrative:x.sections[0].body,evidence:x.sources.map(s=>s.kind).join(', ')})) : data.events.map(x=>({...x}));
+  events.forEach(x => { x.year = storyYear(x.year); }); // Pentecost and after follow the Cross AD 33 / AD 30 choice
   const back = LessonView.crumb('#/study', 'Study');
   if (id) {
     const item = events.find(x => String(x.id) === String(id));

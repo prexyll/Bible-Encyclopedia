@@ -285,8 +285,8 @@ const FOTLibrary = (() => {
   source('prophecy', () => PROPHECIES.map(p => entry('Prophecy', PGROUPS[p.group] || p.group, 'prophecy:' + p.id, p.en, () => {
     const svg = Art.svg(SCENES[p.id]());
     return { title: p.en, own: { tl: p.tl, ceb: p.ceb }, sections: [
-      sec(STATUS[p.status] || 'Prophecy', p.sum, p.key), art('The whole picture', svg),
-      ...p.steps.flatMap((s, i) => [art(s.t, svg, { step: i + 1 }), sec(s.t, `${s.w}\n${s.x}`, s.r)]),
+      sec(STATUS[p.status] || 'Prophecy', prophecyWords(p, p.sum), p.key), art('The whole picture', svg),
+      ...p.steps.flatMap((s, i) => [art(s.t, svg, { step: i + 1 }), sec(s.t, `${prophecyWords(p, s.w)}\n${s.x}`, s.r)]),
       sec('How this is understood', [p.view, p.src].filter(Boolean).join('\n')),
     ] };
   }, { tl: p.tl, ceb: p.ceb, refs: [...(p.key || []), ...p.steps.flatMap(s => split(s.r))], keys: p.steps.map(s => s.t) })));
@@ -296,8 +296,8 @@ const FOTLibrary = (() => {
       sections: [sec('The order of events', 'The Bible gives the order, not the dates. No date is set here.\nThis is a premillennial, pretribulational reading; other Christians differ.'),
         // Eight boxes to a slide, so the words stay large enough to read.
         ...Array.from({ length: Math.ceil(ENDTIMES.length / 8) }, (_, i) => art(`In order, part ${i + 1}`,
-          FOTLibraryArt.flow(ENDTIMES.slice(i * 8, i * 8 + 8).map(e => ({ title: e[0], note: e[1] })), { label: 'End times chart, part ' + (i + 1), from: i * 8 + 1 }))),
-        ...ENDTIMES.map(e => sec(e[0], e[1], e[2])),
+          FOTLibraryArt.flow(ENDTIMES.slice(i * 8, i * 8 + 8).map(e => ({ title: e[0], note: bothYears(e[1]) })), { label: 'End times chart, part ' + (i + 1), from: i * 8 + 1 }))),
+        ...ENDTIMES.map(e => sec(e[0], bothYears(e[1]), e[2])),
         table('Revelation 19–21 in order', [['Event', 'Verses'], ...REV_ORDER.map(e => [e[0], e[1]])]),
         ...GOG_NOTES.map(([h, x, r]) => sec(h, x, r))],
     }), { refs: ENDTIMES.flatMap(e => split(e[2])), keys: ENDTIMES.map(e => e[0]) }),
@@ -313,8 +313,8 @@ const FOTLibrary = (() => {
   const events = rows => rows.length ? [table('What happened', [['Year', 'What happened', 'Verses'], ...rows])] : [];
   source('biblestory', () => [
     ...BSTORY.map((h, i) => {
-      const years = h.c === 'future' ? 'No dates given' : `${plainYear(h.a)} to ${h.b >= 2026 ? 'today' : plainYear(h.b)}${h.c === 'disputed' ? ' (dates disputed)' : ' (about)'}`;
-      const year = y => y === null ? '' : y === 'cross' ? 'The Cross' : y === 'baptism' ? 'Before the Cross' : plainYear(y);
+      const years = h.c === 'future' ? 'No dates given' : `${plainYear(storyYear(h.a))} to ${h.b >= 2026 ? 'today' : plainYear(storyYear(h.b))}${h.c === 'disputed' ? ' (dates disputed)' : ' (about)'}`;
+      const year = y => y === null ? '' : y === 'cross' ? 'The Cross' : y === 'baptism' ? 'Before the Cross' : plainYear(storyYear(y));
       return entry('Bible Story', 'The story in 16 parts', 'biblestory:' + (i + 1), `${i + 1}. ${h.t}`, () => ({
         title: h.t, sections: [sec(h.t, `${years}\n${h.s}`), drawn('Picture', CH_ART[i]),
           ...events(h.ev.map(e => [year(e[0]), e[1], e[2]])),
@@ -344,8 +344,8 @@ const FOTLibrary = (() => {
     return entry('Church & World History', 'Stories', 'story:' + s.id, s.t, () => ({
       title: s.t,
       sections: [sec(s.t, s.d), drawn('Picture', s.draw), ...(s.note ? [sec('Good to know', s.note)] : []),
-        ...(own().length ? [table('In order', [['Year', 'What happened'], ...own().map(e => [plainYear(e.year), e.title])])] : []),
-        ...own().map(e => sec(`${plainYear(e.year)}: ${e.title}`, e.text, e.refs)),
+        ...(own().length ? [table('In order', [['Year', 'What happened'], ...own().map(e => [plainYear(histYear(e)), e.title])])] : []),
+        ...own().map(e => sec(`${plainYear(histYear(e))}: ${e.title}`, crossGaps(e.text), e.refs)),
         ...(s.qa || []).map(q => sec(q[0], q[1], q[2] || []))],
     }), { refs: own().flatMap(e => split(e.refs)), keys: own().map(e => e.title) });
   }));
@@ -354,15 +354,15 @@ const FOTLibrary = (() => {
   const LAYER = { bible: ['Bible Story', 'Timeline: Bible events'], jewish: ['Bible Story', 'Timeline: Jewish history'], canon: ['Church & World History', 'Timeline: the Bible’s books'],
     church: ['Church & World History', 'Timeline: churches'], martyr: ['Church & World History', 'Timeline: martyrs'], father: ['Church & World History', 'Timeline: early writers'], world: ['Church & World History', 'Timeline: world events'] };
   const CERTAIN = { exact: '', about: ' (about)', disputed: ' (date disputed)', future: ' (no date)' };
-  const when = e => plainYear(e.year) + (e.end_year && e.end_year !== e.year ? ' to ' + plainYear(e.end_year) : '') + (CERTAIN[e.certainty] || '');
+  const when = e => plainYear(histYear(e)) + (e.end_year && e.end_year !== e.year ? ' to ' + plainYear(e.end_year) : '') + (CERTAIN[e.certainty] || '');
   // The places an event names, when the app knows where they are.
   const placesOf = names => names.map(s => typeof mapPlace === 'function' ? mapPlace(s) : PLACES[PLACE_SAME[s] || s]).filter(Boolean);
   source('event', () => HISTORY.map(e => {
     const [cat, sub] = LAYER[e.layer] || LAYER.world;
-    return entry(cat, sub, 'event:' + e.id, `${e.title} · ${plainYear(e.year)}`, () => {
+    return entry(cat, sub, 'event:' + e.id, `${e.title} · ${plainYear(histYear(e))}`, () => {
       const places = placesOf(String(e.place || '').split(',').map(s => s.trim()).filter(Boolean));
       return { title: e.title, sections: [
-        sec(e.title, [when(e), e.place, e.people].filter(Boolean).join(' · ') + '\n' + e.text, e.refs),
+        sec(e.title, [when(e), e.place, e.people].filter(Boolean).join(' · ') + '\n' + crossGaps(e.text), e.refs),
         ...(places.length && typeof ATLAS !== 'undefined' ? [art('Where it happened', FOTLibraryArt.map({ j: false }, places, { title: e.title }))] : []),
         ...(e.source ? [sec('Source', e.source)] : []),
       ] };
@@ -375,8 +375,8 @@ const FOTLibrary = (() => {
       const all = rows(), size = 8;
       return { title, sections: [
         ...Array.from({ length: Math.ceil(all.length / size) }, (_, i) => {
-          const part = all.slice(i * size, i * size + size), name = `${plainYear(part[0].year)} – ${plainYear(part[part.length - 1].year)}`;
-          return art(name, FOTLibraryArt.timeline(part.map(e => ({ from: e.year, to: e.end_year ?? e.year, label: e.title })), { label: title + ' ' + name }));
+          const part = all.slice(i * size, i * size + size), name = `${plainYear(histYear(part[0]))} – ${plainYear(histYear(part[part.length - 1]))}`;
+          return art(name, FOTLibraryArt.timeline(part.map(e => ({ from: histYear(e), to: e.end_year ?? histYear(e), label: e.title })), { label: title + ' ' + name }));
         }),
         table(title, [['Year', 'Event'], ...all.map(e => [when(e), e.title])]),
       ] };
@@ -559,8 +559,9 @@ const FOTLibrary = (() => {
     const found = SOURCES.find(s => s.kind === kind);
     if (!found) return [];
     // Kept once it has something: before the data is loaded the list is empty.
-    if (!made.get(kind)?.length) made.set(kind, found.fn());
-    return made.get(kind);
+    const key = kind + crossYear(); // the dates in it follow the Cross AD 33 / AD 30 choice
+    if (!made.get(key)?.length) made.set(key, found.fn());
+    return made.get(key);
   }
   const all = () => SOURCES.flatMap(s => entries(s.kind));
   const find = id => entries(kindOf(id)).find(x => x.id === id);
@@ -601,13 +602,16 @@ const FOTLibrary = (() => {
   const unpack = ranges => ranges ? ranges.split(' ').map(x => { const [a, b] = x.split('-'); return [parseInt(a, 36), b === undefined ? parseInt(a, 36) : parseInt(a, 36) + parseInt(b, 36)]; }) : [];
   const point = (b, c, v) => b * 1e6 + c * 1e3 + v;
   function rangeOf(r) { return [point(r.b, r.c, r.v || 0), point(r.b, r.c2 || r.c, r.v ? r.v2 || r.v : 999)]; }
-  let prepared = null, preparedFrom = null;
+  let prepared = null, preparedYear = 0, preparedFrom = null;
   // index: FOT_LIBRARY. Each row: [id, category, subcategory number, title, extra words, verse ranges, Bisaya title, Tagalog title]
   function rows(index) {
-    if (preparedFrom === index) return prepared;
-    preparedFrom = index;
+    const year = typeof crossYear === 'function' ? crossYear() : 33;
+    if (preparedFrom === index && preparedYear === year) return prepared;
+    preparedFrom = index; preparedYear = year;
+    // The catalogue is written with the Cross in AD 33. The years in its titles follow the choice.
+    const dated = (id, title) => year !== 33 && /^(map|event):/.test(id) ? crossWords(title, 33) : title;
     prepared = index.items.map(([id, cat, sub, title, keys = '', refs = '', ceb = '', tl = ''], at) => ({
-      id, cat, sub, title, ceb, tl, at, refs,
+      id, cat, sub, title: dated(id, title), ceb, tl, at, refs,
       head: fold([title, ceb, tl].filter(Boolean).join(' ')),
       words: fold([CATEGORIES[cat], index.subs[cat][sub], label(id), keys].join(' ')),
     }));

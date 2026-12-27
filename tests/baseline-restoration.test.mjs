@@ -4,6 +4,7 @@ import {beforeV189,eden,relabel,onlyRelabelled} from './approved-labels.mjs';
 import {beforeV233} from './approved-v233.mjs';
 import {beforeV234} from './approved-v234.mjs';
 import {beforeV240Timeline} from './approved-v240-timeline.mjs';
+import {beforeV241} from './approved-v241.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base='a167aecc82943155b3c226380569873f5ce9cb19';
@@ -45,12 +46,12 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v234 (waiting for owner approval): the Print Studio, loaded only on use; tests/test_fot_print.py pins its data file.
   'data/print-tracts.js','js/print-art.js','js/print-qr.js','js/print-layout.js','js/print-studio.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
-  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)));
+  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,beforeV241)));
   assert.deepEqual(changed.sort(),listed.sort());
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,source)))));
+    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,source))))));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

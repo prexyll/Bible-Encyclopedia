@@ -130,8 +130,8 @@ const BOOK_STORY = [[-4004, -1805], [-1526, -1445], [-1445, -1445], [-1445, -140
 const GENLIVES = [['Adam', 0, 930], ['Seth', 130, 912], ['Enos', 235, 905], ['Cainan', 325, 910], ['Mahalaleel', 395, 895], ['Jared', 460, 962], ['Enoch', 622, 365], ['Methuselah', 687, 969], ['Lamech', 874, 777], ['Noah', 1056, 950], ['Shem', 1558, 600], ['Arphaxad', 1658, 438], ['Salah', 1693, 433], ['Eber', 1723, 464], ['Peleg', 1757, 239], ['Reu', 1787, 239], ['Serug', 1819, 230], ['Nahor', 1849, 148], ['Terah', 1878, 205], ['Abraham', 2008, 175], ['Isaac', 2108, 180], ['Jacob', 2168, 147], ['Joseph', 2259, 110]];
 const FLOOD_AM = 1656;
 
-const chYears = h => h.c === 'future' ? 'No dates given' : `${h.a < 0 && h.b < 0 ? fy(astro(h.a)).replace(' BC', '') : fy(astro(h.a))} to ${h.b === 2026 ? 'today' : h.b === 33 ? fy(crossYear()) : fy(astro(h.b))}`;
-const chEvYear = y => y === null ? '' : fy(y === 'cross' ? crossYear() : y === 'baptism' ? crossYear() - 4 : astro(y));
+const chYears = h => h.c === 'future' ? 'No dates given' : `${h.a < 0 && h.b < 0 ? fy(astro(h.a)).replace(' BC', '') : fy(astro(storyYear(h.a)))} to ${h.b === 2026 ? 'today' : fy(astro(storyYear(h.b)))}`;
+const chEvYear = y => y === null ? '' : fy(y === 'cross' ? crossYear() : y === 'baptism' ? atCross(29) : astro(y));
 const chBook = (n, ch) => { const id = bookId(n), [a, b] = ch ? ch.split('-') : [1]; return `<a class="bk ${id < 40 ? 'ot' : 'nt'}" href="#/bible/${id}/${a}"><b>${esc(bookName(id))}${ch ? ` ${a}${b ? '–' + b : ''}` : ''}</b><span>written about ${bookYear(BOOK_DATES[id - 1][1])}</span></a>`; };
 const CH_ART = (() => {
   const A = Art, C = A.C, tent = (x, y, s) => A.path(`M${x - 60 * s},${y} L${x},${y - 72 * s} L${x + 60 * s},${y}Z`, C.cream) + A.path(`M${x - 14 * s},${y} L${x},${y - 46 * s} L${x + 14 * s},${y}Z`, C.brown);
