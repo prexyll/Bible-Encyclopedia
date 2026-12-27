@@ -16,12 +16,17 @@ const CHANGES = {
     ["y === 'cross' ? crossYear() : y === 'baptism' ? atCross(29) : astro(y)", "y === 'cross' ? crossYear() : y === 'baptism' ? crossYear() - 4 : astro(y)"],
   ],
   'js/bible.js': [
+    // A redraw of the whole-Bible connections queued just before leaving no longer runs on the next page (also in v240).
+    ["  function play() {\n    if (!cv.isConnected) return; // asked for just before the page was left\n", '  function play() {\n'],
     // Loading (v241): a book that cannot load offers to try again.
     ["  }, () => {\n    if (!live) return;\n    $('#text').innerHTML = `<p>This book could not be loaded. ${location.protocol === 'file:' ? 'Check that the data folder is beside index.html.' : 'Check your internet connection and try again.'}</p><p><button class=\"btn\" id=\"again\">Try again</button></p>`;\n    $('#again').onclick = () => viewBible(el, [b, c, v]);\n  });", "  }, () => { if (live) $('#text').innerHTML = '<p>This book could not be loaded. Check that the data folder is beside index.html.</p>'; });"],
     // Chronology: the year shown beside a history event in Search follows the Cross AD 33 / AD 30 choice.
     ['${esc(e.title)}, ${fy(astro(histYear(e)))}', '${esc(e.title)}, ${fy(astro(e.year))}'],
   ],
   'js/timeline.js': [
+    // Language: the moving chart stops at the click, while the other language's words load.
+    ["  const halt = () => cancelAnimationFrame(anim); // another language may take a moment to load: stay where it was\n  document.addEventListener('fot-language', halt);\n", ''],
+    ["document.removeEventListener('fot-language', halt); ", ''],
     // Language: the spoken name of each era button follows the app's language.
     [': ceb(`Zoom to ${f[0]}`))}', ': `Zoom to ${f[0]}`)}'],
     // First use, legend and true Reset: the first rows for a new reader, the Legend button, every default on Reset.

@@ -544,10 +544,12 @@ function viewTime(el) {
   press();
   const unsel = () => { TL.sel = null; TL.year = null; draw(); };
   document.addEventListener('panelclosed', unsel);
+  const halt = () => cancelAnimationFrame(anim); // another language may take a moment to load: stay where it was
+  document.addEventListener('fot-language', halt);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size();
   if (TL.goto) { const g = TL.goto; TL.goto = null; later(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
   // The hidden scroll bar still sends one scroll event after the page is gone. Heard, it reads 0 and throws the view to the start.
-  return () => { hbar.onscroll = null; waits.forEach(clearTimeout); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); $('#panel').onclick = null; };
+  return () => { hbar.onscroll = null; waits.forEach(clearTimeout); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); document.removeEventListener('fot-language', halt); $('#panel').onclick = null; };
 }
 // Where each prophecy step lands on the timeline (from the links in db/prophecies.txt).
 const LINK_COL = { fulfil: 'var(--pr-messiah)', part: 'var(--pr-church)', shadow: 'var(--pr-nations)', age: 'var(--pr-end)', future: 'var(--pr-daniel)', given: 'var(--pr-given)', lesson: 'var(--pr-lesson)' };

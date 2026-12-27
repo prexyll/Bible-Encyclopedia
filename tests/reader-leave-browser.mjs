@@ -64,6 +64,22 @@ try {
     assert.equal(await page.locator('#text').innerHTML(), shown, name + ': the earlier chapter was written over Genesis 1');
     await context.close();
   }
+  // ---------- "How the whole Bible connects": a redraw asked for just before leaving must not run afterwards ----------
+  {
+    const {context, page} = await open();
+    await go(page, '#/about');
+    await page.locator('#view #fot-version').waitFor();
+    // Hold back the next frames, so that the page's first redraw is still waiting when the reader leaves.
+    await page.evaluate(() => { const real = window.requestAnimationFrame; window.frames_ = []; window.requestAnimationFrame = f => frames_.push(f); window.runFrames = () => { window.requestAnimationFrame = real; frames_.splice(0).forEach(f => f(performance.now())); }; });
+    await go(page, '#/links');
+    await page.waitForFunction(() => document.querySelector('#web') && frames_.length > 0, null, {polling: 100});
+    await go(page, '#/about');
+    await page.locator('#view #fot-version').waitFor();
+    await page.evaluate(() => runFrames());
+    await page.waitForTimeout(300);
+    assert.deepEqual(errors, [], 'the whole-Bible connections, then another page');
+    await context.close();
+  }
 } finally {
   await browser.close();
 }

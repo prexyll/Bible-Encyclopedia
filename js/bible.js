@@ -157,6 +157,7 @@ function linkOverview(el) {
   const arc = (l, a) => { const x1 = X(pos(l.f)), x2 = X(pos(l.g)), m = (x1 + x2) / 2, r = Math.abs(x2 - x1) / 2; g.strokeStyle = l.f.b < 40 ? `rgba(224,189,88,${a})` : `rgba(127,179,208,${a})`; g.beginPath(); g.ellipse(m, H - 26, r, Math.min(r * .95, H - 34), 0, Math.PI, 0); g.stroke(); };
   function base() { g.clearRect(0, 0, W, H); BIBLE_BOOKS.forEach((b, i) => { const a = X(starts[i]), w = X(starts[i + 1]) - a; g.fillStyle = sel === b.id ? '#fffdf4' : i % 2 ? (i < 39 ? '#a98c3c' : '#5f8ba5') : (i < 39 ? '#d9b24c' : '#7fb3d0'); g.fillRect(a, H - 24, Math.max(1, w - .6), 9); const s = CODES[i]; g.font = '11px ' + getComputedStyle(document.documentElement).getPropertyValue('--fot-font'); if (w > g.measureText(s).width + 4 || sel === b.id) { g.fillStyle = sel === b.id ? '#fffdf4' : '#c9c2a8'; g.textAlign = 'center'; g.fillText(s, Math.max(16, Math.min(W - 16, a + w / 2)), H - 3); } }); }
   function play() {
+    if (!cv.isConnected) return; // asked for just before the page was left
     cancelAnimationFrame(raf); base(); const set = sel ? links.filter(l => l.f.b === sel || l.g.b === sel) : links, al = sel ? Math.max(.12, Math.min(.5, 140 / set.length)) : .07; g.lineWidth = 1; let i = 0; const t0 = performance.now(), ms = calm() ? 1 : 2200;
     const go = () => { if (!cv.isConnected) return; for (const e = Math.min(set.length, Math.ceil(set.length * (performance.now() - t0 + 16) / ms)); i < e; i++) arc(set[i], al); if (i < set.length) raf = requestAnimationFrame(go); }; go(); info(set);
   }
