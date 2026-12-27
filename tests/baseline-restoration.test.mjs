@@ -19,6 +19,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/survey.js','js/trail.js',
   // v200 (owner request 2026-12-23): Word and Excel slides for Presentation, loaded only on use.
   'js/fot-office.js', 'js/fot-hymn-sheet.js',
+  // v241 (owner request 2026-12-27, waiting for owner approval): the welcome screen and the Timeline legend, loaded only on use.
+  'js/guide.js',
   // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.
   'db/curriculum.txt','data/curriculum-lessons.js','js/curriculum.js',
   // v191 (owner request 2026-12-22): teaching drawings, and diagrams on slides.

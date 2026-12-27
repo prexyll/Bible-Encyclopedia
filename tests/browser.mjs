@@ -21,7 +21,11 @@ async function snapshot(page){await fontReady(page);return page.evaluate(()=>({
 try{
   for(const [name,width,height]of [['desktop',1440,1000],['phone',390,844],['landscape',844,390]].filter(([name])=>!process.env.VERIFY_DEVICE||name===process.env.VERIFY_DEVICE)){
     const options={viewport:{width,height},reducedMotion:'reduce',isMobile:name!=='desktop',hasTouch:name!=='desktop'};
-    const context=await browser.newContext(options),old=await context.newPage(),page=await context.newPage();
+    const context=await browser.newContext(options);
+    // Like for like with the approved release, which shows every row: open as a returning reader does (v241 gives a
+    // new reader four rows; tests/first-use-browser.mjs checks that).
+    await context.addInitScript(()=>{try{localStorage.setItem('be-new','0');}catch{}});
+    const old=await context.newPage(),page=await context.newPage();
     for(const p of [old,page])p.on('pageerror',e=>errors.push(name+': '+e.stack));
     page.on('response',r=>{if(r.status()>=400)failed.push(r.url()+': '+r.status());});
     page.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));

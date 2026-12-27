@@ -49,7 +49,8 @@ try {
       ['the + button', async () => { await whenMoving(page, leave); await page.locator('#zi').click(); }],
       ['the − button', async () => { await whenMoving(page, leave); await page.locator('#zo').click(); }],
       ['Reset', async () => { await page.locator('#zi').click(); await page.locator('#zi').click(); await settled(page); await whenMoving(page, leave); await page.locator('#zr').click(); }],
-      ['the right arrow button', async () => { await whenMoving(page, leave); await page.locator('#goR').click(); }],
+      // Reset shows all of time, where there is nowhere to the right: zoom in first.
+      ['the right arrow button', async () => { await page.locator('#zi').click(); await settled(page); await whenMoving(page, leave); await page.locator('#goR').click(); }],
       ['the left arrow key', async () => { await page.locator('#stage').focus(); await whenMoving(page, leave); await page.keyboard.press('ArrowLeft'); }],
     ]) {
       await move();
@@ -131,6 +132,7 @@ try {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', {rate: 6});
     for (let i = 0; i < 12; i++) {
+      if (i % 4 === 2 && await page.locator('#goR').isHidden()) await page.locator('#zi').click({force: true}); // room to move right
       await page.locator(['#zi', '#zo', '#goR', '#zr'][i % 4]).click({force: true});
       await page.waitForTimeout((i % 3) * 90);
       await page.evaluate(h => { location.hash = h; }, ['#/about', '#/study', '#/end', '#/calendar'][i % 4]);

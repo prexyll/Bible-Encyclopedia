@@ -96,6 +96,7 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
   #nav{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}#nav a{flex:1;text-align:center;padding:12px 2px;font-size:.88rem}
   #body{margin-bottom:calc(54px + env(safe-area-inset-bottom))}#langs button{padding:9px 8px;font-size:.82rem}#find button{padding:0 9px;font-size:.88rem}
   .page{padding:14px 14px 40px}h1{font-size:1.45rem}.tlbar{padding:6px 8px;gap:6px}.tools{gap:6px}.seg button,.seg a{padding:9px 9px;font-size:.84rem}.tools .btn{padding:8px 10px;font-size:.84rem}.seg.wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
+  #keyb{font-size:0}#keyb:after{content:'?';font-size:.9rem;font-weight:700}.tlbar .tools .btn{padding-inline:8px}
   .tools{display:contents}.crumbs{flex:1}.page .crumbs{flex:none}#layb{order:1}.tools .seg:last-child{order:2}.tools .seg{order:3}#layers{order:4}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.one .pcard{max-width:280px}.pstick h1{font-size:1.15rem;margin:.1em 0 .4em}.draw{margin:0 -14px;border-radius:0}.sbody{padding-left:8px}
   #text.cmp .vrow{grid-template-columns:1fr;gap:6px}.chead{display:none!important}#stage text{font-size:12px}#stage .ln{font-size:11px}.nd text{font-size:12.5px}.hub text{font-size:13px}

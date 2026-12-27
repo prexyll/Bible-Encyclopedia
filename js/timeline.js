@@ -27,6 +27,8 @@ PROPHECIES.forEach(q => { if (q.id in OWN_STEP) q.steps.forEach(s => s.at.forEac
 const T1 = SEGS.at(-1)[2], SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
 const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
+// The rows a new reader starts with, and that Reset goes back to. The others are one tap away under Layers.
+const FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church'], FIRST_OFF = Object.keys(LAYERS).filter(k => !FIRST_LAYERS.includes(k));
 const LCOL = { bible: '#e0bd58', jewish: '#7fb3d0', church: '#f0e3a0', father: '#c9a4dc', martyr: '#e08a7c', baptist: '#f2a65a', canon: '#b6cf86', world: '#c9bda8', books: '#f6efdb' };
 const GCOL = { messiah: 'var(--pr-messiah)', nations: 'var(--pr-nations)', daniel: 'var(--pr-daniel)', church: 'var(--pr-church)', revelation: 'var(--pr-revelation)', end: 'var(--pr-end)' };
 const toU = (y, s = TL.scale) => {
@@ -78,12 +80,12 @@ const ERA_ART = (() => {
 
 const dashRef = r => refName(parseRef(r)).replace('-', '–');
 function viewTime(el) {
-  const off = new Set(store.get('be-off2', []));
+  const off = new Set(store.get('be-off2', NEW_HERE ? FIRST_OFF : [])); // saved choices stay as they are
   el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
   <div class="tlbar"><div class="crumbs" id="crumbs"></div>
     <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
-    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button>
+    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button><button class="btn" id="keyb" aria-label="${ceb('Timeline legend')}">${ceb('Legend')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
     <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
@@ -518,7 +520,18 @@ function viewTime(el) {
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
   mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
-  $('#zr').onclick = () => { eraBack = null; cancelAnimationFrame(anim); rows.scrollTo?.({ top: 0, behavior: 'smooth' }); fly(startK(), 0, 450); };
+  // Reset: every Timeline default. The Cross in AD 33, even eras, the first rows, all of time, from the top.
+  $('#zr').onclick = () => {
+    eraBack = null; cancelAnimationFrame(anim); waits.forEach(clearTimeout); waits.clear(); closePanel();
+    store.set('be-cross', 33); TL.scale = 'era'; TL.sel = TL.year = null;
+    off.clear(); FIRST_OFF.forEach(k => off.add(k)); store.set('be-off2', FIRST_OFF);
+    $$('#layers input').forEach(x => { x.checked = !off.has(x.value); }); $('#layers').hidden = true; $('#layb').setAttribute('aria-expanded', false);
+    press(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);
+  };
+  $('#keyb').onclick = () => {
+    const at = location.hash, show = () => { if (chart.isConnected && at === location.hash) openPanel(timelineKey()); };
+    if (laterReady(['guide'])) show(); else { toast(t('loading')); loadLater(['guide']).then(show, () => toast(ceb('The legend could not be loaded.'))); }
+  };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(SEGS[g][1], SEGS[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
   $('#layers').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store.set('be-off2', [...off]); lay = null; draw(); };
