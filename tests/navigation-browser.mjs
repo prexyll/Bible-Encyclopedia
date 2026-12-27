@@ -3,7 +3,9 @@
 // The old header drew the menu over the search box and language buttons on a sideways phone.
 // Run:  node tests/navigation-browser.mjs
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {chromium, launchOptions, root, output, fileURL, copyOf, APPROVED_HEADER, headerShot, changedPixels, fontReady} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const SIZES = [[320, 568], [390, 844], [568, 320], [667, 375], [844, 390], [768, 1024], [1024, 768], [1920, 1080]];
@@ -28,7 +30,91 @@ const faults = () => {
   }
   return out;
 };
+// Every page of the app is reached from the menus: a menu, then a link on that page or in its pages list. The old
+// More page is kept for saved addresses only, and Search is the box in the header.
+const NOT_IN_MENUS = ['more', 'search'];
+async function everyPage(width, height) {
+  const touch = width <= 1024, label = `pages ${width}x${height}`;
+  const context = await browser.newContext({viewport: {width, height}, hasTouch: touch, isMobile: touch && Math.min(width, height) < 700, reducedMotion: 'reduce'});
+  const page = await context.newPage(), press = l => touch ? l.tap() : l.click();
+  await page.goto(app + '#/about'); await page.locator('#view h1').waitFor();
+  const links = new Map(); // address -> how it is reached
+  for (const menu of MENUS) {
+    await press(page.locator(`#nav a[data-to="${menu}"]`));
+    await page.locator(`#nav a[data-to="${menu}"][aria-current="page"]`).waitFor();
+    links.set('#/' + menu, {menu});
+    if (menu === 'home' || menu === 'about') continue; // the front page has its own test; About holds verses, not pages
+    if (SECTIONS[menu]) await press(page.locator('#subtoggle'));
+    else await page.locator('#view a[href^="#/"], #view h1').first().waitFor();
+    const found = await page.evaluate(s => [...document.querySelectorAll(s)].filter(a => a.getClientRects().length).map(a => a.getAttribute('href')), SECTIONS[menu] ? '#sublist a' : '#view a[href^="#/"]');
+    for (const href of found) if (!links.has(href)) links.set(href, {menu, href});
+  }
+  const names = new Set([...links.keys()].map(h => h.split('/')[1]));
+  for (const h of links.keys()) { const [, name, part] = h.split('/'); if (name === 'study' && part) names.add(part === 'word' ? 'words' : part); } // #/study/word draws the Words page
+  const missing = (await page.evaluate(() => Object.keys(ROUTES))).filter(r => !names.has(r) && !NOT_IN_MENUS.includes(r));
+  assert.deepEqual(missing, [], label + ': pages that no menu leads to');
+  for (const [address, {menu, href}] of links) {
+    await press(page.locator(`#nav a[data-to="${menu}"]`));
+    await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), '#/' + menu);
+    if (href) {
+      if (SECTIONS[menu]) await press(page.locator('#subtoggle'));
+      const link = page.locator(`${SECTIONS[menu] ? '#sublist' : '#view'} a[href="${href}"]`).first();
+      await press(link); // a tap scrolls to the link and waits out a redraw
+    }
+    await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), address);
+    await page.waitForFunction(() => document.querySelector('#view').innerText.trim().length > 40 || document.querySelector('#view svg'));
+    assert.deepEqual(await page.evaluate(faults), [], `${label} ${address}`);
+  }
+  await context.close();
+  console.log(`PASS ${label}: ${links.size} addresses opened from the menus`);
+}
+
+// The header looks and sits as approved, picture and positions, at every width where its lines change.
+async function approvedHeader() {
+  const approved = fileURL(process.env.HEADER_ROOT || copyOf(APPROVED_HEADER)), changed = [];
+  const judge = await browser.newPage();
+  const sizes = [[320, 568], [390, 844], [667, 375], [844, 390], [768, 1024], [1024, 768], [1180, 820], [1366, 768], [1920, 1080]];
+  for (const lang of ['en', 'tl', 'ceb']) for (const [width, height] of sizes) {
+    const touch = width <= 1024, seen = [];
+    for (const base of [approved, app]) {
+      const context = await browser.newContext({viewport: {width, height}, hasTouch: touch, isMobile: touch && Math.min(width, height) < 700, reducedMotion: 'reduce'});
+      await context.addInitScript(l => { try { localStorage.setItem('be-lang', l); } catch {} }, lang);
+      const page = await context.newPage(), shots = {};
+      await page.goto(base + '#/about'); await page.locator('#view h1').waitFor();
+      for (const hash of ['#/about', '#/bible/43/3', '#/time']) {
+        await page.evaluate(h => { location.hash = h; }, hash);
+        if (hash !== '#/about') await page.locator('#subtoggle').waitFor();
+        await page.waitForFunction(h => document.fonts.status === 'loaded' && [...document.querySelectorAll('link[rel=stylesheet]')].every(l => l.sheet) && (h === '#/about' || getComputedStyle(document.querySelector('#subtoggle')).borderRadius === '6px'), hash);
+        await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+        await fontReady(page);
+        // Words, fonts and styles arrive in turn: take the header when two looks in a row are the same.
+        let shot = await headerShot(page);
+        for (let i = 0; i < 20; i++) {
+          await page.waitForTimeout(250);
+          const next = await headerShot(page), same = JSON.stringify(next.boxes) === JSON.stringify(shot.boxes) && next.picture.equals(shot.picture);
+          shot = next; if (same) break;
+        }
+        shots[hash] = shot;
+      }
+      seen.push(shots); await context.close();
+    }
+    for (const hash of Object.keys(seen[0])) {
+      const [a, b] = [seen[0][hash], seen[1][hash]];
+      if (JSON.stringify(a.boxes) === JSON.stringify(b.boxes) && !await changedPixels(judge, a.picture, b.picture)) continue;
+      const name = `header-${lang}-${width}x${height}-${hash.split('/')[1]}`;
+      await fs.mkdir(output, {recursive: true});
+      await fs.writeFile(path.join(output, name + '-approved.png'), a.picture); await fs.writeFile(path.join(output, name + '-now.png'), b.picture);
+      changed.push(name);
+    }
+  }
+  await judge.close();
+  assert.deepEqual(changed, [], 'the header differs from the approved one; pictures are in ' + output);
+  console.log('PASS header: same pictures and positions as ' + APPROVED_HEADER);
+}
+
 try {
+  await approvedHeader();
+  for (const [width, height] of [[1366, 768], [1920, 1080], [768, 1024], [1024, 768], [390, 844], [320, 568], [667, 375], [844, 390]]) await everyPage(width, height);
   for (const lang of ['en', 'tl', 'ceb']) for (const [width, height] of SIZES) {
     const touch = width <= 1024, label = `${lang} ${width}x${height}`;
     const context = await browser.newContext({viewport: {width, height}, hasTouch: touch, isMobile: touch && Math.min(width, height) < 700, reducedMotion: 'reduce'});
