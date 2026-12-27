@@ -29,7 +29,11 @@ function viewBible(el, [b, c, v]) {
       return `<button class="vrow${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}`}</span>`).join('')}</button>`;
     }).join('');
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
-  }, () => { if (live) $('#text').innerHTML = '<p>This book could not be loaded. Check that the data folder is beside index.html.</p>'; });
+  }, () => {
+    if (!live) return;
+    $('#text').innerHTML = `<p>This book could not be loaded. ${location.protocol === 'file:' ? 'Check that the data folder is beside index.html.' : 'Check your internet connection and try again.'}</p><p><button class="btn" id="again">Try again</button></p>`;
+    $('#again').onclick = () => viewBible(el, [b, c, v]);
+  });
   return () => viewBible.stop(); // leaving stops the redraw running now, which a button may have started
 }
 

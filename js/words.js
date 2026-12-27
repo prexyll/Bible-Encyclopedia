@@ -3,10 +3,8 @@ const W_DATA = { plus: {}, strongs: {}, webster: {} }, W_WAIT = {};
 function BE_PLUS(b, d) { W_DATA.plus[b] = d; } function BE_STRONG(k, d) { W_DATA.strongs[k] = d; } function BE_WEB(k, d) { W_DATA.webster[k] = d; }
 function loadWords(dir, k) {
   if (W_DATA[dir][k]) return Promise.resolve(W_DATA[dir][k]); const id = `${dir}/${k}`;
-  return W_WAIT[id] ||= new Promise((ok, bad) => {
-    const s = document.createElement('script'), fail = () => { s.remove(); delete W_WAIT[id]; bad(new Error(`Could not load ${id}`)); };
-    s.src = `data/${id}.js`; s.onload = () => { s.remove(); W_DATA[dir][k] ? ok(W_DATA[dir][k]) : fail(); }; s.onerror = fail; document.head.append(s);
-  });
+  return W_WAIT[id] ||= fetchScript(`data/${id}.js`).then(() => { if (!W_DATA[dir][k]) throw new Error(`Could not load ${id}`); return W_DATA[dir][k]; })
+    .catch(e => { delete W_WAIT[id]; throw e; });
 }
 // One entry: word, sound, how to say it, kind of word, Strong's meaning, longer meaning lines, KJV words, verses
 const strongNo = s => { const m = /^\s*([hg])\s*0*(\d{1,4})\s*$/i.exec(s || ''); return m ? m[1].toUpperCase() + m[2] : ''; };
@@ -79,6 +77,7 @@ function loadDictionaryIndex() {
     script.src = 'js/generated/dictionary-index.js?v=' + (document.querySelector('script[src*="js/words.js"]')?.src.match(/[?&]v=(\d+)/)?.[1] || '135');
     script.onerror = fail;
     script.onload = () => { script.remove(); dictionaryIndex ? resolve(dictionaryIndex) : fail(); };
+    setTimeout(() => { if (!dictionaryIndex) fail(); }, STALL_MS);
     document.head.append(script);
   });
 }

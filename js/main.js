@@ -17,7 +17,8 @@ function waitForFiles() {
   if (laterReady(need)) return false;
   const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
   if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
-  loadLater(need).then(() => { if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {
+  loadLater(need).then(() => { doneLoading(); if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {
+    doneLoading();
     if (location.hash !== h) return;
     if (!h) return void (location.hash = '#/time'); // the welcome could not load: the Timeline is the start
     const detail=String(error?.message||'Unknown loading error');

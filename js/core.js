@@ -126,18 +126,30 @@ const keyOf = (b, c, v) => `${CODES[b - 1]}.${c}.${v}`;
 const unkey = k => { const [x, c, v] = k.split('.'); const b = CODES.indexOf(x) + 1; return { b, c: +c, v: +v, c2: +c, v2: +v }; };
 const covers = (r, b, c, v) => r.b === b && pad([b, c, v]) >= pad([r.b, r.c, r.v]) && pad([b, c, v]) <= (r.v ? pad([r.b, r.c2, r.v2]) : pad([r.b, r.c2, 999]));
 
+// ---------- Loading a file, with an end to the waiting ----------
+// One script element per file while it is on its way. A file that gives no answer for a minute counts as failed, so no
+// "Loading" stays for ever; the download goes on, and trying again waits for that same one.
+let STALL_MS = 60000;
+const onTheWay = {};
+function fetchScript(src) {
+  const load = onTheWay[src] ||= new Promise((ok, bad) => {
+    const s = document.createElement('script'), end = failed => { delete onTheWay[src]; s.remove(); failed ? bad(new Error(`Could not load ${src}`)) : ok(); };
+    s.src = src; s.onload = () => end(); s.onerror = () => end(true); document.head.append(s);
+  });
+  return new Promise((ok, bad) => {
+    const timer = setTimeout(() => bad(new Error(`Too slow: ${src}`)), STALL_MS);
+    load.then(ok, bad).finally(() => clearTimeout(timer));
+  });
+}
+
 // ---------- Bible text, one small file per book ----------
 const bibleCache = {}, bibleWait = {};
 function BE_BOOK(ed, id, chapters) { bibleCache[`${ed}/${id}`] = chapters; }
 function loadBook(ed, id) {
   const k = `${ed}/${id}`;
   if (bibleCache[k]) return Promise.resolve(bibleCache[k]);
-  return bibleWait[k] ||= new Promise((ok, bad) => {
-    const s = document.createElement('script'); s.src = `data/bible/${k}.js`;
-    s.onload = () => { s.remove(); bibleCache[k] ? ok(bibleCache[k]) : bad(new Error(k)); };
-    s.onerror = () => { s.remove(); delete bibleWait[k]; bad(new Error(`Could not load ${k}`)); };
-    document.head.append(s);
-  });
+  return bibleWait[k] ||= fetchScript(`data/bible/${k}.js`).then(() => { if (!bibleCache[k]) throw new Error(k); return bibleCache[k]; })
+    .catch(e => { delete bibleWait[k]; throw e; });
 }
 async function verses(r, ed = ED(), max = 12) {
   const bk = await loadBook(ed, r.b), out = [];
@@ -171,13 +183,8 @@ function loadStyle(name) {
   document.head.append(link);
 }
 function loadLaterFile(f) {
-  return laterWait[f] ||= new Promise((ok, bad) => {
-    const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?')), s = document.createElement('script');
-    s.src = tag.getAttribute('src');
-    s.onload = () => { s.remove(); ok(); };
-    s.onerror = () => { s.remove(); delete laterWait[f]; bad(new Error(`Could not load ${f}`)); };
-    document.head.append(s);
-  });
+  const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?'));
+  return laterWait[f] ||= fetchScript(tag.getAttribute('src')).catch(e => { delete laterWait[f]; throw e; });
 }
 const laterReady = groups => groups.every(g => laterDone.has(g));
 // In one group the files run in order, because js/theology.js reads data/theology.js.
@@ -205,11 +212,8 @@ const tskCache = {}, tskWait = {};
 function TSK_BOOK(b, out, back) { tskCache[b] = { out, back }; }
 function loadTsk(b) {
   if (tskCache[b]) return Promise.resolve(tskCache[b]);
-  return tskWait[b] ||= new Promise((ok, bad) => {
-    const s = document.createElement('script'); s.src = `data/tsk/${b}.js`;
-    const fail = () => { delete tskWait[b]; bad(new Error(`Could not load links for book ${b}`)); };
-    s.onload = () => tskCache[b] ? ok(tskCache[b]) : fail(); s.onerror = fail; document.head.append(s);
-  });
+  return tskWait[b] ||= fetchScript(`data/tsk/${b}.js`).then(() => { if (!tskCache[b]) throw new Error(`Could not load links for book ${b}`); return tskCache[b]; })
+    .catch(e => { delete tskWait[b]; throw e; });
 }
 const tskRef = s => { const [a, z] = s.split('-'), [b, c, v] = a.split('.').map(Number), [c2, v2] = z ? z.split('.').map(Number) : [c, v]; return { b, c, v, c2, v2 }; };
 const same = r => `${r.b}.${r.c}.${r.v}`;
@@ -284,11 +288,12 @@ function closePanel() {
 }
 let toastTimer;
 function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('on'), 2600); }
+const doneLoading = () => { const e = $('#toast'); if (e.textContent === t('loading')) e.classList.remove('on'); };
 
 // Panel for one verse or passage. Waits for the cross references the first time; without them it still opens.
 let panelAsk = 0;
 function versePanel(r) {
-  const ask = ++panelAsk, at = location.hash, show = () => { if (ask === panelAsk && at === location.hash) versePanelNow(r); };
+  const ask = ++panelAsk, at = location.hash, show = () => { doneLoading(); if (ask === panelAsk && at === location.hash) versePanelNow(r); };
   if (laterReady(['links'])) return versePanelNow(r);
   toast(t('loading')); loadLater(['links']).then(show, show);
 }

@@ -529,7 +529,7 @@ function viewTime(el) {
     press(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);
   };
   $('#keyb').onclick = () => {
-    const at = location.hash, show = () => { if (chart.isConnected && at === location.hash) openPanel(timelineKey()); };
+    const at = location.hash, show = () => { doneLoading(); if (chart.isConnected && at === location.hash) openPanel(timelineKey()); };
     if (laterReady(['guide'])) show(); else { toast(t('loading')); loadLater(['guide']).then(show, () => toast(ceb('The legend could not be loaded.'))); }
   };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(SEGS[g][1], SEGS[g][2]); };
