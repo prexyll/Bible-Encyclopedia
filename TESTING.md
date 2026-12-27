@@ -19,7 +19,7 @@ So do the two update tests, which are long: beside other tests on Windows, `upda
 - `update-browser`, part of `targeted updates`, before every release: from the previous release, then the releases after
   it, failed and slow updates, and everything that must not be interrupted.
 - `update-history-browser`, part of Full Regression or `targeted history`: every older release, and the installed app
-  from v238, update to this one. Run it too after a change to `sw.js`, `js/offline.js` or how the app updates.
+  from v238, update to this one; that app then goes on through the later releases. Run it too after a change to `sw.js`, `js/offline.js` or how the app updates.
 
 - **Quick** adds three broad browser tests: lessons, Bible reading and Print Studio. It does not check every feature.
 - **Targeted** looks at what changed since `origin/main` and runs the tests of those features. A change to a shared file

@@ -103,8 +103,8 @@ Every time users open Foundation of Truth with an internet connection, the app c
 - The only ordinary messages: “Updating Foundation of Truth. Please wait…” and “Foundation of Truth is up to date.”
 - Saved settings, schedules, church details, hymns and media stay. Offline use keeps working; a failed update keeps the last working version and is tried again.
 - Never interrupt teaching, a presentation, Bible reading or printing: the update then waits for a safe moment (SPEED.md, "How updates reach a phone or computer"). New pages or players with work a reload would lose must be added to `presenting()` or `reading()` in `js/main.js`.
-- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/run.mjs targeted updates` (it needs the full git history).
-- That test starts from released versions (`RELEASED`). When making the release after v242, add v242’s released commit (`9d827f3`) there.
+- Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/run.mjs targeted updates` (it needs the full git history). Updates from older releases are in `update-history-browser`: Full Regression, or `node tests/run.mjs targeted history`.
+- Both update tests start from released versions (`RELEASED`); the last one listed is the “previous release” that `update-browser` uses. When making the release after v242, add v242’s released commit (`9d827f3`) there.
 - After publishing, open the live site on a device that had the previous version and see that it updates by itself.
 
 ## Speed (permanent; read SPEED.md before adding anything)

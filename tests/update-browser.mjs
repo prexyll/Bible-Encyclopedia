@@ -15,7 +15,7 @@ const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1' };
 // Two tests share this file, so that neither is near the runner's time limit:
 //   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
-//   update-history-browser  readers who stayed away: every older release, and the installed app from v238
+//   update-history-browser  readers who stayed away: every older release, and the installed app from v238 onward
 const HISTORY = process.env.FOT_UPDATE === 'history';
 const PREVIOUS = Object.keys(RELEASED).at(-1), INSTALLED = HISTORY ? 'v238' : PREVIOUS;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-update-'));
@@ -224,8 +224,6 @@ try {
   assert.equal(await app.evaluate(() => matchMedia('(display-mode: standalone)').matches), true);
 
   await ctx.close();
-  if (!HISTORY) { // The rest is about the release being made; it is not run a second time for the older releases.
-
   // ---------- 3. From this version on: every later release is fetched as the app opens ----------
   // Opened the way a person opens it; nothing is touched.
   async function openNewest(open_, from, to, label) {
@@ -249,7 +247,8 @@ try {
   };
   const phones = { 'Android phone (emulated)': devices['Pixel 7'], 'iPhone-sized screen (emulated, Chromium)': devices['iPhone 13'] };
   const installed = async () => { const { ctx: context, app: page } = await launchApp(); return { ctx: context, page }; };
-  for (const [label, device] of [['desktop browser', {}], ...Object.entries(phones), ['installed app', null]]) {
+  // For the older releases, the app installed with v238 goes on through the later releases too.
+  for (const [label, device] of [['desktop browser', {}], ...Object.entries(phones), ['installed app', null]].filter(([, d]) => !HISTORY || d === null)) {
     step(`${label}: three releases one after another, then three missed while closed`);
     const opener = device === null ? installed : browser('consecutive-' + label.replace(/\W+/g, '-'), device);
     let run;
@@ -272,6 +271,8 @@ try {
       await run.ctx.close();
     }
   }
+
+  if (!HISTORY) { // The rest is about the release being made; it is not run a second time for the older releases.
 
   step('what the screen looks like while it updates');
   for (const [name, device] of [['desktop', {}], ['phone', devices['Pixel 7']]]) {

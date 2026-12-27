@@ -92,7 +92,8 @@ The Bible text, Strong's and dictionary files have no version number: `offline-m
 
     node --test tests/offline.test.mjs
     node tests/offline-browser.mjs
-    node tests/update-browser.mjs
+    node tests/update-browser.mjs          # from the previous release on
+    node tests/update-history-browser.mjs  # from every older release
 
 The browser test needs Playwright and the `openssl` command, and opens real windows (on Linux without a screen, put `xvfb-run -a` before it).
 It cannot test a real iPhone, Android phone, Mac or Windows PC: check those by hand before release.
