@@ -11,7 +11,7 @@ const Teaching = (() => {
   let bar, content, toggle, idle = 0, lifecycle, restoreFrame = 0, restoreTimer = 0, observer, moving = null;
   let collapsed = false, hidden = false, position = null, localizedLang = null, restoreGeneration = 0, keyboardInteraction = false, modeRevision = 0;
   const view = () => document.getElementById('view');
-  const hash = () => location.hash || '#/time';
+  const hash = () => location.hash || '#/home';
   const text = i => (labels[LANG] || labels.en)[i];
   const isLesson = h => /^#\/study\/(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation))?$)|story|term|name)\/[^/]+/.test(h) || /^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews|roman-catholicism)$)[^/]+/.test(h) || /^#\/(?:study\/)?(?:bc-ad|bible-history)\/\d+$/.test(h) || /^#\/calendar-lessons\/\d+$/.test(h);
   const nativeZoom = () => document.body.dataset.view === 'time' ? ['zi','zo','zr'] : document.body.dataset.view === 'map' ? ['mi','mo',null] : null;

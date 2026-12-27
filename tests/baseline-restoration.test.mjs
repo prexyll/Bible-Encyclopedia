@@ -21,6 +21,8 @@ test('prophecy, all content, artwork and other application modules exactly match
   'js/fot-office.js', 'js/fot-hymn-sheet.js',
   // v241 (owner request 2026-12-27, waiting for owner approval): the welcome screen and the Timeline legend, loaded only on use.
   'js/guide.js',
+  // v242 (owner approval 2026-12-27): the front page, loaded apart from the first page.
+  'js/home.js',
   // v241: Tagalog and Cebuano interface words, loaded only for those languages.
   'js/ui-words.js',
   // Lessons 103-129 load after the first page, with related links, the tabernacle drawing and the Satan timeline.

@@ -1,3 +1,40 @@
+# v242 front page - on review branch `claude/front-page`, not merged (2026-12-27)
+
+Owner approved the Discovery Dashboard design, then asked for a new welcome picture: no cross, the open Bible as its
+centre, with the oil lamp and lighted path (Psalm 119:105). **Waiting for the owner's final approval. Do not merge or
+publish before it.**
+
+Done:
+- Home is the first menu button and the page shown when the app is opened without a page. Links to other pages work as
+  before; an update keeps the reader's page (a reader on the Timeline during the update from v241 stays there).
+- Welcome picture, three questions, Timeline card, four groups, "Continue where you stopped". English, Tagalog, Cebuano.
+  Children and Youth Ministry is not shown. The Timeline itself is unchanged. The old v241 welcome screen is removed.
+- `js/home.js` loads apart from the first page. Pictures are drawn on the device by the app's own code (no picture
+  files), one at a time as they come near the screen, and each only once while the app is open.
+
+Measured start-up with no page named, v241 against the front page (seconds until title, text and buttons can be used;
+medians of 7 on one Linux computer, processor and connection slowed by imitation; not a real phone):
+
+| | new reader | returning reader |
+|---|---|---|
+| Normal | 0.10 / 0.10 | 0.13 / 0.09 |
+| Processor 6x slower | 0.43 / 0.47 | 0.76 / 0.45 |
+| Slow internet | 3.7 / 3.6 | 3.5 / 3.6 |
+| Very slow internet | 11.4 / 11.1 | 10.5 / 11.1 |
+| Very slow and 6x slower (returning: 3 runs) | 11.4 / 11.2 | 10.9 / 11.2 |
+
+The main picture appears 0.05-0.1 s after the words. A first visit downloads 15 KB more on a slow connection before the
+picture shows, and about 62 KB more in all (the module and the two heading fonts, which offline use saves anyway).
+First page: 340 KB of 340 KB, only a few bytes to spare: anything more must load later.
+
+Tests on the final code, Linux: Full 57/57 (automatic updates from v236, v238, v239, v240 and v241 and offline use
+included), Low-End 2/2, Stress 1/1.
+
+Changed tests: `tests/first-use-browser.mjs` (front page replaces the welcome), `tests/mobile-compat.mjs` (checks that
+Home is first, then leaves that one button out of the comparison with the approved release). New:
+`tests/home-browser.mjs`. Not yet checked: Windows, a real phone, an old computer. Tagalog and Cebuano wording of the
+new page needs the owner's reading.
+
 # Next: Children and Youth Ministry - to be planned with the owner (2026-12-27)
 
 The owner stopped the current development work after v241. The next, and final, major content expansion will be

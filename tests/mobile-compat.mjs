@@ -14,6 +14,11 @@ try{
  for(const [device,width,height]of [['phone',390,844],['landscape',844,390],['tablet',768,1024]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),old=await context.newPage(),page=await context.newPage();page.on('pageerror',e=>errors.push(e.stack));
   for(const [p,dir]of [[old,baseline],[page,root]]){await p.goto(fileURL(dir)+'#/time');await p.locator('#chart .arc').first().waitFor();await frame(p);}
+  // v242 (owner approval 2026-12-27): Home is the first menu button. That one button is the only difference allowed in
+  // the header: it is checked here, then left out of the comparison.
+  assert.equal(await page.locator('#nav a').first().getAttribute('href'),'#/home');
+  assert.equal(await page.locator('#nav a[href="#/home"]').isVisible(),true);
+  await page.addStyleTag({content:'#nav a[href="#/home"]{display:none}'});await frame(page);
   assert.equal(await page.locator('#teach-enter').isHidden(),true,'Mobile exposes teaching control');
   assert.equal(await page.locator('#teaching-toolbar,#teaching-reader,#teaching-measure').count(),0,'Mobile initialized teaching UI');
   await page.evaluate(()=>Teaching.enter());assert.equal(await page.evaluate(()=>Teaching.active),false,'Programmatic mobile teaching entry was not blocked');

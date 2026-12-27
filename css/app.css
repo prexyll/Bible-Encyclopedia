@@ -101,6 +101,9 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.one .pcard{max-width:280px}.pstick h1{font-size:1.15rem;margin:.1em 0 .4em}.draw{margin:0 -14px;border-radius:0}.sbody{padding-left:8px}
   #text.cmp .vrow{grid-template-columns:1fr;gap:6px}.chead{display:none!important}#stage text{font-size:12px}#stage .ln{font-size:11px}.nd text{font-size:12.5px}.hub text{font-size:13px}
 }
+/* narrow phones: six menu buttons */
+@media (max-width:400px){#nav{gap:0}#nav a{flex:1 1 auto;padding-inline:0}#nav a svg{display:none}}
+@media (max-width:340px){#nav a{font-size:.8rem}}
 /* phone held sideways: low screen, so menus go on one line and details open at the side */
 @media (max-height:500px) and (orientation:landscape){
   body{font-size:15px}#top .brand{flex:none}.brand span{display:none}.tools .btn,#crumbs{white-space:nowrap}#langs,#find{order:0}#top{flex-wrap:nowrap;padding:3px calc(10px + env(safe-area-inset-right)) 3px calc(10px + env(safe-area-inset-left));gap:8px}

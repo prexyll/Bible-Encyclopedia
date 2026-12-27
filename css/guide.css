@@ -1,13 +1,4 @@
-/* The first-open welcome and the Timeline legend. The colours come from the chosen theme. */
-.welcome{max-width:34rem;margin:0 auto;text-align:center}
-.welcome h1{margin:.2rem 0 0}
-.welcome .motto{margin:.2rem 0 .8rem;color:var(--gold);font-weight:700}
-.welcome h2{font-size:1.1rem;margin:1rem 0 .6rem}
-.starts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.startb{display:flex;flex-direction:column;justify-content:center;gap:.2rem;min-height:5.2rem;padding:.6rem;border:2px solid var(--gold);border-radius:10px;background:var(--p2);color:var(--ink);text-decoration:none}
-.startb b{font-size:1.15rem}
-.startb span{font-size:.9rem;color:var(--mut)}
-.startb:hover,.startb:focus-visible{background:var(--panel)}
+/* The Timeline legend. The colours come from the chosen theme. */
 .tlkey ul{list-style:none;padding:0;margin:.4rem 0}
 .tlkey li{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}
 .tlkey li svg{flex:none}

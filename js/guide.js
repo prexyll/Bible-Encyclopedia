@@ -1,10 +1,6 @@
-// The first-open welcome and the key to the Timeline's shapes and lines. Loaded only when needed (SPEED.md).
+// The key to the Timeline's shapes and lines. Loaded only when needed (SPEED.md).
 const GUIDE = {
   en: {
-    about: 'A Bible study app for the church and the home. Read the Bible, study what it teaches, see history and prophecy on one timeline, and show lessons on a screen. Once it has finished downloading, it also works without the internet.',
-    start: 'Where would you like to start?', later: 'You can open any of these later from the menu.',
-    bible: ['Bible', 'Read the Bible and search it'], study: ['Study', 'Lessons, words and doctrine'],
-    time: ['Timeline', 'History and prophecy, Genesis to Revelation'], control: ['Presentation', 'Show verses, lessons and hymns on a screen'],
     key: 'Timeline legend', tap: 'Tap anything on the Timeline to read about it, with its Bible verses.',
     sides: 'BC is on the left and AD on the right. The gold line with ✝ is the Cross.',
     pictures: 'The pictures at the top are the periods of Bible history. Tap one to look closer, and tap it again to go back.',
@@ -15,10 +11,6 @@ const GUIDE = {
     rows: 'Rows', more: 'The Layers button shows or hides rows. A new Timeline starts with four: Bible, Prophecy, Israel and Church.'
   },
   tl: {
-    about: 'App sa pag-aaral ng Biblia para sa iglesia at sa tahanan. Basahin ang Biblia, pag-aralan ang itinuturo nito, tingnan ang kasaysayan at propesiya sa iisang timeline, at ipakita ang mga aralin sa screen. Kapag tapos na itong mag-download, gumagana rin ito kahit walang internet.',
-    start: 'Saan mo gustong magsimula?', later: 'Mabubuksan mo rin ang mga ito kahit kailan mula sa menu.',
-    bible: ['Biblia', 'Basahin at saliksikin ang Biblia'], study: ['Pag-aaral', 'Mga aralin, salita at doktrina'],
-    time: ['Timeline', 'Kasaysayan at propesiya, Genesis hanggang Apocalipsis'], control: ['Presentasyon', 'Ipakita sa screen ang mga talata, aralin at himno'],
     key: 'Gabay sa mga marka ng Timeline', tap: 'Pindutin ang kahit ano sa Timeline para mabasa ang tungkol dito at ang mga talata.',
     sides: 'Nasa kaliwa ang BC at nasa kanan ang AD. Ang gintong guhit na may ✝ ay ang Krus.',
     pictures: 'Ang mga larawan sa itaas ay ang mga panahon sa kasaysayan ng Biblia. Pindutin ang isa para lumapit, at pindutin ulit para bumalik.',
@@ -29,10 +21,6 @@ const GUIDE = {
     rows: 'Mga hanay', more: 'Ipinakikita o itinatago ng buton na Hanay ang mga hanay. Apat ang nasa bagong Timeline: Biblia, Propesiya, Israel at Iglesia.'
   },
   ceb: {
-    about: 'App sa pagtuon sa Biblia alang sa iglesia ug sa panimalay. Basaha ang Biblia, tun-i ang gitudlo niini, tan-awa ang kasaysayan ug propesiya sa usa ka timeline, ug ipakita ang mga leksyon sa screen. Kon nahuman na kini og download, molihok usab kini bisan walay internet.',
-    start: 'Asa nimo gustong magsugod?', later: 'Maablihan usab nimo kini bisan kanus-a gikan sa menu.',
-    bible: ['Biblia', 'Basaha ug pangitaa ang Biblia'], study: ['Pagtuon', 'Mga leksyon, pulong ug doktrina'],
-    time: ['Timeline', 'Kasaysayan ug propesiya, Genesis hangtod Pinadayag'], control: ['Presentasyon', 'Ipakita sa screen ang mga bersikulo, leksyon ug himno'],
     key: 'Giya sa mga timaan sa Timeline', tap: 'Pislita ang bisan unsa sa Timeline aron mabasa ang mahitungod niini ug ang mga bersikulo.',
     sides: 'Ang BC anaa sa wala ug ang AD anaa sa tuo. Ang bulawanong linya nga adunay ✝ mao ang Krus.',
     pictures: 'Ang mga hulagway sa ibabaw mao ang mga panahon sa kasaysayan sa Biblia. Pislita ang usa aron makita og duol, ug pislita pag-usab aron mobalik.',
@@ -44,15 +32,6 @@ const GUIDE = {
   }
 };
 const guideWords = () => GUIDE[LANG] || GUIDE.en;
-
-function viewWelcome(el) {
-  loadStyle('guide');
-  const g = guideWords(), card = (k, href) => `<a class="startb" href="${href}"><b>${g[k][0]}</b><span>${g[k][1]}</span></a>`;
-  el.innerHTML = `<div class="page welcome"><h1>Foundation of Truth</h1><p class="motto">Biblical Truth — Rightly Divided</p><p>${g.about}</p>
-    <h2>${g.start}</h2><div class="starts">${card('bible', '#/bible')}${card('study', '#/study')}${card('time', '#/time')}${card('control', '#/control')}</div><p class="hint">${g.later}</p></div>`;
-  // Seen once the reader goes somewhere else. Changing the language or an update draws this page again.
-  return () => { if (location.hash) store.set('be-welcomed', true); };
-}
 
 function timelineKey() {
   loadStyle('guide');

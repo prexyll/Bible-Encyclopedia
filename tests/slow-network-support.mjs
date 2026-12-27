@@ -6,7 +6,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 // Every page of the app, for the stress and low-end tests.
-export const PAGES = ['time', 'story', 'prophecy', 'prophecy/virgin-birth', 'end', 'dispensations', 'lines', 'trail', 'map', 'map/wilderness', 'gospel',
+export const PAGES = ['home', 'time', 'story', 'prophecy', 'prophecy/virgin-birth', 'end', 'dispensations', 'lines', 'trail', 'map', 'map/wilderness', 'gospel',
   'bible', 'bible/43/3', 'bible/19/119', 'links/43/3/16', 'words', 'survey', 'study', 'study/lesson', 'study/lesson/1', 'study/theo',
   'calendar', 'calendar-tools', 'calendar-lessons', 'reading', 'bc-ad', 'bible-history', 'church-history', 'missionary-history',
   'philippine-history', 'hymnal', 'control', 'print', 'about', 'more'];

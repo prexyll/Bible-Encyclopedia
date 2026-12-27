@@ -11,6 +11,11 @@ export const EVERYTHING = [
 ];
 
 export const AREAS = {
+  home: {
+    about: 'Front page',
+    files: [/^js\/home\.js$/],
+    tests: ['home-browser', 'first-use-browser', 'offline-browser'],
+  },
   print: {
     about: 'Print Studio and Gospel tracts',
     files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-tracts\.js$/, /^content-review\/gospel-tracts\//, /^tools\/fot_print/],

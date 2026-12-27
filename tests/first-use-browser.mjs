@@ -1,4 +1,4 @@
-// First use (owner, v241): the welcome, the starting Timeline rows, the legend and a true Reset.
+// First use (owner, v241 and v242): the front page, the starting Timeline rows, the legend and a true Reset.
 // Run:  node tests/first-use-browser.mjs
 import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL, serve} from './browser-support.mjs';
@@ -20,25 +20,20 @@ try {
   {
     const {context, page} = await open();
     await page.goto(app);
-    await page.locator('.starts').waitFor();
-    assert.equal(await page.locator('.welcome h1').textContent(), 'Foundation of Truth');
-    assert.equal(await page.locator('.welcome .motto').textContent(), 'Biblical Truth — Rightly Divided');
-    assert.deepEqual(await page.locator('.startb').evaluateAll(a => a.map(x => x.getAttribute('href'))), ['#/bible', '#/study', '#/time', '#/control']);
-    assert.equal(await page.locator('#nav a[aria-current]').count(), 0, 'no menu item is lit on the welcome');
-    // Changing the language twice draws the welcome again, not another page.
-    for (const [lang, title] of [['tl', 'Saan mo gustong magsimula?'], ['ceb', 'Asa nimo gustong magsugod?'], ['en', 'Where would you like to start?']]) {
+    await page.locator('.home h1').waitFor();
+    // Changing the language draws the front page again, not another page. (Its other checks are in home-browser.)
+    for (const [lang, title] of [['tl', 'Saan mo gustong magsimula?'], ['ceb', 'Asa nimo gustong magsugod?'], ['en', 'Where would you like to begin?']]) {
       await page.locator(`#langs [data-lang="${lang}"], #langs button:text-is("${lang.toUpperCase()}")`).first().click();
-      await page.locator('.welcome h2', {hasText: title}).waitFor();
+      await page.locator('.home h2', {hasText: title}).waitFor();
     }
-    await page.reload();
-    await page.locator('.starts').waitFor(); // nothing was chosen yet
-    await page.locator('.startb[href="#/time"]').click();
+    await page.locator('.hhero .hbtn[href="#/time"]').click();
     await timeline(page);
     assert.deepEqual(await shown(page), FIRST, 'four rows to begin with');
-    // Opening the app again goes straight to the Timeline.
+    // Opening the app again shows the front page, with the way back to the Timeline.
+    await page.goto('about:blank');
     await page.goto(app);
+    await page.locator('[data-continue]').click();
     await timeline(page);
-    assert.equal(await page.locator('.welcome').count(), 0);
     assert.deepEqual(await shown(page), FIRST);
 
     // ---------- The legend ----------
@@ -71,45 +66,35 @@ try {
     assert.deepEqual(await page.evaluate(() => [localStorage.getItem('be-theme'), localStorage.getItem('be-last')]), ['olive', '{"b":1,"c":2}'], 'other settings stay');
     await context.close();
   }
-  // ---------- A returning reader sees what they saw before ----------
+  // ---------- A returning reader's Timeline is as before ----------
   {
     const {context, page} = await open({saved: {'be-last': '{"b":43,"c":3}'}});
-    await page.goto(app);
+    await page.goto(app + '#/time');
     await timeline(page);
-    assert.equal(await page.locator('.welcome').count(), 0, 'no welcome for a returning reader');
     assert.equal((await shown(page)).length, await page.locator('#layers input').count(), 'every row, as before');
     await context.close();
   }
   {
     const {context, page} = await open({saved: {'be-off2': '["world","spirit"]'}});
-    await page.goto(app);
+    await page.goto(app + '#/time');
     await timeline(page);
     const all = await page.locator('#layers input').evaluateAll(a => a.map(x => x.value));
     assert.deepEqual(await shown(page), all.filter(x => x !== 'world' && x !== 'spirit'), 'saved rows stay as saved');
     await context.close();
   }
-  // ---------- A link into the app is not stopped by the welcome ----------
-  {
-    const {context, page} = await open({viewport: {width: 390, height: 780}});
-    await page.goto(app + '#/bible/43/3');
-    await page.locator('#v16').waitFor();
-    assert.equal(await page.locator('.welcome').count(), 0);
-    await context.close();
-  }
-  // ---------- The welcome or the legend cannot load: the Timeline still works ----------
+  // ---------- The legend cannot load: the Timeline still works ----------
   {
     const server = await serve(root), context = await browser.newContext({serviceWorkers: 'block'}), page = await context.newPage();
     await context.route('**/js/guide.js*', r => r.abort());
-    await page.goto(server.url);
+    await page.goto(server.url + '#/time');
     await timeline(page);
-    assert.equal(await page.locator('.welcome').count(), 0);
     await page.locator('#keyb').click();
     await page.locator('#toast.on', {hasText: 'The legend could not be loaded.'}).waitFor();
     assert.equal(await page.locator('#panel').isHidden(), true);
     await context.close();
     await server.close();
   }
-  console.log('PASS: the welcome shows once to new readers, four starting rows, saved choices stay, the legend opens, Reset restores every default.');
+  console.log('PASS: new readers start on the front page, four starting rows, saved choices stay, the legend opens, Reset restores every default.');
 } finally {
   await browser.close();
 }

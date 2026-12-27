@@ -61,7 +61,8 @@ complexity and "AI slop"; stronger automated tests.
   was not measured.
 
 ## Where the work stands (owner, 2026-12-27)
-Development stopped after v241. The next and final major content expansion is **Children and Youth Ministry**, to be
+v242, the new front page, is on the review branch `claude/front-page` and waits for the owner's approval (PLAN.md).
+Development otherwise stopped after v241. The next and final major content expansion is **Children and Youth Ministry**, to be
 planned with the owner first: do not design or start it, or any other feature, without that plan.
 
 ## Low-end devices and slow internet (permanent requirement, owner 2026-12-27)
