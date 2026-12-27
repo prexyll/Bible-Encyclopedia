@@ -22,6 +22,9 @@ Why the tests missed these: they waited for each page to finish before moving on
 arrive in milliseconds, had no case for a failure between two update steps, and six did not listen for page errors.
 The faults showed only now and then on a slow Windows machine. No test clicked a reader button and then left.
 
+The new error guard also found the tests' own injected scripts failing silently on the browser's blank and "no
+connection" pages (three tests); those scripts now run only where the app is. No app error was behind them.
+
 Changed protected checks: `js/bible.js` and `js/timeline.js` are frozen except for listed changes. The exact edits are
 listed in `tests/approved-v240.mjs` and `tests/approved-v240-timeline.mjs`; nothing else is let through.
 

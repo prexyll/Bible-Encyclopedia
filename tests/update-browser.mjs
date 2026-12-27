@@ -93,11 +93,12 @@ async function launch(profile, device = {}) {
     args: ['--ignore-certificate-errors-spki-list=' + spki, '--autoplay-policy=no-user-gesture-required'],
   });
   // Counts the loads of each window, and notes the version that showed the "Updating" screen.
-  await ctx.addInitScript(() => sessionStorage.setItem('test-loads', String(+sessionStorage.getItem('test-loads') + 1)));
-  await ctx.addInitScript(() => new MutationObserver(() => {
+  // These run in every document. The browser's blank and "no connection" pages refuse storage and hold no app.
+  await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; sessionStorage.setItem('test-loads', String(+sessionStorage.getItem('test-loads') + 1)); });
+  await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; new MutationObserver(() => {
     const main = document.querySelector('script[src^="js/main.js"]');
     if (main && document.getElementById('updating')) localStorage.setItem('test-screen', main.src.split('v=')[1]);
-  }).observe(document, { childList: true, subtree: true }));
+  }).observe(document, { childList: true, subtree: true }); });
   return ctx;
 }
 // Every time a page is loaded, its address is noted, so reload loops are seen.
@@ -373,6 +374,7 @@ try {
   }, async context => {
     await context.exposeFunction('testLetInstallFail', () => { asked++; letThrough(); });
     await context.addInitScript(() => {
+      if (/^(about|chrome-error):$/.test(location.protocol)) return;
       const query = navigator.locks.query.bind(navigator.locks);
       navigator.locks.query = async () => {
         navigator.locks.query = query; // the first question only

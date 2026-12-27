@@ -10,15 +10,16 @@ let state = SEED;
 const random = n => { state = (state * 48271) % 2147483647; return state % n; };
 const pick = list => list[random(list.length)];
 const WORDS = ['love', 'faith', 'grace', 'shepherd', 'Jerusalem', 'covenant', 'zzzz', 'john 3:16'];
-// Each does something on the page if the thing is there, and reports whether it did, so that the run can prove it acted.
+// Each does something on the page if the thing is there, and reports whether it did, so that the run can prove it
+// acted. `home` is where it can be done; n is a number from the seed.
 const ACTIONS = {
-  'search range': () => { const b = document.querySelectorAll('#rg [data-r]'); if (!b.length) return false; b[Math.floor(Math.random() * b.length)].click(); return true; },
-  'language': () => { const b = document.querySelectorAll('#langs [data-lang]'); b[Math.floor(Math.random() * b.length)].click(); return true; },
-  'zoom': () => { const b = document.querySelector(Math.random() < .5 ? '#zi' : '#zo'); if (!b) return false; b.click(); return true; },
-  'timeline arrow': () => { const b = document.querySelector('#goR:not([hidden]), #goL:not([hidden])'); if (!b) return false; b.click(); return true; },
-  'back': () => { const b = document.querySelector('#back'); if (!b || b.hidden || b.disabled) return false; b.click(); return true; },
-  'open panel': () => { const b = document.querySelector('#view [data-act]'); if (!b) return false; b.dispatchEvent(new MouseEvent('click', {bubbles: true})); return true; },
-  'close panel': () => { const p = document.querySelector('#panel'), b = document.querySelector('#pclose'); if (!p || p.hidden || !b) return false; b.click(); return true; },
+  'search range': {home: '#/search/faith', act: n => { const b = document.querySelectorAll('#rg [data-r]'); if (!b.length) return false; b[n % b.length].click(); return true; }},
+  'language': {act: n => { const b = document.querySelectorAll('#langs [data-lang]'); b[n % b.length].click(); return true; }},
+  'zoom': {home: '#/time', act: n => { const b = document.querySelector(n % 2 ? '#zi' : '#zo'); if (!b) return false; b.click(); return true; }},
+  'timeline arrow': {home: '#/time', act: () => { const b = document.querySelector('#goR:not([hidden]), #goL:not([hidden])'); if (!b) return false; b.click(); return true; }},
+  'back': {act: () => { const b = document.querySelector('#back'); if (!b || b.hidden || b.disabled) return false; b.click(); return true; }},
+  'open panel': {home: '#/time', act: () => { const b = document.querySelector('#chart [data-act]'); if (!b) return false; b.dispatchEvent(new MouseEvent('click', {bubbles: true})); return true; }},
+  'compare the Bibles': {home: '#/bible/43/3', act: () => { const b = document.querySelector('#cmp'); if (!b) return false; b.click(); return true; }},
 };
 
 const server = await slowServer(root), browser = await chromium.launch(launchOptions);
@@ -43,8 +44,14 @@ try {
       log.push(hash); done.pages++;
       await page.evaluate(h => { location.hash = h; }, hash);
     } else {
-      const name = pick(Object.keys(ACTIONS));
-      if (await page.evaluate(ACTIONS[name])) { done[name] = (done[name] || 0) + 1; log.push(name); }
+      const name = pick(Object.keys(ACTIONS)), {home, act} = ACTIONS[name], n = random(1000);
+      let did = await page.evaluate(act, n);
+      if (!did && home) { // go there and try again, without waiting for the page to settle
+        await page.evaluate(h => { location.hash = h; }, home);
+        await page.waitForTimeout(pick([200, 500, 900]));
+        did = await page.evaluate(act, n);
+      }
+      if (did) { done[name] = (done[name] || 0) + 1; log.push(name); }
     }
     await page.waitForTimeout(pick([0, 0, 30, 100, 250, 600]));
   }
@@ -58,7 +65,8 @@ try {
   }
   await pages[0].waitForTimeout(3000); // let anything still running finish, and fail if it throws
   assert.equal(loads, pages.length, 'a page reloaded itself');
-  assert.ok(done.pages > STEPS / 3 && Object.keys(done).length >= 6, 'too little was really done: ' + JSON.stringify(done));
+  const never = Object.keys(ACTIONS).filter(k => !done[k]);
+  assert.ok(done.pages > STEPS / 3 && !never.length, `never done: ${never}; ${JSON.stringify(done)}`);
   console.log('done:', JSON.stringify(done));
 } catch (error) {
   console.error('last moves:', log.slice(-25).join('  '));

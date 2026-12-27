@@ -406,7 +406,7 @@ try {
   // The tab that installed may be frozen by the phone while it downloads. The app must not wait for it for ever.
   step('a second window shows the progress, and takes over from a frozen one');
   ctx = await launch('frozen');
-  await ctx.addInitScript(() => { const ask = navigator.locks.request.bind(navigator.locks); navigator.locks.request = (name, ...rest) => { if (rest[0]?.steal) window.__tookOver = true; return ask(name, ...rest); }; });
+  await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; const ask = navigator.locks.request.bind(navigator.locks); navigator.locks.request = (name, ...rest) => { if (rest[0]?.steal) window.__tookOver = true; return ask(name, ...rest); }; });
   page = await open(ctx);
   net.delay = 400;
   await page.evaluate(() => { FOTOffline.start(); });
@@ -457,7 +457,7 @@ try {
   // ---------- 8. Not enough space, and the five themes ----------
   step('storage warning and themes');
   ctx = await launch('small');
-  await ctx.addInitScript(() => { navigator.storage.estimate = async () => ({ quota: 20e6, usage: 5e6 }); });
+  await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; navigator.storage.estimate = async () => ({ quota: 20e6, usage: 5e6 }); });
   page = await open(ctx, '#/about');
   await until('warning', async () => /Warning: only 15 MB/.test(await text(box(page, 'copy'))));
   from = net.requests.length;

@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const base=pathToFileURL((process.env.APP_ROOT||process.cwd())+'/index.html').href,out=process.env.LINES_SCREENSHOTS,check=!process.env.LINES_ONLY_PICTURES,browser=await chromium.launch(launchOptions);let geometry={};
 try{for(const [name,width,height] of [['desktop',1440,900],['portrait',390,844],['landscape',844,390]])for(const theme of ['classic','olive','navy','burgundy','white']){
-  const context=await browser.newContext({viewport:{width,height},isMobile:name!=='desktop',hasTouch:name!=='desktop',offline:true});await context.addInitScript(t=>localStorage.setItem('be-theme',t),theme);
+  const context=await browser.newContext({viewport:{width,height},isMobile:name!=='desktop',hasTouch:name!=='desktop',offline:true});await context.addInitScript(t=>{if(!/^(about|chrome-error):$/.test(location.protocol))localStorage.setItem('be-theme',t);},theme);
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));const shot=async n=>{if(out)await page.screenshot({path:`${out}/${name}-${theme}-${n}.png`});};
   await page.goto(base+'#/time');await page.locator('#chart .arc').first().waitFor({state:'attached'});await page.waitForTimeout(700);await shot('all');
   // The drawing itself is the same in every theme: only colours change.
