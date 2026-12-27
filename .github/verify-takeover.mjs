@@ -39,6 +39,11 @@ const BROKEN = {
   'too-early': ['Date.now() - heard > 15000', 'Date.now() - heard > 1000', 'Took over a window that was still working'],
 };
 const [from, to, expected] = BROKEN[arg];
+// In the runner's copy only: on Windows the clean-up cannot delete a profile that is still open after a failure, and
+// that error took the place of the test's own message.
+const test = fs.readFileSync('tests/offline-browser.mjs', 'utf8'), clean = 'fs.rmSync(work, { recursive: true, force: true });';
+if (test.split(clean).length !== 2) throw new Error('the clean-up line changed');
+fs.writeFileSync('tests/offline-browser.mjs', test.replace(clean, `try { ${clean} } catch (e) { console.log('clean-up:', e.code); }`));
 const source = fs.readFileSync('js/offline.js', 'utf8');
 if (source.split(from).length !== 2) throw new Error('the line to break is not there once');
 let run;
@@ -47,7 +52,7 @@ try {
   execFileSync(process.execPath, ['tools/build-offline.mjs'], {stdio: 'inherit'});
   run = spawnSync(process.execPath, ['tests/run.mjs', 'only', 'offline-browser'], {encoding: 'utf8', maxBuffer: 1 << 26});
 } finally {
-  execFileSync('git', ['checkout', '--', 'js/offline.js', 'offline-manifest.json']);
+  execFileSync('git', ['checkout', '--', 'js/offline.js', 'offline-manifest.json', 'tests/offline-browser.mjs']);
 }
 const folder = 'work/test-results/failures', last = fs.readdirSync(folder).filter(d => d.endsWith('offline-browser')).sort().at(-1);
 const log = run.status && last ? fs.readFileSync(`${folder}/${last}/output.log`, 'utf8') : '';

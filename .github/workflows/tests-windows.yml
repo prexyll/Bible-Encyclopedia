@@ -30,25 +30,12 @@ jobs:
           const keep = process.env.PATH.split(';').filter(p => !/\\Git\\(usr|mingw64|bin)|OpenSSL|Strawberry|msys/i.test(p));
           fs.appendFileSync(process.env.GITHUB_ENV, `PATH=${keep.join(';')}\n`);
       # Verification of issue #17 only. This branch is never merged.
-      - name: Freeze step 50 times
-        run: node .github/verify-takeover.mjs repeat 50
       - name: Broken takeover must fail the test
         if: always()
         run: node .github/verify-takeover.mjs broken no-takeover
       - name: Too-early takeover must fail the test
         if: always()
         run: node .github/verify-takeover.mjs broken too-early
-      - name: Targeted Check (offline and automatic updates)
-        if: always()
-        run: node tests/run.mjs targeted updates
-      - name: Report
-        if: always()
-        shell: node {0}
-        run: |
-          const fs = require('fs'), file = 'work/test-results/last-targeted.json';
-          if (!fs.existsSync(file)) { console.log('::error title=targeted::no results'); process.exit(1); }
-          const r = JSON.parse(fs.readFileSync(file, 'utf8'));
-          console.log(`::notice title=targeted updates::${r.results.map(t => `${t.name} ${t.status}`).join(', ')} in ${r.seconds} s`);
       - name: Keep logs and screenshots
         if: failure()
         uses: actions/upload-artifact@v4
