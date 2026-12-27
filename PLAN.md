@@ -1,3 +1,59 @@
+# v240 stabilization: hidden faults, slow devices and slow internet - review (2026-12-27)
+
+**Waiting for the owner's approval. Not merged.** Branch `claude/stabilize-v240`, built from main `128e97a`.
+
+Task: fix the Search and Timeline page errors and join them with the v240 update fix; test slow computers, slow
+internet and quick navigation; make those permanent rules. Accept when: each fault has a test that fails without its
+fix; results and appearance are unchanged; Full Regression passes on Linux and twice in a row on Windows.
+
+Fixed (each on its own review branch):
+- #15 Search (`claude/fix-search-leave`): leaving after choosing Old or New Testament raised a page error, and an older
+  search could overwrite a newer one.
+- #11 Timeline (`claude/fix-timeline-leave`): leaving while it moved raised a page error and threw the remembered view
+  back to the start (also when changing language).
+- #16 Bible reader (`claude/fix-reader-leave`, found now, live in v239): after Compare, Plus or a translation button,
+  moving on could write the earlier chapter's verses under the new chapter's heading.
+- #14 Updating screen (`claude/fix-update-screen-race`): see the entry below.
+- Slow internet (`claude/low-end-loading`): a search that was left went on downloading all 66 books. It now asks for 8
+  at a time and stops when left.
+- Testing and rules (`claude/testing-requirements`): see [TESTING.md](TESTING.md).
+
+Why the tests missed these: they waited for each page to finish before moving on, ran on a fast computer where files
+arrive in milliseconds, had no case for a failure between two update steps, and six did not listen for page errors.
+The faults showed only now and then on a slow Windows machine. No test clicked a reader button and then left.
+
+Changed protected checks: `js/bible.js` and `js/timeline.js` are frozen except for listed changes. The exact edits are
+listed in `tests/approved-v240.mjs` and `tests/approved-v240-timeline.mjs`; nothing else is let through.
+
+Measured (`tools/measure-lowend.mjs`, v239 against v240, same Linux computer; slowed Chrome and an imitated network
+over HTTP/1.1, not a real phone):
+
+| | v239 | v240 |
+|---|---|---|
+| Leave a search at once, open John 3 (slow connection) | 9.3 s | 3.3 s |
+| Book files asked for after leaving that search | 62 | 5 |
+| Downloaded after leaving it | 1,484 KB | 545 KB |
+| Full Bible search on the slow connection | 11.4 s | 12.2 s (slower) |
+| First visit, slow / very slow | 3.6 s / 10.7 s | 3.6 s / 10.7 s |
+| Start on a processor 6× slower | 0.8 s | 0.8 s |
+| Memory after a tour and a search | 18 MB | 18 MB |
+
+Page changes at 6× slower, old and new alternated 14 times: Prophecy 337 / 342 ms, Bible chapter 176 / 190 ms (ranges
+overlap). Update download: v238 to v239 was 58 KB; v239 to v240 is 68 KB (7 changed files of 2.3 MB of app files).
+Search results in three languages (27 lists) and 16 screens are identical to v239.
+
+Not done, and limits:
+- A file that never arrives leaves "Loading" on that page until the browser gives up; the rest of the app keeps
+  working. A "Try again" note would be new words on screen: proposed, not added.
+- Animations were not changed: the figures did not show a need. Frame rate during animation was not measured.
+- Not tried on a real phone or old computer, or over HTTP/2 as GitHub Pages serves (a full search may cost more there).
+- The error guard does not see errors inside the service worker.
+- #10 and #12 are not part of this release.
+
+Readability for elderly users, measured on a 360 px phone (nothing changed; proposals for the owner): body text is 16
+px; the prophecy drawing's labels come out under 13 px high (214 of 215); most text on the Timeline and More pages is
+under 16 px; many buttons are smaller than 44 px (About 35 of 40, lesson page 39 of 45).
+
 # Updating screen after a failed install - v240 review (2026-12-26)
 
 Branch `claude/fix-update-screen-race` (issue #14). For owner review; do not merge without approval.

@@ -56,10 +56,11 @@ try {
   }
   for (const cpu of [4, 6]) {
     const start = [], pages = {Prophecy: [], 'Bible chapter': [], 'Lessons': [], 'Search again': []};
-    for (let run = 0; run < 3; run++) {
+    for (let run = 0; run < 5; run++) {
       const x = await open('fast', cpu);
       start.push(await timed(async () => { await x.page.goto(x.server.url + '#/time', {waitUntil: 'commit'}); await drawn(x.page); }));
       await goto(x.page, '#/search/shepherd'); await found(x.page); await goto(x.page, '#/about');
+      await x.page.waitForTimeout(1500); // the About page quotes verses; let it finish before timing the next page
       pages.Prophecy.push(await timed(async () => { await goto(x.page, '#/prophecy'); await x.page.waitForFunction(() => document.body.dataset.view === 'prophecy' && document.querySelector('#view h1')); }));
       pages['Bible chapter'].push(await timed(async () => { await goto(x.page, '#/bible/19/23'); await chapter(x.page); }));
       pages.Lessons.push(await timed(async () => { await goto(x.page, '#/study/lesson'); await x.page.waitForFunction(() => document.body.dataset.view === 'study' && document.querySelector('#view h1')); }));
