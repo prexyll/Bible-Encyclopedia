@@ -7,12 +7,12 @@ const UI_LIST = {
   'Presentation': ['Presentasyon', 'Presentasyon'], 'Hymnal': ['Himnaryo', 'Himnaryo'],
   // Timeline
   'Timeline from Genesis to Revelation': ['Timeline mula Genesis hanggang Apocalipsis', 'Timeline gikan sa Genesis hangtod Pinadayag'],
-  'Bible story': ['Salaysay ng Biblia', 'Istorya'], 'Map': ['Mapa', 'Mapa'], 'Scale': ['Sukat', 'Sukod'], 'Even eras': ['Pantay na panahon', 'Parehas'], 'True years': ['Tunay na taon', 'Tinuod'],
-  'Year of the Cross': ['Taon ng Krus', 'Tuig sa Krus'], 'Cross AD 33': ['Krus AD 33', 'Krus AD 33'], 'Layers': ['Mga Hanay', 'Laray'], 'Legend': ['Gabay', 'Giya'], 'Timeline legend': ['Gabay sa Timeline', 'Giya sa Timeline'],
+  'Bible story': ['Salaysay', 'Istorya'], 'Map': ['Mapa', 'Mapa'], 'Scale': ['Sukat', 'Sukod'], 'Even eras': ['Pantay', 'Parehas'], 'True years': ['Tunay', 'Tinuod'], // short: they must fit a phone's toolbar
+  'Year of the Cross': ['Taon ng Krus', 'Tuig sa Krus'], 'Cross AD 33': ['Krus AD 33', 'Krus AD 33'], 'Layers': ['Hanay', 'Laray'], 'Legend': ['Gabay', 'Giya'], 'Timeline legend': ['Gabay sa Timeline', 'Giya sa Timeline'],
   'Zoom out': ['Liitan ang tanaw', 'Gamyi ang panan-aw'], 'Zoom in': ['Lakihan ang tanaw', 'Dakoa ang panan-aw'], 'Reset': ['I-reset', 'I-reset'], 'Back to the starting view': ['Bumalik sa simulang tanaw', 'Balik sa sinugdanang panan-aw'],
   'Timeline. Arrow keys move, plus and minus zoom.': ['Timeline. Gumagalaw sa mga arrow key; lumalaki at lumiliit sa plus at minus.', 'Timeline. Molihok sa mga arrow key; modako ug mogamay sa plus ug minus.'],
   'Move left': ['Umusog pakaliwa', 'Balhin sa wala'], 'Move right': ['Umusog pakanan', 'Balhin sa tuo'], 'List all 66 books': ['Ilista ang 66 na aklat', 'Ilista ang 66 ka basahon'],
-  'Dispensations': ['Mga Dispensasyon', 'Mga Dispensasyon'], 'Prophecy': ['Propesiya', 'Propesiya'], 'Bible': ['Biblia', 'Biblia'], 'Nations': ['Mga Bansa', 'Mga Nasod'], 'Israel': ['Israel', 'Israel'], 'Church': ['Iglesia', 'Iglesia'],
+  'Dispensations': ['Dispensasyon', 'Dispensasyon'], 'Prophecy': ['Propesiya', 'Propesiya'], 'Bible': ['Biblia', 'Biblia'], 'Nations': ['Mga Bansa', 'Mga Nasod'], 'Israel': ['Israel', 'Israel'], 'Church': ['Iglesia', 'Iglesia'],
   'Baptist trail': ['Landas ng mga Baptist', 'Agianan sa mga Baptist'], 'Our Bible': ['Ang ating Biblia', 'Atong Biblia'], 'World': ['Mundo', 'Kalibotan'], 'Unseen world': ['Di-nakikitang mundo', 'Dili makita nga kalibotan'],
   'Creation · Patriarchs': ['Paglalang · Mga Patriarka', 'Paglalang · Mga Patriarka'], 'Exodus · Judges': ['Exodo · Mga Hukom', 'Paggawas · Mga Maghuhukom'], 'Kings': ['Mga Hari', 'Mga Hari'], 'Exile · Return': ['Pagkabihag · Pagbalik', 'Pagkabihag · Pagbalik'],
   'Silence Years': ['Mga Taon ng Katahimikan', 'Mga Tuig sa Kahilom'], 'Church · Martyrs': ['Iglesia · Mga Martir', 'Iglesia · Mga Martir'], 'Canon · Empire': ['Kanon · Imperyo', 'Kanon · Imperyo'], 'Dark Ages': ['Madilim na Panahon', 'Mangitngit nga Panahon'],
@@ -21,7 +21,7 @@ const UI_LIST = {
   'All': ['Lahat', 'Tanan'], 'Any status': ['Anumang kalagayan', 'Bisan unsang kahimtang'], 'Messiah': ['Mesiyas', 'Mesiyas'], 'Nations and Israel': ['Mga Bansa at Israel', 'Mga Nasod ug Israel'], 'Revelation': ['Apocalipsis', 'Pinadayag'], 'Last things': ['Mga huling bagay', 'Kataposang mga butang'],
   'Whole picture': ['Buong larawan', 'Tibuok hulagway'], 'How this is understood': ['Paano ito nauunawaan', 'Giunsa kini pagsabot'], 'End times chart': ['Tsart ng huling panahon', 'Tsart sa kataposang panahon'],
   // Bible, links and search
-  'All 66 books': ['Lahat ng 66 na aklat', 'Tanang 66 ka basahon'], 'Bible translation': ['Salin ng Biblia', 'Hubad sa Biblia'], 'Bible text': ['Teksto ng Biblia', 'Teksto sa Biblia'], 'Book': ['Aklat', 'Basahon'], 'Chapter': ['Kabanata', 'Kapitulo'], 'Verse': ['Talata', 'Bersikulo'],
+  'All 66 books': ['Lahat ng 66 na aklat', 'Tanang 66 ka basahon'], 'All 66': ['Lahat', 'Tanan'], 'Bible translation': ['Salin ng Biblia', 'Hubad sa Biblia'], 'Bible text': ['Teksto ng Biblia', 'Teksto sa Biblia'], 'Book': ['Aklat', 'Basahon'], 'Chapter': ['Kabanata', 'Kapitulo'], 'Verse': ['Talata', 'Bersikulo'],
   'Try again': ['Subukang muli', 'Sulayi pag-usab'], 'Retry': ['Subukang muli', 'Sulayi pag-usab'],
   'This book could not be loaded. Check your internet connection and try again.': ['Hindi ma-load ang aklat na ito. Tingnan ang iyong internet at subukang muli.', 'Dili ma-load kining basahona. Susiha ang imong internet ug sulayi pag-usab.'],
   'How the whole Bible connects': ['Paano magkakaugnay ang buong Biblia', 'Giunsa pagkadugtong ang tibuok Biblia'], 'Show one book’s links': ['Ipakita ang ugnayan ng isang aklat', 'Ipakita ang koneksyon sa usa ka basahon'], "Show one book's links": ['Ipakita ang ugnayan ng isang aklat', 'Ipakita ang koneksyon sa usa ka basahon'], 'Show all books': ['Ipakita ang lahat ng aklat', 'Ipakita ang tanang basahon'],

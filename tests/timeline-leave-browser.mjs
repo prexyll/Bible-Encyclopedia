@@ -74,7 +74,7 @@ try {
     // The Tagalog words arrive late, as on a slow connection: the chart must not glide on meanwhile.
     await page.evaluate(() => { const real = loadLaterFile; loadLaterFile = f => f === 'js/ui-words.js' ? new Promise(ok => setTimeout(ok, 900)).then(() => real(f)) : real(f); });
     await flick(page, "window.at = [TL.x, TL.k]; document.querySelector('#langs [data-lang=\"tl\"]').click();");
-    await page.locator('#layb', {hasText: 'Mga Hanay'}).waitFor({timeout: 5000});
+    await page.locator('#layb', {hasText: 'Hanay'}).waitFor({timeout: 5000});
     await page.waitForTimeout(600);
     noErrors('another language while moving');
     const at = await page.evaluate(() => window.at), now = await view(page);

@@ -26,7 +26,7 @@ const GUIDE = {
     pen: 'Isang manunulat, o kung kailan humigit-kumulang isinulat ang aklat', martyr: 'Martir: pinatay dahil sa pananampalataya',
     arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari pa', colours: 'Ipinakikita ng kulay ang paksa:',
     groups: ['Mesiyas', 'Mga bansa at Israel', 'Daniel', 'Iglesia', 'Apocalipsis', 'Mga huling bagay'],
-    rows: 'Mga hanay', more: 'Ipinakikita o itinatago ng buton na Mga Hanay ang mga hanay. Apat ang nasa bagong Timeline: Biblia, Propesiya, Israel at Iglesia.'
+    rows: 'Mga hanay', more: 'Ipinakikita o itinatago ng buton na Hanay ang mga hanay. Apat ang nasa bagong Timeline: Biblia, Propesiya, Israel at Iglesia.'
   },
   ceb: {
     about: 'App sa pagtuon sa Biblia alang sa iglesia ug sa panimalay. Basaha ang Biblia, tun-i ang gitudlo niini, tan-awa ang kasaysayan ug propesiya sa usa ka timeline, ug ipakita ang mga leksyon sa screen. Kon nahuman na kini og download, molihok usab kini bisan walay internet.',

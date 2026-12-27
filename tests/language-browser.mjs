@@ -6,7 +6,7 @@ import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const EXPECT = {
-  tl: {buttons: ['Salaysay ng Biblia', 'Mapa', 'Pantay na panahon', 'Tunay na taon', 'Krus AD 33', 'Mga Hanay', 'Gabay', 'I-reset'],
+  tl: {buttons: ['Salaysay', 'Mapa', 'Pantay', 'Tunay', 'Krus AD 33', 'Hanay', 'Gabay', 'I-reset'],
     zoom: 'Liitan ang tanaw', era: 'Paglalang · Mga Patriarka', layer: 'Di-nakikitang mundo', filter: ['Lahat', 'Mesiyas'], links: 'Ipakita ang lahat ng aklat'},
   ceb: {buttons: ['Istorya', 'Mapa', 'Parehas', 'Tinuod', 'Krus AD 33', 'Laray', 'Giya', 'I-reset'],
     zoom: 'Gamyi ang panan-aw', era: 'Paglalang · Mga Patriarka', layer: 'Dili makita nga kalibotan', filter: ['Tanan', 'Mesiyas'], links: 'Ipakita ang tanang basahon'}
@@ -55,6 +55,23 @@ try {
   await page.locator('#v16').waitFor();
   assert.equal(await page.locator('#v16').textContent(), englishVerse, 'the English verse is unchanged');
   await context.close();
+  // No toolbar button is pushed off a phone's screen by the Legend button or by longer words, upright or sideways.
+  for (const [width, height] of [[360, 780], [390, 780], [667, 375], [740, 360], [844, 390]]) {
+    for (const lang of ['en', 'tl', 'ceb']) {
+      const phone = await browser.newContext({viewport: {width, height}, isMobile: true, hasTouch: true, reducedMotion: 'reduce', offline: true});
+      await phone.addInitScript(l => { try { localStorage.setItem('be-lang', l); localStorage.setItem('be-new', '0'); } catch {} }, lang);
+      const small = await phone.newPage();
+      await small.goto(app + '#/time');
+      await small.locator('#chart .chap').first().waitFor({state: 'attached'});
+      if (lang !== 'en') await small.locator('#zr', {hasText: 'I-reset'}).waitFor();
+      await small.evaluate(() => document.fonts.ready);
+      await small.waitForTimeout(400);
+      const off = await small.evaluate(() => [...document.querySelectorAll('.tlbar .btn, .tlbar .seg button')].filter(b => { const r = b.getBoundingClientRect(); return !r.width || r.right > innerWidth + 1 || r.left < -1; }).map(b => b.id || b.textContent));
+      assert.deepEqual(off, [], `${width}x${height} ${lang}: toolbar buttons off the screen`);
+      assert.ok(await small.locator('.tlbar .crumbs').evaluate(c => c.getBoundingClientRect().width >= 35), `${width}x${height} ${lang}: the “All time” link is squeezed away`);
+      await phone.close();
+    }
+  }
   console.log('PASS: the interface speaks Tagalog and Cebuano, Scripture is left as each Bible has it, and English returns whole.');
 } finally {
   await browser.close();
