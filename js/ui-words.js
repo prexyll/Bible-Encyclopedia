@@ -25,7 +25,7 @@ const UI_LIST = {
   'Gospel harmony': ['Pagkakatugma ng Ebanghelyo', 'Panag-uyon sa Ebanghelyo'],
   '52-week reading': ['52-linggong pagbasa', '52-ka-semana nga pagbasa'],
   '7 dispensations': ['7 dispensasyon', '7 ka dispensasyon'],
-  'Bible pages': ['Mga pahina ng Biblia', 'Mga panid sa Biblia'],
+  'Pages': ['Mga pahina', 'Mga panid'], 'Bible pages': ['Mga pahina ng Biblia', 'Mga panid sa Biblia'],
   'Timeline pages': ['Mga pahina ng Timeline', 'Mga panid sa Timeline'],
   // Timeline
   'Timeline from Genesis to Revelation': ['Timeline mula Genesis hanggang Apocalipsis', 'Timeline gikan sa Genesis hangtod Pinadayag'],

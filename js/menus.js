@@ -10,7 +10,9 @@ function sectionBar(page, menu) {
   bar.hidden = !list; bar.classList.remove('open');
   if (!list) return void (bar.innerHTML = '');
   const link = ([p, label], cls = '') => `<a href="#/${p}"${cls ? ` class="${cls}"` : ''}${p === page ? ' aria-current="page"' : ''}>${t(label)}</a>`;
-  bar.innerHTML = `<button id="subtoggle" type="button" aria-expanded="false" aria-controls="sublist" aria-label="${menu === 'bible' ? 'Bible pages' : 'Timeline pages'}"><span>${menu === 'bible' ? 'Bible pages' : 'Timeline pages'}</span> ▾</button>${menu === 'time' && page !== 'prophecy' ? link(list[1], 'quick') : ''}<div id="sublist"></div>`;
+  const name = menu === 'bible' ? 'Bible pages' : 'Timeline pages';
+  // A word on the button at every size: the short one where the header has less room. Only the shown one is read out.
+  bar.innerHTML = `<button id="subtoggle" type="button" aria-expanded="false" aria-controls="sublist"><span class="s-long">${name}</span><span class="s-short">Pages</span> ▾</button>${menu === 'time' && page !== 'prophecy' ? link(list[1], 'quick') : ''}<div id="sublist"></div>`;
   const open = on => { bar.classList.toggle('open', on); $('#sublist').innerHTML = on ? list.map(x => link(x)).join('') : ''; $('#subtoggle').setAttribute('aria-expanded', on); };
   bar.onclick = e => { if (e.target.closest('#subtoggle')) open(!bar.classList.contains('open')); else if (e.target.closest('a')) open(false); };
   bar.onkeydown = e => { if (e.key === 'Escape') { open(false); $('#subtoggle').focus(); } };
