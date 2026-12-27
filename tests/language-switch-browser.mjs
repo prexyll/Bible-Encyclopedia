@@ -122,7 +122,7 @@ try {
     await wait(1200); await until(() => q('#view [data-verse] .vs')); return [LANG, [...new Set(all('#view [data-verse] .vs').map(p => p.lang))]]`);
   assert.deepEqual(state, ['ceb', ['ceb']]);
   await page.shot(path.join(out, 'language-teaching-ceb.png'));
-  await run(`q('[data-teach="exit"]')?.click(); await wait(800)`);
+  await run(`const exit = q('[data-teach="exit"]'); if (!exit) throw Error('no Teaching Mode exit button'); exit.click(); await wait(800)`);
 
   // Presentation follows the language; a translation chosen there can be undone.
   await press('tl');

@@ -1,8 +1,10 @@
-// One command for the three test levels. See TESTING.md.
+// One command for the test levels. See TESTING.md.
 //   node tests/run.mjs quick               routine development
 //   node tests/run.mjs targeted            the features your changes touch
 //   node tests/run.mjs targeted print      one or more features by name
 //   node tests/run.mjs full                before a major release
+//   node tests/run.mjs lowend              old computers, little memory, poor or lost internet (before any release)
+//   node tests/run.mjs stress              many quick, overlapping moves (before any release)
 //   node tests/run.mjs only print-studio-browser ...
 // A failed test's log and screenshots are copied to work/test-results/failures/ and stay there.
 // Options: --list (say what would run, run nothing), --jobs N (1 to 4), --since REF (targeted: compare with REF, not origin/main).
@@ -24,6 +26,10 @@ const names = dir => fs.readdirSync(path.join(ROOT, dir));
 export const browserTests = () => names('tests')
   .filter(f => f.endsWith('-browser.mjs') || ['browser.mjs', 'mobile-compat.mjs', 'performance.mjs', 'teaching-performance.mjs'].includes(f))
   .map(f => f.replace(/\.mjs$/, '')).sort();
+
+/** The low-end and stress tests have levels of their own, so their slowed-down runs do not hold up the others. */
+export const levelTests = level => names('tests').filter(f => f.endsWith(`-${level}.mjs`)).map(f => f.replace(/\.mjs$/, '')).sort();
+export const LEVELS = ['lowend', 'stress'];
 
 /** The features and tests that a set of changed files calls for. */
 export function select(files) {
@@ -141,15 +147,18 @@ async function main(argv) {
   const list = argv.includes('--list'); if (list) argv.splice(argv.indexOf('--list'), 1);
   const since = flag('--since') || (spawnSync('git', ['rev-parse', '--verify', '-q', 'origin/main'], {cwd: ROOT}).status === 0 ? 'origin/main' : 'main');
   const jobsWanted = Number(flag('--jobs') || Math.min(MOST, Math.max(1, os.cpus().length)));
-  const lanes = Math.min(MOST, Math.max(1, Math.floor(jobsWanted) || 1));
   const [level = 'quick', ...words] = argv, every = browserTests();
+  // The low-end and stress tests slow the processor on purpose, so they run one at a time.
+  const lanes = LEVELS.includes(level) ? 1 : Math.min(MOST, Math.max(1, Math.floor(jobsWanted) || 1));
   let browser = [], units = true, title;
 
   if (level === 'quick') { browser = QUICK; title = 'Quick Check'; }
   else if (level === 'full') { browser = every; title = 'Full Regression'; }
+  else if (level === 'lowend') { browser = levelTests('lowend'); units = false; title = 'Low-End Device and Slow Network Check'; }
+  else if (level === 'stress') { browser = levelTests('stress'); units = false; title = 'Stress Test'; }
   else if (level === 'only') {
-    const unknown = words.filter(w => !every.includes(w));
-    if (!words.length || unknown.length) throw Error(`no such test: ${unknown.join(', ') || '(none given)'}. Tests: ${every.join(' ')}`);
+    const known = [...every, ...LEVELS.flatMap(levelTests)], unknown = words.filter(w => !known.includes(w));
+    if (!words.length || unknown.length) throw Error(`no such test: ${unknown.join(', ') || '(none given)'}. Tests: ${known.join(' ')}`);
     browser = words; units = false; title = 'Chosen tests';
   } else if (level === 'targeted') {
     title = 'Targeted Check';
@@ -164,7 +173,7 @@ async function main(argv) {
       if (found.full) { browser = every; console.log(`running everything: ${[...new Set(found.why)].slice(0, 4).join('; ')}`); }
       else browser = found.tests;
     }
-  } else throw Error(`unknown level "${level}": use quick, targeted, full or only`);
+  } else throw Error(`unknown level "${level}": use quick, targeted, full, lowend, stress or only`);
 
   const times = lastTimes(), cost = n => times[n] ?? (LONG.includes(n) ? 1000 - LONG.indexOf(n) : 0);
   const together = browser.filter(n => !SPEED.includes(n)).sort((a, b) => cost(b) - cost(a)), alone = browser.filter(n => SPEED.includes(n));
@@ -186,7 +195,7 @@ async function main(argv) {
   fs.writeFileSync(path.join(OUT, 'times.json'), JSON.stringify(times, null, 2));
   console.log(`\n${results.length - failed.length} of ${results.length} passed in ${Math.floor(seconds / 60)} min ${seconds % 60} s`);
   for (const r of failed) console.log(`${r.status}: ${r.name}  log and screenshots: ${r.evidence || r.log}`);
-  const again = failed.filter(r => every.includes(r.name)).map(r => r.name);
+  const again = failed.filter(r => [...every, ...LEVELS.flatMap(levelTests)].includes(r.name)).map(r => r.name);
   if (again.length) console.log(`To run the failed ones again: node tests/run.mjs only ${again.join(' ')}\nA test that passes alone but fails beside others is still a fault to look into.`);
   return failed.length ? 1 : 0;
 }

@@ -1,14 +1,17 @@
 # Testing
 
-Three levels, one command each, run from the project folder.
+Five levels, one command each, run from the project folder.
 
 | Level | When | Command |
 |---|---|---|
 | **Quick Check** | Routine development, after small edits | `node tests/run.mjs quick` |
 | **Targeted Check** | A feature was changed and is ready for review | `node tests/run.mjs targeted` |
 | **Full Regression** | Before a major release | `node tests/run.mjs full` |
+| **Low-End Device and Slow Network** | Before any release, and after a change to loading, animation or updates | `node tests/run.mjs lowend` |
+| **Stress Test** | Before any release, and after a change to page switching or background work | `node tests/run.mjs stress` |
 
-Every level runs the JavaScript unit tests and the Python database tests first, then browser tests, four at a time.
+Quick, Targeted and Full run the JavaScript unit tests and the Python database tests first, then browser tests, four at a
+time. The low-end and stress tests slow the computer on purpose, so they run one at a time and are not part of Full.
 The two speed tests (`performance`, `teaching-performance`) always run alone, so other tests cannot spoil their timings.
 
 - **Quick** adds three broad browser tests: lessons, Bible reading and Print Studio. It does not check every feature.
@@ -17,12 +20,38 @@ The two speed tests (`performance`, `teaching-performance`) always run alone, so
   everything. A change of version number alone is ignored.
 - **Full** runs every test.
 
+## Low-end devices and slow internet
+
+`node tests/run.mjs lowend` runs every `tests/*-lowend.mjs`:
+
+- `devices-lowend`: every page with the processor 4× and 6× slower, and again with the JavaScript memory capped at
+  128 MB while all three Bibles are searched. No crash, no reload, no blank page, no page over 30 seconds.
+- `network-lowend`: a server that imitates a weak connection (`tests/slow-network-support.mjs`). Something shows at once;
+  a search that is left stops asking for books; failed books and files are reported and can be retried; offline and back
+  again works; a file that never arrives blocks nothing.
+
+Updates over a bad connection, a failed update and offline use are in `update-browser` and `offline-browser`.
+
+To measure speed, downloads and memory, before and after a change:
+
+    node tools/measure-lowend.mjs <app folder>
+
+Compare two runs on the same computer. These are a slowed-down desktop computer and an imitated network, not a real
+phone: before a release that claims to be faster or lighter, also try it on a real older phone.
+
+## Stress test
+
+`node tests/run.mjs stress` makes hundreds of quick, overlapping moves in two windows on a slowed processor. It prints a
+seed; `SEED=<number>` repeats the same run and `STEPS=<number>` makes it longer (bash: `SEED=5 node tests/run.mjs stress`;
+PowerShell: `$env:SEED=5; node tests/run.mjs stress`). On a failure it prints the last moves.
+
 ## When a test fails
 
 The runner keeps a folder for each failure in `work/test-results/failures/`, named by date, time and test. A later run
 does not write over it. In it:
 
 - `output.log` - everything the test said;
+- `at-failure/page-log.txt` - uncaught errors and console errors and warnings from the pages;
 - `at-failure/` - pictures of the pages that were open when it stopped (the last eight), with `pages.txt`;
 - `test-screenshots/` - the pictures the test itself had taken.
 
@@ -78,6 +107,27 @@ any test fails or takes more than 15 minutes, and prints how to run the failed o
 - On Linux without a screen, `xvfb-run`; the runner uses it by itself.
 
 The runner has been run on Linux only. It is written to work on Windows too, but that has not been tried.
+
+## What every test must do (owner requirements, 2026-12-27)
+
+1. Try normal and slow conditions when timing can matter.
+2. Move between pages quickly, without waiting for one to finish.
+3. Leave pages while animations, searches, loading or other background work is still running.
+4. Try things that happen at the same time: two searches, two windows, an update during use.
+5. Fail on any uncaught JavaScript error or unhandled promise rejection. `tests/error-guard.mjs` does this for every
+   browser test; an error a test causes on purpose is named with `expectPageError(/.../)`.
+6. Never ignore a failed click, key press or wait. A unit test refuses `.click().catch(...)` and `?.click()`.
+7. Prove the action happened: check its effect, not only that no error appeared.
+8. Where the network matters, try slow internet, failed downloads and going offline and back.
+9. Work on Windows and Linux.
+10. Leave screenshots and logs when failing (the runner does this).
+11. Every confirmed bug gets a test that fails on the old code and passes on the fix. Choose the timing in the test
+    (hold the files back, or act when the chart is seen to move); do not hope that a slow computer finds it.
+12. Keep the five levels above.
+
+Why the faults of December 2026 slipped through: the tests waited for each page to finish before moving on, ran on a fast
+computer where files arrive in milliseconds, had no case for a failure between two update steps, and six of them did not
+listen for page errors at all. The faults showed only now and then on a slow Windows machine.
 
 ## Rules
 

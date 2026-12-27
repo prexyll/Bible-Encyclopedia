@@ -1,5 +1,5 @@
 name: Tests on Windows
-# Checks that the three testing commands (TESTING.md) work on Windows. Run it by hand from the Actions page, or push
+# Checks that the testing commands (TESTING.md) work on Windows. Run it by hand from the Actions page, or push
 # to a branch named claude/windows-... or codex/windows-...
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,13 +50,19 @@ jobs:
       - name: Full Regression
         if: always()
         run: node tests/run.mjs full
+      - name: Low-End Device and Slow Network Check
+        if: always()
+        run: node tests/run.mjs lowend
+      - name: Stress Test
+        if: always()
+        run: node tests/run.mjs stress
       - name: Report
         if: always()
         shell: node {0}
         run: |
           const fs = require('fs'), dir = 'work/test-results';
           const say = (kind, title, text) => console.log(`::${kind} title=${title}::${text.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`);
-          for (const level of ['quick', 'targeted', 'full']) {
+          for (const level of ['quick', 'targeted', 'full', 'lowend', 'stress']) {
             const file = `${dir}/last-${level}.json`;
             if (!fs.existsSync(file)) { say('error', level, 'no results'); continue; }
             const r = JSON.parse(fs.readFileSync(file, 'utf8')), bad = r.results.filter(t => t.status !== 'PASS');
