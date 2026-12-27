@@ -3,6 +3,10 @@
 import assert from 'node:assert/strict';
 const CHANGES = {
   'js/bible.js': [
+    // Low-end devices and slow internet (owner, 2026-12-27): search asks for a few books at a time and stops when left.
+    ["    // A few books at a time: a search that is left stops asking, so the next page does not wait behind all 66.\n    const books = async edition => {\n      const got = new Array(ids.length); let next = 0;\n      await Promise.all(Array.from({ length: 8 }, async () => {\n        for (let i; live && (i = next++) < ids.length;) got[i] = await loadBook(edition, ids[i]).then(value => ({ status: 'fulfilled', value }), reason => ({ status: 'rejected', reason }));\n      }));\n      return got;\n    };\n", ''],
+    ["let bs = await books(ed), used = ed;", "let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))), used = ed;"],
+    ["bs = await books('KJV');", "bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i)));"],
     // The same fault in the Bible reader's Compare, Plus and translation buttons (found while fixing #15).
     ["\n  viewBible.stop?.(); // one chapter at a time: an earlier redraw still loading must never write into this one", ''],
     ["let live = true; viewBible.stop = () => { live = false; };", "let live = true;"],

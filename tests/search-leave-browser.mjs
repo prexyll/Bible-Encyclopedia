@@ -12,18 +12,19 @@ const open = async () => {
 const count = page => page.evaluate(() => { const t = document.querySelector('#prog').textContent.replace(/,/g, ''); return /verse/.test(t) ? parseInt(t.match(/\d+(?= verse)/)[0], 10) : 0; });
 const found = page => page.waitForFunction(() => /verse/.test(document.querySelector('#prog')?.textContent || ''));
 const search = async (page, word) => { await page.evaluate(w => { location.hash = '#/search/' + w; }, word); await page.waitForFunction(w => document.querySelector('#view h1')?.textContent.endsWith(w), word); };
-// From now on each book waits at the newest gate, until arrive(gate) lets its books in.
-const holdBooks = page => page.evaluate(() => {
+// From now on each book waits at the newest gate, until arrive(gate) lets its books in. With `only`, the gate holds
+// that translation's books alone.
+const holdBooks = (page, only) => page.evaluate(only => {
   if (!window.gates) {
     const real = loadBook;
     window.gates = [];
-    loadBook = (edition, id) => { const g = gates.at(-1), p = g.wait.then(() => real(edition, id)); g.calls.push(p); return p; };
+    loadBook = (edition, id) => { const g = gates.findLast(g => !g.only || g.only === edition); if (!g) return real(edition, id); const p = g.wait.then(() => real(edition, id)); g.calls.push(p); return p; };
   }
-  const gate = {calls: []};
+  const gate = {calls: [], only};
   gate.wait = new Promise(ok => { gate.open = ok; });
   gates.push(gate);
   return gates.length - 1;
-});
+}, only);
 const arrive = (page, gate) => page.evaluate(async i => {
   gates[i].open();
   for (let n = -1; n !== gates[i].calls.length;) { n = gates[i].calls.length; await Promise.allSettled(gates[i].calls); await new Promise(r => setTimeout(r, 30)); }
@@ -83,14 +84,12 @@ try {
     await search(page, 'shepherd');
     await found(page);
     assert.match(await page.locator('#prog').innerText(), /King James Bible/);
-    const first = await holdBooks(page);
-    await pick(page, 'nt'); // Tagalog books are held here
-    const second = await holdBooks(page); // and the King James books, asked for next, are held here
-    await arrive(page, first);
-    assert.ok(await page.evaluate(i => gates[i].calls.length, second) > 0, 'the King James books are being loaded');
+    const english = await holdBooks(page, 'KJV'); // the Tagalog books come at once; the King James ones are held
+    await pick(page, 'nt');
+    await page.waitForFunction(i => gates[i].calls.length > 0, english);
     await page.evaluate(() => { location.hash = '#/about'; });
     await page.waitForFunction(() => !document.querySelector('#prog'));
-    await arrive(page, second);
+    await arrive(page, english);
     noErrors('leaving during the King James fallback');
     await context.close();
   }

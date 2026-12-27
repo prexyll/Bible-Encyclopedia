@@ -62,10 +62,18 @@ function viewSearch(el, [q = '']) {
   let live = true; viewSearch.stop = () => { live = false; };
   (async () => {
     const ed = ED(), ids = BIBLE_BOOKS.map(b => b.id).filter(i => SR.range === 'all' || (SR.range === 'ot') === (i < 40));
-    let bs = await Promise.allSettled(ids.map(i => loadBook(ed, i))), used = ed; if (!live) return;
+    // A few books at a time: a search that is left stops asking, so the next page does not wait behind all 66.
+    const books = async edition => {
+      const got = new Array(ids.length); let next = 0;
+      await Promise.all(Array.from({ length: 8 }, async () => {
+        for (let i; live && (i = next++) < ids.length;) got[i] = await loadBook(edition, ids[i]).then(value => ({ status: 'fulfilled', value }), reason => ({ status: 'rejected', reason }));
+      }));
+      return got;
+    };
+    let bs = await books(ed), used = ed; if (!live) return;
     const rx = new RegExp(w.split(/\s+/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'gi'); let n = 0, kjv = '';
     // English words are not in the Tagalog or Cebuano text, so look in the King James Bible and say so.
-    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; used = 'KJV'; $('#bible-h').textContent = `${t('bible')}: ${EDITIONS.KJV}`; bs = await Promise.allSettled(ids.map(i => loadBook('KJV', i))); if (!live) return; }
+    if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; used = 'KJV'; $('#bible-h').textContent = `${t('bible')}: ${EDITIONS.KJV}`; bs = await books('KJV'); if (!live) return; }
     const out = [], failed = bs.filter(x => x.status === 'rejected').length;
     bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } const r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; out.push(`<li>${refLink(r, refName(r, used))}<p translate="no" lang="${ED_LANG[used]}">${h}${esc(s.slice(at))}</p></li>`); })));
     $('#prog').textContent = `${n ? kjv : ''}${n ? `${n.toLocaleString()} verse${n === 1 ? '' : 's'}${n > 150 ? ', first 150 shown' : ''}` : t('none')}${failed ? `. ${failed} books could not be loaded.` : ''}`; $('#hits').innerHTML = out.join('');
