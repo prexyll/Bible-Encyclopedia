@@ -39,7 +39,7 @@ export const AREAS = {
     about: 'Bible reading, links and dictionary',
     files: [/^js\/(bible|bible-notes|words|word-verses|ceb)\.js$/, /^css\/(links-map|word-verses)\.css$/, /^data\/(bible|plus|strongs|tsk|webster)\//,
       /^data\/(strongs|xrefs|passage-notes|terms)\.js$/],
-    tests: ['reading-browser', 'strongs-verses-browser', 'dictionary-browser', 'connection-map-browser', 'bible-notes-browser', 'pdf-note-browser', 'mobile-compat'],
+    tests: ['reading-browser', 'strongs-verses-browser', 'dictionary-browser', 'connection-map-browser', 'bible-notes-browser', 'pdf-note-browser', 'search-leave-browser', 'mobile-compat'],
   },
   lessons: {
     about: 'Lessons, theology, history and survey',

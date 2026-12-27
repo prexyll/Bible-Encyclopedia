@@ -43,6 +43,7 @@ function guess(q) {
   return [...out].slice(0, 5);
 }
 function viewSearch(el, [q = '']) {
+  viewSearch.stop?.(); // one search at a time: an older one must never write into this page
   const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length})</h2><div>${a.slice(0, 30).join('')}</div>` : '';
   if (!w) { el.innerHTML = `<div class="page"><h1>${t('search')}</h1><p>Type a word, a name or a verse in the search box.</p></div>`; return; }
   const strong = STRONGS.filter(s => hit(s[0], s[1], s[2], s[4]));
@@ -56,7 +57,7 @@ function viewSearch(el, [q = '']) {
   el.innerHTML = `<div class="page"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class="chip" href="#/search/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2 id="bible-h">${t('bible')}: ${EDITIONS[ED()]}</h2>
     <div class="seg wrap" id="rg">${[['all', 'Whole Bible'], ['ot', 'Old Testament'], ['nt', 'New Testament']].map(([k, n]) => `<button data-r="${k}" aria-pressed="${SR.range === k}">${n}</button>`).join('')}</div><p class="hint" id="prog" aria-live="polite">${t('loading')}</p><ul id="hits" class="xl"></ul></div>`;
   $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
-  $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; viewSearch.stop?.(); viewSearch(el, [q]); } };
+  $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; viewSearch(el, [q]); } };
   let live = true; viewSearch.stop = () => { live = false; };
   (async () => {
     const ed = ED(), ids = BIBLE_BOOKS.map(b => b.id).filter(i => SR.range === 'all' || (SR.range === 'ot') === (i < 40));
@@ -68,7 +69,7 @@ function viewSearch(el, [q = '']) {
     bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } const r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; out.push(`<li>${refLink(r, refName(r, used))}<p translate="no" lang="${ED_LANG[used]}">${h}${esc(s.slice(at))}</p></li>`); })));
     $('#prog').textContent = `${n ? kjv : ''}${n ? `${n.toLocaleString()} verse${n === 1 ? '' : 's'}${n > 150 ? ', first 150 shown' : ''}` : t('none')}${failed ? `. ${failed} books could not be loaded.` : ''}`; $('#hits').innerHTML = out.join('');
   })();
-  return () => { live = false; };
+  return () => viewSearch.stop(); // leaving stops the search running now, which a range button may have started
 }
 
 // ---------- Connection maps ----------
