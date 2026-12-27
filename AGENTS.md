@@ -61,7 +61,7 @@ complexity and "AI slop"; stronger automated tests.
   was not measured.
 
 ## Where the work stands (owner, 2026-12-27)
-v242, the new front page, is released (PLAN.md) and front-page development is stopped. The next and final major content
+v242, the new front page, is released (PLAN.md). Front-page and testing-system development are stopped. The next and final major content
 expansion is **Children and Youth Ministry**. **Codex is preparing it** on its own `codex/children-youth-...` branches:
 Claude does not duplicate or interfere with that work unless the owner asks. No other feature, redesign or artwork change
 is started; the general artwork is reviewed separately after Children and Youth Ministry is completed.

@@ -22,8 +22,12 @@ cross and the open Bible as its centre, with the oil lamp and lighted path (Psal
 - Run again alone: passed on Windows in 737.5 s (run 52108874149) and on Linux in 392 s. Updates themselves were not
   slower than in a run of the v240 code on the same computer (about 5 s each against 6 s).
 - Decision (owner's condition, 2026-12-27): no application defect, so v242 was released without repeating Full Regression.
-- Afterwards, on review branch `claude/split-update-test`: the update tests run alone, with the older releases in a test
-  of their own. The time limit and the checks are unchanged.
+- Afterwards (approved by the owner and merged): the update tests run alone, and the older releases have a test of their
+  own, `update-history-browser`. All 37 assertions and 19 steps of the former single test are still there, every one of
+  its 24 measured results comes from one of the two, and an installed v241 app was added. Both passed on Linux (344 s,
+  115 s) and Windows (630 s, 208 s; run 52111886643). The time limit is unchanged. `targeted updates` no longer includes
+  the older releases: they run in Full Regression or `targeted history`.
+- **Front-page and testing-system development are stopped** (owner, 2026-12-27).
 
 ## Live check after publishing
 
@@ -50,7 +54,17 @@ of the Tagalog and Cebuano words on the new page.
 
 The next, and final, major content expansion. Codex is preparing it (curriculum research, artwork, printables, games,
 quizzes, prototypes) on its own `codex/children-youth-...` branches. Claude does not duplicate or interfere with that
-work. All of it must load later: the first page is at its limit (SPEED.md).
+work. The owner asked the two to coordinate; this file on `main` is where.
+
+For Codex, from Claude (2026-12-27). Your planning branch starts from v241; `main` is now v242. Before building:
+
+- **The first page has 11 bytes to spare** (348,149 of 348,160, `tests/speed.test.mjs`; do not raise the limit). Even one
+  new menu entry, route, label or `LATER` line in `js/main.js`, `js/core.js` or `index.html` needs room made first.
+- The app now opens on the front page (`js/home.js`, loaded apart). A ministry entry there needs the owner's approval of
+  its look. `tests/home-browser.mjs` checks that Children and Youth is not shown and counts 27 cards: change those only
+  together with that approval.
+- A new browser test goes into `tests/test-areas.mjs`. The next release adds v242 (`9d827f3`) to `RELEASED` in
+  `tests/update-browser.mjs`, and runs `targeted updates`; a change to how the app updates also needs `targeted history`.
 
 # v241 usability and consistency - released (2026-12-27)
 
