@@ -1,0 +1,228 @@
+{
+  "files": [
+    {
+      "file": "check-review.mjs",
+      "bytes": 6881,
+      "gzip": 2203
+    },
+    {
+      "file": "index.html",
+      "bytes": 1262,
+      "gzip": 629
+    },
+    {
+      "file": "pilots.js",
+      "bytes": 11258,
+      "gzip": 4172
+    },
+    {
+      "file": "print.css",
+      "bytes": 2527,
+      "gzip": 1068
+    },
+    {
+      "file": "print.html",
+      "bytes": 1495,
+      "gzip": 686
+    },
+    {
+      "file": "print.js",
+      "bytes": 8799,
+      "gzip": 3482
+    },
+    {
+      "file": "review-data.js",
+      "bytes": 31185,
+      "gzip": 8916
+    },
+    {
+      "file": "review.css",
+      "bytes": 5368,
+      "gzip": 1883
+    },
+    {
+      "file": "review.js",
+      "bytes": 14619,
+      "gzip": 4521
+    },
+    {
+      "file": "art/assurance-screen.webp",
+      "bytes": 36800
+    },
+    {
+      "file": "art/assurance.webp",
+      "bytes": 56572
+    },
+    {
+      "file": "art/coloring.webp",
+      "bytes": 65380
+    },
+    {
+      "file": "art/creation-screen.webp",
+      "bytes": 64104
+    },
+    {
+      "file": "art/creation.webp",
+      "bytes": 97152
+    },
+    {
+      "file": "art/david-screen.webp",
+      "bytes": 61450
+    },
+    {
+      "file": "art/david.webp",
+      "bytes": 157514
+    },
+    {
+      "file": "art/poses.webp",
+      "bytes": 142508
+    },
+    {
+      "file": "art/study-sheet.webp",
+      "bytes": 268826
+    },
+    {
+      "file": "art/masters/assurance.png",
+      "bytes": 2578297
+    },
+    {
+      "file": "art/masters/coloring.png",
+      "bytes": 1039978
+    },
+    {
+      "file": "art/masters/creation.png",
+      "bytes": 2994933
+    },
+    {
+      "file": "art/masters/david.png",
+      "bytes": 3556603
+    },
+    {
+      "file": "art/masters/poses.png",
+      "bytes": 2743442
+    },
+    {
+      "file": "art/masters/study-sheet.png",
+      "bytes": 3348608
+    }
+  ],
+  "pilotsSplit": [
+    {
+      "key": "le",
+      "lesson": {
+        "utf8": 1006,
+        "gzip": 601
+      },
+      "quiz": {
+        "utf8": 418,
+        "gzip": 252
+      },
+      "game": {
+        "utf8": 454,
+        "gzip": 285
+      },
+      "teacher": {
+        "utf8": 904,
+        "gzip": 530
+      },
+      "slides": {
+        "utf8": 404,
+        "gzip": 284
+      },
+      "scripture": {
+        "KJV": {
+          "utf8": 1592,
+          "gzip": 623
+        },
+        "ADB": {
+          "utf8": 1774,
+          "gzip": 656
+        },
+        "BUGNA": {
+          "utf8": 1778,
+          "gzip": 658
+        }
+      }
+    },
+    {
+      "key": "ba",
+      "lesson": {
+        "utf8": 1108,
+        "gzip": 652
+      },
+      "quiz": {
+        "utf8": 464,
+        "gzip": 286
+      },
+      "game": {
+        "utf8": 350,
+        "gzip": 247
+      },
+      "teacher": {
+        "utf8": 870,
+        "gzip": 523
+      },
+      "slides": {
+        "utf8": 451,
+        "gzip": 305
+      },
+      "scripture": {
+        "KJV": {
+          "utf8": 3287,
+          "gzip": 1317
+        },
+        "ADB": {
+          "utf8": 3905,
+          "gzip": 1436
+        },
+        "BUGNA": {
+          "utf8": 4011,
+          "gzip": 1457
+        }
+      }
+    },
+    {
+      "key": "rt",
+      "lesson": {
+        "utf8": 1293,
+        "gzip": 758
+      },
+      "quiz": {
+        "utf8": 543,
+        "gzip": 340
+      },
+      "game": {
+        "utf8": 716,
+        "gzip": 383
+      },
+      "teacher": {
+        "utf8": 913,
+        "gzip": 554
+      },
+      "slides": {
+        "utf8": 485,
+        "gzip": 340
+      },
+      "scripture": {
+        "KJV": {
+          "utf8": 1253,
+          "gzip": 506
+        },
+        "ADB": {
+          "utf8": 1490,
+          "gzip": 542
+        },
+        "BUGNA": {
+          "utf8": 1454,
+          "gzip": 547
+        }
+      }
+    }
+  ],
+  "totals": {
+    "pngMasters": 16261861,
+    "webpAll": 950306,
+    "webpScreen": 162354,
+    "previewPayload": 1026819
+  }
+}

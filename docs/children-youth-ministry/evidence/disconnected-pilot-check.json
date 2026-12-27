@@ -1,0 +1,88 @@
+{
+  "browser": "159.0.8154.113",
+  "mode": "Chromium offline from the first page load, fresh tab per pilot and edition. Local file prototype, not an installed package.",
+  "httpRequests": 0,
+  "checks": [
+    {
+      "pilot": "le",
+      "edition": "KJV",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "le",
+      "edition": "ADB",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "le",
+      "edition": "BUGNA",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "ba",
+      "edition": "KJV",
+      "slides": 5,
+      "printSheets": 5,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "ba",
+      "edition": "ADB",
+      "slides": 5,
+      "printSheets": 5,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "ba",
+      "edition": "BUGNA",
+      "slides": 5,
+      "printSheets": 5,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "rt",
+      "edition": "KJV",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "rt",
+      "edition": "ADB",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    },
+    {
+      "pilot": "rt",
+      "edition": "BUGNA",
+      "slides": 5,
+      "printSheets": 4,
+      "inkModes": 3,
+      "scripture": true,
+      "teacherGuide": true
+    }
+  ]
+}
