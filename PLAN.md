@@ -1,3 +1,33 @@
+# v241 usability and consistency - on review, not merged (2026-12-27)
+
+Branch `claude/v241-usability`, built from `aedbde3` (v240 app `f589232`). Waiting for the owner's test and approval.
+
+Task (owner, from using v240): a first-open welcome, a Timeline legend and fewer rows for new readers; one AD 33 /
+AD 30 chronology everywhere; a true Timeline Reset; no endless "Loading"; Tagalog and Cebuano interface words.
+Accept when: each has a browser test, the five themes and the prophecy charts are unchanged, no row or function is
+removed, saved choices stay, and Full Regression passes.
+
+Done:
+- Welcome (new readers only, not when a link is opened): title, motto, short explanation, Bible, Study, Timeline and
+  Presentation. New readers start with four Timeline rows (Bible, Prophecy, Israel, Church); saved choices stay.
+  "Legend" button on the Timeline.
+- One rule in `js/core.js` moves every date that hangs on the year of the Cross. Daniel's Seventy Weeks stays
+  AD 33 and says so. Under the default AD 33 some map dates that were written for AD 30 now read AD 33 too.
+- Reset: AD 33, even eras, the four rows, all of time, from the top. It touches no other setting.
+- Loading: a file with no answer after 60 seconds is told as failed and can be tried again, never downloaded twice;
+  the Bible reader has "Try again"; the "Loading" note goes as soon as the page is ready.
+- Tagalog and Cebuano: controls, buttons, headings and menus (`js/ui-words.js`, loaded only for those languages).
+
+Changed protected checks: the exact edits to `js/bible.js`, `js/timeline.js`, `js/prophecy.js` and
+`js/biblestory.js` are listed in `tests/approved-v241.mjs`. Two older tests changed only their setup
+(`tests/browser.mjs` opens as a returning reader; `tests/timeline-leave-browser.mjs` zooms in before an arrow key).
+
+Not done, and limits:
+- Article titles, story part names, the drawings' own text and many Study and About sentences are still English in
+  Tagalog and Cebuano. Scripture and hymn lyrics are not translated by design. The new wording needs a native check.
+- Someone who opens the downloaded folder by double-click and never saved anything is treated as new.
+- Not tried on a real phone or old computer.
+
 # v240 stabilization: hidden faults, slow devices and slow internet - released (2026-12-27)
 
 **Released as v240.** The owner approved commit `f589232` (branch `claude/stabilize-v240`, built from `128e97a`);
