@@ -418,7 +418,12 @@ try {
   assert.ok(mirrored.total > 0 && mirrored.done < mirrored.total);
   const frozen = await ctx.newCDPSession(page);
   await frozen.send('Debugger.enable');
-  await frozen.send('Debugger.pause'); // its code stops, as in a frozen tab, and it keeps the lock
+  let paused = false;
+  frozen.once('Debugger.paused', () => { paused = true; });
+  // Its code stops, as in a frozen tab, and it keeps the lock. Asking for a pause "at the next statement" did not
+  // always take effect, so it stops on a statement of its own, and nothing is judged until the browser confirms it.
+  const held = frozen.send('Runtime.evaluate', { expression: 'debugger' }); // answered when it runs again
+  await until('the tab to stop', async () => paused, 10000);
   const stopped = Date.now(); // the server stays slow, so the frozen tab cannot have finished first
   await until('the takeover', () => second.evaluate(() => window.__tookOver === true), 60000);
   results.takeoverSeconds = Math.round((Date.now() - stopped) / 1000);
@@ -426,6 +431,7 @@ try {
   net.delay = 0;
   await phase(second, 'ready', 120000);
   await frozen.send('Debugger.resume');
+  await held;
   await page.bringToFront();
   await phase(page, 'ready', 60000);
   await ctx.close();
