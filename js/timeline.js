@@ -328,7 +328,7 @@ function viewTime(el) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
     if (key !== headKey) { // pictures are built once, then only moved
       headKey = key;
-      head.innerHTML = SEGS.map(f => { const step = f[3], j = PHASES.indexOf(f); return `<g class="era" ${step ? `data-act="${step.act}"` : `data-era="${j}"`} role="button" tabindex="0" aria-label="${esc(step ? `${f[0]}, Revelation ${step.verses}` : `Zoom to ${f[0]}`)}"><title>${esc(f[0])}</title><rect class="eb" fill="${step ? step.bg : ERA_BG[j]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${step ? step.art() : ERA_ART[j]}</svg><rect class="shade"/><text class="en"></text></g>`; }).join('') + '<g id="ticks"></g>';
+      head.innerHTML = SEGS.map(f => { const step = f[3], j = PHASES.indexOf(f); return `<g class="era" ${step ? `data-act="${step.act}"` : `data-era="${j}"`} role="button" tabindex="0" aria-label="${esc(step ? `${f[0]}, Revelation ${step.verses}` : ceb(`Zoom to ${f[0]}`))}"><title>${esc(f[0])}</title><rect class="eb" fill="${step ? step.bg : ERA_BG[j]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${step ? step.art() : ERA_ART[j]}</svg><rect class="shade"/><text class="en"></text></g>`; }).join('') + '<g id="ticks"></g>';
     }
     $$('.era', head).forEach((g, i) => {
       const a = X(SEGS[i][1]), b = X(SEGS[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;

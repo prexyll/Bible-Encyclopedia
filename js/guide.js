@@ -40,7 +40,7 @@ const GUIDE = {
     pen: 'Usa ka magsusulat, o kon kanus-a mga gisulat ang basahon', martyr: 'Martir: gipatay tungod sa pagtuo',
     arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo pa', colours: 'Ang kolor nagpakita sa hilisgutan:',
     groups: ['Mesiyas', 'Mga nasod ug Israel', 'Daniel', 'Iglesia', 'Pinadayag', 'Kataposang mga butang'],
-    rows: 'Mga laray', more: 'Ang buton nga Mga Laray mopakita o motago sa mga laray. Upat ang anaa sa bag-ong Timeline: Biblia, Propesiya, Israel ug Iglesia.'
+    rows: 'Mga laray', more: 'Ang buton nga Laray mopakita o motago sa mga laray. Upat ang anaa sa bag-ong Timeline: Biblia, Propesiya, Israel ug Iglesia.'
   }
 };
 const guideWords = () => GUIDE[LANG] || GUIDE.en;

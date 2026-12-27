@@ -372,7 +372,9 @@ How Buddhism began|Giunsa pagsugod ang Budismo
 `;
 const CEB = Object.fromEntries(CEB_TITLES.trim().split('\n').map(l => l.split('|')));
 const CEB_CODES = 'Gen Exo Lev Num Deut Jos Mghk Ruth 1Sam 2Sam 1Hari 2Hari 1Cron 2Cron Esd Neh Est Job Sal Prov Ecc Awit Isa Jer Lam Ezeq Dan Ose Joel Amos Abd Jon Miq Nah Hab Sof Hag Zac Mal Mat Mar Luc Juan Buh Rom 1Cor 2Cor Gal Efe Fil Col 1Tes 2Tes 1Tim 2Tim Tito Filem Heb Jac 1Ped 2Ped 1Juan 2Juan 3Juan Jud Bug'.split(' ');
-const ceb = s => LANG === 'ceb' && CEB[s] || s;
+// Then the interface words that are loaded later for Tagalog and Cebuano (js/ui-words.js).
+let uiWord = null;
+const ceb = s => LANG === 'ceb' && CEB[s] || uiWord?.(s) || s;
 // Titles change language by themselves wherever they are shown. The English stays in .en for search.
 const cebKey = (o, k) => { const en = o[k]; Object.defineProperty(o, k, { get: () => ceb(en), enumerable: true, configurable: true }); return en; };
 HISTORY.forEach(e => { e.en = cebKey(e, 'title'); });

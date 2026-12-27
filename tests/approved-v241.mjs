@@ -22,6 +22,8 @@ const CHANGES = {
     ['${esc(e.title)}, ${fy(astro(histYear(e)))}', '${esc(e.title)}, ${fy(astro(e.year))}'],
   ],
   'js/timeline.js': [
+    // Language: the spoken name of each era button follows the app's language.
+    [': ceb(`Zoom to ${f[0]}`))}', ': `Zoom to ${f[0]}`)}'],
     // First use, legend and true Reset: the first rows for a new reader, the Legend button, every default on Reset.
     ["canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };\n// The rows a new reader starts with, and that Reset goes back to. The others are one tap away under Layers.\nconst FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church'], FIRST_OFF = Object.keys(LAYERS).filter(k => !FIRST_LAYERS.includes(k));\n", "canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };\n"],
     ["const off = new Set(store.get('be-off2', NEW_HERE ? FIRST_OFF : [])); // saved choices stay as they are", "const off = new Set(store.get('be-off2', []));"],
