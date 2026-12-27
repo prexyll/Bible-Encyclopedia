@@ -1,0 +1,7 @@
+# Classroom mode
+
+Pilot deck has prompt, reading cue, one teaching point per frame, a question, a verse and an application. Presenter notes include the anticipated answer. Design the display at 16:9 with generous margins, a no-image fallback, large plain text and manual advancing. Preview narrower projection with letterboxing and test at the back of the room.
+
+Production reuse: adapt to `Presentation` for lesson slides and existing Teaching Mode reader controls. Send approved slide material to the Control Center through its established input and output contracts. Validate `js/fot-slides.js`, `js/fot-show.js`, `js/fot-control-center.js`, `js/presentation.js`, `js/teaching.js` and `fot-live.html` behaviors on v241 before finalizing an adapter. Prefer existing scheduling and live-screen ownership. Keep teacher questions, keys, timing, notes and progress out of audience state.
+
+Operator path: choose lesson and edition → preview slides → start or schedule → open live display → next/back/blank → end and return to the same lesson. Reconnection renders the active session and slide. Keep active teaching safe from automatic reload. In a classroom without a second screen, use a single display and a printed guide. Verify switching/closing windows, lost live display, missing art, duplicate commands, long localized text, keyboard and blackout behavior. The pilot produces a local slide preview. Live output and projector legibility require separate review.

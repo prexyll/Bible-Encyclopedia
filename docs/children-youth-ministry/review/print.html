@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ministry print masters</title>
+<link rel="stylesheet" href="print.css">
+<script defer src="review-data.js"></script>
+<script defer src="pilots.js"></script>
+<script defer src="print.js"></script>
+</head>
+<body>
+<header class="no-print">
+<a href="index.html#print">Back to ministry</a>
+<h1>Printable materials</h1>
+<p>Print selected sheets on A4 at actual size, with browser headers and footers off. Print the duplex card set on both sides using long-edge flip. Print the booklet separately using its imposition instructions.</p>
+<div class="controls">
+<label>Set <select id="set"><option value="all">All sample sheets</option><option value="le">Little Explorers</option><option value="ba">Bible Adventurers</option><option value="rt">Rooted in Truth</option><option value="cards">Duplex card set</option><option value="booklet">A5 booklet master</option><option value="key">Quiz answer sheet</option></select></label>
+<label>Scripture <select id="edition"><option value="KJV">KJV</option><option value="ADB">Ang Dating Biblia</option><option value="BUGNA">Bugna</option></select></label>
+<label>Ink <select id="ink"><option value="color">Full color</option><option value="saving">Ink-saving</option><option value="mono">Black and white</option></select></label>
+<button id="print">Print these sheets</button>
+</div>
+</header>
+<main></main>
+</body>
+</html>

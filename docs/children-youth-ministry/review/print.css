@@ -1,0 +1,44 @@
+@page{size:A4;margin:12mm}
+@page booklet{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{background:#eae6dc;color:#262c23;font:15px/1.45 system-ui,sans-serif;margin:0}
+header{padding:1.2rem;max-width:60rem;margin:auto}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.16;margin:.25em 0 .5em}
+h1{font-size:2.1rem}
+h2{font-size:1.55rem}
+h3{font-size:1.12rem}
+p{margin:.25em 0 .75em}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+button,select{font:inherit;padding:.45em}
+main{padding:1rem}
+.sheet{background:white;margin:0 auto 1.1rem;max-width:186mm;min-height:258mm;padding:9mm;border:1px solid #b0afa6;position:relative;overflow-wrap:anywhere}
+.sheet img{display:block;max-width:100%;width:auto;height:auto;margin:0 0 4mm;object-fit:contain}
+.sheet .cover{width:100%;max-height:90mm;object-fit:cover;object-position:center 28%}
+.tag{color:#476045;text-transform:uppercase;letter-spacing:.09em;font-size:.78em;font-weight:700}
+blockquote{font:1.12em/1.4 Georgia,serif;border-left:2px solid #758361;padding-left:4mm;margin:3mm 0}
+.verse{font-weight:700}
+.lines{height:10mm;border-bottom:1px solid #999}
+.draw{height:44mm;border:1px solid #999;margin-block:5mm}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.card{border:1px dashed #777;padding:4mm;min-height:63mm;break-inside:avoid}
+.cards .card{height:72mm}
+.card img{max-height:27mm;width:100%;object-fit:cover;object-position:center 30%;margin-bottom:2mm}
+.card p{margin-bottom:2mm}
+.puzzle{font:1.3em/1.45 ui-monospace,monospace;letter-spacing:.2em}
+body[data-ink=saving] .cover{max-height:30mm;object-fit:contain;width:auto}
+body[data-ink=saving] img:not(.lineart),body[data-ink=mono] img{filter:grayscale(1)}
+body[data-ink=mono] :is(.tag,blockquote),body[data-ink=saving] :is(.tag,blockquote){color:#171717}
+body[data-ink=saving] .card img{max-height:15mm}
+.booklet{page:booklet;max-width:297mm;min-height:0;display:grid;grid-template-columns:1fr 1fr;padding:0}
+.booklet .panel{padding:12mm;min-height:145mm;border:1px dashed #958d7d}
+@media(max-width:520px){.sheet{padding:1rem;min-height:0}.card{padding:.5rem}.booklet .panel{padding:.7rem}}
+@media print{
+  body{background:white;color:#171717;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .no-print{display:none}
+  main{padding:0}
+  .sheet{margin:0;padding:0;max-width:none;min-height:0;border:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+  .booklet{padding:0;height:209mm;width:297mm}
+  .booklet .panel{padding:15mm 12mm}
+  .cover{max-height:82mm}
+}
