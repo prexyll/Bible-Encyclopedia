@@ -1,6 +1,22 @@
-# v240 stabilization: hidden faults, slow devices and slow internet - review (2026-12-27)
+# v240 stabilization: hidden faults, slow devices and slow internet - released (2026-12-27)
 
-**Waiting for the owner's approval. Not merged.** Branch `claude/stabilize-v240`, built from main `128e97a`.
+**Released as v240.** The owner approved commit `f589232` (branch `claude/stabilize-v240`, built from `128e97a`);
+`main` was fast-forwarded to it, so the published app is exactly the tested commit.
+
+Release record:
+- Tests on `f589232`: Linux Full 52/52, Low-End 2/2, Stress 1/1, Quick 5/5, Targeted updates 3/4 (issue #17, a test
+  step). Windows, two runs in a row: Full 52/52, Targeted 4/4, Quick 5/5, Low-End 2/2, Stress 1/1.
+- GitHub Pages deployment succeeded; all 572 app files on the live site are byte-identical to `f589232`.
+- A real v239 installed app and browser tab, set up from the live site before publishing, updated by themselves (4 s and
+  5 s, the two approved messages, nothing clicked). Saved settings, church details, schedules, the presentation
+  background and a media file were unchanged; 292 hymns and 20 Gospel Tracts before and after.
+- With no network at all the updated app opened 26 pages with no error.
+- The Search, Timeline and Bible reader regression tests pass against the live site. The update-screen fix cannot be
+  forced on the live site; it is in the served code and its test passed on this commit.
+- Not checked: a real phone or old computer.
+
+Known issues left: #17 (correction on `claude/fix-takeover-test`, not included), #10 (chronology), #12 (hymn JSON),
+and the limits below.
 
 Task: fix the Search and Timeline page errors and join them with the v240 update fix; test slow computers, slow
 internet and quick navigation; make those permanent rules. Accept when: each fault has a test that fails without its
@@ -59,7 +75,7 @@ under 16 px; many buttons are smaller than 44 px (About 35 of 40, lesson page 39
 
 # Updating screen after a failed install - v240 review (2026-12-26)
 
-Branch `claude/fix-update-screen-race` (issue #14). For owner review; do not merge without approval.
+Branch `claude/fix-update-screen-race` (issue #14). Released in v240.
 - When an install failed while the app was asking whether another window was busy, "Updating Foundation of Truth" was
   still put up and stayed until the 20-second safety timer. The app now looks at the new version after that question,
   and shows nothing if the install has failed (`openUpdated` in `js/main.js`). Nothing else in updating changed.
