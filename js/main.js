@@ -1,7 +1,6 @@
 // Routes: #/home  #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
 const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: el => viewTeach(el), more: el => viewMore(el), search: viewSearch };
 const NAV = ['home', 'bible', 'time', 'study', 'teach', 'about'];
-// Which menu each page belongs to.
 const MENU = {
   home: ['home'], bible: ['bible', 'links', 'survey', 'gospel', 'reading'], time: ['time', 'prophecy', 'story', 'dispensations', 'end', 'map'],
   study: ['study', 'words', 'lines', 'trail', 'calendar', 'calendar-lessons', 'calendar-tools', 'bc-ad', 'bible-history', 'church-history', 'missionary-history', 'philippine-history'],
@@ -222,7 +221,6 @@ function route() {
         v.scrollTop = pageScroll.get(key);
     });
   }
-  // Older Study addresses for the reading calendar and the Gospel events belong to the Bible menu.
   const page = name === 'study' && (parts[1] === 'reading' || parts[1] === 'gospel') ? parts[1] : name;
   const on = Object.keys(MENU).find(k => MENU[k].includes(page));
   $$('#nav a').forEach(a => a.dataset.to === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -266,6 +264,8 @@ const afterFirstPage = () => {
   loadFOTFonts();
   // Install and offline use: status, the download after installing and safe updates (js/offline.js).
   if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
+  // The menu files too: none is then asked for while a new version is taking over.
+  loadLater(['menus']).then(() => loadStyle('menus'), () => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
 };
