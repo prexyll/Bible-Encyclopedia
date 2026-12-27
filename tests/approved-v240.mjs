@@ -3,6 +3,10 @@
 import assert from 'node:assert/strict';
 const CHANGES = {
   'js/bible.js': [
+    // The same fault in the Bible reader's Compare, Plus and translation buttons (found while fixing #15).
+    ["\n  viewBible.stop?.(); // one chapter at a time: an earlier redraw still loading must never write into this one", ''],
+    ["let live = true; viewBible.stop = () => { live = false; };", "let live = true;"],
+    ["return () => viewBible.stop(); // leaving stops the redraw running now, which a button may have started", "return () => { live = false; };"],
     ["\n  viewSearch.stop?.(); // one search at a time: an older one must never write into this page", ''],
     ["SR.range = e.target.dataset.r; viewSearch(el, [q]); }", "SR.range = e.target.dataset.r; viewSearch.stop?.(); viewSearch(el, [q]); }"],
     ["return () => viewSearch.stop(); // leaving stops the search running now, which a range button may have started", "return () => { live = false; };"],

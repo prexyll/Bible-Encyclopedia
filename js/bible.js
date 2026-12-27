@@ -1,5 +1,6 @@
 // Bible reader, word search, and the animated cross-reference maps.
 function viewBible(el, [b, c, v]) {
+  viewBible.stop?.(); // one chapter at a time: an earlier redraw still loading must never write into this one
   const last = store.get('be-last', { b: 43, c: 3 });
   b = Math.min(66, Math.max(1, +b || last.b)); const counts = BIBLE_BOOKS[b - 1].counts;
   c = Math.min(counts.length, Math.max(1, +c || (b === last.b ? last.c : 1))); v = +v || 0;
@@ -19,7 +20,7 @@ function viewBible(el, [b, c, v]) {
   $('#cmp').onclick = () => { store.set('be-compare', !cmp); viewBible(el, [b, c, v]); };
   $$('[data-ed]', el).forEach(x => x.onclick = () => { store.set('be-ed', x.dataset.ed); store.set('be-plus', false); store.set('be-compare', false); viewBible(el, [b, c, v]); });
   if (chosen) $('#use-top').onclick = () => { store.set('be-ed', ''); store.set('be-plus', false); viewBible(el, [b, c, v]); };
-  let live = true;
+  let live = true; viewBible.stop = () => { live = false; };
   Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
     if (!live) return; const n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
     $('#text').innerHTML = (cmp ? `<div class="vrow chead">${eds.map(e => `<b>${EDITIONS[e]}</b>`).join('')}</div>` : '') + Array.from({ length: n }, (_, i) => {
@@ -29,7 +30,7 @@ function viewBible(el, [b, c, v]) {
     }).join('');
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
   }, () => { if (live) $('#text').innerHTML = '<p>This book could not be loaded. Check that the data folder is beside index.html.</p>'; });
-  return () => { live = false; };
+  return () => viewBible.stop(); // leaving stops the redraw running now, which a button may have started
 }
 
 // ---------- Search everything ----------
