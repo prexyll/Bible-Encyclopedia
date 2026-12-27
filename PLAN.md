@@ -1,45 +1,56 @@
-# v242 front page - on review branch `claude/front-page`, not merged (2026-12-27)
+# v242 front page - released (2026-12-27)
 
-Owner approved the Discovery Dashboard design, then asked for a new welcome picture: no cross, the open Bible as its
-centre, with the oil lamp and lighted path (Psalm 119:105). **Waiting for the owner's final approval. Do not merge or
-publish before it.**
+Live at https://prexyll.github.io/Bible-Encyclopedia/ from commit `9d827f3`, the exact tested candidate. **Front-page
+development is stopped.** The owner approved the Discovery Dashboard design, then asked for a welcome picture with no
+cross and the open Bible as its centre, with the oil lamp and lighted path (Psalm 119:105).
 
-Done:
-- Home is the first menu button and the page shown when the app is opened without a page. Links to other pages work as
-  before; an update keeps the reader's page (a reader on the Timeline during the update from v241 stays there).
-- Welcome picture, three questions, Timeline card, four groups, "Continue where you stopped". English, Tagalog, Cebuano.
-  Children and Youth Ministry is not shown. The Timeline itself is unchanged. The old v241 welcome screen is removed.
-- `js/home.js` loads apart from the first page. Pictures are drawn on the device by the app's own code (no picture
-  files), one at a time as they come near the screen, and each only once while the app is open.
+- Home is the first menu button and the page shown when the app is opened without a page. Welcome picture, three
+  questions, Timeline card, four groups, "Continue where you stopped", in English, Tagalog and Cebuano.
+- Children and Youth Ministry is not shown. The Timeline is unchanged. The v241 welcome screen is removed.
+- `js/home.js` loads apart from the first page; pictures are drawn on the device. The first page is 340 KB of 340 KB,
+  with only a few bytes to spare: anything more must load later.
+- The smaller cross icons (top bar, some cards) stay as they are. The owner will have the general artwork reviewed and
+  upgraded as a separate task after Children and Youth Ministry is completed.
 
-Measured start-up with no page named, v241 against the front page (seconds until title, text and buttons can be used;
-medians of 7 on one Linux computer, processor and connection slowed by imitation; not a real phone):
+## Release decision and the Windows time-out
 
-| | new reader | returning reader |
+- Windows run 52103146714 on `9d827f3`: Quick 5/5, Targeted `updates` 4/4, Low-End 2/2, Stress 1/1, Full 56/57.
+- The one failure was a **time-out, not a failed check**: the runner stops a test at 900 s, and `update-browser` was
+  stopped there while running beside other tests. It had passed alone, in the same job, in 799 s.
+- The same nearness to the limit was in released v241 (871 s of 900 s in its Windows Full Regression). v242 adds v241 to
+  the old releases the test updates from, which made it longer.
+- Run again alone: passed on Windows in 737.5 s (run 52108874149) and on Linux in 392 s. Updates themselves were not
+  slower than in a run of the v240 code on the same computer (about 5 s each against 6 s).
+- Decision (owner's condition, 2026-12-27): no application defect, so v242 was released without repeating Full Regression.
+- Afterwards, on review branch `claude/split-update-test`: the update tests run alone, with the older releases in a test
+  of their own. The time limit and the checks are unchanged.
+
+## Live check after publishing
+
+A device that had the live v241 with saved settings, schedules, church details and media: the installed app and a browser
+tab each updated by themselves in 5 s, showing only the two update messages. 15 saved settings (tab: 9) and the media
+file unchanged; 292 hymns, 20 tracts and the Timeline the same; Home first; "Continue where you stopped" opens the chapter
+read, also after closing the app. With no network: 27 pages open, front page and Continue work, data unchanged. A first
+visit on a phone-sized screen shows the front page. No page errors.
+
+Measured start-up with no page named, v241 against v242 (seconds until title, text and buttons can be used; new /
+returning reader; medians of 7 on one Linux computer, slowing imitated, not a real phone):
+
+| | v241 | v242 |
 |---|---|---|
-| Normal | 0.10 / 0.10 | 0.13 / 0.09 |
-| Processor 6x slower | 0.43 / 0.47 | 0.76 / 0.45 |
-| Slow internet | 3.7 / 3.6 | 3.5 / 3.6 |
-| Very slow internet | 11.4 / 11.1 | 10.5 / 11.1 |
-| Very slow and 6x slower (returning: 3 runs) | 11.4 / 11.2 | 10.9 / 11.2 |
+| Normal | 0.10 / 0.13 | 0.10 / 0.09 |
+| Processor 6x slower | 0.43 / 0.76 | 0.47 / 0.45 |
+| Slow internet | 3.7 / 3.5 | 3.6 / 3.6 |
+| Very slow internet | 11.4 / 10.5 | 11.1 / 11.1 |
 
-The main picture appears 0.05-0.1 s after the words. A first visit downloads 15 KB more on a slow connection before the
-picture shows, and about 62 KB more in all (the module and the two heading fonts, which offline use saves anyway).
-First page: 340 KB of 340 KB, only a few bytes to spare: anything more must load later.
+The owner accepted differences of up to 0.6 s. Still not checked: a real phone, an old computer, and the owner's reading
+of the Tagalog and Cebuano words on the new page.
 
-Tests on the final code, Linux: Full 57/57 (automatic updates from v236, v238, v239, v240 and v241 and offline use
-included), Low-End 2/2, Stress 1/1.
+# Children and Youth Ministry - being prepared by Codex (2026-12-27)
 
-Changed tests: `tests/first-use-browser.mjs` (front page replaces the welcome), `tests/mobile-compat.mjs` (checks that
-Home is first, then leaves that one button out of the comparison with the approved release). New:
-`tests/home-browser.mjs`. Not yet checked: Windows, a real phone, an old computer. Tagalog and Cebuano wording of the
-new page needs the owner's reading.
-
-# Next: Children and Youth Ministry - to be planned with the owner (2026-12-27)
-
-The owner stopped the current development work after v241. The next, and final, major content expansion will be
-**Children and Youth Ministry**, planned separately. Nothing of it is designed or started. When it is planned: the first
-page is 339 KB of its 340 KB limit, so all of it must load later (SPEED.md).
+The next, and final, major content expansion. Codex is preparing it (curriculum research, artwork, printables, games,
+quizzes, prototypes) on its own `codex/children-youth-...` branches. Claude does not duplicate or interfere with that
+work. All of it must load later: the first page is at its limit (SPEED.md).
 
 # v241 usability and consistency - released (2026-12-27)
 
