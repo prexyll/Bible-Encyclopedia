@@ -3,6 +3,9 @@
 
 // Speed measurements: never run beside another test, or their timings mean nothing.
 export const SPEED = ['performance', 'teaching-performance'];
+// Run one at a time: the speed measurements, and the update tests, which are so long that running beside others took
+// them past the runner's time limit (Windows, 2026-12-27).
+export const ALONE = [...SPEED, 'update-browser', 'update-history-browser'];
 
 // A change here can affect any page, so it runs the Full Regression.
 export const EVERYTHING = [
@@ -76,6 +79,11 @@ export const AREAS = {
     // js/offline.js, js/main.js and sw.js run everything (see above); this names the update tests for "targeted updates".
     files: [/^tools\/build-offline\.mjs$/],
     tests: ['offline-browser', 'update-browser'],
+  },
+  history: {
+    about: 'Updates from older releases (also part of Full Regression)',
+    files: [],
+    tests: ['update-history-browser'],
   },
   teaching: {
     about: 'Teaching Mode',

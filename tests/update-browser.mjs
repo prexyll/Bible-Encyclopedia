@@ -13,6 +13,11 @@ const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
 const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1' };
+// Two tests share this file, so that neither is near the runner's time limit:
+//   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
+//   update-history-browser  readers who stayed away: every older release, and the installed app from v238
+const HISTORY = process.env.FOT_UPDATE === 'history';
+const PREVIOUS = Object.keys(RELEASED).at(-1), INSTALLED = HISTORY ? 'v238' : PREVIOUS;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-update-'));
 fs.mkdirSync(output, { recursive: true });
 const ITEMS = ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'tools/build-offline.mjs'];
@@ -180,7 +185,7 @@ async function installedApp(profile, dir) {
 
 try {
   // ---------- 1. A release already on the device, opened in a browser tab after the new one is published ----------
-  for (const [name, commit] of Object.entries(RELEASED)) {
+  for (const [name, commit] of Object.entries(RELEASED).filter(([n]) => (n !== PREVIOUS) === HISTORY)) {
     step(`browser tab with ${name} saved`);
     net.dir = copyOf(commit);
     let ctx = await launch('tab-' + name), page = await open(ctx);
@@ -203,8 +208,8 @@ try {
   }
 
   // ---------- 2. The same for the installed app, with the whole offline library saved ----------
-  step('installed app with v238 and its offline library saved');
-  const launchApp = await installedApp('app', copyOf(RELEASED.v238));
+  step(`installed app with ${INSTALLED} and its offline library saved`);
+  const launchApp = await installedApp('app', copyOf(RELEASED[INSTALLED]));
   let { ctx, app } = await launchApp();
   await until('offline ready', () => app.evaluate(() => FOTOffline.state.phase === 'ready'), 180000);
   const kept = await save(app);
@@ -213,13 +218,15 @@ try {
   let start = Date.now();
   ({ ctx, app } = await launchApp());
   await onVersion(app, N, 60000);
-  results['installed app v238 seconds'] = +((Date.now() - start) / 1000).toFixed(1);
+  results[`installed app ${INSTALLED} seconds`] = +((Date.now() - start) / 1000).toFixed(1);
   await until('offline ready again', () => app.evaluate(() => FOTOffline.state.phase === 'ready'), 120000);
   await stillSaved(app, kept);
   assert.equal(await app.evaluate(() => matchMedia('(display-mode: standalone)').matches), true);
 
-  // ---------- 3. From this version on: every later release is fetched as the app opens ----------
   await ctx.close();
+  if (!HISTORY) { // The rest is about the release being made; it is not run a second time for the older releases.
+
+  // ---------- 3. From this version on: every later release is fetched as the app opens ----------
   // Opened the way a person opens it; nothing is touched.
   async function openNewest(open_, from, to, label) {
     net.dir = release[to];
@@ -527,10 +534,13 @@ try {
     await onVersion(page, N + 1, 20000);
   });
 
+  } // !HISTORY
+
   assert.deepEqual(errors, [], 'Page errors');
   fs.writeFileSync(path.join(output, 'update-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results));
-  console.log('PASS v236, v238 and v239 update by themselves; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music never interrupted');
+  console.log(HISTORY ? 'PASS every older release, and the installed app from v238, update by themselves; saved data kept'
+    : `PASS ${PREVIOUS} updates by itself; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music are not interrupted`);
 } finally {
   server.closeAllConnections(); server.close();
   fs.rmSync(work, { recursive: true, force: true });

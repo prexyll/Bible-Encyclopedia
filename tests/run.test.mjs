@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AREAS, SPEED} from './test-areas.mjs';
+import {ALONE, AREAS, SPEED} from './test-areas.mjs';
 import fs from 'node:fs';
 import {browserTests, select, versionOnly, levelTests, LEVELS, QUICK} from './run.mjs';
 
@@ -12,7 +12,7 @@ test('every browser test belongs to a feature, so a Targeted Check cannot forget
 });
 
 test('no list names a test that does not exist', () => {
-  for (const name of [...Object.values(AREAS).flatMap(a => a.tests), ...QUICK, ...SPEED]) assert.ok(every.includes(name), name);
+  for (const name of [...Object.values(AREAS).flatMap(a => a.tests), ...QUICK, ...ALONE]) assert.ok(every.includes(name), name);
 });
 
 test('a change selects its own feature', () => {

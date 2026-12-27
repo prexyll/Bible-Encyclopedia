@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {AREAS, EVERYTHING, NO_BROWSER, SPEED} from './test-areas.mjs';
+import {ALONE, AREAS, EVERYTHING, NO_BROWSER, SPEED} from './test-areas.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'work', 'test-results');
@@ -140,7 +140,7 @@ async function pool(jobs, lanes, report) {
 
 /** Seconds each test took last time, so the long ones start first. */
 const lastTimes = () => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'times.json'), 'utf8')); } catch { return {}; } };
-const LONG = ['update-browser', 'timeline-end-wide-browser', 'parallel-events-browser', 'offline-browser', 'timeline-end-narrow-browser', 'projector-text-browser', 'timeline-end-taps-browser'];
+const LONG = ['timeline-end-wide-browser', 'parallel-events-browser', 'offline-browser', 'timeline-end-narrow-browser', 'projector-text-browser', 'timeline-end-taps-browser'];
 
 async function main(argv) {
   const flag = name => { const i = argv.indexOf(name); if (i < 0) return null; const [, value] = argv.splice(i, 2); return value; };
@@ -176,7 +176,7 @@ async function main(argv) {
   } else throw Error(`unknown level "${level}": use quick, targeted, full, lowend, stress or only`);
 
   const times = lastTimes(), cost = n => times[n] ?? (LONG.includes(n) ? 1000 - LONG.indexOf(n) : 0);
-  const together = browser.filter(n => !SPEED.includes(n)).sort((a, b) => cost(b) - cost(a)), alone = browser.filter(n => SPEED.includes(n));
+  const together = browser.filter(n => !ALONE.includes(n)).sort((a, b) => cost(b) - cost(a)), alone = browser.filter(n => ALONE.includes(n));
   console.log(`${title}: ${units ? 'unit and database tests, ' : ''}${together.length} browser tests ${lanes} at a time${alone.length ? `, then ${alone.join(' and ')} alone` : ''}`);
   if (list) { console.log([...together, ...alone].join('\n') || '(no browser tests)'); return 0; }
 
