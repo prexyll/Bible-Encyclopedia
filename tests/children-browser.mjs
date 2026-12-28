@@ -93,7 +93,7 @@ try {
       const link = page.locator(`#view a[href="#/teach/children/${age}/${id}"]`);
       await link.waitFor();
       assert.equal(await page.locator('#view .section-link').count(), written.filter(f => f.startsWith(`${age}-`) && f.endsWith('.en.js')).length + 1, 'exactly the written lessons open, and the activities');
-      assert.equal(await page.locator('#view .section-panel h2').count(), 2, 'Foundations and the Old Testament');
+      assert.equal(await page.locator('#view .section-panel h2').count(), 3, 'Foundations, the Old Testament, and Jesus and His Church');
       await link.click();
       await page.locator('#view [data-quiz]').first().waitFor();
       await page.waitForFunction(() => [...document.querySelectorAll('#view [data-verse]')].every(d => d.querySelector('.vs')));
