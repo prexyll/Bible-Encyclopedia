@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="704" viewBox="0 0 560 704">
+  <defs>
+    <linearGradient id="clay" x1="0" y1=".25" x2="1" y2=".85"><stop stop-color="#e2a97a"/><stop offset=".35" stop-color="#bd8256"/><stop offset=".78" stop-color="#9e603e"/><stop offset="1" stop-color="#684434"/></linearGradient>
+    <linearGradient id="neck" x1="0" x2="1"><stop stop-color="#d7a071"/><stop offset="1" stop-color="#8a563a"/></linearGradient>
+    <pattern id="pores" width="33" height="31" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r=".9" fill="#794c36"/><circle cx="24" cy="14" r="1.1" fill="#f1ba7d"/><path d="m9 22 10 1m5 5 3-1" stroke="#ae754e" stroke-width="1" fill="none"/></pattern>
+    <clipPath id="pot"><path d="M213 167 205 247q-81 36-99 153-14 104 44 189 42 69 131 69 88 0 130-69 54-84 42-189-14-111-98-153l-8-80z"/></clipPath>
+  </defs>
+  <g stroke="#704832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M337 237q94-81 144-11 37 58-39 154l-29-24q54-69 34-107-29-39-92 26z" fill="url(#neck)"/>
+    <path d="M213 167 205 247q-81 36-99 153-14 104 44 189 42 69 131 69 88 0 130-69 54-84 42-189-14-111-98-153l-8-80z" fill="url(#clay)"/>
+    <g clip-path="url(#pot)">
+      <path d="M113 327q131 81 326 16m-332 33q138 73 343 13M115 526q148 65 334 9m-316 31q143 59 297 12" fill="none" stroke="#7f563e" stroke-width="6" opacity=".56"/>
+      <path d="M125 312q139 83 307 19m-322 51q149 71 342 13" fill="none" stroke="#e5ae79" stroke-width="4" opacity=".57"/>
+      <path d="M92 160h369v507H92z" fill="url(#pores)" stroke="none" opacity=".62"/>
+      <path d="M149 392q-26 110 60 199m-48-217q10-33 40-53m166 175q24-28 33-63" fill="none" stroke="#f0bc88" stroke-width="5" opacity=".34"/>
+    </g>
+    <path d="M201 243q82 34 158 1m-153-32q70 23 147 2" fill="none" stroke="#9a6647" stroke-width="5"/>
+    <path d="M200 159q-1-20 80-27 81 7 79 27l-4 30q-76 25-150 1z" fill="url(#neck)"/>
+    <ellipse cx="280" cy="154" rx="79" ry="27" fill="#7d5038"/><ellipse cx="280" cy="154" rx="61" ry="15" fill="#493629"/>
+    <path d="M208 163q76 34 144-4" fill="none" stroke="#edb688" stroke-width="3"/>
+  </g>
+</svg>
