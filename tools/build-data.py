@@ -41,6 +41,8 @@ def write(path, text):
 # ---------- Bible text ----------
 # Typing errors in the source database, checked against other public-domain KJV copies (owner, 2026-12-28).
 CORRECTIONS = {("KJV", 51, 3, v): lambda t: t.replace("what soever", "whatsoever") for v in (17, 23)}
+# The source database has the words of Cebuano John 6:9 run together; only the spaces are added (2026-12-28).
+CORRECTIONS[("BUGNA", 43, 6, 9)] = lambda t: t.replace("Mayusadinhikabatangalalakenga", "May usa dinhi ka bata nga lalake nga")
 for ed in ("KJV", "ADB", "BUGNA"):
     for book in meta["books"]:
         chapters = [[""] * n for n in book["counts"]]
