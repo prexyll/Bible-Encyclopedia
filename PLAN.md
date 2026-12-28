@@ -1,3 +1,11 @@
+# v245 Teach icon spacing - approved for publishing (owner, 2026-12-28)
+
+Styling only: the Teach words sit 14px after a 32px icon column, all from one line; Study group headings use the same.
+`tests/menu-layout-browser.mjs` checks it.
+
+**Next (owner, 2026-12-28):** resume Children and Youth Ministry, text first; drawings and animations are added later.
+It goes under Teach as the fourth entry.
+
 # v244 navigation correction - approved for publishing (owner, 2026-12-28)
 
 No "Pages" button, so the header is the same on all six menus; Prophecy beside "Bible story" on the Timeline; Bible map
