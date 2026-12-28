@@ -92,8 +92,8 @@ of the Tagalog and Cebuano words on the new page.
 Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
-- Level 2 (Old Testament): T01–T10 written in English for three ages (draft, batch doctrinal review pending). Next: Tagalog
-  and Cebuano drafts, and T11 onward, in batches.
+- Level 2 (Old Testament): T01–T15 written in English for three ages (draft; T06–T10 direction approved with
+  corrections, applied; T11–T15 not reviewed). Next: Tagalog and Cebuano drafts, and T16 onward, in batches.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
@@ -104,7 +104,8 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - Pictures (owner, 2026-12-28): assets and layered scene compositions live only in the SQLite master; a static
   compositor (`tools/fot_art.py`) and a separate optional picture download are built (GRAPHICS.md). None yet. Codex's samples are
   on `codex/ministry-graphics-style-review`, not merged.
-- Before release: owner's doctrinal review, native-speaker translation review, SQLite check on the owner's master,
+- Before release (owner, 2026-12-28): Scripture and doctrine review; native-speaker Tagalog and Cebuano review; SQLite
+  export and verification including the latest lessons, on the owner's master; final offline and update tests;
   `node tests/run.mjs lowend` and `stress`.
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
 - SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
