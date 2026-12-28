@@ -22,7 +22,12 @@ ROOT = HERE.parent
 SOURCES = ROOT / 'content-review' / 'children-youth'
 SQL_49 = HERE / 'fot_children_v49.sql'
 ART_49 = HERE / 'fot_art_v49.sql'  # written by hand: the art registry's rows
-LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql')  # the v50 step (fot_updates.STEPS[50]): art map only
+# The art-map steps after v49: fot_updates.STEPS[50] and STEPS[51] (tests/test_fot_integration.py keeps them equal).
+LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql',
+             'fot_art_batch02.sql', 'fot_art_batch03_svg.sql', 'fot_art_batch03_vectors.sql', 'fot_art_batch03_scenes.sql',
+             'fot_art_batch04_diagrams.sql', 'fot_art_batch05_classroom.sql', 'fot_art_batch06_layers.sql', 'fot_art_batch06_scenes.sql',
+             'fot_art_batch07_reuse.sql', 'fot_art_batch08_nile.sql', 'fot_art_batch09_samaria.sql', 'fot_art_batch10_classroom.sql',
+             'fot_art_v51.sql')
 APPROVED = frozenset()  # (lesson, age, language) the owner has approved
 LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));

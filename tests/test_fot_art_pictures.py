@@ -28,8 +28,8 @@ def shown(files):
 
 
 class Pictures(unittest.TestCase):
-    def test_the_build_applies_the_whole_v50_step(self):
-        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50])
+    def test_the_build_applies_the_whole_v50_and_v51_steps(self):
+        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50] + fot_updates.STEPS[51])
 
     def test_the_approved_pictures_are_in_the_app_files(self):
         pictures = shown(children.build())

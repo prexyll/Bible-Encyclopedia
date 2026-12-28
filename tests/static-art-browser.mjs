@@ -4,8 +4,9 @@ import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import {chromium, launchOptions} from './browser-support.mjs'; // PLAYWRIGHT_MODULE, BROWSER_CHANNEL and the page-error guard, as every browser test
-const root=process.cwd(),out=path.join(root,'docs/children-youth-ministry/graphics-review/reusable-static/evidence');
+import {chromium, launchOptions, output} from './browser-support.mjs'; // PLAYWRIGHT_MODULE, BROWSER_CHANNEL and the page-error guard, as every browser test
+// Screenshots are test output; the committed review evidence is never rewritten by a test run.
+const root=process.cwd(),out=path.join(output,'static-art');
 await fs.mkdir(out,{recursive:true});
 const hits=new Map(),errors=[],external=[];
 const server=http.createServer(async(req,res)=>{

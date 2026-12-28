@@ -36,6 +36,8 @@ def registry(db):
     for ident,asset in assets.items():
         if not asset.get('profiles'):
             continue
+        missing=[k for k in ('size','lighting','expression','profiles','attachments') if k not in asset]
+        require(not missing,ident+': incomplete art record, missing '+', '.join(missing))
         owner=asset.get('of',ident);key=asset.get('poseKey','default');size=asset['size']
         pose={k:copy.deepcopy(asset[k]) for k in ('size','lighting','expression','profiles','attachments')}
         pose['anchor']=[a/b for a,b in zip(asset.get('anchor',[0,0]),size)]

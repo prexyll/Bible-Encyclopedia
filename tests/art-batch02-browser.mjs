@@ -4,13 +4,13 @@ import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import {createRequire} from 'node:module';
-const {chromium}=createRequire(import.meta.url)('playwright');
-const root=process.cwd(),folder='docs/children-youth-ministry/graphics-review/batch-02',out=path.join(root,folder,'evidence');
+import {chromium, launchOptions, output} from './browser-support.mjs';
+const root=process.cwd(),folder='docs/children-youth-ministry/graphics-review/batch-02',out=path.join(output,'art-batch02'); // test output, not the committed review evidence
+await fs.mkdir(out,{recursive:true});
 const requests=new Map();
 const server=http.createServer(async(req,res)=>{try{const file=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));if(!file.startsWith(root+path.sep))throw Error('outside');const raw=await fs.readFile(file);requests.set(file,(requests.get(file)||0)+1);res.setHeader('Cache-Control','public,max-age=3600');res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.html')?'text/html':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/plain');res.end(raw);}catch{res.writeHead(404);res.end('Missing file');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const browser=await chromium.launch({headless:true,...(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{})});
+const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{...launchOptions,executablePath:'/usr/bin/chromium',headless:true}:launchOptions);
 try{
  const context=await browser.newContext(),page=await context.newPage(),errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.url());});
