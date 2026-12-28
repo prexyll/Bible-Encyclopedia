@@ -4,7 +4,7 @@ Status: sample direction for owner approval, not an approved replacement for GRA
 
 ## Art direction
 
-Warm, clear biblical storytelling. Use one coherent style across ages, with fewer supporting details in LE scenes and more context in BA/RT compositions. Avoid baby proportions, exaggerated comedy, glossy 3D rendering and visual spectacle. The concept sheet has more natural anatomy and richer environments; the SVG samples deliberately test a simpler vector treatment. The owner must choose the detail level before it becomes the production standard. Do not describe the two as identical styles.
+Warm, clear biblical storytelling. Use one coherent style across ages, with fewer supporting details in LE scenes and more context in BA/RT compositions. Avoid baby proportions, exaggerated comedy, glossy 3D rendering and visual spectacle. The concept sheet has more natural anatomy and richer environments; the SVG samples deliberately test a simpler vector treatment. The owner has selected a hybrid approach: richer storybook art for Bible stories, biblical scenes, lesson illustrations and classroom presentations; lightweight SVGs for games, quizzes, teaching objects, diagrams and interactive activities. This approves the division of media, not the sample artwork, Jesus’ appearance, palette, character masters or mass production. Do not describe the current samples as approved matching character sheets.
 
 - Ink `#382F29`; linen `#FFF8E9`; olive `#687449`; ochre `#D4A356`; clay `#B66C4B`; water `#6597A5`.
 - Secondary sand `#EBD8B6`, stone `#DCC4A0`, wood `#79563E`. Skin varies naturally by character, never by moral status.
@@ -12,6 +12,16 @@ Warm, clear biblical storytelling. Use one coherent style across ages, with fewe
 - Broad flat fills, one restrained shadow shape where needed. No raster texture, filters, blur, gradients or decorative particles in production SVG.
 - Faces: visible brows, small eyes, recognizable nose and mouth; calm, engaged expressions. Adults about 6.5 heads tall; children about 4.5–5.5, adjusted by age. Never stretch a character to fit a slot.
 - Allow 8% clear space around scene focal subjects. Keep meaningful objects distinct at 320 px scene width. Use body posture and outline as well as color to convey meaning.
+
+## Hybrid consistency and formats
+
+Both treatments must use one approved character identity: the same face landmarks, hair length and shape, skin tones, apparent age, clothing cut and layers, garment colors, body proportions and height relationships. Simplify surface detail for SVG; do not change anatomy, shorten limbs, enlarge heads or invent a different costume. Use one palette with identical base color values; storybook shading may add controlled lighter/darker values without changing identity. Every character approval sheet must place the storybook and SVG versions side by side in the same pose and scale. Check silhouette, face, clothing and color matches before approving either for production.
+
+The current storybook concept and SVG candidates are initial references, not a validated matching pair. Their facial detail, proportions and clothing folds still need harmonization against a shared approved master. Retain these samples for independent owner review rather than silently treating the hybrid decision as appearance approval.
+
+Richer storybook images may use separately stored compressed WebP with an offline-compatible fallback chosen and tested with Claude; retain editable/high-resolution masters outside runtime downloads. Final image dimensions, compression and per-scene raster budgets require measurement and owner review. The existing 30 KB SVG/100 KB lesson proposals are not evidence that storybook images meet those budgets. No raster production exports are added in this update. The concept PNG remains review-only. This supplements GRAPHICS.md’s earlier SVG-only proposal for the owner-selected hybrid direction; it does not modify loaders or pack systems.
+
+All art remains wordless and shared across English, Tagalog and Cebuano, using the same permanent scene/character IDs and language data for captions and alt text. Download artwork separately and only as needed or through an explicitly selected optional art pack. Never add either treatment, its thumbnails or character masters to the initial startup payload or standard FOT offline download.
 
 ## People and biblical accuracy
 
@@ -39,7 +49,7 @@ The authoritative registry remains `content-review/children-youth/art.json`. Thi
 
 Files follow GRAPHICS.md: `ministry/art/characters/CHR-*.svg`, `backgrounds/BG-*.svg`, `shared/<name>.svg`, `scenes/SCN-*.svg`. Background names and shared slugs in `sample-catalog.json` are proposed identifiers pending registration. No invented lesson scene IDs are assigned by the coverage plan. Revisions retain identity; materially different teaching scenes get a new registered scene ID.
 
-Every SVG is standalone with a viewBox and no script, event handler, external resource, embedded bitmap, font or visible text. Each character has a 280 × 540 master, each scene/background/object a 960 × 600 canvas. Compose masters by copying vector groups into the scene at build time, never external SVG `<use>` or runtime fetch. `build-samples.py` is a reproducible review authoring helper, not an application engine or required runtime tool.
+Every production SVG is standalone with a viewBox and no script, event handler, external resource, embedded bitmap, font or visible text. Each character has a 280 × 540 master, each scene/background/object a 960 × 600 canvas. Compose masters by copying vector groups into the scene at build time, never external SVG `<use>` or runtime fetch. `build-samples.py` is a reproducible review authoring helper, not an application engine or required runtime tool.
 
 `sample-catalog.json` records paths relative to `ministry/art/`, uncompressed byte sizes, status and draft alt text. It is a review artifact, not a second runtime registry. After owner approval, coordinate a single authoritative registry update and generated export through Claude's pipeline; do not edit lesson files to name images. Until then, no approved lesson is represented as illustrated in the app.
 
@@ -63,7 +73,7 @@ Keep the linen plate behind scene artwork in all five themes; do not recolor fac
 2. Look up existing IDs and reusable masters; reserve only missing identifiers in the authoritative registry through the agreed workflow.
 3. Compose one clear teaching moment. Copy exact character identity colors, face structure and clothing; adjust the pose rather than inventing a new identity. Use the same background only where the setting fits.
 4. Use the generated concept sheet only as art-direction reference. Do not trace it automatically, embed it into an SVG, or treat raster export as editable vector production. Author clean paths/shapes and compare the result visually to approved examples.
-5. Export standalone SVG, check for references/scripts/text, measure bytes, add localized alt drafts and an imagined-detail note outside the picture.
+5. Export the format appropriate to the approved use: compressed storybook image for lesson/story/presentation scenes or standalone SVG for activities/objects/diagrams. Check side-by-side character consistency, external dependencies and visible text; measure actual bytes, add localized alt drafts and an imagined-detail note outside the picture.
 6. Render locally and inspect at the required sizes, themes and print treatment. Review anatomy, hands, emotion, passage accuracy and reading order manually. Run the project's required checks through `tests/run.mjs`; record failures and unverified checks honestly.
 7. Submit a small review batch. Only after owner approval update the registry/export and optional pack with Claude; never merge or publish without approval.
 

@@ -3,7 +3,7 @@
 Branch `codex/ministry-graphics-style-review`, based on Claude review commit `96acf8575533d489060b4bbba180338ea7b84c46`.
 The owner now authorizes graphics samples while Claude continues text and systems. This supersedes the earlier sequential staging for this task only. Curriculum approval is not inferred from this authorization.
 
-Codex holds only `ministry/art/`, `docs/children-youth-ministry/graphics-review/`, and this graphics status note. No lesson, course/art source registry, engine, migration, navigation, startup, service-worker or offline-manifest edits. `GRAPHICS.md` stays unchanged; the proposed supplementary standards are in `graphics-review/VISUAL-STANDARDS.md` for later adoption. Mass production, merge and publication await owner approval.
+Codex holds only `ministry/art/`, `docs/children-youth-ministry/graphics-review/`, and this graphics status note. No lesson, course/art source registry, engine, migration, navigation, startup, service-worker or offline-manifest edits. `GRAPHICS.md` stays unchanged; the proposed supplementary standards are in `graphics-review/VISUAL-STANDARDS.md` for later adoption. The owner selected hybrid storybook/SVG graphics and authorized pushing this review branch and samples to GitHub. Actual artwork, matching identities, Jesus’ appearance, palette and visual standards remain pending independent approval. Mass production, merge and site publication await owner approval.
 
 # v245 Teach icon spacing - approved for publishing (owner, 2026-12-28)
 

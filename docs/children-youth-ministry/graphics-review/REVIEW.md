@@ -1,6 +1,6 @@
 # Graphics sample delivery and acceptance record
 
-Status: ready for owner style review, not release approval. No mass production, merge, push, PR or publication performed.
+Status: ready for owner style review, not release approval. The owner has selected the hybrid direction and explicitly authorized pushing this review branch and its sample images to GitHub. Artwork, Jesus’ appearance, palette, matching character identities and visual standards remain pending independent review. No mass production, merge, PR, deployment or site publication is authorized.
 
 Branch: `codex/ministry-graphics-style-review`. Base: `96acf8575533d489060b4bbba180338ea7b84c46`, the latest `claude/cool-curie-kzy8jy` head when checked before and after authoring. The final delivery commit is recorded in `/workspace/fot-graphics-delivery.json` and can also be read with `git rev-parse HEAD` on this branch.
 
@@ -10,7 +10,7 @@ Read current AGENTS.md, PLAN.md, QUALITY-STANDARDS.md, SPEED.md, TESTING.md, min
 
 The practical goal is a reviewable art direction and reusable wordless sample collection, preserving permanent IDs and keeping every new image outside the application startup and standard offline download. The owner's current request authorizes simultaneous graphics samples, overriding the older sequential staging for this task. It does not authorize broad curriculum or runtime changes.
 
-Changed files: the graphics-only note in PLAN.md; this review directory (concept image, guide, coverage plan, sample catalog, authoring/render helpers, local gallery and evidence); and ten SVGs under `ministry/art/`. Complete file list: `git show --stat HEAD`. No lesson, course, art source registry, game engine, navigation, database migration or runtime loader was changed. GRAPHICS.md itself stays unchanged to avoid a shared-file collision; the supplementary guide is proposed for later adoption.
+Changed files: the graphics-only note in PLAN.md; this review directory (concept image, guide, coverage plan, sample catalog, authoring/render helpers, local gallery and evidence); and ten SVGs under `ministry/art/`. Complete file list from the Claude base: `git diff --stat 96acf8575533d489060b4bbba180338ea7b84c46 HEAD`. No lesson, course, art source registry, game engine, navigation, database migration or runtime loader was changed. GRAPHICS.md itself stays unchanged to avoid a shared-file collision; the supplementary guide is proposed for later adoption.
 
 ## What to review
 
@@ -21,7 +21,7 @@ Changed files: the graphics-only note in PLAN.md; this review directory (concept
 - `VISUAL-STANDARDS.md`: style, clothing, biblical safeguards, language, identity, file, loading and future animation rules.
 - `FOUNDATIONS-COVERAGE.md`: all 15 subjects and compatible OT/NT reuse, with gaps explicitly planned rather than claimed complete.
 
-The generated concept is more detailed than the ten simplified SVG candidates. Approve a detail level before mass production. Jesus has short hair, modest period clothing, no halo or devotional imagery. The F10 figures face one another on the bank; visual review corrected the first composition, whose feet appeared over water. It is a before-baptism scene, not a depiction of immersion. Backgrounds and appearances are imagined, not historically established portraits or locations.
+The generated concept is more detailed than the ten simplified SVG candidates. Use the owner-selected hybrid division of media; harmonize and approve matching identities before mass production. Jesus has short hair, modest period clothing, no halo or devotional imagery. The F10 figures face one another on the bank; visual review corrected the first composition, whose feet appeared over water. It is a before-baptism scene, not a depiction of immersion. Backgrounds and appearances are imagined, not historically established portraits or locations.
 
 ## Verification
 
@@ -49,8 +49,14 @@ Environment: selected Cloud Linux workspace, Python 3, Node v24.22.3, installed 
 
 ## Remaining work and owner decision
 
-Approve or revise the richer concept direction versus the simpler SVG treatment, Jesus' appearance, the palette and character proportions. User approval is explicitly required before mass production and before merge/publication. The style proposal does not require approval to inspect or download.
+Review the actual storybook and SVG samples, Jesus' appearance, the palette and character proportions under the owner-selected hybrid approach. Matching identities across the two treatments remain an acceptance requirement. User approval is explicitly required before mass production and before merge/publication. The style proposal does not require approval to inspect or download.
 
 Not yet approved or verified: Tagalog/Cebuano alt text, doctrine and historical review of future scenes, physical classroom use, true file-protocol behavior, optional offline artwork-pack integration, browser regression assertions, print pagination. The existing runtime still uses its previous content behavior; these samples are deliberately discoverable only in the separate graphics review gallery. No animation system or full Foundations/OT/NT collection is claimed complete.
 
 After style approval, finish a small next batch under the existing registry IDs, then coordinate registry/export/optional pack integration with Claude. Do not reference the review-only PNG or this evidence directory from the released application.
+
+## Hybrid direction and GitHub review update
+
+Owner selected richer storybook art for Bible stories/scenes, lesson illustrations and classroom presentations, and lightweight SVG for games/quizzes, teaching objects, diagrams and interactive activities. Both must share appearances, clothing, proportions and palette; all artwork stays separately downloadable, language-neutral and outside startup. Only graphics review documents/gallery wording changed in this follow-up; the original sample pixels and vectors are preserved for independent review. `README.md` embeds the actual sample sheets directly in GitHub.
+
+Follow-up verification: read back the edited guide and gallery; validate gallery HTML and local image targets, parse the catalog and all ten SVGs, verify the protected-file diff is empty, and run `git diff --check`. Runtime tests were not repeated for this documentation-only update; earlier failures and limitations above remain. Pushing the review branch is explicitly authorized; merge and site publication are not.
