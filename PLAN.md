@@ -1,3 +1,11 @@
+# Graphics paused — owner request
+
+All graphics development is paused for credits. Resume from `docs/children-youth-ministry/graphics-review/reusable-static/PAUSED-HANDOFF.md`. Preserve current work; no additional art/tests, merge or publication until resumed.
+
+# Current graphics review — reusable static SQLite architecture
+
+Owner now explicitly authorizes extending the existing SQLite export pipeline. The current proof uses Claude's `art.assets` / `art.scenes` registry (review commit a5a1d82), separate painted WebP poses/background/foreground, and a small opt-in static compositor. No maintained scene JSON database, new tables, lesson/game/navigation edits or startup imports. Proposed v50 only; owner master untouched. Details and production quantities: `docs/children-youth-ministry/graphics-review/reusable-static/ARCHITECTURE.md`. Final visual/budget approval precedes pilot completion and mass production. No merge/publication. Earlier scope notes below are historical and superseded only for this explicit registry/export work.
+
 # Foundations artwork batch 01 — Codex review only
 
 The owner approved the revised character specifications and portrait WebP q80, and authorized one small lesson-art batch. `codex/ministry-graphics-style-review` holds only graphics assets/review documents plus the null `SCN-F12-BA-01` reservation in `content-review/children-youth/art.json`. No lesson text, game logic, renderer, loader, migration or pack code is edited. Three candidates: F08 gift, F10 Scripture before baptism, F12 Jesus teaching prayer. Detailed-scene compression is measured independently of the approved portrait setting. Claude handoff is limited to the registry and optional offline-art integration; nothing is integrated before owner visual approval. No merge, publication or mass production.

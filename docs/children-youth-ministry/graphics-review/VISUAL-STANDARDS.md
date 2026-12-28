@@ -1,3 +1,5 @@
+> Current review: [reusable layered static proof](reusable-static/ARCHITECTURE.md), [actual artwork](reusable-static/evidence/layered-composition.png), and [shared SQLite authority](reusable-static/SQLITE-AUTHORITY.md). Approved artwork stays unchanged. The historical review notes below describe earlier stages; current registry authoring is SQLite only, with no animation or rigging.
+
 # Proposed visual standards — Foundation of Truth Children & Youth Ministry
 
 Status: hybrid direction and palette provisionally approved by the owner; revised character specifications and current portrait q80 are approved; new lesson scenes require final visual approval. This supplements GRAPHICS.md. Read that guide and AGENTS.md first. The current owner request permits samples alongside Claude's text work. No mass production, merge or publication is authorized.

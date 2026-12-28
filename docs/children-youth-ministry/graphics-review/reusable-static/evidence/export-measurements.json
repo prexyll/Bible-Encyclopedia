@@ -1,0 +1,100 @@
+[
+  {
+    "assetId": "CHR-PHILIP",
+    "profile": "lesson",
+    "dimensions": [
+      640,
+      1254
+    ],
+    "bytes": 89484,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "assetId": "CHR-PHILIP",
+    "profile": "projection",
+    "dimensions": [
+      896,
+      1755
+    ],
+    "bytes": 146508,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "assetId": "CHR-ETHIOPIAN",
+    "profile": "lesson",
+    "dimensions": [
+      640,
+      1254
+    ],
+    "bytes": 105106,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "assetId": "CHR-ETHIOPIAN",
+    "profile": "projection",
+    "dimensions": [
+      896,
+      1755
+    ],
+    "bytes": 172178,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "assetId": "BG-DESERT-WATER",
+    "profile": "lesson",
+    "dimensions": [
+      960,
+      640
+    ],
+    "bytes": 83390,
+    "alphaExtrema": null
+  },
+  {
+    "assetId": "BG-DESERT-WATER",
+    "profile": "projection",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "bytes": 176320,
+    "alphaExtrema": null
+  },
+  {
+    "assetId": "FG-REEDS-01",
+    "profile": "lesson",
+    "dimensions": [
+      256,
+      294
+    ],
+    "bytes": 37708,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "assetId": "FG-REEDS-01",
+    "profile": "projection",
+    "dimensions": [
+      1170,
+      1344
+    ],
+    "bytes": 422070,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  }
+]

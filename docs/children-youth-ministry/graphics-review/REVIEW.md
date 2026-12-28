@@ -1,3 +1,5 @@
+> Current review: [reusable layered static proof](reusable-static/ARCHITECTURE.md), [actual artwork](reusable-static/evidence/layered-composition.png), and [shared SQLite authority](reusable-static/SQLITE-AUTHORITY.md). Approved artwork stays unchanged. The historical review notes below describe earlier stages; current registry authoring is SQLite only, with no animation or rigging.
+
 # Current delivery: Foundations artwork batch 01
 
 The owner approved the revised character specifications and current portrait q80, then authorized one small scene batch. [Actual exported scene comparison](foundations-batch-01/README.md) covers F08 gift, F10 Scripture before baptism and F12 Jesus seated teaching prayer. Graphics revision base: `e5feb51af0029ade2aa38949ed7f71872a4fcf19`. Initially read Claude sources at `e3c7363`, then rechecked `75f1cbe757316c9e080a049d03f52fac175770c1`: the three lesson texts and registry are unchanged; updated GRAPHICS.md documents existing registry/WebP/export/pack hooks, acknowledged in the handoff. No merge from or into Claude's branch.

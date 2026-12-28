@@ -1,0 +1,15 @@
+..........................................................................................................................
+----------------------------------------------------------------------
+Ran 122 tests in 28.707s
+
+OK
+All 11 generated assets match the validated SQLite master byte for byte.
+All 2 generated assets match the validated SQLite master byte for byte.
+New Phase 9 SQLite candidate: /tmp/tmpbd0rb3bd/bad.sqlite
+New Phase 9 SQLite candidate: /tmp/tmppxd36w0g/v4.sqlite
+New Phase 10 SQLite candidate: /tmp/tmppxd36w0g/v5.sqlite
+New Phase 9 SQLite candidate: /tmp/tmp0tfb_p11/v4.sqlite
+New Phase 10 SQLite candidate: /tmp/tmp0tfb_p11/v5.sqlite
+New Phase 8 SQLite candidate created: /tmp/tmptcyj1xbo/phase8-v3.sqlite
+Generated: /tmp/tmptcyj1xbo/calendar-lessons.js
+New Phase 9 SQLite candidate: /tmp/tmpln2bw59m/v4.sqlite

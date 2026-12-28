@@ -1,0 +1,2 @@
+Master SQLite integrity and foreign keys: OK
+All 608 generated assets match the validated SQLite master byte for byte.

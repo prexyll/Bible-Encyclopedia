@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "cacheReused": true,
+  "warmOfflineRecomposition": true,
+  "slowedCpu6xReady": true,
+  "slowedControlToReadyMs": 101,
+  "lifecycle": {
+    "ok": true,
+    "kept": true,
+    "first": false
+  },
+  "fallback": {
+    "ready": false,
+    "text": "Picture unavailable; continue the lesson."
+  },
+  "pageErrors": [],
+  "externalRequests": [],
+  "limits": "Not an installed offline-art pack test; control-to-ready timing includes test overhead; file:// browser blocked by policy; real phone/projector not tested."
+}

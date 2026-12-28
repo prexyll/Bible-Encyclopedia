@@ -149,7 +149,8 @@ def references(db):
 
 def render(db):
     """The app files: a short course list, then one file for each lesson and language, loaded only when opened."""
-    course = json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0])
+    from fot_static_art import public_course
+    course = public_course(json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0]))
     rows = db.execute('SELECT lesson,age,lang,status,payload FROM children_lesson ORDER BY lesson,age,lang').fetchall()
     course['ready'] = {}
     out = {}
@@ -159,7 +160,10 @@ def render(db):
         course['ready'].setdefault(key, []).append(lang)
         out[f'ministry/data/{key}.{lang}.js'] = note + f'FOTChildren.add({dump(f"{key}.{lang}")},{dump(dict(json.loads(payload), status=status))});\n'
     out['ministry/data/course.js'] = note + f'FOTChildren.add("course",{dump(course)});\n'
-    return {path: text.encode('utf-8') for path, text in out.items()}
+    files = {path: text.encode('utf-8') for path, text in out.items()}
+    from fot_static_art import render as render_static_art
+    files.update(render_static_art(db))
+    return files
 
 
 def build():

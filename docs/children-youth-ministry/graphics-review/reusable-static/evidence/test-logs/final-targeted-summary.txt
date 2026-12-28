@@ -1,0 +1,15 @@
+features: Children and Youth Ministry
+Targeted Check: unit and database tests, 4 browser tests 4 at a time
+PASS      29.4 s  database (Python)
+PASS        34 s  unit (JavaScript)
+FAIL       0.1 s  children-browser
+FAIL       0.1 s  menu-layout-browser
+FAIL       0.1 s  children-pack-browser
+PASS       3.8 s  static-art-browser
+
+3 of 6 passed in 0 min 38 s
+FAIL: children-browser  log and screenshots: work/test-results/failures/2026-12-28T08-14-47-791Z-children-browser
+FAIL: menu-layout-browser  log and screenshots: work/test-results/failures/2026-12-28T08-14-47-821Z-menu-layout-browser
+FAIL: children-pack-browser  log and screenshots: work/test-results/failures/2026-12-28T08-14-47-824Z-children-pack-browser
+To run the failed ones again: node tests/run.mjs only children-browser menu-layout-browser children-pack-browser
+A test that passes alone but fails beside others is still a fault to look into.

@@ -1,3 +1,5 @@
+> Current review: [reusable layered static proof](reusable-static/ARCHITECTURE.md), [actual artwork](reusable-static/evidence/layered-composition.png), and [shared SQLite authority](reusable-static/SQLITE-AUTHORITY.md). Approved artwork stays unchanged. The historical review notes below describe earlier stages; current registry authoring is SQLite only, with no animation or rigging.
+
 # Foundation of Truth — graphics review
 
 ## Latest: Foundations teaching scenes, batch 01
