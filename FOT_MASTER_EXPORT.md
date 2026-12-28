@@ -184,3 +184,26 @@ with no picture beside it, and four printed labels are added. Only rows of `prin
 Apply with `fot_sync_master.py`, which runs v46 first where needed. The words are in `content-review/gospel-tracts/`;
 v47 is released (main, v238) and frozen, so a change to the words needs a new step before `python tools/fot_print.py
 generate`, `build` and `review`.
+
+## Replaying the whole chain without the owner's master (2026-12-28)
+
+`fot_sync_master.py` updates a real master. A master rebuilt from today's app cannot be updated that way past v21,
+because it already holds rows that later steps add. To check the chain anyway, in a new empty folder `R`:
+
+```
+python tools/fot_db.py build --output R/v1.sqlite
+python tools/fot_master.py migrate --candidate R/v1.sqlite --output R/v2.sqlite
+python tools/fot_phase8_calendar_sqlite.py migrate --master R/v2.sqlite --output R/v3.sqlite
+python tools/fot_phase9_bc_ad_sqlite.py migrate --master R/v3.sqlite --output R/v4.sqlite
+python tools/fot_phase10_bible_history_sqlite.py migrate --master R/v4.sqlite --output R/v5.sqlite
+python tools/fot_phase11_church_history.py --master R/v5.sqlite --output R/v6.sqlite
+python tools/fot_historical_studies.py --master R/v6.sqlite --output R/v7.sqlite --version 7   (then 8 to 12)
+python tools/fot_comparative_studies.py --master R/v12.sqlite --output R/v13.sqlite
+python tools/fot_replay_check.py --master R/v13.sqlite --output R/replay.sqlite
+python tools/fot_master.py export --database R/replay.sqlite --output R/app
+node tools/fot_semantic_parity.mjs R/app .
+```
+
+Result on 2026-12-28 at schema v49: 469 exported files, 469 app files, 0 differences. Replaying to v47 (`--to 47`) and
+then running `fot_sync_master.py` on that copy ended with SAFE. The owner's own master has not been tested; run
+`fot_sync_master.py` on it before release.
