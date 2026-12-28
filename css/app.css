@@ -109,7 +109,7 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
 /* phone held sideways: low screen, so menus go on one line and details open at the side */
 @media (max-height:500px) and (orientation:landscape){
   body{font-size:15px}#top .brand{flex:none}.brand span{display:none}.tools .btn,#crumbs{white-space:nowrap}#top{row-gap:4px;padding:3px calc(10px + env(safe-area-inset-right)) 3px calc(10px + env(safe-area-inset-left));gap:8px}
-  #nav{position:static;border:0;padding:0;justify-content:flex-start}#nav a{flex:none;min-height:40px;padding:4px 7px;font-size:.86rem}#find{flex:1 1 150px;max-width:260px}#find input{flex:1;width:40px;min-height:40px;padding:5px 8px}#langs button{min-height:40px;padding:4px 8px}#theme-toggle,#teach-enter{min-width:40px;min-height:40px}header#top #find{order:3;flex:1 1 150px}header#top #find input{width:40px}header#top #preferences{order:4}#top #sub{order:5}
+  #nav{position:static;border:0;padding:0;justify-content:flex-start}#nav a{flex:none;min-height:40px;padding:4px 7px;font-size:.86rem}#find{flex:1 1 150px;max-width:260px}#find input{flex:1;width:40px;min-height:40px;padding:5px 8px}#langs button{min-height:40px;padding:4px 8px}#theme-toggle,#teach-enter{min-width:40px;min-height:40px}header#top #find{order:3;flex:1 1 150px}header#top #find input{width:40px}header#top #preferences{order:4}
   #body{margin-bottom:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
   #panel{position:relative;inset:auto;width:min(310px,42%);height:auto;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;animation-name:in}#pbody{padding:10px 14px 20px}
   .tlbar{padding:3px 10px;flex-wrap:nowrap}#keyb{font-size:0}#keyb:after{content:'?';font-size:.9rem;font-weight:700}.tlbar:has(#layers:not([hidden])){flex-wrap:wrap}.tools{flex-wrap:nowrap;gap:4px}.tlbar .tools .btn{padding-inline:7px}.seg button{padding:6px 9px}.crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}#mini{height:14px}
@@ -298,4 +298,4 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 @media (pointer:coarse){header#top :is(#langs button,#find button,#find input,#theme-toggle,#teach-enter,#back){min-height:44px}header#top #back{min-width:44px}#nav a{min-height:44px}}
 header#top #theme-menu{max-height:calc(100dvh - 120px);overflow:auto}
 @media (max-height:500px) and (orientation:landscape) and (max-width:1000px){#top::after{content:'';order:2;flex-basis:100%}#top{row-gap:0}header#top #find{max-width:none}}
-@media (min-width:701px) and (max-width:1060px) and (min-height:501px){header#top #nav{flex:1 0 auto}header#top #sub{order:9}header#top #back{order:10;margin-left:auto}}
+@media (min-width:701px) and (max-width:1060px) and (min-height:501px){header#top #nav{flex:1 0 auto}header#top #back{order:10;margin-left:auto}}

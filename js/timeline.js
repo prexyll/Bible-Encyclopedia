@@ -83,7 +83,7 @@ function viewTime(el) {
   const off = new Set(store.get('be-off2', NEW_HERE ? FIRST_OFF : [])); // saved choices stay as they are
   el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
   <div class="tlbar"><div class="crumbs" id="crumbs"></div>
-    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
+    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" href="#/prophecy">${t('prophecy')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button><button class="btn" id="keyb" aria-label="${ceb('Timeline legend')}">${ceb('Legend')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>

@@ -141,7 +141,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v243';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v244';
   for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
@@ -224,8 +224,6 @@ function route() {
   const page = name === 'study' && (parts[1] === 'reading' || parts[1] === 'gospel') ? parts[1] : name;
   const on = Object.keys(MENU).find(k => MENU[k].includes(page));
   $$('#nav a').forEach(a => a.dataset.to === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#sub').hidden = true;
-  if (on === 'bible' || on === 'time') loadLater(['menus']).then(() => { if (currentPage === (location.hash || HOME)) sectionBar(page, on); }).catch(() => {});
   document.title = name === 'home' ? 'Foundation of Truth' : `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
 const HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>';
@@ -265,7 +263,7 @@ const afterFirstPage = () => {
   // Install and offline use: status, the download after installing and safe updates (js/offline.js).
   if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // The menu files too: none is then asked for while a new version is taking over.
-  loadLater(['menus']).then(() => loadStyle('menus'), () => {});
+  loadLater(['menus']).catch(() => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
 };

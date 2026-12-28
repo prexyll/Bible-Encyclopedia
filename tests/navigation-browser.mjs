@@ -1,5 +1,5 @@
 // The six menus (owner, 2026-12-27): Home, Bible, Timeline, Study, Teach, About. Nothing in the header lies over
-// anything else, every menu and section page answers a tap, and Back stays on the right, in all three languages.
+// anything else, every menu page answers a tap, and Back stays on the right, in all three languages.
 // The old header drew the menu over the search box and language buttons on a sideways phone.
 // Run:  node tests/navigation-browser.mjs
 import assert from 'node:assert/strict';
@@ -10,7 +10,6 @@ import {chromium, launchOptions, root, output, fileURL, copyOf, APPROVED_HEADER,
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const SIZES = [[320, 568], [390, 844], [568, 320], [667, 375], [844, 390], [768, 1024], [1024, 768], [1920, 1080]];
 const MENUS = ['home', 'bible', 'time', 'study', 'teach', 'about'];
-const SECTIONS = {bible: ['bible', 'links', 'survey', 'gospel', 'reading'], time: ['time', 'prophecy', 'story', 'dispensations', 'end', 'map']};
 const faults = () => {
   const shown = [...document.querySelectorAll('#top a, #top button, #top input')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && !e.closest('[hidden]'); });
   const name = e => e.id || e.textContent.trim().slice(0, 20), out = [];
@@ -30,9 +29,11 @@ const faults = () => {
   }
   return out;
 };
-// Every page of the app is reached from the menus: a menu, then a link on that page or in its pages list. The old
-// More page is kept for saved addresses only, and Search is the box in the header.
+// Every page of the app is reached from the menus: a menu, then a link on that page (on the Timeline, a button of its
+// toolbar). The old More page is kept for saved addresses only, and Search is the box in the header.
 const NOT_IN_MENUS = ['more', 'search'];
+// Where each menu page keeps its links to other pages. About holds verses, not pages.
+const LINKS = {home: '.home a[href^="#/"]', time: '.tools a[href^="#/"]', study: '#view a[href^="#/"]', teach: '#view a[href^="#/"]'};
 async function everyPage(width, height) {
   const touch = width <= 1024, label = `pages ${width}x${height}`;
   const context = await browser.newContext({viewport: {width, height}, hasTouch: touch, isMobile: touch && Math.min(width, height) < 700, reducedMotion: 'reduce'});
@@ -43,11 +44,16 @@ async function everyPage(width, height) {
     await press(page.locator(`#nav a[data-to="${menu}"]`));
     await page.locator(`#nav a[data-to="${menu}"][aria-current="page"]`).waitFor();
     links.set('#/' + menu, {menu});
-    if (menu === 'home' || menu === 'about') continue; // the front page has its own test; About holds verses, not pages
-    if (SECTIONS[menu]) await press(page.locator('#subtoggle'));
-    else await page.locator('#view a[href^="#/"], #view h1').first().waitFor();
-    const found = await page.evaluate(s => [...document.querySelectorAll(s)].filter(a => a.getClientRects().length).map(a => a.getAttribute('href')), SECTIONS[menu] ? '#sublist a' : '#view a[href^="#/"]');
+    if (!LINKS[menu]) continue;
+    await page.locator(LINKS[menu]).first().waitFor();
+    const found = await page.evaluate(s => [...document.querySelectorAll(s)].filter(a => a.getClientRects().length).map(a => a.getAttribute('href')), LINKS[menu]);
     for (const href of found) if (!links.has(href)) links.set(href, {menu, href});
+  }
+  // The two pages the owner asked for in Study, and Prophecy beside Bible story on the Timeline.
+  for (const [menu, href] of [['study', '#/prophecy'], ['study', '#/map'], ['time', '#/prophecy']]) {
+    await press(page.locator(`#nav a[data-to="${menu}"]`));
+    await press(page.locator(`${LINKS[menu]}[href="${href}"]`).first());
+    await page.waitForFunction(h => location.hash === h, href);
   }
   const names = new Set([...links.keys()].map(h => h.split('/')[1]));
   for (const h of links.keys()) { const [, name, part] = h.split('/'); if (name === 'study' && part) names.add(part === 'word' ? 'words' : part); } // #/study/word draws the Words page
@@ -56,11 +62,7 @@ async function everyPage(width, height) {
   for (const [address, {menu, href}] of links) {
     await press(page.locator(`#nav a[data-to="${menu}"]`));
     await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), '#/' + menu);
-    if (href) {
-      if (SECTIONS[menu]) await press(page.locator('#subtoggle'));
-      const link = page.locator(`${SECTIONS[menu] ? '#sublist' : '#view'} a[href="${href}"]`).first();
-      await press(link); // a tap scrolls to the link and waits out a redraw
-    }
+    if (href) await press(page.locator(`${LINKS[menu]}[href="${href}"]`).first()); // a tap scrolls to the link and waits out a redraw
     await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), address);
     await page.waitForFunction(() => document.querySelector('#view').innerText.trim().length > 40 || document.querySelector('#view svg'));
     assert.deepEqual(await page.evaluate(faults), [], `${label} ${address}`);
@@ -81,10 +83,9 @@ async function approvedHeader() {
       await context.addInitScript(l => { try { localStorage.setItem('be-lang', l); } catch {} }, lang);
       const page = await context.newPage(), shots = {};
       await page.goto(base + '#/about'); await page.locator('#view h1').waitFor();
-      for (const hash of ['#/about', '#/bible/43/3', '#/time']) {
+      for (const hash of ['#/about', '#/bible/43/3', '#/time', '#/study']) {
         await page.evaluate(h => { location.hash = h; }, hash);
-        if (hash !== '#/about') await page.locator('#subtoggle').waitFor();
-        await page.waitForFunction(h => document.fonts.status === 'loaded' && [...document.querySelectorAll('link[rel=stylesheet]')].every(l => l.sheet) && (h === '#/about' || getComputedStyle(document.querySelector('#subtoggle')).borderRadius === '6px'), hash);
+        await page.waitForFunction(() => document.fonts.status === 'loaded' && [...document.querySelectorAll('link[rel=stylesheet]')].every(l => l.sheet));
         await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         await fontReady(page);
         // Words, fonts and styles arrive in turn: take the header when two looks in a row are the same.
@@ -123,18 +124,26 @@ try {
     const at = async hash => { await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), hash); };
     const clean = async where => assert.deepEqual(await page.evaluate(faults), [], `${label} ${where}`);
     await page.goto(app + '#/about'); await page.locator('#view h1').waitFor();
-    for (const menu of MENUS) {
+    // One header for all six menus: every button keeps its place and size.
+    let first;
+    for (const menu of [...MENUS, 'home']) {
       await press(`#nav a[data-to="${menu}"]`); await at('#/' + menu);
       await page.locator(`#nav a[data-to="${menu}"][aria-current="page"]`).waitFor();
-      if (SECTIONS[menu]) await page.locator('#subtoggle').waitFor();
+      await fontReady(page);
       await clean(menu);
+      const boxes = JSON.stringify((await headerShot(page)).boxes);
+      first ||= boxes;
+      assert.equal(boxes, first, `${label}: the header on ${menu} differs from the header on home`);
     }
-    for (const [menu, pages] of Object.entries(SECTIONS)) for (const to of pages) {
-      await press(`#nav a[data-to="${menu}"]`); await at('#/' + menu);
-      await press('#subtoggle'); await clean(menu + ' list open');
-      await press(`#sublist a[href="#/${to}"]`); await at('#/' + to);
-      await page.locator(`#nav a[data-to="${menu}"][aria-current="page"]`).waitFor();
-    }
+    assert.equal(await page.locator('#sub, #subtoggle').count(), 0);
+    // The Timeline toolbar with its new button: all of it can be seen and pressed.
+    await press('#nav a[data-to="time"]'); await at('#/time'); await page.locator('#chart .arc').first().waitFor({state: 'attached'});
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.tlbar :is(a, button)')].filter(e => e.getClientRects().length && !e.closest('[hidden]')).filter(e => {
+      const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return r.right > innerWidth + 1 || r.left < -1 || !e.contains(hit);
+    }).map(e => e.id || e.textContent)), [], label + ': toolbar buttons that are cut off or covered');
+    await press('.tools a[href="#/prophecy"]'); await at('#/prophecy');
+    await page.locator('#nav a[data-to="time"][aria-current="page"]').waitFor();
     for (const to of ['control', 'print', 'hymnal']) {
       await press('#nav a[data-to="teach"]'); await at('#/teach');
       await press(`#view a[href="#/${to}"]`); await at('#/' + to); await clean(to);

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED);
-const SAME_HEADER='#top{height:150px!important;flex:none!important;overflow:hidden}#sub{display:none!important}';
+const SAME_HEADER='#top{height:150px!important;flex:none!important;overflow:hidden}.tools a[href="#/prophecy"]{display:none!important}';
 const browser=await chromium.launch(launchOptions),errors=[],failed=[],report=[];
 const server=await serve(root);
 await fs.mkdir(output,{recursive:true});

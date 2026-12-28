@@ -10,7 +10,7 @@ const UI_LIST = {
   'Lessons and Doctrine': ['Mga Aralin at Doktrina', 'Mga Leksiyon ug Doktrina'],
   'History': ['Kasaysayan', 'Kasaysayan'],
   'Calendar and Time': ['Kalendaryo at Panahon', 'Kalendaryo ug Panahon'],
-  'Look Up': ['Sanggunian', 'Reperensiya'],
+  'Prophecies and their fulfilment': ['Mga propesiya at ang katuparan nito', 'Mga propesiya ug ang ilang katumanan'], 'Places and journeys of the Bible': ['Mga lugar at paglalakbay sa Biblia', 'Mga dapit ug panaw sa Biblia'], 'Look Up': ['Sanggunian', 'Reperensiya'],
   'New Believers Course': ['Kurso para sa Bagong Mananampalataya', 'Kurso alang sa Bag-ong Magtutuo'],
   '14 steps for new Christians': ['14 na hakbang para sa bagong Kristiyano', '14 ka lakang alang sa bag-ong Kristohanon'],
   'By Bible book and topic': ['Ayon sa aklat ng Biblia at paksa', 'Sumala sa basahon sa Biblia ug hilisgutan'],
@@ -25,8 +25,8 @@ const UI_LIST = {
   'Gospel harmony': ['Pagkakatugma ng Ebanghelyo', 'Panag-uyon sa Ebanghelyo'],
   '52-week reading': ['52-linggong pagbasa', '52-ka-semana nga pagbasa'],
   '7 dispensations': ['7 dispensasyon', '7 ka dispensasyon'],
-  'Pages': ['Mga pahina', 'Mga panid'], 'Bible pages': ['Mga pahina ng Biblia', 'Mga panid sa Biblia'],
-  'Timeline pages': ['Mga pahina ng Timeline', 'Mga panid sa Timeline'],
+  
+  
   // Timeline
   'Timeline from Genesis to Revelation': ['Timeline mula Genesis hanggang Apocalipsis', 'Timeline gikan sa Genesis hangtod Pinadayag'],
   'Bible story': ['Salaysay', 'Istorya'], 'Map': ['Mapa', 'Mapa'], 'Scale': ['Sukat', 'Sukod'], 'Even eras': ['Pantay', 'Parehas'], 'True years': ['Tunay', 'Tinuod'], // short: they must fit a phone's toolbar
