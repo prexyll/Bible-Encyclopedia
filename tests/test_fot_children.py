@@ -136,8 +136,10 @@ class Lessons(unittest.TestCase):
         have = {(lesson, age) for lesson, age, _ in written}
         for name, scene in art['scenes'].items():
             self.assertIn((scene['lesson'], scene['age']), have, name)
+        # A production tree holds no draft pictures (tools/release_tree.py); a review tree must hold every one.
+        import fot_static_art
         for name, asset in art['assets'].items():
-            if asset.get('file'):
+            if asset.get('file') and (fot_static_art.REVIEW or asset.get('status') == 'approved'):
                 self.assertTrue((ROOT / 'ministry/art' / asset['file']).is_file(), name)
 
     def test_activity_content_is_whole_in_three_languages(self):
