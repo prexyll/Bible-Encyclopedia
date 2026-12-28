@@ -161,7 +161,7 @@ try {
     const icons = s => page.evaluate(q => [...document.querySelectorAll(q)].map(e => { const c = getComputedStyle(e, '::before'), gold = document.createElement('i'); gold.style.color = 'var(--gold)'; document.body.append(gold); const want = getComputedStyle(gold).color; gold.remove(); return `${c.width} ${c.height} ${c.maskImage.startsWith('url(')} ${c.backgroundColor === want}`; }), s);
     for (const theme of ['olive', 'navy', 'burgundy', 'white', 'classic']) {
       await page.evaluate(n => { document.documentElement.dataset.theme = n; }, theme);
-      for (const [menu, selector, count] of [['teach', '#view .section-link', 3], ['study', '.study-groups h2', 5]]) {
+      for (const [menu, selector, count] of [['teach', '#view :is([href="#/control"], [href="#/print"], [href="#/hymnal"]).section-link', 3], ['study', '.study-groups h2', 5]]) {
         await press(`#nav a[data-to="${menu}"]`); await at('#/' + menu); await page.locator(selector).first().waitFor();
         const seen = await icons(selector);
         assert.equal(seen.length, count); assert.deepEqual([...new Set(seen)], [seen[0]], `${label} ${theme} ${menu}`);
