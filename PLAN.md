@@ -1,3 +1,9 @@
+# Graphics resumed — batch 02
+
+Owner resumed production in reusable static batches. Work remains on `codex/ministry-graphics-style-review`; no merge/publication. Read Claude graphics `404182f` and curriculum `25ce8e4`, latest GRAPHICS/SQLite contract and standards. Current task owns only new `ministry/art` components, `tools/fot_art_batch02.sql`, batch-02 review/export documents and related tests. No Claude lesson/game/loader changes. Preserve approved F08/F10/F12 paintings and bindings; no duplicate optional pack engine.
+
+Batch 02: seven reusable components, two draft F12 compositions, SQLite-only records, q80 exports, preserved masters and a separate optional offline review ZIP. Details: `docs/children-youth-ministry/graphics-review/batch-02/README.md`. Proposed additive v51 integration is coordinated in issue #19, not independently registered. Teaching scene 151,921 B exceeds the existing 100 KB target and remains draft; daily-bread scene 81,149 B fits. Next: Foundations gaps, then OT identities/settings, then Jesus/His Church. Earlier pause/scope notes below are historical.
+
 # Graphics paused — owner request
 
 All graphics development is paused for credits. Resume from `docs/children-youth-ministry/graphics-review/reusable-static/PAUSED-HANDOFF.md`. Preserve current work; no additional art/tests, merge or publication until resumed.

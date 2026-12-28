@@ -1,0 +1,4 @@
+Chosen tests: 1 browser tests 4 at a time
+PASS       4.8 s  art-batch02-browser
+
+1 of 1 passed in 0 min 5 s

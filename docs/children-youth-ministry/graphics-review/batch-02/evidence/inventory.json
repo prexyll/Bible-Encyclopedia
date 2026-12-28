@@ -1,0 +1,30 @@
+{
+  "source": "SQLite children_course.payload.art.assets/scenes",
+  "sceneCount": 2,
+  "paintedComponents": 4,
+  "svgComponents": 3,
+  "newCharacterIdentities": 1,
+  "newPaintedPoses": 2,
+  "lessonFileBytes": 166622,
+  "projectionFileBytes": 735426,
+  "sceneBytes": {
+    "SCN-F12-BA-02": 151921,
+    "SCN-F12-LE-02": 81149
+  },
+  "files": [
+    "ministry/art/backgrounds/BG-GALILEE-HILLSIDE.projection.webp",
+    "ministry/art/backgrounds/BG-GALILEE-HILLSIDE.webp",
+    "ministry/art/characters/CHR-JESUS/teach-right.projection.webp",
+    "ministry/art/characters/CHR-JESUS/teach-right.webp",
+    "ministry/art/characters/CHR-LISTENER-A/attentive.projection.webp",
+    "ministry/art/characters/CHR-LISTENER-A/attentive.webp",
+    "ministry/art/objects/OBJ-BARLEY-LOAF.projection.webp",
+    "ministry/art/objects/OBJ-BARLEY-LOAF.webp",
+    "ministry/art/shared/barley-loaf.svg",
+    "ministry/art/shared/contact-shadow.svg",
+    "ministry/art/shared/foundation-stones.svg"
+  ],
+  "startupBytesAdded": 0,
+  "languageCopies": 1,
+  "status": "draft; optional review pack, not activated in app"
+}
