@@ -1,4 +1,4 @@
-"""Compose shared pasture layers from SQLite and verify draft-only bindings."""
+"""Compose shared storybook layers from SQLite and verify draft-only bindings."""
 import csv
 import json
 from pathlib import Path
@@ -37,6 +37,12 @@ def main():
     base=[dict(asset='BG-ROLLING-SHEEP-PASTURE',x=0,y=0)]
     flock=[sheep(370,691,.19,True),sheep(502,701,.21),sheep(624,676,.17)]
     specs=[
+        ('J07', 'Setting detail for calling the fishermen on Galilee. The empty boat provides context for the lesson.',
+         {'en':'A wooden fishing boat rests near the shore of a calm lake.',
+          'tl':'Nasa malapit sa pampang ng tahimik na lawa ang isang bangkang kahoy.',
+          'ceb':'Adunay kahoy nga sakayan duol sa baybayon sa malinawon nga lanaw.'},
+         [dict(asset='BG-GALILEE-LAKESHORE-CALM',x=0,y=0),
+          dict(asset='OBJ-GALILEE-FISHING-BOAT',x=965,y=754,scale=.63)]),
         ('T39', 'Pasture detail for Psalm 23:1–2. The image shows the flock in its pasture.',
          {'en':'Sheep gather on a green pasture beneath low hills.',
           'tl':'Nagsasama-sama ang mga tupa sa pastulang nasa paanan ng mga burol.',

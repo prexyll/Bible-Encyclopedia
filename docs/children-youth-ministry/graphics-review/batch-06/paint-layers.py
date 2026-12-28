@@ -147,6 +147,32 @@ def sheep():
     return texture(canvas,103)
 
 
+def fishing_boat():
+    canvas = Image.new('RGBA', (928, 480))
+    draw = ImageDraw.Draw(canvas)
+    outer = [(46,154),(101,197),(194,223),(342,234),(541,229),(709,206),
+             (803,173),(885,112),(864,226),(819,291),(745,333),(653,360),
+             (485,381),(334,384),(214,365),(129,327),(74,264)]
+    draw.polygon(outer, fill='#694732')
+    draw.polygon([(57,157),(176,198),(319,213),(503,207),(713,178),(883,115),
+                  (798,224),(699,263),(478,285),(243,277),(119,234)], fill='#aa7850')
+    draw.polygon([(100,207),(228,242),(463,252),(677,227),(821,185),(791,223),
+                  (690,257),(493,279),(242,273),(134,239)], fill='#523c2d')
+    for x,y,w in [(252,248,126),(425,251,141),(614,230,121)]:
+        draw.polygon([(x,y),(x+w,y-9),(x+w+17,y+7),(x+6,y+19)],fill='#b8895d')
+    for offset,color in [(1,'#b6885b'),(24,'#996943'),(47,'#815637'),(69,'#754d33')]:
+        draw.line([(91+offset/2,255+offset),(182,293+offset),(340,316+offset*.84),
+                   (497,310+offset*.8),(654,283+offset*.8),(769,238+offset*.6),
+                   (856-offset/2,175+offset*.67)],fill=color,width=8,joint='curve')
+    draw.line(outer[:8],fill='#d6ae77',width=9,joint='curve')
+    rng=random.Random(37)
+    for _ in range(250):
+        x,y=rng.randrange(120,801),rng.randrange(249,345)
+        if canvas.getpixel((x,y))[3] and canvas.getpixel((x+10,y))[3]:
+            draw.line((x,y,x+10,y-1),fill=rng.choice(['#a37551','#795239','#9a6b47']),width=1)
+    return texture(canvas,104)
+
+
 def export(ident, image, folder, kind, width, anchor):
     master = HERE / 'masters' / f'{ident}.png'
     master.parent.mkdir(exist_ok=True)
@@ -184,6 +210,7 @@ def main():
         ('BG-ROLLING-SHEEP-PASTURE',setting(False),'backgrounds','background',768,[0,0]),
         ('BG-GALILEE-LAKESHORE-CALM',setting(True),'backgrounds','background',768,[0,0]),
         ('OBJ-SHEEP-STANDING',sheep(),'objects','object',352,[391,497]),
+        ('OBJ-GALILEE-FISHING-BOAT',fishing_boat(),'objects','object',480,[460,359]),
     ]
     sql = ['-- Local storybook layers. Append as draft records in the coordinated artwork step.']
     proof = Image.new('RGB',(960,640),'#fff8e9')
@@ -196,9 +223,9 @@ def main():
         with Image.open(lesson_path) as decoded:
             preview=decoded.convert('RGBA')
             preview.thumbnail((480,320),Image.Resampling.LANCZOS)
-            x,y=[(0,0),(480,0),(0,320)][index]
+            x,y=[(0,0),(480,0),(0,320),(480,320)][index]
             proof.paste(preview,(x,y),preview)
-            if index==2:
+            if index==3:
                 proof.paste('#50453a',(480,320,960,640))
                 proof.paste(preview,(480,320),preview)
     proof.save(HERE/'layer-proof.jpg',quality=93)

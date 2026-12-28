@@ -185,9 +185,9 @@ J05,RT-J05,Jesus Is Baptized,Matthew 3:13-17,,
 J06,LE-J06,Jesus Answers With Scripture,Matthew 4:1-11,,
 J06,BA-J06,Jesus Answers With Scripture,Matthew 4:1-11,,
 J06,RT-J06,Jesus Answers With Scripture,Matthew 4:1-11,,
-J07,LE-J07,Jesus Calls Fishermen,Mark 1:14-20,,
-J07,BA-J07,Jesus Calls Fishermen,Mark 1:14-20,,
-J07,RT-J07,Jesus Calls Fishermen,Mark 1:14-20,,
+J07,LE-J07,Jesus Calls Fishermen,Mark 1:14-20,,SCN-J07-LE-01
+J07,BA-J07,Jesus Calls Fishermen,Mark 1:14-20,,SCN-J07-BA-01
+J07,RT-J07,Jesus Calls Fishermen,Mark 1:14-20,,SCN-J07-RT-01
 J08,LE-J08,You Must Be Born Again,John 3:1-8; John 3:16,,
 J08,BA-J08,You Must Be Born Again,John 3:1-18,,
 J08,RT-J08,You Must Be Born Again,John 3:1-21,,
