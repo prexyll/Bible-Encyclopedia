@@ -77,6 +77,12 @@ class Lessons(unittest.TestCase):
             for reference in children.references(db):
                 coordinates(reference, book_numbers())  # stops on a verse that is not in the Bible
 
+    def test_no_article_is_written_twice(self):
+        # Regression: RT-T25 in Cebuano read "ang ang Dios". Other doubled words ("usa usa", "iya iya") are correct.
+        twice = re.compile(r'\b(ang|sa|ng|nga|the|a|an) \1\b', re.IGNORECASE)
+        for path in sorted((ROOT / 'content-review/children-youth').glob('*.txt')):
+            self.assertIsNone(twice.search(path.read_text(encoding='utf-8')), path.name)
+
     def test_bible_quotations_are_exact(self):
         # Curly quotation marks are kept for the Bible. Each quotation is followed by its verse in [brackets].
         count = 0
