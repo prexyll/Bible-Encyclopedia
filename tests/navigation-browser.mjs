@@ -165,7 +165,7 @@ try {
         await press(`#nav a[data-to="${menu}"]`); await at('#/' + menu); await page.locator(selector).first().waitFor();
         const seen = await icons(selector);
         assert.equal(seen.length, count); assert.deepEqual([...new Set(seen)], [seen[0]], `${label} ${theme} ${menu}`);
-        assert.match(seen[0], /^(\S+px) \1 true true$/, `${label} ${theme} ${menu}: ${seen[0]}`);
+        assert.match(seen[0], /^32px 24px true true$/, `${label} ${theme} ${menu}: ${seen[0]}`);
         await clean(menu + ' ' + theme);
       }
     }

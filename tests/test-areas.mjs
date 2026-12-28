@@ -22,7 +22,7 @@ export const AREAS = {
   navigation: {
     about: 'The six menus and the header',
     files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
-    tests: ['navigation-browser', 'home-browser', 'fot-control-editor-browser'],
+    tests: ['navigation-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser'],
   },
   print: {
     about: 'Print Studio and Gospel tracts',
