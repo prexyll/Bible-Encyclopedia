@@ -1,4 +1,5 @@
-// Study menu: Jesus’ Life and Ministry is the one entry for his life, and every earlier way to the 320 events still works.
+// Study menu: Jesus’ Life and Ministry is the one entry for the lessons on his life, Gospel Chronology has its own entry
+// under History (v244), and every earlier way to the 320 events still works.
 // Run from the repository folder: node tests/jesus-menu-browser.mjs   (needs Playwright and Chromium)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,8 +28,11 @@ async function studyToLessons(page, start, every) {
   await page.goto(start + '#/study');
   await page.locator('#view .section-grid').first().waitFor();
   assert.equal(await page.locator('#view a[href="#/study/lesson/jesus"]').count(), 1);
-  assert.equal(await page.locator('#view a[href="#/study/gospel"], #view a[href="#/gospel"]').count(), 0);
-  assert.doesNotMatch(await page.locator('#view').innerText(), /Gospel Chronology/);
+  // v215 hid the chronology here. v244 (owner, 2026-12-28) took the header's Pages button away and gave the chronology
+  // its own entry under History: one entry, apart from the one for Jesus' life.
+  assert.equal(await page.locator('#view a[href="#/study/gospel"]').count(), 0);
+  assert.equal(await page.locator('#view a[href="#/gospel"]').count(), 1);
+  assert.match(await page.locator('#view a[href="#/gospel"]').innerText(), /^Gospel Chronology/);
   await fits(page, 'Study');
   await page.locator('#view a[href="#/study/lesson/jesus"]').click();
   await page.locator('.jesus-list a').first().waitFor();
