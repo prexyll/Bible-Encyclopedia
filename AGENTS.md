@@ -26,6 +26,8 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
 - Data: public-domain / CC-BY sources only, with credits.
   Never copy paid translations or paid dictionary text.
   Do not copy Adams chart artwork/text; build our own.
+- Drawing people: check both hands (which arm, palm or back, thumb side) against
+  content-review/j09-woman-test/HAND-RULES.md before showing a figure (owner, 2026-12-28).
 - Visual proof before claiming a design fix works:
   render/screenshot and inspect, show the owner.
 - Work on a review branch; never merge to main before the
