@@ -1,4 +1,4 @@
-# v244 navigation correction - on branch claude/navigation-toolbar-prophecy, waiting for owner review (2026-12-28)
+# v244 navigation correction - approved for publishing (owner, 2026-12-28)
 
 No "Pages" button, so the header is the same on all six menus; Prophecy beside "Bible story" on the Timeline; Bible map
 Prophecy, Bible Survey, Cross references,
