@@ -13,6 +13,10 @@ from pathlib import Path
 import re
 import sqlite3
 
+# The draft picture library is for review only. A production tree (tools/release_tree.py) holds neither it nor its
+# compositor, and then nothing of it is written out or expected; the records in SQLite are still checked.
+REVIEW = (Path(__file__).resolve().parents[1] / 'ministry/art/static-compositor.js').is_file()
+
 def require(ok, message):
     if not ok:
         raise ValueError('Static art: '+message)
@@ -115,7 +119,7 @@ def render(db):
     art=validate(db)
     assets={k:{f:v for f,v in a.items() if f in ('category','status','poses')} for k,a in art.items() if isinstance(a,dict) and a.get('poses')}
     scenes={k:dict(a['composition'],alt=a['alt']) for k,a in art.items() if isinstance(a,dict) and a.get('composition')}
-    if not scenes:
+    if not scenes or not REVIEW:
         return {}
     catalog={'format':'fot-static-library','version':1,'assets':assets}
     note='// Generated solely from FOT SQLite children_course.payload.art. Do not edit.\n'
@@ -129,7 +133,7 @@ def render(db):
 def file_records(db):
     """One record per reusable file, irrespective of languages/lesson uses."""
     records={}
-    for entry in validate(db).values():
+    for entry in validate(db).values() if REVIEW else []:
         if isinstance(entry,dict):
             for pose in entry.get('poses',{}).values():
                 for file in pose['profiles'].values():
