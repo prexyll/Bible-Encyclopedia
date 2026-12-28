@@ -1,3 +1,23 @@
+# v243 six menus - approved for publishing (owner, 2026-12-28)
+
+Menu: Home, Bible, Timeline, Study, Teach, About. Study is in five groups; Teach holds Presentation, Print Studio and
+Hymnal; the other Bible and Timeline pages are under a "Pages" button. An arrangement, not a redesign. Lesson content,
+search and offline downloads are unchanged. Merged without squashing: the header test reads commit `e12cb49`
+(`APPROVED_HEADER` in tests/browser-support.mjs); `4a9c53b`, the header as first approved, is kept too.
+
+## Known issues to look into (cause not yet known)
+
+- `gospel-chronology-browser` failed once in a full run: after its last map page the address did not change to the
+  Gospel page for 30 s; no page error. 12 of 12 runs passed on v243 and 12 of 12 on v242. The test already noted one
+  earlier hang. Accepted by the owner for this release.
+- `home-browser` failed once on 2026-12-28, run beside three other tests: after closing and reopening the app, "Continue
+  where you stopped" did not reach the same scroll position within 30 s. It passed run alone. The restore code in
+  js/main.js is the same as in v242.
+- Updates: in repeated runs a waiting version sometimes never answered the request to switch when the menu files were
+  asked for at that moment (4 of 40; v242 0 of 40). They are now loaded just after startup (0 of 36). The numbers support
+  that cause but do not prove it. Anything else fetched during a switch might do the same; not tested.
+- Still to do by the owner: see the update arrive on a real phone and PC.
+
 # v242 front page - released (2026-12-27)
 
 Live at https://prexyll.github.io/Bible-Encyclopedia/ from commit `9d827f3`, the exact tested candidate. **Front-page
