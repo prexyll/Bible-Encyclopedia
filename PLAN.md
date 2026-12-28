@@ -1,3 +1,7 @@
+# Batch 03 stopped — local Codex handoff
+
+Owner stopped cloud artwork creation and requested commit/push of all work. Resume locally from `docs/children-youth-ministry/graphics-review/batch-03/HANDOVER.md`. Three original high-resolution character masters preserved (Moses, Mara, Jo); teacher generation was aborted with no output file. No Batch03 WebP/SVG exports, SQL registry updates, scenes or tests completed. No merge/publication. Earlier production plans below are superseded by this stop instruction.
+
 # Graphics resumed — batch 02
 
 Owner resumed production in reusable static batches. Work remains on `codex/ministry-graphics-style-review`; no merge/publication. Read Claude graphics `404182f` and curriculum `25ce8e4`, latest GRAPHICS/SQLite contract and standards. Current task owns only new `ministry/art` components, `tools/fot_art_batch02.sql`, batch-02 review/export documents and related tests. No Claude lesson/game/loader changes. Preserve approved F08/F10/F12 paintings and bindings; no duplicate optional pack engine.
