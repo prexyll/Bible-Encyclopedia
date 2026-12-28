@@ -101,6 +101,33 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - Not done: the offline ministry pack; a replay of the full SQLite master through v48 and v49 (a master built from
   today's checkout stops at step v22, whose notes it already holds); native-language review.
 
+## Bible Activities and Games roadmap (owner, 2026-12-28; nothing built)
+
+For individual, family, Sunday school, youth fellowship and church competition use. 46 formats in six groups; full list in
+PROPOSAL.md section 9:
+
+1. Bible Knowledge: trivia, true or false, characters, quotations, riddles, detective challenges, mysteries.
+2. Scripture Memory: missing words, scramble, disappearing verses, flashcards, references, correction, spaced review.
+3. Navigation and History: Sword Drill, 66 books, categories, chronology, geography, journeys, family trees, kings,
+   prophets, prophecy matching.
+4. Word Games and Puzzles: crosswords, word searches, bingo, matching cards, secret messages, Bible Taboo, escape.
+5. Doctrine and Christian Living: fact or tradition, rightly dividing, salvation, doctrine matching, situations, Gospel
+   sharing, apologetics.
+6. Classroom and Group: Quiz Show, team play, progressive difficulty, charades, drawing challenges, treasure hunts, peer
+   teaching, guided discussion.
+
+Written teacher instructions: object lessons, recitation, storytelling, Gospel sharing practice, family activities,
+short Bible messages.
+
+Rules: one reusable question bank in the SQLite master, linked to FOT lessons, references, ages, categories and
+difficulty; every answer checked against Scripture and FOT doctrine; KJV, Ang Dating Biblia and Bugna; individual, team
+and later projector use; optional timers, adjustable difficulty, encouraging feedback, progress on the device only; no
+accounts, online leaderboards or children's personal information; offline; later A4 worksheets through Print Studio;
+loaded separately, 340 KB start-up limit kept; no new drawings or animations.
+
+Order: curriculum and text samples approved, then a small engine with the simplest games, then progressively. Never all
+formats at once.
+
 Earlier work, made from v241, is kept on `codex/children-youth-ministry-planning` and `preserve/children-youth-2026-12-27`.
 
 # v241 usability and consistency - released (2026-12-27)

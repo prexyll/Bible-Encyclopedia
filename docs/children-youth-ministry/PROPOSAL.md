@@ -243,57 +243,141 @@ until a speaker of the language and then you approve them.
 - The optional offline ministry pack is **not built**. Until it is, a lesson works offline only after it has been opened
   online once, and again after each new version.
 
-## 9. Bible Games, Trivia and Activities (plan only; nothing is built)
+## 9. Bible Activities and Games (roadmap only; nothing is built)
 
-Text games only, no new drawings or animations. They do not wait for artwork.
+The ministry is not only written lessons. It is meant to serve **individual learning, family activities, Sunday school
+classes, youth fellowship and church Bible competitions**. 46 activity formats are listed below. They are **not** built
+all at once, and none needs new drawings or animations.
 
-### One question bank
+### 1. Bible Knowledge
 
-One record per question, tied to a lesson number: age group, game type, the question in three languages, choices,
-correct answer, a short explanation, Scripture reference, and draft or approved. It lives in the SQLite master and is
-exported like the lessons. The lesson quizzes, memory verses and readings go into the bank automatically, so they are
-not written twice. Only approved questions are shown to a class.
-
-| Game | Where its content comes from |
+| Activity | Content comes from |
 | --- | --- |
-| Bible Trivia | Lesson quizzes, plus added questions |
-| True or False | **New writing:** statements with the reason and verse |
-| Complete the Bible Verse | Memory verses, taken exactly from the app's Bibles |
-| Who Am I? | **New writing:** clues for Bible people; fewer clues score more for older groups |
-| Bible Places | **New writing**, checked against FOT's map places; uncertain sites are labelled |
-| Arrange Bible Events | Lesson order, only where the Bible gives the order |
-| Bible Book Challenge | The app's list of the 66 books: order, testament and group |
-| Bible Matching | Person and event, verse and reference, from the lessons |
-| Sword Drill | References from the lessons; learners use a printed Bible and the teacher judges |
-| Bible Team Challenge | A mixed round drawn from the games above |
+| Trivia | Bank |
+| True or False | Bank |
+| Who Am I? (character identification) | Bank, clue sets |
+| Who said it? (quotations) | Exact verse text |
+| Riddles | New writing |
+| Detective challenges | New writing |
+| Bible mysteries (answered by the Bible, never speculation) | New writing |
 
-### Difficulty
+### 2. Scripture Memory
+
+| Activity | Content comes from |
+| --- | --- |
+| Missing words / Complete the Verse | Memory verses |
+| Verse scramble | Memory verses |
+| Disappearing verses | Memory verses |
+| Flashcards | Memory verses |
+| Reference challenge | Memory verses |
+| Verse correction (always ends on the exact verse) | Memory verses |
+| Spaced memory review | Memory verses, progress on the device |
+
+### 3. Bible Navigation and History
+
+| Activity | Content comes from |
+| --- | --- |
+| Sword Drill | Lesson references |
+| The 66 Bible books | App book list |
+| Book categories | App book list |
+| Chronology / Arrange Events | Lesson order, FOT timeline |
+| Geography (Bible Places) | FOT map places |
+| Journeys | FOT map journeys |
+| Family trees | New writing, from Scripture |
+| Kings | FOT history data, checked |
+| Prophets | FOT history data, checked |
+| Prophecy matching | FOT prophecy data, with its interpretation labels |
+
+### 4. Word Games and Puzzles
+
+| Activity | Content comes from |
+| --- | --- |
+| Crosswords | Terms and clues from the bank |
+| Word searches | Terms from the bank |
+| Bingo | Terms from the bank |
+| Matching cards | Bank pairs |
+| Secret messages | Memory verses |
+| Bible Taboo | New writing |
+| Escape challenges | Mixed, teacher-led |
+
+### 5. Doctrine and Christian Living
+
+| Activity | Content comes from |
+| --- | --- |
+| Bible fact or tradition | New writing |
+| Rightly dividing Scripture | New writing |
+| Salvation | Lesson quizzes |
+| Doctrine matching | Bank pairs |
+| Practical situations | Lesson discussion |
+| Gospel sharing | Five Things, Three Standards |
+| Apologetics | New writing |
+
+### 6. Classroom and Group Activities
+
+| Activity | Content comes from |
+| --- | --- |
+| Bible Quiz Show | Bank |
+| Team competition (Bible Team Challenge) | Bank |
+| Progressive difficulty challenge | Bank levels |
+| Charades (never acting God or the crucifixion) | Teacher cards |
+| Drawing challenge (learners draw on paper; the app draws nothing) | Teacher cards |
+| Treasure hunt | Printed clues, references |
+| Peer teaching | Teacher instructions |
+| Teacher-guided discussion | Lesson discussion |
+
+The ten games first asked for are all included above. "New writing" means content that must be written and checked
+before the activity can exist; the others can be generated from content that lessons already hold.
+
+### Teacher instructions (written text, no app features needed)
+
+Object lessons, Scripture recitation, Bible storytelling, Gospel sharing practice, family activities and short Bible
+messages (a learner's three-to-five-minute message from one passage). Each comes with aim, preparation, steps, safety
+and care, and the passage. Children are never pressed to make a profession of faith or left alone with one adult.
+
+### One question bank in the SQLite master
+
+One record per item: stable ID, lesson number, links to existing FOT lessons, Bible references, age group, category,
+activity types it can feed, difficulty, question and choices, answer, explanation, language, and draft or approved.
+
+- One item can appear in several formats (a quiz question also in Quiz Show and team play; a memory verse in scramble,
+  missing words and flashcards), so content is written once.
+- Lesson quizzes, memory verses and readings enter the bank automatically.
+- Verse text is never copied into the bank by hand: it comes from KJV, Ang Dating Biblia and Bugna.
+- Every factual or doctrinal answer is checked against Scripture and FOT's approved doctrine before it is approved.
+  Automatic tests check that references exist and quotations are exact; they cannot judge doctrine, so a person does.
+  Only approved items are shown to a class.
+
+### Play, progress and privacy
 
 | Ages | How it plays |
 | --- | --- |
 | 3–6 | Teacher reads aloud; two choices; no reading needed; no timer |
-| 7–12 | Three choices; find the verse; optional timer |
-| 13–18 | Four choices; give the reference and explain the answer; optional timer |
+| 7–12 | Three choices; find the verse |
+| 13–18 | Four choices; give the reference and explain |
 
-### Modes and scoring
+- Individual practice and classroom teams. Timers are optional and off at first; difficulty can be changed.
+- Feedback encourages: a wrong answer shows the right one, why and the verse, and can be tried again.
+- A score measures remembering, never salvation or spiritual maturity.
+- **No accounts, no online leaderboard, no names or other personal information.** Progress stays on the device and can
+  be cleared. Nothing is sent anywhere.
 
-- **Individual practice:** no account and no name. Progress stays on the device and can be cleared.
-- **Team competition:** two to four teams; the teacher awards points. No ranking of individual children.
-- Feedback encourages: a wrong answer shows the right one, why, and the verse, and can be tried again.
-- A score measures remembering, never salvation or spiritual maturity. No game asks a child to make a profession of
-  faith or awards points for one.
+### Offline, projector and print
 
-### Presentation, offline use and loading
+- Offline through the optional ministry pack. Every module is loaded only when opened; nothing is added to the start-up,
+  and the 340 KB limit is not raised (339 KB today, so even the route must load late).
+- Later, each approved separately: projector play through the Presentation Control Center without changing how services
+  are presented, and A4 worksheets with answer sheets through the existing Print Studio (which will need extending).
 
-- Later, as a separate step for approval: classroom games on a TV or projector through the Presentation Control Center,
-  without changing how services are presented.
-- Games load only when opened and are never part of the start-up. They work offline with the ministry pack.
+### Stages
 
-### Order of building, after approval
-
-1. Question bank, then Trivia, True or False and Complete the Verse on Level 1.
-2. The other games, level by level, as their lessons are approved.
-3. Team mode, then the Presentation link.
+| Stage | Content | Starts when |
+| --- | --- | --- |
+| 0 | Revised curriculum and text lesson samples | Now, awaiting approval |
+| 1 | Small reusable engine and bank: Trivia, True or False, Complete the Verse, Level 1 | Samples approved |
+| 2 | Who Am I?, matching, verse scramble, flashcards, book games, team mode | Stage 1 approved |
+| 3 | Sword Drill, chronology, places, memory review, Quiz Show | Stage 2 approved |
+| 4 | Puzzles and doctrine activities; teacher instruction sheets | Level by level |
+| 5 | Print Studio worksheets, projector play, remaining formats | Each approved separately |
 
 ## 10. Order of work
 
@@ -306,5 +390,5 @@ not written twice. Only approved questions are shown to a class.
 
 1. Do the three samples have the right teaching style?
 2. Do you approve the revised list (105 subjects and 20 youth lessons)?
-3. Do you approve the games plan in section 9?
+3. Do you approve the activity roadmap and its stages (section 9)?
 4. Who will check the Tagalog and the Cebuano?
