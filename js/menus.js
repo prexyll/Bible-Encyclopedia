@@ -1,3 +1,5 @@
+// In the pages list "Bible story" has its full name; the Timeline's own button keeps the short word.
+const STORY_NAME = { tl: 'Kuwento sa Biblia', ceb: 'Sugilanon sa Biblia' };
 // The Teach and More pages, and the button listing the other Bible and Timeline pages. Loaded after the first page.
 // The pages of the Bible and Timeline menus. A key of UI, or English words that js/ui-words.js translates.
 const SECTIONS = {
@@ -9,7 +11,7 @@ function sectionBar(page, menu) {
   loadStyle('menus');
   bar.hidden = !list; bar.classList.remove('open');
   if (!list) return void (bar.innerHTML = '');
-  const link = ([p, label], cls = '') => `<a href="#/${p}"${cls ? ` class="${cls}"` : ''}${p === page ? ' aria-current="page"' : ''}>${t(label)}</a>`;
+  const link = ([p, label], cls = '') => `<a href="#/${p}"${cls ? ` class="${cls}"` : ''}${p === page ? ' aria-current="page"' : ''}>${label === 'Bible story' && STORY_NAME[LANG] || t(label)}</a>`;
   const name = menu === 'bible' ? 'Bible pages' : 'Timeline pages';
   // A word on the button at every size: the short one where the header has less room. Only the shown one is read out.
   bar.innerHTML = `<button id="subtoggle" type="button" aria-expanded="false" aria-controls="sublist"><span class="s-long">${name}</span><span class="s-short">Pages</span> ▾</button>${menu === 'time' && page !== 'prophecy' ? link(list[1], 'quick') : ''}<div id="sublist"></div>`;
