@@ -3,7 +3,7 @@
 **Status (2026-12-28).** Text first: no new drawings or animations. On the review branch only; nothing is merged or
 published. The owner approved the three English samples (teaching style, explanations, quizzes, practical use, teacher
 guides) with refinements. Now written: all 15 Level 1: Foundations lessons for the three age groups, in English with
-Tagalog and Cebuano drafts (135 lesson files, all still marked draft); the offline ministry pack; activity stage 1.
+Tagalog and Cebuano drafts (135 lesson files, all still marked draft); the offline ministry pack; 11 activities.
 
 Approved by the owner on 2026-12-28: the age groups, lesson format, text-first approach, language workflow and the
 progressive structure. This revision adds the subjects the owner asked for and a plan for Bible games (section 9).
@@ -344,6 +344,8 @@ activity types it can feed, difficulty, question and choices, answer, explanatio
 - One item can appear in several formats (a quiz question also in Quiz Show and team play; a memory verse in scramble,
   missing words and flashcards), so content is written once.
 - Lesson quizzes, memory verses and readings enter the bank automatically.
+- New writing for activities (Who Am I? clues, timeline events, detective cases) is in
+  `content-review/children-youth/bank.json`, exported through the SQLite master; all of it is draft.
 - Verse text is never copied into the bank by hand: it comes from KJV, Ang Dating Biblia and Bugna.
 - Every factual or doctrinal answer is checked against Scripture and FOT's approved doctrine before it is approved.
   Automatic tests check that references exist and quotations are exact; they cannot judge doctrine, so a person does.
@@ -376,8 +378,8 @@ activity types it can feed, difficulty, question and choices, answer, explanatio
 | --- | --- | --- |
 | 0 | Revised curriculum and text lesson samples | Done: samples approved |
 | 1 | Small reusable engine and bank: Trivia, True or False, Complete the Verse, Level 1 | Built, awaiting review |
-| 2 | Who Am I?, matching, verse scramble, flashcards, book games, team mode | Stage 1 approved |
-| 3 | Sword Drill, chronology, places, memory review, Quiz Show | Stage 2 approved |
+| 2 | Who Am I?, Verse Scramble, Matching, 66 Books, Disappearing Verse, Detective, Timeline, Sword Drill; levels, timers, two teams | Built, awaiting review |
+| 3 | Flashcards, places and journeys, spaced memory review, Quiz Show | Not started |
 | 4 | Puzzles and doctrine activities; teacher instruction sheets | Level by level |
 | 5 | Print Studio worksheets, projector play, remaining formats | Each approved separately |
 

@@ -13,11 +13,18 @@ import {chromium, root} from './browser-support.mjs';
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-pack-')), site = path.join(work, 'site');
 for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs'])
   fs.cpSync(path.join(root, item), path.join(site, item), {recursive: true});
+// A picture as the graphics stage will add it: binary, with the two bytes of a Windows line end inside.
+const picture = Buffer.from([82, 73, 70, 70, 13, 10, 0, 13, 10, 255]);
+fs.mkdirSync(path.join(site, 'ministry/art/scenes'), {recursive: true});
+fs.writeFileSync(path.join(site, 'ministry/art/scenes/test.webp'), picture);
+const courseFile = path.join(site, 'ministry/data/course.js');
+fs.writeFileSync(courseFile, fs.readFileSync(courseFile, 'utf8').replace('"ready":', '"art":{"SCN-F08-LE-01":{"file":"scenes/test.webp","lesson":"F08","age":"LE","alt":{"en":"A gift","tl":"Regalo","ceb":"Gasa"}}},"ready":'));
+execFileSync(process.execPath, [path.join(site, 'tools/build-offline.mjs')], {stdio: 'ignore'});
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
 const cert = fs.readFileSync(path.join(work, 'cert.pem'));
 const spki = crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({type: 'spki', format: 'der'})).digest('base64');
 const net = {down: false, fail: null, requests: []};
-const types = {'.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2'};
+const types = {'.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2'};
 const server = https.createServer({key: fs.readFileSync(path.join(work, 'key.pem')), cert}, (req, res) => {
   const url = new URL(req.url, 'https://localhost');
   if (net.down) return req.socket.destroy();
@@ -59,7 +66,7 @@ try {
   await card(page).getByRole('button', {name: /Save lessons/}).click();
   await page.waitForFunction(() => document.querySelector('#ministry-offline [role=status]').textContent.startsWith('Saved'));
   const files = await cached(page);
-  assert.ok(files.includes('view.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
+  assert.ok(files.includes('view.js') && files.includes('art/scenes/test.webp') && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
   console.log('PASS download, failure and retry:', files.length, 'files');
   // Without internet, after closing the browser: every saved lesson and its verses.
   await context.close(); net.down = true; ({context, page} = await start());

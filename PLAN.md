@@ -96,14 +96,20 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
 - Built: Teach's fourth entry; the optional offline ministry pack (per language, all ages, updates by itself);
-  activity stage 1 (`ministry/games.js`: Trivia, True or False, Complete the Verse, one player or two teams).
+  11 activities (`ministry/games.js`): Trivia, True or False, Who Am I?, Detective, Complete the Verse, Scramble,
+  Disappearing Verse, Matching, 66 Books, Timeline, Sword Drill (not for ages 3–6). Three levels, optional timers, one
+  player or two teams. New writing in `content-review/children-youth/bank.json` (draft).
+- Pictures: SVG or WebP can be added later through `art.json` (GRAPHICS.md section 4); none yet. Codex's samples are
+  on `codex/ministry-graphics-style-review`, not merged.
+- Before release: owner's doctrinal review, native-speaker translation review, SQLite check on the owner's master,
+  `node tests/run.mjs lowend` and `stress`.
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
 - SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
   own master database is **not tested**; see `FOT_MASTER_EXPORT.md`.
 - Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; activity stages 2–5; Levels
   2–4 and Real life.
 
-## Bible Activities and Games roadmap (owner, 2026-12-28; stage 1 built, awaiting review)
+## Bible Activities and Games roadmap (owner, 2026-12-28; 11 activities built, awaiting review)
 
 For individual, family, Sunday school, youth fellowship and church competition use. 46 formats in six groups; full list in
 PROPOSAL.md section 9:

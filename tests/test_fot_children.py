@@ -120,10 +120,46 @@ class Lessons(unittest.TestCase):
                 if scene[field] is not None:
                     self.assertTrue((ROOT / 'ministry/art' / scene[field]).is_file(), name)
 
+    def test_activity_content_is_whole_in_three_languages(self):
+        bank = json.loads((children.SOURCES / 'bank.json').read_text(encoding='utf-8'))
+        ids = [x['id'] for kind in children.KINDS for x in bank[kind]]
+        self.assertEqual(len(set(ids)), len(ids))
+        for kind, keys in {'who': ('name', 'clues'), 'events': ('name',), 'cases': ('case', 'q', 'choices', 'why')}.items():
+            for item in bank[kind]:
+                for reference in item['ref'].split(';'):
+                    coordinates(reference.strip(), book_numbers())
+                for key in keys:
+                    self.assertEqual(sorted(item[key]), ['ceb', 'en', 'tl'], item['id'])
+                    self.assertTrue(all(item[key].values()), item['id'])
+                    if key in ('clues', 'choices'):
+                        self.assertEqual({len(v) for v in item[key].values()}, {3 if key == 'clues' else 4}, item['id'])
+                        self.assertTrue(all(len(set(v)) == len(v) for v in item[key].values()), item['id'])
+        # Enough for a round at every level.
+        self.assertGreaterEqual(sum(x['level'] == 1 for x in bank['who']), 5)
+        self.assertGreaterEqual(len(bank['cases']), 10)
+
+    def test_timeline_events_follow_the_app_timeline(self):
+        bank = json.loads((children.SOURCES / 'bank.json').read_text(encoding='utf-8'))
+        text = (ROOT / 'data/history.js').read_text(encoding='utf-8')
+        years = {x['id']: x['year'] for x in json.loads(text[text.index('['):text.index('];') + 1])}
+        order = [years[x['history']] for x in bank['events'] if x['history']]
+        self.assertEqual(order, sorted(order))
+
+    def test_only_described_svg_and_webp_pictures_reach_the_app(self):
+        alt = {'en': 'a', 'tl': 'b', 'ceb': 'c'}
+        registry = {'scenes': {'SCN-1': {'lesson': 'F08', 'age': 'LE', 'illustration': 'scenes/a.webp', 'alt': alt},
+                               'SCN-2': {'lesson': 'F08', 'age': 'LE', 'illustration': None, 'alt': None}},
+                    'characters': {'CHR-A': 'A name only', 'CHR-B': {'illustration': 'characters/b.svg', 'alt': alt}}}
+        self.assertEqual(sorted(children.art(registry)), ['CHR-B', 'SCN-1'])
+        for file, words in (('a.png', alt), ('../a.svg', alt), ('a.svg', {'en': 'a'})):
+            with self.assertRaises(ValueError):
+                children.art({'scenes': {'S': {'illustration': file, 'alt': words}}, 'characters': {}})
+
     def test_nothing_is_approved_without_the_owner(self):
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript(children.SQL_49.read_text(encoding='utf-8'))
             self.assertEqual(db.execute('SELECT DISTINCT status FROM children_lesson').fetchall(), [('draft',)])
+            self.assertEqual(db.execute('SELECT DISTINCT status FROM children_bank').fetchall(), [('draft',)])
 
 
 if __name__ == '__main__':

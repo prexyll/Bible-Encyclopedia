@@ -48,20 +48,28 @@ ministry/art/shared/<name>.svg              (reusable objects)
 
 `illustration` and `animation` in `art.json` are paths below `ministry/art/`.
 
-## 4. Integration points (not built yet)
+## 4. Integration (built; no picture is in the app yet)
 
-1. `tools/fot_children.py` exports `art.json` to `ministry/data/art.js`, without the planning text.
-2. `ministry/view.js` loads it only when a lesson with a picture opens, and places the picture above the matching part.
-3. Games and printables look a picture up by scene or character ID.
-4. Schema steps and tests as for any exported content.
+To add a picture:
 
-Adding a picture then means: add the file, name it in `art.json`, regenerate. No lesson or engine is rewritten. This is
-the design; steps 1–3 are part of Claude's stage, and have not been written.
+1. Put the file in `ministry/art/`, ending `.svg` or `.webp`.
+2. In `content-review/children-youth/art.json` give its entry `illustration` (path below `ministry/art/`) and `alt` in
+   `en`, `tl` and `ceb`. A character entry that is only a name becomes `{"name": …, "illustration": …, "alt": {…}}`.
+3. Run `python tools/fot_children.py generate`, then `node tools/build-offline.mjs`. (After v49 is released, add a new
+   schema step instead.)
+
+What shows then: a scene above its lesson (by `lesson` and `age`); a character after the answer in Who Am I? (`CHR-NOAH`
+matches `WHO-NOAH`). The offline pack includes the files named. No lesson or engine is rewritten, and a lesson or game
+without a picture is complete.
+
+Codex's samples are on `codex/ministry-graphics-style-review` (`graphics-review/`, `ministry/art/`). They await the
+owner's approval; none is referenced by the app.
 
 ## 5. Visual requirements (fixed)
 
 - **Startup:** nothing visual in the start-up or the standard offline download; the 340 KB limit is not raised.
-- **Format:** SVG, no external fonts, images or scripts; must work from `file://`.
+- **Format:** SVG or WebP (owner, 2026-12-28). No external fonts, images or scripts; must work from `file://`. The
+  budgets below were set for SVG; WebP pictures need their own measured budget before approval.
 - **No words inside artwork**, so one picture serves every language. Labels and alternative text (English, Tagalog,
   Cebuano) come from data.
 - **Old devices:** proposed budget, to be measured: 30 KB a drawing, 100 KB for one lesson. Animation stops when its

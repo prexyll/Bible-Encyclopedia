@@ -46,6 +46,13 @@ export function buildPack() {
   const files = {};
   for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']]) {
     const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/games.js', 'ministry/data/course.js'].map(app), quoted = new Map();
+    // Pictures the course names (SVG or WebP), when there are any.
+    for (const picture of Object.values(JSON.parse(course.slice(course.indexOf('{', course.indexOf('"course",')), course.lastIndexOf(')'))).art || {}))
+      list.push(app(`ministry/art/${picture.file}`));
+    const play = `ministry/data/play.${lang}.js`;
+    list.push(app(play));
+    for (const [, name] of read(play).toString('utf8').matchAll(/((?:[123] )?(?:Song of Solomon|[A-Z][a-z]+)) \d+:\d+/g))
+      if (byName.has(name)) quoted.set(`data/bible/${edition}/${byName.get(name)}.js`, 1);
     for (const [key, langs] of Object.entries(ready)) {
       const shown = langs.includes(lang) ? lang : 'en', file = `ministry/data/${key}.${shown}.js`;
       list.push(app(file));

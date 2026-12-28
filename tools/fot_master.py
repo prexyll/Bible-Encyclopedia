@@ -509,7 +509,7 @@ def export(master,dest,root,allow_older=False):
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
-        for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","ministry/view.js","ministry/games.js","ministry/pack.js","ministry/pack.json","tests","PLAN.md").decode("utf-8").split("\0"):
+        for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","ministry/view.js","ministry/games.js","ministry/art","ministry/pack.js","ministry/pack.json","tests","PLAN.md").decode("utf-8").split("\0"):
             if not path:
                 continue
             src,out = root/path,stage/path

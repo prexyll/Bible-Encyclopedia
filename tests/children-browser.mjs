@@ -9,6 +9,66 @@ const app = fileURL(root), browser = await chromium.launch(launchOptions), shots
 fs.mkdirSync(shots, {recursive: true});
 const LESSONS = [['LE', 'F08'], ['BA', 'F09'], ['RT', 'F10']];
 const written = fs.readdirSync('ministry/data');
+// Plays one whole round by using whatever the card offers, as a learner who guesses.
+async function round(page, game, teams, where, shot, wide) {
+  const box = page.locator('#ministry-games');
+  await box.locator(`input[value="${teams}"]`).check();
+  await box.locator(`[data-game="${game}"]`).click();
+  await box.locator('[data-round]').waitFor();
+  const total = +(await box.locator('[data-head]').innerText()).match(/\/ (\d+)/)[1];
+  for (let n = 0; n < total; n++) {
+    const card = box.locator('[data-card]');
+    const click = async selector => card.locator(selector).first().click();
+    if (await card.locator('[data-pick]').count()) {
+      if (await card.locator('[data-clue]').count()) {
+        await click('[data-clue]');
+        assert.equal(await card.locator('li').count(), 2, where);
+      }
+      await click('[data-pick="0"]');
+      await click('[data-pick="1"]'); // a second choice is not counted
+      assert.equal(await card.locator('[data-pick].main').count(), 1, where);
+      assert.match(await card.locator('[data-pick].main').innerText(), /^✓ /, where);
+      assert.equal(await card.locator('[data-clue]').count(), 0, 'no more clues after the answer: ' + where);
+    } else if (await card.locator('[data-piece]').count()) {
+      // Try every piece until all are placed; a wrong one is refused and nothing is lost.
+      for (let tries = 0; await card.locator('[data-piece]').count(); tries++) {
+        assert.ok(tries < 80, where);
+        const pieces = card.locator('[data-piece]'), count = await pieces.count();
+        await pieces.nth(tries % count).click();
+      }
+      assert.ok(await card.locator('[data-made] li').count() >= 3, where);
+      assert.doesNotMatch(await box.locator('[data-result]').innerText(), /marked|Minarkahan|Gimarkahan/, where);
+    } else if (await card.locator('[data-side]').count()) {
+      const pairs = await card.locator('[data-side="0"]').count();
+      for (let i = 0; i < pairs; i++) {
+        const left = card.locator('[data-side="0"]:not([disabled])').first(), key = await left.getAttribute('data-key');
+        await left.click();
+        await card.locator(`[data-side="1"][data-key="${key}"]`).click();
+      }
+      assert.equal(await card.locator('button:not([disabled])').count(), 0, where);
+    } else if (await card.locator('[data-hide]').count()) {
+      const before = await card.locator('[data-verse-text]').innerText();
+      while (await card.locator('[data-hide]').count()) await click('[data-hide]');
+      assert.doesNotMatch(await card.locator('[data-verse-text]').innerText(), /\p{L}/u, where);
+      await click('[data-check]');
+      assert.equal(await card.locator('[data-verse-text]').innerText(), before, 'the verse comes back exactly: ' + where);
+      await click(n % 2 ? '[data-said="1"]' : '[data-said="0"]');
+      assert.doesNotMatch(await box.locator('[data-result]').innerText(), /marked|Minarkahan|Gimarkahan/, where);
+    } else {
+      await click('[data-check]');
+      await click(n % 2 ? `[data-team="${teams - 1}"]` : '[data-team="-1"]');
+      assert.doesNotMatch(await box.locator('[data-result]').innerText(), /marked|Minarkahan|Gimarkahan/, where);
+    }
+    if (!n) {
+      assert.ok(await wide() <= 1, 'nothing runs off the side: ' + where);
+      assert.ok(!/\[|undefined|NaN/.test(await box.innerText()), where);
+      if (shot) await page.screenshot({path: shot});
+    }
+    await box.locator('[data-next]').click();
+  }
+  const sum = (await box.locator('[role=status] strong').innerText()).match(/\d+(?=( ·|$))/g).reduce((a, b) => a + +b, 0);
+  assert.ok(sum >= 0 && sum <= total * 6, `${where}: ${sum}`);
+}
 try {
   for (const [width, height, name] of [[1366, 768, 'computer'], [390, 844, 'phone'], [844, 390, 'landscape']]) for (const lang of ['en', 'tl', 'ceb']) {
     const context = await browser.newContext({viewport: {width, height}, hasTouch: width < 1000, isMobile: width < 700});
@@ -68,25 +128,47 @@ try {
     await page.locator('#ministry-games [data-game="verse"]').click();
     await page.locator('#ministry-games [role=alert]:not(:empty)').waitFor();
     await page.evaluate(() => { window.loadBook = window.realBook; });
-    for (const [game, teams] of [['trivia', 1], ['truefalse', 2], ['verse', 1]]) {
-      const where = `${game} ${lang} ${name}`;
-      await page.locator(`#ministry-games input[value="${teams}"]`).check();
-      await page.locator(`#ministry-games [data-game="${game}"]`).click();
-      for (let n = 0; n < 10; n++) {
-        await page.locator('#ministry-games [data-pick="0"]').click();
-        await page.locator('#ministry-games [data-pick="1"]').click(); // a second choice is not counted
-        assert.equal(await page.locator('#ministry-games [data-pick].main').count(), 1, where);
-        assert.match(await page.locator('#ministry-games [data-pick].main').innerText(), /^✓ /, where);
-        if (!n) {
-          assert.ok(await wide() <= 1, 'nothing runs off the side: ' + where);
-          assert.ok(!(await page.locator('#ministry-games').innerText()).includes('['), where);
-          if (lang === 'en' || name === 'phone') await page.screenshot({path: `${shots}/${game}-${lang}-${name}.png`});
-        }
-        await page.locator('#ministry-games [data-next]').click();
-      }
-      const total = (await page.locator('#ministry-games [role=status] strong').innerText()).match(/\d+(?=( ·|$))/g).reduce((a, b) => a + +b, 0);
-      assert.ok(total >= 0 && total <= 10, `${where}: ${total} of 10`);
+    for (const [game, teams] of [['trivia', 1], ['truefalse', 2], ['who', 1], ['detective', 2], ['verse', 1], ['scramble', 1], ['disappear', 2], ['match', 2], ['books', 1], ['timeline', 2], ['drill', 2]]) {
+      await round(page, game, teams, `${game} ${lang} ${name}`, lang === 'en' || name === 'phone' ? `${shots}/${game}-${lang}-${name}.png` : '', wide);
       await page.locator('#ministry-games [data-menu]').click();
+    }
+    // Each age starts at its own level, and ages 3–6 have no Sword Drill.
+    for (const [age, level] of [['LE', '1'], ['BA', '2'], ['RT', '3']]) {
+      await page.goto(app + `#/teach/children/${age}/games`);
+      await page.locator(`#ministry-games [data-game="who"]`).waitFor();
+      await page.waitForFunction(a => location.hash.includes(`/${a}/`) && document.querySelector('#view h1') && document.querySelector('#view .hint a[href$="/' + a + '"]'), age);
+      assert.equal(await page.locator('#ministry-games [name=level]').inputValue(), level, `${age} ${lang} ${name}`);
+      assert.equal(await page.locator('#ministry-games [data-game="drill"]').count(), age === 'LE' ? 0 : 1);
+    }
+    // Every level of every activity plays through, on one screen size.
+    if (name === 'phone') for (const level of ['1', '2', '3']) for (const game of ['trivia', 'truefalse', 'who', 'detective', 'verse', 'scramble', 'disappear', 'match', 'books', 'timeline', 'drill']) {
+      await page.locator('#ministry-games [name=level]').selectOption(level);
+      await round(page, game, 1, `${game} level ${level} ${lang}`, '', wide);
+      await page.locator('#ministry-games [data-menu]').click();
+    }
+    // The timer is off until chosen. When it runs out the answer is shown; leaving the page stops it.
+    if (lang === 'en') {
+      await page.clock.install();
+      await page.goto(app + '#/time'); await page.reload(); await page.goto(app + '#/teach/children/BA/games');
+      await page.locator('#ministry-games [name=seconds]').waitFor();
+      assert.equal(await page.locator('#ministry-games [name=seconds]').inputValue(), '0');
+      for (const game of ['who', 'scramble', 'match', 'disappear', 'drill']) {
+        await page.locator('#ministry-games [name=seconds]').selectOption('30');
+        await page.locator(`#ministry-games [data-game="${game}"]`).click();
+        await page.locator('#ministry-games [data-time]:not(:empty)').waitFor();
+        assert.equal(await page.evaluate(() => presenting()), true, 'an update waits during a round');
+        await page.clock.runFor(31000);
+        assert.match(await page.locator('#ministry-games [data-time]').innerText(), /Time is up/, game);
+        await page.locator('#ministry-games [data-next]').waitFor();
+        await page.locator('#ministry-games [data-menu]').click();
+        assert.equal(await page.evaluate(() => presenting()), false);
+      }
+      await page.locator('#ministry-games [data-game="who"]').click();
+      await page.locator('#ministry-games [data-time]:not(:empty)').waitFor();
+      await page.evaluate(() => { location.hash = '#/teach'; });
+      await page.locator('#view a[href="#/teach/children"]').waitFor();
+      await page.clock.runFor(60000);
+      assert.equal(await page.evaluate(() => presenting()), false);
     }
     // A lesson file that does not come says so and can be tried again.
     if (lang === 'en') {
