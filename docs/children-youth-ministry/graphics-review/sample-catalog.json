@@ -6,7 +6,7 @@
     {
       "id": "CHR-JESUS",
       "path": "characters/CHR-JESUS.svg",
-      "bytes": 2180,
+      "bytes": 2079,
       "status": "proposed-sample",
       "alt": {
         "en": "Jesus in a plain tunic and olive mantle, with short hair and a short beard.",
@@ -17,7 +17,7 @@
     {
       "id": "CHR-PHILIP",
       "path": "characters/CHR-PHILIP.svg",
-      "bytes": 2142,
+      "bytes": 2427,
       "status": "proposed-sample",
       "alt": {
         "en": "Philip in a plain tunic and clay-colored mantle.",
@@ -28,7 +28,7 @@
     {
       "id": "CHR-ETHIOPIAN",
       "path": "characters/CHR-ETHIOPIAN.svg",
-      "bytes": 2449,
+      "bytes": 3283,
       "status": "proposed-sample",
       "alt": {
         "en": "The Ethiopian officer in a plain tunic and blue mantle.",
@@ -105,7 +105,7 @@
     {
       "id": "SCN-F10-RT-01",
       "path": "scenes/SCN-F10-RT-01.svg",
-      "bytes": 5598,
+      "bytes": 6717,
       "status": "proposed-sample",
       "alt": {
         "en": "Philip and the Ethiopian officer beside water on a desert road, before baptism.",

@@ -1,6 +1,16 @@
 # Foundation of Truth — graphics review
 
-**Hybrid direction selected; actual artwork pending approval.**
+**Hybrid direction and palette provisionally approved; revised characters await final visual approval.**
+
+## Latest: revised character comparison
+
+[Open revision 2: each character in storybook WebP and actual SVG](characters-r2/README.md).
+
+![Revision-2 side-by-side characters](characters-r2/evidence/comparison.png)
+
+Revision 2 replaces the recolored person template with individual faces, builds, expressions and poses. Detailed production-format portraits are optimized WebP, with separately preserved original masters. No full collection is produced yet.
+
+The earlier reference material below is preserved as history; use revision 2 for the character approval decision.
 
 Use richer storybook art for Bible stories, biblical scenes, lesson illustrations and classroom presentations. Use lightweight SVGs for games, quizzes, teaching objects, diagrams and interactive activities. Both must share the same character appearances, clothing, proportions and palette. The initial samples below still need to be harmonized against an approved shared character master.
 
@@ -18,7 +28,7 @@ One wordless image serves English, Tagalog and Cebuano. Artwork remains separate
 
 [Open full-size SVG contact sheet](evidence/svg-collection.png) · [Browse the actual editable SVG files](../../../ministry/art/).
 
-These samples preserve the existing character and scene IDs. The ten SVGs total 18,451 bytes; the largest is 5,598 bytes. Biblical scenes in this initial SVG sample batch remain technical references under the newly selected storybook direction for final lesson scenes.
+These samples preserve the existing character and scene IDs. The ten current SVGs total 20,588 bytes; the largest is 6,717 bytes. Biblical scenes in this initial SVG sample batch remain technical references under the newly selected storybook direction for final lesson scenes.
 
 ## Standards and review evidence
 

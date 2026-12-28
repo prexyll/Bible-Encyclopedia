@@ -59,7 +59,7 @@ await page.goto(reviewURL);
 await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
 await page.emulateMedia({media:'print'});
 await page.addStyleTag({content:'body{filter:grayscale(1)}'});
-await page.pdf({path:path.join(evidence,'grayscale-a4.pdf'),format:'A4',printBackground:true,margin:{top:'10mm',bottom:'10mm',left:'10mm',right:'10mm'}});
+await page.pdf({path:path.join(path.dirname(root),'fot-graphics-grayscale-a4.pdf'),format:'A4',printBackground:true,margin:{top:'10mm',bottom:'10mm',left:'10mm',right:'10mm'}});
 await page.screenshot({path:path.join(evidence,'grayscale-print.png'),fullPage:true});
 await browser.close();
 await new Promise(r=>server.close(r));

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "CHR-JESUS",
+    "status": "final-visual-approval-pending",
+    "master": "masters/CHR-JESUS.png",
+    "masterBytes": 1747260,
+    "dimensions": [
+      895,
+      1756
+    ],
+    "masterSha256": "0b384397396d64734bc38433555d169f7f409d4e7efcd0fa9d32a9adabd41126",
+    "candidates": [
+      {
+        "quality": 65,
+        "bytes": 50026,
+        "meanAbsoluteRGBError": 2.048,
+        "path": "evidence/compression/CHR-JESUS-q65.webp"
+      },
+      {
+        "quality": 80,
+        "bytes": 76612,
+        "meanAbsoluteRGBError": 1.759,
+        "path": "evidence/compression/CHR-JESUS-q80.webp"
+      },
+      {
+        "quality": 90,
+        "bytes": 147712,
+        "meanAbsoluteRGBError": 1.342,
+        "path": "evidence/compression/CHR-JESUS-q90.webp"
+      }
+    ],
+    "selectedQuality": 80,
+    "selectedBytes": 76612,
+    "illustration": "storybook/characters/CHR-JESUS.webp",
+    "svg": "characters/CHR-JESUS.svg",
+    "selectedSha256": "1cd1bec7529629fe0789911d754fbe3f7835cc335c8a57ee0033c076e180e3d4"
+  },
+  {
+    "id": "CHR-PHILIP",
+    "status": "final-visual-approval-pending",
+    "master": "masters/CHR-PHILIP.png",
+    "masterBytes": 1693895,
+    "dimensions": [
+      896,
+      1755
+    ],
+    "masterSha256": "c12d9573efe0e7720ab1e31c039a49657549aed4f152a9e4258a3241c8aee2ff",
+    "candidates": [
+      {
+        "quality": 65,
+        "bytes": 48232,
+        "meanAbsoluteRGBError": 1.743,
+        "path": "evidence/compression/CHR-PHILIP-q65.webp"
+      },
+      {
+        "quality": 80,
+        "bytes": 71874,
+        "meanAbsoluteRGBError": 1.467,
+        "path": "evidence/compression/CHR-PHILIP-q80.webp"
+      },
+      {
+        "quality": 90,
+        "bytes": 138154,
+        "meanAbsoluteRGBError": 1.085,
+        "path": "evidence/compression/CHR-PHILIP-q90.webp"
+      }
+    ],
+    "selectedQuality": 80,
+    "selectedBytes": 71874,
+    "illustration": "storybook/characters/CHR-PHILIP.webp",
+    "svg": "characters/CHR-PHILIP.svg",
+    "selectedSha256": "d5b377deb4999be87f59e10be995e0005eb2f80cf19ac13df0e979925b3934ec"
+  },
+  {
+    "id": "CHR-ETHIOPIAN",
+    "status": "final-visual-approval-pending",
+    "master": "masters/CHR-ETHIOPIAN.png",
+    "masterBytes": 1949420,
+    "dimensions": [
+      896,
+      1755
+    ],
+    "masterSha256": "25e896369eafa4b3b7795d063667844f17c2f6e31d6a1e3e5d1f08038e3fcc4f",
+    "candidates": [
+      {
+        "quality": 65,
+        "bytes": 53366,
+        "meanAbsoluteRGBError": 2.173,
+        "path": "evidence/compression/CHR-ETHIOPIAN-q65.webp"
+      },
+      {
+        "quality": 80,
+        "bytes": 80130,
+        "meanAbsoluteRGBError": 1.863,
+        "path": "evidence/compression/CHR-ETHIOPIAN-q80.webp"
+      },
+      {
+        "quality": 90,
+        "bytes": 160676,
+        "meanAbsoluteRGBError": 1.409,
+        "path": "evidence/compression/CHR-ETHIOPIAN-q90.webp"
+      }
+    ],
+    "selectedQuality": 80,
+    "selectedBytes": 80130,
+    "illustration": "storybook/characters/CHR-ETHIOPIAN.webp",
+    "svg": "characters/CHR-ETHIOPIAN.svg",
+    "selectedSha256": "7906ded922f7a3af04c6c1b7e93ee300e094d3454e0e22fdab11b8a2478a9d5d"
+  }
+]

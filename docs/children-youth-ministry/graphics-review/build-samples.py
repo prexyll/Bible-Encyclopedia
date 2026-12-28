@@ -15,40 +15,12 @@ def path(d, fill='none', extra=''):
 def ellipse(cx,cy,rx,ry,fill,extra=''):
     return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{fill}" {extra}/>'
 
-def person(skin, mantle, hair, beard=True):
-    # Identity and pose master, 280 × 540; six-and-a-half heads tall.
-    b=ellipse(141,516,101,12,'#DAC8AA','stroke="none"')
-    b+=path('M100 468 L98 501 Q81 504 78 516 L124 516 L127 469',skin)
-    b+=path('M162 469 L164 502 Q184 500 197 514 L151 516 L148 469',skin)
-    b+=path('M80 511 L125 510 M153 509 L191 509 M99 499 L121 504 M164 500 L153 506','#79563E')
-    b+=path('M94 147 Q73 149 63 171 L47 267 L79 279 L91 238 L78 478 Q138 494 195 477 L181 236 L195 260 L225 242 L190 165 Q182 151 165 147 Z','#F4E3C2')
-    b+=path('M87 177 L75 247 M101 280 L94 457 M153 289 L166 467 M174 254 L181 447 M78 478 Q135 461 195 477',extra='stroke="#B99D78"')
-    b+=path('M153 145 Q178 142 186 165 L176 289 Q143 324 83 377 L87 324 Q145 253 153 145 Z',mantle)
-    b+=path('M169 164 Q166 249 98 325 M178 209 Q166 275 125 305',extra='stroke="#493F2C" stroke-width="3"')
-    b+=path('M54 269 L78 277 L89 324 Q89 335 80 338 Q70 335 67 321 Z',skin)
-    b+=path('M199 252 L220 243 L232 218 L252 208 Q258 208 255 215 L247 224 L265 220 Q273 222 268 228 L247 240 L227 271 Q216 282 207 272 Z',skin)
-    b+=path('M121 118 L120 151 Q138 169 156 148 L153 117',skin)
-    b+=path('M114 137 Q131 149 155 134 L153 120 L121 118 Z','#000','opacity=".10" stroke="none"')
-    b+=ellipse(135,91,38,49,skin)
-    b+=ellipse(98,96,7,11,skin)
-    b+=path('M102 91 Q89 66 104 48 Q115 32 134 38 Q160 28 173 50 L176 76 Q159 68 156 57 Q137 74 110 69 L106 91 Z',hair)
-    if beard:
-        b+=path('M105 107 Q114 116 120 113 Q131 107 145 113 Q159 117 169 103 L166 125 Q154 148 135 145 Q114 138 108 126 Z',hair)
-        b+=path('M125 122 Q138 128 150 120',extra='stroke="#E0B58D" stroke-width="2.5"')
-    else:
-        b+=path('M124 123 Q138 131 150 120',extra='stroke-width="3"')
-    b+=path('M112 85 Q121 80 128 85 M146 84 Q154 80 162 84',extra=f'stroke="{hair}" stroke-width="4"')
-    b+=ellipse(121,93,2.3,3.3,INK,'stroke="none"')+ellipse(154,92,2.3,3.3,INK,'stroke="none"')
-    b+=path('M139 93 L136 107 L142 108',extra='stroke-width="2.5"')
-    return b
-
-jesus=person('#BA8258','#687449','#332A23')
-philip=person('#BE8B64','#B66C4B','#493326')
-philip=philip.replace('M102 91 Q89 66 104 48 Q115 32 134 38 Q160 28 173 50 L176 76 Q159 68 156 57 Q137 74 110 69 L106 91 Z', 'M102 91 L98 65 Q106 42 123 48 L135 54 Q154 42 170 61 L173 78 Q151 72 143 65 L109 75 L106 91 Z')
-philip=philip.replace('M105 107 Q114 116 120 113 Q131 107 145 113 Q159 117 169 103 L166 125 Q154 148 135 145 Q114 138 108 126 Z','M105 107 L118 118 Q135 108 150 118 L169 103 L166 129 L139 154 L112 134 Z')
-officer=person('#805333','#6597A5','#2D2926',False)
-for x,y in [(105,59),(116,49),(129,45),(143,44),(156,49),(166,58)]:
-    officer+=ellipse(x,y,8,7,'#2D2926','stroke="none"')
+# Independent revision-2 identities; the same source also drives comparison sheets.
+import runpy
+characters = runpy.run_path(str(Path(__file__).with_name('character_masters.py')))['CHARACTERS']
+jesus = characters['CHR-JESUS']
+philip = characters['CHR-PHILIP']
+officer = characters['CHR-ETHIOPIAN']
 
 water = '<path d="M0 0H960V600H0Z" fill="#FFF8E9" stroke="none"/>'
 water+=path('M0 264 L165 146 L318 249 L516 132 L751 239 L960 171 V600 H0Z','#DCC4A0','stroke="none"')

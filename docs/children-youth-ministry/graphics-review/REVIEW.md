@@ -1,3 +1,25 @@
+# Latest revision: individual character pairs and WebP exports
+
+The owner provisionally approved the hybrid direction and palette, requested individual character faces/builds/expressions/poses, and required WebP for detailed production images. Current review: [characters-r2/README.md](characters-r2/README.md). The record below this section describes the earlier sample deliveries and remains historical evidence.
+
+Revision base: `c0c50b0c4745ece8e86e3d5d6d4773dcdf358a14`; branch `codex/ministry-graphics-style-review`. The revision replaces the shared person template with three independent vector constructions and creates three richer storybook counterparts, each generated from its revised vector reference. Same permanent IDs, cream tunics, olive/clay/blue mantles, short-haired Jesus and no halo. No lesson, registry, game engine, database, navigation, startup or pack-system changes. One dependent F10 sample scene is rebuilt from its revised character components. No full artwork collection produced.
+
+Exact WebP settings/measurements and identity notes: `characters-r2/README.md`, `characters-r2/evidence/compression-measurements.json`. Original unmodified generated PNG masters are under `characters-r2/masters/`, separate from the WebP/SVG production-format samples. No PNG is included in the candidate-only offline review bundle; it is not a production ministry pack. Final character/visual approval is still required before mass production.
+
+Verification in this revision:
+
+- Pass: local HTTP comparison render at 1200×1000, 390×844 and 1920×1080; enlarged original/q65/q80/q90 face comparison visually inspected; mobile and full paired comparisons inspected. Physical projector not tested.
+- Pass: six standalone images decoded with browser network disabled from local byte buffers; zero external requests or page errors. Pack installation/update/deletion and end-to-end offline ministry navigation remain untested and unchanged.
+- Pass: WebP q80 candidates decode at native dimensions, individual SHA-256 and byte measurements saved; valid self-contained SVGs, all below 30 KB. Side-by-side identity consistency remains an owner visual approval decision, not a pixel-match assertion.
+- `node tests/run.mjs targeted children`, first revision run: database 114/114 passed, unit 275/276 passed, browser jobs 0/3 launched. The unit failure flagged the PDF committed in the initial review batch. That test reads tracked files, so the earlier pre-commit run had missed it. The review PDF is now preserved outside the checkout at `/workspace/fot-graphics-grayscale-a4.pdf`; the review helper writes future PDFs outside the repo as well. No test was changed or weakened.
+- Same command after correction: unit **276/276 passed**, database **114/114 passed**; browser jobs still failed at the unchanged Playwright ESM import before assertions. Overall runner **2/5 jobs passed**. Logs/summaries retained in `characters-r2/evidence/test-logs/`.
+- Pass: startup unit test **339 KB of 340 KB**. Pass: protected runtime/source diff against `c0c50b0` is empty. Pass: `git diff --check`, catalog/byte/XML checks and local comparison image/link target checks.
+- Not run: lowend/stress/release checks (no loading, navigation, animation, update or functional code change); native-language review; physical projection/print; direct file protocol, previously blocked by managed browser policy.
+
+All artwork is wordless and shared across English, Tagalog and Cebuano; runtime localized alt text remains the registry integration responsibility. Review branch pushes remain authorized by the preceding owner instruction. No merge, deployment, site publication or mass production is authorized. Final commit is recorded in the chat and `/workspace/fot-graphics-delivery.json` after commit.
+
+---
+
 # Graphics sample delivery and acceptance record
 
 Status: ready for owner style review, not release approval. The owner has selected the hybrid direction and explicitly authorized pushing this review branch and its sample images to GitHub. Artwork, Jesus’ appearance, palette, matching character identities and visual standards remain pending independent review. No mass production, merge, PR, deployment or site publication is authorized.
