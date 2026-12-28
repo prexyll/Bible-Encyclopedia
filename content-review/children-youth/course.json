@@ -131,6 +131,11 @@
   {"id": "R12", "title": {"en": "Addiction: What Rules Me?", "tl": "Adiksiyon: Ano ang Naghahari sa Akin?", "ceb": "Adiksiyon: Unsa ang Nagmando Kanako?"}, "reading": {"RT": "Romans 6:12-18; 1 Corinthians 6:12"}, "memory": {"RT": "1 Corinthians 6:12"}, "minutes": {"RT": 40}},
   {"id": "R13", "title": {"en": "Peer Pressure", "tl": "Panggigipit ng Kapwa Kabataan", "ceb": "Pagpit-os sa mga Kaedad"}, "reading": {"RT": "Daniel 1:3-20; Proverbs 1:10-16"}, "memory": {"RT": "Proverbs 1:10"}, "minutes": {"RT": 40}},
   {"id": "R14", "title": {"en": "Discouragement", "tl": "Panghihina ng Loob", "ceb": "Pagkawala sa Kadasig"}, "reading": {"RT": "1 Kings 19:1-18; Psalm 42:1-11"}, "memory": {"RT": "Psalm 42:11"}, "minutes": {"RT": 40}},
-  {"id": "R15", "title": {"en": "Rightly Dividing the Word of Truth", "tl": "Wastong Paghahati ng Salita ng Katotohanan", "ceb": "Husto nga Pagbahin sa Pulong sa Kamatuoran"}, "reading": {"RT": "2 Timothy 2:14-19"}, "memory": {"RT": "2 Timothy 2:15"}, "minutes": {"RT": 40}}
+  {"id": "R15", "title": {"en": "Rightly Dividing the Word of Truth", "tl": "Wastong Paghahati ng Salita ng Katotohanan", "ceb": "Husto nga Pagbahin sa Pulong sa Kamatuoran"}, "reading": {"RT": "2 Timothy 2:14-19"}, "memory": {"RT": "2 Timothy 2:15"}, "minutes": {"RT": 40}},
+  {"id": "R16", "title": {"en": "Sharing the Gospel", "tl": "Pagbabahagi ng Ebanghelyo", "ceb": "Pagpaambit sa Ebanghelyo"}, "reading": {"RT": "Romans 10:8-17; 1 Corinthians 15:1-4"}, "memory": {"RT": "Romans 10:14"}, "minutes": {"RT": 40}},
+  {"id": "R17", "title": {"en": "Making Decisions God's Way", "tl": "Pagpapasya ayon sa Paraan ng Diyos", "ceb": "Paghimo og Desisyon sumala sa Paagi sa Dios"}, "reading": {"RT": "Proverbs 3:1-8; James 1:5-8"}, "memory": {"RT": "Proverbs 3:5"}, "minutes": {"RT": 40}},
+  {"id": "R18", "title": {"en": "Forgiveness", "tl": "Pagpapatawad", "ceb": "Pagpasaylo"}, "reading": {"RT": "Matthew 18:21-35"}, "memory": {"RT": "Ephesians 4:32"}, "minutes": {"RT": 40}},
+  {"id": "R19", "title": {"en": "Why Doctrine Matters", "tl": "Bakit Mahalaga ang Doktrina", "ceb": "Nganong Importante ang Doktrina"}, "reading": {"RT": "1 Timothy 4:13-16; Titus 2:1-8"}, "memory": {"RT": "Titus 2:1"}, "minutes": {"RT": 40}},
+  {"id": "R20", "title": {"en": "The Local Church", "tl": "Ang Lokal na Iglesya", "ceb": "Ang Lokal nga Iglesia"}, "reading": {"RT": "Ephesians 4:11-16; 1 Timothy 3:15"}, "memory": {"RT": "Ephesians 4:15"}, "minutes": {"RT": 40}}
  ]
 }
