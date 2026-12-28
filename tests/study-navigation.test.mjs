@@ -15,11 +15,13 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid study-groups" aria-label="Study">/);
  for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,25); // v243: five groups; New Believers, Study Notes, Two lines, Baptist trail and Calendar listed; 52-week reading moved to the Bible menu
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,31); // v244: five groups; the pages once listed in the header each have one entry (owner, 2026-12-28)
  assert.deepEqual([...el.innerHTML.matchAll(/<h2>([^<]+)<\/h2>/g)].map(x=>x[1]),['Start Here','Lessons and Doctrine','History','Calendar and Time','Look Up']);
  // Jesus’ Life and Ministry opens the 52 lessons directly, and is the only menu entry for his life.
  assert.equal((el.innerHTML.match(/href="#\/study\/lesson\/jesus"/g)||[]).length,1);
- assert.doesNotMatch(el.innerHTML,/#\/study\/gospel"|Gospel Chronology/);
+ assert.doesNotMatch(el.innerHTML,/#\/study\/gospel"/);
+ // Owner, 2026-12-28: each of these has exactly one entry in Study, not only on the front page.
+ for(const page of ['survey','gospel','links','reading','dispensations','end','map','prophecy']) assert.equal(el.innerHTML.split('href="#/'+page+'"').length-1,1,page);
  assert.match(study,/if \(tab === 'gospel'\) \{ viewGospelHarmony\(el\); return; \}/); // the old link still opens the 320 events
  for(const route of ['calendar-tools/hours','calendar-tools','calendar-lessons']) assert.ok(el.innerHTML.includes('href="#/'+route+'"'),route);
  assert.doesNotMatch(el.innerHTML,/study\/notes"/); // the removed Notes page stays removed

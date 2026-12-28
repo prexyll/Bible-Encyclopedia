@@ -49,8 +49,8 @@ async function everyPage(width, height) {
     const found = await page.evaluate(s => [...document.querySelectorAll(s)].filter(a => a.getClientRects().length).map(a => a.getAttribute('href')), LINKS[menu]);
     for (const href of found) if (!links.has(href)) links.set(href, {menu, href});
   }
-  // The two pages the owner asked for in Study, and Prophecy beside Bible story on the Timeline.
-  for (const [menu, href] of [['study', '#/prophecy'], ['study', '#/map'], ['time', '#/prophecy']]) {
+  // The pages the owner asked for in Study, and Prophecy beside Bible story on the Timeline.
+  for (const [menu, href] of [...['prophecy', 'map', 'survey', 'gospel', 'links', 'reading', 'dispensations', 'end'].map(n => ['study', '#/' + n]), ['time', '#/prophecy']]) {
     await press(page.locator(`#nav a[data-to="${menu}"]`));
     await press(page.locator(`${LINKS[menu]}[href="${href}"]`).first());
     await page.waitForFunction(h => location.hash === h, href);

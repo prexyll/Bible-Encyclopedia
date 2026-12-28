@@ -12,7 +12,7 @@ import { chromium, root, output, copyOf } from './browser-support.mjs';
 const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
-const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3' };
+const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b' };
 // Two tests share this file, so that neither is near the runner's time limit:
 //   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
 //   update-history-browser  readers who stayed away: every older release, and the installed app from v238 onward
