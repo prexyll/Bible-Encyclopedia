@@ -92,6 +92,17 @@ class Lessons(unittest.TestCase):
                     count += 1
         self.assertGreater(count, 60)
 
+    def test_no_quiz_question_ends_with_its_own_answer(self):
+        # RT-R14 (Tagalog) once ran the blank word into the question itself, before the options.
+        for file in sorted((ROOT / 'content-review/children-youth').glob('??-*.txt')):
+            question = None
+            for line in file.read_text(encoding='utf-8').split('\n'):
+                if line.startswith('? '):
+                    question = line[2:].rstrip(' .\u2026').lower()
+                elif line.startswith('* ') and question:
+                    answer = line[2:].rstrip(' .\u2026').lower()
+                    self.assertFalse(question.endswith(' ' + answer), f'{file.name}: "{answer}" is already in the question')
+
     def test_every_language_has_the_same_lesson(self):
         written = children.lessons()
         for lesson, age, lang in written:
