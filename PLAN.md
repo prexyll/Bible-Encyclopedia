@@ -1,3 +1,7 @@
+# Foundations artwork batch 01 — Codex review only
+
+The owner approved the revised character specifications and portrait WebP q80, and authorized one small lesson-art batch. `codex/ministry-graphics-style-review` holds only graphics assets/review documents plus the null `SCN-F12-BA-01` reservation in `content-review/children-youth/art.json`. No lesson text, game logic, renderer, loader, migration or pack code is edited. Three candidates: F08 gift, F10 Scripture before baptism, F12 Jesus teaching prayer. Detailed-scene compression is measured independently of the approved portrait setting. Claude handoff is limited to the registry and optional offline-art integration; nothing is integrated before owner visual approval. No merge, publication or mass production.
+
 # Graphics style review — Codex (owner requested, 2026-12-28)
 
 Branch `codex/ministry-graphics-style-review`, based on Claude review commit `96acf8575533d489060b4bbba180338ea7b84c46`.

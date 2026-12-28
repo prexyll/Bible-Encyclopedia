@@ -69,6 +69,17 @@
    "illustration": null,
    "animation": null,
    "alt": null
+  },
+  "SCN-F12-BA-01": {
+   "lesson": "F12",
+   "age": "BA",
+   "shows": "Jesus teaching listeners about prayer",
+   "characters": [
+    "CHR-JESUS"
+   ],
+   "illustration": null,
+   "animation": null,
+   "alt": null
   }
  }
 }

@@ -1,6 +1,6 @@
 # Proposed visual standards — Foundation of Truth Children & Youth Ministry
 
-Status: hybrid direction and palette provisionally approved by the owner; revision-2 character appearances await final visual approval. This supplements GRAPHICS.md. Read that guide and AGENTS.md first. The current owner request permits samples alongside Claude's text work. No mass production, merge or publication is authorized.
+Status: hybrid direction and palette provisionally approved by the owner; revised character specifications and current portrait q80 are approved; new lesson scenes require final visual approval. This supplements GRAPHICS.md. Read that guide and AGENTS.md first. The current owner request permits samples alongside Claude's text work. No mass production, merge or publication is authorized.
 
 ## Art direction
 
@@ -84,3 +84,9 @@ Suggested generation brief for future concept references: “Original warm edito
 ## Revision-2 approval record
 
 The owner provisionally approved the hybrid direction and palette, requested more individual characters, and required production WebP. Current comparison: `characters-r2/README.md`. Review-only original masters: `characters-r2/masters/`. Runtime-format samples: `ministry/art/storybook/characters/CHR-*.webp` and `ministry/art/characters/CHR-*.svg`. Existing permanent IDs are unchanged; neither the lesson registry nor the export/pack systems is modified. Full production waits for final visual approval.
+
+## Foundations batch 01
+
+The owner approved revision-2 character specifications and portrait q80 and authorized one small scene batch. `foundations-batch-01/README.md` presents F08 gift, F10 Scripture before baptism and F12 Jesus seated teaching prayer. The existing F08/F10 scene IDs remain; F12 is reserved as `SCN-F12-BA-01` with null registry paths pending coordinated approval. No curriculum or game logic is changed. The character masters and portrait exports remain unchanged.
+
+Scene compression is evaluated separately: lesson exports are 960 × 640, q80 for F08/F12 and q75 for the busier F10 scene. All default scene+SVG combinations fit 100,000 B. Separate 1536 × 1024 q80 projection review candidates are larger and require a presentation-budget decision before integration; no limit is raised. Registry/offline coordination is limited to issue #19 and the explicit handoff. No production PNG, startup reference, standard-download addition or pack-code change.

@@ -65,12 +65,7 @@ gift+=path('M397 306 L579 245 L612 256 L430 317 V473 L397 461Z','#687449')
 gift+=path('M478 239 Q370 227 402 179 Q436 149 478 239 Q520 146 552 178 Q589 225 478 239Z','#687449')
 gift+=path('M474 230 Q432 180 422 197 Q417 211 474 230 M490 230 Q545 210 533 195 Q520 187 490 230',extra='stroke="#DCC4A0"')
 gift+=ellipse(478,240,14,12,'#687449')
-hands=path('M0 358 L163 316 Q186 315 216 340 L290 383 L359 386 Q387 397 367 414 L301 411 L383 435 Q409 451 390 466 Q350 477 290 456 L196 428 L125 417 L0 483Z','#BE8B64')
-hands+=path('M960 358 L797 316 Q774 315 744 340 L670 383 L601 386 Q573 397 593 414 L659 411 L577 435 Q551 451 570 466 Q610 477 670 456 L764 428 L835 417 L960 483Z','#BE8B64')
-hands+=path('M294 432 L365 450 M666 432 L595 450',extra='stroke-width="3"')
-
-bank=path('M0 440 Q440 398 760 600 H0Z','#EBD8B6','stroke="none"')
-scene=water+bank+f'<g transform="translate(180 106) scale(.77)">{philip}</g><g transform="translate(640 106) scale(-.77 .77)">{officer}</g>'
+batch_scenes=runpy.run_path(str(Path(__file__).parent/'foundations-batch-01/scene_vectors.py'))['SCENES']
 
 items=[
  ('CHR-JESUS','characters',jesus,'0 0 280 540','Jesus in a plain tunic and olive mantle, with short hair and a short beard.','Si Jesus na may maikling buhok at balbas, suot ang payak na tunika at balabal na kulay olibo.','Si Jesus nga mubo og buhok ug bungot, nagsul-ob og yano nga tunika ug balabal nga olibo ang kolor.'),
@@ -81,11 +76,13 @@ items=[
  ('bible-open','shared',book,'0 0 960 600','An open Bible with blank pages and a ribbon bookmark.','Isang bukas na Biblia na walang nakasulat sa mga pahina at may panandang laso.','Usa ka bukas nga Biblia nga walay sulat ang mga panid ug adunay lasong timaan.'),
  ('scroll-open','shared',scroll,'0 0 960 600','An unrolled scroll with no writing.','Isang nakabukang balumbon na walang nakasulat.','Usa ka gibuklad nga linukot nga walay sulat.'),
  ('gift-box','shared',gift,'0 0 960 600','A wrapped gift box with an olive ribbon.','Isang nakabalot na regalo na may lasong kulay olibo.','Usa ka giputos nga regalo nga adunay lasong olibo ang kolor.'),
- ('SCN-F08-LE-01','scenes',gift+hands,'0 0 960 600','Two human hands offering a small wrapped gift.','Dalawang kamay ng tao na nag-aabot ng maliit na nakabalot na regalo.','Duha ka kamot sa tawo nga nagtanyag og gamay nga giputos nga regalo.'),
- ('SCN-F10-RT-01','scenes',scene,'0 0 960 600','Philip and the Ethiopian officer beside water on a desert road, before baptism.','Si Felipe at ang pinunong taga-Etiopia sa tabi ng tubig sa daan sa ilang, bago ang bautismo.','Si Felipe ug ang opisyal nga taga-Etiopia daplin sa tubig sa dalan sa kamingawan, sa wala pa ang bautismo.'),
+ ('SCN-F08-LE-01','scenes',batch_scenes['SCN-F08-LE-01'],'0 0 960 600','Two human hands offering a small wrapped gift.','Dalawang kamay ng tao na nag-aabot ng maliit na nakabalot na regalo.','Duha ka kamot sa tawo nga nagtanyag og gamay nga giputos nga regalo.'),
+ ('SCN-F10-RT-01','scenes',batch_scenes['SCN-F10-RT-01'],'0 0 960 600','Philip and the Ethiopian officer beside water on a desert road, before baptism.','Si Felipe at ang pinunong taga-Etiopia sa tabi ng tubig sa daan sa ilang, bago ang bautismo.','Si Felipe ug ang opisyal nga taga-Etiopia daplin sa tubig sa dalan sa kamingawan, sa wala pa ang bautismo.'),
 ]
+items.append(('SCN-F12-BA-01','scenes',batch_scenes['SCN-F12-BA-01'],'0 0 960 600','Jesus teaching two seated listeners about prayer.','Si Jesus na nagtuturo sa dalawang nakaupong tagapakinig tungkol sa panalangin.','Si Jesus nga nagtudlo sa duha ka naglingkod nga tigpaminaw mahitungod sa pag-ampo.'))
 catalog=[]
 for id,folder,body,box,en,tl,ceb in items:
+    body=batch_scenes.get(id,body)
     rel=f'{folder}/{id}.svg'
     (ART/rel).write_text(svg(body,box))
     catalog.append(dict(id=id,path=rel,bytes=(ART/rel).stat().st_size,status='proposed-sample',alt={'en':en,'tl':tl,'ceb':ceb}))

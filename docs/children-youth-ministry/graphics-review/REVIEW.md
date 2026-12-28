@@ -1,3 +1,17 @@
+# Current delivery: Foundations artwork batch 01
+
+The owner approved the revised character specifications and current portrait q80, then authorized one small scene batch. [Actual exported scene comparison](foundations-batch-01/README.md) covers F08 gift, F10 Scripture before baptism and F12 Jesus seated teaching prayer. Graphics revision base: `e5feb51af0029ade2aa38949ed7f71872a4fcf19`. Initially read Claude sources at `e3c7363`, then rechecked `75f1cbe757316c9e080a049d03f52fac175770c1`: the three lesson texts and registry are unchanged; updated GRAPHICS.md documents existing registry/WebP/export/pack hooks, acknowledged in the handoff. No merge from or into Claude's branch.
+
+Scope: three scene WebPs for ordinary lesson viewing, three native projection review variants, three SVG companions, original/superseded masters and evidence. Only the explicitly coordinated null `SCN-F12-BA-01` registry reservation is added to content sources. All prior source-registry entries and characters are preserved; no illustrations are activated. Existing approved character geometry and portrait WebPs are unchanged. No lesson, game logic, migration, runtime loader, navigation, standard offline manifest or pack implementation changes.
+
+Evidence and exact tests are recorded in the [batch README](foundations-batch-01/README.md), [manifest](foundations-batch-01/batch-manifest.json), and `foundations-batch-01/evidence/`. Unit 276/276 and database 114/114 pass; three application browser jobs fail before assertions on the unchanged Playwright import. Startup remains 339 KB of 340 KB. Local comparison/projection/compression render and nine offline byte decodes pass. Default WebP+SVG combinations remain below 100,000 B per lesson; larger native projection candidates need a presentation-budget decision before integration. No budgets are raised. Physical projection, locale review and actual optional-pack lifecycle remain unverified.
+
+Registry/offline-only coordination: [issue #19](https://github.com/prexyll/Bible-Encyclopedia/issues/19), [handoff](foundations-batch-01/INTEGRATION-HANDOFF.md). Posted, not acknowledged or implemented by Claude. Authoritative registry paths stay null pending scene approval. No mass production, integration, merge or publication is authorized. The graphics review branch remains the delivery channel; final commit is recorded in chat and `/workspace/fot-graphics-delivery.json` after commit.
+
+Earlier revision records follow as history; their former pending-character statuses are superseded by the owner's approval above.
+
+---
+
 # Latest revision: individual character pairs and WebP exports
 
 The owner provisionally approved the hybrid direction and palette, requested individual character faces/builds/expressions/poses, and required WebP for detailed production images. Current review: [characters-r2/README.md](characters-r2/README.md). The record below this section describes the earlier sample deliveries and remains historical evidence.

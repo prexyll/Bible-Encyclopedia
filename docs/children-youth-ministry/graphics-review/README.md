@@ -1,5 +1,13 @@
 # Foundation of Truth — graphics review
 
+## Latest: Foundations teaching scenes, batch 01
+
+The revised character specifications and current q80 portraits are approved. [Review the three new lesson scene pairs](foundations-batch-01/README.md) before mass production.
+
+![Actual F08, F10 and F12 WebP/SVG scene exports](foundations-batch-01/evidence/comparison.png)
+
+Earlier character approval history follows below.
+
 **Hybrid direction and palette provisionally approved; revised characters await final visual approval.**
 
 ## Latest: revised character comparison

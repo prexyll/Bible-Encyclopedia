@@ -1,0 +1,11 @@
+✔ the first page does not load the offline code (0.436766ms)
+first page: 339 KB of 340 KB
+✔ the first page stays small (49.071201ms)
+ℹ tests 276
+ℹ suites 0
+ℹ pass 276
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30224.85277

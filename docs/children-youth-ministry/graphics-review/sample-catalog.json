@@ -94,7 +94,7 @@
     {
       "id": "SCN-F08-LE-01",
       "path": "scenes/SCN-F08-LE-01.svg",
-      "bytes": 1209,
+      "bytes": 2032,
       "status": "proposed-sample",
       "alt": {
         "en": "Two human hands offering a small wrapped gift.",
@@ -105,12 +105,23 @@
     {
       "id": "SCN-F10-RT-01",
       "path": "scenes/SCN-F10-RT-01.svg",
-      "bytes": 6717,
+      "bytes": 6856,
       "status": "proposed-sample",
       "alt": {
         "en": "Philip and the Ethiopian officer beside water on a desert road, before baptism.",
         "tl": "Si Felipe at ang pinunong taga-Etiopia sa tabi ng tubig sa daan sa ilang, bago ang bautismo.",
         "ceb": "Si Felipe ug ang opisyal nga taga-Etiopia daplin sa tubig sa dalan sa kamingawan, sa wala pa ang bautismo."
+      }
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "path": "scenes/SCN-F12-BA-01.svg",
+      "bytes": 6011,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "Jesus teaching two seated listeners about prayer.",
+        "tl": "Si Jesus na nagtuturo sa dalawang nakaupong tagapakinig tungkol sa panalangin.",
+        "ceb": "Si Jesus nga nagtudlo sa duha ka naglingkod nga tigpaminaw mahitungod sa pag-ampo."
       }
     }
   ]
