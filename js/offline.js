@@ -440,6 +440,8 @@ const FOTOffline = (() => {
   caches.open(SHELL).then(async c => { if (await c.delete('fot-updated')) { updated = true; show(); } }).catch(() => {});
   show();
   fileList().then(show, () => {}); // for the size shown beside the button
+  // A teacher who saved the ministry pack gets its changes by themselves too (ministry/pack.js).
+  if (read('fot-ministry')) fetchScript(`ministry/pack.js?v=${N}`).then(() => FOTMinistryPack.refresh()).catch(() => {});
   // Opened from its icon: download or resume by itself. On iPhone and iPad this is the only place it starts.
   if (standalone()) { write(INSTALLED, '1'); start(); }
   else if (wanted()) run();

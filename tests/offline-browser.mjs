@@ -15,7 +15,7 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-offline-'));
 const site = path.join(work, 'site');
 fs.mkdirSync(output, { recursive: true });
 // A copy of the app, so that a new version can be published during the test.
-for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'tools/build-offline.mjs']) fs.cpSync(path.join(root, item), path.join(site, item), { recursive: true });
+for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs']) fs.cpSync(path.join(root, item), path.join(site, item), { recursive: true });
 const version = +fs.readFileSync(path.join(site, 'sw.js'), 'utf8').match(/be-v(\d+)/)[1];
 const list = JSON.parse(fs.readFileSync(path.join(site, 'offline-manifest.json'), 'utf8'));
 

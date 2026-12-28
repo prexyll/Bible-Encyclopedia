@@ -6,15 +6,16 @@ const FOTChildren = (() => {
     en: { name: 'Children and Youth Ministry', ages: 'Ages', soon: 'Being written', draft: 'Draft — awaiting the owner’s approval. Not for class use yet.', draftLang: 'Draft translation — awaiting review. Not for class use yet.',
       only: 'This lesson is not yet in your language. It is shown in English.', minutes: 'minutes', objectives: 'Learning objectives', doctrine: 'Teaching', reading: 'Bible reading', memory: 'Memory verse',
       explanation: 'Lesson', view: 'Biblical Truth — Rightly Divided (interpretation)', application: 'Practice it', discussion: 'Discussion questions', quiz: 'Quiz', right: 'Correct.', wrong: 'Not yet. The right answer is marked.',
-      teacher: 'Teacher guide', answers: 'Expected discussion answers', failed: 'This lesson could not be loaded. Check the connection, then try again. Lessons are not yet part of the offline download.', retry: 'Retry', other: 'The other levels are written after these sample lessons are approved.' },
+      teacher: 'Teacher guide', answers: 'Expected discussion answers', failed: 'This lesson could not be loaded. Check the connection, then try again. To use lessons offline, save them first on the Children and Youth Ministry page.', retry: 'Retry',
+      offline: 'Use offline', offlineNote: 'Saves the lessons in this language and the Bible books they quote on this device. It is separate from the app’s offline download.', save: 'Save lessons for offline use', saving: 'Saving', saved: 'Saved on this device. It updates by itself.', remove: 'Remove saved lessons', notSaved: 'The download did not finish. Check the connection and free space, then try again.', other: 'The other levels are written after these sample lessons are approved.' },
     tl: { name: 'Ministeryo sa mga Bata at Kabataan', ages: 'Edad', soon: 'Isinusulat pa', draft: 'Burador — naghihintay ng pagsang-ayon ng may-ari. Hindi pa pangklase.', draftLang: 'Burador na salin — sinusuri pa. Hindi pa pangklase.',
       only: 'Wala pa sa iyong wika ang araling ito. Ipinakikita sa Ingles.', minutes: 'minuto', objectives: 'Mga layunin', doctrine: 'Itinuturo', reading: 'Pagbasa sa Biblia', memory: 'Talatang sasauluhin',
       explanation: 'Aralin', view: 'Biblical Truth — Rightly Divided (pagpapaliwanag)', application: 'Isagawa', discussion: 'Mga tanong sa talakayan', quiz: 'Pagsusulit', right: 'Tama.', wrong: 'Hindi pa. Minarkahan ang tamang sagot.',
-      teacher: 'Gabay ng guro', answers: 'Inaasahang sagot sa talakayan', failed: 'Hindi ma-load ang aralin. Tingnan ang koneksyon at subukan muli. Hindi pa kasama ang mga aralin sa offline download.', retry: 'Subukan muli', other: 'Isusulat ang ibang antas kapag naaprubahan na ang mga halimbawang araling ito.' },
+      teacher: 'Gabay ng guro', answers: 'Inaasahang sagot sa talakayan', failed: 'Hindi ma-load ang aralin. Tingnan ang koneksyon at subukan muli. Hindi pa kasama ang mga aralin sa offline download.', retry: 'Subukan muli', offline: 'Gamitin nang offline', offlineNote: 'Itinatabi sa device na ito ang mga aralin sa wikang ito at ang mga aklat ng Biblia na sinisipi nila. Hiwalay ito sa offline download ng app.', save: 'I-save ang mga aralin para sa offline', saving: 'Sine-save', saved: 'Naka-save sa device na ito. Kusa itong nag-a-update.', remove: 'Alisin ang naka-save na aralin', notSaved: 'Hindi natapos ang download. Suriin ang koneksyon at libreng espasyo, saka subukan muli.', other: 'Isusulat ang ibang antas kapag naaprubahan na ang mga halimbawang araling ito.' },
     ceb: { name: 'Ministeryo sa mga Bata ug Kabatan-onan', ages: 'Edad', soon: 'Gisulat pa', draft: 'Draft — naghulat sa pagtugot sa tag-iya. Dili pa gamiton sa klase.', draftLang: 'Draft nga hubad — susihon pa. Dili pa gamiton sa klase.',
       only: 'Wala pa kini nga leksiyon sa imong pinulongan. Gipakita sa Iningles.', minutes: 'ka minuto', objectives: 'Mga tumong', doctrine: 'Gitudlo', reading: 'Pagbasa sa Biblia', memory: 'Sag-uloon nga bersikulo',
       explanation: 'Leksiyon', view: 'Biblical Truth — Rightly Divided (paghubad)', application: 'Buhata', discussion: 'Mga pangutana sa panaghisgot', quiz: 'Pagsulay', right: 'Husto.', wrong: 'Dili pa. Gimarkahan ang hustong tubag.',
-      teacher: 'Giya sa magtutudlo', answers: 'Gilauman nga tubag sa panaghisgot', failed: 'Dili ma-load ang leksiyon. Susiha ang koneksyon ug sulayi pag-usab. Wala pa maapil ang mga leksiyon sa offline download.', retry: 'Sulayi pag-usab', other: 'Isulat ang ubang ang-ang human maaprobahan kining mga sample nga leksiyon.' },
+      teacher: 'Giya sa magtutudlo', answers: 'Gilauman nga tubag sa panaghisgot', failed: 'Dili ma-load ang leksiyon. Susiha ang koneksyon ug sulayi pag-usab. Wala pa maapil ang mga leksiyon sa offline download.', retry: 'Sulayi pag-usab', offline: 'Gamita nga offline', offlineNote: 'Itipig niini nga device ang mga leksiyon niining pinulongan ug ang mga libro sa Biblia nga gikutlo niini. Lain kini sa offline download sa app.', save: 'I-save ang mga leksiyon alang sa offline', saving: 'Gi-save', saved: 'Na-save niining device. Kusa kining mo-update.', remove: 'Tangtanga ang na-save nga leksiyon', notSaved: 'Wala mahuman ang download. Susiha ang koneksyon ug bakanteng espasyo, unya sulayi pag-usab.', other: 'Isulat ang ubang ang-ang human maaprobahan kining mga sample nga leksiyon.' },
   };
   const version = () => new URL(document.querySelector('link[href^="css/app.css"]').href).search;
   const load = async key => { if (!data[key]) await fetchScript(`ministry/data/${key}.js${version()}`); if (!data[key]) throw new Error(key); return data[key]; };
@@ -53,6 +54,7 @@ const FOTChildren = (() => {
         </article>`;
     }
     el.innerHTML = `<div class="page">${nav}${body}</div>`;
+    if (!group) offlineCard($('.page', el), lang, here).catch(() => {});
     document.title = `${$('h1', el).textContent} · Foundation of Truth`;
     fillVerses(el);
     // A choice shows whether it is right, the right answer and the reason with its verse. Trying again is allowed.
@@ -63,6 +65,32 @@ const FOTChildren = (() => {
       $$('[data-choice]', box).forEach(b => { b.classList.toggle('main', +b.dataset.choice === q.correct); b.setAttribute('aria-pressed', b === button); });
       $('[role=status]', box).innerHTML = `<strong>${right ? h.right : h.wrong}</strong> ${rich(q.why)}`;
     };
+  }
+
+  // The optional offline pack: offered only where the app can keep files (not for a folder opened from disk).
+  async function offlineCard(page, lang, here) {
+    if (location.protocol !== 'https:' || !window.caches) return;
+    await fetchScript(`ministry/pack.js${version()}`);
+    if (!FOTMinistryPack.supported() || !here()) return;
+    const w = WORDS[lang], box = document.createElement('section');
+    box.className = 'card'; box.id = 'ministry-offline';
+    box.innerHTML = `<h2>${w.offline}</h2><p>${w.offlineNote}</p><p role="status"></p><p><button type="button" class="btn main">${w.save}</button> <button type="button" class="btn" hidden>${w.remove}</button></p>`;
+    const [save, remove] = $$('button', box), say = text => { $('[role=status]', box).textContent = text; };
+    const mb = bytes => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
+    const show = async () => {
+      const s = await FOTMinistryPack.status(lang);
+      save.hidden = s.saved; remove.hidden = !s.saved; save.disabled = false;
+      save.textContent = s.known && !s.saved ? `${w.save} (${mb(s.left)})` : w.save;
+      say(s.saved ? w.saved : '');
+    };
+    save.onclick = async () => {
+      save.disabled = true;
+      try { await FOTMinistryPack.download(lang, (done, total) => say(`${w.saving} ${Math.floor(100 * done / total)}%`)); await show(); }
+      catch { save.disabled = false; say(w.notSaved); }
+    };
+    remove.onclick = async () => { await FOTMinistryPack.remove(lang); await show(); };
+    page.append(box);
+    await show();
   }
 
   function view(el, path) {

@@ -91,12 +91,25 @@ async function libraryFile(e, url) {
   if (!kept.headers.has('X-FOT-Hash')) e.waitUntil(get().catch(() => {}));
   return kept;
 }
+async function ministryFile(e) {
+  const c = await caches.open(V), kept = await c.match(e.request);
+  if (kept) return kept;
+  try {
+    const r = await fetch(e.request);
+    if (r.ok) { await c.put(e.request, r.clone()).catch(() => {}); return r; }
+    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || r;
+  } catch {
+    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || Response.error();
+  }
+}
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // Never saved here: the private hymnal package, and the offline download's own requests (it checks them first).
   if (url.pathname.includes('/data/private/') || url.searchParams.has('fot-offline')) return;
   if (CONTENT.test(url.pathname)) return e.respondWith(libraryFile(e, url));
+  // Children and Youth Ministry: from the server or this version's copy, else from its own optional offline pack.
+  if (url.pathname.includes('/ministry/')) return e.respondWith(ministryFile(e));
   const save = async r => { if (r.ok) await (await caches.open(V)).put(e.request, r.clone()); return r; };
   e.respondWith((async () => {
     const c = await caches.open(V), kept = await c.match(e.request, { ignoreSearch: e.request.mode === 'navigate' });
