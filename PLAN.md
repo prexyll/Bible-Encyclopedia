@@ -93,7 +93,7 @@ Resumed from v245; it replaces the earlier note that Codex was preparing it. Tex
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
 - Level 2 (Old Testament): all of T01–T41 written in English for three ages (123 lessons, draft; T06–T10 direction
-  approved with corrections, applied; T11–T41 not reviewed). No Tagalog or Cebuano yet: the app shows English.
+  approved with corrections, applied; T11–T41 not reviewed). Tagalog and Cebuano drafts written.
 - **Owner, 2026-12-28:** write the whole curriculum in English first; translate only reviewed content. Lengths
   (flexible): ages 3–6 300–450 words, 7–12 600–900, 13–18 900–1,400, with no filler. Youth lessons carry context,
   doctrine, right division, cross-references, application and hard questions. Young children get short whole verses.
@@ -105,7 +105,14 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
   eternal security plus safeguarding and professional help; Christ died for all, received through faith.
 - Enrichment and doctrinal pass done: T01–T41 lengthened (averages about 320 / 600 / 810 words for ages 3–6 / 7–12 /
   13–18; the youth versions are still under the suggested 900) and the infants answer aligned with the FOT lesson.
-- Next: the owner reviews the English, then Tagalog and Cebuano for T, J, L and R. Graphics production is paused.
+- **All 335 lessons now exist in English, Tagalog and Cebuano** (2026-12-28; 1,005 files, all draft). Tagalog and
+  Cebuano are machine drafts that need a native speaker of each. Claude's graphics production stays paused.
+- Built since: each lesson links to its own activities (quiz index made from the SQLite master), a classroom view,
+  printed student and teacher sheets, teacher resources, and three more games (Flashcards, Where is it written?,
+  Book Groups). The classroom view is not yet part of the Presentation Control Center.
+- Codex has new commits on `codex/ministry-graphics-style-review` (head 05668fc: artwork, schema v50). They touch
+  `tools/fot_children.py`, `tools/fot_art.py`, `tools/fot_master.py`, `art.json` and `PLAN.md`, which this branch also
+  changed, so a merge needs a planned step. Nothing was merged.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
@@ -122,10 +129,10 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
 - SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
   own master database is **not tested**; see `FOT_MASTER_EXPORT.md`.
-- Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; flashcards, places, memory
-  review, Quiz Show and the later activity stages; the rest of Level 2, Levels 3–4 and Real life.
+- Not done: the owner's review of the lessons; native-speaker review of Tagalog and Cebuano; places and journeys,
+  spaced memory review, Quiz Show and the later activity stages.
 
-## Bible Activities and Games roadmap (owner, 2026-12-28; 11 activities built, awaiting review)
+## Bible Activities and Games roadmap (owner, 2026-12-28; 14 activities built, awaiting review)
 
 For individual, family, Sunday school, youth fellowship and church competition use. 46 formats in six groups; full list in
 PROPOSAL.md section 9:

@@ -2,9 +2,9 @@
 
 **Status (2026-12-28).** Text first: no new drawings or animations. On the review branch only; nothing is merged or
 published. The owner approved the three English samples (teaching style, explanations, quizzes, practical use, teacher
-guides) with refinements. Now written: all 15 Level 1: Foundations lessons for the three age groups, in English with
-Tagalog and Cebuano drafts (135 lesson files, all still marked draft); the offline ministry pack; 11 activities; and the first Level 2 batch
-all 335 English lessons as drafts; enrichment and doctrinal review are under way.
+guides) with refinements. Now written: all 335 lessons for the three age groups, in English with Tagalog and Cebuano
+drafts (1,005 lesson files, all still marked draft); the offline ministry pack; 14 activities with links from each
+lesson; a classroom view; printed student and teacher sheets; and teacher resources.
 
 Approved by the owner on 2026-12-28: the age groups, lesson format, text-first approach, language workflow and the
 progressive structure. This revision adds the subjects the owner asked for and a plan for Bible games (section 9).
@@ -244,9 +244,9 @@ until a speaker of the language and then you approve them.
 - One file per lesson and language, loaded only when opened. Nothing of the ministry is in the start-up or in the
   standard offline download. First page: 339 KB of 340 KB.
 - The optional offline ministry pack is built: per language, all three age groups, with the Bible books the lessons
-  quote (about 2.5–3 MB). It is saved only when the person asks, updates by itself and can be removed.
+  quote (about 6–7 MB with all 335 lessons). It is saved only when the person asks, updates by itself and can be removed.
 
-## 9. Bible Activities and Games (roadmap only; nothing is built)
+## 9. Bible Activities and Games (14 built; the rest is roadmap)
 
 The ministry is not only written lessons. It is meant to serve **individual learning, family activities, Sunday school
 classes, youth fellowship and church Bible competitions**. 46 activity formats are listed below. They are **not** built
@@ -380,7 +380,7 @@ activity types it can feed, difficulty, question and choices, answer, explanatio
 | 0 | Revised curriculum and text lesson samples | Done: samples approved |
 | 1 | Small reusable engine and bank: Trivia, True or False, Complete the Verse, Level 1 | Built, awaiting review |
 | 2 | Who Am I?, Verse Scramble, Matching, 66 Books, Disappearing Verse, Detective, Timeline, Sword Drill; levels, timers, two teams | Built, awaiting review |
-| 3 | Flashcards, places and journeys, spaced memory review, Quiz Show | Not started |
+| 3 | Flashcards, places and journeys, spaced memory review, Quiz Show | Flashcards, Where is it written? and Book Groups built |
 | 4 | Puzzles and doctrine activities; teacher instruction sheets | Level by level |
 | 5 | Print Studio worksheets, projector play, remaining formats | Each approved separately |
 
