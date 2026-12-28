@@ -1,0 +1,76 @@
+{
+  "decodedOffline": [
+    {
+      "id": "SCN-F08-LE-01",
+      "format": "webp",
+      "purpose": "lesson",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": "SCN-F08-LE-01",
+      "format": "webp",
+      "purpose": "projection",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "SCN-F08-LE-01",
+      "format": "svg",
+      "purpose": "interactive",
+      "width": 240,
+      "height": 150
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "format": "webp",
+      "purpose": "lesson",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "format": "webp",
+      "purpose": "projection",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "format": "svg",
+      "purpose": "interactive",
+      "width": 240,
+      "height": 150
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "format": "webp",
+      "purpose": "lesson",
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "format": "webp",
+      "purpose": "projection",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "format": "svg",
+      "purpose": "interactive",
+      "width": 240,
+      "height": 150
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "viewports": [
+    "1440x1000",
+    "390x844",
+    "844x390",
+    "1920x1080 projection"
+  ],
+  "limits": "Offline byte decoding only; no optional-pack integration, physical projector, print or file:// check."
+}

@@ -6,7 +6,7 @@ Nothing here is animated, and there is no file of its own to maintain by hand.
 """
 import re
 
-KINDS = {'character': 'CHR', 'pose': 'POS', 'expression': 'EXP', 'background': 'BG', 'object': 'OBJ', 'scene-image': 'SCN'}
+KINDS = {'character': 'CHR', 'pose': 'POS', 'expression': 'EXP', 'background': 'BG', 'object': 'OBJ', 'scene-image': 'SCN', 'foreground': 'FG'}
 FILES = ('.svg', '.webp')
 LANGUAGES = ('en', 'tl', 'ceb')
 

@@ -1,0 +1,5 @@
+Isolated full master rebuild from graphics base 4d9e287; verification-only replay to v50.
+Master SQLite integrity and foreign keys: OK
+All 608 generated assets match the validated SQLite master byte for byte.
+The owner master was not supplied or changed.
+The earlier verifier inventory failure exposed missing phase-26/27/28/30 generators, hymn selection/order, and ministry-safe-path handling. These were corrected without ignoring files; regression tests reject tampered, extra and unsafe outputs.

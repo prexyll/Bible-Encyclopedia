@@ -1,0 +1,20 @@
+✔ permanent plan retains every phase and detailed future requirements without implementing their content (1.365101ms)
+✔ desktop-only scope supersedes mobile presentation layouts (0.480367ms)
+✔ desktop eligibility blocks phones/tablets while allowing mouse/trackpad laptops (0.868443ms)
+✔ five themes use Classic Dark by default and restore only valid saved choices (5.696291ms)
+✔ every theme has readable body, secondary text and action colours (3.346632ms)
+✔ personal notes and bookmarks have no routes, controls, storage access or listeners (0.930248ms)
+✔ Back retains v87 navigation and appears after the adjacent language and theme selectors (0.503861ms)
+✔ FOT typography is local, licensed and cached offline (4.814775ms)
+✔ main shell, teaching and projector share the formal regular face (1.79348ms)
+✔ the wise men study stands inside section 4 of lesson 3, with the star questions in order (2.994594ms)
+✔ the map keeps Jerusalem to Bethlehem and shows Babylon only as background (2.95505ms)
+✔ Isaiah 60:3 is a possible connection, never a named fulfilment (3.558999ms)
+ℹ tests 284
+ℹ suites 0
+ℹ pass 284
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33914.547239

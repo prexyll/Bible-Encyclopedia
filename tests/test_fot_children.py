@@ -70,7 +70,9 @@ class Lessons(unittest.TestCase):
         files = children.build()
         for path, raw in files.items():
             self.assertEqual((ROOT / path).read_bytes(), raw, path)
-        self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'ministry/data').iterdir()), sorted(files))
+        # No stale file in ministry/data; Codex's review scripts in ministry/art/data are checked in test_fot_static_art.
+        self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'ministry/data').iterdir()),
+                         sorted(path for path in files if path.startswith('ministry/data/')))
         with children.memory_database() as db:
             for reference in children.references(db):
                 coordinates(reference, book_numbers())  # stops on a verse that is not in the Bible
@@ -234,7 +236,13 @@ class Compositor(unittest.TestCase):
         spoil(lambda a, s: s['layers'][1].update(attach={'to': 'a', 'point': 'face'}))
 
     def test_nothing_is_shown_while_nothing_is_approved(self):
-        self.assertNotIn('ministry/data/art.js', children.build())
+        # The v49 art map approves nothing. Since the owner's approval in the v50 step (2026-12-28) the app shows three
+        # pictures: tests/test_fot_art_pictures.py.
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.executescript(children.SQL_49.read_text(encoding='utf-8'))
+            files = children.render(db)
+        self.assertNotIn('ministry/data/art.js', files)
+        self.assertNotIn(b'"pictures"', files['ministry/data/course.js'])
 
 
 if __name__ == '__main__':

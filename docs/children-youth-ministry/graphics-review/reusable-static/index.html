@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOT reusable static storybook illustration proof</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e5;color:#382f29;font:16px/1.5 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:30px 24px}h1{font-size:clamp(28px,4vw,46px);line-height:1.12}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#526039}.intro{max-width:1040px}.controls{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}button,select{font:inherit;padding:9px 14px;border:1px solid #a89d82;border-radius:6px;background:#fffdf8;color:#382f29}figure{margin:0;background:#fff8e9;border:1px solid #c6b89d;border-radius:10px;overflow:hidden}figcaption{padding:10px 14px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tile{height:280px;background-color:#fff8e9;background-image:linear-gradient(45deg,#dbd4c6 25%,transparent 25%),linear-gradient(-45deg,#dbd4c6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dbd4c6 75%),linear-gradient(-45deg,transparent 75%,#dbd4c6 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.tile img{width:100%;height:100%;object-fit:contain}.tile.dark{background:#263128}.tile.light{background:#fff8e9}a{color:#45562e}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdf8;padding:16px;border:1px solid #d4c6ab;border-radius:8px;font-size:12px}.note{border-top:1px solid #c9bca4;padding-top:18px;margin-top:28px}@media(max-width:650px){main{padding:20px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:240px}}
+</style>
+<main>
+<div class="eyebrow">Foundation of Truth · reusable static illustration proof</div>
+<h1>Original storybook artwork. Reusable layers.</h1>
+<p class="intro">The approved FOT style and character identities are preserved. This illustration is assembled from four separate WebP files: background, Philip, the officer with his held scroll, and foreground reeds. No Bible Doodle drawings or rendering code are used. No animation or rigging.</p>
+<p class="intro">Scene and asset data below is generated from the existing SQLite ministry registry. The new optional compositor is demonstrated here; it is not yet wired into ministry lessons or games.</p>
+<div class="controls">
+<label>Art profile <select id="profile"><option value="lesson">Lesson</option><option value="projection">Projection</option></select></label>
+<label>Alt-text language <select id="language"><option value="en">English</option><option value="tl">Tagalog draft</option><option value="ceb">Cebuano draft</option></select></label>
+<button id="recompose">Recompose with the same cached assets</button>
+</div>
+<figure><div id="scene"></div><figcaption id="status" role="status">Loading the optional illustration…</figcaption></figure>
+<p class="intro">Acts 8:35–38 context: Scripture is explained before baptism. Both people stand on the dry bank. Appearance and setting details are imagined; the held scroll is painted into the officer's static pose for natural hand contact.</p>
+<h2>Separate original components</h2>
+<div class="controls"><button id="checker">Checkerboard</button><button id="light">Light backdrop</button><button id="dark">Dark backdrop</button></div>
+<div class="grid" id="components"></div>
+<h2>SQLite-generated composition</h2><pre id="recipe"></pre>
+<p><a href="ARCHITECTURE.md">Architecture, production quantities and approval stages</a> · <a href="BDS-TECHNICAL-STUDY.md">Technical reference study</a> · <a href="SQLITE-AUTHORITY.md">SQLite schema and export record</a></p>
+<div class="note">This is one limited component/compositor proof, not mass production. Larger cold-scene downloads and presentation sizes require measured budget approval; startup and standard downloads are unchanged. Previously approved FOT files remain intact.</div>
+</main>
+<script src="../../../../ministry/art/static-compositor.js"></script>
+<script src="../../../../ministry/art/data/library.js"></script>
+<script src="../../../../ministry/art/data/SCN-F10-RT-03.js"></script>
+<script>
+'use strict';
+const library=FOT_STATIC_ART_DATA.catalog,source=FOT_STATIC_ART_DATA.scenes['SCN-F10-RT-03'];
+const baseURL=new URL('../../../../ministry/art/',location.href).href;
+let current;
+function show(){
+ if(current)current.dispose();
+ const scene=JSON.parse(JSON.stringify(source));
+ current=FOTStaticArt.mount(document.getElementById('scene'),scene,library,{baseURL,profile:document.getElementById('profile').value,language:document.getElementById('language').value});
+ window.reviewReady=current.ready.then(ok=>{document.getElementById('status').textContent=ok?'Actual layered WebP composition · static · ready':'Illustration unavailable';return ok;});
+ document.getElementById('recipe').textContent=JSON.stringify(scene,null,2);
+}
+for(const id of ['profile','language'])document.getElementById(id).addEventListener('change',show);
+document.getElementById('recompose').onclick=show;
+for(const layer of source.layers){
+ const asset=library.assets[layer.assetId],pose=asset.poses[layer.pose];
+ const f=document.createElement('figure'),tile=document.createElement('div'),img=document.createElement('img'),caption=document.createElement('figcaption');
+ tile.className='tile';img.src=new URL(pose.profiles.lesson.src,baseURL).href;img.alt=layer.assetId;
+ tile.append(img);caption.textContent=layer.assetId+' · '+layer.pose;f.append(tile,caption);document.getElementById('components').append(f);
+}
+for(const mode of ['checker','light','dark'])document.getElementById(mode).onclick=()=>document.querySelectorAll('.tile').forEach(t=>t.className='tile'+(mode==='checker'?'':' '+mode));
+show();
+</script></html>

@@ -1,3 +1,34 @@
+# Children's pictures — continued by Claude (owner, 2026-12-28)
+
+Codex stopped at the owner's request; Claude continues on `claude/ministry-graphics` (Codex's branch joined with
+`claude/cool-curie-kzy8jy`), **not merged or published**. This task holds: `tools/fot_art_v50.sql`,
+`tools/fot_static_art*`, `tests/test_fot_art_pictures.py`, `tests/test_fot_static_art.py`, `tests/static-art-browser.mjs`,
+`ministry/art/`, the art parts of `docs/children-youth-ministry/GRAPHICS.md`, and `memory_database()`/`render()` in
+`tools/fot_children.py`. Lessons and activities stay with the lessons task.
+
+- One art map (SQLite) and one compositor for the app (`tools/fot_art.py` → `ministry/data/art.js`). The merge had left
+  approved pictures out of `art.js`; fixed, with a test. The build now applies the whole v50 step.
+- Approved by the owner (2026-12-28): the F08, F10 and F12 pictures, F10 as the single painted picture. The app shows
+  them above their lessons; "Save pictures" downloads them (about 0.2 MB). Codex's layered F10 stays a draft
+  (`SCN-F10-RT-03`). Still open: native-speaker check of the Tagalog and Cebuano descriptions; a size limit for the
+  projector copies; the next pictures (Codex's plan: `graphics-review/FOUNDATIONS-COVERAGE.md`).
+- Browser tests did not run in Claude's cloud computer (no browser there); run them on Windows.
+
+# Current graphics review — reusable static SQLite architecture
+
+Owner now explicitly authorizes extending the existing SQLite export pipeline. The current proof uses Claude's `art.assets` / `art.scenes` registry (review commit a5a1d82), separate painted WebP poses/background/foreground, and a small opt-in static compositor. No maintained scene JSON database, new tables, lesson/game/navigation edits or startup imports. Proposed v50 only; owner master untouched. Details and production quantities: `docs/children-youth-ministry/graphics-review/reusable-static/ARCHITECTURE.md`. Final visual/budget approval precedes pilot completion and mass production. No merge/publication. Earlier scope notes below are historical and superseded only for this explicit registry/export work.
+
+# Foundations artwork batch 01 — Codex review only
+
+The owner approved the revised character specifications and portrait WebP q80, and authorized one small lesson-art batch. `codex/ministry-graphics-style-review` holds only graphics assets/review documents plus the null `SCN-F12-BA-01` reservation in `content-review/children-youth/art.json`. No lesson text, game logic, renderer, loader, migration or pack code is edited. Three candidates: F08 gift, F10 Scripture before baptism, F12 Jesus teaching prayer. Detailed-scene compression is measured independently of the approved portrait setting. Claude handoff is limited to the registry and optional offline-art integration; nothing is integrated before owner visual approval. No merge, publication or mass production.
+
+# Graphics style review — Codex (owner requested, 2026-12-28)
+
+Branch `codex/ministry-graphics-style-review`, based on Claude review commit `96acf8575533d489060b4bbba180338ea7b84c46`.
+The owner now authorizes graphics samples while Claude continues text and systems. This supersedes the earlier sequential staging for this task only. Curriculum approval is not inferred from this authorization.
+
+Codex holds only `ministry/art/`, `docs/children-youth-ministry/graphics-review/`, and this graphics status note. No lesson, course/art source registry, engine, migration, navigation, startup, service-worker or offline-manifest edits. `GRAPHICS.md` stays unchanged; the proposed supplementary standards are in `graphics-review/VISUAL-STANDARDS.md` for later adoption. The owner selected hybrid storybook/SVG graphics and authorized pushing this review branch and samples to GitHub. Hybrid direction and palette are now provisionally approved. Revision-2 individual character pairs and optimized WebP exports are in graphics-review/characters-r2/; identities, Jesus’ appearance and matching treatments require final visual approval. Mass production, merge and site publication await owner approval.
+
 # v245 Teach icon spacing - approved for publishing (owner, 2026-12-28)
 
 Styling only: the Teach words sit 14px after a 32px icon column, all from one line; Study group headings use the same.

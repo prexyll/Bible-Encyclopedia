@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "registryReservationOnly": true,
+  "assetCount": 9,
+  "perLesson": [
+    {
+      "id": "SCN-F08-LE-01",
+      "lessonPlusSvgBytes": 55952
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "lessonPlusSvgBytes": 88496
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "lessonPlusSvgBytes": 92039
+    }
+  ],
+  "startupArtworkBytesAdded": 0,
+  "offlineReviewZipBytes": 766953,
+  "projectionBudget": "not approved; candidates exceed ordinary lesson budget"
+}

@@ -1,0 +1,316 @@
+{
+  "status": "review-only; not an executable runtime registry or offline-pack manifest",
+  "latestClaudeReviewed": "75f1cbe757316c9e080a049d03f52fac175770c1",
+  "coordination": "https://github.com/prexyll/Bible-Encyclopedia/issues/19",
+  "startupArtworkBytesAdded": 0,
+  "localeReuse": [
+    "en",
+    "tl",
+    "ceb"
+  ],
+  "masterPolicy": "Original PNG masters excluded from ministry/art and production downloads",
+  "assets": [
+    {
+      "id": "SCN-F08-LE-01",
+      "lesson": "F08",
+      "age": "LE",
+      "characters": [],
+      "title": "A freely offered gift",
+      "alt": {
+        "en": "An adult offers a wrapped gift to a child’s open hands.",
+        "tl": "Isang nakatatanda na nag-aabot ng nakabalot na regalo sa nakabukas na mga kamay ng isang bata.",
+        "ceb": "Usa ka hamtong nga nagtanyag og giputos nga regalo ngadto sa bukas nga mga kamot sa usa ka bata."
+      },
+      "altStatus": "en review candidate; tl/ceb machine drafts",
+      "status": "owner-final-scene-approval-pending",
+      "master": "masters/SCN-F08-LE-01.png",
+      "masterBytes": 2668669,
+      "masterDimensions": [
+        1536,
+        1024
+      ],
+      "masterSha256": "b4340823ae2408148da4f1ee0d5d08a761c97257a9b081bed3903e6a8cc328be",
+      "candidates": [
+        {
+          "label": "native-q65",
+          "width": 1536,
+          "height": 1024,
+          "quality": 65,
+          "bytes": 78526,
+          "meanAbsoluteRGBError": 3.317,
+          "path": "evidence/compression/SCN-F08-LE-01-native-q65.webp"
+        },
+        {
+          "label": "native-q80",
+          "width": 1536,
+          "height": 1024,
+          "quality": 80,
+          "bytes": 130750,
+          "meanAbsoluteRGBError": 2.832,
+          "path": "evidence/compression/SCN-F08-LE-01-native-q80.webp"
+        },
+        {
+          "label": "mobile-q65",
+          "width": 960,
+          "height": 640,
+          "quality": 65,
+          "bytes": 32466,
+          "meanAbsoluteRGBError": 3.399,
+          "path": "evidence/compression/SCN-F08-LE-01-mobile-q65.webp"
+        },
+        {
+          "label": "mobile-q75",
+          "width": 960,
+          "height": 640,
+          "quality": 75,
+          "bytes": 39096,
+          "meanAbsoluteRGBError": 3.224,
+          "path": "evidence/compression/SCN-F08-LE-01-mobile-q75.webp"
+        },
+        {
+          "label": "mobile-q80",
+          "width": 960,
+          "height": 640,
+          "quality": 80,
+          "bytes": 53920,
+          "meanAbsoluteRGBError": 2.908,
+          "path": "evidence/compression/SCN-F08-LE-01-mobile-q80.webp"
+        }
+      ],
+      "variants": [
+        {
+          "purpose": "lesson",
+          "path": "storybook/scenes/SCN-F08-LE-01.webp",
+          "bytes": 53920,
+          "dimensions": [
+            960,
+            640
+          ],
+          "quality": 80,
+          "sha256": "523c83908adafb749cc09fe7bd08388a1cc250d093fe7f26bbcf20e763acb860"
+        },
+        {
+          "purpose": "projection",
+          "path": "storybook/scenes/SCN-F08-LE-01.projection.webp",
+          "bytes": 130750,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "quality": 80,
+          "sha256": "9e92833609a4339a4be8ea14528073341fdec1d6ecc64fb73e21c5cd02509119"
+        },
+        {
+          "purpose": "interactive",
+          "path": "scenes/SCN-F08-LE-01.svg",
+          "bytes": 2032,
+          "viewBox": "0 0 960 600",
+          "sha256": "aec456dba53146e4b6d58604d7a906167f2e1e261200c79cd9ced073c851e906"
+        }
+      ]
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "lesson": "F10",
+      "age": "RT",
+      "characters": [
+        "CHR-PHILIP",
+        "CHR-ETHIOPIAN"
+      ],
+      "title": "Scripture before baptism",
+      "alt": {
+        "en": "Philip explains Scripture while the Ethiopian officer holds an open scroll beside water; both stand on dry ground.",
+        "tl": "Ipinaliliwanag ni Felipe ang Kasulatan habang hawak ng pinunong taga-Etiopia ang bukas na balumbon sa tabi ng tubig; kapwa sila nakatayo sa tuyong lupa.",
+        "ceb": "Gipasabot ni Felipe ang Kasulatan samtang gigunitan sa opisyal nga taga-Etiopia ang bukas nga linukot daplin sa tubig; silang duha nagtindog sa uga nga yuta."
+      },
+      "altStatus": "en review candidate; tl/ceb machine drafts",
+      "status": "owner-final-scene-approval-pending",
+      "master": "masters/SCN-F10-RT-01.png",
+      "masterBytes": 2996750,
+      "masterDimensions": [
+        1536,
+        1024
+      ],
+      "masterSha256": "c599dc65a8923d503ae006ebbb65ae95831cc97d00e2a0d935f82447b72718bf",
+      "candidates": [
+        {
+          "label": "native-q65",
+          "width": 1536,
+          "height": 1024,
+          "quality": 65,
+          "bytes": 150388,
+          "meanAbsoluteRGBError": 4.04,
+          "path": "evidence/compression/SCN-F10-RT-01-native-q65.webp"
+        },
+        {
+          "label": "native-q80",
+          "width": 1536,
+          "height": 1024,
+          "quality": 80,
+          "bytes": 227406,
+          "meanAbsoluteRGBError": 3.287,
+          "path": "evidence/compression/SCN-F10-RT-01-native-q80.webp"
+        },
+        {
+          "label": "mobile-q65",
+          "width": 960,
+          "height": 640,
+          "quality": 65,
+          "bytes": 70564,
+          "meanAbsoluteRGBError": 4.4,
+          "path": "evidence/compression/SCN-F10-RT-01-mobile-q65.webp"
+        },
+        {
+          "label": "mobile-q75",
+          "width": 960,
+          "height": 640,
+          "quality": 75,
+          "bytes": 81640,
+          "meanAbsoluteRGBError": 4.072,
+          "path": "evidence/compression/SCN-F10-RT-01-mobile-q75.webp"
+        },
+        {
+          "label": "mobile-q80",
+          "width": 960,
+          "height": 640,
+          "quality": 80,
+          "bytes": 103822,
+          "meanAbsoluteRGBError": 3.589,
+          "path": "evidence/compression/SCN-F10-RT-01-mobile-q80.webp"
+        }
+      ],
+      "variants": [
+        {
+          "purpose": "lesson",
+          "path": "storybook/scenes/SCN-F10-RT-01.webp",
+          "bytes": 81640,
+          "dimensions": [
+            960,
+            640
+          ],
+          "quality": 75,
+          "sha256": "da98bf4889b5da6b7677ebf8b23dbfb3adf8030f4dcf0f6b4b0cf6e04d3ad41d"
+        },
+        {
+          "purpose": "projection",
+          "path": "storybook/scenes/SCN-F10-RT-01.projection.webp",
+          "bytes": 227406,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "quality": 80,
+          "sha256": "4d13d8fedef6d88463ecb231472b57d354d75c0dd56c4ac542f3d88be3ac0a74"
+        },
+        {
+          "purpose": "interactive",
+          "path": "scenes/SCN-F10-RT-01.svg",
+          "bytes": 6856,
+          "viewBox": "0 0 960 600",
+          "sha256": "436ebd917d44074ce6b140a1dfcc6536d77a1500ec5bf5242400ea106a5415d4"
+        }
+      ]
+    },
+    {
+      "id": "SCN-F12-BA-01",
+      "lesson": "F12",
+      "age": "BA",
+      "characters": [
+        "CHR-JESUS"
+      ],
+      "title": "Jesus teaches about prayer",
+      "alt": {
+        "en": "Jesus speaks to two seated listeners on a hillside.",
+        "tl": "Si Jesus na nagsasalita sa dalawang nakaupong tagapakinig sa gilid ng burol.",
+        "ceb": "Si Jesus nga nakigsulti sa duha ka naglingkod nga tigpaminaw sa bakilid."
+      },
+      "altStatus": "en review candidate; tl/ceb machine drafts",
+      "status": "owner-final-scene-approval-pending",
+      "master": "masters/SCN-F12-BA-01.png",
+      "masterBytes": 2759651,
+      "masterDimensions": [
+        1536,
+        1024
+      ],
+      "masterSha256": "41c60306fcbcb94bc08f24de0bd24f18c1c0dd17acb7f5b18756459f8efa5c65",
+      "candidates": [
+        {
+          "label": "native-q65",
+          "width": 1536,
+          "height": 1024,
+          "quality": 65,
+          "bytes": 118752,
+          "meanAbsoluteRGBError": 3.477,
+          "path": "evidence/compression/SCN-F12-BA-01-native-q65.webp"
+        },
+        {
+          "label": "native-q80",
+          "width": 1536,
+          "height": 1024,
+          "quality": 80,
+          "bytes": 175596,
+          "meanAbsoluteRGBError": 2.868,
+          "path": "evidence/compression/SCN-F12-BA-01-native-q80.webp"
+        },
+        {
+          "label": "mobile-q65",
+          "width": 960,
+          "height": 640,
+          "quality": 65,
+          "bytes": 58780,
+          "meanAbsoluteRGBError": 3.854,
+          "path": "evidence/compression/SCN-F12-BA-01-mobile-q65.webp"
+        },
+        {
+          "label": "mobile-q75",
+          "width": 960,
+          "height": 640,
+          "quality": 75,
+          "bytes": 67246,
+          "meanAbsoluteRGBError": 3.596,
+          "path": "evidence/compression/SCN-F12-BA-01-mobile-q75.webp"
+        },
+        {
+          "label": "mobile-q80",
+          "width": 960,
+          "height": 640,
+          "quality": 80,
+          "bytes": 86028,
+          "meanAbsoluteRGBError": 3.167,
+          "path": "evidence/compression/SCN-F12-BA-01-mobile-q80.webp"
+        }
+      ],
+      "variants": [
+        {
+          "purpose": "lesson",
+          "path": "storybook/scenes/SCN-F12-BA-01.webp",
+          "bytes": 86028,
+          "dimensions": [
+            960,
+            640
+          ],
+          "quality": 80,
+          "sha256": "45d24ececc10abac3c4e69bd41e6edd15a44cc7c627878f8eb4a906dad7a3af5"
+        },
+        {
+          "purpose": "projection",
+          "path": "storybook/scenes/SCN-F12-BA-01.projection.webp",
+          "bytes": 175596,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "quality": 80,
+          "sha256": "73e64375004aaf85ceedf2e42140519a1cc5606020898e03489e20c119954894"
+        },
+        {
+          "purpose": "interactive",
+          "path": "scenes/SCN-F12-BA-01.svg",
+          "bytes": 6011,
+          "viewBox": "0 0 960 600",
+          "sha256": "9b0cc5e181f2e1b7abe0919eaddc633ce3b3d0ebfdfed79a416c007a0335919c"
+        }
+      ]
+    }
+  ]
+}

@@ -89,7 +89,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 50), "Expected FOT schema-v2 through v49 master")
+    audit.require(version in range(2, 51), "Expected FOT schema-v2 through v50 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -144,6 +144,9 @@ def validate(db, baseline=False):
     if version >= 49:
         from fot_children import validate as validate_children
         validate_children(db)
+    if version >= 50:
+        from fot_static_art import validate as validate_static_art
+        validate_static_art(db)
     if version >= 35:
         validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -373,7 +376,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
              "data/print-tracts.js": 47,
-             "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49}
+             "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49, "ministry/art/data/library.js": 50}
 
 
 def require_current(version,root):
@@ -507,6 +510,10 @@ def export(master,dest,root,allow_older=False):
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
+        if version >= 50:
+            from fot_static_art import copy_art
+            with closing(audit.connect_readonly(master)) as art_db:
+                copy_art(art_db, root, stage)
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
         for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","ministry/view.js","ministry/games.js","ministry/art","ministry/pack.js","ministry/pack.json","tests","PLAN.md").decode("utf-8").split("\0"):
@@ -563,6 +570,16 @@ def verify_generated(candidate,generated):
     print(f"All {len(paths)} generated assets match the audit's decoded content and source credits.")
 
 
+def safe_generated_asset(root, path):
+    """Audit inputs stay data/db-only; new ministry outputs get a narrow guard."""
+    if path.startswith('ministry/'):
+        audit.require(re.fullmatch(r'ministry/(?:data|art/data)/[A-Za-z0-9_.-]+\.js',path),f'Unsafe generated asset path: {path}')
+        out=root/path
+        audit.require(out.resolve().is_relative_to(root.resolve()) and not out.is_symlink(),f'Unsafe generated asset: {path}')
+        return out
+    return audit.safe_asset(root,path)
+
+
 def verify_master_generated(database, generated):
     """Verify the current SQL master, including additive phase exports, byte for byte."""
     generated = generated.resolve()
@@ -570,9 +587,13 @@ def verify_master_generated(database, generated):
         validate(db, baseline=True)
         expected = {}
         treasury_data = treasury(db)
-        for path in source_paths(db):
-            expected[path] = render_asset(db,path,treasury_data)
         version = db.execute("PRAGMA user_version").fetchone()[0]
+        for path in export_paths(db,version):
+            if version >= 23 and path == audit.HYMN_ASSET:
+                from fot_english_hymnal import render as render_hymnal
+                expected[path] = render_hymnal(db)
+            else:
+                expected[path] = render_asset(db,path,treasury_data)
         for minimum, path, module in (
             (3,"data/calendar-lessons.js","fot_phase8_calendar_sqlite"),
             (4,"data/bc-ad-lessons.js","fot_phase9_bc_ad_sqlite"),
@@ -587,6 +608,20 @@ def verify_master_generated(database, generated):
         if version >= 14:
             from fot_lessons_v14 import render as render_lessons
             expected.update(render_lessons(db))
+        if version >= 26:
+            from fot_curriculum import render as render_curriculum, ASSET as curriculum_asset
+            expected[curriculum_asset] = render_curriculum(db)
+        if version >= 27:
+            from fot_visuals import render as render_visuals, ASSET as visuals_asset
+            expected[visuals_asset] = render_visuals(db)
+            for path,content in db.execute("SELECT path,content FROM map_geometry ORDER BY path"):
+                expected[path] = content.encode('utf-8')
+        if version >= 28:
+            from fot_map_study import render as render_map_study
+            expected.update(render_map_study(db.execute("SELECT kind,id,ordinal,payload FROM map_study").fetchall()))
+        if version >= 30:
+            from fot_discipleship import render as render_discipleship, ASSET as discipleship_asset
+            expected[discipleship_asset] = render_discipleship(db)
         if version >= 32:
             from fot_jesus import render as render_jesus, ASSET as jesus_asset
             expected[jesus_asset] = render_jesus(db)
@@ -599,19 +634,23 @@ def verify_master_generated(database, generated):
         if version >= 45:
             from fot_encyclopedia import render as render_encyclopedia
             expected.update(render_encyclopedia(db))
-        if version >= 49:
-            from fot_children import render as render_children
-            expected.update(render_children(db))
         if version >= 46:
             from fot_print import render as render_print, ASSET as print_asset
             expected[print_asset] = render_print(db)
+        if version >= 49:
+            from fot_children import render as render_children
+            expected.update(render_children(db))
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
-        actual = sorted(p.relative_to(generated).as_posix() for p in (generated/"data").rglob("*") if p.is_file())
-        audit.require(actual == sorted(expected),"Generated asset inventory mismatch")
+        roots = ['data', 'ministry/data', 'ministry/art/data']
+        actual = sorted(p.relative_to(generated).as_posix() for folder in roots for p in (generated/folder).rglob('*') if p.is_file())
+        if version >= 50:
+            from fot_static_art import verify_art
+            verify_art(db, generated)
+        audit.require(actual == sorted(expected),f"Generated asset inventory mismatch: extra={sorted(set(actual)-set(expected))}, missing={sorted(set(expected)-set(actual))}")
         audit.require((generated/dictionary.INDEX_PATH).read_bytes() == dictionary.render(db),
                       "Derived dictionary search index differs from master")
         for path, raw in expected.items():
-            audit.require(audit.safe_asset(generated,path).read_bytes() == raw, f"Generated content differs from master: {path}")
+            audit.require(safe_generated_asset(generated,path).read_bytes() == raw, f"Generated content differs from master: {path}")
         manifest = json.loads((generated/"fot-content-manifest.json").read_text(encoding="utf-8"))
         audit.require(manifest == {
             "baseline_commit":db.execute("SELECT baseline_commit FROM content_release").fetchone()[0],

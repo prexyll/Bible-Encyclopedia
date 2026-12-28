@@ -1,0 +1,33 @@
+{
+  "status": "pass for local HTTP sample checks",
+  "svgCount": 10,
+  "totalSvgBytes": 18451,
+  "maxSvgBytes": 5598,
+  "sceneBytes": [
+    {
+      "id": "SCN-F08-LE-01",
+      "bytes": 1209
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "bytes": 5598
+    }
+  ],
+  "fileProtocol": "Blocked: managed Chromium ERR_BLOCKED_BY_ADMINISTRATOR; not verified",
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "viewports": [
+    "360x800",
+    "844x390",
+    "1440x1000",
+    "1920x1080"
+  ],
+  "themes": [
+    "classic",
+    "olive",
+    "navy",
+    "burgundy",
+    "white"
+  ],
+  "limits": "Screenshots simulate display sizes and theme surrounds; no runtime integration, physical projector/printer or native language approval."
+}

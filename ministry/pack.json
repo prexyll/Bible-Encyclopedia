@@ -4,7 +4,7 @@
   ["ministry/view.js?v=246",19395,"027f5785ad791ae8"],
   ["ministry/pack.js?v=246",5603,"e588949b9b573865"],
   ["ministry/games.js?v=246",30478,"17a3fe63f2103036"],
-  ["ministry/data/course.js?v=246",48445,"fa3ed2717f87e95b"],
+  ["ministry/data/course.js?v=246",48461,"307289aa63b5d74b"],
   ["ministry/data/play.en.js?v=246",10540,"22621016d121b477"],
   ["ministry/classroom.js?v=246",9431,"952bfa0cb7754350"],
   ["ministry/data/resources.en.js?v=246",3740,"2b3fc34250c7b18f"],
@@ -409,7 +409,7 @@
   ["ministry/view.js?v=246",19395,"027f5785ad791ae8"],
   ["ministry/pack.js?v=246",5603,"e588949b9b573865"],
   ["ministry/games.js?v=246",30478,"17a3fe63f2103036"],
-  ["ministry/data/course.js?v=246",48445,"fa3ed2717f87e95b"],
+  ["ministry/data/course.js?v=246",48461,"307289aa63b5d74b"],
   ["ministry/data/play.tl.js?v=246",11532,"9701264e6b73919a"],
   ["ministry/classroom.js?v=246",9431,"952bfa0cb7754350"],
   ["ministry/data/resources.tl.js?v=246",4222,"4642c90f4107197c"],
@@ -814,7 +814,7 @@
   ["ministry/view.js?v=246",19395,"027f5785ad791ae8"],
   ["ministry/pack.js?v=246",5603,"e588949b9b573865"],
   ["ministry/games.js?v=246",30478,"17a3fe63f2103036"],
-  ["ministry/data/course.js?v=246",48445,"fa3ed2717f87e95b"],
+  ["ministry/data/course.js?v=246",48461,"307289aa63b5d74b"],
   ["ministry/data/play.ceb.js?v=246",11547,"cdc13d26d8e3437a"],
   ["ministry/classroom.js?v=246",9431,"952bfa0cb7754350"],
   ["ministry/data/resources.ceb.js?v=246",4181,"fdfb147193048f9e"],
@@ -1214,5 +1214,14 @@
   ["data/bible/BUGNA/7.js",118532,"7e91ed4dde85914f"],
   ["data/bible/BUGNA/8.js",15685,"fbf5f141877614e9"],
   ["data/bible/BUGNA/9.js",161479,"a05ef683a23531a0"]
+],
+"art":[
+  ["ministry/view.js?v=246",19395,"027f5785ad791ae8"],
+  ["ministry/pack.js?v=246",5603,"e588949b9b573865"],
+  ["ministry/data/course.js?v=246",48461,"307289aa63b5d74b"],
+  ["ministry/data/art.js?v=246",1455,"963dae33626f4940"],
+  ["ministry/art/storybook/scenes/SCN-F08-LE-01.webp?v=246",53920,"523c83908adafb74"],
+  ["ministry/art/storybook/scenes/SCN-F10-RT-01.webp?v=246",81640,"da98bf4889b5da6b"],
+  ["ministry/art/storybook/scenes/SCN-F12-BA-01.webp?v=246",86028,"45d24ececc10abac"]
 ]
 }}

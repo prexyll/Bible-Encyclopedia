@@ -1,0 +1,31 @@
+{
+  "schema": 50,
+  "integrity": "ok",
+  "foreignKeyErrors": [],
+  "artRegistryKeys": [
+    "CHR-JESUS",
+    "CHR-PAUL",
+    "CHR-PHILIP",
+    "CHR-ETHIOPIAN",
+    "CHR-JO",
+    "CHR-MARA",
+    "POS-PHILIP-EXPLAIN-OPENHAND",
+    "POS-ETHIOPIAN-READ-SCROLL",
+    "BG-DESERT-WATER",
+    "FG-REEDS-01",
+    "OBJ-SCROLL-OPEN",
+    "SCN-F08-LE-01",
+    "SCN-F08-LE-02",
+    "SCN-F09-BA-01",
+    "SCN-F09-BA-02",
+    "SCN-F10-RT-01",
+    "SCN-F10-RT-02",
+    "SCN-F12-BA-01"
+  ],
+  "lessonRows": 135,
+  "tables": 123,
+  "generatedAssetParity": "Aligned canonical v50: all 608 generated assets match the validated SQLite master byte for byte.",
+  "ownerMasterChanged": false,
+  "newTables": 0,
+  "registryStructure": "children_course.payload.art.assets / art.scenes"
+}
