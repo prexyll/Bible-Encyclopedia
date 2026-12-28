@@ -97,14 +97,15 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - **Owner, 2026-12-28:** write the whole curriculum in English first; translate only reviewed content. Lengths
   (flexible): ages 3–6 300–450 words, 7–12 600–900, 13–18 900–1,400, with no filler. Youth lessons carry context,
   doctrine, right division, cross-references, application and hard questions. Young children get short whole verses.
-- **Enrichment pass owed before translation:** T06–T41 are shorter than this (about 280, 490 and 520 words), and
-  T01–T05 too for ages 7–18.
+- Lesson lengths (owner, flexible): ages 3–6 300–450 words, 7–12 600–900, 13–18 900–1,400; meaningful teaching, not filler.
 - **All 335 English lessons are written** (2026-12-28; all draft, not yet approved). Level 3 (108), Level 4 (39) and the
   20 youth Real Life lessons. Owner's doctrinal decisions applied: tongues were actual languages and the apostolic sign
   gifts served their purpose (1 Corinthians 1:22; 2 Timothy 4:20); the Great Commission is the local church's work;
   Israel and the Church are distinct; Acts 8:37 stays; infants as in the FOT lesson (2 Samuel 12:23); suicide with
   eternal security plus safeguarding and professional help; Christ died for all, received through faith.
-- Now: content enrichment and doctrinal review, before any more Tagalog or Cebuano. Graphics production is paused.
+- Enrichment and doctrinal pass done: T01–T41 lengthened (averages about 320 / 600 / 810 words for ages 3–6 / 7–12 /
+  13–18; the youth versions are still under the suggested 900) and the infants answer aligned with the FOT lesson.
+- Next: the owner reviews the English, then Tagalog and Cebuano for T, J, L and R. Graphics production is paused.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
