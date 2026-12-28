@@ -3,16 +3,16 @@
 const FOTChildren = (() => {
   const data = {};
   const WORDS = {
-    en: { name: 'Children and Youth Ministry', ages: 'Ages', soon: 'Being written', draft: 'Draft — awaiting the owner’s approval. Not for class use yet.', draftLang: 'Draft translation — awaiting review. Not for class use yet.',
+    en: { games: 'Activities', gamesNote: 'Trivia, True or False, Complete the Verse', name: 'Children and Youth Ministry', ages: 'Ages', soon: 'Being written', draft: 'Draft — awaiting the owner’s approval. Not for class use yet.', draftLang: 'Draft translation — awaiting review. Not for class use yet.',
       only: 'This lesson is not yet in your language. It is shown in English.', minutes: 'minutes', objectives: 'Learning objectives', doctrine: 'Teaching', reading: 'Bible reading', memory: 'Memory verse',
       explanation: 'Lesson', view: 'Biblical Truth — Rightly Divided (interpretation)', application: 'Practice it', discussion: 'Discussion questions', quiz: 'Quiz', right: 'Correct.', wrong: 'Not yet. The right answer is marked.',
       teacher: 'Teacher guide', answers: 'Expected discussion answers', failed: 'This lesson could not be loaded. Check the connection, then try again. To use lessons offline, save them first on the Children and Youth Ministry page.', retry: 'Retry',
       offline: 'Use offline', offlineNote: 'Saves the lessons in this language and the Bible books they quote on this device. It is separate from the app’s offline download.', save: 'Save lessons for offline use', saving: 'Saving', saved: 'Saved on this device. It updates by itself.', remove: 'Remove saved lessons', notSaved: 'The download did not finish. Check the connection and free space, then try again.', other: 'The other levels are written after these sample lessons are approved.' },
-    tl: { name: 'Ministeryo sa mga Bata at Kabataan', ages: 'Edad', soon: 'Isinusulat pa', draft: 'Burador — naghihintay ng pagsang-ayon ng may-ari. Hindi pa pangklase.', draftLang: 'Burador na salin — sinusuri pa. Hindi pa pangklase.',
+    tl: { games: 'Mga gawain', gamesNote: 'Tanong sa Biblia, Tama o Mali, Buuin ang Talata', name: 'Ministeryo sa mga Bata at Kabataan', ages: 'Edad', soon: 'Isinusulat pa', draft: 'Burador — naghihintay ng pagsang-ayon ng may-ari. Hindi pa pangklase.', draftLang: 'Burador na salin — sinusuri pa. Hindi pa pangklase.',
       only: 'Wala pa sa iyong wika ang araling ito. Ipinakikita sa Ingles.', minutes: 'minuto', objectives: 'Mga layunin', doctrine: 'Itinuturo', reading: 'Pagbasa sa Biblia', memory: 'Talatang sasauluhin',
       explanation: 'Aralin', view: 'Biblical Truth — Rightly Divided (pagpapaliwanag)', application: 'Isagawa', discussion: 'Mga tanong sa talakayan', quiz: 'Pagsusulit', right: 'Tama.', wrong: 'Hindi pa. Minarkahan ang tamang sagot.',
       teacher: 'Gabay ng guro', answers: 'Inaasahang sagot sa talakayan', failed: 'Hindi ma-load ang aralin. Tingnan ang koneksyon at subukan muli. Hindi pa kasama ang mga aralin sa offline download.', retry: 'Subukan muli', offline: 'Gamitin nang offline', offlineNote: 'Itinatabi sa device na ito ang mga aralin sa wikang ito at ang mga aklat ng Biblia na sinisipi nila. Hiwalay ito sa offline download ng app.', save: 'I-save ang mga aralin para sa offline', saving: 'Sine-save', saved: 'Naka-save sa device na ito. Kusa itong nag-a-update.', remove: 'Alisin ang naka-save na aralin', notSaved: 'Hindi natapos ang download. Suriin ang koneksyon at libreng espasyo, saka subukan muli.', other: 'Isusulat ang ibang antas kapag naaprubahan na ang mga halimbawang araling ito.' },
-    ceb: { name: 'Ministeryo sa mga Bata ug Kabatan-onan', ages: 'Edad', soon: 'Gisulat pa', draft: 'Draft — naghulat sa pagtugot sa tag-iya. Dili pa gamiton sa klase.', draftLang: 'Draft nga hubad — susihon pa. Dili pa gamiton sa klase.',
+    ceb: { games: 'Mga kalingawan', gamesNote: 'Pangutana sa Biblia, Tinuod o Sayop, Kompletoha ang Bersikulo', name: 'Ministeryo sa mga Bata ug Kabatan-onan', ages: 'Edad', soon: 'Gisulat pa', draft: 'Draft — naghulat sa pagtugot sa tag-iya. Dili pa gamiton sa klase.', draftLang: 'Draft nga hubad — susihon pa. Dili pa gamiton sa klase.',
       only: 'Wala pa kini nga leksiyon sa imong pinulongan. Gipakita sa Iningles.', minutes: 'ka minuto', objectives: 'Mga tumong', doctrine: 'Gitudlo', reading: 'Pagbasa sa Biblia', memory: 'Sag-uloon nga bersikulo',
       explanation: 'Leksiyon', view: 'Biblical Truth — Rightly Divided (paghubad)', application: 'Buhata', discussion: 'Mga pangutana sa panaghisgot', quiz: 'Pagsulay', right: 'Husto.', wrong: 'Dili pa. Gimarkahan ang hustong tubag.',
       teacher: 'Giya sa magtutudlo', answers: 'Gilauman nga tubag sa panaghisgot', failed: 'Dili ma-load ang leksiyon. Susiha ang koneksyon ug sulayi pag-usab. Wala pa maapil ang mga leksiyon sa offline download.', retry: 'Sulayi pag-usab', offline: 'Gamita nga offline', offlineNote: 'Itipig niini nga device ang mga leksiyon niining pinulongan ug ang mga libro sa Biblia nga gikutlo niini. Lain kini sa offline download sa app.', save: 'I-save ang mga leksiyon alang sa offline', saving: 'Gi-save', saved: 'Na-save niining device. Kusa kining mo-update.', remove: 'Tangtanga ang na-save nga leksiyon', notSaved: 'Wala mahuman ang download. Susiha ang koneksyon ug bakanteng espasyo, unya sulayi pag-usab.', other: 'Isulat ang ubang ang-ang human maaprobahan kining mga sample nga leksiyon.' },
@@ -28,6 +28,7 @@ const FOTChildren = (() => {
   async function draw(el, [age, id], here) {
     const course = await load('course'), lang = Object.hasOwn(WORDS, LANG) ? LANG : 'en', w = WORDS[lang];
     const group = course.ages.find(a => a.id === age), entry = group && course.lessons.find(x => x.id === id);
+    if (group && id === 'games') return games(el, course, group, lang, here);
     const written = entry && course.ready[`${age}-${id}`], shown = written?.includes(lang) ? lang : 'en';
     const lesson = written && await load(`${age}-${id}.${shown}`);
     if (!here()) return;
@@ -36,7 +37,7 @@ const FOTChildren = (() => {
     let body;
     if (!group) body = `<h1>${w.name}</h1><nav class="section-grid"><section class="section-panel"><div class="section-links">${course.ages.map(a => row(`${BASE}/${a.id}`, a.title[lang], `${w.ages} ${a.range}`)).join('')}</div></section></nav>`;
     else if (!lesson) body = `<h1>${esc(group.title[lang])}</h1><nav class="section-grid"><section class="section-panel"><h2>${esc(course.level[lang])}</h2><div class="section-links">${course.lessons.map((x, i) => course.ready[`${age}-${x.id}`]
-      ? row(`${BASE}/${age}/${x.id}`, `${i + 1}. ${x.title[lang]}`, `${x.minutes[age]} ${w.minutes}`) : `<p class="hint">${i + 1}. ${esc(x.title[lang])} — ${w.soon}</p>`).join('')}</div></section></nav><p class="hint">${w.other}</p>`;
+      ? row(`${BASE}/${age}/${x.id}`, `${i + 1}. ${x.title[lang]}`, `${x.minutes[age]} ${w.minutes}`) : `<p class="hint">${i + 1}. ${esc(x.title[lang])} — ${w.soon}</p>`).join('')}</div></section><section class="section-panel"><div class="section-links">${row(`${BASE}/${age}/games`, w.games, w.gamesNote)}</div></section></nav><p class="hint">${w.other}</p>`;
     else {
       const verses = ref => refList(ref).map(r => `<h3>${refLink(r)}</h3><div data-verse="${refData(r)}" data-ed="${LANG_ED[shown]}" data-max="30"></div>`).join('');
       // The lesson's own language heads its parts, also when the reader's language has no translation yet.
@@ -62,9 +63,24 @@ const FOTChildren = (() => {
       const button = e.target.closest('[data-choice]');
       if (!button) return;
       const box = button.closest('[data-quiz]'), q = lesson.quiz[box.dataset.quiz], right = +button.dataset.choice === q.correct, h = WORDS[shown];
-      $$('[data-choice]', box).forEach(b => { b.classList.toggle('main', +b.dataset.choice === q.correct); b.setAttribute('aria-pressed', b === button); });
+      // ✓ and ✗ say which is right without relying on colour: the picked button is highlighted too.
+      $$('[data-choice]', box).forEach(b => { b.classList.toggle('main', +b.dataset.choice === q.correct); b.setAttribute('aria-pressed', b === button); b.textContent = (+b.dataset.choice === q.correct ? '✓ ' : b === button ? '✗ ' : '') + b.textContent.replace(/^[✓✗] /, ''); });
       $('[role=status]', box).innerHTML = `<strong>${right ? h.right : h.wrong}</strong> ${rich(q.why)}`;
     };
+  }
+
+  // The activities use the lessons of one age group: their quiz questions and memory verses.
+  async function games(el, course, group, lang, here) {
+    const age = group.id, ready = course.lessons.filter(x => course.ready[`${age}-${x.id}`]);
+    const lessons = await Promise.all(ready.map(x => load(`${age}-${x.id}.${course.ready[`${age}-${x.id}`].includes(lang) ? lang : 'en'}`)));
+    if (typeof FOTGames === 'undefined') await fetchScript(`ministry/games.js${version()}`);
+    if (!here()) return;
+    const w = WORDS[lang];
+    el.innerHTML = `<div class="page"><p class="hint"><a href="#/teach">${esc(t('teach'))}</a> › <a href="${BASE}">${w.name}</a> › <a href="${BASE}/${age}">${esc(group.title[lang])}</a></p>
+      <h1>${w.games}</h1>${lessons.every(x => x.status === 'approved') ? '' : `<p class="hint" role="note"><strong>${w.draft}</strong></p>`}<div id="ministry-games"></div></div>`;
+    el.onclick = null;
+    document.title = `${w.games} · Foundation of Truth`;
+    FOTGames.start($('#ministry-games', el), { lang, quiz: lessons.flatMap(x => x.quiz), memory: [...new Set(ready.map(x => x.memory[age]))], rich });
   }
 
   // The optional offline pack: offered only where the app can keep files (not for a folder opened from disk).

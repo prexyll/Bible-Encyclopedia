@@ -1,8 +1,9 @@
 {"version":246,
 "files":{
 "en":[
-  ["ministry/view.js?v=246",11886,"bd4c5362415d11a6"],
+  ["ministry/view.js?v=246",13729,"e30da744ae47ddf7"],
   ["ministry/pack.js?v=246",5390,"f2e74bb6893e6c57"],
+  ["ministry/games.js?v=246",8255,"5979aac61743c976"],
   ["ministry/data/course.js?v=246",7186,"adfcd536396c7087"],
   ["ministry/data/BA-F01.en.js?v=246",4774,"8c0fe166f8cd2575"],
   ["ministry/data/LE-F01.en.js?v=246",2968,"72684bb0f46b2a1a"],
@@ -81,8 +82,9 @@
   ["data/bible/KJV/66.js",62961,"8996c2c93dbca55a"]
 ],
 "tl":[
-  ["ministry/view.js?v=246",11886,"bd4c5362415d11a6"],
+  ["ministry/view.js?v=246",13729,"e30da744ae47ddf7"],
   ["ministry/pack.js?v=246",5390,"f2e74bb6893e6c57"],
+  ["ministry/games.js?v=246",8255,"5979aac61743c976"],
   ["ministry/data/course.js?v=246",7186,"adfcd536396c7087"],
   ["ministry/data/BA-F01.tl.js?v=246",5465,"b68ed6dcd446b4a0"],
   ["ministry/data/LE-F01.tl.js?v=246",3613,"683d8ecfc8626d2f"],
@@ -161,8 +163,9 @@
   ["data/bible/ADB/66.js",72395,"3bec4de63a46e460"]
 ],
 "ceb":[
-  ["ministry/view.js?v=246",11886,"bd4c5362415d11a6"],
+  ["ministry/view.js?v=246",13729,"e30da744ae47ddf7"],
   ["ministry/pack.js?v=246",5390,"f2e74bb6893e6c57"],
+  ["ministry/games.js?v=246",8255,"5979aac61743c976"],
   ["ministry/data/course.js?v=246",7186,"adfcd536396c7087"],
   ["ministry/data/BA-F01.ceb.js?v=246",5475,"3b2c20cd1ef64524"],
   ["ministry/data/LE-F01.ceb.js?v=246",3678,"1c7fbf2beae086f1"],

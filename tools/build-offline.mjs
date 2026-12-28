@@ -45,7 +45,7 @@ export function buildPack() {
   const app = f => entry(`${f}?v=${N}`, f);
   const files = {};
   for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']]) {
-    const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/data/course.js'].map(app), quoted = new Map();
+    const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/games.js', 'ministry/data/course.js'].map(app), quoted = new Map();
     for (const [key, langs] of Object.entries(ready)) {
       const shown = langs.includes(lang) ? lang : 'en', file = `ministry/data/${key}.${shown}.js`;
       list.push(app(file));

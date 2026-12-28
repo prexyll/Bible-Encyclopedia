@@ -76,8 +76,12 @@ the design; steps 1–3 are part of Claude's stage, and have not been written.
 To be written by Codex and approved by the owner: line and shape style; palette; how people, faces and clothing are
 drawn and kept consistent; backgrounds; animation speed and movement; examples and a reusable library.
 
-Owner decisions needed first: how, if at all, the Lord Jesus is pictured; that God the Father is not drawn as a man;
-the age styles (one style, or simpler for ages 3–6).
+**Decided by the owner (2026-12-28): pictures of the Lord Jesus** follow the Bible Doodle Studio visual standards:
+short hair, simple biblical-period clothing, no halo, no Catholic-style imagery. They are teaching illustrations, not
+claims about His actual appearance.
+
+Owner decisions still needed: that God the Father is not drawn as a man; the age styles (one style, or simpler for ages
+3–6).
 
 ## 7. Production checklist for Codex
 

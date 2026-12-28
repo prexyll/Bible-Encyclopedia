@@ -1,7 +1,9 @@
 # Children and Youth Ministry: completed work and revised curriculum
 
-**For the owner's approval (revised 2026-12-28).** Text first: no new drawings or animations. On the review branch only:
-the Teach entry and three sample lessons (section 6). Nothing is merged or published.
+**Status (2026-12-28).** Text first: no new drawings or animations. On the review branch only; nothing is merged or
+published. The owner approved the three English samples (teaching style, explanations, quizzes, practical use, teacher
+guides) with refinements. Now written: all 15 Level 1: Foundations lessons for the three age groups, in English with
+Tagalog and Cebuano drafts (135 lesson files, all still marked draft); the offline ministry pack; activity stage 1.
 
 Approved by the owner on 2026-12-28: the age groups, lesson format, text-first approach, language workflow and the
 progressive structure. This revision adds the subjects the owner asked for and a plan for Bible games (section 9).
@@ -240,8 +242,8 @@ until a speaker of the language and then you approve them.
 - Fourth entry under Teach, same icon style and spacing (done on the review branch).
 - One file per lesson and language, loaded only when opened. Nothing of the ministry is in the start-up or in the
   standard offline download. First page: 339 KB of 340 KB.
-- The optional offline ministry pack is **not built**. Until it is, a lesson works offline only after it has been opened
-  online once, and again after each new version.
+- The optional offline ministry pack is built: per language, all three age groups, with the Bible books the lessons
+  quote (about 2.5–3 MB). It is saved only when the person asks, updates by itself and can be removed.
 
 ## 9. Bible Activities and Games (roadmap only; nothing is built)
 
@@ -372,8 +374,8 @@ activity types it can feed, difficulty, question and choices, answer, explanatio
 
 | Stage | Content | Starts when |
 | --- | --- | --- |
-| 0 | Revised curriculum and text lesson samples | Now, awaiting approval |
-| 1 | Small reusable engine and bank: Trivia, True or False, Complete the Verse, Level 1 | Samples approved |
+| 0 | Revised curriculum and text lesson samples | Done: samples approved |
+| 1 | Small reusable engine and bank: Trivia, True or False, Complete the Verse, Level 1 | Built, awaiting review |
 | 2 | Who Am I?, matching, verse scramble, flashcards, book games, team mode | Stage 1 approved |
 | 3 | Sword Drill, chronology, places, memory review, Quiz Show | Stage 2 approved |
 | 4 | Puzzles and doctrine activities; teacher instruction sheets | Level by level |

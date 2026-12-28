@@ -92,16 +92,18 @@ of the Tagalog and Cebuano words on the new page.
 Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
-- Revised curriculum, awaiting approval: `docs/children-youth-ministry/PROPOSAL.md` (105 subjects for three ages and 20
-  youth lessons, 335 lessons; section 9 is the Bible games plan, nothing built).
-- Teach's fourth entry and three sample lessons (`LE-F08`, `BA-F09`, `RT-F10`; source in
-  `content-review/children-youth/`, schema v49), English plus Tagalog and Cebuano drafts. All are marked `draft`; do not
-  publish unapproved drafts. Write no further lessons until the owner approves the samples.
+- Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
+- Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
+  `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
+- Built: Teach's fourth entry; the optional offline ministry pack (per language, all ages, updates by itself);
+  activity stage 1 (`ministry/games.js`: Trivia, True or False, Complete the Verse, one player or two teams).
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
-- Not done: the offline ministry pack; a replay of the full SQLite master through v48 and v49 (a master built from
-  today's checkout stops at step v22, whose notes it already holds); native-language review.
+- SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
+  own master database is **not tested**; see `FOT_MASTER_EXPORT.md`.
+- Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; activity stages 2–5; Levels
+  2–4 and Real life.
 
-## Bible Activities and Games roadmap (owner, 2026-12-28; nothing built)
+## Bible Activities and Games roadmap (owner, 2026-12-28; stage 1 built, awaiting review)
 
 For individual, family, Sunday school, youth fellowship and church competition use. 46 formats in six groups; full list in
 PROPOSAL.md section 9:
