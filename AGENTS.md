@@ -60,11 +60,17 @@ complexity and "AI slop"; stronger automated tests.
 - Measure before and after. Never call something faster, lighter or easier without figures or screenshots, and say what
   was not measured.
 
-## Where the work stands (owner, 2026-12-27)
-v242, the new front page, is released (PLAN.md). Front-page and testing-system development are stopped. The next and final major content
-expansion is **Children and Youth Ministry**. **Codex is preparing it** on its own `codex/children-youth-...` branches:
-Claude does not duplicate or interfere with that work unless the owner asks. No other feature, redesign or artwork change
-is started; the general artwork is reviewed separately after Children and Youth Ministry is completed.
+## Where the work stands (owner, 2026-12-28)
+v245 is the current release (PLAN.md). Front-page and testing-system development are stopped. The next and final major
+content expansion, **Children and Youth Ministry**, is resumed and **Claude is responsible for this phase**. Codex does
+not work on it unless the owner asks, so the two do not edit the same files. The `codex/children-youth-ministry-planning`
+and `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work.
+No other feature, redesign or artwork change is started.
+
+**Text first; drawings and animations later.** Do not make new drawings, animations or visual games. The ministry goes
+under **Teach** as the fourth entry. Keep the optional offline ministry pack design (no ministry file or byte in the
+standard FOT download or startup). Support English, Tagalog and Cebuano. The owner approves the curriculum before
+lessons are written (docs/children-youth-ministry/PROPOSAL.md), and approves before any merge or publication.
 
 ## Low-end devices and slow internet (permanent requirement, owner 2026-12-27)
 - The app must stay usable with the processor 4× and 6× slower, in little memory, on a weak or broken connection and
