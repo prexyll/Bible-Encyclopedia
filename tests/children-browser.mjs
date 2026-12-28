@@ -127,6 +127,11 @@ try {
     await page.locator('#back').click();
     await page.locator(`#view a[href="#/teach/children/RT/F10"]`).waitFor();
     if (lang !== 'en') {
+      // A lesson with no translation yet is shown in English and says so. Stated here, so it stays tested
+      // after every lesson is translated.
+      const course = JSON.parse(fs.readFileSync('ministry/data/course.js', 'utf8').split('FOTChildren.add("course",')[1].trim().slice(0, -2));
+      course.ready['LE-T01'] = ['en'];
+      await page.evaluate(c => FOTChildren.add('course', c), course);
       await page.goto(app + '#/teach/children/LE/T01');
       await page.locator('#view [data-quiz]').first().waitFor();
       assert.equal(await page.locator('#view article').getAttribute('lang'), 'en');
