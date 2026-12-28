@@ -6,6 +6,10 @@ import {PAGES} from './slow-network-support.mjs';
 
 const app = fileURL(root), LIMIT = 30000; // a page that takes longer than this is frozen or blank to the person waiting
 
+// The Children and Youth Ministry: its pages, the longest lesson list, and the activities that draw the most.
+const MINISTRY = ['teach/children', 'teach/children/RT', 'teach/children/RT/J24', 'teach/children/RT/games', 'teach/children/LE/F08', 'teach/children/resources'];
+const ACTIVITIES = ['crossword', 'bingo', 'wordsearch', 'quizshow', 'secret', 'progressive'];
+
 async function tour(name, {cpu, args = [], searches = ['love']}) {
   const browser = await chromium.launch({...launchOptions, args}), errors = [];
   let crashed = false, loads = 0, worst = ['', 0];
@@ -17,7 +21,7 @@ async function tour(name, {cpu, args = [], searches = ['love']}) {
     await page.goto(app + '#/time', {timeout: LIMIT});
     await page.locator('#chart .arc').first().waitFor({state: 'attached', timeout: LIMIT});
     await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', {rate: cpu});
-    for (const hash of PAGES) {
+    for (const hash of [...PAGES, ...MINISTRY]) {
       const t = Date.now();
       await page.evaluate(h => { location.hash = '#/' + h; }, hash);
       // The page has arrived when its route is in place and it shows words or a drawing.
@@ -25,6 +29,14 @@ async function tour(name, {cpu, args = [], searches = ['love']}) {
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r)))); // and the app answers again
       if (Date.now() - t > worst[1]) worst = [hash, Date.now() - t];
       assert.doesNotMatch(await page.locator('#view').innerText(), /Could not open this page/, name + ': ' + hash);
+    }
+    await page.evaluate(() => { location.hash = '#/teach/children/BA/games'; });
+    for (const game of ACTIVITIES) {
+      const t = Date.now();
+      await page.locator(`#ministry-games [data-game="${game}"]`).click({timeout: LIMIT});
+      await page.locator('#ministry-games [data-card] button').first().waitFor({timeout: LIMIT});
+      if (Date.now() - t > worst[1]) worst = [game, Date.now() - t];
+      await page.locator('#ministry-games [data-menu]').click();
     }
     for (const [lang, word] of searches.map((w, i) => [['en', 'tl', 'ceb'][i], w])) {
       await page.locator(`#langs [data-lang="${lang}"]`).click();
@@ -34,7 +46,7 @@ async function tour(name, {cpu, args = [], searches = ['love']}) {
     assert.equal(crashed, false, name + ': the page crashed');
     assert.equal(loads, 1, name + ': the app reloaded itself');
     assert.deepEqual(errors, [], name);
-    console.log(`${name}: ${PAGES.length} pages; the slowest was ${worst[0]} at ${(worst[1] / 1000).toFixed(1)} s`);
+    console.log(`${name}: ${PAGES.length + MINISTRY.length} pages and ${ACTIVITIES.length} activities; the slowest was ${worst[0]} at ${(worst[1] / 1000).toFixed(1)} s`);
   } finally { await browser.close(); }
 }
 

@@ -2,6 +2,11 @@
 
 Lessons, approved pictures and Codex's draft artwork are joined here for review. **Not merged into `main`, not published.** **Never merge this branch into `main` with git:** it holds drafts and review files. Production is built from it with `tools/release_tree.py` (docs/children-youth-ministry/INTEGRATION.md). The notes below are the history of each branch.
 
+## Modules finished without artwork (v247, 2026-12-28)
+All 46 activities, printed sheets, lesson plans, progress and the service-schedule button. Graphics are the last phase.
+Status, known limits, remaining reviews and requirements before production:
+docs/children-youth-ministry/COMPLETION.md.
+
 # Children's pictures — continued by Claude (owner, 2026-12-28)
 
 Codex stopped at the owner's request; Claude continues on `claude/ministry-graphics` (Codex's branch joined with
