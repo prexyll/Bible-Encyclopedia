@@ -102,6 +102,24 @@ class Lessons(unittest.TestCase):
             refs = lambda x: sorted(set(re.findall(r'\[([^\]]+)\]', ' '.join(strings(x)))))
             self.assertEqual(refs(other), refs(english), f'{age}-{lesson} {lang}')
 
+    def test_permanent_ids_and_art_are_kept_apart_from_lessons(self):
+        written = children.lessons()
+        for (lesson, age, lang), body in written.items():
+            english = written[lesson, age, 'en']
+            self.assertEqual([q['id'] for q in body['quiz']], [q['id'] for q in english['quiz']], f'{age}-{lesson} {lang}')
+            self.assertEqual([d[2] for d in body['discussion']], [d[2] for d in english['discussion']], f'{age}-{lesson} {lang}')
+        art = json.loads((children.SOURCES / 'art.json').read_text(encoding='utf-8'))
+        activities = json.loads((children.SOURCES / 'activities.json').read_text(encoding='utf-8'))
+        self.assertEqual(len({a['id'] for a in activities}), len(activities))
+        have = {(lesson, age) for lesson, age, _ in written}
+        for name, scene in art['scenes'].items():
+            self.assertRegex(name, r'^SCN-F\d\d-(LE|BA|RT)-\d\d$')
+            self.assertIn((scene['lesson'], scene['age']), have, name)
+            self.assertLessEqual(set(scene['characters']), set(art['characters']), name)
+            for field in ('illustration', 'animation'):  # optional; a named file must exist
+                if scene[field] is not None:
+                    self.assertTrue((ROOT / 'ministry/art' / scene[field]).is_file(), name)
+
     def test_nothing_is_approved_without_the_owner(self):
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript(children.SQL_49.read_text(encoding='utf-8'))

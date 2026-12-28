@@ -128,6 +128,16 @@ loaded separately, 340 KB start-up limit kept; no new drawings or animations.
 Order: curriculum and text samples approved, then a small engine with the simplest games, then progressively. Never all
 formats at once.
 
+## Division of work (owner, 2026-12-28; temporary)
+
+1. **Claude** completes curriculum, lessons, translations, question bank, text games, activity engines, classroom
+   functions, printables and offline architecture. No new artwork.
+2. After that is approved, **Codex** does graphics, illustrations, animations and visual standards.
+3. Then **both** may make artwork under the shared style guide.
+
+Never the same branch or files at the same time; read the documentation first. IDs, asset structure, integration points,
+style guide and Codex's checklist: `docs/children-youth-ministry/GRAPHICS.md`.
+
 Earlier work, made from v241, is kept on `codex/children-youth-ministry-planning` and `preserve/children-youth-2026-12-27`.
 
 # v241 usability and consistency - released (2026-12-27)

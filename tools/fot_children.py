@@ -58,13 +58,15 @@ def parse(path):
             lesson[part].append([kind, text])
         elif part == 'discussion':
             if line.startswith('- '):
-                lesson[part].append([line[2:], ''])
+                number, text = permanent(line[2:], 'D', where)
+                lesson[part].append([text, '', number])
             else:
                 require(line.startswith('  = ') and lesson[part], f'{where}: expected an answer')
                 lesson[part][-1][1] = line[4:]
         elif part == 'quiz':
             if line.startswith('? '):
-                lesson[part].append({'q': line[2:], 'choices': [], 'correct': None, 'why': ''})
+                number, text = permanent(line[2:], 'Q', where)
+                lesson[part].append({'id': number, 'q': text, 'choices': [], 'correct': None, 'why': ''})
             elif line[:2] in ('- ', '* '):
                 item = lesson[part][-1]
                 if line[0] == '*':
@@ -84,9 +86,18 @@ def parse(path):
             require(False, f'{where}: unknown part')
     for name in ('title', 'objectives', 'doctrine', 'explanation', 'application', 'discussion', 'quiz', 'teacher'):
         require(lesson.get(name), f'{path.name}: no {name}')
-    require(all(a for _, a in lesson['discussion']), f'{path.name}: a discussion question has no answer')
+    for ids in ([d[2] for d in lesson['discussion']], [q['id'] for q in lesson['quiz']]):
+        require(len(set(ids)) == len(ids), f'{path.name}: a question ID is used twice')
+    require(all(a for _, a, _ in lesson['discussion']), f'{path.name}: a discussion question has no answer')
     require(all(q['correct'] is not None and len(q['choices']) > 1 and q['why'] for q in lesson['quiz']), f'{path.name}: a quiz question is not whole')
     return lesson
+
+
+def permanent(text, kind, where):
+    """'#Q01 Who did God give?' -> ('Q01', the question). The number stays with the question when lines move."""
+    match = re.fullmatch(rf'#({kind}\d\d) (.+)', text)
+    require(match, f'{where}: a question needs its permanent ID, #{kind}01')
+    return match[1], match[2]
 
 
 def lessons():

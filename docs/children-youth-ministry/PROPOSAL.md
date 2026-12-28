@@ -379,6 +379,9 @@ activity types it can feed, difficulty, question and choices, answer, explanatio
 | 4 | Puzzles and doctrine activities; teacher instruction sheets | Level by level |
 | 5 | Print Studio worksheets, projector play, remaining formats | Each approved separately |
 
+**Artwork:** none is made in Claude's stage. Who does what, permanent IDs and how pictures are added later:
+[GRAPHICS.md](GRAPHICS.md).
+
 ## 10. Order of work
 
 1. You approve the three samples and this revised list.

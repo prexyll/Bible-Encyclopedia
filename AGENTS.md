@@ -62,15 +62,21 @@ complexity and "AI slop"; stronger automated tests.
 
 ## Where the work stands (owner, 2026-12-28)
 v245 is the current release (PLAN.md). Front-page and testing-system development are stopped. The next and final major
-content expansion, **Children and Youth Ministry**, is resumed and **Claude is responsible for this phase**. Codex does
-not work on it unless the owner asks, so the two do not edit the same files. The `codex/children-youth-ministry-planning`
-and `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work.
-No other feature, redesign or artwork change is started.
+content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and
+`preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work. No
+other feature or redesign is started.
 
-**Text first; drawings and animations later.** Do not make new drawings, animations or visual games. The ministry goes
-under **Teach** as the fourth entry. Keep the optional offline ministry pack design (no ministry file or byte in the
-standard FOT download or startup). Support English, Tagalog and Cebuano. The owner approves the curriculum before
-lessons are written (docs/children-youth-ministry/PROPOSAL.md), and approves before any merge or publication.
+**Two stages (owner, 2026-12-28; a temporary division, not permanent).** Read docs/children-youth-ministry/GRAPHICS.md.
+1. **Claude:** curriculum, lessons, translations, question bank, text games, activity engines, classroom functions,
+   printables, offline architecture. No new artwork, drawings or animations.
+2. **Codex**, after stage 1 is approved: first artwork, graphics library, animation system and visual standards.
+3. After that, **both** may make artwork, following the shared style guide in GRAPHICS.md.
+
+Both read the latest project documentation before starting, and never change the same branch or files at the same time.
+The ministry goes under **Teach** as the fourth entry. Keep the optional offline ministry pack design (no ministry file
+or byte in the standard FOT download or startup). Support English, Tagalog and Cebuano. The owner approves the
+curriculum before lessons are written (docs/children-youth-ministry/PROPOSAL.md), and approves before any merge or
+publication.
 
 ## Low-end devices and slow internet (permanent requirement, owner 2026-12-27)
 - The app must stay usable with the processor 4× and 6× slower, in little memory, on a weak or broken connection and
