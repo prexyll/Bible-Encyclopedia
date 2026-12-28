@@ -18,12 +18,13 @@ class StaticArt(unittest.TestCase):
         self.db.executescript(children.SQL_49.read_text())
 
     def apply(self):
-        self.db.executescript((ROOT/'tools/fot_static_art_v50.sql').read_text())
+        import fot_updates
+        for script in fot_updates.STEPS[50]:self.db.executescript((ROOT/'tools'/script).read_text())
 
     def test_reuses_schema_and_preserves_lessons_and_course_fields(self):
         tables=self.db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' ORDER BY name").fetchall()
         lessons=self.db.execute('SELECT * FROM children_lesson ORDER BY lesson,age,lang').fetchall()
-        course=json.loads(self.db.execute('SELECT payload FROM children_course').fetchone()[0]);self.apply()
+        course=json.loads(self.db.execute('SELECT payload FROM children_course').fetchone()[0]);course.pop('art',None);self.apply()
         self.assertEqual(tables,self.db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' ORDER BY name").fetchall())
         self.assertEqual(lessons,self.db.execute('SELECT * FROM children_lesson ORDER BY lesson,age,lang').fetchall())
         after=json.loads(self.db.execute('SELECT payload FROM children_course').fetchone()[0]);after.pop('art')
@@ -63,6 +64,6 @@ class StaticArt(unittest.TestCase):
         self.apply()
         with tempfile.TemporaryDirectory() as folder:
             art.copy_art(self.db,ROOT,folder);art.verify_art(self.db,folder)
-            self.assertEqual(len(list((Path(folder)/'ministry/art').rglob('*.webp'))),8)
+            self.assertEqual(len(list((Path(folder)/'ministry/art').rglob('*.webp'))),10)  # F10's 4 parts in 2 sizes, F08 and F12
             path=next(iter(art.file_records(self.db)));(Path(folder)/path).write_bytes(b'broken')
             with self.assertRaisesRegex(ValueError,'differs from SQLite'):art.verify_art(self.db,folder)

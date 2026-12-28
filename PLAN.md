@@ -1,6 +1,17 @@
-# Graphics paused — owner request
+# Children's pictures — continued by Claude (owner, 2026-12-28)
 
-All graphics development is paused for credits. Resume from `docs/children-youth-ministry/graphics-review/reusable-static/PAUSED-HANDOFF.md`. Preserve current work; no additional art/tests, merge or publication until resumed.
+Codex stopped at the owner's request; Claude continues on `claude/ministry-graphics` (Codex's branch joined with
+`claude/cool-curie-kzy8jy`), **not merged or published**. This task holds: `tools/fot_art_v50.sql`,
+`tools/fot_static_art*`, `tests/test_fot_art_pictures.py`, `tests/test_fot_static_art.py`, `tests/static-art-browser.mjs`,
+`ministry/art/`, the art parts of `docs/children-youth-ministry/GRAPHICS.md`, and `memory_database()`/`render()` in
+`tools/fot_children.py`. Lessons and activities stay with the lessons task.
+
+- One art map (SQLite) and one compositor for the app (`tools/fot_art.py` → `ministry/data/art.js`). The merge had left
+  approved pictures out of `art.js`; fixed, with a test. The build now applies the whole v50 step.
+- F08, F10 and F12 are drafts in the art map; the app shows none until the owner approves each (GRAPHICS.md, "State").
+- Waiting on the owner: approval of the three pictures; F10's size (315,688 bytes layered, against the 100 KB target)
+  or Codex's flat F10 (81,640 bytes); a size limit for the larger projector copies.
+- Browser tests did not run in Claude's cloud computer (no browser there); run them on Windows.
 
 # Current graphics review — reusable static SQLite architecture
 

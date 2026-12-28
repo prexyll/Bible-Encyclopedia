@@ -4,8 +4,7 @@ import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import {createRequire} from 'node:module';
-const {chromium}=createRequire(import.meta.url)('playwright');
+import {chromium, launchOptions} from './browser-support.mjs'; // PLAYWRIGHT_MODULE, BROWSER_CHANNEL and the page-error guard, as every browser test
 const root=process.cwd(),out=path.join(root,'docs/children-youth-ministry/graphics-review/reusable-static/evidence');
 await fs.mkdir(out,{recursive:true});
 const hits=new Map(),errors=[],external=[];
@@ -20,7 +19,7 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`;
-const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium',headless:true}:{});
+const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{...launchOptions,executablePath:'/usr/bin/chromium',headless:true}:launchOptions);
 try{
  const context=await browser.newContext(),page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin))external.push(r.url());});

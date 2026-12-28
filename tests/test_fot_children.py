@@ -70,7 +70,9 @@ class Lessons(unittest.TestCase):
         files = children.build()
         for path, raw in files.items():
             self.assertEqual((ROOT / path).read_bytes(), raw, path)
-        self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'ministry/data').iterdir()), sorted(files))
+        # No stale file in ministry/data; Codex's review scripts in ministry/art/data are checked in test_fot_static_art.
+        self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'ministry/data').iterdir()),
+                         sorted(path for path in files if path.startswith('ministry/data/')))
         with children.memory_database() as db:
             for reference in children.references(db):
                 coordinates(reference, book_numbers())  # stops on a verse that is not in the Bible

@@ -22,6 +22,7 @@ ROOT = HERE.parent
 SOURCES = ROOT / 'content-review' / 'children-youth'
 SQL_49 = HERE / 'fot_children_v49.sql'
 ART_49 = HERE / 'fot_art_v49.sql'  # written by hand: the art registry's rows
+LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql')  # the v50 step (fot_updates.STEPS[50]): art map only
 APPROVED = frozenset()  # (lesson, age, language) the owner has approved
 LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));
@@ -135,6 +136,9 @@ def step_sql():
 def memory_database():
     db = sqlite3.connect(':memory:')
     db.executescript(SQL_49.read_text(encoding='utf-8'))
+    # Later data-only steps that change the ministry's art map, so the checkout shows what the master would.
+    for script in LATER_ART:
+        db.executescript((HERE / script).read_text(encoding='utf-8'))
     return closing(db)
 
 
@@ -163,13 +167,15 @@ def references(db):
 def render(db):
     """The app files: a short course list, then one file for each lesson and language, loaded only when opened."""
     from fot_static_art import public_course
-    course = public_course(json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0]))
+    stored = json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0])
+    art = stored.get('art', {})  # read before public_course, which leaves the art map out of the course list
+    course = public_course(stored)
     rows = db.execute('SELECT lesson,age,lang,status,payload FROM children_lesson ORDER BY lesson,age,lang').fetchall()
     course['ready'] = {}
     out = {}
     note = '// Generated from the Foundation of Truth SQLite master (schema v49). Do not edit.\n'
     # Pictures have their own file, apart from the words: the course only says whether there are any.
-    shown = fot_art.pictures(course.pop('art', {}))
+    shown = fot_art.pictures(art)
     if shown:
         course['pictures'] = True
         out['ministry/data/art.js'] = note + f'FOTChildren.add("art",{dump(shown)});\n'

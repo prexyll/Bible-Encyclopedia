@@ -32,7 +32,7 @@ and scene IDs). After v49 is released, pictures are added by a data-only schema 
 
 ```
 art.assets[ID] = {kind, status, name?, of?, file?, size: [w, h], anchor: [x, y], points: {name: [x, y]}, alt?}
-    kind    character | pose | expression | background | object | scene-image
+    kind    character | pose | expression | background | object | foreground | scene-image
     status  planned (no file yet) | draft | approved
     of      the character a pose or expression belongs to
     file    path below ministry/art/, .svg or .webp
@@ -64,11 +64,22 @@ so the app has no picture file and asks for none.
   artwork. Removing one pack keeps the other.
 - A scene shows above its lesson (by `lesson` and `age`); a character shows after the answer in Who Am I?
   (`CHR-NOAH` matches `WHO-NOAH`). A picture whose file did not arrive is left out whole.
-- Folders under `ministry/art/` follow the kind: `characters/`, `poses/`, `expressions/`, `backgrounds/`, `objects/`,
-  `scenes/`.
+- Folders under `ministry/art/` (as Codex made them; the `file` in the art map is what counts):
+  `characters/` (a character's SVG; its painted poses in `characters/CHR-…/<pose>.webp`), `backgrounds/`,
+  `foregrounds/` (reeds, plants and rocks drawn in front of people), `shared/` (objects such as the open scroll),
+  `storybook/scenes/` (a finished painted picture, one `scene-image` layer) and `storybook/characters/` (portraits),
+  `scenes/` (the light SVG version of a scene, for activities). `<name>.projection.webp` is a larger copy for a projector:
+  no record names one yet. `ministry/art/static-compositor.js` and `ministry/art/data/` are Codex's review page only; the
+  app draws pictures from `ministry/data/art.js` (this section) and loads neither.
 
-Codex's samples are on `codex/ministry-graphics-style-review`. They await the owner's approval; none is referenced by the
-app. Larger projection variants are not handled: that needs the owner's budget decision first. Coordination: issue #19.
+**State (2026-12-28, branch `claude/ministry-graphics`):** three Foundations pictures are in the master's art map as
+`draft`, so the app shows none: `SCN-F08-LE-01` (the gift, one painted picture, 53,920 bytes), `SCN-F10-RT-01` (Philip
+and the officer, four painted layers: background, two poses, reeds; 315,688 bytes) and `SCN-F12-BA-01` (Jesus teaching
+prayer, one painted picture, 86,028 bytes). The F08 and F12 rows are in `tools/fot_art_v50.sql`, F10's in Codex's
+`tools/fot_static_art_v50.sql`; both are the v50 step, and the build applies it. To show a picture, a later step sets the
+scene and each asset it uses to `approved`, after the owner's approval of the picture, its size and the descriptions.
+F10 is over the 100 KB target for one lesson: it needs the owner's budget decision, or Codex's flat F10 picture
+(`storybook/scenes/SCN-F10-RT-01.webp`, 81,640 bytes) instead. Coordination: issue #19.
 
 ## 5. Visual requirements (fixed)
 
