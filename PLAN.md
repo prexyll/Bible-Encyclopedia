@@ -1,3 +1,11 @@
+# v244 navigation correction - on branch claude/navigation-toolbar-prophecy, waiting for owner review (2026-12-28)
+
+No "Pages" button, so the header is the same on all six menus; Prophecy beside "Bible story" on the Timeline; Bible map
+and Prophecy under Study; small pictures beside the three Teach entries and the five Study groups.
+
+**Children and Youth Ministry (owner, 2026-12-28):** when it is resumed, it goes under **Teach** as the fourth entry,
+not under Study. Do not activate or merge the prototype yet.
+
 # v243 six menus - approved for publishing (owner, 2026-12-28)
 
 Menu: Home, Bible, Timeline, Study, Teach, About. Study is in five groups; Teach holds Presentation, Print Studio and
