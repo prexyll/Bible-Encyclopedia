@@ -4,7 +4,7 @@
 published. The owner approved the three English samples (teaching style, explanations, quizzes, practical use, teacher
 guides) with refinements. Now written: all 15 Level 1: Foundations lessons for the three age groups, in English with
 Tagalog and Cebuano drafts (135 lesson files, all still marked draft); the offline ministry pack; 11 activities; and the first Level 2 batch
-all 41 Level 2 and all 36 Level 3 lessons, three ages, English drafts awaiting doctrinal review.
+all 335 English lessons as drafts; enrichment and doctrinal review are under way.
 
 Approved by the owner on 2026-12-28: the age groups, lesson format, text-first approach, language workflow and the
 progressive structure. This revision adds the subjects the owner asked for and a plan for Bible games (section 9).

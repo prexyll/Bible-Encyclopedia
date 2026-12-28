@@ -99,10 +99,12 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
   doctrine, right division, cross-references, application and hard questions. Young children get short whole verses.
 - **Enrichment pass owed before translation:** T06–T41 are shorter than this (about 280, 490 and 520 words), and
   T01–T05 too for ages 7–18.
-- Level 3 (Jesus and His Church): J01–J36 written in English for three ages (108 lessons, draft, not yet reviewed, no
-  Tagalog or Cebuano). Average length about 340 words (ages 3–6), 660 (7–12) and 930 (13–18): inside the owner's
-  ranges on average, but the older two groups sit near the low end and some lessons are up to about 5% under.
-  Graphics production is paused.
+- **All 335 English lessons are written** (2026-12-28; all draft, not yet approved). Level 3 (108), Level 4 (39) and the
+  20 youth Real Life lessons. Owner's doctrinal decisions applied: tongues were actual languages and the apostolic sign
+  gifts served their purpose (1 Corinthians 1:22; 2 Timothy 4:20); the Great Commission is the local church's work;
+  Israel and the Church are distinct; Acts 8:37 stays; infants as in the FOT lesson (2 Samuel 12:23); suicide with
+  eternal security plus safeguarding and professional help; Christ died for all, received through faith.
+- Now: content enrichment and doctrinal review, before any more Tagalog or Cebuano. Graphics production is paused.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
