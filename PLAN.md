@@ -111,16 +111,28 @@ of the Tagalog and Cebuano words on the new page.
 Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
-- Revised curriculum, awaiting approval: `docs/children-youth-ministry/PROPOSAL.md` (105 subjects for three ages and 20
-  youth lessons, 335 lessons; section 9 is the Bible games plan, nothing built).
-- Teach's fourth entry and three sample lessons (`LE-F08`, `BA-F09`, `RT-F10`; source in
-  `content-review/children-youth/`, schema v49), English plus Tagalog and Cebuano drafts. All are marked `draft`; do not
-  publish unapproved drafts. Write no further lessons until the owner approves the samples.
+- Level 2 (Old Testament): T01–T15 written in English for three ages (draft; T06–T10 direction approved with
+  corrections, applied; T11–T15 not reviewed). Next: Tagalog and Cebuano drafts, and T16 onward, in batches.
+- Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
+- Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
+  `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
+- Built: Teach's fourth entry; the optional offline ministry pack (per language, all ages, updates by itself);
+  11 activities (`ministry/games.js`): Trivia, True or False, Who Am I?, Detective, Complete the Verse, Scramble,
+  Disappearing Verse, Matching, 66 Books, Timeline, Sword Drill (not for ages 3–6). Three levels, optional timers, one
+  player or two teams. New writing in `content-review/children-youth/bank.json` (draft).
+- Pictures (owner, 2026-12-28): assets and layered scene compositions live only in the SQLite master; a static
+  compositor (`tools/fot_art.py`) and a separate optional picture download are built (GRAPHICS.md). None yet. Codex's samples are
+  on `codex/ministry-graphics-style-review`, not merged.
+- Before release (owner, 2026-12-28): Scripture and doctrine review; native-speaker Tagalog and Cebuano review; SQLite
+  export and verification including the latest lessons, on the owner's master; final offline and update tests;
+  `node tests/run.mjs lowend` and `stress`.
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
-- Not done: the offline ministry pack; a replay of the full SQLite master through v48 and v49 (a master built from
-  today's checkout stops at step v22, whose notes it already holds); native-language review.
+- SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
+  own master database is **not tested**; see `FOT_MASTER_EXPORT.md`.
+- Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; flashcards, places, memory
+  review, Quiz Show and the later activity stages; the rest of Level 2, Levels 3–4 and Real life.
 
-## Bible Activities and Games roadmap (owner, 2026-12-28; nothing built)
+## Bible Activities and Games roadmap (owner, 2026-12-28; 11 activities built, awaiting review)
 
 For individual, family, Sunday school, youth fellowship and church competition use. 46 formats in six groups; full list in
 PROPOSAL.md section 9:

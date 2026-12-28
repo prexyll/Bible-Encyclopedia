@@ -13,11 +13,19 @@ import {chromium, root} from './browser-support.mjs';
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-pack-')), site = path.join(work, 'site');
 for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs'])
   fs.cpSync(path.join(root, item), path.join(site, item), {recursive: true});
+// A picture as the graphics stage will add it: a real 1×1 WebP, followed by the two bytes of a Windows line end.
+const picture = Buffer.concat([Buffer.from('UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==', 'base64'), Buffer.from([13, 10, 0, 13, 10, 255])]);
+fs.mkdirSync(path.join(site, 'ministry/art/scenes'), {recursive: true});
+fs.writeFileSync(path.join(site, 'ministry/art/scenes/test.webp'), picture);
+const courseFile = path.join(site, 'ministry/data/course.js');
+fs.writeFileSync(courseFile, fs.readFileSync(courseFile, 'utf8').replace('"ready":', '"pictures":true,"ready":'));
+fs.writeFileSync(path.join(site, 'ministry/data/art.js'), 'FOTChildren.add("art",{"SCN-F08-LE-01":{"size":[100,100],"alt":{"en":"A gift","tl":"Regalo","ceb":"Gasa"},"lesson":"F08","age":"LE","layers":[["scenes/test.webp",0,0,100,100,0]]}});\n');
+execFileSync(process.execPath, [path.join(site, 'tools/build-offline.mjs')], {stdio: 'ignore'});
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
 const cert = fs.readFileSync(path.join(work, 'cert.pem'));
 const spki = crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({type: 'spki', format: 'der'})).digest('base64');
 const net = {down: false, fail: null, requests: []};
-const types = {'.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2'};
+const types = {'.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2'};
 const server = https.createServer({key: fs.readFileSync(path.join(work, 'key.pem')), cert}, (req, res) => {
   const url = new URL(req.url, 'https://localhost');
   if (net.down) return req.socket.destroy();
@@ -59,18 +67,32 @@ try {
   await card(page).getByRole('button', {name: /Save lessons/}).click();
   await page.waitForFunction(() => document.querySelector('#ministry-offline [role=status]').textContent.startsWith('Saved'));
   const files = await cached(page);
-  assert.ok(files.includes('view.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
+  assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || f === 'data/art.js') && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
   console.log('PASS download, failure and retry:', files.length, 'files');
   // Without internet, after closing the browser: every saved lesson and its verses.
   await context.close(); net.down = true; ({context, page} = await start());
   await page.goto(home + '#/teach/children');
   await page.locator('#view a[href="#/teach/children/LE"]').waitFor();
-  const lessons = files.map(f => f.match(/data\/(..)-(F\d\d)\.en\.js/)).filter(Boolean);
+  const lessons = files.map(f => f.match(/data\/(..)-([FT]\d\d)\.en\.js/)).filter(Boolean);
   for (const [, age, id] of lessons) {
     await page.evaluate(h => { location.hash = h; }, `#/teach/children/${age}/${id}`);
     await page.waitForFunction(h => location.hash === h && document.querySelector('#view [data-quiz]') && [...document.querySelectorAll('#view [data-verse]')].every(d => d.querySelector('.vs')), `#/teach/children/${age}/${id}`);
   }
   console.log('PASS offline after restart:', lessons.length, 'lessons with verses');
+  // Without the pictures saved, the lesson is whole and nothing broken stays on the page.
+  await page.evaluate(() => { location.hash = '#/teach/children/LE/F08'; });
+  await page.waitForFunction(() => location.hash.endsWith('LE/F08') && document.querySelector('#view [data-quiz]') && !document.querySelector('#view svg[data-picture]'));
+  // The pictures are their own download, after which the lesson shows them without internet.
+  await context.close(); net.down = false; ({context, page} = await start());
+  await page.goto(home + '#/teach/children');
+  await page.locator('#ministry-pictures').getByRole('button', {name: /Save pictures/}).click();
+  await page.waitForFunction(() => document.querySelector('#ministry-pictures [role=status]').textContent.startsWith('Saved'));
+  assert.ok((await cached(page)).includes('art/scenes/test.webp'));
+  await context.close(); net.down = true; ({context, page} = await start());
+  await page.goto(home + '#/teach/children/LE/F08');
+  await page.locator('#view svg[data-picture] image').waitFor({state: 'attached'});
+  assert.equal(await page.locator('#view svg[data-picture]').getAttribute('aria-label'), 'A gift');
+  console.log('PASS pictures: separate, optional, offline once saved');
   // A changed lesson reaches the saved pack by itself the next time the app opens online.
   const file = path.join(site, 'ministry/data/LE-F08.en.js');
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('God’s Free Gift', 'God’s Free Gift (changed)'));
@@ -82,6 +104,9 @@ try {
   await page.evaluate(() => { location.hash = '#/teach/children'; });
   await card(page).getByRole('button', {name: /Remove/}).click();
   await card(page).getByRole('button', {name: /Save lessons/}).waitFor();
+  assert.ok((await cached(page)).includes('art/scenes/test.webp'), 'removing the words keeps the pictures');
+  await page.locator('#ministry-pictures').getByRole('button', {name: /Remove/}).click();
+  await page.locator('#ministry-pictures').getByRole('button', {name: /Save pictures/}).waitFor();
   assert.deepEqual(await cached(page), []);
   console.log('PASS remove');
   assert.deepEqual(errors, []);

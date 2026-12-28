@@ -20,7 +20,7 @@ const HISTORY = process.env.FOT_UPDATE === 'history';
 const PREVIOUS = Object.keys(RELEASED).at(-1), INSTALLED = HISTORY ? 'v238' : PREVIOUS;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-update-'));
 fs.mkdirSync(output, { recursive: true });
-const ITEMS = ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'tools/build-offline.mjs'];
+const ITEMS = ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs'];
 const versionOf = dir => +fs.readFileSync(path.join(dir, 'sw.js'), 'utf8').match(/be-v(\d+)/)[1];
 
 // This working copy, and copies of it published as the two following versions.

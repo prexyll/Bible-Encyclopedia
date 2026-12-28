@@ -1,0 +1,1244 @@
+{
+ "note": "Activity content the lessons do not already hold. IDs are permanent. All draft until the owner approves.",
+ "who": [
+  {
+   "id": "WHO-ADAM",
+   "level": 1,
+   "ref": "Genesis 2:7-20",
+   "name": {
+    "en": "Adam",
+    "tl": "Adan",
+    "ceb": "Adan"
+   },
+   "clues": {
+    "en": [
+     "I gave names to the animals.",
+     "God put me in the garden of Eden.",
+     "I was the first man God made."
+    ],
+    "tl": [
+     "Binigyan ko ng pangalan ang mga hayop.",
+     "Inilagay ako ng Dios sa halamanan ng Eden.",
+     "Ako ang unang lalaking ginawa ng Dios."
+    ],
+    "ceb": [
+     "Akong gihatagan og ngalan ang mga mananap.",
+     "Gibutang ako sa Dios sa tanaman sa Eden.",
+     "Ako ang unang lalaki nga gibuhat sa Dios."
+    ]
+   }
+  },
+  {
+   "id": "WHO-NOAH",
+   "level": 1,
+   "ref": "Genesis 6:9-22",
+   "name": {
+    "en": "Noah",
+    "tl": "Noe",
+    "ceb": "Noe"
+   },
+   "clues": {
+    "en": [
+     "I was a just man in a wicked time.",
+     "God told me to make a room for each kind of animal.",
+     "I built the ark."
+    ],
+    "tl": [
+     "Ako ay taong matuwid sa masamang panahon.",
+     "Inutusan ako ng Dios na maglaan ng lugar sa bawat uri ng hayop.",
+     "Ako ang gumawa ng daong."
+    ],
+    "ceb": [
+     "Matarong akong tawo sa panahon sa kadautan.",
+     "Gisugo ako sa Dios nga andamon ang lugar alang sa matag matang sa mananap.",
+     "Ako ang naghimo sa arka."
+    ]
+   }
+  },
+  {
+   "id": "WHO-MOSES",
+   "level": 1,
+   "ref": "Exodus 2:1-10; Exodus 3:1-10",
+   "name": {
+    "en": "Moses",
+    "tl": "Moises",
+    "ceb": "Moises"
+   },
+   "clues": {
+    "en": [
+     "I kept sheep for my father in law.",
+     "God spoke to me from a burning bush.",
+     "As a baby I lay in a little ark among the reeds."
+    ],
+    "tl": [
+     "Nagpastol ako ng tupa ng aking biyenan.",
+     "Kinausap ako ng Dios mula sa nagliliyab na mababang punong kahoy.",
+     "Noong sanggol ako, inilagay ako sa isang takbang yantok sa mga talahib."
+    ],
+    "ceb": [
+     "Nagbantay ako sa mga karnero sa akong ugangan.",
+     "Gisultihan ako sa Dios gikan sa nagdilaab nga kahoy.",
+     "Sa masuso pa ako, gisulod ako sa usa ka bukag diha sa mga tangbo."
+    ]
+   }
+  },
+  {
+   "id": "WHO-DAVID",
+   "level": 1,
+   "ref": "1 Samuel 17:34-50",
+   "name": {
+    "en": "David",
+    "tl": "David",
+    "ceb": "David"
+   },
+   "clues": {
+    "en": [
+     "I played the harp for a king.",
+     "I kept my father’s sheep.",
+     "I faced Goliath with a sling."
+    ],
+    "tl": [
+     "Tumugtog ako ng alpa para sa isang hari.",
+     "Nagpastol ako ng mga tupa ng aking ama.",
+     "Hinarap ko si Goliath na may tirador."
+    ],
+    "ceb": [
+     "Mitugtog ako og alpa alang sa usa ka hari.",
+     "Nagbantay ako sa mga karnero sa akong amahan.",
+     "Giatubang nako si Goliat uban ang lambuyog."
+    ]
+   }
+  },
+  {
+   "id": "WHO-DANIEL",
+   "level": 1,
+   "ref": "Daniel 6:10-23",
+   "name": {
+    "en": "Daniel",
+    "tl": "Daniel",
+    "ceb": "Daniel"
+   },
+   "clues": {
+    "en": [
+     "I would not eat the king’s meat.",
+     "I prayed three times a day with my window open.",
+     "God shut the mouths of the lions for me."
+    ],
+    "tl": [
+     "Ayaw kong kumain ng pagkain ng hari.",
+     "Tatlong beses sa isang araw akong nanalangin na bukas ang bintana.",
+     "Itinikom ng Dios ang bibig ng mga leon dahil sa akin."
+    ],
+    "ceb": [
+     "Dili ako mokaon sa pagkaon sa hari.",
+     "Tulo ka beses sa usa ka adlaw akong nag-ampo nga abli ang bentana.",
+     "Gitakpan sa Dios ang baba sa mga leon alang kanako."
+    ]
+   }
+  },
+  {
+   "id": "WHO-JONAH",
+   "level": 1,
+   "ref": "Jonah 1:1-17; Jonah 3:1-5",
+   "name": {
+    "en": "Jonah",
+    "tl": "Jonas",
+    "ceb": "Jonas"
+   },
+   "clues": {
+    "en": [
+     "I preached to a great city and the people repented.",
+     "I took a ship to run away from the Lord.",
+     "A great fish swallowed me."
+    ],
+    "tl": [
+     "Nangaral ako sa isang malaking bayan at nagsisi ang mga tao.",
+     "Sumakay ako sa barko upang tumakas sa Panginoon.",
+     "Nilulon ako ng isang malaking isda."
+    ],
+    "ceb": [
+     "Nagwali ako sa usa ka dakong siyudad ug naghinulsol ang mga tawo.",
+     "Misakay ako og sakayan aron mokalagiw sa Ginoo.",
+     "Gitulon ako sa usa ka dakong isda."
+    ]
+   }
+  },
+  {
+   "id": "WHO-MARY",
+   "level": 1,
+   "ref": "Luke 1:26-38",
+   "name": {
+    "en": "Mary",
+    "tl": "Maria",
+    "ceb": "Maria"
+   },
+   "clues": {
+    "en": [
+     "I lived in Nazareth.",
+     "The angel Gabriel was sent to me.",
+     "I was the mother of the baby Jesus."
+    ],
+    "tl": [
+     "Nakatira ako sa Nazaret.",
+     "Sinugo sa akin ang anghel na si Gabriel.",
+     "Ako ang ina ng sanggol na si Jesus."
+    ],
+    "ceb": [
+     "Nagpuyo ako sa Nazaret.",
+     "Gipadala kanako ang anghel nga si Gabriel.",
+     "Ako ang inahan sa bata nga si Jesus."
+    ]
+   }
+  },
+  {
+   "id": "WHO-ABRAHAM",
+   "level": 2,
+   "ref": "Genesis 12:1-5; Genesis 22:1-14",
+   "name": {
+    "en": "Abraham",
+    "tl": "Abraham",
+    "ceb": "Abraham"
+   },
+   "clues": {
+    "en": [
+     "I left my country when God called me.",
+     "God told me to look at the stars.",
+     "I am the father of Isaac."
+    ],
+    "tl": [
+     "Iniwan ko ang aking lupain nang tawagin ako ng Dios.",
+     "Pinatingin ako ng Dios sa mga bituin.",
+     "Ako ang ama ni Isaac."
+    ],
+    "ceb": [
+     "Mibiya ako sa akong yuta sa pagtawag sa Dios.",
+     "Gipatan-aw ako sa Dios sa mga bituon.",
+     "Ako ang amahan ni Isaac."
+    ]
+   }
+  },
+  {
+   "id": "WHO-JOSEPH",
+   "level": 2,
+   "ref": "Genesis 37:23-28; Genesis 41:39-44",
+   "name": {
+    "en": "Joseph",
+    "tl": "Jose",
+    "ceb": "Jose"
+   },
+   "clues": {
+    "en": [
+     "I was put in prison for something I did not do.",
+     "I told a king what his dreams meant.",
+     "My brothers sold me and later I forgave them."
+    ],
+    "tl": [
+     "Ikinulong ako dahil sa bagay na hindi ko ginawa.",
+     "Ipinaliwanag ko sa isang hari ang kanyang mga panaginip.",
+     "Ipinagbili ako ng aking mga kapatid at pinatawad ko sila."
+    ],
+    "ceb": [
+     "Gibilanggo ako tungod sa butang nga wala nako buhata.",
+     "Gisaysay nako sa usa ka hari ang kahulogan sa iyang mga damgo.",
+     "Gibaligya ako sa akong mga igsoon ug gipasaylo nako sila."
+    ]
+   }
+  },
+  {
+   "id": "WHO-SAMUEL",
+   "level": 2,
+   "ref": "1 Samuel 3:1-10",
+   "name": {
+    "en": "Samuel",
+    "tl": "Samuel",
+    "ceb": "Samuel"
+   },
+   "clues": {
+    "en": [
+     "My mother prayed to the Lord for a son.",
+     "I anointed two kings of Israel.",
+     "As a child I heard God call me in the night."
+    ],
+    "tl": [
+     "Ipinanalangin ng aking ina sa Panginoon na magkaanak.",
+     "Pinahiran ko ng langis ang dalawang hari ng Israel.",
+     "Noong bata ako, narinig kong tinawag ako ng Dios sa gabi."
+    ],
+    "ceb": [
+     "Giampo ako sa akong inahan sa Ginoo.",
+     "Gidihogan nako ang duha ka hari sa Israel.",
+     "Sa bata pa ako, nadungog nako ang Dios nga nagtawag kanako sa gabii."
+    ]
+   }
+  },
+  {
+   "id": "WHO-ESTHER",
+   "level": 2,
+   "ref": "Esther 4:13-16; Esther 7:1-6",
+   "name": {
+    "en": "Esther",
+    "tl": "Esther",
+    "ceb": "Ester"
+   },
+   "clues": {
+    "en": [
+     "Mordecai brought me up.",
+     "I went to the king when it was dangerous.",
+     "I was a queen who spoke up to save my people."
+    ],
+    "tl": [
+     "Pinalaki ako ni Mardocheo.",
+     "Lumapit ako sa hari kahit mapanganib.",
+     "Ako ang reinang nagsalita upang iligtas ang aking bayan."
+    ],
+    "ceb": [
+     "Gipadako ako ni Mardocheo.",
+     "Miadto ako sa hari bisan delikado.",
+     "Ako ang rayna nga misulti aron maluwas ang akong katawhan."
+    ]
+   }
+  },
+  {
+   "id": "WHO-PETER",
+   "level": 2,
+   "ref": "Matthew 14:28-31; Luke 22:54-62",
+   "name": {
+    "en": "Peter",
+    "tl": "Pedro",
+    "ceb": "Pedro"
+   },
+   "clues": {
+    "en": [
+     "I was a fisherman.",
+     "I walked on the water toward Jesus.",
+     "I denied the Lord three times and wept."
+    ],
+    "tl": [
+     "Ako ay mangingisda.",
+     "Lumakad ako sa ibabaw ng tubig papunta kay Jesus.",
+     "Tatlong beses kong ikinaila ang Panginoon at umiyak."
+    ],
+    "ceb": [
+     "Mangingisda ako.",
+     "Milakaw ako ibabaw sa tubig paingon kang Jesus.",
+     "Tulo ka beses nakong gilimod ang Ginoo ug mihilak."
+    ]
+   }
+  },
+  {
+   "id": "WHO-ZACCHAEUS",
+   "level": 2,
+   "ref": "Luke 19:1-10",
+   "name": {
+    "en": "Zacchaeus",
+    "tl": "Zaqueo",
+    "ceb": "Zaqueo"
+   },
+   "clues": {
+    "en": [
+     "I was rich and collected taxes.",
+     "Jesus said he must stay at my house.",
+     "I climbed a tree to see Jesus."
+    ],
+    "tl": [
+     "Mayaman ako at maniningil ng buwis.",
+     "Sinabi ni Jesus na dapat siyang tumuloy sa aking bahay.",
+     "Umakyat ako sa puno upang makita si Jesus."
+    ],
+    "ceb": [
+     "Adunahan ako ug maniningil og buhis.",
+     "Miingon si Jesus nga kinahanglan siyang modayon sa akong balay.",
+     "Misaka ako og kahoy aron makita si Jesus."
+    ]
+   }
+  },
+  {
+   "id": "WHO-RUTH",
+   "level": 2,
+   "ref": "Ruth 1:16-17; Ruth 2:1-12",
+   "name": {
+    "en": "Ruth",
+    "tl": "Ruth",
+    "ceb": "Ruth"
+   },
+   "clues": {
+    "en": [
+     "I came from the country of Moab.",
+     "I gathered grain in the field of Boaz.",
+     "I told Naomi that her God would be my God."
+    ],
+    "tl": [
+     "Galing ako sa lupain ng Moab.",
+     "Namulot ako ng butil sa bukid ni Booz.",
+     "Sinabi ko kay Noemi na ang kanyang Dios ang magiging aking Dios."
+    ],
+    "ceb": [
+     "Gikan ako sa yuta sa Moab.",
+     "Namupo ako og lugas sa uma ni Boaz.",
+     "Giingnan nako si Noemi nga ang iyang Dios mahimong akong Dios."
+    ]
+   }
+  },
+  {
+   "id": "WHO-ELIJAH",
+   "level": 3,
+   "ref": "1 Kings 18:36-39; 2 Kings 2:11",
+   "name": {
+    "en": "Elijah",
+    "tl": "Elias",
+    "ceb": "Elias"
+   },
+   "clues": {
+    "en": [
+     "Ravens brought me food.",
+     "I prayed on mount Carmel and fire fell.",
+     "I went up by a whirlwind into heaven."
+    ],
+    "tl": [
+     "Dinalhan ako ng pagkain ng mga uwak.",
+     "Nanalangin ako sa bundok ng Carmel at bumagsak ang apoy.",
+     "Umakyat ako sa langit sa isang ipoipo."
+    ],
+    "ceb": [
+     "Gidad-an ako og pagkaon sa mga uwak.",
+     "Nag-ampo ako sa bukid sa Carmel ug nahulog ang kalayo.",
+     "Misaka ako sa langit pinaagi sa alimpulos."
+    ]
+   }
+  },
+  {
+   "id": "WHO-NICODEMUS",
+   "level": 3,
+   "ref": "John 3:1-16; John 19:39",
+   "name": {
+    "en": "Nicodemus",
+    "tl": "Nicodemo",
+    "ceb": "Nicodemo"
+   },
+   "clues": {
+    "en": [
+     "I was a ruler of the Jews.",
+     "I brought spices for the burial of Jesus.",
+     "I came to Jesus by night and heard that a man must be born again."
+    ],
+    "tl": [
+     "Ako ay pinuno ng mga Judio.",
+     "Nagdala ako ng pabango para sa paglilibing kay Jesus.",
+     "Lumapit ako kay Jesus sa gabi at narinig na kailangang ipanganak na muli ang tao."
+    ],
+    "ceb": [
+     "Punoan ako sa mga Judio.",
+     "Nagdala ako og mga pahumot alang sa paglubong kang Jesus.",
+     "Miadto ako kang Jesus sa gabii ug nadungog nga kinahanglan matawo pag-usab ang tawo."
+    ]
+   }
+  },
+  {
+   "id": "WHO-PHILIP",
+   "level": 3,
+   "ref": "Acts 8:26-39",
+   "name": {
+    "en": "Philip",
+    "tl": "Felipe",
+    "ceb": "Felipe"
+   },
+   "clues": {
+    "en": [
+     "I preached Christ in Samaria.",
+     "The Spirit told me to go near a chariot.",
+     "I explained Isaiah to a man from Ethiopia and baptized him."
+    ],
+    "tl": [
+     "Ipinangaral ko si Cristo sa Samaria.",
+     "Inutusan ako ng Espiritu na lumapit sa isang karo.",
+     "Ipinaliwanag ko ang Isaias sa isang lalaking taga Etiopia at binautismuhan siya."
+    ],
+    "ceb": [
+     "Giwali nako si Cristo sa Samaria.",
+     "Gisugo ako sa Espiritu nga moduol sa usa ka karwahe.",
+     "Gisaysay nako ang Isaias sa usa ka tawo nga taga Etiopia ug gibautismohan siya."
+    ]
+   }
+  },
+  {
+   "id": "WHO-TIMOTHY",
+   "level": 3,
+   "ref": "2 Timothy 1:5; 2 Timothy 3:14-15",
+   "name": {
+    "en": "Timothy",
+    "tl": "Timoteo",
+    "ceb": "Timoteo"
+   },
+   "clues": {
+    "en": [
+     "I worked with Paul in the gospel.",
+     "My mother was Eunice and my grandmother was Lois.",
+     "I knew the holy scriptures from the time I was a child."
+    ],
+    "tl": [
+     "Gumawa akong kasama ni Pablo sa evangelio.",
+     "Ang aking ina ay si Eunice at ang lola ko ay si Loida.",
+     "Mula pagkabata ay alam ko na ang mga banal na kasulatan."
+    ],
+    "ceb": [
+     "Nagtrabaho ako uban ni Pablo sa maayong balita.",
+     "Ang akong inahan si Eunice ug ang akong apohan si Loida.",
+     "Gikan sa pagkabata nahibaloan nako ang balaang kasulatan."
+    ]
+   }
+  },
+  {
+   "id": "WHO-PAUL",
+   "level": 3,
+   "ref": "Acts 9:1-20",
+   "name": {
+    "en": "Paul",
+    "tl": "Pablo",
+    "ceb": "Pablo"
+   },
+   "clues": {
+    "en": [
+     "I was taught at the feet of Gamaliel.",
+     "I made tents.",
+     "A light from heaven stopped me on the road to Damascus."
+    ],
+    "tl": [
+     "Tinuruan ako sa paanan ni Gamaliel.",
+     "Gumawa ako ng mga tolda.",
+     "Pinahinto ako ng liwanag mula sa langit sa daang patungong Damasco."
+    ],
+    "ceb": [
+     "Gitudloan ako sa tiilan ni Gamaliel.",
+     "Naghimo ako og mga tolda.",
+     "Gipahunong ako sa kahayag gikan sa langit sa dalan paingon sa Damasco."
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "EVT-CREATION",
+   "level": 1,
+   "history": "creation",
+   "ref": "Genesis 1:1",
+   "name": {
+    "en": "God makes heaven and earth",
+    "tl": "Nilikha ng Dios ang langit at lupa",
+    "ceb": "Gibuhat sa Dios ang langit ug yuta"
+   }
+  },
+  {
+   "id": "EVT-FALL",
+   "level": 1,
+   "history": "fall",
+   "ref": "Genesis 3:6",
+   "name": {
+    "en": "Adam and Eve disobey God",
+    "tl": "Sumuway sina Adan at Eva sa Dios",
+    "ceb": "Misupak si Adan ug Eva sa Dios"
+   }
+  },
+  {
+   "id": "EVT-FLOOD",
+   "level": 1,
+   "history": "flood",
+   "ref": "Genesis 7:17",
+   "name": {
+    "en": "The flood and the ark",
+    "tl": "Ang baha at ang daong",
+    "ceb": "Ang lunop ug ang arka"
+   }
+  },
+  {
+   "id": "EVT-BABEL",
+   "level": 3,
+   "history": "babel",
+   "ref": "Genesis 11:9",
+   "name": {
+    "en": "The tower of Babel",
+    "tl": "Ang tore ng Babel",
+    "ceb": "Ang tore sa Babel"
+   }
+  },
+  {
+   "id": "EVT-ABRAHAM",
+   "level": 2,
+   "history": "abraham",
+   "ref": "Genesis 12:1",
+   "name": {
+    "en": "God calls Abram",
+    "tl": "Tinawag ng Dios si Abram",
+    "ceb": "Gitawag sa Dios si Abram"
+   }
+  },
+  {
+   "id": "EVT-JOSEPH",
+   "level": 2,
+   "history": "joseph",
+   "ref": "Genesis 41:41",
+   "name": {
+    "en": "Joseph rules in Egypt",
+    "tl": "Namahala si Jose sa Egipto",
+    "ceb": "Nagdumala si Jose sa Ehipto"
+   }
+  },
+  {
+   "id": "EVT-EXODUS",
+   "level": 1,
+   "history": "exodus",
+   "ref": "Exodus 12:51",
+   "name": {
+    "en": "Israel comes out of Egypt",
+    "tl": "Lumabas ang Israel sa Egipto",
+    "ceb": "Migula ang Israel gikan sa Ehipto"
+   }
+  },
+  {
+   "id": "EVT-SINAI",
+   "level": 2,
+   "history": "sinai",
+   "ref": "Exodus 20:1",
+   "name": {
+    "en": "God gives the law at Sinai",
+    "tl": "Ibinigay ng Dios ang kautusan sa Sinai",
+    "ceb": "Gihatag sa Dios ang balaod sa Sinai"
+   }
+  },
+  {
+   "id": "EVT-JERICHO",
+   "level": 2,
+   "history": "jericho",
+   "ref": "Joshua 6:20",
+   "name": {
+    "en": "The walls of Jericho fall",
+    "tl": "Bumagsak ang mga pader ng Jerico",
+    "ceb": "Nahugno ang mga paril sa Jerico"
+   }
+  },
+  {
+   "id": "EVT-SAUL",
+   "level": 2,
+   "history": "saul",
+   "ref": "1 Samuel 10:1",
+   "name": {
+    "en": "Saul becomes the first king",
+    "tl": "Naging unang hari si Saul",
+    "ceb": "Nahimong unang hari si Saul"
+   }
+  },
+  {
+   "id": "EVT-DAVID",
+   "level": 1,
+   "history": "david",
+   "ref": "2 Samuel 5:4",
+   "name": {
+    "en": "David becomes king",
+    "tl": "Naging hari si David",
+    "ceb": "Nahimong hari si David"
+   }
+  },
+  {
+   "id": "EVT-TEMPLE",
+   "level": 2,
+   "history": "temple1",
+   "ref": "1 Kings 6:1",
+   "name": {
+    "en": "Solomon builds the temple",
+    "tl": "Itinayo ni Solomon ang templo",
+    "ceb": "Gitukod ni Solomon ang templo"
+   }
+  },
+  {
+   "id": "EVT-ELIJAH",
+   "level": 3,
+   "history": "elijah",
+   "ref": "1 Kings 18:38",
+   "name": {
+    "en": "Elijah on mount Carmel",
+    "tl": "Si Elias sa bundok ng Carmel",
+    "ceb": "Si Elias sa bukid sa Carmel"
+   }
+  },
+  {
+   "id": "EVT-JONAH",
+   "level": 2,
+   "history": "jonah",
+   "ref": "Jonah 3:3",
+   "name": {
+    "en": "Jonah goes to Nineveh",
+    "tl": "Pumunta si Jonas sa Ninive",
+    "ceb": "Miadto si Jonas sa Ninive"
+   }
+  },
+  {
+   "id": "EVT-DANIEL",
+   "level": 3,
+   "history": "daniel_taken",
+   "ref": "Daniel 1:6",
+   "name": {
+    "en": "Daniel is taken to Babylon",
+    "tl": "Dinala si Daniel sa Babilonia",
+    "ceb": "Gidala si Daniel sa Babilonia"
+   }
+  },
+  {
+   "id": "EVT-REBUILT",
+   "level": 3,
+   "history": "temple2",
+   "ref": "Ezra 6:15",
+   "name": {
+    "en": "The temple is built again",
+    "tl": "Muling naitayo ang templo",
+    "ceb": "Natukod pag-usab ang templo"
+   }
+  },
+  {
+   "id": "EVT-BIRTH",
+   "level": 1,
+   "history": "birth",
+   "ref": "Luke 2:7",
+   "name": {
+    "en": "Jesus is born",
+    "tl": "Ipinanganak si Jesus",
+    "ceb": "Natawo si Jesus"
+   }
+  },
+  {
+   "id": "EVT-BAPTISM",
+   "level": 2,
+   "history": "baptism",
+   "ref": "Matthew 3:16",
+   "name": {
+    "en": "Jesus is baptized",
+    "tl": "Binautismuhan si Jesus",
+    "ceb": "Gibautismohan si Jesus"
+   }
+  },
+  {
+   "id": "EVT-CROSS",
+   "level": 1,
+   "history": "cross",
+   "ref": "John 19:18",
+   "name": {
+    "en": "Jesus dies on the cross",
+    "tl": "Namatay si Jesus sa krus",
+    "ceb": "Namatay si Jesus sa krus"
+   }
+  },
+  {
+   "id": "EVT-RISEN",
+   "level": 1,
+   "history": null,
+   "ref": "Matthew 28:6",
+   "name": {
+    "en": "Jesus rises from the dead",
+    "tl": "Nabuhay na muli si Jesus",
+    "ceb": "Nabanhaw si Jesus"
+   }
+  },
+  {
+   "id": "EVT-ASCENSION",
+   "level": 2,
+   "history": null,
+   "ref": "Acts 1:9",
+   "name": {
+    "en": "Jesus goes up into heaven",
+    "tl": "Umakyat si Jesus sa langit",
+    "ceb": "Misaka si Jesus sa langit"
+   }
+  },
+  {
+   "id": "EVT-PENTECOST",
+   "level": 3,
+   "history": null,
+   "ref": "Acts 2:1-4",
+   "name": {
+    "en": "The Holy Ghost comes at Pentecost",
+    "tl": "Dumating ang Espiritu Santo noong Pentecostes",
+    "ceb": "Miabot ang Espiritu Santo sa Pentecostes"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "DET-01",
+   "level": 1,
+   "ref": "Jonah 1:4-17",
+   "case": {
+    "en": "A ship is in a great storm. A man on board says the storm has come because of him.",
+    "tl": "May barkong binabagyo. Sinabi ng isang sakay na dahil sa kanya ang bagyo.",
+    "ceb": "Ang usa ka sakayan giunos. Usa ka sakay miingon nga tungod kaniya ang unos."
+   },
+   "q": {
+    "en": "Who is the man?",
+    "tl": "Sino ang lalaki?",
+    "ceb": "Kinsa ang tawo?"
+   },
+   "choices": {
+    "en": [
+     "Jonah",
+     "Paul",
+     "Peter",
+     "Noah"
+    ],
+    "tl": [
+     "Jonas",
+     "Pablo",
+     "Pedro",
+     "Noe"
+    ],
+    "ceb": [
+     "Jonas",
+     "Pablo",
+     "Pedro",
+     "Noe"
+    ]
+   },
+   "why": {
+    "en": "He was running away from the Lord.",
+    "tl": "Tumatakas siya sa Panginoon.",
+    "ceb": "Mikalagiw siya gikan sa Ginoo."
+   }
+  },
+  {
+   "id": "DET-02",
+   "level": 1,
+   "ref": "Luke 19:1-6",
+   "case": {
+    "en": "A short man cannot see over the crowd. He runs ahead to a tree.",
+    "tl": "Hindi makakita ang isang pandak na lalaki dahil sa karamihan. Tumakbo siya papunta sa isang puno.",
+    "ceb": "Ang usa ka mubo nga tawo dili makakita tungod sa kadaghanan. Midagan siya ngadto sa usa ka kahoy."
+   },
+   "q": {
+    "en": "Who does he want to see?",
+    "tl": "Sino ang gusto niyang makita?",
+    "ceb": "Kinsa ang gusto niyang makita?"
+   },
+   "choices": {
+    "en": [
+     "Jesus",
+     "The king",
+     "Moses",
+     "His brother"
+    ],
+    "tl": [
+     "Si Jesus",
+     "Ang hari",
+     "Si Moises",
+     "Ang kapatid niya"
+    ],
+    "ceb": [
+     "Si Jesus",
+     "Ang hari",
+     "Si Moises",
+     "Ang iyang igsoon"
+    ]
+   },
+   "why": {
+    "en": "Zacchaeus sought to see Jesus, and Jesus came to his house.",
+    "tl": "Gustong makita ni Zaqueo si Jesus, at tumuloy si Jesus sa kanyang bahay.",
+    "ceb": "Gusto ni Zaqueo nga makita si Jesus, ug miadto si Jesus sa iyang balay."
+   }
+  },
+  {
+   "id": "DET-03",
+   "level": 1,
+   "ref": "Genesis 9:11-17",
+   "case": {
+    "en": "After a great flood a sign is seen in the cloud.",
+    "tl": "Pagkatapos ng malaking baha, may tanda sa ulap.",
+    "ceb": "Human sa dakong lunop, may timaan sa panganod."
+   },
+   "q": {
+    "en": "What is the sign?",
+    "tl": "Ano ang tanda?",
+    "ceb": "Unsa ang timaan?"
+   },
+   "choices": {
+    "en": [
+     "A rainbow",
+     "A star",
+     "A dove",
+     "A fire"
+    ],
+    "tl": [
+     "Bahaghari",
+     "Bituin",
+     "Kalapati",
+     "Apoy"
+    ],
+    "ceb": [
+     "Balangaw",
+     "Bituon",
+     "Salampati",
+     "Kalayo"
+    ]
+   },
+   "why": {
+    "en": "God set his bow in the cloud as a token of his promise.",
+    "tl": "Inilagay ng Dios ang bahaghari sa ulap bilang tanda ng kanyang pangako.",
+    "ceb": "Gibutang sa Dios ang balangaw sa panganod ingong timaan sa iyang saad."
+   }
+  },
+  {
+   "id": "DET-04",
+   "level": 2,
+   "ref": "Exodus 3:1-6",
+   "case": {
+    "en": "A shepherd sees a bush that burns and is not burned up.",
+    "tl": "Nakakita ang isang pastol ng punong nagliliyab ngunit hindi nasusunog.",
+    "ceb": "Ang usa ka magbalantay nakakita og kahoy nga nagdilaab apan wala masunog."
+   },
+   "q": {
+    "en": "What is he told to do?",
+    "tl": "Ano ang iniutos sa kanya?",
+    "ceb": "Unsa ang gisugo kaniya?"
+   },
+   "choices": {
+    "en": [
+     "Take off his shoes",
+     "Build an altar",
+     "Run away",
+     "Put out the fire"
+    ],
+    "tl": [
+     "Hubarin ang kanyang sandalyas",
+     "Magtayo ng dambana",
+     "Tumakbo palayo",
+     "Patayin ang apoy"
+    ],
+    "ceb": [
+     "Huboon ang iyang sandalyas",
+     "Magtukod og halaran",
+     "Mokalagiw",
+     "Palongon ang kalayo"
+    ]
+   },
+   "why": {
+    "en": "The place where he stood was holy ground.",
+    "tl": "Banal na lupa ang kinatatayuan niya.",
+    "ceb": "Balaan nga yuta ang iyang gitindogan."
+   }
+  },
+  {
+   "id": "DET-05",
+   "level": 2,
+   "ref": "1 Samuel 17:38-50",
+   "case": {
+    "en": "A youth is offered a king’s armour and takes it off again.",
+    "tl": "Inalok ang isang binatilyo ng baluti ng hari at hinubad niya ito.",
+    "ceb": "Ang usa ka batan-on gitanyagan sa hinagiban sa hari ug iya kining gihukas."
+   },
+   "q": {
+    "en": "What does he take with him instead?",
+    "tl": "Ano ang dinala niya?",
+    "ceb": "Unsa ang iyang gidala?"
+   },
+   "choices": {
+    "en": [
+     "A sling and stones",
+     "A bow and arrows",
+     "A sword and shield",
+     "A spear"
+    ],
+    "tl": [
+     "Tirador at mga bato",
+     "Pana at palaso",
+     "Tabak at kalasag",
+     "Sibat"
+    ],
+    "ceb": [
+     "Lambuyog ug mga bato",
+     "Pana ug udyong",
+     "Espada ug taming",
+     "Bangkaw"
+    ]
+   },
+   "why": {
+    "en": "David trusted in the Lord, not in armour.",
+    "tl": "Sa Panginoon nagtiwala si David, hindi sa baluti.",
+    "ceb": "Sa Ginoo misalig si David, dili sa hinagiban."
+   }
+  },
+  {
+   "id": "DET-06",
+   "level": 2,
+   "ref": "John 6:5-13",
+   "case": {
+    "en": "A great crowd is hungry. Only one lad has any food.",
+    "tl": "Gutom ang napakaraming tao. Isang batang lalaki lang ang may pagkain.",
+    "ceb": "Gigutom ang daghan kaayong tawo. Usa lang ka bata ang may pagkaon."
+   },
+   "q": {
+    "en": "What does the lad have?",
+    "tl": "Ano ang dala ng bata?",
+    "ceb": "Unsa ang dala sa bata?"
+   },
+   "choices": {
+    "en": [
+     "Five loaves and two fishes",
+     "Seven loaves only",
+     "A jar of oil",
+     "Honey and figs"
+    ],
+    "tl": [
+     "Limang tinapay at dalawang isda",
+     "Pitong tinapay lamang",
+     "Isang bangang langis",
+     "Pulot at igos"
+    ],
+    "ceb": [
+     "Lima ka tinapay ug duha ka isda",
+     "Pito lang ka tinapay",
+     "Usa ka tibod sa lana",
+     "Dugos ug igos"
+    ]
+   },
+   "why": {
+    "en": "Jesus fed them all and twelve baskets were left over.",
+    "tl": "Pinakain silang lahat ni Jesus at may labindalawang bakol na labis.",
+    "ceb": "Gipakaon silang tanan ni Jesus ug dose ka bukag ang nahibilin."
+   }
+  },
+  {
+   "id": "DET-07",
+   "level": 2,
+   "ref": "Acts 12:5-17",
+   "case": {
+    "en": "A man sleeps between two soldiers while friends pray for him. His chains fall off.",
+    "tl": "Natutulog ang isang lalaki sa pagitan ng dalawang kawal habang ipinananalangin siya. Nalaglag ang kanyang mga tanikala.",
+    "ceb": "Ang usa ka tawo natulog taliwala sa duha ka sundalo samtang giampo siya sa mga higala. Nahulog ang iyang mga kadena."
+   },
+   "q": {
+    "en": "Who is set free?",
+    "tl": "Sino ang pinalaya?",
+    "ceb": "Kinsa ang gipagawas?"
+   },
+   "choices": {
+    "en": [
+     "Peter",
+     "Paul",
+     "John",
+     "Silas"
+    ],
+    "tl": [
+     "Pedro",
+     "Pablo",
+     "Juan",
+     "Silas"
+    ],
+    "ceb": [
+     "Pedro",
+     "Pablo",
+     "Juan",
+     "Silas"
+    ]
+   },
+   "why": {
+    "en": "An angel of the Lord brought Peter out of prison.",
+    "tl": "Inilabas si Pedro sa bilangguan ng anghel ng Panginoon.",
+    "ceb": "Gipagawas si Pedro sa bilanggoan sa anghel sa Ginoo."
+   }
+  },
+  {
+   "id": "DET-08",
+   "level": 3,
+   "ref": "Daniel 5:1-6",
+   "case": {
+    "en": "A king holds a feast and drinks from the holy vessels. Then something writes on the wall.",
+    "tl": "Nagpiging ang isang hari at uminom mula sa mga sisidlang banal. Pagkatapos ay may sumulat sa pader.",
+    "ceb": "Nagkombira ang usa ka hari ug miinom gikan sa balaang mga sudlanan. Unya may misulat sa bungbong."
+   },
+   "q": {
+    "en": "Who is the king?",
+    "tl": "Sino ang hari?",
+    "ceb": "Kinsa ang hari?"
+   },
+   "choices": {
+    "en": [
+     "Belshazzar",
+     "Nebuchadnezzar",
+     "Darius",
+     "Cyrus"
+    ],
+    "tl": [
+     "Belsasar",
+     "Nabucodonosor",
+     "Dario",
+     "Ciro"
+    ],
+    "ceb": [
+     "Belsasar",
+     "Nabucodonosor",
+     "Dario",
+     "Ciro"
+    ]
+   },
+   "why": {
+    "en": "Daniel read the writing and told the king its meaning.",
+    "tl": "Binasa ni Daniel ang sulat at sinabi sa hari ang kahulugan.",
+    "ceb": "Gibasa ni Daniel ang sinulat ug gisaysay sa hari ang kahulogan."
+   }
+  },
+  {
+   "id": "DET-09",
+   "level": 3,
+   "ref": "Acts 17:10-12",
+   "case": {
+    "en": "People hear a preacher and then search the scriptures every day to see if it is so.",
+    "tl": "Nakinig ang mga tao sa mangangaral at araw araw na sinaliksik ang kasulatan kung totoo ang sinabi.",
+    "ceb": "Ang mga tawo naminaw sa magwawali ug adlaw-adlaw nagsusi sa kasulatan kon tinuod ba."
+   },
+   "q": {
+    "en": "In which town is this?",
+    "tl": "Saang bayan ito?",
+    "ceb": "Asa kini nga lungsod?"
+   },
+   "choices": {
+    "en": [
+     "Berea",
+     "Athens",
+     "Corinth",
+     "Antioch"
+    ],
+    "tl": [
+     "Berea",
+     "Atenas",
+     "Corinto",
+     "Antioquia"
+    ],
+    "ceb": [
+     "Berea",
+     "Atenas",
+     "Corinto",
+     "Antioquia"
+    ]
+   },
+   "why": {
+    "en": "The Bereans checked what they heard by the Bible.",
+    "tl": "Sinubok ng mga taga Berea sa Biblia ang narinig nila.",
+    "ceb": "Gisusi sa mga taga Berea sa Biblia ang ilang nadungog."
+   }
+  },
+  {
+   "id": "DET-10",
+   "level": 3,
+   "ref": "Luke 10:38-42",
+   "case": {
+    "en": "Two sisters welcome Jesus. One is busy serving and one sits to hear him.",
+    "tl": "Tinanggap ng magkapatid si Jesus. Abala sa paglilingkod ang isa at nakaupong nakikinig ang isa.",
+    "ceb": "Duha ka managsoon nga babaye midawat kang Jesus. Ang usa puliki sa pag-alagad ug ang usa naglingkod nga naminaw."
+   },
+   "q": {
+    "en": "Which sister sits at his feet?",
+    "tl": "Sino sa magkapatid ang naupo sa paanan niya?",
+    "ceb": "Kinsang igsoon ang naglingkod sa iyang tiilan?"
+   },
+   "choices": {
+    "en": [
+     "Mary",
+     "Martha",
+     "Elisabeth",
+     "Anna"
+    ],
+    "tl": [
+     "Si Maria",
+     "Si Marta",
+     "Si Elisabet",
+     "Si Ana"
+    ],
+    "ceb": [
+     "Si Maria",
+     "Si Marta",
+     "Si Elisabet",
+     "Si Ana"
+    ]
+   },
+   "why": {
+    "en": "Jesus said Mary had chosen that good part.",
+    "tl": "Sinabi ni Jesus na pinili ni Maria ang mabuting bahagi.",
+    "ceb": "Miingon si Jesus nga gipili ni Maria ang maayong bahin."
+   }
+  },
+  {
+   "id": "DET-11",
+   "level": 1,
+   "ref": "Daniel 6:16-22",
+   "case": {
+    "en": "A man is put in a den with lions for praying. In the morning he is not hurt.",
+    "tl": "Inihulog sa yungib ng mga leon ang isang lalaki dahil nanalangin siya. Kinaumagahan ay hindi siya nasaktan.",
+    "ceb": "Gihulog sa lungib sa mga leon ang usa ka tawo tungod sa pag-ampo. Pagkabuntag wala siya maunsa."
+   },
+   "q": {
+    "en": "Who kept him safe?",
+    "tl": "Sino ang nag-ingat sa kanya?",
+    "ceb": "Kinsa ang nagpanalipod kaniya?"
+   },
+   "choices": {
+    "en": [
+     "God",
+     "The king",
+     "A soldier",
+     "Nobody"
+    ],
+    "tl": [
+     "Ang Dios",
+     "Ang hari",
+     "Isang kawal",
+     "Wala"
+    ],
+    "ceb": [
+     "Ang Dios",
+     "Ang hari",
+     "Usa ka sundalo",
+     "Walay bisan kinsa"
+    ]
+   },
+   "why": {
+    "en": "God sent his angel and shut the lions’ mouths.",
+    "tl": "Sinugo ng Dios ang kanyang anghel at itinikom ang bibig ng mga leon.",
+    "ceb": "Gipadala sa Dios ang iyang anghel ug gitakpan ang baba sa mga leon."
+   }
+  },
+  {
+   "id": "DET-12",
+   "level": 1,
+   "ref": "Matthew 8:23-27",
+   "case": {
+    "en": "Men are afraid in a boat. Jesus speaks and the wind and sea obey him.",
+    "tl": "Takot ang mga lalaki sa daong. Nagsalita si Jesus at sumunod ang hangin at dagat.",
+    "ceb": "Nahadlok ang mga tawo sa sakayan. Misulti si Jesus ug mituman ang hangin ug dagat."
+   },
+   "q": {
+    "en": "What became of the storm?",
+    "tl": "Ano ang nangyari sa bagyo?",
+    "ceb": "Unsay nahitabo sa unos?"
+   },
+   "choices": {
+    "en": [
+     "There was a great calm",
+     "It grew worse",
+     "The boat sank",
+     "It rained for days"
+    ],
+    "tl": [
+     "Nagkaroon ng malaking katahimikan",
+     "Lalo itong lumakas",
+     "Lumubog ang daong",
+     "Umulan nang maraming araw"
+    ],
+    "ceb": [
+     "Midangat ang dakong kalinaw",
+     "Misamot kini",
+     "Nalunod ang sakayan",
+     "Miulan og daghang adlaw"
+    ]
+   },
+   "why": {
+    "en": "Jesus is Lord over the wind and the sea.",
+    "tl": "Panginoon si Jesus ng hangin at dagat.",
+    "ceb": "Si Jesus ang Ginoo sa hangin ug dagat."
+   }
+  }
+ ]
+}

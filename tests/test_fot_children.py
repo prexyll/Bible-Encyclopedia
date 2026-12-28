@@ -9,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+import fot_art  # noqa: E402
 import fot_children as children  # noqa: E402
 from fot_jesus import book_numbers, coordinates  # noqa: E402
 
@@ -108,22 +109,99 @@ class Lessons(unittest.TestCase):
             english = written[lesson, age, 'en']
             self.assertEqual([q['id'] for q in body['quiz']], [q['id'] for q in english['quiz']], f'{age}-{lesson} {lang}')
             self.assertEqual([d[2] for d in body['discussion']], [d[2] for d in english['discussion']], f'{age}-{lesson} {lang}')
-        art = json.loads((children.SOURCES / 'art.json').read_text(encoding='utf-8'))
         activities = json.loads((children.SOURCES / 'activities.json').read_text(encoding='utf-8'))
         self.assertEqual(len({a['id'] for a in activities}), len(activities))
+        with children.memory_database() as db:
+            art = json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0])['art']
+        fot_art.check(art)
         have = {(lesson, age) for lesson, age, _ in written}
         for name, scene in art['scenes'].items():
-            self.assertRegex(name, r'^SCN-F\d\d-(LE|BA|RT)-\d\d$')
             self.assertIn((scene['lesson'], scene['age']), have, name)
-            self.assertLessEqual(set(scene['characters']), set(art['characters']), name)
-            for field in ('illustration', 'animation'):  # optional; a named file must exist
-                if scene[field] is not None:
-                    self.assertTrue((ROOT / 'ministry/art' / scene[field]).is_file(), name)
+        for name, asset in art['assets'].items():
+            if asset.get('file'):
+                self.assertTrue((ROOT / 'ministry/art' / asset['file']).is_file(), name)
+
+    def test_activity_content_is_whole_in_three_languages(self):
+        bank = json.loads((children.SOURCES / 'bank.json').read_text(encoding='utf-8'))
+        ids = [x['id'] for kind in children.KINDS for x in bank[kind]]
+        self.assertEqual(len(set(ids)), len(ids))
+        for kind, keys in {'who': ('name', 'clues'), 'events': ('name',), 'cases': ('case', 'q', 'choices', 'why')}.items():
+            for item in bank[kind]:
+                for reference in item['ref'].split(';'):
+                    coordinates(reference.strip(), book_numbers())
+                for key in keys:
+                    self.assertEqual(sorted(item[key]), ['ceb', 'en', 'tl'], item['id'])
+                    self.assertTrue(all(item[key].values()), item['id'])
+                    if key in ('clues', 'choices'):
+                        self.assertEqual({len(v) for v in item[key].values()}, {3 if key == 'clues' else 4}, item['id'])
+                        self.assertTrue(all(len(set(v)) == len(v) for v in item[key].values()), item['id'])
+        # Enough for a round at every level.
+        self.assertGreaterEqual(sum(x['level'] == 1 for x in bank['who']), 5)
+        self.assertGreaterEqual(len(bank['cases']), 10)
+
+    def test_timeline_events_follow_the_app_timeline(self):
+        bank = json.loads((children.SOURCES / 'bank.json').read_text(encoding='utf-8'))
+        text = (ROOT / 'data/history.js').read_text(encoding='utf-8')
+        years = {x['id']: x['year'] for x in json.loads(text[text.index('['):text.index('];') + 1])}
+        order = [years[x['history']] for x in bank['events'] if x['history']]
+        self.assertEqual(order, sorted(order))
 
     def test_nothing_is_approved_without_the_owner(self):
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript(children.SQL_49.read_text(encoding='utf-8'))
             self.assertEqual(db.execute('SELECT DISTINCT status FROM children_lesson').fetchall(), [('draft',)])
+            self.assertEqual(db.execute('SELECT DISTINCT status FROM children_bank').fetchall(), [('draft',)])
+
+
+class Compositor(unittest.TestCase):
+    ALT = {'en': 'a', 'tl': 'b', 'ceb': 'c'}
+
+    def art(self):
+        asset = lambda kind, file, **more: dict(kind=kind, file=file, status='approved', size=[100, 200], **more)
+        return {'assets': {'BG-HILL': dict(asset('background', 'backgrounds/hill.webp'), size=[960, 600]),
+                           'CHR-A': {'kind': 'character', 'status': 'planned'},
+                           'POS-A-STAND': asset('pose', 'poses/a.webp', of='CHR-A', anchor=[50, 200], points={'face': [60, 40]}),
+                           'EXP-A-CALM': asset('expression', 'expressions/calm.svg', of='CHR-A', anchor=[10, 10])},
+                'scenes': {'SCN-F08-LE-01': {'lesson': 'F08', 'age': 'LE', 'status': 'approved', 'size': [960, 600], 'alt': self.ALT, 'layers': [
+                    {'asset': 'BG-HILL'},
+                    {'id': 'a', 'asset': 'POS-A-STAND', 'x': 300, 'y': 580, 'scale': 2},
+                    {'asset': 'EXP-A-CALM', 'attach': {'to': 'a', 'point': 'face'}}]}}}
+
+    def layers(self, art):
+        return fot_art.pictures(art)['SCN-F08-LE-01']['layers']
+
+    def test_layers_are_placed_by_anchor_scale_and_attachment(self):
+        self.assertEqual(self.layers(self.art()), [
+            ['backgrounds/hill.webp', 0, 0, 960, 600, 0],
+            ['poses/a.webp', 200, 180, 200, 400, 0],        # the feet (50,200) stand on (300,580), twice the size
+            ['expressions/calm.svg', 300, 240, 200, 400, 0]])  # its (10,10) sits on the face at (320,260)
+
+    def test_a_flipped_character_takes_its_expression_with_it(self):
+        art = self.art()
+        art['scenes']['SCN-F08-LE-01']['layers'][1]['flip'] = True
+        self.assertEqual([x[1:] for x in self.layers(art)[1:]], [[200, 180, 200, 400, 1], [100, 240, 200, 400, 1]])
+
+    def test_only_whole_and_approved_pictures_reach_the_app(self):
+        art = self.art()
+        art['scenes']['SCN-F08-LE-01']['status'] = 'draft'
+        self.assertEqual(fot_art.pictures(art), {})
+
+        def spoil(change):
+            art = self.art()
+            change(art['assets'], art['scenes']['SCN-F08-LE-01'])
+            with self.assertRaises(ValueError):
+                fot_art.pictures(art)
+
+        spoil(lambda a, s: a['BG-HILL'].update(status='draft'))
+        spoil(lambda a, s: a['BG-HILL'].update(file='hill.png'))
+        spoil(lambda a, s: a['BG-HILL'].update(file='../hill.svg'))
+        spoil(lambda a, s: s.update(alt={'en': 'a'}))
+        spoil(lambda a, s: s['layers'].append({'asset': 'OBJ-NONE'}))
+        spoil(lambda a, s: s['layers'][2]['attach'].update(point='hand'))
+        spoil(lambda a, s: s['layers'][1].update(attach={'to': 'a', 'point': 'face'}))
+
+    def test_nothing_is_shown_while_nothing_is_approved(self):
+        self.assertNotIn('ministry/data/art.js', children.build())
 
 
 if __name__ == '__main__':

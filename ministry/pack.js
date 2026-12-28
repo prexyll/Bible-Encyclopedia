@@ -9,9 +9,10 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
   const want = list => { try { list.length ? localStorage.setItem(KEY, list.join(',')) : localStorage.removeItem(KEY); } catch {} };
   const address = url => new URL(url.split('?')[0], document.baseURI).href;
   const version = () => +new URL(document.querySelector('link[href^="css/app.css"]').href).search.match(/v=(\d+)/)?.[1];
-  const hashOf = async buffer => {
+  const hashOf = async (buffer, url) => {
     let bytes = new Uint8Array(buffer);
-    if (bytes.includes(13)) bytes = bytes.filter((b, i) => b !== 13 || bytes[i + 1] !== 10); // as tools/build-offline.mjs
+    // Line ends are made the same only in text files: a WebP picture may hold the same two bytes anywhere.
+    if (/\.(?:js|css|html|svg|json)(?:\?|$)/.test(url) && bytes.includes(13)) bytes = bytes.filter((b, i) => b !== 13 || bytes[i + 1] !== 10); // as tools/build-offline.mjs
     return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
   };
   // fot-offline: sw.js lets the request go to the server.
@@ -31,7 +32,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     const out = [];
     for (const [url, size, hash] of files) {
       const kept = await (await cacheFor(url)).match(address(url), { ignoreVary: true });
-      if (!kept || (kept.headers.get(MARK) !== hash && await hashOf(await kept.arrayBuffer()) !== hash)) out.push([url, size, hash]);
+      if (!kept || (kept.headers.get(MARK) !== hash && await hashOf(await kept.arrayBuffer(), url) !== hash)) out.push([url, size, hash]);
     }
     return out;
   }
@@ -42,7 +43,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     const total = files.reduce((n, f) => n + f[1], 0);
     for (const [url, size, hash] of files) {
       const response = await get(url, hash), buffer = await response.arrayBuffer();
-      if (await hashOf(buffer) !== hash) throw new Error(`${url}: the server has another version`);
+      if (await hashOf(buffer, url) !== hash) throw new Error(`${url}: the server has another version`);
       staged.push([url, hash, buffer, response.headers.get('content-type') || 'text/javascript']);
       progress(done += size, total);
     }
@@ -55,7 +56,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     if (wanted().includes(lang)) await refresh().catch(() => {});
     const manifest = await list().catch(() => null);
     if (!manifest) return { saved: wanted().includes(lang), known: false };
-    const files = manifest.files[lang], left = await missing(files);
+    const files = manifest.files[lang] || [], left = await missing(files);
     return { saved: !left.length, known: true, total: size(files), left: size(left) };
   }
   async function download(lang, progress) {
@@ -63,14 +64,14 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     await fetchAll(await missing((await list()).files[lang]), progress);
     want([...new Set([...wanted(), lang])]);
   }
-  // Removes the ministry files of one language. Bible books stay: the rest of the app uses them.
+  // A pack is a language, or 'art' for the pictures. Removing one keeps the others. Bible books stay: the app uses them.
   async function remove(lang) {
     const left = wanted().filter(x => x !== lang), cache = await caches.open(CACHE);
     want(left);
     if (!left.length) return caches.delete(CACHE);
     const manifest = await list().catch(() => null);
     if (!manifest) return;
-    const keep = new Set(left.flatMap(x => manifest.files[x].map(f => address(f[0]))));
+    const keep = new Set(left.flatMap(x => (manifest.files[x] || []).map(f => address(f[0]))));
     for (const request of await cache.keys()) if (!keep.has(request.url)) await cache.delete(request);
   }
   let running = null; // one update at a time: the app's start and the ministry page may both ask
