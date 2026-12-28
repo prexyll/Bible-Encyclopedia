@@ -38,9 +38,9 @@ F12,RT-F12,How Jesus Taught Us to Pray,Matthew 6:5-15,,
 F13,LE-F13,My Church,Hebrews 10:24-25,,
 F13,BA-F13,My Church,Acts 2:41-42; Hebrews 10:23-25,,
 F13,RT-F13,My Church,Acts 2:41-47; Hebrews 10:23-25,,
-F14,LE-F14,The Lord’s Supper,1 Corinthians 11:23-26,,
-F14,BA-F14,The Lord’s Supper,Matthew 26:26-29; 1 Corinthians 11:23-26,,
-F14,RT-F14,The Lord’s Supper,1 Corinthians 11:23-29,,
+F14,LE-F14,The Lord’s Supper,1 Corinthians 11:23-26,,SCN-F14-LE-01
+F14,BA-F14,The Lord’s Supper,Matthew 26:26-29; 1 Corinthians 11:23-26,,SCN-F14-BA-01
+F14,RT-F14,The Lord’s Supper,1 Corinthians 11:23-29,,SCN-F14-RT-01
 F15,LE-F15,Living for Christ and Telling Others,Acts 1:8; Ephesians 4:32,,
 F15,BA-F15,Living for Christ and Telling Others,Ephesians 2:8-10; Acts 1:8,,
 F15,RT-F15,Living for Christ and Telling Others,Ephesians 2:8-10; 2 Corinthians 5:18-20; Acts 1:8,,
@@ -101,9 +101,9 @@ T18,RT-T18,Two Faithful Spies,Numbers 13:25-33; Numbers 14:6-9,,
 T19,LE-T19,The Serpent of Brass,Numbers 21:4-9,,
 T19,BA-T19,The Serpent of Brass,Numbers 21:4-9,,
 T19,RT-T19,The Serpent of Brass,Numbers 21:4-9,,
-T20,LE-T20,Stones by the Jordan,Joshua 4:1-9,,
-T20,BA-T20,Stones by the Jordan,Joshua 4:1-9,,
-T20,RT-T20,Stones by the Jordan,Joshua 4:1-9,,
+T20,LE-T20,Stones by the Jordan,Joshua 4:1-9,,SCN-T20-LE-01
+T20,BA-T20,Stones by the Jordan,Joshua 4:1-9,,SCN-T20-BA-01
+T20,RT-T20,Stones by the Jordan,Joshua 4:1-9,,SCN-T20-RT-01
 T21,LE-T21,The Walls of Jericho,Joshua 6:1-20,,
 T21,BA-T21,The Walls of Jericho,Joshua 6:1-20,,
 T21,RT-T21,The Walls of Jericho,Joshua 6:1-20,,
@@ -194,9 +194,9 @@ J08,RT-J08,You Must Be Born Again,John 3:1-21,,
 J09,LE-J09,The Woman at the Well,John 4:5-30,,
 J09,BA-J09,The Woman at the Well,John 4:1-42,,
 J09,RT-J09,The Woman at the Well,John 4:1-42,,
-J10,LE-J10,Two Builders,Matthew 7:24-29,,
-J10,BA-J10,Two Builders,Matthew 7:24-29,,
-J10,RT-J10,Two Builders,Matthew 7:24-29,,
+J10,LE-J10,Two Builders,Matthew 7:24-29,,SCN-J10-LE-01
+J10,BA-J10,Two Builders,Matthew 7:24-29,,SCN-J10-BA-01
+J10,RT-J10,Two Builders,Matthew 7:24-29,,SCN-J10-RT-01
 J11,LE-J11,The Sower and the Seed,Luke 8:4-15,,
 J11,BA-J11,The Sower and the Seed,Luke 8:4-15,,
 J11,RT-J11,The Sower and the Seed,Luke 8:4-15,,
