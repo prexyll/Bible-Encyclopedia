@@ -33,9 +33,12 @@ LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));
 CREATE TABLE children_lesson (lesson TEXT NOT NULL, age TEXT NOT NULL CHECK(age IN ('LE','BA','RT')), lang TEXT NOT NULL CHECK(lang IN ('en','tl','ceb')),
   status TEXT NOT NULL CHECK(status IN ('draft','approved')), payload TEXT NOT NULL CHECK(json_valid(payload)), PRIMARY KEY(lesson,age,lang));
-CREATE TABLE children_bank (kind TEXT NOT NULL CHECK(kind IN ('who','events','cases','resources')), id TEXT PRIMARY KEY, position INTEGER NOT NULL,
+CREATE TABLE children_bank (kind TEXT NOT NULL, id TEXT PRIMARY KEY, position INTEGER NOT NULL,
   status TEXT NOT NULL CHECK(status IN ('draft','approved')), payload TEXT NOT NULL CHECK(json_valid(payload)));"""
-KINDS = ('who', 'events', 'cases', 'resources')
+PLAY = ('who', 'events', 'cases')  # play.<lang>.js
+MORE = ('whosaid', 'riddles', 'mysteries', 'places', 'family', 'kings', 'prophets', 'rightly', 'apologetics', 'terms',
+        'facts', 'prophecy', 'journeys', 'charades', 'drawing', 'treasure', 'gospel', 'peer')  # more.<lang>.js
+KINDS = PLAY + MORE + ('resources',)
 
 
 def require(condition, message):
@@ -192,7 +195,7 @@ def render(db):
     bank = db.execute('SELECT kind,status,payload FROM children_bank ORDER BY kind,position').fetchall()
     for lang in ('en', 'tl', 'ceb'):
         # The teacher's written instructions have their own file: the activities do not need them.
-        for name, kinds in (('play', KINDS[:3]), ('resources', KINDS[3:])):
+        for name, kinds in (('play', PLAY), ('more', MORE), ('resources', ('resources',))):
             mine = [(kind, status, payload) for kind, status, payload in bank if kind in kinds]
             items = {'items' if name == 'resources' else kind: [] for kind in kinds}
             for kind, status, payload in mine:
@@ -209,6 +212,10 @@ def render(db):
             index = {'status': 'approved' if all(s == 'approved' for s, _ in used.values()) else 'draft',
                      'quiz': {x: body['quiz'] for x, (_, body) in used.items()}}
             out[f'ministry/data/quiz.{age}.{lang}.js'] = note + f'FOTChildren.add("quiz.{age}.{lang}",{dump(index)});\n'
+            # Discussion questions and practice steps, loaded only for the two activities that use them.
+            talk = {'status': index['status'], 'lessons': {x: [[[q, a] for q, a, _ in body['discussion']], body['application']]
+                                                           for x, (_, body) in used.items()}}
+            out[f'ministry/data/talk.{age}.{lang}.js'] = note + f'FOTChildren.add("talk.{age}.{lang}",{dump(talk)});\n'
     out['ministry/data/course.js'] = note + f'FOTChildren.add("course",{dump(course)});\n'
     files = {path: text.encode('utf-8') for path, text in out.items()}
     from fot_static_art import render as render_static_art

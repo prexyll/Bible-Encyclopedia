@@ -45,10 +45,13 @@ export function buildPack() {
   const app = f => entry(`${f}?v=${N}`, f);
   const files = {};
   for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']]) {
-    const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/games.js', 'ministry/data/course.js'].map(app), quoted = new Map();
+    const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/games.js', 'ministry/games-more.js', 'ministry/data/course.js'].map(app), quoted = new Map();
     const play = `ministry/data/play.${lang}.js`;
-    list.push(app(play), app('ministry/classroom.js'), app(`ministry/data/resources.${lang}.js`));
-    for (const age of ['LE', 'BA', 'RT']) list.push(app(`ministry/data/quiz.${age}.${lang}.js`));
+    const more = `ministry/data/more.${lang}.js`;
+    list.push(app(play), app(more), app('ministry/classroom.js'), app(`ministry/data/resources.${lang}.js`));
+    for (const age of ['LE', 'BA', 'RT']) list.push(app(`ministry/data/quiz.${age}.${lang}.js`), app(`ministry/data/talk.${age}.${lang}.js`));
+    for (const [, name] of read(more).toString('utf8').matchAll(/((?:[123] )?(?:Song of Solomon|[A-Z][a-z]+)) \d+:\d+/g))
+      if (byName.has(name)) quoted.set(`data/bible/${edition}/${byName.get(name)}.js`, 1);
     for (const [, name] of read(play).toString('utf8').matchAll(/((?:[123] )?(?:Song of Solomon|[A-Z][a-z]+)) \d+:\d+/g))
       if (byName.has(name)) quoted.set(`data/bible/${edition}/${byName.get(name)}.js`, 1);
     for (const [key, langs] of Object.entries(ready)) {

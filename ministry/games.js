@@ -1,5 +1,5 @@
 // The ministry's activity engines (docs/children-youth-ministry/PROPOSAL.md). One round runner (score, team turns,
-// level, optional timer) and one small builder for each activity. They use the lessons' quiz questions and memory
+// level, optional timer) and one small builder for each activity; ministry/games-more.js adds the rest. They use the lessons' quiz questions and memory
 // verses, the app's Bible and book list, and ministry/data/play.<lang>.js. Loaded only when the activities open. No
 // artwork of its own, no names, nothing stored or sent. A score is only a score.
 var FOTGames = globalThis.FOTGames || (() => {
@@ -243,13 +243,14 @@ var FOTGames = globalThis.FOTGames || (() => {
     })),
   };
 
-  function start(box, { lang, age, quiz, memory, drill, play, rich, picture, only }) {
-    const w = WORDS[lang];
+  function start(box, { lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
+    const extra = FOTMore.WORDS[lang], w = { ...WORDS[lang], ...extra, groups: WORDS[lang].groups };
+    const builders = { ...BUILD, ...FOTMore.build({ choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, BUILD }) };
     // Easy for ages 3–6, medium for 7–12, hard for 13–18; anyone can change it. A Sword Drill needs a reader.
     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
     // For one lesson, only the activities that have something from that lesson.
     const has = list => list.some(x => x.lessons?.includes(only));
-    const games = GAMES.filter(k => (k !== 'drill' && k !== 'reference' || age !== 'LE') && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k]));
+    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
     const stop = () => { clearInterval(clock); clock = 0; };
     addEventListener('hashchange', stop, { once: true });
     const select = (name, label, options, value) => `<label>${label} <select name="${name}">${options.map(([v, x]) => `<option value="${v}"${v === value ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
@@ -259,7 +260,7 @@ var FOTGames = globalThis.FOTGames || (() => {
       box.innerHTML = `<p class="hint">${w.note}${age === 'LE' ? ' ' + w.reading : ''}</p>
         <fieldset class="card"><legend class="sr-only">${w.team}</legend>${[1, 2].map(n => `<p><label><input type="radio" name="teams" value="${n}"${n === teams ? ' checked' : ''}> ${n === 1 ? w.one : w.two}</label></p>`).join('')}
           <p>${select('level', w.level, [[1, w.easy], [2, w.medium], [3, w.hard]], level)} ${select('seconds', w.timer, [[0, w.off], [60, `60 ${w.seconds}`], [30, `30 ${w.seconds}`]], seconds)}</p></fieldset>
-        <p>${games.map(k => `<button type="button" class="btn main" data-game="${k}">${w[k]}</button>`).join(' ')}</p><p role="alert"></p>`;
+        ${offered.map((group, i) => group.length ? `<h2>${extra.groups[i]}</h2><p>${group.map(k => { const best = progress.best(`${age}-${k}`); return `<button type="button" class="btn main" data-game="${k}">${w[k]}${best ? ` · ★ ${best}` : ''}</button>`; }).join(' ')}</p>` : '').join('')}<p role="alert"></p>`;
       box.onclick = e => {
         const button = e.target.closest('[data-game]');
         if (!button) return;
@@ -272,7 +273,7 @@ var FOTGames = globalThis.FOTGames || (() => {
     async function run(kind) {
       const mine = ++round;
       let cards;
-      try { cards = await BUILD[kind]({ quiz, memory, drill, play, lang, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
+      try { cards = await builders[kind]({ quiz, quizBy, memory, drill, play, more, talk, progress, lang, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
       catch {
         // Only Bible text can fail to load. The activities stay on the screen, so the same button tries again.
         if (mine !== round || !box.isConnected) return;
@@ -282,6 +283,7 @@ var FOTGames = globalThis.FOTGames || (() => {
       }
       // Another activity was chosen, or the page was left, while this one was loading.
       if (mine !== round || !box.isConnected) return;
+      if (!cards.length) { if (!$('[data-game]', box)) menu(); $('[role=alert]', box).textContent = extra.none; return; }
       const score = Array(teams).fill(0);
       let at = 0, turn = 0;
       const scores = () => teams === 1 ? `${w.score}: ${score[0]}` : score.map((n, i) => `${w.team} ${i + 1}: ${n}`).join(' · ');
@@ -293,7 +295,7 @@ var FOTGames = globalThis.FOTGames || (() => {
         head();
         let finished = false;
         const api = {
-          words: w, teams,
+          words: w, teams, lang,
           point: team => { score[team ?? turn % teams]++; head(); },
           pass: () => { turn++; head(); },
           done: (why, right, title) => {
@@ -325,6 +327,8 @@ var FOTGames = globalThis.FOTGames || (() => {
         };
       };
       const end = () => {
+        // The best score of one player or group is kept on this device.
+        if (teams === 1) progress.score(`${age}-${kind}`, score[0]);
         box.innerHTML = `<h2>${w[kind]}</h2><p role="status"><strong>${scores()}</strong></p><p>${w.done}</p>
           <p><button type="button" class="btn main" data-again>${w.again}</button> <button type="button" class="btn" data-menu>${w.back}</button></p>`;
         box.onclick = e => e.target.closest('[data-again]') ? run(kind) : e.target.closest('[data-menu]') ? menu() : null;
