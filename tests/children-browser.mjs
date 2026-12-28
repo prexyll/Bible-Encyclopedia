@@ -8,6 +8,7 @@ import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
 const app = fileURL(root), browser = await chromium.launch(launchOptions), shots = 'work/test-results/children';
 fs.mkdirSync(shots, {recursive: true});
 const LESSONS = [['LE', 'F08'], ['BA', 'F09'], ['RT', 'F10']];
+const written = fs.readdirSync('ministry/data');
 try {
   for (const [width, height, name] of [[1366, 768, 'computer'], [390, 844, 'phone'], [844, 390, 'landscape']]) for (const lang of ['en', 'tl', 'ceb']) {
     const context = await browser.newContext({viewport: {width, height}, hasTouch: width < 1000, isMobile: width < 700});
@@ -31,7 +32,7 @@ try {
       await page.goto(app + '#/teach/children/' + age);
       const link = page.locator(`#view a[href="#/teach/children/${age}/${id}"]`);
       await link.waitFor();
-      assert.equal(await page.locator('#view .section-link').count(), 1, 'only written lessons open');
+      assert.equal(await page.locator('#view .section-link').count(), written.filter(f => f.startsWith(`${age}-`) && f.endsWith('.en.js')).length, 'exactly the written lessons open');
       await link.click();
       await page.locator('#view [data-quiz]').first().waitFor();
       await page.waitForFunction(() => [...document.querySelectorAll('#view [data-verse]')].every(d => d.querySelector('.vs')));
