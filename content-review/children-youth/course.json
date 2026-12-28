@@ -121,6 +121,11 @@
   {"id": "R02", "title": {"en": "Purity", "tl": "Kadalisayan", "ceb": "Kaputli"}, "reading": {"RT": "1 Thessalonians 4:1-8"}, "memory": {"RT": "1 Thessalonians 4:7"}, "minutes": {"RT": 40}},
   {"id": "R03", "title": {"en": "Words, Spoken and Written", "tl": "Mga Salita, Binigkas at Isinulat", "ceb": "Mga Pulong, Gisulti ug Gisulat"}, "reading": {"RT": "Ephesians 4:25-32"}, "memory": {"RT": "Ephesians 4:29"}, "minutes": {"RT": 40}},
   {"id": "R04", "title": {"en": "Honouring Parents", "tl": "Paggalang sa mga Magulang", "ceb": "Pagtahod sa mga Ginikanan"}, "reading": {"RT": "Ephesians 6:1-4"}, "memory": {"RT": "Ephesians 6:1"}, "minutes": {"RT": 40}},
-  {"id": "R05", "title": {"en": "Money and Contentment", "tl": "Pera at Kasiyahan", "ceb": "Kuwarta ug Katagbawan"}, "reading": {"RT": "1 Timothy 6:6-12"}, "memory": {"RT": "1 Timothy 6:6"}, "minutes": {"RT": 40}}
+  {"id": "R05", "title": {"en": "Money and Contentment", "tl": "Pera at Kasiyahan", "ceb": "Kuwarta ug Katagbawan"}, "reading": {"RT": "1 Timothy 6:6-12"}, "memory": {"RT": "1 Timothy 6:6"}, "minutes": {"RT": 40}},
+  {"id": "R06", "title": {"en": "School and Work as for the Lord", "tl": "Pag-aaral at Trabaho na para sa Panginoon", "ceb": "Pag-eskuwela ug Trabaho alang sa Ginoo"}, "reading": {"RT": "Colossians 3:17-25"}, "memory": {"RT": "Colossians 3:23"}, "minutes": {"RT": 40}},
+  {"id": "R07", "title": {"en": "Answering Questions About Your Faith", "tl": "Pagsagot sa mga Tanong Tungkol sa Iyong Pananampalataya", "ceb": "Pagtubag sa mga Pangutana Bahin sa Imong Pagtuo"}, "reading": {"RT": "1 Peter 3:13-17"}, "memory": {"RT": "1 Peter 3:15"}, "minutes": {"RT": 40}},
+  {"id": "R08", "title": {"en": "Trusting God in Suffering", "tl": "Pagtitiwala sa Diyos sa Pagdurusa", "ceb": "Pagsalig sa Dios sa Pag-antos"}, "reading": {"RT": "Romans 8:28-39"}, "memory": {"RT": "Romans 8:28"}, "minutes": {"RT": 40}},
+  {"id": "R09", "title": {"en": "Social Media and Screens", "tl": "Social Media at mga Screen", "ceb": "Social Media ug mga Screen"}, "reading": {"RT": "Psalm 101:2-4; Philippians 4:8"}, "memory": {"RT": "Psalm 101:3"}, "minutes": {"RT": 40}},
+  {"id": "R10", "title": {"en": "Relationships: Friendship, Dating and Marriage", "tl": "Mga Relasyon: Pagkakaibigan, Pagliligawan at Pag-aasawa", "ceb": "Mga Relasyon: Panaghigalaay, Panag-uyab ug Kaminyoon"}, "reading": {"RT": "Genesis 2:18-24; 2 Corinthians 6:14-18"}, "memory": {"RT": "2 Corinthians 6:14"}, "minutes": {"RT": 40}}
  ]
 }
