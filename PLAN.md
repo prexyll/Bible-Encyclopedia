@@ -92,6 +92,8 @@ of the Tagalog and Cebuano words on the new page.
 Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
+- Level 2 (Old Testament): T01–T05 written in English for three ages (draft). Next: owner's review, then their Tagalog
+  and Cebuano drafts and T06 onward, in batches.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
@@ -106,8 +108,8 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 - Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
 - SQLite: replaying v13 to v49 matches the checkout (469 files, no difference; `tools/fot_replay_check.py`). The owner's
   own master database is **not tested**; see `FOT_MASTER_EXPORT.md`.
-- Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; activity stages 2–5; Levels
-  2–4 and Real life.
+- Not done: the owner's review of F01–F15; native-speaker review of Tagalog and Cebuano; flashcards, places, memory
+  review, Quiz Show and the later activity stages; the rest of Level 2, Levels 3–4 and Real life.
 
 ## Bible Activities and Games roadmap (owner, 2026-12-28; 11 activities built, awaiting review)
 

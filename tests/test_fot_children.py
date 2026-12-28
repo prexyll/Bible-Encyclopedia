@@ -113,7 +113,7 @@ class Lessons(unittest.TestCase):
         self.assertEqual(len({a['id'] for a in activities}), len(activities))
         have = {(lesson, age) for lesson, age, _ in written}
         for name, scene in art['scenes'].items():
-            self.assertRegex(name, r'^SCN-F\d\d-(LE|BA|RT)-\d\d$')
+            self.assertRegex(name, r'^SCN-[FT]\d\d-(LE|BA|RT)-\d\d$')
             self.assertIn((scene['lesson'], scene['age']), have, name)
             self.assertLessEqual(set(scene['characters']), set(art['characters']), name)
             for field in ('illustration', 'animation'):  # optional; a named file must exist

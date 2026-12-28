@@ -93,6 +93,7 @@ try {
       const link = page.locator(`#view a[href="#/teach/children/${age}/${id}"]`);
       await link.waitFor();
       assert.equal(await page.locator('#view .section-link').count(), written.filter(f => f.startsWith(`${age}-`) && f.endsWith('.en.js')).length + 1, 'exactly the written lessons open, and the activities');
+      assert.equal(await page.locator('#view .section-panel h2').count(), 2, 'Foundations and the Old Testament');
       await link.click();
       await page.locator('#view [data-quiz]').first().waitFor();
       await page.waitForFunction(() => [...document.querySelectorAll('#view [data-verse]')].every(d => d.querySelector('.vs')));
@@ -121,6 +122,12 @@ try {
     }
     await page.locator('#back').click();
     await page.locator(`#view a[href="#/teach/children/RT/F10"]`).waitFor();
+    if (lang !== 'en') {
+      await page.goto(app + '#/teach/children/LE/T01');
+      await page.locator('#view [data-quiz]').first().waitFor();
+      assert.equal(await page.locator('#view article').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('#view [role=note]').count(), 2, 'says it is in English, and that it is a draft');
+    }
     // Activities: each engine plays a full round from the lessons' own questions and verses.
     await page.goto(app + '#/teach/children/BA/games');
     // A Bible book that does not load is said, and the next try works.
