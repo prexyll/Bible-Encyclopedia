@@ -92,8 +92,8 @@ of the Tagalog and Cebuano words on the new page.
 Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
 On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
-- Level 2 (Old Testament): T01–T05 written in English for three ages (draft). Next: owner's review, then their Tagalog
-  and Cebuano drafts and T06 onward, in batches.
+- Level 2 (Old Testament): T01–T10 written in English for three ages (draft, batch doctrinal review pending). Next: Tagalog
+  and Cebuano drafts, and T11 onward, in batches.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
