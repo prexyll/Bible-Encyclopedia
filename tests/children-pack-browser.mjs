@@ -72,7 +72,7 @@ try {
   await context.close(); net.down = true; ({context, page} = await start());
   await page.goto(home + '#/teach/children');
   await page.locator('#view a[href="#/teach/children/LE"]').waitFor();
-  const lessons = files.map(f => f.match(/data\/(..)-(F\d\d)\.en\.js/)).filter(Boolean);
+  const lessons = files.map(f => f.match(/data\/(..)-([FT]\d\d)\.en\.js/)).filter(Boolean);
   for (const [, age, id] of lessons) {
     await page.evaluate(h => { location.hash = h; }, `#/teach/children/${age}/${id}`);
     await page.waitForFunction(h => location.hash === h && document.querySelector('#view [data-quiz]') && [...document.querySelectorAll('#view [data-verse]')].every(d => d.querySelector('.vs')), `#/teach/children/${age}/${id}`);
