@@ -7,7 +7,9 @@
  "levels": [
   {"id": "F", "title": {"en": "Level 1: Foundations", "tl": "Antas 1: Mga Saligan", "ceb": "Ang-ang 1: Mga Pundasyon"}},
   {"id": "T", "title": {"en": "Level 2: The Old Testament Story", "tl": "Antas 2: Ang Kuwento ng Lumang Tipan", "ceb": "Ang-ang 2: Ang Sugilanon sa Daang Tugon"}},
-  {"id": "J", "title": {"en": "Level 3: Jesus and His Church", "tl": "Antas 3: Si Jesus at ang Kanyang Iglesya", "ceb": "Ang-ang 3: Si Jesus ug ang Iyang Iglesia"}}
+  {"id": "J", "title": {"en": "Level 3: Jesus and His Church", "tl": "Antas 3: Si Jesus at ang Kanyang Iglesya", "ceb": "Ang-ang 3: Si Jesus ug ang Iyang Iglesia"}},
+  {"id": "L", "title": {"en": "Level 4: Living and Hope", "tl": "Antas 4: Pamumuhay at Pag-asa", "ceb": "Ang-ang 4: Pagkinabuhi ug Paglaom"}},
+  {"id": "R", "title": {"en": "Real Life (youth)", "tl": "Tunay na Buhay (kabataan)", "ceb": "Tinuod nga Kinabuhi (kabatan-onan)"}, "ages": ["RT"]}
  ],
  "lessons": [
   {"id": "F01", "title": {"en": "The Bible Is God’s Word", "tl": "Ang Biblia ay Salita ng Dios", "ceb": "Ang Biblia mao ang Pulong sa Dios"}, "reading": {"LE": "2 Timothy 3:15-16", "BA": "2 Timothy 3:14-17", "RT": "2 Timothy 3:14-17; 2 Peter 1:19-21"}, "memory": {"LE": "2 Timothy 3:16", "BA": "2 Timothy 3:16", "RT": "2 Timothy 3:16"}, "minutes": {"LE": 18, "BA": 30, "RT": 40}},

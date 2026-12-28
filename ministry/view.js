@@ -44,7 +44,7 @@ const FOTChildren = (() => {
     const nav = `<p class="hint">${crumbs.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join(' › ')}</p>`;
     let body;
     if (!group) body = `<h1>${w.name}</h1><nav class="section-grid"><section class="section-panel"><div class="section-links">${course.ages.map(a => row(`${BASE}/${a.id}`, a.title[lang], `${w.ages} ${a.range}`)).join('')}</div></section></nav>`;
-    else if (!lesson) body = `<h1>${esc(group.title[lang])}</h1><nav class="section-grid">${course.levels.map(level => `<section class="section-panel"><h2>${esc(level.title[lang])}</h2><div class="section-links">${course.lessons.filter(x => x.id[0] === level.id).map((x, i) => course.ready[`${age}-${x.id}`]
+    else if (!lesson) body = `<h1>${esc(group.title[lang])}</h1><nav class="section-grid">${course.levels.filter(l => !l.ages || l.ages.includes(age)).map(level => `<section class="section-panel"><h2>${esc(level.title[lang])}</h2><div class="section-links">${course.lessons.filter(x => x.id[0] === level.id).map((x, i) => course.ready[`${age}-${x.id}`]
       ? row(`${BASE}/${age}/${x.id}`, `${i + 1}. ${x.title[lang]}`, `${x.minutes[age]} ${w.minutes}`) : `<p class="hint">${i + 1}. ${esc(x.title[lang])} — ${w.soon}</p>`).join('')}</div></section>`).join('')}<section class="section-panel"><div class="section-links">${row(`${BASE}/${age}/games`, w.games, w.gamesNote)}</div></section></nav><p class="hint">${w.other}</p>`;
     else {
       const verses = ref => refList(ref).map(r => `<h3>${refLink(r)}</h3><div data-verse="${refData(r)}" data-ed="${LANG_ED[shown]}" data-max="30"></div>`).join('');
