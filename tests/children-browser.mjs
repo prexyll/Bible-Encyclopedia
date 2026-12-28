@@ -54,6 +54,10 @@ async function round(page, game, teams, where, shot, wide) {
       assert.equal(await card.locator('[data-verse-text]').innerText(), before, 'the verse comes back exactly: ' + where);
       await click(n % 2 ? '[data-said="1"]' : '[data-said="0"]');
       assert.doesNotMatch(await box.locator('[data-result]').innerText(), /marked|Minarkahan|Gimarkahan/, where);
+    } else if (await card.locator('[data-flip]').count()) {
+      await click('[data-flip]');
+      await click(n % 2 ? '[data-said="1"]' : '[data-said="0"]');
+      assert.doesNotMatch(await box.locator('[data-result]').innerText(), /marked|Minarkahan|Gimarkahan/, where);
     } else {
       await click('[data-check]');
       await click(n % 2 ? `[data-team="${teams - 1}"]` : '[data-team="-1"]');
@@ -129,16 +133,68 @@ try {
       assert.equal(await page.locator('#view [role=note]').count(), 2, 'says it is in English, and that it is a draft');
     }
     // Activities: each engine plays a full round from the lessons' own questions and verses.
+    // Regression: they once loaded every lesson file of the age group. Now one question index serves them all.
+    await page.goto(app + '#/time'); await page.reload();
+    asked.length = 0;
     await page.goto(app + '#/teach/children/BA/games');
+    await page.locator('#ministry-games [data-game="trivia"]').waitFor();
+    assert.deepEqual(asked.filter(f => /^data\/(LE|BA|RT)-/.test(f)), [], 'no lesson file for the activities');
+    assert.equal(asked.filter(f => f === `data/quiz.BA.${lang}.js`).length, 1);
     // A Bible book that does not load is said, and the next try works.
     await page.evaluate(() => { window.realBook = window.loadBook; window.loadBook = () => Promise.reject(new Error('offline')); });
     await page.locator('#ministry-games [data-game="verse"]').click();
     await page.locator('#ministry-games [role=alert]:not(:empty)').waitFor();
     await page.evaluate(() => { window.loadBook = window.realBook; });
-    for (const [game, teams] of [['trivia', 1], ['truefalse', 2], ['who', 1], ['detective', 2], ['verse', 1], ['scramble', 1], ['disappear', 2], ['match', 2], ['books', 1], ['timeline', 2], ['drill', 2]]) {
+    for (const [game, teams] of [['trivia', 1], ['truefalse', 2], ['who', 1], ['detective', 2], ['verse', 1], ['scramble', 1], ['disappear', 2], ['match', 2], ['books', 1], ['timeline', 2], ['drill', 2], ['flashcards', 2], ['reference', 1], ['categories', 2]]) {
       await round(page, game, teams, `${game} ${lang} ${name}`, lang === 'en' || name === 'phone' ? `${shots}/${game}-${lang}-${name}.png` : '', wide);
       await page.locator('#ministry-games [data-menu]').click();
     }
+    // One lesson: its own activities, its classroom view, its printed sheets.
+    await page.goto(app + '#/teach/children/BA/T12');
+    await page.locator('#view [data-tools] a').click();
+    await page.locator('#ministry-games [data-game="who"]').waitFor();
+    assert.deepEqual((await page.locator('#ministry-games [data-game]').evaluateAll(b => b.map(x => x.dataset.game))).filter(g => ['match', 'books', 'categories', 'timeline'].includes(g)), [], 'T12 has no timeline event, and book games belong to no lesson');
+    for (const game of ['trivia', 'who', 'detective', 'verse', 'flashcards', 'reference', 'drill']) {
+      await round(page, game, 1, `lesson ${game} ${lang} ${name}`, '', wide);
+      await page.locator('#ministry-games [data-menu]').click();
+    }
+    await page.goto(app + '#/teach/children/BA/T12');
+    await page.locator('#view [data-tool="slides"]').click();
+    const slides = page.locator('#ministry-slides');
+    await slides.waitFor();
+    assert.equal(await page.evaluate(() => presenting()), true, 'an update waits while the class is looking');
+    const total = +(await slides.locator('[data-at]').innerText()).split('/')[1];
+    assert.ok(total > 10);
+    for (let n = 1; n < total; n++) {
+      if (await slides.locator('[data-answer]').count()) await slides.locator('[data-answer]').click();
+      assert.ok(await slides.locator('[data-slide]').evaluate(x => x.scrollWidth - x.clientWidth) <= 1, `slide ${n} ${lang} ${name}`);
+      if (n === 4 && lang === 'en') await page.screenshot({path: `${shots}/slides-${name}.png`});
+      await page.keyboard.press('ArrowRight');
+    }
+    assert.equal(await slides.locator('[data-at]').innerText(), `${total} / ${total}`);
+    assert.doesNotMatch(await slides.innerText(), /\[|undefined|NaN/);
+    await page.keyboard.press('Escape');
+    assert.equal(await slides.count(), 0);
+    assert.equal(await page.evaluate(() => presenting()), false);
+    for (const kind of ['student', 'teacher']) {
+      await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+      await page.locator(`#view [data-tool="${kind}"]`).click();
+      await page.waitForFunction(() => window.printed === 1);
+      const text = await page.locator('#ministry-print').textContent();
+      assert.doesNotMatch(text.replace(/<style>[\s\S]*<\/style>/, ''), /undefined|NaN/, kind);
+      assert.equal(text.includes('✓'), kind === 'teacher', 'the student sheet does not give the answers');
+      if (lang === 'en' && name === 'computer') {
+        await page.emulateMedia({media: 'print'});
+        await page.screenshot({path: `${shots}/sheet-${kind}.png`, fullPage: true});
+        await page.emulateMedia({media: 'screen'});
+      }
+      await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+      assert.equal(await page.locator('#ministry-print').count(), 0);
+    }
+    await page.goto(app + '#/teach/children/resources');
+    await page.locator('#view article h2').first().waitFor();
+    assert.equal(await page.locator('#view article h2').count(), 6);
+    assert.ok(await wide() <= 1, 'resources ' + name);
     // Each age starts at its own level, and ages 3–6 have no Sword Drill.
     for (const [age, level] of [['LE', '1'], ['BA', '2'], ['RT', '3']]) {
       await page.goto(app + `#/teach/children/${age}/games`);

@@ -27,9 +27,9 @@ LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));
 CREATE TABLE children_lesson (lesson TEXT NOT NULL, age TEXT NOT NULL CHECK(age IN ('LE','BA','RT')), lang TEXT NOT NULL CHECK(lang IN ('en','tl','ceb')),
   status TEXT NOT NULL CHECK(status IN ('draft','approved')), payload TEXT NOT NULL CHECK(json_valid(payload)), PRIMARY KEY(lesson,age,lang));
-CREATE TABLE children_bank (kind TEXT NOT NULL CHECK(kind IN ('who','events','cases')), id TEXT PRIMARY KEY, position INTEGER NOT NULL,
+CREATE TABLE children_bank (kind TEXT NOT NULL CHECK(kind IN ('who','events','cases','resources')), id TEXT PRIMARY KEY, position INTEGER NOT NULL,
   status TEXT NOT NULL CHECK(status IN ('draft','approved')), payload TEXT NOT NULL CHECK(json_valid(payload)));"""
-KINDS = ('who', 'events', 'cases')
+KINDS = ('who', 'events', 'cases', 'resources')
 
 
 def require(condition, message):
@@ -179,11 +179,24 @@ def render(db):
     # One activity file for each language, so a phone loads only the words it shows.
     bank = db.execute('SELECT kind,status,payload FROM children_bank ORDER BY kind,position').fetchall()
     for lang in ('en', 'tl', 'ceb'):
-        items = {kind: [] for kind in KINDS}
-        for kind, status, payload in bank:
-            items[kind].append({k: v[lang] if k in ('name', 'clues', 'case', 'q', 'choices', 'why') else v for k, v in json.loads(payload).items()})
-        items['status'] = 'approved' if all(status == 'approved' for _, status, _ in bank) else 'draft'
-        out[f'ministry/data/play.{lang}.js'] = note + f'FOTChildren.add("play.{lang}",{dump(items)});\n'
+        # The teacher's written instructions have their own file: the activities do not need them.
+        for name, kinds in (('play', KINDS[:3]), ('resources', KINDS[3:])):
+            mine = [(kind, status, payload) for kind, status, payload in bank if kind in kinds]
+            items = {'items' if name == 'resources' else kind: [] for kind in kinds}
+            for kind, status, payload in mine:
+                items['items' if name == 'resources' else kind].append({k: v[lang] if isinstance(v, dict) else v for k, v in json.loads(payload).items()})
+            items['status'] = 'approved' if all(status == 'approved' for _, status, _ in mine) else 'draft'
+            out[f'ministry/data/{name}.{lang}.js'] = note + f'FOTChildren.add("{name}.{lang}",{dump(items)});\n'
+    # One question index for each age and language: the activities load it instead of every lesson file. A lesson not
+    # yet translated gives its English questions, as the lesson page itself does.
+    bodies = {(lesson, age, lang): (status, json.loads(payload)) for lesson, age, lang, status, payload in rows}
+    for age in ('LE', 'BA', 'RT'):
+        ready = [x['id'] for x in course['lessons'] if f'{age}-{x["id"]}' in course['ready']]
+        for lang in ('en', 'tl', 'ceb'):
+            used = {x: bodies[x, age, lang if (x, age, lang) in bodies else 'en'] for x in ready}
+            index = {'status': 'approved' if all(s == 'approved' for s, _ in used.values()) else 'draft',
+                     'quiz': {x: body['quiz'] for x, (_, body) in used.items()}}
+            out[f'ministry/data/quiz.{age}.{lang}.js'] = note + f'FOTChildren.add("quiz.{age}.{lang}",{dump(index)});\n'
     out['ministry/data/course.js'] = note + f'FOTChildren.add("course",{dump(course)});\n'
     return {path: text.encode('utf-8') for path, text in out.items()}
 

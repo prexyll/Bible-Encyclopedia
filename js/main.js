@@ -49,7 +49,7 @@ addEventListener('afterprint', () => { printing = false; });
 // The browser may offer installation before js/offline.js has loaded. Keep the offer for its Install button.
 let installOffer = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
-const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing || !!$('#ministry-games [data-round]');
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing || !!$('[data-round]');
 // A reload would stop a video or song. A YouTube frame cannot say whether it is playing, so it counts.
 const playing = () => [...document.querySelectorAll('video, audio')].some(x => !x.paused && !x.ended) || !!document.querySelector('iframe[src*="youtube"]');
 // Pages where work is done (printing, choosing a file, preparing a service) and pages of text that are being read.

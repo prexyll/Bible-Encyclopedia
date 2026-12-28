@@ -2,7 +2,7 @@
  "note": "Activity content the lessons do not already hold. IDs are permanent. All draft until the owner approves.",
  "who": [
   {
-   "id": "WHO-ADAM",
+   "id": "WHO-ADAM", "lessons": ["T02", "T03"],
    "level": 1,
    "ref": "Genesis 2:7-20",
    "name": {
@@ -29,7 +29,7 @@
    }
   },
   {
-   "id": "WHO-NOAH",
+   "id": "WHO-NOAH", "lessons": ["T05"],
    "level": 1,
    "ref": "Genesis 6:9-22",
    "name": {
@@ -56,7 +56,7 @@
    }
   },
   {
-   "id": "WHO-MOSES",
+   "id": "WHO-MOSES", "lessons": ["T11", "T12"],
    "level": 1,
    "ref": "Exodus 2:1-10; Exodus 3:1-10",
    "name": {
@@ -83,7 +83,7 @@
    }
   },
   {
-   "id": "WHO-DAVID",
+   "id": "WHO-DAVID", "lessons": ["T26"],
    "level": 1,
    "ref": "1 Samuel 17:34-50",
    "name": {
@@ -110,7 +110,7 @@
    }
   },
   {
-   "id": "WHO-DANIEL",
+   "id": "WHO-DANIEL", "lessons": ["T35"],
    "level": 1,
    "ref": "Daniel 6:10-23",
    "name": {
@@ -137,7 +137,7 @@
    }
   },
   {
-   "id": "WHO-JONAH",
+   "id": "WHO-JONAH", "lessons": ["T33"],
    "level": 1,
    "ref": "Jonah 1:1-17; Jonah 3:1-5",
    "name": {
@@ -164,7 +164,7 @@
    }
   },
   {
-   "id": "WHO-MARY",
+   "id": "WHO-MARY", "lessons": ["J01"],
    "level": 1,
    "ref": "Luke 1:26-38",
    "name": {
@@ -191,7 +191,7 @@
    }
   },
   {
-   "id": "WHO-ABRAHAM",
+   "id": "WHO-ABRAHAM", "lessons": ["T07", "T08"],
    "level": 2,
    "ref": "Genesis 12:1-5; Genesis 22:1-14",
    "name": {
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "WHO-JOSEPH",
+   "id": "WHO-JOSEPH", "lessons": ["T10"],
    "level": 2,
    "ref": "Genesis 37:23-28; Genesis 41:39-44",
    "name": {
@@ -245,7 +245,7 @@
    }
   },
   {
-   "id": "WHO-SAMUEL",
+   "id": "WHO-SAMUEL", "lessons": ["T24"],
    "level": 2,
    "ref": "1 Samuel 3:1-10",
    "name": {
@@ -272,7 +272,7 @@
    }
   },
   {
-   "id": "WHO-ESTHER",
+   "id": "WHO-ESTHER", "lessons": ["T36"],
    "level": 2,
    "ref": "Esther 4:13-16; Esther 7:1-6",
    "name": {
@@ -299,7 +299,7 @@
    }
   },
   {
-   "id": "WHO-PETER",
+   "id": "WHO-PETER", "lessons": ["J07", "J26"],
    "level": 2,
    "ref": "Matthew 14:28-31; Luke 22:54-62",
    "name": {
@@ -326,7 +326,7 @@
    }
   },
   {
-   "id": "WHO-ZACCHAEUS",
+   "id": "WHO-ZACCHAEUS", "lessons": ["J19"],
    "level": 2,
    "ref": "Luke 19:1-10",
    "name": {
@@ -353,7 +353,7 @@
    }
   },
   {
-   "id": "WHO-RUTH",
+   "id": "WHO-RUTH", "lessons": ["T23"],
    "level": 2,
    "ref": "Ruth 1:16-17; Ruth 2:1-12",
    "name": {
@@ -380,7 +380,7 @@
    }
   },
   {
-   "id": "WHO-ELIJAH",
+   "id": "WHO-ELIJAH", "lessons": ["T30", "T31"],
    "level": 3,
    "ref": "1 Kings 18:36-39; 2 Kings 2:11",
    "name": {
@@ -407,7 +407,7 @@
    }
   },
   {
-   "id": "WHO-NICODEMUS",
+   "id": "WHO-NICODEMUS", "lessons": ["F08", "J08"],
    "level": 3,
    "ref": "John 3:1-16; John 19:39",
    "name": {
@@ -434,7 +434,7 @@
    }
   },
   {
-   "id": "WHO-PHILIP",
+   "id": "WHO-PHILIP", "lessons": ["J32"],
    "level": 3,
    "ref": "Acts 8:26-39",
    "name": {
@@ -461,7 +461,7 @@
    }
   },
   {
-   "id": "WHO-TIMOTHY",
+   "id": "WHO-TIMOTHY", "lessons": ["F01"],
    "level": 3,
    "ref": "2 Timothy 1:5; 2 Timothy 3:14-15",
    "name": {
@@ -488,7 +488,7 @@
    }
   },
   {
-   "id": "WHO-PAUL",
+   "id": "WHO-PAUL", "lessons": ["J33", "J35"],
    "level": 3,
    "ref": "Acts 9:1-20",
    "name": {
@@ -517,7 +517,7 @@
  ],
  "events": [
   {
-   "id": "EVT-CREATION",
+   "id": "EVT-CREATION", "lessons": ["F03", "T01"],
    "level": 1,
    "history": "creation",
    "ref": "Genesis 1:1",
@@ -528,7 +528,7 @@
    }
   },
   {
-   "id": "EVT-FALL",
+   "id": "EVT-FALL", "lessons": ["F04", "T03"],
    "level": 1,
    "history": "fall",
    "ref": "Genesis 3:6",
@@ -539,7 +539,7 @@
    }
   },
   {
-   "id": "EVT-FLOOD",
+   "id": "EVT-FLOOD", "lessons": ["T05"],
    "level": 1,
    "history": "flood",
    "ref": "Genesis 7:17",
@@ -550,7 +550,7 @@
    }
   },
   {
-   "id": "EVT-BABEL",
+   "id": "EVT-BABEL", "lessons": ["T06"],
    "level": 3,
    "history": "babel",
    "ref": "Genesis 11:9",
@@ -561,7 +561,7 @@
    }
   },
   {
-   "id": "EVT-ABRAHAM",
+   "id": "EVT-ABRAHAM", "lessons": ["T07"],
    "level": 2,
    "history": "abraham",
    "ref": "Genesis 12:1",
@@ -572,7 +572,7 @@
    }
   },
   {
-   "id": "EVT-JOSEPH",
+   "id": "EVT-JOSEPH", "lessons": ["T10"],
    "level": 2,
    "history": "joseph",
    "ref": "Genesis 41:41",
@@ -583,7 +583,7 @@
    }
   },
   {
-   "id": "EVT-EXODUS",
+   "id": "EVT-EXODUS", "lessons": ["T13", "T14"],
    "level": 1,
    "history": "exodus",
    "ref": "Exodus 12:51",
@@ -594,7 +594,7 @@
    }
   },
   {
-   "id": "EVT-SINAI",
+   "id": "EVT-SINAI", "lessons": ["T16"],
    "level": 2,
    "history": "sinai",
    "ref": "Exodus 20:1",
@@ -605,7 +605,7 @@
    }
   },
   {
-   "id": "EVT-JERICHO",
+   "id": "EVT-JERICHO", "lessons": ["T21"],
    "level": 2,
    "history": "jericho",
    "ref": "Joshua 6:20",
@@ -616,7 +616,7 @@
    }
   },
   {
-   "id": "EVT-SAUL",
+   "id": "EVT-SAUL", "lessons": ["T25"],
    "level": 2,
    "history": "saul",
    "ref": "1 Samuel 10:1",
@@ -627,7 +627,7 @@
    }
   },
   {
-   "id": "EVT-DAVID",
+   "id": "EVT-DAVID", "lessons": ["T27"],
    "level": 1,
    "history": "david",
    "ref": "2 Samuel 5:4",
@@ -638,7 +638,7 @@
    }
   },
   {
-   "id": "EVT-TEMPLE",
+   "id": "EVT-TEMPLE", "lessons": ["T28"],
    "level": 2,
    "history": "temple1",
    "ref": "1 Kings 6:1",
@@ -649,7 +649,7 @@
    }
   },
   {
-   "id": "EVT-ELIJAH",
+   "id": "EVT-ELIJAH", "lessons": ["T31"],
    "level": 3,
    "history": "elijah",
    "ref": "1 Kings 18:38",
@@ -660,7 +660,7 @@
    }
   },
   {
-   "id": "EVT-JONAH",
+   "id": "EVT-JONAH", "lessons": ["T33"],
    "level": 2,
    "history": "jonah",
    "ref": "Jonah 3:3",
@@ -671,7 +671,7 @@
    }
   },
   {
-   "id": "EVT-DANIEL",
+   "id": "EVT-DANIEL", "lessons": ["T34", "R13"],
    "level": 3,
    "history": "daniel_taken",
    "ref": "Daniel 1:6",
@@ -682,7 +682,7 @@
    }
   },
   {
-   "id": "EVT-REBUILT",
+   "id": "EVT-REBUILT", "lessons": ["T37"],
    "level": 3,
    "history": "temple2",
    "ref": "Ezra 6:15",
@@ -693,7 +693,7 @@
    }
   },
   {
-   "id": "EVT-BIRTH",
+   "id": "EVT-BIRTH", "lessons": ["J01"],
    "level": 1,
    "history": "birth",
    "ref": "Luke 2:7",
@@ -704,7 +704,7 @@
    }
   },
   {
-   "id": "EVT-BAPTISM",
+   "id": "EVT-BAPTISM", "lessons": ["F02", "J05"],
    "level": 2,
    "history": "baptism",
    "ref": "Matthew 3:16",
@@ -715,7 +715,7 @@
    }
   },
   {
-   "id": "EVT-CROSS",
+   "id": "EVT-CROSS", "lessons": ["F07", "J24"],
    "level": 1,
    "history": "cross",
    "ref": "John 19:18",
@@ -726,7 +726,7 @@
    }
   },
   {
-   "id": "EVT-RISEN",
+   "id": "EVT-RISEN", "lessons": ["F07", "J25"],
    "level": 1,
    "history": null,
    "ref": "Matthew 28:6",
@@ -737,7 +737,7 @@
    }
   },
   {
-   "id": "EVT-ASCENSION",
+   "id": "EVT-ASCENSION", "lessons": ["J28", "L10"],
    "level": 2,
    "history": null,
    "ref": "Acts 1:9",
@@ -748,7 +748,7 @@
    }
   },
   {
-   "id": "EVT-PENTECOST",
+   "id": "EVT-PENTECOST", "lessons": ["J29"],
    "level": 3,
    "history": null,
    "ref": "Acts 2:1-4",
@@ -761,7 +761,7 @@
  ],
  "cases": [
   {
-   "id": "DET-01",
+   "id": "DET-01", "lessons": ["T33"],
    "level": 1,
    "ref": "Jonah 1:4-17",
    "case": {
@@ -801,7 +801,7 @@
    }
   },
   {
-   "id": "DET-02",
+   "id": "DET-02", "lessons": ["J19"],
    "level": 1,
    "ref": "Luke 19:1-6",
    "case": {
@@ -841,7 +841,7 @@
    }
   },
   {
-   "id": "DET-03",
+   "id": "DET-03", "lessons": ["T05"],
    "level": 1,
    "ref": "Genesis 9:11-17",
    "case": {
@@ -881,7 +881,7 @@
    }
   },
   {
-   "id": "DET-04",
+   "id": "DET-04", "lessons": ["T12"],
    "level": 2,
    "ref": "Exodus 3:1-6",
    "case": {
@@ -921,7 +921,7 @@
    }
   },
   {
-   "id": "DET-05",
+   "id": "DET-05", "lessons": ["T26"],
    "level": 2,
    "ref": "1 Samuel 17:38-50",
    "case": {
@@ -961,7 +961,7 @@
    }
   },
   {
-   "id": "DET-06",
+   "id": "DET-06", "lessons": ["J13"],
    "level": 2,
    "ref": "John 6:5-13",
    "case": {
@@ -1081,7 +1081,7 @@
    }
   },
   {
-   "id": "DET-09",
+   "id": "DET-09", "lessons": ["F01", "R15"],
    "level": 3,
    "ref": "Acts 17:10-12",
    "case": {
@@ -1161,7 +1161,7 @@
    }
   },
   {
-   "id": "DET-11",
+   "id": "DET-11", "lessons": ["T35"],
    "level": 1,
    "ref": "Daniel 6:16-22",
    "case": {
@@ -1201,7 +1201,7 @@
    }
   },
   {
-   "id": "DET-12",
+   "id": "DET-12", "lessons": ["J12"],
    "level": 1,
    "ref": "Matthew 8:23-27",
    "case": {
@@ -1240,5 +1240,13 @@
     "ceb": "Si Jesus ang Ginoo sa hangin ug dagat."
    }
   }
+ ],
+ "resources": [
+  {"id": "RES-OBJECT", "ref": "Matthew 6:26-30", "title": {"en": "Object lessons", "tl": "Aral gamit ang bagay", "ceb": "Leksiyon gamit ang butang"}, "aim": {"en": "Help learners remember one truth with something they can see and touch.", "tl": "Tulungang matandaan ang isang katotohanan sa pamamagitan ng nakikita at nahahawakan.", "ceb": "Tabangi nga mahinumdoman ang usa ka kamatuoran pinaagi sa makita ug mahikap."}, "prepare": {"en": ["One passage and one truth from it.", "A safe, everyday object, such as a seed, a lamp, bread or a map."], "tl": ["Isang sipi at isang katotohanan mula rito.", "Ligtas at karaniwang bagay, gaya ng binhi, ilawan, tinapay o mapa."], "ceb": ["Usa ka tudling ug usa ka kamatuoran gikan niini.", "Luwas ug ordinaryong butang, sama sa liso, lampara, pan o mapa."]}, "steps": {"en": ["Read the passage first.", "Show the object and ask what it is used for.", "Join it to the truth in one sentence.", "Say what the object cannot show.", "Ask one learner to say the truth back."], "tl": ["Basahin muna ang sipi.", "Ipakita ang bagay at itanong kung para saan ito.", "Iugnay ito sa katotohanan sa isang pangungusap.", "Sabihin kung ano ang hindi maipakikita ng bagay.", "Ipaulit sa isang mag-aaral ang katotohanan."], "ceb": ["Basaha una ang tudling.", "Ipakita ang butang ug pangutan-a kon para asa kini.", "Sumpaya kini sa kamatuoran sa usa ka tudling-pulong.", "Isulti kon unsa ang dili mapakita sa butang.", "Ipasubli sa usa ka tinun-an ang kamatuoran."]}, "care": {"en": ["The object helps; the Bible teaches. Do not build doctrine on the object.", "No flames, sharp things or small parts that young children can swallow."], "tl": ["Tulong lamang ang bagay; ang Biblia ang nagtuturo. Huwag magtayo ng doktrina sa bagay.", "Walang apoy, matalim o maliliit na bagay na maaaring malunok ng bata."], "ceb": ["Tabang lamang ang butang; ang Biblia ang nagtudlo. Ayaw pagtukod og doktrina sa butang.", "Walay kalayo, hait o gagmayng butang nga matulon sa bata."]}},
+  {"id": "RES-RECITE", "ref": "Psalm 119:11", "title": {"en": "Scripture recitation", "tl": "Pagsasaulo at pagbigkas", "ceb": "Pagsag-ulo ug pagsulti"}, "aim": {"en": "Store God’s words in the heart, exactly and with understanding.", "tl": "Itago sa puso ang salita ng Dios, nang eksakto at may pagkaunawa.", "ceb": "Itago sa kasingkasing ang pulong sa Dios, sakto ug uban ang pagsabot."}, "prepare": {"en": ["One short whole verse with its reference.", "A printed copy in the learners’ edition."], "tl": ["Isang maikli at buong talata kasama ang sanggunian.", "Nakasulat na kopya sa salin ng mga mag-aaral."], "ceb": ["Usa ka mubo ug tibuok nga bersikulo uban ang reperensiya.", "Sinulat nga kopya sa hubad sa mga tinun-an."]}, "steps": {"en": ["Read the verse with its reference.", "Explain the hard words.", "Say it in short parts; learners repeat.", "Hide a few words at a time.", "Ask what the verse means and how to obey it.", "Review it next week and next month."], "tl": ["Basahin ang talata at sanggunian.", "Ipaliwanag ang mahihirap na salita.", "Bigkasin nang paunti-unti; uulit ang mga mag-aaral.", "Itago ang ilang salita sa bawat ulit.", "Itanong ang kahulugan at kung paano ito susundin.", "Balikan sa susunod na linggo at buwan."], "ceb": ["Basaha ang bersikulo ug reperensiya.", "Ipasabot ang lisod nga mga pulong.", "Sultiha sa mubong bahin; sublion sa mga tinun-an.", "Tagoi ang pipila ka pulong matag balik.", "Pangutan-a ang kahulogan ug unsaon pagtuman.", "Balika sa sunod nga semana ug bulan."]}, "care": {"en": ["Praise effort. Never shame a learner who forgets.", "Let a shy learner say it to you alone or with a friend."], "tl": ["Purihin ang pagsisikap. Huwag hiyain ang nakalimot.", "Hayaang sa iyo lamang o kasama ng kaibigan bumigkas ang mahiyain."], "ceb": ["Dayega ang paningkamot. Ayaw pakauwawi ang nakalimot.", "Pasagdi ang maulawon nga mosulti kanimo lamang o uban sa higala."]}},
+  {"id": "RES-STORY", "ref": "Deuteronomy 6:6-7", "title": {"en": "Bible storytelling", "tl": "Pagkukuwento mula sa Biblia", "ceb": "Pag-asoy gikan sa Biblia"}, "aim": {"en": "Tell a true account so that learners know what God did.", "tl": "Isalaysay ang tunay na pangyayari upang malaman ang ginawa ng Dios.", "ceb": "Isaysay ang tinuod nga panghitabo aron mahibaloan ang gibuhat sa Dios."}, "prepare": {"en": ["Read the passage several times.", "Choose the beginning, the problem, what God did and the end."], "tl": ["Basahin ang sipi nang ilang ulit.", "Piliin ang simula, suliranin, ginawa ng Dios at wakas."], "ceb": ["Basaha ang tudling sa makapila.", "Pilia ang sinugdan, suliran, gibuhat sa Dios ug katapusan."]}, "steps": {"en": ["Say where the story is in the Bible.", "Tell it in order, in your own simple words.", "Read the key verse exactly.", "Do not add speeches or details as if Scripture said them.", "Ask: What does this show about God?"], "tl": ["Sabihin kung saan sa Biblia ang kuwento.", "Isalaysay nang sunod-sunod sa simpleng salita.", "Basahin nang eksakto ang susing talata.", "Huwag magdagdag ng usapan o detalye na parang sinabi ng Kasulatan.", "Itanong: Ano ang ipinakikita nito tungkol sa Dios?"], "ceb": ["Isulti kon asa sa Biblia ang asoy.", "Isaysay sumala sa han-ay sa yano nga pulong.", "Basaha nga sakto ang yaweng bersikulo.", "Ayaw pagdugang og sulti o detalye nga daw giingon sa Kasulatan.", "Pangutana: Unsa ang gipakita niini bahin sa Dios?"]}, "care": {"en": ["Call it a true account, not a fairy tale.", "Tell violent parts briefly and calmly; watch for frightened children."], "tl": ["Tawagin itong tunay na pangyayari, hindi alamat.", "Ikuwento nang maikli at mahinahon ang marahas na bahagi; bantayan ang batang natatakot."], "ceb": ["Tawga kining tinuod nga panghitabo, dili sugilanon.", "Asoya nga mubo ug kalma ang mapintas nga bahin; bantayi ang batang nahadlok."]}},
+  {"id": "RES-GOSPEL", "ref": "1 Corinthians 15:1-4", "title": {"en": "Gospel sharing practice", "tl": "Pagsasanay sa pagbabahagi ng ebanghelyo", "ceb": "Pagbansay sa pagpaambit sa ebanghelyo"}, "aim": {"en": "Explain clearly that Christ died for our sins and rose again, and that we are saved by grace through faith.", "tl": "Ipaliwanag nang malinaw na si Cristo ay namatay dahil sa ating mga kasalanan at muling nabuhay, at ligtas tayo sa biyaya sa pamamagitan ng pananampalataya.", "ceb": "Ipasabot nga klaro nga si Cristo namatay alang sa atong mga sala ug nabanhaw, ug maluwas kita sa grasya pinaagi sa pagtuo."}, "prepare": {"en": ["Romans 3:23; 6:23; 5:8; Ephesians 2:8-9; Romans 10:9-13.", "Pairs, with a leader watching."], "tl": ["Roma 3:23; 6:23; 5:8; Efeso 2:8-9; Roma 10:9-13.", "Tigdalawa, may nagbabantay na lider."], "ceb": ["Roma 3:23; 6:23; 5:8; Efeso 2:8-9; Roma 10:9-13.", "Tagduha, adunay lider nga nagtan-aw."]}, "steps": {"en": ["Show how to explain it in two minutes.", "Learners practise in pairs.", "The listener asks one honest question.", "Check that works, baptism or church membership are not added as conditions of salvation.", "Pray for people by first name only, or silently."], "tl": ["Ipakita kung paano ipaliwanag sa dalawang minuto.", "Magsasanay ang tigdalawa.", "Magtatanong nang tapat ang nakikinig.", "Tiyaking hindi idinagdag ang gawa, bautismo o pagiging kaanib bilang kundisyon ng kaligtasan.", "Ipanalangin ang mga tao sa unang pangalan lamang, o tahimik."], "ceb": ["Ipakita unsaon pagpasabot sulod sa duha ka minuto.", "Magbansay ang tagduha.", "Mangutana og matinud-anon ang naminaw.", "Siguroha nga wala idugang ang buhat, bautismo o pagkamiyembro isip kondisyon sa kaluwasan.", "Iampo ang mga tawo sa unang ngalan lamang, o sa hilom."]}, "care": {"en": ["Never press a child to pray a prayer or make a profession.", "Speak with a child who asks privately but in view of another adult, and tell the parents."], "tl": ["Huwag pilitin ang bata na manalangin o magpahayag.", "Kausapin ang batang nagtatanong nang pribado pero nakikita ng ibang matanda, at sabihin sa magulang."], "ceb": ["Ayaw pugsa ang bata sa pag-ampo o pagpahayag.", "Estoryaha ang batang nangutana nga pribado apan makita sa laing hamtong, ug sultihi ang ginikanan."]}},
+  {"id": "RES-FAMILY", "ref": "Joshua 24:15", "title": {"en": "Family activities", "tl": "Mga gawain sa pamilya", "ceb": "Mga kalingawan sa pamilya"}, "aim": {"en": "Carry the week’s lesson home.", "tl": "Dalhin sa bahay ang aralin ng linggo.", "ceb": "Dad-a sa balay ang leksiyon sa semana."}, "prepare": {"en": ["The lesson’s passage and memory verse.", "Ten quiet minutes."], "tl": ["Ang sipi at talatang sasauluhin ng aralin.", "Sampung minutong tahimik."], "ceb": ["Ang tudling ug sag-uloon nga bersikulo sa leksiyon.", "Napulo ka minutos nga hilom."]}, "steps": {"en": ["Read the passage together.", "Let each person say one thing it shows about God.", "Say the memory verse together.", "Choose one thing to do this week.", "Pray, giving thanks."], "tl": ["Basahin nang sama-sama ang sipi.", "Magsabi ang bawat isa ng isang ipinakikita nito tungkol sa Dios.", "Bigkasin nang sabay ang talata.", "Pumili ng isang gagawin sa linggong ito.", "Manalangin at magpasalamat."], "ceb": ["Basaha nga tingob ang tudling.", "Mosulti ang matag usa og usa ka butang nga gipakita niini bahin sa Dios.", "Tingob nga sultiha ang bersikulo.", "Pagpili og usa ka buhaton niining semanaha.", "Pag-ampo ug pagpasalamat."]}, "care": {"en": ["Offer it kindly; some learners have no believing family or a hard home.", "A child must never be punished for not doing it."], "tl": ["Ialok nang may kabaitan; may mag-aaral na walang mananampalatayang pamilya o mahirap ang tahanan.", "Huwag parusahan ang batang hindi ito nagawa."], "ceb": ["Itanyag nga maluloton; adunay tinun-an nga walay tumutuong pamilya o lisod ang panimalay.", "Ayaw silotan ang batang wala makahimo niini."]}},
+  {"id": "RES-MESSAGE", "ref": "2 Timothy 2:15", "title": {"en": "A short Bible message", "tl": "Maikling mensahe mula sa Biblia", "ceb": "Mubong mensahe gikan sa Biblia"}, "aim": {"en": "A learner gives a three to five minute message from one passage.", "tl": "Magbibigay ang mag-aaral ng tatlo hanggang limang minutong mensahe mula sa isang sipi.", "ceb": "Mohatag ang tinun-an og tulo ngadto sa lima ka minutos nga mensahe gikan sa usa ka tudling."}, "prepare": {"en": ["Choose one passage, not a list of verses.", "Ask: Who is speaking, to whom and when?"], "tl": ["Pumili ng isang sipi, hindi listahan ng talata.", "Itanong: Sino ang nagsasalita, kanino at kailan?"], "ceb": ["Pagpili og usa ka tudling, dili listahan sa bersikulo.", "Pangutana: Kinsa ang nagsulti, ngadto kang kinsa ug kanus-a?"]}, "steps": {"en": ["Read the passage.", "State its main point in one sentence.", "Explain it from the passage itself.", "Show how it applies today, and mark what was spoken to Israel.", "End with one clear response."], "tl": ["Basahin ang sipi.", "Sabihin ang pangunahing punto sa isang pangungusap.", "Ipaliwanag mula sa sipi mismo.", "Ipakita kung paano ito nauukol ngayon, at tukuyin ang sinabi sa Israel.", "Magtapos sa isang malinaw na tugon."], "ceb": ["Basaha ang tudling.", "Isulti ang pangunang punto sa usa ka tudling-pulong.", "Ipasabot gikan sa tudling mismo.", "Ipakita unsaon kini paggamit karon, ug timan-i ang gisulti ngadto sa Israel.", "Taposa sa usa ka klaro nga tubag."]}, "care": {"en": ["A leader reads the outline first.", "Encourage first, then correct gently and privately."], "tl": ["Babasahin muna ng lider ang balangkas.", "Palakasin muna ang loob, saka ituwid nang banayad at pribado."], "ceb": ["Basahon una sa lider ang balangkas.", "Dasiga una, unya tul-ira nga malumo ug pribado."]}}
  ]
 }

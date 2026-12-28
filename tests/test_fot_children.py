@@ -135,6 +135,28 @@ class Lessons(unittest.TestCase):
                     if key in ('clues', 'choices'):
                         self.assertEqual({len(v) for v in item[key].values()}, {3 if key == 'clues' else 4}, item['id'])
                         self.assertTrue(all(len(set(v)) == len(v) for v in item[key].values()), item['id'])
+        for item in bank['resources']:
+            for reference in item['ref'].split(';'):
+                coordinates(reference.strip(), book_numbers())
+            for key in ('title', 'aim', 'prepare', 'steps', 'care'):
+                self.assertEqual(sorted(item[key]), ['ceb', 'en', 'tl'], item['id'])
+                self.assertTrue(all(item[key].values()), item['id'])
+            for key in ('prepare', 'steps', 'care'):
+                self.assertEqual(len({len(v) for v in item[key].values()}), 1, item['id'])
+        # Every activity item that names lessons names real, permanent lesson IDs.
+        known = {x['id'] for x in json.loads((children.SOURCES / 'course.json').read_text(encoding='utf-8'))['lessons']}
+        for kind in ('who', 'events', 'cases'):
+            for item in bank[kind]:
+                self.assertTrue(set(item.get('lessons', [])) <= known, item['id'])
+        # The activity index holds every written lesson's own questions, so the app never loads them one by one.
+        written = children.lessons()
+        for age in ('LE', 'BA', 'RT'):
+            for lang in ('en', 'tl', 'ceb'):
+                text = children.build()[f'ministry/data/quiz.{age}.{lang}.js'].decode('utf-8')
+                index = json.loads(text[text.index('{', text.index('FOTChildren.add(')):text.rindex(')')])
+                self.assertEqual(sorted(index['quiz']), sorted(x for x, a, l in written if a == age and l == 'en'))
+                for lesson, quiz in index['quiz'].items():
+                    self.assertEqual(quiz, written.get((lesson, age, lang), written[lesson, age, 'en'])['quiz'])
         # Enough for a round at every level.
         self.assertGreaterEqual(sum(x['level'] == 1 for x in bank['who']), 5)
         self.assertGreaterEqual(len(bank['cases']), 10)
