@@ -1,3 +1,7 @@
+# New illustrations paused for storybook quality review
+
+The owner paused new illustration production. Preserve all existing drafts and the three approved F08, F10 and F12 paintings. Review the same-size side-by-side sheet in `docs/children-youth-ministry/graphics-review/quality-comparison/README.md`. Original painted character and background masters must match the approved storybook treatment before mass production resumes. Local scripts are for composing, optimizing, validating and exporting the artwork. Keep new bindings in draft on the review branch. No merge or publication.
+
 # Batch 03 stopped — local Codex handoff
 
 Owner stopped cloud artwork creation and requested commit/push of all work. Resume locally from `docs/children-youth-ministry/graphics-review/batch-03/HANDOVER.md`. Three original high-resolution character masters preserved (Moses, Mara, Jo); teacher generation was aborted with no output file. No Batch03 WebP/SVG exports, SQL registry updates, scenes or tests completed. No merge/publication. Earlier production plans below are superseded by this stop instruction.

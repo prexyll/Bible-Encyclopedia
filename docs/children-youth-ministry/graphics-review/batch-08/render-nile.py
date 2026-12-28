@@ -87,7 +87,7 @@ def get_art(db):
     return payload['art']
 
 
-def compose(art, scene_id):
+def compose(art, scene_id, destination=None):
     scene = art['scenes'][scene_id]
     placed = fot_art.compose(scene_id, scene, art['assets'])
     total = sum((ART / path).stat().st_size for path in {item[0] for item in placed})
@@ -98,7 +98,7 @@ def compose(art, scene_id):
             if flip:
                 layer = layer.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             canvas.alpha_composite(layer, (round(x/2), round(y/2)))
-    canvas.convert('RGB').save(HERE / f'{scene_id}.jpg', quality=94)
+    canvas.convert('RGB').save(destination or HERE / f'{scene_id}.jpg', quality=94)
     return total
 
 
