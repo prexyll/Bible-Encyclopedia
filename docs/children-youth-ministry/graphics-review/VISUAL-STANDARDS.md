@@ -1,3 +1,5 @@
+> Resumed batch production: [batch 02 actual artwork, counts, sizes and coverage](batch-02/README.md). Owner permits work in batches without individual-drawing approvals. Approved F08/F10/F12 artwork stays unchanged; merge/publication still require approval. Current SQLite schema is the shared `art.assets` / `art.scenes` contract on Claude graphics `404182f`. No animation. Historical approval-stage notes below are superseded where inconsistent.
+
 > Current review: [reusable layered static proof](reusable-static/ARCHITECTURE.md), [actual artwork](reusable-static/evidence/layered-composition.png), and [shared SQLite authority](reusable-static/SQLITE-AUTHORITY.md). Approved artwork stays unchanged. The historical review notes below describe earlier stages; current registry authoring is SQLite only, with no animation or rigging.
 
 # Proposed visual standards — Foundation of Truth Children & Youth Ministry

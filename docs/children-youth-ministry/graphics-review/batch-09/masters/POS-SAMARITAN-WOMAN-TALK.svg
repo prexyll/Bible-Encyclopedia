@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="980" viewBox="0 0 680 980">
+  <defs>
+    <linearGradient id="earth" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#b87a60"/><stop offset=".54" stop-color="#9a5c49"/><stop offset="1" stop-color="#704639"/></linearGradient>
+    <linearGradient id="indigo" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#8f9f9b"/><stop offset=".5" stop-color="#647f7d"/><stop offset="1" stop-color="#3f5553"/></linearGradient>
+    <linearGradient id="headcloth" x1="0" y1=".2" x2="1" y2=".7"><stop stop-color="#e2c99b"/><stop offset=".62" stop-color="#c0a779"/><stop offset="1" stop-color="#967c58"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1=".3" x2="1" y2=".8"><stop stop-color="#cb9569"/><stop offset=".58" stop-color="#a46b4c"/><stop offset="1" stop-color="#84513b"/></linearGradient>
+    <pattern id="stitch" width="22" height="11" patternUnits="userSpaceOnUse"><path d="M1 5h6m5 0h7" fill="none" stroke="#dfbb86" stroke-width="1.7" opacity=".64"/></pattern>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M341 764q-5 59-13 92l-29 13q-20 16-8 34 30 20 85-3l21-15-11-123z" fill="url(#skin)" stroke="#684934" stroke-width="4"/>
+    <path d="M403 769q-4 49 12 93l-18 26q-14 16 4 28 30 13 93-15 14-10 1-23l-44-5-7-112z" fill="url(#skin)" stroke="#684934" stroke-width="4"/>
+    <path d="M288 895q27 1 49-16 11-7 21 3l26-13 11 16q-50 37-103 23zm106 11q18-1 51-20 11-6 20 0l26-9 12 14q-48 36-104 30z" fill="#75543d" stroke="#5f4735" stroke-width="3.5"/>
+    <path d="M346 286q-73 4-107 84l23 161-19 189q-2 72 21 124 99 42 233-2l-29-104-24-211 1-171q-31-48-99-70z" fill="url(#earth)" stroke="#68473a" stroke-width="4.7"/>
+    <path d="M258 555q65 25 185 1l4 27q-88 39-192-3z" fill="#715951" stroke="#63473d" stroke-width="3"/>
+    <path d="M270 603q15 80-1 180m35-139q1 124-8 193m63-235q10 101-2 223m42-219q-6 62 14 150m27-151 28 184" fill="none" stroke="#5d4337" stroke-width="5" opacity=".42"/>
+    <path d="M286 626q10 104-5 157m66-155q8 99-1 167m58-198q-3 106 26 203m-174 8q112 33 224-10" fill="none" stroke="#dfa285" stroke-width="4.5" opacity=".56"/>
+    <path d="M258 808q120 37 228-6l9 20q-109 47-230 9z" fill="url(#stitch)" stroke="#795448" stroke-width="1"/>
+    <path d="M313 293q55-38 116 3 36 46 55 126l-13 142-32 3-19-124q-51 23-117-10-73-32-74-95z" fill="url(#indigo)" stroke="#50605b" stroke-width="4"/>
+    <path d="M266 344q34 59 144 81m-95-131q13 75 102 114m-50-110q32 13 55 67m19 59q29 92 20 130" fill="none" stroke="#acb3a2" stroke-width="4.7" opacity=".61"/>
+    <path d="M232 364q-15 48-4 97 13 32 55 38l91 11q22-6 17-21-6-11-19-11l-81-22-6-74z" fill="url(#skin)" stroke="#81533b" stroke-width="3.8"/>
+    <path d="M253 407q-42 10-83 8l-43-24q-19-9-29 3-9 13 11 29l61 42q41 13 80-7l22-22z" fill="url(#skin)" stroke="#81533b" stroke-width="3.8"/>
+    <path d="M131 396q-16-23-43-25l-40-11q-10 0-9 8l25 16-29 4q-5 7 3 10l27 1-19 8q-4 7 5 8l29-6q-11 13-6 15 10 5 33-14l15 2z" fill="url(#skin)" stroke="#81533b" stroke-width="3"/>
+    <path d="M347 477q15-12 38-8l33 12q13 8 7 16-7 7-23 0l-23 1q-14 13-26 6z" fill="url(#skin)" stroke="#81533b" stroke-width="2.8"/>
+    <path d="M341 244l-3 60q21 25 56 17l25-28-33-63z" fill="url(#skin)" stroke="#80543a" stroke-width="3.5"/>
+    <path d="M334 273q-58-20-56-90 7-68 68-84 82-11 101 58 23 70-31 113z" fill="#543c30" stroke="#47362c" stroke-width="4"/>
+    <path d="M364 152q-43 0-66 44l-11 26q-4 11-16 20-7 5-1 12l17 5q4 24 18 37 21 18 53 3 27-12 43-64 12-37-1-61-11-22-36-22z" fill="url(#skin)" stroke="#7f543d" stroke-width="3.7"/>
+    <path d="M264 209q-9-75 47-110 66-36 117 20 13 17 22 38 36 57 24 123l-32 102q-39 13-62-2l24-96q10-54 1-82-18-31-37-41-43 0-76 54l-14 21z" fill="url(#headcloth)" stroke="#8d7958" stroke-width="4"/>
+    <path d="M270 200q9-48 55-68 47-17 78 8m-115 42q27-33 68-39 24-4 48 11m14 23q31 68 13 132l-24 67m42-170q21 65 1 118" fill="none" stroke="#f3dfb9" stroke-width="4" opacity=".63"/>
+    <path d="M294 226q12-11 26-8m-22 14q10 4 18-2m-24 39q12 4 18-4" fill="none" stroke="#50362b" stroke-width="3"/>
+    <ellipse cx="304" cy="230" rx="3.9" ry="4.5" fill="#432e25"/>
+    <path d="M282 247q6 4 11 0m19 31q11 0 20-6m13-28q12-4 18-9" fill="none" stroke="#955f45" stroke-width="2.5"/>
+  </g>
+</svg>

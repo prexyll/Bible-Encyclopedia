@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "sizes": [
+    390,
+    1440,
+    1920
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "cachedLanguageReuse": true,
+  "warmOfflineRecomposition": true,
+  "cpu6xRecomposition": true,
+  "physicalProjector": "not run",
+  "installedAppPack": "not changed; draft review only"
+}

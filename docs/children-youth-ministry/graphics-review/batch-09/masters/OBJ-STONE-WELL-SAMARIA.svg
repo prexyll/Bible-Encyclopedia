@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="680" viewBox="0 0 880 680">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6bd95"/><stop offset=".48" stop-color="#ae9471"/><stop offset="1" stop-color="#6e624e"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#f0d6ab"/><stop offset="1" stop-color="#b09372"/></linearGradient>
+    <linearGradient id="pit" x1="0" y1="1" x2=".75" y2="0"><stop stop-color="#4a4639"/><stop offset=".63" stop-color="#51493b"/><stop offset="1" stop-color="#937b5d"/></linearGradient>
+    <pattern id="grain" width="74" height="56" patternUnits="userSpaceOnUse"><path d="m8 9 10 1m25 7 7-2m-12 22 15 1M2 48l13-2m44-4 9 1" fill="none" stroke="#b49a71" stroke-width="1.9" opacity=".62"/><path d="M2 19l10-2m44 10 8 1m-39 13 7 1m-11 14 10-1" fill="none" stroke="#7b6a56" stroke-width="1" opacity=".63"/></pattern>
+    <clipPath id="wall"><path d="M114 269Q91 406 106 518q104 113 343 114 230-2 325-101l8-255z"/></clipPath>
+    <clipPath id="lip"><path fill-rule="evenodd" d="M94 271c0-76 149-143 348-143 198 0 350 64 350 141 0 75-166 133-352 132-198 0-346-63-346-130zm107-3c0 36 104 65 243 65 140 0 240-30 240-64 0-36-106-67-242-67-139 0-241 29-241 66z"/></clipPath>
+  </defs>
+  <g stroke="#70614e" stroke-width="4" stroke-linejoin="round">
+    <path d="M114 269Q91 406 106 518q104 113 343 114 230-2 325-101l8-255z" fill="url(#stone)"/>
+    <g clip-path="url(#wall)">
+      <path d="M90 326q155 108 351 107 221 1 362-101l2 50Q659 470 441 469 236 467 82 366zm0 118q152 106 352 104 218 1 366-99v39Q650 585 442 582 218 578 83 485z" fill="#776754" stroke="none" opacity=".52"/>
+      <path d="m113 336 97 54 39 15-10 54-124-51z" fill="#a28b69"/>
+      <path d="m249 405 122 30 4 58-136-34z" fill="#c0a17a"/><path d="m371 435 134 9 11 56-141-7z" fill="#b39773"/>
+      <path d="m505 444 130-24 20 53-139 27z" fill="#9e886a"/><path d="m635 420 144-53-8 51-116 55z" fill="#8c7a63"/>
+      <path d="m112 466 81 50 0 60-88-48z" fill="#a38a66"/><path d="m193 516 114 41-5 63-109-44z" fill="#b09772"/>
+      <path d="m307 557 113 18 8 60-126-15z" fill="#be9e77"/><path d="m420 575 123-7 25 55-140 12z" fill="#aa906e"/>
+      <path d="m543 568 116-30 20 54-111 31z" fill="#957f65"/><path d="m659 538 118-63-2 63-96 54z" fill="#776a57"/>
+      <path fill="url(#grain)" stroke="none" d="M98 346h708v292H98z"/>
+      <path d="m270 467 30 11 18 22m221 27 29 4 16-11m-392 28 15 13m265-77 16-11 31 2" stroke="#6b5c4e" stroke-width="2" fill="none" opacity=".54"/>
+    </g>
+    <ellipse cx="444" cy="263" rx="247" ry="90" fill="url(#pit)" stroke="#675642" stroke-width="6"/>
+    <path d="M94 271c0-76 149-143 348-143 198 0 350 64 350 141 0 75-166 133-352 132-198 0-346-63-346-130zm107-3c0 36 104 65 243 65 140 0 240-30 240-64 0-36-106-67-242-67-139 0-241 29-241 66z" fill="url(#top)" fill-rule="evenodd"/>
+    <g clip-path="url(#lip)">
+      <path fill="url(#grain)" stroke="none" d="M88 124h711v287H88z"/>
+      <path d="m124 206 102 33m9-78 72 54m56-84 27 72m118-74-19 74m148-51-56 67m142-23-67 49m131 11-100 17m59 65-107-25m9 64-60-52m-53 70-29-63m-101 68 16-65m-118 47 42-57m-140 22 85-53m-126-5 106-30" fill="none" stroke="#947c60" stroke-width="3"/>
+    </g>
+    <path d="M99 278q54 103 342 121 215 4 345-104" fill="none" stroke="#e9cea4" stroke-width="4" opacity=".67"/>
+  </g>
+</svg>

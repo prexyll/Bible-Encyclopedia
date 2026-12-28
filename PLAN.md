@@ -1,3 +1,7 @@
+# Integration review branch `claude/ministry-integration` (owner approved, 2026-12-28)
+
+Lessons, approved pictures and Codex's draft artwork are joined here for review. **Not merged into `main`, not published.** **Never merge this branch into `main` with git:** it holds drafts and review files. Production is built from it with `tools/release_tree.py` (docs/children-youth-ministry/INTEGRATION.md). The notes below are the history of each branch.
+
 # Children's pictures — continued by Claude (owner, 2026-12-28)
 
 Codex stopped at the owner's request; Claude continues on `claude/ministry-graphics` (Codex's branch joined with
@@ -13,6 +17,22 @@ Codex stopped at the owner's request; Claude continues on `claude/ministry-graph
   (`SCN-F10-RT-03`). Still open: native-speaker check of the Tagalog and Cebuano descriptions; a size limit for the
   projector copies; the next pictures (Codex's plan: `graphics-review/FOUNDATIONS-COVERAGE.md`).
 - Browser tests did not run in Claude's cloud computer (no browser there); run them on Windows.
+
+# New illustrations paused for storybook quality review
+
+The owner paused new illustration production. Preserve all existing drafts and the three approved F08, F10 and F12 paintings. Review the same-size side-by-side sheet in `docs/children-youth-ministry/graphics-review/quality-comparison/README.md`. Original painted character and background masters must match the approved storybook treatment before mass production resumes. Local scripts are for composing, optimizing, validating and exporting the artwork. Keep new bindings in draft on the review branch. No merge or publication.
+
+# Batch 03 stopped — local Codex handoff
+
+Owner stopped cloud artwork creation and requested commit/push of all work. Resume locally from `docs/children-youth-ministry/graphics-review/batch-03/HANDOVER.md`. Three original high-resolution character masters preserved (Moses, Mara, Jo); teacher generation was aborted with no output file. No Batch03 WebP/SVG exports, SQL registry updates, scenes or tests completed. No merge/publication. Earlier production plans below are superseded by this stop instruction.
+
+# Graphics resumed — batch 02
+
+Owner resumed production in reusable static batches. Work remains on `codex/ministry-graphics-style-review`; no merge/publication. Read Claude graphics `404182f` and curriculum `25ce8e4`, latest GRAPHICS/SQLite contract and standards. Current task owns only new `ministry/art` components, `tools/fot_art_batch02.sql`, batch-02 review/export documents and related tests. No Claude lesson/game/loader changes. Preserve approved F08/F10/F12 paintings and bindings; no duplicate optional pack engine.
+
+Batch 02: seven reusable components, two draft F12 compositions, SQLite-only records, q80 exports, preserved masters and a separate optional offline review ZIP. Details: `docs/children-youth-ministry/graphics-review/batch-02/README.md`. Proposed additive v51 integration is coordinated in issue #19, not independently registered. Teaching scene 151,921 B exceeds the existing 100 KB target and remains draft; daily-bread scene 81,149 B fits. Next: Foundations gaps, then OT identities/settings, then Jesus/His Church. Earlier pause/scope notes below are historical.
+
+# Graphics paused — owner request
 
 # Current graphics review — reusable static SQLite architecture
 

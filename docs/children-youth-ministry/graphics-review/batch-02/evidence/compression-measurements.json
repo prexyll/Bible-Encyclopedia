@@ -1,0 +1,122 @@
+[
+  {
+    "id": "POS-JESUS-TEACH-RIGHT",
+    "quality": 70,
+    "bytes": 32836,
+    "size": [
+      480,
+      720
+    ],
+    "rgbRmsOnCream": 3.557
+  },
+  {
+    "id": "POS-JESUS-TEACH-RIGHT",
+    "quality": 80,
+    "bytes": 38574,
+    "size": [
+      480,
+      720
+    ],
+    "rgbRmsOnCream": 3.028
+  },
+  {
+    "id": "POS-JESUS-TEACH-RIGHT",
+    "quality": 90,
+    "bytes": 55380,
+    "size": [
+      480,
+      720
+    ],
+    "rgbRmsOnCream": 2.151
+  },
+  {
+    "id": "POS-LISTENER-A-ATTENTIVE",
+    "quality": 70,
+    "bytes": 37420,
+    "size": [
+      384,
+      756
+    ],
+    "rgbRmsOnCream": 4.924
+  },
+  {
+    "id": "POS-LISTENER-A-ATTENTIVE",
+    "quality": 80,
+    "bytes": 46038,
+    "size": [
+      384,
+      756
+    ],
+    "rgbRmsOnCream": 4.192
+  },
+  {
+    "id": "POS-LISTENER-A-ATTENTIVE",
+    "quality": 90,
+    "bytes": 70136,
+    "size": [
+      384,
+      756
+    ],
+    "rgbRmsOnCream": 3.08
+  },
+  {
+    "id": "BG-GALILEE-HILLSIDE",
+    "quality": 70,
+    "bytes": 48520,
+    "size": [
+      768,
+      512
+    ],
+    "rgbRmsOnCream": 6.131
+  },
+  {
+    "id": "BG-GALILEE-HILLSIDE",
+    "quality": 80,
+    "bytes": 67026,
+    "size": [
+      768,
+      512
+    ],
+    "rgbRmsOnCream": 5.057
+  },
+  {
+    "id": "BG-GALILEE-HILLSIDE",
+    "quality": 90,
+    "bytes": 119330,
+    "size": [
+      768,
+      512
+    ],
+    "rgbRmsOnCream": 3.612
+  },
+  {
+    "id": "OBJ-BARLEY-LOAF",
+    "quality": 70,
+    "bytes": 12042,
+    "size": [
+      320,
+      213
+    ],
+    "rgbRmsOnCream": 4.575
+  },
+  {
+    "id": "OBJ-BARLEY-LOAF",
+    "quality": 80,
+    "bytes": 13840,
+    "size": [
+      320,
+      213
+    ],
+    "rgbRmsOnCream": 3.882
+  },
+  {
+    "id": "OBJ-BARLEY-LOAF",
+    "quality": 90,
+    "bytes": 18716,
+    "size": [
+      320,
+      213
+    ],
+    "rgbRmsOnCream": 2.769
+  }
+]
