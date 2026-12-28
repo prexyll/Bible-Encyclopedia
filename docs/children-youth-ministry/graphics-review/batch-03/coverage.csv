@@ -197,9 +197,9 @@ J09,RT-J09,The Woman at the Well,John 4:1-42,,
 J10,LE-J10,Two Builders,Matthew 7:24-29,,SCN-J10-LE-01
 J10,BA-J10,Two Builders,Matthew 7:24-29,,SCN-J10-BA-01
 J10,RT-J10,Two Builders,Matthew 7:24-29,,SCN-J10-RT-01
-J11,LE-J11,The Sower and the Seed,Luke 8:4-15,,
-J11,BA-J11,The Sower and the Seed,Luke 8:4-15,,
-J11,RT-J11,The Sower and the Seed,Luke 8:4-15,,
+J11,LE-J11,The Sower and the Seed,Luke 8:4-15,,SCN-J11-LE-01
+J11,BA-J11,The Sower and the Seed,Luke 8:4-15,,SCN-J11-BA-01
+J11,RT-J11,The Sower and the Seed,Luke 8:4-15,,SCN-J11-RT-01
 J12,LE-J12,Jesus Calms the Storm,Mark 4:35-41,,
 J12,BA-J12,Jesus Calms the Storm,Mark 4:35-41,,
 J12,RT-J12,Jesus Calms the Storm,Mark 4:35-41,,
@@ -290,9 +290,9 @@ L04,RT-L04,Hearing and Doing,James 1:16-27,,
 L05,LE-L05,The Armour of God,Ephesians 6:10-18,,
 L05,BA-L05,The Armour of God,Ephesians 6:10-18,,
 L05,RT-L05,The Armour of God,Ephesians 6:10-18,,
-L06,LE-L06,Giving Cheerfully,2 Corinthians 9:6-7,,
-L06,BA-L06,Giving Cheerfully,2 Corinthians 9:6-15,,
-L06,RT-L06,Giving Cheerfully,2 Corinthians 9:6-15,,
+L06,LE-L06,Giving Cheerfully,2 Corinthians 9:6-7,,SCN-L06-LE-01
+L06,BA-L06,Giving Cheerfully,2 Corinthians 9:6-15,,SCN-L06-BA-01
+L06,RT-L06,Giving Cheerfully,2 Corinthians 9:6-15,,SCN-L06-RT-01
 L07,LE-L07,Serving With God's Gifts,1 Peter 4:10; 1 Corinthians 12:12-21,,
 L07,BA-L07,Serving With God's Gifts,1 Peter 4:7-11; 1 Corinthians 12:4-27,,
 L07,RT-L07,Serving With God's Gifts,1 Peter 4:7-11; 1 Corinthians 12:4-27,,
@@ -322,7 +322,7 @@ R05,RT-R05,Money and Contentment,1 Timothy 6:6-12,,
 R06,RT-R06,School and Work as for the Lord,Colossians 3:17-25,,
 R07,RT-R07,Answering Questions About Your Faith,1 Peter 3:13-17,,
 R08,RT-R08,Trusting God in Suffering,Romans 8:28-39,,
-R09,RT-R09,Social Media and Screens,Psalm 101:2-4; Philippians 4:8,,
+R09,RT-R09,Social Media and Screens,Psalm 101:2-4; Philippians 4:8,,SCN-R09-RT-01
 R10,RT-R10,"Relationships: Friendship, Dating and Marriage",Genesis 2:18-24; 2 Corinthians 6:14-18,,
 R11,RT-R11,Temptation,1 Corinthians 10:1-13; James 1:12-16,,
 R12,RT-R12,Addiction: What Rules Me?,Romans 6:12-18; 1 Corinthians 6:12,,

@@ -36,6 +36,22 @@ ROWS = [('F14',
   'Comparison diagram for the two builders, Matthew 7:24–29.')]
 
 
+ROWS.extend([
+    ('J11', 'OBJ-SOWER-FOUR-SOILS', 'Seeds on a path, rocky ground, among thorns and in good soil.',
+     'Mga binhi sa daan, batuhan, mga tinik at mabuting lupa.',
+     'Mga liso sa dalan, kabatoan, tunokon nga mga tanom ug maayong yuta.',
+     'Four-soils comparison for Luke 8:4–15.'),
+    ('L06', 'OBJ-CHEERFUL-GIVING-DONATION', 'A person places food into a basket of provisions.',
+     'May naglalagay ng pagkain sa isang basket ng mga panustos.',
+     'Adunay nagbutang og pagkaon sa usa ka bukag sa mga suplay.',
+     'Modern application illustration for cheerful giving, 2 Corinthians 9:6–7.'),
+    ('R09', 'OBJ-SCREEN-CHOICES', 'A phone with message bubbles sits beside an open book.',
+     'Nasa tabi ng bukas na aklat ang teleponong may mga mensahe.',
+     'Tapad sa bukas nga libro ang telepono nga adunay mga mensahe.',
+     'Youth discussion illustration to consider screen habits in light of Philippians 4:8.'),
+])
+
+
 def insert(group, ident, record):
     key = f'$.art.{group}."{ident}"'
     data = json.dumps(record, ensure_ascii=False, separators=(',', ':')).replace("'", "''")
@@ -72,7 +88,7 @@ def main():
             assert file.stat().st_size < 30_000
             lines.append(insert('assets', key, dict(kind='object', status='draft',
                          file=file.relative_to(ART).as_posix(), size=size, anchor=[0, 0], points={})))
-        for age in ('LE', 'BA', 'RT'):
+        for age in (('RT',) if subject.startswith('R') else ('LE', 'BA', 'RT')):
             scene = f'SCN-{subject}-{age}-01'
             bindings[f'{age}-{subject}'] = scene
             lines.append(insert('scenes', scene, dict(lesson=subject, age=age,
