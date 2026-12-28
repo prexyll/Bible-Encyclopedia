@@ -20,7 +20,7 @@ try {
     await context.addInitScript(l => { try { localStorage.setItem('be-lang', l); } catch {} }, lang);
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    for (const [hash, selector, count] of [['#/teach', '#view .section-links>.section-link[href="#/control"], #view .section-links>.section-link[href="#/print"], #view .section-links>.section-link[href="#/hymnal"]', 3], ['#/study', '.study-groups h2', 5]]) {
+    for (const [hash, selector, count] of [['#/teach', '#view .section-links>.section-link[href="#/control"], #view .section-links>.section-link[href="#/print"], #view .section-links>.section-link[href="#/hymnal"], #view .section-links>.section-link[href="#/teach/children"]', 4], ['#/study', '.study-groups h2', 5]]) {
       await page.goto(app + hash); await page.locator(selector).first().waitFor();
       await page.waitForFunction(q => document.fonts.status === 'loaded' && [...document.querySelectorAll('link[rel=stylesheet]')].every(l => l.sheet) && getComputedStyle(document.querySelector(q), '::before').content !== 'none', selector);
       for (const theme of ['olive', 'navy', 'burgundy', 'white', 'classic']) {

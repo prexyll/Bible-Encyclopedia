@@ -1,11 +1,24 @@
 // The Study, Teach and More menus. Loaded after the first page.
-// The three tools for a church service and for sharing the Gospel.
-function viewTeach(el) {
+// The tools for a church service and for sharing the Gospel, and the children and youth lessons.
+function viewTeach(el, part) {
+  if (part?.[0] === 'children') return viewChildrenMinistry(el, part.slice(1));
   el.innerHTML = `<div class="page"><h1>${t('teach')}</h1><nav class="section-grid" aria-label="${t('teach')}">${LessonView.linkPanel('For teachers and preachers', [
     {href:'#/control',label:'Presentation',description:'Bible, lessons, hymns and media for a church service'},
     {href:'#/print',label:'Print Studio',description:'Gospel tracts to print, in English, Tagalog and Cebuano'},
-    {href:'#/hymnal',label:'Hymnal',description:'English and Cebuano hymn collection (private import)'}
+    {href:'#/hymnal',label:'Hymnal',description:'English and Cebuano hymn collection (private import)'},
+    {href:'#/teach/children',label:'Children and Youth Ministry',description:'Bible lessons for ages 3–6, 7–12 and 13–18'}
   ])}</nav></div>`;
+}
+
+// Its page is loaded only now; it is not on the first page or in the offline download.
+function viewChildrenMinistry(el, path) {
+  const at = location.hash, src = 'ministry/view.js' + new URL(document.querySelector('link[href^="css/app.css"]').href).search;
+  el.innerHTML = `<div class="page"><p class="hint" role="status">${t('loading')}</p></div>`;
+  (typeof FOTChildren === 'undefined' ? fetchScript(src) : Promise.resolve()).then(() => { if (location.hash === at) FOTChildren.view(el, path); }, () => {
+    if (location.hash !== at) return;
+    el.innerHTML = '<div class="page"><h1>Children and Youth Ministry</h1><p role="alert">This page could not be loaded. Check the connection, then try again.</p><button type="button" class="btn">Retry</button></div>';
+    el.querySelector('button').onclick = () => viewChildrenMinistry(el, path);
+  });
 }
 
 // The Study menu: five groups of links to pages that already exist.

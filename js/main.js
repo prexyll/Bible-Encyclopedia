@@ -1,5 +1,5 @@
 // Routes: #/home  #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: el => viewTeach(el), more: el => viewMore(el), search: viewSearch };
+const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: viewTrail, time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: (el,p) => viewTeach(el,p), more: el => viewMore(el), search: viewSearch };
 const NAV = ['home', 'bible', 'time', 'study', 'teach', 'about'];
 const MENU = {
   home: ['home'], bible: ['bible', 'links', 'survey', 'gospel', 'reading'], time: ['time', 'prophecy', 'story', 'dispensations', 'end', 'map'],
@@ -53,7 +53,7 @@ const presenting = () => Teaching.active || document.body.classList.contains('pr
 // A reload would stop a video or song. A YouTube frame cannot say whether it is playing, so it counts.
 const playing = () => [...document.querySelectorAll('video, audio')].some(x => !x.paused && !x.ended) || !!document.querySelector('iframe[src*="youtube"]');
 // Pages where work is done (printing, choosing a file, preparing a service) and pages of text that are being read.
-const WORK_PAGE = /^#\/(print|control|hymnal)/, TEXT_PAGE = /^#\/(bible\/\d|study\/)/, QUIET = 120000;
+const WORK_PAGE = /^#\/(print|control|hymnal)/, TEXT_PAGE = /^#\/(bible\/\d|study\/|teach\/)/, QUIET = 120000;
 // Words typed or edited on the Presentation desk and not yet in the schedule are only in memory.
 const deskWork = () => typeof FOTControlMemory !== 'undefined' && !!(FOTControlMemory.text?.body || FOTControlMemory.preview?.editing || FOTControlMemory.preview?.request?.hymn || FOTControlMemory.preview?.request?.type === 'text');
 // May the page not be reloaded by itself now? A window that is out of sight may be, because the reader's place is kept.
@@ -141,7 +141,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v245';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v246';
   for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input']) addEventListener(k, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });

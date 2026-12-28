@@ -24,6 +24,11 @@ export const AREAS = {
     files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
     tests: ['navigation-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser'],
   },
+  children: {
+    about: 'Children and Youth Ministry',
+    files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/fot_children/],
+    tests: ['children-browser', 'menu-layout-browser'],
+  },
   print: {
     about: 'Print Studio and Gospel tracts',
     files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-tracts\.js$/, /^content-review\/gospel-tracts\//, /^tools\/fot_print/],

@@ -5,6 +5,7 @@ import {beforeV233} from './approved-v233.mjs';
 import {beforeV234} from './approved-v234.mjs';
 import {beforeV240Timeline} from './approved-v240-timeline.mjs';
 import {beforeV241} from './approved-v241.mjs';
+import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base='a167aecc82943155b3c226380569873f5ce9cb19';
@@ -54,7 +55,7 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v234 (waiting for owner approval): the Print Studio, loaded only on use; tests/test_fot_print.py pins its data file.
   'data/print-tracts.js','js/print-art.js','js/print-qr.js','js/print-layout.js','js/print-studio.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
-  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,beforeV241)));
+  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,source)))));
   assert.deepEqual(changed.sort(),listed.sort());
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{

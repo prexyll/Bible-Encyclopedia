@@ -4,6 +4,7 @@ import {beforeV233} from './approved-v233.mjs';
 import {beforeV234} from './approved-v234.mjs';
 import {beforeV240Timeline} from './approved-v240-timeline.mjs';
 import {beforeV241} from './approved-v241.mjs';
+import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -14,7 +15,7 @@ test('v99 data, prophecy system, artwork, typography and palettes are preserved 
   // v233 (waiting for owner approval): the glossary and profiles add generated data files; tests/test_fot_encyclopedia.py pins them.
   // v234 (waiting for owner approval): the Print Studio tracts; tests/test_fot_print.py pins them.
   const listed=['data/print-tracts.js','data/encyclopedia-index.js','data/encyclopedia-terms.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/teaching-library.js','data/topic-lessons.js','data/related-studies.js','data/jesus-lessons.js','data/discipleship.js','data/gospel-chronology.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','data/atlas.js','data/places.js','data/visuals.js','db/visuals.txt','data/curriculum-lessons.js','db/curriculum.txt','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','data/church-history.js','data/historical-studies.js','data/bible-history-lessons.js','data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'];
-  assert.deepEqual(changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f)),listed.sort());
+  assert.deepEqual(changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,beforeV246)),listed.sort());
   // The owner-authorized theology refactor is tested against exact v128 output for all lessons in lesson-renderer-parity.test.mjs.
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{

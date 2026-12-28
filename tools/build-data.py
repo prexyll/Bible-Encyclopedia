@@ -39,11 +39,13 @@ def write(path, text):
 
 
 # ---------- Bible text ----------
+# Typing errors in the source database, checked against other public-domain KJV copies (owner, 2026-12-28).
+CORRECTIONS = {("KJV", 51, 3, v): lambda t: t.replace("what soever", "whatsoever") for v in (17, 23)}
 for ed in ("KJV", "ADB", "BUGNA"):
     for book in meta["books"]:
         chapters = [[""] * n for n in book["counts"]]
         for c, v, t in db.execute("select chapter,verse,text from verse where edition=? and book=?", (ed, book["id"])):
-            chapters[c - 1][v - 1] = t
+            chapters[c - 1][v - 1] = CORRECTIONS.get((ed, book["id"], c, v), lambda x: x)(t)
         write(root / "data/bible" / ed / f"{book['id']}.js", f'BE_BOOK("{ed}",{book["id"]},{dump(chapters)});\n')
 write(root / "data/books.js", "const BIBLE_BOOKS=" + dump([{k: b[k] for k in ("id", "KJV", "ADB", "BUGNA", "counts")} for b in meta["books"]]) + ";\n")
 

@@ -89,11 +89,19 @@ of the Tagalog and Cebuano words on the new page.
 
 # Children and Youth Ministry - Claude's phase (owner, 2026-12-28)
 
-Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings, animations and visual
-games later. Curriculum proposal awaiting the owner's approval: `docs/children-youth-ministry/PROPOSAL.md` (branch
-`claude/cool-curie-kzy8jy`). Earlier work, made from v241, is kept on `codex/children-youth-ministry-planning` and
-`preserve/children-youth-2026-12-27`. Before the Teach entry is added: the first page is at 339 of 340 KB, so load the
-new route late; a new browser test goes into `tests/test-areas.mjs`.
+Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings and animations later.
+On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
+
+- Revised curriculum, awaiting approval: `docs/children-youth-ministry/PROPOSAL.md` (105 subjects for three ages and 20
+  youth lessons, 335 lessons; section 9 is the Bible games plan, nothing built).
+- Teach's fourth entry and three sample lessons (`LE-F08`, `BA-F09`, `RT-F10`; source in
+  `content-review/children-youth/`, schema v49), English plus Tagalog and Cebuano drafts. All are marked `draft`; do not
+  publish unapproved drafts. Write no further lessons until the owner approves the samples.
+- Schema v48: Colossians 3:17 and 3:23 (KJV) read "whatsoever", not "what soever".
+- Not done: the offline ministry pack; a replay of the full SQLite master through v48 and v49 (a master built from
+  today's checkout stops at step v22, whose notes it already holds); native-language review.
+
+Earlier work, made from v241, is kept on `codex/children-youth-ministry-planning` and `preserve/children-youth-2026-12-27`.
 
 # v241 usability and consistency - released (2026-12-27)
 

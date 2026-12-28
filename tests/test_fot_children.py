@@ -1,0 +1,112 @@
+"""Steps v48 and v49: the Colossians correction, and the Children and Youth Ministry lessons and their app files."""
+from contextlib import closing
+import json
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import fot_children as children  # noqa: E402
+from fot_jesus import book_numbers, coordinates  # noqa: E402
+
+EDITION = {'en': 'KJV', 'tl': 'ADB', 'ceb': 'BUGNA'}
+_books = {}
+
+
+def chapter(edition, book, number):
+    if (edition, book) not in _books:
+        text = (ROOT / 'data' / 'bible' / edition / f'{book}.js').read_text(encoding='utf-8')
+        _books[edition, book] = json.loads(text[text.index('['):text.rindex(']') + 1])
+    return _books[edition, book][number - 1]
+
+
+def verses(edition, reference):
+    book, first, verse, last, end = coordinates(reference, book_numbers())
+    out = []
+    for c in range(first, last + 1):
+        rows = chapter(edition, book, c)
+        out += rows[(verse - 1 if c == first else 0):(end if c == last else len(rows))]
+    return ' '.join(out)
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+
+
+class Colossians(unittest.TestCase):
+    def test_whatsoever_is_one_word(self):
+        # Confirmed typing error (2026-12-28): 3:17 and 3:23 read "what soever".
+        for verse in (17, 23):
+            self.assertIn('And whatsoever ye do', chapter('KJV', 51, 3)[verse - 1])
+        for book in range(1, 67):
+            text = (ROOT / f'data/bible/KJV/{book}.js').read_text(encoding='utf-8')
+            self.assertNotIn('what soever', text, book)
+
+    def test_the_step_corrects_only_those_two_verses(self):
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE verse_text (edition_id TEXT, book_id INTEGER, chapter INTEGER, verse INTEGER, text TEXT)')
+        db.executemany('INSERT INTO verse_text VALUES(?,?,?,?,?)', [
+            ('KJV', 51, 3, 17, 'And what soever ye do'), ('KJV', 51, 3, 23, 'And what soever ye do'),
+            ('KJV', 51, 3, 24, 'what soever'), ('ADB', 51, 3, 23, 'what soever')])
+        db.executescript((ROOT / 'tools/fot_kjv_v48.sql').read_text(encoding='utf-8'))
+        self.assertEqual([r[0] for r in db.execute('SELECT text FROM verse_text ORDER BY rowid')],
+                         ['And whatsoever ye do', 'And whatsoever ye do', 'what soever', 'what soever'])
+
+
+class Lessons(unittest.TestCase):
+    def test_step_and_app_files_are_current(self):
+        self.assertEqual(children.SQL_49.read_text(encoding='utf-8'), children.step_sql())
+        files = children.build()
+        for path, raw in files.items():
+            self.assertEqual((ROOT / path).read_bytes(), raw, path)
+        self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'ministry/data').iterdir()), sorted(files))
+        with children.memory_database() as db:
+            for reference in children.references(db):
+                coordinates(reference, book_numbers())  # stops on a verse that is not in the Bible
+
+    def test_bible_quotations_are_exact(self):
+        # Curly quotation marks are kept for the Bible. Each quotation is followed by its verse in [brackets].
+        count = 0
+        for (lesson, age, lang), body in children.lessons().items():
+            for text in strings(body):
+                for match in re.finditer('“([^”]*)”', text):
+                    after = re.search(r'\[([^\]]+)\]', text[match.end():])
+                    refs = [after[1]] if after else re.findall(r'\[([^\]]+)\]', text[:match.start()])[-1:]
+                    if not refs:  # a quiz reason that only repeats the verse of its question
+                        refs = [m for q in body['quiz'] if q['why'] == text for m in re.findall(r'\[([^\]]+)\]', ' '.join([q['q'], *q['choices']]))]
+                    where = f'{age}-{lesson} {lang}: {match[1]}'
+                    self.assertTrue(refs, where)
+                    words = match[1].rstrip('.,;:')
+                    self.assertTrue(any(words in verses(EDITION[lang], r) for r in refs), f'{where} {refs}')
+                    count += 1
+        self.assertGreater(count, 60)
+
+    def test_every_language_has_the_same_lesson(self):
+        written = children.lessons()
+        for lesson, age, lang in written:
+            english = written[lesson, age, 'en']
+            other = written[lesson, age, lang]
+            shape = lambda x: ([k for k, _ in x['explanation']], len(x['objectives']), len(x['discussion']), len(x['application']),
+                               [(len(q['choices']), q['correct']) for q in x['quiz']], [len(items) for _, items in x['teacher']])
+            self.assertEqual(shape(other), shape(english), f'{age}-{lesson} {lang}')
+            refs = lambda x: sorted(set(re.findall(r'\[([^\]]+)\]', ' '.join(strings(x)))))
+            self.assertEqual(refs(other), refs(english), f'{age}-{lesson} {lang}')
+
+    def test_nothing_is_approved_without_the_owner(self):
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.executescript(children.SQL_49.read_text(encoding='utf-8'))
+            self.assertEqual(db.execute('SELECT DISTINCT status FROM children_lesson').fetchall(), [('draft',)])
+
+
+if __name__ == '__main__':
+    unittest.main()
