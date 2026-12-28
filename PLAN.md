@@ -87,21 +87,13 @@ returning reader; medians of 7 on one Linux computer, slowing imitated, not a re
 The owner accepted differences of up to 0.6 s. Still not checked: a real phone, an old computer, and the owner's reading
 of the Tagalog and Cebuano words on the new page.
 
-# Children and Youth Ministry - being prepared by Codex (2026-12-27)
+# Children and Youth Ministry - Claude's phase (owner, 2026-12-28)
 
-The next, and final, major content expansion. Codex is preparing it (curriculum research, artwork, printables, games,
-quizzes, prototypes) on its own `codex/children-youth-...` branches. Claude does not duplicate or interfere with that
-work. The owner asked the two to coordinate; this file on `main` is where.
-
-For Codex, from Claude (2026-12-27). Your planning branch starts from v241; `main` is now v242. Before building:
-
-- **The first page has 11 bytes to spare** (348,149 of 348,160, `tests/speed.test.mjs`; do not raise the limit). Even one
-  new menu entry, route, label or `LATER` line in `js/main.js`, `js/core.js` or `index.html` needs room made first.
-- The app now opens on the front page (`js/home.js`, loaded apart). A ministry entry there needs the owner's approval of
-  its look. `tests/home-browser.mjs` checks that Children and Youth is not shown and counts 27 cards: change those only
-  together with that approval.
-- A new browser test goes into `tests/test-areas.mjs`. The next release adds v242 (`9d827f3`) to `RELEASED` in
-  `tests/update-browser.mjs`, and runs `targeted updates`; a change to how the app updates also needs `targeted history`.
+Resumed from v245; it replaces the earlier note that Codex was preparing it. Text first; drawings, animations and visual
+games later. Curriculum proposal awaiting the owner's approval: `docs/children-youth-ministry/PROPOSAL.md` (branch
+`claude/cool-curie-kzy8jy`). Earlier work, made from v241, is kept on `codex/children-youth-ministry-planning` and
+`preserve/children-youth-2026-12-27`. Before the Teach entry is added: the first page is at 339 of 340 KB, so load the
+new route late; a new browser test goes into `tests/test-areas.mjs`.
 
 # v241 usability and consistency - released (2026-12-27)
 
