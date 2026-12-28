@@ -56,7 +56,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     if (wanted().includes(lang)) await refresh().catch(() => {});
     const manifest = await list().catch(() => null);
     if (!manifest) return { saved: wanted().includes(lang), known: false };
-    const files = manifest.files[lang], left = await missing(files);
+    const files = manifest.files[lang] || [], left = await missing(files);
     return { saved: !left.length, known: true, total: size(files), left: size(left) };
   }
   async function download(lang, progress) {
@@ -64,14 +64,14 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     await fetchAll(await missing((await list()).files[lang]), progress);
     want([...new Set([...wanted(), lang])]);
   }
-  // Removes the ministry files of one language. Bible books stay: the rest of the app uses them.
+  // A pack is a language, or 'art' for the pictures. Removing one keeps the others. Bible books stay: the app uses them.
   async function remove(lang) {
     const left = wanted().filter(x => x !== lang), cache = await caches.open(CACHE);
     want(left);
     if (!left.length) return caches.delete(CACHE);
     const manifest = await list().catch(() => null);
     if (!manifest) return;
-    const keep = new Set(left.flatMap(x => manifest.files[x].map(f => address(f[0]))));
+    const keep = new Set(left.flatMap(x => (manifest.files[x] || []).map(f => address(f[0]))));
     for (const request of await cache.keys()) if (!keep.has(request.url)) await cache.delete(request);
   }
   let running = null; // one update at a time: the app's start and the ministry page may both ask

@@ -46,9 +46,6 @@ export function buildPack() {
   const files = {};
   for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']]) {
     const list = ['ministry/view.js', 'ministry/pack.js', 'ministry/games.js', 'ministry/data/course.js'].map(app), quoted = new Map();
-    // Pictures the course names (SVG or WebP), when there are any.
-    for (const picture of Object.values(JSON.parse(course.slice(course.indexOf('{', course.indexOf('"course",')), course.lastIndexOf(')'))).art || {}))
-      list.push(app(`ministry/art/${picture.file}`));
     const play = `ministry/data/play.${lang}.js`;
     list.push(app(play));
     for (const [, name] of read(play).toString('utf8').matchAll(/((?:[123] )?(?:Song of Solomon|[A-Z][a-z]+)) \d+:\d+/g))
@@ -62,6 +59,14 @@ export function buildPack() {
         if (byName.has(name)) quoted.set(`data/bible/${used}/${byName.get(name)}.js`, 1);
     }
     files[lang] = [...list, ...[...quoted.keys()].sort().map(f => entry(f, f))];
+  }
+  // Pictures are a download of their own, asked for separately and shared by all three languages.
+  const art = 'ministry/data/art.js';
+  if (fs.existsSync(path.join(root, art))) {
+    const text = read(art).toString('utf8');
+    const shown = JSON.parse(text.slice(text.indexOf('{', text.indexOf('"art",')), text.lastIndexOf(')')));
+    const used = [...new Set(Object.values(shown).flatMap(x => x.layers.map(layer => `ministry/art/${layer[0]}`)))].sort();
+    files.art = [app('ministry/view.js'), app('ministry/pack.js'), app('ministry/data/course.js'), app(art), ...used.map(app)];
   }
   const rows = list => list.map(x => '  ' + JSON.stringify(x)).join(',\n');
   return `{"version":${+N},\n"files":{\n${Object.entries(files).map(([lang, list]) => `"${lang}":[\n${rows(list)}\n]`).join(',\n')}\n}}\n`;

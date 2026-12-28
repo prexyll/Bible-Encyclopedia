@@ -101,7 +101,8 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
   11 activities (`ministry/games.js`): Trivia, True or False, Who Am I?, Detective, Complete the Verse, Scramble,
   Disappearing Verse, Matching, 66 Books, Timeline, Sword Drill (not for ages 3–6). Three levels, optional timers, one
   player or two teams. New writing in `content-review/children-youth/bank.json` (draft).
-- Pictures: SVG or WebP can be added later through `art.json` (GRAPHICS.md section 4); none yet. Codex's samples are
+- Pictures (owner, 2026-12-28): assets and layered scene compositions live only in the SQLite master; a static
+  compositor (`tools/fot_art.py`) and a separate optional picture download are built (GRAPHICS.md). None yet. Codex's samples are
   on `codex/ministry-graphics-style-review`, not merged.
 - Before release: owner's doctrinal review, native-speaker translation review, SQLite check on the owner's master,
   `node tests/run.mjs lowend` and `stress`.
