@@ -1,7 +1,7 @@
 subject,lesson,english_title,reading,approved_scene,draft_scene
-F01,LE-F01,The Bible Is God’s Word,2 Timothy 3:15-16,,
-F01,BA-F01,The Bible Is God’s Word,2 Timothy 3:14-17,,
-F01,RT-F01,The Bible Is God’s Word,2 Timothy 3:14-17; 2 Peter 1:19-21,,
+F01,LE-F01,The Bible Is God’s Word,2 Timothy 3:15-16,,SCN-F01-LE-01
+F01,BA-F01,The Bible Is God’s Word,2 Timothy 3:14-17,,SCN-F01-BA-01
+F01,RT-F01,The Bible Is God’s Word,2 Timothy 3:14-17; 2 Peter 1:19-21,,SCN-F01-RT-01
 F02,LE-F02,"One God: Father, Son and Holy Ghost",Matthew 3:16-17,,
 F02,BA-F02,"One God: Father, Son and Holy Ghost",Matthew 3:13-17; John 14:16-17,,
 F02,RT-F02,"One God: Father, Son and Holy Ghost",John 14:16-26,,
@@ -77,9 +77,9 @@ T10,RT-T10,Joseph Forgives,Genesis 45:1-15; Genesis 50:15-21,,
 T11,LE-T11,A Baby in a Basket,Exodus 2:1-10,,
 T11,BA-T11,A Baby in a Basket,Exodus 2:1-10,,
 T11,RT-T11,A Baby in a Basket,Exodus 2:1-10,,
-T12,LE-T12,God Calls Moses,Exodus 3:1-12,,
-T12,BA-T12,God Calls Moses,Exodus 3:1-15,,
-T12,RT-T12,God Calls Moses,Exodus 3:1-15; Exodus 4:10-17,,
+T12,LE-T12,God Calls Moses,Exodus 3:1-12,,SCN-T12-LE-01
+T12,BA-T12,God Calls Moses,Exodus 3:1-15,,SCN-T12-BA-01
+T12,RT-T12,God Calls Moses,Exodus 3:1-15; Exodus 4:10-17,,SCN-T12-RT-01
 T13,LE-T13,The First Passover,Exodus 12:3-13,,
 T13,BA-T13,The First Passover,Exodus 12:1-14,,
 T13,RT-T13,The First Passover,Exodus 12:1-30,,

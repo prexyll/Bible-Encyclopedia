@@ -38,6 +38,9 @@ commit = subprocess.check_output([*git, 'rev-parse', ref]).decode().strip()
 course = json.loads(subprocess.check_output([*git, 'show', f'{commit}:content-review/children-youth/course.json']))
 approved = {'LE-F08': 'SCN-F08-LE-01', 'RT-F10': 'SCN-F10-RT-01', 'BA-F12': 'SCN-F12-BA-01'}
 drafts = {'BA-F12': 'SCN-F12-BA-02', 'LE-F12': 'SCN-F12-LE-02', 'RT-F10': 'SCN-F10-RT-03'}
+for subject in ('F01', 'T12'):
+    for age in ('LE', 'BA', 'RT'):
+        drafts[f'{age}-{subject}'] = f'SCN-{subject}-{age}-01'
 rows = []
 for subject in course['lessons']:
     for age, reading in subject['reading'].items():
