@@ -136,9 +136,10 @@ try {
       assert.equal(boxes, first, `${label}: the header on ${menu} differs from the header on home`);
     }
     assert.equal(await page.locator('#sub, #subtoggle').count(), 0);
-    // The Timeline toolbar with its new button: all of it can be seen and pressed.
+    // The Timeline toolbar with its new button: every one of its buttons can be seen and pressed. The "All time"
+    // breadcrumb beside them is squeezed out on small sideways phones, as before v244; Reset does the same.
     await press('#nav a[data-to="time"]'); await at('#/time'); await page.locator('#chart .arc').first().waitFor({state: 'attached'});
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.tlbar :is(a, button)')].filter(e => e.getClientRects().length && !e.closest('[hidden]')).filter(e => {
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.tlbar .tools :is(a, button)')].filter(e => e.getClientRects().length && !e.closest('[hidden]')).filter(e => {
       const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return r.right > innerWidth + 1 || r.left < -1 || !e.contains(hit);
     }).map(e => e.id || e.textContent)), [], label + ': toolbar buttons that are cut off or covered');
@@ -155,6 +156,18 @@ try {
       await choice.scrollIntoViewIfNeeded(); await (touch ? choice.tap() : choice.click());
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme, label);
       if (await page.locator('#theme-menu').isHidden()) await press('#theme-toggle');
+    }
+    // Teach entries and Study group headings each have a picture: one size, the theme's gold.
+    const icons = s => page.evaluate(q => [...document.querySelectorAll(q)].map(e => { const c = getComputedStyle(e, '::before'), gold = document.createElement('i'); gold.style.color = 'var(--gold)'; document.body.append(gold); const want = getComputedStyle(gold).color; gold.remove(); return `${c.width} ${c.height} ${c.maskImage.startsWith('url(')} ${c.backgroundColor === want}`; }), s);
+    for (const theme of ['olive', 'navy', 'burgundy', 'white', 'classic']) {
+      await page.evaluate(n => { document.documentElement.dataset.theme = n; }, theme);
+      for (const [menu, selector, count] of [['teach', '#view .section-link', 3], ['study', '.study-groups h2', 5]]) {
+        await press(`#nav a[data-to="${menu}"]`); await at('#/' + menu); await page.locator(selector).first().waitFor();
+        const seen = await icons(selector);
+        assert.equal(seen.length, count); assert.deepEqual([...new Set(seen)], [seen[0]], `${label} ${theme} ${menu}`);
+        assert.match(seen[0], /^(\S+px) \1 true true$/, `${label} ${theme} ${menu}: ${seen[0]}`);
+        await clean(menu + ' ' + theme);
+      }
     }
     await context.close();
     console.log('PASS ' + label);

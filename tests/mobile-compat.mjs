@@ -18,7 +18,7 @@ try{
   // is left out, so the pages are still compared like for like. tests/navigation-browser.mjs checks the header.
   assert.equal(await page.locator('#nav a').first().getAttribute('href'),'#/home');
   assert.equal(await page.locator('#nav a[href="#/home"]').isVisible(),true);
-  const sameHeader=async()=>{for(const p of [old,page])await p.addStyleTag({content:'#top{height:150px!important;flex:none!important;overflow:hidden}.tools a[href="#/prophecy"]{display:none!important}#body{margin-bottom:58px!important}'});await frame(page);};
+  const sameHeader=async()=>{for(const p of [old,page])await p.evaluate(()=>document.querySelector('link[href^="css/menus.css"]')?.remove()),await p.addStyleTag({content:'#top{height:150px!important;flex:none!important;overflow:hidden}.tools a[href="#/prophecy"]{display:none!important}#body{margin-bottom:58px!important}'});await frame(page);};
   await sameHeader();
   assert.equal(await page.locator('#teach-enter').isHidden(),true,'Mobile exposes teaching control');
   assert.equal(await page.locator('#teaching-toolbar,#teaching-reader,#teaching-measure').count(),0,'Mobile initialized teaching UI');

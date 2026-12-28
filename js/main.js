@@ -263,7 +263,7 @@ const afterFirstPage = () => {
   // Install and offline use: status, the download after installing and safe updates (js/offline.js).
   if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // The menu files too: none is then asked for while a new version is taking over.
-  loadLater(['menus']).catch(() => {});
+  loadLater(['menus']).then(() => loadStyle('menus'), () => {});
   // Optional content must never block the update check.
   loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
 };

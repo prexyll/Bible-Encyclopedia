@@ -13,7 +13,7 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  vm.runInContext(fn,ctx);
  const el={};
  ctx.viewStudy(el,[]);
- assert.match(el.innerHTML,/<nav class="section-grid" aria-label="Study">/);
+ assert.match(el.innerHTML,/<nav class="section-grid study-groups" aria-label="Study">/);
  for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
  assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,25); // v243: five groups; New Believers, Study Notes, Two lines, Baptist trail and Calendar listed; 52-week reading moved to the Bible menu
  assert.deepEqual([...el.innerHTML.matchAll(/<h2>([^<]+)<\/h2>/g)].map(x=>x[1]),['Start Here','Lessons and Doctrine','History','Calendar and Time','Look Up']);

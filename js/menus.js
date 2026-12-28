@@ -1,6 +1,4 @@
-// In the pages list "Bible story" has its full name; the Timeline's own button keeps the short word.
-const STORY_NAME = { tl: 'Kuwento sa Biblia', ceb: 'Sugilanon sa Biblia' };
-// The Teach and More pages, and the button listing the other Bible and Timeline pages. Loaded after the first page.
+// The Teach and More pages. Loaded after the first page.
 // The three tools for a church service and for sharing the Gospel.
 function viewTeach(el) {
   el.innerHTML = `<div class="page"><h1>${t('teach')}</h1><nav class="section-grid" aria-label="${t('teach')}">${LessonView.linkPanel('For teachers and preachers', [

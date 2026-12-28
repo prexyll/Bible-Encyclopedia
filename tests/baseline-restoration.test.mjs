@@ -67,6 +67,8 @@ test('prophecy, all content, artwork and other application modules exactly match
       let code=source.replace(/var\(--pr-(\w+)\)/g,(_,name)=>original[name]);
       // Owner request 2026-12-22: a handled tap must not also click the panel that opens under the finger. Remove only these exact lines.
       for(const [added,before] of [[', tapped = false;\n',';\n'],["    tapped = e.pointerType === 'touch';\n",''],["  // The tap is done. Without this the browser also sends a click, and it lands on the panel that just opened under the finger.\n  stage.addEventListener('touchend', e => { if (tapped && e.cancelable) e.preventDefault(); tapped = false; });\n",'']]){assert.equal(code.split(added).length,2,added);code=code.replace(added,()=>before);}
+      // Owner request 2026-12-28: Prophecy sits beside Bible story in the Timeline toolbar. Remove only that button.
+      code=code.replace('<a class="btn" href="#/prophecy">${t(\'prophecy\')}</a>','');
       return code;
     }
     if(f!=='js/prophecy.js')return source;

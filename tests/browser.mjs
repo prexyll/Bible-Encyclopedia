@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED);
+const sameAs=async p=>{await p.evaluate(()=>document.querySelector('link[href^="css/menus.css"]')?.remove());await p.addStyleTag({content:SAME_HEADER});};
 const SAME_HEADER='#top{height:150px!important;flex:none!important;overflow:hidden}.tools a[href="#/prophecy"]{display:none!important}';
 const browser=await chromium.launch(launchOptions),errors=[],failed=[],report=[];
 const server=await serve(root);
@@ -35,7 +36,7 @@ try{
     assert.equal(await page.locator('html').getAttribute('data-theme'),'classic');
     // v243 (owner request 2026-12-27): the header has new menus. Both get one header height and the section page
     // button is left out, so the Timeline is still compared like for like. tests/navigation-browser.mjs checks the header.
-    for(const p of [old,page])await p.addStyleTag({content:SAME_HEADER});
+    for(const p of [old,page])await sameAs(p);
     await full(old);await full(page);
     const approved=await snapshot(old);
     assert.equal(approved.arcs.length,50);
@@ -48,7 +49,7 @@ try{
       assert.deepEqual(await snapshot(page),approved,name+' '+theme+' changed chart geometry');
       await shot(page,name+'-'+theme);
     }
-    await page.reload();await page.locator('#chart .arc').first().waitFor();await page.addStyleTag({content:SAME_HEADER});
+    await page.reload();await page.locator('#chart .arc').first().waitFor();await sameAs(page);
     assert.equal(await page.locator('html').getAttribute('data-theme'),'white');
     await full(page);
     // Exercise the same zoom, pan and true-year actions in both versions.

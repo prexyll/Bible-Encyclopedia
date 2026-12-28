@@ -55,7 +55,7 @@ function viewStudy(el, [tab = '', id, at, sub]) {
       ['Calendar and Time', [{href:'#/calendar',label:'Calendar and feasts',description:'Today’s Jewish date, feasts and date changer'}, {href:'#/calendar-lessons',label:'Calendar History and Systems',description:'19 lessons'}, ['bc-ad','9 lessons'], {href:'#/calendar-tools',label:'Biblical Timekeeping Calculators',description:'Dates, time periods, feasts and Daniel’s 70 Weeks'}, {href:'#/calendar-tools/hours',label:'Jewish Hours and Watches Converter',description:'Hours of the day and watches of the night'}]],
       ['Look Up', [['term','Biblical terms and meanings'], ['name','Biblical people and locations'], ['word','Search the original-language dictionaries'], {href:'#/map',label:'Bible map',description:'Places and journeys of the Bible'}]]
     ];
-    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(x=>x.href ? x : {href:'#/study/'+x[0],label:STUDY.find(([id])=>id===x[0])[1],description:x[1]}))).join('')}</nav></div>`;
+    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid study-groups" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(x=>x.href ? x : {href:'#/study/'+x[0],label:STUDY.find(([id])=>id===x[0])[1],description:x[1]}))).join('')}</nav></div>`;
     return;
   }
   // Keep the legacy Study route working while displaying the complete dictionary.
