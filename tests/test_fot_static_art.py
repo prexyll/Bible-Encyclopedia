@@ -39,7 +39,7 @@ class StaticArt(unittest.TestCase):
     def test_pipeline_generates_scene_and_catalog_from_sqlite_only(self):
         self.apply();out=children.render(self.db)
         self.assertIn('ministry/art/data/library.js',out)
-        self.assertIn('ministry/art/data/SCN-F10-RT-01.js',out)
+        self.assertIn('ministry/art/data/SCN-F10-RT-03.js',out)
         self.assertNotIn(b'explain-openhand',out['ministry/data/course.js'])
         self.assertEqual(out,children.render(self.db))
         for path,raw in art.render(self.db).items():self.assertEqual(raw,(ROOT/path).read_bytes())
@@ -49,14 +49,14 @@ class StaticArt(unittest.TestCase):
         canonical=art.source_registry(self.db)
         self.assertEqual(set(canonical), {'assets','scenes'})
         self.assertEqual(canonical['assets']['POS-PHILIP-EXPLAIN-OPENHAND']['of'],'CHR-PHILIP')
-        self.assertEqual(canonical['scenes']['SCN-F10-RT-01']['layers'][1]['asset'],'POS-PHILIP-EXPLAIN-OPENHAND')
+        self.assertEqual(canonical['scenes']['SCN-F10-RT-03']['layers'][1]['asset'],'POS-PHILIP-EXPLAIN-OPENHAND')
         attachment=registry['CHR-ETHIOPIAN']['poses']['read-scroll']['attachments']['held-scroll']
         self.assertIn(attachment['objectId'],registry);self.assertTrue(attachment['baked'])
-        self.assertEqual(registry['SCN-F10-RT-01']['composition']['layers'][1]['pose'],'explain-openhand')
+        self.assertEqual(registry['SCN-F10-RT-03']['composition']['layers'][1]['pose'],'explain-openhand')
 
     def test_invalid_pose_and_duplicate_order_fail_export(self):
         self.apply();registry=art.source_registry(self.db)
-        registry['scenes']['SCN-F10-RT-01']['layers'][1]['asset']='POS-MISSING'
+        registry['scenes']['SCN-F10-RT-03']['layers'][1]['asset']='POS-MISSING'
         self.db.execute("UPDATE children_course SET payload=json_set(payload,'$.art',json(?))",(json.dumps(registry),))
         with self.assertRaisesRegex(ValueError,'unknown asset'):art.render(self.db)
 
@@ -64,6 +64,6 @@ class StaticArt(unittest.TestCase):
         self.apply()
         with tempfile.TemporaryDirectory() as folder:
             art.copy_art(self.db,ROOT,folder);art.verify_art(self.db,folder)
-            self.assertEqual(len(list((Path(folder)/'ministry/art').rglob('*.webp'))),10)  # F10's 4 parts in 2 sizes, F08 and F12
+            self.assertEqual(len(list((Path(folder)/'ministry/art').rglob('*.webp'))),11)  # the layered F10's 4 parts in 2 sizes; F08, F10 and F12 pictures
             path=next(iter(art.file_records(self.db)));(Path(folder)/path).write_bytes(b'broken')
             with self.assertRaisesRegex(ValueError,'differs from SQLite'):art.verify_art(self.db,folder)

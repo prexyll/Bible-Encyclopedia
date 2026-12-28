@@ -8,9 +8,10 @@ Codex stopped at the owner's request; Claude continues on `claude/ministry-graph
 
 - One art map (SQLite) and one compositor for the app (`tools/fot_art.py` → `ministry/data/art.js`). The merge had left
   approved pictures out of `art.js`; fixed, with a test. The build now applies the whole v50 step.
-- F08, F10 and F12 are drafts in the art map; the app shows none until the owner approves each (GRAPHICS.md, "State").
-- Waiting on the owner: approval of the three pictures; F10's size (315,688 bytes layered, against the 100 KB target)
-  or Codex's flat F10 (81,640 bytes); a size limit for the larger projector copies.
+- Approved by the owner (2026-12-28): the F08, F10 and F12 pictures, F10 as the single painted picture. The app shows
+  them above their lessons; "Save pictures" downloads them (about 0.2 MB). Codex's layered F10 stays a draft
+  (`SCN-F10-RT-03`). Still open: native-speaker check of the Tagalog and Cebuano descriptions; a size limit for the
+  projector copies; the next pictures (Codex's plan: `graphics-review/FOUNDATIONS-COVERAGE.md`).
 - Browser tests did not run in Claude's cloud computer (no browser there); run them on Windows.
 
 # Current graphics review — reusable static SQLite architecture

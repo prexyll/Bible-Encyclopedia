@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const {plan}=createRequire(import.meta.url)('../ministry/art/static-compositor.js');
 const script=f=>fs.readFileSync(new URL('../ministry/art/data/'+f,import.meta.url),'utf8');
-const exported=JSON.parse(vm.runInNewContext(script('library.js')+script('SCN-F10-RT-01.js')+';JSON.stringify(FOT_STATIC_ART_DATA)'));
-const source=exported.scenes['SCN-F10-RT-01'],library=exported.catalog;
+const exported=JSON.parse(vm.runInNewContext(script('library.js')+script('SCN-F10-RT-03.js')+';JSON.stringify(FOT_STATIC_ART_DATA)'));
+const source=exported.scenes['SCN-F10-RT-03'],library=exported.catalog;
 const baseURL='https://example.test/ministry/art/';
 const copy=o=>structuredClone(o);
 test('static art resolves stable back-to-front layers and real profile dimensions',()=>{

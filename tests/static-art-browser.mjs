@@ -39,15 +39,15 @@ try{
  // Dispose during loading must settle and never remove a later scene.
  const lifecycle=await page.evaluate(async()=>{
   const host=document.createElement('div');document.body.append(host);const data=FOT_STATIC_ART_DATA;
-  const first=FOTStaticArt.mount(host,data.scenes['SCN-F10-RT-01'],data.catalog,{baseURL});
-  const second=FOTStaticArt.mount(host,data.scenes['SCN-F10-RT-01'],data.catalog,{baseURL});first.dispose();
+  const first=FOTStaticArt.mount(host,data.scenes['SCN-F10-RT-03'],data.catalog,{baseURL});
+  const second=FOTStaticArt.mount(host,data.scenes['SCN-F10-RT-03'],data.catalog,{baseURL});first.dispose();
   const ok=await second.ready,kept=host.contains(second.element);second.dispose();host.remove();return {ok,kept,first:await first.ready};
  });assert.deepEqual(lifecycle,{ok:true,kept:true,first:false});
  // A missing local image produces a usable fallback, not an unhandled error.
  const fallback=await page.evaluate(async()=>{
   const host=document.createElement('div');document.body.append(host);const c=JSON.parse(JSON.stringify(FOT_STATIC_ART_DATA.catalog));
   c.assets['CHR-PHILIP'].poses['explain-openhand'].profiles.lesson.src='characters/missing.webp';
-  const h=FOTStaticArt.mount(host,FOT_STATIC_ART_DATA.scenes['SCN-F10-RT-01'],c,{baseURL,fallbackText:'Picture unavailable; continue the lesson.'});
+  const h=FOTStaticArt.mount(host,FOT_STATIC_ART_DATA.scenes['SCN-F10-RT-03'],c,{baseURL,fallbackText:'Picture unavailable; continue the lesson.'});
   const ready=await h.ready,text=host.textContent;h.dispose();host.remove();return{ready,text};
  });assert.equal(fallback.ready,false);assert.match(fallback.text,/continue the lesson/);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
