@@ -74,9 +74,9 @@ T09,RT-T09,Jacob and Esau,Genesis 25:27-34; Genesis 28:10-22,,
 T10,LE-T10,Joseph Forgives,Genesis 45:4-8,,
 T10,BA-T10,Joseph Forgives,Genesis 45:1-15; Genesis 50:19-21,,
 T10,RT-T10,Joseph Forgives,Genesis 45:1-15; Genesis 50:15-21,,
-T11,LE-T11,A Baby in a Basket,Exodus 2:1-10,,
-T11,BA-T11,A Baby in a Basket,Exodus 2:1-10,,
-T11,RT-T11,A Baby in a Basket,Exodus 2:1-10,,
+T11,LE-T11,A Baby in a Basket,Exodus 2:1-10,,SCN-T11-LE-01
+T11,BA-T11,A Baby in a Basket,Exodus 2:1-10,,SCN-T11-BA-01
+T11,RT-T11,A Baby in a Basket,Exodus 2:1-10,,SCN-T11-RT-01
 T12,LE-T12,God Calls Moses,Exodus 3:1-12,,SCN-T12-LE-01
 T12,BA-T12,God Calls Moses,Exodus 3:1-15,,SCN-T12-BA-01
 T12,RT-T12,God Calls Moses,Exodus 3:1-15; Exodus 4:10-17,,SCN-T12-RT-01

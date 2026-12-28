@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="608" viewBox="0 0 960 608">
+  <defs>
+    <linearGradient id="outer" x1="0" y1="0" x2=".25" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d1a474"/><stop offset=".45" stop-color="#a57447"/><stop offset="1" stop-color="#61422e"/></linearGradient>
+    <linearGradient id="linen" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0cc"/><stop offset=".6" stop-color="#dbbf8f"/><stop offset="1" stop-color="#a48359"/></linearGradient>
+    <radialGradient id="skin" cx=".35" cy=".28" r=".83"><stop stop-color="#d59c6f"/><stop offset=".7" stop-color="#ac704d"/><stop offset="1" stop-color="#79503a"/></radialGradient>
+    <pattern id="woven" width="30" height="14" patternUnits="userSpaceOnUse"><path d="M0 3q13-5 30 0M0 10q13-5 30 0" fill="none" stroke="#d6aa70" stroke-width="1.8"/><path d="m4 0 1 14m15-14 1 14" fill="none" stroke="#593c27" stroke-width="1.5" opacity=".73"/></pattern>
+    <clipPath id="hull"><path d="M96 273q101-58 355-69 258-11 416 58l-41 119q-49 96-195 128-148 34-313 0-131-25-179-110z"/></clipPath>
+  </defs>
+  <ellipse cx="491" cy="337" rx="401" ry="143" fill="#553a2a"/>
+  <ellipse cx="488" cy="321" rx="372" ry="123" fill="#8b6243" stroke="#4e3628" stroke-width="7"/>
+  <path d="M159 333q55-65 139-69 44-46 133-43 47-8 98 15 126 8 226 53 38 16 61 59-83 64-362 69-217 4-295-84z" fill="url(#linen)" stroke="#987a54" stroke-width="4"/>
+  <path d="M347 309q-40-111-115-108-62 16-63 72 8 50 60 72 70 29 118-36z" fill="#b69c6e"/>
+  <path d="M324 296q-16-78-72-79-54 3-60 48 1 49 54 64 54 16 78-33z" fill="url(#skin)" stroke="#80543b" stroke-width="3"/>
+  <path d="M194 267q0-50 47-56 50-4 74 38-29-19-52-7-41-9-69 25z" fill="#513a2c"/>
+  <path d="M204 245q15-18 42-22m-28 19 19-10m10 0q19-4 37 4" fill="none" stroke="#76533b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M263 269q10 6 19 0m-48 4q8 5 17 0m10 2q-5 12 2 12m1 15q8 4 16-2" fill="none" stroke="#633d2f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M316 274q48-57 125-58 42 1 91 23-51 9-82 35 148-11 259 41 58 29 89 58-186 77-387 39-87-24-147-70 45-6 52-68z" fill="url(#linen)" stroke="#a78c61" stroke-width="4"/>
+  <path d="M338 289q67 57 187 86m-133-90q77 30 185 48m67-7q67 20 113 56m-415-39q44 36 123 55" fill="none" stroke="#9a7a50" stroke-width="3" opacity=".65"/>
+  <path d="M361 289q72 44 150 63m-94-74q51 11 92 15m136 44q61 18 100 46" fill="none" stroke="#fff2cf" stroke-width="4" opacity=".69"/>
+  <path d="M96 273q68 106 327 117 257 13 444-128l-41 119q-49 96-195 128-148 34-313 0-131-25-179-110z" fill="url(#outer)" stroke="#5f422d" stroke-width="4"/>
+  <g clip-path="url(#hull)">
+    <path d="M96 300q80 95 309 108 291 13 474-123v240H96z" fill="url(#woven)" opacity=".78"/>
+    <path d="M115 335q244 197 729 4m-712 46q247 164 700-1m-674 39q259 133 638 3m-595 41q233 97 530 3m-448 38q184 52 385-7" fill="none" stroke="#513721" stroke-width="4" opacity=".52"/>
+    <path d="M118 342q244 197 729 4m-712 46q247 164 700-1m-674 39q259 133 638 3m-595 41q233 97 530 3" fill="none" stroke="#e3b77b" stroke-width="3" opacity=".57"/>
+  </g>
+  <path d="M96 273q68 106 327 117 257 13 444-128" fill="none" stroke="#785038" stroke-width="21" stroke-linecap="round"/>
+  <path d="M96 271q76 107 327 111 263 8 444-123" fill="none" stroke="#d2a574" stroke-width="10" stroke-linecap="round"/>
+  <path d="M111 289q70 75 209 92 280 52 532-107" fill="none" stroke="#ecbe83" stroke-width="2.5" stroke-dasharray="3 8" opacity=".8"/>
+</svg>
