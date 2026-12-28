@@ -110,7 +110,7 @@ def lessons():
     """{(lesson, age, language): parsed lesson} for every written file."""
     out = {}
     for path in sorted(SOURCES.glob('*.txt')):
-        match = re.fullmatch(r'(LE|BA|RT)-([FT]\d\d)\.(en|tl|ceb)\.txt', path.name)
+        match = re.fullmatch(r'(LE|BA|RT)-([FTJ]\d\d)\.(en|tl|ceb)\.txt', path.name)
         require(match, f'Unexpected file name: {path.name}')
         out[match[2], match[1], match[3]] = parse(path)
     return out

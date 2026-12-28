@@ -94,6 +94,12 @@ On the review branch `claude/cool-curie-kzy8jy`, **not merged or published**:
 
 - Level 2 (Old Testament): all of T01–T41 written in English for three ages (123 lessons, draft; T06–T10 direction
   approved with corrections, applied; T11–T41 not reviewed). No Tagalog or Cebuano yet: the app shows English.
+- **Owner, 2026-12-28:** write the whole curriculum in English first; translate only reviewed content. Lengths
+  (flexible): ages 3–6 300–450 words, 7–12 600–900, 13–18 900–1,400, with no filler. Youth lessons carry context,
+  doctrine, right division, cross-references, application and hard questions. Young children get short whole verses.
+- **Enrichment pass owed before translation:** T06–T41 are shorter than this (about 280, 490 and 520 words), and
+  T01–T05 too for ages 7–18.
+- Level 3 (Jesus and His Church): being written, J01–J36. Graphics production is paused.
 - Curriculum: `docs/children-youth-ministry/PROPOSAL.md`. The owner approved the three English samples (2026-12-28).
 - Level 1: Foundations is written: F01–F15 for three ages, English with Tagalog and Cebuano drafts (135 files in
   `content-review/children-youth/`, schema v49). **All are marked `draft`**; do not publish unapproved drafts.
