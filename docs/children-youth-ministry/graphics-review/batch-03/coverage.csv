@@ -158,9 +158,9 @@ T37,RT-T37,Nehemiah Builds the Wall Again,Nehemiah 4:6-23; Nehemiah 8:1-8,,
 T38,LE-T38,Job Trusts God,Job 1:1-22; Job 42:10-17,,
 T38,BA-T38,Job Trusts God,Job 1:1-22; Job 42:10-17,,
 T38,RT-T38,Job Trusts God,Job 1:1-22; Job 42:10-17,,
-T39,LE-T39,The LORD Is My Shepherd,Psalm 23:1-6,,
-T39,BA-T39,The LORD Is My Shepherd,Psalm 23:1-6,,
-T39,RT-T39,The LORD Is My Shepherd,Psalm 23:1-6,,
+T39,LE-T39,The LORD Is My Shepherd,Psalm 23:1-6,,SCN-T39-LE-01
+T39,BA-T39,The LORD Is My Shepherd,Psalm 23:1-6,,SCN-T39-BA-01
+T39,RT-T39,The LORD Is My Shepherd,Psalm 23:1-6,,SCN-T39-RT-01
 T40,LE-T40,Promises of the Coming Saviour,Isaiah 7:14; Isaiah 9:6-7; Micah 5:2,,
 T40,BA-T40,Promises of the Coming Saviour,Isaiah 7:14; Isaiah 9:6-7; Micah 5:2,,
 T40,RT-T40,Promises of the Coming Saviour,Isaiah 7:14; Isaiah 9:6-7; Micah 5:2,,
@@ -209,9 +209,9 @@ J13,RT-J13,Jesus Feeds the Multitude,John 6:1-71,,
 J14,LE-J14,Who Was a Neighbour?,Luke 10:25-37,,
 J14,BA-J14,Who Was a Neighbour?,Luke 10:25-37,,
 J14,RT-J14,Who Was a Neighbour?,Luke 10:25-37,,
-J15,LE-J15,The Lost Sheep,Luke 15:1-7,,
-J15,BA-J15,The Lost Sheep,Luke 15:1-7,,
-J15,RT-J15,The Lost Sheep,Luke 15:1-10,,
+J15,LE-J15,The Lost Sheep,Luke 15:1-7,,SCN-J15-LE-01
+J15,BA-J15,The Lost Sheep,Luke 15:1-7,,SCN-J15-BA-01
+J15,RT-J15,The Lost Sheep,Luke 15:1-10,,SCN-J15-RT-01
 J16,LE-J16,The Son Who Came Home,Luke 15:11-24,,
 J16,BA-J16,The Son Who Came Home,Luke 15:11-24,,
 J16,RT-J16,The Son Who Came Home,Luke 15:11-32,,
