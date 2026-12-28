@@ -1,0 +1,70 @@
+# Proposed visual standards — Foundation of Truth Children & Youth Ministry
+
+Status: sample direction for owner approval, not an approved replacement for GRAPHICS.md. Read that guide and AGENTS.md first. The current owner request permits samples alongside Claude's text work. No mass production, merge or publication is authorized.
+
+## Art direction
+
+Warm, clear biblical storytelling. Use one coherent style across ages, with fewer supporting details in LE scenes and more context in BA/RT compositions. Avoid baby proportions, exaggerated comedy, glossy 3D rendering and visual spectacle. The concept sheet has more natural anatomy and richer environments; the SVG samples deliberately test a simpler vector treatment. The owner must choose the detail level before it becomes the production standard. Do not describe the two as identical styles.
+
+- Ink `#382F29`; linen `#FFF8E9`; olive `#687449`; ochre `#D4A356`; clay `#B66C4B`; water `#6597A5`.
+- Secondary sand `#EBD8B6`, stone `#DCC4A0`, wood `#79563E`. Skin varies naturally by character, never by moral status.
+- Outlines: rounded joins/caps, 4 units at a 960 × 600 scene canvas. Facial detail: 2.5–4 units in the 280 × 540 character master. Enlarge character line weight with the character; avoid hairline strokes.
+- Broad flat fills, one restrained shadow shape where needed. No raster texture, filters, blur, gradients or decorative particles in production SVG.
+- Faces: visible brows, small eyes, recognizable nose and mouth; calm, engaged expressions. Adults about 6.5 heads tall; children about 4.5–5.5, adjusted by age. Never stretch a character to fit a slot.
+- Allow 8% clear space around scene focal subjects. Keep meaningful objects distinct at 320 px scene width. Use body posture and outline as well as color to convey meaning.
+
+## People and biblical accuracy
+
+Jesus: adult Jewish man with brown skin, short dark hair above the collar, visible ears, short beard, simple undyed tunic, olive mantle and plain leather sandals. No halo, sacred-heart motif, rosary, ornate vestments, devotional aura or Catholic-style imagery. Do not use light rays as a substitute halo. His exact appearance is unknown; every depiction is an illustrative interpretation. The appearance in this proposal requires owner approval before reuse.
+
+God the Father is never depicted as a man, face, hand in the sky or human silhouette. Do not represent the Trinity using three people or an analogy that divides God into parts. Do not make the Holy Ghost a generic glowing person, flame mascot or dove in every lesson. A dove belongs only in a passage that describes that appearance, and needs contextual review.
+
+Philip: brown skin, short dark hair and beard, cream tunic, clay mantle. Ethiopian officer: darker brown skin, short tightly curled hair, clean-shaven in this proposed design, cream tunic and blue mantle. Neither hairstyle nor clothing is specified by Acts 8; mark it as imagined detail. Both are adults of equal dignity. No invented crown, uniform or national costume. Clothing is modest and biblical-period in biblical scenes. Modern Jo/Mara illustrations must be clearly separate from Bible events.
+
+Use the character master for face, skin, silhouette and garment colors. Make new poses from that identity; no unrelated generation per scene. The first masters share a construction template to demonstrate proportions; production poses must vary naturally and avoid duplicated-looking faces. Never reuse Jesus' identity to represent another person.
+
+No gore, terrifying demons or distressed children for decoration. Cross/death lessons need truthful, gentle imagery, reviewed separately for LE. Empty crosses and an empty tomb are event illustrations, not lucky objects. Do not add an apple-red fruit to Eden. No literal picture can explain salvation, assurance or the Godhead completely; artwork supports the approved lesson.
+
+## Environments and objects
+
+Use simple plausible stone/mudbrick buildings, flat roofs, clay vessels, woven textiles and natural roads. No modern bindings in Bible-period scenes: the open codex is a present-day teaching object; use the scroll for Acts 8. Avoid recognizable modern churches, steeples and ecclesiastical furniture for the early church.
+
+`BG-DESERT-WATER` and `BG-VILLAGE-COURTYARD` are generic imagined settings, not archaeological reconstructions or precise maps. Reuse them for compatible contexts only. A river does not prove an exact baptism site. OT scenes require setting review before reusing NT locations.
+
+The gift scene is a modern classroom analogy for LE-F08, not a Bible event or God's physical hands. F10 depicts Philip and the officer at the water before baptism (Acts 8:35–38 context); a later immersion scene needs its own existing or newly registered ID and must preserve faith-before-baptism. The sample alone does not teach all four baptism requirements.
+
+## Files and identity
+
+The authoritative registry remains `content-review/children-youth/art.json`. This review deliberately does not modify it while Claude owns the content and export system. Existing IDs retained here: `CHR-JESUS`, `CHR-PHILIP`, `CHR-ETHIOPIAN`, `SCN-F08-LE-01`, `SCN-F10-RT-01`. No renumbering or reuse.
+
+Files follow GRAPHICS.md: `ministry/art/characters/CHR-*.svg`, `backgrounds/BG-*.svg`, `shared/<name>.svg`, `scenes/SCN-*.svg`. Background names and shared slugs in `sample-catalog.json` are proposed identifiers pending registration. No invented lesson scene IDs are assigned by the coverage plan. Revisions retain identity; materially different teaching scenes get a new registered scene ID.
+
+Every SVG is standalone with a viewBox and no script, event handler, external resource, embedded bitmap, font or visible text. Each character has a 280 × 540 master, each scene/background/object a 960 × 600 canvas. Compose masters by copying vector groups into the scene at build time, never external SVG `<use>` or runtime fetch. `build-samples.py` is a reproducible review authoring helper, not an application engine or required runtime tool.
+
+`sample-catalog.json` records paths relative to `ministry/art/`, uncompressed byte sizes, status and draft alt text. It is a review artifact, not a second runtime registry. After owner approval, coordinate a single authoritative registry update and generated export through Claude's pipeline; do not edit lesson files to name images. Until then, no approved lesson is represented as illustrated in the app.
+
+## Languages, access and display
+
+One image per ID for English, Tagalog and Cebuano; never language-specific raster variants or words baked into a picture. Captions, passage references, imagined-detail notices and alt text belong in data/UI. Provide concise descriptions of visible content, not doctrinal assertions. Tagalog and Cebuano alt text in this review is a machine draft requiring native-speaker and owner review. A runtime `<img>` must receive localized alt text from the registry; masters themselves contain no locale-specific descriptions.
+
+Keep the linen plate behind scene artwork in all five themes; do not recolor faces or key garments to match a theme. Standalone characters and objects are transparent and need this plate in the host. Check Classic Dark, Olive & Parchment, Navy & Antique Gold, Burgundy & Ivory and Clean White against the actual app theme values before integration. Check mobile portrait/landscape, desktop, a 1920 × 1080 projection simulation, grayscale A4 and eventually a physical classroom projector and printout. Do not promise visibility on every projector from a desktop screenshot.
+
+## Loading, offline and budgets
+
+- Preserve the 340 KB startup ceiling. No artwork references in index.html, CORE, the standard offline list or automatic startup work. This branch adds none.
+- The 30 KB per SVG and 100 KB artwork per open lesson budgets from GRAPHICS.md remain provisional ceilings; measure raw transfer bytes and aggregate every image requested by a lesson. Do not hide size in base64, gzip-only claims or a larger budget.
+- Approved integration loads a separate image only when its lesson/activity asks for its ID. Optional offline ministry packs must explicitly include approved artwork and revision/hash information. Never silently include the sample concept PNG in an offline pack.
+- Every SVG must open locally through `file://` without network access. Optional-pack download, quota recovery, update safety and deletion are Claude's system responsibility; this sample does not claim those workflows have been tested.
+- Static artwork first. No animations in this approval batch. Future animation must teach an identifiable action, provide an identical usable still, respect reduced motion, stop on page exit and use no autonomous decorative loop. Proposed action duration 600–1200 ms, one play with explicit replay; validate on low-end devices before approval.
+
+## Reproduction instructions for Claude
+
+1. Read the approved version of this guide, GRAPHICS.md, current curriculum and the exact lesson/passage. Do not infer that this proposal is approved.
+2. Look up existing IDs and reusable masters; reserve only missing identifiers in the authoritative registry through the agreed workflow.
+3. Compose one clear teaching moment. Copy exact character identity colors, face structure and clothing; adjust the pose rather than inventing a new identity. Use the same background only where the setting fits.
+4. Use the generated concept sheet only as art-direction reference. Do not trace it automatically, embed it into an SVG, or treat raster export as editable vector production. Author clean paths/shapes and compare the result visually to approved examples.
+5. Export standalone SVG, check for references/scripts/text, measure bytes, add localized alt drafts and an imagined-detail note outside the picture.
+6. Render locally and inspect at the required sizes, themes and print treatment. Review anatomy, hands, emotion, passage accuracy and reading order manually. Run the project's required checks through `tests/run.mjs`; record failures and unverified checks honestly.
+7. Submit a small review batch. Only after owner approval update the registry/export and optional pack with Claude; never merge or publish without approval.
+
+Suggested generation brief for future concept references: “Original warm editorial biblical storybook illustration; restrained flat earth colors using the approved palette, clear rounded warm-brown contours, believable human anatomy, modest period clothing, one teaching action, quiet background, wordless, no halo or devotional symbols, no divine human Father. Match the approved character master and composition examples.” Add the exact passage, scene purpose and character constraints for each task. Generated output still requires review and vector authoring.

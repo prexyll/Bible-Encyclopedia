@@ -1,0 +1,117 @@
+{
+  "status": "owner-style-review; not runtime art.json",
+  "translationStatus": "tl and ceb drafts; native review required",
+  "newIds": "BG names and shared slugs proposed here; existing character and scene IDs retained",
+  "assets": [
+    {
+      "id": "CHR-JESUS",
+      "path": "characters/CHR-JESUS.svg",
+      "bytes": 2180,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "Jesus in a plain tunic and olive mantle, with short hair and a short beard.",
+        "tl": "Si Jesus na may maikling buhok at balbas, suot ang payak na tunika at balabal na kulay olibo.",
+        "ceb": "Si Jesus nga mubo og buhok ug bungot, nagsul-ob og yano nga tunika ug balabal nga olibo ang kolor."
+      }
+    },
+    {
+      "id": "CHR-PHILIP",
+      "path": "characters/CHR-PHILIP.svg",
+      "bytes": 2142,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "Philip in a plain tunic and clay-colored mantle.",
+        "tl": "Si Felipe na nakasuot ng payak na tunika at balabal na kulay luwad.",
+        "ceb": "Si Felipe nga nagsul-ob og yano nga tunika ug balabal nga kolor yutang kulonon."
+      }
+    },
+    {
+      "id": "CHR-ETHIOPIAN",
+      "path": "characters/CHR-ETHIOPIAN.svg",
+      "bytes": 2449,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "The Ethiopian officer in a plain tunic and blue mantle.",
+        "tl": "Ang pinunong taga-Etiopia na nakasuot ng payak na tunika at asul na balabal.",
+        "ceb": "Ang opisyal nga taga-Etiopia nga nagsul-ob og yano nga tunika ug asul nga balabal."
+      }
+    },
+    {
+      "id": "BG-DESERT-WATER",
+      "path": "backgrounds/BG-DESERT-WATER.svg",
+      "bytes": 1174,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "A desert road beside water, reeds and low hills.",
+        "tl": "Isang daan sa ilang sa tabi ng tubig, mga tambo at mabababang burol.",
+        "ceb": "Usa ka dalan sa kamingawan daplin sa tubig, mga tangbo ug ubos nga mga bungtod."
+      }
+    },
+    {
+      "id": "BG-VILLAGE-COURTYARD",
+      "path": "backgrounds/BG-VILLAGE-COURTYARD.svg",
+      "bytes": 1692,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "A stone house, shaded courtyard, olive tree and clay jar.",
+        "tl": "Isang bahay na bato, malilim na bakuran, punong olibo at bangang luwad.",
+        "ceb": "Usa ka balay nga bato, landong nga nataran, kahoyng olibo ug banga nga kulonon."
+      }
+    },
+    {
+      "id": "bible-open",
+      "path": "shared/bible-open.svg",
+      "bytes": 648,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "An open Bible with blank pages and a ribbon bookmark.",
+        "tl": "Isang bukas na Biblia na walang nakasulat sa mga pahina at may panandang laso.",
+        "ceb": "Usa ka bukas nga Biblia nga walay sulat ang mga panid ug adunay lasong timaan."
+      }
+    },
+    {
+      "id": "scroll-open",
+      "path": "shared/scroll-open.svg",
+      "bytes": 576,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "An unrolled scroll with no writing.",
+        "tl": "Isang nakabukang balumbon na walang nakasulat.",
+        "ceb": "Usa ka gibuklad nga linukot nga walay sulat."
+      }
+    },
+    {
+      "id": "gift-box",
+      "path": "shared/gift-box.svg",
+      "bytes": 783,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "A wrapped gift box with an olive ribbon.",
+        "tl": "Isang nakabalot na regalo na may lasong kulay olibo.",
+        "ceb": "Usa ka giputos nga regalo nga adunay lasong olibo ang kolor."
+      }
+    },
+    {
+      "id": "SCN-F08-LE-01",
+      "path": "scenes/SCN-F08-LE-01.svg",
+      "bytes": 1209,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "Two human hands offering a small wrapped gift.",
+        "tl": "Dalawang kamay ng tao na nag-aabot ng maliit na nakabalot na regalo.",
+        "ceb": "Duha ka kamot sa tawo nga nagtanyag og gamay nga giputos nga regalo."
+      }
+    },
+    {
+      "id": "SCN-F10-RT-01",
+      "path": "scenes/SCN-F10-RT-01.svg",
+      "bytes": 5598,
+      "status": "proposed-sample",
+      "alt": {
+        "en": "Philip and the Ethiopian officer beside water on a desert road, before baptism.",
+        "tl": "Si Felipe at ang pinunong taga-Etiopia sa tabi ng tubig sa daan sa ilang, bago ang bautismo.",
+        "ceb": "Si Felipe ug ang opisyal nga taga-Etiopia daplin sa tubig sa dalan sa kamingawan, sa wala pa ang bautismo."
+      }
+    }
+  ]
+}
