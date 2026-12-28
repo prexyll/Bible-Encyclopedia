@@ -46,18 +46,7 @@ const lessonPoints = (l, quotes) => (l[8] || []).map((p, i) => LessonView.point(
 // Teaching drawings for a lesson, when that group is loaded.
 const drawings = (kind, key) => typeof FOTVisuals === 'undefined' ? '' : FOTVisuals.section(kind, key);
 function viewStudy(el, [tab = '', id, at, sub]) {
-  if (!tab) {
-    const groups = [
-      ['Start Here', [{href:'#/study/lesson/discipleship',label:'New Believers Course',description:'14 steps for new Christians'}, {href:'#/study/lesson/jesus',label:'Jesus’ Life and Ministry',description:'52 lessons in the order of the events'}, ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study']]],
-      ['Lessons and Doctrine', [['lesson','New Believers course, Bible lessons and study notes'], {href:'#/study/lesson/bible-notes',label:'Bible Study Notes',description:'By Bible book and topic'}, ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], {href:'#/prophecy',label:t('prophecy'),description:'Prophecies and their fulfilment'}, {href:'#/dispensations',label:'The 7 dispensations',description:'From Innocence to the Kingdom, with drawings.'}, {href:'#/end',label:'End times chart',description:'All the last-day events on one chart.'}, {href:'#/study/visuals',label:'Bible drawings',description:'78 teaching drawings with Scripture references'}]],
-      ['History', [['story','Historical events and stories'], ['bible-history','14 lessons'], {href:'#/gospel',label:'Gospel Chronology',description:'Matthew · Mark · Luke · John · Acts'}, {href:'#/lines',label:'Two lines of Bible text',description:'Where your Bible came from'}, ['church-history','Historical timeline and events'], {href:'#/trail',label:'The Baptist trail chart',description:'Churches through the centuries'}, ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies']]],
-      // Links to the existing calendar, lessons and calculators; nothing is copied.
-      ['Calendar and Time', [{href:'#/calendar',label:'Calendar and feasts',description:'Today’s Jewish date, feasts and date changer'}, {href:'#/calendar-lessons',label:'Calendar History and Systems',description:'19 lessons'}, ['bc-ad','9 lessons'], {href:'#/calendar-tools',label:'Biblical Timekeeping Calculators',description:'Dates, time periods, feasts and Daniel’s 70 Weeks'}, {href:'#/calendar-tools/hours',label:'Jewish Hours and Watches Converter',description:'Hours of the day and watches of the night'}, {href:'#/reading',label:'52-week Bible reading',description:'A daily reading schedule for one year.'}]],
-      ['Look Up', [['term','Biblical terms and meanings'], ['name','Biblical people and locations'], ['word','Search the original-language dictionaries'], {href:'#/map',label:'Bible map',description:'Places and journeys of the Bible'}, {href:'#/survey',label:'Bible survey',description:'Writer, date, outline and key verses of all 66 books.'}, {href:'#/links',label:'Cross references',description:'See how verses across the Bible connect.'}]]
-    ];
-    el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid study-groups" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(x=>x.href ? x : {href:'#/study/'+x[0],label:STUDY.find(([id])=>id===x[0])[1],description:x[1]}))).join('')}</nav></div>`;
-    return;
-  }
+  if (!tab) return viewStudyMenu(el); // js/menus.js
   // Keep the legacy Study route working while displaying the complete dictionary.
   if (tab === 'word') return viewWords(el, []);
   if (tab === 'notes') { location.replace('#/study/lesson/bible-notes'); return; } // links to the removed Bible Notes page

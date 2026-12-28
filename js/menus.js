@@ -1,4 +1,4 @@
-// The Teach and More pages. Loaded after the first page.
+// The Study, Teach and More menus. Loaded after the first page.
 // The three tools for a church service and for sharing the Gospel.
 function viewTeach(el) {
   el.innerHTML = `<div class="page"><h1>${t('teach')}</h1><nav class="section-grid" aria-label="${t('teach')}">${LessonView.linkPanel('For teachers and preachers', [
@@ -6,6 +6,20 @@ function viewTeach(el) {
     {href:'#/print',label:'Print Studio',description:'Gospel tracts to print, in English, Tagalog and Cebuano'},
     {href:'#/hymnal',label:'Hymnal',description:'English and Cebuano hymn collection (private import)'}
   ])}</nav></div>`;
+}
+
+// The Study menu: five groups of links to pages that already exist.
+function viewStudyMenu(el) {
+  const at = (page, label, description) => ({href:'#/'+page, label, description});
+  const groups = [
+    ['Start Here', [at('study/lesson/discipleship','New Believers Course','14 steps for new Christians'), at('study/lesson/jesus','Jesus’ Life and Ministry','52 lessons in the order of the events'), ['gospel-roads','Seven Scripture-based Gospel paths and Five Things study']]],
+    ['Lessons and Doctrine', [['lesson','New Believers course, Bible lessons and study notes'], at('study/lesson/bible-notes','Bible Study Notes','By Bible book and topic'), ['theo','Bible doctrines'], ['comparative','14 studies in 5 categories, compared with the King James Bible'], at('prophecy',t('prophecy'),'Prophecies and their fulfilment'), at('dispensations','The 7 dispensations','From Innocence to the Kingdom, with drawings.'), at('end','End times chart','All the last-day events on one chart.'), at('study/visuals','Bible drawings','78 teaching drawings with Scripture references')]],
+    ['History', [['story','Historical events and stories'], ['bible-history','14 lessons'], at('gospel','Gospel Chronology','Matthew · Mark · Luke · John · Acts'), at('lines','Two lines of Bible text','Where your Bible came from'), ['church-history','Historical timeline and events'], at('trail','The Baptist trail chart','Churches through the centuries'), ['missionary-history','12 connected missionary studies'], ['philippine-history','12 Philippine Christianity and Baptist studies']]],
+    // Links to the existing calendar, lessons and calculators; nothing is copied.
+    ['Calendar and Time', [at('calendar','Calendar and feasts','Today’s Jewish date, feasts and date changer'), at('calendar-lessons','Calendar History and Systems','19 lessons'), ['bc-ad','9 lessons'], at('calendar-tools','Biblical Timekeeping Calculators','Dates, time periods, feasts and Daniel’s 70 Weeks'), at('calendar-tools/hours','Jewish Hours and Watches Converter','Hours of the day and watches of the night'), at('reading','52-week Bible reading','A daily reading schedule for one year.')]],
+    ['Look Up', [['term','Biblical terms and meanings'], ['name','Biblical people and locations'], ['word','Search the original-language dictionaries'], at('map','Bible map','Places and journeys of the Bible'), at('survey','Bible survey','Writer, date, outline and key verses of all 66 books.'), at('links','Cross references','See how verses across the Bible connect.')]]
+  ];
+  el.innerHTML = `<div class="page wide"><h1>${t('study')}</h1><nav class="section-grid study-groups" aria-label="Study">${groups.map(([title,items])=>LessonView.linkPanel(title,items.map(x=>x.href ? x : {href:'#/study/'+x[0],label:STUDY.find(([id])=>id===x[0])[1],description:x[1]}))).join('')}</nav></div>`;
 }
 
 function viewMore(el) { el.innerHTML = `<div class="page"><h1>${t('more')}</h1><div class="cards">${[['hymnal', 'English and Cebuano hymn collection (private import)'], ['control', 'Bible, lessons, hymns and media for a church service'], ['print', 'Gospel tracts to print, in English, Tagalog and Cebuano'], ['story', ceb('From Genesis to Revelation in 16 parts')], ['lines', 'From Antioch to the King James Bible, and from Alexandria to modern versions'], ['survey', 'Writer, date, outline and key verses of all 66 books'], ['words', 'Strong\'s Hebrew and Greek, and Webster 1828'], ['map', 'Every event from Genesis to Revelation, with the place name today'], ['dispensations', 'Innocence to the Kingdom, with drawings'], ['calendar', 'Today’s Jewish date, feasts, date changer'], ['study', 'Terms, history stories, Hebrew and Greek, lessons, people'], ['end', 'All last-day events on one chart'], ['about', 'Teaching view, sources, limits']].map(([k, d]) => `<a class="card" href="#/${k}"><b>${k === 'hymnal' ? 'Hymnal' : k === 'control' ? 'Presentation' : k === 'print' ? 'Print Studio' : k === 'end' ? t('endtimes') : k === 'story' ? ceb('The Bible story in order') : k === 'dispensations' ? ceb('The 7 dispensations') : k === 'map' ? ceb('Bible map') : k === 'words' ? ceb('Word dictionaries') : k === 'survey' ? ceb('Bible survey') : k === 'lines' ? ceb('Two lines of Bible text') : t(k)}</b><span>${d}</span></a>`).join('')}</div><p class="by">Designed by <b>Prexyll Palma</b></p></div>`; }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8').replaceAll('\r\n','\n');
 const study=read('js/study.js');
 const fn=study.slice(study.indexOf('const STUDY ='),study.indexOf('const wCard ='));
 const esc=s=>String(s);
@@ -10,7 +10,7 @@ const linkPanel=new Function('esc',read('js/lesson-view.js')+';return LessonView
 const crumb=(href,label)=>'<p class="crumbs lesson-back"><a class="btn" href="'+href+'">Back to '+label+'</a></p>';
 test('Study first opens a dedicated responsive category menu instead of the Terms list',()=>{
  const ctx=vm.createContext({t:s=>s,esc,LessonView:{linkPanel}});
- vm.runInContext(fn,ctx);
+ vm.runInContext(fn+read('js/menus.js'),ctx);
  const el={};
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid study-groups" aria-label="Study">/);
