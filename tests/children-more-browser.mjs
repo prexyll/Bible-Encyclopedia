@@ -63,7 +63,7 @@ async function round(page, game, where) {
     const text = await box.innerText();
     assert.doesNotMatch(text, /undefined|NaN|\[object|\[[A-Z1-3]/, where);
     assert.ok(await page.evaluate(() => { const v = document.querySelector('#view'); return v.scrollWidth - v.clientWidth; }) <= 1, 'too wide: ' + where);
-    await box.locator('[data-next]').click({timeout: 3000});
+    await box.locator('[data-next]').click({timeout: 3000}).catch(e => { throw Error(`${where}, ${n + 1} of ${total}: ${e.message}\n${text}`); });
   }
   await box.locator('[data-menu]').click();
   await box.locator('[data-game]').first().waitFor();
@@ -96,6 +96,34 @@ try {
     for (const game of ['riddles', 'drawing', 'treasure', 'discussion', 'situations', 'wordsearch', 'secret']) {
       assert.ok(one.includes(game), game);
       await round(page, game, `lesson ${game} ${lang}`);
+    }
+
+    // Regression: in Tagalog NANG also stands inside NANGAKAUPO, and a learner who marked it there was told it was wrong.
+    // Chance picks and places the words, so rounds are opened until eight have a word inside a longer one.
+    if (lang === 'tl') {
+      const inside = await page.evaluate(async () => {
+        const one = s => document.querySelector('#ministry-games ' + s), all = s => [...document.querySelectorAll('#ministry-games ' + s)], seen = [];
+        const wait = async s => { for (let i = 0; !one(s); i++) { if (i > 1000) throw Error('never shown: ' + s); await new Promise(r => setTimeout(r, 5)); } };
+        for (let n = 0; n < 300 && seen.length < 8; n++) {
+          await wait('[data-game="wordsearch"]');
+          one('[data-game="wordsearch"]').click();
+          await wait('[data-w]');
+          const cells = all('[data-at]'), size = Math.sqrt(cells.length), words = all('[data-w]').map(x => x.textContent);
+          const long = words.find(x => words.some(y => y !== x && x.includes(y))), short = words.find(y => y !== long && long?.includes(y));
+          const line = long && cells.flatMap((_, i) => [1, size].map(step => [...long].map((_, k) => step === 1 && i % size + k >= size ? undefined : cells[i + step * k])))
+            .find(at => at.every((cell, k) => cell?.textContent === long[k]));
+          if (line) {
+            const from = long.indexOf(short), at = line.slice(from, from + short.length);
+            at[0].click();
+            at.at(-1).click();
+            seen.push({short, long, found: one(`[data-w="${words.indexOf(short)}"]`).style.textDecoration.includes('line-through'), marked: at.every(x => x.style.fontWeight === '900')});
+          }
+          one('[data-menu]').click();
+        }
+        return seen;
+      });
+      assert.equal(inside.length, 8, 'rounds with a word inside a longer one');
+      assert.deepEqual(inside.filter(x => !x.found || !x.marked), [], 'a word marked inside a longer one is found');
     }
 
     // The lesson becomes ordinary slides in the service schedule, and the Control Center shows them.

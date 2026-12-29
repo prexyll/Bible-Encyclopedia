@@ -176,6 +176,21 @@ class Lessons(unittest.TestCase):
                     continue
                 self.assertNotIn(q['choices'][q['correct']].strip('.').lower(), ('die', 'mamatay', 'to die'), f'{age}-{lesson} {lang}')
 
+    def test_the_ascended_lord_is_not_yet_on_davids_throne(self):
+        # Regression: BA-J28 said the crucified one "now reigns" and is "ruling with the Father". Now He sits at the
+        # Father's right hand (Hebrews 1:3); He will reign on David's throne when He comes (Luke 1:32-33).
+        lessons = children.lessons()
+        old = ('now reigns', 'ruling with the Father', 'Naghahari na ngayon', 'naghaharing kasama ng Ama',
+               'karon nagahari', 'nagahari uban sa Amahan')
+        for (lesson, age, lang), body in lessons.items():
+            for text in strings(body):
+                for words in old:
+                    self.assertNotIn(words, text, f'{age}-{lesson} {lang}')
+        for lang in EDITION:
+            answer = lessons['J28', 'BA', lang]['discussion'][1][1]
+            for reference in ('[Hebrews 1:3]', '[Luke 1:32-33]'):
+                self.assertIn(reference, answer, lang)
+
     def test_every_language_has_the_same_lesson(self):
         written = children.lessons()
         for lesson, age, lang in written:

@@ -174,9 +174,9 @@ var FOTMore = globalThis.FOTMore || (() => {
       const w = WORDS[api.lang], made = wordsearch(list), size = made.grid.length, found = new Set();
       let first = null;
       el.innerHTML = `<p class="hint">${w.findWord}</p><div style="${style};grid-template-columns:repeat(${size},minmax(0,2.2em))">${made.grid.flatMap((row, y) => row.map((c, x) => `<button type="button" data-at="${y},${x}" aria-pressed="false" style="${cellStyle}">${esc(c)}</button>`)).join('')}</div><p data-words>${made.words.map((word, i) => `<span data-w="${i}">${esc(word.text)}</span>`).join(' · ')}</p><p role="status" data-note></p>`;
-      const mark = i => {
+      const mark = (i, at) => {
         found.add(i);
-        for (const [y, x] of made.words[i].at) { const b = $(`[data-at="${y},${x}"]`, el); b.style.fontWeight = '900'; b.style.textDecoration = 'underline'; b.style.borderWidth = '3px'; }
+        for (const [y, x] of at) { const b = $(`[data-at="${y},${x}"]`, el); b.style.fontWeight = '900'; b.style.textDecoration = 'underline'; b.style.borderWidth = '3px'; }
         $(`[data-w="${i}"]`, el).style.textDecoration = 'line-through';
       };
       const end = right => api.done('', right, right ? api.words.right : ' ');
@@ -185,17 +185,20 @@ var FOTMore = globalThis.FOTMore || (() => {
           const button = target.closest('[data-at]');
           if (!button) return;
           if (!first) { first = button; button.setAttribute('aria-pressed', 'true'); return; }
-          const ends = [first.dataset.at, button.dataset.at].sort().join(';');
+          // Any straight line that spells the word finds it: a short word can also stand inside a longer one.
+          const [[y, x], [toY, toX]] = [first, button].map(b => b.dataset.at.split(',').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+          const line = y === toY || x === toX ? Array.from({ length: toY - y + toX - x + 1 }, (_, n) => y === toY ? [y, x + n] : [y + n, x]) : [];
+          const spelled = line.map(([row, col]) => made.grid[row][col]).join('');
           first.setAttribute('aria-pressed', 'false');
           first = null;
-          const i = made.words.findIndex((word, n) => !found.has(n) && [word.at[0].join(), word.at.at(-1).join()].sort().join(';') === ends);
+          const i = made.words.findIndex((word, n) => !found.has(n) && word.text === spelled);
           $('[data-note]', el).textContent = i < 0 ? api.words.notThat : api.words.right;
           if (i < 0) return;
-          mark(i);
+          mark(i, line);
           api.point();
           if (found.size === made.words.length) end(true);
         },
-        show: () => { made.words.forEach((_, i) => { if (!found.has(i)) mark(i); }); end(false); },
+        show: () => { made.words.forEach((word, i) => { if (!found.has(i)) mark(i, word.at); }); end(false); },
       };
     };
 
