@@ -62,7 +62,8 @@ const TimelinePeople = (() => {
     return { who: true, name: w(NAMES[row][0]), h: Math.max(top + lines.length * 27 + (more.length ? 25 : 0), 44), notes: [], lead, undated: notes, people: placed, more, moreAt: top + lines.length * 27, top };
   }
 
-  function draw(L, sx, G, W, sel) {
+  // A row far out of sight draws only its first and last name, for the keyboard: hundreds of hidden shapes slow old computers.
+  function draw(L, sx, G, W, sel, far) {
     const chosen = /^who:/.test(sel) ? byId.get(sel.slice(4)) : null, out = [], put = (lo, hi) => hi - sx > G - 4 && lo - sx < W;
     const same = x => chosen && chosen !== x && ((chosen.kg || []).includes(x.id) || (x.kg || []).includes(chosen.id));
     const cls = x => `${x.row}${x === chosen ? ' on' : same(x) ? ' same' : ''}`;
@@ -74,6 +75,7 @@ const TimelinePeople = (() => {
         x.p === 'within' ? `<line class="yrs" x1="${A + 1}" x2="${B - 1}" y1="${y + 20.5}" y2="${y + 20.5}" stroke="${colour(x)}" stroke-width="4" stroke-dasharray="5 4"/>` : `<rect class="yrs" x="${A + .6}" y="${y + 18.5}" width="${B - A - 1.2}" height="4" fill="${colour(x)}"/>`}${tlIcon(x.row, T, y + 3.5)}<text x="${T + ICON}" y="${y + 14}">${esc(x.n)}${o.yr ? `<tspan class="yr" dx="7">${esc(o.yr)}</tspan>` : ''}</text></g>`);
     }
     for (const m of L.more) if (put(m.a, m.a + 36)) out.push(`<g class="more" data-act="who:list:${m.list.map(x => x.id).join(',')}" transform="translate(${m.a - sx} ${L.moreAt})" tabindex="0" role="button" aria-label="${m.list.length} more"><rect width="36" height="21" rx="10"/><text x="18" y="15" text-anchor="middle">+${m.list.length}</text></g>`);
+    if (far) { const keys = out.filter(s => s.includes('tabindex="0"')); return keys.length > 1 ? keys[0] + keys.at(-1) : keys.join(''); }
     return out.join('');
   }
 

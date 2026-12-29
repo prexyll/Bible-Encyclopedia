@@ -23,7 +23,7 @@
    "const FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church']"
   ],
   [
-   "  const TW = s => s.length * 6.7 + 20;\n  const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers\n  const wantWho = () => { if (chart.isConnected && !who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };\n",
+   "  const TW = s => s.length * 6.7 + 20;\n  const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers\n  const far = L => L.y > rows.scrollTop + rows.clientHeight + 200 || L.y + L.h < rows.scrollTop - 200; // a row of people out of sight\n  const wantWho = () => { if (chart.isConnected && !who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };\n",
    "  const TW = s => s.length * 6.7 + 20;\n"
   ],
   [
@@ -67,7 +67,7 @@
    "${T + 20 < F || A >= G ? `<text x=\"${T}\" y=\"16\">"
   ],
   [
-   "      if (L.who) o.push(TimelinePeople.draw(L, sx, G, W, TL.sel));\n      const used = []; // how far right",
+   "      if (L.who) o.push(TimelinePeople.draw(L, sx, G, W, TL.sel, L.far = far(L)));\n      const used = []; // how far right",
    "      const used = []; // how far right"
   ],
   [
@@ -91,7 +91,7 @@
    "store.set('be-off2', [...off]); lay = null; draw(); };\n  const press"
   ],
   [
-   "ro.observe(rows); size(); requestAnimationFrame(() => later(wantWho, 800)); // the chart is seen first, then its people\n",
+   "ro.observe(rows); size(); requestAnimationFrame(() => later(wantWho, 800)); // the chart is seen first, then its people\n  rows.onscroll = () => { if (lay?.lanes.some(L => L.who && L.far !== far(L))) draw(); };\n",
    "ro.observe(rows); size();\n"
   ],
   [

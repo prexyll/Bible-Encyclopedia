@@ -40,6 +40,28 @@ try {
     await page.close();
   }
 
+  // ---------- Out of sight the rows are light; near, by scroll or by keyboard, every name is there ----------
+  // All names drawn out of sight made a slow computer about a quarter slower at leaving the Timeline and opening a popup.
+  {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }), page = await context.newPage();
+    page.on('pageerror', e => { throw e; });
+    await page.goto(app + '#/time'); await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    const names = () => page.locator('#chart .who').count(), top = v => page.evaluate(v => { document.querySelector('#rows').scrollTop = v; }, v);
+    const filled = () => page.waitForFunction(() => document.querySelectorAll('#chart .who.people').length > 40);
+    assert.ok(await names() <= 4, 'names drawn out of sight: ' + await names());
+    await top(1000); await filled(); assert.ok(await page.locator('#chart .who.kings').count() > 25);
+    await top(0); await page.waitForFunction(() => document.querySelectorAll('#chart .who').length <= 4);
+    // Tab from the last thing before the row: the row fills and the name keeps the focus.
+    await page.evaluate(() => { const all = [...document.querySelectorAll('#chart [tabindex="0"]')]; all[all.findIndex(x => x.matches('.who')) - 1].focus({ preventScroll: true }); });
+    await page.keyboard.press('Tab'); await filled(); await frame(page);
+    const at = () => page.evaluate(() => document.activeElement.dataset.act);
+    const first = await at(); assert.match(first, /^who:/);
+    await page.keyboard.press('Tab'); await frame(page);
+    assert.match(await at(), /^who:/); assert.notEqual(await at(), first);
+    await page.keyboard.press('Enter'); await page.locator('#pbody h2').waitFor();
+    await context.close();
+  }
+
   // ---------- The rows can be switched off, and stay off ----------
   // A plain page: with a start-up script (addInitScript) that uses localStorage, Chromium loses the saved settings of a
   // file:// page in one of three reloads, also on a page without the app.

@@ -122,6 +122,7 @@ function viewTime(el) {
   }
   const TW = s => s.length * 6.7 + 20;
   const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers
+  const far = L => L.y > rows.scrollTop + rows.clientHeight + 200 || L.y + L.h < rows.scrollTop - 200; // a row of people out of sight
   const wantWho = () => { if (chart.isConnected && !who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };
   const wrapName = (t, room) => t.split(' ').reduce((lines, w) => { const next = lines.length ? lines.at(-1) + ' ' + w : w; if (!lines.length || TW(next) > room) lines.push(w); else lines[lines.length - 1] = next; return lines; }, []);
   const tribTill = e => /^(Seal|Trumpet|Bowl) |^Covenant with|^The beast rules|^The mark|^Israel flees|^The Great Tribulation/.test(e[1]) ? 'e' : /^Two witnesses prophesy|^144,000/.test(e[1]) ? 'm' : '';
@@ -318,7 +319,7 @@ function viewTime(el) {
         }
       }
       for (const n of L.notes || []) o.push(noteBar(n)); // undated: stays at the left edge and never moves with the years
-      if (L.who) o.push(TimelinePeople.draw(L, sx, G, W, TL.sel));
+      if (L.who) o.push(TimelinePeople.draw(L, sx, G, W, TL.sel, L.far = far(L)));
       const used = []; // how far right each line of named bars is already drawn
       if (L.bars) for (const b of L.bars) if (vis(b.x, b.e)) {
         if (b.lines) { o.push(namedBar(b, sx, used, L.top)); continue; }
@@ -561,6 +562,7 @@ function viewTime(el) {
   const halt = () => cancelAnimationFrame(anim); // another language may take a moment to load: stay where it was
   document.addEventListener('fot-language', halt);
   const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(rows); size(); requestAnimationFrame(() => later(wantWho, 800)); // the chart is seen first, then its people
+  rows.onscroll = () => { if (lay?.lanes.some(L => L.who && L.far !== far(L))) draw(); };
   if (TL.goto) { const g = TL.goto; TL.goto = null; later(() => { act(g); const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }, 50); }
   // The hidden scroll bar still sends one scroll event after the page is gone. Heard, it reads 0 and throws the view to the start.
   return () => { hbar.onscroll = null; waits.forEach(clearTimeout); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(anim); document.removeEventListener('panelclosed', unsel); document.removeEventListener('fot-language', halt); $('#panel').onclick = null; };
