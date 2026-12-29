@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 import approval
 import backgrounds
 import cards
+import corrections
 import descriptions as said
 import hands
 import places
@@ -40,6 +41,11 @@ AGES = ('LE', 'BA', 'RT')
 SCENES = {**scenes_t.SCENES, **scenes_j.SCENES, **scenes_flr.SCENES}
 SCENES.pop('J09')  # the owner approved the v5 woman; her layered scene stays
 
+for _n in corrections.accepted():  # a corrected picture, once the owner has approved its files
+    _key, _say, _alt = corrections.WORDS[_n]
+    said.SAY[_key] = _say
+    SCENES[_n] = dict(SCENES[_n], draw=corrections.REPLACES[_n], **(dict(alt=dict(zip(('en', 'tl', 'ceb'), _alt))) if _alt else {}))
+
 # lesson -> pictures it shares with another lesson; no second drawing of the same event
 SHARED = {'F02': 'J05', 'F05': 'F07', 'F11': 'L07', 'L08': 'F15', 'L10': 'J28', 'R12': 'R11', 'R16': 'F15', 'R17': 'R11', 'R20': 'F13'}
 KEPT = {'F01': 'painted study with Mara (batch 03)', 'F08': 'approved painting', 'F10': 'approved painting', 'F12': 'approved painting', 'L01': 'approved F08 painting',
@@ -53,10 +59,10 @@ def lesson_of(name):
     return DROP.get(name, (name, '01'))
 
 
-def canvas(name, plain=False):
+def canvas(name, plain=False, draw=None):
     c = Canvas(plain=plain)
     c.rng.seed(zlib.crc32(name.encode()))
-    SCENES[name]['draw'](c)
+    (draw or SCENES[name]['draw'])(c)
     return c
 
 
@@ -74,18 +80,32 @@ def save(image, path, **kw):
     approval.put(path, encode(image, **kw))
 
 
+def scene_files(im):
+    rgb = im.convert('RGB')
+    small = rgb.resize((960, 640), Image.LANCZOS)
+    for q in (80, 75, 70, 62):  # a lesson picture stays below 100 KB
+        data = encode(small, quality=q)
+        if len(data) < 100_000:
+            break
+    return {'.projection.webp': encode(rgb, quality=82), '.webp': data}
+
+
+def sheet_page(im):
+    page = Image.new('RGBA', im.size, 'white')
+    page.alpha_composite(im)
+    return page.convert('L').point(lambda v: round(v / 17) * 17)
+
+
+def sheet_file(im):
+    return encode(sheet_page(im).convert('RGB'), lossless=True, quality=50, method=3)
+
+
 def scene_batch(names, sheet):
     cs = [canvas(n) for n in names]
     images = raster(cs)
     for n, im in zip(names, images):
-        rgb = im.convert('RGB')
-        save(rgb, ART / f'storybook/production/SCN-{n}-ART.projection.webp', quality=82)
-        small = rgb.resize((960, 640), Image.LANCZOS)
-        for q in (80, 75, 70, 62):  # a lesson picture stays below 100 KB
-            data = encode(small, quality=q)
-            if len(data) < 100_000:
-                break
-        approval.put(ART / f'storybook/production/SCN-{n}-ART.webp', data)
+        for end, data in scene_files(im).items():
+            approval.put(ART / f'storybook/production/SCN-{n}-ART{end}', data)
     contact(images, names, sheet, 480, 320, 4)
     for a in range(0, len(names), 14):
         wrong = hands.sheet(list(zip(names, cs, images))[a:a + 14], HERE / f'sheets/{sheet}-hands-{a // 14 + 1}.jpg')
@@ -131,11 +151,8 @@ def coloring():
     images = raster([canvas(n, True) for n in COLORING], 2, 0)
     flat = []
     for n, im in zip(COLORING, images):
-        page = Image.new('RGBA', im.size, 'white')
-        page.alpha_composite(im)
-        page = page.convert('L').point(lambda v: round(v / 17) * 17)
-        flat.append(page)
-        save(page.convert('RGB'), ART / f'coloring/OBJ-COLORING-{n}.webp', lossless=True, quality=50, method=3)
+        flat.append(sheet_page(im))
+        approval.put(ART / f'coloring/OBJ-COLORING-{n}.webp', sheet_file(im))
     contact(flat, COLORING, 'batch-15-coloring', 480, 320, 4)
 
 
