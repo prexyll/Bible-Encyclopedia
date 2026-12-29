@@ -92,14 +92,20 @@ async function libraryFile(e, url) {
   return kept;
 }
 async function ministryFile(e) {
+  // A saved pack of this very version comes first: nothing is downloaded, or kept, twice (ministry/pack.js).
+  const pack = await caches.open('fot-ministry');
+  if ((await pack.match('ministry/pack.json'))?.headers.get('X-FOT-Version') === N) {
+    const own = await pack.match(e.request, { ignoreSearch: true, ignoreVary: true });
+    if (own) return own;
+  }
   const c = await caches.open(V), kept = await c.match(e.request);
   if (kept) return kept;
   try {
     const r = await fetch(e.request);
     if (r.ok) { await c.put(e.request, r.clone()).catch(() => {}); return r; }
-    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || r;
+    return (await pack.match(e.request, { ignoreSearch: true, ignoreVary: true })) || r;
   } catch {
-    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || Response.error();
+    return (await pack.match(e.request, { ignoreSearch: true, ignoreVary: true })) || Response.error();
   }
 }
 self.addEventListener('fetch', e => {

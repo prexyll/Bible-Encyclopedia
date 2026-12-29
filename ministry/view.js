@@ -179,15 +179,38 @@ const FOTChildren = (() => {
     await fetchScript(`ministry/pack.js${version()}`);
     if (!FOTMinistryPack.supported() || !here()) return;
     const w = WORDS[lang];
-    await card(page, w, lang, 'ministry-offline', w.offline, w.offlineNote, w.save);
+    await lessonsCard(page, w, lang, course);
     if (course.pictures) await card(page, w, 'art', 'ministry-pictures', w.pictures, w.picturesNote, w.savePictures);
+  }
+  const mb = bytes => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
+  // One tick box for each age group, with what it still has to download. All are ticked; the buttons do what is ticked.
+  async function lessonsCard(page, w, lang, course) {
+    const box = document.createElement('section'), ids = course.ages.map(a => `${lang}.${a.id}`);
+    box.className = 'card'; box.id = 'ministry-offline';
+    box.innerHTML = `<h2>${w.offline}</h2><p>${w.offlineNote}</p><fieldset><legend class="sr-only">${w.offline}</legend>${course.ages.map((a, i) => `<p><label><input type="checkbox" value="${ids[i]}" checked> ${esc(a.title[lang])} (${w.ages} ${a.range}) <span data-size></span></label></p>`).join('')}</fieldset><p role="status"></p><p><button type="button" class="btn main">${w.save}</button> <button type="button" class="btn" hidden>${w.remove}</button></p>`;
+    const [save, remove] = $$('button', box), boxes = $$('input', box), say = text => { $('[role=status]', box).textContent = text; };
+    const ticked = () => boxes.filter(b => b.checked).map(b => b.value);
+    let now, busy = false;
+    const draw = () => {
+      const some = ticked(), of = now.of(some);
+      boxes.forEach(b => { const one = now.of([b.value]); b.closest('label').querySelector('[data-size]').textContent = one.saved ? '✓' : now.known ? `· ${mb(one.left)}` : ''; });
+      save.hidden = some.length > 0 && of.saved; save.disabled = busy || !some.length;
+      remove.hidden = !some.some(id => now.of([id]).saved) && !of.begun; remove.disabled = busy;
+      save.textContent = now.known && of.left ? `${w.save} (${mb(of.left)})` : w.save;
+    };
+    const show = async () => { now = await FOTMinistryPack.status(ids); draw(); say(ticked().length && now.of(ticked()).saved ? w.saved : ''); };
+    const work = async job => { busy = true; draw(); try { await job(); busy = false; await show(); } catch { busy = false; await show(); say(w.notSaved); } };
+    save.onclick = () => { say(`${w.saving}…`); work(() => FOTMinistryPack.download(ticked(), (done, total) => say(`${w.saving} ${Math.floor(100 * done / total)}%`))); };
+    remove.onclick = () => work(() => FOTMinistryPack.remove(ticked()));
+    box.onchange = () => { draw(); if (!busy) say(ticked().length && now.of(ticked()).saved ? w.saved : ''); };
+    page.append(box);
+    await show();
   }
   async function card(page, w, pack, id, title, note, label) {
     const box = document.createElement('section');
     box.className = 'card'; box.id = id;
     box.innerHTML = `<h2>${title}</h2><p>${note}</p><p role="status"></p><p><button type="button" class="btn main">${label}</button> <button type="button" class="btn" hidden>${w.remove}</button></p>`;
     const [save, remove] = $$('button', box), say = text => { $('[role=status]', box).textContent = text; };
-    const mb = bytes => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
     const show = async () => {
       const s = await FOTMinistryPack.status(pack);
       save.hidden = s.saved; remove.hidden = !s.saved; save.disabled = false;
