@@ -31,6 +31,7 @@ STYLES = {
     'tousled': dict(line='messy', full=1.02, tufts=True, part=(6, -98)),
     'page': dict(line='bangs', tail='page', part=(6, -102), ear=False),
     'long': dict(line='centre', tail='long', part=(-20, -98), ear=False),
+    'mane': dict(line='centre', tail='mane', edge=(3, 20), part=(-20, -98), ear=False),
     'side': dict(line='across', tail='long', part=(26, -100), ear=False),
     'waves': dict(line='across', full=1.03, edge=(3.4, 32), texture='waves', tail='waves', part=(26, -100), ear=False),
     'curls': dict(line='centre', full=1.05, edge=(6, 15), texture='curls', tail='curls', ear=False),
@@ -44,6 +45,7 @@ STYLES = {
 }
 TAILS = {
     'long': [(-20, -90), (50, -98), (98, -50), (104, 20), (100, 90), (112, 150), (88, 186), (46, 176), (30, 100), (20, 0)],
+    'mane': [(-20, -90), (50, -98), (92, -54), (94, 0), (86, 48), (92, 92), (80, 120), (56, 112), (34, 78), (20, 0)],
     'waves': [(-20, -90), (50, -100), (102, -50), (112, 20), (112, 90), (118, 134), (90, 160), (46, 150), (28, 90), (20, 0)],
     'curls': [(-24, -96), (44, -114), (108, -74), (130, -6), (130, 56), (108, 104), (66, 108), (36, 80), (20, 0)],
     'bob': [(-20, -90), (50, -98), (98, -50), (108, 10), (108, 62), (94, 94), (62, 92), (36, 76), (20, 0)],

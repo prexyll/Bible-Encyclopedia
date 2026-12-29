@@ -1,6 +1,7 @@
 """Reusable scenery, buildings, furniture, animals and props in the same painted line-and-wash manner."""
 import base64
 import math
+import random
 from pathlib import Path
 
 from paint import INK, bumpy, mix, resample, tones
@@ -98,17 +99,44 @@ def bush(c, x, y, k=1.0, color='#76804c'):
                 c.line([(a - 5, b + 3), (a, b - 4), (a + 6, b)], [.6, 3.4, .6], t[1 + c.rng.randrange(2)], .6)
 
 
-def tree(c, x, y, k=1.0, color='#7b8752', seed_leaves=130):
+def union(c, parts, tone, outline=2.6, **kw):
+    """Several shapes drawn as one: ink only round the whole, never where they join."""
+    for d in parts:
+        c.stroke(d, outline * 2)
+    for d in parts:
+        c.shape(d, tone, outline=0, **kw)
+
+
+def fruit(c, x, y, r=17, color='#e0a23f', leaf=False):
+    c.shape(c.smooth([(x + r * math.cos(a * math.pi / 4), y + r * 1.04 * math.sin(a * math.pi / 4)) for a in range(8)]), tones(color), depth=(-r * .3, -r * .3), blur=r * .25, outline=2.2)
+    if leaf:
+        c.line([(x, y - r), (x + r * .2, y - r * 1.5)], [r * .18, r * .13], '#5e3a1c')
+
+
+def fruits(*places):
+    """Fruit in the mouth of a basket: (x, colour)."""
+    return lambda c: [fruit(c, x, -66 - (i % 2) * 5, 17, k) for i, (x, k) in enumerate(places)]
+
+
+HARVEST = ((-44, '#c98a3a'), (-14, '#8fa04e'), (18, '#b9643a'), (46, '#d9b65a'))
+
+
+def tree(c, x, y, k=1.0, color='#7b8752', seed_leaves=130, fruited=None):
     """Olive-like tree; the ground at (x, y)."""
     with c.push(x, y, k):
         c.blob(10, 2, 130, 12, '#4a3018', .28, 8)
         bark = tones('#8b6a48')
-        for pts, w in (([(0, 4), (-8, -90), (10, -170), (-40, -250)], [64, 42, 34, 14]), ([(4, -130), (40, -200), (92, -262)], [34, 24, 10])):
-            c.shape(c.ribbon(pts, w), bark, depth=(-8, -4), blur=5, outline=2.6)
+        # one trunk: roots that spread on the ground, and branches that grow out of it without a joint
+        trunk = c.smooth([(-58, 6, 'c'), (-34, -8), (-22, -40), (-26, -96), (-20, -150), (-34, -206), (-52, -262, 'c'), (-34, -258, 'c'), (-14, -206), (6, -178),
+                          (36, -216), (78, -270, 'c'), (96, -260, 'c'), (56, -196), (24, -136), (16, -84), (22, -36), (36, -8), (62, 5, 'c'), (28, 6), (4, 2), (-22, 8)])
+        c.shape(trunk, bark, depth=(-9, -4), blur=6, outline=2.6)
         c.line([(-6, -10), (-10, -90), (2, -160)], [1, 4, 1], bark[1], .7)
         c.line([(8, -20), (4, -90), (14, -150)], [1, 3, 1], INK, .5)
         t = tones(color)
-        for cx, cy, r in ((90, -290, 92), (-90, -280, 96), (0, -350, 110), (30, -268, 86)):
+        own = random.Random(round(x * 7 + y * 13))  # every tree has its own crown, always the same at the same place
+        side = own.choice((-1, 1))
+        for n, (cx, cy, r) in enumerate(((90, -290, 92), (-90, -280, 96), (0, -350, 110), (30, -268, 86))):
+            cx, cy, r = cx * side + own.uniform(-16, 16), cy + own.uniform(-20, 14), r * own.uniform(.84, 1.08)
             pts = [(cx + r * math.cos(a) * 1.15, cy + r * math.sin(a) * .72) for a in (i * math.pi / 5 for i in range(10))]
             d = c.smooth(bumpy(pts, 9, 24, c.rng))
             c.shape(d, t, depth=(-16, -14), blur=10, outline=2.4)
@@ -116,12 +144,15 @@ def tree(c, x, y, k=1.0, color='#7b8752', seed_leaves=130):
                 for _ in range(seed_leaves // 4):
                     a, b = cx + c.rng.uniform(-r, r) * 1.1, cy + c.rng.uniform(-r, r) * .7
                     c.line([(a - 8, b + 4), (a, b - 3), (a + 8, b - 5)], [.6, 4.6, .6], t[1 + c.rng.randrange(2)], .7)
+            if fruited:  # fruit hangs inside its own part of the crown
+                for a, b in (((.66, .1), (.35, -.3), (.9, -.25)), ((-.66, .1), (-.35, -.35), (-.9, -.2)), ((-.6, -.2), (.05, -.42), (.6, -.25)), ((-.55, .15), (0, -.1), (.55, .2), (.1, .42)))[n]:
+                    fruit(c, cx + a * r * (side if n < 2 else 1), cy + b * r, 13, fruited, True)
 
 
 def palm(c, x, y, k=1.0):
     with c.push(x, y, k):
         c.blob(10, 2, 70, 9, '#4a3018', .28, 6)
-        c.shape(c.ribbon([(0, 4), (10, -150), (-6, -330)], [34, 24, 18]), tones('#9a7a52'), depth=(-6, -3), blur=4, outline=2.4)
+        c.shape(c.smooth([(-34, 5, 'c'), (-18, -12), (-11, -50), (-3, -150), (-15, -330, 'c'), (3, -330, 'c'), (21, -150), (13, -50), (19, -12), (36, 4, 'c'), (0, 0)]), tones('#9a7a52'), depth=(-6, -3), blur=4, outline=2.4)
         for i in range(12):
             c.line([(-14 + i * .6, -20 - i * 25), (2 + i * .3, -14 - i * 25), (18 - i * .6, -22 - i * 25)], [.6, 2.4, .6], INK, .5)
         g = tones('#74854a')
@@ -221,6 +252,8 @@ def wall(c, x0, x1, y, h, color='#cdb48a', course=38, battlement=True, gate=None
     t = tones(color if not dark else mix(color, '#26334a', .55))
     c.shape(c.smooth([(*q, 'c') for q in ((x0, y), (x1, y), (x1, y - h), (x0, y - h))]), t, depth=(-20, -12), blur=16, outline=3)
     row, yy = 0, y - h
+    face = c.clip(c.smooth([(*q, 'c') for q in ((x0, y), (x1, y), (x1, y - h), (x0, y - h))]))
+    face.__enter__()
     while yy < y - 4:
         c.line([(x0, yy), (x1, yy + 1)], [1.6, 1.6], INK, .5)
         x = x0 + (course if row % 2 else 0)
@@ -231,6 +264,7 @@ def wall(c, x0, x1, y, h, color='#cdb48a', course=38, battlement=True, gate=None
             x += course * 2
         yy += course
         row += 1
+    face.__exit__()
     if battlement:
         x = x0
         while x < x1 - 20:
@@ -362,15 +396,20 @@ def bowl(c, x, y, k=1.0, color='#a9764c', filled=None):
         c.shape(c.smooth([(-52, -40), (0, -30), (52, -40), (0, -50)]), tones(filled or mix(color, '#2b170c', .4)), depth=(-3, -3), blur=3, outline=2.2)
 
 
-def cup(c, x, y, k=1.0):
+def cup(c, x, y, k=1.0, filled='#6d2430'):
     with c.push(x, y, k):
         c.shape(c.smooth([(-24, -52, 'c'), (-20, -14), (-14, 0), (14, 0), (20, -14), (24, -52, 'c')]), tones('#a9764c'), depth=(-6, -3), blur=4, outline=2.4)
-        c.shape(c.smooth([(-24, -52), (0, -46), (24, -52), (0, -58)]), tones('#6d2430'), depth=(-2, -2), blur=2, outline=2)
+        c.shape(c.smooth([(-24, -52), (0, -46), (24, -52), (0, -58)]), tones(filled), depth=(-2, -2), blur=2, outline=2)
 
 
 def bread(c, x, y, k=1.0, flat=False):
     with c.push(x, y, k):
-        h = 18 if flat else 34
+        if flat:  # unleavened: a thin round cake, browned in spots
+            c.shape(c.smooth([(54 * math.cos(a * math.pi / 7), -9 + 13 * math.sin(a * math.pi / 7)) for a in range(14)]), tones('#d9b070'), depth=(-5, -5), blur=4, outline=2.2)
+            for a, b, r in ((-26, -12, 6), (4, -5, 7), (28, -13, 5), (-6, -16, 4), (18, -3, 4), (-36, -6, 4)):
+                c.blob(a, b, r, r * .45, '#8a5626', .55, 1.5)
+            return
+        h = 34
         c.shape(c.smooth([(-46, -6), (-38, -h), (0, -h - 9), (38, -h), (46, -6), (0, 3)]), tones('#cf9a56'), depth=(-8, -6), blur=5, outline=2.4)
         for a in (-18, 0, 18):
             c.line([(a - 4, -h + 2), (a + 4, -h + 10)], [1, 2.6], '#8a5626', .7)
@@ -394,10 +433,10 @@ def basket(c, x, y, k=1.0, fill=None):
 
 def loaves(n=5, fish=0):
     def fill(c):
-        for i in range(n):
-            bread(c, -44 + i * 88 / max(1, n - 1), -56 - (i % 2) * 10, .62)
+        for i in sorted(range(n), key=lambda v: -(v % 2)):  # the odd ones lie behind and higher: every loaf can be counted
+            bread(c, -46 + i * 92 / max(1, n - 1), -50 - (i % 2) * 24, .6)
         for i in range(fish):
-            fishy(c, -20 + i * 40, -78, .5)
+            fishy(c, -30 + i * 58, -106 + i * 4, .52, ('#8fa3a6', '#9fb0a0')[i % 2], bool(i))
     return fill
 
 
@@ -441,7 +480,7 @@ def seat(c, x, y, k=1.0, kind='rock', w=170, h=226, color='#b7a58a'):
         elif kind == 'chair':
             t = tones(color)
             for a in (-66, 96):
-                c.line([(a + 6, -160), (a, 0)], [13, 11], t[1])
+                c.shape(c.ribbon([(a + 6, -160), (a, 0)], [15, 12]), t, depth=(-4, -2), blur=3, outline=2.4)
             box(c, ((-80, -146), (120, -146), (120, -172), (-80, -172)), t, depth=(-4, -6), blur=5, outline=2.6)
             c.shape(c.ribbon([(112, -150), (124, -300), (134, -440)], [16, 16, 16]), t, depth=(-4, -3), blur=3, outline=2.6)
             c.shape(c.smooth([(84, -300), (96, -450), (146, -452), (138, -300)]), t, depth=(-6, -5), blur=5, outline=2.6)
@@ -510,6 +549,7 @@ def tent(c, x, y, k=1.0, color='#7d6149', flip=False):
     with c.push(x, y, k, flip=flip):
         t = tones(color)
         c.blob(0, 2, 300, 16, '#4a3018', .3, 8)
+        c.fill(c.smooth([(*q, 'c') for q in ((-256, 0), (-150, -208), (30, -248), (186, -204), (290, 0))]), t[1])
         c.shape(c.smooth([(*q, 'c') for q in ((-260, 0), (-150, -210), (30, -250), (20, 0))]), (t[1], mix(t[1], INK, .4), t[0]), outline=3)
         c.shape(c.smooth([(-150, -210, 'c'), (30, -250, 'c'), (190, -206, 'c'), (300, 0, 'c'), (160, 8), (20, 0, 'c'), (10, -120)]), t, folds=[([(30, -240), (90, -120), (130, 0)], 16), ([(150, -210), (200, -110), (230, 0)], 14), ([(30, -240), (40, -110), (60, 0)], 12)], outline=3)
         c.fill(c.smooth([(-196, 0, 'c'), (-128, -170), (-60, 0, 'c')]), '#2f2018', .9)
@@ -612,7 +652,8 @@ def beast(c, x, y, k=1.0, kind='donkey', flip=False, look=None):
             c.shape(c.ribbon([(120, -140), (170, -120), (176, -60), (200, -40)], [14, 12, 11, 10]), t, depth=(-3, -3), blur=3, outline=2.4)
             c.shape(c.smooth(bumpy([(192, -52), (216, -48), (222, -24), (200, -18), (186, -32)], 4, 12, r)), tones('#7a4a26'), outline=2.2)
         else:
-            c.shape(c.ribbon([(width - 4, body[3][1] + 24), (width + 20, body[3][1] + 60), (width + 14, base * .55)], [12, 9, 14]), tones(mix(spec['col'], '#3b2a20', .35)), depth=(-3, -2), blur=3, outline=2.2)
+            rump = min((p for p in body if p[0] > width * .9), key=lambda p: p[1])  # the tail grows out of the rump
+            c.shape(c.ribbon([(rump[0] - 12, rump[1] + 14), (width + 18, rump[1] + 46), (width + 14, min(rump[1] + 92, base * .4) if kind == 'ram' else base * .55)], [14, 9, 14]), tones(mix(spec['col'], '#3b2a20', .35)), depth=(-3, -2), blur=3, outline=2.2)
         for px in (-width * .7, width * .54):
             leg(px, False)
         d = c.smooth(body) if kind != 'ram' else c.smooth(bumpy(body, 6, 18, r))
@@ -624,7 +665,9 @@ def beast(c, x, y, k=1.0, kind='donkey', flip=False, look=None):
                     c.line([(q - 6, w), (q, w - 6), (q + 6, w)], [.6, 2.6, .6], t[1], .55)
         n = spec['neck']
         nx, ny = n[-1]
-        if kind == 'lion':
+        if kind == 'lion' and look == 'female':
+            c.shape(c.smooth([(nx + 78, ny + 60), (nx + 66, ny + 6), (nx + 44, ny - 34), (nx, ny - 48), (nx - 44, ny - 30), (nx - 50, ny + 10), (nx - 20, ny + 44), (nx + 30, ny + 78)]), t, depth=(-9, -7), outline=2.6); c.blob(nx + 72, ny + 40, 34, 40, t[0], 1, 9)
+        elif kind == 'lion':
             c.shape(c.smooth(bumpy([(nx + 66, ny + 74), (nx + 84, ny + 10), (nx + 60, ny - 56), (nx, ny - 84), (nx - 56, ny - 56), (nx - 66, ny + 6), (nx - 44, ny + 66), (nx + 10, ny + 98)], 9, 22, r)), tones('#8a5628'), depth=(-12, -9), outline=2.8)
         else:
             c.shape(c.ribbon(n, spec['nw']), t, depth=(-9, -6), blur=7, outline=2.8)
@@ -639,17 +682,19 @@ def beast(c, x, y, k=1.0, kind='donkey', flip=False, look=None):
                 for q in (-24, 18):
                     c.shape(c.smooth([(q - 9, -38), (q, -58), (q + 14, -50), (q + 10, -34)]), t, depth=(-3, -3), blur=3, outline=2.2)
             else:
-                ears = {'donkey': 62, 'camel': 20, 'horse': 32}.get(kind, 0)
+                ears = {'donkey': 62, 'camel': 20, 'horse': 32, 'ox': 24 if look == 'calf' else 0}.get(kind, 0)
                 if ears:
                     for q in (22, 4):
                         c.shape(c.smooth([(q - 8, -24), (q - 4, -26 - ears * .7), (q + 8, -26 - ears), (q + 15, -28 - ears * .5), (q + 10, -20)]), t, depth=(-4, -3), blur=3, outline=2.4)
                 c.shape(c.smooth([(34, -20), (6, -36), (-26, -24), (-72, 12), (-90, 34), (-82, 54), (-56, 58), (-14, 38), (24, 32), (38, 8)]), t, depth=(-8, -6), blur=6, outline=2.8)
                 c.blob(-74, 42, 20, 15, mix(t[0], '#fff3d4', .5) if kind != 'ram' else t[1], .7, 5)
                 c.fill(c.smooth([(-82, 34), (-74, 30), (-70, 37), (-77, 41)]), '#3b2418'); c.line([(-80, 52), (-60, 50), (-44, 42)], [.6, 2.2, .6])
-                if kind == 'ox':
+                if kind == 'ox' and look != 'calf':
                     for q in (-1, 1):
                         c.shape(c.ribbon([(8 + q * 8, -28), (12 + q * 34, -52), (8 + q * 30, -84)], [16, 13, 3]), tones('#e4d6b4'), depth=(-3, -3), blur=3, outline=2.4)
-                if kind == 'ram':
+                if kind == 'ram' and look == 'female':
+                    c.shape(c.smooth([(18, -22), (44, -20), (52, -4), (30, -4)]), t, depth=(-3, -3), blur=3, outline=2.2)
+                elif kind == 'ram':
                     c.shape(c.ribbon([(6, -22), (30, -48), (62, -26), (54, 14), (24, 14), (30, -10)], [24, 23, 20, 15, 10, 4]), tones('#a98a5c'), depth=(-4, -4), blur=4, outline=2.6)
                     for q in range(6):
                         c.line([(24 + q * 7, -52 + abs(q - 2) * 5), (28 + q * 6, -30 + abs(q - 2) * 4)], [1, 1.6], INK, .5)
@@ -662,9 +707,9 @@ def bird(c, x, y, k=1.0, color='#f2ece0', flip=False, flying=True):
         t = tones(color)
         if flying:
             c.shape(c.smooth([(4, -6), (26, -62), (70, -92, 'c'), (62, -46), (36, -2)]), (mix(t[0], t[1], .4), t[1], t[0]), depth=(-4, -4), blur=4, outline=2.2)
-        c.shape(c.smooth([(-58, -12), (-40, -26), (-18, -18), (30, -14), (62, 0), (96, 2, 'c'), (94, 20, 'c'), (54, 16), (10, 20), (-26, 10), (-42, -4)]), t, depth=(-6, -6), blur=5, outline=2.4)
+        c.shape(c.smooth([(-58, -12), (-40, -26), (-18, -18), (30, -14), (58, -3), (86, -6, 'c'), (100, 2), (92, 7, 'c'), (100, 14), (88, 18, 'c'), (90, 27), (72, 22, 'c'), (50, 15), (10, 20), (-26, 10), (-42, -4)]), t, depth=(-6, -6), blur=5, outline=2.4)
         c.fill(c.smooth([(-58, -14, 'c'), (-74, -8, 'c'), (-57, -5, 'c')]), '#c98a3a'); c.blob(-46, -14, 2.6, 2.6, '#1c0e07', 1, 0)
-        c.shape(c.smooth([(-6, -8), (-14, -66), (10, -118, 'c'), (34, -70), (34, -6)] if flying else [(-8, -8), (20, -12), (72, 4, 'c'), (34, 14), (2, 10)]), t, depth=(-6, -4), blur=5, outline=2.4)
+        c.shape(c.smooth([(-6, -8), (-16, -60), (-2, -112, 'c'), (8, -100, 'c'), (16, -104), (20, -88, 'c'), (30, -88), (31, -70, 'c'), (40, -66), (38, -44, 'c'), (44, -36), (32, -4)] if flying else [(-8, -8), (20, -12), (72, 4, 'c'), (34, 14), (2, 10)]), t, depth=(-6, -4), blur=5, outline=2.4)
         for q in range(3):
             c.line([(4 + q * 8, -14), (6 + q * 8, -60 + q * 6)] if flying else [(10 + q * 12, -4), (30 + q * 12, 2)], [1, 1.8], INK, .45)
 
@@ -713,3 +758,90 @@ def baby(c, x, y, k=1.0, skin=('#c98f63', '#8d5233', '#efc29a'), flip=False, awa
         c.line([(-34, 20), (-17, 25), (0, 34), (16, 48)], [1.4, 2.4, 2.4, 1], INK, .9)
         over = c.smooth([(35, 19, 'c'), (18, 27), (0, 42), (-19, 64), (-39, 80, 'c'), (-34, 101), (-24, 121), (-9, 136), (8, 137), (24, 121), (36, 92), (42, 60), (40, 36)])
         c.shape(over, cloth, depth=(-8, -6), blur=6, outline=2.4, folds=[([(27, 36), (12, 66), (-2, 124)], 6), ([(34, 52), (28, 84), (10, 128)], 5), ([(2, 52), (-12, 80), (-14, 122)], 5)])
+
+
+def slab_table(c, x0, x1, front, back, cloth=None, wood='#a87546'):
+    """A table seen close, with a deep top: things stand on it, not on its edge."""
+    d = (front - back) * .85
+    if cloth:
+        t = tones(cloth)
+        c.shape(c.smooth([(x0 + 20, front - 4, 'c'), (x1 - 20, front - 4, 'c'), (x1 - 30, c.h + 20, 'c'), (x0 + 30, c.h + 20, 'c')]), t, depth=(-10, -10), outline=3, folds=[([(x0 + (x1 - x0) * q, front + 10), (x0 + (x1 - x0) * q * 1.01, c.h)], 18) for q in (.12, .3, .52, .71, .88)])
+        box(c, ((x0, front), (x1, front), (x1 - d, back), (x0 + d, back)), t, depth=(-8, -10), outline=3)
+    else:
+        for x in (x0 + 60, x1 - 100):
+            box(c, ((x, c.h + 20), (x + 40, c.h + 20), (x + 40, front), (x, front)), tones(mix(wood, '#2b170c', .25)), outline=3)
+        box(c, ((x0, front + 34), (x1, front + 34), (x1, front - 2), (x0, front - 2)), tones(mix(wood, '#2b170c', .2)), depth=(-6, -6), outline=3)
+        box(c, ((x0, front), (x1, front), (x1 - d, back), (x0 + d, back)), tones(wood), depth=(-10, -10), outline=3)
+        for q in (.3, .62):
+            yy = back + (front - back) * q; c.line([(x0 + d * (1 - q) + 20, yy), (x1 - d * (1 - q) - 20, yy)], [1.6, 1.6], INK, .3)
+
+
+def plate(c, x, y, k=1.0, color='#f3ead2'):
+    with c.push(x, y, k):
+        for r, dy, t in ((1, 0, tones(color)), (.72, -2, tones(mix(color, '#b9a987', .18)))):
+            c.shape(c.smooth([(74 * r * math.cos(a * math.pi / 8), dy + 19 * r * math.sin(a * math.pi / 8)) for a in range(16)]), t, depth=(-4, -4), blur=4, outline=2.2)
+
+
+def net_heap(c, x, y, k=1.0):
+    """A fishing net in a heap, with wooden floats along its rope."""
+    with c.push(x, y, k):
+        c.blob(0, 0, 200, 14, '#4a3018', .3, 8)
+        d = c.smooth(bumpy([(-196, -8), (-160, -70), (-60, -112), (70, -104), (170, -60), (200, -6), (0, 10)], 6, 40, c.rng)); c.shape(d, tones('#c4a676'), depth=(-10, -14), outline=2.8)
+        with c.clip(d):
+            for i in range(-12, 14):
+                c.line([(i * 24 - 60, -130), (i * 24 + 60, 20)], [2, 2], '#6b5230', .8); c.line([(i * 24 + 60, -130), (i * 24 - 60, 20)], [2, 2], '#6b5230', .8)
+        rope = [(-190, -14), (-120, -52), (-30, -40), (60, -66), (140, -30), (190, -10)]; c.line(rope, [5, 5, 5], '#6d4a2e')
+        for i in range(8):
+            q = resample(rope, 17)[1 + i * 2]; c.shape(c.smooth([(q[0] + 14 * math.cos(a * math.pi / 4), q[1] + 9 * math.sin(a * math.pi / 4)) for a in range(8)]), tones('#d9b27c'), blur=2, depth=(-2, -2), outline=2)
+
+
+def coals(c, x, y, k=1.0):
+    """A fire of coals, low and red (John 21:9)."""
+    with c.push(x, y, k):
+        c.blob(0, -4, 126, 22, '#3a2a22', .75, 7); c.blob(0, -14, 96, 17, '#ff7a2a', .95, 6); c.blob(0, -15, 60, 10, '#ffd36a', .9, 5)
+        own = random.Random(9)
+        for row, (n, w, yy) in enumerate(((7, 98, -24), (8, 108, -13), (7, 98, -1))):
+            for i in range(n):
+                q, w2, r = -w + 2 * w * i / (n - 1) + own.uniform(-6, 6), yy + own.uniform(-3, 3), own.uniform(9, 14)
+                d = c.smooth([(q + r * own.uniform(.8, 1.15) * math.cos(b * math.pi / 3), w2 + r * .62 * own.uniform(.8, 1.2) * math.sin(b * math.pi / 3)) for b in range(6)])
+                c.shape(d, tones(own.choice(('#3f332e', '#4d3a32', '#7a3a24', '#a8482a'))), depth=(-3, -2), blur=2, outline=1.4)
+                c.line([(q - r * .5, w2 + 3), (q + r * .4, w2 + 5)], [1, 3], '#ff9a3c', .9)
+        glow(c, 0, -24, 150, '#ffb45a', .55)
+
+
+def vial(c, x, y, k=1.0, rot=0, color='#d9cba8'):
+    """A small oil flask, its mouth up; turned with `rot`."""
+    with c.push(x, y, k, rot):
+        c.shape(c.smooth([(-9, -96, 'c'), (-9, -70), (-28, -44), (-30, -14), (-16, 0), (16, 0), (30, -14), (28, -44), (9, -70), (9, -96, 'c')]), tones(color), depth=(-5, -4), blur=4, outline=2.4); box(c, ((-14, -92), (14, -92), (14, -102), (-14, -102)), tones(mix(color, '#7a5a34', .4)), blur=2, outline=2)
+
+
+def brass_altar(c, x, y, k=1.0, lit=True):
+    """The altar of burnt offering: square, of brass, a horn on each corner, a grate and rings (Exodus 27:1-8)."""
+    brass = ('#c98a3f', '#7a4a1c', '#f7d58a')
+    with c.push(x, y, k):
+        c.blob(0, 4, 170, 14, '#4a3018', .35, 8); box(c, ((-130, -150), (130, -150), (104, -186), (-104, -186)), ('#6b4a2a', '#3a2414', '#9c7348'), outline=3)
+        if lit:
+            for a in (-60, 0, 56):
+                c.shape(c.ribbon([(a - 44, -160), (a + 44, -172)], [15, 14]), WOOD, blur=3, outline=2.4)
+            fire(c, 0, -160, 1.1, False)
+        for s in (-1, 1):
+            c.shape(c.smooth([(s * 100, -180, 'c'), (s * 104, -206), (s * 118, -222, 'c'), (s * 116, -196), (s * 122, -178, 'c')]), brass, blur=3, outline=2.4)
+        box(c, ((-134, 0), (134, 0), (134, -152), (-134, -152)), brass, depth=(-14, -10), outline=3.2)
+        for i in range(-5, 6):
+            c.line([(i * 22 - 11, -84), (i * 22 + 11, -30)], [3, 3], '#7a4a1c'); c.line([(i * 22 + 11, -84), (i * 22 - 11, -30)], [3, 3], '#7a4a1c')
+        for yy in (-90, -26):
+            c.line([(-132, yy), (132, yy)], [6, 6], '#7a4a1c')
+        for s in (-1, 1):
+            c.shape(c.smooth([(s * 134 - 15, -148, 'c'), (s * 134 - 9, -178), (s * 146, -196, 'c'), (s * 134 + 11, -172), (s * 134 + 9, -148, 'c')]), brass, blur=3, outline=2.6)
+            c.shape(c.ribbon([(s * 150, 8), (s * 150, -70)], [9, 9]), WOOD, blur=2, outline=2)
+
+
+def twelve_stones(c, x, y, k=1.0):
+    """Elijah's altar: twelve stones, each to be counted (1 Kings 18:31), wood on top."""
+    with c.push(x, y, k):
+        for row, n in enumerate((5, 4, 3)):
+            w = 300 / 5
+            for i in range(n):
+                a = (i - (n - 1) / 2) * w * 1.06; c.shape(c.smooth(bumpy([(a - w / 2, -4 - row * 58), (a - w / 2 + 2, -50 - row * 58), (a, -58 - row * 58), (a + w / 2 - 2, -50 - row * 58), (a + w / 2, -4 - row * 58), (a, 2 - row * 58)], 2, 30, c.rng)), tones(('#b7a58a', '#a8957a', '#c4b294')[(i + row) % 3]), depth=(-9, -8), blur=7, outline=2.8)
+        for a, b in ((-80, 60), (-50, 90), (-96, 30)):
+            c.shape(c.ribbon([(a, -176), (b, -192)], [18, 16]), WOOD, blur=3, outline=2.6)

@@ -2,8 +2,9 @@
 import math
 
 from cast import CAST
-from paint import INK, mix, tones
-from people import CHEST, GIVE, HOLD, POINT, PRAISE, PRAY, PRAY_HELD, REST, TALK, TEACH, WELCOME, WOOD, held, person, spear, staff
+from paint import INK, bumpy, mix, tones
+from people import CARRY, CHEST, GIVE, HOLD, POINT, PRAISE, PRAY, PRAY_HELD, REST, TALK, TEACH, WELCOME, WOOD, held, person, spear, staff, toward
+from places import fence, flowers, gable
 from scenery import *  # noqa: F401,F403
 from scenes_j import LAP, P, STAFF, pool
 
@@ -28,25 +29,29 @@ def yard(c, church=False):
 
 @scene('F03', 'Genesis 1:27; Psalm 139:14', 'Two happy children stand in a garden that God made.', 'Dalawang masayang bata sa hardin na ginawa ng Dios.', 'Duha ka malipayong bata sa tanaman nga gibuhat sa Dios.')
 def _(c):
-    yard(c); tree(c, 210, 680, 1.25, '#6f9152'); palm(c, 1370, 640, 1.0); P(c, 'nena', 520, 950, 1.05, flip=True, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open')); P(c, 'tim', 990, 950, 1.05, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open'))
-    for i in range(40):
-        x, y = c.rng.uniform(40, 1500), c.rng.uniform(880, 1010)
-        c.line([(x, y), (x, y - 24)], [2.6, 2], '#5d7a3c'); [c.blob(x + 7 * math.cos(a * 1.26), y - 28 + 7 * math.sin(a * 1.26), 5, 5, ['#e8a0a0', '#f4e08a', '#f5f0e4', '#b59ad0'][i % 4], 1, 0) for a in range(5)]
+    yard(c); tree(c, 210, 680, 1.25, '#6f9152'); palm(c, 1370, 640, 1.0); flowers(c, 30, 1500, 830, 1010, 46)
+    P(c, 'nena', 480, 950, 1.05, flip=True, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open')); P(c, 'tim', 1060, 950, 1.05, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open'))
     bird(c, 1120, 270, .9, '#d98f5a'); bird(c, 430, 220, .7, '#8fb0c0', True)
 
 
 @scene('F04', 'Romans 3:23', 'A child looks sorry beside a broken pot while a parent comes near.', 'Nagsisisi ang bata sa tabi ng basag na paso habang lumalapit ang magulang.', 'Nagmahay ang bata tupad sa nabuak nga kolon samtang nagpaduol ang ginikanan.')
 def _(c):
     modern(c); P(c, 'tim', 620, 940, .96, flip=True, mood='sad', tilt=-10, look=(0, 1), **CHEST); P(c, 'mum', 1060, 940, .78, mood='calm', near=REST, far=dict(up=36, fore=84, hand='open'))
-    t = tones('#b8693f')
-    for q in ([(300, 960), (330, 900), (380, 890), (400, 950)], [(420, 975), (440, 930), (500, 945), (480, 985)], [(250, 990), (280, 965), (320, 985)], [(510, 1000), (530, 975), (560, 996)]):
-        c.shape(c.smooth([(*a, 'c') for a in q]), t, depth=(-6, -6), blur=6, outline=2.8)
-    tuft(c, 370, 965, 1.2, n=7); c.fill(c.smooth([(330, 985), (400, 966), (470, 996), (390, 1006)]), '#6d4a2e', .9, 3)
+    t, dark = tones('#b8693f'), ('#6d3a22', '#3f2014', '#8f5334')
+    c.blob(360, 992, 150, 13, '#4a3018', .35, 6)
+    c.shape(c.smooth([(262, 900), (300, 880, 'c'), (340, 896), (388, 872, 'c'), (420, 890), (452, 868, 'c'), (440, 920), (300, 930)]), dark, depth=(-6, -8), outline=2.8)  # the inside of the lower half
+    c.shape(c.smooth([(246, 916), (262, 892, 'c'), (296, 920, 'c'), (326, 902, 'c'), (356, 930, 'c'), (390, 906, 'c'), (424, 926, 'c'), (456, 866, 'c'), (462, 920), (420, 978), (380, 994, 'c'), (320, 994, 'c'), (276, 972)]), t, depth=(-12, -10), outline=3)
+    c.fill(c.smooth([(400, 1000), (470, 978), (560, 996), (520, 1016), (420, 1014)]), '#6d4a2e', .95, 3)
+    c.shape(c.smooth([(170, 996, 'c'), (176, 960), (214, 940), (236, 960, 'c'), (208, 968), (204, 1000, 'c')]), t, depth=(-5, -5), outline=2.8)  # the rim, broken off
+    for q in ([(508, 984), (530, 940), (584, 950), (566, 992)], [(120, 1006), (148, 982), (164, 1012)], [(590, 1010), (616, 990), (640, 1012)]):
+        c.shape(c.smooth([(*a, 'c') for a in q]), t, depth=(-5, -5), blur=5, outline=2.8)
+    with c.push(480, 990, 1, 62):
+        tuft(c, 0, 0, 1.6, n=7)
 
 
 @scene('F06', 'John 1:14', 'Jesus walks and talks with ordinary people in a village.', 'Lumalakad at nakikipag-usap si Jesus sa mga karaniwang tao sa nayon.', 'Naglakaw ug nakigsulti si Jesus sa mga yanong tawo sa baryo.')
 def _(c):
-    land(c); village(c, 560, .75, 5); P(c, 'jesus', 760, 950, .8, mood='smile', near=REST, far=dict(up=50, fore=100, hand='open')); P(c, 'w1', 480, 950, .7, flip=True, mood='smile', **CHEST); P(c, 'b1', 330, 960, .8, flip=True, mood='joy', **STAND); P(c, 'm1', 1030, 945, .72, mood='smile', **STAND); P(c, 'm4', 1220, 950, .7, mood='calm', near=REST, far=dict(up=20, fore=84, hand='grip', under=staff())); P(c, 'g1', 1370, 965, .8, mood='smile', **STAND)
+    land(c); village(c, 560, .75, 5); P(c, 'jesus', 760, 950, .8, mood='smile', near=REST, far=dict(up=50, fore=100, hand='open')); P(c, 'w1', 390, 950, .7, flip=True, mood='smile', **CHEST); P(c, 'b1', 220, 960, .8, flip=True, mood='joy', **STAND); P(c, 'm1', 970, 945, .72, mood='smile', **STAND); P(c, 'm4', 1250, 950, .7, mood='calm', near=REST, far=dict(up=20, fore=84, hand='grip', under=staff())); P(c, 'g1', 1430, 965, .8, mood='smile', **STAND)
 
 
 @scene('F07', '1 Corinthians 15:3-4', 'Three empty crosses on a distant hill and an open, empty tomb in the morning light.', 'Tatlong krus na walang laman sa malayong burol at bukas na libingang walang laman sa liwanag ng umaga.', 'Tulo ka krus nga walay sulod sa halayo nga bungtod ug abli nga lubnganan nga walay sulod sa kahayag sa buntag.')
@@ -61,33 +66,33 @@ def _(c):
 
 @scene('F09', 'John 10:27-29', 'A father holds his child\'s hand on the way home.', 'Hawak ng ama ang kamay ng kanyang anak pauwi.', 'Gigunitan sa amahan ang kamot sa iyang anak pauli.')
 def _(c):
-    yard(c); house(c, 980, 640, 360, 230, '#e6d3b0'); tree(c, 230, 660, 1.2, '#6f9152'); P(c, 'nena', 560, 960, .92, pose='walk', mood='joy', look=(.3, -.8), near=dict(to=(140, -560), bend=1, hand='rest', ha=-70), far=REST); P(c, 'dad', 850, 950, .8, pose='walk', mood='smile', look=(-.3, .8), near=REST, far=dict(up=26, fore=40, hand='grip', side='back'))
+    yard(c); gable(c, 1010, 650, .95); tree(c, 230, 660, 1.2, '#6f9152'); fence(c, -20, 420, 720, 70)
+    child, man = ('nena', 590, 960, .95), ('dad', 830, 950, .8)
+    P(c, child[0], *child[1:], pose='walk', mood='joy', look=(.3, -.8), near=dict(to=toward(*child, 694, 622, 'walk'), bend=1, hand='rest', ha=-128), far=REST); P(c, man[0], *man[1:], pose='walk', mood='smile', look=(-.3, .8), near=REST, far=dict(to=toward(*man, 736, 566, 'walk'), bend=-1, hand='grip', ha=34, side='back'))
 
 
 @scene('F13', 'Hebrews 10:24-25', 'A church family sings and listens to the Bible together.', 'Magkakasamang umaawit at nakikinig sa Biblia ang pamilya ng iglesia.', 'Nagdungan sa pag-awit ug pagpaminaw sa Biblia ang pamilya sa iglesia.')
 def _(c):
     modern(c, '#ece2cc', shelf=False); 
-    box(c, ((150, 900), (340, 900), (330, 640), (160, 640)), WOOD, depth=(-14, -10), outline=3.6)
-    P(c, 'pastor', 300, 900, .72, flip=True, mood='talk', near=REST, far=dict(up=58, fore=108, hand='open')); box(c, ((130, 916), (290, 916), (276, 660), (144, 660)), WOOD, depth=(-12, -10), outline=3.6); bible(c, 210, 650, .8)
-    for n, x, y, k, a in (('lolo', 720, 860, .6, STAND), ('lola', 860, 860, .6, STAND), ('mum', 1010, 860, .6, STAND), ('mara', 1160, 860, .6, STAND), ('ben', 1320, 860, .6, STAND), ('kai', 640, 985, .7, STAND), ('nena', 800, 990, .84, STAND), ('dad', 1010, 985, .7, READ), ('tim', 1210, 990, .86, STAND), ('jo', 1390, 990, .8, STAND)):
+    P(c, 'pastor', 250, 900, .74, flip=True, mood='talk', near=dict(up=0, fore=74), far=dict(up=66, fore=112, hand='open')); box(c, ((210, 930), (400, 930), (392, 668), (218, 668)), WOOD, depth=(-14, -10), outline=3.6); box(c, ((200, 672), (410, 672), (396, 640), (214, 640)), tones('#a87546'), depth=(-6, -6), outline=3.2); bible(c, 306, 646, .8)
+    for n, x, y, k, a in (('lolo', 700, 850, .6, STAND), ('lola', 890, 850, .6, STAND), ('mum', 1090, 850, .6, STAND), ('mara', 1290, 850, .6, STAND), ('ben', 1450, 850, .6, STAND), ('kai', 600, 985, .7, STAND), ('nena', 770, 990, .84, STAND), ('dad', 1030, 985, .7, READ), ('tim', 1205, 990, .86, STAND), ('jo', 1390, 990, .8, STAND)):
         P(c, n, x, y, k, mood='sing' if n not in ('lolo', 'dad') else 'smile', **a)
 
 
 @scene('F14', '1 Corinthians 11:23-26', 'Unleavened bread and a cup on a table beside an open Bible.', 'Tinapay na walang lebadura at isang saro sa mesa sa tabi ng bukas na Biblia.', 'Tinapay nga walay libadura ug usa ka kopa sa lamesa tupad sa abli nga Biblia.')
 def _(c):
-    painted(c, 'study'); table(c, 768, 1040, 1500, 330, cloth='#f3ead2'); bible(c, 430, 660, 2.3); bread(c, 800, 690, 2.6, True); cup(c, 1130, 690, 3.0)
+    painted(c, 'study'); slab_table(c, -160, 1700, 960, 640, '#f3ead2'); bible(c, 420, 830, 2.1); plate(c, 830, 850, 2.4, '#e2d3ae'); bread(c, 830, 858, 2.3, True); cup(c, 1160, 880, 2.6)
 
 
 @scene('F15', 'Acts 1:8; Ephesians 2:10', 'A teenager shares a Bible verse with a neighbour at the gate.', 'Ibinabahagi ng tinedyer ang talata ng Biblia sa kapitbahay sa may tarangkahan.', 'Gipaambit sa tin-edyer ang bersikulo sa Biblia sa silingan duol sa ganghaan.')
 def _(c):
-    yard(c); house(c, 930, 680, 420, 280, '#e2d0b0'); palm(c, 1440, 700, 1.1); P(c, 'mara', 560, 950, .8, flip=True, mood='talk', **READ); P(c, 'mum', 990, 950, .8, mood='smile', **CHEST); P(c, 'kai', 340, 955, .8, flip=True, mood='smile', **STAND)
+    yard(c); gable(c, 960, 690, 1.12); palm(c, 1470, 700, 1.1); fence(c, -20, 700, 800, 96); fence(c, 1130, 1560, 800, 96); [box(c, ((x - 14, 806), (x + 14, 806), (x + 14, 676), (x - 14, 676)), WOOD, outline=2.8) for x in (712, 1118)]; [c.shape(c.ribbon([(716, y), (808, y + 52)], [9, 9]), tones('#c9a878'), blur=2, outline=2) for y in (726, 774)]; [box(c, ((722 + i * 18, 806 + i * 10), (735 + i * 18, 813 + i * 10), (735 + i * 18, 707 + i * 10), (722 + i * 18, 700 + i * 10)), tones('#c9a878'), blur=2, outline=2) for i in range(5)]  # the gate stands open
+    P(c, 'mara', 560, 950, .8, flip=True, mood='talk', **READ); P(c, 'mum', 990, 950, .8, mood='smile', **CHEST); P(c, 'kai', 340, 955, .8, flip=True, mood='smile', **STAND)
 
 
 @scene('L02', 'Galatians 5:22-23', 'A strong tree full of good fruit beside a stream.', 'Matibay na punong hitik sa mabuting bunga sa tabi ng batis.', 'Lig-ong kahoy nga puno sa maayong bunga tupad sa sapa.')
 def _(c):
-    yard(c); tree(c, 800, 900, 2.35, '#6f9152')
-    for x, y in ((600, 330), (700, 250), (820, 300), (930, 240), (1020, 340), (690, 400), (900, 400), (560, 440), (1060, 450)):
-        c.shape(c.smooth([(x + 24 * math.cos(a * math.pi / 4), y + 26 * math.sin(a * math.pi / 4)) for a in range(8)]), tones('#e0a23f'), depth=(-7, -7), blur=6, outline=2.6); c.line([(x, y - 24), (x + 5, y - 36)], [4, 3], '#5e3a1c')
+    yard(c); tree(c, 800, 900, 1.95, '#6f9152', fruited='#e0a23f')
     d = c.smooth([(-20, 960, 'c'), (400, 940), (900, 990), (1560, 930, 'c'), (1560, 1050, 'c'), (-20, 1050, 'c')]); c.shape(d, ('#6fa9b4', '#3f7480', '#b5dadb'), outline=2.6)
 
 
@@ -98,31 +103,59 @@ def _(c):
 
 @scene('L04', 'James 1:22-25', 'A youth reads the Bible and then helps carry a neighbour\'s basket.', 'Binubuhat ng kabataan ang basket ng kapitbahay matapos basahin ang Biblia.', 'Gitabangan sa batan-on pagdala ang bukag sa silingan human mabasa ang Biblia.')
 def _(c):
-    yard(c); house(c, 80, 660, 380, 250, '#e2d0b0'); tree(c, 1390, 650, 1.05, '#6f9152')
-    fruit = lambda c: [c.blob(q, -66, 17, 15, k, 1, 1) for q, k in ((-44, '#d9a93f'), (-14, '#8fa04e'), (18, '#d9833f'), (46, '#d9b65a'))]
-    P(c, 'kai', 600, 950, .82, flip=True, pose='walk', mood='smile', front=lambda c: basket(c, -168, -470, 1.0, fruit), near=dict(to=(-110, -490), bend=-1, hand='grip', ha=96), far=dict(to=(-200, -480), bend=-1, hand='grip', ha=96)); P(c, 'lola', 1050, 950, .78, mood='joy', near=REST, far=dict(up=40, fore=96, hand='open'))
+    yard(c); gable(c, 60, 660, 1.0); tree(c, 1390, 650, 1.05, '#6f9152')
+    P(c, 'kai', 600, 950, .82, flip=True, pose='walk', mood='smile', front=lambda c: basket(c, -166, -536, 1.1, fruits(*HARVEST)), **CARRY); P(c, 'lola', 1050, 950, .78, mood='joy', near=REST, far=dict(up=40, fore=96, hand='open'))
+
+
+def roman_shield(c, x, y, k=1.0):
+    """The great curved shield of a Roman soldier: wood and leather, a metal rim and boss."""
+    m, g = tones('#a9adb0'), ('#d9a93f', '#8a5c17', '#ffe9a0')
+    with c.push(x, y, k):
+        d = c.smooth([(-130, -270, 'c'), (0, -300), (130, -270, 'c'), (142, 0), (130, 270, 'c'), (0, 240), (-130, 270, 'c'), (-142, 0)]); c.shape(d, tones('#9c3b2c'), depth=(-34, -8), blur=20, outline=4.4); c.stroke(c.smooth([(-118, -256, 'c'), (0, -284), (118, -256, 'c'), (129, 0), (118, 254, 'c'), (0, 225), (-118, 254, 'c'), (-129, 0)]), 4, '#d9a93f')
+        for s in (-1, 1):
+            for t in (-1, 1):
+                c.shape(c.ribbon([(s * 34, t * 44), (s * 62, t * 120), (s * 92, t * 196)], [16, 22, 8]), g, depth=(-4, -4), blur=3, outline=2.4)
+        c.shape(c.ribbon([(0, -250), (0, 206)], [13, 13]), g, depth=(-3, -3), blur=3, outline=2.4); box(c, ((-56, 56), (56, 56), (56, -56), (-56, -56)), m, outline=3.4); c.shape(c.smooth([(40 * math.cos(a * math.pi / 5), 40 * math.sin(a * math.pi / 5)) for a in range(10)]), m, depth=(-14, -12), blur=9, outline=3.2)
+
+
+def roman_armour(c):
+    m, g, leather = tones('#a9adb0'), ('#d9a93f', '#8a5c17', '#ffe9a0'), tones('#80502d')
+    with c.push(290, 300, 1.12):  # helmet, seen from the side: bowl, brow band, cheek piece, neck guard, crest
+        c.shape(c.smooth([(-104, -92, 'c'), (-116, -146), (-50, -196), (40, -200), (120, -150), (146, -60, 'c'), (104, -44), (76, -92), (20, -118), (-50, -106)]), tones('#9c3b2c'), folds=[([(-60, -186), (-52, -134)], 7), ([(-10, -196), (-6, -142)], 7), ([(44, -190), (36, -138)], 7), ([(92, -164), (76, -122)], 7)], outline=3.4)
+        c.shape(c.smooth([(70, 20, 'c'), (112, 40), (150, 84, 'c'), (96, 92), (60, 70, 'c')]), m, depth=(-6, -6), outline=3.6)
+        c.shape(c.smooth([(-104, 10, 'c'), (-104, -60), (-56, -122), (20, -134), (84, -104), (108, -40), (100, 44, 'c'), (40, 36), (-20, 14)]), m, depth=(-18, -14), outline=4); c.shape(c.ribbon([(-112, 6), (-40, -8), (30, 14), (102, 38)], [15, 18, 18, 14]), g, blur=3, outline=2.8)
+        c.shape(c.smooth([(-10, 16, 'c'), (46, 22, 'c'), (52, 80), (26, 128), (-24, 142, 'c'), (-34, 104), (-10, 72)]), m, depth=(-8, -6), outline=3.4); c.blob(18, 40, 5, 5, '#8a5c17', 1, 0)
+    with c.push(768, 330):  # breastplate with leather strips below
+        for i in range(8):
+            x = -128 + i * 33; box(c, ((x, 286), (x + 29, 286), (x + 27, 190), (x + 2, 190)), leather, blur=3, outline=2.6); c.blob(x + 14, 268, 4, 4, '#d9a93f', 1, 0)
+        c.shape(c.smooth([(-128, -190, 'c'), (-76, -196, 'c'), (-54, -150), (0, -128), (54, -150), (76, -196, 'c'), (128, -190, 'c'), (124, -120), (152, -70), (140, 60), (130, 190, 'c'), (0, 216), (-130, 190, 'c'), (-140, 60), (-152, -70), (-124, -120)]), m, depth=(-24, -14), folds=[([(0, -110), (-2, 20), (0, 200)], 12)], outline=4)
+        for s in (-1, 1):
+            c.line([(s * 124, -36), (s * 82, 6), (s * 30, 4), (s * 8, -20)], [2, 7, 7, 2], m[1], .8, 2); c.line([(s * 20, 60), (s * 60, 52), (s * 92, 66)], [1, 5, 1], m[1], .7, 2); box(c, ((s * 102 - 24, -172), (s * 102 + 24, -172), (s * 102 + 24, -206), (s * 102 - 24, -206)), leather, blur=3, outline=2.8)
+    c.shape(c.ribbon([(540, 726), (768, 746), (996, 726)], [44, 46, 44]), leather, outline=4); box(c, ((724, 780), (812, 780), (812, 712), (724, 712)), g, outline=3.4); box(c, ((742, 764), (794, 764), (794, 728), (742, 728)), leather, blur=3, outline=2.4); c.shape(c.ribbon([(756, 746), (816, 746)], [8, 8]), g, blur=2, outline=2)
+    for x in (570, 620, 670, 866, 916, 966):
+        c.blob(x, 733 + 10 * (1 - abs(x - 768) / 230), 7, 7, '#d9a93f', 1, 0)
+    roman_shield(c, 1270, 380, 1.06)
+    c.shape(c.smooth([(196, 852, 'c'), (450, 846, 'c'), (520, 880, 'c'), (450, 914, 'c'), (196, 908, 'c')]), tones('#c9ced0'), depth=(-5, -9), outline=3.6); c.line([(210, 880), (360, 880), (496, 880)], [2, 5, 1], '#7f8488', .8)  # short sword
+    c.shape(c.smooth([(170, 836, 'c'), (204, 836), (210, 880), (204, 924), (170, 924, 'c')]), tones('#a87546'), blur=4, outline=3.4); c.shape(c.ribbon([(174, 880), (96, 880)], [32, 30]), tones('#e6d6b0'), blur=4, outline=3.2); [c.line([(x, 866), (x, 894)], [3, 3], INK, .6) for x in (116, 134, 152)]; c.shape(c.smooth([(78 + 28 * math.cos(a * math.pi / 4), 880 + 28 * math.sin(a * math.pi / 4)) for a in range(8)]), tones('#a87546'), blur=5, outline=3.4)
+    for x in (900, 1170):  # soldier's sandals: a thick sole, open straps, laces round the ankle
+        with c.push(x, 962, 1.06):
+            c.shape(c.smooth([(118, -170, 'c'), (190, -172, 'c'), (194, -110), (196, -20, 'c'), (100, -20, 'c'), (112, -80)]), ('#5e3a20', '#3a2212', '#7a5030'), depth=(-6, -6), outline=2.8)
+            for a, b in (((112, -150), (194, -154)), ((112, -116), (195, -122)), ((108, -82), (195, -90)), ((92, -52), (195, -58)), ((56, -14), (100, -62)), ((24, -12), (72, -44)), ((-2, -14), (38, -30))):
+                c.shape(c.ribbon([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 3), b], [13, 13, 13]), leather, depth=(-2, -3), blur=2, outline=2.2)
+            c.shape(c.ribbon([(18, -26), (62, -50), (108, -84)], [12, 13, 12]), leather, depth=(-2, -3), blur=2, outline=2.2); c.shape(c.smooth([(-16, -14, 'c'), (90, -12), (200, -14, 'c'), (202, 4, 'c'), (-10, 4, 'c')]), tones('#43260f'), blur=3, outline=2.8)
+            for q in range(7):
+                c.blob(6 + q * 30, 5, 4, 3, '#a9adb0', 1, 0)
 
 
 @scene('L05', 'Ephesians 6:13-17', 'Helmet, breastplate, belt, shield, sword and shoes: the armour Paul used as a picture.', 'Turbante, baluti, sinturon, kalasag, tabak at sapatos: ang baluting ginamit ni Pablo na larawan.', 'Helmet, taming sa dughan, bakos, taming, espada ug sapatos: ang hinagiban nga gigamit ni Pablo nga hulagway.')
 def _(c):
-    wash(c, '#e9d9b8', '#c9a878'); m, g = tones('#a9adb0'), ('#d9a93f', '#8a5c17', '#ffe9a0')
-    c.shape(c.smooth([(170, 330), (180, 200), (290, 130), (400, 200), (410, 330, 'c'), (350, 320), (350, 420, 'c'), (300, 400), (230, 420, 'c'), (220, 330)]), m, depth=(-14, -10), outline=4); c.shape(c.ribbon([(176, 190), (230, 120), (300, 104), (370, 124), (420, 200)], [16, 40, 46, 40, 14]), tones('#8c3b34'), outline=3.4)
-    c.shape(c.smooth([(620, 170, 'c'), (700, 200), (768, 210), (836, 200), (916, 170, 'c'), (950, 320), (900, 520, 'c'), (768, 550), (636, 520, 'c'), (586, 320)]), m, depth=(-20, -14), folds=[([(768, 220), (764, 380), (768, 540)], 12), ([(640, 330), (700, 360), (760, 330)], 10), ([(776, 330), (836, 360), (900, 330)], 10)], outline=4)
-    c.shape(c.ribbon([(560, 680), (768, 710), (980, 680)], [46, 48, 46]), tones('#80502d'), outline=4); c.shape(c.smooth([(730, 676, 'c'), (806, 676, 'c'), (806, 742, 'c'), (730, 742, 'c')]), g, outline=3.4)
-    d = c.smooth([(1150, 170), (1270, 130), (1390, 170), (1420, 380), (1270, 640, 'c'), (1120, 380)]); c.shape(d, tones('#8c3b34'), depth=(-20, -16), outline=4.4); c.line([(1270, 140), (1270, 626)], [14, 14], g[0]); c.line([(1132, 340), (1408, 340)], [14, 14], g[0]); c.shape(c.smooth([(1270 + 44 * math.cos(a * math.pi / 4), 340 + 44 * math.sin(a * math.pi / 4)) for a in range(8)]), g, outline=3.4)
-    c.shape(c.smooth([(150, 860, 'c'), (420, 836, 'c'), (560, 870, 'c'), (420, 904, 'c'), (150, 890, 'c')]), tones('#c9ced0'), depth=(-6, -8), folds=[([(160, 874), (340, 870), (530, 870)], 7)], outline=3.6); c.shape(c.ribbon([(140, 800), (140, 946)], [24, 24]), g, outline=3.4); c.shape(c.ribbon([(130, 874), (40, 878)], [26, 28]), tones('#80502d'), outline=3.4)
-    for x in (900, 1140):
-        c.shape(c.smooth([(x + 90, 720, 'c'), (x + 176, 720, 'c'), (x + 184, 840), (x + 190, 926, 'c'), (x, 926, 'c'), (x + 8, 890), (x + 80, 860), (x + 98, 800)]), tones('#80502d'), depth=(-10, -8), folds=[([(x + 100, 850), (x + 140, 836), (x + 180, 850)], 8)], outline=3.8)
-        c.shape(c.ribbon([(x - 4, 928), (x + 194, 928)], [14, 14]), tones('#43260f'), blur=2, outline=2.8)
-        for y in (750, 780, 810):
-            c.line([(x + 94, y), (x + 178, y)], [5, 5], '#d9a93f')
+    wash(c, '#e9d9b8', '#c9a878'); roman_armour(c)
 
 
 @scene('L06', '2 Corinthians 9:7', 'Children pack food in a box to share with a family.', 'Naglalagay ng pagkain sa kahon ang mga bata upang ibahagi sa isang pamilya.', 'Nagbutang og pagkaon sa kahon ang mga bata aron ipaambit sa usa ka pamilya.')
 def _(c):
     modern(c); table(c, 768, 950, 620, 210); box(c, ((620, 746), (910, 746), (920, 610), (610, 610)), tones('#c99a5f'), depth=(-14, -10), outline=3.8)
-    for x, k in ((660, '#d9a93f'), (720, '#8fa04e'), (780, '#d9833f'), (840, '#d9b65a')):
-        c.blob(x, 604, 30, 24, k, 1, 1)
+    [fruit(c, x, 600 - (i % 2) * 14, 30, k, True) for i, (x, k) in enumerate(((655, '#d9a93f'), (715, '#8fa04e'), (775, '#d9833f'), (838, '#c9503f'), (885, '#d9b65a')))]
     box(c, ((610, 650), (920, 650), (920, 612), (610, 612)), tones('#b98a50'), outline=3); bread(c, 1000, 742, 1.0); P(c, 'jo', 440, 960, 1.0, flip=True, mood='joy', near=REST, far=dict(up=60, fore=100)); P(c, 'nena', 1130, 960, 1.05, mood='smile', near=REST, far=dict(up=70, fore=110)); P(c, 'mum', 1340, 930, .78, mood='smile', **CHEST)
 
 
@@ -138,19 +171,29 @@ def _(c):
 @scene('L09', 'Romans 11:17-24', 'An old olive tree with grafted branches.', 'Matandang puno ng olibo na may mga isinugpong na sanga.', 'Karaan nga kahoy nga olibo nga may gisumpay nga mga sanga.')
 def _(c):
     painted(c, 'hill'); c.fill(c.smooth([(760, 960), (1100, 900), (1400, 960), (1100, 1010)]), '#8a5c34', .3, 16); tree(c, 1080, 950, 1.75, '#7f8f5a')
-    c.shape(c.ribbon([(1090, 720), (1210, 600), (1330, 540)], [40, 28, 14]), tones('#a87546'), depth=(-6, -6), outline=3.2); c.shape(c.ribbon([(1108, 704), (1150, 664)], [50, 48]), tones('#e6d3a4'), depth=(-4, -4), blur=4, outline=2.8)
-    for i in range(16):
-        x, y = 1180 + i * 11, 640 - i * 8; s = 1 if i % 2 else -1; c.shape(c.smooth([(x, y), (x + 22, y + s * 22), (x + 54, y + s * 34), (x + 32, y + s * 10)]), tones('#9fb86a'), depth=(-3, -3), blur=3, outline=1.8)
+    new = tones('#a87546'); c.shape(c.ribbon([(1080, 762), (1112, 716), (1200, 634), (1330, 560)], [5, 34, 26, 11]), new, depth=(-6, -6), outline=3.2); c.shape(c.ribbon([(1210, 624), (1270, 650), (1330, 656)], [16, 12, 6]), new, depth=(-3, -3), blur=3, outline=2.6)
+    for i in range(5):  # the graft is bound with cord
+        c.shape(c.ribbon([(1096 + i * 11, 706 - i * 12), (1122 + i * 11, 738 - i * 12)], [8, 8]), tones('#d9bd8a'), blur=2, depth=(-2, -2), outline=2)
+
+    def leaf(x, y, a, r=46):
+        u, v = math.cos(a), math.sin(a); c.shape(c.smooth([(x, y, 'c'), (x + u * r * .5 - v * 11, y + v * r * .5 + u * 11), (x + u * r, y + v * r, 'c'), (x + u * r * .5 + v * 11, y + v * r * .5 - u * 11)]), tones('#9fb86a'), depth=(-3, -3), blur=3, outline=1.8)
+    for i in range(9):  # leaves on both sides of the twig
+        q = i / 8; x, y = 1200 + 130 * q, 634 - 74 * q
+        leaf(x, y, -1.5 + q * .5); leaf(x, y, .75 - q * .4)
+        if i < 6:
+            x, y = 1230 + 100 * i / 5, 634 + 22 * i / 5; leaf(x, y, -.7, 38); leaf(x, y, .95, 38)
+    leaf(1330, 560, -.5); leaf(1330, 656, .1)
 
 
 @scene('L11', 'Isaiah 11:6-9', 'A wolf, a lamb, a lion and a calf rest together near a little child.', 'Magkakasamang namamahinga ang lobo, kordero, leon at guya malapit sa munting bata.', 'Nagdungan sa pagpahulay ang lobo, nating karnero, leyon ug nating baka duol sa gamayng bata.')
 def _(c):
-    painted(c, 'pasture'); beast(c, 1120, 880, 1.25, 'lion'); beast(c, 1330, 960, .8, 'ox'); sheep(c, 640, 985, .4, True); P(c, dict(CAST['b1'], age=4), 860, 975, 1.0, mood='joy', near=REST, far=dict(up=40, fore=80))
-    w = tones('#8a8a88'); c.push(250, 940, 1.1, flip=True)
-    for x in (-70, -40, 60, 88):
-        c.shape(c.ribbon([(x, -70), (x, 0)], [26, 20]), w, outline=2.8)
-    c.shape(c.ribbon([(100, -120), (160, -110), (190, -50)], [20, 34, 8]), w, outline=2.8); c.shape(c.smooth([(-90, -150), (0, -162), (96, -146), (112, -90), (70, -58), (-60, -56), (-104, -96)]), w, depth=(-14, -16), outline=3.2)
-    c.shape(c.smooth([(-60, -190), (-84, -236, 'c'), (-104, -206), (-128, -240, 'c'), (-140, -196), (-168, -168), (-220, -150), (-216, -128), (-150, -122), (-84, -110), (-60, -140)]), w, depth=(-10, -10), outline=3.2); c.blob(-216, -146, 9, 8, '#241c17', 1, 0); c.blob(-142, -178, 6, 6, '#1c0e07', 1, 0); c.line([(-212, -130), (-184, -128), (-160, -136)], [1, 3.4, 1]); c.m.pop()
+    painted(c, 'pasture'); beast(c, 1160, 880, 1.2, 'lion'); beast(c, 1390, 985, .62, 'ox', look='calf'); P(c, dict(CAST['b1'], age=4), 800, 965, .82, mood='joy', near=REST, far=REST); sheep(c, 590, 985, .36)
+    w = tones('#8a8a88'); c.push(215, 940, 1.1, flip=True)
+    for x in (-40, 104, -66, 84):
+        far = x in (-40, 104); t = (mix(w[0], w[1], .5), w[1], w[0]) if far else w; y = -10 if far else 0
+        c.shape(c.ribbon([(x, -80), (x + (8 if x > 50 else 2), -44), (x, y - 6)], [34, 24, 17]), t, depth=(-4, -3), blur=4, outline=2.8); c.shape(c.smooth([(x - 24, y + 4), (x - 21, y - 10), (x + 4, y - 14), (x + 11, y + 4)]), t, depth=(-3, -3), blur=3, outline=2.4); [c.line([(x - 17 + q * 8, y - 7), (x - 18 + q * 8, y + 2)], [1, 1.8], INK, .7) for q in range(2)]
+    c.shape(c.smooth(bumpy([(92, -136), (134, -138), (176, -96), (190, -40), (168, -46), (138, -90), (104, -100)], 4, 14, c.rng)), w, outline=2.8); c.shape(c.smooth([(-90, -150), (0, -162), (96, -146), (112, -90), (70, -58), (-60, -56), (-104, -96)]), w, depth=(-14, -16), outline=3.2)
+    c.shape(c.smooth([(-60, -190), (-84, -236, 'c'), (-104, -206), (-128, -240, 'c'), (-140, -196), (-168, -168), (-220, -150), (-216, -128), (-150, -122), (-84, -110), (-60, -140)]), w, depth=(-10, -10), outline=3.2); c.blob(-52, -140, 34, 30, w[0], 1, 8); c.blob(-216, -146, 9, 8, '#241c17', 1, 0); c.blob(-142, -178, 6, 6, '#1c0e07', 1, 0); c.line([(-212, -130), (-184, -128), (-160, -136)], [1, 3.4, 1]); c.m.pop()
 
 
 @scene('L12', 'Revelation 20:12; 2 Corinthians 5:10', 'Open books lie before a great white throne; no person is drawn on it.', 'Bukas na mga aklat sa harap ng malaking puting luklukan; walang iginuhit na nakaupo.', 'Abli nga mga basahon atubangan sa dakong puti nga trono; walay gidrowing nga naglingkod.')
@@ -172,14 +215,12 @@ def _(c):
         for i in range(40):
             y = c.rng.uniform(500, 1020); w = (y - 440) * .5; x = 768 + c.rng.uniform(-w, w); c.line([(x, y), (x + 30, y - 4), (x + 60, y)], [.5, 4, .5], '#ffffff', .8)
     for x, k in ((330, 1.75), (1230, 1.75)):
-        tree(c, x, 860, k, '#6fa05a')
-        for a, b in ((-110, -330), (-50, -400), (20, -350), (80, -420), (120, -330), (-20, -290)):
-            c.shape(c.smooth([(x + a + 17 * math.cos(q * math.pi / 3), 860 + (b + 20) * k * .72 + 17 * math.sin(q * math.pi / 3)) for q in range(6)]), tones('#e6b04a'), depth=(-5, -5), blur=5, outline=2.2)
+        tree(c, x, 860, k, '#6fa05a', fruited='#e6b04a')
 
 
 @scene('R01', '1 Corinthians 15:33', 'Three friends talk and read together under a tree.', 'Tatlong magkakaibigan ang nag-uusap at nagbabasa sa ilalim ng puno.', 'Tulo ka managhigala nagsultihanay ug nagbasa ubos sa kahoy.')
 def _(c):
-    yard(c); tree(c, 800, 780, 2.0, '#6f9152'); P(c, 'kai', 470, 960, .84, flip=True, mood='talk', near=REST, far=dict(up=24, fore=84, hand='open')); P(c, 'mara', 830, 965, .82, mood='smile', **READ); P(c, 'jo', 1130, 960, .84, mood='joy', **STAND)
+    yard(c); tree(c, 640, 780, 2.0, '#6f9152'); P(c, 'kai', 380, 960, .84, flip=True, mood='talk', near=REST, far=dict(up=24, fore=84, hand='open')); P(c, 'mara', 860, 965, .82, mood='smile', **READ); P(c, 'jo', 1160, 960, .84, mood='joy', **STAND)
 
 
 @scene('R03', 'Ephesians 4:29', 'A teenager stops and thinks before sending a message on a phone.', 'Nag-iisip muna ang tinedyer bago magpadala ng mensahe sa telepono.', 'Naghunahuna una ang tin-edyer sa dili pa magpadala og mensahe sa telepono.')
@@ -187,6 +228,7 @@ def _(c):
     painted(c, 'study')
 
     def phone(c):
+      with c.push(0, 10, .74):
         c.shape(c.smooth([(-30, 34, 'c'), (30, 34, 'c'), (30, -80, 'c'), (-30, -80, 'c')]), ('#3a3f46', '#1c2024', '#6b727a'), depth=(-4, -4), blur=3, outline=2.4); c.fill('M-23 -70 L23 -70 L23 22 L-23 22 Z', '#dcebf0'); [c.fill(f'M{a} {b} h{w} v14 h-{w} Z', k) for a, b, w, k in ((-18, -62, 26, '#9fc3cf'), (-6, -40, 24, '#e6c88a'), (-18, -18, 30, '#9fc3cf'))]
     P(c, 'kai', 820, 1000, 1.0, mood='calm', look=(-.3, .8), near=REST, far=dict(up=30, fore=118, hand='grip', under=held(phone)))
 
@@ -204,14 +246,14 @@ def _(c):
     modern(c); 
     for n, x, k, f in (('dad', 380, .84, True), ('jo', 620, 1.0, True), ('nena', 920, 1.06, False), ('mum', 1150, .84, False)):
         P(c, n, x, 940, k, flip=f, **(PRAY_HELD if n in ('jo', 'mum') else PRAY))
-    table(c, 768, 1040, 900, 220, cloth='#f3ead2'); bowl(c, 620, 818, 1.3, filled='#f7f3e6'); bowl(c, 900, 818, 1.1, filled='#8fa04e'); fishy(c, 760, 815, .9); cup(c, 1040, 818, .9)
+    table(c, 768, 1040, 900, 220, cloth='#f3ead2'); bowl(c, 620, 818, 1.3, filled='#f7f3e6'); bowl(c, 900, 818, 1.1, filled='#8fa04e'); plate(c, 762, 822, 1.0); fishy(c, 762, 812, .8); cup(c, 1040, 818, .9, '#a5cfd2')
 
 
 @scene('R06', 'Colossians 3:23', 'A teacher helps students with honest work in class.', 'Tinutulungan ng guro ang mga mag-aaral sa tapat na gawain sa klase.', 'Gitabangan sa magtutudlo ang mga estudyante sa matinud-anong buhat sa klase.')
 def _(c):
     painted(c, 'class'); P(c, 'ana', 330, 900, .78, flip=True, mood='talk', near=REST, far=dict(up=60, fore=104, hand='open'))
     for n, x in (('kai', 760), ('mara', 1080), ('jo', 1390)):
-        seat(c, x, 960, .78, 'chair'); P(c, n, x, 960, .78, pose='sit', mood='smile', near=dict(up=26, fore=84), far=dict(up=40, fore=84)); table(c, x - 130, 975, 190, 215); box(c, ((x - 190, 758), (x - 80, 758), (x - 96, 744), (x - 176, 744)), tones('#fbf7ea'), depth=(-3, -3), blur=3, outline=2.4)
+        seat(c, x, 960, .78, 'chair'); P(c, n, x, 960, .78, pose='sit', mood='smile', near=dict(up=22, fore=80), far=dict(up=8, fore=74)); table(c, x - 130, 975, 190, 215); box(c, ((x - 190, 758), (x - 80, 758), (x - 96, 744), (x - 176, 744)), tones('#fbf7ea'), depth=(-3, -3), blur=3, outline=2.4)
 
 
 @scene('R07', '1 Peter 3:15', 'Two students talk kindly, and one answers with an open Bible.', 'Magiliw na nag-uusap ang dalawang mag-aaral, at sumasagot ang isa gamit ang bukas na Biblia.', 'Malulotong nag-istorya ang duha ka estudyante, ug ang usa mitubag gamit ang abli nga Biblia.')
@@ -222,17 +264,22 @@ def _(c):
 @scene('R08', 'Romans 8:28-39', 'A friend sits quietly beside someone who is sad.', 'Tahimik na nakaupo ang kaibigan sa tabi ng taong malungkot.', 'Hilom nga naglingkod ang higala tupad sa tawo nga naguol.')
 def _(c):
     yard(c); tint(c, '#d9d3c0', .5); tree(c, 1290, 700, 1.4, '#7d9560'); box(c, ((420, 780), (1080, 780), (1080, 740), (420, 740)), WOOD, depth=(-8, -8), outline=3.4); [box(c, ((x, 930), (x + 34, 930), (x + 34, 780), (x, 780)), WOOD, outline=3.2) for x in (470, 1000)]
-    P(c, 'kai', 600, 940, .8, flip=True, pose='sit', mood='sad', tilt=-10, look=(0, 1), **LAP); P(c, 'lolo', 900, 940, .82, pose='sit', mood='calm', near=dict(up=14, fore=66), far=dict(up=50, fore=84))
+    P(c, 'kai', 600, 940, .8, flip=True, pose='sit', mood='sad', tilt=-10, look=(0, 1), **LAP); P(c, 'lolo', 900, 940, .82, pose='sit', mood='calm', near=dict(up=14, fore=66), far=dict(to=toward('lolo', 900, 940, .82, 716, 590, 'sit'), bend=-1, hand='rest', ha=100))
 
 
 @scene('R09', 'Psalm 101:3; Philippians 4:8', 'A youth puts the phone face down and opens the Bible.', 'Inilapag ng kabataan ang telepono at binuksan ang Biblia.', 'Gibutang sa batan-on ang telepono ug giablihan ang Biblia.')
 def _(c):
-    painted(c, 'study'); P(c, 'mara', 850, 900, .94, mood='smile', look=(-.3, .8), near=dict(up=16, fore=62), far=dict(up=40, fore=70)); table(c, 768, 1050, 1300, 280); bible(c, 640, 760, 1.9); box(c, ((1080, 770), (1200, 770), (1186, 744), (1096, 744)), ('#3a3f46', '#1c2024', '#6b727a'), depth=(-3, -3), blur=3, outline=2.8)
+    painted(c, 'study'); me = ('mara', 850, 1160, .94); at = lambda x, y: toward(*me, x, y, 'stand', 14)
+    slab_table(c, 60, 1480, 940, 660); P(c, *me, mood='smile', look=(-.3, .8), lean=14, shadow=False, only='far', far=dict(to=at(610, 716), bend=-1, hand='rest', ha=60))
+    with c.clip('M0 0 H1536 V662 H0 Z'):
+        P(c, *me, mood='smile', look=(-.3, .8), lean=14, shadow=False, near=dict(hidden=True), far=dict(hidden=True))
+    P(c, *me, lean=14, shadow=False, only='far', far=dict(to=at(610, 716), bend=-1, hand='rest', ha=60)); bible(c, 670, 770, 1.7); P(c, *me, lean=14, shadow=False, only='near', near=dict(to=at(806, 716), bend=-1, hand='rest', ha=70))
+    box(c, ((1080, 830), (1190, 830), (1172, 796), (1094, 796)), ('#3a3f46', '#1c2024', '#6b727a'), depth=(-3, -3), blur=3, outline=2.8)
 
 
 @scene('R10', 'Genesis 2:24', 'A husband and wife walk with their grandchildren.', 'Naglalakad ang mag-asawa kasama ang kanilang mga apo.', 'Naglakaw ang magtiayon uban sa ilang mga apo.')
 def _(c):
-    yard(c); house(c, 1090, 650, 330, 220, '#e6d3b0'); tree(c, 200, 660, 1.2, '#6f9152'); P(c, 'lolo', 660, 950, .8, pose='walk', mood='smile', **STAND); P(c, 'lola', 880, 950, .78, pose='walk', mood='smile', **STAND); P(c, 'tim', 440, 965, .86, pose='walk', mood='joy', **STAND); P(c, 'nena', 1090, 965, .84, pose='walk', mood='joy', **STAND)
+    yard(c); gable(c, 1090, 650, .95); tree(c, 200, 660, 1.2, '#6f9152'); P(c, 'lolo', 660, 950, .8, pose='walk', mood='smile', **STAND); P(c, 'lola', 880, 950, .78, pose='walk', mood='smile', **STAND); P(c, 'tim', 440, 965, .86, pose='walk', mood='joy', **STAND); P(c, 'nena', 1090, 965, .84, pose='walk', mood='joy', **STAND)
 
 
 @scene('R11', '1 Corinthians 10:13; Proverbs 3:5-6', 'A youth stops where the road divides and chooses the good way.', 'Huminto ang kabataan sa sangang-daan at pinili ang mabuting daan.', 'Mihunong ang batan-on sa sanga sa dalan ug gipili ang maayong dalan.')
@@ -257,12 +304,13 @@ def _(c):
 
 @scene('R18', 'Ephesians 4:32', 'Two friends forgive each other and shake hands.', 'Nagpapatawaran at nagkakamayan ang dalawang magkaibigan.', 'Nagpasayloay ug naglamano ang duha ka managhigala.')
 def _(c):
-    yard(c); tree(c, 1330, 660, 1.2, '#6f9152'); house(c, 90, 640, 330, 220, '#e6d3b0')
-    P(c, 'ben', 950, 950, .84, mood='smile', near=REST, far=dict(to=(-170, -560), bend=-1, hand='grip', ha=90)); P(c, 'kai', 590, 950, .84, flip=True, mood='smile', near=REST, far=dict(to=(-170, -560), bend=-1, hand='grip', ha=90))
+    yard(c); tree(c, 1330, 660, 1.2, '#6f9152'); gable(c, 60, 650, .95)
+    a, b = ('ben', 960, 950, .84), ('kai', 580, 950, .84)  # right hands: palm against palm, fingers closed round the other's hand
+    P(c, 'ben', *a[1:], mood='smile', near=REST, far=dict(to=toward(*a, 802, 488), bend=-1, hand='rest', ha=96)); P(c, 'kai', *b[1:], flip=True, mood='smile', near=REST, far=dict(to=toward(*b, 738, 488, flip=True), bend=-1, hand='grip', ha=88))
 
 
 @scene('R19', 'Titus 2:1; 1 Timothy 4:13-16', 'A teacher explains the Bible to a small group of youth.', 'Ipinaliliwanag ng guro ang Biblia sa maliit na grupo ng kabataan.', 'Gipatin-aw sa magtutudlo ang Biblia sa gamayng grupo sa mga batan-on.')
 def _(c):
     painted(c, 'study'); P(c, 'pastor', 330, 930, .82, flip=True, mood='talk', **READ)
     for n, x in (('jo', 800), ('mara', 1080), ('kai', 1360)):
-        seat(c, x, 960, .82, 'chair'); P(c, n, x, 960, .82, pose='sit', mood='smile', near=dict(up=14, fore=66), far=dict(up=26, fore=74))
+        seat(c, x, 960, .82, 'chair'); P(c, n, x, 960, .82, pose='sit', mood='smile', **LAP)

@@ -460,6 +460,9 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
         path, widths = [shoulder, ((shoulder[0] + end[0]) / 2, (shoulder[1] + end[1]) / 2), end], [58 * w, 66 * w, 66 * w]
         tip = up
     else:
+        inside = math.radians(180 - abs((fore - up + 180) % 360 - 180))  # the angle in the crook of the elbow
+        if inside < 2.4:  # the cuff lies clear of the crook: no corner may stand up beside the forearm there
+            reach = max(reach, min(.8, (31 * w / math.tan(max(.5, inside) / 2) + 12) / max(1, math.dist(elbow, wrist))))
         end = (elbow[0] + (wrist[0] - elbow[0]) * reach, elbow[1] + (wrist[1] - elbow[1]) * reach)
         path, widths = [shoulder, ((shoulder[0] + elbow[0]) / 2, (shoulder[1] + elbow[1]) / 2), elbow, end], [58 * w, 66 * w, 62 * w, bell * slim]
         tip = fore
@@ -484,6 +487,19 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
                 step = (line[i][0] - line[i - 1][0]) * (side[i][0] - side[i - 1][0]) + (line[i][1] - line[i - 1][1]) * (side[i][1] - side[i - 1][1])
                 if step < 0:
                     side[i] = side[i - 1] = ((side[i][0] + side[i - 1][0]) / 2, (side[i][1] + side[i - 1][1]) / 2)
+    if sleeve != 'short':  # in the crook of a bent elbow the two halves of the sleeve meet in one point
+        for side in (left, right):
+            deep = [i for i in range(1, 8) if any(math.dist(side[i], q) < math.dist(r, q) - 3 for q, r in zip(line, side) if q is not line[i])]
+            if deep:
+                a, b = max(0, deep[0] - 1), min(8, deep[-1] + 1)
+                (x1, y1), (x2, y2), (x3, y3), (x4, y4) = side[max(0, a - 1)], side[a], side[b], side[min(8, b + 1)] if b < 8 else (side[8][0] + line[8][0] - line[7][0], side[8][1] + line[8][1] - line[7][1])
+                k = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+                m = ((side[a][0] + side[b][0]) / 2, (side[a][1] + side[b][1]) / 2)
+                if abs(k) > 1:
+                    q = (((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / k, ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / k)
+                    m = q if math.dist(q, m) < 34 else m
+                for i in deep:
+                    side[i] = m
     if sleeve == 'wide':  # cloth hangs down from the forearm
         for side in (left, right):
             if side[8][1] == max(left[8][1], right[8][1]):
@@ -511,13 +527,14 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
 
 
 def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=None, mood='calm', look=(0, 0), t=1.0,
-           tilt=0, lean=0, shadow=True, back=False, only=None, front=None, seat=0):
+           tilt=0, lean=0, shadow=True, back=False, only=None, front=None, seat=0, last=None):
     """Draw one person with the feet (or the seat's ground) at (x, y). `front(c)` draws something held before the body."""
     skin = SKINS[p.get('skin', 'olive')]
     age = p.get('age', 30)
     size = scale * p.get('size', 1.0 if age >= 16 else .55 + .028 * age)
     big = p.get('headsize', 1.0 if age >= 16 else 1.42 - .026 * age)
-    robe, w = tones(p.get('robe', '#eadcbc')), p.get('build', 1.0) * (.92 if p.get('woman') else 1)
+    bare = p.get('bare')  # before Genesis 3:21: shoulders only, always behind high bushes
+    robe, w = skin if bare else tones(p.get('robe', '#eadcbc')), p.get('build', 1.0) * (.92 if p.get('woman') else 1)
     near, far = near or {}, far or {}
     if mood == 'pray' and pose != 'bow' and (tilt > -10 or any(a.get('hand') == 'flat' or a.get('to', (0, 0))[1] < -520 or a.get('fore', 0) > 45 for a in (near, far))):
         raise ValueError('praying: hands down and head bowed, use PRAY or PRAY_HELD')
@@ -546,7 +563,15 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
         c.shape(d, mt, folds=[([up((96 * w, -650)), up((108 * w, -470)), (126 * w, bottom - 10)], 14)])
 
     far_front = far.get('front')
-    if not far_front:
+    if only == 'near':  # an arm that lies on a thing drawn after the person
+        arm(c, p, sn, dict(near, to=up(near['to']), merge=(sn[0] - 27 * w, sn[1] - 8)), 'left', skin, robe if not modern else tones(p.get('shirt', '#5f8f8a')), back)
+        c.m.pop()
+        return
+    if only == 'far':  # an arm that goes behind another person: drawn first, on its own
+        arm(c, p, sf, dict(far, to=up(far['to'])) if 'to' in far else far, 'right', skin, robe if not modern else tones(p.get('shirt', '#5f8f8a')), back)
+        c.m.pop()
+        return
+    if not far_front and not far.get('hidden'):
         arm(c, p, sf, dict(far, to=up(far['to'])) if 'to' in far else far, 'right', skin, robe if not modern else tones(p.get('shirt', '#5f8f8a')), back)
 
     if modern:
@@ -556,7 +581,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
 
     # upper body
     top = p.get('shirt') if modern else p.get('robe', '#eadcbc')
-    tone = tones(top or '#5f8f8a')
+    tone = skin if bare else tones(top or '#5f8f8a')
     waist = -500 if not modern else -430
     neckline = [up((-26, -747)), up((-18, -733)), up((4, -726)), up((27, -734)), up((36, -749))]
     body = [up((-46 * sh, -737)), up((-72 * sh, -722)), up((-83 * sh, -676)), up((-74 * w, -590)), up((-65 * w, -540)), up((-68 * w, waist - 16)), (*up((-(79 if modern else 74) * w, waist)), 'c'),
@@ -568,7 +593,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     d = c.smooth([(*q, 'c') if i in (0, 4) else q for i, q in enumerate(neckline)] + body[::-1])
     folds = [([up((-46 * w, -700)), up((-36, -620)), up((-30, -520))], 9), ([up((40 * w, -690)), up((34, -610)), up((18, -520))], 11),
              ([up((4, -700)), up((2, -610)), up((-6, -530))], 7)]
-    c.shape(d, tone, depth=(-16, -6), blur=10, folds=folds if not modern else folds[:2])
+    c.shape(d, tone, depth=(-16, -6), blur=10, folds=[] if bare else folds if not modern else folds[:2])
     # neck and collar
     # The neck grows out of the head: its top follows the skull and jaw however the head bows or turns (owner, 2026-12-29).
     # It is short and easy: the head rests a little forward and low, the sides curve out into the shoulders.
@@ -592,7 +617,8 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     collar = p.get('collar', mix(tone[0], '#7a4a2a', .25))
     # The neckline lies round the foot of the neck and runs out to nothing where it goes behind it: no blunt ends.
     band = [(*up((-25, -745)), 'c'), up((-19, -740)), up((4, -734)), up((27, -742)), (*up((35, -747)), 'c'), up((29, -733)), up((4, -724)), up((-23, -732))]
-    c.shape(c.smooth(band), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
+    if not bare:
+        c.shape(c.smooth(band), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
     if modern and p.get('polo'):
         c.shape(c.smooth([up((-30, -752)), (*up((-2, -734)), 'c'), (*up((-22, -712)), 'c'), up((-42, -734))]), tone, depth=(-3, -3), blur=3, outline=2)
         c.shape(c.smooth([up((36, -754)), (*up((0, -734)), 'c'), (*up((22, -708)), 'c'), up((50, -734))]), tone, depth=(-3, -3), blur=3, outline=2)
@@ -626,7 +652,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
             if mantle == 'cape' and q[0][0] < 0:
                 continue
             sgn = -1 if q[0][0] < 0 else 1
-            pts = [up(k) for k in q[:5]] + [((sgn * 108 + 6) * w, low - 6, 'c'), ((sgn * 82 + 6) * w, low + 10), ((sgn * 50 + 6) * w, low - 2, 'c'), ((sgn * 52 + 4) * w, low - 130)] + [up(k) for k in q[6:]]
+            pts = [up(k) for k in q[:5]] + [((sgn * 108 + 6) * w, low - 6, 'c'), ((sgn * 82 + 6) * w, low + 10), ((sgn * 50 + 6) * w, low - 2, 'c'), ((sgn * 52 + 4) * w, low - 130 if pose in ('stand', 'walk') else (low + up(q[6])[1]) / 2)] + [up(k) for k in q[6:]]
             c.shape(c.smooth(pts), mt, depth=(-11, -6), folds=[([up(k) for k in fold] + [((sgn * 72 + 8) * w, low - 10)], 12)])
     elif mantle == 'shawl':
         d = c.smooth([up((-34, -762)), up((-78 * w, -736)), up((-98 * w, -676)), up((-60 * w, -640)), up((0, -616)), up((56 * w, -634)), up((104 * w, -668)), up((84 * w, -738)), up((42, -764)), up((6, -728))])
@@ -637,7 +663,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
             front(c)
     if p.get('extra'):
         p['extra'](c, up)
-    late = near.get('over')
+    late = near.get('over') or near.get('hidden')
 
     def near_arm():
         n = dict(near)
@@ -661,6 +687,8 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     if 'to' in far:
         far = dict(far, to=up(far['to']))
     if far_front:
+        if mantle not in ('cloak', 'shawl') and not p.get('armour'):
+            far = dict(far, merge=(sf[0] + 20 * w, sf[1] - 6))
         arm(c, p, sf, far, 'right', skin, robe if not modern else tone, back)
     if not late:
         near_arm()
@@ -668,9 +696,24 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
         with c.push(-10, -92):
             c.necks += [(top, c.t(spot)) for top, spot in zip(neck, spots)]
             head(c, p, t, mood, look, back)
-    if late:
+    if last:  # at the lips: drawn over the face, under the near hand
+        with c.push(0, drop):
+            last(c)
+    if late and not near.get('hidden'):
         near_arm()
     c.m.pop()
+
+
+def toward(p, x, y, scale, X, Y, pose='stand', lean=0, flip=False, seat=0):
+    """The wrist target `to` that puts this person's wrist on the page point (X, Y)."""
+    if isinstance(p, str):
+        from cast import CAST
+        p = CAST[p]
+    age = p.get('age', 30)
+    size = scale * p.get('size', 1.0 if age >= 16 else .55 + .028 * age)
+    drop = {'stand': 0, 'walk': 0, 'sit': 226, 'kneel': 236, 'bow': 236, 'floor': 340}[pose] - seat
+    a, b = turn(((X - x) / size * (-1 if flip else 1), (Y - y) / size), lean, (0, -452 + drop))
+    return a, b - drop
 
 
 def gown(c, p, pose, drop, w, skin, robe, up):
@@ -688,8 +731,11 @@ def gown(c, p, pose, drop, w, skin, robe, up):
             if hem < -60 or stride:
                 calf(c, (x * .72, min(hem, -70) - 20), (x + 28, y - 36), skin)
         a, b = (-98 - stride * .75) * w, (104 + stride * .62) * w
-        d = c.smooth([(-68 * w, -512), (-82 * w, -400), ((-74 * w + a) / 2 - 4, (hem - 400) / 2 - 10), (a, hem, 'c'), (a * .55, hem + 14), (0, hem + 2 - stride * .2), (b * .5, hem + 14), (b, hem - 2, 'c'),
-                      ((80 * w + b) / 2 + 4, (hem - 400) / 2 - 10), (90 * w, -400), (74 * w, -512)])
+        belt = [(-68 * w, -512), (-82 * w, -400)], [(90 * w, -400), (74 * w, -512)]
+        if p.get('modern'):  # a skirt starts inside the loose shirt
+            belt = [(-58 * w, -470), (-74 * w, -420), (-80 * w, -370)], [(88 * w, -370), (80 * w, -420), (62 * w, -470)]
+        d = c.smooth([*belt[0], ((-74 * w + a) / 2 - 4, (hem - 400) / 2 - 10), (a, hem, 'c'), (a * .55, hem + 14), (0, hem + 2 - stride * .2), (b * .5, hem + 14), (b, hem - 2, 'c'),
+                      ((80 * w + b) / 2 + 4, (hem - 400) / 2 - 10), *belt[1]])
         folds = [([(-40, -460), (-52, -330), (a * .7, hem - 6)], 15), ([(-8, -462), (-14, -300), (a * .22, hem)], 15), ([(28, -462), (36, -300), (b * .36, hem)], 17),
                  ([(58 * w, -450), (68 * w, -300), (b * .74, hem - 4)], 14)]
 
@@ -703,6 +749,8 @@ def gown(c, p, pose, drop, w, skin, robe, up):
     elif pose == 'sit':  # thighs forward to the left, shins down
         for kx, fx, s in ((-168, -176, .96), (-128, -118, 1.0)):
             sandal(c, fx, -2 if s < 1 else 2, skin, s)
+            if hem < -60:
+                calf(c, (fx + 24, hem - 30), (fx + 28, -38), skin)
         d = c.smooth([(-68 * w, -505 + drop), (-100, -268), (-176, -272), (-206, -238), (-200, -150), (-204, hem, 'c'), (-150, hem + 14), (-86, hem + 6, 'c'), (-66, -130), (-10, -160),
                       (60, -150), (96 * w, -180), (94 * w, -240), (74 * w, -505 + drop)])
         c.shape(d, robe, depth=(-16, -10), blur=11, folds=[([(40, -220), (-60, -226), (-170, -236)], 14), ([(60, -186), (-20, -184), (-120, -200)], 12), ([(-184, -230), (-178, -150), (-182, hem)], 13),
@@ -782,4 +830,7 @@ CHEST = dict(near=dict(to=(-6, -622), bend=-1, hand='rest', ha=118, side='back')
 WELCOME = dict(near=dict(up=36, fore=74, hand='open', side='back'), far=dict(up=58, fore=104, hand='open', side='palm'))
 PRAISE = dict(near=dict(up=-150, fore=-172, hand='open', side='palm'), far=dict(up=140, fore=168, hand='open', side='palm'))
 GIVE = dict(near=dict(to=(-150, -560), bend=-1, hand='rest', ha=98, side='back'), far=dict(to=(-172, -566), bend=-1, hand='open', ha=92, side='palm'))
+# Both hands under a bowl or box before the chest; both arms round a baby.
+CARRY = dict(near=dict(to=(-112, -540), bend=-1, hand='rest', ha=96), far=dict(to=(-150, -524), bend=-1, hand='rest', ha=96))
+HOLD_BABY = dict(near=dict(to=(-50, -540), bend=-1, hand='rest', ha=96), far=dict(to=(-60, -530), bend=-1, hand='rest', ha=80))
 HOLD = dict(near=dict(to=(-88, -560), bend=-1, hand='grip', ha=100), far=dict(to=(-116, -566), bend=-1, hand='grip', ha=100, front=False))

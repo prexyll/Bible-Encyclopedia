@@ -34,7 +34,7 @@ CAST = dict(
     david=who(skin='tan', hair='red', style='curly', age=15, robe='#e0c896', sleeve='short', hem='knee', sash='#6d4a2e', mantle='cape', mantlecolor='#8a6a44'),
     davidman=who(skin='tan', hair='red', style='curly', beard='short', age=26, robe='#c7a874', sleeve='short', hem='knee', sash='#4e2f18', mantle='cape', mantlecolor='#4f6f5a'),
     solomon=who(skin='tan', hair='black', beard='short', age=24, robe='#efe3c6', sleeve='wide', mantle='cloak', mantlecolor='#6b4a7a', gear='crown', sash='#d9a93f', trim_hem='#d9a93f'),
-    elijah=who(skin='brown', hair='grey', beard='long', style='long', age=62, robe='#b59a72', sleeve='half', hem='calf', mantle='cloak', mantlecolor='#6b5138', sash='#3b2a1c'),
+    elijah=who(skin='brown', hair='grey', beard='long', style='mane', age=62, robe='#b59a72', sleeve='half', hem='calf', mantle='cloak', mantlecolor='#6b5138', sash='#3b2a1c'),
     naaman=who(skin='olive', hair='black', beard='short', robe='#8c3b34', sleeve='short', hem='knee', armour='#b08d4a', sash='#4e2f18', gear='band', gearcolor='#d9a93f'),
     jonah=who(skin='olive', hair='brown', beard='mid', style='curly', robe='#b9a27a', sleeve='half', mantle='cloak', mantlecolor='#5f7f86', age=44),
     daniel=who(skin='olive', hair='white', beard='mid', age=78, robe='#d9cfe0', sleeve='wide', mantle='cloak', mantlecolor='#4b5f8a', sash='#d9a93f'),
