@@ -22,7 +22,7 @@ every Back, Return and X (numbers under Checks).
 | Lessons, theology, terms, people, Jesus lessons, comparative studies, survey, Print Studio and map had a second "Back to …" | Removed when you came from that list. A page opened directly shows one "Go to …" link, because Back has nowhere to go |
 | Verse connections had their own "← Back" | Removed |
 | The end of the prayer lesson and of the wine study repeated Back | Removed |
-| In the information popup, Back was on the left | Back is on the right, beside the X. The X always closes |
+| In the information popup, Back was a wide bar that ran under the X | Back is on the right, beside the X. The X always closes |
 | Back lost the search words, page or place on Lessons, People and places, Theology, Gospel Chronology and the Map | All are kept |
 
 Kept on purpose, because they do another job: Previous and Next, "Back to hymn list", "Return to Presentation", the way out of Teaching,
@@ -37,6 +37,9 @@ Start Here grew from three entries to eight. The five added ones were already in
 to Know You Are Saved, Why We Can Trust the Bible, Biblical Prayer, and The Bible story in order. Lessons and Doctrine also leads to
 the feasts lesson, and Calendar and Time to Daniel's Seventy Weeks.
 
+![Study page, before and now](pictures/compare-study-computer.png)
+![Study page on a phone, before and now](pictures/compare-study-phone.png)
+
 ## 3. Popups on phones
 
 | Screen | Popup height | What stays visible |
@@ -49,6 +52,9 @@ the feasts lesson, and Calendar and Time to Daniel's Seventy Weeks.
 
 Small phones get a little less than 80% because the header is tall there. The popup scrolls inside and has one X (44 × 44).
 
+![Popup, phone upright, before and now](pictures/compare-popup-upright.png)
+![Popup, phone sideways, before and now](pictures/compare-popup-sideways.png)
+
 ## 4. The Seven Feasts of Israel — Jesus Christ Revealed
 
 Already in the app: Lesson 90 (short), Calendar lesson 13 (dates), the feasts drawing under Prophecy, and the Jewish year in the Calendar.
@@ -60,6 +66,8 @@ None covered all seven feasts with Christ in full. I kept them, added one comple
   Israel's repentance, Kingdom. No dates for the future, and Trumpets is never used to date the Rapture.
 - KJV only; Israel and the Church kept distinct. Open it from Study, the Calendar, Lessons or Search.
 
+![The lesson on a phone](pictures/feasts-phone.png)
+
 ## 5 and 6. Timeline: books, prophets, kings, icons
 
 - Four icons: flag (event), person with staff (prophet or servant), open book (Bible book), crown (king or ruler). The legend ("?") explains them
@@ -69,7 +77,14 @@ None covered all seven feasts with Christ in full. I kept them, added one comple
 - Tap a name: years, how they are known, kings and others of that time, books, events and verses. Tap an empty year to see who lived then.
 - Dashed frame: the date is disputed. Five records have **no date** and say so: Job, Joel, Obadiah, "the other apostles", and the Pharaohs of
   Genesis and Exodus.
-- The rows stand under the Bible row, so on small screens the reader scrolls down to them.
+- The rows stand under the Bible row, so the reader scrolls down to them. The icons make names wider, so some books and events sit on another line than before.
+- One thing to know: the book row shows Joel "✎ 830 BC" (approved earlier), while the prophet Joel has "No date given".
+
+![Timeline, before and now](pictures/compare-timeline-top.png)
+![Prophets and kings](pictures/timeline-people-computer.png)
+![One person](pictures/person-white.png)
+![On a phone](pictures/timeline-people-phone.png)
+![The legend](pictures/legend-phone.png)
 
 ## A fault found in the released version
 
