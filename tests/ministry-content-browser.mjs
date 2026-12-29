@@ -98,4 +98,18 @@ try {
   const all = AGES.flatMap(age => course.lessons.filter(l => course.ready[`${age}-${l.id}`]).map(l => [age, l.id])), before = compared; assert.equal(all.length, 335);
   await Promise.all(LANGS.map(async (lang, k) => { const p = await open(lang); for (const [i, [age, id]] of all.entries()) if (i % 3 === k) { await run(p, age, lang, id); lessons++; } await p.context().close(); }));
   console.log(`PASS ${lessons} lessons, each with its own activities: ${compared - before} comparisons`);
+  // Bug 9: a round of one short lesson that is filled up, so that each team gets as many questions, never asks the same thing twice.
+  let rounds = 0;
+  await Promise.all([['LE', 'F01', 'en'], ['BA', 'F10', 'ceb'], ['RT', 'J05', 'tl']].map(async ([age, id, lang]) => {
+    const p = await open(lang); await p.evaluate(h => { location.hash = h; }, `${HOME}/${age}/games/${id}`); await p.locator(`#view .mh-head a[href$="/${age}/${id}"]`).waitFor();
+    await play(p, 'trivia'); await leave(p); await p.evaluate(() => { const all = globalThis.FOTScenes; globalThis.FOTScenes = c => { globalThis.__stage = c; return all(c); }; }); // the round as it is played
+    for (const kind of ['truefalse', 'trivia', 'verse', 'scramble', 'team']) if (await p.locator(`#view [data-game="${kind}"]`).count()) for (const teams of [2, 3, 4]) for (let i = 0; i < 3; i++) {
+      await play(p, kind, {teams});
+      const r = await p.evaluate(kind => { const {cards} = __stage, text = h => { const d = document.createElement('div'); d.innerHTML = h ?? ''; return d.textContent.trim(); }; return {n: cards.length, facts: cards.map(m => kind === 'verse' ? text(m.why) : m.pieces ? [...m.pieces].join(' ') : text(m.truth || m.ask || m.quote || m.why))}; }, kind);
+      assert.equal(new Set(r.facts).size, r.facts.length, `${age} ${id} ${kind}, ${teams} teams: the same twice: ${r.facts.join(' | ')}`); assert.ok(r.n > 0, `${age} ${id} ${kind}: no card`); rounds++; assert.ok(r.n % teams === 0 || r.n < teams, `${age} ${id} ${kind}: ${r.n} cards for ${teams} teams`);
+      await leave(p);
+    }
+    await p.context().close();
+  }));
+  console.log(`PASS ${rounds} rounds of one lesson for two to four teams: nothing asked twice, the same number for each team`);
 } finally { await browser.close(); }
