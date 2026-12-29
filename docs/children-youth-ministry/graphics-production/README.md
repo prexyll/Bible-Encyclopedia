@@ -18,7 +18,7 @@ would change. Still drafts: the 5 light layers, and the use of a picture in a se
 - [REVIEW.md](REVIEW.md): the quality review: what passed, what was corrected, what the owner should decide.
 - `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
 - [BACKGROUNDS.md](BACKGROUNDS.md): the background library, its size limits and measurements.
-- [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): how to put approved artwork in the app.
+- [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the next stage, for the owner to approve; `integration-preview/` has screens from the trial.
 - [CHECKLIST.md](CHECKLIST.md) (and `checklist.csv`): every lesson, activity and picture with its status and size.
 - [HANDS.md](HANDS.md): hands, necks and praying. Read it before drawing a person.
 - `sheets/*-hands-*.jpg`: every hand, close up. `hand-samples/`: the samples the owner looked at.

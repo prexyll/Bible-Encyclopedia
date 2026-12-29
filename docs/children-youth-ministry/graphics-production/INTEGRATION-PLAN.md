@@ -1,46 +1,80 @@
-# Integration plan for the approved artwork
+# Next integration stage: for the owner's approval
 
-A plan only. **Nothing here has been done.** Claude can carry it out alone after the owner's approval; it does not need
-Codex's branch `codex/ministry-v247`, which is not on GitHub (checked 2026-12-29).
+2026-12-29. The artwork is approved. **This stage is not started**: nothing here is in the app. The trial below ran on a copy
+outside the project. It does not need Codex's branch `codex/ministry-v247`, which is not on GitHub (checked 2026-12-29).
 
-## Before starting
-1. The owner approves: all pictures, or a list of IDs. Pictures not on the list stay drafts.
-2. Read AGENTS.md, PLAN.md and TESTING.md again. Look which ministry version is on `main` and whether Codex has pushed
-   work. If both changed the same file, stop and ask the owner.
-3. Work on a new branch from the newest ministry work (now `claude/ministry-integration`) and merge the artwork branch into it.
+See `integration-preview/preview.jpg`: real screens and a real A4 print from the trial. The trial code is kept as
+`integration-preview/trial-code.patch`; no tool applies it.
 
-## Step 1: pictures in the lessons (artwork data only)
-1. Copy the SQLite master, write down its record counts, and work on the copy.
-2. Copy the two J09 v5 files from `content-review/j09-woman-test/v5/j09/ministry-art/` to `ministry/art/`.
-3. Add a new step after the last step in `tools/fot_updates.py`, and the same files in `tools/fot_children.py`:
-   `fot_art_j09_woman_v5.sql`, then `fot_art_production.sql`, then a small new file that sets only the approved scenes
-   and their assets to `approved`. Older steps stay unchanged.
-4. Export. Check that F08, F10 and F12 are byte for byte the same, and that `ministry/data/art.js` names only approved files.
-5. Raise the version as AGENTS.md says, then run `node tools/build-offline.mjs`.
-6. **Size:** the lesson copies of the 108 pictures are 5.8 MB together, about 53 KB each. They load one at a time when a lesson opens.
-   "Save pictures" stays a separate, optional download, and shows its size.
-
-**Owner gate 1:** test the lessons on the review copy.
-
-## Step 2: functions that use the other pictures (each needs the owner's yes, because it is a new function)
-| Function | Pictures | Size, lesson copies |
+## What the owner would get
+| Part | What happens | New code |
 | --- | --- | --- |
-| Who Am I? shows the portrait after the answer | 19 portraits | 0.5 MB |
-| Matching, sequence and teaching cards | 43 cards | 0.7 MB |
-| "Print colouring sheet" in the print menu, A4 | 33 sheets | 1.8 MB |
-| Sharper picture on the projector | projector copies | 12 MB for lessons; load one at a time, never in "Save pictures" |
-| Backgrounds for new scenes | 47 places, 5 light layers | 1.5 MB; only the places used are downloaded |
+| A. Lesson pictures | The approved picture shows in its lesson, with a short note: Bible reference, and what is imagined | small |
+| B. Who Am I? | The portrait shows after the answer | none: already built |
+| C. Matching, ages 3-6 | Picture cards instead of names: tap a picture, then its name (the leader reads aloud) | small |
+| D. Bingo, ages 3-6 | Nine picture cards: the leader reads a name, the child taps the picture | small |
+| E. Print coloring sheet | A new button beside the other print buttons, on the 33 lessons that have a sheet. One A4 page, sideways, with the lesson name, reference and note | small |
 
-**Owner gate 2:** choose which functions to build.
+Ages 7-18 keep Matching and Bingo as they are. No game is removed. Quiz questions, lessons and the Presentation Control
+Center are not touched. The 47 backgrounds are kept for new scenes; no lesson uses one yet, so none is downloaded.
 
-## Step 3: checks before release
-- A native reader checks the Tagalog and Cebuano picture descriptions.
-- `node tests/run.mjs full`, `lowend`, `stress` and `targeted updates`. The start page is now 339 KB of its 340 KB limit;
-  no picture may be added to it.
-- Look at lessons on a phone, a computer and a projector, in all five themes, and print one colouring sheet on paper.
-- Turn the internet off after "Save pictures" and open lessons in the three languages.
+## Measured in the trial
+| | Now | With this stage |
+| --- | --- | --- |
+| Start of the app | 339 KB of 340 KB | the same: no start file changes |
+| Code of the ministry (4 files) | 114 KB | about 2 to 3 KB more, not compressed |
+| Picture list for one language, compressed | below 1 KB (3 pictures) | 8 KB (130 pictures), read when a lesson opens |
+| Words of lesson J01 ready, slow phone and connection* | 2.5 s | 2.5 s |
+| Its picture ready* | none | 5.0 s |
+| Picture bingo ready to play / all nine pictures* | none | 0.9 s / 4.5 s |
+| "Save pictures" (optional) | 0.3 MB | 7.2 MB: lesson pictures, portraits and cards |
+| "Save coloring sheets" (optional, a button of its own) | none | 1.8 MB |
 
-**Owner gate 3:** the owner approves the merge and the release, separately.
+*Processor 6 times slower, 400 kbit/s, 400 ms delay, one run in Chromium. Not measured on a real phone.
+
+The picture list is one file for each language, and a picture that serves three ages is listed once. With today's format the
+list with notes would be 25 KB compressed; this way it is 8 KB.
+
+## Tagalog and Cebuano
+Descriptions and notes stay **pending** until a native reader has checked them. Until then:
+- Lesson pictures show in all three languages, with the English description and note.
+- Picture Matching, picture Bingo and the coloring button work in English only; Tagalog and Cebuano keep the word games.
+- After the review, one change of status turns them on. No new pictures are needed.
+
+## Steps after approval
+1. A new branch from the newest ministry work. If Codex has pushed work on the same files, stop and ask the owner.
+2. Work on a copy of the SQLite master, with record counts before and after. Copy the two J09 v5 files to `ministry/art/`. Add
+   `fot_art_j09_woman_v5.sql`, `fot_art_production.sql` and `fot_art_production_approval.sql` as one new last step.
+3. The exporter (`tools/fot_children.py`, `fot_art.py`) writes the picture, card and coloring lists; `tools/build-offline.mjs` adds the
+   coloring download. F08, F10 and F12 must stay byte for byte the same.
+4. Build A to E in `view.js`, `games.js`, `games-more.js` and `classroom.js`. New words go in the language lists.
+5. New tests: each picture game played to the end; a picture that does not load leaves its name; the coloring sheet is one A4
+   page and prints only after its picture has come; a lesson without a sheet has no button; pending languages show no
+   unreviewed text; offline after saving; start size.
+6. New version number, then `quick`, `targeted`, `full`, `lowend`, `stress` and `targeted updates`.
+7. **The owner tests a review copy.** Merging and publishing are asked for separately, after that.
+
+## Decisions for the owner
+1. **Parts A to E:** build them on a review branch?
+2. **Nine lessons that share an approved picture.** They stay without one until the owner agrees:
+
+   | Lesson | Picture | Lesson | Picture |
+   | --- | --- | --- | --- |
+   | F02 | J05, baptism of Jesus | R12 | R11, the two roads |
+   | F05 | F07, crosses and empty tomb | R16 | F15, sharing at the gate |
+   | F11 | L07, serving at church | R17 | R11, the two roads |
+   | L08 | F15, sharing at the gate | R20 | F13, church family |
+   | L10 | J28, Jesus taken up | | |
+
+3. **Three pictures that differ from the Bible text** (REVIEW.md): T26 grey armour (brass), J13 dry ground (much grass), T28
+   Solomon awake (a dream). Correct them, or keep them with the note?
+4. **Older pictures that were not among the 203** and are still drafts: F01 and R15 (study with Mara), T12 (Moses and the bush), J09
+   (whole scene), and F08 and F10 used again in L01 and J32. They can be shown to the owner with the review copy.
+
+R02 (Purity) has no picture on purpose.
+
+## Not tested yet
+A real phone, projector or printer; the "Save" buttons with the new files; the other four colour themes with picture cards.
 
 ## If something goes wrong
-Go back to the copy of the master and the version before. The step only adds records, so lessons work without pictures.
+Go back to the earlier copy of the master and the earlier version. The step only adds records, so lessons work without pictures.
