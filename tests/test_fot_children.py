@@ -96,9 +96,9 @@ class SplitWords(unittest.TestCase):
                     db.execute("INSERT INTO verse_text VALUES('KJV',?,?,?,?)", (book, c, verse, text.replace(whole, split) if whole else text))
         self.assertNotEqual(rows[44, 4, 20], db.execute('SELECT text FROM verse_text WHERE book_id=44 AND chapter=4 AND verse=20').fetchone()[0])
         for _ in range(2):  # a second time changes nothing
-            db.executescript((ROOT / 'tools/fot_kjv_v52.sql').read_text(encoding='utf-8'))
+            db.executescript((ROOT / 'tools/fot_bugna_v52.sql').read_text(encoding='utf-8'))
             self.assertEqual({row[:3]: row[3] for row in db.execute('SELECT book_id,chapter,verse,text FROM verse_text')}, rows)
-        self.assertIn('fot_kjv_v52.sql', fot_updates.STEPS[52])
+        self.assertIn('fot_bugna_v52.sql', fot_updates.STEPS[52])
 
 
 class Lessons(unittest.TestCase):
