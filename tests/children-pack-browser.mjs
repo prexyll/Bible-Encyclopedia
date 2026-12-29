@@ -61,8 +61,13 @@ try {
   await page.goto(home); await page.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
   await page.waitForTimeout(1500); await page.reload(); await page.waitForTimeout(1000);
   assert.deepEqual(ministry(), [], 'nothing of the ministry until it is opened');
-  await page.evaluate(() => { location.hash = '#/teach/children'; });
+  // Regression: an age group ticked before the sizes are known was a page error.
+  await page.evaluate(() => {
+    new MutationObserver((_, watch) => { const b = document.querySelector('#ministry-offline input'); if (!b) return; watch.disconnect(); b.click(); b.click(); window.ticked = !document.querySelector('#ministry-offline [data-size]').textContent; }).observe(document.body, {childList: true, subtree: true});
+    location.hash = '#/teach/children';
+  });
   await card(page).getByRole('button', {name: /Save lessons/}).waitFor();
+  assert.equal(await page.evaluate(() => window.ticked), true, 'ticked before the size was there');
   assert.deepEqual(await cached(page), [], 'opening the page saves no pack');
   // A download that fails keeps nothing half done and can be tried again.
   net.fail = url => url.pathname.includes('/data/bible/KJV/44.js');

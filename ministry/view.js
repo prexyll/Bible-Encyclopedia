@@ -192,6 +192,7 @@ const FOTChildren = (() => {
     const ticked = () => boxes.filter(b => b.checked).map(b => b.value);
     let now, busy = false;
     const draw = () => {
+      if (!now) return; // what is saved is not known yet; the buttons work already
       const some = ticked(), of = now.of(some);
       boxes.forEach(b => { const one = now.of([b.value]); b.closest('label').querySelector('[data-size]').textContent = one.saved ? '✓' : now.known ? `·\u00a0${mb(one.left).replace(' ', '\u00a0')}` : ''; });
       save.hidden = some.length > 0 && of.saved; save.disabled = busy || !some.length;
@@ -202,7 +203,7 @@ const FOTChildren = (() => {
     const work = async job => { busy = true; draw(); try { await job(); busy = false; await show(); } catch { busy = false; await show(); say(w.notSaved); } };
     save.onclick = () => { say(`${w.saving}…`); work(() => FOTMinistryPack.download(ticked(), (done, total) => say(`${w.saving} ${Math.floor(100 * done / total)}%`))); };
     remove.onclick = () => work(() => FOTMinistryPack.remove(ticked()));
-    box.onchange = () => { draw(); if (!busy) say(ticked().length && now.of(ticked()).saved ? w.saved : ''); };
+    box.onchange = () => { draw(); if (now && !busy) say(ticked().length && now.of(ticked()).saved ? w.saved : ''); };
     page.append(box);
     await show();
   }

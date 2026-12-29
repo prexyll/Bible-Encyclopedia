@@ -50,7 +50,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     return out;
   }
   const sum = (files, n) => files.reduce((total, f) => total + (f[n] ?? f[1]), 0);
-  const waiting = async () => { const next = await caches.open(NEXT); return new Map(await Promise.all((await next.keys()).map(async r => [r.url, (await next.match(r)).headers.get(MARK)]))); };
+  const waiting = async () => { if (!await caches.has(NEXT)) return new Map(); const next = await caches.open(NEXT); return new Map(await Promise.all((await next.keys()).map(async r => [r.url, (await next.match(r)).headers.get(MARK)]))); };
 
   // Each file is checked and put aside as it arrives, so little memory is used and an interrupted download goes on where
   // it stopped, also after the app was closed. Only when all are there do they take the place of the old ones: until
@@ -141,6 +141,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
   const update = () => updating ||= alone(async () => {
     if (!supported() || !saved().length || navigator.onLine === false) return false;
     await bring(await list(), saved());
+    await tidy(); // nothing stays aside once nothing is unfinished
     return true;
   }).finally(() => { updating = null; });
   // When the app opens: update, then go on with a download that was interrupted.
