@@ -1,3 +1,10 @@
+# Review branch `claude/study-navigation-improvements` (v257, 2026-12-29)
+
+Six improvements the owner asked for: one Back on each page, a balanced Study page, popups of about 80% on phones, the lesson
+“The Seven Feasts of Israel — Jesus Christ Revealed”, prophets and kings on the Timeline, and an icon for each kind of entry.
+**Waiting for owner approval; not merged, not published.** Report and pictures: docs/study-navigation/REVIEW.md. Made from v255.
+When v256 is published, its changes are joined here and everything is tested again.
+
 # Combined review branch `claude/ministry-final-integration` (v251, 2026-12-29)
 
 The curriculum (`31f42e59`) and the pictures (`968e1c51`), joined for the owner's test. **Not merged into `main`, not published.** Report, sizes,

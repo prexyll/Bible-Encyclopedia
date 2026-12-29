@@ -42,7 +42,7 @@ const guideWords = () => GUIDE[LANG] || GUIDE.en;
 function timelineKey() {
   loadStyle('guide');
   const g = guideWords(), shape = inner => `<svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">${inner}</svg>`;
-  const pill = dash => shape(`<rect x="2" y="3" width="40" height="18" rx="9" fill="#2f3723" stroke="var(--gold)" stroke-width="1.5"${dash ? ' stroke-dasharray="4 3"' : ''}/>`);
+  const pill = dash => shape(`<rect x="2" y="3" width="40" height="18" rx="9" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.5"${dash ? ' stroke-dasharray="4 3"' : ''}/>`);
   const sign = c => shape(`<text x="22" y="18" text-anchor="middle" font-size="18" fill="var(--ink)">${c}</text>`);
   const curve = dash => shape(`<path d="M4 21 C4 2 40 2 40 21" fill="none" stroke="var(--pr-messiah)" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''}/>`);
   const icon = kind => shape(`<g transform="translate(12 2) scale(1.7)">${tlIcon(kind, 0, 0)}</g>`);

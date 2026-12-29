@@ -185,6 +185,21 @@ Apply with `fot_sync_master.py`, which runs v46 first where needed. The words ar
 v47 is released (main, v238) and frozen, so a change to the words needs a new step before `python tools/fot_print.py
 generate`, `build` and `review`.
 
+## Schema v54 (Seven Feasts lesson; prophets and kings of the Timeline)
+
+Waiting for owner approval (app v257). Two steps in `tools/fot_updates.py` (`STEPS[54]`). Both only add.
+
+- `fot_feasts_v54.sql`, made by `tools/fot_feasts.py` from `content-review/seven-feasts/LESSON.md`: one more record in
+  `topic_lesson` (`seven-feasts`, no New Believers step). Exported to `data/topic-lessons.js`.
+- `fot_timeline_people_v54.sql`, made by `tools/fot_timeline_people.py` from `content-review/timeline-people/PEOPLE.txt`:
+  the new tables `timeline_person`, `timeline_person_reference` and `timeline_person_link` (127 records). Every record says
+  how its years are known; five have no date. Exported to `data/timeline-people.js`.
+
+To change a text: edit the review file, run `python tools/fot_feasts.py generate` or `python tools/fot_timeline_people.py
+generate`, then replay the chain below. After the release both steps are frozen. Apply to the owner's master with
+`fot_sync_master.py`, as above. Checks: `tests/test_fot_v54.py`, `tests/feasts-lesson.test.mjs`,
+`tests/timeline-people.test.mjs`.
+
 ## Replaying the whole chain without the owner's master (2026-12-28)
 
 `fot_sync_master.py` updates a real master. A master rebuilt from today's app cannot be updated that way past v21,
@@ -207,3 +222,5 @@ node tools/fot_semantic_parity.mjs R/app .
 Result on 2026-12-28 at schema v49: 469 exported files, 469 app files, 0 differences. Replaying to v47 (`--to 47`) and
 then running `fot_sync_master.py` on that copy ended with SAFE. The owner's own master has not been tested; run
 `fot_sync_master.py` on it before release.
+
+Result on 2026-12-29 at schema v54 (branch `claude/study-navigation-improvements`): 470 exported files, 470 app files, 0 differences.

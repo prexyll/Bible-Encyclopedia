@@ -1,0 +1,85 @@
+# v257 for review: navigation, Study page, popups, Seven Feasts, Timeline
+
+Branch `claude/study-navigation-improvements`, made from `main` at v255. **Not merged, not published.** The v256 session and
+its files were not touched. The ministry design is unchanged and no automatic coloring converter was added.
+
+## To decide
+
+1. **Timeline rows.** A new reader now starts with six rows, not four: "Prophets and servants" and "Kings and rulers" are
+   on from the start. Readers can switch each off under Layers.
+2. **Dates.** The years of 122 people follow the dates already on the Timeline, or common dates, and each one says how it is known. Please
+   read `content-review/timeline-people/PEOPLE.txt`.
+3. **The lesson.** Please read `content-review/seven-feasts/LESSON.md`, above all Part 5 (plainly stated and typology).
+4. **Tagalog and Cebuano.** The new labels need a native reader. The lesson and the texts about each person are in English only.
+
+## 1. Navigation
+
+One Back button, on the right of the header, now does the work on every page. I opened each kind of page in the app and listed
+every Back, Return and X (numbers under Checks).
+
+| Before | Now |
+|---|---|
+| Lessons, theology, terms, people, Jesus lessons, comparative studies, survey, Print Studio and map had a second "Back to …" | Removed when you came from that list. A page opened directly shows one "Go to …" link, because Back has nowhere to go |
+| Verse connections had their own "← Back" | Removed |
+| The end of the prayer lesson and of the wine study repeated Back | Removed |
+| In the information popup, Back was on the left | Back is on the right, beside the X. The X always closes |
+| Back lost the search words, page or place on Lessons, People and places, Theology, Gospel Chronology and the Map | All are kept |
+
+Kept on purpose, because they do another job: Previous and Next, "Back to hymn list", "Return to Presentation", the way out of Teaching,
+the Timeline's "All time" and Reset. One "Back" inside Children and Youth Ministry is also still there: ministry files are left to the v256 work.
+
+## 2. Study page
+
+Order: Start Here, Lessons and Doctrine, Calendar and Time, Look Up, **History (last)**. Groups side by side have the same number of
+rows (8 and 8, 7 and 7), so no empty space is left. History has the whole width in two columns.
+
+Start Here grew from three entries to eight. The five added ones were already in the app: Five Things to Know to Be Saved, How
+to Know You Are Saved, Why We Can Trust the Bible, Biblical Prayer, and The Bible story in order. Lessons and Doctrine also leads to
+the feasts lesson, and Calendar and Time to Daniel's Seventy Weeks.
+
+## 3. Popups on phones
+
+| Screen | Popup height | What stays visible |
+|---|---|---|
+| Phone upright, 390 × 844 | 76% | header and a strip of the page |
+| Phone upright, 412 × 915 | 78% | header and a strip of the page |
+| Very small phone, 360 × 640 | 69% | header and a strip of the page |
+| Tablet upright, 768 × 1024 | 80% | header and a strip of the page |
+| Phone sideways, 844 × 390 | 75% | the page beside it |
+
+Small phones get a little less than 80% because the header is tall there. The popup scrolls inside and has one X (44 × 44).
+
+## 4. The Seven Feasts of Israel — Jesus Christ Revealed
+
+Already in the app: Lesson 90 (short), Calendar lesson 13 (dates), the feasts drawing under Prophecy, and the Jewish year in the Calendar.
+None covered all seven feasts with Christ in full. I kept them, added one complete lesson and linked them to each other.
+
+- All seven feasts of Leviticus 23: what Israel did, then Christ.
+- Each point is marked **Plainly stated** (a verse says it) or **Typology** (a picture no verse states). Part 5 puts them side by side.
+- Timeline: first coming, Cross, burial, resurrection, ascension, Pentecost, Church age, Rapture, Tribulation, Second Coming,
+  Israel's repentance, Kingdom. No dates for the future, and Trumpets is never used to date the Rapture.
+- KJV only; Israel and the Church kept distinct. Open it from Study, the Calendar, Lessons or Search.
+
+## 5 and 6. Timeline: books, prophets, kings, icons
+
+- Four icons: flag (event), person with staff (prophet or servant), open book (Bible book), crown (king or ruler). The legend ("?") explains them
+  in three languages.
+- 127 people: 59 prophets and servants, 68 kings and rulers. A coloured line under each name shows the years, so people of the same time are seen
+  together.
+- Tap a name: years, how they are known, kings and others of that time, books, events and verses. Tap an empty year to see who lived then.
+- Dashed frame: the date is disputed. Five records have **no date** and say so: Job, Joel, Obadiah, "the other apostles", and the Pharaohs of
+  Genesis and Exodus.
+- The rows stand under the Bible row, so on small screens the reader scrolls down to them.
+
+## A fault found in the released version
+
+On v255, once the later lessons (103 to 129) had loaded, tapping a book on the Timeline opened nothing for **43 of the 66 books**. Fixed here, with
+a test. If v256 is published first, readers keep this fault until v257.
+
+## Checks
+
+TESTS
+
+## After v256 is published
+
+Join its changes here, keep the higher version number, build the offline lists again and test the combined version before any release.
