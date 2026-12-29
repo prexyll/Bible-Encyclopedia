@@ -2,6 +2,10 @@
 
 Status (2026-12-29): **draft, for the owner's review.** Nothing here is in the app, merged or published.
 
+The owner approved how the baby, collars, faces and hair are drawn (2026-12-29); `sheets/all-faces-and-hair.jpg` and
+`hand-samples/baby-before-after.jpg` are what they saw. Keep to these. That was approval of the drawing style: the
+pictures stay `draft` until the owner says they may be used in the app.
+
 | Batch | Contents | Contact sheet |
 | --- | --- | --- |
 | 11 | 19 Who Am I? portraits, transparent | `sheets/batch-11-portraits.jpg` |
