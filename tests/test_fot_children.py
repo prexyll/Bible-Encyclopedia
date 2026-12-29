@@ -111,6 +111,30 @@ class Lessons(unittest.TestCase):
                     answer = line[2:].rstrip(' .\u2026').lower()
                     self.assertFalse(question.endswith(' ' + answer), f'{file.name}: "{answer}" is already in the question')
 
+    def test_safeguarding_directions_stay_in_every_language(self):
+        # Found in the safeguarding check of 2026-12-29 (content-review/children-youth-safeguarding.md).
+        def text(name, lang):
+            return (ROOT / f'content-review/children-youth/RT-{name}.{lang}.txt').read_text(encoding='utf-8')
+        directions = [
+            # Help that names a parent also says what to do when the parent may be the danger.
+            (('F09', 'J12', 'J18', 'R06', 'R09', 'R12', 'R14', 'T31', 'T38'),
+             ('If a parent may be the danger', 'Kung maaaring ang magulang ang panganib', 'Kon posible nga ang ginikanan ang kakuyaw')),
+            # A sexual picture of a young person is never collected as proof.
+            (('R02', 'R09'), ('A leader never asks to see', 'Hindi kailanman humihiling ang lider', 'Ang lider dili gayod mangayo')),
+            (('R09',), ('Do not copy or forward the picture', 'Huwag kopyahin o ipasa ang larawan', 'Ayaw kopyaha o ipasa ang hulagway')),
+            # Private cards may hold a cry for help.
+            (('R08', 'R14'), ('Leaders read the cards before', 'Babasahin ng mga lider ang mga kard bago', 'Basahon sa mga lider ang mga kard sa dili pa')),
+            (('R08',), ('If there is danger now', 'Kung may panganib ngayon', 'Kon adunay kakuyaw karon')),
+            (('R02', 'R04'), ('If that adult does nothing', 'Kung walang gawin ang matandang iyon', 'Kon walay buhaton kadtong hamtonga'))]
+        for names, words in directions:
+            for name in names:
+                for lang, wanted in zip(('en', 'tl', 'ceb'), words):
+                    self.assertIn(wanted, text(name, lang), f'RT-{name} {lang}')
+        # The quiz is also used in games: a prayer to die is not a blank to fill in.
+        for (lesson, age, lang), body in children.lessons().items():
+            for q in body['quiz']:
+                self.assertNotRegex(json.dumps(q, ensure_ascii=False), r'take away my|kunin mo ang aking|kuhaa ang akong', f'{age}-{lesson} {lang}')
+
     def test_every_language_has_the_same_lesson(self):
         written = children.lessons()
         for lesson, age, lang in written:
