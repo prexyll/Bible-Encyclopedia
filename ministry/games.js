@@ -1,7 +1,7 @@
-// The ministry's activity engines (docs/children-youth-ministry/PROPOSAL.md). One round runner (score, team turns,
-// level, optional timer) and one small builder for each activity; ministry/games-more.js adds the rest. They use the lessons' quiz questions and memory
-// verses, the app's Bible and book list, and ministry/data/play.<lang>.js. Loaded only when the activities open. No
-// artwork of its own, no names, nothing stored or sent. A score is only a score.
+// The ministry’s activity engines (docs/children-youth-ministry/PROPOSAL.md). One small builder for each activity;
+// ministry/games-more.js adds the rest, ministry/scenes.js draws and plays the cards, ministry/stage.js runs the round.
+// They use the lessons’ quiz questions and memory verses, the app’s Bible and book list, and ministry/data/play.<lang>.js.
+// Loaded only when an activity opens. No names, nothing sent. A score is only a score.
 var FOTGames = globalThis.FOTGames || (() => {
   const WORDS = {
     // …Picture: English only until a native reader has checked the picture names; the other languages play with words.
@@ -42,141 +42,6 @@ var FOTGames = globalThis.FOTGames || (() => {
   };
   // "Exodus 2:1-10; Exodus 3:1-10" is two verses, each its own link.
   const cite = (ref, rich) => ref.split(';').map(r => rich(`[${r.trim()}]`)).join(' ');
-  const buttons = (items, name) => items.map((x, i) => `<p><button type="button" class="btn" data-${name}="${i}">${esc(x)}</button></p>`).join('');
-
-  // ---------- Cards ----------
-  // A card draws itself into el and says when it is finished: api.point() scores, api.pass() gives the next team the
-  // turn, api.done(html) shows the answer and Next. show() is what happens when the time runs out.
-  const choiceCard = ({ ask, choices, correct, why, note, extra }) => (el, api) => {
-    el.innerHTML = `<div>${ask}</div>${note ? `<p class="hint">${note}</p>` : ''}${buttons(choices, 'pick')}`;
-    const mark = chosen => ($('[data-clue]', el)?.closest('p').remove(), $$('[data-pick]', el).forEach(b => { b.classList.toggle('main', +b.dataset.pick === correct); b.setAttribute('aria-pressed', +b.dataset.pick === chosen); b.textContent = (+b.dataset.pick === correct ? '✓ ' : +b.dataset.pick === chosen ? '✗ ' : '') + b.textContent.replace(/^[✓✗] /, ''); }));
-    extra?.(el);
-    return {
-      click: target => {
-        const button = target.closest('[data-pick]');
-        if (!button) return;
-        const chosen = +button.dataset.pick;
-        if (chosen === correct) api.point();
-        mark(chosen);
-        api.done(why, chosen === correct);
-      },
-      show: () => { mark(-1); api.done(why); },
-    };
-  };
-
-  // Tap the pieces in their order. A point for an order made with no wrong tap.
-  const orderCard = ({ ask, pieces, why }) => (el, api) => {
-    let next = 0, clean = true;
-    el.innerHTML = `<p>${ask}</p><ol data-made></ol>${shuffle(pieces).map(x => `<p><button type="button" class="btn" data-piece>${esc(x)}</button></p>`).join('')}<p data-note role="status"></p>`;
-    const made = () => { $('[data-made]', el).innerHTML = pieces.slice(0, next).map(x => `<li>${esc(x)}</li>`).join(''); };
-    const end = right => { next = pieces.length; made(); $$('[data-piece]', el).forEach(b => b.closest('p').remove()); $('[data-note]', el).textContent = ''; api.done(why, right, right ? api.words.right : api.words.ordered); };
-    return {
-      click: target => {
-        const button = target.closest('[data-piece]');
-        if (!button) return;
-        // Compared by words, not by place: two pieces of a verse may read the same.
-        if (button.textContent !== pieces[next]) { clean = false; $('[data-note]', el).textContent = api.words.notThat; return; }
-        button.closest('p').remove();
-        next++;
-        made();
-        $('[data-note]', el).textContent = '';
-        if (next === pieces.length) { if (clean) api.point(); end(clean); }
-      },
-      show: () => end(),
-    };
-  };
-
-  // A picture card, or words. A picture that does not come (offline, not saved) leaves its words (view.js).
-  const face = (x, fill) => x.file ? `<img data-picture-card src="ministry/art/${esc(x.file)}" alt="${esc(x.word)}" width="112" height="112" style="display:block;${fill ? 'width:100%' : 'max-width:100%'};height:auto;background:#FFF8E9;border-radius:6px">` : esc(x);
-
-  // Names on one side, what they did on the other. Each try is one turn.
-  const matchCard = ({ pairs, why }) => (el, api) => {
-    let name = null, left = pairs.length;
-    const column = (items, side) => items.map(x => `<p><button type="button" class="btn" data-side="${side}" data-key="${x}" aria-pressed="false">${face(pairs[x][side])}</button></p>`).join('');
-    const order = () => shuffle(pairs.map((_, i) => i));
-    const pictured = pairs[0][0].file;
-    el.innerHTML = `<p>${pictured ? api.words.pairPicture : api.words.pair}</p><div class="${pictured ? '' : 'section-grid'}"${pictured ? ' style="display:grid;grid-template-columns:1fr 1fr;gap:.5em;max-width:30em"' : ''}><div>${column(order(), 0)}</div><div>${column(order(), 1)}</div></div><p data-note role="status"></p>`;
-    const done = button => { button.disabled = true; button.prepend('✓ '); button.setAttribute('aria-pressed', false); };
-    return {
-      click: target => {
-        const button = target.closest('[data-side]');
-        if (!button || button.disabled) return;
-        if (button.dataset.side === '0') {
-          name = button;
-          $$('[data-side="0"]', el).forEach(b => b.setAttribute('aria-pressed', b === button));
-          $$('[data-side="0"]', el).forEach(b => b.classList.toggle('main', b === button));
-          return;
-        }
-        if (!name) return;
-        const right = name.dataset.key === button.dataset.key;
-        $('[data-note]', el).textContent = right ? api.words.right : api.words.notThat;
-        if (right) { done(name); done(button); name.classList.remove('main'); name = null; left--; api.point(); }
-        if (!left) return api.done(why, true, api.words.matched);
-        api.pass();
-      },
-      show: () => { $$('button', el).forEach(b => { b.disabled = true; }); api.done(why); },
-    };
-  };
-
-  // Read, hide more words at each step, say it, then check.
-  const hideCard = ({ verse, ref, steps }) => (el, api) => {
-    const parts = verse.split(' '), order = shuffle(parts.map((_, i) => i));
-    let step = 0;
-    const shown = () => parts.map((x, i) => order.indexOf(i) < Math.ceil(parts.length * step / steps) ? x.replace(/[\p{L}\p{N}]/gu, '_') : x).join(' ');
-    const draw = () => {
-      el.innerHTML = `<p class="hint">${api.words.say}</p><p data-verse-text>${esc(shown())}</p><p class="hint">${ref}</p><p>${step < steps ? `<button type="button" class="btn main" data-hide>${api.words.hide}</button>` : `<button type="button" class="btn main" data-check>${api.words.check}</button>`}</p>`;
-    };
-    draw();
-    const check = () => { el.innerHTML = `<p data-verse-text>${esc(verse)}</p><p class="hint">${ref}</p><p><button type="button" class="btn main" data-said="1">${api.words.said}</button> <button type="button" class="btn" data-said="0">${api.words.notYet}</button></p>`; };
-    return {
-      click: target => {
-        if (target.closest('[data-hide]')) { step++; draw(); }
-        else if (target.closest('[data-check]')) check();
-        else { const said = target.closest('[data-said]'); if (!said) return; if (said.dataset.said === '1') api.point(); $$('[data-said]', el).forEach(b => b.closest('p')?.remove()); const right = said.dataset.said === '1'; api.done('', right, right ? api.words.right : api.words.later); }
-      },
-      show: () => { el.innerHTML = `<p data-verse-text>${esc(verse)}</p><p class="hint">${ref}</p>`; api.done(''); },
-    };
-  };
-
-  // The reference on one side, the verse on the other.
-  const flashCard = ({ front, verse, ref }) => (el, api) => {
-    el.innerHTML = `<p><strong translate="no">${esc(front)}</strong></p><p class="hint">${api.words.recall}</p><p><button type="button" class="btn main" data-flip>${api.words.check}</button></p>`;
-    const flip = () => { el.innerHTML = `<p data-verse-text>${esc(verse)}</p><p class="hint">${ref}</p><p><button type="button" class="btn main" data-said="1">${api.words.knew}</button> <button type="button" class="btn" data-said="0">${api.words.notYet}</button></p>`; };
-    return {
-      click: target => {
-        if (target.closest('[data-flip]')) return flip();
-        const said = target.closest('[data-said]');
-        if (!said) return;
-        const right = said.dataset.said === '1';
-        if (right) api.point();
-        $$('[data-said]', el).forEach(b => b.closest('p')?.remove());
-        api.done('', right, right ? api.words.right : api.words.later);
-      },
-      show: () => { flip(); $$('[data-said]', el).forEach(b => b.closest('p')?.remove()); api.done(''); },
-    };
-  };
-
-  // Find the verse in a Bible, then check it here.
-  const drillCard = ({ name, verse, ref, hint }) => (el, api) => {
-    el.innerHTML = `<p class="hint">${api.words.find}${hint ? ` (${hint})` : ''}</p><p><strong translate="no">${esc(name)}</strong></p><p><button type="button" class="btn main" data-check>${api.words.check}</button></p>`;
-    const check = () => {
-      el.innerHTML = `<p><strong>${ref}</strong></p><p>${esc(verse)}</p>${api.teams > 1
-        ? `<p>${api.words.first}</p><p><button type="button" class="btn main" data-team="0">${api.words.team} 1</button> <button type="button" class="btn main" data-team="1">${api.words.team} 2</button> <button type="button" class="btn" data-team="-1">${api.words.nobody}</button></p>`
-        : `<p><button type="button" class="btn main" data-team="0">${api.words.found}</button> <button type="button" class="btn" data-team="-1">${api.words.notYet}</button></p>`}`;
-    };
-    return {
-      click: target => {
-        if (target.closest('[data-check]')) return check();
-        const team = target.closest('[data-team]');
-        if (!team) return;
-        if (+team.dataset.team >= 0) api.point(+team.dataset.team);
-        $$('[data-team]', el).forEach(b => b.closest('p')?.remove());
-        api.done('', true, +team.dataset.team >= 0 ? api.words.right : ' ');
-      },
-      show: () => { check(); $$('[data-team]', el).forEach(b => b.closest('p')?.remove()); api.done(''); },
-    };
-  };
-
   // A verse with one word missing.
   async function gaps({ memory, lang, rich, level, count }) {
     const all = await Promise.all(memory.map(async ref => ({ ref, verse: await text(ref, lang) })));
@@ -186,193 +51,94 @@ var FOTGames = globalThis.FOTGames || (() => {
       const found = pick([...verse.matchAll(WORD)], 1)[0];
       if (!found) return [];
       const word = found[0];
-      return [{ ask: `<p>${esc(verse.slice(0, found.index))}<strong>_____</strong>${esc(verse.slice(found.index + word.length))}</p>`, note: WORDS[lang].missing,
+      return [{ kind: 'choice', look: 'verse', before: esc(verse.slice(0, found.index)), after: esc(verse.slice(found.index + word.length)), note: WORDS[lang].missing,
         ...choose(word, [...new Set(like(word, words))], level), why: `${esc(verse)} ${cite(ref, rich)}` }];
     });
   }
 
-  // ---------- One builder for each activity: the cards of a round, and how many points it holds ----------
-  // The cards are given, so that another look of the same games keeps their questions and rules (ministry/design/stage.js).
-  const makeBuild = ({ choiceCard, orderCard, matchCard, hideCard, flashCard, drillCard }) => ({
-    trivia: ({ quiz, rich, level, count }) => pick(quiz, count).map(q => {
-      const right = plain(q.choices[q.correct]);
-      return choiceCard({ ask: rich(q.q), ...choose(right, q.choices.map(plain), level), why: rich(q.why) });
-    }),
-    truefalse: ({ quiz, w, rich, count }) => pick(quiz, count).map(q => {
-      const shownAt = Math.random() < 0.5 ? q.correct : pick(q.choices.map((_, i) => i).filter(i => i !== q.correct), 1)[0];
-      return choiceCard({ ask: `${rich(q.q)}<br><strong>${w.answer}: ${esc(plain(q.choices[shownAt]))}</strong>`, choices: [w.yes, w.no], correct: shownAt === q.correct ? 0 : 1, why: `${esc(plain(q.choices[q.correct]))}. ${rich(q.why)}` });
-    }),
-    who: ({ play, w, rich, level, count, picture, only }) => pick(only ? play.who.filter(x => x.lessons?.includes(only)) : upTo(play.who, level, count), count).map(x => {
-      // Easy starts from the clearest clue; harder levels keep it for last.
-      const clues = level === 1 ? [...x.clues].reverse() : x.clues;
-      return choiceCard({ ask: `<p><strong>${w.clue}</strong></p><ul><li>${esc(clues[0])}</li></ul>${clues.length > 1 ? `<p><button type="button" class="btn" data-clue>${w.another}</button></p>` : ''}`,
-        ...choose(x.name, play.who.map(y => y.name), level), why: `${esc(x.name)}. ${cite(x.ref, rich)}${picture(x.id.replace('WHO-', 'CHR-'))}`,
-        extra: el => {
-          let n = 1;
-          $('[data-clue]', el)?.addEventListener('click', e => {
-            e.stopPropagation();
-            $('ul', el).insertAdjacentHTML('beforeend', `<li>${esc(clues[n++])}</li>`);
-            if (n === clues.length) e.target.closest('p').remove();
-          });
-        } });
-    }),
+  // ---------- True or False ----------
+  // Most quiz items stop where the answer begins ("God made man in His own … image"): together they are one whole
+  // sentence, in the words of the lesson. A real question stays a question, with an answer under it: turning it into a
+  // sentence by machine gives wrong grammar ("All has sinned").
+  const whole = q => !/\?\s*$/.test(q.q);
+  const sentence = (q, i, rich) => {
+    const a = q.choices[i].trim(), s = q.q.trim();
+    if (!whole(q)) return `${rich(s)} <span class="gs-given">${rich(a)}</span>`;
+    const all = s.includes('____') ? s.replace(/_{2,}/, a) : /-$/.test(s) ? s.slice(0, -1) + a : `${s.replace(/\s*(\.\.\.|…)$/, '')} ${a}`;
+    return rich(/[.!?]$/.test(all) ? all : all + '.');
+  };
+
+  // ---------- One builder for each activity ----------
+  // A builder gives the cards of a round as plain descriptions: what is asked, which answer is right, and why. How a card
+  // looks and is played is ministry/scenes.js. kind: how it is played; look: how it is drawn.
+  const choice = (look, model) => ({ kind: 'choice', look, ...model });
+  const BUILD = {
+    trivia: ({ quiz, rich, level, count }) => pick(quiz, count).map(q =>
+      choice('trivia', { ask: rich(q.q), ...choose(plain(q.choices[q.correct]), q.choices.map(plain), level), why: rich(q.why) })),
+    truefalse: ({ quiz, w, rich, count }) => {
+      const good = pick(quiz.filter(whole), count), some = [...good, ...pick(quiz.filter(q => !whole(q)), count - good.length)];
+      return some.map(q => {
+        const other = pick(q.choices.map((_, i) => i).filter(i => i !== q.correct), 1)[0], at = Math.random() < 0.5 ? q.correct : other;
+        return choice('truefalse', { ask: sentence(q, at, rich), choices: [w.yes, w.no], correct: at === q.correct ? 0 : 1, truth: sentence(q, q.correct, rich), why: rich(q.why) });
+      });
+    },
+    who: ({ play, w, rich, level, count, picture, only }) => pick(only ? play.who.filter(x => x.lessons?.includes(only)) : upTo(play.who, level, count), count).map(x =>
+      // Easy starts from the clearest clue; harder levels keep it for last. The portrait comes only with the answer.
+      choice('who', { label: w.clue, clues: (level === 1 ? [...x.clues].reverse() : x.clues).map(esc), portrait: picture(x.id.replace('WHO-', 'CHR-')),
+        ...choose(x.name, play.who.map(y => y.name), level), why: cite(x.ref, rich) })),
     detective: ({ play, rich, level, count, only }) => pick(only ? play.cases.filter(x => x.lessons?.includes(only)) : upTo(play.cases, level, count), count).map(x =>
-      choiceCard({ ask: `<p>${esc(x.case)}</p><p><strong>${esc(x.q)}</strong></p>`, ...choose(x.choices[0], x.choices, level), why: `${esc(x.why)} ${cite(x.ref, rich)}` })),
-    async verse(c) { return (await gaps(c)).map(choiceCard); },
+      choice('detective', { story: esc(x.case), ask: esc(x.q), ...choose(x.choices[0], x.choices, level), why: `${esc(x.why)} ${cite(x.ref, rich)}` })),
+    verse: gaps,
     scramble: ({ memory, lang, w, rich, level, count }) => Promise.all(pick(memory, count).map(async ref => {
       const parts = (await text(ref, lang)).split(' '), n = Math.min(parts.length, [3, 5, 8][level - 1]);
       const pieces = Array.from({ length: n }, (_, i) => parts.slice(Math.round(i * parts.length / n), Math.round((i + 1) * parts.length / n)).join(' '));
-      return orderCard({ ask: w.inOrder, pieces, why: cite(ref, rich) });
+      return { kind: 'order', look: 'scramble', label: w.inOrder, pieces, why: cite(ref, rich) };
     })),
     disappear: ({ memory, lang, rich, level, count }) => Promise.all(pick(memory, count).map(async ref =>
-      hideCard({ verse: await text(ref, lang), ref: cite(ref, rich), steps: level + 1 }))),
+      ({ kind: 'hide', verse: await text(ref, lang), ref: cite(ref, rich), steps: level + 1 }))),
     match: async ({ play, rich, level, pictureCards }) => {
       const all = await pictureCards(), rounds = [0, 1].slice(0, level === 1 ? 1 : 2);
-      if (all.length) return rounds.map(() => matchCard({ pairs: pick(all, [3, 4, 6][level - 1]).map(x => [x, x.word]), why: '' }));
+      if (all.length) return rounds.map(() => ({ kind: 'match', look: 'pictures', pairs: pick(all, [3, 4, 6][level - 1]).map(x => [x, x.word]), why: '' }));
       return rounds.map(() => {
         const some = pick(upTo(play.who, level, 6), [3, 4, 6][level - 1]);
-        return matchCard({ pairs: some.map(x => [x.name, x.clues.at(-1)]), why: some.map(x => `${esc(x.name)}: ${cite(x.ref, rich)}`).join(' · ') });
+        return { kind: 'match', look: 'words', pairs: some.map(x => [x.name, x.clues.at(-1)]), why: '', refs: some.map(x => cite(x.ref, rich)) };
       });
     },
     books: ({ lang, w, level, count }) => {
       const names = BIBLE_BOOKS.map(b => b[LANG_ED[lang]]);
       // Above easy, Genesis and Revelation have no book before or after them to ask for.
       return pick(names.map((_, i) => i).slice(level === 1 ? 0 : 1, level === 1 ? 66 : 65), count).map((i, n) => {
-        if (level === 1) return choiceCard({ ask: `<p>${w.whereIs}</p><p><strong translate="no">${esc(names[i])}</strong></p>`, choices: [w.ot, w.nt], correct: i < 39 ? 0 : 1, why: esc(`${names[i]}: ${i < 39 ? w.ot : w.nt}`) });
-        const between = level === 3 && n % 2 === 0, at = i;
-        const answer = names[at + 1 - (between ? 1 : 0)];
-        // The other choices are books from the same neighbourhood.
-        const near = names.slice(Math.max(0, at - 5), at + 7).filter(x => x !== names[at] && x !== names[at - 1] && !(between && x === names[at + 1]));
-        const shown = between ? `${names[at - 1]} … ${names[at + 1]}` : names[at];
-        return choiceCard({ ask: `<p>${between ? w.between : w.after}</p><p><strong translate="no">${esc(shown)}</strong></p>`, ...choose(answer, near, level), why: esc(names.slice(at - 1, at + 2).join(' → ')) });
+        if (level === 1) return choice('books', { label: w.whereIs, shelf: [names[i]], choices: [w.ot, w.nt], correct: i < 39 ? 0 : 1, why: esc(`${names[i]}: ${i < 39 ? w.ot : w.nt}`) });
+        const between = level === 3 && n % 2 === 0, answer = names[between ? i : i + 1];
+        // The other choices are books from the same neighbourhood. null is the open place on the shelf.
+        const near = names.slice(Math.max(0, i - 5), i + 7).filter(x => x !== names[i] && x !== names[i - 1] && !(between && x === names[i + 1]));
+        return choice('books', { label: between ? w.between : w.after, shelf: between ? [names[i - 1], null, names[i + 1]] : [names[i], null], ...choose(answer, near, level), why: esc(names.slice(i - 1, i + 2).join(' → ')) });
       });
     },
     timeline: ({ play, w, rich, level, only }) => (only ? [0] : [0, 1, 2]).map(() => {
       // The list is in Bible order; dates are not shown. For one lesson, its events are in the set with some others.
       const mine = play.events.filter(x => x.lessons?.includes(only)), size = [3, 4, 6][level - 1];
       const some = [...mine, ...pick(upTo(play.events, level, 6).filter(x => !mine.includes(x)), size - mine.length)].sort((a, b) => play.events.indexOf(a) - play.events.indexOf(b));
-      return orderCard({ ask: w.earlier, pieces: some.map(x => x.name), why: some.map(x => `${esc(x.name)}: ${cite(x.ref, rich)}`).join(' · ') });
+      return { kind: 'order', look: 'timeline', label: w.earlier, pieces: some.map(x => x.name), why: some.map(x => `${esc(x.name)}: ${cite(x.ref, rich)}`).join(' · ') };
     }),
     flashcards: ({ memory, lang, rich, count }) => Promise.all(pick(memory, count).map(async ref =>
-      flashCard({ front: refName(refList(ref)[0], LANG_ED[lang]), verse: await text(ref, lang), ref: cite(ref, rich) }))),
+      ({ kind: 'flash', front: refName(refList(ref)[0], LANG_ED[lang]), verse: await text(ref, lang), ref: cite(ref, rich) }))),
     // Which reference is this verse? The other choices come from the same age group's readings.
     reference: ({ memory, drill, lang, w, rich, level, count }) => {
       const name = ref => refName(refList(ref)[0], LANG_ED[lang]);
-      return Promise.all(pick(memory, count).map(async ref => choiceCard({ ask: `<p>${w.whichRef}</p><p>${esc(await text(ref, lang))}</p>`,
+      return Promise.all(pick(memory, count).map(async ref => choice('reference', { label: w.whichRef, quote: esc(await text(ref, lang)),
         ...choose(name(ref), [...new Set(elsewhere(ref, drill).map(name))], level), why: cite(ref, rich) })));
     },
     categories: ({ lang, w, level, count }) => pick(BIBLE_BOOKS.map((_, i) => i), count).map(i => {
-      const at = BOOK_GROUPS.findIndex(last => i < last), right = w.groups[at];
-      return choiceCard({ ask: `<p>${w.whichGroup}</p><p><strong translate="no">${esc(BIBLE_BOOKS[i][LANG_ED[lang]])}</strong></p>`,
-        ...choose(right, w.groups, level), why: `${esc(BIBLE_BOOKS[i][LANG_ED[lang]])}: ${esc(right)}` });
+      const right = w.groups[BOOK_GROUPS.findIndex(last => i < last)], name = BIBLE_BOOKS[i][LANG_ED[lang]];
+      return choice('categories', { label: w.whichGroup, shelf: [name], ...choose(right, w.groups, level), why: `${esc(name)}: ${esc(right)}` });
     }),
     drill: ({ drill, lang, w, rich, level, count }) => Promise.all(pick(drill, count).map(async ref => {
       const r = refList(ref)[0];
-      return drillCard({ name: refName(r, LANG_ED[lang]), ref: cite(ref, rich), verse: await text(ref, lang), hint: level === 1 ? (r.b < 40 ? w.ot : w.nt) : '' });
+      return { kind: 'drill', name: refName(r, LANG_ED[lang]), ref: cite(ref, rich), verse: await text(ref, lang), hint: level === 1 ? (r.b < 40 ? w.ot : w.nt) : '' };
     })),
-  });
-  const CARDS = { choiceCard, orderCard, matchCard, hideCard, flashCard, drillCard };
-  const allBuilders = (own = {}, change = {}) => {
-    const set = { ...CARDS, ...own }, BUILD = { ...makeBuild(set), ...change };
-    return { ...BUILD, ...FOTMore.build({ face, ...set, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
   };
-
-  function start(box, { cards: pictureCards, lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
-    const extra = FOTMore.WORDS[lang], w = { ...WORDS[lang], ...extra, groups: WORDS[lang].groups };
-    const builders = allBuilders();
-    // Easy for ages 3–6, medium for 7–12, hard for 13–18; anyone can change it. A Sword Drill needs a reader.
-    let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
-    // For one lesson, only the activities that have something from that lesson.
-    const has = list => list.some(x => x.lessons?.includes(only));
-    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more, play }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
-    const stop = () => { clearInterval(clock); clock = 0; };
-    addEventListener('hashchange', stop, { once: true });
-    const select = (name, label, options, value) => `<label>${label} <select name="${name}">${options.map(([v, x]) => `<option value="${v}"${v === value ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
-    const menu = () => {
-      round++;
-      stop();
-      box.innerHTML = `<p class="hint">${w.note}${age === 'LE' ? ' ' + w.reading : ''}</p>
-        <fieldset class="card"><legend class="sr-only">${w.team}</legend>${[1, 2].map(n => `<p><label><input type="radio" name="teams" value="${n}"${n === teams ? ' checked' : ''}> ${n === 1 ? w.one : w.two}</label></p>`).join('')}
-          <p>${select('level', w.level, [[1, w.easy], [2, w.medium], [3, w.hard]], level)} ${select('seconds', w.timer, [[0, w.off], [60, `60 ${w.seconds}`], [30, `30 ${w.seconds}`]], seconds)}</p></fieldset>
-        ${offered.map((group, i) => group.length ? `<h2>${extra.groups[i]}</h2><p>${group.map(k => { const best = progress.best(`${age}-${k}`); return `<button type="button" class="btn main" data-game="${k}">${w[k]}${best ? ` · ★ ${best}` : ''}</button>`; }).join(' ')}</p>` : '').join('')}<p role="alert"></p>`;
-      box.onclick = e => {
-        const button = e.target.closest('[data-game]');
-        if (!button) return;
-        teams = +$('input[name=teams]:checked', box).value;
-        level = +$('[name=level]', box).value;
-        seconds = +$('[name=seconds]', box).value;
-        run(button.dataset.game);
-      };
-    };
-    async function run(kind) {
-      const mine = ++round;
-      let cards;
-      try { cards = await builders[kind]({ pictureCards: age === 'LE' ? pictureCards : () => [], quiz, quizBy, memory, drill, play, more, talk, progress, lang, age, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
-      catch {
-        // Only Bible text can fail to load. The activities stay on the screen, so the same button tries again.
-        if (mine !== round || !box.isConnected) return;
-        if (!$('[data-game]', box)) menu();
-        $('[role=alert]', box).textContent = w.failed;
-        return;
-      }
-      // Another activity was chosen, or the page was left, while this one was loading.
-      if (mine !== round || !box.isConnected) return;
-      if (!cards.length) { if (!$('[data-game]', box)) menu(); $('[role=alert]', box).textContent = extra.none; return; }
-      const score = Array(teams).fill(0);
-      let at = 0, turn = 0;
-      const scores = () => teams === 1 ? `${w.score}: ${score[0]}` : score.map((n, i) => `${w.team} ${i + 1}: ${n}`).join(' · ');
-      const head = () => { $('[data-head]', box).textContent = `${w.question} ${at + 1} / ${cards.length} · ${scores()}${teams > 1 && kind !== 'drill' ? ` · ${w.turn} ${turn % teams + 1}` : ''}`; };
-      const show = () => {
-        // data-round: an app update waits while a round is on the screen (js/main.js, presenting).
-        box.innerHTML = `<h2>${w[kind]}</h2><p class="hint" data-head data-round></p><p class="hint" data-time></p>
-          <div class="card"><div data-card></div><div role="status" data-result></div></div><p><button type="button" class="btn" data-menu>${w.back}</button></p>`;
-        head();
-        let finished = false;
-        const api = {
-          words: w, teams, lang,
-          point: team => { score[team ?? turn % teams]++; head(); },
-          pass: () => { turn++; head(); },
-          clock: () => time(),
-          done: (why, right, title) => {
-            finished = true;
-            stop();
-            $('[data-result]', box).innerHTML = `<p><strong>${title || (right === undefined ? '' : right ? w.right : w.wrong)}</strong> ${why}</p><p><button type="button" class="btn main" data-next>${w.next}</button></p>`;
-            head();
-          },
-        };
-        const card = cards[at]($('[data-card]', box), api);
-        const time = () => {
-          stop();
-          if (!seconds) return;
-          let left = seconds;
-          const shown = $('[data-time]', box);
-          shown.textContent = `${w.left}: ${left}`;
-          clock = setInterval(() => {
-            if (!shown.isConnected) return stop();
-            shown.textContent = `${w.left}: ${--left}`;
-            if (left > 0) return;
-            shown.textContent = w.timeUp;
-            stop();
-            card.show();
-          }, 1000);
-        };
-        time();
-        box.onclick = e => {
-          if (e.target.closest('[data-menu]')) return menu();
-          if (e.target.closest('[data-next]')) { turn++; return ++at < cards.length ? show() : end(); }
-          if (!finished) card.click(e.target);
-        };
-      };
-      const end = () => {
-        // The best score of one player or group is kept on this device.
-        if (teams === 1) progress.score(`${age}-${kind}`, score[0]);
-        box.innerHTML = `<h2>${w[kind]}</h2><p role="status"><strong>${scores()}</strong></p><p>${w.done}</p>
-          <p><button type="button" class="btn main" data-again>${w.again}</button> <button type="button" class="btn" data-menu>${w.back}</button></p>`;
-        box.onclick = e => e.target.closest('[data-again]') ? run(kind) : e.target.closest('[data-menu]') ? menu() : null;
-      };
-      show();
-    }
-    menu();
-  }
-  return { start, WORDS, builders: allBuilders, pick, plain };
+  const kit = { pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, choice, BUILD };
+  let all;
+  return { WORDS, builders: () => all ||= { ...BUILD, ...FOTMore.build(kit) }, pick, plain, whole, sentence };
 })();

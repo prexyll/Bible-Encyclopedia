@@ -225,10 +225,13 @@ def render(db):
     # One question index for each age and language: the activities load it instead of every lesson file. A lesson not
     # yet translated gives its English questions, as the lesson page itself does.
     bodies = {(lesson, age, lang): (status, json.loads(payload)) for lesson, age, lang, status, payload in rows}
+    titles = {}
     for age in ('LE', 'BA', 'RT'):
         ready = [x['id'] for x in course['lessons'] if f'{age}-{x["id"]}' in course['ready']]
         for lang in ('en', 'tl', 'ceb'):
             used = {x: bodies[x, age, lang if (x, age, lang) in bodies else 'en'] for x in ready}
+            # The own title of each lesson, for the lesson lists and their search.
+            titles.setdefault(lang, {}).update({f'{age}-{x}': body['title'] for x, (_, body) in used.items()})
             index = {'status': 'approved' if all(s == 'approved' for s, _ in used.values()) else 'draft',
                      'quiz': {x: body['quiz'] for x, (_, body) in used.items()}}
             out[f'ministry/data/quiz.{age}.{lang}.js'] = note + f'FOTChildren.add("quiz.{age}.{lang}",{dump(index)});\n'
@@ -236,6 +239,8 @@ def render(db):
             talk = {'status': index['status'], 'lessons': {x: [[[q, a] for q, a, _ in body['discussion']], body['application']]
                                                            for x, (_, body) in used.items()}}
             out[f'ministry/data/talk.{age}.{lang}.js'] = note + f'FOTChildren.add("talk.{age}.{lang}",{dump(talk)});\n'
+    for lang, own in titles.items():
+        out[f'ministry/data/titles.{lang}.js'] = note + f'FOTChildren.add("titles.{lang}",{dump(own)});\n'
     out['ministry/data/course.js'] = note + f'FOTChildren.add("course",{dump(course)});\n'
     files = {path: text.encode('utf-8') for path, text in out.items()}
     from fot_static_art import render as render_static_art

@@ -178,8 +178,10 @@ class PublicRelease(unittest.TestCase):
     def test_every_program_file_of_the_ministry_is_known(self):
         """Regression: the owner's desktop build (tools/fot_master.py) left out two of them, so activities did not open there."""
         master = (ROOT / 'tools/fot_master.py').read_text(encoding='utf-8')
+        words = ['ui.ceb', 'ui.en', 'ui.tl']
         names = sorted(p.stem for p in (ROOT / 'ministry').glob('*.js'))
-        self.assertEqual(names, sorted(public_release.PROGRAM))
+        self.assertEqual(names, sorted([*public_release.PROGRAM, *words]))
+        self.assertIn('"ministry/ministry.css"', master)
         for name in names:
             self.assertIn(f'"ministry/{name}.js"', master)
 

@@ -37,7 +37,7 @@ LANGS, AGES = ('en', 'tl', 'ceb'), ('LE', 'BA', 'RT')
 # The public app, as it is on the site today, without its ministry.
 SITE = re.compile(r'\.nojekyll|(?:index|fot-live|hymnal-review|media-review|protected-hymnal-setup)\.html|sw\.js|icon\.svg|manifest\.webmanifest'
                   r'|offline-manifest\.json|icons/[\w-]+\.png|css/[\w-]+\.css|css/fonts/[\w.-]+\.(?:woff2|txt)|js/(?:generated/)?[\w-]+\.js|data/(?:[\w-]+/)*[\w-]+\.js')
-PROGRAM = ('view', 'pack', 'games', 'games-more', 'classroom')
+PROGRAM = ('view', 'pack', 'home', 'icons', 'games', 'games-more', 'scenes', 'stage', 'classroom')
 MARKED = re.compile(r'[ \t]*/\* ministry(?:: [^*]*)? \*/\n.*?/\* end ministry \*/\n', re.S)
 PUBLISHED = 'origin/main'
 # The owner's approval of each picture file: written by graphics-production/engine/approval.py on the artwork branch.
@@ -183,6 +183,11 @@ def ministry_files(approved):
     out['ministry/data/course.js'] = (head + f'FOTChildren.add("course",{fot_children.dump(value)});\n').encode('utf-8')
     for name in PROGRAM:
         out[f'ministry/{name}.js'] = (ROOT / 'ministry' / f'{name}.js').read_bytes()
+    out['ministry/ministry.css'] = (ROOT / 'ministry/ministry.css').read_bytes()
+    # The interface words of a language are English until its native reader has checked them: ('ui', lang) in APPROVED.
+    for lang in langs:
+        shown = lang if lang == 'en' or ('ui', lang) in approved else 'en'
+        out[f'ministry/ui.{lang}.js'] = (ROOT / f'ministry/ui.{shown}.js').read_text(encoding='utf-8').replace(f'"ui.{shown}"', f'"ui.{lang}"').encode('utf-8')
     return out
 
 
@@ -277,9 +282,10 @@ def leaks(folder, approved=None):
     found, ministry = [], [f for f in files if f.startswith('ministry/')]
     lessons = {x for x in approved if len(x) == 3}
     langs = {lang for *_, lang in lessons}
-    allowed = {f'ministry/{name}.js' for name in PROGRAM} | {'ministry/pack.json', 'ministry/data/course.js'}
+    allowed = {f'ministry/{name}.js' for name in PROGRAM} | {'ministry/pack.json', 'ministry/ministry.css', 'ministry/data/course.js'}
+    allowed |= {f'ministry/ui.{lang}.js' for lang in langs}
     allowed |= {f'ministry/data/{age}-{lesson}.{lang}.js' for lesson, age, lang in lessons}
-    allowed |= {f'ministry/data/{name}.{lang}.js' for lang in langs for name in ('play', 'more', 'resources', *(f'{k}.{age}' for k in ('quiz', 'talk') for age in AGES))}
+    allowed |= {f'ministry/data/{name}.{lang}.js' for lang in langs for name in ('play', 'more', 'resources', 'titles', *(f'{k}.{age}' for k in ('quiz', 'talk') for age in AGES))}
     if not lessons:
         allowed = set()
         for path in ('js/menus.js', 'js/main.js', 'index.html'):
