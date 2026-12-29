@@ -206,7 +206,8 @@ const FOTOffline = (() => {
   let release = null, holding = null; // holding: ends when the lock is given back
   function markBusy() {
     if (!navigator.locks) return;
-    if (inUse() && !release) holding = navigator.locks.request(BUSY, { mode: 'shared' }, () => new Promise(done => { release = done; }));
+    // release is set before the lock is granted: a second look in between must not ask for another, which nobody gives back.
+    if (inUse() && !release) { const over = new Promise(done => { release = done; }); holding = navigator.locks.request(BUSY, { mode: 'shared' }, () => over); }
     else if (!inUse() && release) { release(); release = null; }
   }
   // Switch to the waiting version. It is never done while something is in use. page: the reader moved from the page at

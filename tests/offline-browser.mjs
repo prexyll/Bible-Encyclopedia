@@ -256,6 +256,16 @@ try {
   await box(app, 'copy').locator('button').click();
   await until('repaired', async () => (await state(app)).phase === 'ready' && libraryRequests(from).length === 1 && await app.evaluate(async () => (await (await (await caches.open('fot-content')).match('data/bible/BUGNA/43.js')).text()).length > 1000));
 
+  // Two looks at the same moment as a presentation starts took two locks and gave one back: no new version could open
+  // until the app was closed (found in v255).
+  step('the lock of a presentation is given back');
+  const busy = () => app.evaluate(async () => (await navigator.locks.query()).held.filter(l => l.name === 'fot-busy').length);
+  const looks = on => app.evaluate(on => { document.body.classList.toggle('presenting', on); for (let i = 0; i < 2; i++) document.dispatchEvent(new Event('visibilitychange')); }, on);
+  await looks(true); await until('the lock', async () => await busy() > 0, 10000); await sleep(500);
+  assert.equal(await busy(), 1, 'more than one lock for one presentation');
+  await looks(false); await sleep(1000);
+  assert.equal(await busy(), 0, 'the lock stayed after the presentation');
+
   // ---------- 6. A new version: downloaded beside the old one, never switched under a presentation ----------
   step('new version while presenting');
   const next = version + 1, edit = (file, change) => fs.writeFileSync(path.join(site, file), change(fs.readFileSync(path.join(site, file), 'utf8')));
