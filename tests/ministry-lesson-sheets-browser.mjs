@@ -32,7 +32,7 @@ try {
           for (const kind of sheetsOf) {
             const button = $1(`[data-sheet=${kind}]`); button.click();
             await wait(() => window.sheets.length || $1('[data-note]').textContent, `${age}-${id} ${kind}`); await wait(() => !button.disabled, `${age}-${id} ${kind} stays busy`);
-            const x = window.sheets.pop(); if (!x) { one[kind] = null; continue; } x.querySelector('style').remove(); one.refs ??= 0; if (kind === 'teaching') { const refs = x.querySelectorAll('.cut a'); one.refs = refs.length; refs.forEach(a => a.remove()); }
+            const x = window.sheets.pop(); if (!x) { one[kind] = null; continue; } x.querySelector('style').remove(); one.told = {...one.told, [kind]: all(x, '.how li').length}; x.querySelectorAll('.how').forEach(e => e.remove()); one.refs ??= 0; if (kind === 'teaching') { const refs = x.querySelectorAll('.cut a'); one.refs = refs.length; refs.forEach(a => a.remove()); }
             const first = x.querySelector('.page');
             one[kind] = {heads: all(x, 'h1'), subs: all(x, 'h1 + p'), text: text(x), items: all(x, kind === 'crossword' ? ':scope > ul > li' : 'ul > li'), cells: all(x, '.bingo td'), cards: all(x, '.cut'), lines: all(x, '.wide tr'),
               first: first && {letters: all(first, 'td').map(s => s.replace(/\d/g, '')).join(''), clues: all(first, 'li')}};
@@ -73,6 +73,8 @@ try {
       for (const s of one.crossword.items) { const no = s.split('.')[0], word = s.split(': ').at(-1), at = clues.filter(c => c.startsWith(`${no}. `)).map(c => c.slice(no.length + 2)); if (!at.some(c => { const n = faults.length; check('crossword', word, c); const ok = faults.length === n; faults.length = n; return ok; })) bad(`crossword: no true clue for ${word}`); }
       const said = one.teaching.cards.map(letters);
       for (const s of [...lesson.doctrine, ...lesson.discussion.map(x => x[0]), ...lesson.discussion.map(x => x[1]), ...lesson.application]) if (!said.some(c => c.includes(letters(s)))) bad(`teaching cards without: ${s.slice(0, 60)}`);
+      // How to use the sheet stands on the sheet itself: for the children, and for the leader on the leader's page.
+      if (one.told.bingo < 7 || one.told.crossword < 3 || one.told.teaching < 4) bad(`instructions are missing: ${JSON.stringify(one.told)}`);
       const refs = [...lesson.doctrine, ...lesson.discussion.map(x => x[0]), ...lesson.discussion.map(x => x[1]), ...lesson.application].join().match(/\[[^\]]+\]/g) || [];
       if (one.refs < refs.length) bad(`teaching cards show ${one.refs} Bible references of ${refs.length}`);
       if (!one.record.lines[1].includes(`${one.age}-${one.id}`)) bad('the class record has no lesson on its first line');

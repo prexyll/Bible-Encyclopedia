@@ -187,7 +187,8 @@ def ministry_files(approved):
     # The interface words of a language are English until its native reader has checked them: ('ui', lang) in APPROVED.
     for lang in langs:
         shown = lang if lang == 'en' or ('ui', lang) in approved else 'en'
-        out[f'ministry/ui.{lang}.js'] = (ROOT / f'ministry/ui.{shown}.js').read_text(encoding='utf-8').replace(f'"ui.{shown}"', f'"ui.{lang}"').encode('utf-8')
+        for name in ('ui', 'guide'):
+            out[f'ministry/{name}.{lang}.js'] = (ROOT / f'ministry/{name}.{shown}.js').read_text(encoding='utf-8').replace(f'"{name}.{shown}"', f'"{name}.{lang}"').encode('utf-8')
     return out
 
 
@@ -283,7 +284,7 @@ def leaks(folder, approved=None):
     lessons = {x for x in approved if len(x) == 3}
     langs = {lang for *_, lang in lessons}
     allowed = {f'ministry/{name}.js' for name in PROGRAM} | {'ministry/pack.json', 'ministry/ministry.css', 'ministry/data/course.js'}
-    allowed |= {f'ministry/ui.{lang}.js' for lang in langs}
+    allowed |= {f'ministry/{name}.{lang}.js' for lang in langs for name in ('ui', 'guide')}
     allowed |= {f'ministry/data/{age}-{lesson}.{lang}.js' for lesson, age, lang in lessons}
     allowed |= {f'ministry/data/{name}.{lang}.js' for lang in langs for name in ('play', 'more', 'resources', 'titles', *(f'{k}.{age}' for k in ('quiz', 'talk') for age in AGES))}
     if not lessons:

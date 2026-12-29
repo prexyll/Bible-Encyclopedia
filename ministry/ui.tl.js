@@ -53,12 +53,6 @@ FOTChildren.add("ui.tl", {
     "treasure": "Paghahanap na mga talata ang palatandaan.",
     "peer": "Ituro ito sa isa’t isa.",
     "discussion": "Mga tanong na pag-uusapan nang sama-sama." },
-  "how": {
-    "challenge": "Halinhinan ang mga koponan sa pagsagot. Pare-pareho ang bilang ng tanong.",
-    "quizshow": "Pumili ng paksa at puntos. Mas maraming puntos ang mas mahirap na tanong.",
-    "progressive": "Bawat tamang sagot ay isang kampo pataas. Humihirap ang mga tanong habang umaakyat.",
-    "escape": "Bubuksan ng tamang sagot ang kandado. Kung mali, maaaring subukan muli.",
-    "drill": "Itaas ang mga Biblia. Kapag ipinakita ang sanggunian, hanapin ito. Ang unang koponang makahanap ang may puntos." },
   "who": {
     "1": "Isa o isang grupo",
     "2": "Mga koponan",
@@ -155,7 +149,7 @@ FOTChildren.add("ui.tl", {
     "startAgain": "Magsimula muli",
     "settings": "Mga setting",
     "leave": "Umalis",
-    "keys": "{a}–{d} o {1}–{9} pumili · {T} {F} tama, mali · {→} susunod · {P} ihinto · {R} ulitin · {Shift}+{F} buong screen · {M} tunog",
+    "keys": "{a}–{d} o {1}–{9} pumili · {T} {F} tama, mali · {→} susunod · {P} ihinto · {R} ulitin · {Shift}+{F} buong screen · {M} tunog · {H} paano laruin",
     "sureLeave": "Iiwan ang larong ito?",
     "sureAgain": "Magsimula muli?",
     "notKept": "Hindi itatabi ang puntos ng larong ito.",

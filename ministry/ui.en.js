@@ -52,12 +52,6 @@ FOTChildren.add("ui.en", {
     "treasure": "A search with verses as clues.",
     "peer": "Teach it to one another.",
     "discussion": "Questions to talk about together." },
-  "how": {
-    "challenge": "The teams answer in turn. Each team gets the same number of questions.",
-    "quizshow": "Choose a topic and its points. Harder questions give more points.",
-    "progressive": "Each right answer takes you one camp higher. The questions get harder on the way up.",
-    "escape": "A right answer opens the lock. After a wrong answer you may try again.",
-    "drill": "Hold the Bibles up. When the reference is shown, find it. The first team to find it gets the point." },
   "who": {
     "1": "One or a group",
     "2": "Teams",
@@ -154,7 +148,7 @@ FOTChildren.add("ui.en", {
     "startAgain": "Start again",
     "settings": "Settings",
     "leave": "Leave",
-    "keys": "{a}–{d} or {1}–{9} choose · {T} {F} true, false · {→} next · {P} pause · {R} restart · {Shift}+{F} full screen · {M} sound",
+    "keys": "{a}–{d} or {1}–{9} choose · {T} {F} true, false · {→} next · {P} pause · {R} restart · {Shift}+{F} full screen · {M} sound · {H} how to play",
     "sureLeave": "Leave this game?",
     "sureAgain": "Start again?",
     "notKept": "The scores of this round are not kept.",

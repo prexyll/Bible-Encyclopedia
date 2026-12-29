@@ -62,6 +62,8 @@ const FOTChildren = (() => {
     if (typeof FOTHome === 'undefined') await script('home');
     return data[`ui.${lang}`];
   }
+  // How each activity is played: ministry/guide.<lang>.js, asked for with the activities and the printed sheets only.
+  const guideOf = async lang => { if (!data[`guide.${lang}`]) await script(`guide.${lang}`); return data[`guide.${lang}`]; };
   async function draw(el, path, here) {
     // The pages of the design preview are now the ministry's own pages: an old link still leads there.
     if (path[0] === 'design') return location.replace([BASE, ...path.slice(1)].join('/'));
@@ -114,10 +116,11 @@ const FOTChildren = (() => {
         try {
           if (typeof FOTClassroom === 'undefined') await script('classroom');
           // The lesson's own title, as on the page: entry.title is the subject, the same for three ages. here(): is the reader still on this lesson?
-          const what = { lesson, id, code: `${age}-${id}`, here: () => location.hash === from && here() && tool.isConnected, lang: shown, words: WORDS[shown], rich, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
+          const what = { lesson, id, age, code: `${age}-${id}`, here: () => location.hash === from && here() && tool.isConnected, lang: shown, words: WORDS[shown], rich, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
           const name = tool.dataset.tool;
           if (name === 'slides') Object.assign(what, { pictures: shownHere, picture: p => picture({ ...p, note: '' }, drawnIn(course, shown)), noteLang: drawnIn(course, shown) });
           if (name === 'coloring') Object.assign(what, (await load(`coloring.${shown}`))[id]);
+          if (name === 'student' || name === 'activity') what.guide = (await guideOf(shown)).print;
           if (name === 'plan' || name === 'activity') {
             what.minutes = entry.minutes[age];
             what.more = await load(`more.${shown}`);
@@ -153,12 +156,12 @@ const FOTChildren = (() => {
   async function gameData(course, group, lang, one) {
     const age = group.id, ready = one ? [one] : course.lessons.filter(x => course.ready[`${age}-${x.id}`]);
     const source = one ? await load(`${age}-${one.id}.${course.ready[`${age}-${one.id}`].includes(lang) ? lang : 'en'}`) : await load(`quiz.${age}.${lang}`);
-    const play = await load(`play.${lang}`), more = await load(`more.${lang}`), art = await pictures(course, lang);
+    const play = await load(`play.${lang}`), more = await load(`more.${lang}`), art = await pictures(course, lang), guide = await guideOf(lang);
     // In this order: each one uses the ones before it.
     for (const [name, there] of [['games', () => typeof FOTGames], ['games-more', () => typeof FOTMore], ['scenes', () => typeof FOTScenes], ['stage', () => typeof FOTStage]]) if (there() === 'undefined') await script(name);
     const refs = key => [...new Set(ready.flatMap(x => x[key][age].split(';').map(r => r.trim())))];
     return {
-      lang, age, play, more, progress, rich, title: one ? source.title.replace(/[[\]]/g, '') : '', approved: [play, more, source].every(x => x.status === 'approved'),
+      lang, age, play, more, guide, progress, rich, title: one ? source.title.replace(/[[\]]/g, '') : '', approved: [play, more, source].every(x => x.status === 'approved'),
       quiz: one ? source.quiz : Object.values(source.quiz).flat(), quizBy: one ? { [one.id]: source.quiz } : source.quiz, memory: refs('memory'), drill: [...new Set([...refs('memory'), ...refs('reading')])],
       // Discussion questions, practice steps and pictures come only when an activity asks for them.
       talk: async () => one ? { lessons: { [one.id]: [source.discussion.map(([q, a]) => [q, a]), source.application] } } : load(`talk.${age}.${lang}`),
@@ -176,7 +179,7 @@ const FOTChildren = (() => {
     // Every sheet is made from one lesson. The lesson opened last is chosen already; without one the teacher chooses.
     const lessonsOf = age => `<option value="">${w.chooseLesson}</option>${ready(age).map(x => `<option value="${x.id}">${x.id} · ${esc((titles[`${age}-${x.id}`] || x.title[lang]).replace(/[[\]]/g, ''))}</option>`).join('')}`, ages = kit.course.ages.filter(a => ready(a.id).length);
     el.innerHTML = `<div class="page mh" data-age="${group?.id || 'TR'}">${crumbs(...(group ? [[`${BASE}/${group.id}`, group.title[lang]]] : []))}<header class="mh-head" data-age="TR"><span class="mh-badge">${icon('teacher')}</span><div><h1>${w.resources}</h1><p>${ui.about.TR}</p></div></header>${group ? nav(group.id, 'teacher') : ''}
-      ${data.status === 'approved' ? '' : draft(w.draft)}<div class="mh-actions"><section><h2>${icon('print')} ${w.sheets}</h2>${ages.length ? `<p data-choose><select data-of-age aria-label="${w.ages}">${ages.map(a => `<option value="${a.id}">${esc(a.title[lang])}</option>`).join('')}</select> <select data-of-lesson aria-label="${w.chooseLesson}"></select></p>` : ''}<p>${(ages.length ? ['bingo', 'crossword', 'teaching', 'record'] : ['record']).map(k => `<button type="button" class="mh-btn" data-sheet="${k}">${icon('print')} ${w[k]}</button>`).join(' ')}</p></section><section><h2>${icon('progress')} ${ui.progress}</h2><p><small>${w.kept}</small></p><p><button type="button" class="mh-btn" data-clear>${w.clear}</button></p></section></div><p role="status" data-note></p>
+      ${data.status === 'approved' ? '' : draft(w.draft)}<div class="mh-actions"><section><h2>${icon('print')} ${w.sheets}</h2>${ages.length ? `<p data-choose style="margin-bottom:10px"><select data-of-age aria-label="${w.ages}">${ages.map(a => `<option value="${a.id}">${esc(a.title[lang])}</option>`).join('')}</select> <select data-of-lesson aria-label="${w.chooseLesson}"></select></p>` : ''}<p>${(ages.length ? ['bingo', 'crossword', 'teaching', 'record'] : ['record']).map(k => `<button type="button" class="mh-btn" data-sheet="${k}">${icon('print')} ${w[k]}</button>`).join(' ')}</p></section><section><h2>${icon('progress')} ${ui.progress}</h2><p><small>${w.kept}</small></p><p><button type="button" class="mh-btn" data-clear>${w.clear}</button></p></section></div><p role="status" data-note></p>
       <nav class="mh-jump" aria-label="${w.resources}">${data.items.map((x, i) => `<button type="button" class="mh-btn" data-jump="${i}">${esc(x.title.replace(/[[\]]/g, ''))}</button>`).join('')}</nav><article class="mh-text" lang="${ED_LANG[LANG_ED[lang]]}">${data.items.map(x => `<h2>${rich(x.title)}</h2><p>${rich(x.aim)}</p><h3>${w.prepare}</h3>${list(x.prepare)}<h3>${w.steps}</h3><ol>${x.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol><h3>${w.care}</h3>${list(x.care)}`).join('')}</article></div>`;
     const root = el.firstElementChild, ofAge = $('[data-of-age]', root), ofLesson = $('[data-of-lesson]', root);
     if (ofAge) {
@@ -206,7 +209,7 @@ const FOTChildren = (() => {
         const more = await load(`more.${shown}`);
         if (typeof FOTClassroom === 'undefined') await script('classroom');
         if (typeof FOTMore === 'undefined') await script('games-more');
-        await FOTClassroom[name]({ lang: shown, words: WORDS[shown], more, rich, here: still, ...(lesson ? { lesson, id, age, code: `${age}-${id}`, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] } : {}) });
+        await FOTClassroom[name]({ lang: shown, words: WORDS[shown], more, rich, guide: (await guideOf(shown)).print, here: still, ...(lesson ? { lesson, id, age, code: `${age}-${id}`, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] } : {}) });
       } catch { note.textContent = w.failed; }
       button.disabled = false;
     };

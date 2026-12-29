@@ -9,6 +9,9 @@ var FOTStage = globalThis.FOTStage || (() => {
   // Talk and practice: there is nothing to be right or wrong about, so no stars and no accuracy.
   const TALK = new Set(['situations', 'discussion', 'gospel', 'peer', 'treasure']), CALM = new Set(['salvation', 'gospel', 'rightly', 'apologetics']);
   const TWO = new Set(['challenge', 'quizshow', 'drill']), CLOCK = { charades: 60, drawing: 60, gospel: 120, peer: 120 };
+  // Which rule of ministry/guide.<lang>.js tells about the turns and the time of an activity. Kept beside the rules themselves.
+  const TURNS = { match: 'match', doctrine: 'match', prophecy: 'match', wordsearch: 'search', bingo: 'bingo', crossword: 'cross', escape: 'lock', drill: 'drill', quizshow: 'board' };
+  const TIMED = { match: 'whole', doctrine: 'whole', prophecy: 'whole', wordsearch: 'whole', bingo: 'whole', crossword: 'whole', disappear: 'say', flashcards: 'say', review: 'say', secret: 'say', charades: 'act', drawing: 'act', taboo: 'taboo', gospel: 'talk2', peer: 'talk2', situations: 'talk', discussion: 'talk', treasure: 'talk', drill: 'drill', quizshow: 'board', escape: 'lock' };
   const fill = (text, x) => text.replace(/\{(\w+)\}/g, (all, k) => x[k] ?? all);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -32,10 +35,10 @@ var FOTStage = globalThis.FOTStage || (() => {
   };
 
   let shut = () => {};
-  // open({ kind, title, how, age, data, progress, ui }): data is what the builders need; ui is ministry/ui.<lang>.js.
-  function open({ kind, title, how, age, data, progress, ui }) {
+  // open({ kind, title, guide, age, data, progress, ui }): data is what the builders need; ui is ministry/ui.<lang>.js, guide is ministry/guide.<lang>.js.
+  function open({ kind, title, guide, age, data, progress, ui }) {
     shut();
-    const box = document.createElement('div'), w = data.w, u = ui.gs, together = kind === 'drill';
+    const box = document.createElement('div'), w = data.w, u = ui.gs, together = kind === 'drill', g = guide.game[kind], told = text => esc(text).replace(/\{(\w+)\}/g, (all, k) => `<b>${esc(w[k] ?? u[k] ?? all)}</b>`);
     const saved = store.get(TEAMS, null), names = u.teams.map((n, i) => saved?.names?.[i] || n), colors = saved?.colors?.length === 4 ? saved.colors : [0, 1, 2, 3];
     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = TWO.has(kind) ? 2 : 1, seconds = CLOCK[kind] || 0;
     let cards = [], at = 0, turn = 0, score = [], asked = [], good = [], left = 0, clock = 0, paused = false, live = null, phase = 'setup', round = 0;
@@ -44,7 +47,7 @@ var FOTStage = globalThis.FOTStage || (() => {
     box.setAttribute('data-round', ''); // an app update waits while a game is on the screen (js/main.js, presenting)
     const button = (act, name, label, extra = '') => `<button type="button" class="gs-tool" data-act="${act}" aria-label="${label}" title="${label}" ${extra}>${icon(name)}</button>`;
     box.innerHTML = `${SCENERY[age]}<header class="gs-top">${button('exit', 'exit', u.exit)}<h1>${icon(kind)}<span>${esc(title)}</span></h1><div class="gs-dots" data-progress></div><div class="gs-time" data-time hidden></div>
-      <div class="gs-tools">${button('sound', store.get(SOUND, false) ? 'sound' : 'mute', u.sound, `aria-pressed="${!!store.get(SOUND, false)}"`)}${button('restart', 'again', u.restart)}${button('pause', 'pause', u.pause)}<button type="button" class="gs-tool gs-full" data-act="full" aria-label="${u.full} (Shift+F)">${icon('full')}<span>${u.full}</span></button></div></header>
+      <div class="gs-tools"><button type="button" class="gs-tool gs-how" data-act="how" aria-label="${guide.labels.title} (H)" title="${guide.labels.title} (H)">${icon('trivia')}<span>${guide.labels.title}</span></button>${button('sound', store.get(SOUND, false) ? 'sound' : 'mute', u.sound, `aria-pressed="${!!store.get(SOUND, false)}"`)}${button('restart', 'again', u.restart)}${button('pause', 'pause', u.pause)}<button type="button" class="gs-tool gs-full" data-act="full" aria-label="${u.full} (Shift+F)">${icon('full')}<span>${u.full}</span></button></div></header>
       <div class="gs-main"><div class="gs-teams" data-teams></div><div class="gs-play" data-play></div></div><div class="gs-say" role="status" aria-live="polite"></div><div class="gs-over" data-over hidden></div>`;
     const play = $('[data-play]', box), over = $('[data-over]', box), say = text => { $('.gs-say', box).textContent = text; };
     const team = i => teams === 1 ? w.score : names[i], color = i => teams === 1 ? 'var(--gs-key)' : COLORS[colors[i] % COLORS.length], now = () => turn % teams;
@@ -107,6 +110,11 @@ var FOTStage = globalThis.FOTStage || (() => {
     // ---------- Panels over the game ----------
     const panel = html => { over.innerHTML = `<div class="gs-panel">${html}</div>`; over.hidden = false; box.classList.add('gs-held'); $('button, select, input', over)?.focus({ preventScroll: true }); };
     const closePanel = () => { over.hidden = true; over.innerHTML = ''; box.classList.remove('gs-held'); box.focus({ preventScroll: true }); };
+    // The full instructions, at any moment. The clock stops while they are read and nothing of the game is lost.
+    function how() {
+      stop(); const l = guide.labels, part = (name, html) => html ? `<h3>${name}</h3>${html}` : '', p = (...x) => x.some(Boolean) ? `<p>${x.filter(Boolean).map(told).join(' ')}</p>` : '';
+      panel(`<div class="gs-guide"><h2>${icon(kind)} ${esc(title)}: ${l.title}</h2>${age === 'LE' && g.young ? part(l.young, `<p class="young">${told(g.young)}</p>`) : ''}${part(l.aim, p(g.aim))}${part(l.steps, `<ol>${g.steps.map(x => `<li>${told(x)}</li>`).join('')}</ol>`)}${part(l.points, p(g.points))}${part(l.turns, p(guide.turns[TURNS[kind] || (TALK.has(kind) ? 'talk' : 'card')]))}${part(l.time, p(guide.time[TIMED[kind] || 'card']))}${part(l.end, p(g.end, guide.win[TALK.has(kind) ? 'talk' : CALM.has(kind) ? 'calm' : 'most']))}${part(l.teacher, p(g.teacher))}${part(l.need, p(g.need))}</div><p class="gs-buttons"><button type="button" class="gs-go" data-act="close">${phase === 'play' ? u.toGame : data.close}</button></p>`);
+    }
     let held = 0;
     function banner() {
       if (teams < 2 || phase !== 'play' || together) return;
@@ -119,7 +127,7 @@ var FOTStage = globalThis.FOTStage || (() => {
     function setup() {
       phase = 'setup'; round++; stop(); closePanel(); board(); time(); $('[data-progress]', box).innerHTML = '';
       const row = i => `<li style="--team:${COLORS[colors[i] % COLORS.length]}"><i></i><input name="name${i}" maxlength="24" value="${esc(names[i])}" aria-label="${fill(u.nameOf, { n: i + 1 })}"><select name="color${i}" aria-label="${fill(u.colorOf, { n: i + 1 })}">${u.colors.map((n, c) => `<option value="${c}"${c === colors[i] ? ' selected' : ''}>${n}</option>`).join('')}</select></li>`;
-      put(`<form class="gs-setup"><div class="gs-hero">${icon(kind)}<div><h2>${esc(title)}</h2><p>${esc(how)}</p></div></div>
+      put(`<form class="gs-setup"><div class="gs-hero">${icon(kind)}<div><h2>${esc(title)}</h2><p data-brief>${told(age === 'LE' && g.young || g.brief)}</p></div></div>
         <fieldset class="gs-who"><legend>${ui.whoPlays}</legend>${[1, 2, 3, 4].map(n => `<label><input type="radio" name="teams" value="${n}"${n === teams ? ' checked' : ''}><span>${icon(n === 1 ? 'one' : 'team')}${n === 1 ? u.one : fill(u.nTeams, { n })}</span></label>`).join('')}</fieldset>
         ${teams > 1 ? `<ul class="gs-names">${Array.from({ length: teams }, (_, i) => row(i)).join('')}</ul>` : ''}
         <div class="gs-options">${select('level', w.level, [[1, w.easy], [2, w.medium], [3, w.hard]], level)}${select('seconds', w.timer, TIMES, seconds)}</div><p role="alert"></p><button type="button" class="gs-go big" data-act="start">${icon('play')} ${u.start}</button></form>`);
@@ -189,7 +197,7 @@ var FOTStage = globalThis.FOTStage || (() => {
       if (box.isConnected) panel(`<h2>${icon('lessons')} ${esc(a.textContent)}</h2><p class="gs-verse">${html}</p><p class="gs-buttons"><button type="button" class="gs-go" data-act="close">${u.toGame}</button></p>`);
     }
     const ACT = { exit: () => phase === 'play' ? sure(u.sureLeave, 'leave', u.leave) : shut(), leave: () => shut(), restart: () => phase === 'play' ? sure(u.sureAgain, 'replay', u.startAgain) : phase === 'end' && begin(), replay: () => begin(), setup: () => { paused = false; setup(); }, pause: () => pause(), full, next,
-      start: () => { read(); begin(); }, close: () => { closePanel(); if (waiting()) tick(); }, sound: () => { store.set(SOUND, !store.get(SOUND, false)); const on = store.get(SOUND, false), b = $('[data-act="sound"]', box); b.innerHTML = icon(on ? 'sound' : 'mute'); b.setAttribute('aria-pressed', on); PLAY.tap(); } };
+      start: () => { read(); begin(); }, how: () => how(), close: () => { closePanel(); if (waiting()) tick(); }, sound: () => { store.set(SOUND, !store.get(SOUND, false)); const on = store.get(SOUND, false), b = $('[data-act="sound"]', box); b.innerHTML = icon(on ? 'sound' : 'mute'); b.setAttribute('aria-pressed', on); PLAY.tap(); } };
     box.onclick = e => {
       const link = e.target.closest('a[data-ref]'); if (link) { e.preventDefault(); return verse(link); }
       const act = e.target.closest('[data-act]'); if (act) return ACT[act.dataset.act]();
@@ -216,6 +224,7 @@ var FOTStage = globalThis.FOTStage || (() => {
       if (k === 'M' && !letters.includes('M')) return press('sound');
       if (k === 'P' && !letters.includes('P')) return press('pause');
       if (!over.hidden) return;
+      if (k === 'H' && !letters.includes('H')) return press('how');
       if (k === 'R' && !letters.includes('R')) return press('restart');
       const go = $('[data-act="next"], [data-to-board]', play);
       if (go && ['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); return go.click(); }

@@ -54,7 +54,7 @@ export function buildPack() {
   const files = { app: ['ministry/ministry.css', ...['view', 'pack', 'home', 'icons', 'games', 'games-more', 'scenes', 'stage', 'classroom', 'data/course'].map(f => `ministry/${f}.js`)].map(app) };
   // A public package may hold only some languages (tools/public_release.py).
   for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']].filter(([x]) => !course.langs || course.langs.includes(x))) {
-    const shared = [`ministry/ui.${lang}.js`, ...['titles', 'play', 'more', 'resources'].map(f => `ministry/data/${f}.${lang}.js`)];
+    const shared = [`ministry/ui.${lang}.js`, `ministry/guide.${lang}.js`, ...['titles', 'play', 'more', 'resources'].map(f => `ministry/data/${f}.${lang}.js`)];
     files[lang] = part(shared, shared.flatMap(f => quoted(read(f).toString('utf8'), edition)));
     for (const { id: age } of course.ages) {
       const list = [`ministry/data/quiz.${age}.${lang}.js`, `ministry/data/talk.${age}.${lang}.js`], verses = [];
