@@ -56,6 +56,7 @@ const FOTChildren = (() => {
   }, true);
   async function draw(el, [age, id, only], here) {
     const course = await load('course'), lang = Object.hasOwn(WORDS, LANG) && (!course.langs || course.langs.includes(LANG)) ? LANG : 'en', w = WORDS[lang]; // langs: a public package may hold only some (tools/public_release.py)
+    if (age === 'design') return design(el, course, lang, [age, id, only], here);
     const group = course.ages.find(a => a.id === age), entry = group && course.lessons.find(x => x.id === id);
     if (group && id === 'games') return games(el, course, group, lang, only, here);
     if (age === 'resources') return resources(el, lang, here);
@@ -63,7 +64,9 @@ const FOTChildren = (() => {
     const lesson = written && await load(`${age}-${id}.${shown}`);
     const art = lesson ? await pictures(course, shown) : {}, shownHere = Object.values(art).filter(a => a.lesson === id && a.ages.includes(age));
     if (!here()) return;
-    const crumbs = [['#/teach', t('teach')], [BASE, w.name], group && [`${BASE}/${age}`, group.title[lang]]].filter(Boolean).slice(0, lesson ? 3 : group ? 2 : 1);
+    const top = inDesign() && lesson ? DESIGN : BASE;
+    if (lesson) { try { localStorage.setItem('fot-ministry-last', JSON.stringify({ ...JSON.parse(localStorage.getItem('fot-ministry-last')), [age]: id })); } catch { /* not kept */ } }
+    const crumbs = [['#/teach', t('teach')], [top, w.name], group && [`${top}/${age}`, group.title[lang]]].filter(Boolean).slice(0, lesson ? 3 : group ? 2 : 1);
     const nav = `<p class="hint">${crumbs.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join(' › ')}</p>`;
     let body;
     if (!group) body = `<h1>${w.name}</h1><nav class="section-grid"><section class="section-panel"><div class="section-links">${course.ages.map(a => row(`${BASE}/${a.id}`, a.title[lang], `${w.ages} ${a.range}`)).join('')}${row(`${BASE}/resources`, w.resources, w.resourcesNote)}</div></section></nav>`;
@@ -88,6 +91,7 @@ const FOTChildren = (() => {
         </article>`;
     }
     el.innerHTML = `<div class="page">${nav}${body}</div>`;
+    if (!group) $('h1', el).insertAdjacentHTML('afterend', `<p class="hint"><a href="${DESIGN}">Design preview: the new ministry pages and games</a></p>`);
     if (!group) offlineCards($('.page', el), lang, course, here).catch(() => {});
     document.title = `${$('h1', el).textContent} · Foundation of Truth`;
     fillVerses(el);
@@ -135,6 +139,30 @@ const FOTChildren = (() => {
     };
   }
 
+  // DESIGN PREVIEW (branch claude/ministry-game-design): new pages beside the present ones, until the owner approves them.
+  const DESIGN = `${BASE}/design`;
+  async function design(el, course, lang, path, here) {
+    if (!$('link[data-design]')) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" data-design href="ministry/design/design.css${version()}">`);
+    const script = src => fetchScript(`${src}${version()}`);
+    if (typeof FOTIcons === 'undefined') await script('ministry/design/icons.js');
+    if (typeof FOTDesign === 'undefined') await script('ministry/design/home.js');
+    if (!here()) return;
+    try { sessionStorage.setItem('fot-design', '1'); } catch { /* the present pages lead back to themselves */ }
+    return FOTDesign.view(el, path, {
+      course, lang, words: WORDS[lang], progress, here, BASE, picture: a => picture(a, drawnIn(course, lang)), pictures: () => pictures(course, lang), offline: page => offlineCards(page, lang, course, here),
+      script: async src => { if (typeof FOTStage === 'undefined') await script(src); },
+      load: async (key, from) => { if (from && !data[key]) await script(`ministry/${from}/${key}.js`); return load(key); },
+      games: async group => {
+        const age = group.id, ready = course.lessons.filter(x => course.ready[`${age}-${x.id}`]), source = await load(`quiz.${age}.${lang}`), play = await load(`play.${lang}`), more = await load(`more.${lang}`), art = await pictures(course, lang);
+        if (typeof FOTGames === 'undefined') await script('ministry/games.js');
+        if (typeof FOTMore === 'undefined') await script('ministry/games-more.js');
+        const refs = key => [...new Set(ready.flatMap(x => x[key][age].split(';').map(r => r.trim())))];
+        return { pictureCards: age === 'LE' ? () => cards(course, lang) : () => [], lang, age, play, more, talk: () => load(`talk.${age}.${lang}`), progress, rich, quiz: Object.values(source.quiz).flat(), quizBy: source.quiz, memory: refs('memory'), drill: [...new Set([...refs('memory'), ...refs('reading')])], picture: id => picture(art[id], drawnIn(course, lang)) };
+      },
+    });
+  }
+  const inDesign = () => { try { return !!sessionStorage.getItem('fot-design'); } catch { return false; } };
+
   // The activities use one age group's question index, or one lesson. Never every lesson file.
   async function games(el, course, group, lang, only, here) {
     const age = group.id, one = only && course.lessons.find(x => x.id === only && course.ready[`${age}-${x.id}`]);
@@ -154,6 +182,11 @@ const FOTChildren = (() => {
     // Discussion questions and practice steps come only when an activity asks for them.
     const talk = async () => one ? { lessons: { [one.id]: [source.discussion.map(([q, a]) => [q, a]), source.application] } } : load(`talk.${age}.${lang}`);
     FOTGames.start($('#ministry-games', el), { cards: () => cards(course, lang), lang, age, play, more, talk, progress, rich, only: one?.id, quiz: one ? source.quiz : Object.values(source.quiz).flat(), quizBy: one ? { [one.id]: source.quiz } : source.quiz, memory: refs('memory'), drill: [...new Set([...refs('memory'), ...refs('reading')])], picture: id => picture(art[id], drawnIn(course, lang)) });
+    if (inDesign() && !one) {
+      const wanted = sessionStorage.getItem('fot-open-game'); sessionStorage.removeItem('fot-open-game');
+      $('.hint', el).insertAdjacentHTML('beforebegin', `<p><a class="btn" href="${DESIGN}/${age}/games">← Design preview: Activities Center</a></p>`);
+      if (wanted) $(`[data-game="${wanted}"]`, el)?.click();
+    }
   }
 
   // Written instructions for the teacher: activities that need no screen.

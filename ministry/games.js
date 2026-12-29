@@ -192,7 +192,8 @@ var FOTGames = globalThis.FOTGames || (() => {
   }
 
   // ---------- One builder for each activity: the cards of a round, and how many points it holds ----------
-  const BUILD = {
+  // The cards are given, so that another look of the same games keeps their questions and rules (ministry/design/stage.js).
+  const makeBuild = ({ choiceCard, orderCard, matchCard, hideCard, flashCard, drillCard }) => ({
     trivia: ({ quiz, rich, level, count }) => pick(quiz, count).map(q => {
       const right = plain(q.choices[q.correct]);
       return choiceCard({ ask: rich(q.q), ...choose(right, q.choices.map(plain), level), why: rich(q.why) });
@@ -269,11 +270,16 @@ var FOTGames = globalThis.FOTGames || (() => {
       const r = refList(ref)[0];
       return drillCard({ name: refName(r, LANG_ED[lang]), ref: cite(ref, rich), verse: await text(ref, lang), hint: level === 1 ? (r.b < 40 ? w.ot : w.nt) : '' });
     })),
+  });
+  const CARDS = { choiceCard, orderCard, matchCard, hideCard, flashCard, drillCard };
+  const allBuilders = (own = {}, change = {}) => {
+    const set = { ...CARDS, ...own }, BUILD = { ...makeBuild(set), ...change };
+    return { ...BUILD, ...FOTMore.build({ face, ...set, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
   };
 
   function start(box, { cards: pictureCards, lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
     const extra = FOTMore.WORDS[lang], w = { ...WORDS[lang], ...extra, groups: WORDS[lang].groups };
-    const builders = { ...BUILD, ...FOTMore.build({ face, choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
+    const builders = allBuilders();
     // Easy for ages 3–6, medium for 7–12, hard for 13–18; anyone can change it. A Sword Drill needs a reader.
     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
     // For one lesson, only the activities that have something from that lesson.
@@ -368,5 +374,5 @@ var FOTGames = globalThis.FOTGames || (() => {
     }
     menu();
   }
-  return { start };
+  return { start, WORDS, builders: allBuilders, pick, plain };
 })();

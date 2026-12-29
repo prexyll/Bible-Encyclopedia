@@ -113,7 +113,7 @@ var FOTMore = globalThis.FOTMore || (() => {
     const mine = (list, only, level, least) => only ? list.filter(x => x.lessons.includes(only)) : level ? upTo(list, level, least) : list;
 
     // A prompt the class does together; the notes are for the leader and open when asked.
-    const revealCard = ({ ask, notes, hint, done, extra }) => (el, api) => {
+    const revealCard = kit.revealCard || (({ ask, notes, hint, done, extra }) => (el, api) => {
       const w = WORDS[api.lang];
       el.innerHTML = `${hint ? `<p class="hint">${hint}</p>` : ''}<div>${ask}</div>${notes ? `<p><button type="button" class="btn" data-notes>${w.showNotes}</button></p><p data-text hidden><strong>${w.notes}:</strong> ${notes}</p>` : ''}<p><button type="button" class="btn main" data-said="1">${done || w.talked}</button> <button type="button" class="btn" data-said="0">${w.notDone}</button></p>`;
       extra?.(el);
@@ -129,10 +129,10 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => end(false),
       };
-    };
+    });
 
     // One word of the verse was changed; the exact verse is always what the round ends on.
-    const spotCard = ({ words, at, wrong, verse, ref }) => (el, api) => {
+    const spotCard = kit.spotCard || (({ words, at, wrong, verse, ref }) => (el, api) => {
       const w = WORDS[api.lang];
       el.innerHTML = `<p class="hint">${w.wrongWord}</p><p>${words.map((x, i) => `<button type="button" class="btn" data-word="${i}" style="margin:2px">${esc(i === at ? wrong : x)}</button>`).join(' ')}</p><p class="hint">${ref}</p>`;
       const end = right => { el.innerHTML = `<p data-verse-text>${esc(verse)}</p><p class="hint">${ref}</p>`; api.done('', right, right ? api.words.right : api.words.later); };
@@ -146,9 +146,9 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => end(),
       };
-    };
+    });
 
-    const secretCard = ({ verse, ref }) => (el, api) => {
+    const secretCard = kit.secretCard || (({ verse, ref }) => (el, api) => {
       const w = WORDS[api.lang], shown = new Set();
       // The most used letters are given first.
       const used = [...verse.toUpperCase().normalize('NFD')].filter(c => c >= 'A' && c <= 'Z');
@@ -171,9 +171,9 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => { open(); $$('[data-said]', el).forEach(b => b.closest('p')?.remove()); api.done(''); },
       };
-    };
+    });
 
-    const searchCard = ({ list }) => (el, api) => {
+    const searchCard = kit.searchCard || (({ list }) => (el, api) => {
       const w = WORDS[api.lang], made = wordsearch(list), size = made.grid.length, found = new Set();
       let first = null;
       el.innerHTML = `<p class="hint">${w.findWord}</p><div style="${style};grid-template-columns:repeat(${size},minmax(0,2.2em))">${made.grid.flatMap((row, y) => row.map((c, x) => `<button type="button" data-at="${y},${x}" aria-pressed="false" style="${cellStyle}">${esc(c)}</button>`)).join('')}</div><p data-words>${made.words.map((word, i) => `<span data-w="${i}">${esc(word.text)}</span>`).join(' · ')}</p><p role="status" data-note></p>`;
@@ -204,9 +204,9 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => { made.words.forEach((word, i) => { if (!found.has(i)) mark(i, word.at); }); end(false); },
       };
-    };
+    });
 
-    const crossCard = ({ items }) => (el, api) => {
+    const crossCard = kit.crossCard || (({ items }) => (el, api) => {
       const w = WORDS[api.lang], made = crossword(items), cells = new Map(), numbers = new Map();
       for (const p of made.words) {
         numbers.set(`${p.y},${p.x}`, p.number);
@@ -236,9 +236,9 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => end(),
       };
-    };
+    });
 
-    const bingoCard = ({ terms, side }) => (el, api) => {
+    const bingoCard = kit.bingoCard || (({ terms, side }) => (el, api) => {
       const w = WORDS[api.lang], card = pick(terms, side * side), calls = shuffle(card), marked = new Set();
       let call = 0;
       const lines = [...Array(side).keys()].flatMap(i => [[...Array(side).keys()].map(j => i * side + j), [...Array(side).keys()].map(j => j * side + i)])
@@ -267,10 +267,10 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: () => end(false),
       };
-    };
+    });
 
     // A locked room: a wrong answer can be tried again, and only the right one opens the lock.
-    const lockCard = ({ ask, choices, correct, why, n, of }) => (el, api) => {
+    const lockCard = kit.lockCard || (({ ask, choices, correct, why, n, of }) => (el, api) => {
       const w = WORDS[api.lang];
       let clean = true;
       el.innerHTML = `<p class="hint">${w.lock} ${n} / ${of}</p><div>${ask}</div>${choices.map((c, i) => `<p><button type="button" class="btn" data-lock="${i}">${esc(c)}</button></p>`).join('')}<p role="status" data-note></p>`;
@@ -285,10 +285,10 @@ var FOTMore = globalThis.FOTMore || (() => {
         },
         show: end,
       };
-    };
+    });
 
     // Nine questions in three columns, worth 1, 2 or 3 points. The team that answers takes the points.
-    const boardCard = ({ columns }) => (el, api) => {
+    const boardCard = kit.boardCard || (({ columns }) => (el, api) => {
       const w = WORDS[api.lang], used = new Set();
       const board = note => {
         el.innerHTML = `<div style="${style};grid-template-columns:repeat(3,minmax(0,1fr))">${w.boards.map(x => `<strong>${esc(x)}</strong>`).join('')}${[0, 1, 2].flatMap(row => columns.map((column, c) => `<button type="button" class="btn main" data-cell="${c},${row}"${used.has(`${c},${row}`) || !column[row] ? ' disabled' : ''}>${used.has(`${c},${row}`) ? '—' : `${row + 1} ${row ? w.points : w.point}`}</button>`)).join('')}</div><p role="status">${note}</p>`;
@@ -322,7 +322,7 @@ var FOTMore = globalThis.FOTMore || (() => {
         // The time is for one question. While a team is still choosing, it starts again.
         show: () => open ? answered(-1) : api.clock(),
       };
-    };
+    });
 
     const fromChoice = (items, { level, rich }) => items.map(x => choiceCard({ ask: `<p>${esc(x.q)}</p>`, ...choose(x.answer, x.wrong, level), why: `${esc(x.why)} ${cite(x.ref, rich)}` }));
     const prompts = kind => ({ more, only, rich, lang, count }) => pick(mine(more[kind], only), count).map(x =>
