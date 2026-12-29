@@ -25,7 +25,12 @@ var FOTGames = globalThis.FOTGames || (() => {
   // The readings that hold none of this reference's verses: another reading of the same verse would also be right.
   const elsewhere = (ref, all) => {
     const span = r => [r.b * 1e6 + r.c * 1e3 + (r.v || 0), r.b * 1e6 + r.c2 * 1e3 + (r.v2 || 999)], own = refList(ref).map(span);
-    return all.filter(x => !refList(x).map(span).some(([from, to]) => own.some(([a, z]) => from <= z && a <= to)));
+    const apart = x => !refList(x).map(span).some(([from, to]) => own.some(([a, z]) => from <= z && a <= to)), out = all.filter(apart);
+    if (out.length > 2) return out;
+    // One lesson has too few readings: verses of the same book, in other chapters, or in the same one when it has only one.
+    const { b, c, v } = refList(ref)[0], book = BIBLE_BOOKS[b - 1], verse = v || 1;
+    const more = book.counts.length > 1 ? book.counts.flatMap((n, i) => i + 1 !== c && n >= verse ? [`${book.KJV} ${i + 1}:${verse}`] : []) : Array.from({ length: book.counts[0] }, (_, i) => `${book.KJV} 1:${i + 1}`);
+    return out.concat(pick(more.filter(apart), 3));
   };
   // Another word in place of one of a verse, with the same kind of first letter, so that the capital gives nothing away
   // and a name (Jesus) is never written small.

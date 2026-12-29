@@ -44,6 +44,7 @@ const play = async ({lang, repeats}) => {
       if (pick.length) {
         asked.push(said(card));
         const names = pick.map(b => b.textContent);
+        if (names.length < 2) faults.push(`${where}: only one choice`);
         if (new Set(names).size !== names.length) faults.push(`${where}: the same choice twice: ${names}`);
         const chosen = any(pick); chosen.click();
         if (all('[data-pick]').filter(b => b.textContent.startsWith('✓ ')).length !== 1) faults.push(`${where}: not one right answer is marked`);
@@ -174,13 +175,14 @@ try {
     assert.match(await box.locator('[data-head]').innerText(), /: 0 .*: 0 .* 2$/, 'no point, and the turn passes');
     assert.equal(await box.locator('[data-next]').count(), 0);
     // One lesson has little content: every activity it offers has something to play.
-    const mine = {LE: 'F08', BA: 'J13', RT: 'R16'}[age];
+    const mine = {LE: 'F08', BA: 'T12', RT: 'R16'}[age];
     await page.goto(app + `#/teach/children/${age}/games/${mine}`);
     await page.waitForFunction(id => document.querySelector(`#view a[href$="/${id}"]`) && document.querySelector('#ministry-games [data-game]'), mine);
     for (const game of await box.locator('[data-game]').evaluateAll(b => b.map(x => x.dataset.game))) {
       await box.locator(`[data-game="${game}"]`).click();
       await page.waitForFunction(() => document.querySelector('#ministry-games [data-round]') || document.querySelector('#ministry-games [role=alert]')?.textContent);
       assert.ok(await box.locator('[data-round]').count(), `${game}, ${mine} ${lang}: nothing to play`);
+      assert.notEqual(await box.locator('[data-pick]').count(), 1, `${game}, ${mine} ${lang}: only one choice`);
       await box.locator('[data-menu]').click();
     }
     assert.deepEqual(errors, [], lang);
