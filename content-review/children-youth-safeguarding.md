@@ -29,4 +29,4 @@ A test in `tests/test_fot_children.py` fails if any of these directions is lost.
 2. The lessons say "crisis line", "authorities" and "your policy", but give no numbers. Each church or country must supply them.
 3. The advice about messages and pictures is general. Reporting laws differ by country.
 4. The new Tagalog and Cebuano sentences are drafts. Put RT-R02, R04, R08, R09 and R14 in the first language batch.
-5. R11 collects an "anonymous list of common traps". Decide whether leaders should also read it before students leave.
+5. Done in the later review (`children-youth-review.md`): leaders also read the unsigned notes in R11, T02 and T38.

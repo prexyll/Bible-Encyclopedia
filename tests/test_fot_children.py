@@ -124,6 +124,7 @@ class Lessons(unittest.TestCase):
             (('R09',), ('Do not copy or forward the picture', 'Huwag kopyahin o ipasa ang larawan', 'Ayaw kopyaha o ipasa ang hulagway')),
             # Private cards may hold a cry for help.
             (('R08', 'R14'), ('Leaders read the cards before', 'Babasahin ng mga lider ang mga kard bago', 'Basahon sa mga lider ang mga kard sa dili pa')),
+            (('R11', 'T02', 'T38'), ('Leaders read them before anyone goes home', 'Babasahin ng mga lider ang mga ito bago', 'Basahon kini sa mga lider sa dili pa')),
             (('R08',), ('If there is danger now', 'Kung may panganib ngayon', 'Kon adunay kakuyaw karon')),
             (('R02', 'R04'), ('If that adult does nothing', 'Kung walang gawin ang matandang iyon', 'Kon walay buhaton kadtong hamtonga'))]
         for names, words in directions:
@@ -134,6 +135,46 @@ class Lessons(unittest.TestCase):
         for (lesson, age, lang), body in children.lessons().items():
             for q in body['quiz']:
                 self.assertNotRegex(json.dumps(q, ensure_ascii=False), r'take away my|kunin mo ang aking|kuhaa ang akong', f'{age}-{lesson} {lang}')
+
+    def test_the_right_answer_is_not_always_in_the_same_place(self):
+        # Regression (v247 review): 1,385 of 1,468 questions showed the right answer first, on the lesson page,
+        # the slides and the printed sheet. The source may list it anywhere; the app files must not show a pattern.
+        places = {}
+        for (lesson, age, lang), body in children.lessons().items():
+            seen = [q['correct'] for q in body['quiz']]
+            self.assertGreater(len(set(seen)), 1, f'{age}-{lesson} {lang}')
+            for q in body['quiz']:
+                places.setdefault((lang, len(q['choices'])), []).append(q['correct'])
+        for (lang, size), seen in places.items():
+            for place in range(size):
+                share = seen.count(place) / len(seen)
+                self.assertTrue(0.8 / size < share < 1.2 / size, f'{lang}: place {place + 1} of {size} is right in {share:.0%}')
+
+    def test_moving_the_right_answer_changes_no_words(self):
+        for path in sorted(children.SOURCES.glob('*.txt')):
+            source, app = children.parse(path, spread=False)['quiz'], children.parse(path)['quiz']
+            words = lambda quiz: [(q['id'], q['q'], q['choices'][q['correct']], sorted(q['choices']), q['why']) for q in quiz]
+            self.assertEqual(words(app), words(source), path.name)
+
+    def test_reporting_abuse_never_waits_for_witnesses(self):
+        # 1 Timothy 5:19 asks for two or three witnesses. Cited for reporting harm, it must not silence one child.
+        said = {'en': 'one child’s word is enough', 'tl': 'sapat ang salita ng isang bata', 'ceb': 'igo na ang pulong sa usa ka bata'}
+        found = 0
+        for path in sorted(children.SOURCES.glob('*.txt')):
+            for line in path.read_text(encoding='utf-8').splitlines():
+                if '[1 Timothy 5:19' in line:
+                    found += 1
+                    self.assertIn(said[path.name.split('.')[1]], line, path.name)
+        self.assertEqual(found, 9)
+
+    def test_no_quiz_answer_is_a_wish_to_die(self):
+        # Regression: RT-T31 asked what Elijah asked for, and the answer to press was "die". Games use the quiz too.
+        # BA-T36 stays: "If I perish, I perish" is Esther's courage to save others, not a wish.
+        for (lesson, age, lang), body in children.lessons().items():
+            for q in body['quiz']:
+                if (age, lesson) == ('BA', 'T36'):
+                    continue
+                self.assertNotIn(q['choices'][q['correct']].strip('.').lower(), ('die', 'mamatay', 'to die'), f'{age}-{lesson} {lang}')
 
     def test_every_language_has_the_same_lesson(self):
         written = children.lessons()

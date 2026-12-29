@@ -10,6 +10,7 @@ Apply it with fot_updates.py.
 """
 import argparse
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -50,8 +51,8 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
 
 
-def parse(path):
-    """'title:' then '## part' sections. See any lesson file for the shape."""
+def parse(path, spread=True):
+    """'title:' then '## part' sections. See any lesson file for the shape. spread=False keeps the choices as written."""
     lesson, part = {}, None
     for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
         line = line.rstrip()
@@ -105,7 +106,20 @@ def parse(path):
         require(len(set(ids)) == len(ids), f'{path.name}: a question ID is used twice')
     require(all(a for _, a, _ in lesson['discussion']), f'{path.name}: a discussion question has no answer')
     require(all(q['correct'] is not None and len(q['choices']) > 1 and q['why'] for q in lesson['quiz']), f'{path.name}: a quiz question is not whole')
+    if spread:
+        spread_answers(path.name[:6], lesson['quiz'])
     return lesson
+
+
+def spread_answers(lesson, quiz):
+    """Moves each right answer to a place that depends only on the lesson and the question's order: every place once,
+    in a mixed order, before any place comes again. Every build and every language gets the same places."""
+    for size in {len(q['choices']) for q in quiz}:
+        for index, q in enumerate([q for q in quiz if len(q['choices']) == size]):
+            mixed = sorted(range(size), key=lambda place: hashlib.sha256(f'{lesson}/{size}/{index // size}/{place}'.encode()).digest())
+            right = q['choices'].pop(q['correct'])
+            q['correct'] = mixed[index % size]
+            q['choices'].insert(q['correct'], right)
 
 
 def permanent(text, kind, where):

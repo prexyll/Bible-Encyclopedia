@@ -41,6 +41,7 @@ to its activities. Nothing needs a picture to work.
    exist, no English sentences left, no article written twice.
 3. Someone responsible for child protection: Real Life lessons on abuse, self-harm and suicide.
    A first check and corrections in 14 youth lessons: `content-review/children-youth-safeguarding.md` (2026-12-29).
+   The wider review that followed, with what was and was not read: `content-review/children-youth-review.md`.
 
 ## Offline and performance
 - First page: 339 KB of the 340 KB limit. No ministry file is loaded until the ministry is opened.
