@@ -73,7 +73,7 @@ try {
   let loads = 0;
   for (const page of pages) {
     page.on('load', () => loads++);
-    page.on('dialog', d => d.dismiss().catch(() => {}));
+    page.on('dialog', d => d.dismiss());
     page.on('crash', () => { throw new Error('a page crashed'); });
     await page.goto(server.url + '#/teach/children');
     const cdp = await context.newCDPSession(page);
