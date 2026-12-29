@@ -29,7 +29,9 @@ const check = async ({quiz, more, play, course, age, lang, only, memory}) => {
     ok(quiz.some(q => shown(q.q) === text(m.ask) && m.choices[m.correct] === plain(q.choices[q.correct]) && text(m.why) === shown(q.why) && m.choices.every(x => q.choices.map(plain).includes(x))), `${where}: not a question of these lessons with its answer: ${text(m.ask)} → ${m.choices[m.correct]}`);
   };
   for (const kind of FOTMore.GROUPS.flat().filter(offered)) for (const level of [1, 2, 3]) ok((await B[kind]({...c, level, count: level === 1 ? 5 : 10})).length > 0, `${kind}, level ${level}: offered, with nothing to play`);
-  for (const level of [1, 2, 3]) { const all = await make('trivia', level); all.forEach(m => { well(m, 'trivia'); asked(m, 'trivia'); }); ok(all.length === quiz.length, `trivia: ${all.length} of ${quiz.length} questions`); }
+  for (const level of [1, 2, 3]) { const all = await make('trivia', level); all.forEach(m => { well(m, 'trivia'); asked(m, 'trivia'); }); const different = new Set(quiz.map(q => q.q.replace(/[[\]]/g, ''))).size; ok(all.length === different, `trivia: ${all.length} of ${different} questions`); }
+  // Bug 23: two lessons may ask with the same words. One round asks it once.
+  for (const kind of ['trivia', 'truefalse', 'salvation', 'escape', 'challenge', 'progressive'].filter(k => B[k] && offered(k))) for (let i = 0; i < 3; i++) { const all = (await make(kind)).map(m => (m.quote ? 'where: ' : '') + text(m.truth || m.ask || m.quote || m.before + m.after) + (m.clues || []).join()); ok(new Set(all).size === all.length, `${kind}: the same question twice: ${all.filter((x, k) => all.indexOf(x) !== k)}`); }
   for (const kind of ['salvation', 'escape']) (await make(kind)).forEach(m => { well(m, kind); asked(m, kind); });
   for (const m of [...await make('truefalse'), ...await make('truefalse')]) {
     const stem = q => shown(q.q.split(/_{2,}/)[0].replace(/\s*(\.\.\.|…|-)$/, '')), says = (s, q, i) => text(s).startsWith(stem(q)) && text(s).includes(shown(q.choices[i]));
@@ -103,9 +105,9 @@ try {
   await Promise.all([['LE', 'F01', 'en'], ['BA', 'F10', 'ceb'], ['RT', 'J05', 'tl']].map(async ([age, id, lang]) => {
     const p = await open(lang); await p.evaluate(h => { location.hash = h; }, `${HOME}/${age}/games/${id}`); await p.locator(`#view .mh-head a[href$="/${age}/${id}"]`).waitFor();
     await play(p, 'trivia'); await leave(p); await p.evaluate(() => { const all = globalThis.FOTScenes; globalThis.FOTScenes = c => { globalThis.__stage = c; return all(c); }; }); // the round as it is played
-    for (const kind of ['truefalse', 'trivia', 'verse', 'scramble', 'team']) if (await p.locator(`#view [data-game="${kind}"]`).count()) for (const teams of [2, 3, 4]) for (let i = 0; i < 3; i++) {
+    for (const kind of ['truefalse', 'trivia', 'verse', 'scramble', 'challenge']) if (await p.locator(`#view [data-game="${kind}"]`).count()) for (const teams of [2, 3, 4]) for (let i = 0; i < 3; i++) {
       await play(p, kind, {teams});
-      const r = await p.evaluate(kind => { const {cards} = __stage, text = h => { const d = document.createElement('div'); d.innerHTML = h ?? ''; return d.textContent.trim(); }; return {n: cards.length, facts: cards.map(m => kind === 'verse' ? text(m.why) : m.pieces ? [...m.pieces].join(' ') : text(m.truth || m.ask || m.quote || m.why))}; }, kind);
+      const r = await p.evaluate(kind => { const {cards} = __stage, text = h => { const d = document.createElement('div'); d.innerHTML = h ?? ''; return d.textContent.trim(); }; return {n: cards.length, facts: cards.map(m => m.clues ? m.clues.join() : m.quote ? 'where: ' + text(m.quote) : kind === 'verse' || m.look === 'verse' ? text(m.why) : m.pieces ? [...m.pieces].join(' ') : text(m.truth || m.ask || m.quote || m.why))}; }, kind);
       assert.equal(new Set(r.facts).size, r.facts.length, `${age} ${id} ${kind}, ${teams} teams: the same twice: ${r.facts.join(' | ')}`); assert.ok(r.n > 0, `${age} ${id} ${kind}: no card`); rounds++; assert.ok(r.n % teams === 0 || r.n < teams, `${age} ${id} ${kind}: ${r.n} cards for ${teams} teams`);
       await leave(p);
     }

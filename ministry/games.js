@@ -11,7 +11,8 @@ var FOTGames = globalThis.FOTGames || (() => {
   };
   const BOOK_GROUPS = [5, 17, 22, 27, 39, 43, 44, 57, 65, 66];
   const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  const pick = (list, n) => shuffle(list).slice(0, Math.max(0, n));
+  // Two lessons may ask a question with the same words: a round asks it once, with the answers of one of them.
+  const pick = (list, n) => { const asked = new Set(), words = x => x?.q?.replace(/[[\]]/g, ''); return shuffle(list).filter(x => !words(x) || !asked.has(words(x)) && asked.add(words(x))).slice(0, Math.max(0, n)); };
   const plain = s => String(s).replace(/\s*\[[^\]]+\]/g, '').trim() || String(s).replace(/[[\]]/g, '');
   // Level 1 (easy) to 3 (hard): content up to that level; when that is too little for a round, everything.
   const upTo = (list, level, least) => { const some = list.filter(x => x.level <= level); return some.length >= least ? some : list; };
@@ -75,7 +76,9 @@ var FOTGames = globalThis.FOTGames || (() => {
     trivia: ({ quiz, rich, level, count }) => pick(quiz, count).map(q =>
       choice('trivia', { ask: rich(q.q), ...choose(plain(q.choices[q.correct]), q.choices.map(plain), level), why: rich(q.why) })),
     truefalse: ({ quiz, w, rich, count }) => {
-      const good = pick(quiz.filter(whole), count), some = [...good, ...pick(quiz.filter(q => !whole(q)), count - good.length)];
+      // Two questions with another gap can make the same sentence ("God is … a Spirit", "God … is a Spirit"): it comes once.
+      const said = new Set(), fresh = q => { const s = sentence(q, q.correct, plain); return !said.has(s) && said.add(s); };
+      const good = pick(quiz.filter(whole), quiz.length).filter(fresh).slice(0, count), some = shuffle([...good, ...pick(quiz.filter(q => !whole(q)), quiz.length).filter(fresh).slice(0, count - good.length)]);
       return some.map(q => {
         const other = pick(q.choices.map((_, i) => i).filter(i => i !== q.correct), 1)[0], at = Math.random() < 0.5 ? q.correct : other;
         return choice('truefalse', { ask: sentence(q, at, rich), choices: [w.yes, w.no], correct: at === q.correct ? 0 : 1, truth: sentence(q, q.correct, rich), why: rich(q.why) });

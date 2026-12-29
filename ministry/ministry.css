@@ -276,3 +276,8 @@ body.gs-open{overflow:hidden}
 .gs-dense .gs-drill .gs-text{padding:.15em .3em;font-weight:500;line-height:1.18;border-width:2px}
 .gs-dense .gs-drill [data-after]{display:flex;align-items:stretch;gap:.5em}.gs-dense .gs-drill .gs-why{flex:1}.gs-dense .gs-pieces{line-height:1.05}.gs-dense .gs-piece{min-height:34px!important;border-width:2px;line-height:1.08}
 @media(max-aspect-ratio:1/1) and (max-height:700px){.gs-main{padding:6px;gap:6px}.gs-teams{padding:3px 3px 0}.gs-team{padding:2px 3px}}
+/* Promise and Fulfilment on a turned phone: when all is matched, the instruction makes room and Next stands beside the verses. */
+@media(min-aspect-ratio:1/1) and (max-height:500px){.gs-match.l-prophecy:has(.gs-why)>.gs-label{display:none}.gs-match.l-prophecy .gs-row{gap:.25em}.gs-play .gs-match.l-prophecy .gs-card{min-height:max(38px,2.1em)!important;padding-block:.15em}.gs-match.l-prophecy [data-after]:has(.gs-why){display:flex;align-items:center;gap:.5em}.gs-match.l-prophecy .gs-why{flex:1}}
+/* Bible Matching on an upright phone: the names need less width than the sentences; at the end the pairs take the whole width. */
+.gs-match>.gs-pairs{grid-column:1/-1}
+@media(max-aspect-ratio:1/1){.gs-match.words.l-words{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:.4em}.gs-match.words.l-words .gs-row{gap:.4em}.gs-match.words.l-words .gs-card{padding:.3em .4em .3em 1.75em}.gs-dense .gs-match.words.l-words .gs-card{padding-block:.15em;border-width:2px;line-height:1.1}}

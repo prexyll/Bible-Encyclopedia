@@ -28,8 +28,9 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
   const CHOICE = 'be-ministry-show';
   // English until a native reader has checked the Tagalog and Cebuano words, as the notes under the pictures are.
   const SHOW = { name: 'What to show', text: 'Text only', picture: 'Picture only', both: 'Picture + text', failed: 'The picture could not be loaded. The words are shown.' };
-  async function slides({ lesson, lang, words, rich, title, group, reading, memory, pictures = [], picture, noteLang }) {
+  async function slides({ lesson, lang, words, rich, title, group, reading, memory, pictures = [], picture, noteLang, here = () => true }) {
     const w = WORDS[lang], verse = await passages(memory, lang);
+    if (!here()) return; // the reader went on while the verse was read
     // One entry for each idea: a heading, its parts in order, and whether a picture suits it. The verse to learn, the
     // questions and the quiz stay in words, so that a picture never gives an answer away.
     const one = (tag, text, as = rich) => ({ tag, text, as });

@@ -101,12 +101,12 @@ const FOTChildren = (() => {
       ${part('quiz', lesson.quiz.map((q, i) => `<fieldset class="card" data-quiz="${i}"><legend>${i + 1}. ${rich(q.q)}</legend>${q.choices.map((c, j) => `<p><button type="button" class="btn" data-choice="${j}">${esc(c.replace(/[[\]]/g, ''))}</button></p>`).join('')}<p role="status"></p></fieldset>`).join(''))}
       <details><summary><strong>${h.teacher}</strong></summary>${lesson.teacher.map(([title, items]) => `<h3>${rich(title)}</h3>${list(items)}`).join('')}<h3>${h.answers}</h3><ol>${lesson.discussion.map(([q, a]) => `<li>${rich(q)}<br><em>${rich(a)}</em></li>`).join('')}</ol></details>
       </article><nav class="mh-beside" aria-label="${ui.lessons}">${beside(all[at - 1], ui.previous, 'back')}${beside(all[at + 1], ui.nextLesson, 'next')}</nav>`;
-    el.oninput = el.onchange = null;
     el.innerHTML = `<div class="page mh" data-age="${age}">${crumbs([`${BASE}/${age}`, group.title[lang]])}${nav(age, 'lessons')}${body}</div>`;
+    const root = el.firstElementChild; // what a page answers to goes away with the page
     document.title = `${$('h1', el).textContent} · Foundation of Truth`;
     fillVerses(el);
     // A choice shows whether it is right, the right answer and the reason with its verse. Trying again is allowed.
-    el.onclick = async e => {
+    root.onclick = async e => {
       const tool = e.target.closest('[data-tool]');
       if (tool) {
         tool.disabled = true;
@@ -127,8 +127,8 @@ const FOTChildren = (() => {
               .concat(FOTMore.WORDS[shown].discussion, FOTMore.WORDS[shown].situations);
           }
           const made = location.hash === from && await FOTClassroom[name](what);
-          if (name === 'schedule' && made) $('[data-tool-note]', el).innerHTML = `${made} ${esc(WORDS[shown].added)} <a href="#/control">${esc(WORDS[shown].openControl)}</a>`;
-        } catch { alert(WORDS[shown].failed); }
+          if (name === 'schedule' && made && what.here()) $('[data-tool-note]', root).innerHTML = `${made} ${esc(WORDS[shown].added)} <a href="#/control">${esc(WORDS[shown].openControl)}</a>`;
+        } catch { if (here() && tool.isConnected) alert(WORDS[shown].failed); }
         tool.disabled = false;
         return;
       }
@@ -172,17 +172,17 @@ const FOTChildren = (() => {
     const data = await load(`resources.${lang}`);
     if (!here()) return;
     const { icon } = FOTIcons, { crumbs, nav, draft } = FOTHome.parts(kit);
-    el.oninput = el.onchange = null;
     el.innerHTML = `<div class="page mh" data-age="${group?.id || 'TR'}">${crumbs(...(group ? [[`${BASE}/${group.id}`, group.title[lang]]] : []))}<header class="mh-head" data-age="TR"><span class="mh-badge">${icon('teacher')}</span><div><h1>${w.resources}</h1><p>${ui.about.TR}</p></div></header>${group ? nav(group.id, 'teacher') : ''}
       ${data.status === 'approved' ? '' : draft(w.draft)}<div class="mh-actions"><section><h2>${icon('print')} ${w.sheets}</h2><p>${(data.words < 16 ? [] : ['bingo', 'crossword']).concat(['teaching', 'record']).map(k => `<button type="button" class="mh-btn" data-sheet="${k}">${icon('print')} ${w[k]}</button>`).join(' ')}</p></section><section><h2>${icon('progress')} ${ui.progress}</h2><p><small>${w.kept}</small></p><p><button type="button" class="mh-btn" data-clear>${w.clear}</button></p></section></div><p role="status" data-note></p>
       <nav class="mh-jump" aria-label="${w.resources}">${data.items.map((x, i) => `<button type="button" class="mh-btn" data-jump="${i}">${esc(x.title.replace(/[[\]]/g, ''))}</button>`).join('')}</nav><article class="mh-text" lang="${ED_LANG[LANG_ED[lang]]}">${data.items.map(x => `<h2>${rich(x.title)}</h2><p>${rich(x.aim)}</p><h3>${w.prepare}</h3>${list(x.prepare)}<h3>${w.steps}</h3><ol>${x.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol><h3>${w.care}</h3>${list(x.care)}`).join('')}</article></div>`;
-    el.onclick = async e => {
+    const root = el.firstElementChild;
+    root.onclick = async e => {
       const jump = e.target.closest('[data-jump]');
-      if (jump) { const h = $$('article h2', el)[jump.dataset.jump]; h.tabIndex = -1; h.focus({ preventScroll: true }); return h.scrollIntoView({ block: 'start' }); }
+      if (jump) { const h = $$('article h2', root)[jump.dataset.jump]; h.tabIndex = -1; h.focus({ preventScroll: true }); return h.scrollIntoView({ block: 'start' }); }
       if (e.target.closest('[data-clear]')) {
         if (!confirm(w.sure)) return;
         progress.clear();
-        $('[data-note]', el).textContent = w.cleared;
+        $('[data-note]', root).textContent = w.cleared;
         return;
       }
       const button = e.target.closest('[data-sheet]');
@@ -193,7 +193,7 @@ const FOTChildren = (() => {
         if (typeof FOTClassroom === 'undefined') await script('classroom');
         if (typeof FOTMore === 'undefined') await script('games-more');
         if (here()) FOTClassroom[button.dataset.sheet]({ lang, more, rich });
-      } catch { $('[data-note]', el).textContent = w.failed; }
+      } catch { $('[data-note]', root).textContent = w.failed; }
       button.disabled = false;
     };
     document.title = `${w.resources} · Foundation of Truth`;
@@ -256,8 +256,11 @@ const FOTChildren = (() => {
     await show();
   }
 
+  // here(): is this drawing still the one on the screen? The address alone does not say it: a reader can leave and come back,
+  // or change the language, while an earlier drawing still waits for its files.
+  let drawing = 0;
   function view(el, path) {
-    const at = location.hash, here = () => location.hash === at;
+    const at = location.hash, mine = ++drawing, here = () => mine === drawing && location.hash === at;
     const w = WORDS[LANG] || WORDS.en;
     el.innerHTML = `<div class="page"><p class="hint" role="status">${t('loading')}</p></div>`;
     draw(el, path, here).catch(() => {

@@ -33,7 +33,11 @@ var FOTHome = globalThis.FOTHome || (() => {
 
   async function view(el, [first, second, third], kit) {
     const { course, lang, words: w, ui, progress, here } = kit, { ready, levels, taught, bar, crumbs, nav, draft } = parts(kit);
-    const page = (age, title, body) => { el.onclick = el.oninput = el.onchange = null; el.innerHTML = `<div class="page mh" data-age="${age}">${body}</div>`; document.title = `${title} · Foundation of Truth`; };
+    // What a page answers to belongs to its own element (root) and goes away with it. there(): whatever comes later, such as
+    // words for the search or the end of a game, draws only while that element is still on the screen.
+    let root = null;
+    const there = () => here() && !!root?.isConnected;
+    const page = (age, title, body) => { el.innerHTML = `<div class="page mh" data-age="${age}">${body}</div>`; root = el.firstElementChild; document.title = `${title} · Foundation of Truth`; };
     const group = course.ages.find(a => a.id === first), age = group?.id;
     if (first === 'progress') return progressPage(course.ages.find(a => a.id === second) || course.ages[0]);
     if (!group) return home();
@@ -92,11 +96,11 @@ var FOTHome = globalThis.FOTHome || (() => {
       const eye = window.IntersectionObserver && new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) return; eye.unobserve(e.target); const a = drawn(e.target.dataset.thumb); if (a) e.target.insertAdjacentHTML('beforeend', kit.picture({ ...a, note: '' }).replace('role="img"', 'aria-hidden="true"').replace('<svg data-picture', '<svg data-picture preserveAspectRatio="xMidYMid slice"')); }), { rootMargin: '120px' });
       const thumbs = () => { if (eye) { eye.disconnect(); $$('[data-thumb]', el).forEach(x => eye.observe(x)); } };
       // The words of the lessons are fetched only for a search.
-      const deep = () => { if (terms.length || s.find.trim().length < 3) return; Promise.all([kit.load(`more.${lang}`), kit.load(`quiz.${age}.${lang}`)]).then(([m, q]) => { terms = m.terms; quiz = q.quiz; asked = {}; if (here()) draw(); }).catch(() => {}); };
+      const deep = () => { if (terms.length || s.find.trim().length < 3) return; Promise.all([kit.load(`more.${lang}`), kit.load(`quiz.${age}.${lang}`)]).then(([m, q]) => { terms = m.terms; quiz = q.quiz; asked = {}; if (there()) draw(); }).catch(() => {}); };
       draw(); deep();
-      el.oninput = e => { if (!e.target.matches('.mh-find input')) return; s.find = e.target.value; s.page = 1; draw(); deep(); };
-      el.onchange = e => { if (e.target.name === 'size') { s.size = +e.target.value; s.page = 1; draw(); } };
-      el.onclick = e => {
+      root.oninput = e => { if (!e.target.matches('.mh-find input')) return; s.find = e.target.value; s.page = 1; draw(); deep(); };
+      root.onchange = e => { if (e.target.name === 'size') { s.size = +e.target.value; s.page = 1; draw(); } };
+      root.onclick = e => {
         const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
         if (d.level) { s = { ...s, level: d.level, find: '', page: 1 }; $('.mh-find input', el).value = ''; draw(); $(`[data-level="${d.level}"]`, el).focus(); }
         else if (d.show) { s.show = d.show; s.page = 1; draw(); }
@@ -125,14 +129,14 @@ var FOTHome = globalThis.FOTHome || (() => {
         $('.fill', el).textContent = fill(ui.activities, { n });
       };
       draw();
-      el.onclick = e => {
+      root.onclick = e => {
         const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
         if (d.cat !== undefined) { s.cat = d.cat; draw(); } else if (d.who) { s.who = d.who; draw(); }
         else if (d.game) {
           const kind = d.game;
           FOTStage.open({ kind, title: names[kind], how: ui.how[kind] || ui.game[kind], age, progress, ui, data: { ...data, only, w: w2 } });
           // A new best score is shown on its card when the game closes.
-          addEventListener('fot-game-closed', () => { if (el.isConnected && here()) { draw(); $(`[data-game="${kind}"]`, el)?.focus({ preventScroll: true }); } }, { once: true });
+          addEventListener('fot-game-closed', () => { if (there()) { draw(); $(`[data-game="${kind}"]`, el)?.focus({ preventScroll: true }); } }, { once: true });
         }
       };
     }

@@ -1,4 +1,4 @@
-# Bugs found and corrected during the redesign (v254, 2026-12-29)
+# Bugs found and corrected during the redesign (v254 and v255, 2026-12-29)
 
 Everything was compared with its source: 1,005 lesson files, 16,069 Bible references, 4,404 quiz questions, 681 cards of the activity bank, and every
 approved picture by eye. Corrected cards stay **drafts** (`status` was not changed). No KJV text was changed.
@@ -28,6 +28,24 @@ lesson before. See `PRINT-FIX.md`. Tests: `ministry-print-lessons-browser`, `min
 | 12 | TRUE and FALSE broke over two lines on narrow phones | One line down to 320 px | `ministry-games-browser` |
 | 13 | Very long verses (Jonah 4:2, Daniel 6:10) were cut off, or their letters fell under 9 px, on a small phone with four teams | Frames get thinner, letters stay readable | `ministry-games-browser`: the longest verses |
 | 14 | The new Activities page had lost the draft note | It is back | `ministry-design-browser` |
+
+## Found by the full tests of v254, corrected in v255
+Cause of 15 to 19: a page asked only whether the *address* was still the same. A reader who leaves and comes back, or changes the language, has the same
+address and another page. Now each drawing knows whether it is still the one on the screen, and what a page answers to belongs to the page itself and
+goes away with it (`ministry/view.js`, `ministry/home.js`). All ministry pages were checked for this. Test for all five: `ministry-leave-browser`; each
+part of it that names one of these bugs fails on v254.
+| # | Bug | Test |
+| --- | --- | --- |
+| 15 | A game was closed while the Activities page under it was being drawn again: page error, the cards were gone | "a game closes while the page under it still loads" |
+| 16 | The language was changed while a page still loaded: the first language could come over the new one | "the language changes while a page waits" |
+| 17 | Slides asked for just before leaving opened over the next page | "slides, a printed sheet and the service schedule come too late" |
+| 18 | A file failed after the reader had left: "could not be loaded" was shown on another page | "a file fails after the reader has left" |
+| 19 | The lesson list still answered on the pages outside the ministry: page error when a list there had the same name | "nothing of a ministry page answers on the page after it" |
+| 20 | **Promise and Fulfilment**, turned phone, Tagalog: letters just under 11 px when all was matched. The instruction, no longer needed, now makes room, and Next stands beside the verses. The limit of 11 px did not change | `ministry-games-browser`: the longest pairs |
+| 21 | **Bible Matching**, small phone with four teams, Tagalog and Cebuano: letters of 10 px. The names get less width, the sentences more | same |
+| 22 | **Bible Matching**, upright phone: the finished pairs took only half of the width | same |
+| 23 | Two lessons ask some questions with the same words ("Where was Jesus born?"): one round could ask it twice. In True or False two questions could also make the same sentence. All 4,404 questions stay | `ministry-content-browser`, `children-games-browser` |
+| 24 | About one verse card in four hundred was 2 to 4 pixels too high on a phone: smaller letters broke a line at another place | `ministry-games-browser`: every memory verse |
 
 ## Seen, and not a bug
 Four quiz explanations give a reason without a Bible reference: BA-F01 question 3, BA-F10 question 3, LE-F04 question 1, RT-F13 question 5. They are

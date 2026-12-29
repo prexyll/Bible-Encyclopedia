@@ -206,7 +206,7 @@ var FOTMore = globalThis.FOTMore || (() => {
       // A mix in which the teams take turns.
       async challenge(c) {
         // The two quiz kinds share no question, and ages 3–6 are not asked for references.
-        const quiz = shuffle(c.quiz), half = Math.ceil(quiz.length / 2);
+        const quiz = pick(c.quiz, c.quiz.length), half = Math.ceil(quiz.length / 2);
         const made = await Promise.all([['trivia', quiz.slice(0, half)], ['truefalse', quiz.slice(half)], ['who'], [c.age === 'LE' ? 'verse' : 'reference']]
           .map(([kind, some]) => kit.BUILD[kind]({ ...c, quiz: some, count: 3 })));
         return shuffle(made.flat()).slice(0, c.count);

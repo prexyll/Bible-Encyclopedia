@@ -58,7 +58,10 @@ var FOTStage = globalThis.FOTStage || (() => {
       const search = () => { let a = low, b = high; for (let i = 0; i < 8; i++) { const mid = (a + b) / 2; if (ok(mid)) a = mid; else b = mid; } return ok(a) ? a : 0; };
       // A long verse on a small screen: first the answers give up their extra height, then the letters get smaller.
       if (!ok(high) && search() < 16) { const roomy = parseFloat(play.style.fontSize); play.classList.add('gs-dense'); if (search() < roomy) { play.classList.remove('gs-dense'); search(); } }
-      play.style.fontSize = parseFloat(play.style.fontSize) * 0.98 + 'px'; // widths are measured in whole pixels: a little less, so that no word breaks
+      // Widths are measured in whole pixels: a little less, so that no word breaks. Smaller letters can also break a line at
+      // another place and need one line more: then a little less again, until it fits.
+      let size = parseFloat(play.style.fontSize) * 0.98;
+      while (!ok(size) && size > low) size *= 0.98;
       play.classList.toggle('gs-tight', play.scrollHeight > play.clientHeight + 1); play.classList.remove('gs-measure'); play.firstElementChild?.redraw?.();
     }
     const put = (html, hooks) => { play.innerHTML = html; if (hooks) Object.assign(play.firstElementChild, hooks); fit(); if (!still()) play.classList.add('gs-in'); $$('img', play).forEach(i => { if (!i.complete) i.onload = i.onerror = () => { if (i.isConnected || i.closest) fit(); }; }); };

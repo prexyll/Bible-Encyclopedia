@@ -1,6 +1,6 @@
 # Design review: ministry pages, Activities Center and games
 
-**Status: approved by the owner on 2026-12-29 and carried out in v254 on all pages and all 46 activities.** Branch `claude/ministry-game-design`, not
+**Status: approved by the owner on 2026-12-29 and carried out in v254 (corrected in v255) on all pages and all 46 activities.** Branch `claude/ministry-game-design`, not
 merged and not published. The new pages took the place of the old ones at Teach → Children and Youth Ministry; an old `#/teach/children/design` link
 still leads there. What was built is in "Built in v254" at the end. The text between is the review as the owner approved it.
 Bugs: `BUGS-FIXED.md`. New words for the native readers: `INTERFACE-WORDS.md`.
@@ -127,6 +127,7 @@ A map of the places and two columns of kings were proposed and not made: no appr
   longest verses: nothing overlaps, is cut off or scrolls; letters of 11 px or more; the active team stands out.
 - `ministry-content-browser`: every question, answer, verse, order and pair against its source; each of the 335 lessons gives only its own.
 - `ministry-design-browser`: pages, search, filters, the way through all lessons, scores, turns, ties, pause, keyboard, full screen, sound.
+- `ministry-leave-browser`: leaving, coming back and changing the language while something still loads.
 - `ministry-print-browser`: every activity in five themes, contrast of at least 4.5 to 1. `children-pack-browser`: all pages and all 46 without internet.
 
 ## Not finished

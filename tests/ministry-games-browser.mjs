@@ -47,6 +47,7 @@ const run = async ([name, theme, lang, age, teams]) => {
   console.log(`${faults.length ? 'FAIL' : 'PASS'} ${where}: ${list.length} activities`); return faults.map(f => `${where}: ${f}`);
 };
 // The longest verses of the lessons on the smallest screens, in every game with a verse.
+const smallest = [];
 const longest = async (name, lang, teams) => {
   const [width, height] = SIZES[name], context = await browser.newContext({viewport: {width, height}, reducedMotion: 'reduce'}), p = await context.newPage(), faults = []; p.setDefaultTimeout(15000); p.on('pageerror', e => errors.push(e.message));
   await p.addInitScript(l => localStorage.setItem('be-lang', l), lang); await p.goto(app + `${HOME}/RT/games`); await p.locator('#view [data-game]').first().waitFor();
@@ -56,11 +57,35 @@ const longest = async (name, lang, teams) => {
     const say = async at => { const f = await p.evaluate(look, true); cards++; if (f.length) faults.push(`${name} ${lang}, the longest verse, ${kind}, ${at}: ${f.slice(0, 3).join(' | ')}`); };
     await play(p, kind, {teams}); for (let i = 0; i < 2 && !await p.locator('.gs-end').count(); i++) { await say('open'); await finish(p, !i); await say('answered'); await p.locator('#game-stage .gs-play [data-act=next]').click(); } await leave(p);
   }
+  // The longest pairs of Promise and Fulfilment, Doctrine Matching and Bible Matching: of many rounds, the one with the most words.
+  await p.evaluate(() => { const all = FOTGames.builders(), long = m => m.pairs.flat().join('').length + (m.why || '').length; for (const k of ['prophecy', 'doctrine', 'match']) { const make = all[k]; all[k] = async c => { const some = []; for (let i = 0; i < 80; i++) some.push(...await make(c)); return some.sort((a, b) => long(b) - long(a)).slice(0, 2); }; } });
+  for (const kind of ['prophecy', 'doctrine', 'match']) {
+    const say = async at => { const f = await p.evaluate(look, true); cards++; if (f.length) faults.push(`${name} ${lang} ${teams}, the longest pairs, ${kind}, ${at}: ${f.slice(0, 3).join(' | ')}`); const px = await p.evaluate(() => Math.min(...[...document.querySelectorAll('#game-stage .gs-play [data-fit]')].map(e => parseFloat(getComputedStyle(e).fontSize)))); if (kind === 'prophecy') smallest.push([px, `${name} ${lang} ${teams}`]); };
+    await play(p, kind, {teams, level: 3}); await say('open'); await finish(p, false); await say('answered');
+    if (kind === 'match') { const share = await p.evaluate(() => { const list = document.querySelector('.gs-pairs'); return list.getBoundingClientRect().width / list.parentElement.getBoundingClientRect().width; }); if (share < 0.95) faults.push(`${name} ${lang}: the pairs take ${Math.round(share * 100)}% of the width`); }
+    await leave(p);
+  }
   await context.close(); console.log(`${faults.length ? 'FAIL' : 'PASS'} the longest verses, ${name} ${lang}`); return faults;
+};
+// Every memory verse with several missing words, before and after the answer: smaller letters can break a line at another
+// place, and the game was then two pixels too high (one card in four hundred).
+const everyVerse = async ([width, height], lang) => {
+  const context = await browser.newContext({viewport: {width, height}, reducedMotion: 'reduce'}), p = await context.newPage(); p.setDefaultTimeout(15000); p.on('pageerror', e => errors.push(e.message));
+  await p.addInitScript(l => localStorage.setItem('be-lang', l), lang); await p.goto(app + `${HOME}/BA/games`); await p.locator('#view [data-game]').first().waitFor(); await play(p, 'verse', {level: 1});
+  const r = await p.evaluate(async () => {
+    const box = document.querySelector('#game-stage'), area = box.querySelector('.gs-play'), all = FOTGames.builders(), make = all.verse, some = [], out = [], tick = () => new Promise(go => setTimeout(go)); let seen = 0;
+    for (let i = 0; i < 4; i++) some.push(...await make({...__made.at(-1).c, level: 1, count: 9999})); all.verse = async () => some; box.querySelector('[data-act=restart]').click(); box.querySelector('[data-act=replay]').click(); await tick(); await tick();
+    const check = at => { seen++; if (area.scrollHeight > area.clientHeight + 1) out.push(`${at}: ${area.scrollHeight} in ${area.clientHeight}: ${area.innerText.slice(0, 120)}`); };
+    for (const _ of some) { check('open'); area.querySelector('[data-pick]').click(); await tick(); check('answered'); area.querySelector('[data-act=next]').click(); await tick(); }
+    return {seen, all: some.length * 2, out};
+  });
+  assert.equal(r.seen, r.all); cards += r.seen; await context.close(); console.log(`${r.out.length ? 'FAIL' : 'PASS'} every memory verse, ${width}x${height} ${lang}: ${r.seen} views`); return r.out.slice(0, 3).map(x => `${width}x${height} ${lang}, ${x}`);
 };
 try {
   const work = [...JOBS], faults = []; await Promise.all([0, 1, 2].map(async () => { for (let job; (job = work.shift());) faults.push(...await run(job)); }));
-  if (!process.argv[2] || process.argv[2] === 'long') faults.push(...(await Promise.all([['small phone', 'en', 4], ['small phone', 'tl', 4], ['small phone', 'ceb', 4], ['phone, turned', 'tl', 2]].map(x => longest(...x)))).flat());
+  if (!process.argv[2] || process.argv[2] === 'long') faults.push(...(await Promise.all([['small phone', 'en', 4], ['small phone', 'tl', 4], ['small phone', 'ceb', 4], ['phone, turned', 'tl', 2], ['phone, turned', 'tl', 4], ['phone, turned', 'ceb', 4], ['phone, turned', 'en', 4]].map(x => longest(...x)))).flat());
+  if (!process.argv[2] || process.argv[2] === 'verses') faults.push(...(await Promise.all([[390, 844], [360, 740], [844, 390], [1280, 800]].map((size, i) => everyVerse(size, ['ceb', 'tl', 'ceb', 'en'][i])))).flat());
+  if (smallest.length) console.log('Promise and Fulfilment, smallest letters:', smallest.sort((a, b) => a[0] - b[0]).slice(0, 3).map(([px, at]) => `${px.toFixed(1)} px (${at})`).join(', '));
   assert.deepEqual(faults, []); assert.deepEqual([...new Set(errors)], []); if (!process.argv[2]) assert.equal(played.size, 46);
   console.log(`PASS ${played.size} activities, ${cards} views`);
 } finally { await browser.close(); }
