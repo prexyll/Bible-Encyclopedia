@@ -1,0 +1,48 @@
+Artwork ID,Group,Place,Useful for lessons,Bytes,Light layers
+BG-BETHLEHEM-STABLE,Bible locations,An animal shelter at Bethlehem with a manger,J01,55616,LAMPLIGHT
+BG-BETHLEHEM-STABLE-NIGHT,Bible locations,"The animal shelter at Bethlehem at night, in lamplight",J01,51728,none: it is dark already
+BG-BETHLEHEM-FIELDS,Bible locations,Shepherds' fields below the town of Bethlehem,J01 T23 T26,32686,MORNING SUNSET NIGHT RAIN
+BG-JERUSALEM,Bible locations,"Jerusalem with its walls and the temple, seen from the mount of Olives",J20 J24 T34 T37,35824,MORNING SUNSET NIGHT RAIN
+BG-NAZARETH,Bible locations,The hill village of Nazareth,J03 F06,28398,MORNING SUNSET NIGHT RAIN
+BG-GALILEE-HARBOUR,Bible locations,A fishing shore on the sea of Galilee with boats and nets,J07 J26,38258,MORNING SUNSET NIGHT RAIN
+BG-JERICHO,Bible locations,The city of palm trees behind its high walls,T21 J19,39112,MORNING SUNSET NIGHT RAIN
+BG-EGYPT,Bible locations,"Egypt: the river Nile, palms and great stone buildings",T10 T11 T13,36598,MORNING SUNSET NIGHT RAIN
+BG-BABYLON,Bible locations,Babylon: a great gate of blue glazed brick,T34 T35 R13,45678,MORNING SUNSET NIGHT RAIN
+BG-WILDERNESS,Bible locations,The dry wilderness of Judaea,J06 T30,23824,MORNING SUNSET NIGHT RAIN
+BG-SINAI,Bible locations,Mount Sinai with a cloud on its top,T16 R14,26202,MORNING SUNSET NIGHT RAIN
+BG-VALLEY,Bible locations,"A green valley with a brook, between two hills",T26 T39,34358,MORNING SUNSET NIGHT RAIN
+BG-JORDAN,Bible locations,The river Jordan between green banks,J04 J05 T20,42978,MORNING SUNSET NIGHT RAIN
+BG-OPEN-SEA,Bible locations,The open sea with rolling waves,T33 J12 J35,33062,MORNING SUNSET NIGHT RAIN
+BG-HOUSE,Bible-era buildings,Inside a family house,J16 J30 J36 T32,18692,LAMPLIGHT
+BG-UPPER-ROOM-EVENING,Bible-era buildings,"A large upper room made ready, in the evening",J21 J22 J28,17220,none: it is dark already
+BG-TEMPLE-COURT,Bible-era buildings,A court of the temple at Jerusalem,J03 T28 J34,28970,MORNING SUNSET NIGHT RAIN
+BG-SYNAGOGUE,Bible-era buildings,Inside a synagogue in Galilee,J03 J33,28536,LAMPLIGHT
+BG-MARKET,Bible-era buildings,"A market street with fruit, cloth and jars",J19 T10,30682,MORNING SUNSET NIGHT RAIN
+BG-CITY-GATE,Bible-era buildings,"The gate of a walled city, with benches for the elders",T23 T33 J18,28010,MORNING SUNSET NIGHT RAIN
+BG-PALACE,Bible-era buildings,The hall of a king,T10 T28 T36 R13,28116,LAMPLIGHT
+BG-PRISON,Bible-era buildings,A stone prison with a barred window and stocks,J36 T10,25468,LAMPLIGHT
+BG-CARPENTER-SHOP,Bible-era buildings,A carpenter's workshop,J03 T05,20264,LAMPLIGHT
+BG-THRESHING-FLOOR,Bible-era buildings,"A farm at harvest time, with a threshing floor",T23 J11,40992,MORNING SUNSET NIGHT RAIN
+BG-WELL,Bible-era buildings,A stone well under a tree outside a village,J09 T11,34604,MORNING SUNSET NIGHT RAIN
+BG-GARDEN,Nature,"A garden with fruit trees, flowers and a stream",T01 T02 T03,52422,MORNING SUNSET NIGHT RAIN
+BG-OLIVE-GROVE-NIGHT,Nature,The olive garden of Gethsemane at night,J23,27048,none: it is dark already
+BG-CEDAR-FOREST,Nature,The cedars of Lebanon,T28,60700,MORNING SUNSET NIGHT RAIN
+BG-DESERT-DUNES,Nature,Sand hills under a hot sky,T07 T14,27470,MORNING SUNSET NIGHT RAIN
+BG-CAVE,Nature,"Inside a cave, looking out",T27 J18,19430,none: it is dark already
+BG-LION-DEN,Nature,"The den of lions, a pit in the rock with light from above",T35,14998,none: it is dark already
+BG-GREEN-HILLS,Nature,Green hills with flowers under a wide sky,J13 J17 J27 F03,40832,MORNING SUNSET NIGHT RAIN
+BG-COURTYARD-KITCHEN,Daily life,A courtyard where bread is baked in a clay oven,T09 T32,25060,MORNING SUNSET NIGHT RAIN
+BG-FISHING-BOAT,Daily life,On board a fishing boat on the lake,J07 J12,40596,MORNING SUNSET NIGHT RAIN
+BG-SHEEPFOLD,Daily life,A stone sheepfold on the hills,J15 T39 L11,43040,MORNING SUNSET NIGHT RAIN
+BG-COUNTRY-ROAD,Daily life,A road through the hills,J14 J16 J20 J33 R11,34390,MORNING SUNSET NIGHT RAIN
+BG-ROOFTOP,Daily life,"The flat roof of a house, looking over the town",J34 T24,32992,MORNING SUNSET NIGHT RAIN
+BG-TENT-CAMP,Daily life,Tents in the open country,T07 T09 T15 T22,32540,MORNING SUNSET NIGHT RAIN
+BG-ISRAELITE-VILLAGE-NIGHT,Daily life,A village street at night with lamplight in the windows,T13 J01 J08,17042,none: it is dark already
+BG-SUNDAY-SCHOOL,Teaching scenes,A Sunday school room with small chairs and a board,F13 R06,24252,LAMPLIGHT
+BG-CLASSROOM,Teaching scenes,A school classroom with desks,R06 R07,18430,LAMPLIGHT
+BG-CHURCH-INTERIOR,Teaching scenes,A simple church room with pews and a pulpit,F13 L07 R20,21488,LAMPLIGHT
+BG-BIBLE-STUDY-ROOM,Teaching scenes,A room for Bible study with a round table and books,R19 F01 L04,27048,LAMPLIGHT
+BG-FAMILY-ROOM,Teaching scenes,A Filipino family living room,F04 L03 R05 R08,24952,LAMPLIGHT
+BG-HOME-DINING,Teaching scenes,A family dining table at home,L03 R05 L06,23478,LAMPLIGHT
+BG-BARANGAY-STREET,Teaching scenes,A quiet street of a Filipino town,F15 L04 R10 R18,48678,MORNING SUNSET NIGHT RAIN
+BG-CHURCH-YARD,Teaching scenes,A small church building among trees,F13 F09 R20,39720,MORNING SUNSET NIGHT RAIN

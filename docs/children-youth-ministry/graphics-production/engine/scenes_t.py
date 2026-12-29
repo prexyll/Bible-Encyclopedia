@@ -147,7 +147,7 @@ def _(c):
     rock(c, 1130, 925, 1.0)
     with c.push(600, 866, 1, 90):
         P(c, 'jacob', 0, 0, .62, mood='sleep', shadow=False, near=REST, far=REST, flip=True)
-    c.shape(c.smooth([(560, 936), (570, 836), (680, 800), (800, 806), (880, 806), (900, 940), (740, 956)]), tones('#7a4a3a'), folds=[([(630, 824), (650, 880), (640, 940)], 13), ([(740, 808), (760, 880), (750, 944)], 13), ([(840, 810), (850, 880), (840, 940)], 11)], outline=3)
+    c.shape(c.smooth([(556, 950), (570, 836), (680, 800), (800, 806), (880, 806), (904, 950), (740, 972)]), tones('#7a4a3a'), folds=[([(630, 824), (650, 880), (640, 940)], 13), ([(740, 808), (760, 880), (750, 944)], 13), ([(840, 810), (850, 880), (840, 940)], 11)], outline=3)
 
 
 @scene('T10', 'Genesis 45:4-15', 'Joseph forgives his brothers and holds out his arms to them.', 'Pinatawad ni Jose ang kanyang mga kapatid at iniunat ang mga bisig sa kanila.', 'Gipasaylo ni Jose ang iyang mga igsoon ug gibuklad ang mga bukton ngadto kanila.')
@@ -416,7 +416,7 @@ def _(c):
     ditch = lambda rx, ry, y=884: c.smooth([(640 + rx * math.cos(a * math.pi / 9), y + ry * math.sin(a * math.pi / 9)) for a in range(18)])  # the trench goes round the altar
     c.shape(ditch(262, 58), tones('#8a6238'), depth=(-4, -5), outline=2.8); c.shape(ditch(244, 48), ('#5f8f9a', '#2f5a66', '#a5d3d3'), depth=(-4, -6), blur=6, outline=2); c.shape(ditch(196, 32, 880), tones('#cfa66a'), depth=(-4, -4), outline=2.4)
     twelve_stones(c, 640, 896, 1.12); fire(c, 640, 706, 2.0, False); glow(c, 640, 560, 460, '#ffcf6a', .7)
-    P(c, 'elijah', 1070, 950, .76, mood='talk', look=(-.2, -1), near=REST, far=dict(up=110, fore=150, hand='open', side='palm'))
+    P(c, 'elijah', 1070, 950, .76, **PRAY_HELD)
     for x, n, y, f in ((50, 'm1', 895, True), (60, 'm5', 1008, True), (1485, 'm3', 1000, False)):
         P(c, n, x, y, .56, flip=f, pose='bow', lean=60, mood='pray', near=dict(up=70, fore=80, hand='flat'), far=dict(up=75, fore=85, hand='flat', side='palm'))
 
@@ -488,7 +488,7 @@ def _(c):
 
 @scene('T38', 'Job 1:20-22', 'Job sits in sorrow and still looks up to God, with friends beside him.', 'Nakaupo si Job sa kalungkutan at tumitingala pa rin sa Dios, kasama ang mga kaibigan.', 'Naglingkod si Job sa kaguol ug nagyahat gihapon sa Dios, uban ang mga higala.')
 def _(c):
-    land(c, sky=('#b9b6b4', '#ecd9b6'), hills=('#b3a68c', '#a5946f', '#b59c70')); tree(c, 200, 640, 1.0, '#8a8558')
+    c.rng.seed(3); land(c, sky=('#b9b6b4', '#ecd9b6'), hills=('#b3a68c', '#a5946f', '#b59c70')); tree(c, 200, 640, 1.0, '#8a8558')
     P(c, 'job', 780, 960, .8, pose='floor', mood='sad', look=(-.2, -1), tilt=8, near=dict(up=6, fore=60), far=dict(up=50, fore=120, hand='open', side='palm')); seat(c, 1130, 940, .66); P(c, 'm2', 1130, 940, .66, pose='sit', mood='sad', tilt=-6, near=dict(up=20, fore=80), far=dict(up=24, fore=76)); P(c, 'm3', 390, 950, .68, flip=True, pose='floor', mood='sad', tilt=-8, near=dict(up=20, fore=70), far=dict(up=30, fore=70)); P(c, 'm4', 1360, 930, .66, mood='worry', **CHEST)
 
 

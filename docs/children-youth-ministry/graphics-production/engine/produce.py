@@ -9,14 +9,17 @@ CHECKLIST.md and checklist.csv beside this folder. Nothing is approved here: eve
 import csv
 import hashlib
 import json
+import subprocess
 import sys
 import zlib
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import backgrounds
 import cards
 import hands
+import places
 import portraits
 import scenes_flr
 import scenes_j
@@ -150,6 +153,10 @@ def registry():
         assets[f'OBJ-CARD-{n}'] = asset('object', f'objects/cards/OBJ-CARD-{n}', [400, 400], alt=k['alt'], lessons=k['lessons'].split())
     for n in COLORING:
         assets[f'OBJ-COLORING-{n}'] = asset('object', f'coloring/OBJ-COLORING-{n}', [1536, 1024], False, alt=SCENES[n]['alt'], lessons=[lesson_of(n)[0]], use='coloring')
+    for n, p in places.PLACES.items():  # the background library: one file for the lesson page and the projector
+        assets[f'BG-{n}'] = asset('background', f'backgrounds/library/BG-{n}', [960, 640], False, about=p['title'], group=p['group'], lights=[f'OBJ-LIGHT-{k}' for k in places.lights_of(n)])
+    for k, about in places.LIGHTS.items():
+        assets[f'OBJ-LIGHT-{k}'] = dict(kind='object', status='draft', file=f'backgrounds/library/OBJ-LIGHT-{k}.svg', size=[960, 640], anchor=[0, 0], points={}, profiles={}, about=about, use='light')
     uses = [(n, *lesson_of(n)) for n in SCENES] + [(source, lesson, '01') for lesson, source in SHARED.items()]
     for n, lesson, number in uses:
         for age in (('RT',) if lesson[0] == 'R' else AGES):
@@ -199,6 +206,10 @@ def lists(assets, scenes):
         rows.append([f'OBJ-CARD-{n}', k['lessons'], 'Picture cards', k['alt']['en'], 'new', 'draft', kb(f'OBJ-CARD-{n}'), pkb(f'OBJ-CARD-{n}'), 'engine: objects; transparent', 'owner review; the games do not show cards yet'])
     for n in COLORING:
         rows.append([f'OBJ-COLORING-{n}', lesson_of(n)[0], 'Colouring sheet, A4 landscape', SCENES[n]['alt']['en'], 'new', 'draft', kb(f'OBJ-COLORING-{n}'), '', 'line art of the lesson picture', 'owner review; the print menu has no colouring sheet yet'])
+    for n, p in places.PLACES.items():
+        rows.append([f'BG-{n}', p['use'], 'Background library', p['title'], 'new', 'draft', kb(f'BG-{n}'), 'same file', 'engine: scenery, places', 'owner review; not used by a lesson yet'])
+    for k, about in places.LIGHTS.items():
+        rows.append([f'OBJ-LIGHT-{k}', '', 'Light layer over a background', about, 'new', 'draft', '<1.5', 'same file', 'gradients only', 'owner review'])
     need = {'ACT-003': '19 portraits (CHR-…)', 'ACT-018': 'lesson pictures in Bible order (SCN-…-ART); no new drawing', 'ACT-024': 'cards OBJ-CARD-LAMB, SCROLL, MANGER, DONKEY, COINS, EMPTY-TOMB',
             'ACT-027': 'picture cards for ages 3–6 (OBJ-CARD-…)', 'ACT-028': 'picture cards, two of each (OBJ-CARD-…)', 'ACT-001': 'picture cards for picture questions, ages 3–6', 'ACT-039': 'projection copies of portraits and cards',
             'ACT-045': 'lesson pictures and cards as teaching cards', 'ACT-037': 'F07, F08 and F15 lesson pictures', 'ACT-019': 'none: the app\'s own map', 'ACT-020': 'none: the app\'s own map', 'ACT-021': 'none: a family tree is text and lines',
@@ -211,7 +222,7 @@ def lists(assets, scenes):
     total = sum(p['bytes'] for a in assets.values() for p in a['profiles'].values())
     count = lambda kind: sum(a['kind'] == kind for a in assets.values())
     text = ['# Graphics production checklist', '', 'Made by `engine/produce.py`; do not edit by hand. The same table is in `checklist.csv`.', '',
-            f"- **{len(SCENES)}** new lesson pictures; one picture serves all ages and the three languages.", f'- **{len(portraits.PORTRAITS)}** Who Am I? portraits, **{len(cards.CARDS)}** picture cards, **{len(COLORING)}** colouring sheets.',
+            f"- **{len(SCENES)}** new lesson pictures; one picture serves all ages and the three languages.", f'- **{len(portraits.PORTRAITS)}** Who Am I? portraits, **{len(cards.CARDS)}** picture cards, **{len(COLORING)}** colouring sheets, **{len(places.PLACES)}** backgrounds with **{len(places.LIGHTS)}** light layers.',
             f'- **{len(scenes)}** draft scene records. New files: {total / 1e6:.1f} MB in all; none is in the app until the owner approves it.',
             '- F08, F10 and F12 are unchanged. J09 has the approved v5 woman.', '', '| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head)]
     text += ['| ' + ' | '.join(str(v).replace('|', '/') for v in r) + ' |' for r in rows]
@@ -221,7 +232,7 @@ def lists(assets, scenes):
 if __name__ == '__main__':
     only = sys.argv[1:]
     jobs = {'P': people, 'T': lambda: scene_batch(list(scenes_t.SCENES), 'batch-12-old-testament'), 'J': lambda: scene_batch([n for n in scenes_j.SCENES if n in SCENES], 'batch-13-jesus-and-church'),
-            'F': lambda: scene_batch(list(scenes_flr.SCENES), 'batch-14-foundations-living-real-life'), 'K': things, 'C': coloring, 'L': lambda: None}
+            'F': lambda: scene_batch(list(scenes_flr.SCENES), 'batch-14-foundations-living-real-life'), 'K': things, 'C': coloring, 'B': lambda: subprocess.run([sys.executable, backgrounds.__file__], check=True), 'L': lambda: None}
     for key, job in jobs.items():
         if not only or key in only:
             job()

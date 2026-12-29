@@ -1,0 +1,89 @@
+"""Export the background library: one WebP a place, and small light layers that turn a place into morning, evening, night or rain.
+
+    python3 backgrounds.py            all places, the light layers, the review sheets and backgrounds.csv
+    python3 backgrounds.py CAVE WELL  only these places (then the sheets and the list again)
+
+Budget (measured, 2026-12-29): a place is at most 65,000 bytes, all places and light layers together at most 2,000,000.
+One file of 1280x853 serves the lesson page and the projector: two copies would cost twice as much, and SVG is larger
+(13 to 575 KB compressed) and up to 12 times slower to draw on a slow phone. Every record is a draft (see produce.py).
+"""
+import csv
+import sys
+import zlib
+from concurrent.futures import ProcessPoolExecutor
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image
+
+import places
+from paint import Canvas
+from studio import raster
+
+HERE = Path(__file__).resolve().parent.parent
+ART = HERE.parents[2] / 'ministry/art'
+FOLDER = ART / 'backgrounds/library'
+SIZE = (1280, 853)
+EACH, TOTAL = 65_000, 2_000_000
+QUALITY = 68
+
+
+def file_of(name):
+    return FOLDER / f'BG-{name}.webp'
+
+
+def light_file(kind):
+    return FOLDER / f'OBJ-LIGHT-{kind}.svg'
+
+
+def draw(names):
+    cs = []
+    for n in names:
+        c = Canvas()
+        c.rng.seed(zlib.crc32(n.encode()))
+        places.PLACES[n]['draw'](c)
+        cs.append(c)
+    for n, im in zip(names, raster(cs, 1, .7)):
+        data = BytesIO()
+        im.convert('RGB').resize(SIZE, Image.LANCZOS).save(data, 'WEBP', quality=QUALITY, method=6)
+        if data.tell() > EACH:
+            raise SystemExit(f'{n}: {data.tell()} bytes, more than {EACH}')
+        file_of(n).write_bytes(data.getvalue())
+
+
+def lights():
+    for kind in places.LIGHTS:
+        light_file(kind).write_text(places.light(kind), encoding='utf-8')
+
+
+def listing():
+    rows = [[f'BG-{n}', p['group'], p['title'], p['use'], file_of(n).stat().st_size, ' '.join(places.lights_of(n)) or 'none: it is dark already'] for n, p in places.PLACES.items()]
+    with (HERE / 'backgrounds.csv').open('w', newline='', encoding='utf-8') as f:
+        csv.writer(f).writerows([['Artwork ID', 'Group', 'Place', 'Useful for lessons', 'Bytes', 'Light layers'], *rows])
+    size = sum(r[4] for r in rows)
+    light = sum(light_file(k).stat().st_size for k in places.LIGHTS)
+    more = sum(len(places.lights_of(n)) for n in places.PLACES)
+    if size + light > TOTAL:
+        raise SystemExit(f'the library has {size + light} bytes, more than {TOTAL}')
+    print(f'{len(rows)} backgrounds {size} bytes, average {size // len(rows)}; {len(places.LIGHTS)} light layers {light} bytes, {more} more views')
+
+
+def sheets():
+    from produce import contact
+    groups = {}
+    for n, p in places.PLACES.items():
+        groups.setdefault(p['group'], []).append(n)
+    names = [n for g in groups.values() for n in g]
+    for i in range(0, len(names), 24):
+        part = names[i:i + 24]
+        contact([Image.open(file_of(n)) for n in part], part, f'backgrounds-{i // 24 + 1}', 480, 320, 4)
+
+
+if __name__ == '__main__':
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    todo = sys.argv[1:] or list(places.PLACES)
+    with ProcessPoolExecutor(3) as pool:
+        list(pool.map(draw, [todo[i::6] for i in range(6) if todo[i::6]]))
+    lights()
+    listing()
+    sheets()

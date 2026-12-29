@@ -66,9 +66,9 @@ def _(c):
 
 @scene('F09', 'John 10:27-29', 'A father holds his child\'s hand on the way home.', 'Hawak ng ama ang kamay ng kanyang anak pauwi.', 'Gigunitan sa amahan ang kamot sa iyang anak pauli.')
 def _(c):
-    yard(c); gable(c, 1010, 650, .95); tree(c, 230, 660, 1.2, '#6f9152'); fence(c, -20, 420, 720, 70)
+    c.rng.seed(3); yard(c); gable(c, 1010, 650, .95); tree(c, 230, 660, 1.2, '#6f9152'); fence(c, -20, 420, 720, 70)
     child, man = ('nena', 590, 960, .95), ('dad', 830, 950, .8)
-    P(c, child[0], *child[1:], pose='walk', mood='joy', look=(.3, -.8), near=dict(to=toward(*child, 694, 622, 'walk'), bend=1, hand='rest', ha=-128), far=REST); P(c, man[0], *man[1:], pose='walk', mood='smile', look=(-.3, .8), near=REST, far=dict(to=toward(*man, 736, 566, 'walk'), bend=-1, hand='grip', ha=34, side='back'))
+    P(c, child[0], *child[1:], pose='walk', mood='joy', look=(.3, -.8), near=dict(to=toward(*child, 700, 572, 'walk'), bend=1, hand='rest', ha=-112), far=REST); P(c, man[0], *man[1:], pose='walk', mood='smile', look=(-.3, .8), near=REST, far=dict(to=toward(*man, 742, 512, 'walk'), bend=-1, hand='grip', ha=40, side='back'))
 
 
 @scene('F13', 'Hebrews 10:24-25', 'A church family sings and listens to the Bible together.', 'Magkakasamang umaawit at nakikinig sa Biblia ang pamilya ng iglesia.', 'Nagdungan sa pag-awit ug pagpaminaw sa Biblia ang pamilya sa iglesia.')
@@ -253,7 +253,7 @@ def _(c):
 def _(c):
     painted(c, 'class'); P(c, 'ana', 330, 900, .78, flip=True, mood='talk', near=REST, far=dict(up=60, fore=104, hand='open'))
     for n, x in (('kai', 760), ('mara', 1080), ('jo', 1390)):
-        seat(c, x, 960, .78, 'chair'); P(c, n, x, 960, .78, pose='sit', mood='smile', near=dict(up=22, fore=80), far=dict(up=8, fore=74)); table(c, x - 130, 975, 190, 215); box(c, ((x - 190, 758), (x - 80, 758), (x - 96, 744), (x - 176, 744)), tones('#fbf7ea'), depth=(-3, -3), blur=3, outline=2.4)
+        seat(c, x, 960, .78, 'chair'); P(c, n, x, 960, .78, pose='sit', mood='smile', near=dict(up=22, fore=80), far=dict(up=22, fore=88) if n == 'jo' else dict(up=8, fore=74)); table(c, x - 130, 975, 190, 215); box(c, ((x - 190, 758), (x - 80, 758), (x - 96, 744), (x - 176, 744)), tones('#fbf7ea'), depth=(-3, -3), blur=3, outline=2.4)
 
 
 @scene('R07', '1 Peter 3:15', 'Two students talk kindly, and one answers with an open Bible.', 'Magiliw na nag-uusap ang dalawang mag-aaral, at sumasagot ang isa gamit ang bukas na Biblia.', 'Malulotong nag-istorya ang duha ka estudyante, ug ang usa mitubag gamit ang abli nga Biblia.')

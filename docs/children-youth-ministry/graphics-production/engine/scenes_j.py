@@ -245,8 +245,8 @@ def _(c):
     beast(c, 830, 880, 1.3, 'donkey'); P(c, 'jesus', 870, 880, .74, pose='sit', seat=76, mood='calm', shadow=False, near=dict(up=14, fore=60, hand='grip'), far=dict(up=-4, fore=58, hand='grip'))
     for x, w, k in ((420, 200, '#8c3b34'), (610, 170, '#3f6f8a')):
         c.shape(c.smooth([(x, 960), (x + 30, 924, 'c'), (x + w, 920, 'c'), (x + w + 20, 962, 'c'), (x + w / 2, 974)]), tones(k), outline=2.6, folds=[([(x + 40, 930), (x + w / 2, 950), (x + w, 926)], 9)])
-    for n, x, y, f, m in (('m5', 70, 940, True, 'joy'), ('b1', 250, 965, True, 'sing'), ('w1', 1210, 950, False, 'joy'), ('g1', 1450, 975, False, 'sing')):
-        P(c, n, x, y, .66 if n in ('m5', 'w1') else .78, flip=f, mood=m, near=REST, far=dict(up=44 if n != 'm5' else 64, fore=120 if n != 'm5' else 168, hand='grip', under=held(frond)))
+    for n, x, y, f, m in (('m5', 60, 940, True, 'joy'), ('b1', 286, 965, True, 'sing'), ('w1', 1210, 950, False, 'joy'), ('g1', 1450, 975, False, 'sing')):
+        P(c, n, x, y, .66 if n in ('m5', 'w1') else .78, flip=f, mood=m, near=REST, far=dict(up=44 if n != 'm5' else 106, fore=120 if n != 'm5' else 128, hand='grip', under=held(frond)))
 
 
 @scene('J21', 'John 13:4-15', 'Jesus kneels and washes a disciple\'s feet.', 'Nakaluhod si Jesus at hinuhugasan ang mga paa ng alagad.', 'Nagluhod si Jesus ug gihugasan ang mga tiil sa tinun-an.')

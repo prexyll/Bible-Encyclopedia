@@ -64,6 +64,23 @@ class Production(unittest.TestCase):
                 if name == 'lesson' and asset.get('use') != 'coloring':  # a colouring sheet is printed, not part of a lesson
                     self.assertLessEqual(p['bytes'], LESSON_LIMIT, key)
 
+    def test_the_background_library_keeps_its_size_limits_and_stays_out_of_the_start(self):
+        places = {k: a for k, a in self.new.items() if a['kind'] == 'background'}
+        lights = {k: a for k, a in self.new.items() if a.get('use') == 'light'}
+        self.assertGreaterEqual(len(places), 40)
+        sizes = [a['profiles']['lesson']['bytes'] for a in places.values()]
+        light_sizes = [(ART / a['file']).stat().st_size for a in lights.values()]
+        self.assertLessEqual(max(sizes), 65_000)
+        self.assertLessEqual(max(light_sizes), 2_000)
+        self.assertLessEqual(sum(sizes) + sum(light_sizes), 2_000_000)
+        self.assertEqual(len({a['profiles']['lesson']['sha256'] for a in places.values()}), len(places))  # no place twice
+        for key, asset in places.items():
+            self.assertLessEqual(set(asset['lights']), set(lights), key)
+        for name in ('index.html', 'sw.js', 'js/core.js', 'js/main.js', 'ministry/pack.json', 'ministry/data/art.js'):
+            self.assertNotIn(b'backgrounds/library', (ROOT / name).read_bytes(), name)
+        for asset in lights.values():  # gradients only: a filter is slow on an old device
+            self.assertNotIn('<filter', (ART / asset['file']).read_text(encoding='utf-8'))
+
     def test_every_lesson_has_a_picture_or_a_reason(self):
         course = json.loads((ROOT / 'content-review/children-youth/course.json').read_text(encoding='utf-8'))
         with_picture = {s['lesson'] for s in self.after['scenes'].values() if s.get('layers')}

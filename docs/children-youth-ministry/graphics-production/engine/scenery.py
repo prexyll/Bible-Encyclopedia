@@ -25,7 +25,7 @@ def painted(c, name, flip=False):
         if name in ('study', 'class'):
             modern(c, board=name == 'class')
         else:
-            land(c, path=False)
+            land(c, path=False, bushes=0 if name == 'pasture' else 5)
             if name in ('water', 'lake', 'nile'):
                 y = {'water': 480, 'lake': 440, 'nile': 560}[name]
                 c.shape(c.smooth([(-20, y, 'c'), (700, y, 'c'), (1560, y, 'c'), (1560, y + 230, 'c'), (900, y + 260), (-20, y + 160, 'c')]), ('#6fa9b4', '#3f7480', '#b5dadb'))
