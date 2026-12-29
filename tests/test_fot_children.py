@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import fot_art  # noqa: E402
 import fot_children as children  # noqa: E402
+import fot_updates  # noqa: E402
 from fot_jesus import book_numbers, coordinates  # noqa: E402
 
 EDITION = {'en': 'KJV', 'tl': 'ADB', 'ceb': 'BUGNA'}
@@ -22,6 +23,11 @@ def chapter(edition, book, number):
         text = (ROOT / 'data' / 'bible' / edition / f'{book}.js').read_text(encoding='utf-8')
         _books[edition, book] = json.loads(text[text.index('['):text.rindex(']') + 1])
     return _books[edition, book][number - 1]
+
+
+def book_chapters(book):
+    chapter('KJV', book, 1)
+    return _books['KJV', book]
 
 
 def verses(edition, reference):
@@ -62,6 +68,37 @@ class Colossians(unittest.TestCase):
         db.executescript((ROOT / 'tools/fot_kjv_v48.sql').read_text(encoding='utf-8'))
         self.assertEqual([r[0] for r in db.execute('SELECT text FROM verse_text ORDER BY rowid')],
                          ['And whatsoever ye do', 'And whatsoever ye do', 'what soever', 'what soever'])
+
+
+class SplitWords(unittest.TestCase):
+    CANNOT = ((44, 4, 16), (44, 4, 20), (44, 5, 39), (54, 5, 25), (55, 2, 13), (58, 9, 5))
+    ONE_WORD = {**{place: ('can not', 'cannot') for place in CANNOT}, (54, 2, 7): ('Where unto', 'Whereunto'), (54, 6, 12): ('where unto', 'whereunto'),
+                (55, 1, 11): ('Where unto', 'Whereunto'), (55, 2, 9): ('Where in', 'Wherein'), (58, 6, 17): ('Where in', 'Wherein')}
+
+    def test_kjv_words_are_whole(self):
+        for (book, c, verse), (split, whole) in self.ONE_WORD.items():
+            text = chapter('KJV', book, c)[verse - 1]
+            self.assertIn(whole, text, (book, c, verse))
+            self.assertNotIn(split, text, (book, c, verse))
+        found = [book for book in range(1, 67) for _ in re.findall(r'\b(?:can not|[Ww]here unto)\b', (ROOT / f'data/bible/KJV/{book}.js').read_text(encoding='utf-8'))]
+        self.assertEqual(found, [23], 'only Isaiah 38:18, where the King James text has two words')
+        self.assertIn('death can not celebrate thee', chapter('KJV', 23, 38)[17])
+
+    def test_the_step_takes_out_only_those_spaces(self):
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE verse_text (edition_id TEXT, book_id INTEGER, chapter INTEGER, verse INTEGER, text TEXT)')
+        rows = {}
+        for book in {b for b, _, _ in self.ONE_WORD} | {23}:
+            for c, verses in enumerate(book_chapters(book), 1):
+                for verse, text in enumerate(verses, 1):
+                    split, whole = self.ONE_WORD.get((book, c, verse), ('', ''))
+                    rows[book, c, verse] = text
+                    db.execute("INSERT INTO verse_text VALUES('KJV',?,?,?,?)", (book, c, verse, text.replace(whole, split) if whole else text))
+        self.assertNotEqual(rows[44, 4, 20], db.execute('SELECT text FROM verse_text WHERE book_id=44 AND chapter=4 AND verse=20').fetchone()[0])
+        for _ in range(2):  # a second time changes nothing
+            db.executescript((ROOT / 'tools/fot_kjv_v52.sql').read_text(encoding='utf-8'))
+            self.assertEqual({row[:3]: row[3] for row in db.execute('SELECT book_id,chapter,verse,text FROM verse_text')}, rows)
+        self.assertIn('fot_kjv_v52.sql', fot_updates.STEPS[52])
 
 
 class Lessons(unittest.TestCase):
