@@ -14,12 +14,12 @@ try{for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['portr
   assert.equal(await page.locator('#view a[href*="comparative"]').count(),0,'not repeated in Lessons');// Numbered Bible lessons only: the page also lists discipleship, topic and related studies, which keep growing.
   assert.equal(await page.locator('#ll li a[href^="#/study/lesson/"]').evaluateAll(a=>new Set(a.map(x=>x.getAttribute('href')).filter(h=>/^#\/study\/lesson\/\d+$/.test(h))).size),129,'every Bible lesson stays');
   await fits('Lessons');await page.screenshot({path:`${output}/${name}-lessons.png`});
-  await page.locator('.lesson-back a').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
-  assert.match(await page.locator('.lesson-back').innerText(),/Back to Study/);
+  await page.locator('#back').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
+  assert.equal(await page.locator('.lesson-back').count(),0,'one Back only');
   await page.locator('nav[aria-label="Study groups"] a[href="#/study/comparative/ideologies"]').click();await page.waitForFunction(()=>document.querySelector('#view h1')?.textContent==='Ideologies');assert.equal(await page.locator('#view .rowb').count(),1);
-  await page.locator('.lesson-back a').click();await page.locator('#cmp-count').waitFor();
+  await page.locator('#back').click();await page.locator('#cmp-count').waitFor();
   assert.deepEqual(await page.locator('nav[aria-label="Study groups"] b').allTextContents(),['Religious Organizations','Christian Movements and Denominations','Ideologies','Fraternal Organizations','World Religions and Worldviews']);
-  await page.locator('.lesson-back a').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();await page.locator('#back').click();await page.locator('nav[aria-label="Study"]').waitFor();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
+  await page.locator('#back').click();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();await page.locator('#back').click();await page.locator('nav[aria-label="Study"]').waitFor();await page.locator('#view a[href="#/study/comparative"]').click();await page.locator('#cmp-count').waitFor();
   // Older direct links open the same pages.
   for(const [old,title] of [['/worldviews','World Religions and Worldviews'],['','Comparative Religion and Doctrinal Studies']]){await page.goto(base+'#/study/lesson/comparative'+old);await page.getByRole('heading',{level:1,name:title}).waitFor();}
   await page.goto(base+'#/study/lesson/comparative/islam');await page.locator('.cmp-table').waitFor();assert.match(await page.locator('.lesson-back').innerText(),/World Religions/);

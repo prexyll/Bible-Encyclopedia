@@ -70,16 +70,13 @@ for (const [name, viewport] of Object.entries(sizes)) {
     await shot(page, `closet-${name}-${theme}`);
   }
   await page.evaluate(() => { document.documentElement.dataset.theme = 'olive'; });
-  // Back to Step 5, from the top of the lesson and from its end.
-  const backs = [page.getByRole('link', { name: 'Back to New Believers — Step 5' }), page.getByRole('link', { name: '← New Believers — Step 5' })];
-  for (const back of backs) {
-    assert.equal(await back.count(), 1, name + ': Back link');
-    await back.click();
-    await onStep(page);
-    await link.click();
-    await onLesson(page);
-  }
-  console.log(`${name}: Step 5 link and both Back links work, ${counts.shown} KJV verses in ${counts.passages} passages, five themes`);
+  // Back to Step 5 with the app's one Back button (v257: the page repeats it no more).
+  assert.equal(await page.locator('#view .lesson-back').count(), 0, name + ': a second Back button');
+  await page.locator('#back').click();
+  await onStep(page);
+  await link.click();
+  await onLesson(page);
+  console.log(`${name}: Step 5 link and Back work, ${counts.shown} KJV verses in ${counts.passages} passages, five themes`);
 
   // Teaching Mode: open the lesson; from Step 5 the link leads to the lesson and Return comes back.
   if (await page.locator('#teach-enter').isVisible()) {

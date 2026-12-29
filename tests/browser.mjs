@@ -9,6 +9,13 @@ const SAME_HEADER='#top{height:150px!important;flex:none!important;overflow:hidd
 const browser=await chromium.launch(launchOptions),errors=[],failed=[],report=[];
 const server=await serve(root);
 await fs.mkdir(output,{recursive:true});
+// v257 (owner request 2026-12-29): each name has a small icon in front of it, and two rows are new (prophets, kings). For the
+// comparison only, the icons take no room and the two rows are switched off with their own checkboxes. Everything else
+// must still equal the approved chart. tests/timeline-people-browser.mjs checks the icons and the rows themselves.
+async function withoutIcons(page){await page.route(/\/js\/timeline\.js/,async route=>{
+  const answer=await route.fetch(),code=await answer.text(),plain=code.replace('const ICON = 15;','const ICON = 0;').replace('const tlIcon = (kind, x, y) => ','const tlIcon = () => ""; const drawnIcon = (kind, x, y) => ');
+  assert.ok(plain.includes('const ICON = 0;')&&plain.includes('const drawnIcon'));await route.fulfill({response:answer,body:plain});});}
+async function newRowsOff(page){await page.locator('#layb').click();for(const row of ['people','kings'])await page.locator('#layers input[value="'+row+'"]').uncheck();await frame(page);await page.locator('#layb').click();}
 const shot=(p,n)=>p.screenshot({path:path.join(output,n+'.png')});
 async function activate(locator){await locator.page().bringToFront();await locator.dispatchEvent('pointerdown',{pointerId:1,pointerType:'mouse',button:0,clientX:100,clientY:100});await locator.dispatchEvent('pointerup',{pointerId:1,pointerType:'mouse',button:0,clientX:100,clientY:100});}
 async function full(page){await page.locator('[data-go="all"]').click();await frame(page);}
@@ -17,7 +24,7 @@ async function snapshot(page){await fontReady(page);return page.evaluate(()=>({
   // This includes original arcs, endpoint dots/arrows, label paths, names, links and row positions.
   arcs:[...document.querySelectorAll('#chart .arc')].map(e=>e.outerHTML),
   labels:[...document.querySelectorAll('#chart .atx,#chart .endt,#chart .band,#chart .gut')].map(e=>e.outerHTML),
-  layers:[...document.querySelectorAll('#layers input')].map(e=>[e.value,e.checked]),
+  layers:[...document.querySelectorAll('#layers input')].filter(e=>!['people','kings'].includes(e.value)).map(e=>[e.value,e.checked]),
   typography:['body','#stage text','.atx'].map(s=>{const e=document.querySelector(s),c=e&&getComputedStyle(e);return c&&[c.fontFamily,c.fontSize,c.lineHeight,c.fontWeight];})
 }));}
 try{
@@ -32,7 +39,7 @@ try{
     page.on('response',r=>{if(r.status()>=400)failed.push(r.url()+': '+r.status());});
     page.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));
     await old.goto(fileURL(baseline)+'#/time');await old.locator('#chart .arc').first().waitFor();
-    await page.goto(server.url+'#/time');await page.locator('#chart .arc').first().waitFor();
+    await withoutIcons(page);await page.goto(server.url+'#/time');await page.locator('#chart .arc').first().waitFor();await newRowsOff(page);
     assert.equal(await page.locator('html').getAttribute('data-theme'),'classic');
     // v243 (owner request 2026-12-27): the header has new menus. Both get one header height and the section page
     // button is left out, so the Timeline is still compared like for like. tests/navigation-browser.mjs checks the header.

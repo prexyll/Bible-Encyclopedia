@@ -44,10 +44,10 @@ async function studyToLessons(page, start, every) {
     await page.locator(`.jesus-list a[href="#/study/lesson/jesus-${n}"]`).click();
     await lessonReady(page, n);
     await fits(page, 'lesson ' + n);
-    await page.locator('#view .lesson-back a').click();
+    await page.locator('#back').click();
     await page.locator('.jesus-list a').first().waitFor();
   }
-  await page.locator('#view .lesson-back a').click();
+  await page.locator('#back').click();
   await page.waitForFunction(() => location.hash === '#/study');
 }
 // Every earlier address and link still reaches the 320 events.

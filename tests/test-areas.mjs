@@ -22,7 +22,7 @@ export const AREAS = {
   navigation: {
     about: 'The six menus and the header',
     files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
-    tests: ['navigation-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser', 'public-release-browser'],
+    tests: ['navigation-browser', 'back-state-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser', 'public-release-browser'],
   },
   children: {
     about: 'Children and Youth Ministry',
@@ -49,9 +49,9 @@ export const AREAS = {
   },
   timeline: {
     about: 'Timeline and prophecy charts',
-    files: [/^js\/(timeline|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|history)\.js$/, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
+    files: [/^js\/(timeline|timeline-people|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|timeline-people|history)\.js$/, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
     tests: ['browser', 'mobile-compat', 'prophecy-lines-browser', 'teaching-browser', 'timeline-end-wide-browser', 'timeline-end-narrow-browser',
-      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
+      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'timeline-people-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
   },
   bible: {
     about: 'Bible reading, links and dictionary',
