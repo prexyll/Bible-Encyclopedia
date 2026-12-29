@@ -25,7 +25,7 @@ Mababago ni Jesus ang puso. Maipapanalangin natin ang mga taong hindi mabait.
 > Huwag gamitin ang kuwentong ito upang takutin ang bata sa pagkabulag o ipaisip na parusa ang kapansanan.
 
 ## application
-- Ipanalangin ang taong hindi mabait.
+- Ipanalangin ang taong hindi mabait. Kung may nananakit sa iyo, magsabi sa ligtas na matanda.
 - Hilingin kay Jesus na tulungan kang maging mabait.
 
 ## discussion
@@ -37,15 +37,15 @@ Mababago ni Jesus ang puso. Maipapanalangin natin ang mga taong hindi mabait.
 ## quiz
 ? #Q01 Ano ang nagliwanag sa palibot ni Saulo?
 * Ilaw mula sa langit
-- Lampara
+- Apoy
 = [Acts 9:3].
 ? #Q02 Sino ang dumating upang tumulong sa kaniya?
 * Si Ananias
-- Si Herodes
+- Si Pedro
 = [Acts 9:17].
 ? #Q03 Saka si Saulo ay
 * binautismuhan
-- pinaalis
+- umuwi
 = [Acts 9:18].
 
 ## teacher

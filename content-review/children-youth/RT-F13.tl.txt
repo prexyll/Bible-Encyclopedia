@@ -46,8 +46,8 @@ Binubuo ng mga makasalanan ang iglesia. Dapat isumbong ang anumang pang-aabuso a
 = Tinatawag ding obispo o matanda ang pastor.
 ? #Q02 Alin ang nasa [Acts 2:42]?
 * Mga panalangin
-- Pangingilak ng pondo
-- Mga pista
+- Mga hain
+- Pag-aayuno nang makalawa sa isang linggo
 = Doktrina, pagsasamahan, tinapay at panalangin.
 ? #Q03 Sinasabi ng [Galatians 6:2] na
 * magdalahan ng pasanin ng isa't isa

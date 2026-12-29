@@ -35,7 +35,7 @@ Ang mosalig kang Jesus.
 ## quiz
 ? #Q01 Pahiran sa Dios ang tanang
 * luha
-- kolor
+- awit
 = [Revelation 21:4].
 ? #Q02 Ania karon,
 * ginabag-o ko ang tanang mga butang
@@ -43,7 +43,7 @@ Ang mosalig kang Jesus.
 = [Revelation 21:5].
 ? #Q03 Wala na unyay
 * kamatayon
-- kahoy
+- pag-awit
 = [Revelation 21:4].
 
 ## teacher

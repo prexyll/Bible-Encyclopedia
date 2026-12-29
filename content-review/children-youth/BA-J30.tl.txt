@@ -53,8 +53,8 @@ Natututo pa ang mga mananampalataya. Sinasabihan tayong magtiisan at magpatawara
 ## quiz
 ? #Q01 Nagsipanatili silang matibay sa turo ng mga apostol at sa pagsasamasama, sa pagpuputol ng tinapay, at
 * sa mga pananalangin
-- sa palakasan
-- sa kalakalan
+- sa mga pigingan
+- sa pangangalakal
 = [Acts 2:42].
 ? #Q02 Ipinagbili nila ang kanilang pag-aari at ipinamahagi sa lahat, ayon sa
 * pangangailangan ng bawa't isa
@@ -63,7 +63,7 @@ Natututo pa ang mga mananampalataya. Sinasabihan tayong magtiisan at magpatawara
 = [Acts 2:45].
 ? #Q03 Idinaragdag sa kanila ng Panginoon araw-araw yaong
 * nangaliligtas
-- mayayaman
+- nagsisigaling
 - guro
 = [Acts 2:47].
 ? #Q04 Huwag nating pabayaan ang ating

@@ -35,7 +35,7 @@ Gumamit si Roboam ng mabibigat na salita. Maaari tayong gumamit ng banayad na sa
 ## quiz
 ? #Q01 Sino ang naging hari?
 * Si Roboam
-- Si Noe
+- Si Samuel
 = [1 Kings 12:1].
 ? #Q02 Sumagot siya
 * nang may katigasan
@@ -43,7 +43,7 @@ Gumamit si Roboam ng mabibigat na salita. Maaari tayong gumamit ng banayad na sa
 = [1 Kings 12:13].
 ? #Q03 Ang malubay na sagot ay nakapapawi ng
 * poot
-- ulan
+- gutom
 = [Proverbs 15:1].
 
 ## teacher

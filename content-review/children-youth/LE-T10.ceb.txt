@@ -31,11 +31,11 @@ Miabot ang iyang mga igsoon aron mangayog pagkaon. Mihilak si Jose ug wala mobal
 ## quiz
 ? #Q01 Unsa ang gihatag ni Jacob kang Jose?
 * Usa ka sinina
-- Usa ka barko
+- Usa ka singsing
 = [Genesis 37:3].
 ? #Q02 Kinsa ang uban kang Jose?
 * Si Jehova
-- Walay bisan kinsa
+- Ang iyang mga igsoon
 = [Genesis 39:2].
 ? #Q03 Mibalos ba si Jose og daotan?
 * Wala, nagmaluloton siya

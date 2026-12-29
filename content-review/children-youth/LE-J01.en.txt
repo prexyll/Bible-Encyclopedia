@@ -35,7 +35,7 @@ This baby is not an ordinary baby. He is the Son of God. He came to save people 
 ## quiz
 ? #Q01 Where was Jesus born?
 * Bethlehem
-- Babylon
+- Nazareth
 = [Luke 2:4-7].
 ? #Q02 Who saw the angel in the fields?
 * Shepherds

@@ -37,11 +37,11 @@ Dugay na nga nating karnero ang gihalad alang sa sala. Mianhi si Jesus aron kuha
 ## quiz
 ? #Q01 Diin nagwali si Juan?
 * Sa kamingawan
-- Sa palasyo
+- Sa templo
 = [Matthew 3:1].
 ? #Q02 Unsa ang gitawag ni Juan kang Jesus?
 * Ang Cordero sa Dios
-- Ang hari sa Ehipto
+- Ang bag-ong labawng sacerdote
 = [John 1:36].
 ? #Q03 Kinsa ang nagkuha sa sala?
 * Si Jesus, ang Cordero sa Dios

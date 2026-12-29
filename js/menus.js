@@ -1,15 +1,20 @@
 // The Study, Teach and More menus. Loaded after the first page.
-// The tools for a church service and for sharing the Gospel, and the children and youth lessons.
+// The tools for a church service and for sharing the Gospel.
 function viewTeach(el, part) {
+  /* ministry: tools/public_release.py leaves out what is between these marks while no lesson is approved */
   if (part?.[0] === 'children') return viewChildrenMinistry(el, part.slice(1));
+  /* end ministry */
   el.innerHTML = `<div class="page"><h1>${t('teach')}</h1><nav class="section-grid" aria-label="${t('teach')}">${LessonView.linkPanel('For teachers and preachers', [
     {href:'#/control',label:'Presentation',description:'Bible, lessons, hymns and media for a church service'},
     {href:'#/print',label:'Print Studio',description:'Gospel tracts to print, in English, Tagalog and Cebuano'},
     {href:'#/hymnal',label:'Hymnal',description:'English and Cebuano hymn collection (private import)'},
+    /* ministry */
     {href:'#/teach/children',label:'Children and Youth Ministry',description:'Bible lessons for ages 3–6, 7–12 and 13–18'}
+    /* end ministry */
   ])}</nav></div>`;
 }
 
+/* ministry */
 // Its page is loaded only now; it is not on the first page or in the offline download.
 function viewChildrenMinistry(el, path) {
   const at = location.hash, src = 'ministry/view.js' + new URL(document.querySelector('link[href^="css/app.css"]').href).search;
@@ -20,6 +25,7 @@ function viewChildrenMinistry(el, path) {
     el.querySelector('button').onclick = () => viewChildrenMinistry(el, path);
   });
 }
+/* end ministry */
 
 // The Study menu: five groups of links to pages that already exist.
 function viewStudyMenu(el) {

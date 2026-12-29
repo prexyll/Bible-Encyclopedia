@@ -34,7 +34,7 @@ Bago mag-post: Totoo ba? Kailangan ba? Nakatutulong ba? Sasabihin ko ba ito nang
 ### Tsismis
 “Ang magdarayang tao ay nagkakalat ng pagtatalo: at ang mapaghatid-dumapit ay naghihiwalay ng magkakaibigang matalik.” [Proverbs 16:28] Hindi walang pinsala ang pagpapasa ng kuwentong hindi mo sinuri.
 ### Kapag inaatake ka
-“Huwag kayong mangagbayad sa kanino man ng masama sa masama. Isipin ninyo ang mga bagay na kapuripuri sa harapan ng lahat ng mga tao.” [Romans 12:17] Huwag sagutin ang kalupitan ng kalupitan. Itago ang ebidensiya, i-block, isumbong at sabihin sa matanda. Ang pagbaling ng kabilang pisngi ay hindi nangangahulugang patuloy kang tatanggap ng pang-aabuso [Matthew 10:23].
+“Huwag kayong mangagbayad sa kanino man ng masama sa masama. Isipin ninyo ang mga bagay na kapuripuri sa harapan ng lahat ng mga tao.” [Romans 12:17] Huwag sagutin ang kalupitan ng kalupitan. Huwag burahin ang mga mensahe, i-block, isumbong at sabihin sa matanda. Ang pagbaling ng kabilang pisngi ay hindi nangangahulugang patuloy kang tatanggap ng pang-aabuso [Matthew 10:23].
 ### Mahihirap na tanong
 "Kasalanan ba ang sarkasmo?" Itanong kung nagpapatibay o nananaga.
 "Dapat ko bang punahin ang mali online?" Minsan mas mabuti ang pribadong mensahe; ang pagtutuwid sa publiko ay nangangailangan ng ingat, katotohanan at kaligtasan.
@@ -72,8 +72,8 @@ Bago mag-post: Totoo ba? Kailangan ba? Nakatutulong ba? Sasabihin ko ba ito nang
 = [Ephesians 4:26].
 ? #Q03 Ang dila ay maliit na sangkap, at nagpapalalo ng malalaking
 * bagay
-- katahimikan
-- himno
+- katotohanan
+- kapayapaan
 = [James 3:5].
 ? #Q04 Ang bawa't salitang walang kabuluhan ay ipagsusulit sa araw ng
 * paghuhukom
@@ -83,7 +83,7 @@ Bago mag-post: Totoo ba? Kailangan ba? Nakatutulong ba? Sasabihin ko ba ito nang
 ? #Q05 Huwag kayong mangagbayad sa kanino man ng
 * masama sa masama
 - mabuti sa mabuti
-- kabaitan
+- papuri sa papuri
 = [Romans 12:17].
 
 ## teacher

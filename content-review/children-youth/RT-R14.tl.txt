@@ -63,11 +63,11 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
   = Iba-iba ang sagot.
 
 ## quiz
-? #Q01 Sinabi ni Elias, Sukat na; ngayon, Oh Panginoon kunin mo ang aking
-* buhay
-- damit
-- kaaway
-= [1 Kings 19:4].
+? #Q06 Kinalabit ng anghel si Elias at sinabi, Ikaw ay gumising at
+* kumain
+- manalangin
+- pumaroon kay Achab
+= [1 Kings 19:5].
 ? #Q02 Pagkatapos ng apoy ay
 * isang marahang bulong na tinig
 - isang malakas na bagyo
@@ -76,7 +76,7 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 ? #Q03 Bakit ka nanglulumo, Oh kaluluwa ko? ... Umasa ka sa
 * Dios
 - tao
-- tagumpay
+- iyong sarili
 = [Psalm 42:11].
 ? #Q04 Magsiparito sa akin, kayong lahat na nangapapagal at nangabibigatang lubha, at kayo'y aking...
 * papagpapahingahin
@@ -85,15 +85,15 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 = [Matthew 11:28].
 ? #Q05 Sa anomang paraan ay hindi kita papagkukulangin, ni hindi kita
 * pababayaan
-- tuturuan
-- papapagurin
+- susubukin
+- parurusahan
 = [Hebrews 13:5].
 
 ## teacher
 ### Maghanda
 - Pag-aralan ang 1 Hari 19, Awit 42. Ihanda ang linya ng krisis, kontak ng magulang at kasamang pinuno.
 ### Sa klase (mga 40 minuto)
-- 5 minuto: pribadong kard ng damdamin.
+- 5 minuto: pribadong kard ng damdamin. Babasahin ng mga lider ang mga kard bago umuwi ang sinuman.
 - 12 minuto: si Elias.
 - 10 minuto: Awit 42.
 - 8 minuto: kaligtasan at suporta.
@@ -102,4 +102,4 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 - Edad 13–15: magsabi sa isang tao.
 - Edad 16–18: idagdag ang depresyon at pagtulong sa kaibigan.
 ### Pag-aalaga sa estudyante
-- Anomang tanda ng isip na magpakamatay: samahan ang estudyante, tawagan ang magulang at tulong pang-emerhensiya, at itala ayon sa patakaran.
+- Anomang tanda ng isip na magpakamatay: samahan ang estudyante, tawagan ang magulang at tulong pang-emerhensiya, at itala ayon sa patakaran. Kung maaaring ang magulang ang panganib, sa lider ng proteksiyon ng bata o sa awtoridad lumapit.

@@ -35,11 +35,11 @@ Habang gutom, naalaala ng anak ang bahay ng ama, na sagana [Luke 15:17]. Mabutin
 ## quiz
 ? #Q01 Anong hayop ang pinakain ng anak?
 * Mga baboy
-- Mga kabayo
+- Mga tupa
 = [Luke 15:15].
 ? #Q02 Sino ang tumakbo upang salubungin siya?
 * Ang ama niya
-- Isang kawal
+- Ang kapatid niya
 = [Luke 15:20].
 ? #Q03 Natuwa ba ang ama?
 * Oo

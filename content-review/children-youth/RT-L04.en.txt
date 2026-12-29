@@ -20,7 +20,7 @@ James, a servant of the Lord, wrote to the twelve tribes scattered abroad [James
 ### Receive
 “Wherefore lay apart all filthiness and superfluity of naughtiness, and receive with meekness the engrafted word, which is able to save your souls.” [James 1:21] Meekness is teachability; it admits we may be wrong.
 ### Do
-“But be ye doers of the word, and not hearers only, deceiving your own selves.” [James 1:22] The hearer who does not act "deceives himself": he thinks knowing is being.
+“But be ye doers of the word, and not hearers only, deceiving your own selves.” [James 1:22] The hearer who does not act deceives himself: he thinks knowing is being.
 ### The perfect law of liberty
 “But whoso looketh into the perfect law of liberty, and continueth therein, he being not a forgetful hearer, but a doer of the work, this man shall be blessed in his deed.” [James 1:25] God's word, gladly followed, frees. Contrast the freedom of doing whatever you want, which enslaves [John 8:34].
 ### Test cases
@@ -74,8 +74,8 @@ You will find commands you have failed at many times. Do not turn that into hope
 = [Romans 3:28].
 ? #Q05 Out of the abundance of the heart the mouth
 * speaketh
-- sleeps
-- sings only
+- hideth
+- prayeth
 = [Luke 6:45].
 
 ## teacher

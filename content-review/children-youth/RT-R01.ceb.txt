@@ -55,7 +55,7 @@ Sa wala pa mangutana "Kinsa ang maayo alang kanako?", pangutana "Maayo ba ko ala
 ? #Q01 Dili kamo magpalimbong: ang dautan nga mga panag-uban makadaot sa mga
 * maayong batasan
 - daang batasan
-- kusog nga tingog
+- gagmayng mga bata
 = [1 Corinthians 15:33].
 ? #Q02 Lakat uban sa tawong manggialamon, ug ikaw mahimong
 * manggialamon

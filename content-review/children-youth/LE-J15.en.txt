@@ -35,15 +35,15 @@ The shepherd still had many sheep, but he cared about each one. God knows your n
 ## quiz
 ? #Q01 How many sheep were there?
 * A hundred
-- Two
+- Ten
 = [Luke 15:4].
 ? #Q02 Who looked for the lost one?
 * The shepherd
-- The wolf
+- A neighbour
 = [Luke 15:4].
 ? #Q03 How did he carry it?
 * On his shoulders
-- In a boat
+- On a donkey
 = [Luke 15:5].
 
 ## teacher

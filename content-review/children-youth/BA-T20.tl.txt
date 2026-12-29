@@ -44,18 +44,18 @@ Basahin ang [Joshua 4] at mag-isip ng isang kuwentong dapat ikuwento ng inyong p
 ## quiz
 ? #Q01 Sino ang nanguna papasok sa ilog?
 * Mga saserdoteng may dala ng kaban
-- Mga kawal na nakakabayo
-- Mga mangangalakal
+- Ang mga kawal
+- Ang labindalawang tiktik
 = [Joshua 3:14-15].
 ? #Q02 Ang mga bato ay
 * alaala
 - pader
-- diosdiosan
+- bahay
 = [Joshua 4:7].
 ? #Q03 Upang kayo ay matakot sa Panginoon ninyong Dios
 * magpakailan man
-- sa loob ng isang linggo
-- sa digmaan lamang
+- hanggang sa tumanda kayo
+- sa panahon lamang ng digmaan
 = [Joshua 4:24].
 ? #Q04 Sino ang namuno sa Israel noon?
 * Si Josue
@@ -65,7 +65,7 @@ Basahin ang [Joshua 4] at mag-isip ng isang kuwentong dapat ikuwento ng inyong p
 ? #Q05 Aalalahanin ko ang mga gawa ng
 * Panginoon
 - mga hari
-- sarili ko
+- aking mga magulang
 = [Psalm 77:11].
 
 ## teacher

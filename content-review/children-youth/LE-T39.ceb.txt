@@ -33,11 +33,11 @@ Gitipigan sa magbalantay nga luwas ang iyang mga karnero. Si Jesus mao ang maayo
 ## quiz
 ? #Q01 Si Jehova mao ang akong
 * magbalantay
-- sakayan
+- silingan
 = [Psalm 23:1].
 ? #Q02 Gitultolan niya ako sa daplin sa
 * mga tubig nga malinaw
-- kusog nga kalayo
+- tag-as nga bukid
 = [Psalm 23:2].
 ? #Q03 Kinsa ang miingon, Ako mao ang maayong magbalantay?
 * Si Jesus

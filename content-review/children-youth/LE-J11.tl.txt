@@ -35,11 +35,11 @@ Maaari nating hilingin sa Dios na tulungan tayong makinig.
 ## quiz
 ? #Q01 Sino ang yumaon?
 * Ang manghahasik
-- Ang mangingisda
+- Ang pastol
 = [Luke 8:5].
 ? #Q02 Ang binhi ay ang
 * salita ng Dios
-- tinapay ng mga hari
+- salita ng tao
 = [Luke 8:11].
 ? #Q03 Saan tumubo nang mabuti ang binhi?
 * Mabuting lupa

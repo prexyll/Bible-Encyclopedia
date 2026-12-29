@@ -40,8 +40,8 @@ Habang sinasabi ng Dios ang malulungkot na bunga, nagbigay siya ng pangako: isan
 ## quiz
 ? #Q01 Ano ang unang pinagduda ng ahas sa babae?
 * Ang sinabi ng Dios
-- Ang sarili niyang pangalan
-- Ang pagsikat ng araw
+- Kung nasaan ang Dios
+- Ang pag-ibig ni Adan
 = [Genesis 3:1].
 ? #Q02 Sino ang sinisi ni Adan?
 - Ang ahas lamang
@@ -50,8 +50,8 @@ Habang sinasabi ng Dios ang malulungkot na bunga, nagbigay siya ng pangako: isan
 = [Genesis 3:12].
 ? #Q03 Ano ang pumasok sa sanlibutan sa pamamagitan ng isang tao?
 * Kasalanan
-- Musika
-- Gabi
+- Trabaho
+- Pag-aasawa
 = [Romans 5:12].
 ? #Q04 Sino ang gumawa ng mga kasuutang balat para sa kanila?
 * Ang Panginoong Dios
@@ -60,8 +60,8 @@ Habang sinasabi ng Dios ang malulungkot na bunga, nagbigay siya ng pangako: isan
 = [Genesis 3:21].
 ? #Q05 Ipinangako ng Dios na ang binhi ng babae ay
 * dudurog sa ulo ng ahas
-- maghahari sa isang lungsod
-- muling magtatanim ng halamanan sa araw ding iyon
+- gagawa ng daong
+- titirang muli sa halamanan
 = [Genesis 3:15].
 
 ## teacher

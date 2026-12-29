@@ -46,8 +46,8 @@ Basaha ang [John 3:14-17] human sa [Numbers 21] ug sultihi ang uban kon unsaon s
 ## quiz
 ? #Q01 Miingon ang katawhan, Kami
 * nakasala
-- nakadaog
-- nakatulog
+- mituman
+- nakalimot
 = [Numbers 21:7].
 ? #Q02 Ang bitin ginama sa
 * tumbaga
@@ -57,12 +57,12 @@ Basaha ang [John 3:14-17] human sa [Numbers 21] ug sultihi ang uban kon unsaon s
 ? #Q03 Mao usab, kinahanglan nga ang Anak sa tawo
 * pagapatindugon
 - tagoan
-- koronahan sa Ehipto
+- ipadala sa Ehipto
 = [John 3:14].
 ? #Q04 Ang tanan nga motoo kaniya
 * dili mawala
-- dili na magbuhat
-- madato
+- himoong manalagna
+- dili gayod magsakit
 = [John 3:15].
 ? #Q05 Kinsa ang mibuak sa bitin nga tumbaga sa ulahi?
 * Si Ezequias

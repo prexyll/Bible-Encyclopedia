@@ -35,7 +35,7 @@ Ang nagtitiwala kay Jesus.
 ## quiz
 ? #Q01 Papahirin ng Dios ang lahat ng
 * luha
-- kulay
+- awit
 = [Revelation 21:4].
 ? #Q02 Narito, ginagawa kong
 * bago ang lahat ng mga bagay
@@ -43,7 +43,7 @@ Ang nagtitiwala kay Jesus.
 = [Revelation 21:5].
 ? #Q03 Hindi na magkakaroon ng
 * kamatayan
-- puno
+- awitan
 = [Revelation 21:4].
 
 ## teacher

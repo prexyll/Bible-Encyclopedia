@@ -42,18 +42,18 @@ Gusto sa mga nagtukod nga padakuon ang ilang kaugalingong ngalan. Gihatagan sa D
 ## quiz
 ? #Q01 Unsa ang gusto sa mga nagtukod nga buhaton alang sa ilang kaugalingon?
 * Ngalan
-- Tanaman
-- Balaod
+- Hari
+- Arka
 = [Genesis 11:4].
 ? #Q02 Unsa ang gisagol sa Dios?
 * Ang ilang pinulongan
-- Ang ilang pagkaon
-- Ang adlaw
+- Ang ilang mga hinagiban
+- Ang ilang mga dalan
 = [Genesis 11:7].
 ? #Q03 Ang pagkagarboso magauna sa
 * pagkalaglag
 - dungog
-- pahulay
+- kaalam
 = [Proverbs 16:18].
 ? #Q04 Gikan sa pila gibuhat sa Dios ang tanang nasod?
 * Sa usa

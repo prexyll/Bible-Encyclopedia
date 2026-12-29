@@ -42,12 +42,12 @@ Inilagay siya ni Faraon sa buong lupain, at nag-imbak siya ng pagkain bago ang t
 ? #Q01 Sino ang nagbili kay Jose?
 * Ang mga kapatid niya
 - Si Faraon
-- Isang panadero
+- Si Potiphar
 = [Genesis 45:4].
 ? #Q02 Sa bilangguan, ang Panginoon ay
 * suma kay Jose
 - iniwan siya
-- natutulog
+- nilimot siya
 = [Genesis 39:21].
 ? #Q03 Bakit sinabi ni Jose na sinugo siya ng Dios sa unahan nila?
 * Upang magligtas ng buhay
@@ -56,13 +56,13 @@ Inilagay siya ni Faraon sa buong lupain, at nag-imbak siya ng pagkain bago ang t
 = [Genesis 45:5].
 ? #Q04 Inyong ipinalagay na kasamaan, nguni't ipinalagay ng Dios na
 * kabutihan
-- kapahamakan
-- wala
+- paghihiganti
+- kalungkutan
 = [Genesis 50:20].
 ? #Q05 Magpatawad tayo gaya ng Dios na alang-alang kay Cristo ay
 * nagpatawad sa atin
-- lumimot sa kautusan
-- iniwan tayo
+- nagbigay-gantimpala sa atin
+- humatol sa atin
 = [Ephesians 4:32].
 
 ## teacher

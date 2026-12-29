@@ -1,5 +1,6 @@
 // The optional ministry pack: nothing is fetched until asked for; saved lessons open with their verses without internet
 // after a restart; a changed lesson reaches the pack by itself; a failed download keeps what was there; it can be removed.
+// One age group can be saved alone; an interrupted download goes on where it stopped; files in common come once.
 // Run:  node tests/children-pack-browser.mjs   (needs Playwright and openssl, like offline-browser)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,13 +23,15 @@ execFileSync(process.execPath, [path.join(site, 'tools/build-offline.mjs')], {st
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
 const cert = fs.readFileSync(path.join(work, 'cert.pem'));
 const spki = crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({type: 'spki', format: 'der'})).digest('base64');
-const net = {down: false, fail: null, requests: []};
+const net = {down: false, fail: null, slow: 0, requests: []};
 const types = {'.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2'};
-const server = https.createServer({key: fs.readFileSync(path.join(work, 'key.pem')), cert}, (req, res) => {
+const server = https.createServer({key: fs.readFileSync(path.join(work, 'key.pem')), cert}, async (req, res) => {
   const url = new URL(req.url, 'https://localhost');
   if (net.down) return req.socket.destroy();
   net.requests.push(url.pathname);
   if (net.fail?.(url)) { res.statusCode = 503; return res.end(); }
+  if (net.slow && url.searchParams.has('fot-offline')) await new Promise(r => setTimeout(r, net.slow));
+  if (req.socket.destroyed) return;
   const file = path.join(site, decodeURIComponent(url.pathname).replace(/\/$/, '/index.html'));
   if (!file.startsWith(site) || !fs.existsSync(file)) { res.statusCode = 404; return res.end(); }
   res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
@@ -39,22 +42,30 @@ const home = `https://localhost:${server.address().port}/index.html`;
 const errors = [];
 const step = name => console.log('…', name);
 const start = async () => {
-  const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {channel: 'chromium', headless: false, args: ['--ignore-certificate-errors-spki-list=' + spki], viewport: {width: 390, height: 844}});
+  const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {channel: 'chromium', headless: false, args: ['--ignore-certificate-errors-spki-list=' + spki, '--js-flags=--max-old-space-size=128'], /* little memory, as on a cheap phone */ viewport: {width: 390, height: 844}});
   const page = context.pages()[0] || await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   return {context, page};
 };
 const ministry = () => net.requests.filter(p => p.includes('/ministry/'));
 const cached = page => page.evaluate(async () => (await (await caches.open('fot-ministry')).keys()).map(r => new URL(r.url).pathname.split('/ministry/')[1]).sort());
+// The files a pack download asked for since a moment, and how often one was asked for again.
+const asked = from => net.requests.slice(from).filter(p => /\/(ministry|data\/bible)\//.test(p) && !p.endsWith('pack.json'));
 const card = page => page.locator('#ministry-offline');
+let context, page;
 try {
-  let {context, page} = await start();
+  ({context, page} = await start());
   step('install');
   await page.goto(home); await page.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
   await page.waitForTimeout(1500); await page.reload(); await page.waitForTimeout(1000);
   assert.deepEqual(ministry(), [], 'nothing of the ministry until it is opened');
-  await page.evaluate(() => { location.hash = '#/teach/children'; });
+  // Regression: an age group ticked before the sizes are known was a page error.
+  await page.evaluate(() => {
+    new MutationObserver((_, watch) => { const b = document.querySelector('#ministry-offline input'); if (!b) return; watch.disconnect(); b.click(); b.click(); window.ticked = !document.querySelector('#ministry-offline [data-size]').textContent; }).observe(document.body, {childList: true, subtree: true});
+    location.hash = '#/teach/children';
+  });
   await card(page).getByRole('button', {name: /Save lessons/}).waitFor();
+  assert.equal(await page.evaluate(() => window.ticked), true, 'ticked before the size was there');
   assert.deepEqual(await cached(page), [], 'opening the page saves no pack');
   // A download that fails keeps nothing half done and can be tried again.
   net.fail = url => url.pathname.includes('/data/bible/KJV/44.js');
@@ -62,8 +73,11 @@ try {
   await page.waitForFunction(() => document.querySelector('#ministry-offline [role=status]').textContent.includes('did not finish'));
   assert.deepEqual(await cached(page), []);
   net.fail = null;
+  const came = asked(0).filter(p => p.includes('/ministry/data/')), again = net.requests.length;
   await card(page).getByRole('button', {name: /Save lessons/}).click();
   await page.waitForFunction(() => document.querySelector('#ministry-offline [role=status]').textContent.startsWith('Saved'));
+  assert.ok(came.length > 20, 'some lessons came before the failure');
+  assert.deepEqual(asked(again).filter(p => came.includes(p)), [], 'trying again downloads only what is still missing');
   const files = await cached(page);
   assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || /^data\/(art|cards|coloring)\./.test(f)) && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
   console.log('PASS download, failure and retry:', files.length, 'files');
@@ -123,13 +137,59 @@ try {
   await page.evaluate(() => dispatchEvent(new Event('afterprint')));
   console.log('PASS coloring sheets: separate, optional, printed offline once saved');
   // A changed lesson reaches the saved pack by itself the next time the app opens online.
-  const file = path.join(site, 'ministry/data/LE-F08.en.js');
+  const file = path.join(site, 'ministry/data/LE-F08.en.js'), before = net.requests.length;
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('God’s Free Gift', 'God’s Free Gift (changed)'));
   execFileSync(process.execPath, [path.join(site, 'tools/build-offline.mjs')], {stdio: 'ignore'});
   await context.close(); net.down = false; ({context, page} = await start());
   await page.goto(home);
-  await page.waitForFunction(async () => { const c = await caches.open('fot-ministry'); for (const r of await c.keys()) if (r.url.includes('LE-F08.en')) return (await (await c.match(r)).text()).includes('(changed)'); }, null, {polling: 500});
+  // Asked again and again from here: waitForFunction takes the promise of an async function for a yes.
+  for (let n = 0; !await page.evaluate(async () => (await (await (await caches.open('fot-ministry')).match('ministry/data/LE-F08.en.js')).text()).includes('(changed)')); n++) { assert.ok(n < 100, 'the change never came'); await page.waitForTimeout(200); }
+  assert.deepEqual(asked(before).map(p => p.split('/').pop()), ['LE-F08.en.js'], 'an update downloads only the changed file');
   console.log('PASS automatic pack update');
+  // A saved lesson is not downloaded again when it is opened with internet, nor kept a second time.
+  {
+    const from = net.requests.length;
+    await page.evaluate(() => { location.hash = '#/teach/children/LE/F08'; });
+    await page.getByRole('heading', {name: /\(changed\)/}).first().waitFor();
+    assert.deepEqual(asked(from), [], 'the saved lesson opens from the device');
+  }
+  // One age group in another language, with the app closed in the middle of the download.
+  await page.evaluate(() => { localStorage.setItem('be-lang', 'tl'); location.hash = '#/teach/children'; });
+  await page.reload();
+  const save = () => card(page).locator('button').first(), group = age => card(page).locator(`input[value="tl.${age}"]`);
+  await save().filter({hasText: 'MB'}).waitFor();
+  const size = async () => +(await save().innerText()).match(/([\d.]+) MB/)[1], whole = await size();
+  await group('BA').uncheck(); await group('RT').uncheck();
+  assert.ok(await size() < whole * 0.8, 'one age group is less to download');
+  const from = net.requests.length;
+  net.slow = 150;
+  await save().click();
+  while (asked(from).length < 40) await page.waitForTimeout(100);
+  await context.close();
+  const first = asked(from), rest = net.requests.length;
+  net.slow = 0;
+  ({context, page} = await start());
+  await page.goto(home);
+  await page.waitForFunction(() => localStorage.getItem('fot-ministry').split(',').includes('tl.LE'), null, {polling: 300, timeout: 60000});
+  const second = asked(rest);
+  assert.ok(second.length > 50, `the rest came by itself: ${second.length}`);
+  assert.ok(second.filter(p => first.includes(p)).length <= 6, 'only the files that were on their way come again');
+  assert.deepEqual([...first, ...second].filter(p => /\/ministry\/[\w-]+\.js$|course\.js/.test(p)), [], 'the program files are shared by the languages');
+  const both = await cached(page);
+  assert.ok(both.includes('data/LE-F08.tl.js') && !both.some(f => /(BA|RT)[-.].*tl\.js$/.test(f)) && both.includes('data/RT-F10.en.js'), 'only the chosen group was added');
+  assert.ok(!(await page.evaluate(() => caches.keys())).includes('fot-ministry-next'), 'nothing is left aside');
+  await context.close(); net.down = true; ({context, page} = await start());
+  await page.goto(home + '#/teach/children/LE/games/F08');
+  await page.locator('#ministry-games [data-game="verse"]').click();
+  await page.locator('#ministry-games [data-pick]').first().waitFor();
+  console.log(`PASS one age group; interrupted after ${first.length} files, ${second.length} more after the restart`);
+  await page.evaluate(() => { location.hash = '#/teach/children'; });
+  await card(page).locator('[data-size]').first().filter({hasText: '✓'}).waitFor(); // also without internet the page says what is saved
+  await card(page).locator('button').nth(1).click();
+  await card(page).locator('button').nth(1).waitFor({state: 'hidden'});
+  assert.ok(!(await cached(page)).some(f => f.endsWith('.tl.js')) && (await cached(page)).includes('data/LE-F08.en.js'), 'removed without internet; English stays');
+  await context.close(); net.down = false; ({context, page} = await start());
+  await page.goto(home); await page.evaluate(() => localStorage.setItem('be-lang', 'en')); await page.reload();
   await page.evaluate(() => { location.hash = '#/teach/children'; });
   await card(page).getByRole('button', {name: /Remove/}).click();
   await card(page).getByRole('button', {name: /Save lessons/}).waitFor();
@@ -142,5 +202,4 @@ try {
   assert.deepEqual(await cached(page), []);
   console.log('PASS remove');
   assert.deepEqual(errors, []);
-  await context.close();
-} finally { server.close(); fs.rmSync(work, {recursive: true, force: true}); }
+} finally { await context?.close(); server.close(); fs.rmSync(work, {recursive: true, force: true, maxRetries: 10}); }

@@ -48,8 +48,8 @@ Hilingin sa Dios na pagpalain ang iyong bayan, paaralan at mga pinuno, kahit hin
 ## quiz
 ? #Q01 Tinuya ng bayan ang
 * mga sugo ng Dios
-- mga mangangalakal
-- mga magsasaka
+- mga saserdote ni Baal
+- mga pinuno ng hukbo
 = [2 Chronicles 36:16].
 ? #Q02 Ilang taon ang binanggit ni Jeremias?
 * Pitumpu
@@ -58,8 +58,8 @@ Hilingin sa Dios na pagpalain ang iyong bayan, paaralan at mga pinuno, kahit hin
 = [Jeremiah 29:10].
 ? #Q03 Dapat hanapin ng mga bihag ang kapayapaan ng
 * bayan
-- hukbo ng kaaway lamang
-- dagat
+- Jerusalem lamang
+- Egipto
 = [Jeremiah 29:7].
 ? #Q04 Sino ang nagpabalik sa kanila?
 * Si Ciro
@@ -69,7 +69,7 @@ Hilingin sa Dios na pagpalain ang iyong bayan, paaralan at mga pinuno, kahit hin
 ? #Q05 Pagiisip tungkol sa kapayapaan, at hindi tungkol sa
 * kasamaan
 - kagalakan
-- tahanan
+- pag-asa
 = [Jeremiah 29:11].
 
 ## teacher

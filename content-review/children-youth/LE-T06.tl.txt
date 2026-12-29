@@ -31,15 +31,15 @@ Tinawag na Babel ang bayan [Genesis 11:9].
 ## quiz
 ? #Q01 Ano ang itinayo ng mga tao?
 * Isang tore
-- Isang bangka
+- Isang daong
 = [Genesis 11:4].
 ? #Q02 Sino ang gumulo sa kanilang salita?
 * Ang Panginoon
-- Isang hari
+- Isang anghel
 = [Genesis 11:9].
 ? #Q03 Ano ang itinawag sa bayan?
 * Babel
-- Betlehem
+- Jerico
 = [Genesis 11:9].
 
 ## teacher

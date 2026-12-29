@@ -28,7 +28,7 @@ Kon masulob-on ang higala, makapabilin kita nga duol ug makaampo.
 
 ## application
 - Pag-ampo kon masulob-on.
-- Ayaw pagbalos og sumbag.
+- Ayaw pagbalos og sumbag. Sultihi ang luwas nga hamtong.
 
 ## discussion
 - #D01 Asa nag-ampo si Jesus?
@@ -39,15 +39,15 @@ Kon masulob-on ang higala, makapabilin kita nga duol ug makaampo.
 ## quiz
 ? #Q01 Asa siya nag-ampo?
 * Getsemani
-- Betlehem
+- Sa templo
 = [Matthew 26:36].
 ? #Q02 Ang iyang mga higala
 * natulog
-- naglangoy
+- nag-awit
 = [Matthew 26:40].
 ? #Q03 Miingon siya, Iuli sa sakub ang imong
 * pinuti
-- kalo
+- sungkod
 = [Matthew 26:52].
 
 ## teacher

@@ -58,13 +58,13 @@ Basahin ang [Proverbs 3:13-18], [James 3:13-17] at [Matthew 7:24]. Ang karununga
 ## quiz
 ? #Q01 Binalaan ng Dios ang mga hari na huwag magparami ng
 * mga asawa
-- mga panalangin
-- mga balumbon
+- mga hukom
+- mga tupa
 = [Deuteronomy 17:17].
 ? #Q02 Iniligaw ng mga asawa ni Salomon ang
 * kaniyang puso
 - kaniyang hukbo
-- kaban
+- kaniyang mga anak
 = [1 Kings 11:3].
 ? #Q03 Sinabi ni Jesus, narito, ang lalong dakila kay Salomon ay
 * narito na
@@ -74,7 +74,7 @@ Basahin ang [Proverbs 3:13-18], [James 3:13-17] at [Matthew 7:24]. Ang karununga
 ? #Q04 Sinasabi ni Santiago na humingi na may
 * pananampalataya, walang pagaalinlangan
 - galit
-- sa harap ng madla lamang
+- handog sa templo lamang
 = [James 1:6].
 ? #Q05 Si Cristo ay ginawa sa atin na
 * karunungan

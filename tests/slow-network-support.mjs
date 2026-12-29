@@ -2,6 +2,10 @@
 // all downloads. Files can be made to fail or to stall, and the connection can be cut and restored.
 import fs from 'node:fs/promises';
 import http from 'node:http';
+import https from 'node:https';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
@@ -18,11 +22,23 @@ export const PROFILES = {
   verySlow: {latency: 800, bytesPerSecond: 50000},   // about 400 kbit/s
 };
 
-export async function slowServer(dir, profile = 'fast') {
+// A certificate for this run only. The app saves things for use offline only over https.
+async function certificate() {
+  const work = await fs.mkdtemp(path.join(os.tmpdir(), 'fot-cert-')), key = path.join(work, 'key.pem'), file = path.join(work, 'cert.pem');
+  try {
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', key, '-out', file, '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
+    const cert = await fs.readFile(file);
+    return {key: await fs.readFile(key), cert, trust: '--ignore-certificate-errors-spki-list=' + crypto.createHash('sha256').update(new crypto.X509Certificate(cert).publicKey.export({type: 'spki', format: 'der'})).digest('base64')};
+  } finally { await fs.rm(work, {recursive: true, force: true}); }
+}
+
+// With {secure: true} the address is https, and the browser must be started with the argument in `trust`.
+export async function slowServer(dir, profile = 'fast', {secure = false} = {}) {
   const net = {...PROFILES[profile], offline: false, fail: null, stall: null, sent: 0, requests: [], open: new Set()};
   let free = 0; // when the shared line is next free
   const zipped = new Map();
-  const server = http.createServer(async (req, res) => {
+  const own = secure ? await certificate() : null;
+  const server = (own ? work => https.createServer({key: own.key, cert: own.cert}, work) : http.createServer)(async (req, res) => {
     const rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
     net.requests.push(rel);
     if (net.offline) return req.socket.destroy();
@@ -49,7 +65,7 @@ export async function slowServer(dir, profile = 'fast') {
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   return {
-    url: `http://127.0.0.1:${server.address().port}/`, net,
+    url: own ? `https://localhost:${server.address().port}/` : `http://127.0.0.1:${server.address().port}/`, trust: own?.trust, net,
     use: name => { Object.assign(net, PROFILES[name]); free = 0; },
     close: () => new Promise(r => { net.open.forEach(clearTimeout); server.closeAllConnections(); server.close(r); }),
   };

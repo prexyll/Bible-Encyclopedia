@@ -37,15 +37,15 @@ Makaampo ug makaawit kita kon magmasulob-on.
 ## quiz
 ? #Q01 Kanus-a sila nag-awit?
 * Sa tungang gabii
-- Sa paniudto
+- Sa buntag
 = [Acts 16:25].
 ? #Q02 Unsa ang nauyog?
 * Ang mga patukoranan sa bilanggoan
-- Kahoy
+- Ang templo
 = [Acts 16:26].
 ? #Q03 Tumoo ka sa Ginoong Jesucristo, ug
 * mamaluwas ka
-- motaas ka
+- madato ka
 = [Acts 16:31].
 
 ## teacher

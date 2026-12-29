@@ -45,17 +45,17 @@ Tungod kay gihatag ni Jesus ang iyang kaugalingon sa makausa, ang mga magtutuo m
 ? #Q01 Pabuhaton mo sila ug usa ka balaang puloy-anan aron ako
 * magapuyo sa taliwala nila
 - mobiya kanila
-- mobuhis kanila
+- mohukom kanila
 = [Exodus 25:8].
 ? #Q02 Ang kinabuhi sa unod anaa sa
 * dugo
-- bulawan
-- tolda
+- mga bukog
+- gininhawa
 = [Leviticus 17:11].
 ? #Q03 Ang dugo sa mga vaca ug kanding dili gayud
 * makapala sa mga sala
-- makita
-- madala
+- makapalipay sa mga sacerdote
+- makatabon sa halaran
 = [Hebrews 10:4].
 ? #Q04 Gihalad ni Kristo ang iyang lawas
 * sa nakausa nga sa gihapon
@@ -64,8 +64,8 @@ Tungod kay gihatag ni Jesus ang iyang kaugalingon sa makausa, ang mga magtutuo m
 = [Hebrews 10:10].
 ? #Q05 Unsa ang mipuno sa tabernakulo?
 * Ang himaya ni Jehova
-- Tubig
-- Aso gikan sa tore
+- Usa ka kusog nga hangin
+- Daghang manulonda
 = [Exodus 40:34].
 
 ## teacher

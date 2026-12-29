@@ -51,18 +51,18 @@ Ang kausaban sa mga tinun-an kinahanglang ipasabot. Ang mga tawo nga nagtago luy
 ## quiz
 ? #Q01 Kong si Cristo wala banhawa, ang among pagwali
 * kawang lamang
-- hanas
-- karaan
+- natago
+- wala mahuman
 = [1 Corinthians 15:14].
 ? #Q02 Gitugyan si Kristo tungod sa atong mga paglapas, ug gibanhaw alang sa
 * pagpamatarung kanato
-- kalipay lamang
-- edukasyon
+- paglipay kanato
+- panig-ingnan kanato
 = [Romans 4:25].
 ? #Q03 Miingon si David nga dili itugot sa Dios nga ang iyang Balaan makakita sa
 * pagkadunot
-- Roma
-- kangitngit lamang
+- kasubo
+- lubnganan
 = [Psalm 16:10].
 ? #Q04 Unsang tinun-an ang nangayo nga makita ang agi sa mga lansang?
 * Si Tomas

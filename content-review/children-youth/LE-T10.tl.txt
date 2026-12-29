@@ -31,11 +31,11 @@ Dumating ang mga kapatid niya upang humingi ng pagkain. Umiyak si Jose at hindi 
 ## quiz
 ? #Q01 Ano ang ibinigay ni Jacob kay Jose?
 * Isang tunika
-- Isang barko
+- Isang singsing
 = [Genesis 37:3].
 ? #Q02 Sino ang kasama ni Jose?
 * Ang Panginoon
-- Wala
+- Ang mga kapatid niya
 = [Genesis 39:2].
 ? #Q03 Gumanti ba si Jose ng masama?
 * Hindi, naging mabait siya

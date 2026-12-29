@@ -41,13 +41,13 @@ I-post lang ang imong isulti sa nawong; walay away, walay pagpaambit og dili tin
 ## quiz
 ? #Q01 Ang mga magtutuo gitawag nga
 * mga embahador ni Cristo
-- mga tumatan-aw
+- mga sacerdote ni Aaron
 - mga maghuhukom
 = [2 Corinthians 5:20].
 ? #Q02 Gihatag sa Dios kanato ang pag-alagad sa
 * pagpasig-uli
-- pagpanaway
-- pagpakahilom
+- paghukom
+- kasugoan
 = [2 Corinthians 5:18].
 ? #Q03 Ang maayong buhat angay mogiya sa uban nga
 * magpasidungog sa Amahan
@@ -57,7 +57,7 @@ I-post lang ang imong isulti sa nawong; walay away, walay pagpaambit og dili tin
 ? #Q04 Ang sinultihan angay
 * timplada sa asin
 - puno sa kasuko
-- tinago
+- kanunay nga mubo
 = [Colossians 4:6].
 ? #Q05 Sa dili pa motubag angay kitang magdali sa
 * pagpamati

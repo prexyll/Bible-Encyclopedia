@@ -44,13 +44,13 @@ Kinahanglang walay ikasaway ang carnero [Exodus 12:5]. Gitawag ni Juan si Jesus 
 ## quiz
 ? #Q01 Ang carnero kinahanglang
 * walay ikasaway
-- bisan piang
-- tigulang
+- piang o masakiton
+- tulo ka tuig ang kagulangon
 = [Exodus 12:5].
 ? #Q02 Asa gibutang ang dugo?
 * Sa mga haligi sa pultahan
-- Sa ilang sapatos
-- Sa suba
+- Sa halaran lamang
+- Sa ilang mga kamot
 = [Exodus 12:7].
 ? #Q03 Ang Pasko sa Pagsaylo saulogon isip
 * handumanan
@@ -64,8 +64,8 @@ Kinahanglang walay ikasaway ang carnero [Exodus 12:5]. Gitawag ni Juan si Jesus 
 = [1 Corinthians 5:7].
 ? #Q05 Unsa ang dili angay mabali?
 * Bukog niya
-- Ang iyang pulong lamang
-- Ang pultahan
+- Ang copa
+- Ang tinapay nga walay levadura
 = [John 19:36].
 
 ## teacher

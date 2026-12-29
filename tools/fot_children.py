@@ -10,6 +10,7 @@ Apply it with fot_updates.py.
 """
 import argparse
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -29,7 +30,9 @@ LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql',
              'fot_art_batch07_reuse.sql', 'fot_art_batch08_nile.sql', 'fot_art_batch09_samaria.sql', 'fot_art_batch10_classroom.sql',
              'fot_art_v51.sql',
              'fot_art_j09_woman_v5.sql', 'fot_art_production.sql', 'fot_art_production_approval.sql', 'fot_art_v53.sql')
-APPROVED = frozenset()  # (lesson, age, language) the owner has approved
+# What the owner has approved for the public. Only this goes into the public package (tools/public_release.py):
+# a lesson as (lesson, age, language); an activity, a teacher's page or a picture's description as (its ID, language).
+APPROVED = frozenset()
 LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));
 CREATE TABLE children_lesson (lesson TEXT NOT NULL, age TEXT NOT NULL CHECK(age IN ('LE','BA','RT')), lang TEXT NOT NULL CHECK(lang IN ('en','tl','ceb')),
@@ -51,8 +54,8 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
 
 
-def parse(path):
-    """'title:' then '## part' sections. See any lesson file for the shape."""
+def parse(path, spread=True):
+    """'title:' then '## part' sections. See any lesson file for the shape. spread=False keeps the choices as written."""
     lesson, part = {}, None
     for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
         line = line.rstrip()
@@ -106,7 +109,20 @@ def parse(path):
         require(len(set(ids)) == len(ids), f'{path.name}: a question ID is used twice')
     require(all(a for _, a, _ in lesson['discussion']), f'{path.name}: a discussion question has no answer')
     require(all(q['correct'] is not None and len(q['choices']) > 1 and q['why'] for q in lesson['quiz']), f'{path.name}: a quiz question is not whole')
+    if spread:
+        spread_answers(path.name[:6], lesson['quiz'])
     return lesson
+
+
+def spread_answers(lesson, quiz):
+    """Moves each right answer to a place that depends only on the lesson and the question's order: every place once,
+    in a mixed order, before any place comes again. Every build and every language gets the same places."""
+    for size in {len(q['choices']) for q in quiz}:
+        for index, q in enumerate([q for q in quiz if len(q['choices']) == size]):
+            mixed = sorted(range(size), key=lambda place: hashlib.sha256(f'{lesson}/{size}/{index // size}/{place}'.encode()).digest())
+            right = q['choices'].pop(q['correct'])
+            q['correct'] = mixed[index % size]
+            q['choices'].insert(q['correct'], right)
 
 
 def permanent(text, kind, where):
@@ -137,7 +153,7 @@ def step_sql():
         out.append(f"INSERT INTO children_lesson VALUES('{lesson}','{age}','{lang}','{status}',{quote(dump(body))});")
     for kind in KINDS:
         for position, item in enumerate(bank[kind]):
-            status = 'approved' if item['id'] in APPROVED else 'draft'
+            status = 'approved' if all((item['id'], lang) in APPROVED for lang in ('en', 'tl', 'ceb')) else 'draft'
             out.append(f"INSERT INTO children_bank VALUES('{kind}','{item['id']}',{position},'{status}',{quote(dump(item))});")
     return '\n'.join(out) + '\n' + ART_49.read_text(encoding='utf-8')
 
@@ -203,6 +219,8 @@ def render(db):
             for kind, status, payload in mine:
                 items['items' if name == 'resources' else kind].append({k: v[lang] if isinstance(v, dict) else v for k, v in json.loads(payload).items()})
             items['status'] = 'approved' if all(status == 'approved' for _, status, _ in mine) else 'draft'
+            if name == 'resources':
+                items['words'] = sum(kind == 'terms' for kind, _, _ in bank)  # the printed bingo and crossword need some
             out[f'ministry/data/{name}.{lang}.js'] = note + f'FOTChildren.add("{name}.{lang}",{dump(items)});\n'
     # One question index for each age and language: the activities load it instead of every lesson file. A lesson not
     # yet translated gives its English questions, as the lesson page itself does.

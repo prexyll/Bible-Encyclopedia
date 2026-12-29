@@ -63,11 +63,11 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
   = Lainlain ang tubag.
 
 ## quiz
-? #Q01 Miingon si Elias, Igo na; karon, Oh Jehova, kuhaa ang akong
-* kinabuhi
-- bisti
-- kaaway
-= [1 Kings 19:4].
+? #Q06 Usa ka manolonda mikablit kang Elias ug miingon, Tumindog ka ug
+* kumaon
+- mag-ampo
+- umadto kang Achab
+= [1 Kings 19:5].
 ? #Q02 Sa tapus sa kalayo,
 * ang usa ka malinawon nga diyutayng tingog
 - dakong bagyo
@@ -76,7 +76,7 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 ? #Q03 Ngano nga nagsubo ka, Oh kalag ko? ... Lumaum ka sa
 * Dios
 - tawo
-- kalampusan
+- imong kaugalingon
 = [Psalm 42:11].
 ? #Q04 Umari kanako kamong tanan nga gikapuyan ug gibug-atan, ug
 * papahulayon ko kamo
@@ -85,15 +85,15 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 = [Matthew 11:28].
 ? #Q05 Dili ko gayud buhian ikaw, dili ko gayud
 * pagabiyaan ikaw
-- pagatudloan ikaw
-- pagakapuyon ikaw
+- pagasulayan ikaw
+- pagacastigohon ikaw
 = [Hebrews 13:5].
 
 ## teacher
 ### Pag-andam
 - Tun-i ang 1 Hari 19, Salmo 42. Andama ang linya sa krisis, kontak sa ginikanan ug kauban nga pangulo.
 ### Sa klase (mga 40 ka minuto)
-- 5 ka minuto: pribadong kard sa pagbati.
+- 5 ka minuto: pribadong kard sa pagbati. Basahon sa mga lider ang mga kard sa dili pa mopauli si bisan kinsa.
 - 12 ka minuto: si Elias.
 - 10 ka minuto: Salmo 42.
 - 8 ka minuto: kaluwasan ug suporta.
@@ -102,4 +102,4 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 - Edad 13–15: sultihi ang usa ka tawo.
 - Edad 16–18: idugang ang depresyon ug pagtabang sa higala.
 ### Pag-atiman sa estudyante
-- Bisan unsang timaan sa hunahuna nga maghikog: ubani ang estudyante, tawagi ang ginikanan ug tabang sa emerhensiya, ug itala sumala sa palisiya.
+- Bisan unsang timaan sa hunahuna nga maghikog: ubani ang estudyante, tawagi ang ginikanan ug tabang sa emerhensiya, ug itala sumala sa palisiya. Kon posible nga ang ginikanan ang kakuyaw, sa lider sa pagpanalipod sa bata o sa awtoridad moduol.

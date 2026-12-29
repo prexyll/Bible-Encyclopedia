@@ -35,11 +35,11 @@ Makasulti kita sa tinuod ug magmaluloton, bisan kon adunay dili maayo kanato.
 ## quiz
 ? #Q01 Si Esteban puno sa
 * pagtuo
-- kuwarta
+- kasuko
 = [Acts 6:5].
 ? #Q02 Kinsa ang iyang nakita sa langit?
 * Si Jesus
-- Hari sa Roma
+- Si Moises
 = [Acts 7:56].
 ? #Q03 Unsa ang iyang gihangyo nga buhaton sa Dios?
 * Pasayloon sila

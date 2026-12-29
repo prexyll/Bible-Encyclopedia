@@ -31,15 +31,15 @@ The city was called Babel [Genesis 11:9].
 ## quiz
 ? #Q01 What did the people build?
 * A tower
-- A boat
+- An ark
 = [Genesis 11:4].
 ? #Q02 Who mixed up their words?
 * The LORD
-- A king
+- An angel
 = [Genesis 11:9].
 ? #Q03 What was the city called?
 * Babel
-- Bethlehem
+- Jericho
 = [Genesis 11:9].
 
 ## teacher

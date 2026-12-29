@@ -37,11 +37,11 @@ Pagkatapos ay umuwi siyang kasama nila at sumunod sa kanila [Luke 2:51].
 ## quiz
 ? #Q01 Ilang taon si Jesus?
 * Labindalawa
-- Dalawa
+- Dalawampu
 = [Luke 2:42].
 ? #Q02 Saan siya natagpuan?
 * Sa templo
-- Sa bangka
+- Sa bahay ng pinsan
 = [Luke 2:46].
 ? #Q03 Sumunod ba si Jesus kina Maria at Jose?
 * Oo

@@ -22,12 +22,12 @@ export const AREAS = {
   navigation: {
     about: 'The six menus and the header',
     files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
-    tests: ['navigation-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser'],
+    tests: ['navigation-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser', 'public-release-browser'],
   },
   children: {
     about: 'Children and Youth Ministry',
-    files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/fot_children/, /^tools\/fot_art/],
-    tests: ['children-browser', 'children-more-browser', 'children-pack-browser', 'ministry-pictures-browser', 'ministry-slides-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
+    files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/(fot_children|fot_art|public_release)/],
+    tests: ['children-browser', 'children-more-browser', 'children-games-browser', 'children-slides-browser', 'children-pack-browser', 'ministry-pictures-browser', 'ministry-slides-browser', 'public-release-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
   },
   print: {
     about: 'Print Studio and Gospel tracts',

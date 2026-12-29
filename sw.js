@@ -1,6 +1,6 @@
 // Offline support when the app is served over https. This saves the app itself. The large library (Bibles,
 // dictionaries, cross references) is downloaded by js/offline.js, or saved as each book is opened.
-const V = 'be-v249';
+const V = 'be-v250';
 const CORE = ['./', 'index.html', 'fot-live.html', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'manifest.webmanifest', 'offline-manifest.json', 'css/offline.css', 'js/offline.js',
   'css/fonts.css', 'css/fonts/fot-sans-regular.woff2', 'css/fonts/fot-sans-bold.woff2',
   'css/fonts/fot-sans-italic.woff2', 'css/fonts/fot-sans-bolditalic.woff2', 'css/app.css', 'css/themes.css', 'css/teaching.css', 'css/presentation.css', 'css/fot-stage.css', 'css/fot-hymnal.css', 'css/fot-control.css', 'css/word-verses.css', 'css/guide.css', 'js/guide.js', 'css/menus.css', 'js/menus.js', 'js/home.js', 'js/ui-words.js', 'css/links-map.css', 'js/word-verses.js', 'css/gospel-harmony.css', 'css/reading-calendar.css', 'css/jesus.css', 'css/print-studio.css',
@@ -92,14 +92,20 @@ async function libraryFile(e, url) {
   return kept;
 }
 async function ministryFile(e) {
+  // A saved pack of this very version comes first: nothing is downloaded, or kept, twice (ministry/pack.js).
+  const pack = await caches.open('fot-ministry');
+  if ((await pack.match('ministry/pack.json'))?.headers.get('X-FOT-Version') === N) {
+    const own = await pack.match(e.request, { ignoreSearch: true, ignoreVary: true });
+    if (own) return own;
+  }
   const c = await caches.open(V), kept = await c.match(e.request);
   if (kept) return kept;
   try {
     const r = await fetch(e.request);
     if (r.ok) { await c.put(e.request, r.clone()).catch(() => {}); return r; }
-    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || r;
+    return (await pack.match(e.request, { ignoreSearch: true, ignoreVary: true })) || r;
   } catch {
-    return (await (await caches.open('fot-ministry')).match(e.request, { ignoreSearch: true, ignoreVary: true })) || Response.error();
+    return (await pack.match(e.request, { ignoreSearch: true, ignoreVary: true })) || Response.error();
   }
 }
 self.addEventListener('fetch', e => {

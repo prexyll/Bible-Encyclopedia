@@ -49,13 +49,13 @@ Kining mga higala sa ulahi nag-alagad kang Jesus nga maisog. Ang usa ka gabii sa
 ## quiz
 ? #Q01 Nag-ampo si Jesus, dili ingon sa kabubut-on ko, kondili
 * ingon sa imo
-- ingon sa ilang giingon
-- ingon sa gipangayo ni Judas
+- ingon sa gihangyo sa akong mga tinun-an
+- ingon sa giingon sa mga sacerdote
 = [Matthew 26:39].
 ? #Q02 Managtukaw ug manag-ampo, aron dili kamo masulod sa
 * panulay
-- siyudad
-- katulog
+- kasubo
+- katalagman
 = [Matthew 26:41].
 ? #Q03 Kinsa ang nagbudhi kaniya pinaagi sa halok?
 * Si Judas

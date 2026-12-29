@@ -12,7 +12,7 @@ var FOTGames = globalThis.FOTGames || (() => {
   const GAMES = ['trivia', 'truefalse', 'who', 'detective', 'verse', 'scramble', 'disappear', 'flashcards', 'reference', 'match', 'books', 'categories', 'timeline', 'drill'];
   const BOOK_GROUPS = [5, 17, 22, 27, 39, 43, 44, 57, 65, 66];
   const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  const pick = (list, n) => shuffle(list).slice(0, n);
+  const pick = (list, n) => shuffle(list).slice(0, Math.max(0, n));
   const plain = s => String(s).replace(/\s*\[[^\]]+\]/g, '').trim() || String(s).replace(/[[\]]/g, '');
   // Level 1 (easy) to 3 (hard): content up to that level; when that is too little for a round, everything.
   const upTo = (list, level, least) => { const some = list.filter(x => x.level <= level); return some.length >= least ? some : list; };
@@ -22,6 +22,23 @@ var FOTGames = globalThis.FOTGames || (() => {
     const out = [];
     for (const r of refList(ref)) out.push(...(await verses(r, LANG_ED[lang], 6)).map(x => x.t));
     return out.join(' ');
+  };
+  // The readings that hold none of this reference's verses: another reading of the same verse would also be right.
+  const elsewhere = (ref, all) => {
+    const span = r => [r.b * 1e6 + r.c * 1e3 + (r.v || 0), r.b * 1e6 + r.c2 * 1e3 + (r.v2 || 999)], own = refList(ref).map(span);
+    const apart = x => !refList(x).map(span).some(([from, to]) => own.some(([a, z]) => from <= z && a <= to)), out = all.filter(apart);
+    if (out.length > 2) return out;
+    // One lesson has too few readings: verses of the same book, in other chapters, or in the same one when it has only one.
+    const { b, c, v } = refList(ref)[0], book = BIBLE_BOOKS[b - 1], verse = v || 1;
+    const more = book.counts.length > 1 ? book.counts.flatMap((n, i) => i + 1 !== c && n >= verse ? [`${book.KJV} ${i + 1}:${verse}`] : []) : Array.from({ length: book.counts[0] }, (_, i) => `${book.KJV} 1:${i + 1}`);
+    return out.concat(pick(more.filter(apart), 3));
+  };
+  // Another word in place of one of a verse, with the same kind of first letter, so that the capital gives nothing away
+  // and a name (Jesus) is never written small.
+  const capital = x => x[0] !== x[0].toLowerCase();
+  const like = (word, pool) => {
+    const others = pool.filter(x => x.toLowerCase() !== word.toLowerCase()), small = others.filter(x => !capital(x));
+    return capital(word) ? small.map(x => x[0].toUpperCase() + x.slice(1)).concat(others.filter(capital)).map(x => word === word.toUpperCase() ? x.toUpperCase() : x) : small;
   };
   // "Exodus 2:1-10; Exodus 3:1-10" is two verses, each its own link.
   const cite = (ref, rich) => ref.split(';').map(r => rich(`[${r.trim()}]`)).join(' ');
@@ -160,6 +177,20 @@ var FOTGames = globalThis.FOTGames || (() => {
     };
   };
 
+  // A verse with one word missing.
+  async function gaps({ memory, lang, rich, level, count }) {
+    const all = await Promise.all(memory.map(async ref => ({ ref, verse: await text(ref, lang) })));
+    const WORD = /\p{L}[\p{L}’'-]{2,}\p{L}/gu;
+    const words = [...new Set(all.flatMap(v => v.verse.match(WORD) || []))];
+    return pick(all, count).flatMap(({ ref, verse }) => {
+      const found = pick([...verse.matchAll(WORD)], 1)[0];
+      if (!found) return [];
+      const word = found[0];
+      return [{ ask: `<p>${esc(verse.slice(0, found.index))}<strong>_____</strong>${esc(verse.slice(found.index + word.length))}</p>`, note: WORDS[lang].missing,
+        ...choose(word, [...new Set(like(word, words))], level), why: `${esc(verse)} ${cite(ref, rich)}` }];
+    });
+  }
+
   // ---------- One builder for each activity: the cards of a round, and how many points it holds ----------
   const BUILD = {
     trivia: ({ quiz, rich, level, count }) => pick(quiz, count).map(q => {
@@ -186,20 +217,7 @@ var FOTGames = globalThis.FOTGames || (() => {
     }),
     detective: ({ play, rich, level, count, only }) => pick(only ? play.cases.filter(x => x.lessons?.includes(only)) : upTo(play.cases, level, count), count).map(x =>
       choiceCard({ ask: `<p>${esc(x.case)}</p><p><strong>${esc(x.q)}</strong></p>`, ...choose(x.choices[0], x.choices, level), why: `${esc(x.why)} ${cite(x.ref, rich)}` })),
-    async verse({ memory, lang, rich, level, count }) {
-      const all = await Promise.all(memory.map(async ref => ({ ref, verse: await text(ref, lang) })));
-      const WORD = /\p{L}[\p{L}’'-]{2,}\p{L}/gu;
-      const words = [...new Set(all.flatMap(v => v.verse.match(WORD) || []).filter(x => x.length > 3).map(x => x.toLowerCase()))];
-      return pick(all, count).flatMap(({ ref, verse }) => {
-        const found = pick([...verse.matchAll(WORD)].filter(m => m[0].length > 3), 1)[0];
-        if (!found) return [];
-        const word = found[0];
-        // The other choices take the capital of the missing word, so that the capital does not give it away.
-        const like = x => word[0] === word[0].toUpperCase() ? x[0].toUpperCase() + x.slice(1) : x;
-        return [choiceCard({ ask: `<p>${esc(verse.slice(0, found.index))}<strong>_____</strong>${esc(verse.slice(found.index + word.length))}</p>`, note: WORDS[lang].missing,
-          ...choose(word, words.filter(x => x !== word.toLowerCase()).map(like), level), why: `${esc(verse)} ${cite(ref, rich)}` })];
-      });
-    },
+    async verse(c) { return (await gaps(c)).map(choiceCard); },
     scramble: ({ memory, lang, w, rich, level, count }) => Promise.all(pick(memory, count).map(async ref => {
       const parts = (await text(ref, lang)).split(' '), n = Math.min(parts.length, [3, 5, 8][level - 1]);
       const pieces = Array.from({ length: n }, (_, i) => parts.slice(Math.round(i * parts.length / n), Math.round((i + 1) * parts.length / n)).join(' '));
@@ -217,9 +235,10 @@ var FOTGames = globalThis.FOTGames || (() => {
     },
     books: ({ lang, w, level, count }) => {
       const names = BIBLE_BOOKS.map(b => b[LANG_ED[lang]]);
-      return pick(names.map((_, i) => i), count).map((i, n) => {
+      // Above easy, Genesis and Revelation have no book before or after them to ask for.
+      return pick(names.map((_, i) => i).slice(level === 1 ? 0 : 1, level === 1 ? 66 : 65), count).map((i, n) => {
         if (level === 1) return choiceCard({ ask: `<p>${w.whereIs}</p><p><strong translate="no">${esc(names[i])}</strong></p>`, choices: [w.ot, w.nt], correct: i < 39 ? 0 : 1, why: esc(`${names[i]}: ${i < 39 ? w.ot : w.nt}`) });
-        const between = level === 3 && n % 2 === 0, at = Math.min(Math.max(i, 1), 64);
+        const between = level === 3 && n % 2 === 0, at = i;
         const answer = names[at + 1 - (between ? 1 : 0)];
         // The other choices are books from the same neighbourhood.
         const near = names.slice(Math.max(0, at - 5), at + 7).filter(x => x !== names[at] && x !== names[at - 1] && !(between && x === names[at + 1]));
@@ -237,9 +256,9 @@ var FOTGames = globalThis.FOTGames || (() => {
       flashCard({ front: refName(refList(ref)[0], LANG_ED[lang]), verse: await text(ref, lang), ref: cite(ref, rich) }))),
     // Which reference is this verse? The other choices come from the same age group's readings.
     reference: ({ memory, drill, lang, w, rich, level, count }) => {
-      const name = ref => refName(refList(ref)[0], LANG_ED[lang]), names = [...new Set(drill.map(name))];
+      const name = ref => refName(refList(ref)[0], LANG_ED[lang]);
       return Promise.all(pick(memory, count).map(async ref => choiceCard({ ask: `<p>${w.whichRef}</p><p>${esc(await text(ref, lang))}</p>`,
-        ...choose(name(ref), names, level), why: cite(ref, rich) })));
+        ...choose(name(ref), [...new Set(elsewhere(ref, drill).map(name))], level), why: cite(ref, rich) })));
     },
     categories: ({ lang, w, level, count }) => pick(BIBLE_BOOKS.map((_, i) => i), count).map(i => {
       const at = BOOK_GROUPS.findIndex(last => i < last), right = w.groups[at];
@@ -254,12 +273,12 @@ var FOTGames = globalThis.FOTGames || (() => {
 
   function start(box, { cards: pictureCards, lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
     const extra = FOTMore.WORDS[lang], w = { ...WORDS[lang], ...extra, groups: WORDS[lang].groups };
-    const builders = { ...BUILD, ...FOTMore.build({ face, choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, BUILD }) };
+    const builders = { ...BUILD, ...FOTMore.build({ face, choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
     // Easy for ages 3–6, medium for 7–12, hard for 13–18; anyone can change it. A Sword Drill needs a reader.
     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
     // For one lesson, only the activities that have something from that lesson.
     const has = list => list.some(x => x.lessons?.includes(only));
-    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
+    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more, play }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
     const stop = () => { clearInterval(clock); clock = 0; };
     addEventListener('hashchange', stop, { once: true });
     const select = (name, label, options, value) => `<label>${label} <select name="${name}">${options.map(([v, x]) => `<option value="${v}"${v === value ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
@@ -282,7 +301,7 @@ var FOTGames = globalThis.FOTGames || (() => {
     async function run(kind) {
       const mine = ++round;
       let cards;
-      try { cards = await builders[kind]({ pictureCards: age === 'LE' ? pictureCards : () => [], quiz, quizBy, memory, drill, play, more, talk, progress, lang, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
+      try { cards = await builders[kind]({ pictureCards: age === 'LE' ? pictureCards : () => [], quiz, quizBy, memory, drill, play, more, talk, progress, lang, age, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
       catch {
         // Only Bible text can fail to load. The activities stay on the screen, so the same button tries again.
         if (mine !== round || !box.isConnected) return;
@@ -307,6 +326,7 @@ var FOTGames = globalThis.FOTGames || (() => {
           words: w, teams, lang,
           point: team => { score[team ?? turn % teams]++; head(); },
           pass: () => { turn++; head(); },
+          clock: () => time(),
           done: (why, right, title) => {
             finished = true;
             stop();
@@ -315,20 +335,22 @@ var FOTGames = globalThis.FOTGames || (() => {
           },
         };
         const card = cards[at]($('[data-card]', box), api);
-        stop();
-        if (seconds) {
+        const time = () => {
+          stop();
+          if (!seconds) return;
           let left = seconds;
-          const time = $('[data-time]', box);
-          time.textContent = `${w.left}: ${left}`;
+          const shown = $('[data-time]', box);
+          shown.textContent = `${w.left}: ${left}`;
           clock = setInterval(() => {
-            if (!time.isConnected) return stop();
-            time.textContent = `${w.left}: ${--left}`;
+            if (!shown.isConnected) return stop();
+            shown.textContent = `${w.left}: ${--left}`;
             if (left > 0) return;
-            time.textContent = w.timeUp;
+            shown.textContent = w.timeUp;
             stop();
             card.show();
           }, 1000);
-        }
+        };
+        time();
         box.onclick = e => {
           if (e.target.closest('[data-menu]')) return menu();
           if (e.target.closest('[data-next]')) { turn++; return ++at < cards.length ? show() : end(); }

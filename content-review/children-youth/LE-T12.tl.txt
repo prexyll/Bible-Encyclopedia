@@ -33,11 +33,11 @@ Nakita ng Dios ang kaniyang bayan at narinig ang kanilang iyak. Nakikita ka rin 
 ## quiz
 ? #Q01 Ano ang inaalagaan ni Moises?
 * Mga tupa
-- Mga isda
+- Mga kamelyo
 = [Exodus 3:1].
 ? #Q02 Sino ang nagsalita mula sa puno?
 * Ang Dios
-- Isang ibon
+- Isang pastol
 = [Exodus 3:4].
 ? #Q03 Sinabi ng Dios, Tunay na ako'y
 * sasaiyo

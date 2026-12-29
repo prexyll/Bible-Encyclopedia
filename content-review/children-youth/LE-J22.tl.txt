@@ -35,11 +35,11 @@ Hindi sinasabi ni Jesus na hanapin natin mag-isa ang daan. Kasama natin siya at 
 ## quiz
 ? #Q01 Sinabi ni Jesus, Huwag magulumihanan ang inyong
 * puso
-- tiyan
+- kamay
 = [John 14:1].
 ? #Q02 Sa bahay ng aking Ama ay maraming
 * tahanan
-- bangka
+- halamanan
 = [John 14:2].
 ? #Q03 Sino ang daan?
 * Si Jesus

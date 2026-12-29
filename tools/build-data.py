@@ -43,6 +43,11 @@ def write(path, text):
 CORRECTIONS = {("KJV", 51, 3, v): lambda t: t.replace("what soever", "whatsoever") for v in (17, 23)}
 # The source database has the words of Cebuano John 6:9 run together; only the spaces are added (2026-12-28).
 CORRECTIONS[("BUGNA", 43, 6, 9)] = lambda t: t.replace("Mayusadinhikabatangalalakenga", "May usa dinhi ka bata nga lalake nga")
+# Eleven KJV verses with one word in two pieces, checked against five digital copies (owner, 2026-12-29). Isaiah 38:18 stays.
+for split, places in {"can not": [(44, 4, 16), (44, 4, 20), (44, 5, 39), (54, 5, 25), (55, 2, 13), (58, 9, 5)],
+                      "here unto": [(54, 2, 7), (54, 6, 12), (55, 1, 11)], "here in": [(55, 2, 9), (58, 6, 17)]}.items():
+    for place in places:
+        CORRECTIONS[("KJV", *place)] = lambda t, split=split: t.replace(split, split.replace(" ", ""), 1)
 for ed in ("KJV", "ADB", "BUGNA"):
     for book in meta["books"]:
         chapters = [[""] * n for n in book["counts"]]

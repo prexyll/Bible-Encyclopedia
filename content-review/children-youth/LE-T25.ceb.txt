@@ -33,7 +33,7 @@ Gusto sa katawhan og hari sama sa uban. Ang Dios mao ang labing maayong Hari sa 
 ## quiz
 ? #Q01 Nangayo ang katawhan og
 * hari
-- sakayan
+- templo
 = [1 Samuel 8:5].
 ? #Q02 Kinsa ang unang hari?
 * Si Saul

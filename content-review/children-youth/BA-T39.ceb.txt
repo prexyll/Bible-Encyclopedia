@@ -48,13 +48,13 @@ Miingon si Jesus nga namati ang iyang mga karnero sa iyang tingog ug nagsunod ka
 ## quiz
 ? #Q01 Ang imong baras ug ang imong sungkod, kini
 * nagapalig-on kanako
-- nagapahadlok kanako
-- nawala
+- nagasilot kanako
+- nagapugong kanako
 = [Psalm 23:4].
 ? #Q02 Gipalig-on niya ang akong
 * kalag
-- balay
-- tanaman
+- panglawas
+- bahandi
 = [Psalm 23:3].
 ? #Q03 Ang kaayo ug kalolot magasunod kanako
 * sa adlaw ngatanan sa akong kinabuhi
@@ -63,13 +63,13 @@ Miingon si Jesus nga namati ang iyang mga karnero sa iyang tingog ug nagsunod ka
 = [Psalm 23:6].
 ? #Q04 Ang maayong magbalantay naghatag sa iyang kinabuhi tungod sa
 * mga karnero
-- mga lobo
-- iyang kaugalingon
+- sinuholan
+- labing kusgan
 = [John 10:11].
 ? #Q05 Ang akong mga karnero nagapatalinghog sa akong tingog, ug
 * sila naganunot kanako
-- mokalagiw
-- matulog
+- sila nahadlok kanako
+- sila nagatubag kanako
 = [John 10:27].
 
 ## teacher

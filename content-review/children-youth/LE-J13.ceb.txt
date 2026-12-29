@@ -35,15 +35,15 @@ Katingalahan kini nga gahom lang sa Dios ang makabuhat.
 ## quiz
 ? #Q01 Pila ka tinapay?
 * Lima
-- Usa ka gatos
+- Pito
 = [John 6:9].
 ? #Q02 Unsa pa ang baton sa bata?
 * Duha ka gagmayng isda
-- Keyk
+- Dugos
 = [John 6:9].
 ? #Q03 Pila ka bukag ang nasobra?
 * Napulo ug duha
-- Wala
+- Duha
 = [John 6:13].
 
 ## teacher

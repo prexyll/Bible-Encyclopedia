@@ -55,7 +55,7 @@ Bago itanong "Sino ang mabuti sa akin?", itanong "Mabuti ba ako sa kanila?" Itag
 ? #Q01 Huwag kayong padaya: ang masasamang kasama ay sumisira ng
 * magagandang ugali
 - lumang gawi
-- malalakas na tinig
+- mga batang maliliit
 = [1 Corinthians 15:33].
 ? #Q02 Lumalakad ka na kasama ng mga pantas na tao, at ikaw ay magiging
 * pantas

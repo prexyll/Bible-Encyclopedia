@@ -35,15 +35,15 @@ Marami pa ring tupa ang pastor, ngunit nagmalasakit siya sa bawat isa. Alam ng D
 ## quiz
 ? #Q01 Ilan ang tupa?
 * Isang daan
-- Dalawa
+- Sampu
 = [Luke 15:4].
 ? #Q02 Sino ang naghanap sa nawala?
 * Ang pastor
-- Ang lobo
+- Ang kapitbahay
 = [Luke 15:4].
 ? #Q03 Paano niya ito dinala?
 * Sa balikat
-- Sa bangka
+- Sa asno
 = [Luke 15:5].
 
 ## teacher

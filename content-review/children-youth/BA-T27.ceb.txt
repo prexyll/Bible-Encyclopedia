@@ -48,18 +48,18 @@ Basaha ang [1 Samuel 24] ug pangitaa ang giingon ni David kang Saul. Unya hisgot
 ## quiz
 ? #Q01 Diin kini nahitabo?
 * Sa usa ka langob
-- Sa usa ka sakayan
-- Sa templo
+- Sa tumoy sa bukid
+- Sa balong-balong ni Saul
 = [1 Samuel 24:3].
 ? #Q02 Giputlan ni David ang
 * sidsid sa saput ni Saul
-- iyang bangkaw
-- iyang korona
+- bakus ni Saul
+- buhok ni Saul
 = [1 Samuel 24:4].
 ? #Q03 Miingon si David nga ang iyang kamot dili
 * modapat kanimo
-- hinlo
-- kusgan
+- maluya sa imong atubangan
+- buksan alang kanimo
 = [1 Samuel 24:12].
 ? #Q04 Ako ang pagpanimalus; ako ang magabayad, nagaingon ang
 * Ginoo
@@ -69,7 +69,7 @@ Basaha ang [1 Samuel 24] ug pangitaa ang giingon ni David kang Saul. Unya hisgot
 ? #Q05 Dag-a ang dautan pinaagi sa
 * maayo
 - dautan
-- kahilom
+- kusog
 = [Romans 12:21].
 
 ## teacher

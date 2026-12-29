@@ -37,15 +37,15 @@ Wala pa sa atin ang payapang daigdig ng Hari. Habang naghihintay, maaari tayong 
 ## quiz
 ? #Q01 Ang Hari ay manggagaling sa pamilya ni
 * David
-- Faraon
+- Saul
 = [Isaiah 11:1].
 ? #Q02 Ang lobo ay tatahang kasama ng
 * kordero
-- apoy
+- oso
 = [Isaiah 11:6].
 ? #Q03 Ang Dios ay Hari ng buong
 * lupa
-- laruan
+- lungsod
 = [Psalm 47:7].
 
 ## teacher
