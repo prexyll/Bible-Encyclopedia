@@ -31,7 +31,7 @@ def yard(c, church=False):
 def _(c):
     yard(c); tree(c, 210, 680, 1.25, '#6f9152'); palm(c, 1370, 640, 1.0); flowers(c, 30, 1500, 830, 1010, 46)
     P(c, 'nena', 480, 950, 1.05, flip=True, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open')); P(c, 'tim', 1060, 950, 1.05, mood='joy', near=REST, far=dict(up=60, fore=136, hand='open'))
-    bird(c, 1120, 270, .9, '#d98f5a'); bird(c, 430, 220, .7, '#8fb0c0', True)
+    bird(c, 690, 130, .9, '#d98f5a'); bird(c, 860, 215, .7, '#8fb0c0', True)
 
 
 @scene('F04', 'Romans 3:23', 'A child looks sorry beside a broken pot while a parent comes near.', 'Nagsisisi ang bata sa tabi ng basag na paso habang lumalapit ang magulang.', 'Nagmahay ang bata tupad sa nabuak nga kolon samtang nagpaduol ang ginikanan.')
