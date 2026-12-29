@@ -35,6 +35,18 @@ try {
   const queue = [...PAGES];
   await Promise.all([0, 1, 2].map(async () => { while (queue.length) await one(queue.shift()); }));
 
+  // An iPhone refuses more than 100 history writes in 30 seconds: fast typing must still search, without an error.
+  {
+    const page = await browser.newPage();
+    await page.goto(app + '#/study/lesson'); await page.locator('#lf').waitFor();
+    await page.evaluate(() => { history.replaceState = () => { throw new DOMException('too many', 'SecurityError'); }; });
+    const all = await page.locator('#ll li:visible').count();
+    await page.locator('#lf').pressSequentially('grace');
+    const found = await page.locator('#ll li:visible').count();
+    assert.ok(found > 0 && found < all, `search: ${found} of ${all}`);
+    await page.close();
+  }
+
   // From a list to an entry: the app's Back, on the right, is the only one. Opened directly: one link to its list.
   for (const [width, height] of [[390, 844], [1366, 800]]) {
     const page = await browser.newPage({ viewport: { width, height } });

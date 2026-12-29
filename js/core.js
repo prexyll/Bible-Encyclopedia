@@ -265,7 +265,7 @@ function sideScroll(sc) {
 function keepChoices(name, fields) {
   const at = f => f.type === 'checkbox' ? 'checked' : 'value';
   history.state?.[name]?.forEach((x, i) => { if (fields[i]) fields[i][at(fields[i])] = x; });
-  const keep = () => history.replaceState({ ...history.state, [name]: fields.map(f => f[at(f)]) }, '');
+  const keep = () => { try { history.replaceState({ ...history.state, [name]: fields.map(f => f[at(f)]) }, ''); } catch {} }; // iPhones allow 100 of these in 30 seconds
   for (const f of fields) for (const e of ['input', 'change']) f.addEventListener?.(e, keep);
   return keep;
 }
