@@ -44,7 +44,7 @@ const home = `https://localhost:${server.address().port}/index.html`;
 const errors = [];
 const step = name => console.log('…', name);
 const start = async () => {
-  const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {channel: 'chromium', headless: false, args: ['--ignore-certificate-errors-spki-list=' + spki], viewport: {width: 390, height: 844}});
+  const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {channel: 'chromium', headless: false, args: ['--ignore-certificate-errors-spki-list=' + spki, '--js-flags=--max-old-space-size=128'], /* little memory, as on a cheap phone */ viewport: {width: 390, height: 844}});
   const page = context.pages()[0] || await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   return {context, page};
@@ -54,8 +54,9 @@ const cached = page => page.evaluate(async () => (await (await caches.open('fot-
 // The files a pack download asked for since a moment, and how often one was asked for again.
 const asked = from => net.requests.slice(from).filter(p => /\/(ministry|data\/bible)\//.test(p) && !p.endsWith('pack.json'));
 const card = page => page.locator('#ministry-offline');
+let context, page;
 try {
-  let {context, page} = await start();
+  ({context, page} = await start());
   step('install');
   await page.goto(home); await page.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
   await page.waitForTimeout(1500); await page.reload(); await page.waitForTimeout(1000);
@@ -149,8 +150,7 @@ try {
   await page.locator('#ministry-games [data-pick]').first().waitFor();
   console.log(`PASS one age group; interrupted after ${first.length} files, ${second.length} more after the restart`);
   await page.evaluate(() => { location.hash = '#/teach/children'; });
-  await group('LE').waitFor();
-  assert.equal(await card(page).locator('[data-size]').first().innerText(), '✓', 'without internet the page still says what is saved');
+  await card(page).locator('[data-size]').first().filter({hasText: '✓'}).waitFor(); // also without internet the page says what is saved
   await card(page).locator('button').nth(1).click();
   await card(page).locator('button').nth(1).waitFor({state: 'hidden'});
   assert.ok(!(await cached(page)).some(f => f.endsWith('.tl.js')) && (await cached(page)).includes('data/LE-F08.en.js'), 'removed without internet; English stays');
@@ -165,5 +165,4 @@ try {
   assert.deepEqual(await cached(page), []);
   console.log('PASS remove');
   assert.deepEqual(errors, []);
-  await context.close();
-} finally { server.close(); fs.rmSync(work, {recursive: true, force: true, maxRetries: 10}); }
+} finally { await context?.close(); server.close(); fs.rmSync(work, {recursive: true, force: true, maxRetries: 10}); }

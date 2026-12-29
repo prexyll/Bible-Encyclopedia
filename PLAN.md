@@ -3,7 +3,8 @@
 Lessons, approved pictures and Codex's draft artwork are joined here for review. **Not merged into `main`, not published.** **Never merge this branch into `main` with git:** it holds drafts and review files. Production is built from it with `tools/release_tree.py` (docs/children-youth-ministry/INTEGRATION.md). The notes below are the history of each branch.
 
 **Merge check, 2026-12-29: not ready for `main`**, because `main` is published by itself and the drafts would be open to everyone.
-Results, plan and remaining requirements: docs/children-youth-ministry/MERGE-READINESS.md.
+Results, plan and remaining requirements: docs/children-youth-ministry/MERGE-READINESS.md. What may go to the public is made by
+`tools/public_release.py` (docs/children-youth-ministry/PUBLIC-RELEASE.md).
 
 ## Modules finished without artwork (v247, 2026-12-28)
 All 46 activities, printed sheets, lesson plans, progress and the service-schedule button. Graphics are the last phase.

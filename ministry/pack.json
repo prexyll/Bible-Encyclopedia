@@ -1,17 +1,17 @@
 {"version":247,
 "files":{
 "app":[
-  ["ministry/view.js?v=247",28059,"3d40b9c049829966",9182],
+  ["ministry/view.js?v=247",28227,"9d2e203850ef8095",9266],
   ["ministry/pack.js?v=247",10384,"33be7e133b76cc04",3935],
-  ["ministry/games.js?v=247",32238,"54e42f17965ef381",10419],
-  ["ministry/games-more.js?v=247",37961,"2d7652dce10e3aef",12115],
+  ["ministry/games.js?v=247",32244,"6d7c01ddda732f09",10421],
+  ["ministry/games-more.js?v=247",38596,"06c53f51546be6ad",12358],
   ["ministry/classroom.js?v=247",20120,"ee74256ca3ed5d58",6927],
   ["ministry/data/course.js?v=247",48461,"307289aa63b5d74b",10605]
 ],
 "en":[
   ["ministry/data/play.en.js?v=247",10535,"0264f0c66a268122",3882],
   ["ministry/data/more.en.js?v=247",32426,"19b19bac36ef335e",10172],
-  ["ministry/data/resources.en.js?v=247",3740,"2b3fc34250c7b18f",1768],
+  ["ministry/data/resources.en.js?v=247",3751,"1bd145db729fc2e1",1776],
   ["data/bible/KJV/1.js",200587,"ef30bc5e9dcf0392",58115],
   ["data/bible/KJV/10.js",108133,"ab66b8526f0ef743",33627],
   ["data/bible/KJV/11.js",128881,"05953ec0a11270c6",37054],
@@ -558,7 +558,7 @@
 "tl":[
   ["ministry/data/play.tl.js?v=247",11547,"321c91ffbed9a238",4068],
   ["ministry/data/more.tl.js?v=247",34434,"a2fcc70b21f00f90",10327],
-  ["ministry/data/resources.tl.js?v=247",4222,"4642c90f4107197c",1795],
+  ["ministry/data/resources.tl.js?v=247",4233,"a228fe56eea12821",1804],
   ["data/bible/ADB/1.js",231859,"ec8e80941ea9ce28",61656],
   ["data/bible/ADB/10.js",126836,"0031d948be7b8a7c",35190],
   ["data/bible/ADB/11.js",150854,"c3b62e9b1d7ba930",38613],
@@ -1105,7 +1105,7 @@
 "ceb":[
   ["ministry/data/play.ceb.js?v=247",11560,"d42c746db6ca7b77",4074],
   ["ministry/data/more.ceb.js?v=247",34394,"447403c79663ef07",10292],
-  ["ministry/data/resources.ceb.js?v=247",4181,"fdfb147193048f9e",1795],
+  ["ministry/data/resources.ceb.js?v=247",4192,"63ee9b1025767ea2",1803],
   ["data/bible/BUGNA/1.js",246490,"5175fa29196bc389",64808],
   ["data/bible/BUGNA/10.js",133755,"3b6e2a4d10070f19",36798],
   ["data/bible/BUGNA/11.js",154274,"50699baf3774c5e0",39743],
@@ -1650,7 +1650,7 @@
   ["data/bible/BUGNA/9.js",161479,"a05ef683a23531a0",42986]
 ],
 "art":[
-  ["ministry/view.js?v=247",28059,"3d40b9c049829966",9182],
+  ["ministry/view.js?v=247",28227,"9d2e203850ef8095",9266],
   ["ministry/pack.js?v=247",10384,"33be7e133b76cc04",3935],
   ["ministry/data/course.js?v=247",48461,"307289aa63b5d74b",10605],
   ["ministry/data/art.js?v=247",1455,"963dae33626f4940",743],

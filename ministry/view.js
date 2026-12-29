@@ -45,7 +45,7 @@ const FOTChildren = (() => {
   // A picture with a layer that did not come (offline, not saved) is left out whole.
   addEventListener('error', e => e.target.closest?.('svg[data-picture]')?.remove(), true);
   async function draw(el, [age, id, only], here) {
-    const course = await load('course'), lang = Object.hasOwn(WORDS, LANG) ? LANG : 'en', w = WORDS[lang];
+    const course = await load('course'), lang = Object.hasOwn(WORDS, LANG) && (!course.langs || course.langs.includes(LANG)) ? LANG : 'en', w = WORDS[lang]; // langs: a public package may hold only some (tools/public_release.py)
     const group = course.ages.find(a => a.id === age), entry = group && course.lessons.find(x => x.id === id);
     if (group && id === 'games') return games(el, course, group, lang, only, here);
     if (age === 'resources') return resources(el, lang, here);
@@ -150,7 +150,7 @@ const FOTChildren = (() => {
     if (!here()) return;
     const w = WORDS[lang];
     el.innerHTML = `<div class="page"><p class="hint"><a href="#/teach">${esc(t('teach'))}</a> › <a href="${BASE}">${w.name}</a></p><h1>${w.resources}</h1>
-      ${data.status === 'approved' ? '' : `<p class="hint" role="note"><strong>${w.draft}</strong></p>`}<section class="card"><p><strong>${w.sheets}</strong></p><p>${['bingo', 'crossword', 'teaching', 'record'].map(k => `<button type="button" class="btn" data-sheet="${k}">${w[k]}</button>`).join(' ')}</p><p class="hint">${w.kept}</p><p><button type="button" class="btn" data-clear>${w.clear}</button></p><p role="status" data-note></p></section><article lang="${ED_LANG[LANG_ED[lang]]}">${data.items.map(x => `<h2>${rich(x.title)}</h2><p>${rich(x.aim)}</p><h3>${w.prepare}</h3>${list(x.prepare)}<h3>${w.steps}</h3><ol>${x.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol><h3>${w.care}</h3>${list(x.care)}`).join('')}</article></div>`;
+      ${data.status === 'approved' ? '' : `<p class="hint" role="note"><strong>${w.draft}</strong></p>`}<section class="card"><p><strong>${w.sheets}</strong></p><p>${(data.words < 16 ? [] : ['bingo', 'crossword']).concat(['teaching', 'record']).map(k => `<button type="button" class="btn" data-sheet="${k}">${w[k]}</button>`).join(' ')}</p><p class="hint">${w.kept}</p><p><button type="button" class="btn" data-clear>${w.clear}</button></p><p role="status" data-note></p></section><article lang="${ED_LANG[LANG_ED[lang]]}">${data.items.map(x => `<h2>${rich(x.title)}</h2><p>${rich(x.aim)}</p><h3>${w.prepare}</h3>${list(x.prepare)}<h3>${w.steps}</h3><ol>${x.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol><h3>${w.care}</h3>${list(x.care)}`).join('')}</article></div>`;
     el.onclick = async e => {
       if (e.target.closest('[data-clear]')) {
         if (!confirm(w.sure)) return;
@@ -187,13 +187,13 @@ const FOTChildren = (() => {
   async function lessonsCard(page, w, lang, course) {
     const box = document.createElement('section'), ids = course.ages.map(a => `${lang}.${a.id}`);
     box.className = 'card'; box.id = 'ministry-offline';
-    box.innerHTML = `<h2>${w.offline}</h2><p>${w.offlineNote}</p><fieldset><legend class="sr-only">${w.offline}</legend>${course.ages.map((a, i) => `<p><label><input type="checkbox" value="${ids[i]}" checked> ${esc(a.title[lang])} (${w.ages} ${a.range}) <span data-size></span></label></p>`).join('')}</fieldset><p role="status"></p><p><button type="button" class="btn main">${w.save}</button> <button type="button" class="btn" hidden>${w.remove}</button></p>`;
+    box.innerHTML = `<h2>${w.offline}</h2><p>${w.offlineNote}</p><div role="group" aria-label="${w.offline}">${course.ages.map((a, i) => `<p><label><input type="checkbox" value="${ids[i]}" checked> ${esc(a.title[lang])} (${w.ages} ${a.range}) <span data-size></span></label></p>`).join('')}</div><p role="status"></p><p><button type="button" class="btn main">${w.save}</button> <button type="button" class="btn" hidden>${w.remove}</button></p>`;
     const [save, remove] = $$('button', box), boxes = $$('input', box), say = text => { $('[role=status]', box).textContent = text; };
     const ticked = () => boxes.filter(b => b.checked).map(b => b.value);
     let now, busy = false;
     const draw = () => {
       const some = ticked(), of = now.of(some);
-      boxes.forEach(b => { const one = now.of([b.value]); b.closest('label').querySelector('[data-size]').textContent = one.saved ? '✓' : now.known ? `· ${mb(one.left)}` : ''; });
+      boxes.forEach(b => { const one = now.of([b.value]); b.closest('label').querySelector('[data-size]').textContent = one.saved ? '✓' : now.known ? `·\u00a0${mb(one.left).replace(' ', '\u00a0')}` : ''; });
       save.hidden = some.length > 0 && of.saved; save.disabled = busy || !some.length;
       remove.hidden = !some.some(id => now.of([id]).saved) && !of.begun; remove.disabled = busy;
       save.textContent = now.known && of.left ? `${w.save} (${mb(of.left)})` : w.save;

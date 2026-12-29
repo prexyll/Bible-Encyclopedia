@@ -24,6 +24,9 @@ The GitHub repository is public, so the drafts can already be read there by anyo
 - Bible text, waiting for the owner's approval: Colossians 3:17 and 3:23 KJV "what soever" → "whatsoever"; Cebuano John 6:9,
   spaces between words that ran together.
 
+**Added later on 2026-12-29:** `tools/public_release.py` makes a package without any draft ([PUBLIC-RELEASE.md](PUBLIC-RELEASE.md)).
+The answers "Fail" above are about publishing the branch itself; the package passes them. How it would be published is not decided.
+
 ## What to do about public access (the owner decides)
 1. **Publish from another branch (recommended).** Make a branch `live` from today's `main` and let GitHub Pages publish
    `live`. Then `main` can hold the ministry while the public keeps v245. Public corrections must then go to `live` too.
@@ -35,7 +38,7 @@ The GitHub repository is public, so the drafts can already be read there by anyo
 ## Merge plan for choice 1 (nothing here is done yet)
 1. Make `live` from `b25817c`. The owner sets Settings → Pages → Branch to `live`. Check that the site still shows v245.
 2. Check that `main` is still `b25817c`; if not, bring its changes into the review branch and test again.
-3. `python3 tools/release_tree.py` on the approved review commit: one clean commit on top of `main`. Never an ordinary git
+3. `python3 tools/release_tree.py --with-drafts` on the approved review commit: one clean commit on top of `main`. Never an ordinary git
    merge: the history holds draft artwork and 92 MB of review files.
 4. On that commit, in its own folder: `node tests/run.mjs full`, `lowend`, `stress`.
 5. Back up the owner's SQLite master; migrate a copy to v52 and verify it (INTEGRATION.md). Not done so far.
@@ -51,7 +54,7 @@ It was not pushed, and the full regression was not run on it.
       reports (`content-review/children-youth-safeguarding.md`, `children-youth-review.md`).
 - [ ] **Emergency contacts:** the owner decides which emergency numbers and reporting rules apply in the church's country. The
       lessons give none.
-- [ ] **Quiz quality:** many fill-in questions have one or two choices that are too easy to rule out.
+- [x] **Quiz quality:** 2,961 weak wrong choices replaced in three languages (2026-12-29). The new Tagalog and Cebuano words are drafts.
 - [ ] **Real devices:** an old phone, a phone with no signal, a projector with a second screen, a printer, Windows.
 - [ ] **Tagalog and Cebuano:** the native-language review, deferred; the owner does it in batches of 12.
 - [ ] **Doctrine:** the owner approves the lessons and the activity content.

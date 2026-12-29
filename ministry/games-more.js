@@ -28,7 +28,10 @@ var FOTMore = globalThis.FOTMore || (() => {
   const CHOICE = ['riddles', 'mysteries', 'places', 'family', 'kings', 'prophets', 'rightly', 'apologetics'];
 
   // Which activities have something for this age, or for this one lesson.
-  function available(kind, { age, only, more }) {
+  // A public package holds only what is approved, so a list can also be short or empty (tools/public_release.py).
+  const LEAST = { crossword: 8, bingo: 16, taboo: 6, doctrine: 6 }, PLAY = { who: ['who', 1], match: ['who', 6], detective: ['cases', 1], timeline: ['events', 6] };
+  function available(kind, { age, only, more, play }) {
+    if (more[kind]?.length === 0 || more.terms.length < (LEAST[kind] || 0) || (PLAY[kind] && play[PLAY[kind][0]].length < PLAY[kind][1])) return false;
     if (age === 'LE' && NEEDS_READING.includes(kind)) return false;
     if (!only) return true;
     const has = list => list.some(x => x.lessons.includes(only));
@@ -339,10 +342,12 @@ var FOTMore = globalThis.FOTMore || (() => {
           return choiceCard({ ask: `<p>${WORDS[lang].whoSaid}</p><p>“${esc(verse)}”</p>`, ...choose(x.name, names, level), why: `${esc(x.name)}. ${cite(x.ref, rich)}` });
         }));
       },
-      async correction({ memory, lang, rich, count }) {
+      async correction({ memory, drill, lang, rich, count }) {
         const all = await verseList(memory, lang, memory.length);
+        // One lesson has one memory verse: the other words then come from its Bible reading.
+        const source = memory.length > 2 ? all : await verseList(drill, lang, drill.length);
         const WORD = /\p{L}[\p{L}’'-]{3,}/u;
-        const pool = [...new Set(all.flatMap(v => v.verse.split(' ').map(x => x.match(WORD)?.[0]).filter(Boolean)))];
+        const pool = [...new Set(source.flatMap(v => v.verse.split(' ').map(x => x.match(WORD)?.[0]).filter(Boolean)))];
         return pick(all, count).flatMap(({ ref, verse }) => {
           const words = verse.split(' '), places = words.map((x, i) => [x, i]).filter(([x]) => WORD.test(x));
           if (!places.length) return [];

@@ -264,7 +264,7 @@ var FOTGames = globalThis.FOTGames || (() => {
     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
     // For one lesson, only the activities that have something from that lesson.
     const has = list => list.some(x => x.lessons?.includes(only));
-    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
+    const offered = FOTMore.GROUPS.map(group => group.filter(k => FOTMore.available(k, { age, only, more, play }) && (!only || !({ who: !has(play.who), detective: !has(play.cases), timeline: !has(play.events), match: 1, books: 1, categories: 1 })[k])));
     const stop = () => { clearInterval(clock); clock = 0; };
     addEventListener('hashchange', stop, { once: true });
     const select = (name, label, options, value) => `<label>${label} <select name="${name}">${options.map(([v, x]) => `<option value="${v}"${v === value ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;

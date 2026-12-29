@@ -173,6 +173,16 @@ try {
     assert.equal(await box.locator('button[data-cell]:not([disabled])').count(), 8, 'only the question whose time ran out is used');
     assert.match(await box.locator('[data-head]').innerText(), /: 0 .*: 0 .* 2$/, 'no point, and the turn passes');
     assert.equal(await box.locator('[data-next]').count(), 0);
+    // One lesson has little content: every activity it offers has something to play.
+    const mine = {LE: 'F08', BA: 'J13', RT: 'R16'}[age];
+    await page.goto(app + `#/teach/children/${age}/games/${mine}`);
+    await page.waitForFunction(id => document.querySelector(`#view a[href$="/${id}"]`) && document.querySelector('#ministry-games [data-game]'), mine);
+    for (const game of await box.locator('[data-game]').evaluateAll(b => b.map(x => x.dataset.game))) {
+      await box.locator(`[data-game="${game}"]`).click();
+      await page.waitForFunction(() => document.querySelector('#ministry-games [data-round]') || document.querySelector('#ministry-games [role=alert]')?.textContent);
+      assert.ok(await box.locator('[data-round]').count(), `${game}, ${mine} ${lang}: nothing to play`);
+      await box.locator('[data-menu]').click();
+    }
     assert.deepEqual(errors, [], lang);
     await context.close();
     console.log(`PASS ${age} ${lang}: ${rounds} rounds, ${answers} choices checked`);

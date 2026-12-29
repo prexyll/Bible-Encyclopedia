@@ -2,7 +2,10 @@
 and without draft artwork. Nothing is checked out, moved or pushed; the new commit's name is printed.
 See docs/children-youth-ministry/INTEGRATION.md.
 
-    python3 tools/release_tree.py            # from HEAD, on top of origin/main
+The commit still holds the draft LESSONS. It is for a main that the public does not see. What goes to the public is made by
+tools/public_release.py. So this stops while there are drafts, unless --with-drafts says that main is not public.
+
+    python3 tools/release_tree.py --with-drafts   # from HEAD, on top of origin/main
     python3 tools/release_tree.py --list     # only say what would be left out
 """
 import json
@@ -46,6 +49,9 @@ def main(base='origin/main'):
         print('\n'.join(drop))
         print(f'{len(drop)} files left out, {len(keep)} pictures kept')
         return
+    drafts = subprocess.run(['git', 'grep', '-l', '"status":"draft"', 'HEAD', '--', 'ministry/data'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if drafts and '--with-drafts' not in sys.argv:
+        raise SystemExit(f'{len(drafts)} ministry files are drafts, and GitHub Pages publishes main. For the public use tools/public_release.py.')
     with tempfile.TemporaryDirectory() as folder:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(folder) / 'index'))
         git('read-tree', 'HEAD', env=env)

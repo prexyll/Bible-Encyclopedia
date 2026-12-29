@@ -52,7 +52,8 @@ export function buildPack() {
     .filter(([, name]) => byName.has(name)).map(([, name]) => `data/bible/${edition}/${byName.get(name)}.js`);
   const part = (list, verses) => [...list.map(app), ...[...new Set(verses)].sort().map(f => packed(f, f))];
   const files = { app: ['view', 'pack', 'games', 'games-more', 'classroom', 'data/course'].map(f => app(`ministry/${f}.js`)) };
-  for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']]) {
+  // A public package may hold only some languages (tools/public_release.py).
+  for (const [lang, edition] of [['en', 'KJV'], ['tl', 'ADB'], ['ceb', 'BUGNA']].filter(([x]) => !course.langs || course.langs.includes(x))) {
     const shared = ['play', 'more', 'resources'].map(f => `ministry/data/${f}.${lang}.js`);
     files[lang] = part(shared, shared.flatMap(f => quoted(read(f).toString('utf8'), edition)));
     for (const { id: age } of course.ages) {
@@ -83,8 +84,9 @@ export function buildPack() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const text = build(), data = JSON.parse(text);
   fs.writeFileSync(path.join(root, OUTPUT), text);
-  const pack = buildPack();
-  fs.writeFileSync(path.join(root, PACK), pack);
+  // A public package without approved lessons has no ministry folder.
+  const pack = fs.existsSync(path.join(root, 'ministry')) ? buildPack() : '{"files":{}}';
+  if (fs.existsSync(path.join(root, 'ministry'))) fs.writeFileSync(path.join(root, PACK), pack);
   const parts = Object.entries(JSON.parse(pack).files), total = (list, n) => (list.reduce((sum, x) => sum + x[n], 0) / 1e6).toFixed(2);
   for (const [name, list] of parts) console.log(`${PACK}: ${name.padEnd(7)} ${String(list.length).padStart(3)} files, ${total(list, 3)} MB to download, ${total(list, 1)} MB stored`);
   const mb = list => (list.reduce((n, x) => n + x[1], 0) / 1e6).toFixed(1);
