@@ -66,7 +66,18 @@ Not touched. On a trial join (nothing kept) with `b3c44aa`, seven files need a h
 `tests/test-areas.mjs`, `tools/fot_children.py`, and two generated lists that are only made again.
 
 ## Tests
-Being run now; the results are added here when they are complete.
+All on commit `e9bb1c3`; after it only this report changed.
+
+| Test | Result |
+| --- | --- |
+| Full regression | **68 of 68 passed**, 26 min 29 s |
+| Slow devices and slow internet (`lowend`) | 2 of 2 passed. 42 pages (6 of the ministry) and 6 activities, on a processor 4 and 6 times slower and with 128 MB of memory; the slowest page took 0.8 s |
+| Stress test (`stress`), seed 175829 | 1 of 1 passed. It visits no ministry page |
+| Slides of all 335 lessons with the new choices, 1024 × 640, three languages | None too tall; smallest letters 25 pixels |
+| Compared with `be292a6` | 1,005 lesson files and 4,404 questions, as before; every question, right answer and explanation is the same |
+
+The first regression run found one fault made by this work: "Where is it written?" for one lesson had a single choice. It was corrected,
+a test was added, and the whole regression was run again.
 
 ## Still open
 - Someone responsible for child protection reads the Real Life lessons and the safeguarding reports.
