@@ -13,13 +13,11 @@ import {chromium, root} from './browser-support.mjs';
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-pack-')), site = path.join(work, 'site');
 for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs'])
   fs.cpSync(path.join(root, item), path.join(site, item), {recursive: true});
-// A picture as the graphics stage will add it: a real 1×1 WebP, followed by the two bytes of a Windows line end.
+// The lesson pictures are one small test picture; the picture cards and coloring sheets are the real ones. A real 1×1 WebP, followed by the two bytes of a Windows line end.
 const picture = Buffer.concat([Buffer.from('UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==', 'base64'), Buffer.from([13, 10, 0, 13, 10, 255])]);
 fs.mkdirSync(path.join(site, 'ministry/art/scenes'), {recursive: true});
 fs.writeFileSync(path.join(site, 'ministry/art/scenes/test.webp'), picture);
-const courseFile = path.join(site, 'ministry/data/course.js');
-fs.writeFileSync(courseFile, fs.readFileSync(courseFile, 'utf8').replace('"ready":', '"pictures":true,"ready":'));
-fs.writeFileSync(path.join(site, 'ministry/data/art.js'), 'FOTChildren.add("art",{"SCN-F08-LE-01":{"size":[100,100],"alt":{"en":"A gift","tl":"Regalo","ceb":"Gasa"},"lesson":"F08","age":"LE","layers":[["scenes/test.webp",0,0,100,100,0]]}});\n');
+fs.writeFileSync(path.join(site, 'ministry/data/art.en.js'), 'FOTChildren.add("art.en",{"SCN-F08-LE-01":{"size":[100,100],"alt":"A gift","lesson":"F08","ages":["LE"],"layers":[["scenes/test.webp",0,0,100,100,0]]}});\n');
 execFileSync(process.execPath, [path.join(site, 'tools/build-offline.mjs')], {stdio: 'ignore'});
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], {stdio: 'ignore'});
 const cert = fs.readFileSync(path.join(work, 'cert.pem'));
@@ -67,7 +65,7 @@ try {
   await card(page).getByRole('button', {name: /Save lessons/}).click();
   await page.waitForFunction(() => document.querySelector('#ministry-offline [role=status]').textContent.startsWith('Saved'));
   const files = await cached(page);
-  assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || f === 'data/art.js') && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
+  assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || /^data\/(art|cards|coloring)\./.test(f)) && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
   console.log('PASS download, failure and retry:', files.length, 'files');
   // Without internet, after closing the browser: every saved lesson and its verses.
   await context.close(); net.down = true; ({context, page} = await start());
@@ -82,6 +80,10 @@ try {
   // Without the pictures saved, the lesson is whole and nothing broken stays on the page.
   await page.evaluate(() => { location.hash = '#/teach/children/LE/F08'; });
   await page.waitForFunction(() => location.hash.endsWith('LE/F08') && document.querySelector('#view [data-quiz]') && !document.querySelector('#view svg[data-picture]'));
+  // Without the picture cards saved, ages 3–6 play with words.
+  const match = async () => { await page.evaluate(() => { location.hash = '#/teach/children/LE/games'; }); await page.locator('#ministry-games [data-game="match"]').click(); await page.locator('#ministry-games [data-round]').waitFor(); };
+  await match();
+  assert.ok((await page.locator('#ministry-games [data-side="0"]').allInnerTexts()).every(x => x.trim()) && !await page.locator('#ministry-games [data-card] img').count(), 'words when no picture is saved');
   // The pictures are their own download, after which the lesson shows them without internet.
   await context.close(); net.down = false; ({context, page} = await start());
   await page.goto(home + '#/teach/children');
@@ -92,7 +94,24 @@ try {
   await page.goto(home + '#/teach/children/LE/F08');
   await page.locator('#view svg[data-picture] image').waitFor({state: 'attached'});
   assert.equal(await page.locator('#view svg[data-picture]').getAttribute('aria-label'), 'A gift');
+  await match();
+  await page.waitForFunction(() => { const i = [...document.querySelectorAll('#ministry-games [data-card] img')]; return i.length === 3 && i.every(x => x.complete && x.naturalWidth); });
+  assert.ok(!(await cached(page)).some(f => f.includes('coloring')), 'coloring sheets are not part of the pictures');
   console.log('PASS pictures: separate, optional, offline once saved');
+  // Coloring sheets: not saved, the reader is told and nothing prints; saved, the sheet prints without internet.
+  const color = async () => { await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; location.hash = '#/teach/children/LE/J01'; }); await page.locator('[data-tool="coloring"]').click(); };
+  let told = ''; page.once('dialog', d => { told = d.message(); d.accept(); });
+  await color(); await page.waitForFunction(() => !document.querySelector('[data-tool="coloring"]').disabled);
+  assert.match(told, /could not be loaded/); assert.equal(await page.evaluate(() => window.printed), 0);
+  await context.close(); net.down = false; ({context, page} = await start());
+  await page.goto(home + '#/teach/children');
+  await page.locator('#ministry-coloring').getByRole('button', {name: /Save coloring sheets/}).click();
+  await page.waitForFunction(() => document.querySelector('#ministry-coloring [role=status]').textContent.startsWith('Saved'));
+  await context.close(); net.down = true; ({context, page} = await start());
+  await page.goto(home + '#/teach/children');
+  await color(); await page.waitForFunction(() => window.printed === 1 && document.querySelector('#ministry-print img').naturalWidth > 1400);
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  console.log('PASS coloring sheets: separate, optional, printed offline once saved');
   // A changed lesson reaches the saved pack by itself the next time the app opens online.
   const file = path.join(site, 'ministry/data/LE-F08.en.js');
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('God’s Free Gift', 'God’s Free Gift (changed)'));
@@ -107,6 +126,9 @@ try {
   assert.ok((await cached(page)).includes('art/scenes/test.webp'), 'removing the words keeps the pictures');
   await page.locator('#ministry-pictures').getByRole('button', {name: /Remove/}).click();
   await page.locator('#ministry-pictures').getByRole('button', {name: /Save pictures/}).waitFor();
+  assert.ok((await cached(page)).some(f => f.startsWith('art/coloring/')), 'removing the pictures keeps the coloring sheets');
+  await page.locator('#ministry-coloring').getByRole('button', {name: /Remove/}).click();
+  await page.locator('#ministry-coloring').getByRole('button', {name: /Save coloring sheets/}).waitFor();
   assert.deepEqual(await cached(page), []);
   console.log('PASS remove');
   assert.deepEqual(errors, []);

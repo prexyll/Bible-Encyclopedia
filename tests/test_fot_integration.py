@@ -12,6 +12,8 @@ import fot_children as children
 import fot_static_art
 import fot_updates
 
+BEFORE_V53 = children.LATER_ART[:-len(fot_updates.STEPS[53])]
+
 APPROVED = {'SCN-F08-LE-01', 'SCN-F10-RT-01', 'SCN-F12-BA-01'}
 PROFILE_FIELDS = ('size', 'lighting', 'expression', 'profiles', 'attachments')
 ASSETS, SCENES = 81, 60  # every record of the three branches; a lost or doubled ID changes a count
@@ -60,12 +62,26 @@ class Migration(unittest.TestCase):
         run(db, *fot_updates.STEPS[51])
         self.assertEqual(course(db), after, 'a repeat changes nothing')
 
-    def test_only_the_three_paintings_are_approved(self):
-        with children.memory_database() as db:
+    def test_before_v53_only_the_three_paintings_are_approved(self):
+        with children.memory_database(BEFORE_V53) as db:
             art = course(db)['art']
         for group in ('assets', 'scenes'):
             self.assertEqual({k for k, v in art[group].items() if v.get('status') == 'approved'}, APPROVED, group)
         self.assertEqual(set(fot_art.pictures(art)), APPROVED)
+
+    def test_v53_changes_only_the_art_map_and_can_run_twice(self):
+        with children.memory_database(BEFORE_V53) as db:
+            before, lessons = course(db), rows(db)
+            run(db, *fot_updates.STEPS[53])
+            after = course(db)
+            self.assertEqual(rows(db), lessons)
+            self.assertEqual({k: v for k, v in before.items() if k != 'art'}, {k: v for k, v in after.items() if k != 'art'})
+            for group in ('assets', 'scenes'):
+                self.assertEqual(set(before['art'][group]) - set(after['art'][group]), set())
+                for key in APPROVED & set(before['art'][group]):
+                    self.assertEqual(after['art'][group][key], before['art'][group][key], key)
+            run(db, *fot_updates.STEPS[53])
+            self.assertEqual(course(db), after, 'a repeat changes nothing')
 
     def test_every_record_with_files_has_what_the_review_export_needs(self):
         with children.memory_database() as db:

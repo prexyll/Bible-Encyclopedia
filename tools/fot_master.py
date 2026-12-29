@@ -377,7 +377,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
              "data/print-tracts.js": 47,
              "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49,
-             "ministry/data/art.js": 50, "data/bible/BUGNA/43.js": 52}
+             "ministry/data/art.en.js": 53, "data/bible/BUGNA/43.js": 52}
 # The draft picture library is only in a review tree (fot_static_art.REVIEW).
 if (Path(__file__).resolve().parents[1] / "ministry/art/static-compositor.js").is_file():
     APP_NEEDS["ministry/art/data/library.js"] = 50

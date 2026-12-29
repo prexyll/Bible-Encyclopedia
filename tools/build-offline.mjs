@@ -65,13 +65,14 @@ export function buildPack() {
     files[lang] = [...list, ...[...quoted.keys()].sort().map(f => entry(f, f))];
   }
   // Pictures are a download of their own, asked for separately and shared by all three languages.
-  const art = 'ministry/data/art.js';
-  if (fs.existsSync(path.join(root, art))) {
-    const text = read(art).toString('utf8');
-    const shown = JSON.parse(text.slice(text.indexOf('{', text.indexOf('"art",')), text.lastIndexOf(')')));
-    const used = [...new Set(Object.values(shown).flatMap(x => x.layers.map(layer => `ministry/art/${layer[0]}`)))].sort();
-    files.art = [app('ministry/view.js'), app('ministry/pack.js'), app('ministry/data/course.js'), app(art), ...used.map(app)];
-  }
+  // The picture cards of the games come with them. Coloring sheets are large and only for printing: a third download.
+  const drawn = (pack, kinds, ...code) => {
+    const lists = walk('ministry/data').filter(f => kinds.test(f)).sort();
+    const used = new Set(lists.flatMap(f => [...read(f).toString('utf8').matchAll(/"([^" ]+\.(?:webp|svg))"/g)].map(m => `ministry/art/${m[1]}`)));
+    if (used.size) files[pack] = ['ministry/view.js', 'ministry/pack.js', 'ministry/data/course.js', ...code, ...lists, ...[...used].sort()].map(app);
+  };
+  drawn('art', /\/(?:art|cards)\.\w+\.js$/);
+  drawn('coloring', /\/coloring\.\w+\.js$/, 'ministry/classroom.js');
   const rows = list => list.map(x => '  ' + JSON.stringify(x)).join(',\n');
   return `{"version":${+N},\n"files":{\n${Object.entries(files).map(([lang, list]) => `"${lang}":[\n${rows(list)}\n]`).join(',\n')}\n}}\n`;
 }

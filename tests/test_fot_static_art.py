@@ -37,7 +37,7 @@ class StaticArt(unittest.TestCase):
         self.assertTrue(art.registry(self.db)['CHR-PHILIP']['poses'])
 
     def test_pipeline_generates_scene_and_catalog_from_sqlite_only(self):
-        self.apply(50,51);out=children.render(self.db)  # the checkout shows every art step
+        self.apply(50,51,53);out=children.render(self.db)  # the checkout shows every art step
         self.assertIn('ministry/art/data/library.js',out)
         self.assertIn('ministry/art/data/SCN-F10-RT-03.js',out)
         self.assertNotIn(b'explain-openhand',out['ministry/data/course.js'])

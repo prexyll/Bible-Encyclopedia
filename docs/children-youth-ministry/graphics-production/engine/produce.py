@@ -48,6 +48,8 @@ for _n in corrections.accepted():  # a corrected picture, once the owner has app
 
 # lesson -> pictures it shares with another lesson; no second drawing of the same event
 SHARED = {'F02': 'J05', 'F05': 'F07', 'F11': 'L07', 'L08': 'F15', 'L10': 'J28', 'R12': 'R11', 'R16': 'F15', 'R17': 'R11', 'R20': 'F13'}
+# The owner (2026-12-29): reuse a picture only where it fits the lesson. These two do not (REVIEW.md) and stay drafts.
+NOT_FITTING = {'F11': 'sweeping a room does not show that the Holy Ghost lives in believers', 'R12': 'the two roads could say that leaving an addiction is only a choice'}
 KEPT = {'F01': 'painted study with Mara (batch 03)', 'F08': 'approved painting', 'F10': 'approved painting', 'F12': 'approved painting', 'L01': 'approved F08 painting',
         'J32': 'approved F10 painting', 'T12': 'painted Moses and the bush (batch 07)', 'J09': 'approved v5 woman in the batch 09 scene', 'R15': 'painted study with Mara (batch 03)'}
 TEXT_ONLY = {'R02': 'Purity: a sensitive subject; the lesson is clear without a picture'}
@@ -167,7 +169,7 @@ def asset(kind, stem, size, projection=True, **more):
     profiles = {'lesson': profile(stem + '.webp')}
     if projection:
         profiles['projection'] = profile(stem + '.projection.webp')
-    return dict(kind=kind, status='draft', file=stem + '.webp', size=size, anchor=[0, 0], points={}, profiles=profiles, **more)
+    return dict(kind=kind, status='draft', file=stem + '.webp', size=size, anchor=[0, 0], points={}, profiles=profiles, lighting='neutral', expression='none', attachments={}, **more)
 
 
 def registry():
@@ -228,13 +230,13 @@ def lists(assets, scenes):
                 rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], 'new', status(f'SCN-{n}-ART'), kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'engine: people, scenery', todo(f'SCN-{n}-ART', native)])
         if i in SHARED:
             n = SHARED[i]
-            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'use in this lesson: draft', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', 'owner: may this lesson use the approved picture?'])
+            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'not used: ' + NOT_FITTING[i] if i in NOT_FITTING else 'approved for this lesson too', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', 'a picture of its own, if the owner wants one' if i in NOT_FITTING else native])
     for n in portraits.PORTRAITS:
         rows.append([f'CHR-{n}', 'ACT-003', 'Who Am I?', portraits.PORTRAITS[n][2], 'new', status(f'CHR-{n}'), kb(f'CHR-{n}'), pkb(f'CHR-{n}'), 'engine: people; transparent', todo(f'CHR-{n}', native)])
     for n, k in cards.CARDS.items():
-        rows.append([f'OBJ-CARD-{n}', k['lessons'], 'Picture cards', k['alt']['en'], 'new', status(f'OBJ-CARD-{n}'), kb(f'OBJ-CARD-{n}'), pkb(f'OBJ-CARD-{n}'), 'engine: objects; transparent', todo(f'OBJ-CARD-{n}', f'{native}; the games do not show cards yet')])
+        rows.append([f'OBJ-CARD-{n}', k['lessons'], 'Picture cards', k['alt']['en'], 'new', status(f'OBJ-CARD-{n}'), kb(f'OBJ-CARD-{n}'), pkb(f'OBJ-CARD-{n}'), 'engine: objects; transparent', todo(f'OBJ-CARD-{n}', native)])
     for n in COLORING:
-        rows.append([f'OBJ-COLORING-{n}', lesson_of(n)[0], 'Colouring sheet, A4 landscape', SCENES[n]['alt']['en'], 'new', status(f'OBJ-COLORING-{n}'), kb(f'OBJ-COLORING-{n}'), '', 'line art of the lesson picture', todo(f'OBJ-COLORING-{n}', f'{native}; the print menu has no colouring sheet yet')])
+        rows.append([f'OBJ-COLORING-{n}', lesson_of(n)[0], 'Colouring sheet, A4 landscape', SCENES[n]['alt']['en'], 'new', status(f'OBJ-COLORING-{n}'), kb(f'OBJ-COLORING-{n}'), '', 'line art of the lesson picture', todo(f'OBJ-COLORING-{n}', native)])
     for n, p in places.PLACES.items():
         rows.append([f'BG-{n}', p['use'], 'Background library', p['title'], 'new', status(f'BG-{n}'), kb(f'BG-{n}'), 'same file', 'engine: scenery, places', todo(f'BG-{n}', 'not used by a lesson yet')])
     for k, about in places.LIGHTS.items():
@@ -253,7 +255,7 @@ def lists(assets, scenes):
     text = ['# Graphics production checklist', '', 'Made by `engine/produce.py`; do not edit by hand. The same table is in `checklist.csv`.', '',
             f"- **{len(SCENES)}** new lesson pictures; one picture serves all ages and the three languages.", f'- **{len(portraits.PORTRAITS)}** Who Am I? portraits, **{len(cards.CARDS)}** picture cards, **{len(COLORING)}** colouring sheets, **{len(places.PLACES)}** backgrounds with **{len(places.LIGHTS)}** light layers.',
             f'- **{len(scenes)}** scene records. New files: {total / 1e6:.1f} MB in all.',
-            f'- **{len(ok)}** pictures and backgrounds are approved by the owner (`approvals.csv`). None is in the app yet: the integration needs the owner\'s approval too.',
+            f'- **{len(ok)}** pictures and backgrounds are approved by the owner (`approvals.csv`). They are in the app on the review branch only.',
             '- F08, F10 and F12 are unchanged. J09 has the approved v5 woman.', '', '| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head)]
     text += ['| ' + ' | '.join(str(v).replace('|', '/') for v in r) + ' |' for r in rows]
     (HERE / 'CHECKLIST.md').write_text('\n'.join(text) + '\n', encoding='utf-8')
@@ -269,5 +271,5 @@ if __name__ == '__main__':
     if not only or 'L' in only:
         records = registry()
         patch(*records)
-        approval.patch(*records, {f'SCN-{lesson}-{age}-01' for lesson in SHARED for age in AGES})  # using a picture in a second lesson is a separate question
+        approval.patch(*records, {f'SCN-{lesson}-{age}-01' for lesson in NOT_FITTING for age in AGES})
         lists(*records)

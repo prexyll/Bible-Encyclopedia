@@ -64,7 +64,7 @@ var FOTMinistryPack = globalThis.FOTMinistryPack || (() => { // the file can be 
     await fetchAll(await missing((await list()).files[lang]), progress);
     want([...new Set([...wanted(), lang])]);
   }
-  // A pack is a language, or 'art' for the pictures. Removing one keeps the others. Bible books stay: the app uses them.
+  // A pack is a language, 'art' for the pictures or 'coloring' for the coloring sheets. Removing one keeps the others. Bible books stay: the app uses them.
   async function remove(lang) {
     const left = wanted().filter(x => x !== lang), cache = await caches.open(CACHE);
     want(left);

@@ -3,7 +3,8 @@
 const FOTChildren = (() => {
   const data = {};
   const WORDS = {
-    en: { plan: 'Print lesson plan', sheet: 'Print activity sheet', schedule: 'Add to the service schedule', added: 'slides added to the service schedule.', openControl: 'Open the Presentation Control Center', taught: 'Mark as taught', isTaught: '✓ Taught', ofDone: 'taught', clear: 'Erase my progress on this device', cleared: 'Progress erased.', sure: 'Erase the taught marks, best scores and memory review on this device?', sheets: 'Printed sheets', bingo: 'Bingo cards', crossword: 'Crossword', teaching: 'Teaching cards', record: 'Class record', kept: 'Progress stays on this device only. No names are asked.', lessonGames: 'Activities for this lesson', slides: 'Show to the class', printStudent: 'Print student sheet', printTeacher: 'Print teacher sheet', resources: 'Teacher resources', resourcesNote: 'Object lessons, recitation, storytelling, family activities', prepare: 'Get ready', steps: 'Steps', care: 'Care and safety', pictures: 'Pictures for offline use', picturesNote: 'Optional. The same pictures serve all three languages. Lessons are complete without them.', savePictures: 'Save pictures', games: 'Activities', gamesNote: 'Quizzes, Who Am I?, memory verses, books, timeline and Sword Drill', name: 'Children and Youth Ministry', ages: 'Ages', soon: 'Being written', draft: 'Draft — awaiting the owner’s approval. Not for class use yet.', draftLang: 'Draft translation — awaiting review. Not for class use yet.',
+    // coloring…: English only until a native reader has checked the Tagalog and Cebuano words; without them there is no button.
+    en: { coloring: 'Print coloring sheet', coloringPack: 'Coloring sheets', coloringNote: 'Saves the coloring sheets, so they can be printed offline.', saveColoring: 'Save coloring sheets', plan: 'Print lesson plan', sheet: 'Print activity sheet', schedule: 'Add to the service schedule', added: 'slides added to the service schedule.', openControl: 'Open the Presentation Control Center', taught: 'Mark as taught', isTaught: '✓ Taught', ofDone: 'taught', clear: 'Erase my progress on this device', cleared: 'Progress erased.', sure: 'Erase the taught marks, best scores and memory review on this device?', sheets: 'Printed sheets', bingo: 'Bingo cards', crossword: 'Crossword', teaching: 'Teaching cards', record: 'Class record', kept: 'Progress stays on this device only. No names are asked.', lessonGames: 'Activities for this lesson', slides: 'Show to the class', printStudent: 'Print student sheet', printTeacher: 'Print teacher sheet', resources: 'Teacher resources', resourcesNote: 'Object lessons, recitation, storytelling, family activities', prepare: 'Get ready', steps: 'Steps', care: 'Care and safety', pictures: 'Pictures for offline use', picturesNote: 'Optional. The same pictures serve all three languages. Lessons are complete without them.', savePictures: 'Save pictures', games: 'Activities', gamesNote: 'Quizzes, Who Am I?, memory verses, books, timeline and Sword Drill', name: 'Children and Youth Ministry', ages: 'Ages', soon: 'Being written', draft: 'Draft — awaiting the owner’s approval. Not for class use yet.', draftLang: 'Draft translation — awaiting review. Not for class use yet.',
       only: 'This lesson is not yet in your language. It is shown in English.', minutes: 'minutes', objectives: 'Learning objectives', doctrine: 'Teaching', reading: 'Bible reading', memory: 'Memory verse',
       explanation: 'Lesson', view: 'Biblical Truth — Rightly Divided (interpretation)', application: 'Practice it', discussion: 'Discussion questions', quiz: 'Quiz', right: 'Correct.', wrong: 'Not yet. The right answer is marked.',
       teacher: 'Teacher guide', answers: 'Expected discussion answers', failed: 'This lesson could not be loaded. Check the connection, then try again. To use lessons offline, save them first on the Children and Youth Ministry page.', retry: 'Retry',
@@ -38,12 +39,21 @@ const FOTChildren = (() => {
   const row = (href, title, note) => LessonView.linkRow({ href, label: title, description: note });
 
   // Pictures come only when some are approved, and the words never wait for them: without them nothing is missing.
-  const pictures = async course => course.pictures ? load('art').catch(() => ({})) : {};
+  // course.pictures names the languages whose descriptions a native reader has checked. The others show the English ones.
+  const drawnIn = (course, lang) => course.pictures?.includes(lang) ? lang : 'en';
+  const pictures = async (course, lang) => course.pictures ? load(`art.${drawnIn(course, lang)}`).catch(() => ({})) : {};
+  // Picture cards for the ages that do not read yet. A language not checked yet keeps the word games, and so does a phone without the list.
+  const cards = async (course, lang) => course.cards?.includes(lang) ? load(`cards.${lang}`).catch(() => []) : [];
   // The scene is composed when the app is built (tools/fot_art.py): here its layers are only drawn, bottom first.
-  const picture = (art, lang) => art ? `<svg data-picture viewBox="0 0 ${art.size[0]} ${art.size[1]}" role="img" aria-label="${esc(art.alt[lang])}" style="width:100%;height:auto;max-height:70vh;background:#FFF8E9">${art.layers.map(([file, x, y, width, height, flip]) =>
-    `<image href="ministry/art/${esc(file)}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${flip ? ` transform="translate(${2 * x + width} 0) scale(-1 1)"` : ''}/>`).join('')}</svg>` : '';
+  const picture = (art, lang) => art ? `<svg data-picture viewBox="0 0 ${art.size[0]} ${art.size[1]}" role="img" aria-label="${esc(art.alt)}" lang="${lang}" style="width:100%;height:auto;max-height:70vh;background:#FFF8E9">${art.layers.map(([file, x, y, width, height, flip]) =>
+    `<image href="ministry/art/${esc(file)}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${flip ? ` transform="translate(${2 * x + width} 0) scale(-1 1)"` : ''}/>`).join('')}</svg>${art.note ? `<p class="hint" data-picture-note lang="${lang}">${rich(art.note)}</p>` : ''}` : '';
   // A picture with a layer that did not come (offline, not saved) is left out whole.
-  addEventListener('error', e => e.target.closest?.('svg[data-picture]')?.remove(), true);
+  addEventListener('error', e => {
+    const svg = e.target.closest?.('svg[data-picture]'), note = svg?.nextElementSibling;
+    if (note?.matches('[data-picture-note]')) note.remove();
+    svg?.remove();
+    if (e.target.matches?.('img[data-picture-card]')) e.target.replaceWith(e.target.alt); // a picture card becomes its words
+  }, true);
   async function draw(el, [age, id, only], here) {
     const course = await load('course'), lang = Object.hasOwn(WORDS, LANG) ? LANG : 'en', w = WORDS[lang];
     const group = course.ages.find(a => a.id === age), entry = group && course.lessons.find(x => x.id === id);
@@ -51,7 +61,7 @@ const FOTChildren = (() => {
     if (age === 'resources') return resources(el, lang, here);
     const written = entry && course.ready[`${age}-${id}`], shown = written?.includes(lang) ? lang : 'en';
     const lesson = written && await load(`${age}-${id}.${shown}`);
-    const art = lesson ? await pictures(course) : {};
+    const art = lesson ? await pictures(course, shown) : {};
     if (!here()) return;
     const crumbs = [['#/teach', t('teach')], [BASE, w.name], group && [`${BASE}/${age}`, group.title[lang]]].filter(Boolean).slice(0, lesson ? 3 : group ? 2 : 1);
     const nav = `<p class="hint">${crumbs.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join(' › ')}</p>`;
@@ -65,9 +75,9 @@ const FOTChildren = (() => {
       const h = WORDS[shown], part = (name, html) => `<h2>${esc(h[name])}</h2>${html}`;
       body = `<h1>${rich(lesson.title)}</h1><p class="hint">${esc(group.title[shown])} · ${h.ages} ${group.range} · ${entry.minutes[age]} ${h.minutes}</p>
         ${shown !== lang ? `<p class="hint" role="note">${w.only}</p>` : ''}${lesson.status === 'approved' ? '' : `<p class="hint" role="note"><strong>${shown === 'en' ? h.draft : h.draftLang}</strong></p>`}
-        <p data-tools><a class="btn main" href="${BASE}/${age}/games/${id}">${h.lessonGames}</a> <button type="button" class="btn" data-tool="slides">${h.slides}</button> <button type="button" class="btn" data-tool="student">${h.printStudent}</button> <button type="button" class="btn" data-tool="teacher">${h.printTeacher}</button> <button type="button" class="btn" data-tool="plan">${h.plan}</button> <button type="button" class="btn" data-tool="activity">${h.sheet}</button> <button type="button" class="btn" data-tool="schedule">${h.schedule}</button> <button type="button" class="btn" data-taught aria-pressed="${!!progress.all().done[`${age}-${id}`]}">${progress.all().done[`${age}-${id}`] ? h.isTaught : h.taught}</button></p><p role="status" data-tool-note></p>
+        <p data-tools><a class="btn main" href="${BASE}/${age}/games/${id}">${h.lessonGames}</a> <button type="button" class="btn" data-tool="slides">${h.slides}</button> <button type="button" class="btn" data-tool="student">${h.printStudent}</button> <button type="button" class="btn" data-tool="teacher">${h.printTeacher}</button> <button type="button" class="btn" data-tool="plan">${h.plan}</button> <button type="button" class="btn" data-tool="activity">${h.sheet}</button>${h.coloring && course.coloring?.includes(id) ? ` <button type="button" class="btn" data-tool="coloring">${h.coloring}</button>` : ''} <button type="button" class="btn" data-tool="schedule">${h.schedule}</button> <button type="button" class="btn" data-taught aria-pressed="${!!progress.all().done[`${age}-${id}`]}">${progress.all().done[`${age}-${id}`] ? h.isTaught : h.taught}</button></p><p role="status" data-tool-note></p>
         <article lang="${ED_LANG[LANG_ED[shown]]}">
-        ${Object.values(art).filter(a => a.lesson === id && a.age === age).map(a => picture(a, shown)).join('')}
+        ${Object.values(art).filter(a => a.lesson === id && a.ages.includes(age)).map(a => picture(a, drawnIn(course, shown))).join('')}
         ${part('objectives', list(lesson.objectives))}${part('doctrine', lesson.doctrine.map(p => `<p>${rich(p)}</p>`).join(''))}
         ${part('reading', verses(entry.reading[age]))}
         ${part('explanation', lesson.explanation.map(([k, x]) => k === 'h' ? `<h3>${rich(x)}</h3>` : k === 'view' ? `<blockquote><p><strong>${h.view}</strong></p><p>${rich(x)}</p></blockquote>` : `<p>${rich(x)}</p>`).join(''))}
@@ -91,6 +101,7 @@ const FOTChildren = (() => {
           if (typeof FOTClassroom === 'undefined') await fetchScript(`ministry/classroom.js${version()}`);
           const what = { lesson, lang: shown, words: WORDS[shown], rich, title: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
           const name = tool.dataset.tool;
+          if (name === 'coloring') Object.assign(what, { here: () => location.hash === at }, (await load(`coloring.${shown}`))[id]);
           if (name === 'plan' || name === 'activity') {
             what.id = id;
             what.minutes = entry.minutes[age];
@@ -129,7 +140,7 @@ const FOTChildren = (() => {
     const ready = one ? [one] : course.lessons.filter(x => course.ready[`${age}-${x.id}`]);
     const shown = one && (course.ready[`${age}-${one.id}`].includes(lang) ? lang : 'en');
     const source = one ? await load(`${age}-${one.id}.${shown}`) : await load(`quiz.${age}.${lang}`);
-    const play = await load(`play.${lang}`), more = await load(`more.${lang}`), art = await pictures(course);
+    const play = await load(`play.${lang}`), more = await load(`more.${lang}`), art = await pictures(course, lang);
     if (typeof FOTGames === 'undefined') await fetchScript(`ministry/games.js${version()}`);
     if (typeof FOTMore === 'undefined') await fetchScript(`ministry/games-more.js${version()}`);
     if (!here()) return;
@@ -141,7 +152,7 @@ const FOTChildren = (() => {
     const refs = key => [...new Set(ready.flatMap(x => x[key][age].split(';').map(r => r.trim())))];
     // Discussion questions and practice steps come only when an activity asks for them.
     const talk = async () => one ? { lessons: { [one.id]: [source.discussion.map(([q, a]) => [q, a]), source.application] } } : load(`talk.${age}.${lang}`);
-    FOTGames.start($('#ministry-games', el), { lang, age, play, more, talk, progress, rich, only: one?.id, quiz: one ? source.quiz : Object.values(source.quiz).flat(), quizBy: one ? { [one.id]: source.quiz } : source.quiz, memory: refs('memory'), drill: [...new Set([...refs('memory'), ...refs('reading')])], picture: id => picture(art[id], lang) });
+    FOTGames.start($('#ministry-games', el), { cards: () => cards(course, lang), lang, age, play, more, talk, progress, rich, only: one?.id, quiz: one ? source.quiz : Object.values(source.quiz).flat(), quizBy: one ? { [one.id]: source.quiz } : source.quiz, memory: refs('memory'), drill: [...new Set([...refs('memory'), ...refs('reading')])], picture: id => picture(art[id], drawnIn(course, lang)) });
   }
 
   // Written instructions for the teacher: activities that need no screen.
@@ -181,6 +192,7 @@ const FOTChildren = (() => {
     const w = WORDS[lang];
     await card(page, w, lang, 'ministry-offline', w.offline, w.offlineNote, w.save);
     if (course.pictures) await card(page, w, 'art', 'ministry-pictures', w.pictures, w.picturesNote, w.savePictures);
+    if (course.coloring && w.coloring) await card(page, w, 'coloring', 'ministry-coloring', w.coloringPack, w.coloringNote, w.saveColoring);
   }
   async function card(page, w, pack, id, title, note, label) {
     const box = document.createElement('section');

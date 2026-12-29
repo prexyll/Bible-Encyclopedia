@@ -121,3 +121,45 @@ def pictures(art):
 
 def files(shown):
     return sorted({layer[0] for picture in shown.values() for layer in picture['layers']})
+
+
+def checked(record, lang):
+    """English is checked against the KJV; the other languages wait for a native reader (the record's `review`)."""
+    return lang == 'en' or str(record.get('review', {}).get(lang, '')).startswith('checked')
+
+
+def exports(art):
+    """({name: data} for ministry/data/, {field: value} for the course list): one file for each kind and language.
+
+    A language is written only when a native reader has checked every record of that kind. Until then the app shows the
+    English description, and never an unchecked one."""
+    shown, assets, scenes = pictures(art), art.get('assets', {}), art.get('scenes', {})
+    approved = {k: a for k, a in assets.items() if a['status'] == 'approved'}
+    kinds = {'art': {k: scenes.get(k) or assets[k] for k in shown},
+             'cards': {k: a for k, a in approved.items() if k.startswith('OBJ-CARD-')},
+             'coloring': {k: a for k, a in approved.items() if a.get('use') == 'coloring'}}
+    out, course = {}, {}
+    for kind, records in kinds.items():
+        ready = [lang for lang in LANGUAGES if records and all(checked(r, lang) for r in records.values())]
+        for lang in ready:
+            note = lambda r: {'note': r['note'][lang]} if 'note' in r else {}
+            if kind == 'art':
+                data, same = {}, {}  # a picture that serves several ages is listed once
+                for key, picture in shown.items():
+                    part = {'size': picture['size'], 'alt': picture['alt'][lang], 'layers': picture['layers'], **note(records[key])}
+                    if 'lesson' in picture:
+                        used = (picture['lesson'], str(part))
+                        if used in same:
+                            same[used]['ages'].append(picture['age'])
+                            continue
+                        part.update(lesson=picture['lesson'], ages=[picture['age']])
+                        same[used] = part
+                    data[key] = part
+            elif kind == 'cards':
+                data = [{'word': a['alt'][lang], 'file': a['file']} for a in records.values()]
+            else:
+                data = {lesson: {'file': a['file'], **note(a)} for a in records.values() for lesson in a['lessons']}
+            out[f'{kind}.{lang}'] = data
+        if ready:
+            course[{'art': 'pictures'}.get(kind, kind)] = sorted(data) if kind == 'coloring' else ready
+    return out, course

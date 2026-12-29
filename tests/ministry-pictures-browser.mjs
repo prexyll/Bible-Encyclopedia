@@ -1,0 +1,195 @@
+// The ministry's pictures in the app: lesson pictures with their notes, portraits, picture cards in Matching and Bingo
+// for ages 3–6, coloring sheets, missing files, unchecked languages, five themes and the sizes of phone and projector.
+// Run:  node tests/ministry-pictures-browser.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {chromium, launchOptions, root, output, fileURL, serve} from './browser-support.mjs';
+
+const data = name => { const t = fs.readFileSync(path.join(root, `ministry/data/${name}.js`), 'utf8'); const head = `add(${JSON.stringify(name)},`; return JSON.parse(t.slice(t.indexOf(head) + head.length, t.lastIndexOf(')'))); };
+const course = data('course'), art = data('art.en'), cards = data('cards.en'), coloring = data('coloring.en');
+const files = [...new Set([...Object.values(art).flatMap(a => a.layers.map(l => l[0])), ...cards.map(c => c.file), ...Object.values(coloring).map(c => c.file)])];
+fs.mkdirSync(output, {recursive: true});
+const site = await serve(root), app = site.url + 'index.html', browser = await chromium.launch(launchOptions);
+const shot = (page, name) => page.screenshot({path: path.join(output, `ministry-${name}.png`)});
+const open = async (hash, {lang = 'en', width = 390, height = 844, base = app, theme} = {}) => {
+  const page = await browser.newPage({viewport: {width, height}});
+  await page.addInitScript(([l, t]) => { localStorage.setItem('be-lang', l); if (t) localStorage.setItem('be-theme', t); }, [lang, theme]);
+  await page.goto(base + hash);
+  return page;
+};
+const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); };
+const lessonReady = (page, title) => page.waitForFunction(t => document.querySelector('#view [data-tools]') && (!t || document.querySelector('#view h1').textContent === t), title);
+const fits = async (page, where) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'nothing wider than the screen: ' + where);
+const start = async (page, game) => { await page.locator(`#ministry-games [data-game="${game}"]`).click(); await page.locator('#ministry-games [data-round]').waitFor(); };
+const loaded = page => page.waitForFunction(() => [...document.querySelectorAll('#ministry-games img')].every(i => i.complete && i.naturalWidth));
+
+try {
+  // Every file the lists name is there and is a picture the browser can draw.
+  let page = await open('#/teach/children');
+  const broken = await page.evaluate(async list => (await Promise.all(list.map(async f => { const i = new Image(); i.src = 'ministry/art/' + f; try { await i.decode(); return i.naturalWidth > 100 ? null : f; } catch { return f; } }))).filter(Boolean), files);
+  assert.deepEqual(broken, []);
+  console.log('PASS files:', files.length);
+
+  // A. Every lesson with a picture shows it with its note, at every age. E. The button is on exactly the 33 lessons with a sheet.
+  let shown = 0; const buttons = new Set();
+  for (const age of ['LE', 'BA', 'RT']) for (const lesson of course.lessons) {
+    if (!course.ready[`${age}-${lesson.id}`]) continue;
+    await go(page, `#/teach/children/${age}/${lesson.id}`);
+    const name = `${age}-${lesson.id}`;
+    await page.waitForFunction(h => document.querySelector(`#view [data-tools] a[href="${h}"]`), `#/teach/children/${age}/games/${lesson.id}`);
+    const got = await page.evaluate(() => ({pictures: [...document.querySelectorAll('#view svg[data-picture]')].map(s => ({alt: s.getAttribute('aria-label'), note: s.nextElementSibling?.matches('[data-picture-note]') ? s.nextElementSibling.textContent : '', refs: s.nextElementSibling?.querySelectorAll('a.ref').length})), coloring: !!document.querySelector('[data-tool="coloring"]')}));
+    const want = Object.values(art).filter(a => a.lesson === lesson.id && a.ages.includes(age));
+    assert.deepEqual(got.pictures.map(p => p.alt), want.map(a => a.alt), name);
+    want.forEach((a, i) => { if (a.note) { assert.ok(got.pictures[i].note.length > 20 && !got.pictures[i].note.includes('['), name); assert.equal(got.pictures[i].refs, [...a.note.matchAll(/\[/g)].length, name + ': each Bible reference opens'); } });
+    assert.equal(got.coloring, !!coloring[lesson.id], name);
+    if (got.coloring) buttons.add(lesson.id);
+    shown += want.length;
+  }
+  assert.equal(buttons.size, 33); assert.deepEqual([...buttons].sort(), course.coloring);
+  console.log('PASS lessons:', shown, 'pictures in lessons of all ages; coloring button on', buttons.size);
+  await page.close();
+
+  // The projector, a phone on its side, a phone and a computer; and the five themes.
+  for (const [name, width, height] of [['phone', 390, 844], ['landscape', 844, 390], ['computer', 1366, 768], ['projector', 1920, 1080]]) {
+    page = await open('#/teach/children/LE/J01', {width, height});
+    await page.locator('#view svg[data-picture]').waitFor(); await page.waitForLoadState('networkidle');
+    await page.locator('#view svg[data-picture]').scrollIntoViewIfNeeded();
+    const box = await page.locator('#view svg[data-picture]').boundingBox();
+    assert.ok(box.width <= width && box.height <= height, name + ': the whole picture fits on the screen');
+    await fits(page, 'lesson ' + name); await shot(page, 'lesson-' + name);
+    await go(page, '#/teach/children/LE/games'); await page.locator('#ministry-games [data-game="match"]').waitFor();
+    for (const game of ['match', 'bingo']) {
+      await start(page, game); await loaded(page); await fits(page, game + ' ' + name);
+      const small = await page.locator(`#ministry-games [data-card] img`).evaluateAll(x => Math.min(...x.map(i => i.getBoundingClientRect().width)));
+      assert.ok(small >= 60, `${game} ${name}: a picture is ${small} wide`);
+      await page.locator('#ministry-games [data-card]').scrollIntoViewIfNeeded(); await shot(page, `${game}-${name}`);
+      await page.locator('#ministry-games [data-menu]').click();
+    }
+    await page.close();
+  }
+  for (const theme of await (async () => { page = await open('#/home'); const t = await page.evaluate(() => Object.keys(THEMES)); await page.close(); return t; })()) {
+    page = await open('#/teach/children/LE/games', {theme}); await page.locator('#ministry-games [data-game="match"]').waitFor();
+    await start(page, 'match'); await loaded(page);
+    // The card has its own light ground, so a dark drawing is seen in a dark theme too.
+    assert.ok(await page.locator('#ministry-games [data-card] img').evaluateAll(x => x.every(i => getComputedStyle(i).backgroundColor === 'rgb(255, 248, 233)')), theme);
+    await shot(page, 'theme-' + theme); await page.close();
+  }
+  console.log('PASS sizes and themes');
+
+  // B. Who Am I? shows the portrait of the right answer, and only after the answer.
+  page = await open('#/teach/children/LE/games'); await page.locator('#ministry-games [data-game="who"]').waitFor();
+  let faces = 0;
+  for (let rounds = 0; rounds < 3; rounds++) {
+    await start(page, 'who');
+    for (let n = 0; n < 5; n++) {
+      assert.equal(await page.locator('#ministry-games svg[data-picture]').count(), 0, 'no picture gives the answer away');
+      await page.locator('#ministry-games [data-pick="0"]').click();
+      const face = page.locator('#ministry-games svg[data-picture]');
+      if (await face.count()) { const right = (await page.locator('#ministry-games [data-pick].main, #ministry-games [data-pick]').allInnerTexts()).find(x => x.startsWith('✓')).slice(2); assert.ok((await face.getAttribute('aria-label')).includes(right.split(' ')[0]), right); faces++; if (faces === 1) await shot(page, 'who'); }
+      await page.locator('#ministry-games [data-next]').click();
+    }
+    await page.locator('#ministry-games [data-menu]').first().click();
+  }
+  assert.equal(faces, 15, 'every person of this age has a portrait');
+  console.log('PASS Who Am I?');
+
+  // C. Matching: a wrong pair is refused, right pairs finish the round.
+  await start(page, 'match');
+  const card = () => page.locator('#ministry-games [data-card]'), left = card().locator('[data-side="0"]');
+  assert.equal(await card().locator('[data-side="0"] img').count(), 3); assert.equal(await card().locator('[data-side="1"] img').count(), 0);
+  const keys = await left.evaluateAll(x => x.map(b => b.dataset.key));
+  await left.first().click(); await card().locator(`[data-side="1"][data-key="${keys[1]}"]`).click();
+  assert.equal(await card().locator('[disabled]').count(), 0, 'a wrong pair stays open');
+  for (const key of keys) {
+    const alt = await card().locator(`[data-side="0"][data-key="${key}"] img`).getAttribute('alt');
+    assert.equal(await card().locator(`[data-side="1"][data-key="${key}"]`).innerText(), alt, 'the picture and its own name');
+    await card().locator(`[data-side="0"][data-key="${key}"]`).click(); await card().locator(`[data-side="1"][data-key="${key}"]`).click();
+  }
+  assert.equal(await card().locator('[disabled]').count(), 6); assert.equal(await card().locator('[disabled] img').count(), 3, 'a matched picture stays');
+  await page.locator('#ministry-games [data-next]').click(); await page.locator('#ministry-games [data-menu]').first().click();
+
+  // D. Bingo: nine different pictures; the wrong one is refused; three in a line win.
+  await start(page, 'bingo');
+  assert.equal(new Set(await card().locator('[data-bingo] img').evaluateAll(x => x.map(i => i.src))).size, 9);
+  const call = () => card().locator('[data-clue]').innerText();
+  const wrong = await call(); await card().locator('[data-bingo]').filter({hasNot: page.locator(`img[alt="${wrong}"]`)}).first().click();
+  assert.equal(await card().locator('[data-bingo][aria-pressed="true"]').count(), 0);
+  for (let i = 0; i < 9 && !await page.locator('#ministry-games [data-next]').count(); i++) await card().locator('[data-bingo]').filter({has: page.locator(`img[alt="${await call()}"]`)}).click();
+  assert.ok(await page.locator('#ministry-games [data-next]').count(), 'a full line ends the game');
+  assert.ok(await card().locator('[data-bingo][aria-pressed="true"] img').count() >= 3, 'a marked picture stays');
+  await page.close();
+
+  // Older ages, and languages a native reader has not checked, play with words and get no unchecked description.
+  for (const [age, lang] of [['BA', 'en'], ['RT', 'en'], ['LE', 'tl'], ['LE', 'ceb']]) {
+    page = await open(`#/teach/children/${age}/games`, {lang}); await page.locator('#ministry-games [data-game="match"]').waitFor();
+    for (const game of ['match', 'bingo']) { await start(page, game); assert.equal(await card().locator('img').count(), 0, `${age} ${lang} ${game}`); await page.locator('#ministry-games [data-menu]').click(); }
+    await page.close();
+  }
+  for (const lang of ['tl', 'ceb']) {
+    const asked = [];
+    page = await open('#/teach/children/BA/J02', {lang}); page.on('request', r => asked.push(r.url())); await page.reload();
+    const note = page.locator('#view [data-picture-note]'); await note.waitFor();
+    assert.equal(await note.getAttribute('lang'), 'en'); assert.equal(await page.locator('#view svg[data-picture]').getAttribute('lang'), 'en');
+    assert.match(await note.innerText(), /does not say how many wise men/);
+    assert.equal(await page.locator('[data-tool="coloring"]').count(), 0);
+    assert.ok(asked.some(u => u.includes('art.en.js')) && !asked.some(u => /(art|cards|coloring)\.(tl|ceb)\.js/.test(u)));
+    await page.close();
+  }
+  assert.ok(!fs.readdirSync(path.join(root, 'ministry/data')).some(f => /^(art|cards|coloring)\.(tl|ceb)\.js$/.test(f)), 'no unchecked translation is in the app');
+  console.log('PASS Matching, Bingo, older ages and unchecked languages');
+
+  // Files that do not come: the words are left, the game still works, and a lesson stays whole.
+  page = await browser.newPage({viewport: {width: 390, height: 844}});
+  await page.route(/ministry\/art\//, r => r.abort()); await page.goto(app + '#/teach/children/LE/games');
+  await page.locator('#ministry-games [data-game="match"]').waitFor(); await start(page, 'match');
+  await page.waitForFunction(() => !document.querySelector('#ministry-games [data-card] img'));
+  assert.ok((await card().locator('[data-side="0"]').allInnerTexts()).every(x => x.trim()), 'the words take the place of the pictures');
+  for (const key of await card().locator('[data-side="0"]').evaluateAll(x => x.map(b => b.dataset.key))) { await card().locator(`[data-side="0"][data-key="${key}"]`).click(); await card().locator(`[data-side="1"][data-key="${key}"]`).click(); }
+  await page.locator('#ministry-games [data-next]').waitFor();
+  await go(page, '#/teach/children/LE/J01'); await lessonReady(page);
+  await page.waitForFunction(() => !document.querySelector('#view svg[data-picture]') && !document.querySelector('#view [data-picture-note]'));
+  let told = ''; page.on('dialog', d => { told = d.message(); d.accept(); });
+  await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+  await page.locator('[data-tool="coloring"]').click(); await page.waitForFunction(() => !document.querySelector('[data-tool="coloring"]').disabled);
+  assert.match(told, /could not be loaded/); assert.equal(await page.evaluate(() => window.printed), 0, 'no empty sheet is printed');
+  await page.close();
+  page = await browser.newPage(); await page.route(/ministry\/data\/(cards|art)\./, r => r.abort()); await page.goto(app + '#/teach/children/LE/games');
+  await page.locator('#ministry-games [data-game="match"]').waitFor(); await start(page, 'match');
+  assert.equal(await card().locator('[data-side="0"]').count(), 3, 'without the list the word game is played'); await page.close();
+  console.log('PASS missing files');
+
+  // E. Every coloring sheet prints on one A4 page, sideways, with its drawing; from a folder opened by double click too.
+  for (const base of [app, fileURL(root)]) {
+    page = await open('#/teach/children/LE/J01', {base}); await lessonReady(page);
+    await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+    let n = 0;
+    for (const id of base === app ? course.coloring : ['J01', 'T26']) {
+      const lesson = course.lessons.find(x => x.id === id), age = ['LE', 'BA', 'RT'].find(a => course.ready[`${a}-${id}`]);
+      await go(page, `#/teach/children/${age}/${id}`);
+      await page.waitForFunction(h => document.querySelector(`#view [data-tools] a[href="${h}"]`), `#/teach/children/${age}/games/${id}`);
+      await page.locator('[data-tool="coloring"]').click(); n++;
+      await page.waitForFunction(k => window.printed === k, n);
+      const sheet = page.locator('#ministry-print');
+      assert.ok(await sheet.locator('img').evaluate(i => i.complete && i.naturalWidth > 1400), id + ': the drawing has come before printing');
+      assert.ok((await sheet.locator('h1').textContent()).includes(lesson.title.en), id);
+      const pdf = (await page.pdf({preferCSSPageSize: true})), text = pdf.toString('latin1');
+      assert.equal([...text.matchAll(/\/Type\s*\/Page\b(?!s)/g)].length, 1, id + ': one page');
+      const [, w, h] = text.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/); assert.ok(Math.abs(w - 842) < 2 && Math.abs(h - 595) < 2, `${id}: A4 on its side, ${w}×${h}`);
+      if (base === app && ['J01', 'J13'].includes(id)) fs.writeFileSync(path.join(output, `ministry-coloring-${id}.pdf`), pdf);
+      await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+    }
+    await page.close();
+    console.log('PASS coloring sheets:', n, base.slice(0, 5));
+  }
+  // A reader who has gone to another page while the drawing comes is not interrupted by a print window.
+  page = await browser.newPage(); let let_go; const held = new Promise(r => { let_go = r; });
+  await page.route(/OBJ-COLORING-J01/, async r => { await held; await r.continue(); });
+  await page.goto(app + '#/teach/children/LE/J01'); await lessonReady(page);
+  await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+  const asked = page.waitForRequest(/OBJ-COLORING-J01/); await page.locator('[data-tool="coloring"]').click(); await asked;
+  await go(page, '#/teach/children'); await page.locator('#view a[href="#/teach/children/LE"]').waitFor();
+  const came = page.waitForResponse(/OBJ-COLORING-J01/); let_go(); await (await came).finished(); await page.waitForTimeout(500);
+  assert.equal(await page.evaluate(() => window.printed), 0); assert.equal(await page.locator('#ministry-print').count(), 0);
+  console.log('PASS leaving the page before the sheet has come');
+} finally { await browser.close(); await site.close(); }

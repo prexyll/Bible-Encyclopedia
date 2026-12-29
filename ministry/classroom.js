@@ -198,7 +198,15 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     const clues = down => `<h2>${down ? w.down : w.across}</h2><ul>${made.words.filter(p => p.down === down).map(p => `<li>${p.number}. ${esc(p.clue)} (${p.letters.length})</li>`).join('')}</ul>`;
     sheet(`<div class="page"><h1>${w.crossword}</h1>${grid(false)}${clues(false)}${clues(true)}</div><h2>${w.key}</h2>${grid(true)}`);
   }
+  // One line drawing on one A4 page. It prints only after the picture has come; without it nothing prints.
+  async function coloring({ file, note, title, reading, rich, here }) {
+    const image = new Image();
+    image.src = `ministry/art/${file}`;
+    await image.decode();
+    if (!here()) return; // the reader went to another page while it came
+    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style><h1>${rich(title)}</h1><p style="margin:2pt 0 6pt">${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p><img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`);
+  }
   const teaching = ({ lang, more, rich }) => sheet(`<h1>${WORDS[lang].teaching}</h1><p>${WORDS[lang].cards}. ${esc(FOTMore.WORDS[lang].quiet)}</p>${cards(more, lang, rich)}`);
   const record = ({ lang }) => sheet(`<h1>${WORDS[lang].record}</h1><table class="wide"><tr>${WORDS[lang].recordHead.map(x => `<th>${x}</th>`).join('')}</tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(18)}</table>`);
-  return { slides, student, teacher, schedule, plan, activity, bingo, crossword, teaching, record, deck };
+  return { coloring, slides, student, teacher, schedule, plan, activity, bingo, crossword, teaching, record, deck };
 })();

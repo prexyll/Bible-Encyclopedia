@@ -3,7 +3,7 @@
 ../approvals.csv has one row for each approved picture with the SHA-256 of its files. `put` refuses to write other bytes
 over an approved file: a changed picture needs the owner's approval again. Remove its row only when the owner has asked
 for the change; it is then a draft. tools/fot_art_production_approval.sql is made from the same list; it approves a record
-only when its files are still the approved ones, and it is not part of any build until the owner allows the integration.
+only when its files are still the approved ones.
 """
 import csv
 import hashlib
@@ -43,7 +43,7 @@ def patch(assets, scenes, waiting):
     """Approve the listed assets, and the scenes made only of them. `waiting` scenes stay drafts."""
     ok = approved()
     out = ['-- The owner\'s approval of 2026-12-29: 203 pictures and 47 backgrounds. Made by graphics-production/engine/produce.py from approvals.csv.',
-           '-- NOT part of any build yet. Apply after fot_art_production.sql, and only when the owner allows the integration.',
+           '-- Part of schema step v53, after fot_art_production.sql (the owner allowed the integration on a review branch, 2026-12-29).',
            '-- A record is approved only while its files are the approved ones. Tagalog and Cebuano descriptions still wait for a native reader (review).']
     for key, asset in assets.items():
         if key in ok:

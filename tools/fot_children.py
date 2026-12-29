@@ -22,12 +22,13 @@ ROOT = HERE.parent
 SOURCES = ROOT / 'content-review' / 'children-youth'
 SQL_49 = HERE / 'fot_children_v49.sql'
 ART_49 = HERE / 'fot_art_v49.sql'  # written by hand: the art registry's rows
-# The art-map steps after v49: fot_updates.STEPS[50] and STEPS[51] (tests/test_fot_integration.py keeps them equal).
+# The art-map steps after v49: fot_updates.STEPS[50], STEPS[51] and STEPS[53] (tests/test_fot_integration.py keeps them equal).
 LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql',
              'fot_art_batch02.sql', 'fot_art_batch03_svg.sql', 'fot_art_batch03_vectors.sql', 'fot_art_batch03_scenes.sql',
              'fot_art_batch04_diagrams.sql', 'fot_art_batch05_classroom.sql', 'fot_art_batch06_layers.sql', 'fot_art_batch06_scenes.sql',
              'fot_art_batch07_reuse.sql', 'fot_art_batch08_nile.sql', 'fot_art_batch09_samaria.sql', 'fot_art_batch10_classroom.sql',
-             'fot_art_v51.sql')
+             'fot_art_v51.sql',
+             'fot_art_j09_woman_v5.sql', 'fot_art_production.sql', 'fot_art_production_approval.sql', 'fot_art_v53.sql')
 APPROVED = frozenset()  # (lesson, age, language) the owner has approved
 LISTS = ('objectives', 'application')
 SCHEMA = """CREATE TABLE children_course (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(json_valid(payload)));
@@ -141,11 +142,11 @@ def step_sql():
     return '\n'.join(out) + '\n' + ART_49.read_text(encoding='utf-8')
 
 
-def memory_database():
+def memory_database(later=LATER_ART):
     db = sqlite3.connect(':memory:')
     db.executescript(SQL_49.read_text(encoding='utf-8'))
     # Later data-only steps that change the ministry's art map, so the checkout shows what the master would.
-    for script in LATER_ART:
+    for script in later:
         db.executescript((HERE / script).read_text(encoding='utf-8'))
     return closing(db)
 
@@ -182,11 +183,12 @@ def render(db):
     course['ready'] = {}
     out = {}
     note = '// Generated from the Foundation of Truth SQLite master (schema v49). Do not edit.\n'
-    # Pictures have their own file, apart from the words: the course only says whether there are any.
-    shown = fot_art.pictures(art)
-    if shown:
-        course['pictures'] = True
-        out['ministry/data/art.js'] = note + f'FOTChildren.add("art",{dump(shown)});\n'
+    # Pictures have their own files, apart from the words: the course only says in which languages, and which lessons
+    # have a coloring sheet.
+    drawn, about = fot_art.exports(art)
+    course.update(about)
+    for name, data in drawn.items():
+        out[f'ministry/data/{name}.js'] = note + f'FOTChildren.add("{name}",{dump(data)});\n'
     for lesson, age, lang, status, payload in rows:
         key = f'{age}-{lesson}'
         course['ready'].setdefault(key, []).append(lang)

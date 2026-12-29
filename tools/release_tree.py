@@ -5,7 +5,7 @@ See docs/children-youth-ministry/INTEGRATION.md.
     python3 tools/release_tree.py            # from HEAD, on top of origin/main
     python3 tools/release_tree.py --list     # only say what would be left out
 """
-import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -25,10 +25,9 @@ def git(*args, env=None, text=None):
 
 
 def approved_pictures():
-    """The picture files the app itself shows: the ones ministry/data/art.js names."""
-    script = git('show', 'HEAD:ministry/data/art.js')
-    value = json.loads(script[script.index('{', script.index('"art",')):script.rindex(')')])
-    return {'ministry/art/' + layer[0] for picture in value.values() for layer in picture['layers']}
+    """The picture files the app itself shows: every name in ministry/data/art.*, cards.* and coloring.*."""
+    lists = [f for f in git('ls-tree', '-r', '--name-only', 'HEAD', 'ministry/data').split() if re.search(r'/(art|cards|coloring)\.\w+\.js$', f)]
+    return {'ministry/art/' + name for f in lists for name in re.findall(r'"([^" ]+\.(?:webp|svg))"', git('show', 'HEAD:' + f))}
 
 
 def left_out(files, keep):

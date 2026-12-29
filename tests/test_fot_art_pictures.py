@@ -23,20 +23,25 @@ def art_of(db):
 
 
 def shown(files):
-    text = files.get('ministry/data/art.js', b'').decode()
-    return json.loads(text[text.index('{', text.index('"art",')):text.rindex(')')]) if text else {}
+    text = files.get('ministry/data/art.en.js', b'').decode()
+    return json.loads(text[text.index('{', text.index('"art.en",')):text.rindex(')')]) if text else {}
 
 
 class Pictures(unittest.TestCase):
-    def test_the_build_applies_the_whole_v50_and_v51_steps(self):
-        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50] + fot_updates.STEPS[51])
+    def test_the_build_applies_the_whole_v50_v51_and_v53_steps(self):
+        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50] + fot_updates.STEPS[51] + fot_updates.STEPS[53])
 
     def test_the_approved_pictures_are_in_the_app_files(self):
         pictures = shown(children.build())
-        self.assertEqual(pictures, shown({'ministry/data/art.js': (ROOT / 'ministry/data/art.js').read_bytes()}))
-        self.assertEqual({key: (p['lesson'], p['age']) for key, p in pictures.items()}, APPROVED)
+        self.assertEqual(pictures, shown({'ministry/data/art.en.js': (ROOT / 'ministry/data/art.en.js').read_bytes()}))
+        for key, (lesson, age) in APPROVED.items():
+            self.assertEqual((pictures[key]['lesson'], pictures[key]['ages']), (lesson, [age]))
+        with children.memory_database() as db:
+            art = art_of(db)
+        lessons = {(s['lesson'], s['age']) for s in art['scenes'].values() if s['status'] == 'approved'}
+        self.assertEqual({(p['lesson'], age) for p in pictures.values() if 'lesson' in p for age in p['ages']}, lessons)
         for key, picture in pictures.items():
-            self.assertTrue(all(picture['alt'][lang] for lang in fot_art.LANGUAGES), key)
+            self.assertTrue(picture['alt'], key)
             files = [ROOT / 'ministry/art' / file for file, *_ in picture['layers']]
             self.assertTrue(all(f.is_file() and '.projection.' not in f.name for f in files), key)
             self.assertLessEqual(sum(f.stat().st_size for f in files), LESSON_TARGET, key)
@@ -63,8 +68,22 @@ class Pictures(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not approved'):
                 children.render(db)
 
-    def test_characters_are_not_shown_on_their_own_yet(self):
-        self.assertFalse([key for key in shown(children.build()) if key.startswith('CHR-')])
+    def test_every_person_of_who_am_i_has_a_portrait(self):
+        bank = json.loads((ROOT / 'content-review/children-youth/bank.json').read_text(encoding='utf-8'))
+        self.assertEqual({k for k in shown(children.build()) if k.startswith('CHR-')}, {x['id'].replace('WHO-', 'CHR-') for x in bank['who']})
+
+    def test_an_unchecked_language_is_not_written(self):
+        with children.memory_database() as db:
+            art = art_of(db)
+        out, course = fot_art.exports(art)
+        self.assertEqual(set(out), {'art.en', 'cards.en', 'coloring.en'})
+        self.assertEqual((course['pictures'], course['cards'], len(course['coloring'])), (['en'], ['en'], 33))
+        for key, asset in art['assets'].items():  # when a native reader has checked every card, that list is written
+            if key.startswith('OBJ-CARD-'):
+                asset['review']['tl'] = 'checked by a native reader'
+        out, course = fot_art.exports(art)
+        self.assertEqual((set(out), course['cards']), ({'art.en', 'cards.en', 'cards.tl', 'coloring.en'}, ['en', 'tl']))
+        self.assertTrue(all(card['word'] for card in out['cards.tl']))
 
 
 if __name__ == '__main__':
