@@ -15,7 +15,9 @@ const LessonView = (() => {
     const label = (number == null ? '' : number + '. ') + esc(title);
     return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? `<p>${linkify(text)}</p>` : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
   }
-  const crumb = (href, label) => `<p class="crumbs lesson-back"><a class="btn" href="${esc(href)}">Back to ${esc(label)}</a></p>`;
+  // There is one Back, in the header. The page above is offered here only when Back would not open it.
+  const cameFrom = href => typeof VISITED !== 'undefined' && VISITED.at(-2) === href;
+  const crumb = (href, label) => cameFrom(href) ? '' : `<p class="crumbs lesson-back"><a class="btn" href="${esc(href)}">Go to ${esc(label)}</a></p>`;
   const heading = (number, title, meta) => `<h1>${number}. ${esc(title)}</h1><p class="meta">${esc(meta)}</p>`;
   function navigation(previous, next) {
     const link = x => `<a class="btn" href="${esc(x.href)}">${esc(x.label)}</a>`;

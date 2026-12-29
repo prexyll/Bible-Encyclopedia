@@ -110,7 +110,7 @@ function verseMap(el, b, c, v, A) {
   trail = trail.includes(k) ? trail.slice(0, trail.indexOf(k) + 1) : [...trail.slice(-7), k];
   const out = short ? crossOut(b, c, v) : A.out, back = short ? crossBack(b, c, v) : A.back, side = [...propheciesAt(b, c, v).map(p => ({ t: pTitle(p), h: `#/prophecy/${p.id}`, c: 'pr' })), ...termsAt(b, c, v).map(x => ({ t: x.t, h: `#/study/term/${slug(x.t)}`, c: 'tm' })), ...lessonsAt(b, c, v).map(l => ({ t: `${l[0]}. ${l[1]}`, h: `#/study/lesson/${l[0]}`, c: 'ls' })), ...theoAt(b, c, v).map(r => ({ t: `Theology ${r.n}. ${r.t}`, h: `#/study/theo/${r.n}`, c: 'ls' }))].slice(0, 10);
   const url = r => `#/links/${r.b}/${r.c}/${r.v}`;
-  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><button class="btn" type="button" id="connection-back">← Back</button><h1 translate="no">${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a translate="no" href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>
+  el.innerHTML = `<div class="page wide mappage"><div class="maphead"><h1 translate="no">${esc(refName(me))}</h1><p class="crumbs"><a href="#/links">${t('links')}</a> ${trail.map(x => { const [B, C, V] = x.split('/').map(Number); return `<span>›</span> <a translate="no" href="#/links/${x}" ${x === k ? 'aria-current="true"' : ''}>${esc(refName({ b: B, c: C, v: V, c2: C, v2: V }))}</a>`; }).join(' ')}</p>${jumpForm(refName(me))}</div>
     <div class="lead" data-verse="${refData(me)}"></div>
     <div class="mapctl"><div class="seg wrap" id="lmode" role="group" aria-label="Which links"><button data-m="all" aria-pressed="${!short}">All links</button><button data-m="main" aria-pressed="${short}" ${any ? '' : 'disabled'}>MySword only</button></div>
     <div class="legend"><span><i style="background:#e0bd58"></i>Old Testament</span><span><i style="background:#7fb3d0"></i>New Testament</span><span><i style="background:#e08a7c"></i>Prophecy drawing</span><span><i style="background:#b6cf86"></i>Term or lesson</span></div></div>
@@ -119,7 +119,6 @@ function verseMap(el, b, c, v, A) {
     ${!short && A.groups.length ? `<h2>Links by the words of the verse</h2>${groupHtml(A.groups, url)}` : ''}
     <div class="two">${[[`This verse points to (${out.length})`, out], [`Verses that point here (${back.length})`, back]].map(([h, a]) => a.length ? `<section><h2>${h}</h2><ul class="xl">${a.slice(0, 25).map(r => `<li><a class="ref" translate="no" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a><div data-verse="${refData(r)}"></div></li>`).join('')}</ul>${a.length > 25 ? `<details><summary>${a.length - 25} more</summary><p class="tg">${a.slice(25).map(r => `<a class="ref" translate="no" data-preview-ref="${refData(r)}" href="${url(r)}">${esc(refName(r))}</a>`).join(' ')}</p></details>` : ''}</section>` : '').join('')}</div>
     <div class="row"><a class="btn" href="${refUrl(me)}">${t('openBible')}</a></div></div>`;
-  el.querySelector("#connection-back").onclick=()=>{ if(history.length>1)history.back();else location.hash="#/gospel"; };
   fillVerses(el);
   wireJump();
   let stop = () => {};

@@ -72,5 +72,5 @@ function viewRelatedStudy(el, id) {
   LessonView.mount(el, `<h1>${esc(study.t)}</h1><p class="meta">Related study for lesson ${study.lesson}</p>`
     + `<div class="jesus-lesson related-body">${study.blocks.slice(0, cut).map(studyBlock).join('')}</div>`
     + (first < 0 ? '' : `<nav class="related-links" aria-label="Related lessons">${study.blocks.slice(cut).map(studyBlock).join('')}</nav>`)
-    + back, back);
+    , back);
 }

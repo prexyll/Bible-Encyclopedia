@@ -70,7 +70,7 @@ def parse(path):
             blocks.append(['text', 0, line])
         else:
             summary.append(line)
-    require({'slug', 'group', 'step', 'title', 'main'} <= set(meta), f'{path.name}: missing heading lines')
+    require({'slug', 'group', 'title', 'main'} <= set(meta), f'{path.name}: missing heading lines')
     for block in blocks:
         if block[0] == 'list':
             block[2] = audit.dump(block[2])

@@ -12,6 +12,16 @@ const UI_LIST = {
   'Calendar and Time': ['Kalendaryo at Panahon', 'Kalendaryo ug Panahon'],
   'Prophecies and their fulfilment': ['Mga propesiya at ang katuparan nito', 'Mga propesiya ug ang ilang katumanan'], 'Places and journeys of the Bible': ['Mga lugar at paglalakbay sa Biblia', 'Mga dapit ug panaw sa Biblia'], 'The 7 dispensations': ['Ang 7 dispensasyon', 'Ang 7 ka dispensasyon'], 'From Innocence to the Kingdom, with drawings.': ['Mula sa Kawalang-sala hanggang sa Kaharian, may mga drawing.', 'Gikan sa Pagkawalay-sala hangtod sa Gingharian, uban ang mga drowing.'], 'All the last-day events on one chart.': ['Lahat ng pangyayari sa huling araw sa iisang tsart.', 'Tanang panghitabo sa kataposang adlaw sa usa ka tsart.'], 'Gospel Chronology': ['Pagkakatugma ng mga Ebanghelyo', 'Pagtakdo sa mga Ebanghelyo'], 'Matthew · Mark · Luke · John · Acts': ['Mateo · Marcos · Lucas · Juan · Mga Gawa', 'Mateo · Marcos · Lucas · Juan · Mga Buhat'], '52-week Bible reading': ['52 linggong pagbasa ng Biblia', '52 ka semana nga pagbasa sa Biblia'], 'A daily reading schedule for one year.': ['Araw-araw na iskedyul ng pagbasa sa loob ng isang taon.', 'Adlaw-adlaw nga iskedyul sa pagbasa sulod sa usa ka tuig.'], 'Writer, date, outline and key verses of all 66 books.': ['Manunulat, petsa, balangkas at mahahalagang talata ng 66 na aklat.', 'Magsusulat, petsa, balangkas ug importanteng bersikulo sa 66 ka basahon.'], 'Cross references': ['Ugnayan', 'Koneksyon'], 'See how verses across the Bible connect.': ['Tingnan kung paano magkakaugnay ang mga talata sa Biblia.', 'Tan-awa kon giunsa pagkadugtong ang mga bersikulo sa Biblia.'], 'Look Up': ['Sanggunian', 'Reperensiya'],
   'New Believers Course': ['Kurso para sa Bagong Mananampalataya', 'Kurso alang sa Bag-ong Magtutuo'],
+  // The Study page and the Seven Feasts lesson (2026-12-29)
+  'Seven Scripture-based Gospel paths': ['Pitong paraan ng Ebanghelyo mula sa Kasulatan', 'Pito ka paagi sa Ebanghelyo gikan sa Kasulatan'],
+  'Five Things to Know to Be Saved': ['Limang Bagay na Dapat Malaman Upang Maligtas', 'Lima ka Butang nga Angay Mahibaloan Aron Maluwas'], 'Sin, Death, Judgment, Hell and Heaven': ['Kasalanan, Kamatayan, Paghuhukom, Impiyerno at Langit', 'Sala, Kamatayon, Paghukom, Impiyerno ug Langit'],
+  'How to Know You Are Saved': ['Paano Malalaman na Ikaw ay Ligtas', 'Unsaon Pagkahibalo nga Luwas Ka'], 'What the Bible says about assurance': ['Ang sinasabi ng Biblia tungkol sa katiyakan', 'Ang giingon sa Biblia mahitungod sa kasigurohan'],
+  'Why We Can Trust the Bible': ['Bakit Mapagkakatiwalaan ang Biblia', 'Nganong Kasaligan ang Biblia'], 'The first Bible lesson': ['Ang unang aralin sa Biblia', 'Ang unang leksiyon sa Biblia'],
+  'Biblical Prayer': ['Panalangin Ayon sa Biblia', 'Pag-ampo Sumala sa Biblia'], 'The DON’Ts and DO’s of prayer': ['Ang mga hindi dapat at dapat gawin sa panalangin', 'Ang dili angay ug angay buhaton sa pag-ampo'],
+  'From Genesis to Revelation in 16 parts': ['Mula Genesis hanggang Apocalipsis sa 16 na bahagi', 'Gikan sa Genesis hangtod sa Pinadayag sa 16 ka bahin'],
+  'The Seven Feasts of Israel': ['Ang Pitong Kapistahan ng Israel', 'Ang Pito ka Pista sa Israel'], 'Leviticus 23 — Jesus Christ revealed': ['Levitico 23 — Si Jesucristo ay ipinahayag', 'Levitico 23 — Si Jesukristo gipadayag'],
+  'Daniel’s Seventy Weeks': ['Ang Pitumpung Linggo ni Daniel', 'Ang Kapitoan ka Semana ni Daniel'], 'Daniel 9:24–27 · Complete study': ['Daniel 9:24–27 · Buong pag-aaral', 'Daniel 9:24–27 · Tibuok nga pagtuon'],
+  'Related studies': ['Kaugnay na mga pag-aaral', 'May kalabotan nga mga pagtuon'], 'See the feasts drawn as prophecy': ['Tingnan ang mga kapistahan bilang propesiya', 'Tan-awa ang mga pista ingon nga propesiya'], 'Feasts of the Jewish year': ['Mga kapistahan sa taon ng mga Judio', 'Mga pista sa tuig sa mga Judio'],
   '14 steps for new Christians': ['14 na hakbang para sa bagong Kristiyano', '14 ka lakang alang sa bag-ong Kristohanon'],
   'By Bible book and topic': ['Ayon sa aklat ng Biblia at paksa', 'Sumala sa basahon sa Biblia ug hilisgutan'],
   'Two lines of Bible text': ['Dalawang linya ng teksto ng Biblia', 'Duha ka linya sa teksto sa Biblia'],
@@ -66,6 +76,7 @@ const UI_LIST = {
 // Labels with a number or a name in them.
 const UI_PATTERNS = [
   [/^(\d+) more$/, n => [`${n} pa`, `${n} pa`]],
+  [/^Go to (.+)$/, (name, say) => [`Pumunta sa ${say(name)}`, `Adto sa ${say(name)}`]],
   [/^Zoom to (.+)$/, (name, say) => [`Lumapit sa ${say(name)}`, `Duol sa ${say(name)}`]],
   [/^(\d+) of (\d+) drawings$/, (a, say, b) => [`${a} sa ${b} na drawing`, `${a} sa ${b} ka drowing`]],
   [/^(Old|New) Testament \((\d+)\)$/, (which, say, n) => [`${say(which + ' Testament')} (${n})`, `${say(which + ' Testament')} (${n})`]],

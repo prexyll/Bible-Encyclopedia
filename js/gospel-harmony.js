@@ -160,6 +160,7 @@ function viewGospelHarmony(el){
  filter.oninput=apply;
  if(thread)thread.onchange=apply;
  if(uncertain)uncertain.onchange=apply;
+ keepChoices('gospel',[filter,thread,uncertain].filter(Boolean));
  el.querySelectorAll('[data-gospel-period]').forEach(button=>button.onclick=()=>el.querySelector('#gospel-period-'+button.dataset.gospelPeriod)?.scrollIntoView({block:'start'}));
  apply();
  gospelMarkEvent(gospelSelectedEvent);

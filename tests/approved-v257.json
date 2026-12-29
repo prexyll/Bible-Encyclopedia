@@ -1,0 +1,108 @@
+{
+ "js/bible.js": [
+  [
+   "<div class=\"page wide mappage\"><div class=\"maphead\"><h1 translate=\"no\">",
+   "<div class=\"page wide mappage\"><div class=\"maphead\"><button class=\"btn\" type=\"button\" id=\"connection-back\">← Back</button><h1 translate=\"no\">"
+  ],
+  [
+   "</a></div></div>`;\n  fillVerses(el);\n  wireJump();\n  let stop",
+   "</a></div></div>`;\n  el.querySelector(\"#connection-back\").onclick=()=>{ if(history.length>1)history.back();else location.hash=\"#/gospel\"; };\n  fillVerses(el);\n  wireJump();\n  let stop"
+  ]
+ ],
+ "js/timeline.js": [
+  [
+   "// One small picture for each kind of thing, 12 by 12. The legend explains them (js/guide.js).\nconst TL_ICON = {\n  ev: 'M2,0h1.6v12h-1.6zM4.4,.8h7l-2.2,2.7 2.2,2.7h-7z',\n  people: 'M0,12V2.8C0,.3 3.8,.3 3.8,2.8v.9H2.5v-.9c0-.8-1.2-.8-1.2,0V12zM7.9,.6a2.2,2.2 0 1 0 .01,0zM3.8,12c0-4.4 1.4-6.3 4.1-6.3s4.1,1.9 4.1,6.3z',\n  book: 'M0,1.6c2.4-.8 4.2-.6 5.5,.5v9c-1.3-1-3.1-1.2-5.5-.5zM12,1.6c-2.4-.8-4.2-.6-5.5,.5v9c1.3-1 3.1-1.2 5.5-.5z',\n  kings: 'M0,2.4l3,2.8 3-4.6 3,4.6 3-2.8-1.3,6.6h-9.4zM1.3,10h9.4v1.7h-9.4z',\n};\nconst ICON = 15; // the room one takes in front of a name\nconst tlIcon = (kind, x, y) => `<path class=\"ti\" transform=\"translate(${x} ${y})\" d=\"${TL_ICON[kind]}\"/>`;\nconst LCOL = {",
+   "const LCOL = {"
+  ],
+  [
+   "bible: 'Bible', people: 'Prophets and servants', kings: 'Kings and rulers', nations:",
+   "bible: 'Bible', nations:"
+  ],
+  [
+   "const FIRST_LAYERS = ['arcs', 'bible', 'people', 'kings', 'jewish', 'church']",
+   "const FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church']"
+  ],
+  [
+   "  const TW = s => s.length * 6.7 + 20;\n  const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers\n  const wantWho = () => { if (!who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };\n",
+   "  const TW = s => s.length * 6.7 + 20;\n"
+  ],
+  [
+   "bookYear(wy), tw = s.length * 7 + 17 + ICON +",
+   "bookYear(wy), tw = s.length * 7 + 17 +"
+  ],
+  [
+   "e.title.slice(0, 14) + '…' : e.title, w = TW(t) + ICON; items.push({ k: 'ev',",
+   "e.title.slice(0, 14) + '…' : e.title, w = TW(t); items.push({ k: 'ev',"
+  ],
+  [
+   "      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });\n    }\n    if (who()) for (const id of ['people', 'kings']) if (!off.has(id)) { const r = TimelinePeople.lane(id, p, SPAN * k - 4, W - G); lane(id, r.name, r.h, r); }\n",
+   "      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });\n    }\n"
+  ],
+  [
+   "n = w < i.w ? Math.floor((w - 20 - ICON) / 6.7) : 99,",
+   "n = w < i.w ? Math.floor((w - 20) / 6.7) : 99,"
+  ],
+  [
+   "return { x: p(evYear(e)), w: TW(t) + ICON, t, act: 'ev:' + e.id,",
+   "return { x: p(evYear(e)), w: TW(t), t, act: 'ev:' + e.id,"
+  ],
+  [
+   "bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)], wq = who() && TimelinePeople.years(TL.sel);",
+   "bq = /^book:/.test(TL.sel) && BOOK_STORY[TL.sel.slice(5)];"
+  ],
+  [
+   ": bq ? [...new Set(bq)].map(astro) : wq ? [...new Set(wq)] : [];",
+   ": bq ? [...new Set(bq)].map(astro) : [];"
+  ],
+  [
+   "${tlIcon('ev', 9, 5.5)}<text x=\"${10 + ICON}\" y=\"16\">${esc(c.s)}</text>${c.yr ?",
+   "<text x=\"${L.id === 'books' ? 8 : 10}\" y=\"16\">${esc(c.s)}</text>${c.yr ?"
+  ],
+  [
+   "${c.c === 'disputed' ? 'stroke-dasharray=\"4 3\"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x=\"${10 + ICON}\" y=\"16\">${esc(c.s)}</text><circle r=\"3\"",
+   "${c.c === 'disputed' ? 'stroke-dasharray=\"4 3\"' : ''}/><text x=\"10\" y=\"16\">${esc(c.s)}</text><circle r=\"3\""
+  ],
+  [
+   "${T + 20 < F || A >= G ? `${tlIcon('book', T, 5.5)}<text x=\"${T + ICON}\" y=\"16\">",
+   "${T + 20 < F || A >= G ? `<text x=\"${T}\" y=\"16\">"
+  ],
+  [
+   "      if (L.who) o.push(TimelinePeople.draw(L, sx, G, W, TL.sel));\n      const used = []; // how far right",
+   "      const used = []; // how far right"
+  ],
+  [
+   "${L.who ? tlIcon(L.id, 8, L.y + 22) : ''}${L.id === 'bible' ? `<g class=\"all66\"",
+   "${L.id === 'bible' ? `<g class=\"all66\""
+  ],
+  [
+   "    else if (kind === 'who') TimelinePeople.panel(id);\n    else if (kind === 'st') streamPanel(STREAMS[+id]);",
+   "    else if (kind === 'st') streamPanel(STREAMS[+id]);"
+  ],
+  [
+   "|| '<p>No stream on the chart.</p>'}${who() ? TimelinePeople.at(y) : ''}\n",
+   "|| '<p>No stream on the chart.</p>'}\n"
+  ],
+  [
+   "if (a) { act(a.dataset.act); const wy = who() && TimelinePeople.years(a.dataset.act); if (wy) center((wy[0] + wy[1]) / 2); const m",
+   "if (a) { act(a.dataset.act); const m"
+  ],
+  [
+   "store.set('be-off2', [...off]); wantWho(); lay = null; draw(); };\n  const press",
+   "store.set('be-off2', [...off]); lay = null; draw(); };\n  const press"
+  ],
+  [
+   "ro.observe(rows); size(); wantWho();\n",
+   "ro.observe(rows); size();\n"
+  ],
+  [
+   "    press(); wantWho(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);",
+   "    press(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);"
+  ]
+ ],
+ "tests/app.test.mjs": [
+  [
+   "assert.deepEqual(k.slice(k.indexOf('bible') + 1, k.indexOf('nations')), ['people', 'kings']); assert.equal(k.length, 12); // v257 (owner, 2026-12-29): prophets and kings stand right under the Bible",
+   "assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 10);"
+  ]
+ ]
+}

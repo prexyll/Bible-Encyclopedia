@@ -19,7 +19,7 @@ function viewCalendar(el) {
         <div class="section-grid calendar-workbench"><section class="section-panel"><h2>Change a date</h2><form id="conv" class="form"><label>Day<input name="d" type="number" min="1" max="31" value="${n.getDate()}" required></label><label>Month<select name="m">${MN.map((m, i) => `<option value="${i + 1}" ${i === n.getMonth() ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label>Year<input name="y" type="number" min="1" max="9999" value="${n.getFullYear()}" required></label><label>Era<select name="e"><option>AD</option><option>BC</option></select></label><label>Written in<select name="c"><option value="">The usual calendar</option><option value="g">Gregorian</option><option value="j">Julian</option></select></label></form><div id="cout" class="result" aria-live="polite"></div>
     </section><section class="section-panel"><h2>Count years</h2><form id="span" class="form"><label>From<input name="a" type="number" min="1" max="9999" value="444" required></label><label>Era<select name="ae"><option>BC</option><option>AD</option></select></label><label>To<input name="b" type="number" min="1" max="9999" value="33" required></label><label>Era<select name="be"><option>AD</option><option>BC</option></select></label></form><div id="sout" class="result" aria-live="polite"></div>
     </section></div><section class="section-panel" id="cal-hours"></section><section class="section-panel"><h2>Feasts of Jewish year <span id="hy"></span></h2><p class="hint">Each feast begins at sunset on the evening before the date shown.</p><div class="row"><button class="btn" data-y="-1">‹ ${t('prev')}</button><button class="btn" data-y="1">${t('next')} ›</button></div><ul class="feasts" id="feasts"></ul>
-    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a></p></section>
+    <p><a class="btn main" href="#/prophecy/feasts">See the feasts drawn as prophecy</a> <a class="btn" href="#/study/lesson/seven-feasts">The Seven Feasts of Israel — Jesus Christ Revealed</a></p></section>
     <details><summary>How exact is this?</summary><p>Jewish dates use today's fixed rules, set about the 4th century AD. Before that, months began when the new moon was seen, so Bible-time dates here can be off by a day or a month. The usual calendar means Julian up to 4 October 1582 and Gregorian from 15 October 1582. There is no year 0: 1 BC is followed by AD 1.</p></details></div>`;
   const conv = () => {
     const f = new FormData($('#conv')), d = +f.get('d'), m = +f.get('m'), y = f.get('e') === 'BC' ? 1 - f.get('y') : +f.get('y'), o = $('#cout'); let c = f.get('c');
@@ -137,7 +137,9 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     listPage(`<div class="lessons"><h1>${t('lessons')} <span>${LESSONS.length}</span></h1><input id="lf" type="search" placeholder="Search lessons" aria-label="Filter lessons"><p id="lnone" class="hint" role="status"></p><div id="ll">${typeof Discipleship === 'undefined' ? '' : Discipleship.lessonSection()}${typeof TopicLessons === 'undefined' ? '' : TopicLessons.lessonSections()}${typeof RELATED_STUDIES === 'undefined' ? '' : `<section><h2>Related studies</h2><ul class="plain">${RELATED_STUDIES.map(s => `<li data-t="${esc([s.t, ...s.blocks.filter(b => b[0] === 'heading').map(b => b[2])].join(' ').toLowerCase())}"><a class="rowb" href="#/study/lesson/${s.id}"><b>${esc(s.t)}</b><span>Lesson ${s.lesson}</span></a></li>`).join('')}</ul></section>`}<section id="lesson-notes"><h2><a href="#/study/lesson/bible-notes">Bible Study Notes</a></h2><ul class="plain"><li data-t="bible study notes"><a class="rowb" href="#/study/lesson/bible-notes"><b>Open all Bible study notes</b><span>By Bible book and topic</span></a></li></ul></section>${gs.map(g => `<section><h2>${esc(LG[g] || g[0].toUpperCase() + g.slice(1))}</h2><ul class="plain">${LESSONS.filter(x => x[2] === g).map(x => `<li data-t="${esc(x[1].toLowerCase())}"><a class="rowb" href="#/study/lesson/${x[0]}"><b>${x[0]}. ${esc(x[1])}</b><span>${x[3]} verses</span></a></li>${x[1] === "Daniel's Seventy Weeks" ? `<li data-t="daniel's seventy weeks: from jerusalem's restoration to messiah cut off"><a class="rowb" href="#/study/lesson/daniel-9-seventy-weeks"><b>Daniel's Seventy Weeks: From Jerusalem's Restoration to Messiah Cut Off</b><span>Full 11-section study and timeline</span></a></li>` : ''}`).join('')}</ul></section>`).join('')}</div></div>`);
     const filter = $('#lf');
     loadLater(['links', 'bibleNotes']).then(() => { const ul = $('#lesson-notes ul', el); if (ul?.isConnected) { ul.insertAdjacentHTML('beforeend', BibleNotes.lessonRows()); if (filter.value) filter.oninput({ target: filter }); } }).catch(() => {});
-    filter.oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); $('#lnone').textContent = $('#ll li:not([hidden])') ? '' : t('none'); }; return;
+    filter.oninput = e => { const w = e.target.value.toLowerCase(); $$('#ll li').forEach(li => li.hidden = !li.dataset.t.includes(w)); $$('#ll section').forEach(s => s.hidden = !$('li:not([hidden])', s)); $('#lnone').textContent = $('#ll li:not([hidden])') ? '' : t('none'); };
+    keepChoices('lessons', [filter]); if (filter.value) filter.oninput({ target: filter });
+    return;
   }
   if (tab === 'story') {
     const s = STORIES.find(y => y.id === id), pic = y => Art.svg(y.draw());
@@ -168,25 +170,27 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     </section>`);
   const search = $('#name-search', el), type = $('#name-type', el), sort = $('#name-sort', el), category = categories.length ? $('#name-cat', el) : null;
   const results = $('#name-results', el), pages = $('#name-pages', el), count = $('#name-count', el);
-  let current = 1;
+  const turned = { value: 1 }; // the page of the directory
   const pageSize = 30;
+  const keep = keepChoices('names', [search, type, sort, category || {}, turned]);
   const render = () => {
     const q = search.value.trim().toLocaleLowerCase();
     const entries = names.filter(y => (type.value === 'all' || y.k === type.value) && `${y.n} ${y.written?.t || ''} ${(y.written?.a || []).join(' ')}`.toLocaleLowerCase().includes(q)
       && (!category?.value || glossary.catsOf(y.k, y.n).includes(category.value)));
     if (sort.value === 'desc') entries.reverse();
     const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
-    current = Math.min(current, totalPages);
+    const current = turned.value = Math.min(turned.value, totalPages);
+    keep();
     const first = (current - 1) * pageSize;
     count.textContent = entries.length ? `Showing ${first + 1}–${Math.min(first + pageSize, entries.length)} of ${entries.length} entries` : 'No matching entries';
     results.innerHTML = entries.length ? `<div class="name-grid">${entries.slice(first, first + pageSize).map(y => `<a class="name-entry" href="#/study/name/${encodeURIComponent(y.n)}"><span>${esc(y.written?.t || y.n)}</span><small>${y.k === 'person' ? 'Person' : 'Place'}</small></a>`).join('')}</div>` : '<p class="hint">Try another name or choose All entries.</p>';
     pages.innerHTML = entries.length > pageSize ? `<button type="button" class="btn" data-page="prev" ${current === 1 ? 'disabled' : ''}>Previous</button><span>Page ${current} of ${totalPages}</span><button type="button" class="btn" data-page="next" ${current === totalPages ? 'disabled' : ''}>Next</button>` : '';
   };
-  for (const control of [search, type, sort, category].filter(Boolean)) control.addEventListener(control === search ? 'input' : 'change', () => { current = 1; render(); });
+  for (const control of [search, type, sort, category].filter(Boolean)) control.addEventListener(control === search ? 'input' : 'change', () => { turned.value = 1; render(); });
   pages.addEventListener('click', event => {
     const button = event.target.closest('button[data-page]');
     if (!button || button.disabled) return;
-    current += button.dataset.page === 'next' ? 1 : -1;
+    turned.value += button.dataset.page === 'next' ? 1 : -1;
     render();
     count.scrollIntoView({block:'nearest'});
   });
@@ -211,7 +215,7 @@ const TESTIMONY = [
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
 function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v255</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v257</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. AD 30 is the other main date, and you can switch on the timeline. There is no year 0.</p>

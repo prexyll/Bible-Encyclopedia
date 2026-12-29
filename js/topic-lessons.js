@@ -1,4 +1,4 @@
-// Topic lessons from data/topic-lessons.js (SQLite master schema v38). Each lesson has one record; Study → Lessons,
+// Topic lessons from data/topic-lessons.js (SQLite master, schema v38; v54 adds the Seven Feasts). Each lesson has one record; Study → Lessons,
 // its New Believers step, Search and the Teaching Library all open that record. Loaded after the first page.
 const TopicLessons = (() => {
   const href = x => '#/study/lesson/' + x.slug;
@@ -21,12 +21,16 @@ const TopicLessons = (() => {
     return out + (open ? '</div>' : '');
   }
 
+  // Other pages of the app on the same subject.
+  const RELATED = { 'seven-feasts': [['#/prophecy/feasts', 'See the feasts drawn as prophecy'], ['#/calendar', 'Feasts of the Jewish year'], ['#/study/lesson/90', 'Lesson 90: The Feasts of the LORD'], ['#/calendar-lessons/13', 'Calendar lesson 13']] };
+  const related = id => RELATED[id] ? `<h2>${ceb('Related studies')}</h2><p class="row">${RELATED[id].map(([to, label]) => `<a class="btn" href="${to}">${ceb(label)}</a>`).join('')}</p>` : '';
+
   function open(el, id) {
-    const x = TOPIC_LESSONS.find(y => y.slug === id), back = `New Believers — Step ${x.step}`;
+    const x = TOPIC_LESSONS.find(y => y.slug === id), from = x.step ? [stepUrl(x.step), `New Believers — Step ${x.step}`] : ['#/study/lesson', ceb('Lessons')];
     LessonView.mount(el, `<h1>${esc(x.t)}</h1><p class="meta">${esc(x.group)} · Main Scripture: ${esc(x.main)} · Biblical Truth — Rightly Divided</p>
-      ${langNote()}<p class="lead">${linkify(x.summary)}</p>${body(x)}
-      ${LessonView.navigation({ href: stepUrl(x.step), label: '← ' + back }, { href: '#/study/lesson', label: 'All lessons →' })}`,
-    LessonView.crumb(stepUrl(x.step), back));
+      ${langNote()}<p class="lead">${linkify(x.summary)}</p>${body(x)}${related(id)}
+      ${LessonView.navigation(null, { href: '#/study/lesson', label: 'All lessons →' })}`,
+    LessonView.crumb(...from));
   }
 
   // The clearly visible link on the New Believers step that the lesson belongs to.

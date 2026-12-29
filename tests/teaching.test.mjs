@@ -4,6 +4,7 @@ import {beforeV233} from './approved-v233.mjs';
 import {beforeV234} from './approved-v234.mjs';
 import {beforeV240Timeline} from './approved-v240-timeline.mjs';
 import {beforeV241} from './approved-v241.mjs';
+import {beforeV257} from './approved-v257.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,13 +15,14 @@ test('v99 data, prophecy system, artwork, typography and palettes are preserved 
   // v205 (waiting for owner approval): the New Believers course adds data/discipleship.js; tests/test_fot_discipleship.py pins its content.
   // v233 (waiting for owner approval): the glossary and profiles add generated data files; tests/test_fot_encyclopedia.py pins them.
   // v234 (waiting for owner approval): the Print Studio tracts; tests/test_fot_print.py pins them.
-  const listed=['data/print-tracts.js','data/encyclopedia-index.js','data/encyclopedia-terms.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/teaching-library.js','data/topic-lessons.js','data/related-studies.js','data/jesus-lessons.js','data/discipleship.js','data/gospel-chronology.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','data/atlas.js','data/places.js','data/visuals.js','db/visuals.txt','data/curriculum-lessons.js','db/curriculum.txt','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','data/church-history.js','data/historical-studies.js','data/bible-history-lessons.js','data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'];
+  // v257 (waiting for owner approval): the prophets and kings of the Timeline; tests/timeline-people.test.mjs pins them.
+  const listed=['data/timeline-people.js','data/print-tracts.js','data/encyclopedia-index.js','data/encyclopedia-terms.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/teaching-library.js','data/topic-lessons.js','data/related-studies.js','data/jesus-lessons.js','data/discipleship.js','data/gospel-chronology.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','data/atlas.js','data/places.js','data/visuals.js','db/visuals.txt','data/curriculum-lessons.js','db/curriculum.txt','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','data/church-history.js','data/historical-studies.js','data/bible-history-lessons.js','data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'];
   assert.deepEqual(changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,beforeV246)),listed.sort());
   // The owner-authorized theology refactor is tested against exact v128 output for all lessons in lesson-renderer-parity.test.mjs.
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,source))))));
+    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,source)))))));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};
