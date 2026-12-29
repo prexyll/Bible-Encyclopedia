@@ -54,7 +54,19 @@ try {
     await go('teach/children/RT/R16');
     assert.equal(await page.locator('#view [data-quiz]').count(), 0, 'a lesson that is not approved does not open');
     await go('teach/children/resources');
-    assert.deepEqual(await page.locator('#view [data-sheet]').evaluateAll(b => b.map(x => x.dataset.sheet)), ['teaching', 'record']);
+    // Bingo and crossword are made from the approved lesson itself (v256), no longer from the general list of words: all four sheets print.
+    assert.deepEqual(await page.locator('#view [data-sheet]').evaluateAll(b => b.map(x => x.dataset.sheet)), ['bingo', 'crossword', 'teaching', 'record']);
+    await page.locator('#view [data-of-lesson]').selectOption('F08');
+    assert.equal(await page.locator('#view [data-of-lesson] option[value]:not([value=""])').count(), 1, 'only the approved lesson can be chosen');
+    for (const [sheet, least] of [['bingo', 9], ['crossword', 4], ['teaching', 4], ['record', 1]]) {
+      const printed = await page.evaluate(async sheet => {
+        let done; const made = new Promise(r => { done = r; });
+        window.print = () => { const x = document.querySelector('#ministry-print').cloneNode(true); x.querySelector('style').remove(); done({text: x.textContent, count: {bingo: () => new Set([...x.querySelectorAll('table td')].map(c => c.textContent)).size, crossword: () => x.querySelectorAll('li b, li strong').length, teaching: () => x.querySelectorAll('.cut').length, record: () => 1}[sheet]()}); window.dispatchEvent(new Event('afterprint')); };
+        document.querySelector(`#view [data-sheet=${sheet}]`).click(); return Promise.race([made, new Promise(r => { setTimeout(r, 10000); })]);
+      }, sheet);
+      assert.ok(printed && printed.text.includes('LE-F08') && printed.count >= least, `${sheet}: ${JSON.stringify(printed)?.slice(0, 300)}`);
+      assert.doesNotMatch(printed.text, /undefined|NaN/);
+    }
     // Every activity that is offered has something to play, also with little content.
     for (const [lang, hash] of [['en', 'LE/games'], ['en', 'BA/games'], ['tl', 'LE/games'], ['ceb', 'LE/games']]) {
       await page.locator(`#langs [data-lang="${lang}"]`).click();
