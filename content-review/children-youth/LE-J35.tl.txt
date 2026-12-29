@@ -37,7 +37,7 @@ May mga tao pa ring humahayo ngayon upang magsabi tungkol kay Jesus. May natutut
 ## quiz
 ? #Q01 Sino ang kasama ni Saulo na sinugo?
 * Si Bernabe
-- Si Herodes
+- Si Felipe
 = [Acts 13:2].
 ? #Q02 Saan sila naglayag?
 * Chipre
@@ -45,7 +45,7 @@ May mga tao pa ring humahayo ngayon upang magsabi tungkol kay Jesus. May natutut
 = [Acts 13:4].
 ? #Q03 Ano ang ginawa ng iglesia bago sila suguin?
 * Nanalangin
-- Natulog
+- Nagpiging
 = [Acts 13:3].
 
 ## teacher

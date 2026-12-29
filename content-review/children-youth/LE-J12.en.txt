@@ -35,15 +35,15 @@ I can pray to Jesus. He hears me.
 ## quiz
 ? #Q01 Where were they?
 * In a boat
-- In a cave
+- On the shore
 = [Mark 4:36].
 ? #Q02 What did Jesus say?
 * Peace, be still
-- Run away
+- Row faster
 = [Mark 4:39].
 ? #Q03 Who obeyed Him?
 * The wind and the sea
-- Nobody
+- Only the wind
 = [Mark 4:41].
 
 ## teacher

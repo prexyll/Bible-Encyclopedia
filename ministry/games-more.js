@@ -106,7 +106,7 @@ var FOTMore = globalThis.FOTMore || (() => {
   const cellStyle = 'width:100%;aspect-ratio:1;min-width:0;padding:0;text-align:center;font:600 16px monospace;border:1px solid var(--line,#999);border-radius:3px;background:var(--panel,#fff);color:var(--ink,#111)';
 
   function build(kit) {
-    const { choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, text, cite } = kit;
+    const { choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, text, cite, elsewhere, like, gaps } = kit;
     const mine = (list, only, level, least) => only ? list.filter(x => x.lessons.includes(only)) : level ? upTo(list, level, least) : list;
 
     // A prompt the class does together; the notes are for the leader and open when asked.
@@ -196,7 +196,8 @@ var FOTMore = globalThis.FOTMore || (() => {
           if (i < 0) return;
           mark(i, line);
           api.point();
-          if (found.size === made.words.length) end(true);
+          if (found.size === made.words.length) return end(true);
+          api.pass();
         },
         show: () => { made.words.forEach((word, i) => { if (!found.has(i)) mark(i, word.at); }); end(false); },
       };
@@ -257,6 +258,7 @@ var FOTMore = globalThis.FOTMore || (() => {
           button.textContent = '✓ ' + card[at].word;
           $('[data-note]', el).textContent = api.words.right;
           if (lines.some(line => line.every(i => marked.has(i)))) { api.point(); return end(true); }
+          api.pass();
           call++;
           show();
         },
@@ -285,14 +287,21 @@ var FOTMore = globalThis.FOTMore || (() => {
     // Nine questions in three columns, worth 1, 2 or 3 points. The team that answers takes the points.
     const boardCard = ({ columns }) => (el, api) => {
       const w = WORDS[api.lang], used = new Set();
-      let turn = 0;
       const board = note => {
-        el.innerHTML = `${api.teams > 1 ? `<p>${api.words.turn} ${turn % api.teams + 1}</p>` : ''}<div style="${style};grid-template-columns:repeat(3,minmax(0,1fr))">${w.boards.map(x => `<strong>${esc(x)}</strong>`).join('')}${[0, 1, 2].flatMap(row => columns.map((column, c) => `<button type="button" class="btn main" data-cell="${c},${row}"${used.has(`${c},${row}`) || !column[row] ? ' disabled' : ''}>${used.has(`${c},${row}`) ? '—' : `${row + 1} ${row ? w.points : w.point}`}</button>`)).join('')}</div><p role="status">${note}</p>`;
+        el.innerHTML = `<div style="${style};grid-template-columns:repeat(3,minmax(0,1fr))">${w.boards.map(x => `<strong>${esc(x)}</strong>`).join('')}${[0, 1, 2].flatMap(row => columns.map((column, c) => `<button type="button" class="btn main" data-cell="${c},${row}"${used.has(`${c},${row}`) || !column[row] ? ' disabled' : ''}>${used.has(`${c},${row}`) ? '—' : `${row + 1} ${row ? w.points : w.point}`}</button>`)).join('')}</div><p role="status">${note}</p>`;
       };
       board('');
       let open = null;
       const total = columns.reduce((n, c) => n + Math.min(3, c.length), 0);
-      const finish = () => api.done('', true, ' ');
+      const answered = chosen => {
+        const right = chosen === open.correct;
+        if (right) for (let i = 0; i < open.points; i++) api.point();
+        board(`${right ? api.words.right : api.words.wrong.split('.')[0] + '.'} ✓ ${esc(open.choices[open.correct])}. ${open.why}`);
+        open = null;
+        if (used.size === total) return api.done('', true, ' ');
+        api.pass();
+        api.clock();
+      };
       return {
         click: target => {
           const cell = target.closest('[data-cell]');
@@ -300,20 +309,15 @@ var FOTMore = globalThis.FOTMore || (() => {
             const [c, row] = cell.dataset.cell.split(',').map(Number);
             open = { ...columns[c][row], points: row + 1 };
             used.add(cell.dataset.cell);
+            api.clock();
             el.innerHTML = `<p>${open.points} ${open.points > 1 ? w.points : w.point}</p><div>${open.ask}</div>${open.choices.map((x, i) => `<p><button type="button" class="btn" data-answer="${i}">${esc(x)}</button></p>`).join('')}`;
             return;
           }
           const answer = target.closest('[data-answer]');
-          if (!answer || !open) return;
-          const right = +answer.dataset.answer === open.correct;
-          if (right) for (let i = 0; i < open.points; i++) api.point(turn % api.teams);
-          const note = `${right ? api.words.right : api.words.wrong.split('.')[0] + '.'} ✓ ${esc(open.choices[open.correct])}. ${open.why}`;
-          open = null;
-          turn++;
-          board(note);
-          if (used.size === total) finish();
+          if (answer && open) answered(+answer.dataset.answer);
         },
-        show: () => { board(''); $$('[data-cell]', el).forEach(b => { b.disabled = true; }); finish(); },
+        // The time is for one question. While a team is still choosing, it starts again.
+        show: () => open ? answered(-1) : api.clock(),
       };
     };
 
@@ -343,10 +347,8 @@ var FOTMore = globalThis.FOTMore || (() => {
           const words = verse.split(' '), places = words.map((x, i) => [x, i]).filter(([x]) => WORD.test(x));
           if (!places.length) return [];
           const [word, at] = pick(places, 1)[0], real = word.match(WORD)[0];
-          const others = pool.filter(x => x.toLowerCase() !== real.toLowerCase() && !verse.toLowerCase().includes(x.toLowerCase()));
-          if (!others.length) return [];
-          let other = pick(others, 1)[0];
-          other = real[0] === real[0].toUpperCase() ? other[0].toUpperCase() + other.slice(1) : other.toLowerCase();
+          const other = pick(like(real, pool.filter(x => !verse.toLowerCase().includes(x.toLowerCase()))), 1)[0];
+          if (!other) return [];
           return [spotCard({ words, at, wrong: word.replace(real, other), verse, ref: cite(ref, rich) })];
         });
       },
@@ -398,26 +400,29 @@ var FOTMore = globalThis.FOTMore || (() => {
         const asked = (await fromLessons(talk, only)).flatMap(([discussion]) => discussion);
         return pick(asked, Math.min(count, 5)).map(([q, a]) => revealCard({ ask: `<p><strong>${rich(q)}</strong></p>`, notes: rich(a) }));
       },
-      async quizshow({ quiz, play, memory, drill, lang, rich, level, only, w }) {
-        const names = [...new Set(drill.map(ref => refName(refList(ref)[0], LANG_ED[lang])))];
-        const verses = await verseList(memory, lang, 3);
+      async quizshow({ quiz, play, memory, drill, lang, age, rich, level, only }) {
+        const name = ref => refName(refList(ref)[0], LANG_ED[lang]);
+        const verses = age === 'LE' ? [] : await verseList(memory, lang, 3);
         const who = pick(only ? play.who.filter(x => x.lessons?.includes(only)) : play.who, 3);
         return [boardCard({ columns: [
           questions(pick(quiz, 3), level, rich),
-          verses.map(({ ref, verse }) => ({ ask: `<p>${esc(verse)}</p>`, ...choose(refName(refList(ref)[0], LANG_ED[lang]), names, level), why: cite(ref, rich) })),
+          // Ages 3–6 do not know references: they say the missing word.
+          age === 'LE' ? await gaps({ memory, lang, rich, level, count: 3 }) : verses.map(({ ref, verse }) => ({ ask: `<p>${esc(verse)}</p>`, ...choose(name(ref), [...new Set(elsewhere(ref, drill).map(name))], level), why: cite(ref, rich) })),
           who.map(x => ({ ask: `<p>${esc(x.clues[0])} ${esc(x.clues[1] || '')}</p>`, ...choose(x.name, play.who.map(y => y.name), level), why: cite(x.ref, rich) })),
         ] })];
       },
       // A mix in which the teams take turns.
       async challenge(c) {
-        const made = await Promise.all(['trivia', 'truefalse', 'who', 'reference'].map(kind => kit.BUILD[kind]({ ...c, only: c.only, count: 3 })));
+        // The two quiz kinds share no question, and ages 3–6 are not asked for references.
+        const quiz = shuffle(c.quiz), half = Math.ceil(quiz.length / 2);
+        const made = await Promise.all([['trivia', quiz.slice(0, half)], ['truefalse', quiz.slice(half)], ['who'], [c.age === 'LE' ? 'verse' : 'reference']]
+          .map(([kind, some]) => kit.BUILD[kind]({ ...c, quiz: some, count: 3 })));
         return shuffle(made.flat()).slice(0, c.count);
       },
       // Easy questions first, then medium, then hard.
       async progressive(c) {
-        const steps = [];
-        for (const level of [1, 2, 3]) steps.push(...await kit.BUILD.trivia({ ...c, level, count: c.count === 5 ? 2 : 3 }));
-        return steps;
+        const each = c.count === 5 ? 2 : 3, quiz = pick(c.quiz, each * 3), size = Math.ceil(quiz.length / 3); // no question comes twice
+        return [1, 2, 3].flatMap(level => kit.BUILD.trivia({ ...c, level, quiz: quiz.slice((level - 1) * size, level * size), count: size }));
       },
       charades: prompts('charades'), drawing: prompts('drawing'), treasure: prompts('treasure'), gospel: prompts('gospel'), peer: prompts('peer'),
     };

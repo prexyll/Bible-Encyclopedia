@@ -42,18 +42,18 @@ Gusto ng mga nagtayo na gawing dakila ang sarili nilang pangalan. Binigyan ng Di
 ## quiz
 ? #Q01 Ano ang gustong gawin ng mga nagtayo para sa sarili?
 * Pangalan
-- Halamanan
-- Batas
+- Hari
+- Daong
 = [Genesis 11:4].
 ? #Q02 Ano ang ginulo ng Dios?
 * Ang kanilang wika
-- Ang kanilang pagkain
-- Ang araw
+- Ang kanilang mga sandata
+- Ang kanilang mga daan
 = [Genesis 11:7].
 ? #Q03 Ang kapalaluan ay nagpapauna sa
 * kapahamakan
 - karangalan
-- kapahingahan
+- karunungan
 = [Proverbs 16:18].
 ? #Q04 Sa ilan ginawa ng Dios ang lahat ng bansa?
 * Sa isa

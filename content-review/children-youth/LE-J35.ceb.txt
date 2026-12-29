@@ -37,7 +37,7 @@ Karong panahona adunay mga tawo nga manglakaw gihapon aron sultihan ang uban bah
 ## quiz
 ? #Q01 Kinsa ang gipadala uban kang Saulo?
 * Si Bernabe
-- Si Herodes
+- Si Felipe
 = [Acts 13:2].
 ? #Q02 Asa sila milawig?
 * Cipro
@@ -45,7 +45,7 @@ Karong panahona adunay mga tawo nga manglakaw gihapon aron sultihan ang uban bah
 = [Acts 13:4].
 ? #Q03 Unsa ang gibuhat sa iglesia sa wala pa sila ipadala?
 * Nag-ampo
-- Natulog
+- Nagkombira
 = [Acts 13:3].
 
 ## teacher

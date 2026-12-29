@@ -51,8 +51,8 @@ May pumupunta sa malayo. Ang iba ay nananalangin, nagbibigay, sumusulat o tumata
 ## quiz
 ? #Q01 Ang ilang nakakita sa kaniya ay
 * nag-alinlangan
-- tumakbo sa Roma
-- natulog
+- tumakas
+- humingi ng tanda
 = [Matthew 28:17].
 ? #Q02 Ang lahat ng kapamahalaan sa langit at sa ibabaw ng
 * lupa ay naibigay sa akin
@@ -66,13 +66,13 @@ May pumupunta sa malayo. Ang iba ay nananalangin, nagbibigay, sumusulat o tumata
 = [Matthew 28:20].
 ? #Q04 Magiging mga saksi ko kayo... hanggang sa
 * kahulihulihang hangganan ng lupa
-- pintuan ng templo lamang
-- Sabbath
+- mga pintuan ng templo
+- mga hangganan ng Judea
 = [Acts 1:8].
 ? #Q05 Namatay si Cristo dahil sa ating mga kasalanan, ayon sa mga
 * kasulatan
 - sali't saling sabi
-- pinuno
+- saserdote
 = [1 Corinthians 15:3].
 
 ## teacher

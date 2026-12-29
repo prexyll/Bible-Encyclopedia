@@ -72,8 +72,8 @@ Bago mag-post: Totoo ba? Kailangan ba? Nakatutulong ba? Sasabihin ko ba ito nang
 = [Ephesians 4:26].
 ? #Q03 Ang dila ay maliit na sangkap, at nagpapalalo ng malalaking
 * bagay
-- katahimikan
-- himno
+- katotohanan
+- kapayapaan
 = [James 3:5].
 ? #Q04 Ang bawa't salitang walang kabuluhan ay ipagsusulit sa araw ng
 * paghuhukom
@@ -83,7 +83,7 @@ Bago mag-post: Totoo ba? Kailangan ba? Nakatutulong ba? Sasabihin ko ba ito nang
 ? #Q05 Huwag kayong mangagbayad sa kanino man ng
 * masama sa masama
 - mabuti sa mabuti
-- kabaitan
+- papuri sa papuri
 = [Romans 12:17].
 
 ## teacher

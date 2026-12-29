@@ -44,13 +44,13 @@ Dapat walang kapintasan ang kordero [Exodus 12:5]. Tinawag ni Juan si Jesus na â
 ## quiz
 ? #Q01 Ang kordero ay dapat
 * walang kapintasan
-- kahit pilay
-- matanda
+- pilay o may sakit
+- tatlong taong gulang
 = [Exodus 12:5].
 ? #Q02 Saan inilagay ang dugo?
 * Sa mga haligi ng pinto
-- Sa kanilang sapatos
-- Sa ilog
+- Sa dambana lamang
+- Sa kanilang mga kamay
 = [Exodus 12:7].
 ? #Q03 Ang Paskua ay dapat ipagdiwang bilang
 * pag-alaala
@@ -64,8 +64,8 @@ Dapat walang kapintasan ang kordero [Exodus 12:5]. Tinawag ni Juan si Jesus na â
 = [1 Corinthians 5:7].
 ? #Q05 Alin ang hindi dapat baliin?
 * Buto niya
-- Ang salita lamang niya
-- Ang pinto
+- Ang saro
+- Ang tinapay na walang lebadura
 = [John 19:36].
 
 ## teacher

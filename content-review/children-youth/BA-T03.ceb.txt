@@ -40,8 +40,8 @@ Bisan samtang gisulti sa Dios ang masulob-ong sangpotanan, mihatag siyag saad: u
 ## quiz
 ? #Q01 Unsa ang unang gipaduhaduha sa bitin sa babaye?
 * Ang giingon sa Dios
-- Ang iyang kaugalingong ngalan
-- Ang pagsubang sa adlaw
+- Kon hain ang Dios
+- Ang gugma ni Adan
 = [Genesis 3:1].
 ? #Q02 Kinsa ang gibasol ni Adan?
 - Ang bitin lamang
@@ -50,8 +50,8 @@ Bisan samtang gisulti sa Dios ang masulob-ong sangpotanan, mihatag siyag saad: u
 = [Genesis 3:12].
 ? #Q03 Unsa ang misulod sa kalibutan pinaagi sa usa ka tawo?
 * Sala
-- Musika
-- Gabii
+- Trabaho
+- Kaminyoon
 = [Romans 5:12].
 ? #Q04 Kinsa ang nagbuhat og mga sinina nga panit alang kanila?
 * Si Jehova nga Dios
@@ -60,8 +60,8 @@ Bisan samtang gisulti sa Dios ang masulob-ong sangpotanan, mihatag siyag saad: u
 = [Genesis 3:21].
 ? #Q05 Misaad ang Dios nga ang kaliwat sa babaye
 * magsamad sa ulo sa bitin
-- maghari sa usa ka siyudad
-- magtanom pag-usab sa tanaman niadtong adlawa
+- mohimo og arka
+- mopuyo pag-usab sa tanaman
 = [Genesis 3:15].
 
 ## teacher

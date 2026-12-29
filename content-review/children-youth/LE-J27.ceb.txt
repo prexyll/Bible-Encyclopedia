@@ -37,7 +37,7 @@ Adunay nagpuyo duol kanato ug adunay layo kaayo. Gihigugma sila tanan sa Dios, u
 ## quiz
 ? #Q01 Asa nila siya gitagbo?
 * Sa bukid
-- Sa sakayan
+- Daplin sa dagat
 = [Matthew 28:16].
 ? #Q02 Miingon si Jesus, ako magauban kaninyo
 * kanunay
@@ -45,7 +45,7 @@ Adunay nagpuyo duol kanato ug adunay layo kaayo. Gihigugma sila tanan sa Dios, u
 = [Matthew 28:20].
 ? #Q03 Tudloi ang tanang
 * nasud
-- mananap
+- hari
 = [Matthew 28:19].
 
 ## teacher

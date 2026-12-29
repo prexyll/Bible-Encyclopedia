@@ -46,8 +46,8 @@ Basahin ang [John 3:14-17] pagkatapos ng [Numbers 21] at sabihin sa iba kung paa
 ## quiz
 ? #Q01 Sinabi ng bayan, Kami ay
 * nagkasala
-- nanalo
-- natulog
+- sumunod
+- nakalimot
 = [Numbers 21:7].
 ? #Q02 Ang ahas ay gawa sa
 * tanso
@@ -57,12 +57,12 @@ Basahin ang [John 3:14-17] pagkatapos ng [Numbers 21] at sabihin sa iba kung paa
 ? #Q03 Gayon kinakailangang ang Anak ng tao ay
 * itaas
 - itago
-- koronahan sa Egipto
+- ipadala sa Egipto
 = [John 3:14].
 ? #Q04 Ang sinomang sumampalataya sa kaniya ay
 * huwag mapahamak
-- hindi na gagawa
-- yayaman
+- gawing propeta
+- magkasakit kailanman
 = [John 3:15].
 ? #Q05 Sino ang pumutol sa ahas na tanso nang maglaon?
 * Si Ezechias

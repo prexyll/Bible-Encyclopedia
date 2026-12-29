@@ -64,8 +64,8 @@ Kanus-a ka mahuyang? Gikapoy, nag-inusara, gikapul-an, nasuko, walay nagbantay, 
 ## quiz
 ? #Q01 Ang nagahunahuna nga nagatindog siya magmatngon aron dili siya
 * mapukan
-- modaog
-- makapahulay
+- magpagarbo
+- makatulog
 = [1 Corinthians 10:12].
 ? #Q02 Ang Dios matinumanon, nga dili motugot nga tintalon kamo sa labaw sa inyong
 * maarangan
@@ -74,18 +74,18 @@ Kanus-a ka mahuyang? Gikapoy, nag-inusara, gikapul-an, nasuko, walay nagbantay, 
 = [1 Corinthians 10:13].
 ? #Q03 Ang tagsatagsa ka tawo ginatintal sa diha nga ginaguyod siya sa iyang kaugalingon nga
 * kailibgon
-- balay
-- higala lamang
+- mga kaaway
+- mga higala
 = [James 1:14].
 ? #Q04 Ang kailibgon, sa human makapanamkon, manganak sa
 * sala
-- kalinaw
-- pagkat-on
+- kaalam
+- kahadlok
 = [James 1:15].
 ? #Q05 Wala kitay labawng sacerdote nga dili arang matandog sa pagbati sa atong mga
 * kaluyahon
-- plano
-- batasan
+- bahandi
+- kalipay
 = [Hebrews 4:15].
 
 ## teacher

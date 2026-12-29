@@ -60,13 +60,13 @@ Sinabi ng gusto mo, "Kung mahal mo ako, magpapadala ka ng larawan." Hindi sinusu
 ## quiz
 ? #Q01 At sinabi ng Panginoong Dios, Hindi mabuti na ang lalake ay
 * magisa
-- maging bata
-- maging matangkad
+- walang gawain
+- mangmang
 = [Genesis 2:18].
 ? #Q02 Ang pinapagsama nga ng Dios, ay huwag
 * papaghiwalayin ng tao
 - lilimutin ng tao
-- pupurihin ng tao
+- hahatulan ng tao
 = [Matthew 19:6].
 ? #Q03 Huwag kayong makipamatok ng kabilan sa mga
 * di nagsisisampalataya
@@ -75,8 +75,8 @@ Sinabi ng gusto mo, "Kung mahal mo ako, magpapadala ka ng larawan." Hindi sinusu
 = [2 Corinthians 6:14].
 ? #Q04 Mga lalake, ibigin ninyo ang inyong asawa, gaya ni Cristo na umibig sa iglesia, at ibinigay ang kaniyang sarili
 * dahil sa kaniya
-- sa mga pinuno
-- palayo sa kaniya
+- upang turuan ito
+- upang hatulan ito
 = [Ephesians 5:25].
 ? #Q05 Ang pagibig ay mapagpahinuhod, at
 * magandang-loob

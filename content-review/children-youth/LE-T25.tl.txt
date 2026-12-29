@@ -33,7 +33,7 @@ Gusto ng bayan ng hari na gaya ng iba. Ang Dios ang pinakamabuting Hari sa lahat
 ## quiz
 ? #Q01 Humingi ang bayan ng
 * hari
-- bangka
+- templo
 = [1 Samuel 8:5].
 ? #Q02 Sino ang unang hari?
 * Si Saul

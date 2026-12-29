@@ -35,15 +35,15 @@ Daghan pa gihapong karnero ang magbalantay, apan nagpakabana siya sa matag usa. 
 ## quiz
 ? #Q01 Pila ang karnero?
 * Usa ka gatos
-- Duha
+- Napulo
 = [Luke 15:4].
 ? #Q02 Kinsa ang nangita sa nawala?
 * Ang magbalantay
-- Ang lobo
+- Ang silingan
 = [Luke 15:4].
 ? #Q03 Giunsa niya kini pagdala?
 * Sa iyang mga abaga
-- Sa sakayan
+- Sa asno
 = [Luke 15:5].
 
 ## teacher

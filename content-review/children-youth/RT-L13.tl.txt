@@ -54,8 +54,8 @@ Ang bagong Jerusalem ay may pangalan ng labingdalawang angkan at ng labingdalawa
 ## quiz
 ? #Q01 Ayon sa kaniyang pangako, naghihintay tayo ng bagong langit at lupa, na tinatahanan ng
 * katuwiran
-- panganib
-- katahimikan
+- kayamanan
+- kalungkutan
 = [2 Peter 3:13].
 ? #Q02 Hindi ako nakakita ng templo doon: sapagka't ang Panginoong Dios, ang Makapangyarihan sa lahat, at ang
 * Cordero ay siyang templo doon
@@ -69,13 +69,13 @@ Ang bagong Jerusalem ay may pangalan ng labingdalawang angkan at ng labingdalawa
 = [Revelation 21:7].
 ? #Q04 At paglilingkuran siya ng kaniyang mga alipin: at makikita nila ang kaniyang
 * mukha
-- bahay
-- hukbo
+- krus
+- mga gawa
 = [Revelation 22:3-4].
 ? #Q05 Sino ang nagpakitang kasama ni Jesus sa kaluwalhatian sa bundok?
 * Si Moises at si Elias
-- Si Adan at si Noe
-- Mga magulang ni Pedro
+- Si Enoc at si Noe
+- Si David at si Salomon
 = [Luke 9:30].
 
 ## teacher

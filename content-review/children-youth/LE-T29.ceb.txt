@@ -35,7 +35,7 @@ Migamit si Roboam og mapintas nga mga pulong. Makagamit kita og malumong mga pul
 ## quiz
 ? #Q01 Kinsa ang nahimong hari?
 * Si Roboam
-- Si Noe
+- Si Samuel
 = [1 Kings 12:1].
 ? #Q02 Mitubag siya nga
 * mapintas
@@ -43,7 +43,7 @@ Migamit si Roboam og mapintas nga mga pulong. Makagamit kita og malumong mga pul
 = [1 Kings 12:13].
 ? #Q03 Ang tubag nga malomo makapahupay sa
 * kapungot
-- ulan
+- kagutom
 = [Proverbs 15:1].
 
 ## teacher

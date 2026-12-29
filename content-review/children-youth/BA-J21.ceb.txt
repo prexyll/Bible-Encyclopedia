@@ -49,18 +49,18 @@ Miingon siya bahin sa iyang kaugalingon, “Kay ang Anak sa tawo mianhi, dili ar
 ## quiz
 ? #Q01 Gihigugma ni Jesus ang iya hangtod sa
 * katapusan
-- udto
+- maong gabii
 - pista lamang
 = [John 13:1].
 ? #Q02 Gibubo niya ang tubig sa
 * dolang
-- tadyaw sa lana
-- suba
+- tadyaw
+- copa
 = [John 13:5].
 ? #Q03 Kong dili ako magahugas kanimo, wala kay
 * bahin kanako
-- sapatos
-- panihapon
+- korona
+- ganti
 = [John 13:8].
 ? #Q04 Kong ang inyong Ginoo mihugas sa inyong tiil, kinahanglan usab kamo
 * maghinugasay sa tiil sa usag usa
@@ -69,8 +69,8 @@ Miingon siya bahin sa iyang kaugalingon, “Kay ang Anak sa tawo mianhi, dili ar
 = [John 13:14].
 ? #Q05 Bulahan kamo kong
 * inyong buhaton
-- mahibalo lang
-- makiglalis
+- inyong madungog
+- inyong itudlo
 = [John 13:17].
 
 ## teacher

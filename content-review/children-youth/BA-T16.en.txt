@@ -46,18 +46,18 @@ Say the commandments in your own words and ask which one you find hardest. Then 
 ## quiz
 ? #Q01 The first commandment says
 * no other gods
-- build a tower
-- keep a lamb
+- no more sacrifices
+- no work on any day
 = [Exodus 20:3].
 ? #Q02 Thou shalt not bear
 * false witness
-- a lamp
-- burdens ever
+- a heavy load
+- a weapon
 = [Exodus 20:16].
 ? #Q03 By the law is the knowledge of
 * sin
-- riches
-- farming
+- salvation
+- forgiveness
 = [Romans 3:20].
 ? #Q04 Jesus said the first and great command is to
 * love the Lord thy God
@@ -66,7 +66,7 @@ Say the commandments in your own words and ask which one you find hardest. Then 
 = [Matthew 22:37-38].
 ? #Q05 Where did God give them?
 * Sinai
-- Jericho
+- Carmel
 - Bethlehem
 = [Exodus 19:20].
 

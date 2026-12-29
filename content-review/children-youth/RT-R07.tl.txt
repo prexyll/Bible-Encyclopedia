@@ -65,8 +65,8 @@ Ang sarili mong karanasan ay walang makasasagot para sa iyo: ang pinaniniwalaan 
 = [1 Peter 3:15].
 ? #Q02 Na taglay ang mabuting
 * budhi
-- pangalan lamang
-- tinig
+- kabantugan
+- pangalan
 = [1 Peter 3:16].
 ? #Q03 Ang sumasagot bago makinig, ay kamangmangan at
 * kahihiyan
@@ -76,7 +76,7 @@ Ang sarili mong karanasan ay walang makasasagot para sa iyo: ang pinaniniwalaan 
 ? #Q04 Sino ang nagsabing idaiti mo rito ang iyong daliri, at tingnan mo ang aking mga kamay?
 * Si Jesus
 - Si Pedro
-- Ang kapatid ni Tomas
+- Si Juan
 = [John 20:27].
 ? #Q05 Ang alipin ng Panginoon ay hindi nararapat na
 * makipagtalo

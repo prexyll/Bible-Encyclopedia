@@ -48,18 +48,18 @@ Basahin ang [1 Samuel 24] at hanapin ang sinabi ni David kay Saul. Pagkatapos ay
 ## quiz
 ? #Q01 Saan ito nangyari?
 * Sa isang yungib
-- Sa isang bangka
-- Sa templo
+- Sa tuktok ng bundok
+- Sa tolda ni Saul
 = [1 Samuel 24:3].
 ? #Q02 Pinutol ni David ang
 * laylayan ng balabal ni Saul
-- sibat niya
-- korona niya
+- pamigkis ni Saul
+- buhok ni Saul
 = [1 Samuel 24:4].
 ? #Q03 Sinabi ni David na ang kaniyang kamay ay hindi
 * ipagbubuhat sa iyo
-- malinis
-- malakas
+- manghihina sa harap mo
+- bubuksan sa iyo
 = [1 Samuel 24:12].
 ? #Q04 Akin ang paghihiganti; ako ang gaganti, sabi ng
 * Panginoon
@@ -69,7 +69,7 @@ Basahin ang [1 Samuel 24] at hanapin ang sinabi ni David kay Saul. Pagkatapos ay
 ? #Q05 Daigin ang masama ng
 * mabuti
 - masama
-- pananahimik
+- lakas
 = [Romans 12:21].
 
 ## teacher

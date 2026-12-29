@@ -46,18 +46,18 @@ Isulti ang mga sugo sa imong kaugalingong pulong ug pangutan-a kon hain ang pina
 ## quiz
 ? #Q01 Ang unang sugo nag-ingon
 * walay laing mga dios
-- pagtukod og tore
-- pagbantay og carnero
+- wala nay mga halad
+- walay buhat sa bisan unsang adlaw
 = [Exodus 20:3].
 ? #Q02 Dili ka
 * magsaksi ug bakak
-- magdagkot og suga
-- magpas-an sa kanunay
+- magpas-an ug bug-at
+- magdala ug hinagiban
 = [Exodus 20:16].
 ? #Q03 Pinaagi sa Kasugoan moabot ang pag-ila sa
 * sala
-- bahandi
-- pag-uma
+- kaluwasan
+- kapasayloan
 = [Romans 3:20].
 ? #Q04 Miingon si Jesus nga ang nahauna ug dakong sugo mao
 * higugmaon ang Ginoo nga imong Dios
@@ -66,7 +66,7 @@ Isulti ang mga sugo sa imong kaugalingong pulong ug pangutan-a kon hain ang pina
 = [Matthew 22:37-38].
 ? #Q05 Diin gihatag sa Dios ang mga sugo?
 * Sinai
-- Jerico
+- Carmelo
 - Betlehem
 = [Exodus 19:20].
 

@@ -37,7 +37,7 @@ Today people still go to tell others about Jesus. Some learn a new language so t
 ## quiz
 ? #Q01 Who was sent with Saul?
 * Barnabas
-- Herod
+- Philip
 = [Acts 13:2].
 ? #Q02 Where did they sail?
 * Cyprus
@@ -45,7 +45,7 @@ Today people still go to tell others about Jesus. Some learn a new language so t
 = [Acts 13:4].
 ? #Q03 What did the church do before sending them?
 * Prayed
-- Slept
+- Held a feast
 = [Acts 13:3].
 
 ## teacher

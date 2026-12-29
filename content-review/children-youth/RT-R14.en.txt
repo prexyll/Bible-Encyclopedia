@@ -65,8 +65,8 @@ It usually speaks in absolutes: "always", "never", "no one". Write the sentence 
 ## quiz
 ? #Q06 An angel touched Elijah and said unto him, Arise and
 * eat
-- run
-- fight
+- pray
+- go to Ahab
 = [1 Kings 19:5].
 ? #Q02 After the fire came
 * a still small voice
@@ -76,7 +76,7 @@ It usually speaks in absolutes: "always", "never", "no one". Write the sentence 
 ? #Q03 Why art thou cast down, O my soul? ... hope thou in
 * God
 - men
-- success
+- thyself
 = [Psalm 42:11].
 ? #Q04 Come unto me, all ye that labour and are heavy laden, and I will give you
 * rest
@@ -85,8 +85,8 @@ It usually speaks in absolutes: "always", "never", "no one". Write the sentence 
 = [Matthew 11:28].
 ? #Q05 I will never leave thee, nor
 * forsake thee
-- teach thee
-- tire thee
+- try thee
+- chasten thee
 = [Hebrews 13:5].
 
 ## teacher

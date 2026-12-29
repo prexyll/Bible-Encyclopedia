@@ -50,13 +50,13 @@ Bisan si Elias gikapoy ug nahadlok sa human [1 Kings 19:3-4]. Gihatagan siya sa 
 ## quiz
 ? #Q01 Kon si Jehova ang Dios,
 * sunod kaniya
-- maghulat
+- paghulat og timaan
 - sunod sa duha
 = [1 Kings 18:21].
 ? #Q02 Ang nadungog sa mga manalagna ni Baal
 * walay tingog
 - dalugdog
-- awit
+- hinay nga tingog
 = [1 Kings 18:26].
 ? #Q03 Pila ka bato ang gigamit ni Elias?
 * Napulo ug duha
@@ -66,7 +66,7 @@ Bisan si Elias gikapoy ug nahadlok sa human [1 Kings 19:3-4]. Gihatagan siya sa 
 ? #Q04 Si Elias tawo nga
 * sama kanato sa kinaiya
 - walay kahuyang
-- hari sa Persia
+- dili sama kang bisan kinsa
 = [James 5:17].
 ? #Q05 Unsa ang nahulog gikan sa itaas?
 * Ang kalayo ni Jehova

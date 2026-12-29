@@ -37,11 +37,11 @@ Noon pa ay naghahandog ng kordero dahil sa kasalanan. Naparito si Jesus upang al
 ## quiz
 ? #Q01 Saan nangaral si Juan?
 * Sa ilang
-- Sa palasyo
+- Sa templo
 = [Matthew 3:1].
 ? #Q02 Ano ang itinawag ni Juan kay Jesus?
 * Ang Cordero ng Dios
-- Ang hari ng Egipto
+- Ang bagong dakilang saserdote
 = [John 1:36].
 ? #Q03 Sino ang nag-aalis ng kasalanan?
 * Si Jesus, ang Cordero ng Dios

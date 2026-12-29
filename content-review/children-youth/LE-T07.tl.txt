@@ -31,7 +31,7 @@ Pagkatapos ay ipinakita ng Dios sa kaniya ang mga bituin at nangako ng napakalak
 ## quiz
 ? #Q01 Sino ang nag-utos kay Abram na umalis?
 * Ang Panginoon
-- Isang kapitbahay
+- Isang hari
 = [Genesis 12:1].
 ? #Q02 Sumunod ba si Abram?
 * Oo
@@ -39,7 +39,7 @@ Pagkatapos ay ipinakita ng Dios sa kaniya ang mga bituin at nangako ng napakalak
 = [Genesis 12:4].
 ? #Q03 Ipinakita ng Dios kay Abram ang mga
 * bituin
-- barko
+- ulap
 = [Genesis 15:5].
 
 ## teacher

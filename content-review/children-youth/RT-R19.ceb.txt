@@ -61,8 +61,8 @@ Kon mamatay ang higala, kon grabe kang mapakyas o kon adunay utokang video nga n
 ## quiz
 ? #Q01 Hangtud ako moanha, magkugi ka sa pagbasa, sa pagtambag, sa
 * pagtudlo
-- dula
-- bahandi
+- pagpanaw
+- pagpakiglalis
 = [1 Timothy 4:13].
 ? #Q02 Apan, ikaw, magsulti ka sa mga butang nga angay sa putli nga
 * pagtudlo

@@ -65,8 +65,8 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 ## quiz
 ? #Q06 Usa ka manolonda mikablit kang Elias ug miingon, Tumindog ka ug
 * kumaon
-- modagan
-- makig-away
+- mag-ampo
+- umadto kang Achab
 = [1 Kings 19:5].
 ? #Q02 Sa tapus sa kalayo,
 * ang usa ka malinawon nga diyutayng tingog
@@ -76,7 +76,7 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 ? #Q03 Ngano nga nagsubo ka, Oh kalag ko? ... Lumaum ka sa
 * Dios
 - tawo
-- kalampusan
+- imong kaugalingon
 = [Psalm 42:11].
 ? #Q04 Umari kanako kamong tanan nga gikapuyan ug gibug-atan, ug
 * papahulayon ko kamo
@@ -85,8 +85,8 @@ Kasagaran moingon kini og hingpit: "kanunay", "dili gayod", "walay bisan kinsa".
 = [Matthew 11:28].
 ? #Q05 Dili ko gayud buhian ikaw, dili ko gayud
 * pagabiyaan ikaw
-- pagatudloan ikaw
-- pagakapuyon ikaw
+- pagasulayan ikaw
+- pagacastigohon ikaw
 = [Hebrews 13:5].
 
 ## teacher

@@ -33,15 +33,15 @@ Ilagay ang mga kamay sa likod ng tainga. Nakinig si Samuel. Nakikinig tayo kapag
 ## quiz
 ? #Q01 Sino ang bata?
 * Si Samuel
-- Si Saul
+- Si David
 = [1 Samuel 3:1].
 ? #Q02 Kanino siya unang tumakbo?
 * Kay Eli
-- Sa isang hari
+- Sa kaniyang ina
 = [1 Samuel 3:5].
 ? #Q03 Sinabi ni Samuel, Magsalita ka; sapagka't
 * dinirinig ng iyong lingkod
-- natutulog ang iyong lingkod
+- natatakot ang iyong lingkod
 = [1 Samuel 3:10].
 
 ## teacher

@@ -65,8 +65,8 @@ Your own account is something no one can answer for you: what you believed befor
 = [1 Peter 3:15].
 ? #Q02 Having a good
 * conscience
-- reputation only
-- voice
+- reputation
+- name
 = [1 Peter 3:16].
 ? #Q03 He that answereth a matter before he heareth it, it is folly and
 * shame
@@ -76,7 +76,7 @@ Your own account is something no one can answer for you: what you believed befor
 ? #Q04 Who said, Reach hither thy finger, and behold my hands?
 * Jesus
 - Peter
-- Thomas's brother
+- John
 = [John 20:27].
 ? #Q05 The servant of the Lord must not
 * strive

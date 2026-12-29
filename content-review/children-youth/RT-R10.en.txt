@@ -60,13 +60,13 @@ Someone you like says, "If you loved me you would send a picture." Love does not
 ## quiz
 ? #Q01 And the LORD God said, It is not good that the man should be
 * alone
-- young
-- tall
+- idle
+- unwise
 = [Genesis 2:18].
 ? #Q02 What therefore God hath joined together, let not man
 * put asunder
 - forget
-- praise
+- judge
 = [Matthew 19:6].
 ? #Q03 Be ye not unequally yoked together with
 * unbelievers
@@ -75,8 +75,8 @@ Someone you like says, "If you loved me you would send a picture." Love does not
 = [2 Corinthians 6:14].
 ? #Q04 Husbands, love your wives, even as Christ also loved the church, and gave himself
 * for it
-- to rulers
-- away from it
+- to teach it
+- to judge it
 = [Ephesians 5:25].
 ? #Q05 Charity suffereth long, and is
 * kind

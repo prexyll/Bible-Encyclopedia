@@ -33,15 +33,15 @@ Ibutang ang kamot sa luyo sa dalunggan. Namati si Samuel. Namati kita kon basaho
 ## quiz
 ? #Q01 Kinsa ang bata?
 * Si Samuel
-- Si Saul
+- Si David
 = [1 Samuel 3:1].
 ? #Q02 Kang kinsa siya unang midagan?
 * Kang Eli
-- Sa usa ka hari
+- Sa iyang inahan
 = [1 Samuel 3:5].
 ? #Q03 Miingon si Samuel, Sulti; kay ang imong sulogoon
 * namati
-- natulog
+- nahadlok
 = [1 Samuel 3:10].
 
 ## teacher

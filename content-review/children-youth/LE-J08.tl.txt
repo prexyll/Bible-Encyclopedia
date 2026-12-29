@@ -37,7 +37,7 @@ Ang sumampalataya kay Jesus ay magtiwala sa kaniya na ililigtas ka.
 ## quiz
 ? #Q01 Sino ang lumapit kay Jesus sa gabi?
 * Si Nicodemo
-- Si Herodes
+- Si Zaqueo
 = [John 3:1-2].
 ? #Q02 Sinabi ni Jesus, Kinakailangang ipanganak na
 * muli
@@ -45,7 +45,7 @@ Ang sumampalataya kay Jesus ay magtiwala sa kaniya na ililigtas ka.
 = [John 3:7].
 ? #Q03 Gayon na lamang ang pagsinta ng Dios sa
 * sanglibutan
-- hangin lamang
+- mga anghel lamang
 = [John 3:16].
 
 ## teacher

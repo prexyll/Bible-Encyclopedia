@@ -58,13 +58,13 @@ Basaha ang [Proverbs 3:13-18], [James 3:13-17] ug [Matthew 7:24]. Ang kaalam gik
 ## quiz
 ? #Q01 Gipasidan-an sa Dios ang mga hari nga dili magapadaghan og
 * mga asawa
-- mga pag-ampo
-- mga linukot
+- mga maghuhukom
+- mga karnero
 = [Deuteronomy 17:17].
 ? #Q02 Gipaliso sa mga asawa ni Solomon ang
 * iyang kasingkasing
 - iyang kasundalohan
-- arca
+- iyang mga anak
 = [1 Kings 11:3].
 ? #Q03 Miingon si Jesus, ania karon, ang labaw pa kay kang Solomon
 * ania na karon
@@ -74,7 +74,7 @@ Basaha ang [Proverbs 3:13-18], [James 3:13-17] ug [Matthew 7:24]. Ang kaalam gik
 ? #Q04 Nag-ingon si Santiago nga pangayo nga may
 * pagtoo, sa walay pagduhaduha
 - kasuko
-- sa publiko lamang
+- halad sa templo lamang
 = [James 1:6].
 ? #Q05 Si Cristo gihimo alang kanato nga
 * kaalam

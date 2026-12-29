@@ -60,13 +60,13 @@ Miingon ang imong gusto, "Kon gihigugma ko nimo, magpadala ka og hulagway." Ang 
 ## quiz
 ? #Q01 Ug miingon si Jehova nga Dios, dili maayo nga ang tawo
 * mag-inusara
-- batan-on
-- taas
+- walay buhat
+- mangmang
 = [Genesis 2:18].
 ? #Q02 Busa, ang gihiusa sa Dios
 * dili pagabulagon sa tawo
 - dili kalimtan sa tawo
-- dili dayegon sa tawo
+- dili hukman sa tawo
 = [Matthew 19:6].
 ? #Q03 Dili kamo magpasangon ug samang yugo uban sa mga
 * dilimatinohoon
@@ -75,8 +75,8 @@ Miingon ang imong gusto, "Kon gihigugma ko nimo, magpadala ka og hulagway." Ang 
 = [2 Corinthians 6:14].
 ? #Q04 Mga bana, higugmaon ninyo ang inyong asawa, maingon nga si Cristo nahigugma sa iglesia, ug gitugyan ang iyang kaugalingon
 * alang kaniya
-- ngadto sa mga punoan
-- palayo kaniya
+- aron tudloan kini
+- aron hukman kini
 = [Ephesians 5:25].
 ? #Q05 Ang gugma mapailubon, ug
 * mapuanguron

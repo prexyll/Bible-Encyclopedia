@@ -35,11 +35,11 @@ While he was hungry, the son remembered his father's house, where there was plen
 ## quiz
 ? #Q01 What animals did the son feed?
 * Pigs
-- Horses
+- Sheep
 = [Luke 15:15].
 ? #Q02 Who ran to meet him?
 * His father
-- A soldier
+- His brother
 = [Luke 15:20].
 ? #Q03 Was the father glad?
 * Yes

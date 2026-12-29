@@ -31,11 +31,11 @@ Hindi. Si Jesus ang nag-aalis ng kasalanan. Ipinakikita ng bautismo sa mga tao n
 ## quiz
 ? #Q01 Sino ang nagsabi sa lalaki tungkol kay Jesus?
 * Si Felipe
-- Isang kawal
+- Si Pedro
 = [Acts 8:35].
 ? #Q02 Ano ang kailangan muna ng lalaki?
 * Sumampalataya
-- Yumaman
+- Umuwi
 = [Acts 8:37].
 ? #Q03 Maaari bang alisin ng tubig ang kasalanan?
 - Oo

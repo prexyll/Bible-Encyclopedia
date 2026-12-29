@@ -65,8 +65,8 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 ## quiz
 ? #Q06 Kinalabit ng anghel si Elias at sinabi, Ikaw ay gumising at
 * kumain
-- tumakbo
-- lumaban
+- manalangin
+- pumaroon kay Achab
 = [1 Kings 19:5].
 ? #Q02 Pagkatapos ng apoy ay
 * isang marahang bulong na tinig
@@ -76,7 +76,7 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 ? #Q03 Bakit ka nanglulumo, Oh kaluluwa ko? ... Umasa ka sa
 * Dios
 - tao
-- tagumpay
+- iyong sarili
 = [Psalm 42:11].
 ? #Q04 Magsiparito sa akin, kayong lahat na nangapapagal at nangabibigatang lubha, at kayo'y aking...
 * papagpapahingahin
@@ -85,8 +85,8 @@ Karaniwang magsalita ito nang ganap: "lagi", "hindi kailanman", "walang sinoman"
 = [Matthew 11:28].
 ? #Q05 Sa anomang paraan ay hindi kita papagkukulangin, ni hindi kita
 * pababayaan
-- tuturuan
-- papapagurin
+- susubukin
+- parurusahan
 = [Hebrews 13:5].
 
 ## teacher

@@ -51,18 +51,18 @@ Kailangang maipaliwanag ang pagbabago ng mga alagad. Ang mga lalaking nagtago sa
 ## quiz
 ? #Q01 Kung hindi nabuhay na maguli si Cristo, ang aming pangangaral ay
 * walang kabuluhan
-- mahusay
-- sinauna
+- natatago
+- hindi tapos
 = [1 Corinthians 15:14].
 ? #Q02 Ibinigay si Cristo dahil sa ating mga kasuwayan, at binuhay na maguli sa
 * ikaaaring-ganap natin
-- kaaliwan lamang
-- edukasyon
+- ikaaaliw natin
+- halimbawa natin
 = [Romans 4:25].
 ? #Q03 Sinabi ni David na hindi titiisin ng Dios na makakita ang Banal niya ng
 * kabulukan
-- Roma
-- kadiliman lamang
+- kalungkutan
+- libingan
 = [Psalm 16:10].
 ? #Q04 Aling alagad ang humingi na makita ang butas ng mga pako?
 * Si Tomas

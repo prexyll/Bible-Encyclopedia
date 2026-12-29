@@ -50,13 +50,13 @@ Maging si Elias ay napagod at natakot pagkatapos [1 Kings 19:3-4]. Binigyan siya
 ## quiz
 ? #Q01 Kung ang Panginoon ay Dios,
 * sumunod sa kaniya
-- maghintay
+- maghintay ng tanda
 - sumunod sa dalawa
 = [1 Kings 18:21].
 ? #Q02 Ang narinig ng mga propeta ni Baal ay
 * walang tinig
 - kulog
-- awit
+- munting tinig na banayad
 = [1 Kings 18:26].
 ? #Q03 Ilang bato ang ginamit ni Elias?
 * Labindalawa
@@ -66,7 +66,7 @@ Maging si Elias ay napagod at natakot pagkatapos [1 Kings 19:3-4]. Binigyan siya
 ? #Q04 Si Elias ay isang taong may pagkataong
 * gaya rin ng atin
 - walang kahinaan
-- hari ng Persia
+- hindi gaya ninoman
 = [James 5:17].
 ? #Q05 Ano ang nalaglag mula sa itaas?
 * Ang apoy ng Panginoon
