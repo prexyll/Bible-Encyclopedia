@@ -14,9 +14,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 # Review evidence, the draft picture library and the tests that only look at those.
-LEFT_OUT = ('docs/children-youth-ministry/graphics-review/', 'ministry/art/data/', 'ministry/art/static-compositor.js',
+LEFT_OUT = ('docs/children-youth-ministry/graphics-review/', 'docs/children-youth-ministry/graphics-production/', 'ministry/art/data/', 'ministry/art/static-compositor.js',
             'tests/static-art-browser.mjs', 'tests/static-art.test.mjs', 'tests/art-batch02-browser.mjs',
-            'tests/test_fot_static_art.py', 'tests/test_fot_art_batch02.py')
+            'tests/test_fot_static_art.py', 'tests/test_fot_art_batch02.py', 'tests/test_fot_art_production.py', 'tests/test_fot_hands.py')
 DROPPED_TESTS = ("'static-art-browser'", "'art-batch02-browser'")
 
 

@@ -54,15 +54,16 @@ flipped parent. A flat picture (such as a finished WebP scene) is simply a scene
 and missing descriptions, and writes each scene as a flat list of `[file, x, y, width, height, flipped]`. The screen only
 draws that list, as one SVG. No animation, no scripts in pictures, nothing composed on the phone.
 
-Only scenes and characters whose status is `approved`, with every layer's asset approved, leave the master. Today none is,
-so the app has no picture file and asks for none.
+Only scenes and characters whose status is `approved`, with every layer's asset approved, leave the master.
 
 ## 4. Downloads and display
 
-- `ministry/data/art.js` holds the composed pictures, apart from all lesson text; `course.js` only says that there are some.
+- `ministry/data/art.en.js` holds the composed pictures, apart from all lesson text; `course.js` only says that there are some.
 - The pictures are a separate optional pack ("Save pictures"), shared by the three languages. Language packs hold no
   artwork. Removing one pack keeps the other.
-- A scene shows above its lesson (by `lesson` and `age`); a character shows after the answer in Who Am I?
+- `cards.en.js` holds the picture cards of Matching and Bingo (ages 3–6), `coloring.en.js` the sheets behind "Print coloring
+  sheet", which are a download of their own. A `tl` or `ceb` file is written only when every record's `review` says "checked".
+- A scene shows above its lesson (by `lesson` and `ages`); a character shows after the answer in Who Am I?
   (`CHR-NOAH` matches `WHO-NOAH`). A picture whose file did not arrive is left out whole.
 - Folders under `ministry/art/` (as Codex made them; the `file` in the art map is what counts):
   `characters/` (a character's SVG; its painted poses in `characters/CHR-…/<pose>.webp`), `backgrounds/`,
@@ -70,7 +71,7 @@ so the app has no picture file and asks for none.
   `storybook/scenes/` (a finished painted picture, one `scene-image` layer) and `storybook/characters/` (portraits),
   `scenes/` (the light SVG version of a scene, for activities). `<name>.projection.webp` is a larger copy for a projector:
   no record names one yet. `ministry/art/static-compositor.js` and `ministry/art/data/` are Codex's review page only; the
-  app draws pictures from `ministry/data/art.js` (this section) and loads neither.
+  app draws pictures from `ministry/data/art.en.js` (this section) and loads neither.
 
 **State (2026-12-28, branch `claude/ministry-graphics`):** the owner approved three Foundations pictures, each one
 painted WebP, shown above its lesson and saved with "Save pictures": `SCN-F08-LE-01` (the gift, 53,920 bytes),

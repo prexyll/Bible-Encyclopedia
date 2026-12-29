@@ -3,7 +3,7 @@
 Status (2026-12-29): **the 203 pictures and 47 backgrounds are approved by the owner. Not in the app, merged or published.**
 
 `approvals.csv` ties the approval to the exact files; `engine/approval.py` stops the drawing program when an approved file
-would change. Still drafts: the 5 light layers, and the use of a picture in a second lesson (INTEGRATION-PLAN.md).
+would change. Still drafts: the 5 light layers, and two pictures in a second lesson where they do not fit (F11, R12).
 `sheets/all-faces-and-hair.jpg` shows the approved faces and hair.
 
 | Batch | Contents | Contact sheet |
@@ -18,7 +18,9 @@ would change. Still drafts: the 5 light layers, and the use of a picture in a se
 - [REVIEW.md](REVIEW.md): the quality review: what passed, what was corrected, what the owner should decide.
 - `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
 - [BACKGROUNDS.md](BACKGROUNDS.md): the background library, its size limits and measurements.
-- [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the next stage, for the owner to approve; `integration-preview/` has screens from the trial.
+- [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md): what the app now shows on the review branch, with tests and screens.
+- [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the plan the owner approved for it.
+- `corrections/`: T26, J13 and T28 drawn again; they wait for the owner (`engine/corrections.py`).
 - [CHECKLIST.md](CHECKLIST.md) (and `checklist.csv`): every lesson, activity and picture with its status and size.
 - [HANDS.md](HANDS.md): hands, necks and praying. Read it before drawing a person.
 - `sheets/*-hands-*.jpg`: every hand, close up. `hand-samples/`: the samples the owner looked at.
@@ -26,14 +28,13 @@ would change. Still drafts: the 5 light layers, and the use of a picture in a se
 - `lock.py`: improved pictures that the older batch scripts may not write over.
 
 ## To use a picture after approval
-Follow [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md). Until then the files are in the repository but in no download: the
-offline pack and the release take only pictures that `ministry/data/art.js` names.
+The app, the optional downloads and the release take only pictures that `ministry/data/art.en.js`, `cards.en.js` and
+`coloring.en.js` name. Everything else (backgrounds, light layers, projector copies) is in the repository only.
 
 Older draft layered scenes of the same lesson (T11, T20, T39, J07, J10, J11, J15, F14, L06, R06, R09) are replaced by the
 new draft when the patch runs. Their layer files stay.
 
 ## Not done
-- The games do not show picture cards and the print menu has no colouring sheets: those are functions, not artwork.
 - Lesson screens use the 960 x 640 copy; nothing uses the projector copies yet.
 - Tagalog and Cebuano descriptions need a native reader.
 - Not printed on paper and not shown on a real projector; checked only on screen and in grey.

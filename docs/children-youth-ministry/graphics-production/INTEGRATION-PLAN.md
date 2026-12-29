@@ -1,10 +1,10 @@
 # Next integration stage: for the owner's approval
 
-2026-12-29. The artwork is approved. **This stage is not started**: nothing here is in the app. The trial below ran on a copy
+**Built on 2026-12-29 on the review branch `claude/ministry-artwork-integration`: see INTEGRATION-REPORT.md for how it is now.**
+Below is the plan as the owner approved it. The trial below ran on a copy
 outside the project. It does not need Codex's branch `codex/ministry-v247`, which is not on GitHub (checked 2026-12-29).
 
-See `integration-preview/preview.jpg`: real screens and a real A4 print from the trial. The trial code is kept as
-`integration-preview/trial-code.patch`; no tool applies it.
+See `integration-preview/preview.jpg`: real screens and a real A4 print from the trial. 
 
 ## What the owner would get
 | Part | What happens | New code |
