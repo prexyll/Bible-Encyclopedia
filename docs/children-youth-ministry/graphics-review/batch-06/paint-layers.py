@@ -5,6 +5,7 @@ import math
 import json
 from pathlib import Path
 import random
+import sys
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
@@ -173,6 +174,10 @@ def fishing_boat():
     return texture(canvas,104)
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'graphics-production'))
+from lock import guard  # noqa: E402
+
+
 def export(ident, image, folder, kind, width, anchor):
     master = HERE / 'masters' / f'{ident}.png'
     master.parent.mkdir(exist_ok=True)
@@ -191,7 +196,7 @@ def export(ident, image, folder, kind, width, anchor):
             resized.save(output, 'WEBP', quality=quality, method=6, exact=True)
             options.append((quality,output.getvalue()))
         data = dict(options)[80]
-        file = ART / folder / f'{ident}{suffix}.webp'
+        file = guard(ART / folder / f'{ident}{suffix}.webp')
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(data)
         with Image.open(io.BytesIO(data)) as decoded:

@@ -4,6 +4,8 @@ from PIL import Image
 
 sys.path.insert(0, 'tools')
 import fot_art
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'graphics-production'))
+from lock import guard  # noqa: E402
 root = Path('ministry/art')
 review = Path('docs/children-youth-ministry/graphics-review/batch-03')
 assets, scenes = {}, {}
@@ -27,7 +29,7 @@ for ident, kind, folder, width, point, character in [
         ('projection',master.size,file.with_suffix('.projection.webp')),
     ]:
         source = master.resize(size, Image.Resampling.LANCZOS)
-        source.save(destination, 'WEBP', quality=80, method=6, exact=True)
+        source.save(guard(destination), 'WEBP', quality=80, method=6, exact=True)
         data = destination.read_bytes()
         with Image.open(destination) as decoded:
             assert decoded.size == size

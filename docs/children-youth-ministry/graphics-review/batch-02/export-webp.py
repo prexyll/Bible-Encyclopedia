@@ -1,7 +1,11 @@
 """Convert original FOT masters; compare measured WebP settings, never author scenes."""
 from pathlib import Path
 import json
+import sys
 from PIL import Image, ImageChops, ImageStat
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'graphics-production'))
+from lock import guard  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -31,10 +35,10 @@ def main():
             records.append({'id': ident, 'quality': quality, 'bytes': file.stat().st_size,
                             'size': list(image.size), 'rgbRmsOnCream': round(sum(rms)/3, 3)})
             if quality == 80:
-                dest = ROOT / 'ministry/art' / (target + '.webp')
+                dest = guard(ROOT / 'ministry/art' / (target + '.webp'))
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(file.read_bytes())
-        dest = ROOT / 'ministry/art' / (target + '.projection.webp')
+        dest = guard(ROOT / 'ministry/art' / (target + '.projection.webp'))
         master.save(dest, 'WEBP', quality=80, method=6, exact=True)
     (HERE / 'evidence/compression-measurements.json').write_text(json.dumps(records, indent=2)+'\n')
     print(json.dumps([r for r in records if r['quality']==80], indent=2))

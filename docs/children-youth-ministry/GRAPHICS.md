@@ -104,6 +104,10 @@ drawn and kept consistent; backgrounds; animation speed and movement; examples a
 short hair, simple biblical-period clothing, no halo, no Catholic-style imagery. They are teaching illustrations, not
 claims about His actual appearance.
 
+**Decided by the owner (2026-12-29): hands and prayer.** Follow [graphics-production/HANDS.md](graphics-production/HANDS.md):
+correct left and right hands, five aligned digits, no ink line between the thumb and the back of the hand. People who
+pray have their hands down (apart, or one holding the other) and their heads bowed; never palms pressed together. A picture with a wrong hand is rejected.
+
 Owner decisions still needed: that God the Father is not drawn as a man; the age styles (one style, or simpler for ages
 3–6).
 
@@ -122,6 +126,7 @@ Set once
 
 For every picture
 - [ ] Asset or scene ID exists in the master's `art` map; file named after it.
+- [ ] Both hands of every person looked at in a close-up at full size (graphics-production/HANDS.md).
 - [ ] Matches the passage and FOT doctrine; no words inside.
 - [ ] Size within budget; works offline and from `file://`.
 - [ ] Alternative text in three languages.

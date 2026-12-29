@@ -40,13 +40,17 @@ def rasterize(browser, master, destination, profile):
         return rendered.convert('RGBA')
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'graphics-production'))
+from lock import guard  # noqa: E402
+
+
 def save_webp(image, ident, folder, width, alpha):
     profiles = {}
     for name, dimensions, suffix, quality in [
         ('lesson', (width, round(image.height * width / image.width)), '', 80),
         ('projection', image.size, '.projection', 80),
     ]:
-        dest = ART / folder / f'{ident}{suffix}.webp'
+        dest = guard(ART / folder / f'{ident}{suffix}.webp')
         dest.parent.mkdir(parents=True, exist_ok=True)
         scaled = image.resize(dimensions, Image.Resampling.LANCZOS)
         if not alpha:
