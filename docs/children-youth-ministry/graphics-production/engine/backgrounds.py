@@ -69,6 +69,30 @@ def listing():
     print(f'{len(rows)} backgrounds {size} bytes, average {size // len(rows)}; {len(places.LIGHTS)} light layers {light} bytes, {more} more views')
 
 
+def approval_sheet():
+    """One row for each light layer: by day, with the layer under the people, and with the layer over everything."""
+    from cast import CAST
+    from paint import Canvas
+    from produce import contact
+    from scenes_flr import P, STAND
+    from studio import raster
+    rows = (('MORNING', 'COUNTRY-ROAD', 'paul'), ('SUNSET', 'GALILEE-HARBOUR', 'peter'), ('NIGHT', 'BETHLEHEM-FIELDS', 'm1'), ('RAIN', 'BARANGAY-STREET', 'kai'), ('LAMPLIGHT', 'FAMILY-ROOM', 'mara'))
+    people, light = [], []
+    for kind, _, who in rows:
+        c = Canvas(); P(c, who, 620, 960, .6, flip=True, mood='smile', **STAND); people.append(c)
+        c = Canvas(); c.add(places.light(kind).replace('<svg ', '<svg width="1536" height="1024" ')); light.append(c)
+    people, light = raster(people), raster(light, strength=0)
+    out, names = [], []
+    for (kind, place, _), person, lit in zip(rows, people, light):
+        day = Image.open(file_of(place)).convert('RGBA').resize((1536, 1024), Image.LANCZOS)
+        for label, layers in (('as it is', (person,)), (kind + ' under the person', (lit, person)), (kind + ' over everything', (person, lit))):
+            im = day.copy()
+            for layer in layers:
+                im.alpha_composite(layer)
+            out.append(im); names.append(f'BG-{place}: {label}')
+    contact(out, names, 'lights-for-approval', 640, 427, 3)
+
+
 def sheets():
     from produce import contact
     groups = {}
@@ -88,3 +112,4 @@ if __name__ == '__main__':
     lights()
     listing()
     sheets()
+    approval_sheet()

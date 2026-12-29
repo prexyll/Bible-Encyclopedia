@@ -71,6 +71,39 @@ def _(c):
     P(c, child[0], *child[1:], pose='walk', mood='joy', look=(.3, -.8), near=dict(to=toward(*child, 700, 572, 'walk'), bend=1, hand='rest', ha=-112), far=REST); P(c, man[0], *man[1:], pose='walk', mood='smile', look=(-.3, .8), near=REST, far=dict(to=toward(*man, 742, 512, 'walk'), bend=-1, hand='grip', ha=40, side='back'))
 
 
+def wind(c, leaves):
+    """Leaves carried by the wind, and a few soft lines for its way."""
+    for y, x0, x1 in ((150, 380, 800), (96, 800, 1200), (330, 1130, 1500)):
+        c.line([(x0, y), ((2 * x0 + x1) / 3, y - 26), ((x0 + 2 * x1) / 3, y + 18), (x1, y - 14)], [1, 5, 5, 1], '#fffaf0', .75)
+    for x, y, a, k in leaves:
+        with c.push(x, y, k, a):
+            c.shape(c.smooth([(-24, 0, 'c'), (-4, -11), (24, 0, 'c'), (-4, 11)]), tones(('#8fa04e', '#c9a03f', '#6f9152')[(x + y) % 3]), depth=(-3, -3), blur=3, outline=2.2)
+            c.line([(-20, 0), (14, 0)], [1.4, 1], INK, .5)
+
+
+def washing(c, x0, x1, y):
+    """A clothes line; the wind lifts the cloths."""
+    for x in (x0, x1):
+        c.shape(c.ribbon([(x, y - 26), (x, y + 250)], [15, 17]), WOOD, depth=(-4, -2), blur=3, outline=2.8)
+    c.line([(x0, y), ((x0 + x1) / 2, y + 16), (x1, y)], [3, 3, 3], '#5e4a34')
+    for i, color in enumerate(('#efe3c6', '#8fb0c0', '#d98f7a')):
+        x, w = x0 + 46 + i * 106, 82
+        t = y + 10
+        c.shape(c.smooth([(x, t, 'c'), (x + w, t, 'c'), (x + w + 34, t + 58), (x + w + 78, t + 92, 'c'), (x + 62, t + 124), (x + 48, t + 108, 'c'), (x + 22, t + 54)]), tones(color), depth=(-9, -6), blur=6,
+                folds=[([(x + 30, t + 10), (x + 52, t + 60), (x + 86, t + 104)], 7)], outline=2.8)
+
+
+@scene('F11', 'John 14:16-17; 1 Corinthians 6:19', 'A mother reads the Bible with her children outside while the wind moves the leaves and the clothes on the line.', 'Nagbabasa ng Biblia ang ina kasama ang kanyang mga anak sa labas habang ginagalaw ng hangin ang mga dahon at sampay.', 'Nagbasa sa Biblia ang inahan uban sa iyang mga anak sa gawas samtang gipalihok sa hangin ang mga dahon ug hinayhay.')
+def _(c):
+    yard(c)
+    with c.push(190, 720, 1, 6):
+        tree(c, 0, 0, 1.45, '#6f9152')
+    washing(c, 1150, 1500, 500)
+    wind(c, ((330, 180, -20, 1.2), (470, 120, 24, 1.0), (640, 230, -12, 1.1), (560, 330, 20, .9), (930, 210, 26, 1.0), (1130, 160, -18, 1.2), (1290, 260, 14, 1.0), (1190, 400, -28, .9), (1420, 370, 18, 1.0)))
+    P(c, 'tim', 392, 965, 1.02, flip=True, mood='joy', look=(.2, -.7), near=REST, far=dict(up=62, fore=128, hand='open', side='palm'))
+    P(c, 'mum', 830, 955, .84, mood='smile', look=(-.2, .5), **READ); P(c, 'nena', 1070, 965, 1.0, mood='smile', look=(-.2, -.4), **CHEST)
+
+
 @scene('F13', 'Hebrews 10:24-25', 'A church family sings and listens to the Bible together.', 'Magkakasamang umaawit at nakikinig sa Biblia ang pamilya ng iglesia.', 'Nagdungan sa pag-awit ug pagpaminaw sa Biblia ang pamilya sa iglesia.')
 def _(c):
     modern(c, '#ece2cc', shelf=False); 
@@ -290,6 +323,18 @@ def _(c):
     glow(c, 300, 450, 260, '#fff0b0', .9); c.fill('M1000 0 L1560 0 L1560 640 L1080 640 Z', '#5a6470', .35, 60); [bush(c, x, y, k, '#6b6f4c') for x, y, k in ((1100, 640, .9), (1330, 640, 1.2), (1240, 740, 1.1), (1420, 760, 1.4))]
     [rock(c, x, y, k, '#8f8a80') for x, y, k in ((1090, 720, .5), (1180, 650, .4), (1000, 760, .5))]
     P(c, 'kai', 770, 975, .8, mood='calm', look=(-.6, -.3), near=REST, far=dict(up=30, fore=70))
+
+
+@scene('R12', 'Galatians 6:1-2; James 5:16', 'A young man tells the truth and asks for help. An adult he trusts and a counsellor listen, with an open Bible on the table.', 'Nagsasabi ng totoo at humihingi ng tulong ang isang binata. Nakikinig ang isang nakatatandang pinagkakatiwalaan niya at isang tagapayo, at may bukas na Biblia sa mesa.', 'Nagsulti sa tinuod ug nangayo og tabang ang usa ka batan-ong lalaki. Naminaw ang usa ka hamtong nga iyang gisaligan ug usa ka magtatambag, ug adunay abli nga Biblia sa lamesa.')
+def _(c):
+    painted(c, 'study')
+    for n, x, flip in (('dad', 330, True), ('kai', 640, True), ('ana', 1210, False)):
+        with c.push(x, 950, 1, flip=flip):
+            seat(c, 0, 0, .84, 'chair')
+    P(c, 'kai', 640, 950, .84, flip=True, pose='sit', mood='talk', tilt=-7, look=(0, .3), **LAP)
+    P(c, 'dad', 330, 950, .84, flip=True, pose='sit', mood='calm', near=dict(up=14, fore=66), far=dict(to=toward('dad', 330, 950, .84, 548, 552, 'sit', flip=True), bend=-1, hand='rest', ha=80, side='back', laid=True))
+    P(c, 'ana', 1210, 950, .84, pose='sit', mood='calm', look=(0, .1), **LAP)
+    table(c, 925, 985, 290, 170); bible(c, 900, 800, 1.0); cup(c, 1022, 812, .7, '#a5cfd2')
 
 
 @scene('R13', 'Daniel 1:8-16', 'Young Daniel politely refuses the king\'s food and asks for vegetables and water.', 'Magalang na tumatanggi ang batang si Daniel sa pagkain ng hari at humihingi ng gulay at tubig.', 'Matinahurong mibalibad ang batan-ong si Daniel sa pagkaon sa hari ug nangayo og utanon ug tubig.')

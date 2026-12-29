@@ -22,23 +22,42 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
   }));
 
   // ---------- Classroom view: one idea on the screen at a time ----------
+  // The teacher chooses words, the lesson's picture, or both. Every slide fits the screen: the letters get a little
+  // smaller, and what still does not fit goes on to a slide of its own. Nobody has to scroll before a class.
   let shut = () => {};
-  async function slides({ lesson, lang, words, rich, title, group, reading, memory }) {
+  const CHOICE = 'be-ministry-show';
+  // English until a native reader has checked the Tagalog and Cebuano words, as the notes under the pictures are.
+  const SHOW = { name: 'What to show', text: 'Text only', picture: 'Picture only', both: 'Picture + text', failed: 'The picture could not be loaded. The words are shown.' };
+  async function slides({ lesson, lang, words, rich, title, group, reading, memory, pictures = [], picture, noteLang }) {
     const w = WORDS[lang], verse = await passages(memory, lang);
+    // One entry for each idea: a heading, its parts in order, and whether a picture suits it. The verse to learn, the
+    // questions and the quiz stay in words, so that a picture never gives an answer away.
+    const one = (tag, text, as = rich) => ({ tag, text, as });
     const all = [
-      `<h1>${rich(title)}</h1><p>${esc(group)}</p>`,
-      `<h2>${words.objectives}</h2>${list(lesson.objectives, rich)}`,
-      `<h2>${words.reading}</h2>${list(reading.split(';').map(r => `[${r.trim()}]`), rich)}`,
-      `<h2>${words.memory}</h2>${verse.map(v => `<p>${esc(v.text)}</p><p><strong>${esc(v.name)}</strong></p>`).join('')}`,
+      { head: `<h1>${rich(title)}</h1>`, parts: [one('p', group, esc)], first: true },
+      { head: `<h2>${words.objectives}</h2>`, parts: lesson.objectives.map(x => one('li', x)) },
+      { head: `<h2>${words.reading}</h2>`, parts: reading.split(';').map(r => one('li', `[${r.trim()}]`)), art: true },
+      { head: `<h2>${words.memory}</h2>`, parts: verse.flatMap(v => [one('p', v.text, esc), one('strong', v.name, esc)]) },
     ];
-    let part = null;
     for (const [kind, text] of lesson.explanation) {
-      if (kind === 'h') all.push(part = `<h2>${rich(text)}</h2>`);
-      else all[all.length - 1] += kind === 'view' ? `<blockquote><strong>${words.view}</strong><br>${rich(text)}</blockquote>` : `<p>${rich(text)}</p>`;
+      if (kind === 'h') all.push({ head: `<h2>${rich(text)}</h2>`, parts: [], art: true });
+      else all[all.length - 1].parts.push(one(kind === 'view' ? 'view' : 'p', text));
     }
-    all.push(`<h2>${words.application}</h2>${list(lesson.application, rich)}`);
-    for (const [question] of lesson.discussion) all.push(`<h2>${words.discussion}</h2><p>${rich(question)}</p>`);
-    for (const q of lesson.quiz) all.push(`<h2>${words.quiz}</h2><p>${rich(q.q)}</p>${list(q.choices.map(c => c.replace(/[[\]]/g, '')), esc)}<p><button type="button" class="btn" data-answer>${w.answer}</button></p><p hidden><strong>✓ ${esc(q.choices[q.correct].replace(/[[\]]/g, ''))}</strong> ${rich(q.why)}</p>`);
+    all.push({ head: `<h2>${words.application}</h2>`, parts: lesson.application.map(x => one('li', x)) });
+    for (const [question] of lesson.discussion) all.push({ head: `<h2>${words.discussion}</h2>`, parts: [one('p', question)] });
+    for (const q of lesson.quiz) {
+      const right = q.choices[q.correct].replace(/[[\]]/g, '');
+      all.push({ head: `<h2>${words.quiz}</h2>`, parts: [one('p', q.q), ...q.choices.map(c => one('li', c.replace(/[[\]]/g, ''), esc))],
+        ask: `<p><button type="button" class="btn" data-answer>${w.answer}</button></p>`, answer: `<p><strong>✓ ${esc(right)}</strong> ${rich(q.why)}</p>` });
+    }
+    const html = parts => {
+      let out = '', list = false;
+      for (const { tag, text, as } of parts) {
+        if ((tag === 'li') !== list) out += (list = !list) ? '<ul>' : '</ul>';
+        out += tag === 'view' ? `<blockquote><strong>${words.view}</strong><br>${as(text)}</blockquote>` : tag === 'strong' ? `<p><strong>${as(text)}</strong></p>` : `<${tag}>${as(text)}</${tag}>`;
+      }
+      return out + (list ? '</ul>' : '');
+    };
     shut();
     const box = document.createElement('div');
     box.id = 'ministry-slides';
@@ -48,39 +67,127 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     // data-round: an app update waits while the class is looking (js/main.js, presenting).
     box.setAttribute('data-round', '');
     box.tabIndex = -1;
-    box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#FFF8E9;color:#1b1b1b;font-size:clamp(20px,3vw,40px);line-height:1.4';
-    box.innerHTML = `<style>#ministry-slides a{color:inherit}</style><div data-slide style="flex:1;overflow:auto;padding:1em 6vw"></div>
-      <p style="display:flex;gap:.5em;align-items:center;justify-content:center;margin:.4em;font-size:18px"><button type="button" class="btn" data-go="-1">${w.back}</button><span data-at></span><button type="button" class="btn main" data-go="1">${w.next}</button><button type="button" class="btn" data-shut>${w.close}</button></p>`;
-    let at = 0;
-    const show = () => {
-      $('[data-slide]', box).innerHTML = all[at];
-      $('[data-slide]', box).scrollTop = 0;
-      $('[data-at]', box).textContent = `${at + 1} / ${all.length}`;
-      $('[data-go="-1"]', box).disabled = !at;
-      $('[data-go="1"]', box).disabled = at === all.length - 1;
+    box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#FFF8E9;color:#1b1b1b;font-size:clamp(21px,min(3.4vw,5.4vh),60px);line-height:1.4';
+    const choice = pictures.length ? `<select data-show class="btn" lang="en" aria-label="${SHOW.name}">${['text', 'picture', 'both'].map(k => `<option value="${k}">${SHOW[k]}</option>`).join('')}</select>` : '';
+    box.innerHTML = `<style>#ministry-slides a{color:inherit}#ministry-slides :is(h1,h2){margin:0 0 .35em;line-height:1.2;font-size:1.2em}#ministry-slides h1{font-size:1.5em}#ministry-slides :is(p,ul,blockquote){margin:.45em 0}#ministry-slides blockquote{padding:0 0 0 .6em}
+      #ministry-slides [data-page]{height:100%;display:flex;gap:.8em}#ministry-slides [data-words]{flex:1;min-width:0;min-height:0;overflow:auto;overflow-wrap:break-word;display:flex;flex-direction:column}#ministry-slides [data-words]>:first-child{margin-top:auto}#ministry-slides [data-words]>:last-child{margin-bottom:auto}#ministry-slides [data-art]{flex:0 0 46%;min-height:0;display:flex}#ministry-slides svg{width:100%!important;height:100%!important;max-width:none!important}
+      #ministry-slides [data-note]{font-size:max(15px,.55em)}#ministry-slides [data-bar]{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;justify-content:center;margin:.4em;font-size:18px}#ministry-slides [data-at]{min-width:4.2em;text-align:center;white-space:nowrap}#ministry-slides [data-show]{flex:0 1 auto;min-width:0;max-width:11em}@media (max-width:480px){#ministry-slides [data-bar]{gap:.25em}#ministry-slides [data-bar] .btn{padding-inline:.5em;font-size:15px}#ministry-slides [data-at]{min-width:3em;font-size:14px}#ministry-slides [data-show]{max-width:8.6em;padding-inline:.4em .2em!important}}
+      @media (orientation:portrait){#ministry-slides [data-page]{flex-direction:column}#ministry-slides [data-art]{flex-basis:38%}}#ministry-slides [data-only] [data-art]{flex:1}</style>
+      <div data-slide style="flex:1;min-height:0;overflow:hidden;padding:.7em 5vw .2em"></div>
+      <p data-bar><button type="button" class="btn" data-go="-1">${w.back}</button><span data-at></span><button type="button" class="btn main" data-go="1">${w.next}</button>${choice}<button type="button" class="btn" data-shut>${w.close}</button><span role="status" lang="en"></span></p>`;
+    const slide = $('[data-slide]', box), pick = $('[data-show]', box), told = $('[role=status]', box);
+    let mode = 'text', pages = [], at = 0;
+
+    // ---- What fits ----
+    const page = (inner, art, size) => `<div data-page${inner ? '' : ' data-only'} style="font-size:${size}px">${art ? `<div data-art>${picture(art)}</div>` : ''}${inner ? `<div data-words>${inner}</div>` : ''}</div>`;
+    const fits = html => {
+      slide.innerHTML = html;
+      const text = $('[data-words]', slide);
+      return text.scrollHeight <= text.clientHeight + 1 && text.scrollWidth <= text.clientWidth + 1;
     };
-    const go = step => { at = Math.min(all.length - 1, Math.max(0, at + step)); show(); };
+    // The most words of a text that fit, ended after a sentence where there is one.
+    const cut = (part, test) => {
+      const all = part.text.match(/\[[^\]]*\]\S*|\S+/g), take = n => ({ ...part, text: all.slice(0, n).join(' ') });
+      let low = 1, high = all.length;
+      while (low < high) { const mid = Math.ceil((low + high) / 2); if (test(take(mid))) low = mid; else high = mid - 1; }
+      for (let n = low; n > low / 2; n--) if (/[.?!;:,]["”’)]*$/.test(all[n - 1])) { low = n; break; }
+      return [take(low), { ...part, text: all.slice(low).join(' ') }];
+    };
+    function lay(entry, drawing, note = entry.first && drawing?.note ? `<p data-note lang="${noteLang}">${rich(drawing.note)}</p>` : '') {
+      const base = parseFloat(getComputedStyle(box).fontSize), least = Math.min(base, Math.max(18, base * 0.7));
+      const whole = entry.head + html(entry.parts) + note, full = whole + (entry.answer || ''), sizes = [1, 0.92, 0.84, 0.77, 0.7].map(k => Math.max(least, base * k));
+      for (const size of sizes) if (fits(page(whole + (entry.ask || ''), drawing, size)) && (!entry.answer || fits(page(full, drawing, size)))) return [{ html: page(whole + (entry.ask || ''), drawing, size), after: entry.answer && page(full, drawing, size) }];
+      if (note) return [...lay(entry, drawing, ''), { html: page(note, null, least) }]; // the note of the picture gets a slide of its own
+      if (drawing) return lay(entry); // too many words to stand beside a picture: they get the whole slide
+      const out = [];
+      let left = [...entry.parts], now = [];
+      const good = parts => fits(page(entry.head + html(parts), null, least)), close = () => { out.push({ html: page(entry.head + html(now), null, least) }); now = []; };
+      while (left.length) {
+        if (good([...now, left[0]])) now.push(left.shift());
+        else if (now.length) close();
+        else { const [some, rest] = cut(left[0], part => good([part])); now = [some]; left = rest.text ? [rest, ...left.slice(1)] : left.slice(1); close(); }
+      }
+      if (now.length) close();
+      if (entry.answer) { // the question first; its answer takes the place of the last part of it
+        const last = out[out.length - 1], q = html(entry.parts.slice(0, 1)), after = [entry.head + q + entry.answer, entry.head + entry.answer].map(x => page(x, null, least));
+        const room = out.length === 1 ? entry.head + html(entry.parts) : '';
+        if (room && fits(page(room + entry.ask, null, least))) last.html = page(room + entry.ask, null, least);
+        else out.push({ html: page(entry.head + entry.ask, null, least) });
+        out[out.length - 1].after = after.find(fits) || after[1];
+      }
+      return out;
+    }
+    function layout() {
+      const was = pages[at], before = was ? at - pages.findIndex(p => p.entry === was.entry) : 0, shown = was?.shown;
+      if (mode === 'picture') pages = pictures.map((p, entry) => ({ html: page('', p, 20), entry }));
+      else {
+        const side = all.filter(e => e.art);
+        // Two pictures of one lesson are in Bible order: the first stands beside the first half of the lesson.
+        pages = all.flatMap((e, entry) => lay(e, mode === 'both' && (e.first ? pictures[0] : e.art && pictures[Math.floor(side.indexOf(e) * pictures.length / side.length)])).map(p => ({ ...p, entry })));
+      }
+      return { entry: was?.entry ?? 0, before, shown };
+    }
+    const show = () => {
+      const p = pages[at];
+      slide.innerHTML = p.shown && p.after ? p.after : p.html;
+      $('[data-at]', box).textContent = `${at + 1} / ${pages.length}`;
+      $('[data-go="-1"]', box).disabled = !at;
+      $('[data-go="1"]', box).disabled = at === pages.length - 1;
+    };
+    let place = 0; // where the words were, while only the picture is shown
+    const again = () => { // the screen was turned or its size changed: the same idea stays in view
+      const { entry, before, shown } = layout();
+      const from = pages.findIndex(p => p.entry === entry), to = pages.filter(p => p.entry === entry).length;
+      at = Math.max(0, from + Math.min(before, to - 1));
+      if (shown && pages[at].after) pages[at].shown = true;
+      show();
+    };
+    async function choose(next) {
+      told.textContent = '';
+      if (next !== 'text') {
+        // The picture files are asked for only now. Until they have come, and if they do not come, the words stay.
+        const got = await Promise.all(pictures.flatMap(p => p.layers).map(([file]) => { const i = new Image(); i.src = `ministry/art/${file}`; return i.decode().then(() => true, () => false); }));
+        if (!box.isConnected || pick.value !== next) return;
+        if (got.includes(false)) { pick.value = mode; told.textContent = SHOW.failed; return again(); }
+      }
+      if (mode !== 'picture') place = pages[at]?.entry ?? 0;
+      if (mode === 'picture' || next === 'picture') pages = []; // the two kinds of slides are not counted alike
+      mode = next;
+      store.set(CHOICE, mode);
+      layout();
+      at = Math.max(0, mode === 'picture' ? 0 : pages.findIndex(p => p.entry === place));
+      show();
+    }
+    const go = step => { pages[at].shown = false; at = Math.min(pages.length - 1, Math.max(0, at + step)); show(); };
     const key = e => {
+      if (e.target === pick && e.key !== 'Escape') return; // the arrows choose in the list
       const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
       if (!step && e.key !== 'Escape') return;
       e.preventDefault();
       e.stopPropagation();
       step ? go(step) : shut();
     };
-    shut = () => { box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); shut = () => {}; };
+    let wait = 0;
+    const turned = () => { clearTimeout(wait); wait = setTimeout(again, 120); };
+    shut = () => { clearTimeout(wait); box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); removeEventListener('resize', turned); shut = () => {}; };
     addEventListener('keydown', key, true);
     addEventListener('hashchange', shut);
+    addEventListener('resize', turned);
     box.onclick = e => {
       // A verse link opens the reader: the classroom view closes with the page.
       const button = e.target.closest('button');
       if (!button) return;
       if (button.dataset.go) go(+button.dataset.go);
       else if ('shut' in button.dataset) shut();
-      else if ('answer' in button.dataset) { button.parentElement.nextElementSibling.hidden = false; button.parentElement.remove(); }
+      else if ('answer' in button.dataset) { pages[at].shown = true; show(); box.focus(); }
     };
+    if (pick) pick.onchange = () => { choose(pick.value); box.focus(); };
     document.body.append(box);
-    show();
+    again();
     box.focus();
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (box.isConnected) again(); });
+    const last = pick && store.get(CHOICE, 'text');
+    if (['picture', 'both'].includes(last)) { pick.value = last; choose(last); }
   }
 
   // ---------- Printed sheets ----------

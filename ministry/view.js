@@ -61,7 +61,7 @@ const FOTChildren = (() => {
     if (age === 'resources') return resources(el, lang, here);
     const written = entry && course.ready[`${age}-${id}`], shown = written?.includes(lang) ? lang : 'en';
     const lesson = written && await load(`${age}-${id}.${shown}`);
-    const art = lesson ? await pictures(course, shown) : {};
+    const art = lesson ? await pictures(course, shown) : {}, shownHere = Object.values(art).filter(a => a.lesson === id && a.ages.includes(age));
     if (!here()) return;
     const crumbs = [['#/teach', t('teach')], [BASE, w.name], group && [`${BASE}/${age}`, group.title[lang]]].filter(Boolean).slice(0, lesson ? 3 : group ? 2 : 1);
     const nav = `<p class="hint">${crumbs.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join(' › ')}</p>`;
@@ -77,7 +77,7 @@ const FOTChildren = (() => {
         ${shown !== lang ? `<p class="hint" role="note">${w.only}</p>` : ''}${lesson.status === 'approved' ? '' : `<p class="hint" role="note"><strong>${shown === 'en' ? h.draft : h.draftLang}</strong></p>`}
         <p data-tools><a class="btn main" href="${BASE}/${age}/games/${id}">${h.lessonGames}</a> <button type="button" class="btn" data-tool="slides">${h.slides}</button> <button type="button" class="btn" data-tool="student">${h.printStudent}</button> <button type="button" class="btn" data-tool="teacher">${h.printTeacher}</button> <button type="button" class="btn" data-tool="plan">${h.plan}</button> <button type="button" class="btn" data-tool="activity">${h.sheet}</button>${h.coloring && course.coloring?.includes(id) ? ` <button type="button" class="btn" data-tool="coloring">${h.coloring}</button>` : ''} <button type="button" class="btn" data-tool="schedule">${h.schedule}</button> <button type="button" class="btn" data-taught aria-pressed="${!!progress.all().done[`${age}-${id}`]}">${progress.all().done[`${age}-${id}`] ? h.isTaught : h.taught}</button></p><p role="status" data-tool-note></p>
         <article lang="${ED_LANG[LANG_ED[shown]]}">
-        ${Object.values(art).filter(a => a.lesson === id && a.ages.includes(age)).map(a => picture(a, drawnIn(course, shown))).join('')}
+        ${shownHere.map(a => picture(a, drawnIn(course, shown))).join('')}
         ${part('objectives', list(lesson.objectives))}${part('doctrine', lesson.doctrine.map(p => `<p>${rich(p)}</p>`).join(''))}
         ${part('reading', verses(entry.reading[age]))}
         ${part('explanation', lesson.explanation.map(([k, x]) => k === 'h' ? `<h3>${rich(x)}</h3>` : k === 'view' ? `<blockquote><p><strong>${h.view}</strong></p><p>${rich(x)}</p></blockquote>` : `<p>${rich(x)}</p>`).join(''))}
@@ -101,6 +101,7 @@ const FOTChildren = (() => {
           if (typeof FOTClassroom === 'undefined') await fetchScript(`ministry/classroom.js${version()}`);
           const what = { lesson, lang: shown, words: WORDS[shown], rich, title: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
           const name = tool.dataset.tool;
+          if (name === 'slides') Object.assign(what, { pictures: shownHere, picture: p => picture({ ...p, note: '' }, drawnIn(course, shown)), noteLang: drawnIn(course, shown) });
           if (name === 'coloring') Object.assign(what, { here: () => location.hash === at }, (await load(`coloring.${shown}`))[id]);
           if (name === 'plan' || name === 'activity') {
             what.id = id;

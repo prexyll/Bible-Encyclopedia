@@ -39,8 +39,8 @@ def put(path, data):
     path.write_bytes(data)
 
 
-def patch(assets, scenes, waiting):
-    """Approve the listed assets, and the scenes made only of them. `waiting` scenes stay drafts."""
+def patch(assets, scenes):
+    """Approve the listed assets, and the scenes made only of them."""
     ok = approved()
     out = ['-- The owner\'s approval of 2026-12-29: 203 pictures and 47 backgrounds. Made by graphics-production/engine/produce.py from approvals.csv.',
            '-- Part of schema step v53, after fot_art_production.sql (the owner allowed the integration on a review branch, 2026-12-29).',
@@ -51,7 +51,7 @@ def patch(assets, scenes, waiting):
             out.append(f"UPDATE children_course SET payload=json_set(payload,'$.art.assets.\"{key}\".status','approved') WHERE id=1 AND {same};")
     for key, scene in scenes.items():
         parts = [layer['asset'] for layer in scene['layers']]
-        if key not in waiting and all(p in ok for p in parts):
+        if all(p in ok for p in parts):
             same = ' AND '.join([f"json_extract(payload,'$.art.assets.\"{p}\".status')='approved'" for p in parts] + [f"json_extract(payload,'$.art.scenes.\"{key}\".layers[0].asset')='{parts[0]}'"])
             out.append(f"UPDATE children_course SET payload=json_set(payload,'$.art.scenes.\"{key}\".status','approved') WHERE id=1 AND {same};")
     SQL.write_text('\n'.join(out) + '\n', encoding='utf-8')

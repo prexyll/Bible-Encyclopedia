@@ -48,13 +48,13 @@ def natural_side(near, ha):
     return 'palm' if ha > 50 or ha < -165 else 'back'
 
 
-def check_hand(c, x, y, ha, fore, kind, which, side, size, seen_from_behind, along=False):
+def check_hand(c, x, y, ha, fore, kind, which, side, size, seen_from_behind, along=False, laid=False):
     """HAND-RULES.md as a check: note every hand for the close-up sheet, with whatever is wrong with it."""
     left_of = (which == 'left') == (side == 'palm')
     dx, dy = way(ha, 1)
     thumb_y = -dx if left_of else dx  # picture-up is negative
     wrong = []
-    if abs(dx) > .8 and thumb_y > 0 and kind != 'flat':
+    if abs(dx) > .8 and thumb_y > 0 and kind != 'flat' and not laid:  # laid on a shoulder: the thumb is behind it, not drawn
         wrong.append('thumb underneath')
     if dy > .8 and side == 'back' and (dy if left_of else -dy) * (1 if which == 'left' else -1) > 0 and not seen_from_behind:
         wrong.append('thumb on the outside')
@@ -436,7 +436,7 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
         dx = way(ha, 1)[0]
         side = 'back' if abs(dx) < .5 or (real == 'left') == (dx < 0) else 'palm'
     along = bool(kind == 'grip' and spec.get('under') and abs(way(ha, 1)[0]) < .7)  # a pole lies across the palm, not along it
-    draw_hand = lambda: (check_hand(c, *wrist, ha, fore, kind, real, side, size, behind, along), hand(c, *wrist, ha, kind, skin, real, side, size, thumbless=behind))
+    draw_hand = lambda: (check_hand(c, *wrist, ha, fore, kind, real, side, size, behind, along, spec.get('laid')), hand(c, *wrist, ha, kind, skin, real, side, size, thumbless=behind or spec.get('laid', False)))
     if spec.get('under'):
         spec['under'](c, *wrist, spec.get('ha', fore))
     if not spec.get('sleeve_over'):

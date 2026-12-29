@@ -9,7 +9,7 @@ SCN-F07-ART,F07,"Christ Died, Was Buried and Rose Again","Three empty crosses on
 SCN-F08-..-01,F08,Saved by Grace Through Faith,approved painting,existing,approved,,,earlier layers,
 SCN-F09-ART,F09,Can I Know That I Am Saved?,A father holds his child's hand on the way home.,new,approved 2026-12-29,45,94,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-F10-..-01,F10,Salvation and Baptism,approved painting,existing,approved,,,earlier layers,
-SCN-L07-ART,F11,The Holy Ghost Lives in Believers,Young people and adults clean and fix a church room together.,shared with L07,not used: sweeping a room does not show that the Holy Ghost lives in believers,38,78,same file,"a picture of its own, if the owner wants one"
+SCN-F11-ART,F11,The Holy Ghost Lives in Believers,A mother reads the Bible with her children outside while the wind moves the leaves and the clothes on the line.,new,draft,51,106,"engine: people, scenery",owner review; Tagalog and Cebuano descriptions need a native reader
 SCN-F12-..-01,F12,How Jesus Taught Us to Pray,approved painting,existing,approved,,,earlier layers,
 SCN-F13-ART,F13,My Church,A church family sings and listens to the Bible together.,new,approved 2026-12-29,57,117,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-F14-ART,F14,The Lord’s Supper,Unleavened bread and a cup on a table beside an open Bible.,new,approved 2026-12-29,72,158,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
@@ -117,7 +117,7 @@ SCN-R08-ART,R08,Trusting God in Suffering,A friend sits quietly beside someone w
 SCN-R09-ART,R09,Social Media and Screens,A youth puts the phone face down and opens the Bible.,new,approved 2026-12-29,75,166,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-R10-ART,R10,"Relationships: Friendship, Dating and Marriage",A husband and wife walk with their grandchildren.,new,approved 2026-12-29,52,109,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-R11-ART,R11,Temptation,A youth stops where the road divides and chooses the good way.,new,approved 2026-12-29,36,75,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
-SCN-R11-ART,R12,Addiction: What Rules Me?,A youth stops where the road divides and chooses the good way.,shared with R11,not used: the two roads could say that leaving an addiction is only a choice,36,75,same file,"a picture of its own, if the owner wants one"
+SCN-R12-ART,R12,Addiction: What Rules Me?,"A young man tells the truth and asks for help. An adult he trusts and a counsellor listen, with an open Bible on the table.",new,draft,90,193,"engine: people, scenery",owner review; Tagalog and Cebuano descriptions need a native reader
 SCN-R13-ART,R13,Peer Pressure,Young Daniel politely refuses the king's food and asks for vegetables and water.,new,approved 2026-12-29,44,90,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-R14-ART,R14,Discouragement,Tired Elijah rests under a juniper tree with bread and water beside him.,new,approved 2026-12-29,89,198,"engine: people, scenery",Tagalog and Cebuano descriptions need a native reader
 SCN-R15-..-01,R15,Rightly Dividing the Word of Truth,painted study with Mara (batch 03),existing,draft,,,earlier layers,owner review
@@ -272,7 +272,7 @@ OBJ-LIGHT-MORNING,,Light layer over a background,Early light,new,draft,<1.5,same
 OBJ-LIGHT-SUNSET,,Light layer over a background,Evening sun,new,draft,<1.5,same file,gradients only,owner review
 OBJ-LIGHT-NIGHT,,Light layer over a background,Night with moon and stars,new,draft,<1.5,same file,gradients only,owner review
 OBJ-LIGHT-RAIN,,Light layer over a background,Rain under a dark sky,new,draft,<1.5,same file,gradients only,owner review
-OBJ-LIGHT-LAMPLIGHT,,Light layer over a background,Lamplight in a room,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT,,Light layer over a background,Warm lamplight in a room late in the day,new,draft,<1.5,same file,gradients only,owner review
 (see right),ACT-001,Trivia,"picture cards for picture questions, ages 3–6",reuse,,,,,
 (see right),ACT-002,True or False,none: the game is about words,not needed,,,,,
 (see right),ACT-003,Who Am I? (character identification),19 portraits (CHR-…),reuse,,,,,

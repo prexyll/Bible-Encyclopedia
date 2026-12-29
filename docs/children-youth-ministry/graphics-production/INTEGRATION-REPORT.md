@@ -1,7 +1,7 @@
 # Integration report: ministry pictures in the app
 
 2026-12-29, branch `claude/ministry-artwork-integration`, version 248 of the app, schema v53. **For review only. Not merged, not
-published.** Screens: `integration-review/screens.jpg`.
+published.** Later work: [FINAL-IMPROVEMENTS.md](FINAL-IMPROVEMENTS.md) (version 249). Screens: `integration-review/screens.jpg`.
 
 ## What the app does now
 | Part | Result |

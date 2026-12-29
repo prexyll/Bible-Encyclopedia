@@ -3,7 +3,7 @@
 Status (2026-12-29): **the 203 pictures and 47 backgrounds are approved by the owner. Not in the app, merged or published.**
 
 `approvals.csv` ties the approval to the exact files; `engine/approval.py` stops the drawing program when an approved file
-would change. Still drafts: the 5 light layers, and two pictures in a second lesson where they do not fit (F11, R12).
+would change. Still drafts: the 5 light layers and the new pictures for F11 and R12.
 `sheets/all-faces-and-hair.jpg` shows the approved faces and hair.
 
 | Batch | Contents | Contact sheet |
@@ -19,6 +19,7 @@ would change. Still drafts: the 5 light layers, and two pictures in a second les
 - `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
 - [BACKGROUNDS.md](BACKGROUNDS.md): the background library, its size limits and measurements.
 - [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md): what the app now shows on the review branch, with tests and screens.
+- [FINAL-IMPROVEMENTS.md](FINAL-IMPROVEMENTS.md): F11, R12, the light layers, pictures in "Show to the class", and the sizes.
 - [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the plan the owner approved for it.
 - `corrections/`: T26, J13 and T28 drawn again; they wait for the owner (`engine/corrections.py`).
 - [CHECKLIST.md](CHECKLIST.md) (and `checklist.csv`): every lesson, activity and picture with its status and size.

@@ -27,7 +27,7 @@ export const AREAS = {
   children: {
     about: 'Children and Youth Ministry',
     files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/fot_children/, /^tools\/fot_art/],
-    tests: ['children-browser', 'children-more-browser', 'children-pack-browser', 'ministry-pictures-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
+    tests: ['children-browser', 'children-more-browser', 'children-pack-browser', 'ministry-pictures-browser', 'ministry-slides-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
   },
   print: {
     about: 'Print Studio and Gospel tracts',

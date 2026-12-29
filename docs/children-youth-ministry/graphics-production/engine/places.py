@@ -1034,7 +1034,7 @@ def light(kind):
     elif kind == 'NIGHT':
         defs, body = grad('a', ((0, '#0f1a38', .84), (.45, '#223358', .7), (1, '#141f3a', .74))) + sun('b', 770, 110, 420, '#cdd9f2', .3), rect('a') + rect('b')
         defs += '<circle id="s" r="1.3" fill="#fdf3d0"/>'
-        body += ''.join(f'<use href="#s" x="{(i * 173 + 41) % 950}" y="{(i * i * 37 + 19) % 170 + 8}"/>' for i in range(34)) + '<circle cx="770" cy="84" r="24" fill="#fdf6dc"/>'
+        body += ''.join(f'<use href="#s" x="{(i * 173 + 41) % 950}" y="{(i * i * 37 + 19) % 92 + 8}"/>' for i in range(34)) + '<circle cx="770" cy="84" r="24" fill="#fdf6dc"/>'
     elif kind == 'RAIN':
         defs = grad('a', ((0, '#4d5a68', .66), (.5, '#6b7884', .44), (1, '#46525c', .4))) + '<pattern id="r" width="96" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path d="M12 0v26M44 34v30M76 10v24M28 78v28M62 88v24M90 62v22" stroke="#e6eef0" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></pattern>'
         body = rect('a') + rect('r')
@@ -1043,11 +1043,14 @@ def light(kind):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640"><defs>{defs}</defs>{body}</svg>\n'
 
 
-LIGHTS = {'MORNING': 'Early light', 'SUNSET': 'Evening sun', 'NIGHT': 'Night with moon and stars', 'RAIN': 'Rain under a dark sky', 'LAMPLIGHT': 'Lamplight in a room'}
+LIGHTS = {'MORNING': 'Early light', 'SUNSET': 'Evening sun', 'NIGHT': 'Night with moon and stars', 'RAIN': 'Rain under a dark sky', 'LAMPLIGHT': 'Warm lamplight in a room late in the day'}
 INSIDE = 'BETHLEHEM-STABLE HOUSE SYNAGOGUE PALACE PRISON CARPENTER-SHOP SUNDAY-SCHOOL CLASSROOM CHURCH-INTERIOR BIBLE-STUDY-ROOM FAMILY-ROOM HOME-DINING'.split()
 DARK = [n for n in PLACES if n.endswith(('-NIGHT', '-EVENING'))] + ['CAVE', 'LION-DEN']
 
 
+NOT_TOGETHER = {('FISHING-BOAT', 'NIGHT'), ('DESERT-DUNES', 'RAIN')}  # the moon would lie on the sail; a sun is painted in the sky
+
+
 def lights_of(name):
     """The light layers that suit a place: the open sky ones outside, lamplight inside, none on a place already dark."""
-    return () if name in DARK else ('LAMPLIGHT',) if name in INSIDE else ('MORNING', 'SUNSET', 'NIGHT', 'RAIN')
+    return () if name in DARK else ('LAMPLIGHT',) if name in INSIDE else tuple(k for k in ('MORNING', 'SUNSET', 'NIGHT', 'RAIN') if (name, k) not in NOT_TOGETHER)

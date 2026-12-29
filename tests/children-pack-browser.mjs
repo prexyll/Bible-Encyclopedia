@@ -80,6 +80,13 @@ try {
   // Without the pictures saved, the lesson is whole and nothing broken stays on the page.
   await page.evaluate(() => { location.hash = '#/teach/children/LE/F08'; });
   await page.waitForFunction(() => location.hash.endsWith('LE/F08') && document.querySelector('#view [data-quiz]') && !document.querySelector('#view svg[data-picture]'));
+  // Show to the class, offline: without the pictures the text is shown and the teacher is told; with them, picture and text.
+  const show = async () => { await page.locator('#view [data-tool="slides"]').click(); await page.locator('#ministry-slides').waitFor(); };
+  const list = page.locator('#ministry-slides [data-show]');
+  await show();
+  if (await list.count()) { await list.selectOption('both'); await page.waitForFunction(() => document.querySelector('#ministry-slides [role=status]').textContent.includes('could not be loaded')); }
+  assert.ok((await page.locator('#ministry-slides [data-words]').innerText()).trim() && !await page.locator('#ministry-slides svg').count());
+  await page.keyboard.press('Escape');
   // Without the picture cards saved, ages 3–6 play with words.
   const match = async () => { await page.evaluate(() => { location.hash = '#/teach/children/LE/games'; }); await page.locator('#ministry-games [data-game="match"]').click(); await page.locator('#ministry-games [data-round]').waitFor(); };
   await match();
@@ -94,6 +101,9 @@ try {
   await page.goto(home + '#/teach/children/LE/F08');
   await page.locator('#view svg[data-picture] image').waitFor({state: 'attached'});
   assert.equal(await page.locator('#view svg[data-picture]').getAttribute('aria-label'), 'A gift');
+  await show(); await page.locator('#ministry-slides [data-show]').selectOption('both'); await page.locator('#ministry-slides svg[data-picture]').waitFor();
+  await page.locator('#ministry-slides [data-show]').selectOption('picture'); await page.locator('#ministry-slides [data-only] svg').waitFor(); await page.keyboard.press('Escape');
+  console.log('PASS show to the class offline, without and with saved pictures');
   await match();
   await page.waitForFunction(() => { const i = [...document.querySelectorAll('#ministry-games [data-card] img')]; return i.length === 3 && i.every(x => x.complete && x.naturalWidth); });
   assert.ok(!(await cached(page)).some(f => f.includes('coloring')), 'coloring sheets are not part of the pictures');

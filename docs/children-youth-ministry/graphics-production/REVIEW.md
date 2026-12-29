@@ -45,8 +45,8 @@ corrections; they are drawn (`corrections/before-after.jpg`) and wait for the ow
 | T28 | God spoke with Solomon in a dream at Gibeon (1 Kings 3:5) | Solomon awake, kneeling in a palace |
 
 **Pictures used in a second lesson.** Used, because the picture shows what the lesson reads or teaches: F02 (J05), F05 (F07), L08,
-R16 (F15), L10 (J28), R17 (R11), R20 (F13). Not used: F11 (serving at church does not show the Holy Ghost living in believers) and
-R12 (two roads could say that leaving an addiction is only a choice). Those two lessons have no picture.
+R16 (F15), L10 (J28), R17 (R11), R20 (F13). F11 and R12 have pictures of their own now, drawn after the owner asked for them; they are
+drafts until approved (FINAL-IMPROVEMENTS.md).
 
 ## Checked
 - **Hands:** the close-up sheets `sheets/*-hands-*.jpg` show every hand.

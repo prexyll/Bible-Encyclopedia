@@ -47,9 +47,7 @@ for _n in corrections.accepted():  # a corrected picture, once the owner has app
     SCENES[_n] = dict(SCENES[_n], draw=corrections.REPLACES[_n], **(dict(alt=dict(zip(('en', 'tl', 'ceb'), _alt))) if _alt else {}))
 
 # lesson -> pictures it shares with another lesson; no second drawing of the same event
-SHARED = {'F02': 'J05', 'F05': 'F07', 'F11': 'L07', 'L08': 'F15', 'L10': 'J28', 'R12': 'R11', 'R16': 'F15', 'R17': 'R11', 'R20': 'F13'}
-# The owner (2026-12-29): reuse a picture only where it fits the lesson. These two do not (REVIEW.md) and stay drafts.
-NOT_FITTING = {'F11': 'sweeping a room does not show that the Holy Ghost lives in believers', 'R12': 'the two roads could say that leaving an addiction is only a choice'}
+SHARED = {'F02': 'J05', 'F05': 'F07', 'L08': 'F15', 'L10': 'J28', 'R16': 'F15', 'R17': 'R11', 'R20': 'F13'}
 KEPT = {'F01': 'painted study with Mara (batch 03)', 'F08': 'approved painting', 'F10': 'approved painting', 'F12': 'approved painting', 'L01': 'approved F08 painting',
         'J32': 'approved F10 painting', 'T12': 'painted Moses and the bush (batch 07)', 'J09': 'approved v5 woman in the batch 09 scene', 'R15': 'painted study with Mara (batch 03)'}
 TEXT_ONLY = {'R02': 'Purity: a sensitive subject; the lesson is clear without a picture'}
@@ -230,7 +228,7 @@ def lists(assets, scenes):
                 rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], 'new', status(f'SCN-{n}-ART'), kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'engine: people, scenery', todo(f'SCN-{n}-ART', native)])
         if i in SHARED:
             n = SHARED[i]
-            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'not used: ' + NOT_FITTING[i] if i in NOT_FITTING else 'approved for this lesson too', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', 'a picture of its own, if the owner wants one' if i in NOT_FITTING else native])
+            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'approved for this lesson too', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', native])
     for n in portraits.PORTRAITS:
         rows.append([f'CHR-{n}', 'ACT-003', 'Who Am I?', portraits.PORTRAITS[n][2], 'new', status(f'CHR-{n}'), kb(f'CHR-{n}'), pkb(f'CHR-{n}'), 'engine: people; transparent', todo(f'CHR-{n}', native)])
     for n, k in cards.CARDS.items():
@@ -271,5 +269,5 @@ if __name__ == '__main__':
     if not only or 'L' in only:
         records = registry()
         patch(*records)
-        approval.patch(*records, {f'SCN-{lesson}-{age}-01' for lesson in NOT_FITTING for age in AGES})
+        approval.patch(*records)
         lists(*records)

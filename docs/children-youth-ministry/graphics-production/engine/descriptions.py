@@ -26,9 +26,9 @@ LEAD = {
                'Mula sa Biblia: {ref}. Likhang-isip ang mukha, damit at mga kulay.',
                'Gikan sa Biblia: {ref}. Hinanduraw ang nawong, sinina ug mga kolor.'),
 }
-KIND = {**dict.fromkeys('J10 J11 J14 J15 J16'.split(), 'story'), **dict.fromkeys('F06 F14 L02 L05 L09 T39 T41'.split(), 'words'),
+KIND = {**dict.fromkeys('J10 J11 J14 J15 J16'.split(), 'story'), **dict.fromkeys('F06 F11 F14 L02 L05 L09 T39 T41'.split(), 'words'),
         **dict.fromkeys('L11 L12 L13'.split(), 'coming'),
-        **dict.fromkeys('F03 F04 F09 F13 F15 L03 L04 L06 L07 R01 R03 R04 R05 R06 R07 R08 R09 R10 R11 R18 R19'.split(), 'today')}
+        **dict.fromkeys('F03 F04 F09 F13 F15 L03 L04 L06 L07 R01 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R18 R19'.split(), 'today')}
 SAY = {
     'animals': ('The animals shown are examples.', 'Mga halimbawa lamang ang mga hayop na nakaguhit.', 'Mga panig-ingnan lamang ang mga mananap nga gidrowing.'),
     'modest': ('The bushes are drawn for modesty.', 'Iginuhit ang mga halaman para sa kahinhinan.', 'Gidrowing ang mga tanom alang sa kaligdong.'),
@@ -118,6 +118,9 @@ SAY = {
     'skins': ('God clothed Adam with a coat of skins [Genesis 3:21]. The plain clothing is a simple drawing, and the bird is imagined.',
               'Dinamitan ng Dios si Adan ng balat [Genesis 3:21]. Payak ang guhit ng damit, at likhang-isip ang ibon.',
               'Gisul-oban sa Dios si Adan og panit [Genesis 3:21]. Yano ang drowing sa sinina, ug hinanduraw ang langgam.'),
+    'wind': ('The Holy Ghost cannot be seen [John 14:17], so He is not drawn. Jesus spoke of the wind to teach about the Spirit [John 3:8].',
+             'Hindi nakikita ang Espiritu Santo [John 14:17], kaya hindi Siya iginuhit. Binanggit ni Jesus ang hangin upang magturo tungkol sa Espiritu [John 3:8].',
+             'Dili makita ang Espiritu Santo [John 14:17], busa wala Siya gidrowing. Gihisgotan ni Jesus ang hangin aron magtudlo bahin sa Espiritu [John 3:8].'),
     'made-of': ('The Bible does not say what the manger was made of.', 'Hindi sinasabi ng Biblia kung saan yari ang sabsaban.', 'Wala isulti sa Biblia kon unsa ang gigamit paghimo sa pasungan.'),
 }
 MORE = {k: v.split() for k, v in dict(
@@ -126,7 +129,7 @@ MORE = {k: v.split() for k, v in dict(
     T22='three-hundred', T24='samuel', T25='saul-knelt', T26='brass', T27='crown', T28='dream', T30='ravens', T31='carmel few', T32='bystander', T33='gate few', T33B='fish',
     T34='few', T35='den', T36='bystander', T37='few', T38='friends', T40='desk', J01='manger', J02='wise-men', J03='number', J08='room', J12='disciples', J13='grass few',
     J17='number', J18='stone', J20='colt', J21='disciples', J22='disciples table', J23='three-disciples', J24='hill', J25='one-angel stone', J26='others', J27='eleven',
-    J28='disciples two-in-white', J29='few', J30='number', J34='children', J35='shore', F07='hill stone').items()}
+    J28='disciples two-in-white', J29='few', J30='number', J34='children', J35='shore', F07='hill stone', F11='wind').items()}
 PEOPLE = {  # the passage, and what is imagined besides the face and the clothes
     'ADAM': ('Genesis 2:19-20', 'skins'), 'NOAH': ('Genesis 6:13-22', 'holds'), 'DAVID': ('1 Samuel 16:16-23', ''), 'DANIEL': ('Daniel 6:10', ''), 'JONAH': ('Jonah 1:1-17', ''),
     'MARY': ('Luke 2:7', ''), 'ABRAHAM': ('Genesis 12:1-5', 'holds'), 'JOSEPH': ('Genesis 41:41-43', ''), 'SAMUEL': ('1 Samuel 3:1-10', 'holds'), 'ESTHER': ('Esther 2:17', ''),

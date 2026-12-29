@@ -6,12 +6,12 @@
 | | Before | New library |
 | --- | --- | --- |
 | Places | 10 (20 files) | **47** (46 different places; the Bethlehem stable also at night) |
-| Size | 1,327,822 bytes | **1,526,670 bytes** with the light layers |
+| Size | 1,327,822 bytes | **1,526,654 bytes** with the light layers |
 | Average for a place | 132,782 bytes | **32,393 bytes** (15 to 61 KB) |
-| Light layers | none | 5 (morning, sunset, night, rain, lamplight), 4,188 bytes together |
-| More views from the light layers | none | **128**, with no new picture file |
+| Light layers | none | 5 (morning, sunset, night, rain, lamplight), 4,172 bytes together |
+| More views from the light layers | none | **126**, with no new picture file |
 
-The 128 are the same places in another light, not 128 new drawings.
+The 126 are the same places in another light, not 128 new drawings.
 
 ## Size limits (kept by `backgrounds.py` and `tests/test_fot_art_production.py`)
 - One place: at most 65,000 bytes. All places and light layers: at most 2,000,000 bytes.
