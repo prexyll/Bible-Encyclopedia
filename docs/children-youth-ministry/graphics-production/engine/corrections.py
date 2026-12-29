@@ -24,12 +24,13 @@ from scenery import *
 from scenes_t import P
 
 BRASS = '#cf973a'
+BUILD, TALL, AT = 1.36, 1.03, (1110, 994)  # six cubits and a span (1 Samuel 17:4), about 2.9 metres; David is drawn about 1.65
 GRASS_GREEN = ('#7f9c48', '#4f6d2f', '#a9bd6c')
 
 
 def mail(c, up):
     """Goliath's coat of mail, greaves and belt, over the soldier's tunic (1 Samuel 17:5-6)."""
-    metal, w = tones(BRASS), 1.25
+    metal, w = tones(BRASS), BUILD
     for top, bottom in (((-42, -212), (-20, -52)), ((30, -212), (62, -48))):  # greaves of brass upon his legs
         mid = ((top[0] + bottom[0]) / 2 - 5, (top[1] + bottom[1]) / 2)
         c.shape(c.ribbon([top, mid, bottom], [66, 60, 44]), metal, depth=(-9, -4), blur=5, outline=3)
@@ -37,7 +38,7 @@ def mail(c, up):
         for y in (.24, .8):
             x, yy = top[0] + (bottom[0] - top[0]) * y, top[1] + (bottom[1] - top[1]) * y
             c.line([(x - 27, yy), (x, yy + 6), (x + 27, yy)], [3, 4, 3], metal[1], .9)
-    coat = c.smooth([(-54 * w, -716), (0, -706), (34 * w, -712), (42 * w, -684), (60 * w, -640), (71 * w, -540), (84 * w, -420), (92 * w, -318, 'c'), (40 * w, -304), (0, -312),
+    coat = c.smooth([(-54 * w, -716), (0, -706), (26 * w, -712), (33 * w, -684), (52 * w, -634), (71 * w, -540), (84 * w, -420), (92 * w, -318, 'c'), (40 * w, -304), (0, -312),
                      (-40 * w, -304), (-88 * w, -318, 'c'), (-78 * w, -420), (-65 * w, -540), (-74 * w, -640)])
 
     def scales():
@@ -59,20 +60,25 @@ def mail(c, up):
     c.shape(c.smooth([(-24, -522), (18, -522), (20, -470), (-24, -470)]), metal, depth=(-4, -4), blur=3, outline=2.6)
 
 
+def long_spear(c):
+    c.shape(c.ribbon([(0, -300), (0, 0), (0, 520)], [15, 16, 14]), tones('#7a4a2a'), depth=(-3, -2), blur=2, outline=2.6)
+    c.shape(c.smooth([(0, -392, 'c'), (18, -334), (9, -292, 'c'), (-9, -292, 'c'), (-18, -334)]), tones('#9a9a96'), depth=(-5, -3), blur=3, outline=2.6)
+
+
 def t26(c):
     painted(c, 'horeb', True)
     for i in range(9):
         P(c, 'soldier', 760 + i * 84, 610 + (i % 2) * 14, .22, near=REST, far=dict(up=20, fore=80, hand='grip', under=held(spear)))
-    with c.push(1120, 975, .88):  # a target of brass between his shoulders
+    with c.push(*AT, TALL):  # a target of brass between his shoulders
         disc = tones(mix(BRASS, '#6d4a2e', .18))
         c.shape(c.smooth([(96 + 118 * x, -640 + 132 * y) for x, y in ((0, -1), (.71, -.71), (1, 0), (.71, .71), (0, 1), (-.71, .71), (-1, 0), (-.71, -.71))]), disc, depth=(-12, -8), outline=3.4)
         c.line([(152, -742), (190, -690), (198, -630), (182, -574), (150, -538)], [2, 4, 4, 4, 2], disc[1], .8)
-    g = dict(CAST['soldier'], beard='mid', hair='black', build=1.25, robe='#7a3b34', armour=None, gearcolor=BRASS, knot=False, extra=mail)
-    P(c, g, 1120, 975, .88, mood='stern', near=dict(up=-14, fore=20, hand='fist'), far=dict(up=10, fore=84, hand='grip', under=held(spear)))
+    g = dict(CAST['soldier'], beard='mid', hair='black', build=BUILD, robe='#7a3b34', armour=None, gearcolor=BRASS, knot=False, extra=mail)
+    P(c, g, *AT, TALL, mood='stern', look=(-.5, .8), near=dict(up=-14, fore=20, hand='fist'), far=dict(up=10, fore=84, hand='grip', under=held(long_spear)))
 
     def sling(c):
         c.line([(0, 0), (-30, 60), (-34, 130)], [6, 6, 6], '#5e3a1c'); c.line([(4, 0), (6, 66), (-20, 132)], [6, 6, 6], '#5e3a1c'); c.blob(-28, 136, 17, 12, '#8a5c34', 1, 0); c.blob(-28, 131, 10, 9, '#d9cdb8', 1, 0)
-    P(c, 'david', 400, 970, .74, flip=True, mood='calm', look=(-.2, -.8), near=REST, far=dict(up=40, fore=78, hand='grip', under=held(sling)))
+    P(c, 'david', 360, 975, .58, flip=True, mood='calm', look=(-.2, -1), tilt=6, near=REST, far=dict(up=40, fore=78, hand='grip', under=held(sling)))
     for x, y in ((180, 980), (222, 990), (264, 978), (206, 1002), (250, 1006)):
         c.shape(c.smooth([(x - 15, y), (x, y - 11), (x + 15, y), (x, y + 10)]), tones('#b3a898'), depth=(-3, -3), blur=3, outline=2.2)
 
@@ -126,9 +132,9 @@ def t28(c):
 
 REPLACES = {'T26': t26, 'J13': j13, 'T28': t28}
 WORDS = {  # the new line of the note, and the new description: used only after the owner's approval
-    'T26': ('brass', ('Goliath had an helmet of brass, a coat of mail, greaves of brass and a target of brass [1 Samuel 17:5-6]. Their shapes are imagined.',
-                      'Si Goliath ay may helmet na tanso, baluti, mga pananggalang na tanso sa binti at isang tansong nasa pagitan ng mga balikat [1 Samuel 17:5-6]. Likhang-isip ang mga hugis.',
-                      'Si Goliat may helmet nga tumbaga, kutamaya, mga panalipod nga tumbaga sa bitiis ug usa ka tumbaga taliwala sa iyang mga abaga [1 Samuel 17:5-6]. Hinanduraw ang mga porma.'),
+    'T26': ('brass', ('Goliath’s height was six cubits and a span [1 Samuel 17:4]. He had an helmet, greaves and a target of brass, and a coat of mail [1 Samuel 17:5-6]. Their shapes are imagined.',
+                      'Anim na siko at isang dangkal ang taas ni Goliath [1 Samuel 17:4]. Siya ay may helmet na tanso, baluti, mga pananggalang na tanso sa binti at isang tansong nasa pagitan ng mga balikat [1 Samuel 17:5-6]. Likhang-isip ang mga hugis.',
+                      'Unom ka maniko ug usa ka dangaw ang gitas-on ni Goliat [1 Samuel 17:4]. Siya may helmet nga tumbaga, kutamaya, mga panalipod nga tumbaga sa bitiis ug usa ka tumbaga taliwala sa iyang mga abaga [1 Samuel 17:5-6]. Hinanduraw ang mga porma.'),
             ('Young David stands with a sling before the giant Goliath, who wears brass armour.', 'Nakatayo ang batang si David na may tirador sa harap ng higanteng si Goliath na nakasuot ng baluting tanso.',
              'Nagtindog ang batan-ong si David nga may lambuyog atubangan sa higante nga si Goliat nga nagsul-ob og hinagiban nga tumbaga.')),
     'J13': ('grass', ('There was much grass in the place [John 6:10].', 'Madamo ang lugar na iyon [John 6:10].', 'Daghan ang balili niadtong dapita [John 6:10].'), None),
