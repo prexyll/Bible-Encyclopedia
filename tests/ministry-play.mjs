@@ -65,7 +65,7 @@ export const finish = (p, right = true) => p.evaluate(async right => {
   else if (kind === 'secret') { $('[data-letter]').click(); $('[data-flip]').click(); $(`[data-said="${+right}"]`).click(); }
   else if (kind === 'spot') { const words = $$('[data-word]').map(b => b.textContent), m = pool.find(m => m.words && m.words.map((x, i) => i === m.at ? m.wrong : x).join(' ') === words.join(' ')); $$('[data-word]')[right ? m.at : (m.at + 1) % m.words.length].click(); }
   else if (kind === 'drill') { $('[data-go]').click(); $('[data-check]').click(); $(right ? '[data-team="0"]' : '[data-team="-1"]').click(); }
-  else if (kind === 'reveal') { $('[data-look]')?.click(); $('[data-start]')?.click(); $(`[data-said="${+right}"]`).click(); }
+  else if (kind === 'reveal') { if ($('[data-look]')) { $('[data-look]').click(); $('[data-start]').click(); } $(`[data-said="${+right}"]`).click(); }
   else if (kind === 'search') {
     const n = Math.sqrt($$('[data-at]').length), at = (y, x) => $(`[data-at="${y},${x}"]`), words = $$('[data-words] li').map(x => x.textContent);
     for (const word of words) for (let k = 0, done = false; k < 2 * n * n && !done; k++) { const down = k >= n * n, y = Math.floor((k % (n * n)) / n), x = k % n, cells = [...word].map((_, i) => down ? at(y + i, x) : at(y, x + i)); if (cells.every(Boolean) && cells.map(b => b.textContent).join('') === word) { cells[0].click(); cells.at(-1).click(); done = true; } }

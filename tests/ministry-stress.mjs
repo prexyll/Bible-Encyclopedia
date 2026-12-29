@@ -24,7 +24,8 @@ const drawn = [...new Set(Object.values(read(['art.en.js', 'art.js'].find(f => f
 const IN_LESSON = () => 'teach/children/' + (random(3) ? pick(lessons) : pick(drawn)), IN_GAMES = () => `teach/children/${pick(['LE', 'BA', 'RT'])}/games${random(3) ? '' : '/' + pick(lessons).split('/')[1]}`;
 const ACTIONS = {
   'start an activity': {home: IN_GAMES, act: n => {
-    document.querySelector('#game-stage [data-act=exit]')?.click(); document.querySelector('#game-stage .gs-over [data-act=leave]')?.click(); // a game is open: back to the list first
+    for (const s of ['[data-act=exit]', '.gs-over [data-act=leave]']) { const b = document.querySelector('#game-stage ' + s); if (b) b.click(); } // a game is open: back to the list first
+    if (document.querySelector('#game-stage')) return false;
     const list = [...document.querySelectorAll('#view [data-game]')], one = s => document.querySelector('#game-stage ' + s);
     if (!list.length) return false;
     list[n % list.length].click();
@@ -37,12 +38,12 @@ const ACTIONS = {
   }},
   'play': {home: IN_GAMES, act: n => {
     let did = 0;
-    if (!document.querySelector('#game-stage')) document.querySelector('#view [data-game]')?.click(); // no game yet
+    if (!document.querySelector('#game-stage')) { const b = document.querySelector('#view [data-game]'); if (!b) return false; b.click(); } // no game yet
     for (let i = 0; i < 12; i++) {
       const list = [...document.querySelectorAll('#game-stage :is(.gs-play, .gs-over:not([hidden])) button')].filter(b => !b.disabled);
       if (!list.length) break;
       list[(n + i * 7) % list.length].click(); did++;
-      if (n % 9 === i) document.querySelector('#game-stage [data-act=pause]')?.click();
+      if (n % 9 === i) { const b = document.querySelector('#game-stage [data-act=pause]'); if (b) b.click(); } // the click before may have left the game
     }
     return did > 0;
   }},

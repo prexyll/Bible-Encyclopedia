@@ -22,7 +22,7 @@ const play = async ({lang, repeats}) => {
     one('.gs-play [data-act=start]').click();
     await wait('[data-score]', kind);
   };
-  const leave = () => { one('[data-act=exit]').click(); one('.gs-over [data-act=leave]')?.click(); if (one('.gs-play')) faults.push('the game does not close'); };
+  const leave = () => { one('[data-act=exit]').click(); const sure = one('.gs-over [data-act=leave]'); if (sure) sure.click(); if (one('.gs-play')) faults.push('the game does not close'); };
   const said = card => card.querySelector('.gs-frame')?.textContent || '';
   const kinds = [...document.querySelectorAll('#view [data-game]')].map(b => b.dataset.game);
   let rounds = 0, answers = 0, read = 0;
@@ -108,7 +108,7 @@ const play = async ({lang, repeats}) => {
       await open(kind, 1, 3);
       while (!one('.gs-end')) {
         const card = one('.gs-play');
-        const cell = [...card.querySelectorAll('button[data-cell]')].find(x => !x.disabled && x.dataset.cell.startsWith('1,')); if (!cell && kind === 'quizshow') break; cell?.click();
+        const cell = [...card.querySelectorAll('button[data-cell]')].find(x => !x.disabled && x.dataset.cell.startsWith('1,')); if (!cell && kind === 'quizshow') break; if (cell) cell.click(); // the other games have no board
         const choices = [...card.querySelectorAll('[data-pick]')], refs = choices.map(b => refList(words(b))[0]);
         const verse = card.querySelector('.gs-frame')?.textContent || '';
         if (choices.length && refs.every(Boolean)) {
