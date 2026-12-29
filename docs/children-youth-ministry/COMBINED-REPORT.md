@@ -8,7 +8,7 @@ Branch `claude/ministry-final-integration`, **for testing only**. Not merged, no
 | Pictures | `claude/ministry-artwork-integration`, `968e1c51` |
 | Joined | `f76fe2c8`, by the agreed procedure ([INTEGRATION-PROCEDURE.md](INTEGRATION-PROCEDURE.md)), without a conflict left |
 | First version, v250 | `7f22f36e`, accepted by the owner on 2026-12-29 |
-| This version, v251 | The tests are running; results follow |
+| This version, v251 | `7284d274`: **full regression 71 of 71 passed**, 30 min 38 s; database update v47 to v53 rehearsed again, READY, 0 of 469 files differ; public package 583 files, nothing of the ministry; 208 pictures, 318 places in lessons, 125 views of the light layers |
 
 ## New in v251: the last approved pictures
 The owner approved the final gallery of 14 images on 2026-12-29, as they are. No artwork waits any more.
@@ -36,7 +36,7 @@ The owner approved the final gallery of 14 images on 2026-12-29, as they are. No
 **The word puzzle on the student sheet was cut in two** when it came at the end of a page: six rows on one page, six on the next. It is
 now kept whole, and so are the crossword and the class record. New test: `tests/ministry-print-browser.mjs`.
 
-## Tests on the combined version
+## Tests of v250
 All on `7f22f36e`, the corrected version.
 
 | Test | Result |
