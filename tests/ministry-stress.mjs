@@ -24,7 +24,9 @@ const IN_LESSON = () => 'teach/children/' + (random(3) ? pick(lessons) : pick(dr
 const ACTIONS = {
   'start an activity': {home: IN_GAMES, act: n => {
     const box = document.querySelector('#ministry-games'), list = box ? [...box.querySelectorAll('[data-game]')] : [];
-    if (!list.length) { box?.querySelector('[data-menu]')?.click(); return false; }
+    const menu = box ? box.querySelector('[data-menu]') : null;
+    if (!list.length && menu) menu.click(); // a round is open: back to the list first
+    if (!list.length) return false;
     box.querySelector(`input[name=teams][value="${n % 2 + 1}"]`).checked = true;
     box.querySelector('[name=level]').value = n % 3 + 1;
     if (n % 5 === 0) box.querySelector('[name=seconds]').selectedIndex = 1;
@@ -33,7 +35,8 @@ const ACTIONS = {
   }},
   'play': {home: IN_GAMES, act: n => {
     let did = 0;
-    if (!document.querySelector('#ministry-games [data-card]')) document.querySelector('#ministry-games [data-game]')?.click();
+    const first = document.querySelector('#ministry-games [data-game]');
+    if (first) first.click(); // no round yet
     for (let i = 0; i < 12; i++) {
       const list = [...document.querySelectorAll('#ministry-games :is([data-card] button, [data-next], [data-again])')].filter(b => !b.disabled);
       if (!list.length) break;
@@ -44,7 +47,7 @@ const ACTIONS = {
   'class slides': {home: IN_LESSON, act: n => {
     if (!document.querySelector('#ministry-slides')) { const b = document.querySelector('#view [data-tool="slides"]'); if (!b) return false; b.click(); return true; }
     const key = k => dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true, cancelable: true}));
-    for (let i = 0; i < n % 25; i++) { key(i % 6 === 5 ? 'ArrowLeft' : 'ArrowRight'); document.querySelector('#ministry-slides [data-answer]')?.click(); }
+    for (let i = 0; i < n % 25; i++) { key(i % 6 === 5 ? 'ArrowLeft' : 'ArrowRight'); const a = document.querySelector('#ministry-slides [data-answer]'); if (a) a.click(); }
     const show = document.querySelector('#ministry-slides [data-show]'); // words, picture or both
     if (show) { show.selectedIndex = n % 3; show.dispatchEvent(new Event('change', {bubbles: true})); }
     if (n % 4 === 0) key('Escape');
