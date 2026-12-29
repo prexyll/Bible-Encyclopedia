@@ -1,7 +1,7 @@
 {"version":248,
 "files":{
 "en":[
-  ["ministry/view.js?v=248",27485,"de09de1f54fc6968"],
+  ["ministry/view.js?v=248",27532,"a4b101ec16be5394"],
   ["ministry/pack.js?v=248",5638,"f17775dfcbf1b4c7"],
   ["ministry/games.js?v=248",32304,"df151f120c8182d6"],
   ["ministry/games-more.js?v=248",37545,"e33d13b84b1a00dd"],
@@ -411,7 +411,7 @@
   ["data/bible/KJV/9.js",131219,"2dfcc325f381b518"]
 ],
 "tl":[
-  ["ministry/view.js?v=248",27485,"de09de1f54fc6968"],
+  ["ministry/view.js?v=248",27532,"a4b101ec16be5394"],
   ["ministry/pack.js?v=248",5638,"f17775dfcbf1b4c7"],
   ["ministry/games.js?v=248",32304,"df151f120c8182d6"],
   ["ministry/games-more.js?v=248",37545,"e33d13b84b1a00dd"],
@@ -821,7 +821,7 @@
   ["data/bible/ADB/9.js",153948,"e89f596eddd56bcf"]
 ],
 "ceb":[
-  ["ministry/view.js?v=248",27485,"de09de1f54fc6968"],
+  ["ministry/view.js?v=248",27532,"a4b101ec16be5394"],
   ["ministry/pack.js?v=248",5638,"f17775dfcbf1b4c7"],
   ["ministry/games.js?v=248",32304,"df151f120c8182d6"],
   ["ministry/games-more.js?v=248",37545,"e33d13b84b1a00dd"],
@@ -1231,7 +1231,7 @@
   ["data/bible/BUGNA/9.js",161479,"a05ef683a23531a0"]
 ],
 "art":[
-  ["ministry/view.js?v=248",27485,"de09de1f54fc6968"],
+  ["ministry/view.js?v=248",27532,"a4b101ec16be5394"],
   ["ministry/pack.js?v=248",5638,"f17775dfcbf1b4c7"],
   ["ministry/data/course.js?v=248",48689,"943e8c2d95451930"],
   ["ministry/data/art.en.js?v=248",44083,"28e5635d7906f43d"],
@@ -1411,7 +1411,7 @@
   ["ministry/art/storybook/scenes/SCN-F12-BA-01.webp?v=248",86028,"45d24ececc10abac"]
 ],
 "coloring":[
-  ["ministry/view.js?v=248",27485,"de09de1f54fc6968"],
+  ["ministry/view.js?v=248",27532,"a4b101ec16be5394"],
   ["ministry/pack.js?v=248",5638,"f17775dfcbf1b4c7"],
   ["ministry/data/course.js?v=248",48689,"943e8c2d95451930"],
   ["ministry/classroom.js?v=248",20040,"19b2288de699d1ca"],

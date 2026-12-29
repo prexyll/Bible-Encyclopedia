@@ -153,8 +153,7 @@ class OwnerApproval(Patched):
     def test_the_corrected_pictures_wait_for_the_owner(self):
         sys.path.insert(0, str(WORK / 'engine'))
         import corrections
-        self.assertEqual(corrections.accepted(), [])
-        for name in corrections.REPLACES:
+        for name in set(corrections.REPLACES) - set(corrections.accepted()):  # accepted ones have new hashes in approvals.csv
             for group in corrections.files(name).values():
                 for file in group:  # test_the_approved_files_are_the_ones_the_owner_saw proves that the app has the approved one
                     self.assertNotEqual((corrections.OUT / Path(file).name).read_bytes(), (ART / file).read_bytes(), file)

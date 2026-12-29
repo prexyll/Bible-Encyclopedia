@@ -57,6 +57,7 @@ try {
     await page.locator('#view svg[data-picture]').scrollIntoViewIfNeeded();
     const box = await page.locator('#view svg[data-picture]').boundingBox();
     assert.ok(box.width <= width && box.height <= height, name + ': the whole picture fits on the screen');
+    assert.ok(Math.abs(box.width / box.height - 1.5) < 0.02, name + ': no empty bars beside the picture');
     await fits(page, 'lesson ' + name); await shot(page, 'lesson-' + name);
     await go(page, '#/teach/children/LE/games'); await page.locator('#ministry-games [data-game="match"]').waitFor();
     for (const game of ['match', 'bingo']) {

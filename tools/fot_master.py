@@ -380,7 +380,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "ministry/data/art.en.js": 53, "data/bible/BUGNA/43.js": 52}
 # The draft picture library is only in a review tree (fot_static_art.REVIEW).
 if (Path(__file__).resolve().parents[1] / "ministry/art/static-compositor.js").is_file():
-    APP_NEEDS["ministry/art/data/library.js"] = 50
+    APP_NEEDS["ministry/art/data/library.js"] = 53
 
 
 def require_current(version,root):

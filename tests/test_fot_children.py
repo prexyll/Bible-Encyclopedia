@@ -249,7 +249,7 @@ class Compositor(unittest.TestCase):
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript(children.SQL_49.read_text(encoding='utf-8'))
             files = children.render(db)
-        self.assertNotIn('ministry/data/art.js', files)
+        self.assertNotIn('ministry/data/art.en.js', files)
         self.assertNotIn(b'"pictures"', files['ministry/data/course.js'])
 
 

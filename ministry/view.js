@@ -45,7 +45,7 @@ const FOTChildren = (() => {
   // Picture cards for the ages that do not read yet. A language not checked yet keeps the word games, and so does a phone without the list.
   const cards = async (course, lang) => course.cards?.includes(lang) ? load(`cards.${lang}`).catch(() => []) : [];
   // The scene is composed when the app is built (tools/fot_art.py): here its layers are only drawn, bottom first.
-  const picture = (art, lang) => art ? `<svg data-picture viewBox="0 0 ${art.size[0]} ${art.size[1]}" role="img" aria-label="${esc(art.alt)}" lang="${lang}" style="width:100%;height:auto;max-height:70vh;background:#FFF8E9">${art.layers.map(([file, x, y, width, height, flip]) =>
+  const picture = (art, lang) => art ? `<svg data-picture viewBox="0 0 ${art.size[0]} ${art.size[1]}" role="img" aria-label="${esc(art.alt)}" lang="${lang}" style="width:100%;height:auto;max-width:calc(70vh*${(art.size[0] / art.size[1]).toFixed(3)});background:#FFF8E9">${art.layers.map(([file, x, y, width, height, flip]) =>
     `<image href="ministry/art/${esc(file)}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${flip ? ` transform="translate(${2 * x + width} 0) scale(-1 1)"` : ''}/>`).join('')}</svg>${art.note ? `<p class="hint" data-picture-note lang="${lang}">${rich(art.note)}</p>` : ''}` : '';
   // A picture with a layer that did not come (offline, not saved) is left out whole.
   addEventListener('error', e => {
