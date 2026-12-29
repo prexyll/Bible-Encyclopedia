@@ -1,4 +1,5 @@
 """The public package holds no draft of the ministry, and the check finds one that was put there."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -55,11 +56,72 @@ class PublicRelease(unittest.TestCase):
         more = lambda lang: public_release.script_value((self.some / f'ministry/data/more.{lang}.js').read_text(encoding='utf-8'))
         self.assertEqual([[x['id'] for x in more(lang)['riddles']] for lang in ('en', 'tl')], [['RID-01', 'RID-02'], ['RID-01']])
         self.assertEqual(more('en')['terms'], [])
-        # The approved picture of that lesson comes with it; its descriptions in other languages are not approved.
-        art = public_release.script_value((self.some / 'ministry/data/art.js').read_text(encoding='utf-8'))
-        self.assertEqual(list(art), ['SCN-F08-LE-01'])
-        self.assertEqual(len(set(art['SCN-F08-LE-01']['alt'].values())), 1)
-        self.assertEqual([f for f in self.files(self.some) if f.startswith('ministry/art/')], ['ministry/art/storybook/scenes/SCN-F08-LE-01.webp'])
+
+    def art_lists(self, folder):
+        return {f: public_release.script_value((folder / f).read_text(encoding='utf-8')) for f in self.files(folder) if public_release.ART_LIST.fullmatch(f)}
+
+    def test_only_pictures_of_approved_lessons_are_in_the_package(self):
+        lists = self.art_lists(self.some)
+        self.assertEqual({f for f in lists if '.tl.' in f or '.ceb.' in f}, set(), 'no native reader has checked those words')
+        scenes = [x for f, value in lists.items() if '/art' in f for x in value.values() if 'lesson' in x]
+        self.assertTrue(scenes)
+        self.assertEqual({x['lesson'] for x in scenes}, {'F08'})
+        self.assertLessEqual({age for x in scenes for age in x.get('ages', [x.get('age')])}, {'LE', 'BA'})
+        for x in scenes:
+            if isinstance(x['alt'], dict):
+                self.assertEqual(len(set(x['alt'].values())), 1, 'an unchecked description is in English')
+        self.assertEqual([x for f, value in lists.items() if '/coloring' in f for x in value if x != 'F08'], [])
+        named = {name for f in lists for name in public_release.art_names((self.some / f).read_text(encoding='utf-8'))}
+        held = {f.removeprefix('ministry/art/') for f in self.files(self.some) if f.startswith('ministry/art/')}
+        self.assertEqual(held, named)
+        self.assertIn('storybook/scenes/SCN-F08-LE-01.webp', held)
+        good = public_release.approved_art()
+        for name in held:
+            self.assertEqual(hashlib.sha256((self.some / 'ministry/art' / name).read_bytes()).hexdigest(), good[name])
+
+    def test_a_picture_is_approved_only_with_its_record_and_its_bytes(self):
+        def asset(status='approved', file='a.webp', sha='1' * 64):
+            return {'status': status, 'file': file, 'profiles': {'lesson': {'src': file, 'sha256': sha}, 'projection': {'src': 'a.projection.webp', 'sha256': '2' * 64}}}
+        approve = lambda assets, listed: public_release.approved_art({'assets': dict(enumerate(assets))}, listed)
+        self.assertEqual(approve([asset()], {'a.webp': '1' * 64}), {'a.webp': '1' * 64})
+        self.assertEqual(approve([asset()], {'a.webp': '3' * 64}), {}, 'other bytes than the owner approved')
+        self.assertEqual(approve([asset()], {}), {}, 'not in the list of approvals')
+        self.assertEqual(approve([asset('draft')], {'a.webp': '1' * 64}), {}, 'the record is a draft')
+        self.assertEqual(approve([asset(), asset('draft')], {'a.webp': '1' * 64}), {}, 'one of two records is a draft')
+        self.assertEqual(approve([dict(asset(), profiles={})], {'a.webp': '1' * 64}), {}, 'no hash in the record')
+        for name in public_release.approved_art():
+            self.assertNotIn('projection', name)
+
+    def test_pictures_follow_the_lessons_the_owner_approved(self):
+        lessons = {('J01', 'LE', 'en'), ('J02', 'BA', 'en')}
+        art = {'SCN-J01-LE-01': {'lesson': 'J01', 'ages': ['LE', 'BA', 'RT']}, 'SCN-J03-LE-01': {'lesson': 'J03', 'ages': ['LE']}, 'CHR-PAUL': {}, 'CHR-RUTH': {}}
+        shown = public_release.shown_art('art', art, lessons, {('WHO-PAUL', 'en')})
+        self.assertEqual(shown, {'SCN-J01-LE-01': {'lesson': 'J01', 'ages': ['LE']}, 'CHR-PAUL': {}})
+        self.assertEqual(public_release.shown_art('coloring', {'J01': 1, 'J02': 2, 'J03': 3}, lessons, ()), {'J01': 1, 'J02': 2})
+        self.assertEqual(public_release.shown_art('cards', [1], {('J02', 'BA', 'en')}, ()), [])
+        record = {'status': 'approved', 'review': {'en': 'checked against the KJV', 'tl': 'native review pending', 'ceb': 'checked by a native reader'}}
+        self.assertEqual([public_release.described('X', record, lang, ()) for lang in ('en', 'tl', 'ceb')], [True, False, True])
+
+    def test_a_changed_or_unapproved_picture_is_found(self):
+        folder = self.some / 'ministry/art'
+        picture = folder / 'storybook/scenes/SCN-F08-LE-01.webp'
+        good = picture.read_bytes()
+        picture.write_bytes(good + b'0')
+        self.assertTrue(any('not the bytes' in x for x in public_release.leaks(self.some, SOME)))
+        picture.write_bytes(good)
+        copies = ('storybook/scenes/SCN-F08-LE-01.projection.webp', 'storybook/scenes/SCN-F10-RT-01.webp', 'data/library.js')
+        for name in copies:  # a projector copy, an approved picture of a lesson that is not, the review library
+            (folder / name).parent.mkdir(exist_ok=True)
+            (folder / name).write_bytes(good)
+            self.assertTrue(any(name in x for x in public_release.leaks(self.some, SOME)), name)
+            (folder / name).unlink()
+        (folder / 'data').rmdir()
+        path = next(self.some / f for f in self.art_lists(self.some) if '/art' in f)
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text.replace('"lesson":"F08"', '"lesson":"F10"'), encoding='utf-8')
+        self.assertTrue(any('lesson or activity that is not approved' in x for x in public_release.leaks(self.some, SOME)))
+        path.write_text(text, encoding='utf-8')
+        self.assertEqual(public_release.leaks(self.some, SOME), [])
 
     def test_a_translation_needs_its_english_lesson(self):
         with self.assertRaisesRegex(SystemExit, 'English lesson must be approved'):
@@ -74,6 +136,8 @@ class PublicRelease(unittest.TestCase):
             'a translation': ('ministry/data/BA-F08.ceb.js', (ROOT / 'ministry/data/BA-F08.ceb.js').read_text(encoding='utf-8')),
             'a draft picture': ('ministry/art/scenes/SCN-F09-LE-01.webp', 'RIFF'),
             'its words in another file': ('js/extra.js', f'const x = {json.dumps(next(text for kind, text in body["explanation"] if kind == "p"), ensure_ascii=False)};'),
+            'a picture for review': ('docs/children-youth-ministry/graphics-production/corrections/SCN-T26-ART.webp', 'RIFF'),
+            'a test': ('tests/x.mjs', '//'), 'a tool': ('tools/x.py', '#'), 'a sheet of pictures': ('sheets/f11-r12-for-approval.jpg', 'x'), 'a drawing': ('icon2.psd', 'x'),
             'a source file': ('content-review/children-youth/RT-R16.en.txt', 'title: x'),
             'the database step': ('tools/fot_children_v49.sql', '-- x'),
         }

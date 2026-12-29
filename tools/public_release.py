@@ -9,13 +9,18 @@ APPROVED in tools/fot_children.py. While that is empty, the package has no minis
 - Only the kinds of files the app runs on are copied (SITE). Sources, tests, tools, documents and SQL steps never are.
 - The ministry's files are not copied. They are made again from approved rows only, so that lists, titles, quizzes and
   activities hold no draft either. Without an approved translation, a title or picture description is in English.
+- A picture goes in only when the SQLite record says it is approved, its bytes are the ones the owner approved (SHA-256,
+  in the record and in the artwork session's approvals.csv), and an approved lesson or activity uses it. A changed picture
+  is a draft again. Review copies, projector copies and corrections that still wait are never taken.
 - Afterwards leaks() reads the finished folder from the start and compares it with every draft source. If one draft
   sentence, title or picture is found, the folder is deleted and the command fails.
 
 Nothing is published, pushed or deployed. See docs/children-youth-ministry/PUBLIC-RELEASE.md.
 """
 import argparse
+import csv
 import functools
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -35,6 +40,12 @@ SITE = re.compile(r'\.nojekyll|(?:index|fot-live|hymnal-review|media-review|prot
 PROGRAM = ('view', 'pack', 'games', 'games-more', 'classroom')
 MARKED = re.compile(r'[ \t]*/\* ministry(?:: [^*]*)? \*/\n.*?/\* end ministry \*/\n', re.S)
 PUBLISHED = 'origin/main'
+# The owner's approval of each picture file: written by graphics-production/engine/approval.py on the artwork branch.
+APPROVALS = ROOT / 'docs/children-youth-ministry/graphics-production/approvals.csv'
+# Approved before that list was made (tools/fot_art_v50.sql); their hashes are in the SQLite record only.
+EARLIER = frozenset(f'storybook/scenes/{key}.webp' for key in ('SCN-F08-LE-01', 'SCN-F10-RT-01', 'SCN-F12-BA-01'))
+# The lists of pictures: art.js (all languages in one), or art.en.js, cards.en.js and coloring.en.js for each language.
+ART_LIST = re.compile(r'ministry/data/(art|cards|coloring)(?:\.(\w+))?\.js')
 SENTENCE = 25  # shorter pieces ("Read the verse again.") are also found in approved text
 
 
@@ -44,8 +55,63 @@ def require(condition, message):
 
 
 def script_value(text):
-    """The object in FOTChildren.add("name",{…});"""
-    return json.loads(text[text.index('{', text.index('FOTChildren.add(')):text.rindex(')')])
+    """The object or list in FOTChildren.add("name",…);"""
+    return json.loads(text[text.index(',', text.index('FOTChildren.add(')) + 1:text.rindex(')')])
+
+
+@functools.lru_cache
+def art_registry():
+    with fot_children.memory_database() as db:
+        return json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0]).get('art', {})
+
+
+def approved_art(art=None, listed=None):
+    """{file: SHA-256} of the pictures the owner approved: the SQLite record and the approval list must agree."""
+    art = art_registry() if art is None else art
+    if listed is None:
+        listed = {}
+        if APPROVALS.exists():
+            with APPROVALS.open(newline='', encoding='utf-8') as f:
+                listed = {row['File']: row['SHA-256'] for row in csv.DictReader(f)}
+    out, refused = {}, set()
+    for asset in art.get('assets', {}).values():
+        file = asset.get('file')
+        if not file:
+            continue
+        recorded = {p.get('sha256') for p in asset.get('profiles', {}).values() if p.get('src') == file}
+        good = asset['status'] == 'approved' and len(recorded) == 1 and (listed[file] in recorded if file in listed else file in EARLIER)
+        out.update({file: recorded.pop()} if good else {})
+        refused.update(() if good else (file,))
+    return {file: sha for file, sha in out.items() if file not in refused}
+
+
+def described(key, record, lang, approved):
+    """May the words of this picture be public in this language? English with its picture; a translation after a native reader."""
+    return record.get('status') == 'approved' and (lang == 'en' or (key, lang) in approved or str((record.get('review') or {}).get(lang, '')).startswith('checked'))
+
+
+def shown_art(kind, value, lessons, approved):
+    """One list of pictures with only what belongs to approved lessons and activities."""
+    if kind == 'cards':  # for the games of the youngest
+        return value if any(age == 'LE' for _, age, _ in lessons) else []
+    if kind == 'coloring':
+        return {lesson: x for lesson, x in value.items() if any((lesson, age, 'en') in lessons for age in AGES)}
+    out = {}
+    for key, picture in value.items():
+        if 'lesson' not in picture:  # a portrait: the answer of a Who Am I? question
+            if (key.replace('CHR-', 'WHO-'), 'en') in approved:
+                out[key] = picture
+        elif 'ages' in picture:
+            ages = [age for age in picture['ages'] if (picture['lesson'], age, 'en') in lessons]
+            if ages:
+                out[key] = dict(picture, ages=ages)
+        elif (picture['lesson'], picture['age'], 'en') in lessons:
+            out[key] = picture
+    return out
+
+
+def art_names(text):
+    return re.findall(r'"([^" ]+\.(?:webp|svg|png|jpe?g))"', text)
 
 
 @functools.lru_cache
@@ -74,7 +140,7 @@ def ministry_files(approved):
                     db.execute('DELETE FROM children_bank WHERE id=?', (item,))
             made = fot_children.render(db)
         for path, raw in made.items():
-            if re.fullmatch(rf'ministry/data/[\w.-]+\.{lang}\.js', path):
+            if re.fullmatch(rf'ministry/data/[\w.-]+\.{lang}\.js', path) and not ART_LIST.fullmatch(path):
                 text = raw.decode('utf-8')
                 # Links from activity content to a lesson that is not in the package would lead nowhere.
                 out[path] = text.encode('utf-8')
@@ -88,18 +154,32 @@ def ministry_files(approved):
         value[key] = [dict(x, title=english(x['title'], langs.__contains__)) for x in value[key]]
     value['langs'] = langs
     # Approved pictures of approved lessons, and the portraits of approved Who Am I? answers.
-    art = 'ministry/data/art.js'
-    if art in course:
-        shown = {}
-        for key, picture in script_value(course[art].decode('utf-8')).items():
-            if (picture['lesson'], picture['age'], 'en') in lessons if 'lesson' in picture else (key.replace('CHR-', 'WHO-'), 'en') in approved:
-                shown[key] = dict(picture, alt=english(picture['alt'], lambda lang: lang == 'en' or (key, lang) in approved))
-        if shown:
-            out[art] = (head + f'FOTChildren.add("art",{fot_children.dump(shown)});\n').encode('utf-8')
-            for name in {layer[0] for picture in shown.values() for layer in picture['layers']}:
-                out['ministry/art/' + name] = (ROOT / 'ministry/art' / name).read_bytes()
+    named = {'art': 'pictures'}
+    for kind in ('art', 'cards', 'coloring'):
+        value.pop(named.get(kind, kind), None)
+    good, records = approved_art(), {**art_registry().get('assets', {}), **art_registry().get('scenes', {})}
+    for path, raw in sorted(course.items()):
+        found = ART_LIST.fullmatch(path)
+        if not found or (found[2] or 'en') not in langs:
+            continue
+        kind, lang = found.groups()
+        shown = shown_art(kind, script_value(raw.decode('utf-8')), lessons, approved)
+        if not shown:
+            continue
+        if kind == 'art' and not lang:
+            shown = {key: dict(x, alt=english(x['alt'], lambda k, key=key: described(key, records[key], k, approved))) for key, x in shown.items()}
+        text = head + f'FOTChildren.add("{path[14:-3]}",{fot_children.dump(shown)});\n'
+        for name in art_names(text):
+            require(name in good, f'{name}: {path} shows it, and its approval is missing or is for other bytes')
+            out['ministry/art/' + name] = (ROOT / 'ministry/art' / name).read_bytes()
+            require(hashlib.sha256(out['ministry/art/' + name]).hexdigest() == good[name], f'{name}: the file is not the one the owner approved')
+        out[path] = text.encode('utf-8')
+        if kind == 'coloring':
+            value[kind] = sorted(shown)
+        elif lang:
+            value.setdefault(named.get(kind, kind), []).append(lang)
         else:
-            value.pop('pictures', None)
+            value['pictures'] = True
     out['ministry/data/course.js'] = (head + f'FOTChildren.add("course",{fot_children.dump(value)});\n').encode('utf-8')
     for name in PROGRAM:
         out[f'ministry/{name}.js'] = (ROOT / 'ministry' / f'{name}.js').read_bytes()
@@ -170,9 +250,10 @@ def draft_sentences(approved):
         for lang in LANGS:
             add(f"the {lang} title of {x['id']}", any((x['id'], age, lang) in approved for age in AGES), [x['title'][lang]])
     art = course.get('art', {})
-    for scene in (x for part in art.values() if isinstance(part, dict) for x in part.items()):
-        for lang, alt in (scene[1].get('alt') or {}).items() if isinstance(scene[1], dict) else ():
-            add(f'{scene[0]}.{lang}', scene[1].get('status') == 'approved' and (lang == 'en' or (scene[0], lang) in approved), [alt])
+    for key, record in (x for part in art.values() if isinstance(part, dict) for x in part.items() if isinstance(x[1], dict)):
+        for field in ('alt', 'note'):
+            for lang, text in (record.get(field) or {}).items():
+                add(f'{key}.{lang}', described(key, record, lang, approved), [text])
     return {s: where for s, where in drafts.items() if s not in allowed}
 
 
@@ -186,7 +267,7 @@ def public_today(path):
 @functools.lru_cache(maxsize=None)
 def drafts_in(path, changed, approved):
     """The draft sentences in this file. Remembered while the file does not change."""
-    return pieces(path.read_text(encoding='utf-8')) & draft_sentences(approved).keys()
+    return pieces(path.read_text(encoding='utf-8', errors='replace')) & draft_sentences(approved).keys()
 
 
 def leaks(folder, approved=None):
@@ -196,7 +277,7 @@ def leaks(folder, approved=None):
     found, ministry = [], [f for f in files if f.startswith('ministry/')]
     lessons = {x for x in approved if len(x) == 3}
     langs = {lang for *_, lang in lessons}
-    allowed = {f'ministry/{name}.js' for name in PROGRAM} | {'ministry/pack.json', 'ministry/data/course.js', 'ministry/data/art.js'}
+    allowed = {f'ministry/{name}.js' for name in PROGRAM} | {'ministry/pack.json', 'ministry/data/course.js'}
     allowed |= {f'ministry/data/{age}-{lesson}.{lang}.js' for lesson, age, lang in lessons}
     allowed |= {f'ministry/data/{name}.{lang}.js' for lang in langs for name in ('play', 'more', 'resources', *(f'{k}.{age}' for k in ('quiz', 'talk') for age in AGES))}
     if not lessons:
@@ -204,9 +285,24 @@ def leaks(folder, approved=None):
         for path in ('js/menus.js', 'js/main.js', 'index.html'):
             if 'teach/children' in (folder / path).read_text(encoding='utf-8'):
                 found.append(f'{path}: leads to the ministry, which is not in the package')
-    if 'ministry/data/art.js' in files and lessons:
-        for picture in script_value((folder / 'ministry/data/art.js').read_text(encoding='utf-8')).values():
-            allowed |= {'ministry/art/' + layer[0] for layer in picture['layers']}
+    # Pictures: the folder's own lists are not trusted either. Each must be approved, unchanged, named and wanted.
+    good, names = approved_art(), set()
+    for f in filter(ART_LIST.fullmatch, ministry):
+        kind, lang = ART_LIST.fullmatch(f).groups()
+        if not lessons or (lang or 'en') not in langs:
+            continue
+        text = (folder / f).read_text(encoding='utf-8')
+        value = script_value(text)
+        allowed.add(f)
+        names.update(art_names(text))
+        if value != shown_art(kind, value, lessons, approved):
+            found.append(f'{f}: a picture of a lesson or activity that is not approved')
+    for f in ministry:
+        name = f.removeprefix('ministry/art/')
+        if name != f and name in names and name in good:
+            allowed.add(f)
+            if hashlib.sha256((folder / f).read_bytes()).hexdigest() != good[name]:
+                found.append(f'{f}: not the bytes the owner approved')
     found += [f'{f}: not a file of the public app' for f in files if not f.startswith('ministry/') and not SITE.fullmatch(f)]
     found += [f'{f}: not approved' for f in ministry if f not in allowed]
     if 'ministry/data/course.js' in files:
@@ -223,7 +319,7 @@ def leaks(folder, approved=None):
     for f in files:
         if not re.search(r'\.(?:js|json|html|css|webmanifest)$', f) or f.startswith('data/bible/'):
             continue
-        if f.startswith('ministry/') and re.search(r'"status":\s*"(?!approved")', (folder / f).read_text(encoding='utf-8')):
+        if f.startswith('ministry/') and re.search(r'"status":\s*"(?!approved")', (folder / f).read_text(encoding='utf-8', errors='replace')):
             found.append(f'{f}: holds something marked as not approved')
         stat = (folder / f).stat()
         same = drafts_in(folder / f, (stat.st_mtime_ns, stat.st_size), approved)

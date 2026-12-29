@@ -33,8 +33,9 @@ try {
         await page.locator('#view [data-tool="slides"]').click();
         await page.locator('#ministry-slides').waitFor();
         const slides = await page.evaluate(() => {
-          const box = document.querySelector('#ministry-slides'), slide = box.querySelector('[data-slide]'), out = [];
-          const look = shown => out.push({n: box.querySelector('[data-at]').textContent + shown, tall: slide.scrollHeight - slide.clientHeight, wide: slide.scrollWidth - slide.clientWidth, size: parseFloat(getComputedStyle(slide).fontSize), text: [...slide.querySelectorAll('p,blockquote')].map(x => x.textContent).join('').replace(/\s+/g, '')});
+          const box = document.querySelector('#ministry-slides'), out = [];
+          let slide;
+          const look = shown => (slide = box.querySelector('[data-words]') || box.querySelector('[data-slide]')) && out.push({n: box.querySelector('[data-at]').textContent + shown, tall: slide.scrollHeight - slide.clientHeight, wide: slide.scrollWidth - slide.clientWidth, size: parseFloat(getComputedStyle(slide).fontSize), text: [...slide.querySelectorAll('p,blockquote')].map(x => x.textContent).join('').replace(/\s+/g, '')});
           for (;;) {
             look('');
             const answer = box.querySelector('[data-answer]');
@@ -56,7 +57,7 @@ try {
           while (await page.locator('#ministry-slides [data-at]').innerText().then(x => x.split(' ')[0]) !== longest) await back.click();
           for (const [w, h] of [[1920, 1080], [1024, 640]]) {
             await page.setViewportSize({width: w, height: h});
-            await page.waitForFunction(() => { const x = document.querySelector('#ministry-slides [data-slide]'); return x.scrollHeight <= x.clientHeight; });
+            await page.waitForFunction(() => { const x = document.querySelector('#ministry-slides [data-words]') || document.querySelector('#ministry-slides [data-slide]'); return x.scrollHeight <= x.clientHeight; });
           }
         }
         await page.locator('#ministry-slides [data-shut]').click();
