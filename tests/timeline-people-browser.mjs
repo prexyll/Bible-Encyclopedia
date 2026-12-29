@@ -23,6 +23,41 @@ const show = async (page, act) => {
 const title = page => page.locator('#pbody h2').first().innerText();
 
 try {
+  // ---------- The chart is seen first; the prophets and kings load after it ----------
+  // Loaded together with it, they made a slow computer (6x) wait 2.3 seconds for the chart, not 1.5.
+  {
+    const page = await browser.newPage();
+    await page.addInitScript(() => { const look = () => { if (document.querySelector('#chart .arc')) window.firstSeen = laterReady(['timelinePeople']); else requestAnimationFrame(look); }; requestAnimationFrame(look); });
+    await page.goto(app + '#/time');
+    await page.waitForFunction(() => window.firstSeen !== undefined);
+    assert.equal(await page.evaluate(() => window.firstSeen), false, 'the new rows hold up the first drawing');
+    await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    // Left at once, the Timeline loads nothing more.
+    await page.evaluate(() => { sessionStorage.clear(); }); await page.goto('about:blank'); await page.goto(app + '#/time');
+    await page.locator('#chart .arc').first().waitFor({ state: 'attached' });
+    await page.evaluate(() => { location.hash = '#/about'; }); await page.waitForTimeout(1500);
+    assert.equal(await page.evaluate(() => laterReady(['timelinePeople'])), false, 'it still loaded after the page was left');
+    await page.close();
+  }
+
+  // ---------- The rows can be switched off, and stay off ----------
+  // A plain page: with a start-up script (addInitScript) that uses localStorage, Chromium loses the saved settings of a
+  // file:// page in one of three reloads, also on a page without the app.
+  {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), page = await context.newPage();
+    page.on('pageerror', e => { throw e; });
+    await page.goto(app + '#/time'); await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    await page.locator('#layb').click();
+    for (const row of ['people', 'kings']) await page.locator(`#layers input[value="${row}"]`).uncheck();
+    await frame(page);
+    assert.equal(await page.locator('#chart .who').count(), 0);
+    await page.reload(); await page.locator('#chart .chap').first().waitFor({ state: 'attached' });
+    assert.equal(await page.locator('#layers input[value="people"]').isChecked(), false);
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator('#chart .who').count(), 0);
+    await context.close();
+  }
+
   // ---------- Every Bible book opens, before and after the later lessons have loaded ----------
   {
     const { context, page } = await open(1366, 800);
@@ -65,14 +100,6 @@ try {
     // Job has no date in Scripture: the app says so and shows no year.
     await show(page, 'who:job');
     assert.match(await page.locator('#pbody').innerText(), /No date given|gives no date/);
-    // The rows can be switched off, and stay off.
-    await page.locator('#pclose').click();
-    await page.locator('#layb').click();
-    for (const row of ['people', 'kings']) await page.locator(`#layers input[value="${row}"]`).uncheck();
-    await frame(page);
-    assert.equal(await page.locator('#chart .who').count(), 0);
-    await page.reload(); await page.locator('#chart .chap').first().waitFor({ state: 'attached' });
-    assert.equal(await page.locator('#layers input[value="people"]').isChecked(), false);
     await context.close();
   }
 

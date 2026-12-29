@@ -23,7 +23,7 @@
    "const FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church']"
   ],
   [
-   "  const TW = s => s.length * 6.7 + 20;\n  const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers\n  const wantWho = () => { if (!who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };\n",
+   "  const TW = s => s.length * 6.7 + 20;\n  const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers\n  const wantWho = () => { if (chart.isConnected && !who() && !(off.has('people') && off.has('kings'))) loadLater(['timelinePeople']).then(() => { if (chart.isConnected) { lay = null; draw(); } }, () => {}); };\n",
    "  const TW = s => s.length * 6.7 + 20;\n"
   ],
   [
@@ -91,7 +91,7 @@
    "store.set('be-off2', [...off]); lay = null; draw(); };\n  const press"
   ],
   [
-   "ro.observe(rows); size(); wantWho();\n",
+   "ro.observe(rows); size(); requestAnimationFrame(() => later(wantWho, 800)); // the chart is seen first, then its people\n",
    "ro.observe(rows); size();\n"
   ],
   [
