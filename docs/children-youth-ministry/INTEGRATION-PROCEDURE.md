@@ -6,7 +6,7 @@
 | | Branch | Tried with |
 | --- | --- | --- |
 | Curriculum | `claude/ministry-safeguarding-review` | the commit that holds this page |
-| Pictures | `claude/ministry-artwork-integration` | `84d3c5cd` |
+| Pictures | `claude/ministry-artwork-integration` | `84d3c5cd`; joined again without conflict with `968e1c51` |
 
 Both sessions settled the shared files separately, without seeing each other's work. **The results were the same, byte for byte.**
 
@@ -61,6 +61,7 @@ If something goes wrong, delete the new branch. Both sessions' branches are as t
 | Test | Result |
 | --- | --- |
 | Full regression | 69 of 70 passed, 32 min 54 s. The one that failed was a rule about how tests are written, broken by the new stress test. Repaired and run again: 288 of 288 |
+| Slow devices, slow internet and both stress tests | 4 of 4 passed |
 | Ministry stress test | Passed: 39 lessons with a picture, 1,427 offline files whole |
 | Public package, as if all English lessons were approved | 206 approved pictures, nothing else |
 | Update of a stand-in SQLite master to v53 | READY ([DATABASE-UPDATE.md](DATABASE-UPDATE.md)) |

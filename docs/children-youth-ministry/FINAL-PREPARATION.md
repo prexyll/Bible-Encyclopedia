@@ -38,7 +38,14 @@ and no draft, translation, review picture or development file.
 [LOCAL-TESTING.md](LOCAL-TESTING.md).
 
 ## Tests
-The last full regression, slow-device and stress runs are still going. Their results are added here when they end.
+On commit `d8b3a6b1`; after it only these guides changed. The joined files were tried in a separate folder and not pushed.
+
+| Test | This branch | Joined with the pictures |
+| --- | --- | --- |
+| Full regression | **68 of 68 passed**, 27 min 41 s | 69 of 70; the one was repaired and passed again ([details](INTEGRATION-PROCEDURE.md)) |
+| Slow devices and slow internet | 2 of 2 passed | 2 of 2 passed |
+| Stress tests, the new ministry one included | 2 of 2 passed | 2 of 2 passed |
+| Start of the app | 339 KB of 340 KB | 339 KB of 340 KB |
 
 ## Still open
 - A person responsible for child protection reads the Real Life lessons and the safeguarding reports.
