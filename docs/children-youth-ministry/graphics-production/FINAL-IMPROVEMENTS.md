@@ -64,4 +64,13 @@ files are the same. `tests/ministry-size.test.mjs` keeps it so.
 ## Tests
 Chromium in Claude's cloud computer. **Not tested:** a real old phone, a real projector, Safari and Firefox.
 
-Full run in progress; results follow.
+| Check | Result |
+| --- | --- |
+| Full Regression (units, database, 61 browser tests, speed, automatic updates and update history) | Pass, 67 of 67 |
+| Old devices and slow internet | Pass, 2 of 2 |
+| Stress | Pass, 1 of 1 |
+| Slides: 335 lessons in 3 languages, two of six screen sizes each, every choice, every answer opened | Pass: 85,316 slides, none scrolls, no lesson text missing |
+| Slides offline, without and with saved pictures | Pass |
+| Slides in the five themes, contrast at least 4.5 to 1 | Pass |
+
+The slides test found one fault on the way, now corrected: on a small phone the buttons took a second row after the slides were measured.
