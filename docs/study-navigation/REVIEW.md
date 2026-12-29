@@ -86,14 +86,46 @@ None covered all seven feasts with Christ in full. I kept them, added one comple
 ![On a phone](pictures/timeline-people-phone.png)
 ![The legend](pictures/legend-phone.png)
 
-## A fault found in the released version
+## Two faults found in the released version
 
-On v255, once the later lessons (103 to 129) had loaded, tapping a book on the Timeline opened nothing for **43 of the 66 books**. Fixed here, with
+**Books on the Timeline.** On v255, once the later lessons (103 to 129) had loaded, tapping a book on the Timeline opened nothing for **43 of the 66 books**. Fixed here, with
 a test. If v256 is published first, readers keep this fault until v257.
+
+**Automatic updates.** While presenting, the app holds a lock so that no update interrupts. If it looked twice at the moment the
+presentation started, it took two locks and gave one back, and no new version could open until the app was closed or reloaded. Fixed here
+(`js/offline.js`), with a test that fails on v255. The offline test had failed once in a full run at this step. The fault fits that failure,
+but the failure itself did not come back in 12 tries, so I cannot say for certain that it was the cause.
 
 ## Checks
 
-TESTS
+| Check | Result |
+|---|---|
+| Full Regression, unchanged v255 | 76 of 76 passed |
+| Full Regression, v257 (`f07d9398`), with updates from older releases and offline use | **78 of 78 passed** |
+| Slow devices and slow internet | 2 of 2 passed |
+| Stress | 2 of 2 passed |
+| First page | 337 KB of the 340 KB limit (v255: 339.3 KB) |
+| Database built again from the start (schema v54) | 470 of 470 files the same as the app's |
+| Pages with a second Back button | 1 of 143 (v255: 109 of 141). The one left is in the ministry |
+| Pages where Back keeps words, choices and place | 22 of 22 (v255: 17 of 22) |
+| The approved Timeline without the new rows and icons | same as v255, three screen sizes, five themes |
+
+New tests, each failing on v255: the 43 books, Back keeping the reader's choices, and the presentation lock.
+
+Speed on a computer slowed 6 times (middle of six runs, both versions side by side):
+
+| | v255 | v257 |
+|---|---|---|
+| Open the Timeline again | 321 ms | 332 ms |
+| Open a popup | 334 ms | 374 ms |
+| Timeline to About | 431 ms | 465 ms |
+| Timeline to a lesson | 333 ms | 407 ms |
+
+**v257 is a little slower here**, by less than a tenth of a second. Part comes from the new icons; I have not found all of it. The prophets and
+kings load just after the chart is seen, and are drawn only when the reader comes near them.
+
+**Not checked:** real phones, tablets and old computers (only simulated), Safari and Firefox, a screen reader, and the
+Tagalog and Cebuano by a native reader.
 
 ## After v256 is published
 
