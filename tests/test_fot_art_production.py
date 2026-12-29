@@ -88,6 +88,21 @@ class Production(Patched):
         for asset in lights.values():  # gradients only: a filter is slow on an old device
             self.assertNotIn('<filter', (ART / asset['file']).read_text(encoding='utf-8'))
 
+    def test_light_lies_behind_people_and_lamplight_means_night_outside(self):
+        lights = {k for k, a in self.new.items() if a.get('use') == 'light'}
+        for key, scene in self.after['scenes'].items():  # the owner, 2026-12-29: faces stay clear
+            people = False
+            for layer in scene.get('layers', []):
+                name = layer['asset'] if isinstance(layer, dict) else layer[0]
+                self.assertFalse(people and name in lights, f'{key}: {name} lies over a person')
+                people = people or name.startswith('CHR-')
+        rooms = {k for k in lights if k.startswith('OBJ-LIGHT-LAMPLIGHT-')}
+        self.assertEqual(len(rooms), 11)
+        for key in rooms:  # each room has dark glass where its own windows are; the palace hall has no window
+            text = (ART / self.new[key]['file']).read_text(encoding='utf-8')
+            self.assertEqual('fill="url(#n)"' in text, not key.endswith('-PALACE'), key)
+            self.assertEqual([k for k, a in self.new.items() if key in a.get('lights', ())], [key.replace('OBJ-LIGHT-LAMPLIGHT-', 'BG-')])
+
     def test_every_lesson_has_a_picture_or_a_reason(self):
         course = json.loads((ROOT / 'content-review/children-youth/course.json').read_text(encoding='utf-8'))
         with_picture = {s['lesson'] for s in self.after['scenes'].values() if s.get('layers')}

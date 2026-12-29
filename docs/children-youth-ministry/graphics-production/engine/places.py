@@ -1022,8 +1022,65 @@ def _(c):
 
 
 # ---------------------------------------------------------------- light: one small layer over any place
+# Lamplight: where the window glass of each room is and where its light stands (owner, 2026-12-29: dark windows, a warm room).
+# glass: ('pane', x, y, w, h, bars) as pane() draws it, ('arch', x, y, w, h) as arch(), ('box', x0, y0, x1, y1) for a doorway.
+# day: the sunbeams painted on the floor, which the evening takes away.
+ROOMS = {
+    'HOUSE': dict(lamp=((800, 430),), glass=(('arch', 700, 360, 100, 170), ('box', 1125, 263, 1305, 644)), day=(((660, 340), (745, 340), (980, 900), (700, 900)),)),
+    'SYNAGOGUE': dict(lamp=((597, 404), (936, 404)), glass=(('arch', 300, 330, 110, 170), ('arch', 1236, 330, 110, 170))),
+    'PALACE': dict(lamp=((319, 500), (1216, 500)), glass=()),
+    'PRISON': dict(lamp=((900, 470),), glass=(('box', 562, 152, 584, 328), *(('box', x + 6, 152, 758 if x > 700 else x + 28, 328) for x in range(590, 760, 34))), day=(((566, 330), (756, 330), (1010, 960), (640, 960)),)),
+    'CARPENTER-SHOP': dict(lamp=((860, 430),), glass=(('box', 96, 208, 384, 640),), day=(((110, 640), (380, 640), (760, 1000), (260, 1000)),)),
+    'SUNDAY-SCHOOL': dict(lamp=((800, 380),), glass=(('pane', 230, 290, 240, 250, 2),)),
+    'CLASSROOM': dict(lamp=((768, 400),), glass=(('pane', 200, 290, 230, 260, 2), ('pane', 1340, 290, 230, 260, 2))),
+    'CHURCH-INTERIOR': dict(lamp=((768, 380),), glass=(('pane', 200, 300, 170, 330, 2), ('pane', 1336, 300, 170, 330, 2))),
+    'BIBLE-STUDY-ROOM': dict(lamp=((768, 560),), glass=(('pane', 768, 290, 420, 270, 3),)),
+    'FAMILY-ROOM': dict(lamp=((880, 420),), glass=(('pane', 330, 280, 330, 270, 3),), curtain=(186, 474)),
+    'HOME-DINING': dict(lamp=((768, 250),), glass=(('pane', 1180, 270, 330, 230, 2),)),
+}
+
+
+def lamplight(name):
+    """The same room in the evening: night in the windows, warm light round the lamp, darker corners."""
+    room, k = ROOMS[name], .625  # the room is drawn 1536 wide, the layer 960
+    n = lambda v: f'{v * k:.0f}'
+    d = ''
+    for kind, *g in room['glass']:
+        if kind == 'arch':
+            x, y, w, h = g; a = w / 2
+            d += f'M{n(x - a)} {n(y)}V{n(y - h + a)}a{n(a)} {n(a)} 0 0 1 {n(w)} 0V{n(y)}Z'
+        elif kind == 'box':
+            d += f'M{n(g[0])} {n(g[1])}H{n(g[2])}V{n(g[3])}H{n(g[0])}Z'
+        else:
+            x, y, w, h, bars = g
+            left, right = room.get('curtain', (x - w / 2, x + w / 2))
+            for i in range(bars):
+                x0, x1 = max(left, x - w / 2 + w * i / bars + (3 if i else 0)), min(right, x - w / 2 + w * (i + 1) / bars - (3 if i < bars - 1 else 0))
+                for y0, y1 in ((y - h / 2, y - 3), (y + 3, y + h / 2)):
+                    d += f'M{n(x0)} {n(y0)}H{n(x1)}V{n(y1)}H{n(x0)}Z'
+    lamps = room['lamp']
+    x, y = sum(p[0] for p in lamps) / len(lamps), sum(p[1] for p in lamps) / len(lamps)
+    stop = lambda *rows: ''.join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>' for o, c, a in rows)
+    circle = lambda i, x, y, r, s: f'<radialGradient id="{i}" gradientUnits="userSpaceOnUse" cx="{n(x)}" cy="{n(y)}" r="{r}">{s}</radialGradient>'
+    defs = circle('a', x, y, 620, stop((0, '#ffb95e', .2), (.3, '#9a5216', .28), (.62, '#4a2412', .5), (1, '#1d0f12', .78)))
+    body = ''
+    for i, q in enumerate(room.get('day', ())):  # soft steps, for a filter is slow on an old device
+        out = ((-1, -.4), (1, -.4), (1, 1), (-1, 1))
+        body += ''.join('<path fill="#4a2810" opacity=".018" d="M' + 'L'.join(f'{n(px + sx * m)} {n(py + sy * m)}' for (px, py), (sx, sy) in zip(q, out)) + 'Z"/>' for m in range(30, -31, -10))
+    body += '<rect width="960" height="640" fill="url(#a)"/>'
+    for i, (lx, ly) in enumerate(lamps if len(lamps) > 1 else ()):
+        defs += circle(f'l{i}', lx, ly, 210, stop((0, '#ffd27a', .42), (1, '#ffb04a', 0)))
+        body += f'<rect width="960" height="640" fill="url(#l{i})"/>'
+    if d:
+        defs += f'<linearGradient id="n" x1="0" y1="0" x2="0" y2="1">{stop((0, "#0d1428", .97), (1, "#1b2540", .92))}</linearGradient>'
+        body += f'<path fill="url(#n)" d="{d}"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640"><defs>{defs}</defs>{body}</svg>\n'
+
+
 def light(kind):
     """An SVG of gradients only: no filter, no picture, a few hundred bytes. It lies over the background, under people."""
+    if kind.startswith('LAMPLIGHT-'):
+        return lamplight(kind[10:])
     grad = lambda i, stops, more='x1="0" y1="0" x2="0" y2="1"': f'<linearGradient id="{i}" {more}>' + ''.join(f'<stop offset="{o}" stop-color="{k}" stop-opacity="{a}"/>' for o, k, a in stops) + '</linearGradient>'
     sun = lambda i, x, y, r, k, a: f'<radialGradient id="{i}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{r}"><stop offset="0" stop-color="{k}" stop-opacity="{a}"/><stop offset="1" stop-color="{k}" stop-opacity="0"/></radialGradient>'
     rect = lambda i: f'<rect width="960" height="640" fill="url(#{i})"/>'
@@ -1038,13 +1095,12 @@ def light(kind):
     elif kind == 'RAIN':
         defs = grad('a', ((0, '#4d5a68', .66), (.5, '#6b7884', .44), (1, '#46525c', .4))) + '<pattern id="r" width="96" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path d="M12 0v26M44 34v30M76 10v24M28 78v28M62 88v24M90 62v22" stroke="#e6eef0" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></pattern>'
         body = rect('a') + rect('r')
-    elif kind == 'LAMPLIGHT':  # an evening room: dark corners, warm middle
-        defs, body = '<radialGradient id="a" gradientUnits="userSpaceOnUse" cx="480" cy="360" r="640"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".3"/><stop offset=".45" stop-color="#7a4a24" stop-opacity=".34"/><stop offset="1" stop-color="#1c1220" stop-opacity=".8"/></radialGradient>', rect('a')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640"><defs>{defs}</defs>{body}</svg>\n'
 
 
-LIGHTS = {'MORNING': 'Early light', 'SUNSET': 'Evening sun', 'NIGHT': 'Night with moon and stars', 'RAIN': 'Rain under a dark sky', 'LAMPLIGHT': 'Warm lamplight in a room late in the day'}
-INSIDE = 'BETHLEHEM-STABLE HOUSE SYNAGOGUE PALACE PRISON CARPENTER-SHOP SUNDAY-SCHOOL CLASSROOM CHURCH-INTERIOR BIBLE-STUDY-ROOM FAMILY-ROOM HOME-DINING'.split()
+LIGHTS = {'MORNING': 'Early light', 'SUNSET': 'Evening sun', 'NIGHT': 'Night with moon and stars', 'RAIN': 'Rain under a dark sky'}
+LIGHTS.update({f'LAMPLIGHT-{n}': 'Evening lamplight: ' + PLACES[n]['title'] for n in ROOMS})
+INSIDE = ['BETHLEHEM-STABLE', *ROOMS]  # the stable has an evening picture of its own
 DARK = [n for n in PLACES if n.endswith(('-NIGHT', '-EVENING'))] + ['CAVE', 'LION-DEN']
 
 
@@ -1053,4 +1109,4 @@ NOT_TOGETHER = {('FISHING-BOAT', 'NIGHT'), ('DESERT-DUNES', 'RAIN')}  # the moon
 
 def lights_of(name):
     """The light layers that suit a place: the open sky ones outside, lamplight inside, none on a place already dark."""
-    return () if name in DARK else ('LAMPLIGHT',) if name in INSIDE else tuple(k for k in ('MORNING', 'SUNSET', 'NIGHT', 'RAIN') if (name, k) not in NOT_TOGETHER)
+    return () if name in DARK else tuple(f'LAMPLIGHT-{n}' for n in (name,) if n in ROOMS) if name in INSIDE else tuple(k for k in ('MORNING', 'SUNSET', 'NIGHT', 'RAIN') if (name, k) not in NOT_TOGETHER)

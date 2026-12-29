@@ -9,7 +9,7 @@ const total = list => list.reduce((n, f) => n + f[1], 0);
 const picture = f => /\.(?:webp|png|jpe?g|svg|avif)(?:\?|$)/.test(f[0]);
 
 test('shared artwork is not repeated for each language', () => {
-  for (const lang of ['en', 'tl', 'ceb']) assert.deepEqual(pack[lang].filter(picture), [], `the ${lang} lessons hold no picture`);
+  for (const [name, files] of Object.entries(pack)) if (!['art', 'coloring'].includes(name)) assert.deepEqual(files.filter(picture), [], `the part ${name} holds no picture`);
   const drawn = [...pack.art, ...pack.coloring].filter(picture);
   assert.ok(drawn.length > 100);
   assert.equal(new Set(drawn.map(f => f[0])).size, drawn.length, 'each file is listed once');

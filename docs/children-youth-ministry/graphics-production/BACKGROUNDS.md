@@ -1,17 +1,20 @@
 # Background library
 
-2026-12-29. **The 47 places are approved by the owner; the 5 light layers are still drafts. Not in the app.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
-(all places) and `backgrounds-lights.jpg` (light layers). Drawn by `engine/places.py`, exported by `engine/backgrounds.py`.
+2026-12-29. **The 47 places are approved by the owner; the 5 kinds of light are still drafts. Not in the app.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
+(all places) and `lights-for-approval.jpg`, `lamplight-for-approval.jpg` (light layers). Drawn by `engine/places.py`, exported by `engine/backgrounds.py`.
 
 | | Before | New library |
 | --- | --- | --- |
 | Places | 10 (20 files) | **47** (46 different places; the Bethlehem stable also at night) |
-| Size | 1,327,822 bytes | **1,526,654 bytes** with the light layers |
+| Size | 1,327,822 bytes | **1,537,105 bytes** with the light layers |
 | Average for a place | 132,782 bytes | **32,393 bytes** (15 to 61 KB) |
-| Light layers | none | 5 (morning, sunset, night, rain, lamplight), 4,172 bytes together |
-| More views from the light layers | none | **126**, with no new picture file |
+| Light layers | none | morning, sunset, night and rain: one file each. Lamplight: one file for each of 11 rooms, because their windows are in different places. 15 files, 14,623 bytes together |
+| More views from the light layers | none | **125** |
 
-The 126 are the same places in another light, not 128 new drawings.
+The 125 are the same places in another light, not new drawings.
+
+**A light layer always lies behind the people**, so that faces stay clear (owner, 2026-12-29). A test keeps it so. Lamplight makes the windows
+and doorways dark and the room warm; it also takes away the sunbeams painted on the floor.
 
 ## Size limits (kept by `backgrounds.py` and `tests/test_fot_art_production.py`)
 - One place: at most 65,000 bytes. All places and light layers: at most 2,000,000 bytes.
@@ -34,7 +37,7 @@ is smaller, but older devices cannot show it. The light layers are SVG gradients
 | Phone on its side 740 x 360 | 25 to 60 ms |
 
 - JavaScript memory: 1.5 MB on the test page. One decoded place needs about 4.4 MB of picture memory (1280 x 853 x 4).
-- Offline: after one visit all 52 files opened and were drawn with the server stopped, through the app's own `sw.js`.
+- Offline: after one visit all 52 files of the first version opened and were drawn with the server stopped, through the app's own `sw.js`.
 - **Not tested:** a real old phone, a real projector, and the "Save pictures" button with these files. That button takes
   only pictures that an approved scene uses, so it can be tested after approval.
 

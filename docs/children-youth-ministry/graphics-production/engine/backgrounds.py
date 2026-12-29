@@ -53,6 +53,9 @@ def draw(names):
 
 
 def lights():
+    for old in FOLDER.glob('OBJ-LIGHT-*.svg'):
+        if old.stem[10:] not in places.LIGHTS:
+            old.unlink()
     for kind in places.LIGHTS:
         light_file(kind).write_text(places.light(kind), encoding='utf-8')
 
@@ -70,13 +73,15 @@ def listing():
 
 
 def approval_sheet():
-    """One row for each light layer: by day, with the layer under the people, and with the layer over everything."""
+    """One row for each kind of light: by day, and with the layer, which always lies behind the people (owner, 2026-12-29).
+
+    Then every room by lamplight, for the windows of each are in another place."""
     from cast import CAST
     from paint import Canvas
     from produce import contact
     from scenes_flr import P, STAND
     from studio import raster
-    rows = (('MORNING', 'COUNTRY-ROAD', 'paul'), ('SUNSET', 'GALILEE-HARBOUR', 'peter'), ('NIGHT', 'BETHLEHEM-FIELDS', 'm1'), ('RAIN', 'BARANGAY-STREET', 'kai'), ('LAMPLIGHT', 'FAMILY-ROOM', 'mara'))
+    rows = (('MORNING', 'COUNTRY-ROAD', 'paul'), ('SUNSET', 'GALILEE-HARBOUR', 'peter'), ('NIGHT', 'BETHLEHEM-FIELDS', 'm1'), ('RAIN', 'BARANGAY-STREET', 'kai'), *((f'LAMPLIGHT-{n}', n, who) for n, who in (('FAMILY-ROOM', 'mara'), ('HOUSE', 'paul'), ('CHURCH-INTERIOR', 'kai'))))
     people, light = [], []
     for kind, _, who in rows:
         c = Canvas(); P(c, who, 620, 960, .6, flip=True, mood='smile', **STAND); people.append(c)
@@ -85,12 +90,19 @@ def approval_sheet():
     out, names = [], []
     for (kind, place, _), person, lit in zip(rows, people, light):
         day = Image.open(file_of(place)).convert('RGBA').resize((1536, 1024), Image.LANCZOS)
-        for label, layers in (('as it is', (person,)), (kind + ' under the person', (lit, person)), (kind + ' over everything', (person, lit))):
+        for label, layers in (('as it is', (person,)), (kind.split('-')[0].capitalize() + ', behind the person', (lit, person))):
             im = day.copy()
             for layer in layers:
                 im.alpha_composite(layer)
             out.append(im); names.append(f'BG-{place}: {label}')
-    contact(out, names, 'lights-for-approval', 640, 427, 3)
+    contact(out, names, 'lights-for-approval', 640, 427, 2)
+    rooms = []
+    for name in places.ROOMS:
+        c = Canvas(); c.add(places.light(f'LAMPLIGHT-{name}').replace('<svg ', '<svg width="1536" height="1024" ')); rooms.append(c)
+    out = []
+    for name, lit in zip(places.ROOMS, raster(rooms, strength=0)):
+        out.append(Image.open(file_of(name)).convert('RGBA').resize((1536, 1024), Image.LANCZOS)); out[-1].alpha_composite(lit)
+    contact(out, [f'BG-{n}' for n in places.ROOMS], 'lamplight-for-approval', 640, 427, 3)
 
 
 def sheets():

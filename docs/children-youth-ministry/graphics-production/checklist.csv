@@ -272,7 +272,17 @@ OBJ-LIGHT-MORNING,,Light layer over a background,Early light,new,draft,<1.5,same
 OBJ-LIGHT-SUNSET,,Light layer over a background,Evening sun,new,draft,<1.5,same file,gradients only,owner review
 OBJ-LIGHT-NIGHT,,Light layer over a background,Night with moon and stars,new,draft,<1.5,same file,gradients only,owner review
 OBJ-LIGHT-RAIN,,Light layer over a background,Rain under a dark sky,new,draft,<1.5,same file,gradients only,owner review
-OBJ-LIGHT-LAMPLIGHT,,Light layer over a background,Warm lamplight in a room late in the day,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-HOUSE,,Light layer over a background,Evening lamplight: Inside a family house,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-SYNAGOGUE,,Light layer over a background,Evening lamplight: Inside a synagogue in Galilee,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-PALACE,,Light layer over a background,Evening lamplight: The hall of a king,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-PRISON,,Light layer over a background,Evening lamplight: A stone prison with a barred window and stocks,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-CARPENTER-SHOP,,Light layer over a background,Evening lamplight: A carpenter's workshop,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-SUNDAY-SCHOOL,,Light layer over a background,Evening lamplight: A Sunday school room with small chairs and a board,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-CLASSROOM,,Light layer over a background,Evening lamplight: A school classroom with desks,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-CHURCH-INTERIOR,,Light layer over a background,Evening lamplight: A simple church room with pews and a pulpit,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-BIBLE-STUDY-ROOM,,Light layer over a background,Evening lamplight: A room for Bible study with a round table and books,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-FAMILY-ROOM,,Light layer over a background,Evening lamplight: A Filipino family living room,new,draft,<1.5,same file,gradients only,owner review
+OBJ-LIGHT-LAMPLIGHT-HOME-DINING,,Light layer over a background,Evening lamplight: A family dining table at home,new,draft,<1.5,same file,gradients only,owner review
 (see right),ACT-001,Trivia,"picture cards for picture questions, ages 3–6",reuse,,,,,
 (see right),ACT-002,True or False,none: the game is about words,not needed,,,,,
 (see right),ACT-003,Who Am I? (character identification),19 portraits (CHR-…),reuse,,,,,

@@ -3,7 +3,7 @@
 Status (2026-12-29): **the 203 pictures and 47 backgrounds are approved by the owner. Not in the app, merged or published.**
 
 `approvals.csv` ties the approval to the exact files; `engine/approval.py` stops the drawing program when an approved file
-would change. Still drafts: the 5 light layers and the new pictures for F11 and R12.
+would change. Still drafts: the 5 kinds of light and the new pictures for F11 and R12.
 `sheets/all-faces-and-hair.jpg` shows the approved faces and hair.
 
 | Batch | Contents | Contact sheet |
@@ -13,7 +13,7 @@ would change. Still drafts: the 5 light layers and the new pictures for F11 and 
 | 13 | 34 Jesus and His Church pictures | `sheets/batch-13-jesus-and-church.jpg` |
 | 14 | 32 Foundations, Living and Hope, and Real Life pictures | `sheets/batch-14-foundations-living-real-life.jpg` |
 | 15 | 43 picture cards, 33 colouring sheets | `sheets/batch-15-cards.jpg`, `sheets/batch-15-coloring.jpg` |
-| - | 47 backgrounds, 5 light layers | `sheets/backgrounds-1.jpg`, `-2.jpg`, `backgrounds-lights.jpg` |
+| - | 47 backgrounds, 5 kinds of light | `sheets/backgrounds-1.jpg`, `-2.jpg`, `lights-for-approval.jpg`, `lamplight-for-approval.jpg` |
 
 - [REVIEW.md](REVIEW.md): the quality review: what passed, what was corrected, what the owner should decide.
 - `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
