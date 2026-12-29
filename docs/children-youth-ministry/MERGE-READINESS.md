@@ -54,7 +54,7 @@ It was not pushed, and the full regression was not run on it.
       reports (`content-review/children-youth-safeguarding.md`, `children-youth-review.md`).
 - [ ] **Emergency contacts:** the owner decides which emergency numbers and reporting rules apply in the church's country. The
       lessons give none.
-- [x] **Quiz quality:** 2,961 weak wrong choices replaced in three languages (2026-12-29). The new Tagalog and Cebuano words are drafts.
+- [x] **Quiz quality:** more than 2,900 weak wrong choices replaced in three languages (2026-12-29). The new Tagalog and Cebuano words are drafts.
 - [ ] **Real devices:** an old phone, a phone with no signal, a projector with a second screen, a printer, Windows.
 - [ ] **Tagalog and Cebuano:** the native-language review, deferred; the owner does it in batches of 12.
 - [ ] **Doctrine:** the owner approves the lessons and the activity content.

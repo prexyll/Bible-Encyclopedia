@@ -118,5 +118,6 @@ presentation feature or other module was changed, except the classroom slides an
 
 ## Not done
 - The complete Tagalog and Cebuano review. The owner will do it in batches of 12.
-- Many fill-in questions have one or two weak choices that are easy to rule out. Only the few listed above were changed.
+- Weak choices in fill-in questions: done later the same day, with the offline packs and the release package. See
+  `docs/children-youth-ministry/DEVELOPMENT-2026-12-29.md`.
 - Real phones, a real projector and printer, and Windows.
