@@ -24,3 +24,8 @@ could be made only through the second and third fault. If it still happens in v2
 - 84 real PDF files, of every age, level and language: text read back, all different, all A4.
 - Without internet, from the saved lessons: `tests/children-pack-browser.mjs`. From the folder and from a server.
 - The ordinary print window of Chrome: Print, Cancel, another lesson, Print again; also after Print Studio.
+
+## Results of v252 (commit `39b5ae97`)
+Full regression 72 of 72, in 33 min 33 s. Slow devices and slow network: 2 of 2. Stress: the general one passed. The ministry one stopped at its last
+step: the test pressed "Next" while the class view showed "Picture only" with one slide (1 / 1), where "Next" is rightly off. The test now chooses
+the words first; the same random run (seed 986717) then passed. The application was not changed for this. First page 339 KB of 340 KB.

@@ -191,6 +191,8 @@ try {
   for (const lesson of [...Array.from({length: 12}, () => pick(lessons)), pick(drawn)]) await open(page, lesson);
   await page.locator('#view svg[data-picture] image').first().waitFor({state: 'attached', timeout: 30000});
   await page.locator('#view [data-tool="slides"]').click();
+  // The class view opens as it was last used. "Picture only" can be a single slide, so the words are chosen for the next step.
+  await page.locator('#ministry-slides [data-show]').selectOption('text');
   await page.locator('#ministry-slides [data-go="1"]').click();
   await page.locator('#ministry-slides [data-shut]').click();
   await go(page, 'teach/children/BA/games');
