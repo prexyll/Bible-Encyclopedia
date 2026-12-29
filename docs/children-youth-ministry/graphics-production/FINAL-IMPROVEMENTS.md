@@ -21,12 +21,13 @@ The app still shows the earlier approved T26, J13 and T28. It does not show F11,
 - The notes in Tagalog and Cebuano wait for a native reader, like all the others.
 
 ## Light layers
-Five small files (4,172 bytes together): morning, sunset, night, rain, lamplight.
+**Newer:** lamplight was drawn again and all layers now lie behind the people ([FINAL-INVENTORY.md](FINAL-INVENTORY.md)). This was the first version:
+five small files (4,172 bytes together): morning, sunset, night, rain, lamplight.
 - The sheet shows each one under the person and over everything. **Advice: under the people.** Faces stay clear; over everything, night
   makes them too dark.
 - Taken out after looking at every place: night on the fishing boat (the moon lies on the sail) and rain on the desert dunes (a sun is
   painted in the sky). 126 views remain.
-- Limits: the windows of a room stay bright in lamplight, so it means late in the day, not night. Night also dims painted fires.
+- Limits then: the windows of a room stayed bright in lamplight (now corrected). Night also dims painted fires.
 
 ## "Show to the class"
 - A lesson with an approved picture has a choice: **Text only**, **Picture only**, **Picture + text**. It starts with text only and

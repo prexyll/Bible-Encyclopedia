@@ -19,6 +19,7 @@ would change. Still drafts: the 5 kinds of light and the new pictures for F11 an
 - `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
 - [BACKGROUNDS.md](BACKGROUNDS.md): the background library, its size limits and measurements.
 - [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md): what the app now shows on the review branch, with tests and screens.
+- **[FINAL-INVENTORY.md](FINAL-INVENTORY.md): what exists, what is approved, sizes and tests. [INTEGRATION-HANDOVER.md](INTEGRATION-HANDOVER.md): joining with the curriculum branch.**
 - [FINAL-IMPROVEMENTS.md](FINAL-IMPROVEMENTS.md): F11, R12, the light layers, pictures in "Show to the class", and the sizes.
 - [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the plan the owner approved for it.
 - `corrections/`: T26, J13 and T28 drawn again; they wait for the owner (`engine/corrections.py`).

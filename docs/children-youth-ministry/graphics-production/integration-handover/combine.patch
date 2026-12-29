@@ -1,0 +1,421 @@
+diff --git a/ministry/classroom.js b/ministry/classroom.js
+index b15ce9a2..9468575d 100644
+--- a/ministry/classroom.js
++++ b/ministry/classroom.js
+@@ -22,26 +22,42 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
+   }));
+ 
+   // ---------- Classroom view: one idea on the screen at a time ----------
++  // The teacher chooses words, the lesson's picture, or both. Every slide fits the screen: the letters get a little
++  // smaller, and what still does not fit goes on to a slide of its own. Nobody has to scroll before a class.
+   let shut = () => {};
+-  async function slides({ lesson, lang, words, rich, title, group, reading, memory }) {
++  const CHOICE = 'be-ministry-show';
++  // English until a native reader has checked the Tagalog and Cebuano words, as the notes under the pictures are.
++  const SHOW = { name: 'What to show', text: 'Text only', picture: 'Picture only', both: 'Picture + text', failed: 'The picture could not be loaded. The words are shown.' };
++  async function slides({ lesson, lang, words, rich, title, group, reading, memory, pictures = [], picture, noteLang }) {
+     const w = WORDS[lang], verse = await passages(memory, lang);
++    // One entry for each idea: a heading, its parts in order, and whether a picture suits it. The verse to learn, the
++    // questions and the quiz stay in words, so that a picture never gives an answer away.
++    const one = (tag, text, as = rich) => ({ tag, text, as });
+     const all = [
+-      `<h1>${rich(title)}</h1><p>${esc(group)}</p>`,
+-      `<h2>${words.objectives}</h2>${list(lesson.objectives, rich)}`,
+-      `<h2>${words.reading}</h2>${list(reading.split(';').map(r => `[${r.trim()}]`), rich)}`,
+-      `<h2>${words.memory}</h2>${verse.map(v => `<p>${esc(v.text)}</p><p><strong>${esc(v.name)}</strong></p>`).join('')}`,
++      { head: `<h1>${rich(title)}</h1>`, parts: [one('p', group, esc)], first: true },
++      { head: `<h2>${words.objectives}</h2>`, parts: lesson.objectives.map(x => one('li', x)) },
++      { head: `<h2>${words.reading}</h2>`, parts: reading.split(';').map(r => one('li', `[${r.trim()}]`)), art: true },
++      { head: `<h2>${words.memory}</h2>`, parts: verse.flatMap(v => [one('p', v.text, esc), one('strong', v.name, esc)]) },
+     ];
+-    let part = '', length = 0;
+     for (const [kind, text] of lesson.explanation) {
+-      if (kind === 'h') { all.push(part = `<h2>${rich(text)}</h2>`); length = 0; continue; }
+-      // A long part goes on under the same heading on the next slide.
+-      if (length && length + text.length > 600) { all.push(part); length = 0; }
+-      length += text.length;
+-      all[all.length - 1] += kind === 'view' ? `<blockquote><strong>${words.view}</strong><br>${rich(text)}</blockquote>` : `<p>${rich(text)}</p>`;
++      if (kind === 'h') all.push({ head: `<h2>${rich(text)}</h2>`, parts: [], art: true });
++      else all[all.length - 1].parts.push(one(kind === 'view' ? 'view' : 'p', text));
+     }
+-    all.push(`<h2>${words.application}</h2>${list(lesson.application, rich)}`);
+-    for (const [question] of lesson.discussion) all.push(`<h2>${words.discussion}</h2><p>${rich(question)}</p>`);
+-    for (const q of lesson.quiz) all.push(`<h2>${words.quiz}</h2><p>${rich(q.q)}</p>${list(q.choices.map(c => c.replace(/[[\]]/g, '')), esc)}<p><button type="button" class="btn" data-answer>${w.answer}</button></p><p hidden><strong>✓ ${esc(q.choices[q.correct].replace(/[[\]]/g, ''))}</strong> ${rich(q.why)}</p>`);
++    all.push({ head: `<h2>${words.application}</h2>`, parts: lesson.application.map(x => one('li', x)) });
++    for (const [question] of lesson.discussion) all.push({ head: `<h2>${words.discussion}</h2>`, parts: [one('p', question)] });
++    for (const q of lesson.quiz) {
++      const right = q.choices[q.correct].replace(/[[\]]/g, '');
++      all.push({ head: `<h2>${words.quiz}</h2>`, parts: [one('p', q.q), ...q.choices.map(c => one('li', c.replace(/[[\]]/g, ''), esc))],
++        ask: `<p><button type="button" class="btn" data-answer>${w.answer}</button></p>`, answer: `<p><strong>✓ ${esc(right)}</strong> ${rich(q.why)}</p>` });
++    }
++    const html = parts => {
++      let out = '', list = false;
++      for (const { tag, text, as } of parts) {
++        if ((tag === 'li') !== list) out += (list = !list) ? '<ul>' : '</ul>';
++        out += tag === 'view' ? `<blockquote><strong>${words.view}</strong><br>${as(text)}</blockquote>` : tag === 'strong' ? `<p><strong>${as(text)}</strong></p>` : `<${tag}>${as(text)}</${tag}>`;
++      }
++      return out + (list ? '</ul>' : '');
++    };
+     shut();
+     const box = document.createElement('div');
+     box.id = 'ministry-slides';
+@@ -51,49 +67,127 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
+     // data-round: an app update waits while the class is looking (js/main.js, presenting).
+     box.setAttribute('data-round', '');
+     box.tabIndex = -1;
+-    box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#FFF8E9;color:#1b1b1b;font-size:clamp(20px,3vw,40px);line-height:1.4';
+-    box.innerHTML = `<style>#ministry-slides a{color:inherit}#ministry-slides [data-slide]>:last-child{margin-bottom:0}</style><div data-slide style="flex:1;overflow:auto;padding:1em 6vw"></div>
+-      <p style="display:flex;gap:.5em;align-items:center;justify-content:center;margin:.4em;font-size:18px"><button type="button" class="btn" data-go="-1">${w.back}</button><span data-at></span><button type="button" class="btn main" data-go="1">${w.next}</button><button type="button" class="btn" data-shut>${w.close}</button></p>`;
+-    let at = 0;
+-    const slide = $('[data-slide]', box);
+-    // The class sees the whole slide without scrolling: longer text gets smaller letters, but never under 70 % or 18 pixels.
+-    const fit = () => {
+-      slide.style.fontSize = '';
+-      let size = parseFloat(getComputedStyle(slide).fontSize);
+-      const least = Math.max(18, size * 0.7);
+-      while (slide.scrollHeight > slide.clientHeight && size - 1 >= least) slide.style.fontSize = `${size -= 1}px`;
++    box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#FFF8E9;color:#1b1b1b;font-size:clamp(21px,min(3.4vw,5.4vh),60px);line-height:1.4';
++    const choice = pictures.length ? `<select data-show class="btn" lang="en" aria-label="${SHOW.name}">${['text', 'picture', 'both'].map(k => `<option value="${k}">${SHOW[k]}</option>`).join('')}</select>` : '';
++    box.innerHTML = `<style>#ministry-slides a{color:inherit}#ministry-slides :is(h1,h2){margin:0 0 .35em;line-height:1.2;font-size:1.2em}#ministry-slides h1{font-size:1.5em}#ministry-slides :is(p,ul,blockquote){margin:.45em 0}#ministry-slides blockquote{padding:0 0 0 .6em}
++      #ministry-slides [data-page]{height:100%;display:flex;gap:.8em}#ministry-slides [data-words]{flex:1;min-width:0;min-height:0;overflow:auto;overflow-wrap:break-word;display:flex;flex-direction:column}#ministry-slides [data-words]>:first-child{margin-top:auto}#ministry-slides [data-words]>:last-child{margin-bottom:auto}#ministry-slides [data-art]{flex:0 0 46%;min-height:0;display:flex}#ministry-slides svg{width:100%!important;height:100%!important;max-width:none!important}
++      #ministry-slides [data-note]{font-size:max(15px,.55em)}#ministry-slides [data-bar]{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;justify-content:center;margin:.4em;font-size:18px}#ministry-slides [data-at]{min-width:4.2em;text-align:center;white-space:nowrap}#ministry-slides [data-show]{flex:0 1 auto;min-width:0;max-width:11em}@media (max-width:480px){#ministry-slides [data-bar]{gap:.25em}#ministry-slides [data-bar] .btn{padding-inline:.5em;font-size:15px}#ministry-slides [data-at]{min-width:3em;font-size:14px}#ministry-slides [data-show]{max-width:8.6em;padding-inline:.4em .2em!important}}
++      @media (orientation:portrait){#ministry-slides [data-page]{flex-direction:column}#ministry-slides [data-art]{flex-basis:38%}}#ministry-slides [data-only] [data-art]{flex:1}</style>
++      <div data-slide style="flex:1;min-height:0;overflow:hidden;padding:.7em 5vw .2em"></div>
++      <p data-bar><button type="button" class="btn" data-go="-1">${w.back}</button><span data-at></span><button type="button" class="btn main" data-go="1">${w.next}</button>${choice}<button type="button" class="btn" data-shut>${w.close}</button><span role="status" lang="en"></span></p>`;
++    const slide = $('[data-slide]', box), pick = $('[data-show]', box), told = $('[role=status]', box);
++    let mode = 'text', pages = [], at = 0;
++
++    // ---- What fits ----
++    const page = (inner, art, size) => `<div data-page${inner ? '' : ' data-only'} style="font-size:${size}px">${art ? `<div data-art>${picture(art)}</div>` : ''}${inner ? `<div data-words>${inner}</div>` : ''}</div>`;
++    const fits = html => {
++      slide.innerHTML = html;
++      const text = $('[data-words]', slide);
++      return text.scrollHeight <= text.clientHeight + 1 && text.scrollWidth <= text.clientWidth + 1;
+     };
++    // The most words of a text that fit, ended after a sentence where there is one.
++    const cut = (part, test) => {
++      const all = part.text.match(/\[[^\]]*\]\S*|\S+/g), take = n => ({ ...part, text: all.slice(0, n).join(' ') });
++      let low = 1, high = all.length;
++      while (low < high) { const mid = Math.ceil((low + high) / 2); if (test(take(mid))) low = mid; else high = mid - 1; }
++      for (let n = low; n > low / 2; n--) if (/[.?!;:,]["”’)]*$/.test(all[n - 1])) { low = n; break; }
++      return [take(low), { ...part, text: all.slice(low).join(' ') }];
++    };
++    function lay(entry, drawing, note = entry.first && drawing?.note ? `<p data-note lang="${noteLang}">${rich(drawing.note)}</p>` : '') {
++      const base = parseFloat(getComputedStyle(box).fontSize), least = Math.min(base, Math.max(18, base * 0.7));
++      const whole = entry.head + html(entry.parts) + note, full = whole + (entry.answer || ''), sizes = [1, 0.92, 0.84, 0.77, 0.7].map(k => Math.max(least, base * k));
++      for (const size of sizes) if (fits(page(whole + (entry.ask || ''), drawing, size)) && (!entry.answer || fits(page(full, drawing, size)))) return [{ html: page(whole + (entry.ask || ''), drawing, size), after: entry.answer && page(full, drawing, size) }];
++      if (note) return [...lay(entry, drawing, ''), { html: page(note, null, least) }]; // the note of the picture gets a slide of its own
++      if (drawing) return lay(entry); // too many words to stand beside a picture: they get the whole slide
++      const out = [];
++      let left = [...entry.parts], now = [];
++      const good = parts => fits(page(entry.head + html(parts), null, least)), close = () => { out.push({ html: page(entry.head + html(now), null, least) }); now = []; };
++      while (left.length) {
++        if (good([...now, left[0]])) now.push(left.shift());
++        else if (now.length) close();
++        else { const [some, rest] = cut(left[0], part => good([part])); now = [some]; left = rest.text ? [rest, ...left.slice(1)] : left.slice(1); close(); }
++      }
++      if (now.length) close();
++      if (entry.answer) { // the question first; its answer takes the place of the last part of it
++        const last = out[out.length - 1], q = html(entry.parts.slice(0, 1)), after = [entry.head + q + entry.answer, entry.head + entry.answer].map(x => page(x, null, least));
++        const room = out.length === 1 ? entry.head + html(entry.parts) : '';
++        if (room && fits(page(room + entry.ask, null, least))) last.html = page(room + entry.ask, null, least);
++        else out.push({ html: page(entry.head + entry.ask, null, least) });
++        out[out.length - 1].after = after.find(fits) || after[1];
++      }
++      return out;
++    }
++    function layout() {
++      const was = pages[at], before = was ? at - pages.findIndex(p => p.entry === was.entry) : 0, shown = was?.shown;
++      if (mode === 'picture') pages = pictures.map((p, entry) => ({ html: page('', p, 20), entry }));
++      else {
++        const side = all.filter(e => e.art);
++        // Two pictures of one lesson are in Bible order: the first stands beside the first half of the lesson.
++        pages = all.flatMap((e, entry) => lay(e, mode === 'both' && (e.first ? pictures[0] : e.art && pictures[Math.floor(side.indexOf(e) * pictures.length / side.length)])).map(p => ({ ...p, entry })));
++      }
++      return { entry: was?.entry ?? 0, before, shown };
++    }
+     const show = () => {
+-      slide.innerHTML = all[at];
+-      slide.scrollTop = 0;
+-      fit();
+-      $('[data-at]', box).textContent = `${at + 1} / ${all.length}`;
++      const p = pages[at];
++      slide.innerHTML = p.shown && p.after ? p.after : p.html;
++      $('[data-at]', box).textContent = `${at + 1} / ${pages.length}`;
+       $('[data-go="-1"]', box).disabled = !at;
+-      $('[data-go="1"]', box).disabled = at === all.length - 1;
++      $('[data-go="1"]', box).disabled = at === pages.length - 1;
++    };
++    let place = 0; // where the words were, while only the picture is shown
++    const again = () => { // the screen was turned or its size changed: the same idea stays in view
++      const { entry, before, shown } = layout();
++      const from = pages.findIndex(p => p.entry === entry), to = pages.filter(p => p.entry === entry).length;
++      at = Math.max(0, from + Math.min(before, to - 1));
++      if (shown && pages[at].after) pages[at].shown = true;
++      show();
+     };
+-    const go = step => { at = Math.min(all.length - 1, Math.max(0, at + step)); show(); };
++    async function choose(next) {
++      told.textContent = '';
++      if (next !== 'text') {
++        // The picture files are asked for only now. Until they have come, and if they do not come, the words stay.
++        const got = await Promise.all(pictures.flatMap(p => p.layers).map(([file]) => { const i = new Image(); i.src = `ministry/art/${file}`; return i.decode().then(() => true, () => false); }));
++        if (!box.isConnected || pick.value !== next) return;
++        if (got.includes(false)) { pick.value = mode; told.textContent = SHOW.failed; return again(); }
++      }
++      if (mode !== 'picture') place = pages[at]?.entry ?? 0;
++      if (mode === 'picture' || next === 'picture') pages = []; // the two kinds of slides are not counted alike
++      mode = next;
++      store.set(CHOICE, mode);
++      layout();
++      at = Math.max(0, mode === 'picture' ? 0 : pages.findIndex(p => p.entry === place));
++      show();
++    }
++    const go = step => { pages[at].shown = false; at = Math.min(pages.length - 1, Math.max(0, at + step)); show(); };
+     const key = e => {
++      if (e.target === pick && e.key !== 'Escape') return; // the arrows choose in the list
+       const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+       if (!step && e.key !== 'Escape') return;
+       e.preventDefault();
+       e.stopPropagation();
+       step ? go(step) : shut();
+     };
+-    shut = () => { box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); removeEventListener('resize', fit); shut = () => {}; };
++    let wait = 0;
++    const turned = () => { clearTimeout(wait); wait = setTimeout(again, 120); };
++    shut = () => { clearTimeout(wait); box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); removeEventListener('resize', turned); shut = () => {}; };
+     addEventListener('keydown', key, true);
+     addEventListener('hashchange', shut);
+-    addEventListener('resize', fit);
++    addEventListener('resize', turned);
+     box.onclick = e => {
+       // A verse link opens the reader: the classroom view closes with the page.
+       const button = e.target.closest('button');
+       if (!button) return;
+       if (button.dataset.go) go(+button.dataset.go);
+       else if ('shut' in button.dataset) shut();
+-      else if ('answer' in button.dataset) { button.parentElement.nextElementSibling.hidden = false; button.parentElement.remove(); fit(); }
++      else if ('answer' in button.dataset) { pages[at].shown = true; show(); box.focus(); }
+     };
++    if (pick) pick.onchange = () => { choose(pick.value); box.focus(); };
+     document.body.append(box);
+-    show();
++    again();
+     box.focus();
++    if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (box.isConnected) again(); });
++    const last = pick && store.get(CHOICE, 'text');
++    if (['picture', 'both'].includes(last)) { pick.value = last; choose(last); }
+   }
+ 
+   // ---------- Printed sheets ----------
+@@ -211,7 +305,15 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
+     const clues = down => `<h2>${down ? w.down : w.across}</h2><ul>${made.words.filter(p => p.down === down).map(p => `<li>${p.number}. ${esc(p.clue)} (${p.letters.length})</li>`).join('')}</ul>`;
+     sheet(`<div class="page"><h1>${w.crossword}</h1>${grid(false)}${clues(false)}${clues(true)}</div><h2>${w.key}</h2>${grid(true)}`);
+   }
++  // One line drawing on one A4 page. It prints only after the picture has come; without it nothing prints.
++  async function coloring({ file, note, title, reading, rich, here }) {
++    const image = new Image();
++    image.src = `ministry/art/${file}`;
++    await image.decode();
++    if (!here()) return; // the reader went to another page while it came
++    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style><h1>${rich(title)}</h1><p style="margin:2pt 0 6pt">${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p><img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`);
++  }
+   const teaching = ({ lang, more, rich }) => sheet(`<h1>${WORDS[lang].teaching}</h1><p>${WORDS[lang].cards}. ${esc(FOTMore.WORDS[lang].quiet)}</p>${cards(more, lang, rich)}`);
+   const record = ({ lang }) => sheet(`<h1>${WORDS[lang].record}</h1><table class="wide"><tr>${WORDS[lang].recordHead.map(x => `<th>${x}</th>`).join('')}</tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(18)}</table>`);
+-  return { slides, student, teacher, schedule, plan, activity, bingo, crossword, teaching, record, deck };
++  return { coloring, slides, student, teacher, schedule, plan, activity, bingo, crossword, teaching, record, deck };
+ })();
+diff --git a/ministry/games-more.js b/ministry/games-more.js
+index d08081f6..f4d2aab5 100644
+--- a/ministry/games-more.js
++++ b/ministry/games-more.js
+@@ -5,7 +5,7 @@ var FOTMore = globalThis.FOTMore || (() => {
+   const WORDS = {
+     en: { groups: ['Bible knowledge', 'Scripture memory', 'Books, places and history', 'Words and puzzles', 'Doctrine and Christian living', 'Classroom and group'],
+       whosaid: 'Who Said It?', riddles: 'Bible Riddles', mysteries: 'Bible Mysteries', correction: 'Find the Wrong Word', review: 'Memory Review', places: 'Bible Places', journeys: 'Journeys', family: 'Family Trees', kings: 'Kings', prophets: 'Prophets', prophecy: 'Promise and Fulfilment', crossword: 'Crossword', wordsearch: 'Word Search', bingo: 'Bible Bingo', secret: 'Secret Message', taboo: 'Say It Another Way', escape: 'Locked Room', facts: 'Does the Bible Say That?', rightly: 'Rightly Dividing', salvation: 'Salvation', doctrine: 'Doctrine Matching', situations: 'Living It', gospel: 'Sharing the Gospel', apologetics: 'Giving an Answer', quizshow: 'Quiz Show', challenge: 'Team Challenge', progressive: 'Climbing Challenge', charades: 'Acting Cards', drawing: 'Drawing Challenge', treasure: 'Treasure Hunt', peer: 'Teach a Friend', discussion: 'Class Discussion',
+-      whoSaid: 'Who said this, or to whom does it belong?', wrongWord: 'One word has been changed. Tap it.', code: 'Each number is a letter. Work out the verse.', giveLetter: 'Show one letter', secretDone: 'I read it', showNotes: 'Show the notes', talked: 'We did it', notDone: 'Not yet', inStops: 'Tap the places in the order of the journey.', matchRef: 'Tap a promise, then where the New Testament says it was fulfilled.', matchTerm: 'Tap a word, then its meaning.', bible: 'The Bible says this', notBible: 'The Bible does not say this', checkIt: 'Check', across: 'Across', down: 'Down', crossNote: 'Type the letters. One word for each clue.', findWord: 'Tap the first letter of a word, then its last letter.', nextClue: 'Next clue', bingoNote: 'Read the clue, then tap the word on your card. Fill one line.', bingoWin: 'Bingo!', avoid: 'Explain the word without saying it, or these', guessed: 'They guessed it', lock: 'Lock', tryAgain: 'Not yet. Try again.', opened: 'The lock opens.', points: 'points', point: 'point', boards: ['Lessons', 'Verses', 'Who am I?'], notes: 'Notes for the leader', readyWord: 'One learner reads this and does not show the others.', quiet: 'Never act or draw God, or the suffering and death of Christ.', none: 'There is nothing for this yet.' },
++      whoSaid: 'Who said this, or to whom does it belong?', wrongWord: 'One word has been changed. Tap it.', code: 'Each number is a letter. Work out the verse.', giveLetter: 'Show one letter', secretDone: 'I read it', showNotes: 'Show the notes', talked: 'We did it', notDone: 'Not yet', inStops: 'Tap the places in the order of the journey.', matchRef: 'Tap a promise, then where the New Testament says it was fulfilled.', matchTerm: 'Tap a word, then its meaning.', bible: 'The Bible says this', notBible: 'The Bible does not say this', checkIt: 'Check', across: 'Across', down: 'Down', crossNote: 'Type the letters. One word for each clue.', findWord: 'Tap the first letter of a word, then its last letter.', nextClue: 'Next clue', bingoNote: 'Read the clue, then tap the word on your card. Fill one line.', bingoPicture: 'Listen to the name, then tap its picture. Fill one line.', bingoWin: 'Bingo!', avoid: 'Explain the word without saying it, or these', guessed: 'They guessed it', lock: 'Lock', tryAgain: 'Not yet. Try again.', opened: 'The lock opens.', points: 'points', point: 'point', boards: ['Lessons', 'Verses', 'Who am I?'], notes: 'Notes for the leader', readyWord: 'One learner reads this and does not show the others.', quiet: 'Never act or draw God, or the suffering and death of Christ.', none: 'There is nothing for this yet.' },
+     tl: { groups: ['Kaalaman sa Biblia', 'Pagsasaulo ng Kasulatan', 'Mga aklat, lugar at kasaysayan', 'Mga salita at palaisipan', 'Doktrina at pamumuhay Cristiano', 'Gawaing pangklase at pangkat'],
+       whosaid: 'Sino ang Nagsabi?', riddles: 'Mga Bugtong sa Biblia', mysteries: 'Mga Hiwaga sa Biblia', correction: 'Hanapin ang Maling Salita', review: 'Balik-Saulo', places: 'Mga Lugar sa Biblia', journeys: 'Mga Paglalakbay', family: 'Mga Angkan', kings: 'Mga Hari', prophets: 'Mga Propeta', prophecy: 'Pangako at Katuparan', crossword: 'Crossword', wordsearch: 'Hanap-Salita', bingo: 'Bingo sa Biblia', secret: 'Lihim na Mensahe', taboo: 'Sabihin sa Ibang Paraan', escape: 'Nakakandadong Silid', facts: 'Sinasabi Ba Iyan ng Biblia?', rightly: 'Wastong Paghahati', salvation: 'Kaligtasan', doctrine: 'Pagtambalin ang Doktrina', situations: 'Isabuhay', gospel: 'Pagbabahagi ng Ebanghelio', apologetics: 'Pagsagot sa Nagtatanong', quizshow: 'Paligsahan', challenge: 'Hamon ng Koponan', progressive: 'Pataas na Hamon', charades: 'Mga Kard ng Pag-arte', drawing: 'Hamon sa Pagguhit', treasure: 'Paghahanap ng Kayamanan', peer: 'Turuan ang Kaibigan', discussion: 'Talakayan ng Klase',
+       whoSaid: 'Sino ang nagsabi nito?', wrongWord: 'May isang salitang pinalitan. Pindutin ito.', code: 'Bawat numero ay isang titik. Hulaan ang talata.', giveLetter: 'Magpakita ng isang titik', secretDone: 'Nabasa ko', showNotes: 'Ipakita ang tala', talked: 'Nagawa namin', notDone: 'Hindi pa', inStops: 'Pindutin ang mga lugar ayon sa pagkakasunod ng paglalakbay.', matchRef: 'Pindutin ang pangako, saka kung saan sinasabi ng Bagong Tipan na natupad.', matchTerm: 'Pindutin ang salita, saka ang kahulugan.', bible: 'Sinasabi ito ng Biblia', notBible: 'Hindi ito sinasabi ng Biblia', checkIt: 'Suriin', across: 'Pahalang', down: 'Pababa', crossNote: 'I-type ang mga titik. Isang salita sa bawat palatandaan.', findWord: 'Pindutin ang unang titik ng salita, saka ang huli.', nextClue: 'Susunod na palatandaan', bingoNote: 'Basahin ang palatandaan, saka pindutin ang salita sa iyong kard. Punan ang isang hanay.', bingoWin: 'Bingo!', avoid: 'Ipaliwanag ang salita nang hindi ito binabanggit, o ang mga ito', guessed: 'Nahulaan nila', lock: 'Kandado', tryAgain: 'Hindi pa. Subukan muli.', opened: 'Bumukas ang kandado.', points: 'puntos', point: 'puntos', boards: ['Mga aralin', 'Mga talata', 'Sino ako?'], notes: 'Tala para sa tagapanguna', readyWord: 'Isang mag-aaral ang babasa nito at hindi ipakikita sa iba.', quiet: 'Huwag kailanman iarte o iguhit ang Dios, o ang pagdurusa at kamatayan ni Cristo.', none: 'Wala pang laman para rito.' },
+@@ -109,7 +109,7 @@ var FOTMore = globalThis.FOTMore || (() => {
+   const cellStyle = 'width:100%;aspect-ratio:1;min-width:0;padding:0;text-align:center;font:600 16px monospace;border:1px solid var(--line,#999);border-radius:3px;background:var(--panel,#fff);color:var(--ink,#111)';
+ 
+   function build(kit) {
+-    const { choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, text, cite, elsewhere, like, gaps } = kit;
++    const { face, choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, text, cite, elsewhere, like, gaps } = kit;
+     const mine = (list, only, level, least) => only ? list.filter(x => x.lessons.includes(only)) : level ? upTo(list, level, least) : list;
+ 
+     // A prompt the class does together; the notes are for the leader and open when asked.
+@@ -243,7 +243,7 @@ var FOTMore = globalThis.FOTMore || (() => {
+       let call = 0;
+       const lines = [...Array(side).keys()].flatMap(i => [[...Array(side).keys()].map(j => i * side + j), [...Array(side).keys()].map(j => j * side + i)])
+         .concat([[...Array(side).keys()].map(i => i * side + i), [...Array(side).keys()].map(i => i * side + side - 1 - i)]);
+-      el.innerHTML = `<p class="hint">${w.bingoNote}</p><p><strong data-clue></strong></p><div style="${style};grid-template-columns:repeat(${side},minmax(0,9em))">${card.map((x, i) => `<button type="button" class="btn" data-bingo="${i}" aria-pressed="false" style="overflow-wrap:anywhere;min-height:3.5em">${esc(x.word)}</button>`).join('')}</div><p><button type="button" class="btn" data-next-clue>${w.nextClue}</button></p><p role="status" data-note></p>`;
++      el.innerHTML = `<p class="hint">${card[0].file ? w.bingoPicture : w.bingoNote}</p><p><strong data-clue></strong></p><div style="${style};grid-template-columns:repeat(${side},minmax(0,9em))">${card.map((x, i) => `<button type="button" class="btn" data-bingo="${i}" aria-pressed="false" style="overflow-wrap:anywhere;min-height:3.5em">${x.file ? face(x, true) : esc(x.word)}</button>`).join('')}</div><p><button type="button" class="btn" data-next-clue>${w.nextClue}</button></p><p role="status" data-note></p>`;
+       // A clue whose word is already marked is passed over.
+       const show = () => { while (marked.has(card.indexOf(calls[call % calls.length]))) call++; $('[data-clue]', el).textContent = calls[call % calls.length].meaning; };
+       show();
+@@ -258,7 +258,7 @@ var FOTMore = globalThis.FOTMore || (() => {
+           marked.add(at);
+           button.classList.add('main');
+           button.setAttribute('aria-pressed', 'true');
+-          button.textContent = '✓ ' + card[at].word;
++          button.prepend('✓ ');
+           $('[data-note]', el).textContent = api.words.right;
+           if (lines.some(line => line.every(i => marked.has(i)))) { api.point(); return end(true); }
+           api.pass();
+@@ -388,7 +388,10 @@ var FOTMore = globalThis.FOTMore || (() => {
+         const words = only ? [...new Set((await text(memory[0], lang)).match(/\p{L}{4,}/gu))] : upTo(more.terms, level, 8).map(x => x.word);
+         return [searchCard({ list: pick(words, level + 4) })];
+       },
+-      bingo: ({ more, level }) => [bingoCard({ terms: upTo(more.terms, level, level === 1 ? 9 : 16), side: level === 1 ? 3 : 4 })],
++      bingo: async ({ more, level, pictureCards }) => {
++        const all = await pictureCards(); // ages 3–6: pictures; the leader reads the word aloud
++        return [bingoCard({ terms: all.length ? all.map(x => ({ ...x, meaning: x.word })) : upTo(more.terms, level, level === 1 ? 9 : 16), side: level === 1 ? 3 : 4 })];
++      },
+       secret: async ({ memory, lang, rich, level }) => (await verseList(memory, lang, level + 2)).map(({ ref, verse }) => secretCard({ verse, ref: cite(ref, rich) })),
+       taboo: ({ more, level, lang, rich, count }) => pick(upTo(more.terms, level, 6), count).map(x =>
+         revealCard({ ask: `<p><strong>${esc(x.word)}</strong></p><p>${WORDS[lang].avoid}: ${x.avoid.map(esc).join(', ')}</p>`, notes: `${esc(x.meaning)} ${cite(x.ref, rich)}`, hint: WORDS[lang].readyWord, done: WORDS[lang].guessed })),
+diff --git a/ministry/games.js b/ministry/games.js
+index 779a943a..16c91489 100644
+--- a/ministry/games.js
++++ b/ministry/games.js
+@@ -4,7 +4,8 @@
+ // artwork of its own, no names, nothing stored or sent. A score is only a score.
+ var FOTGames = globalThis.FOTGames || (() => {
+   const WORDS = {
+-    en: { flashcards: 'Flashcards', reference: 'Where is it written?', categories: 'Book Groups', whichRef: 'Which reference is this verse?', whichGroup: 'Which group does this book belong to?', recall: 'Say the verse, then check it.', knew: 'I knew it', groups: ['Law', 'History', 'Poetry and wisdom', 'Major prophets', 'Minor prophets', 'Gospels', 'Acts (history)', 'Letters of Paul', 'Other letters', 'Prophecy of the New Testament'], ordered: 'Now it is in order.', later: 'Good try. Say it again later.', who: 'Who Am I?', scramble: 'Verse Scramble', match: 'Bible Matching', books: '66 Bible Books', disappear: 'Disappearing Verse', detective: 'Bible Detective', timeline: 'Timeline Challenge', drill: 'Sword Drill', level: 'Level', easy: 'Easy', medium: 'Medium', hard: 'Hard', timer: 'Timer', off: 'Off', seconds: 'seconds', left: 'Time left', timeUp: 'Time is up.', another: 'Another clue', clue: 'Who am I?', inOrder: 'Tap the parts of the verse in order.', earlier: 'Tap what happened first, then the next.', notThat: 'Not that one yet.', pair: 'Tap a name, then what that person did.', matched: 'All matched.', whereIs: 'Which part of the Bible is this book in?', ot: 'Old Testament', nt: 'New Testament', after: 'Which book comes right after this one?', between: 'Which book is between these two?', say: 'Read the verse aloud. Then hide some words and say it again.', hide: 'Hide more words', check: 'Show the verse', said: 'I said it all', notYet: 'Not yet', find: 'Find this verse in your Bible.', found: 'Found it', first: 'Which team found it first?', nobody: 'Neither', reading: 'Read the verse to the group if they cannot read it yet.', failed: 'The Bible text could not be loaded. Check the connection, then try again.', trivia: 'Bible Trivia', truefalse: 'True or False', verse: 'Complete the Verse', note: 'Questions from the lessons for this age group.', one: 'One player or one group', two: 'Two teams take turns', team: 'Team', turn: 'Turn of team', yes: 'True', no: 'False', answer: 'The answer given is', missing: 'Which word is missing?', next: 'Next', score: 'Score', done: 'Well played! Read the verses again and try once more.', again: 'Play again', back: 'Choose another activity', right: 'Correct.', wrong: 'Not yet. The right answer is marked.', question: 'Question' },
++    // …Picture: English only until a native reader has checked the picture names; the other languages play with words.
++    en: { pairPicture: 'Tap a picture, then its name.', flashcards: 'Flashcards', reference: 'Where is it written?', categories: 'Book Groups', whichRef: 'Which reference is this verse?', whichGroup: 'Which group does this book belong to?', recall: 'Say the verse, then check it.', knew: 'I knew it', groups: ['Law', 'History', 'Poetry and wisdom', 'Major prophets', 'Minor prophets', 'Gospels', 'Acts (history)', 'Letters of Paul', 'Other letters', 'Prophecy of the New Testament'], ordered: 'Now it is in order.', later: 'Good try. Say it again later.', who: 'Who Am I?', scramble: 'Verse Scramble', match: 'Bible Matching', books: '66 Bible Books', disappear: 'Disappearing Verse', detective: 'Bible Detective', timeline: 'Timeline Challenge', drill: 'Sword Drill', level: 'Level', easy: 'Easy', medium: 'Medium', hard: 'Hard', timer: 'Timer', off: 'Off', seconds: 'seconds', left: 'Time left', timeUp: 'Time is up.', another: 'Another clue', clue: 'Who am I?', inOrder: 'Tap the parts of the verse in order.', earlier: 'Tap what happened first, then the next.', notThat: 'Not that one yet.', pair: 'Tap a name, then what that person did.', matched: 'All matched.', whereIs: 'Which part of the Bible is this book in?', ot: 'Old Testament', nt: 'New Testament', after: 'Which book comes right after this one?', between: 'Which book is between these two?', say: 'Read the verse aloud. Then hide some words and say it again.', hide: 'Hide more words', check: 'Show the verse', said: 'I said it all', notYet: 'Not yet', find: 'Find this verse in your Bible.', found: 'Found it', first: 'Which team found it first?', nobody: 'Neither', reading: 'Read the verse to the group if they cannot read it yet.', failed: 'The Bible text could not be loaded. Check the connection, then try again.', trivia: 'Bible Trivia', truefalse: 'True or False', verse: 'Complete the Verse', note: 'Questions from the lessons for this age group.', one: 'One player or one group', two: 'Two teams take turns', team: 'Team', turn: 'Turn of team', yes: 'True', no: 'False', answer: 'The answer given is', missing: 'Which word is missing?', next: 'Next', score: 'Score', done: 'Well played! Read the verses again and try once more.', again: 'Play again', back: 'Choose another activity', right: 'Correct.', wrong: 'Not yet. The right answer is marked.', question: 'Question' },
+     tl: { flashcards: 'Mga Flashcard', reference: 'Saan Ito Nakasulat?', categories: 'Pangkat ng mga Aklat', whichRef: 'Anong sanggunian ang talatang ito?', whichGroup: 'Saang pangkat kabilang ang aklat na ito?', recall: 'Bigkasin ang talata, saka tingnan.', knew: 'Alam ko', groups: ['Kautusan', 'Kasaysayan', 'Tula at karunungan', 'Malalaking propeta', 'Maliliit na propeta', 'Mga Ebanghelyo', 'Mga Gawa (kasaysayan)', 'Mga sulat ni Pablo', 'Iba pang mga sulat', 'Hula ng Bagong Tipan'], ordered: 'Ayan, sunod-sunod na.', later: 'Magaling ang subok. Bigkasin muli mamaya.', who: 'Sino Ako?', scramble: 'Ayusin ang Talata', match: 'Pagtambalin', books: '66 Aklat ng Biblia', disappear: 'Nawawalang Talata', detective: 'Detektib sa Biblia', timeline: 'Ayos ng Pangyayari', drill: 'Sword Drill', level: 'Antas', easy: 'Madali', medium: 'Katamtaman', hard: 'Mahirap', timer: 'Orasan', off: 'Wala', seconds: 'segundo', left: 'Natitirang oras', timeUp: 'Ubos na ang oras.', another: 'Isa pang palatandaan', clue: 'Sino ako?', inOrder: 'Pindutin ang mga bahagi ng talata ayon sa pagkakasunod.', earlier: 'Pindutin ang unang nangyari, saka ang sumunod.', notThat: 'Hindi pa iyan.', pair: 'Pindutin ang pangalan, saka ang ginawa niya.', matched: 'Natambal nang lahat.', whereIs: 'Saang bahagi ng Biblia ang aklat na ito?', ot: 'Lumang Tipan', nt: 'Bagong Tipan', after: 'Anong aklat ang kasunod nito?', between: 'Anong aklat ang nasa pagitan ng dalawang ito?', say: 'Basahin nang malakas ang talata. Pagkatapos ay itago ang ilang salita at bigkasin muli.', hide: 'Itago pa ang mga salita', check: 'Ipakita ang talata', said: 'Nabigkas ko lahat', notYet: 'Hindi pa', find: 'Hanapin ang talatang ito sa iyong Biblia.', found: 'Nahanap ko', first: 'Aling koponan ang unang nakahanap?', nobody: 'Wala', reading: 'Basahin ang talata sa grupo kung hindi pa sila marunong bumasa.', failed: 'Hindi ma-load ang teksto ng Biblia. Tingnan ang koneksyon at subukan muli.', trivia: 'Tanong sa Biblia', truefalse: 'Tama o Mali', verse: 'Buuin ang Talata', note: 'Mga tanong mula sa mga aralin para sa edad na ito.', one: 'Isang manlalaro o isang grupo', two: 'Dalawang koponan na halinhinan', team: 'Koponan', turn: 'Pagkakataon ng koponan', yes: 'Tama', no: 'Mali', answer: 'Ang ibinigay na sagot ay', missing: 'Aling salita ang nawawala?', next: 'Susunod', score: 'Iskor', done: 'Mahusay! Basahin muli ang mga talata at subukan ulit.', again: 'Maglaro muli', back: 'Pumili ng ibang gawain', right: 'Tama.', wrong: 'Hindi pa. Minarkahan ang tamang sagot.', question: 'Tanong' },
+     ceb: { flashcards: 'Mga Flashcard', reference: 'Asa Kini Nahisulat?', categories: 'Mga Grupo sa Libro', whichRef: 'Unsang reperensiya kining bersikulo?', whichGroup: 'Asang grupo sakop kining libroha?', recall: 'Sultiha ang bersikulo, unya susiha.', knew: 'Kabalo ko', groups: ['Balaod', 'Kasaysayan', 'Balak ug kaalam', 'Dagkong propeta', 'Gagmayng propeta', 'Mga Ebanghelyo', 'Mga Buhat (kasaysayan)', 'Mga sulat ni Pablo', 'Uban pang sulat', 'Panagna sa Bag-ong Tugon'], ordered: 'Karon nahan-ay na.', later: 'Maayong pagsulay. Sultiha pag-usab unya.', who: 'Kinsa Ako?', scramble: 'Han-aya ang Bersikulo', match: 'Ipares', books: '66 ka Libro sa Biblia', disappear: 'Nawala nga Bersikulo', detective: 'Detektib sa Biblia', timeline: 'Han-ay sa Hitabo', drill: 'Sword Drill', level: 'Ang-ang', easy: 'Sayon', medium: 'Kasarangan', hard: 'Lisod', timer: 'Orasan', off: 'Wala', seconds: 'ka segundo', left: 'Nahibiling oras', timeUp: 'Nahurot na ang oras.', another: 'Laing timaan', clue: 'Kinsa ako?', inOrder: 'Pislita ang mga bahin sa bersikulo sumala sa han-ay.', earlier: 'Pislita ang unang nahitabo, unya ang sunod.', notThat: 'Dili pa kana.', pair: 'Pislita ang ngalan, unya ang iyang gibuhat.', matched: 'Napares na ang tanan.', whereIs: 'Asang bahin sa Biblia kining libroha?', ot: 'Daang Tugon', nt: 'Bag-ong Tugon', after: 'Unsang libro ang sunod niini?', between: 'Unsang libro ang tunga niining duha?', say: 'Basaha og kusog ang bersikulo. Unya tagoi ang pipila ka pulong ug sultiha pag-usab.', hide: 'Tagoi ang dugang pulong', check: 'Ipakita ang bersikulo', said: 'Nasulti nako tanan', notYet: 'Wala pa', find: 'Pangitaa kini nga bersikulo sa imong Biblia.', found: 'Nakit-an nako', first: 'Unsang team ang unang nakakita?', nobody: 'Wala', reading: 'Basaha ang bersikulo sa grupo kon dili pa sila makabasa.', failed: 'Dili ma-load ang teksto sa Biblia. Susiha ang koneksyon ug sulayi pag-usab.', trivia: 'Pangutana sa Biblia', truefalse: 'Tinuod o Sayop', verse: 'Kompletoha ang Bersikulo', note: 'Mga pangutana gikan sa mga leksiyon alang niining edara.', one: 'Usa ka magdudula o usa ka grupo', two: 'Duha ka team nga magpulipuli', team: 'Team', turn: 'Turno sa team', yes: 'Tinuod', no: 'Sayop', answer: 'Ang gihatag nga tubag', missing: 'Unsang pulong ang kulang?', next: 'Sunod', score: 'Puntos', done: 'Maayo! Basaha pag-usab ang mga bersikulo ug sulayi og usab.', again: 'Dula pag-usab', back: 'Pili og laing kalingawan', right: 'Husto.', wrong: 'Dili pa. Gimarkahan ang hustong tubag.', question: 'Pangutana' },
+   };
+@@ -85,13 +86,17 @@ var FOTGames = globalThis.FOTGames || (() => {
+     };
+   };
+ 
++  // A picture card, or words. A picture that does not come (offline, not saved) leaves its words (view.js).
++  const face = (x, fill) => x.file ? `<img data-picture-card src="ministry/art/${esc(x.file)}" alt="${esc(x.word)}" width="112" height="112" style="display:block;${fill ? 'width:100%' : 'max-width:100%'};height:auto;background:#FFF8E9;border-radius:6px">` : esc(x);
++
+   // Names on one side, what they did on the other. Each try is one turn.
+   const matchCard = ({ pairs, why }) => (el, api) => {
+     let name = null, left = pairs.length;
+-    const column = (items, side) => items.map(x => `<p><button type="button" class="btn" data-side="${side}" data-key="${x}" aria-pressed="false">${esc(pairs[x][side])}</button></p>`).join('');
++    const column = (items, side) => items.map(x => `<p><button type="button" class="btn" data-side="${side}" data-key="${x}" aria-pressed="false">${face(pairs[x][side])}</button></p>`).join('');
+     const order = () => shuffle(pairs.map((_, i) => i));
+-    el.innerHTML = `<p>${api.words.pair}</p><div class="section-grid"><div>${column(order(), 0)}</div><div>${column(order(), 1)}</div></div><p data-note role="status"></p>`;
+-    const done = button => { button.disabled = true; button.textContent = '✓ ' + button.textContent; button.setAttribute('aria-pressed', false); };
++    const pictured = pairs[0][0].file;
++    el.innerHTML = `<p>${pictured ? api.words.pairPicture : api.words.pair}</p><div class="${pictured ? '' : 'section-grid'}"${pictured ? ' style="display:grid;grid-template-columns:1fr 1fr;gap:.5em;max-width:30em"' : ''}><div>${column(order(), 0)}</div><div>${column(order(), 1)}</div></div><p data-note role="status"></p>`;
++    const done = button => { button.disabled = true; button.prepend('✓ '); button.setAttribute('aria-pressed', false); };
+     return {
+       click: target => {
+         const button = target.closest('[data-side]');
+@@ -220,10 +225,14 @@ var FOTGames = globalThis.FOTGames || (() => {
+     })),
+     disappear: ({ memory, lang, rich, level, count }) => Promise.all(pick(memory, count).map(async ref =>
+       hideCard({ verse: await text(ref, lang), ref: cite(ref, rich), steps: level + 1 }))),
+-    match: ({ play, rich, level }) => [0, 1].slice(0, level === 1 ? 1 : 2).map(() => {
+-      const some = pick(upTo(play.who, level, 6), [3, 4, 6][level - 1]);
+-      return matchCard({ pairs: some.map(x => [x.name, x.clues.at(-1)]), why: some.map(x => `${esc(x.name)}: ${cite(x.ref, rich)}`).join(' · ') });
+-    }),
++    match: async ({ play, rich, level, pictureCards }) => {
++      const all = await pictureCards(), rounds = [0, 1].slice(0, level === 1 ? 1 : 2);
++      if (all.length) return rounds.map(() => matchCard({ pairs: pick(all, [3, 4, 6][level - 1]).map(x => [x, x.word]), why: '' }));
++      return rounds.map(() => {
++        const some = pick(upTo(play.who, level, 6), [3, 4, 6][level - 1]);
++        return matchCard({ pairs: some.map(x => [x.name, x.clues.at(-1)]), why: some.map(x => `${esc(x.name)}: ${cite(x.ref, rich)}`).join(' · ') });
++      });
++    },
+     books: ({ lang, w, level, count }) => {
+       const names = BIBLE_BOOKS.map(b => b[LANG_ED[lang]]);
+       // Above easy, Genesis and Revelation have no book before or after them to ask for.
+@@ -262,9 +271,9 @@ var FOTGames = globalThis.FOTGames || (() => {
+     })),
+   };
+ 
+-  function start(box, { lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
++  function start(box, { cards: pictureCards, lang, age, quiz, quizBy, memory, drill, play, more, talk, progress, rich, picture, only }) {
+     const extra = FOTMore.WORDS[lang], w = { ...WORDS[lang], ...extra, groups: WORDS[lang].groups };
+-    const builders = { ...BUILD, ...FOTMore.build({ choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
++    const builders = { ...BUILD, ...FOTMore.build({ face, choiceCard, orderCard, matchCard, flashCard, pick, shuffle, upTo, choose, plain, text, cite, elsewhere, like, gaps, BUILD }) };
+     // Easy for ages 3–6, medium for 7–12, hard for 13–18; anyone can change it. A Sword Drill needs a reader.
+     let level = { LE: 1, BA: 2, RT: 3 }[age], teams = 1, seconds = 0, round = 0, clock = 0;
+     // For one lesson, only the activities that have something from that lesson.
+@@ -292,7 +301,7 @@ var FOTGames = globalThis.FOTGames || (() => {
+     async function run(kind) {
+       const mine = ++round;
+       let cards;
+-      try { cards = await builders[kind]({ quiz, quizBy, memory, drill, play, more, talk, progress, lang, age, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
++      try { cards = await builders[kind]({ pictureCards: age === 'LE' ? pictureCards : () => [], quiz, quizBy, memory, drill, play, more, talk, progress, lang, age, w, rich, picture, only, level, count: level === 1 ? 5 : 10 }); }
+       catch {
+         // Only Bible text can fail to load. The activities stay on the screen, so the same button tries again.
+         if (mine !== round || !box.isConnected) return;
+diff --git a/tests/test-areas.mjs b/tests/test-areas.mjs
+index c36da59f..eb2021df 100644
+--- a/tests/test-areas.mjs
++++ b/tests/test-areas.mjs
+@@ -26,8 +26,8 @@ export const AREAS = {
+   },
+   children: {
+     about: 'Children and Youth Ministry',
+-    files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/(fot_children|public_release)/],
+-    tests: ['children-browser', 'children-more-browser', 'children-games-browser', 'children-slides-browser', 'children-pack-browser', 'public-release-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
++    files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/(fot_children|fot_art|public_release)/],
++    tests: ['children-browser', 'children-more-browser', 'children-games-browser', 'children-slides-browser', 'children-pack-browser', 'ministry-pictures-browser', 'ministry-slides-browser', 'public-release-browser', 'menu-layout-browser', 'static-art-browser', 'art-batch02-browser'],
+   },
+   print: {
+     about: 'Print Studio and Gospel tracts',
+diff --git a/tools/fot_children.py b/tools/fot_children.py
+index 583a75f9..60231318 100644
+--- a/tools/fot_children.py
++++ b/tools/fot_children.py
+@@ -23,12 +23,13 @@ ROOT = HERE.parent
+ SOURCES = ROOT / 'content-review' / 'children-youth'
+ SQL_49 = HERE / 'fot_children_v49.sql'
+ ART_49 = HERE / 'fot_art_v49.sql'  # written by hand: the art registry's rows
+-# The art-map steps after v49: fot_updates.STEPS[50] and STEPS[51] (tests/test_fot_integration.py keeps them equal).
++# The art-map steps after v49: fot_updates.STEPS[50], STEPS[51] and STEPS[53] (tests/test_fot_integration.py keeps them equal).
+ LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql',
+              'fot_art_batch02.sql', 'fot_art_batch03_svg.sql', 'fot_art_batch03_vectors.sql', 'fot_art_batch03_scenes.sql',
+              'fot_art_batch04_diagrams.sql', 'fot_art_batch05_classroom.sql', 'fot_art_batch06_layers.sql', 'fot_art_batch06_scenes.sql',
+              'fot_art_batch07_reuse.sql', 'fot_art_batch08_nile.sql', 'fot_art_batch09_samaria.sql', 'fot_art_batch10_classroom.sql',
+-             'fot_art_v51.sql')
++             'fot_art_v51.sql',
++             'fot_art_j09_woman_v5.sql', 'fot_art_production.sql', 'fot_art_production_approval.sql', 'fot_art_v53.sql')
+ # What the owner has approved for the public. Only this goes into the public package (tools/public_release.py):
+ # a lesson as (lesson, age, language); an activity, a teacher's page or a picture's description as (its ID, language).
+ APPROVED = frozenset()
+@@ -157,11 +158,11 @@ def step_sql():
+     return '\n'.join(out) + '\n' + ART_49.read_text(encoding='utf-8')
+ 
+ 
+-def memory_database():
++def memory_database(later=LATER_ART):
+     db = sqlite3.connect(':memory:')
+     db.executescript(SQL_49.read_text(encoding='utf-8'))
+     # Later data-only steps that change the ministry's art map, so the checkout shows what the master would.
+-    for script in LATER_ART:
++    for script in later:
+         db.executescript((HERE / script).read_text(encoding='utf-8'))
+     return closing(db)
+ 
+@@ -198,11 +199,12 @@ def render(db):
+     course['ready'] = {}
+     out = {}
+     note = '// Generated from the Foundation of Truth SQLite master (schema v49). Do not edit.\n'
+-    # Pictures have their own file, apart from the words: the course only says whether there are any.
+-    shown = fot_art.pictures(art)
+-    if shown:
+-        course['pictures'] = True
+-        out['ministry/data/art.js'] = note + f'FOTChildren.add("art",{dump(shown)});\n'
++    # Pictures have their own files, apart from the words: the course only says in which languages, and which lessons
++    # have a coloring sheet.
++    drawn, about = fot_art.exports(art)
++    course.update(about)
++    for name, data in drawn.items():
++        out[f'ministry/data/{name}.js'] = note + f'FOTChildren.add("{name}",{dump(data)});\n'
+     for lesson, age, lang, status, payload in rows:
+         key = f'{age}-{lesson}'
+         course['ready'].setdefault(key, []).append(lang)
