@@ -62,7 +62,7 @@ var FOTDesign = globalThis.FOTDesign || (() => {
         if (refs.length) return all.filter(x => refList(`${x.reading[age]}; ${x.memory[age]}`).some(a => refs.some(b => overlap(a, b))) || (book && flat(x.own).includes(ask)));
         // First what is in the title, then the lessons whose topic words or questions speak of it.
         const named = all.filter(x => flat(x.key) === ask || x.id.toLowerCase() === ask || parts.every(p => flat(`${x.own} ${x.subject} ${x.level.title[lang]}`).includes(p)));
-        const about = ask.length < 3 ? [] : all.filter(x => !named.includes(x) && (topic.has(x.id) || parts.every(p => (asked[x.id] ||= flat((kit.quiz?.[x.id] || []).map(q => `${q.q} ${q.choices[q.correct]}`).join(' '))).includes(p))));
+        const about = ask.length < 3 ? [] : all.filter(x => !named.includes(x) && (topic.has(x.id) || parts.map(p => p.length > 6 ? p.replace(/(ness|ing|ed|s)$/, '') : p).every(p => (asked[x.id] ||= flat((kit.quiz?.[x.id] || []).map(q => `${q.q} ${q.choices[q.correct]}`).join(' '))).includes(p))));
         return [...named, ...about];
       };
       const draw = () => {

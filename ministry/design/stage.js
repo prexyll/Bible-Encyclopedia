@@ -72,10 +72,11 @@ var FOTStage = globalThis.FOTStage || (() => {
     function fit() {
       play.classList.remove('gs-in', 'gs-dense'); play.classList.add('gs-measure'); // a moving card has no fixed size
       const w = innerWidth, h = innerHeight; const low = 11, high = Math.min(76, Math.max(20, h > w ? Math.min(w * 0.072, h * 0.05) : Math.min(w * 0.052, h * 0.075)));
-      const ok = n => { play.style.fontSize = n + 'px'; const p = play.getBoundingClientRect(); return play.scrollHeight <= play.clientHeight + 1 && play.scrollWidth <= play.clientWidth + 1 && ![...play.querySelectorAll('[data-fit]')].some(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > p.right + 1); };
+      const ok = n => { play.style.fontSize = n + 'px'; const p = play.getBoundingClientRect(); return play.scrollHeight <= play.clientHeight + 1 && play.scrollWidth <= play.clientWidth + 1 && ![...play.querySelectorAll('[data-fit]')].some(e => e.scrollWidth > e.clientWidth || e.getBoundingClientRect().right > p.right + 1); };
       const search = () => { let a = low, b = high; for (let i = 0; i < 8; i++) { const mid = (a + b) / 2; if (ok(mid)) a = mid; else b = mid; } return ok(a) ? a : 0; };
       // A long verse on a small screen: first the answers give up their extra height, then the letters get smaller.
       if (!ok(high) && search() < 16) { const roomy = parseFloat(play.style.fontSize); play.classList.add('gs-dense'); if (search() < roomy) { play.classList.remove('gs-dense'); search(); } }
+      play.style.fontSize = parseFloat(play.style.fontSize) * 0.98 + 'px'; // widths are measured in whole pixels: a little less, so that no word breaks
       play.classList.toggle('gs-tight', play.scrollHeight > play.clientHeight + 1); play.classList.remove('gs-measure');
     }
     const put = html => { play.innerHTML = html; fit(); if (!still()) play.classList.add('gs-in'); $$('img', play).forEach(i => { if (!i.complete) i.onload = i.onerror = fit; }); };
@@ -110,7 +111,7 @@ var FOTStage = globalThis.FOTStage || (() => {
     function choice(model, done, more = {}) {
       const open = !model.tf && /[\p{L}\d,;’']$/u.test(model.ask) ? ' …' : ''; // the answer completes the sentence
       let over = false;
-      const tiles = model.choices.map((c, i) => `<button type="button" class="gs-tile c${i % 4}${model.tf ? ' tf' + i : ''}" data-pick="${i}" data-key="${model.tf ? 'TF'[i] : LETTERS[i]}"><kbd>${model.tf ? '✓✗'[i] : LETTERS[i]}</kbd><span data-fit>${esc(c)}</span></button>`).join('');
+      const tiles = model.choices.map((c, i) => `<button type="button" class="gs-tile c${i % 4}${model.tf ? ' tf' + i : ''}" data-pick="${i}" data-key="${model.tf ? 'TF'[i] : LETTERS[i]}"><kbd>${model.tf ? '✓✗'[i] : LETTERS[i]}</kbd><span data-fit data-word>${esc(c)}</span></button>`).join('');
       const draw = extra => put(`<div class="gs-q ${model.tf ? 'gs-tf' : ''} n${model.choices.length}">${more.side || ''}<div class="gs-body">${more.label ? `<p class="gs-label">${more.label}</p>` : ''}<div class="gs-ask" data-fit>${model.ask}${open}${model.note ? `<p class="gs-note">${model.note}</p>` : ''}</div><div class="gs-tiles">${tiles}</div><div data-after>${extra || ''}</div></div></div>`);
       draw(); model.extra?.(play); start();
       const end = chosen => {
@@ -141,7 +142,7 @@ var FOTStage = globalThis.FOTStage || (() => {
       // Pictures (or names) above, their words below. Each try is one turn.
       match: model => {
         const order = () => FOTGames.pick(model.pairs.map((_, i) => i), model.pairs.length), pictured = !!model.pairs[0][0].file; let first = null, found = 0;
-        const face = (x, n, side) => x.file ? `<img src="ministry/art/${esc(x.file)}" alt="${esc(x.word)}" draggable="false">` : `<span data-fit>${esc(x)}</span>`;
+        const face = (x, n, side) => x.file ? `<img src="ministry/art/${esc(x.file)}" alt="${esc(x.word)}" draggable="false">` : `<span data-fit data-word>${esc(x)}</span>`;
         const row = side => order().map((x, n) => `<button type="button" class="gs-card s${side}${model.pairs[x][side].file ? ' pic' : ''}" data-side="${side}" data-pair="${x}" data-key="${side ? LETTERS[n] : n + 1}" aria-pressed="false"><kbd>${side ? LETTERS[n] : n + 1}</kbd>${face(model.pairs[x][side], n, side)}</button>`).join('');
         put(`<div class="gs-match ${pictured ? 'pics' : 'words'}" style="--n:${model.pairs.length}"><div class="gs-row">${row(0)}</div><div class="gs-row">${row(1)}</div><div data-after></div></div>`); start();
         const end = done => { stop(); if (!done) $$('button.gs-card', play).forEach(b => { b.disabled = true; }); $('[data-after]', play).innerHTML = why(done ? true : undefined, `${w.matched} ${model.why}`.trim()).replace('✓ Correct!', '✓ All matched!') + nextButton(at === cards.length - 1); fit(); $('[data-act="next"]', play)?.focus({ preventScroll: true }); };
@@ -296,8 +297,8 @@ var FOTStage = globalThis.FOTStage || (() => {
     };
     let wait = 0; const turned = () => { clearTimeout(wait); wait = setTimeout(fit, 80); };
     const before = document.activeElement, dead = ['fullscreenchange', 'webkitfullscreenchange'];
-    shut = () => { round++; stop(); clearTimeout(held); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); box.remove(); removeEventListener('keydown', keys, true); removeEventListener('hashchange', shut); removeEventListener('resize', turned); dead.forEach(k => document.removeEventListener(k, shape)); document.body.classList.remove('gs-open'); shut = () => {}; before?.focus?.({ preventScroll: true }); dispatchEvent(new Event('fot-game-closed')); };
-    addEventListener('keydown', keys, true); addEventListener('hashchange', shut); addEventListener('resize', turned); dead.forEach(k => document.addEventListener(k, shape));
+    shut = () => { round++; stop(); clearTimeout(held); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); box.remove(); removeEventListener('keydown', keys, true); removeEventListener('hashchange', shut); removeEventListener('resize', turned); document.fonts?.removeEventListener('loadingdone', turned); dead.forEach(k => document.removeEventListener(k, shape)); document.body.classList.remove('gs-open'); shut = () => {}; before?.focus?.({ preventScroll: true }); dispatchEvent(new Event('fot-game-closed')); };
+    addEventListener('keydown', keys, true); addEventListener('hashchange', shut); addEventListener('resize', turned); document.fonts?.addEventListener('loadingdone', turned); dead.forEach(k => document.addEventListener(k, shape));
     document.body.append(box); document.body.classList.add('gs-open');
     if (quick?.start) begin(); else setup();
     box.focus({ preventScroll: true }); document.fonts?.ready.then(() => { if (box.isConnected) fit(); });

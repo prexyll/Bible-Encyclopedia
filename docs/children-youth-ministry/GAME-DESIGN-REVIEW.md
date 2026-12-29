@@ -4,6 +4,8 @@ Branch `claude/ministry-game-design`, made from the final integration (v252, wit
 have not changed; the new ones are beside them, at Teach → Children and Youth Ministry → "Design preview", or `#/teach/children/design`.
 Nothing is applied to the other activities before the owner approves.
 
+Screenshots: `design-review/` in this folder.
+
 ## What can be tried
 | Prototype | What is new |
 | --- | --- |

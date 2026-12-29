@@ -29,6 +29,8 @@ const look = game => {
   }));
   things.forEach((e, i) => { const r = at[i]; if (r.left < -1 || r.right > innerWidth + 1 || game && (r.top < -1 || r.bottom > innerHeight + 1)) faults.push(`${name(e)}: outside the screen`); if (e.matches('button, a') && e.scrollWidth > e.clientWidth + 2) faults.push(`${name(e)}: words cut off`); });
   if (document.documentElement.scrollWidth > innerWidth + 1) faults.push('the page scrolls sideways');
+  // A word may not be broken in two: "TRU E".
+  for (const e of box.querySelectorAll('[data-word], .gs-ask, .mh b, .mh-level span')) { const old = e.style.cssText, high = e.getBoundingClientRect().height; e.style.cssText += ';overflow-wrap:normal!important'; if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().height < high - 2) faults.push(`${name(e)}: a word is broken`); e.style.cssText = old; }
   if (game) { const p = box.querySelector('.gs-play'); if (p.scrollHeight > p.clientHeight + 1) faults.push(`the game scrolls (${p.scrollHeight} in ${p.clientHeight})`); }
   return faults;
 };
@@ -52,7 +54,7 @@ parts['pages, every size and theme'] = async () => {
 };
 
 parts['lessons: levels, pages, search, filters and coming back'] = async () => {
-  const p = await page(); await p.evaluate(() => localStorage.setItem('fot-ministry-progress', JSON.stringify({done: {'RT-F01': 1, 'BA-F02': 1}, best: {'BA-trivia': 7}, box: {}})));
+  const p = await page(); await p.addInitScript(() => { if (location.protocol !== 'about:' && !localStorage.getItem('fot-ministry-progress')) localStorage.setItem('fot-ministry-progress', JSON.stringify({done: {'RT-F01': 1, 'BA-F02': 1}, best: {'BA-trivia': 7}, box: {}})); });
   await p.at(HOME); assert.equal(await p.locator('.mh-age').count(), 4);
   for (const [age, count] of [['LE', 105], ['BA', 105], ['RT', 125]]) {
     await p.at(`${HOME}/${age}`); const seen = [], titles = () => p.$$eval('.mh-lesson a', l => l.map(a => [a.hash.split('/').at(-1), a.textContent]));

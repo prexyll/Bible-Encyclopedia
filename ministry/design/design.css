@@ -6,6 +6,7 @@
 .fi{width:1.5em;height:1.5em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Ministry pages ---------- */
+/* Nothing moves under the pointer: a card that lifts at its edge would jump up and down. */
 .page.mh{max-width:1180px;padding-bottom:40px}
 .mh *{box-sizing:border-box}
 .mh h1{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2}
@@ -14,7 +15,7 @@
 .mh-lead{margin:6px 0 20px;color:var(--mut)}
 .mh-ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .mh-age{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--line);border-top:6px solid var(--k);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
-.mh-age:hover,.mh-age:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px #0003}
+.mh-age:hover,.mh-age:focus-visible{box-shadow:0 8px 22px #0003}
 .mh-badge{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--k);color:var(--k-on);font-size:1.5rem;flex:none}
 .mh-age b{font-size:1.2rem;line-height:1.25}.mh-age .ages{color:var(--k);font-weight:700}
 .mh-age p{margin:0;color:var(--mut);font-size:.95rem;line-height:1.45;flex:1}
@@ -33,7 +34,7 @@
 .mh-nav a[aria-current]{background:var(--k);border-color:var(--k);color:var(--k-on)}
 .mh-find{display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid var(--k);border-radius:14px;background:var(--panel)}
 .mh-find input{flex:1;min-width:0;height:52px;border:0;background:none;color:var(--ink);font:400 1.05rem var(--fot-font);outline:0}
-.mh-find:focus-within{outline:3px solid var(--gold);outline-offset:2px}.mh-find .fi{color:var(--k)}
+.mh .mh-find input:focus-visible{outline:0}.mh-find:focus-within{outline:3px solid var(--gold);outline-offset:2px}.mh-find .fi{color:var(--k)}
 .mh-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
 .mh-level{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;min-height:64px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 .93rem/1.25 var(--fot-font);cursor:pointer}
 .mh-level .fi{grid-row:span 2;color:var(--k)}.mh-level small{font-weight:400}
@@ -62,7 +63,7 @@
 .mh-group{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:1.2rem;color:var(--ink)}.mh-group:first-child{margin-top:4px}
 .mh-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .mh-game{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start;min-height:128px;padding:16px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:400 .93rem/1.4 var(--fot-font);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.mh-game:hover,.mh-game:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px #0003;border-color:var(--k)}
+.mh-game:hover,.mh-game:focus-visible{box-shadow:0 8px 20px #0003;border-color:var(--k)}
 .mh-game .mh-badge{width:54px;height:54px;border-radius:15px;font-size:1.25rem;grid-row:span 2}
 .mh-game b{font-size:1.08rem;line-height:1.25;align-self:center}.mh-game span.about{color:var(--mut)}
 .mh-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-self:end}
@@ -100,7 +101,7 @@ body.gs-open{overflow:hidden}
 .gs-time span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel);font-weight:800;font-size:1.05rem}.gs-time.low{background:conic-gradient(var(--red) calc(var(--left)*360deg),var(--p2) 0)}
 .gs-main{position:relative;z-index:1;display:flex;min-height:0;min-width:0;padding:14px;gap:14px}
 .gs-play{padding:8px;flex:1;min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;font-size:32px;line-height:1.25}.gs-play.gs-tight{overflow:auto}
-.gs-measure *{animation:none!important;transition:none!important}
+.gs-measure *{overflow-wrap:normal!important;animation:none!important;transition:none!important}
 .gs-play button:disabled{opacity:1}
 .gs-play>*{width:100%;max-width:1500px}
 .gs-teams[hidden]{display:none}.gs-teams{display:flex;gap:10px;flex:none}
@@ -121,7 +122,7 @@ body.gs-open{overflow:hidden}
 .c1{--c:#9b4a0c!important}.c2{--c:#71409a!important}.c3{--c:#0b6464!important}
 .gs-tile span{flex:1;min-width:0;overflow-wrap:break-word;text-align:center}
 .gs kbd{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .3em;border-radius:.35em;background:#fff;color:#14180e;font:800 .62em/1 var(--fot-font);flex:none}
-.gs-tile:hover:not(:disabled),.gs-card:hover:not(:disabled),.gs-piece:hover,.gs-cell:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.12)}
+.gs-tile:hover:not(:disabled),.gs-card:hover:not(:disabled),.gs-piece:hover,.gs-cell:hover:not(:disabled){filter:brightness(1.12)}
 .gs-tf .gs-ask{font-size:1.12em;padding:.8em}.gs-tf .gs-tile{min-height:2.6em;font-size:1.25em;text-transform:uppercase;letter-spacing:.04em}.gs-tf .tf1{--c:#9b4a0c!important}.gs-tf .tf0{--c:#1d5a9e!important}
 .gs-tile.right{--c:#1d6b31!important;border-color:#fff;outline:4px solid #1d6b31}.gs-tile.wrong{--c:#a12a22!important}.gs-play .gs-tile.other{opacity:.4}
 .gs-why{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .8em;margin-top:.7em;padding:.5em .9em;border-radius:.6em;background:var(--panel);border:3px solid var(--line);font-size:.68em;text-align:left}
