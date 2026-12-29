@@ -136,6 +136,14 @@ try {
   await color(); await page.waitForFunction(() => window.printed === 1 && document.querySelector('#ministry-print img').naturalWidth > 1400);
   await page.evaluate(() => dispatchEvent(new Event('afterprint')));
   console.log('PASS coloring sheets: separate, optional, printed offline once saved');
+  // Without internet too, each lesson prints itself: one after another, in one window that is not reloaded.
+  for (const id of ['LE/T01', 'BA/J05', 'RT/L07', 'LE/F08', 'BA/T26', 'RT/R02']) for (const kind of ['student', 'teacher', 'activity', 'plan']) {
+    await page.evaluate(h => { location.hash = h; window.printed = 0; }, '#/teach/children/' + id);
+    await page.locator(`#view [data-tools] a[href="#/teach/children/${id.replace('/', '/games/')}"]`).waitFor();
+    await page.locator(`#view [data-tool="${kind}"]`).click(); await page.waitForFunction(() => window.printed === 1);
+    assert.deepEqual(await page.evaluate(() => { const b = document.querySelector('#ministry-print'); return [b.dataset.lesson, b.querySelector('h1').textContent === document.querySelector('#view h1').textContent]; }), [id.replace('/', '-') + '.en', true], `${id} ${kind}`);
+  }
+  console.log('PASS lessons printed one after another without internet');
   // A changed lesson reaches the saved pack by itself the next time the app opens online.
   const file = path.join(site, 'ministry/data/LE-F08.en.js'), before = net.requests.length;
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('God’s Free Gift', 'God’s Free Gift (changed)'));

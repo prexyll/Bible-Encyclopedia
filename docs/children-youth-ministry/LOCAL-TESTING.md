@@ -1,6 +1,6 @@
 # Testing it yourself: Windows, phone, projector, A4
 
-For the owner. Nothing here publishes anything. The combined version is **v251** on `claude/ministry-final-integration`. Write **OK** or what you saw.
+For the owner. Nothing here publishes anything. The combined version is **v252** on `claude/ministry-final-integration`. Write **OK** or what you saw.
 
 ## Get the review copy (Windows)
 1. On GitHub choose the branch `claude/ministry-final-integration`, then **Code → Download ZIP** (about 190 MB).
@@ -8,7 +8,7 @@ For the owner. Nothing here publishes anything. The combined version is **v251**
    It needs about 300 MB. Do not open the app inside the ZIP.
 3. Open a **Guest window** in Chrome or Edge (click your picture at the top right → Guest). It has its own empty settings, so your notes,
    schedules, hymns and saved lessons cannot be mixed with the test.
-4. Drag `index.html` from the new folder into the Guest window. At the top of **About** it must say **v251**.
+4. Drag `index.html` from the new folder into the Guest window. At the top of **About** it must say **v252**.
 5. This copy holds drafts. Do not share it. To end the test, close the Guest window and delete the folder.
 
 The public website and an installed app stay on v245. They get their files only from the website, never from this folder.

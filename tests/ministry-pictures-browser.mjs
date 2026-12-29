@@ -198,7 +198,8 @@ try {
       await page.waitForFunction(k => window.printed === k, n);
       const sheet = page.locator('#ministry-print');
       assert.ok(await sheet.locator('img').evaluate(i => i.complete && i.naturalWidth > 1400), id + ': the drawing has come before printing');
-      assert.ok((await sheet.locator('h1').textContent()).includes(lesson.title.en), id);
+      assert.equal(await sheet.locator('h1').textContent(), await page.locator('#view h1').textContent(), id); assert.match(await sheet.textContent(), new RegExp(`${age}-${id}`)); // the lesson's own title and number
+      assert.ok((await sheet.textContent()).includes(lesson.title.en), id);
       const pdf = (await page.pdf({preferCSSPageSize: true})), text = pdf.toString('latin1');
       assert.equal([...text.matchAll(/\/Type\s*\/Page\b(?!s)/g)].length, 1, id + ': one page');
       const [, w, h] = text.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/); assert.ok(Math.abs(w - 842) < 2 && Math.abs(h - 595) < 2, `${id}: A4 on its side, ${w}×${h}`);

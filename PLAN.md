@@ -4,6 +4,7 @@ The curriculum (`31f42e59`) and the pictures (`968e1c51`), joined for the owner'
 open approvals: docs/children-youth-ministry/COMBINED-REPORT.md. Test: LOCAL-TESTING.md. New work for the ministry starts from this branch.
 v251: the owner approved the final gallery: T26, J13 and T28 corrected, F11, R12 and 15 light layers. No artwork waits. The light layers are
 used by no lesson picture yet.
+v252: printing corrected: docs/children-youth-ministry/PRINT-FIX.md.
 
 # Integration review branch `claude/ministry-integration` (owner approved, 2026-12-28)
 

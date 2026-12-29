@@ -191,16 +191,21 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
   }
 
   // ---------- Printed sheets ----------
-  function sheet(html) {
+  // A sheet belongs to one lesson. It is not printed when the reader has already gone to another page, and it never waits in
+  // the page for a later print: some browsers do not say when printing ended, and their Print command would print it again.
+  function sheet(html, { here = () => true, code, lang } = {}) {
     $('#ministry-print')?.remove();
+    if (!here()) return;
     const box = document.createElement('div');
     box.id = 'ministry-print';
+    if (code) box.dataset.lesson = `${code}.${lang}`;
     box.innerHTML = `<style>#ministry-print{display:none}@media print{body>*:not(#ministry-print){display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important}
       #ministry-print{display:block;color:#000;font:12pt/1.45 Georgia,serif}#ministry-print a{color:#000;text-decoration:none}#ministry-print h1{font-size:18pt;margin:0}#ministry-print h2{font-size:13pt;margin:12pt 0 4pt;break-after:avoid}
       #ministry-print .write{border-bottom:1px solid #777;height:22pt}#ministry-print table{border-collapse:collapse;break-inside:avoid}#ministry-print td{width:18pt;height:18pt;text-align:center;font:12pt monospace}#ministry-print li{break-inside:avoid}#ministry-print .grid td{border:1px solid #000}#ministry-print .bingo td{width:110pt;height:48pt;font:12pt Georgia,serif}
       #ministry-print .page{break-after:page}#ministry-print .cut{border:1px dashed #000;padding:8pt;margin:0 0 8pt;break-inside:avoid}#ministry-print .wide{width:100%}#ministry-print .wide td,#ministry-print .wide th{border:1px solid #000;height:30pt;font:11pt Georgia,serif;text-align:left;padding:0 4pt}}</style>${html}`;
     document.body.append(box);
-    addEventListener('afterprint', () => box.remove(), { once: true });
+    const over = ['afterprint', 'hashchange', 'pointerdown', 'keydown'], end = () => { box.remove(); over.forEach(k => removeEventListener(k, end, true)); };
+    over.forEach(k => addEventListener(k, end, true));
     window.print();
   }
   // Words of the memory verse hidden in a square of letters, across and down.
@@ -218,7 +223,8 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     const letters = 'ABDEGHIKLMNOPRSTUWY', any = () => letters[Math.floor(Math.random() * letters.length)];
     return { words: placed, html: `<table>${grid.map(row => `<tr>${row.map(c => `<td>${esc(c || any())}</td>`).join('')}</tr>`).join('')}</table>` };
   }
-  const head = ({ rich, title, group, reading }) => `<h1>${rich(title)}</h1><p>${esc(group)} · ${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p>`;
+  // The lesson's title, then its age group, number and subject, so that no two sheets look alike.
+  const head = ({ rich, title, subject, code, group, reading }) => `<h1>${rich(title)}</h1><p>${esc(group)} · ${esc(code)}${subject === title ? '' : ` · ${esc(subject)}`} · ${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p>`;
   async function student(what) {
     const { lesson, lang, words, rich, memory } = what, w = WORDS[lang], verse = await passages(memory, lang);
     const gaps = text => text.split(' ').map((x, i) => i % 4 === 2 ? x.replace(/[\p{L}’'-]+/u, '________') : x).join(' ');
@@ -227,7 +233,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       <h2>${words.discussion}</h2><ol>${lesson.discussion.map(([q]) => `<li>${rich(q)}<div class="write"></div><div class="write"></div></li>`).join('')}</ol>
       <h2>${words.quiz}</h2><ol>${lesson.quiz.map(q => `<li>${rich(q.q)}<br>${q.choices.map(c => `☐ ${esc(c.replace(/[[\]]/g, ''))}`).join(' &nbsp; ')}</li>`).join('')}</ol>
       <h2>${w.search}</h2>${find.html}<p>${find.words.map(esc).join(' · ')}</p>
-      <h2>${words.application}</h2>${list(lesson.application, rich)}<p>${w.mine}:</p><div class="write"></div><div class="write"></div>`);
+      <h2>${words.application}</h2>${list(lesson.application, rich)}<p>${w.mine}:</p><div class="write"></div><div class="write"></div>`, what);
   }
   async function teacher(what) {
     const { lesson, lang, words, rich, memory } = what, w = WORDS[lang], verse = await passages(memory, lang);
@@ -235,7 +241,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       <h2>${words.objectives}</h2>${list(lesson.objectives, rich)}<h2>${words.memory}</h2>${verse.map(v => `<p>${esc(v.text)} (${esc(v.name)})</p>`).join('')}
       <h2>${words.answers}</h2><ol>${lesson.discussion.map(([q, a]) => `<li>${rich(q)}<br><em>${rich(a)}</em></li>`).join('')}</ol>
       <h2>${words.quiz}</h2><ol>${lesson.quiz.map(q => `<li>${rich(q.q)}<br><strong>✓ ${esc(q.choices[q.correct].replace(/[[\]]/g, ''))}</strong> ${rich(q.why)}</li>`).join('')}</ol>
-      ${lesson.teacher.map(([title, items]) => `<h2>${rich(title)}</h2>${list(items, rich)}`).join('')}`);
+      ${lesson.teacher.map(([title, items]) => `<h2>${rich(title)}</h2>${list(items, rich)}`).join('')}`, what);
   }
   // ---------- Presentation Control Center ----------
   // The lesson as ordinary text slides, added to the service schedule. The operator edits and shows it like any other item.
@@ -276,7 +282,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       <h2>${words.objectives}</h2>${list(lesson.objectives, rich)}
       <ol>${w.steps.map((step, i) => `<li><strong>${step}</strong> — ${times[i]} ${w.minutes}<br>${detail[i]}</li>`).join('')}</ol>
       ${lesson.teacher.map(([title, items]) => `<h2>${rich(title)}</h2>${list(items, rich)}`).join('')}
-      <h2>${w.taught}</h2><div class="write"></div><h2>${w.notes}</h2><div class="write"></div><div class="write"></div>`);
+      <h2>${w.taught}</h2><div class="write"></div><h2>${w.notes}</h2><div class="write"></div><div class="write"></div>`, what);
   }
   const reading = ({ reading: refs, rich }) => refs.split(';').map(r => rich(`[${r.trim()}]`)).join('; ');
   // The memory verse as a secret message, and this lesson's acting, drawing, treasure, gospel and teaching cards.
@@ -288,7 +294,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     const mine = cards(more, lang, rich, id);
     sheet(`${head(what)}<p><strong>${w.activity}</strong></p>
       <h2>${w.secret}</h2>${verse.map(v => `<p style="font-family:monospace;white-space:pre-wrap;line-height:2.4">${esc(FOTMore.code(v.text, new Set(['E', 'A'])))}</p><p>(${esc(v.name)}) · 1=A 5=E</p>`).join('')}
-      <h2>${words.application}</h2>${lesson.application.map(x => `<p>☐ ${rich(x)}</p>`).join('')}${mine ? `<h2>${w.cards}</h2>${mine}` : ''}`);
+      <h2>${words.application}</h2>${lesson.application.map(x => `<p>☐ ${rich(x)}</p>`).join('')}${mine ? `<h2>${w.cards}</h2>${mine}` : ''}`, what);
   }
   // Sheets that are not for one lesson: bingo cards, a crossword with its answers, teaching cards and a class record.
   const shuffled = items => items.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -306,12 +312,12 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     sheet(`<div class="page"><h1>${w.crossword}</h1>${grid(false)}${clues(false)}${clues(true)}</div><h2>${w.key}</h2>${grid(true)}`);
   }
   // One line drawing on one A4 page. It prints only after the picture has come; without it nothing prints.
-  async function coloring({ file, note, title, reading, rich, here }) {
+  async function coloring(what) {
+    const { file, note, rich } = what;
     const image = new Image();
     image.src = `ministry/art/${file}`;
     await image.decode();
-    if (!here()) return; // the reader went to another page while it came
-    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style><h1>${rich(title)}</h1><p style="margin:2pt 0 6pt">${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p><img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`);
+    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${head(what)}<img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`, what);
   }
   const teaching = ({ lang, more, rich }) => sheet(`<h1>${WORDS[lang].teaching}</h1><p>${WORDS[lang].cards}. ${esc(FOTMore.WORDS[lang].quiet)}</p>${cards(more, lang, rich)}`);
   const record = ({ lang }) => sheet(`<h1>${WORDS[lang].record}</h1><table class="wide"><tr>${WORDS[lang].recordHead.map(x => `<th>${x}</th>`).join('')}</tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(18)}</table>`);

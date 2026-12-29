@@ -4,7 +4,7 @@
 READY or NOT READY. Putting the new file in place is always done by the owner.
 
 ## Before
-1. Wait until the owner has approved the combined version (v251). Use the app folder of that version. The master is then updated once: v52 (lessons and Bible
+1. Wait until the owner has approved the combined version (v252). Use the app folder of that version. The master is then updated once: v52 (lessons and Bible
    corrections) and v53 (pictures).
    A rehearsal copy that was made with v250 is out of date: step v53 now holds the last approved pictures. Delete that copy and rehearse again.
 2. Close every program that uses the master.

@@ -99,12 +99,12 @@ const FOTChildren = (() => {
         const at = location.hash;
         try {
           if (typeof FOTClassroom === 'undefined') await fetchScript(`ministry/classroom.js${version()}`);
-          const what = { lesson, lang: shown, words: WORDS[shown], rich, title: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
+          // The lesson's own title, as on the page: entry.title is the subject, the same for three ages. here(): is the reader still on this lesson?
+          const what = { lesson, id, code: `${age}-${id}`, here: () => location.hash === at && here() && tool.isConnected, lang: shown, words: WORDS[shown], rich, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
           const name = tool.dataset.tool;
           if (name === 'slides') Object.assign(what, { pictures: shownHere, picture: p => picture({ ...p, note: '' }, drawnIn(course, shown)), noteLang: drawnIn(course, shown) });
-          if (name === 'coloring') Object.assign(what, { here: () => location.hash === at }, (await load(`coloring.${shown}`))[id]);
+          if (name === 'coloring') Object.assign(what, (await load(`coloring.${shown}`))[id]);
           if (name === 'plan' || name === 'activity') {
-            what.id = id;
             what.minutes = entry.minutes[age];
             what.more = await load(`more.${shown}`);
             if (typeof FOTMore === 'undefined') await fetchScript(`ministry/games-more.js${version()}`);
