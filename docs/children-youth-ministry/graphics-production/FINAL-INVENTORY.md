@@ -49,7 +49,18 @@ download. Older library parts (poses, props, plans) that are still drafts are al
 Start of the app: **339 KB of 340 KB**. Text is measured with gzip; the real server was not measured.
 
 ## 5. Tests
-The full regression on this commit is still running. Its result is added here when it ends.
+Chromium in Claude's cloud computer.
+
+| Check | Result |
+| --- | --- |
+| Full regression (units, database, 61 browser tests, speed, automatic updates, update history) | 66 of 67; the one failure is explained below |
+| Old devices and slow internet / Stress | Pass, 2 of 2 / 1 of 1 |
+| Trial combination with curriculum `d8b3a6b`: unit, Python and database tests, 11 browser tests | All pass |
+
+**The failure:** `home-browser` (front page, "Continue where you stopped"). It was a fault of the test, not of the app. On a busy computer the
+app's letters came late and moved the text by 3 pixels; the test had measured before that. The reader still saw the same verses. The test
+now waits for the letters; its limit is the same. With a pause at that moment the old test failed 3 of 3 times and the new one passed 3 of 3.
+The full regression was not repeated after this change to one test; that test was run again and passes.
 
 **Not tested:** a real old phone, a real projector, a printer, Safari and Firefox.
 

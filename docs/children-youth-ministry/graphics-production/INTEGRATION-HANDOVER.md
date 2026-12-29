@@ -5,7 +5,7 @@
 | | Branch | Commit used |
 | --- | --- | --- |
 | Pictures | `claude/ministry-artwork-integration` | `e86513b` and later |
-| Curriculum | `claude/ministry-safeguarding-review` | `1fca570` |
+| Curriculum | `claude/ministry-safeguarding-review` | `d8b3a6b` (first tried with `1fca570`) |
 
 The curriculum session is still working. Use its newest commit, and look again at the files below if it changed them.
 
@@ -17,7 +17,8 @@ sh docs/children-youth-ministry/graphics-production/integration-handover/combine
 ```
 
 It commits and pushes nothing. It takes the curriculum's own file first and adds only what the pictures need (`combine.patch`), then makes
-the generated files again. It was run twice in separate folders, with the same result.
+the generated files again. It was run in separate folders with both curriculum commits and left no conflict. The curriculum session joined
+the files on its own and reports the same result, byte for byte; its own page is `INTEGRATION-PROCEDURE.md` on its branch.
 
 ## The files changed on both sides
 | File | Kept from the curriculum | Kept from the pictures |
@@ -36,18 +37,16 @@ Twelve more files changed on both sides join by themselves. Lessons, quizzes, tr
 ## Tested on the combination (in a separate folder)
 | Check | Result |
 | --- | --- |
-| JavaScript unit tests | Pass, 288 of 288 |
-| Python and database tests | All pass except the public package (below) |
-| 10 ministry, menu and artwork browser tests, from both sessions | Pass, 10 of 10 |
-| `public-release-browser` and `test_fot_public_release` | **Fail, expected** (below) |
+| JavaScript unit tests | Pass |
+| Python and database tests | Pass, with the public package tool |
+| 11 ministry, menu, artwork and public package browser tests, from both sessions | Pass, 11 of 11 |
 | Start of the app | 339 KB of 340 KB |
 
 Not run on the combination: full regression, old devices, stress, automatic updates. They belong to the next stage.
 
 ## Still to do in the next stage
-1. **The public package tool must learn the picture files.** `tools/public_release.py` knows `art.js`. The pictures are now in
-   `art.<language>.js`, `cards.<language>.js` and `coloring.<language>.js`. Until then it stops and makes no package, so nothing can leak.
-   The file belongs to the curriculum session, which is already working on this. Not changed here.
+1. **The public package tool** now reads the picture files and `approvals.csv` (done by the curriculum session). When the owner approves
+   more pictures, run it again.
 2. **Version number.** The pictures branch has v249, the curriculum v247. Give the combination a new number (v250 or higher) in the
    places named in AGENTS.md, then run `node tools/build-offline.mjs`.
 3. **Database.** The order is v52 (curriculum), then v53 (pictures). Only on a copy of the owner's database.

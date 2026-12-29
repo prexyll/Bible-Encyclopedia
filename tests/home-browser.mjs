@@ -18,6 +18,9 @@ const pictures = async page => {
   await page.waitForFunction(() => [...document.querySelectorAll('.home [data-art]')].every(x => x.querySelector('img')?.complete && x.querySelector('img').naturalWidth > 0), null, {timeout: 20000});
   await page.evaluate(() => { document.querySelector('#view').scrollTop = 0; });
 };
+// The app's letters come after the first page and move the text a few pixels. A place is measured only when they are there:
+// on a busy computer they came late, and 600 pixels became 603.
+const letters = page => page.waitForFunction(() => !document.documentElement.classList.contains('fot-font-pending') && ['400', '700'].every(w => document.fonts.check(`${w} 17px "FOT Sans"`)));
 const top = page => page.locator('#view').evaluate(v => Math.round(v.scrollTop));
 
 try {
@@ -113,6 +116,7 @@ try {
     await page.goto(app + '#/bible/43/3'); // a link into the app is not stopped by the front page
     await page.locator('#v16').waitFor();
     assert.equal(await page.locator('.home').count(), 0);
+    await letters(page);
     await page.locator('#view').evaluate(v => { v.scrollTop = 600; });
     const read = await top(page);
     assert.ok(read > 300);
@@ -129,6 +133,7 @@ try {
     await page.goto('about:blank');
     await page.goto(app);
     await front(page);
+    await letters(page);
     await page.locator('[data-continue]').click();
     await page.locator('#v16').waitFor();
     await page.waitForFunction(y => Math.abs(document.querySelector('#view').scrollTop - y) < 3, read);

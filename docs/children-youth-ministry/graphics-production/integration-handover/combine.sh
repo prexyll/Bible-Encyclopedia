@@ -1,7 +1,7 @@
 #!/bin/sh
 # Puts the curriculum branch and this branch together, in a NEW review branch or a separate folder. It commits and pushes nothing.
 # Run in a clean checkout of claude/ministry-artwork-integration:   sh docs/children-youth-ministry/graphics-production/integration-handover/combine.sh
-# Tried with curriculum commit 1fca570. If the patch does not fit a newer one, stop and settle that file by hand (INTEGRATION-HANDOVER.md).
+# Tried with curriculum commits 1fca570 and d8b3a6b. If the patch does not fit a newer one, stop and settle that file by hand (INTEGRATION-HANDOVER.md).
 set -e
 THEIRS=${1:-origin/claude/ministry-safeguarding-review}
 PATCH=$(git rev-parse --show-toplevel)/docs/children-youth-ministry/graphics-production/integration-handover/combine.patch
