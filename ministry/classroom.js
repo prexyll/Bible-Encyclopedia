@@ -31,10 +31,13 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       `<h2>${words.reading}</h2>${list(reading.split(';').map(r => `[${r.trim()}]`), rich)}`,
       `<h2>${words.memory}</h2>${verse.map(v => `<p>${esc(v.text)}</p><p><strong>${esc(v.name)}</strong></p>`).join('')}`,
     ];
-    let part = null;
+    let part = '', length = 0;
     for (const [kind, text] of lesson.explanation) {
-      if (kind === 'h') all.push(part = `<h2>${rich(text)}</h2>`);
-      else all[all.length - 1] += kind === 'view' ? `<blockquote><strong>${words.view}</strong><br>${rich(text)}</blockquote>` : `<p>${rich(text)}</p>`;
+      if (kind === 'h') { all.push(part = `<h2>${rich(text)}</h2>`); length = 0; continue; }
+      // A long part goes on under the same heading on the next slide.
+      if (length && length + text.length > 600) { all.push(part); length = 0; }
+      length += text.length;
+      all[all.length - 1] += kind === 'view' ? `<blockquote><strong>${words.view}</strong><br>${rich(text)}</blockquote>` : `<p>${rich(text)}</p>`;
     }
     all.push(`<h2>${words.application}</h2>${list(lesson.application, rich)}`);
     for (const [question] of lesson.discussion) all.push(`<h2>${words.discussion}</h2><p>${rich(question)}</p>`);
@@ -49,12 +52,21 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     box.setAttribute('data-round', '');
     box.tabIndex = -1;
     box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#FFF8E9;color:#1b1b1b;font-size:clamp(20px,3vw,40px);line-height:1.4';
-    box.innerHTML = `<style>#ministry-slides a{color:inherit}</style><div data-slide style="flex:1;overflow:auto;padding:1em 6vw"></div>
+    box.innerHTML = `<style>#ministry-slides a{color:inherit}#ministry-slides [data-slide]>:last-child{margin-bottom:0}</style><div data-slide style="flex:1;overflow:auto;padding:1em 6vw"></div>
       <p style="display:flex;gap:.5em;align-items:center;justify-content:center;margin:.4em;font-size:18px"><button type="button" class="btn" data-go="-1">${w.back}</button><span data-at></span><button type="button" class="btn main" data-go="1">${w.next}</button><button type="button" class="btn" data-shut>${w.close}</button></p>`;
     let at = 0;
+    const slide = $('[data-slide]', box);
+    // The class sees the whole slide without scrolling: longer text gets smaller letters, but never under 70 % or 18 pixels.
+    const fit = () => {
+      slide.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(slide).fontSize);
+      const least = Math.max(18, size * 0.7);
+      while (slide.scrollHeight > slide.clientHeight && size - 1 >= least) slide.style.fontSize = `${size -= 1}px`;
+    };
     const show = () => {
-      $('[data-slide]', box).innerHTML = all[at];
-      $('[data-slide]', box).scrollTop = 0;
+      slide.innerHTML = all[at];
+      slide.scrollTop = 0;
+      fit();
       $('[data-at]', box).textContent = `${at + 1} / ${all.length}`;
       $('[data-go="-1"]', box).disabled = !at;
       $('[data-go="1"]', box).disabled = at === all.length - 1;
@@ -67,16 +79,17 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       e.stopPropagation();
       step ? go(step) : shut();
     };
-    shut = () => { box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); shut = () => {}; };
+    shut = () => { box.remove(); removeEventListener('keydown', key, true); removeEventListener('hashchange', shut); removeEventListener('resize', fit); shut = () => {}; };
     addEventListener('keydown', key, true);
     addEventListener('hashchange', shut);
+    addEventListener('resize', fit);
     box.onclick = e => {
       // A verse link opens the reader: the classroom view closes with the page.
       const button = e.target.closest('button');
       if (!button) return;
       if (button.dataset.go) go(+button.dataset.go);
       else if ('shut' in button.dataset) shut();
-      else if ('answer' in button.dataset) { button.parentElement.nextElementSibling.hidden = false; button.parentElement.remove(); }
+      else if ('answer' in button.dataset) { button.parentElement.nextElementSibling.hidden = false; button.parentElement.remove(); fit(); }
     };
     document.body.append(box);
     show();

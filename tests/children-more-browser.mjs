@@ -63,7 +63,11 @@ async function round(page, game, where) {
     const text = await box.innerText();
     assert.doesNotMatch(text, /undefined|NaN|\[object|\[[A-Z1-3]/, where);
     assert.ok(await page.evaluate(() => { const v = document.querySelector('#view'); return v.scrollWidth - v.clientWidth; }) <= 1, 'too wide: ' + where);
-    await box.locator('[data-next]').click({timeout: 3000}).catch(e => { throw Error(`${where}, ${n + 1} of ${total}: ${e.message}\n${text}`); });
+    try {
+      await box.locator('[data-next]').click({timeout: 3000});
+    } catch (e) {
+      throw Error(`${where}, ${n + 1} of ${total}: ${e.message}\n${text}`); // says which game stopped
+    }
   }
   await box.locator('[data-menu]').click();
   await box.locator('[data-game]').first().waitFor();
@@ -100,7 +104,9 @@ try {
 
     // Regression: in Tagalog NANG also stands inside NANGAKAUPO, and a learner who marked it there was told it was wrong.
     // Chance picks and places the words, so rounds are opened until eight have a word inside a longer one.
-    if (lang === 'tl') {
+    // Lessons whose memory verse has such words: MALE in FEMALE, NIYA in KANIYA, NIYA in KANIYA.
+    {
+      await page.goto(app + `#/teach/children/RT/games/${{en: 'T02', tl: 'J14', ceb: 'T05'}[lang]}`);
       const inside = await page.evaluate(async () => {
         const one = s => document.querySelector('#ministry-games ' + s), all = s => [...document.querySelectorAll('#ministry-games ' + s)], seen = [];
         const wait = async s => { for (let i = 0; !one(s); i++) { if (i > 1000) throw Error('never shown: ' + s); await new Promise(r => setTimeout(r, 5)); } };

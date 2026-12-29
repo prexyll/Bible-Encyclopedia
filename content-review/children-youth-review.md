@@ -68,24 +68,47 @@ The Tagalog and Cebuano sentences are new drafts for the owner's language review
   witnesses, and no quiz answer may be a wish to die. BA-T36, "If I perish, I perish", is allowed: it is Esther's courage.
 - **Word search, corrected.** A learner could mark a listed word and be told it was wrong, when the same letters also stood
   somewhere else in the square: in Tagalog, NANG inside NANGAKAUPO. Any straight line that spells the word now counts. The
-  fault was in the game before this review (`ministry/games-more.js`). The new test failed four times of four before the
-  correction and passed four of four after it.
+  fault was in the game before this review (`ministry/games-more.js`). The test now plays it in all three languages, and in
+  each it fails without the correction and passes with it: MALE inside FEMALE (English), NIYA inside KANIYA (Tagalog and
+  Cebuano).
+- **Slides, corrected.** BA-J28 in Tagalog was one slide too tall at 1280 × 720. It was not alone: in Tagalog 181 slide views at
+  1280 × 720, 118 at 1024 × 640 and 3 at 1920 × 1080 had to be scrolled. Now a long slide gets smaller letters (never under
+  70 % of the full size), and a very long part goes on, under the same heading, on the next slide. **No word was changed.**
+  See the table below.
 
 ## Test results
 | Test | Result |
 | --- | --- |
-| Full regression, before the BA-J28 and word-search corrections (commit `37972fa`) | 64 of 65 passed. The failure was the word search, only now and then, because chance places the words |
-| Full regression on the final version | **Still running at this commit** |
+| First full regression (commit `37972fa`) | 64 of 65 passed. The failure was the word search, only now and then, because chance places the words |
+| Second full regression (commit `c3aa79e`), 24 min 9 s | 64 of 65 passed. The failure was one line of a test written in this review, which broke the project's rule for tests. The line was rewritten; the rule was not changed. The app had no fault |
+| Third full regression, final version (one new test, so 66) | **66 of 66 passed**, 24 min 50 s |
+| Old devices and slow internet (`lowend`), final version | 2 of 2 passed. It opens six ministry pages, not the classroom slides; those were measured separately, above |
+| Stress test (`stress`), final version, seed 808390 | 1 of 1 passed. It visits no ministry page |
 | Ministry tests (Python) | 29 of 29 passed |
 | All lesson pages opened from disk, final version | 335 in each of three languages, 1,005 pages, 4,404 questions, no error |
-| BA-J28 on the page and in the classroom view | Right in three languages. On a 1280 × 720 screen one Tagalog slide is one line too long and must be scrolled |
+| BA-J28 on the page and in the classroom view | Right in three languages. The Tagalog slide that was too long now fits on all three screens |
 
-Not run: the old-device (`lowend`) and `stress` tests. They are needed before a release, not for this review.
+These tests ran in a cloud computer that imitates slow devices. No real phone, projector or Windows computer was used.
+
+## Slides on three screens
+All 335 lessons, every slide, in English, Tagalog and Cebuano, before and after a quiz answer is shown.
+
+| Screen | Classroom view: slides to scroll | Smallest letters | Projector slides cut off |
+| --- | --- | --- | --- |
+| 1024 × 640 | 0 | 25 pixels | 0 |
+| 1280 × 720 | 0 | 30 pixels | 0 |
+| 1920 × 1080 | 0 | 40 pixels | 0 |
+
+- BA-J28 in Tagalog, slide 14 of 24, was looked at on all three screens: whole, at 30.7, 35.4 and 40 pixels.
+- The projector slides (Presentation Control Center) already fitted; nothing was changed there.
+- Fitting a slide takes at most 12 thousandths of a second on a processor 6 times slower.
+- New permanent test `children-slides-browser`: BA-J28 and the seven lessons with the longest slides, three languages, three
+  screens, both views. It fails without the correction. It also checks that no word of the explanation is lost.
 
 ## Preserved
 335 lesson versions, 1,005 files, 4,404 quiz entries and 3,771 discussion questions, as before. No file was added to or
 removed from `ministry/`. No artwork, screen,
-presentation feature or other module was changed.
+presentation feature or other module was changed, except the classroom slides and the word search as told above.
 
 ## For the owner to decide
 1. Someone responsible for child protection must read the Real Life lessons and both safeguarding reports.
