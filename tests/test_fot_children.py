@@ -136,11 +136,17 @@ class Lessons(unittest.TestCase):
         have = {(lesson, age) for lesson, age, _ in written}
         for name, scene in art['scenes'].items():
             self.assertIn((scene['lesson'], scene['age']), have, name)
-        # A production tree holds no draft pictures (tools/release_tree.py); a review tree must hold every one.
+        # A production tree holds every picture the app names (tools/release_tree.py), and no draft or unused one; a review
+        # tree must hold every one.
         import fot_static_art
-        for name, asset in art['assets'].items():
-            if asset.get('file') and (fot_static_art.REVIEW or asset.get('status') == 'approved'):
-                self.assertTrue((ROOT / 'ministry/art' / asset['file']).is_file(), name)
+        lists, _ = fot_art.exports(art)
+        files = {layer[0] for picture in lists['art.en'].values() for layer in picture['layers']}
+        files |= {card['file'] for card in lists['cards.en']} | {sheet['file'] for sheet in lists['coloring.en'].values()}
+        self.assertGreater(len(files), 200)
+        if fot_static_art.REVIEW:
+            files |= {asset['file'] for asset in art['assets'].values() if asset.get('file')}
+        for file in sorted(files):
+            self.assertTrue((ROOT / 'ministry/art' / file).is_file(), file)
 
     def test_activity_content_is_whole_in_three_languages(self):
         bank = json.loads((children.SOURCES / 'bank.json').read_text(encoding='utf-8'))
