@@ -1,15 +1,15 @@
 {"version":254,
 "files":{
 "app":[
-  ["ministry/ministry.css?v=254",49648,"0b13fcde3642df0a",11382],
+  ["ministry/ministry.css?v=254",52077,"98e0433418057bef",11968],
   ["ministry/view.js?v=254",30577,"bb43192c363c4a9b",10334],
   ["ministry/pack.js?v=254",10499,"74a1baba013ff4a2",3969],
   ["ministry/home.js?v=254",18716,"f94163bc47e3a8b4",6594],
-  ["ministry/icons.js?v=254",5563,"8da8c1716a4a4f63",2511],
-  ["ministry/games.js?v=254",19140,"39635b29c648f141",7141],
-  ["ministry/games-more.js?v=254",24247,"35a84ce038c3c97d",8638],
-  ["ministry/scenes.js?v=254",39351,"cbd892319e3fdd3f",12360],
-  ["ministry/stage.js?v=254",27452,"8c6ac27ade7dd4c5",9899],
+  ["ministry/icons.js?v=254",5510,"d0cc7fd3c9c71a16",2466],
+  ["ministry/games.js?v=254",18941,"74bd28fbcc37157c",7085],
+  ["ministry/games-more.js?v=254",24436,"0f210e94e29993a8",8687],
+  ["ministry/scenes.js?v=254",40684,"a7b73905b4a6b929",12805],
+  ["ministry/stage.js?v=254",27598,"70a32e62c3825265",9968],
   ["ministry/classroom.js?v=254",29737,"8014db957fe1c058",10241],
   ["ministry/data/course.js?v=254",48689,"943e8c2d95451930",10714]
 ],

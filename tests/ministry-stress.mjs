@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {chromium, launchOptions, root} from './browser-support.mjs';
 import {slowServer} from './slow-network-support.mjs';
+import {play} from './ministry-play.mjs';
 
 const SEED = Number(process.env.SEED || 1 + Math.floor(Math.random() * 1e6)), STEPS = Number(process.env.STEPS || 300);
 let state = SEED;
@@ -23,24 +24,25 @@ const drawn = [...new Set(Object.values(read(['art.en.js', 'art.js'].find(f => f
 const IN_LESSON = () => 'teach/children/' + (random(3) ? pick(lessons) : pick(drawn)), IN_GAMES = () => `teach/children/${pick(['LE', 'BA', 'RT'])}/games${random(3) ? '' : '/' + pick(lessons).split('/')[1]}`;
 const ACTIONS = {
   'start an activity': {home: IN_GAMES, act: n => {
-    const box = document.querySelector('#ministry-games'), list = box ? [...box.querySelectorAll('[data-game]')] : [];
-    const menu = box ? box.querySelector('[data-menu]') : null;
-    if (!list.length && menu) menu.click(); // a round is open: back to the list first
+    document.querySelector('#game-stage [data-act=exit]')?.click(); document.querySelector('#game-stage .gs-over [data-act=leave]')?.click(); // a game is open: back to the list first
+    const list = [...document.querySelectorAll('#view [data-game]')], one = s => document.querySelector('#game-stage ' + s);
     if (!list.length) return false;
-    box.querySelector(`input[name=teams][value="${n % 2 + 1}"]`).checked = true;
-    box.querySelector('[name=level]').value = n % 3 + 1;
-    if (n % 5 === 0) box.querySelector('[name=seconds]').selectedIndex = 1;
     list[n % list.length].click();
+    if (!one('.gs-setup')) return false;
+    one(`input[name=teams][value="${n % 4 + 1}"]`).click();
+    one('[name=level]').value = n % 3 + 1;
+    if (n % 5 === 0) one('[name=seconds]').selectedIndex = 1;
+    one('.gs-play [data-act=start]').click();
     return true;
   }},
   'play': {home: IN_GAMES, act: n => {
     let did = 0;
-    const first = document.querySelector('#ministry-games [data-game]');
-    if (first) first.click(); // no round yet
+    if (!document.querySelector('#game-stage')) document.querySelector('#view [data-game]')?.click(); // no game yet
     for (let i = 0; i < 12; i++) {
-      const list = [...document.querySelectorAll('#ministry-games :is([data-card] button, [data-next], [data-again])')].filter(b => !b.disabled);
+      const list = [...document.querySelectorAll('#game-stage :is(.gs-play, .gs-over:not([hidden])) button')].filter(b => !b.disabled);
       if (!list.length) break;
       list[(n + i * 7) % list.length].click(); did++;
+      if (n % 9 === i) document.querySelector('#game-stage [data-act=pause]')?.click();
     }
     return did > 0;
   }},
@@ -120,7 +122,8 @@ try {
     await page.waitForTimeout(pick([0, 0, 0, 30, 100, 250]));
     if (i === Math.floor(STEPS / 3)) early = await memory(tools[0]);
     if (i % 25 === 24) for (const p of pages) {
-      const left = await p.evaluate(() => ({slides: document.querySelectorAll('#ministry-slides').length, lesson: /children\/(LE|BA|RT)\/[FTJLR]\d\d$/.test(location.hash), sheets: document.querySelectorAll('#ministry-print').length}));
+      const left = await p.evaluate(() => ({slides: document.querySelectorAll('#ministry-slides').length, lesson: /children\/(LE|BA|RT)\/[FTJLR]\d\d$/.test(location.hash), sheets: document.querySelectorAll('#ministry-print').length, games: document.querySelectorAll('#game-stage').length, gamesPage: /children\/(LE|BA|RT)\/games/.test(location.hash), closed: document.body.classList.contains('gs-open')}));
+      assert.ok(left.games <= (left.gamesPage ? 1 : 0) && left.closed === !!left.games, 'a game stayed on another page: ' + JSON.stringify(left));
       assert.ok(left.slides <= (left.lesson ? 1 : 0) && left.sheets <= 1, 'something of an earlier page stayed: ' + JSON.stringify(left));
     }
   }
@@ -196,8 +199,8 @@ try {
   await page.locator('#ministry-slides [data-go="1"]').click();
   await page.locator('#ministry-slides [data-shut]').click();
   await go(page, 'teach/children/BA/games');
-  await page.locator('#ministry-games [data-game="verse"]').click({timeout: 60000});
-  await page.locator('#ministry-games [data-pick]').first().waitFor({timeout: 60000});
+  await page.locator('#view .mh[data-age=BA] [data-game="verse"]').waitFor({timeout: 60000}); await play(page, 'verse');
+  await page.locator('#game-stage [data-pick]').first().waitFor({timeout: 60000});
   console.log('PASS without internet afterwards: 13 lessons, a picture, slides and an activity');
 } catch (error) {
   console.error('last moves:', log.slice(-25).join('  '));

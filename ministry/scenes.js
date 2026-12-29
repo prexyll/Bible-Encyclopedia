@@ -52,7 +52,7 @@ var FOTScenes = globalThis.FOTScenes || (c => {
       over = true;
       const right = chosen < 0 ? undefined : chosen === m.correct, answer = esc(m.choices[m.correct]);
       if (right) point();
-      $$('[data-pick]', play).forEach(b => { const i = +b.dataset.pick, k = $('kbd', b); b.disabled = true; b.classList.add(i === m.correct ? 'right' : i === chosen ? 'wrong' : 'other'); if (i === m.correct || i === chosen) k.textContent = i === m.correct ? '✓' : '✗'; });
+      $$('[data-pick]', play).forEach(b => { const i = +b.dataset.pick, k = $('kbd', b); b.disabled = true; b.classList.add(i === m.correct ? 'right' : i === chosen ? 'wrong' : 'other'); if (i === m.correct || i === chosen) k.textContent = i === m.correct ? '✓' : '✗'; else if (two) k.textContent = ''; });
       const open = $('[data-open]', play); if (open) { open.innerHTML = answer; open.classList.add('gs-filled'); }
       $('.gs-box', play)?.classList.add('opened'); $('.gs-scroll', play)?.classList.add('opened');
       if (m.clues) { $('.gs-more', play)?.remove(); seen = m.clues.length; turnClues(); if (m.portrait) $('.gs-frame', play).insertAdjacentHTML('afterbegin', `<div class="gs-portrait">${m.portrait}</div>`); }
@@ -322,7 +322,7 @@ var FOTScenes = globalThis.FOTScenes || (c => {
     const now = () => calls[call % calls.length], longest = Math.max(...card.map(x => Math.max(...x.word.split(/[\s-]/).map(y => y.length))));
     // Pictures have square places. Words have wide ones, with letters as large as the longest word allows.
     const resize = () => {
-      const g = $('[data-cells]', play), wide = innerWidth >= innerHeight, W = Math.min(230, (play.clientWidth - 30) * (wide ? 0.64 : 1) / side), H = Math.min(230, (play.clientHeight - 30) * (wide ? 0.98 : 0.58) / side);
+      const g = $('[data-cells]', play), wide = innerWidth >= innerHeight, W = Math.min(230, (play.clientWidth - 30) * (wide ? 0.68 : 1) / side), H = Math.min(230, (play.clientHeight - 30) * (wide ? 0.98 : 0.58) / side);
       const w1 = pictured ? Math.min(W, H) : W, h1 = pictured ? w1 : Math.min(H, W * 0.8);
       if (g) g.style.cssText += `;--s:${Math.floor(w1)}px;--r:${Math.floor(h1)}px;--f:${Math.min(h1 * 0.3, (w1 * 0.96 - 4) / (longest * 0.58)).toFixed(1)}px`;
     };

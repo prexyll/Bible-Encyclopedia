@@ -1,4 +1,4 @@
-// DESIGN PREVIEW (branch claude/ministry-game-design). Small line icons for the ministry: drawn here, no picture files.
+// Small line icons for the ministry: drawn here, no picture files.
 var FOTIcons = globalThis.FOTIcons || (() => {
   const P = {
     trivia: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', truefalse: 'M3 12l4 4 6-8M15 8l6 8M21 8l-6 8', who: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-5 4-7 8-7s7 2 8 7',

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium, launchOptions, root, output, fileURL} from './browser-support.mjs';
+import {play, leave, finish} from './ministry-play.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 fs.mkdirSync(output, {recursive: true});
@@ -84,13 +85,13 @@ try {
       for (const [width, height] of [[390, 844], [1366, 768]]) {
         await page.setViewportSize({width, height}); seen++;
         low.push(...await page.evaluate(([where, wide]) => {
-          const rgb = c => c.match(/[\d.]+/g).map(Number), lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+          const rgb = c => { const m = c.match(/[\d.]+/g).map(Number); return /^color\(srgb/.test(c) ? [...m.slice(0, 3).map(x => x * 255), m[3] ?? 1] : m; }, lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
           const over = (a, b) => { const k = a[3] ?? 1; return [0, 1, 2].map(i => a[i] * k + b[i] * (1 - k)); };
           const ground = e => { const layers = []; for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage.includes('gradient')) return null; const c = rgb(s.backgroundColor); if (c[3] !== 0) layers.push(c); if ((c[3] ?? 1) === 1) break; } return layers.reverse().reduce((b, a) => over(a, b), [255, 255, 255]); };
           const out = [];
           if (document.documentElement.scrollWidth > wide + 1) out.push(`${where}: the page scrolls sideways`);
-          for (const e of document.querySelectorAll('#view *')) {
-            if (e.closest('svg') || e.disabled || !e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue;
+          for (const e of document.querySelectorAll(document.querySelector('#game-stage') ? '#game-stage *' : '#view *')) {
+            if (e.closest('svg') || e.disabled || e.closest('.gs-tile.other, .gs-cell:disabled') || !e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue;
             const s = getComputedStyle(e), b = ground(e); if (!b || s.visibility === 'hidden') continue;
             const f = over(rgb(s.color), b), x = lum(f), y = lum(b), ratio = (Math.max(x, y) + .05) / (Math.min(x, y) + .05), large = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
             if (ratio < (large ? 3 : 4.5)) out.push(`${where}: "${e.textContent.trim().slice(0, 25)}" ${ratio.toFixed(1)}`);
@@ -100,14 +101,14 @@ try {
       }
     };
     await page.locator('#view a[href="#/teach/children/LE"]').first().waitFor(); await look('front');
-    await go(page, '#/teach/children/BA', '#view a[href="#/teach/children/BA/J01"]'); await look('list');
+    await go(page, '#/teach/children/BA', '#view [data-level=J]'); await page.locator('#view [data-level=J]').click(); await page.locator('#view .mh-lesson a[href="#/teach/children/BA/J01"]').waitFor(); await look('list');
     await lesson(page, 'BA/J01');
     await page.locator('#view [data-quiz="0"] [data-choice="0"]').click(); await look('lesson with an answer');
     await page.screenshot({path: path.join(output, `ministry-theme-${theme}.png`), fullPage: true});
-    for (const age of ['LE', 'BA', 'RT']) { await go(page, `#/teach/children/${age}/games`, '#ministry-games [data-game]'); await look('activities ' + age); }
-    for (const kind of await page.locator('#ministry-games [data-game]').evaluateAll(x => x.map(b => b.dataset.game))) {
-      await go(page, '#/teach/children', '#view a[href="#/teach/children/LE"]'); await go(page, '#/teach/children/RT/games', '#ministry-games [data-game]');
-      await page.locator(`#ministry-games [data-game="${kind}"]`).first().click(); await page.waitForTimeout(60); await look('activity ' + kind);
+    for (const age of ['LE', 'BA', 'RT']) { await go(page, `#/teach/children/${age}/games`, `#view .mh[data-age=${age}] [data-game]`); await look('activities ' + age); }
+    // Every activity on its stage: before the answer and after it.
+    for (const kind of await page.locator('#view [data-game]').evaluateAll(x => x.map(b => b.dataset.game))) {
+      await play(page, kind, {teams: 2}); await look('activity ' + kind); await finish(page); await page.waitForTimeout(40); await look('answered ' + kind); await leave(page);
     }
     await go(page, '#/teach/children/resources', '#view [data-sheet="record"]'); await look('teacher resources');
     await page.close();

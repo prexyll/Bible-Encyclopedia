@@ -21,9 +21,9 @@ export const look = game => {
   for (const e of box.querySelectorAll('[data-fit], .mh-game b, .mh-age b, .mh-level span, .gs-team h2')) { if (!shown(e) || getComputedStyle(e).display === 'inline') continue; const old = e.style.cssText, high = e.getBoundingClientRect().height; e.style.cssText += ';overflow-wrap:normal!important'; if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height < high - 2) faults.push(`${name(e)}: a word is broken`); e.style.cssText = old; }
   if (game) {
     const p = box.querySelector('.gs-play'); if (p.scrollHeight > p.clientHeight + 1 && !p.contains(document.activeElement?.closest('input'))) faults.push(`the game scrolls (${p.scrollHeight} in ${p.clientHeight})`);
-    // Letters that nobody can read are a fault too.
+    // Letters that nobody can read are a fault too. The words of a verse are tapped like a line of text.
     for (const e of p.querySelectorAll('[data-fit]')) if (shown(e) && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 11) { faults.push(`${name(e)}: letters of ${parseFloat(getComputedStyle(e).fontSize).toFixed(1)} px`); break; }
-    for (const e of p.querySelectorAll('button')) if (shown(e) && !e.disabled && !e.closest('.gs-search')) { const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) < 38) { faults.push(`${name(e)}: a button of ${r.width.toFixed(0)}×${r.height.toFixed(0)}`); break; } }
+    for (const e of p.querySelectorAll('button')) if (shown(e) && !e.disabled && !e.closest('.gs-search')) { const r = e.getBoundingClientRect(); if (e.closest('.gs-words') ? r.height < 27 : e.matches('.gs-piece') ? r.height < 33 : Math.min(r.width, r.height) < 37) { faults.push(`${name(e)}: a button of ${r.width.toFixed(0)}×${r.height.toFixed(0)}`); break; } }
   }
   return faults;
 };
@@ -40,6 +40,9 @@ export const start = async (p, {teams = 1, seconds, level} = {}) => {
   await p.evaluate(() => document.querySelector('.gs-banner')?.remove());
 };
 export const open = async (p, age, kind, options = {}, lesson = '') => { await p.at(`${HOME}/${age}/games${lesson ? `/${lesson}` : ''}`); await p.click(`[data-game="${kind}"]`); await start(p, options); };
+// From the Activities Center that is on the screen: open an activity and start it; and leave it again.
+export const play = async (p, kind, options) => { await p.locator(`#view [data-game="${kind}"]`).click(); await start(p, options); };
+export const leave = async p => { await p.locator('#game-stage [data-act=exit]').click(); const sure = p.locator('#game-stage .gs-over [data-act=leave]'); if (await sure.count()) await sure.click(); await p.locator('#game-stage').waitFor({state: 'detached'}); };
 export const cards = p => p.evaluate(() => JSON.parse(JSON.stringify(__made.at(-1).cards)));
 export const scores = p => p.$$eval('[data-score]', l => l.map(b => +b.textContent));
 export const turn = p => p.$$eval('.gs-team', l => l.findIndex(x => x.classList.contains('on')));

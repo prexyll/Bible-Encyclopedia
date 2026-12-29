@@ -10,6 +10,7 @@ import https from 'node:https';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {chromium, root} from './browser-support.mjs';
+import {play, leave} from './ministry-play.mjs';
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-pack-')), site = path.join(work, 'site');
 for (const item of ['index.html', 'fot-live.html', 'sw.js', 'icon.svg', 'manifest.webmanifest', 'offline-manifest.json', 'css', 'data', 'icons', 'js', 'ministry', 'tools/build-offline.mjs'])
@@ -79,12 +80,12 @@ try {
   assert.ok(came.length > 20, 'some lessons came before the failure');
   assert.deepEqual(asked(again).filter(p => came.includes(p)), [], 'trying again downloads only what is still missing');
   const files = await cached(page);
-  assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || /^data\/(art|cards|coloring)\./.test(f)) && files.includes('games.js') && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
+  assert.ok(files.includes('view.js') && !files.some(f => f.startsWith('art/') || /^data\/(art|cards|coloring)\./.test(f)) && ['games.js', 'games-more.js', 'scenes.js', 'stage.js', 'home.js', 'icons.js', 'ministry.css', 'ui.en.js', 'data/titles.en.js'].every(f => files.includes(f)) && files.includes('data/play.en.js') && files.includes('data/course.js') && files.some(f => f.endsWith('.en.js')) && !files.some(f => /\.(tl|ceb)\.js$/.test(f)), files.join());
   console.log('PASS download, failure and retry:', files.length, 'files');
   // Without internet, after closing the browser: every saved lesson and its verses.
   await context.close(); net.down = true; ({context, page} = await start());
   await page.goto(home + '#/teach/children');
-  await page.locator('#view a[href="#/teach/children/LE"]').waitFor();
+  await page.locator('#view .mh-age[href="#/teach/children/LE"]').waitFor();
   const lessons = files.map(f => f.match(/data\/(..)-([FTJLR]\d\d)\.en\.js/)).filter(Boolean);
   for (const [, age, id] of lessons) {
     await page.evaluate(h => { location.hash = h; }, `#/teach/children/${age}/${id}`);
@@ -102,9 +103,9 @@ try {
   assert.ok((await page.locator('#ministry-slides [data-words]').innerText()).trim() && !await page.locator('#ministry-slides svg').count());
   await page.keyboard.press('Escape');
   // Without the picture cards saved, ages 3–6 play with words.
-  const match = async () => { await page.evaluate(() => { location.hash = '#/teach/children/LE/games'; }); await page.locator('#ministry-games [data-game="match"]').click(); await page.locator('#ministry-games [data-round]').waitFor(); };
+  const match = async () => { await page.evaluate(() => { location.hash = '#/teach/children/LE/games'; }); await page.locator('#view .mh[data-age=LE] [data-game="match"]').waitFor(); await play(page, 'match'); };
   await match();
-  assert.ok((await page.locator('#ministry-games [data-side="0"]').allInnerTexts()).every(x => x.trim()) && !await page.locator('#ministry-games [data-card] img').count(), 'words when no picture is saved');
+  assert.ok((await page.locator('#game-stage [data-side="0"]').allInnerTexts()).every(x => x.trim()) && !await page.locator('#game-stage .gs-play img').count(), 'words when no picture is saved');
   // The pictures are their own download, after which the lesson shows them without internet.
   await context.close(); net.down = false; ({context, page} = await start());
   await page.goto(home + '#/teach/children');
@@ -119,9 +120,15 @@ try {
   await page.locator('#ministry-slides [data-show]').selectOption('picture'); await page.locator('#ministry-slides [data-only] svg').waitFor(); await page.keyboard.press('Escape');
   console.log('PASS show to the class offline, without and with saved pictures');
   await match();
-  await page.waitForFunction(() => { const i = [...document.querySelectorAll('#ministry-games [data-card] img')]; return i.length === 3 && i.every(x => x.complete && x.naturalWidth); });
+  await page.waitForFunction(() => { const i = [...document.querySelectorAll('#game-stage .gs-play img')]; return i.length === 3 && i.every(x => x.complete && x.naturalWidth); });
   assert.ok(!(await cached(page)).some(f => f.includes('coloring')), 'coloring sheets are not part of the pictures');
   console.log('PASS pictures: separate, optional, offline once saved');
+  // The whole new interface without internet: its pages, and every activity of an age group.
+  for (const x of ['', '/LE', '/BA', '/RT', '/progress/BA', '/resources/BA', '/BA/games']) { await page.evaluate(h => { location.hash = h; }, '#/teach/children' + x); await page.waitForFunction(h => location.hash === h && document.querySelector('#view .mh h1') && getComputedStyle(document.querySelector('#view .mh-badge, #view .mh-age')).display !== 'inline', '#/teach/children' + x); }
+  await page.locator('#view .mh[data-age=BA] [data-game="quizshow"]').waitFor();
+  const all = await page.locator('#view [data-game]').evaluateAll(l => l.map(b => b.dataset.game)); assert.equal(all.length, 46);
+  for (const kind of all) { await play(page, kind); await page.locator('#game-stage [data-score]').first().waitFor(); await leave(page); }
+  console.log('PASS the new pages and all 46 activities open without internet');
   // Coloring sheets: not saved, the reader is told and nothing prints; saved, the sheet prints without internet.
   const color = async () => { await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; location.hash = '#/teach/children/LE/J01'; }); await page.locator('[data-tool="coloring"]').click(); };
   let told = ''; page.once('dialog', d => { told = d.message(); d.accept(); });
@@ -188,8 +195,8 @@ try {
   assert.ok(!(await page.evaluate(() => caches.keys())).includes('fot-ministry-next'), 'nothing is left aside');
   await context.close(); net.down = true; ({context, page} = await start());
   await page.goto(home + '#/teach/children/LE/games/F08');
-  await page.locator('#ministry-games [data-game="verse"]').click();
-  await page.locator('#ministry-games [data-pick]').first().waitFor();
+  await page.locator('#view [data-game="verse"]').waitFor(); await play(page, 'verse');
+  await page.locator('#game-stage [data-pick]').first().waitFor();
   console.log(`PASS one age group; interrupted after ${first.length} files, ${second.length} more after the restart`);
   await page.evaluate(() => { location.hash = '#/teach/children'; });
   await card(page).locator('[data-size]').first().filter({hasText: '✓'}).waitFor(); // also without internet the page says what is saved

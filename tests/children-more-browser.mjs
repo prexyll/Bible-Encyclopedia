@@ -3,79 +3,41 @@
 // Run:  node tests/children-more-browser.mjs
 import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {start, finish, scores, look} from './ministry-play.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 // The activities of ministry/games-more.js, by age. Ages 3–6 have none that needs reading or writing.
 const ALL = ['whosaid', 'riddles', 'mysteries', 'correction', 'review', 'places', 'journeys', 'family', 'kings', 'prophets', 'prophecy', 'crossword', 'wordsearch', 'bingo', 'secret', 'taboo', 'escape', 'facts', 'rightly', 'salvation', 'doctrine', 'situations', 'gospel', 'apologetics', 'quizshow', 'challenge', 'progressive', 'charades', 'drawing', 'treasure', 'peer', 'discussion'];
 const LITTLE = ['whosaid', 'riddles', 'mysteries', 'places', 'family', 'bingo', 'taboo', 'facts', 'salvation', 'doctrine', 'situations', 'gospel', 'quizshow', 'challenge', 'progressive', 'charades', 'drawing', 'treasure', 'peer', 'discussion'];
 
-// Plays one round with whatever the card offers, as a learner who guesses.
+// Plays one round: every second card right, the others wrong. The points of the end are the points that were earned.
 async function round(page, game, where) {
-  const box = page.locator('#ministry-games');
-  await box.locator(`[data-game="${game}"]`).click();
-  await box.locator('[data-round]').waitFor();
-  const total = +(await box.locator('[data-head]').innerText()).match(/\/ (\d+)/)[1];
-  for (let n = 0; n < total; n++) {
-        await page.evaluate(() => { // one guess of every kind, then the answer is shown by the card itself
-          const card = document.querySelector('#ministry-games [data-card]');
-          const click = s => card.querySelector(s).click(); // fails when the thing is not there
-          for (let i = 0; i < 2000 && !document.querySelector('#ministry-games [data-next]'); i++) {
-            const all = s => [...card.querySelectorAll(s)].filter(b => !b.disabled);
-            const one = list => list[Math.floor(Math.random() * list.length)];
-            if (card.querySelector('[data-answer]')) one(all('[data-answer]')).click();
-            else if (card.querySelector('[data-cell]:not(input)') && all('[data-cell]').length) all('[data-cell]')[0].click();
-            else if (card.querySelector('input[data-cell]')) { click('[data-check]'); card.querySelectorAll('input[data-cell]').forEach(x => { if (!x.value) x.value = 'A'; }); if (i > 3) break; }
-            else if (card.querySelector('[data-lock]')) one(all('[data-lock]')).click();
-            else if (card.querySelector('[data-bingo]')) { if (i % 5 === 4) click('[data-next-clue]'); else one(all('[data-bingo]')).click(); }
-            else if (card.querySelector('[data-at]')) break;
-            else if (card.querySelector('[data-word]')) click('[data-word]');
-            else if (card.querySelector('[data-side]')) { const l = all('[data-side="0"]')[0]; l.click(); card.querySelector(`[data-side="1"][data-key="${l.dataset.key}"]`).click(); }
-            else if (card.querySelector('[data-piece]')) one(all('[data-piece]')).click();
-            else if (card.querySelector('[data-pick]')) click('[data-pick]');
-            else if (card.querySelector('[data-hide]')) click('[data-hide]');
-            else if (card.querySelector('[data-said]')) click('[data-said]');
-            else if (card.querySelector('[data-team]')) click('[data-team]');
-            else if (card.querySelector('[data-flip]')) click('[data-flip]');
-            else if (card.querySelector('[data-check]')) click('[data-check]');
-            else break;
-          }
-        });
-        if (game === 'wordsearch') {
-          // every listed word is found by its ends
-          const words = await box.locator('[data-w]').allInnerTexts();
-          const found = await page.evaluate(words => {
-            const cells = [...document.querySelectorAll('#ministry-games [data-at]')], size = Math.sqrt(cells.length), at = (y, x) => cells[y * size + x];
-            let n = 0;
-            for (const w of words) search: for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) for (const [dy, dx] of [[1, 0], [0, 1]]) {
-              if ([...w].every((c, i) => at(y + dy * i, x + dx * i) && y + dy * i < size && x + dx * i < size && at(y + dy * i, x + dx * i).textContent === c)) {
-                at(y, x).click(); at(y + dy * (w.length - 1), x + dx * (w.length - 1)).click(); n++; break search; }
-            }
-            return n;
-          }, words);
-          if (found !== words.length) throw Error(`found ${found} of ${words.length}`);
-        }
-        if (game === 'crossword') { // a wrong check keeps the round open; the typed answers then finish it
-          await box.locator('[data-check]').click();
-          assert.equal(await box.locator('[data-next]').count(), 0, 'wrong letters are not accepted: ' + where);
-          await box.locator('[data-menu]').click();
-          return;
-        }
-    const text = await box.innerText();
-    assert.doesNotMatch(text, /undefined|NaN|\[object|\[[A-Z1-3]/, where);
-    assert.ok(await page.evaluate(() => { const v = document.querySelector('#view'); return v.scrollWidth - v.clientWidth; }) <= 1, 'too wide: ' + where);
-    try {
-      await box.locator('[data-next]').click({timeout: 3000});
-    } catch (e) {
-      throw Error(`${where}, ${n + 1} of ${total}: ${e.message}\n${text}`); // says which game stopped
+  const box = page.locator('#game-stage');
+  await page.locator(`#view [data-game="${game}"]`).click();
+  await start(page);
+  for (let n = 0; !await box.locator('.gs-end').count(); n++) {
+    assert.ok(n < 40, 'never ends: ' + where);
+    const [before] = await scores(page);
+    const kind = await finish(page, n % 2 === 0).catch(e => { throw Error(`${where}, card ${n + 1}: ${e.message}`); }); // says which game stopped
+    if (kind === 'cross') { // a wrong check keeps the round open
+      await box.locator('[data-check]').click();
+      assert.equal(await box.locator('.gs-play [data-act=next]').count(), 0, 'wrong letters are not accepted: ' + where);
+      break;
     }
+    const [after] = await scores(page);
+    if (['choice', 'lock', 'order', 'hide', 'flash', 'spot', 'secret', 'reveal', 'drill'].includes(kind)) assert.equal(after - before, n % 2 === 0 ? 1 : 0, `${where}, card ${n + 1}`);
+    assert.doesNotMatch(await box.innerText(), /undefined|NaN|\[object|\[[A-Z1-3]/, where);
+    assert.deepEqual(await page.evaluate(look, true), [], `${where}, card ${n + 1}`);
+    await box.locator('.gs-play [data-act=next]').click();
   }
-  await box.locator('[data-menu]').click();
-  await box.locator('[data-game]').first().waitFor();
+  await box.locator('[data-act=exit]').click();
+  if (await box.locator('.gs-over [data-act=leave]').count()) await box.locator('.gs-over [data-act=leave]').click();
+  await box.waitFor({state: 'detached'});
 }
 
 try {
-  for (const [lang, width, height] of [['en', 390, 844], ['tl', 1366, 768], ['ceb', 844, 390]]) {
-    const context = await browser.newContext({viewport: {width, height}});
+  await Promise.all([['en', 390, 844], ['tl', 1366, 768], ['ceb', 844, 390]].map(async ([lang, width, height]) => {
+    const context = await browser.newContext({viewport: {width, height}, reducedMotion: 'reduce'});
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(app + '#/time');
@@ -83,20 +45,21 @@ try {
     await page.reload();
     for (const [age, wanted] of [['LE', LITTLE], ['BA', ALL], ['RT', ALL]]) {
       await page.goto(app + `#/teach/children/${age}/games`);
-      await page.locator('#ministry-games [data-game="bingo"]').waitFor();
-      const offered = await page.locator('#ministry-games [data-game]').evaluateAll(b => b.map(x => x.dataset.game));
+      await page.locator(`#view .mh[data-age=${age}] [data-game="bingo"]`).waitFor();
+      const offered = await page.locator('#view [data-game]').evaluateAll(b => b.map(x => x.dataset.game));
       assert.deepEqual(offered.filter(g => ALL.includes(g)).sort(), [...wanted].sort(), `${age} ${lang}`);
       assert.equal(offered.length, age === 'LE' ? 32 : 46, `${age} ${lang}`);
-      assert.equal(await page.locator('#ministry-games h2').count(), 6, 'six groups');
+      assert.equal(await page.locator('#view .mh-group').count(), 6, 'six groups');
       // Each language plays one age group whole; together the three cover every age.
       if (age === {en: 'BA', tl: 'RT', ceb: 'LE'}[lang]) for (const game of wanted) await round(page, game, `${game} ${age} ${lang}`);
     }
 
     // One lesson offers only what has content for it.
     await page.goto(app + '#/teach/children/BA/games/J13');
-    await page.locator('#ministry-games [data-game="riddles"]').waitFor();
-    const one = await page.locator('#ministry-games [data-game]').evaluateAll(b => b.map(x => x.dataset.game));
-    for (const game of ['bingo', 'crossword', 'doctrine', 'taboo', 'salvation', 'books']) assert.ok(!one.includes(game), game);
+    await page.locator('#view a[href$="/BA/J13"]').first().waitFor();
+    await page.locator('#view [data-game="riddles"]').waitFor();
+    const one = await page.locator('#view [data-game]').evaluateAll(b => b.map(x => x.dataset.game));
+    for (const game of ['bingo', 'crossword', 'doctrine', 'taboo', 'salvation', 'books', 'match', 'categories']) assert.ok(!one.includes(game), game);
     for (const game of ['riddles', 'drawing', 'treasure', 'discussion', 'situations', 'wordsearch', 'secret']) {
       assert.ok(one.includes(game), game);
       await round(page, game, `lesson ${game} ${lang}`);
@@ -108,13 +71,14 @@ try {
     {
       await page.goto(app + `#/teach/children/RT/games/${{en: 'T02', tl: 'J14', ceb: 'T05'}[lang]}`);
       const inside = await page.evaluate(async () => {
-        const one = s => document.querySelector('#ministry-games ' + s), all = s => [...document.querySelectorAll('#ministry-games ' + s)], seen = [];
-        const wait = async s => { for (let i = 0; !one(s); i++) { if (i > 1000) throw Error('never shown: ' + s); await new Promise(r => setTimeout(r, 5)); } };
+        const one = s => document.querySelector('#game-stage ' + s), all = s => [...document.querySelectorAll('#game-stage ' + s)], seen = [];
+        const wait = async f => { for (let i = 0; !f(); i++) { if (i > 1000) throw Error('never shown: ' + f); await new Promise(r => setTimeout(r, 5)); } };
         for (let n = 0; n < 300 && seen.length < 8; n++) {
-          await wait('[data-game="wordsearch"]');
-          one('[data-game="wordsearch"]').click();
-          await wait('[data-w]');
-          const cells = all('[data-at]'), size = Math.sqrt(cells.length), words = all('[data-w]').map(x => x.textContent);
+          const card = () => document.querySelector('#view [data-game="wordsearch"]');
+          await wait(card); card().click();
+          await wait(() => one('.gs-setup')); one('.gs-play [data-act=start]').click();
+          await wait(() => one('[data-words] li'));
+          const cells = all('[data-at]'), size = Math.sqrt(cells.length), words = all('[data-words] li').map(x => x.textContent);
           const long = words.find(x => words.some(y => y !== x && x.includes(y))), short = words.find(y => y !== long && long?.includes(y));
           const line = long && cells.flatMap((_, i) => [1, size].map(step => [...long].map((_, k) => step === 1 && i % size + k >= size ? undefined : cells[i + step * k])))
             .find(at => at.every((cell, k) => cell?.textContent === long[k]));
@@ -122,9 +86,9 @@ try {
             const from = long.indexOf(short), at = line.slice(from, from + short.length);
             at[0].click();
             at.at(-1).click();
-            seen.push({short, long, found: one(`[data-w="${words.indexOf(short)}"]`).style.textDecoration.includes('line-through'), marked: at.every(x => x.style.fontWeight === '900')});
+            seen.push({short, long, found: all('[data-words] li')[words.indexOf(short)].classList.contains('in'), marked: at.every(x => x.classList.contains('in'))});
           }
-          one('[data-menu]').click();
+          one('[data-act=exit]').click(); one('.gs-over [data-act=leave]').click();
         }
         return seen;
       });
@@ -154,8 +118,13 @@ try {
     await page.reload();
     assert.equal(await page.locator('#view [data-taught]').getAttribute('aria-pressed'), 'true');
     await page.goto(app + '#/teach/children/BA');
-    assert.match(await page.locator('#view [data-done-count]').innerText(), /^1 \/ 105 /);
-    assert.match(await page.locator('#view a[href="#/teach/children/BA/T12"]').innerText(), /✓/);
+    await page.locator('#view .mh-lesson').first().waitFor();
+    assert.match(await page.locator('#view .mh-head p').innerText(), /(^|\D)1 \S+ 105 /);
+    await page.locator('#view [data-level=all]').click(); await page.locator('#view [data-show=taught]').click();
+    assert.deepEqual(await page.locator('#view .mh-lesson a').evaluateAll(l => l.map(a => a.hash)), ['#/teach/children/BA/T12']);
+    assert.match(await page.locator('#view .mh-lesson').innerText(), /✓/);
+    await page.goto(app + '#/teach/children/progress/BA'); await page.locator('#view .mh h1').waitFor();
+    assert.match(await page.locator('#view').innerText(), /1 \/ 105/);
 
     // Lesson plan and activity sheet.
     await page.goto(app + '#/teach/children/BA/J13');
@@ -185,5 +154,5 @@ try {
     assert.deepEqual(errors, [], lang);
     await context.close();
     console.log(`PASS ${lang}`);
-  }
+  }));
 } finally { await browser.close(); }

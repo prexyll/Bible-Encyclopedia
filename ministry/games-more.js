@@ -34,7 +34,9 @@ var FOTMore = globalThis.FOTMore || (() => {
     if (more[kind]?.length === 0 || more.terms.length < (LEAST[kind] || 0) || (PLAY[kind] && play[PLAY[kind][0]].length < PLAY[kind][1])) return false;
     if (age === 'LE' && NEEDS_READING.includes(kind)) return false;
     if (!only) return true;
-    const has = list => list.some(x => x.lessons.includes(only));
+    const has = list => list.some(x => x.lessons?.includes(only));
+    if (['match', 'books', 'categories'].includes(kind)) return false; // these are about the whole Bible, not one lesson
+    if (['who', 'detective', 'timeline'].includes(kind)) return has(play[PLAY[kind][0]]);
     if (kind === 'salvation') return SALVATION.includes(only);
     if (CHOICE.includes(kind)) return has(more[kind]);
     if (['whosaid', 'prophecy', 'journeys', 'facts', 'charades', 'drawing', 'treasure', 'gospel', 'peer'].includes(kind)) return has(more[kind]);

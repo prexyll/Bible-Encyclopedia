@@ -1,10 +1,9 @@
 # Design review: ministry pages, Activities Center and games
 
-Branch `claude/ministry-game-design`, made from the final integration (v252, with the printing correction). **Prototypes only.** The present pages
-have not changed; the new ones are beside them, at Teach → Children and Youth Ministry → "Design preview", or `#/teach/children/design`.
-Nothing is applied to the other activities before the owner approves.
-
-Screenshots: `design-review/` in this folder.
+**Status: approved by the owner on 2026-12-29 and carried out in v254 on all pages and all 46 activities.** Branch `claude/ministry-game-design`, not
+merged and not published. The new pages took the place of the old ones at Teach → Children and Youth Ministry; an old `#/teach/children/design` link
+still leads there. What was built is in "Built in v254" at the end. The text between is the review as the owner approved it.
+Bugs: `BUGS-FIXED.md`. New words for the native readers: `INTERFACE-WORDS.md`.
 
 ## What can be tried
 | Prototype | What is new |
@@ -96,12 +95,40 @@ The table names what each one needs besides.
 Fair play stays as it is: a point only for a right answer, a wrong pair passes the turn, a scramble gives its point only without a mistake. New: in
 question games each team gets the same number of questions.
 
-## Checks (`tests/ministry-design-browser.mjs`)
-Six screens (1024×640, 1280×720, 1920×1080, phone upright and turned, small phone), five themes, three languages: nothing overlaps, is cut off or
-scrolls; all 335 lessons once, with their numbers; old teaching records kept; scores, turns, ties, pause; contrast of at least 4.5 to 1.
+## Built in v254
+| Look | Activities |
+| --- | --- |
+| Large question, coloured answers | Bible Trivia, Team Challenge |
+| One sentence, two very large buttons | True or False, Does the Bible Say That? |
+| Clue cards that turn over; the approved portrait at the end | Who Am I? |
+| Speech bubble | Who Said It?, Giving an Answer |
+| Scroll (with a seal for the prophets) | Bible Riddles, Prophets |
+| Case file with a note | Bible Detective |
+| Box that opens | Bible Mysteries |
+| Verse with an open place | Complete the Verse |
+| Open Bible, answers as bookmarks | Where is it written? |
+| Bookshelf | 66 Bible Books, Book Groups |
+| Signpost, tree, crown | Bible Places, Family Trees, Kings |
+| Calm board with the passage in sight; steps of a road | Rightly Dividing; Salvation |
+| Numbered places, a road, a path | Verse Scramble, Timeline Challenge, Journeys |
+| Cards that belong together (an arch for the promises) | Bible Matching, Doctrine Matching, Promise and Fulfilment |
+| Words that fade; a card that turns; a verse whose words are tapped | Disappearing Verse; Flashcards, Memory Review; Find the Wrong Word |
+| Start signal, clock, a button for each team | Sword Drill |
+| Grid beside its words or clues | Crossword, Word Search, Bible Bingo |
+| Letters that light up; a door with locks | Secret Message; Locked Room |
+| Board with points; mountain with camps | Quiz Show; Climbing Challenge |
+| Cover card, "only one learner looks", then a clock | Acting Cards, Drawing Challenge, Say It Another Way |
+| Large card, notes for the teacher behind a button | Living It, Sharing the Gospel, Treasure Hunt, Teach a Friend, Class Discussion |
 
-## Not finished, waiting for the decision
-- The other 39 activities open with the present look.
-- New interface words are English. Tagalog and Cebuano come after approval, and stay drafts until a native reader has checked them.
-- The preview files are not in the offline lesson download or in a public package. Opened from the folder they work without internet.
+A map of the places and two columns of kings were proposed and not made: no approved, checked source is there for them, and no new drawings were asked for.
+
+## Checks
+- `ministry-games-browser`: all 46, seven screens, five themes, three languages, one to four teams, before and after a right and a wrong answer, and the
+  longest verses: nothing overlaps, is cut off or scrolls; letters of 11 px or more; the active team stands out.
+- `ministry-content-browser`: every question, answer, verse, order and pair against its source; each of the 335 lessons gives only its own.
+- `ministry-design-browser`: pages, search, filters, the way through all lessons, scores, turns, ties, pause, keyboard, full screen, sound.
+- `ministry-print-browser`: every activity in five themes, contrast of at least 4.5 to 1. `children-pack-browser`: all pages and all 46 without internet.
+
+## Not finished
+- The new Tagalog and Cebuano words are drafts until a native reader has checked them.
 - Tried in Chrome only. Not tried on a real television, tablet or iPhone; an iPhone may not allow full screen, there the game fills the window.

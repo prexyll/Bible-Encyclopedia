@@ -8,6 +8,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {chromium, launchOptions, root} from './browser-support.mjs';
 import {PAGES, slowServer} from './slow-network-support.mjs';
+import {leave} from './ministry-play.mjs';
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-public-'));
 const SOME = "{('F08','LE','en'),('F08','BA','en'),('F08','LE','tl'),('RID-01','en'),('RID-02','en'),('RID-01','tl')}";
@@ -43,9 +44,9 @@ try {
   await visit(path.join(work, 'some'), async (page, go) => {
     await go('teach');
     await page.locator('#view a[href="#/teach/children"]').click();
-    await page.locator('#view a[href="#/teach/children/LE"]').click();
-    await page.locator('#view a[href="#/teach/children/LE/F08"]').waitFor();
-    assert.equal(await page.locator('#view a[href^="#/teach/children/LE/"]:not([href*="games"])').count(), 1, 'one approved lesson');
+    await page.locator('#view .mh-age[href="#/teach/children/LE"]').click();
+    await page.locator('#view .mh-lesson a[href="#/teach/children/LE/F08"]').waitFor();
+    assert.equal(await page.locator('#view .mh-lesson').count(), 1, 'one approved lesson');
     await go('teach/children/LE/F08');
     await page.locator('#view [data-quiz]').first().waitFor();
     assert.doesNotMatch(await page.locator('#view').innerText(), /draft/i, 'an approved lesson carries no draft note');
@@ -59,18 +60,18 @@ try {
       await page.locator(`#langs [data-lang="${lang}"]`).click();
       await go('teach');
       await go('teach/children/' + hash);
-      const box = page.locator('#ministry-games');
-      await box.locator('[data-game]').first().waitFor();
-      const offered = await box.locator('[data-game]').evaluateAll(b => b.map(x => x.dataset.game));
+      const box = page.locator('#game-stage');
+      await page.locator('#view [data-game]').first().waitFor();
+      const offered = await page.locator('#view [data-game]').evaluateAll(b => b.map(x => x.dataset.game));
       assert.ok(offered.includes('trivia') && offered.includes('riddles') && !offered.includes('bingo') && !offered.includes('who') && !offered.includes('timeline'), offered.join());
       for (const game of offered) {
-        await box.locator(`[data-game="${game}"]`).click();
-        await page.waitForFunction(() => document.querySelector('#ministry-games [data-round]') || document.querySelector('#ministry-games [role=alert]')?.textContent);
-        assert.ok(await box.locator('[data-round]').count(), `${game} ${hash} ${lang}: nothing to play`);
+        await page.locator(`#view [data-game="${game}"]`).click(); await box.locator('.gs-play [data-act=start]').click();
+        await page.waitForFunction(() => document.querySelector('#game-stage [data-score]') || document.querySelector('#game-stage [role=alert]')?.textContent);
+        assert.ok(await box.locator('[data-score]').count(), `${game} ${hash} ${lang}: nothing to play`);
         assert.doesNotMatch(await box.innerText(), /undefined|NaN/, game);
-        await box.locator('[data-menu]').click();
+        await leave(page);
       }
-      if (lang === 'ceb') assert.match(await page.locator('#view h1').innerText(), /Activities|Games/i, 'without approved Cebuano the page is in English');
+      if (lang === 'ceb') assert.match(await page.locator('#view .mh-nav').innerText(), /Lessons\s+Activities\s+Teacher resources/i, 'without approved Cebuano the page is in English');
     }
   });
   console.log('PASS some approved: only those lessons and activities, in the approved languages');

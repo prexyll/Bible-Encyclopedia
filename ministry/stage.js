@@ -24,7 +24,7 @@ var FOTStage = globalThis.FOTStage || (() => {
   };
   const PLAY = { right: () => tone([[523, 0, 0.25], [659, 0.1, 0.25], [784, 0.2, 0.4]]), wrong: () => tone([[247, 0, 0.25], [208, 0.16, 0.35]], 'triangle'), tap: () => tone([[440, 0, 0.08]]), turn: () => tone([[392, 0, 0.15], [523, 0.14, 0.25]]), end: () => tone([[523, 0, 0.2], [659, 0.15, 0.2], [784, 0.3, 0.2], [1047, 0.45, 0.6]]) };
 
-  // Scenery behind the game: plain shapes, coloured by the age group and the theme (design.css).
+  // Scenery behind the game: plain shapes, coloured by the age group and the theme (ministry.css).
   const SCENERY = {
     LE: '<svg class="gs-scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="s1" cx="1050" cy="110" r="62"/><g class="s2"><path d="M130 150a40 40 0 0 1 76-18 34 34 0 0 1 54 28 24 24 0 0 1-6 46H128a28 28 0 0 1 2-56z"/><path d="M760 90a30 30 0 0 1 58-12 26 26 0 0 1 40 22 18 18 0 0 1-4 34h-96a21 21 0 0 1 2-44z"/></g><path class="s3" d="M0 560q300-130 640-20t560-40v200H0z"/><path class="s4" d="M0 640q340-90 700-20t500-30v110H0z"/></svg>',
     BA: '<svg class="gs-scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="s2" d="M0 470l170-150 120 90 190-220 210 230 140-110 190 170 180-90v310H0z"/><path class="s3" d="M0 590q260-90 560-30t640-50v190H0z"/><path class="s5" d="M40 690c140-90 260-20 380-70s120-110 300-100 180-90 300-90"/></svg>',
@@ -128,7 +128,8 @@ var FOTStage = globalThis.FOTStage || (() => {
       // Only a name that the teacher wrote is kept: the others follow the language.
       if (teams > 1) store.set(TEAMS, { names: names.map((n, i) => n === u.teams[i] ? '' : n), colors });
     };
-    const same = c => JSON.stringify([c.ask, c.quote, c.verse, c.before, c.shelf, c.clues, c.story, c.pieces, c.front, c.words]);
+    // A sentence that may be true or false, and a verse with another word missing, are still the same question.
+    const same = c => JSON.stringify([c.truth || c.ask, c.quote, c.verse, c.look === 'verse' && c.why, c.shelf, c.clues, c.story, c.pieces, c.front, c.words]);
     async function begin() {
       const mine = ++round; closePanel(); paused = false;
       const make = count => FOTGames.builders()[kind]({ ...data, level, count });

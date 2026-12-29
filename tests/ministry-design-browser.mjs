@@ -1,13 +1,13 @@
-// DESIGN PREVIEW (branch claude/ministry-game-design): the new ministry pages and the seven games with the new look.
-// Nothing overlaps, is cut off or needs scrolling in a game; the search, pages and filters find the right lessons; the
-// questions, points and turns are those of the present games.
-// Run:  node tests/ministry-design-browser.mjs
+// The ministry's pages and the game stage: the search, levels, pages and filters find the right lessons, and coming back
+// keeps the place; every page fits every screen and can be read in all five themes; points, turns, pause and results are
+// right; the keyboard, sound and full screen work. All 46 activities on every screen: tests/ministry-games-browser.mjs.
+// What the questions say: tests/ministry-content-browser.mjs.
+// Run:  node tests/ministry-design-browser.mjs [words of a part]
 import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {HOME, SIZES, THEMES, look, open, scores, turn} from './ministry-play.mjs';
 
-const app = fileURL(root), browser = await chromium.launch(launchOptions), HOME = '#/teach/children/design';
-const SIZES = {'1024x640': [1024, 640], '1280x720': [1280, 720], '1920x1080': [1920, 1080], 'phone': [390, 844], 'phone, turned': [844, 390], 'small phone': [360, 640]};
-const THEMES = ['classic', 'olive', 'navy', 'burgundy', 'white'], errors = [];
+const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
 const page = async ({size = [1280, 720], theme = 'classic', lang = 'EN', ...rest} = {}) => {
   const context = await browser.newContext({viewport: {width: size[0], height: size[1]}, ...rest}), p = await context.newPage();
   p.setDefaultTimeout(15000);
@@ -17,38 +17,13 @@ const page = async ({size = [1280, 720], theme = 'classic', lang = 'EN', ...rest
   await p.goto(app); if (lang !== 'EN') await p.locator('#langs button', {hasText: lang}).click();
   return p;
 };
-// In the page: what overlaps, is cut off or lies outside its box.
-const look = game => {
-  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
-  const name = e => (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30), box = game ? document.querySelector('#game-stage') : document.querySelector('.mh'), faults = [];
-  const things = [...box.querySelectorAll('button, a:not(.ref), select, input:not([type=radio]), .gs-ask, .gs-why, .gs-team, .gs-order ol, .gs-who label')].filter(shown).filter(e => !e.closest('#ministry-offline, #ministry-pictures, #ministry-coloring'));
-  const at = things.map(e => { e.getAnimations().forEach(a => a.finish()); return e.getBoundingClientRect(); });
-  things.forEach((a, i) => things.slice(i + 1).forEach((b, k) => {
-    if (a.contains(b) || b.contains(a) || a.closest('.mh-lesson') && a.closest('.mh-lesson') === b.closest('.mh-lesson')) return;
-    const p = at[i], q = at[i + 1 + k]; if (p.right - q.left > 1 && q.right - p.left > 1 && p.bottom - q.top > 1 && q.bottom - p.top > 1 && getComputedStyle(a.closest('.mh-nav') || a).position !== 'sticky') faults.push(`${name(a)} / ${name(b)}: overlap`);
-  }));
-  things.forEach((e, i) => { const r = at[i]; if (r.left < -1 || r.right > innerWidth + 1 || game && (r.top < -1 || r.bottom > innerHeight + 1)) faults.push(`${name(e)}: outside the screen`); if (e.matches('button, a') && e.scrollWidth > e.clientWidth + 2) faults.push(`${name(e)}: words cut off`); });
-  if (document.documentElement.scrollWidth > innerWidth + 1) faults.push('the page scrolls sideways');
-  // A word may not be broken in two: "TRU E".
-  for (const e of box.querySelectorAll('[data-word], .gs-ask, .mh b, .mh-level span')) { const old = e.style.cssText, high = e.getBoundingClientRect().height; e.style.cssText += ';overflow-wrap:normal!important'; if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' || e.getBoundingClientRect().height < high - 2) faults.push(`${name(e)}: a word is broken`); e.style.cssText = old; }
-  if (game) { const p = box.querySelector('.gs-play'); if (p.scrollHeight > p.clientHeight + 1) faults.push(`the game scrolls (${p.scrollHeight} in ${p.clientHeight})`); }
-  return faults;
-};
 const ok = async (p, where, game) => assert.deepEqual(await p.evaluate(look, game), [], where);
-const open = async (p, age, kind, {teams = 1, seconds, level} = {}) => {
-  await p.at(`${HOME}/${age}/games`); await p.click(`[data-play="${kind}"]`); await p.waitForSelector('.gs-setup');
-  await p.click(`.gs-who label:has(input[value="${teams}"])`); await p.waitForSelector(`.gs-who input[value="${teams}"]:checked`, {state: 'attached'});
-  if (seconds) await p.selectOption('[name=seconds]', String(seconds));
-  if (level) await p.selectOption('[name=level]', String(level));
-  await p.click('[data-act=start]'); await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)');
-};
-const scores = p => p.$$eval('[data-score]', l => l.map(b => +b.textContent)), turn = p => p.$$eval('.gs-team', l => l.findIndex(x => x.classList.contains('on')));
 const parts = {};
 
 parts['pages, every size and theme'] = async () => {
   await Promise.all(Object.entries(SIZES).map(async ([name, size], i) => {
     const p = await page({size, theme: THEMES[i % 5], lang: ['EN', 'TL', 'CEB'][i % 3]});
-    for (const x of ['', '/LE', '/BA', '/RT', '/LE/games', '/RT/games', '/progress/BA']) { await p.at(HOME + x); await ok(p, `${name} ${x || 'home'}`); }
+    for (const x of ['', '/LE', '/BA', '/RT', '/LE/games', '/RT/games', '/BA/games/J13', '/progress/BA', '/resources/RT', '/LE/J01', '/RT/T12']) { await p.at(HOME + x); await ok(p, `${name} ${x || 'home'}`); }
     await p.context().close();
   }));
 };
@@ -72,7 +47,7 @@ parts['lessons: levels, pages, search, filters and coming back'] = async () => {
   const genesis = await find('Genesis 3'); assert.ok(genesis.length && genesis.some(([, t]) => /Genesis 3/.test(t)), 'by reference');
   const topic = await find('forgiveness'); assert.ok(topic.some(([, t]) => !/forgiv/i.test(t)), 'by topic, also where the title does not name it'); assert.equal((await find('zzzz')).length, 0);
   await p.click('[data-reset]'); await p.click('[data-show=taught]'); assert.deepEqual(await p.$$eval('.mh-lesson a', l => l.map(a => a.hash.split('/').at(-1))), ['F02']);
-  await p.click('[data-show=not]'); await p.selectOption('[name=size]', '12'); assert.match(await p.textContent('[role=status]'), /^104 /);
+  await p.click('[data-show=not]'); await p.selectOption('[name=size]', '12'); assert.match(await p.textContent('[role=status]'), /(^|\D)104(\D|$)/);
   // Open a lesson from page 2 of a search, and come back to the same place.
   await p.click('[data-show=all]'); await p.click('[data-level=T]'); await p.click('[data-page="2"]'); const before = await p.textContent('.mh-list');
   await p.click('.mh-lesson a'); await p.waitForSelector('article'); const opened = (await p.evaluate(() => location.hash)).split('/').at(-1); await p.goBack(); await p.waitForSelector('.mh-lesson');
@@ -82,21 +57,43 @@ parts['lessons: levels, pages, search, filters and coming back'] = async () => {
   await p.context().close();
 };
 
-parts['all activities are offered, and those with the present look still open'] = async () => {
-  const p = await page(), names = await (async () => { await p.at(`${HOME}/BA/games`); return p.$$eval('[data-play]', l => l.map(b => b.dataset.play)); })();
-  assert.equal(names.length, 46); assert.equal(await p.locator('.mh-group').count(), 6); assert.equal(await p.evaluate(() => FOTMore.GROUPS.flat().every(k => FOTDesign.GAME[k] && FOTIcons.has(k))), true);
-  await p.at(`${HOME}/LE/games`); assert.equal(await p.locator('[data-play]').count(), 32);
-  await p.click('[data-play=who]'); await p.waitForSelector('#ministry-games [data-round]'); await p.context().close();
+parts['all activities are offered, with their pictures, words and marks'] = async () => {
+  for (const lang of ['EN', 'TL', 'CEB']) {
+    const p = await page({lang}); await p.at(`${HOME}/BA/games`); assert.equal(await p.locator('[data-game]').count(), 46); assert.equal(await p.locator('.mh-group').count(), 6);
+    const cards = await p.$$eval('[data-game]', l => l.map(b => [b.dataset.game, FOTIcons.has(b.dataset.game), b.querySelector('b').textContent.trim(), b.textContent.trim().length > b.querySelector('b').textContent.trim().length + 10]));
+    assert.deepEqual(cards.filter(([, sign, name, about]) => !sign || !name || !about), []); assert.equal(new Set(cards.map(c => c[2])).size, 46, 'each has its own name');
+    await p.at(`${HOME}/LE/games`); assert.equal(await p.locator('[data-game]').count(), 32); assert.equal(await p.locator('.mh [role=note]').count() >= 1, true, 'the draft note');
+    await p.context().close();
+  }
+};
+
+parts['links: an old one still leads there; from lesson to lesson; the right lesson everywhere'] = async () => {
+  const p = await page();
+  for (const [old, now] of [['/design', ''], ['/design/BA', '/BA'], ['/design/RT/games', '/RT/games']]) { await p.at(HOME + old); await p.waitForFunction(h => location.hash === h, HOME + now); }
+  const {ready, order} = await p.evaluate(async () => { const add = FOTChildren.add; let c; FOTChildren.add = (k, v) => { if (k === 'course') c = v; add(k, v); }; await new Promise(r => { const s = document.createElement('script'); s.src = 'ministry/data/course.js'; s.onload = r; document.head.append(s); }); return {ready: c.ready, order: c.lessons.map(l => l.id)}; });
+  for (const age of ['LE', 'BA', 'RT']) {
+    const ids = order.filter(id => ready[`${age}-${id}`]); await p.at(`${HOME}/${age}/${ids[0]}`); assert.equal(await p.locator('[data-beside=back]').count(), 0);
+    for (const [i, id] of ids.entries()) { // the whole way through the course with "next lesson"
+      await p.waitForFunction(h => location.hash === h && document.querySelector('[data-tools] a')?.getAttribute('href') === h.replace(/\/([^/]+)$/, '/games/$1'), `${HOME}/${age}/${id}`);
+      assert.equal(await p.locator('.mh').getAttribute('data-age'), age); if (i) assert.equal(await p.locator('[data-beside=back]').getAttribute('href'), `${HOME}/${age}/${ids[i - 1]}`);
+      if (i < ids.length - 1) await p.locator('[data-beside=next]').evaluate(a => a.click()); else assert.equal(await p.locator('[data-beside=next]').count(), 0);
+    }
+  }
+  // Activities of one lesson, and back to that lesson.
+  await p.at(`${HOME}/BA/T12`); const title = await p.textContent('.mh h1'); await p.click('[data-tools] a'); await p.waitForSelector('[data-game]'); assert.ok((await p.textContent('.mh-head')).includes(title)); await p.click('.mh-head a[href$="/BA/T12"]'); await p.waitForSelector('article'); assert.equal(await p.textContent('.mh h1'), title);
+  // The four entries at the top are on every page and keep the age group.
+  for (const x of ['/RT', '/RT/games', '/RT/F10', '/resources/RT', '/progress/RT']) { await p.at(HOME + x); assert.deepEqual(await p.$$eval('.mh-nav a', l => l.map(a => a.hash)), ['/RT', '/RT/games', '/resources/RT', '/progress/RT'].map(y => HOME + y), x); }
+  await p.context().close();
 };
 
 parts['true or false: whole sentences in three languages'] = async () => {
   const p = await page(); let whole = 0, asked = 0;
-  await p.at(`${HOME}/BA/games`);
+  await p.at(`${HOME}/BA/games`); await p.waitForFunction(() => typeof FOTGames !== 'undefined');
   for (const lang of ['en', 'tl', 'ceb']) for (const age of ['LE', 'BA', 'RT']) {
     const r = await p.evaluate(async ([age, lang]) => {
       await new Promise((yes, no) => { const s = document.createElement('script'); s.src = `ministry/data/quiz.${age}.${lang}.js`; s.onload = yes; s.onerror = no; const add = FOTChildren.add; FOTChildren.add = (k, v) => { window.quizRead = v; add(k, v); }; document.head.append(s); });
       const list = Object.values(window.quizRead.quiz).flat(), faults = []; let whole = 0;
-      for (const q of list) { const one = FOTStage.whole(q); if (one) whole++; q.choices.forEach((c, i) => { const s = FOTStage.sentence(q, i, x => x), join = s.replace(/<[^>]+>/g, ' ');
+      for (const q of list) { const one = FOTGames.whole(q); if (one) whole++; q.choices.forEach((c, i) => { const s = FOTGames.sentence(q, i, x => x), join = s.replace(/<[^>]+>/g, ' ');
         if (one && /_{2}/.test(join) || /undefined|The answer given|Ang ibinigay na sagot|Ang gihatag nga tubag/.test(join)) faults.push(join); if (!s.includes(c.trim())) faults.push(`without its answer: ${join}`);
         const stem = q.q.replace(/\s*(\.\.\.|…)$/, '').replace(/-$/, '').split('____')[0].trim(); if (!join.startsWith(stem)) faults.push(`not the words of the lesson: ${join}`); }); }
       return {all: list.length, whole, faults};
@@ -105,19 +102,6 @@ parts['true or false: whole sentences in three languages'] = async () => {
   }
   console.log(`     ${asked} quiz questions: ${whole} make one sentence, ${asked - whole} stay a question with an answer under it`);
   await p.context().close();
-};
-
-parts['games fit every screen'] = async () => {
-  const games = [['LE', 'trivia'], ['BA', 'truefalse'], ['LE', 'match'], ['RT', 'match'], ['RT', 'challenge', 4], ['RT', 'quizshow', 3], ['BA', 'progressive', 2], ['RT', 'scramble', 2]];
-  const work = Object.entries(SIZES).flatMap(([name, size], i) => [[name, size, i, games.slice(0, 4)], [name, size, i, games.slice(4)]]);
-  await Promise.all([0, 1, 2].map(async () => { for (let job; (job = work.shift());) { const [name, size, i, some] = job, p = await page({size, theme: THEMES[i % 5], lang: ['EN', 'TL', 'CEB'][i % 3], reducedMotion: 'reduce'});
-    for (const [age, kind, teams] of some) { const where = `${kind} ${age}, ${name}`; await open(p, age, kind, {teams}); await p.waitForTimeout(150); await ok(p, where, true);
-      const letters = await p.$eval('.gs-play', e => parseFloat(getComputedStyle(e).fontSize)); assert.ok(letters >= 13, `${where}: letters of ${letters}`);
-      if (kind === 'quizshow') { await p.click('[data-cell="1,2"]'); await ok(p, where + ', a question', true); }
-      if (await p.locator('[data-pick]').count()) { await p.locator('[data-pick]').first().click(); await ok(p, where + ', answered', true); }
-      if (kind === 'scramble') { while (await p.locator('[data-piece]').count()) for (const b of await p.$$('[data-piece]')) await b.evaluate(x => x.isConnected && x.click()); await ok(p, where + ', in order', true); }
-      await p.keyboard.press('p'); if (await p.locator('.gs-panel').count()) { const cut = await p.$eval('.gs-panel', e => e.scrollWidth > e.clientWidth + 1); assert.equal(cut, false, where + ', paused'); } }
-    await p.context().close(); } }));
 };
 
 parts['points, turns, pause and results'] = async () => {
@@ -166,7 +150,7 @@ parts['letters can be read in all five themes'] = async () => {
       const rgb = c => { const m = c.match(/[\d.]+/g).map(Number); return /^color\(srgb/.test(c) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; }, light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
       const out = []; for (const e of document.querySelectorAll('.mh *, .gs *')) { if (e.closest('svg, .gs-tile.other, :disabled, .mh-none, #ministry-offline') || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || !e.getClientRects().length) continue;
         let b = e, back; while (b) { const c = rgb(getComputedStyle(b).backgroundColor); if (c[3] > .9) { back = c; break; } b = b.parentElement; } const a = light(rgb(getComputedStyle(e).color).slice(0, 3)), z = light((back || [255, 255, 255]).slice(0, 3)), ratio = (Math.max(a, z) + .05) / (Math.min(a, z) + .05); if (ratio < 4.5) out.push(`${e.textContent.trim().slice(0, 25)} ${ratio.toFixed(1)}`); } return [...new Set(out)]; });
-    for (const x of ['', '/LE', '/BA', '/RT', '/BA/games', '/progress/RT']) { await p.at(HOME + x); assert.deepEqual(await faint(), [], `${theme} ${x || 'home'}`); }
+    for (const x of ['', '/LE', '/BA', '/RT', '/BA/games', '/progress/RT', '/resources/BA', '/LE/J01']) { await p.at(HOME + x); assert.deepEqual(await faint(), [], `${theme} ${x || 'home'}`); }
     for (const [age, kind, teams] of [['LE', 'trivia', 1], ['BA', 'challenge', 3], ['RT', 'quizshow', 2]]) { await open(p, age, kind, {teams}); assert.deepEqual(await faint(), [], `${theme} ${kind}`); }
     await p.context().close();
   }));

@@ -33,10 +33,12 @@ async function tour(name, {cpu, args = [], searches = ['love']}) {
     await page.evaluate(() => { location.hash = '#/teach/children/BA/games'; });
     for (const game of ACTIVITIES) {
       const t = Date.now();
-      await page.locator(`#ministry-games [data-game="${game}"]`).click({timeout: LIMIT});
-      await page.locator('#ministry-games [data-card] button').first().waitFor({timeout: LIMIT});
+      await page.locator(`#view [data-game="${game}"]`).click({timeout: LIMIT});
+      await page.locator('#game-stage .gs-play [data-act=start]').click({timeout: LIMIT});
+      await page.locator('#game-stage [data-score]').first().waitFor({timeout: LIMIT});
+      await page.locator('#game-stage .gs-play button').first().waitFor({timeout: LIMIT});
       if (Date.now() - t > worst[1]) worst = [game, Date.now() - t];
-      await page.locator('#ministry-games [data-menu]').click();
+      await page.locator('#game-stage [data-act=exit]').click({timeout: LIMIT}); await page.locator('#game-stage .gs-over [data-act=leave]').click({timeout: LIMIT});
     }
     for (const [lang, word] of searches.map((w, i) => [['en', 'tl', 'ceb'][i], w])) {
       await page.locator(`#langs [data-lang="${lang}"]`).click();
