@@ -385,8 +385,28 @@ def solve(shoulder, target, l1, l2, bend):
     return (shoulder[0] + l1 * math.cos(a), shoulder[1] + l1 * math.sin(a)), target
 
 
+def at_side(spec):
+    """An empty arm that hangs at the side: nothing held, nothing reached for."""
+    return 'to' not in spec and not spec.get('under') and spec.get('hand', 'rest') == 'rest' and abs(spec.get('up', 8)) <= 12 and 0 <= spec.get('fore', 14) <= 34
+
+
+def relaxed(c, spec, near):
+    """A loose arm at the side (owner, 2026-12-29): elbow a little behind the body and softly bent, forearm forward, the
+    hand in line with it. People differ by a few degrees, from where they stand, so a group is not in step."""
+    more = 2.5 * math.sin(c.m[-1][4] * .37 + c.m[-1][5] * .11)
+    up, fore = spec.get('up', 8), spec.get('fore', 14)
+    if near:
+        up, fore = min(up, 4) - 11 + more, fore + max(0, 22 - fore) * .55 - more * .8
+    else:  # the far arm swings a little forward, so that its hand is seen beside the body
+        up, fore = max(up, 4) - 2 - more * .6, fore + max(0, 25 - fore) * .7 + more * .6
+    return dict(spec, up=up, fore=fore)
+
+
 def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
     """spec: up, fore (angles) or to=(x, y), bend; hand, ha (hand angle), side, hold(c, x, y, angle) drawn under the fingers."""
+    loose = at_side(spec)
+    if loose:
+        spec = relaxed(c, spec, which == 'left')
     l1, l2 = 142 * spec.get('l1', 1), 128 * spec.get('l2', 1)
     if 'to' in spec:
         elbow, wrist = solve(shoulder, spec['to'], l1, l2, spec.get('bend', 1))
@@ -411,9 +431,14 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
     if spec.get('under'):
         spec['under'](c, *wrist, spec.get('ha', fore))
     if not spec.get('sleeve_over'):
-        a0 = shoulder if sleeve in ('short', 'none') else ((shoulder[0] + elbow[0]) / 2, (shoulder[1] + elbow[1]) / 2)
+        start = {'none': 0, 'short': .35}.get(sleeve, .5)  # inside the sleeve, so that no skin shows above it
+        a0 = (shoulder[0] + (elbow[0] - shoulder[0]) * start, shoulder[1] + (elbow[1] - shoulder[1]) * start)
         near_elbow = ((a0[0] + elbow[0] * 5) / 6, (a0[1] + elbow[1] * 5) / 6), ((wrist[0] + elbow[0] * 5) / 6, (wrist[1] + elbow[1] * 5) / 6)
-        c.shape(c.ribbon([a0, *near_elbow, wrist], [44 * slim * w, 42 * slim * w, 41 * slim * w, 25 * slim]), skin, depth=(-7, -4), blur=5, outline=2.8)
+        path, widths = [a0, *near_elbow, wrist], [44, 42, 41, 25 / w]
+        if loose:  # one soft curve through the elbow, with the swell of the forearm
+            path = [a0, ((a0[0] + elbow[0]) / 2 + 1, (a0[1] + elbow[1]) / 2), elbow, (elbow[0] + (wrist[0] - elbow[0]) * .36 + 2, elbow[1] + (wrist[1] - elbow[1]) * .36), wrist]
+            widths = [44, 43, 38, 39, 25 / w]
+        c.shape(c.ribbon(path, [v * slim * w for v in widths]), skin, depth=(-7, -4), blur=5, outline=2.8)
         draw_hand()
     # sleeve: shoulder, elbow and part of the forearm, opening like a bell
     reach, bell = {'short': (.0, 58), 'half': (.34, 60), 'long': (.86, 46), 'wide': (.72, 84), 'none': (0, 0)}[sleeve]
@@ -429,6 +454,9 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
         end = (elbow[0] + (wrist[0] - elbow[0]) * reach, elbow[1] + (wrist[1] - elbow[1]) * reach)
         path, widths = [shoulder, ((shoulder[0] + elbow[0]) / 2, (shoulder[1] + elbow[1]) / 2), elbow, end], [58 * w, 66 * w, 62 * w, bell * slim]
         tip = fore
+    low = abs(up) < 60  # the shoulder of a lowered arm is round and falls away; it is not a square cap
+    if low:
+        widths[0] = 42 * w
     # outline by hand so that the open end is a cut, not a round cap
     line = resample(path, 9)
     left, right = [], []
@@ -453,8 +481,8 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
                 for i, k in ((6, 10), (7, 24), (8, 30)):
                     side[i] = (side[i][0], side[i][1] + k * abs(math.sin(math.radians(tip))))
     u = way(tip, 7)
-    top = way(up + 180, 24)
-    pts = [(shoulder[0] + top[0], shoulder[1] + top[1])] + [(left[0][0] + top[0] * .55, left[0][1] + top[1] * .55)] + left[1:-1] + [(*left[-1], 'c'), (end[0] + u[0], end[1] + u[1]), (*right[-1], 'c')] + right[1:-1][::-1] + [(right[0][0] + top[0] * .55, right[0][1] + top[1] * .55)]
+    top, corner = way(up + 180, 15 if low else 24), .3 if low else .55
+    pts = [(shoulder[0] + top[0], shoulder[1] + top[1])] + [(left[0][0] + top[0] * corner, left[0][1] + top[1] * corner)] + left[1:-1] + [(*left[-1], 'c'), (end[0] + u[0], end[1] + u[1]), (*right[-1], 'c')] + right[1:-1][::-1] + [(right[0][0] + top[0] * corner, right[0][1] + top[1] * corner)]
     inside = [((l[0] * .45 + r[0] * .55), (l[1] * .45 + r[1] * .55)) for l, r in zip(left, right)]
     folds = [([inside[1], inside[3], inside[5]], 9)]
     if sleeve != 'short':
@@ -463,6 +491,8 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
     if spec.get('merge'):
         qx, qy = spec['merge']
         c.line([(qx + 6, qy - 12), (qx, qy + 14), (qx + 2, qy + 44)], [10, 20, 4], cloth[0], 1, 2.5)
+        if low:  # the body's own shoulder line runs on into the sleeve
+            c.line([(qx - 2, qy + 6), (qx + 14, qy - 1), (qx + 34, qy - 4)], [12, 13, 5], cloth[0], 1, 1.5)
     trim = p.get('trim_sleeve')
     if trim:
         c.shape(c.ribbon([left[-1], (end[0] + u[0] * .6, end[1] + u[1] * .6), right[-1]], [8, 9, 8]), tones(trim), depth=(-3, -3), blur=2, outline=1.8)
@@ -518,7 +548,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     top = p.get('shirt') if modern else p.get('robe', '#eadcbc')
     tone = tones(top or '#5f8f8a')
     waist = -500 if not modern else -430
-    neckline = [up((-30, -750)), up((-14, -738)), up((8, -732)), up((28, -742)), up((40, -756))]
+    neckline = [up((-38, -745)), up((-18, -731)), up((6, -725)), up((30, -734)), up((49, -750))]
     body = [up((-66 * w, -722)), up((-78 * w, -670)), up((-74 * w, -590)), up((-65 * w, -540)), up((-68 * w, waist - 16)), (*up((-(79 if modern else 74) * w, waist)), 'c'),
             up((0, waist + 14)), (*up(((86 if modern else 80) * w, waist)), 'c'), up((74 * w, waist - 22)), up((70 * w, -548)), up((84 * w, -620)), up((84 * w, -684)), up((66 * w, -726))]
     if modern:  # a loose shirt hangs straight over the hips
@@ -531,7 +561,8 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     c.shape(d, tone, depth=(-16, -6), blur=10, folds=folds if not modern else folds[:2])
     # neck and collar
     # The neck grows out of the head: its top follows the skull and jaw however the head bows or turns (owner, 2026-12-29).
-    hx, hy = up((8, -776))
+    # It is short and easy: the head rests a little forward and low, the sides curve out into the shoulders.
+    hx, hy = up((3, -767))
     hs, hr = .72 * big * (.97 if p.get('woman') else 1), math.radians(-lean * .6 + tilt)
 
     def on_head(x, y):
@@ -540,14 +571,14 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
 
     wide = 4 if age < 13 else -2 if p.get('woman') else 1
     nape, throat = on_head(58 if not back else 48, 44), on_head(-14, 74)
-    rear, fore = up((38 + wide, -750)), up((-28 - wide, -748))
-    d = c.smooth([throat, ((throat[0] + fore[0]) / 2 - 1, (throat[1] + fore[1]) / 2), fore, up((-8, -733)), up((14, -731)), rear,
-                  ((nape[0] + rear[0]) / 2 - 1, (nape[1] + rear[1]) / 2), nape, on_head(40, 0), on_head(0, 20)])
+    rear, fore = up((47 + wide, -745)), up((-36 - wide, -742))
+    d = c.smooth([throat, (throat[0] * .62 + fore[0] * .38 + 3, throat[1] * .4 + fore[1] * .6), fore, up((-14, -727)), up((12, -724)), rear,
+                  (nape[0] * .66 + rear[0] * .34 - 3, nape[1] * .42 + rear[1] * .58), nape, on_head(40, 0), on_head(0, 20)])
     chin = on_head(-2, 104)
     neck = c.t(nape), c.t(throat)
     c.shape(d, skin, depth=(-8, -4), blur=5, outline=2.6, paint=lambda: c.blob(chin[0] + 6, chin[1] + 4, 44, 13, skin[1], .75, 6))
     collar = p.get('collar', mix(tone[0], '#7a4a2a', .25))
-    c.shape(c.ribbon([up((-31, -752)), up((-10, -734)), up((12, -731)), up((38, -752))], [7, 9, 9, 7]), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
+    c.shape(c.ribbon([up((-39, -747)), up((-14, -728)), up((12, -724)), up((48, -747))], [7, 9, 9, 7]), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
     if modern and p.get('polo'):
         c.shape(c.smooth([up((-30, -752)), (*up((-2, -734)), 'c'), (*up((-22, -712)), 'c'), up((-42, -734))]), tone, depth=(-3, -3), blur=3, outline=2)
         c.shape(c.smooth([up((36, -754)), (*up((0, -734)), 'c'), (*up((22, -708)), 'c'), up((50, -734))]), tone, depth=(-3, -3), blur=3, outline=2)

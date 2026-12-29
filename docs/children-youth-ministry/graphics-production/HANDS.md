@@ -39,6 +39,11 @@ refuses any other pose for a person who prays.
 The neck grows out of the head. Its top follows the skull and jaw however the head bows, lifts or turns, so no cut end
 shows, and a child's neck is a little wider for the larger head. Look at every bowed or lifted head at full size.
 
+**Relaxed, not stiff** (owner, 2026-12-29). The neck is short, leans a little forward and curves out into the shoulders; it is
+never a straight column. Shoulders are round and slope down. An arm at the side is never a straight tube: the elbow is
+softly bent, the forearm swells a little and swings forward, and both hands stay in sight. `people.relaxed` does this
+for every empty arm at the side, a few degrees different for each person.
+
 ## Check before anyone sees the picture
 1. The engine notes every hand and `produce.py` stops on: thumb underneath, thumb on the outside, wrist bent too far,
    hand closed along a pole. `tests/test_fot_hands.py` checks every hand of every scene.

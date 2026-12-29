@@ -92,6 +92,30 @@ class Hands(unittest.TestCase):
                 for neck, head in c.necks:
                     self.assertLess(max(abs(a - b) for a, b in zip(neck, head)), 1, (who, more))
 
+    def test_an_arm_at_the_side_is_relaxed(self):
+        """Owner, 2026-12-29: necks and arms at the side looked stiff. The arm was one straight tube, the same for everyone."""
+        import math
+        seen, keep = [], people.arm
+
+        def watch(c, p, shoulder, spec, which, *more):
+            elbow, wrist, fore = keep(c, p, shoulder, spec, which, *more)
+            upper = math.degrees(math.atan2(-(elbow[0] - shoulder[0]), elbow[1] - shoulder[1]))
+            seen.append((which, fore - upper, wrist[0]))
+            return elbow, wrist, fore
+        people.arm = watch
+        try:
+            for who in ('peter', 'tim', 'mary', 'adam', 'daniel'):
+                for x in (300, 520, 900):
+                    for pose in (dict(), dict(near=people.REST, far=people.REST), people.PRAY):
+                        people.person(Canvas(), CAST[who], x, 900, **pose)
+        finally:
+            people.arm = keep
+        for which, bend, wrist in seen:
+            self.assertTrue(12 <= bend <= 40, (which, bend))
+            if which == 'right':
+                self.assertLess(wrist, -78, 'the far hand is seen beside the body')
+        self.assertGreater(len({round(bend, 1) for _, bend, _ in seen}), 6, 'people do not stand in step')
+
 
 class Locked(unittest.TestCase):
     def test_the_approved_paintings_are_unchanged(self):
