@@ -21,8 +21,8 @@ The GitHub repository is public, so the drafts can already be read there by anyo
 - Updates also wait during an activity round and on Teach pages. `js/main.js`.
 - The offline pack of the ministry. `sw.js`, `js/offline.js`.
 - Version 245 becomes 247 in `index.html`, `fot-live.html`, `js/main.js`, `js/study.js`, `sw.js`.
-- Bible text, waiting for the owner's approval: Colossians 3:17 and 3:23 KJV "what soever" → "whatsoever"; Cebuano John 6:9,
-  spaces between words that ran together.
+- Bible text, spaces only: Colossians 3:17 and 3:23 KJV and Cebuano John 6:9 (approved by the owner), and eleven more KJV verses
+  checked against five copies ([FINAL-PREPARATION.md](FINAL-PREPARATION.md)).
 
 **Added later on 2026-12-29:** `tools/public_release.py` makes a package without any draft ([PUBLIC-RELEASE.md](PUBLIC-RELEASE.md)).
 The answers "Fail" above are about publishing the branch itself; the package passes them. How it would be published is not decided.
@@ -41,8 +41,8 @@ The answers "Fail" above are about publishing the branch itself; the package pas
 3. `python3 tools/release_tree.py --with-drafts` on the approved review commit: one clean commit on top of `main`. Never an ordinary git
    merge: the history holds draft artwork and 92 MB of review files.
 4. On that commit, in its own folder: `node tests/run.mjs full`, `lowend`, `stress`.
-5. Back up the owner's SQLite master; migrate a copy to v52 and verify it (INTEGRATION.md). Not done so far.
-6. The owner tries that commit on their own devices and gives final approval.
+5. Rehearse the update of the owner's SQLite master and read its report ([DATABASE-UPDATE.md](DATABASE-UPDATE.md)). Not done on the real one.
+6. The owner tries that commit on their own devices ([LOCAL-TESTING.md](LOCAL-TESTING.md)) and gives final approval.
 7. Push that one commit to `main` as a fast-forward. Check that Pages did not publish and the site is still v245.
 8. To undo: revert that one commit on `main`. The public site is not touched.
 

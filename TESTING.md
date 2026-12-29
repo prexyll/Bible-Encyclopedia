@@ -52,6 +52,12 @@ phone: before a release that claims to be faster or lighter, also try it on a re
 seed; `SEED=<number>` repeats the same run and `STEPS=<number>` makes it longer (bash: `SEED=5 node tests/run.mjs stress`;
 PowerShell: `$env:SEED=5; node tests/run.mjs stress`). On a failure it prints the last moves.
 
+`ministry-stress` does this for the ministry alone, in one to two minutes: lessons, activities, class slides, quizzes, languages,
+printing and saving for offline use, mixed at random in two windows with 128 MB for JavaScript, a slow processor, a weak connection
+that is cut, and pictures that do not arrive. At the end every picture opened must be whole, the memory must not have grown, every
+download is finished and compared with its list, and lessons, slides and an activity must open without internet. For it alone:
+`node tests/run.mjs only ministry-stress`. It needs `openssl`.
+
 ## When a test fails
 
 The runner keeps a folder for each failure in `work/test-results/failures/`, named by date, time and test. A later run

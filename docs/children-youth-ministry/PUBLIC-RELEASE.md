@@ -23,6 +23,18 @@ In one place: `APPROVED` in `tools/fot_children.py`. **It is empty now.** Only t
 Then `cd tools && python3 fot_children.py generate`, `node tools/build-offline.mjs`, and raise the version number as for every
 release: installed apps update only when it changes.
 
+## Pictures: nothing new to fill in
+The tool reads the approval records that exist. A picture, card or coloring sheet goes in only when **all** of these agree:
+1. its record in the picture registry says approved;
+2. the file has exactly the bytes that were approved (SHA-256 in the registry);
+3. `graphics-production/approvals.csv` of the artwork session names the same file with the same SHA-256. Only F08, F10 and F12 are
+   older than that list, and stand on 1 and 2;
+4. the lesson or activity it belongs to is approved.
+
+A file that was changed by one byte after its approval, or is waiting for approval, stays out. A description in Tagalog or Cebuano
+needs its own approval; until then the English one is shown. Review sheets, projector originals, backgrounds, source drawings and
+the records themselves are never copied.
+
 ## What the package holds
 - **Now, with nothing approved:** the public app. No `ministry` folder, no Teach entry, no source, test, document or SQL file.
 - **With some approved:** only those lessons, activities and approved pictures. The lists, the quizzes, the activities and the
@@ -43,7 +55,5 @@ Tests: `tests/test_fot_public_release.py` puts drafts in the package in seven wa
 - The GitHub repository is public. Someone who looks there can read the drafts on the review branches. Only a private
   repository would prevent that.
 - The button words in Tagalog and Cebuano are in the program files. They are used only when a lesson in that language is approved.
-- When the artwork branch is joined, its new files (`art.en.js`, `cards.*`, `coloring.*`) are refused until this tool is told
-  how they are approved. That is on purpose.
 - `tools/release_tree.py` still holds the draft lessons. It now stops unless `--with-drafts` is given, and is only for a `main`
   that the public does not see.

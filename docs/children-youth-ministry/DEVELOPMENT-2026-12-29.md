@@ -56,13 +56,13 @@ Bible, and "bata nga lalake" 22 times. The correction still waits for the owner'
 
 The whole KJV was compared with two of those copies. **Not changed, for the owner to decide:** the same kind of space in
 Acts 4:16, 4:20, 5:39; 1 Timothy 2:7, 5:25, 6:12; 2 Timothy 1:11, 2:9, 2:13; Hebrews 6:17, 9:5 ("can not", "where unto",
-"where in"). Some printed editions have "can not". The other differences are hyphens in names and two old spellings.
+"where in"). **Checked and corrected later: [FINAL-PREPARATION.md](FINAL-PREPARATION.md).** The other differences are hyphens in names and two old spellings.
 
 ## 4. Release protection
 See [PUBLIC-RELEASE.md](PUBLIC-RELEASE.md). A package made today has 583 files, 60 MB, and nothing of the ministry.
 
 ## 5. Artwork branch
-Not touched. On a trial join (nothing kept) with `b3c44aa`, seven files need a hand: `games.js`, `games-more.js`, `pack.js` (a comment),
+Later and complete: [INTEGRATION-PROCEDURE.md](INTEGRATION-PROCEDURE.md). Not touched. On a trial join (nothing kept) with `b3c44aa`, seven files need a hand: `games.js`, `games-more.js`, `pack.js` (a comment),
 `tests/test-areas.mjs`, `tools/fot_children.py`, and two generated lists that are only made again.
 
 ## Tests
