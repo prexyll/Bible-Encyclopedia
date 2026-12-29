@@ -31,7 +31,11 @@ is step v53, after it.
 
 ## Steps, after the owner's yes
 1. Both sessions stop. Note the last commit of each. If one of the eight files changed after the commits above, read that change first.
-2. Make a **new** review branch from the pictures branch. Do not use either session's own branch.
+2. Get the newest state of both by name (a plain `git fetch` can leave an old copy), then make a **new** review branch from the
+   pictures branch. Do not use either session's own branch.
+```bash
+git fetch origin +claude/ministry-artwork-integration:refs/remotes/origin/claude/ministry-artwork-integration +claude/ministry-safeguarding-review:refs/remotes/origin/claude/ministry-safeguarding-review
+```
 ```bash
 git switch -c claude/ministry-combined-review origin/claude/ministry-artwork-integration
 ```
@@ -54,4 +58,9 @@ git diff --stat origin/claude/ministry-safeguarding-review -- content-review/chi
 If something goes wrong, delete the new branch. Both sessions' branches are as they were.
 
 ## Tried here on the joined files
-TRIAL
+| Test | Result |
+| --- | --- |
+| Full regression | 69 of 70 passed, 32 min 54 s. The one that failed was a rule about how tests are written, broken by the new stress test. Repaired and run again: 288 of 288 |
+| Ministry stress test | Passed: 39 lessons with a picture, 1,427 offline files whole |
+| Public package, as if all English lessons were approved | 206 approved pictures, nothing else |
+| Update of a stand-in SQLite master to v53 | READY ([DATABASE-UPDATE.md](DATABASE-UPDATE.md)) |

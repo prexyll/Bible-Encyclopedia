@@ -38,7 +38,7 @@ and no draft, translation, review picture or development file.
 [LOCAL-TESTING.md](LOCAL-TESTING.md).
 
 ## Tests
-RESULTS
+The last full regression, slow-device and stress runs are still going. Their results are added here when they end.
 
 ## Still open
 - A person responsible for child protection reads the Real Life lessons and the safeguarding reports.
