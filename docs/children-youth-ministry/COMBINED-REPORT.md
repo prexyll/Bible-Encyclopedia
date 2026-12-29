@@ -1,0 +1,62 @@
+# The combined ministry version, v250 (2026-12-29)
+
+Branch `claude/ministry-final-integration`, **for testing only**. Not merged, not published; the public site is v245.
+
+| Part | From |
+| --- | --- |
+| Curriculum | `claude/ministry-safeguarding-review`, `31f42e59` |
+| Pictures | `claude/ministry-artwork-integration`, `968e1c51` |
+| Joined | `f76fe2c8`, by the agreed procedure ([INTEGRATION-PROCEDURE.md](INTEGRATION-PROCEDURE.md)), without a conflict left |
+| Tested | `7f22f36e`; after it only documents changed |
+
+## Nothing was lost
+- 125 subjects, 335 lessons, 1,005 lesson files, 4,404 quiz questions. Lessons, Bible text, safeguarding reports, offline packs and
+  release tool are the same, byte for byte, as on the curriculum branch.
+- Every picture, background and approval record is the same, byte for byte, as on the pictures branch. 420 approval rows.
+- 206 pictures in the downloads (203 and the earlier F08, F10, F12). Each has exactly the bytes that were approved.
+- The eight shared files hold the work of both sessions.
+
+## One fault found and repaired
+**The word puzzle on the student sheet was cut in two** when it came at the end of a page: six rows on one page, six on the next. It is
+now kept whole, and so are the crossword and the class record. New test: `tests/ministry-print-browser.mjs`.
+
+## Tests on the combined version
+The full regression, slow-device and stress runs are still going; results are added here.
+
+## Sizes
+**Start of the app: 339 KB of 340 KB.** Nothing of the ministry is in it. Nothing below downloads unless the teacher asks.
+
+| Package | Download | On the device |
+| --- | ---: | ---: |
+| Lessons of one age group, one language | 1.38 to 1.79 MB | 4.46 to 6.11 MB |
+| English lessons, all ages | 2.05 MB | 6.05 MB |
+| Tagalog lessons, all ages | 2.16 MB | 7.05 MB |
+| Cebuano lessons, all ages | 2.21 MB | 7.20 MB |
+| Pictures, once for all languages | 7.20 MB | 7.30 MB |
+| Coloring sheets, once for all languages | 1.79 MB | 1.88 MB |
+| **Everything, English** | **10.98 MB** | **15.02 MB** |
+| **Everything, three languages** | **15.23 MB** | **28.89 MB** |
+
+Downloads are measured with gzip; the real server was not measured. No picture is stored twice. Someone who downloads the ZIP of the
+branch gets the drafts and source drawings too (about 190 MB); that is not what users of the app receive.
+
+## Waiting for the owner. All of it is inactive
+| What | Where to look (`graphics-production/`) |
+| --- | --- |
+| Corrected T26, J13, T28, and the coloring sheets of T26 and J13. The app shows the approved ones | `corrections/before-after.jpg` |
+| F11 and R12 | `sheets/f11-r12-for-approval.jpg` |
+| Morning, sunset, night, rain, lamplight | `sheets/lights-for-approval.jpg`, `sheets/lamplight-for-approval.jpg` |
+
+- **All 335 lessons and all activities are drafts** in three languages. `APPROVED` is empty, so the public package holds nothing of the ministry.
+- **Tagalog and Cebuano:** the owner's review in batches of 12, not started. Picture descriptions are in English until then.
+- **Safeguarding:** a person responsible for child protection has not yet read the Real Life lessons and the safeguarding reports.
+- **Emergency numbers and reporting rules** for the church's country: not decided. The lessons give none.
+
+## Not tested
+Real phones, a real projector, a printer, Safari and Firefox; saving for offline use on a real phone (it needs a private `https` address).
+The owner's SQLite master was not seen or touched. The GitHub repository is public, so the drafts can be read there.
+
+## What to do next
+1. Test it: [LOCAL-TESTING.md](LOCAL-TESTING.md). It does not touch the app or website in use.
+2. Database: back up and rehearse with [DATABASE-UPDATE.md](DATABASE-UPDATE.md). Only on copies.
+3. What may become public, and how: [PUBLIC-RELEASE.md](PUBLIC-RELEASE.md) and [MERGE-READINESS.md](MERGE-READINESS.md).

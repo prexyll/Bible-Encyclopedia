@@ -4,7 +4,7 @@
 READY or NOT READY. Putting the new file in place is always done by the owner.
 
 ## Before
-1. Wait until the curriculum and the pictures are joined and approved. The master is then updated once: v52 (lessons and Bible
+1. Wait until the owner has approved the combined version (v250). Use the app folder of that version. The master is then updated once: v52 (lessons and Bible
    corrections) and v53 (pictures).
 2. Close every program that uses the master.
 3. Copy the master to a USB drive or another disk, and leave that copy there.
@@ -43,7 +43,7 @@ Anything else: stop and ask.
 ## Tried on 2026-12-29
 A master was rebuilt from the app's own data up to v47 (121 tables, 692,114 rows), and the 14 old verse errors were put back.
 
-| | Curriculum branch, to v52 | Joined files, to v53 |
+| | Curriculum branch, to v52 | Combined version, to v53 |
 | --- | --- | --- |
 | Result | READY | READY |
 | Backup restored and compared | the same | the same |

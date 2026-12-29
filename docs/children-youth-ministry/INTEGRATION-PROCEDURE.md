@@ -1,6 +1,7 @@
 # Joining the curriculum and the pictures
 
-**Prepared and tried. No joined branch was pushed, and nothing was merged.** There is one procedure. It is the artwork session's
+**Done on 2026-12-29 with the owner's approval, for testing only:** `claude/ministry-final-integration`, v250 ([COMBINED-REPORT.md](COMBINED-REPORT.md)).
+Nothing was merged into `main`. There is one procedure. It is the artwork session's
 (`graphics-production/INTEGRATION-HANDOVER.md` on its branch); this page adds what the curriculum session checked and changed for it.
 
 | | Branch | Tried with |

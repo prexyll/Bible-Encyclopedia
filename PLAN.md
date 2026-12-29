@@ -1,3 +1,8 @@
+# Combined review branch `claude/ministry-final-integration` (v250, 2026-12-29)
+
+The curriculum (`31f42e59`) and the pictures (`968e1c51`), joined for the owner's test. **Not merged into `main`, not published.** Report, sizes,
+open approvals: docs/children-youth-ministry/COMBINED-REPORT.md. Test: LOCAL-TESTING.md. New work for the ministry starts from this branch.
+
 # Integration review branch `claude/ministry-integration` (owner approved, 2026-12-28)
 
 Lessons, approved pictures and Codex's draft artwork are joined here for review. **Not merged into `main`, not published.** **Never merge this branch into `main` with git:** it holds drafts and review files. Production is built from it with `tools/release_tree.py` (docs/children-youth-ministry/INTEGRATION.md). The notes below are the history of each branch.
