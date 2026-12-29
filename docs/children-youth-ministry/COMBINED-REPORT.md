@@ -21,7 +21,23 @@ Branch `claude/ministry-final-integration`, **for testing only**. Not merged, no
 now kept whole, and so are the crossword and the class record. New test: `tests/ministry-print-browser.mjs`.
 
 ## Tests on the combined version
-The full regression, slow-device and stress runs are still going; results are added here.
+All on `7f22f36e`, the corrected version.
+
+| Test | Result |
+| --- | --- |
+| **Full regression**, every module | **71 of 71 passed**, 30 min 10 s |
+| Bible, Study, Gospel, Hymnal, Teaching, Presentation, Print Studio, timeline | Passed (in the 71) |
+| Lessons, quizzes and activities; games | Passed |
+| Pictures: 206 files, 314 places in lessons, portraits, Matching, Bingo, 33 coloring sheets | Passed |
+| Class slides: all 335 lessons in 3 languages, 85,300 slides looked at | None scrolls or loses a word; smallest letters 18 pixels |
+| Five themes: 530 views of ministry pages | All readable, none scrolls sideways |
+| A4: 69 sheets in 3 languages, and 33 coloring sheets | Nothing cut off |
+| Offline: one age group, cut connection and going on, small updates, removing | Passed |
+| Updating by itself from v245 and older versions | Passed |
+| Public package | 583 files, nothing of the ministry; altered or unapproved files are refused |
+| Slow devices and slow internet | 2 of 2 passed |
+| Stress, general (seed 955282) and ministry (seed 745665) | 2 of 2 passed |
+| Database: SQLite checks, and the update of a stand-in master from v47 to v53 | READY: 14 verses changed in spaces only, 0 of 469 files differ from the app, backup restored and the same |
 
 ## Sizes
 **Start of the app: 339 KB of 340 KB.** Nothing of the ministry is in it. Nothing below downloads unless the teacher asks.
