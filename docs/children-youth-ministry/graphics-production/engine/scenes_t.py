@@ -292,7 +292,7 @@ def _(c):
     def horn(c):
         c.shape(c.ribbon([(-96, -756), (-160, -748), (-220, -776), (-262, -838)], [9, 18, 28, 42]), tones('#d9c9a0'), depth=(-4, -4), blur=4, outline=2.6)
     blow = dict(front=horn, near=dict(to=(-112, -722), bend=-1, hand='grip', ha=140, over=True), far=dict(to=(-176, -716), bend=-1, hand='grip', ha=140))
-    for x, n in ((330, 'priest'), (610, dict(CAST['priest'], beard='mid', hair='black', age=35, mantlecolor='#7a4a6a')), (890, dict(CAST['priest'], hair='grey', mantlecolor='#4f7f8a'))):
+    for x, n in ((330, 'priest'), (610, dict(CAST['priest'], beard='mid', hair='black', age=35, mantlecolor='#7a4a6a', face=CAST['james']['face'])), (890, dict(CAST['priest'], hair='grey', face=CAST['m2']['face'], mantlecolor='#4f7f8a'))):
         P(c, n, x, 960, .64, pose='walk', **blow)
     P(c, 'joshua', 1170, 960, .66, pose='walk', mood='calm', near=REST, far=REST); P(c, 'soldier', 1360, 960, .62, pose='walk', near=REST, far=dict(up=20, fore=80, hand='grip', under=held(spear)))
 

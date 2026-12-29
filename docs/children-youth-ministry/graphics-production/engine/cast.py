@@ -74,6 +74,8 @@ CAST = dict(
     w1=who(skin='olive', hair='black', woman=True, gear='veil', gearcolor='#c98a6a', trim='#efe3c6', robe='#d9c08a', sash='#7a5a3a'),
     w2=who(skin='brown', hair='black', woman=True, gear='veil', gearcolor='#8fa6a0', trim='#efe3c6', robe='#b9796a'),
     w3=who(skin='tan', hair='grey', woman=True, age=60, gear='veil', gearcolor='#e2d6b8', trim='#8a5a4a', robe='#6f7f8a', sleeve='long'),
+    m6=who(skin='tan', hair='pepper', beard='mid', age=50, robe='#a9b08a', sleeve='half', mantle='cloak', mantlecolor='#8a5a4a', sash='#4e2f18'),
+    w4=who(skin='light', hair='brown', woman=True, gear='veil', gearcolor='#d9b65a', trim='#7a5a3a', robe='#7f8f9a', mantle='shawl', mantlecolor='#b98a5a'),
     b1=who(skin='tan', hair='black', age=8, robe='#c98a4a', sleeve='short', hem='calf', sash='#6d4a2e'),
     b2=who(skin='dark', hair='black', style='curly', age=6, robe='#7f9a86', sleeve='short', hem='calf', sash='#6d4a2e'),
     g1=who(skin='olive', hair='brown', woman=True, style='braid', age=8, robe='#c97a6a', sleeve='short', hem='calf', sash='#efe3c6'),
@@ -96,3 +98,9 @@ CAST = dict(
     tim=who(modern=True, skin='tan', hair='black', style='fringe', shirt='#c96a4a', sleeve='short', trousers='#4f6f8a', shorts=True, age=6, shoes='#efe9da'),
     nena=who(modern=True, skin='brown', hair='black', woman=True, style='braid', shirt='#e2c25a', sleeve='short', skirt='#7f9a86', age=7, sash=None, shoes='#8c3b34'),
 )
+
+from looks import LOOKS  # noqa: E402  every person's own face and hairstyle
+
+assert set(LOOKS) == set(CAST), 'every person has a look of their own'
+for name, look in LOOKS.items():
+    CAST[name].update(look)

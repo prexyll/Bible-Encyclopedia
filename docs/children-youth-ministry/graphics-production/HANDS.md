@@ -44,6 +44,19 @@ never a straight column. Shoulders are round and slope down. An arm at the side 
 softly bent, the forearm swells a little and swings forward, and both hands stay in sight. `people.relaxed` does this
 for every empty arm at the side, a few degrees different for each person.
 
+**Shoulders and collar** (owner, 2026-12-29). A grown person's shoulders are nearly twice as wide as the head, and slope from
+the foot of the neck. The neck is narrower than the jaw. The collar lies close round the foot of the neck; its ends run
+out behind it and never stand up as points.
+
+## Faces and hair
+Every person has a face and hair of their own, the same in every picture: `engine/looks.py` (shape of the face, eyes, brows,
+nose, mouth, marks) and `engine/hair.py` (over 20 styles). A new person gets a new line in `looks.py`. The Lord Jesus always has
+short hair. These are imagined likenesses: the Bible does not describe these faces.
+
+## Babies
+A newborn lies in one cloth, folded round the head and laid over at the chin; the folds run **along** the body. Bands
+across a long body look like a caterpillar.
+
 ## Check before anyone sees the picture
 1. The engine notes every hand and `produce.py` stops on: thumb underneath, thumb on the outside, wrist bent too far,
    hand closed along a pole. `tests/test_fot_hands.py` checks every hand of every scene.

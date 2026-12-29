@@ -9,6 +9,7 @@ Body units: 900 tall, ground at y = 0, x = 0 between the feet. Arm angles: 0 han
 """
 import math
 
+import hair as styles
 import hand as jointed
 
 from paint import INK, bumpy, lerp, mix, resample, tones
@@ -77,18 +78,31 @@ FACE1 = [(-28, -78), (-54, -50), (-60, -20), (-55, -3), (-59, 20), (-55, 46), (-
          (40, 77), (61, 40), (69, 0), (62, -48), (32, -82)]
 FACE0 = [(-38, -80), (-59, -48), (-65, -16), (-65, 4), (-63, 26), (-56, 52), (-42, 77), (-22, 96), (0, 101), (22, 96),
          (42, 77), (60, 40), (65, 4), (60, -48), (38, -80)]
-HAIR1 = [(-60, -14), (-66, -42), (-58, -74), (-30, -99), (10, -108), (54, -98), (88, -66), (101, -22), (95, 10), (82, 40),
-         (68, 40), (71, 12), (60, 6), (57, -14), (50, -38), (30, -56), (2, -62), (-26, -60), (-46, -46), (-55, -28)]
-HAIR0 = [(-66, 2), (-76, -30), (-70, -70), (-40, -100), (0, -109), (40, -100), (70, -70), (80, -30), (76, 2), (71, 22),
-         (65, 20), (66, 0), (62, -8), (58, -28), (46, -48), (26, -58), (0, -62), (-26, -58), (-46, -48), (-58, -24)]
+
+SHAPES = {'oval': (1, 1, 1), 'round': (1.05, 1.13, .95), 'square': (1.01, 1.2, 1), 'long': (.97, .97, 1.08), 'heart': (1.04, .86, 1), 'wide': (1.06, 1.1, .99)}
+
+
+def shaped(points, name, t):
+    """The same head with another build below the eyes: (cheeks, jaw, length)."""
+    cheek, jaw, long = SHAPES[name]
+    out = []
+    for x, y, *more in points:
+        if y > 0:
+            low, mid = min(1, max(0, (y - 34) / 40)), max(0, 1 - abs(y - 26) / 40)
+            x = 4 * t + (x - 4 * t) * (1 + (cheek - 1) * mid + (jaw - 1) * low * (1 if y < 96 else .5))
+            y *= 1 + (long - 1) * min(1, y / 60)
+        out.append((x, y, *more))
+    return out
 
 
 def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
     base, dark, light = skin = SKINS[p.get('skin', 'olive')]
     hair = HAIRS[p.get('hair', 'black')]
-    style, gear, age = p.get('style', 'short'), p.get('gear'), p.get('age', 30)
+    style, gear, age = p.get('style', 'neat'), p.get('gear'), p.get('age', 30)
     child, woman = age < 13, p.get('woman')
     rng = c.rng
+    own = p.get('face', {})
+    build = own.get('shape', 'oval')
 
     def L(a, b):
         return a + (b - a) * t
@@ -108,26 +122,28 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
             d = c.smooth([(-72, 20), (-78, -34), (-56, -88), (0, -114), (56, -100), (90, -50), (94, 30), (110, 130), (90, 196), (0, 206), (-86, 192), (-88, 100)])
             c.shape(d, tone, folds=[([(0, -104), (14, 20), (20, 190)], 14), ([(50, -90), (66, 40), (72, 180)], 12), ([(-40, -90), (-44, 40), (-50, 180)], 12)])
         else:
+            low = 60
+            if style in ('long', 'side', 'waves', 'braid', 'curls'):
+                low = 150
+                d = c.smooth([(-66, 20), (-74, -30), (-60, -78), (-20, -104), (30, -104), (72, -78), (86, -28), (88, 60), (92, 140), (50, 166), (6, 170), (-44, 162), (-78, 136), (-74, 60)])
+            elif 'edge' in styles.STYLES.get(style, {}):
+                d = c.smooth(bumpy([(-66, 20), (-74, -30), (-60, -78), (-20, -104), (30, -104), (72, -78), (86, -28), (78, 30), (58, 72), (6, 84), (-44, 70)], *styles.STYLES[style]['edge'], rng))
             c.shape(d, hair, depth=(-10, -7), blur=6)
             with c.clip(d):
-                c.between([(-60, 60), (-66, -30), (0, -96)], [(70, 60), (80, -30), (10, -96)], 22, [1, 4, 1.5], [hair[2], hair[1], hair[0]], .5, 4)
+                c.between([(-62, low), (-66, -30), (0, -96)], [(76, low), (80, -30), (10, -96)], 22, [1, 4, 1.5], [hair[2], hair[1], hair[0]], .5, 4)
         return
 
-    # hair or cloth behind the head
-    if style in ('long', 'braid') or (woman and gear is None and style != 'bun'):
-        d = c.smooth([(-20, -90), (50, -98), (98, -50), (104, 20), (100, 90), (112, 150), (88, 186), (46, 176), (30, 100), (20, 0)])
-        c.shape(d, hair, depth=(-10, -7), blur=6)
-        with c.clip(d):
-            c.between([(30, -80), (40, 40), (52, 176)], [(80, -70), (102, 40), (104, 160)], 14, [1, 4, 1.5], [hair[2], hair[1]], .6, 3)
-    if style == 'bun':
-        c.shape(c.smooth([(78, -52), (104, -62), (124, -42), (122, -14), (100, -4), (80, -18)]), hair, depth=(-6, -5), blur=5)
+    # hair behind the head
+    if gear not in ('veil', 'cloth', 'turban', 'helmet'):
+        styles.behind(c, style, t, hair)
 
-    if style == 'bald':
+    if style in ('bald', 'receding'):  # the bare forehead shows the skull
         k = {-28: (-24, -92), 69: (76, 2), 62: (88, -42), 32: (44, -98)}
         if t > .4:
             face = [k.get(q[0], q) if q[1] < 5 and q[0] in k else q for q in FACE1]
 
     # face
+    face = shaped(face, build, t)
     d = c.smooth(face)
 
     def paint():
@@ -158,13 +174,15 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
     smile = mood in ('smile', 'joy')
 
     def eye(cx, cy, w, far):
-        w *= size
-        h = w * (.5 if child or mood in ('fear', 'joy') else .43)
+        w *= size * own.get('eye', 1)
+        h = w * (.5 if child or mood in ('fear', 'joy') else .43) * own.get('open', 1)
+        cx += own.get('gap', 0) * (-1 if far else 1)
+        up_ = own.get('slant', 0) * 1.6 * (1 if far else -1)  # the outer corner of each eye goes up
         if mood in ('shut', 'sleep', 'pray'):
             c.line([(cx - w / 2, cy + 1), (cx - w * .1, cy + h * .45), (cx + w / 2, cy)], [1.4, 3.6, 1.6], '#2a140b')
             c.line([(cx - w * .4, cy - h * .7), (cx, cy - h), (cx + w * .42, cy - h * .65)], [.4, 1.6, .4], dark, .7)
             return
-        top = [(cx - w / 2, cy + 1), (cx - w * .22, cy - h * .68), (cx + w * .2, cy - h * .7), (cx + w / 2, cy)]
+        top = [(cx - w / 2, cy + 1 - up_), (cx - w * .22, cy - h * .68 - up_ * .5), (cx + w * .2, cy - h * .7 + up_ * .5), (cx + w / 2, cy + up_)]
         low = [(cx + w * .2, cy + h * .5), (cx - w * .22, cy + h * .5)]
         d = c.smooth([(*top[0], 'c'), top[1], top[2], (*top[3], 'c'), *low])
         c.fill(d, '#fbf4e6')
@@ -175,7 +193,7 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
             c.blob(ix - r * .34, iy - r * .4, r * .28, r * .28, '#ffffff', 1, 0)
             c.line([(x, y + 1.5) for x, y in top], [2, 6, 6, 2], dark, .5, 1.5)
         c.line(top, [1.6, 4, 4.2, 2.2], '#24110a')
-        if woman or child:
+        if woman:
             k = -1 if far and t > .6 else 1
             c.line([(cx + k * w * .42, cy - h * .4), (cx + k * w * .62, cy - h * .72)], [2.4, .4], '#24110a')
         c.line([(cx - w * .34, low[1][1] + 1), (cx, low[1][1] + 2.4), (cx + w * .34, low[0][1])], [.3, 1.3, .3], dark, .7)
@@ -187,17 +205,20 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
     # brows: (inner lift, outer lift)
     inner, outer = {'sad': (-8, 4), 'worry': (-8, 3), 'fear': (-10, -4), 'stern': (6, -4), 'joy': (-5, -3), 'pray': (-1, 2)}.get(mood, (0, 0))
     brow = mix(hair[0], '#2a1a12', .45) if p.get('hair') not in ('white', 'grey') else hair[1]
-    w = 2.6 if woman or child else 5.4
+    w = (2.6 if woman or child else 5) * own.get('brow', 1)
     by = ey - (24 if child else 21)
-    c.line([(L(-12, -26), by + 1 + inner), (L(-26, -40), by - 4 + (inner + outer) / 2), (L(-43, -54), by + 4 + outer)], [w * .8, w * 1.1, .8], brow)
-    c.line([(L(12, -6), by + 1 + inner), (L(28, 11), by - 5 + (inner + outer) / 2), (L(45, 31), by + 4 + outer)], [w * .9, w * 1.25, .9], brow)
+    arch = own.get('arch', 0)
+    c.line([(L(-12, -26), by + 1 + inner), (L(-26, -40), by - 4 - arch + (inner + outer) / 2), (L(-43, -54), by + 4 + outer)], [w * .8, w * 1.1, .8], brow)
+    c.line([(L(12, -6), by + 1 + inner), (L(28, 11), by - 5 - arch + (inner + outer) / 2), (L(45, 31), by + 4 + outer)], [w * .9, w * 1.25, .9], brow)
 
     # nose
-    n = .74 if child else .9 if woman else p.get('nose', 1.04)
-    tip, wing = (L(-1, -36 * (.96 if not child else .88)), 34 * n + 4), (L(13, -15), 38 * n + 4)
+    nw, nl = own.get('nose', (1, 1))
+    n = (.74 if child else .9 if woman else p.get('nose', 1.04)) * nl
+    tip, wing = (L(-1, -36 * (.96 if not child else .88)), 34 * n + 4), (L(13, -15) + 11 * (nw - 1) * (1 + (nw > 1)), 38 * n + 4)
+    bridge = own.get('bridge', 0)
     c.line([(L(9, -10), 0), (L(10, -14), 16 * n), (L(12, -17), 30 * n)], [2, 6, 3], dark, .35, 2.5)
     if t > .5:
-        c.line([(L(-7, -25), -8), (L(-7, -29), 12 * n), (tip[0] - 1, tip[1] - 7), (tip[0] - 1, tip[1] + 2), (tip[0] + 8, tip[1] + 7)],
+        c.line([(L(-7, -25), -8), (L(-7, -29) - bridge, 12 * n), (tip[0] - 1, tip[1] - 7), (tip[0] - 1, tip[1] + 2), (tip[0] + 8, tip[1] + 7)],
                [.6, 1.7, 2.6, 2.8, 1.4])
     else:
         c.line([(L(-7, -25), 2), (L(-8, -29), 18 * n), (L(-11, -36), tip[1] - 4)], [.3, 1.4, .5], INK, .6)
@@ -206,10 +227,17 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
     c.line([(wing[0] - 3, wing[1] - 8), (wing[0] + 3, wing[1] - 1), (wing[0] - 3, wing[1] + 5), (wing[0] - 9, wing[1] + 4)], [.7, 2.2, 2.2, 1])
     c.blob(L(0, -29), tip[1] - 6, 4.5, 6, light, .8, 3)
     c.blob(L(0, -25), tip[1] + 12, 14, 4, dark, .4, 3)
+    marks = own.get('marks')
+    if marks == 'freckles':
+        for x, y in ((14, 26), (22, 31), (30, 25), (37, 31), (24, 21), (-42, 24), (-47, 30), (-39, 31)):
+            c.blob(L(x + 4 if x > 0 else x + 12, x), y, 1.7, 1.5, dark, .5, 0)
+    elif marks == 'mole':
+        c.blob(L(26, 14), 51, 2.1, 2.1, dark, .95, 0)
 
     # beard
-    my = 60 if child else 63
-    mx, hw, hf = L(0, -21), L(20, 23) * (.8 if child else .92 if woman else 1), L(20, 14) * (.8 if child else 1)
+    my = (60 if child else 63) * (1 + (SHAPES[build][2] - 1) * .9)
+    mx, hw, hf = L(0, -21), L(20, 23) * (.8 if child else .92 if woman else 1) * own.get('mouth', 1), L(20, 14) * (.8 if child else 1) * own.get('mouth', 1)
+    full = own.get('lip', 1) * (1.15 if woman else 1)
     beard = p.get('beard')
     if beard:
         length = {'short': 4, 'mid': 26, 'long': 70}[beard]
@@ -217,6 +245,7 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
         o0 = [(63, 2), (62, 42), (48, 78), (24, 104), (0, 111), (-24, 104), (-48, 78), (-62, 42), (-63, 2)]
         i1 = [(-55, 33), (-51, 46), (-41, 54), (-32, 47), (-22, 51), (-9, 47), (8, 55), (34, 48), (52, 24), (57, 0)]
         i0 = [(-57, 4), (-52, 34), (-34, 54), (-14, 47), (0, 51), (14, 47), (34, 54), (46, 44), (54, 28), (57, 2)]
+        o0, o1, i0, i1 = (shaped(q, build, t) for q in (o0, o1, i0, i1))
         cx = L(0, -12)
         out = [(x + (cx - x) * min(1, max(0, y - 60) / 60) * (.32 if beard == 'long' else .1 if beard == 'mid' else 0),
                 y + length * max(0, 1 - abs(x - cx) / 62) ** .8 * (1 if y > 60 else 0)) for x, y in lerp(o0, o1, t)]
@@ -252,12 +281,14 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
     else:
         a, b = (a[0], a[1] - lift), (b[0], b[1] - lift)
         mid = my + (1 if lift >= 0 else -3)
-        c.fill(c.smooth([(*a, 'c'), (mx - 6, mid - 5), (mx - 1, mid - 3.4), (mx + 5, mid - 5), (*b, 'c'), (mx + 2, mid + 1)]), lip, .9)
-        c.fill(c.smooth([(a[0] + 4, a[1] + 1, 'c'), (mx, mid + 1), (b[0] - 5, b[1] + 1, 'c'), (mx + 8, mid + 7), (mx - 6, mid + 7)]), low_lip, .95)
+        c.fill(c.smooth([(*a, 'c'), (mx - 6, mid - 1 - 4 * full), (mx - 1, mid - 3.4), (mx + 5, mid - 1 - 4 * full), (*b, 'c'), (mx + 2, mid + 1)]), lip, .9)
+        c.fill(c.smooth([(a[0] + 4, a[1] + 1, 'c'), (mx, mid + 1), (b[0] - 5, b[1] + 1, 'c'), (mx + 8, mid + 7 * full), (mx - 6, mid + 7 * full)]), low_lip, .95)
         c.line([a, (mx - 5, mid), (mx + 6, mid), b], [1, 2.4, 2.4, 1], '#4f1d12')
         if not beard:
             c.line([(b[0] + 2, b[1] - 4), (b[0] + 5, b[1] + 1), (b[0] + 2, b[1] + 5)], [.4, 1.7, .4], dark, .7)
-            c.blob(mx + 1, mid + 14, 11, 3, dark, .35, 2.5)
+            c.blob(mx + 1, mid + 7 + 7 * full, 11, 3, dark, .35, 2.5)
+    if marks == 'dimple' and not beard:
+        c.line([(b[0] + 9, b[1] - 6), (b[0] + 12, b[1]), (b[0] + 9, b[1] + 6)], [.4, 2, .4], dark, .75)
 
     # hair
     covered = gear in ('veil', 'cloth', 'helmet', 'turban')
@@ -267,40 +298,18 @@ def head(c, p, t=1.0, mood='calm', look=(0, 0), back=False):
                 skin, depth=(-4, -3), blur=3, outline=2.6)
         c.line([(x - 4 * k, -3), (x + 5 * k, -3), (x + 5 * k, 10), (x - 2 * k, 18)], [1, 2.4, 1.8, .6], dark, .85)
 
-    if style != 'none':
-        outline = lerp(HAIR0, HAIR1, t)
-        if style == 'bald':  # side hair only
-            outline = lerp([(62, -34), (78, -30), (82, 6), (76, 44), (64, 40), (60, 0)], [(56, -34), (74, -50), (94, -30), (97, 6), (84, 42), (68, 40), (71, 8), (59, 6)], t)
-        elif style == 'fringe':
-            outline = outline[:-8] + [(L(58, 52), -12), (L(40, 30), -28), (L(18, 2), -34), (L(-10, -28), -30), (L(-34, -46), -26), (L(-54, -55), -14)]
-        elif woman or style in ('long', 'braid', 'bun'):
-            outline = outline[:-9] + [(L(62, 60), 30), (L(58, 54), -8), (L(36, 24), -46), (L(0, -22), -70), (L(-34, -46), -44), (L(-58, -56), -8)]
-        curly = style == 'curly'
-        pts = bumpy(outline, 6.5, 13, rng) if curly else bumpy(outline, 2.4, 15, rng) if not woman else outline
-        d = c.smooth(pts)
+    if style == 'bald':  # side hair only
+        outline = lerp([(62, -34), (78, -30), (82, 6), (76, 44), (64, 40), (60, 0)], [(56, -34), (74, -50), (94, -30), (97, 6), (84, 42), (68, 40), (71, 8), (59, 6)], t)
+        d = c.smooth(bumpy(outline, 2.4, 15, rng))
         c.shape(d, hair, depth=(-9, -7), blur=6, outline=2.8)
         with c.clip(d):
-            if curly:
-                for _ in range(70):
-                    x, y, r = rng.uniform(-70, 100), rng.uniform(-105, 50), rng.uniform(5, 9)
-                    c.line([(x - r, y), (x - r * .3, y - r), (x + r, y - r * .2), (x + r * .3, y + r * .8)], [.5, 2.6, 2, .5], rng.choice([hair[2], hair[1], hair[2]]), .6)
-            else:
-                part = (L(6, -18), -100)
-                for k in range(34):
-                    f = (k + rng.random() * .6) / 34
-                    end = resample([(L(-58, -57), -20), (L(-40, -46), -48), (L(0, 0), -60), (L(44, 48), -40), (L(64, 66), 10), (L(76, 88), 40)], 35)[int(f * 34)]
-                    mid = ((part[0] + end[0]) / 2 + (end[0] - part[0]) * .18, (part[1] + end[1]) / 2 - 16)
-                    c.line([(part[0] + rng.uniform(-8, 8), part[1]), mid, (end[0], end[1] + 4)], [.6, 3, 1], [hair[2], hair[1], hair[0]][k % 3], .5)
-    if not covered and style not in ('long', 'braid') and not (woman and style != 'bun'):
+            styles.texture(c, 'waves', hair, rng, (50, -50, 100, 50), (66, -50), [(58, 6), (70, 40), (84, 42), (98, 6)])
+    elif style != 'none':
+        styles.before(c, style if not covered or woman else 'neat', t, hair, woman)
+    if not covered and styles.shows_ear(style):
         ear(L(68, 71))
         if t < .4:
             ear(-68, -1)
-    if style == 'braid':
-        path = [(72, 30), (84, 80), (72, 130), (66, 176)]
-        c.shape(c.ribbon(path, [26, 28, 24, 12]), hair, depth=(-6, -4), blur=4)
-        for k in range(6):
-            x, y = resample(path, 8)[k + 1]
-            c.line([(x - 12, y - 8), (x, y + 3), (x + 12, y - 8)], [1, 2.4, 1], hair[1])
 
     # head coverings
     cloth = tones(p.get('gearcolor', '#eeddb8'))
@@ -492,7 +501,7 @@ def arm(c, p, shoulder, spec, which, skin, cloth, behind=False):
         qx, qy = spec['merge']
         c.line([(qx + 6, qy - 12), (qx, qy + 14), (qx + 2, qy + 44)], [10, 20, 4], cloth[0], 1, 2.5)
         if low:  # the body's own shoulder line runs on into the sleeve
-            c.line([(qx - 2, qy + 6), (qx + 14, qy - 1), (qx + 34, qy - 4)], [12, 13, 5], cloth[0], 1, 1.5)
+            c.line([(qx - 4, qy + 8), (qx + 12, qy - 3), (qx + 27, qy - 7), (qx + 39, qy - 1)], [12, 15, 14, 5], cloth[0], 1, 1.2)
     trim = p.get('trim_sleeve')
     if trim:
         c.shape(c.ribbon([left[-1], (end[0] + u[0] * .6, end[1] + u[1] * .6), right[-1]], [8, 9, 8]), tones(trim), depth=(-3, -3), blur=2, outline=1.8)
@@ -519,7 +528,8 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     def up(q):  # upper-body point, leaned about the hip
         return turn((q[0], q[1] + drop), -lean, hip)
 
-    sn, sf = up((62 * w, -700)), up((-56 * w, -698))
+    sh = w * (1 if age >= 16 else .94)  # shoulders: a grown person's are about 1.8 heads wide, as in the approved paintings
+    sn, sf = up((71 * sh, -695)), up((-65 * sh, -693))
     if shadow and only != 'upper':
         wide = {'sit': (-60, 190), 'kneel': (40, 190), 'bow': (0, 230), 'floor': (-40, 230)}.get(pose, (0, 150))
         c.blob(wide[0] + 18, 6, wide[1], 17, '#4a3018', .3, 8)
@@ -548,13 +558,13 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     top = p.get('shirt') if modern else p.get('robe', '#eadcbc')
     tone = tones(top or '#5f8f8a')
     waist = -500 if not modern else -430
-    neckline = [up((-38, -745)), up((-18, -731)), up((6, -725)), up((30, -734)), up((49, -750))]
-    body = [up((-66 * w, -722)), up((-78 * w, -670)), up((-74 * w, -590)), up((-65 * w, -540)), up((-68 * w, waist - 16)), (*up((-(79 if modern else 74) * w, waist)), 'c'),
-            up((0, waist + 14)), (*up(((86 if modern else 80) * w, waist)), 'c'), up((74 * w, waist - 22)), up((70 * w, -548)), up((84 * w, -620)), up((84 * w, -684)), up((66 * w, -726))]
+    neckline = [up((-26, -747)), up((-18, -733)), up((4, -726)), up((27, -734)), up((36, -749))]
+    body = [up((-46 * sh, -737)), up((-72 * sh, -722)), up((-83 * sh, -676)), up((-74 * w, -590)), up((-65 * w, -540)), up((-68 * w, waist - 16)), (*up((-(79 if modern else 74) * w, waist)), 'c'),
+            up((0, waist + 14)), (*up(((86 if modern else 80) * w, waist)), 'c'), up((74 * w, waist - 22)), up((70 * w, -548)), up((84 * w, -620)), up((91 * sh, -680)), up((80 * sh, -723)), up((56 * sh, -739))]
     if modern:  # a loose shirt hangs straight over the hips
-        body[3], body[4], body[8], body[9] = up((-72 * w, -540)), up((-78 * w, waist - 30)), up((85 * w, waist - 30)), up((78 * w, -548))
+        body[4], body[5], body[9], body[10] = up((-72 * w, -540)), up((-78 * w, waist - 30)), up((85 * w, waist - 30)), up((78 * w, -548))
     if p.get('woman'):
-        body[2], body[10] = up((-72 * w, -600)), up((72 * w, -540))
+        body[3], body[11] = up((-72 * w, -600)), up((72 * w, -540))
     d = c.smooth([(*q, 'c') if i in (0, 4) else q for i, q in enumerate(neckline)] + body[::-1])
     folds = [([up((-46 * w, -700)), up((-36, -620)), up((-30, -520))], 9), ([up((40 * w, -690)), up((34, -610)), up((18, -520))], 11),
              ([up((4, -700)), up((2, -610)), up((-6, -530))], 7)]
@@ -563,22 +573,26 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
     # The neck grows out of the head: its top follows the skull and jaw however the head bows or turns (owner, 2026-12-29).
     # It is short and easy: the head rests a little forward and low, the sides curve out into the shoulders.
     hx, hy = up((3, -767))
-    hs, hr = .72 * big * (.97 if p.get('woman') else 1), math.radians(-lean * .6 + tilt)
+    hs, hr = .69 * big * (.97 if p.get('woman') else 1), math.radians(-lean * .6 + tilt)
 
     def on_head(x, y):
         x, y = (x - 10) * hs, (y - 92) * hs
         return hx + x * math.cos(hr) - y * math.sin(hr), hy + x * math.sin(hr) + y * math.cos(hr)
 
-    wide = 4 if age < 13 else -2 if p.get('woman') else 1
-    nape, throat = on_head(58 if not back else 48, 44), on_head(-14, 74)
-    rear, fore = up((47 + wide, -745)), up((-36 - wide, -742))
-    d = c.smooth([throat, (throat[0] * .62 + fore[0] * .38 + 3, throat[1] * .4 + fore[1] * .6), fore, up((-14, -727)), up((12, -724)), rear,
-                  (nape[0] * .66 + rear[0] * .34 - 3, nape[1] * .42 + rear[1] * .58), nape, on_head(40, 0), on_head(0, 20)])
+    # Narrower than the jaw, a little wider where it meets the shoulders.
+    wide = 1 if age < 13 else -3 if p.get('woman') else 1
+    spots = ((50, 46) if not back else (44, 44), (-15, 74))
+    nape, throat = (on_head(*q) for q in spots)
+    rear, fore = up((37 + wide, -750)), up((-27 - wide, -748))
+    d = c.smooth([throat, (throat[0] * .5 + fore[0] * .5 + 2, throat[1] * .45 + fore[1] * .55), fore, up((-16, -733)), up((4, -727)), up((26, -734)), rear,
+                  (nape[0] * .6 + rear[0] * .4 - 2, nape[1] * .45 + rear[1] * .55), nape, on_head(40, 0), on_head(0, 20)])
     chin = on_head(-2, 104)
     neck = c.t(nape), c.t(throat)
     c.shape(d, skin, depth=(-8, -4), blur=5, outline=2.6, paint=lambda: c.blob(chin[0] + 6, chin[1] + 4, 44, 13, skin[1], .75, 6))
     collar = p.get('collar', mix(tone[0], '#7a4a2a', .25))
-    c.shape(c.ribbon([up((-39, -747)), up((-14, -728)), up((12, -724)), up((48, -747))], [7, 9, 9, 7]), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
+    # The neckline lies round the foot of the neck and runs out to nothing where it goes behind it: no blunt ends.
+    band = [(*up((-25, -745)), 'c'), up((-19, -740)), up((4, -734)), up((27, -742)), (*up((35, -747)), 'c'), up((29, -733)), up((4, -724)), up((-23, -732))]
+    c.shape(c.smooth(band), tones(collar), depth=(-2, -3), blur=2, outline=1.8)
     if modern and p.get('polo'):
         c.shape(c.smooth([up((-30, -752)), (*up((-2, -734)), 'c'), (*up((-22, -712)), 'c'), up((-42, -734))]), tone, depth=(-3, -3), blur=3, outline=2)
         c.shape(c.smooth([up((36, -754)), (*up((0, -734)), 'c'), (*up((22, -708)), 'c'), up((50, -734))]), tone, depth=(-3, -3), blur=3, outline=2)
@@ -629,7 +643,8 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
         n = dict(near)
         if 'to' in n:
             n['to'] = up(n['to'])
-        n['merge'] = (sn[0] - 27 * w, sn[1] - 8)
+        if not (back and mantle or p.get('armour')):
+            n['merge'] = (sn[0] - 27 * w, sn[1] - 8)
         elbow, _, _ = arm(c, p, sn, n, 'left', skin, robe if not modern else tone, back)
         if mantle in ('drape', 'cloak', 'cape', 'shawl') and not back:  # the mantle wraps the shoulder and upper arm
             k = {'shawl': .5}.get(mantle, .62)
@@ -651,7 +666,7 @@ def person(c, p, x=0, y=0, scale=1.0, flip=False, pose='stand', near=None, far=N
         near_arm()
     with c.push(hx, hy, hs, math.degrees(hr)):
         with c.push(-10, -92):
-            c.necks += [(top, c.t(spot)) for top, spot in zip(neck, ((58 if not back else 48, 44), (-14, 74)))]
+            c.necks += [(top, c.t(spot)) for top, spot in zip(neck, spots)]
             head(c, p, t, mood, look, back)
     if late:
         near_arm()

@@ -683,17 +683,33 @@ def glow(c, x, y, r, color='#ffdf94', opacity=.5):
     c.blob(x, y, r * .7, r * .6, color, opacity * .4, r * .3)
 
 
-def baby(c, x, y, k=1.0, skin=('#c98f63', '#8d5233', '#efc29a'), flip=False, awake=False):
-    """A baby wrapped in cloth, lying with the head to the left."""
-    with c.push(x, y, k, flip=flip):
-        c.shape(c.smooth([(-50, -40), (0, -46), (66, -30), (92, -8), (60, 10), (0, 14), (-48, 8), (-70, -16)]), ('#efe2c2', '#b59a6a', '#fffaf0'), depth=(-7, -7), blur=6, outline=2.6,
-                folds=[([(-20, -42), (4, -18), (0, 12)], 6), ([(20, -40), (42, -14), (36, 10)], 6)])
-        c.blob(-62, -20, 27, 25, INK, 1, 0)
-        c.shape(c.smooth([(-62 + 25 * math.cos(q), -20 + 23 * math.sin(q)) for q in (i * math.pi / 5 for i in range(10))]), skin, depth=(-5, -4), blur=4, outline=0)
-        c.line([(-86, -28), (-70, -44), (-46, -40), (-38, -24)], [3, 8, 8, 3], '#3a241a')
-        for q in (-72, -56):
+def baby(c, x, y, k=1.0, skin=('#c98f63', '#8d5233', '#efc29a'), flip=False, awake=False, lie=-76):
+    """A newborn in swaddling clothes, lying with the head to the left (owner, 2026-12-29: it must never look like a
+    caterpillar). The head lies in line with the body, in a hood of the same cloth; the folds run along the body, never
+    across it. Drawn upright, crown up, then laid down by `lie` degrees."""
+    cloth = ('#efe2c2', '#b59a6a', '#fffaf0')
+    with c.push(x, y, k, flip=flip), c.push(-52, -26, 1, lie):
+        hood = [(0, -39), (25, -31), (37, -8), (35, 14), (40, 34), (43, 60), (36, 92), (24, 122), (8, 138), (-10, 137), (-25, 120), (-37, 92), (-43, 60), (-40, 34), (-35, 14), (-37, -8), (-25, -31)]
+        c.shape(c.smooth(hood), cloth, depth=(-8, -6), blur=7, outline=2.6)
+        face = [(0, -28), (17, -23), (26, -8), (28, 7), (21, 20), (8, 27), (-8, 27), (-21, 20), (-28, 7), (-26, -8), (-17, -23)]
+        d = c.smooth(face)
+        c.shape(d, skin, depth=(-4, -4), blur=4, outline=2, paint=lambda: (c.blob(-16, 10, 7, 5, '#d06a55', .5, 3), c.blob(16, 10, 7, 5, '#d06a55', .5, 3), c.blob(0, -34, 30, 9, skin[1], .5, 4)))
+        with c.clip(d):  # soft, thin hair at the crown
+            c.fill(c.smooth([(-24, -36), (24, -36), (21, -18), (13, -21), (6, -16), (0, -21), (-7, -17), (-14, -21), (-22, -17)]), '#3f281c', .92)
+        c.stroke(d, 2)
+        for e in (-10.5, 10.5):
             if awake:
-                c.blob(q, -20, 2.8, 3.2, '#1c0e07', 1, 0)
+                c.blob(e, 1, 3.3, 4, '#1c0e07', 1, 0)
+                c.blob(e - 1, -.6, 1.1, 1.2, '#ffffff', 1, 0)
+                c.line([(e - 5, -2), (e, -4.6), (e + 5, -2)], [.5, 1.6, .5], '#2a140b')
             else:
-                c.line([(q - 5, -20), (q, -17), (q + 5, -20)], [.6, 1.8, .6], '#2a140b')
-        c.line([(-70, -9), (-64, -6), (-58, -9)], [.6, 1.8, .6], '#8a3a2c'); c.blob(-76, -12, 5, 4, '#d06a55', .5, 2); c.blob(-50, -12, 5, 4, '#d06a55', .5, 2)
+                c.line([(e - 5.5, 1), (e, 4), (e + 5.5, 1)], [.6, 2, .6], '#2a140b')
+            c.line([(e - 5, -9), (e, -11), (e + 5, -9.5)], [.4, 1.4, .4], '#3a241a', .8)
+        c.line([(-2.6, 9), (0, 10.6), (2.6, 9)], [.5, 1.7, .5], skin[1])
+        c.line([(-5.5, 16), (0, 19), (5.5, 16)], [.6, 2, .6], '#8a3a2c')
+        # the cloth: one side is laid over the other under the chin and tucked in at the side
+        under = c.smooth([(-34, 20, 'c'), (-17, 25), (0, 34), (16, 48), (12, 74), (-6, 96), (-34, 98, 'c'), (-42, 62)])
+        c.shape(under, cloth, depth=(-6, -5), blur=5, outline=0)
+        c.line([(-34, 20), (-17, 25), (0, 34), (16, 48)], [1.4, 2.4, 2.4, 1], INK, .9)
+        over = c.smooth([(35, 19, 'c'), (18, 27), (0, 42), (-19, 64), (-39, 80, 'c'), (-34, 101), (-24, 121), (-9, 136), (8, 137), (24, 121), (36, 92), (42, 60), (40, 36)])
+        c.shape(over, cloth, depth=(-8, -6), blur=6, outline=2.4, folds=[([(27, 36), (12, 66), (-2, 124)], 6), ([(34, 52), (28, 84), (10, 128)], 5), ([(2, 52), (-12, 80), (-14, 122)], 5)])

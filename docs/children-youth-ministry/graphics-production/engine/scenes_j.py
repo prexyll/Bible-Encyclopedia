@@ -42,10 +42,13 @@ def _(c):
     P(c, 'josephn', 960, 930, .68, mood='smile', look=(-.2, 1), tilt=-8, **CHEST); P(c, 'maryb', 1140, 960, .68, pose='kneel', mood='smile', look=(-.3, 1), tilt=-10, near=dict(up=8, fore=50), far=dict(up=36, fore=70))
     for a, b in (((690, 940), (850, 830)), ((850, 940), (690, 830))):
         c.line([a, b], [17, 17], INK); c.line([a, b], [12, 12], WOOD[0])
-    box(c, ((640, 846), (900, 846), (930, 770), (610, 770)), WOOD, depth=(-12, -10), outline=3.4)
-    for i in range(60):
-        x = c.rng.uniform(620, 915); c.line([(x, 778), (x + c.rng.uniform(-24, 24), c.rng.uniform(742, 762))], [3.4, 1.4], c.rng.choice(['#e6c46a', '#c99a3f', '#f3dc95']))
-    baby(c, 770, 748, 1.25, awake=True)
+
+    def hay(n, low, high):
+        for i in range(n):
+            x = c.rng.uniform(632, 906); c.line([(x, low), (x + c.rng.uniform(-24, 24), c.rng.uniform(*high))], [3.4, 1.4], c.rng.choice(['#e6c46a', '#c99a3f', '#f3dc95']))
+    c.fill(c.smooth([(634, 786, 'c'), (640, 756), (770, 740), (900, 756), (906, 786, 'c')]), '#c99a3f'); hay(70, 784, (716, 746))
+    baby(c, 772, 742, 1.35, awake=True, lie=-80)  # lies in the hay, inside the manger
+    hay(34, 792, (756, 772)); box(c, ((640, 846), (900, 846), (930, 778), (610, 778)), WOOD, depth=(-12, -10), outline=3.4)
     P(c, 'm3', 420, 930, .62, flip=True, mood='joy', near=REST, far=dict(up=20, fore=84, hand='grip', under=staff())); P(c, 'b1', 540, 965, .72, flip=True, pose='kneel', mood='joy', near=REST, far=dict(up=40, fore=74)); P(c, 'm5', 200, 940, .62, flip=True, mood='smile', **CHEST); sheep(c, 330, 985, .22, True)
 
 
@@ -314,7 +317,7 @@ def _(c):
     for i in range(3):
         box(c, ((60 - i * 20, 760 + i * 34), (560 + i * 30, 760 + i * 34), (560 + i * 30, 726 + i * 34), (60 - i * 20, 726 + i * 34)), tones('#cbb892'), depth=(-6, -8), outline=2.8)
     P(c, 'johnd', 160, 730, .54, flip=True, mood='smile', near=REST, far=REST); P(c, 'james', 260, 730, .54, flip=True, mood='smile', near=REST, far=REST); P(c, 'peter', 430, 750, .66, flip=True, mood='talk', near=REST, far=dict(up=78, fore=124, hand='open'))
-    for n, x, y, k in (('m1', 760, 780, .5), ('w2', 900, 790, .5), ('m4', 1040, 780, .5), ('m2', 1180, 790, .5), ('w1', 1330, 785, .5), ('m3', 1460, 790, .5), ('w3', 800, 960, .62), ('m5', 980, 970, .62), ('b2', 1110, 985, .72), ('w1', 1250, 965, .62), ('m1', 1430, 970, .62)):
+    for n, x, y, k in (('m1', 760, 780, .5), ('w2', 900, 790, .5), ('m4', 1040, 780, .5), ('m2', 1180, 790, .5), ('w1', 1330, 785, .5), ('m3', 1460, 790, .5), ('w3', 800, 960, .62), ('m5', 980, 970, .62), ('b2', 1110, 985, .72), ('w4', 1250, 965, .62), ('m6', 1430, 970, .62)):
         P(c, n, x, y, k, mood=c.rng.choice(['calm', 'smile', 'worry', 'joy']), look=(-.4, -.6), **c.rng.choice([CHEST, dict(near=REST, far=REST)]))
 
 

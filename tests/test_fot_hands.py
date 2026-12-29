@@ -5,6 +5,7 @@ together in prayer. Older scripts may not write over the improved pictures.
 """
 from pathlib import Path
 import hashlib
+import re
 import sys
 import unittest
 import zlib
@@ -12,15 +13,18 @@ import zlib
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / 'docs/children-youth-ministry/graphics-production'
 sys.path[:0] = [str(WORK), str(WORK / 'engine')]
+import hair
 import hand
 import lock
+import looks
 import people
 import portraits
+import scenery
 import scenes_flr
 import scenes_j
 import scenes_t
 from cast import CAST
-from paint import Canvas
+from paint import Canvas, tones
 
 SCENES = {**scenes_t.SCENES, **scenes_j.SCENES, **scenes_flr.SCENES}
 APPROVED = {  # the owner's paintings, byte for byte
@@ -115,6 +119,65 @@ class Hands(unittest.TestCase):
             if which == 'right':
                 self.assertLess(wrist, -78, 'the far hand is seen beside the body')
         self.assertGreater(len({round(bend, 1) for _, bend, _ in seen}), 6, 'people do not stand in step')
+
+
+class Bodies(unittest.TestCase):
+    """The baby, shoulders, collars, faces and hair (owner, 2026-12-29)."""
+
+    def shapes(self, draw):
+        seen, keep = [], Canvas.shape
+
+        def watch(c, d, tone, *a, **k):
+            seen.append(([float(n) for n in re.findall(r'-?[0-9.]+', d)], tone, [([c.t(q) for q in f], w) for f, w in k.get('folds') or []]))
+            return keep(c, d, tone, *a, **k)
+        Canvas.shape = watch
+        try:
+            draw()
+        finally:
+            Canvas.shape = keep
+        return seen
+
+    def test_the_baby_never_looks_like_a_caterpillar(self):
+        seen = self.shapes(lambda: scenery.baby(Canvas(), 0, 0))
+        body = seen[0][0]
+        long = 0 if max(body[::2]) - min(body[::2]) > max(body[1::2]) - min(body[1::2]) else 1  # the way the body lies
+        folds = [f for _, _, some in seen for f, _ in some]
+        self.assertTrue(folds)
+        for f in folds:  # folds across the body made the rings of a caterpillar
+            self.assertGreater(abs(f[-1][long] - f[0][long]), 1.5 * abs(f[-1][1 - long] - f[0][1 - long]), f)
+
+    def test_shoulders_are_wide_enough_for_the_head(self):
+        for who in ('peter', 'mary', 'jesus', 'dad'):
+            seen, keep = {}, people.arm
+
+            def watch(c, p, shoulder, spec, which, *more):
+                seen[which] = shoulder[0]
+                return keep(c, p, shoulder, spec, which, *more)
+            people.arm = watch
+            try:
+                people.person(Canvas(), CAST[who], 0, 0)
+            finally:
+                people.arm = keep
+            self.assertGreater(abs(seen['left'] - seen['right']), 124 * CAST[who].get('build', 1), who)
+
+    def test_the_collar_lies_round_the_foot_of_the_neck(self):
+        p = dict(CAST['m5'], collar='#123456')
+        seen = self.shapes(lambda: people.person(Canvas(), p, 0, 0))
+        at = next(i for i, (_, tone, _) in enumerate(seen) if tone == tones('#123456'))
+        collar, neck = seen[at][0][::2], seen[at - 1][0][::2]  # the neck is drawn just before it
+        self.assertEqual(seen[at - 1][1], people.SKINS[p['skin']])
+        self.assertLess(max(collar) - max(neck), 4, 'no point of the collar stands off the neck')
+        self.assertLess(min(neck) - min(collar), 4, 'no point of the collar stands off the neck')
+
+    def test_everyone_has_a_face_and_hair_of_their_own(self):
+        faces = {name: tuple(sorted(look['face'].items())) for name, look in looks.LOOKS.items()}
+        same = {'david': 'davidman', 'jesusboy': 'jesus'}  # the same person at another age
+        rest = [face for name, face in faces.items() if name not in same]
+        self.assertEqual(len(rest), len(set(rest)))
+        self.assertGreaterEqual(len({p.get('style') for p in CAST.values()}), 18)
+        for group in (('b1', 'b2', 'g1', 'g2'), ('jo', 'ben', 'kai', 'tim'), ('ana', 'mara', 'lia', 'mum', 'lola', 'nena'), ('peter', 'andrew', 'james', 'johnd')):
+            self.assertEqual(len({CAST[n]['style'] for n in group}), len(group), group)
+        self.assertNotIn('tail', hair.STYLES[CAST['jesus']['style']], 'the Lord Jesus has short hair')
 
 
 class Locked(unittest.TestCase):
