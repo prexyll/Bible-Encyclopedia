@@ -68,7 +68,7 @@ def _(c):
     beast(c, 320, 540, 1.35, 'camel')
 
 
-@card('OX', 'An ox', 'Baka', 'Baka', 'T01 J01')
+@card('OX', 'An ox', 'Baka', 'Baka', 'T01')
 def _(c):
     beast(c, 330, 500, 1.4, 'ox')
 
@@ -128,7 +128,7 @@ def _(c):
     tablets(c, 300, 500, 3.0)
 
 
-@card('ALTAR', 'A stone altar with fire', 'Dambanang bato na may apoy', 'Halaran nga bato nga may kalayo', 'T04 T17 T31')
+@card('ALTAR', 'A stone altar with fire', 'Dambanang bato na may apoy', 'Halaran nga bato nga may kalayo', 'T31')
 def _(c):
     altar(c, 300, 540, 1.7, True)
 
@@ -206,7 +206,7 @@ def _(c):
                 box(c, ((x, y), (x + 96, y), (x + 96, y - 70), (x, y - 70)), tones(c.rng.choice(['#cdb48a', '#c4a77a', '#d6c09a'])), outline=4)
 
 
-@card('FISHING-BOAT', 'A fishing boat', 'Bangkang pangisda', 'Sakayan sa pangisda', 'J07 J12 J35')
+@card('FISHING-BOAT', 'A fishing boat', 'Bangkang pangisda', 'Sakayan sa pangisda', 'J07 J12')
 def _(c):
     boat(c, 300, 480, .9); boat_front(c, 300, 480, .9)
 

@@ -36,7 +36,7 @@ def ripple(c, x, y, w):
         c.line([(x - w * k, y), (x - w * k * .4, y + 9 * k), (x + w * k * .4, y + 9 * k), (x + w * k, y)], [1, 4, 4, 1], '#eef7f3', .85)
 
 
-@scene('J01', 'Luke 2:7-16', 'Mary and Joseph look at baby Jesus lying in a manger in an animal shelter as shepherds come.', 'Pinagmamasdan nina Maria at Jose ang sanggol na Jesus na nakahiga sa sabsaban sa silungan ng mga hayop habang dumarating ang mga pastol.', 'Gitan-aw ni Maria ug Jose ang masuso nga si Jesus nga naghigda sa pasungan sa silonganan sa mga mananap samtang miabot ang mga magbalantay.')
+@scene('J01', 'Luke 2:7-16', 'Baby Jesus lies in a manger with Mary and Joseph beside Him as shepherds come.', 'Nakahiga ang sanggol na Jesus sa sabsaban, katabi sina Maria at Jose, habang dumarating ang mga pastol.', 'Naghigda ang masuso nga si Jesus sa pasungan, tupad ni Maria ug Jose, samtang miabot ang mga magbalantay.')
 def _(c):
     stable(c); beast(c, 1440, 800, .82, 'ox')
     lampstand(c, 640, 770, 250); glow(c, 640, 500, 330, '#ffd98a', .7); glow(c, 760, 720, 420, '#ffd98a', .6)
@@ -270,14 +270,14 @@ def _(c):
     table(c, 760, 960, 620, 110); bread(c, 640, 848, 1.1, True); cup(c, 780, 846, .9); lamp(c, 920, 846, .9); P(c, 'peter', 1290, 970, .74, pose='floor', mood='worry', **LAP); P(c, 'm3', 230, 970, .74, flip=True, pose='floor', mood='worry', **CHEST)
 
 
-@scene('J23', 'Matthew 26:36-46', 'Jesus prays in Gethsemane while His disciples sleep.', 'Nananalangin si Jesus sa Getsemani habang natutulog ang mga alagad.', 'Nag-ampo si Jesus sa Getsemane samtang nangatulog ang mga tinun-an.')
+@scene('J23', 'Matthew 26:36-46; Luke 22:41', 'Jesus prays in Gethsemane while His disciples sleep.', 'Nananalangin si Jesus sa Getsemani habang natutulog ang mga alagad.', 'Nag-ampo si Jesus sa Getsemane samtang nangatulog ang mga tinun-an.')
 def _(c):
     land(c, night=True, path=False, rocks=2); tree(c, 260, 760, 1.5, '#4f6350'); tree(c, 1330, 720, 1.3, '#55694f'); rock(c, 620, 900, 2.2, '#6f7480')
     P(c, 'jesus', 830, 950, .84, pose='kneel', near=PRAY_HELD['near'], far=PRAY_HELD['far'], mood='pray', tilt=PRAY['tilt'])
     P(c, 'peter', 1180, 940, .6, pose='floor', mood='sleep', tilt=-14, near=REST, far=REST); P(c, 'johnd', 1360, 960, .6, pose='floor', mood='sleep', tilt=-14, near=REST, far=REST)
 
 
-@scene('J24', 'Luke 23:33-49', 'Three crosses stand on a distant hill under a dark sky while friends of Jesus mourn.', 'Tatlong krus sa malayong burol sa ilalim ng madilim na langit habang nagluluksa ang mga kaibigan ni Jesus.', 'Tulo ka krus sa halayo nga bungtod ubos sa mangitngit nga langit samtang nagbangotan ang mga higala ni Jesus.')
+@scene('J24', 'Luke 23:33-49', 'Three crosses stand far away under a dark sky while friends of Jesus watch.', 'Tatlong krus sa malayo sa ilalim ng madilim na langit habang nakatingin ang mga kaibigan ni Jesus.', 'Tulo ka krus sa layo ubos sa mangitngit nga langit samtang nagtan-aw ang mga higala ni Jesus.')
 def _(c):
     land(c, sky=('#4d5262', '#c79a78'), hills=('#6f6a66', '#66605a', '#6b6054'), ground=('#8f7a60', '#5f4d3c'), clouds=0, tufts=10, rocks=4)
     for x, y in ((160, 100), (520, 70), (980, 90), (1380, 120)):
@@ -290,7 +290,7 @@ def _(c):
     P(c, 'mary', 450, 960, .7, flip=True, mood='sad', tilt=-10, look=(0, 1), **CHEST); P(c, 'johnd', 250, 950, .72, flip=True, mood='sad', near=REST, far=REST); P(c, 'w2', 1120, 965, .7, pose='kneel', mood='sad', tilt=-14, near=PRAY['near'], far=PRAY['far']); P(c, 'w3', 1390, 950, .68, mood='sad', tilt=-10, near=REST, far=REST)
 
 
-@scene('J25', 'Luke 24:1-6', 'Women come to the open tomb and a messenger says that Jesus is risen.', 'Dumating ang mga babae sa bukas na libingan at sinabi ng sugo na nabuhay si Jesus.', 'Miabot ang mga babaye sa abli nga lubnganan ug ang mensahero miingon nga nabanhaw si Jesus.')
+@scene('J25', 'Matthew 28:5-6; Mark 16:5-6; Luke 24:1-6', 'Women come to the open tomb, and an angel in white says that Jesus is risen.', 'Dumating ang mga babae sa bukas na libingan, at sinabi ng isang anghel na nakaputi na nabuhay si Jesus.', 'Miabot ang mga babaye sa abli nga lubnganan, ug usa ka anghel nga nagsul-ob og puti miingon nga nabanhaw si Jesus.')
 def _(c):
     land(c, sky=('#f0c9a0', '#fff1c9'), hills=('#b5b088', '#9fa673', '#a7ab70'), ground=('#b9b878', '#8c9258'), tufts=22, rocks=2); glow(c, 260, 330, 330, '#ffe9a0', .8); tomb(c, 1090, 850, 1.55); glow(c, 1080, 730, 170, '#fff3c4', .5); tree(c, 170, 620, .9)
     P(c, 'angel', 860, 930, .72, flip=False, mood='smile', near=dict(up=-60, fore=-96, hand='open'), far=REST); P(c, 'mary', 500, 950, .7, flip=True, mood='joy', near=dict(up=4, fore=60, hand='grip', under=held(lambda c: jar(c, 0, 100, .5))), far=dict(up=40, fore=116, hand='open')); P(c, 'w3', 300, 955, .68, flip=True, mood='joy', **CHEST); P(c, 'w2', 130, 965, .68, flip=True, mood='smile', near=REST, far=REST)
@@ -354,7 +354,7 @@ def _(c):
     hall(c, '#dcc6a0', drape='#8c3b34'); P(c, 'peter', 370, 930, .74, flip=True, mood='talk', near=REST, far=dict(up=60, fore=106, hand='open')); P(c, 'cornelius', 790, 930, .72, mood='smile', **CHEST); P(c, 'w2', 980, 930, .66, mood='smile', near=REST, far=REST); P(c, 'b1', 1120, 950, .78, mood='joy', near=REST, far=REST); P(c, 'g2', 1250, 950, .76, mood='smile', near=REST, far=REST); P(c, 'soldier', 1400, 920, .68, mood='calm', near=REST, far=REST)
 
 
-@scene('J35', 'Acts 13:2-5', 'Barnabas and Paul leave on a ship to preach the word of God.', 'Umaalis sina Bernabe at Pablo sakay ng barko upang ipangaral ang salita ng Dios.', 'Mibiya si Bernabe ug Pablo sakay sa barko aron iwali ang pulong sa Dios.')
+@scene('J35', 'Acts 13:2-5', 'Barnabas and Saul, who is also called Paul, leave on a ship to preach the word of God.', 'Umaalis sina Bernabe at Saulo, na tinatawag ding Pablo, sakay ng barko upang ipangaral ang salita ng Dios.', 'Mibiya si Bernabe ug si Saulo, nga gitawag usab og Pablo, sakay sa barko aron iwali ang pulong sa Dios.')
 def _(c):
     painted(c, 'lake'); boat(c, 1020, 735, 1.5); P(c, 'paul', 930, 725, .5, mood='smile', shadow=False, near=REST, far=dict(up=60, fore=120, hand='open')); P(c, 'barnabas', 1080, 730, .5, mood='joy', shadow=False, near=REST, far=REST); boat_front(c, 1020, 735, 1.5)
     P(c, 'm1', 330, 960, .72, flip=True, mood='smile', near=REST, far=dict(up=84, fore=146, hand='open')); P(c, 'w1', 130, 970, .7, flip=True, mood='smile', **CHEST)

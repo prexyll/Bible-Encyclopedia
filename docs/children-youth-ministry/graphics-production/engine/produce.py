@@ -4,7 +4,8 @@
     python3 produce.py T J        only these batches' pictures; the registry patch and the lists are always whole
 
 Writes only NEW file names below ministry/art, the draft patch tools/fot_art_production.sql, and the review sheets,
-CHECKLIST.md and checklist.csv beside this folder. Nothing is approved here: every record is a draft.
+CHECKLIST.md and checklist.csv beside this folder. The patch makes drafts; approval.py adds what the owner approved
+(../approvals.csv) in a patch of its own, and stops this program when an approved picture would change.
 """
 import csv
 import hashlib
@@ -12,12 +13,15 @@ import json
 import subprocess
 import sys
 import zlib
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import approval
 import backgrounds
 import cards
+import descriptions as said
 import hands
 import places
 import portraits
@@ -56,13 +60,18 @@ def canvas(name, plain=False):
     return c
 
 
-def save(image, path, **kw):
-    path.parent.mkdir(parents=True, exist_ok=True)
+def encode(image, **kw):
     if image.mode == 'RGBA':
         clean = Image.new('RGBA', image.size)  # no hidden colour below the transparent parts
         clean.alpha_composite(image)
         image = clean
-    image.save(path, 'WEBP', **{'method': 4 if image.mode == 'RGBA' else 6, **kw})
+    data = BytesIO()
+    image.save(data, 'WEBP', **{'method': 4 if image.mode == 'RGBA' else 6, **kw})
+    return data.getvalue()
+
+
+def save(image, path, **kw):
+    approval.put(path, encode(image, **kw))
 
 
 def scene_batch(names, sheet):
@@ -73,9 +82,10 @@ def scene_batch(names, sheet):
         save(rgb, ART / f'storybook/production/SCN-{n}-ART.projection.webp', quality=82)
         small = rgb.resize((960, 640), Image.LANCZOS)
         for q in (80, 75, 70, 62):  # a lesson picture stays below 100 KB
-            save(small, ART / f'storybook/production/SCN-{n}-ART.webp', quality=q)
-            if (ART / f'storybook/production/SCN-{n}-ART.webp').stat().st_size < 100_000:
+            data = encode(small, quality=q)
+            if len(data) < 100_000:
                 break
+        approval.put(ART / f'storybook/production/SCN-{n}-ART.webp', data)
     contact(images, names, sheet, 480, 320, 4)
     for a in range(0, len(names), 14):
         wrong = hands.sheet(list(zip(names, cs, images))[a:a + 14], HERE / f'sheets/{sheet}-hands-{a // 14 + 1}.jpg')
@@ -146,15 +156,15 @@ def asset(kind, stem, size, projection=True, **more):
 def registry():
     assets, scenes = {}, {}
     for n, (_, _, en, tl, ceb) in portraits.PORTRAITS.items():
-        assets[f'CHR-{n}'] = asset('character', f'storybook/portraits/CHR-{n}', [480, 540], alt=dict(en=en, tl=tl, ceb=ceb))
+        assets[f'CHR-{n}'] = asset('character', f'storybook/portraits/CHR-{n}', [480, 540], alt=dict(en=en, tl=tl, ceb=ceb), note=said.portrait(n), review=said.REVIEW)
     for n, s in SCENES.items():
         assets[f'SCN-{n}-ART'] = asset('scene-image', f'storybook/production/SCN-{n}-ART', [960, 640])
     for n, k in cards.CARDS.items():
-        assets[f'OBJ-CARD-{n}'] = asset('object', f'objects/cards/OBJ-CARD-{n}', [400, 400], alt=k['alt'], lessons=k['lessons'].split())
+        assets[f'OBJ-CARD-{n}'] = asset('object', f'objects/cards/OBJ-CARD-{n}', [400, 400], alt=k['alt'], lessons=k['lessons'].split(), review=said.REVIEW, **(dict(note=said.thing(said.CARDS[n])) if n in said.CARDS else {}))
     for n in COLORING:
-        assets[f'OBJ-COLORING-{n}'] = asset('object', f'coloring/OBJ-COLORING-{n}', [1536, 1024], False, alt=SCENES[n]['alt'], lessons=[lesson_of(n)[0]], use='coloring')
+        assets[f'OBJ-COLORING-{n}'] = asset('object', f'coloring/OBJ-COLORING-{n}', [1536, 1024], False, alt=SCENES[n]['alt'], note=said.scene(n, SCENES[n]['ref']), review=said.REVIEW, lessons=[lesson_of(n)[0]], use='coloring')
     for n, p in places.PLACES.items():  # the background library: one file for the lesson page and the projector
-        assets[f'BG-{n}'] = asset('background', f'backgrounds/library/BG-{n}', [960, 640], False, about=p['title'], group=p['group'], lights=[f'OBJ-LIGHT-{k}' for k in places.lights_of(n)])
+        assets[f'BG-{n}'] = asset('background', f'backgrounds/library/BG-{n}', [960, 640], False, about=p['title'], group=p['group'], lights=[f'OBJ-LIGHT-{k}' for k in places.lights_of(n)], **(dict(note=said.thing(said.PLACES[n]), review=said.REVIEW) if n in said.PLACES else {}))
     for k, about in places.LIGHTS.items():
         assets[f'OBJ-LIGHT-{k}'] = dict(kind='object', status='draft', file=f'backgrounds/library/OBJ-LIGHT-{k}.svg', size=[960, 640], anchor=[0, 0], points={}, profiles={}, about=about, use='light')
     uses = [(n, *lesson_of(n)) for n in SCENES] + [(source, lesson, '01') for lesson, source in SHARED.items()]
@@ -162,7 +172,7 @@ def registry():
         for age in (('RT',) if lesson[0] == 'R' else AGES):
             s = SCENES[n]
             scenes[f'SCN-{lesson}-{age}-{number}'] = dict(lesson=lesson, age=age, status='draft', size=[960, 640], layers=[dict(asset=f'SCN-{n}-ART', x=0, y=0)],
-                                                          shows=f"{s['ref']}. Faces, clothes and place are imagined.", alt=s['alt'])
+                                                          shows=said.scene(n, s['ref'])['en'], alt=s['alt'], note=said.scene(n, s['ref']), review=said.REVIEW)
     return assets, scenes
 
 
@@ -185,7 +195,9 @@ def lists(assets, scenes):
     acts = json.loads((ROOT / 'content-review/children-youth/activities.json').read_text(encoding='utf-8'))
     kb = lambda n: f"{assets[n]['profiles']['lesson']['bytes'] / 1000:.0f}"
     pkb = lambda n: f"{assets[n]['profiles']['projection']['bytes'] / 1000:.0f}" if 'projection' in assets[n]['profiles'] else ''
-    rows, native = [], 'Tagalog and Cebuano descriptions need a native reader'
+    rows, native, ok = [], 'Tagalog and Cebuano descriptions need a native reader', approval.approved()
+    status = lambda n: f'approved {ok[n]}' if n in ok else 'draft'
+    todo = lambda n, more: more if n in ok else f'owner review; {more}'
     for lesson in course['lessons']:
         i, title = lesson['id'], lesson['title']['en']
         if i in TEXT_ONLY:
@@ -196,18 +208,18 @@ def lists(assets, scenes):
             rows.append([f'SCN-{i}-..-01', i, title, KEPT[i], 'existing', 'approved' if done else 'draft', '', '', 'earlier layers', '' if done else 'owner review'])
         for n in SCENES:
             if lesson_of(n)[0] == i:
-                rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], 'new', 'draft', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'engine: people, scenery', f'owner review; {native}'])
+                rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], 'new', status(f'SCN-{n}-ART'), kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'engine: people, scenery', todo(f'SCN-{n}-ART', native)])
         if i in SHARED:
             n = SHARED[i]
-            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'draft', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', 'owner review'])
+            rows.append([f'SCN-{n}-ART', i, title, SCENES[n]['alt']['en'], f'shared with {n}', 'use in this lesson: draft', kb(f'SCN-{n}-ART'), pkb(f'SCN-{n}-ART'), 'same file', 'owner: may this lesson use the approved picture?'])
     for n in portraits.PORTRAITS:
-        rows.append([f'CHR-{n}', 'ACT-003', 'Who Am I?', portraits.PORTRAITS[n][2], 'new', 'draft', kb(f'CHR-{n}'), pkb(f'CHR-{n}'), 'engine: people; transparent', f'owner review; {native}'])
+        rows.append([f'CHR-{n}', 'ACT-003', 'Who Am I?', portraits.PORTRAITS[n][2], 'new', status(f'CHR-{n}'), kb(f'CHR-{n}'), pkb(f'CHR-{n}'), 'engine: people; transparent', todo(f'CHR-{n}', native)])
     for n, k in cards.CARDS.items():
-        rows.append([f'OBJ-CARD-{n}', k['lessons'], 'Picture cards', k['alt']['en'], 'new', 'draft', kb(f'OBJ-CARD-{n}'), pkb(f'OBJ-CARD-{n}'), 'engine: objects; transparent', 'owner review; the games do not show cards yet'])
+        rows.append([f'OBJ-CARD-{n}', k['lessons'], 'Picture cards', k['alt']['en'], 'new', status(f'OBJ-CARD-{n}'), kb(f'OBJ-CARD-{n}'), pkb(f'OBJ-CARD-{n}'), 'engine: objects; transparent', todo(f'OBJ-CARD-{n}', f'{native}; the games do not show cards yet')])
     for n in COLORING:
-        rows.append([f'OBJ-COLORING-{n}', lesson_of(n)[0], 'Colouring sheet, A4 landscape', SCENES[n]['alt']['en'], 'new', 'draft', kb(f'OBJ-COLORING-{n}'), '', 'line art of the lesson picture', 'owner review; the print menu has no colouring sheet yet'])
+        rows.append([f'OBJ-COLORING-{n}', lesson_of(n)[0], 'Colouring sheet, A4 landscape', SCENES[n]['alt']['en'], 'new', status(f'OBJ-COLORING-{n}'), kb(f'OBJ-COLORING-{n}'), '', 'line art of the lesson picture', todo(f'OBJ-COLORING-{n}', f'{native}; the print menu has no colouring sheet yet')])
     for n, p in places.PLACES.items():
-        rows.append([f'BG-{n}', p['use'], 'Background library', p['title'], 'new', 'draft', kb(f'BG-{n}'), 'same file', 'engine: scenery, places', 'owner review; not used by a lesson yet'])
+        rows.append([f'BG-{n}', p['use'], 'Background library', p['title'], 'new', status(f'BG-{n}'), kb(f'BG-{n}'), 'same file', 'engine: scenery, places', todo(f'BG-{n}', 'not used by a lesson yet')])
     for k, about in places.LIGHTS.items():
         rows.append([f'OBJ-LIGHT-{k}', '', 'Light layer over a background', about, 'new', 'draft', '<1.5', 'same file', 'gradients only', 'owner review'])
     need = {'ACT-003': '19 portraits (CHR-…)', 'ACT-018': 'lesson pictures in Bible order (SCN-…-ART); no new drawing', 'ACT-024': 'cards OBJ-CARD-LAMB, SCROLL, MANGER, DONKEY, COINS, EMPTY-TOMB',
@@ -223,7 +235,8 @@ def lists(assets, scenes):
     count = lambda kind: sum(a['kind'] == kind for a in assets.values())
     text = ['# Graphics production checklist', '', 'Made by `engine/produce.py`; do not edit by hand. The same table is in `checklist.csv`.', '',
             f"- **{len(SCENES)}** new lesson pictures; one picture serves all ages and the three languages.", f'- **{len(portraits.PORTRAITS)}** Who Am I? portraits, **{len(cards.CARDS)}** picture cards, **{len(COLORING)}** colouring sheets, **{len(places.PLACES)}** backgrounds with **{len(places.LIGHTS)}** light layers.',
-            f'- **{len(scenes)}** draft scene records. New files: {total / 1e6:.1f} MB in all; none is in the app until the owner approves it.',
+            f'- **{len(scenes)}** scene records. New files: {total / 1e6:.1f} MB in all.',
+            f'- **{len(ok)}** pictures and backgrounds are approved by the owner (`approvals.csv`). None is in the app yet: the integration needs the owner\'s approval too.',
             '- F08, F10 and F12 are unchanged. J09 has the approved v5 woman.', '', '| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head)]
     text += ['| ' + ' | '.join(str(v).replace('|', '/') for v in r) + ' |' for r in rows]
     (HERE / 'CHECKLIST.md').write_text('\n'.join(text) + '\n', encoding='utf-8')
@@ -239,4 +252,5 @@ if __name__ == '__main__':
     if not only or 'L' in only:
         records = registry()
         patch(*records)
+        approval.patch(*records, {f'SCN-{lesson}-{age}-01' for lesson in SHARED for age in AGES})  # using a picture in a second lesson is a separate question
         lists(*records)

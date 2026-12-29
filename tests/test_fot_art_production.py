@@ -18,6 +18,7 @@ import fot_art
 import fot_children as children
 
 PATCHES = (ROOT / 'content-review/j09-woman-test/v5/j09/fot_art_j09_woman_v5.sql', ROOT / 'tools/fot_art_production.sql')
+APPROVAL = ROOT / 'tools/fot_art_production_approval.sql'
 LESSON_LIMIT = 100_000  # GRAPHICS.md, "Visual requirements"
 
 
@@ -25,7 +26,7 @@ def art_of(db):
     return json.loads(db.execute('SELECT payload FROM children_course').fetchone()[0])['art']
 
 
-class Production(unittest.TestCase):
+class Patched(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with children.memory_database() as db:
@@ -36,8 +37,15 @@ class Production(unittest.TestCase):
             for patch in PATCHES:
                 db.executescript(patch.read_text(encoding='utf-8'))
             cls.again = art_of(db)
+            db.executescript(APPROVAL.read_text(encoding='utf-8'))
+            cls.approved = art_of(db)
+            for patch in (*PATCHES, APPROVAL):
+                db.executescript(patch.read_text(encoding='utf-8'))
+            cls.approved_again = art_of(db)
         cls.new = {k: a for k, a in cls.after['assets'].items() if a != cls.before['assets'].get(k)}
 
+
+class Production(Patched):
     def test_the_patch_is_valid_and_a_second_run_changes_nothing(self):
         fot_art.check(self.after)
         self.assertEqual(self.after, self.again)
@@ -97,6 +105,72 @@ class Production(unittest.TestCase):
         with (WORK / 'checklist.csv').open(encoding='utf-8') as f:
             listed = {row['Artwork ID'] for row in csv.DictReader(f)}
         self.assertEqual(set(self.new) - {'POS-SAMARITAN-WOMAN-TALK'} - listed, set())
+
+
+class OwnerApproval(Patched):
+    """The owner approved 203 pictures and 47 backgrounds on 2026-12-29, but not yet their use in the app."""
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        with (WORK / 'approvals.csv').open(newline='', encoding='utf-8') as f:
+            cls.rows = list(csv.DictReader(f))
+        cls.ids = {r['Artwork ID'] for r in cls.rows}
+
+    def test_the_approved_files_are_the_ones_the_owner_saw(self):
+        kinds = [k for k in self.ids if not k.startswith('BG-')]
+        self.assertEqual((len(kinds), len(self.ids) - len(kinds)), (203, 47))
+        for row in self.rows:
+            self.assertEqual(hashlib.sha256((ART / row['File']).read_bytes()).hexdigest(), row['SHA-256'], row['File'])
+
+    def test_only_what_the_owner_approved_becomes_approved(self):
+        fot_art.check(self.approved)
+        self.assertEqual(self.approved, self.approved_again)
+        changed = {k for k, a in self.approved['assets'].items() if a != self.after['assets'][k]}
+        self.assertEqual(changed, self.ids)
+        for group in ('assets', 'scenes'):
+            for key, record in self.approved[group].items():
+                self.assertEqual({**record, 'status': ''}, {**self.after[group][key], 'status': ''}, key)  # the status only
+        sys.path.insert(0, str(WORK / 'engine'))
+        import produce
+        for key, scene in self.approved['scenes'].items():
+            if scene['lesson'] in produce.SHARED and key.endswith('-01'):  # a second lesson's use was not asked about
+                self.assertEqual(scene['status'], 'draft', key)
+
+    def test_a_changed_picture_is_not_approved(self):
+        with children.memory_database() as db:
+            for patch in PATCHES:
+                db.executescript(patch.read_text(encoding='utf-8'))
+            db.execute("""UPDATE children_course SET payload=json_set(payload,'$.art.assets."SCN-T02-ART".profiles.lesson.sha256','other')""")
+            db.executescript(APPROVAL.read_text(encoding='utf-8'))
+            art = art_of(db)
+        self.assertEqual((art['assets']['SCN-T02-ART']['status'], art['scenes']['SCN-T02-LE-01']['status']), ('draft', 'draft'))
+        self.assertEqual(art['assets']['SCN-T01-ART']['status'], 'approved')
+        sys.path.insert(0, str(WORK / 'engine'))
+        import approval
+        with self.assertRaises(SystemExit):
+            approval.put(ART / self.rows[0]['File'], b'another picture')
+
+    def test_no_build_uses_the_approval_yet(self):
+        for script in (ROOT / 'tools').glob('*.py'):
+            self.assertNotIn('fot_art_production', script.read_text(encoding='utf-8'), script.name)
+
+    def test_descriptions_keep_bible_facts_and_imagined_details_apart(self):
+        pictures = {**{k: s for k, s in self.approved['scenes'].items() if s != self.before['scenes'].get(k) and 'review' in s},
+                    **{k: a for k, a in self.approved['assets'].items() if k.startswith(('CHR-', 'OBJ-COLORING-')) and k in self.ids}}
+        self.assertGreater(len(pictures), 300)
+        for key, record in pictures.items():
+            for lang in fot_art.LANGUAGES:
+                self.assertTrue(record['note'][lang] and record['alt'][lang], (key, lang))
+        for key in self.ids:
+            if 'alt' in self.approved['assets'][key]:
+                review = self.approved['assets'][key]['review']
+                self.assertEqual((review['tl'], review['ceb']), ('native review pending',) * 2, key)
+        say = lambda key: self.approved['scenes'][key]['note']['en']
+        self.assertIn('does not mention a stable, an ox, sheep or a lamp', say('SCN-J01-BA-01'))
+        self.assertIn('does not say how many wise men', say('SCN-J02-BA-01'))
+        self.assertIn('not shown', say('SCN-T31-BA-01'))
+        self.assertNotIn('hree', self.approved['scenes']['SCN-J02-BA-01']['alt']['en'])
+        self.assertNotIn('J01', self.approved['assets']['OBJ-CARD-OX']['lessons'])  # the ox is not in the birth account
 
 
 if __name__ == '__main__':

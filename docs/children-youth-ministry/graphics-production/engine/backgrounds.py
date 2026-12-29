@@ -16,6 +16,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import approval
 import places
 from paint import Canvas
 from studio import raster
@@ -48,7 +49,7 @@ def draw(names):
         im.convert('RGB').resize(SIZE, Image.LANCZOS).save(data, 'WEBP', quality=QUALITY, method=6)
         if data.tell() > EACH:
             raise SystemExit(f'{n}: {data.tell()} bytes, more than {EACH}')
-        file_of(n).write_bytes(data.getvalue())
+        approval.put(file_of(n), data.getvalue())
 
 
 def lights():

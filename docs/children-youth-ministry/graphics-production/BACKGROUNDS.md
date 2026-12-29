@@ -1,6 +1,6 @@
 # Background library
 
-2026-12-29. **Draft; not in the app.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
+2026-12-29. **The 47 places are approved by the owner; the 5 light layers are still drafts. Not in the app.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
 (all places) and `backgrounds-lights.jpg` (light layers). Drawn by `engine/places.py`, exported by `engine/backgrounds.py`.
 
 | | Before | New library |

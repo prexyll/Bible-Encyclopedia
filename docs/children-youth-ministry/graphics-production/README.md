@@ -1,10 +1,10 @@
 # Graphics production: batches 11 to 15
 
-Status (2026-12-29): **draft, for the owner's review.** Nothing here is in the app, merged or published.
+Status (2026-12-29): **the 203 pictures and 47 backgrounds are approved by the owner. Not in the app, merged or published.**
 
-The owner approved how the baby, collars, faces and hair are drawn (2026-12-29); `sheets/all-faces-and-hair.jpg` and
-`hand-samples/baby-before-after.jpg` are what they saw. Keep to these. That was approval of the drawing style: the
-pictures stay `draft` until the owner says they may be used in the app.
+`approvals.csv` ties the approval to the exact files; `engine/approval.py` stops the drawing program when an approved file
+would change. Still drafts: the 5 light layers, and the use of a picture in a second lesson (INTEGRATION-PLAN.md).
+`sheets/all-faces-and-hair.jpg` shows the approved faces and hair.
 
 | Batch | Contents | Contact sheet |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ pictures stay `draft` until the owner says they may be used in the app.
 | - | 47 backgrounds, 5 light layers | `sheets/backgrounds-1.jpg`, `-2.jpg`, `backgrounds-lights.jpg` |
 
 - [REVIEW.md](REVIEW.md): the quality review: what passed, what was corrected, what the owner should decide.
+- `engine/descriptions.py`: what the Bible says and what is imagined, for every picture. Edit descriptions there.
 - [BACKGROUNDS.md](BACKGROUNDS.md): the background library, its size limits and measurements.
 - [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): how to put approved artwork in the app.
 - [CHECKLIST.md](CHECKLIST.md) (and `checklist.csv`): every lesson, activity and picture with its status and size.

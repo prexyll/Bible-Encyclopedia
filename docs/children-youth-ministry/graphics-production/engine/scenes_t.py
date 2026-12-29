@@ -40,7 +40,7 @@ def _(c):
     bird(c, 560, 220, 1, '#d98f5a'); bird(c, 760, 300, .7, '#8fb0c0', True); bird(c, 960, 190, .8, '#f2ece0')
 
 
-@scene('T02', 'Genesis 2:19-20', 'Adam in the garden of Eden with the animals he named.', 'Si Adan sa halamanan ng Eden kasama ang mga hayop na pinangalanan niya.', 'Si Adan sa tanaman sa Eden uban sa mga mananap nga iyang ginganlan.')
+@scene('T02', 'Genesis 2:19-20', 'Adam behind green bushes in the garden of Eden, with animals he named.', 'Si Adan sa likod ng luntiang mga halaman sa halamanan ng Eden, kasama ang mga hayop na pinangalanan niya.', 'Si Adan luyo sa lunhaw nga mga tanom sa tanaman sa Eden, uban sa mga mananap nga iyang ginganlan.')
 def _(c):
     land(c, sky=('#c6e0dc', '#f7efd0'), hills=('#a3bb8a', '#8fa96e', '#8da35c'), ground=('#a3b163', '#768a4a'), tufts=34, rocks=2, bushes=14)
     tree(c, 170, 640, 1.2, '#6f8f4e'); tree(c, 1390, 620, 1.05, '#7d9a55'); palm(c, 1090, 600, .75)
@@ -52,7 +52,7 @@ def _(c):
     bird(c, 610, 330, .9, '#d98f5a', True); bird(c, 960, 260, .7, '#8fb0c0')
 
 
-@scene('T03', 'Genesis 3:8-10', 'Adam and Eve stand sadly behind bushes in the garden.', 'Malungkot na nakatayo sina Adan at Eva sa likod ng mga halaman sa hardin.', 'Masulob-ong nagtindog si Adan ug Eva luyo sa mga tanom sa tanaman.')
+@scene('T03', 'Genesis 3:7-10', 'Adam and Eve, clothed in fig leaves, hide among the trees of the garden.', 'Nagtatago sina Adan at Eva, na may damit na dahon ng igos, sa mga punong kahoy ng halamanan.', 'Si Adan ug Eva, nga nagsul-ob og mga dahon sa igos, nanago taliwala sa mga kahoy sa tanaman.')
 def _(c):
     land(c, sky=('#b9c9c4', '#f0dfb8'), hills=('#93a57d', '#7f9565', '#7d9055'), ground=('#93a058', '#667a42'), tufts=30, rocks=2, bushes=10)
     tree(c, 300, 720, 1.5, '#5f7f45'); tree(c, 1330, 700, 1.35, '#66854a'); palm(c, 1080, 600, .7)
@@ -63,7 +63,7 @@ def _(c):
     tint(c, '#e3d3b4', .5)
 
 
-@scene('T04', 'Genesis 4:2-5', 'Abel kneels by his altar with a lamb while Cain turns away beside his crops.', 'Nakaluhod si Abel sa tabi ng kanyang dambana at tupa, at nakatalikod si Cain sa tabi ng kanyang ani.', 'Nagluhod si Abel tupad sa iyang halaran ug karnero, ug mitalikod si Cain tupad sa iyang abot.')
+@scene('T04', 'Genesis 4:2-5', 'Abel kneels by his offering from the flock while Cain turns away beside his offering from the ground.', 'Nakaluhod si Abel sa tabi ng kanyang handog mula sa kawan, at nakatalikod si Cain sa tabi ng kanyang handog mula sa lupa.', 'Nagluhod si Abel tupad sa iyang halad gikan sa panon, ug mitalikod si Cain tupad sa iyang halad gikan sa yuta.')
 def _(c):
     land(c, path=False); tree(c, 1400, 600, .9)
     altar(c, 400, 800, .75, True); altar(c, 1050, 800, .75)
@@ -133,7 +133,7 @@ def _(c):
     c.line([(330, 960), (430, 700)], [8, 6], WOOD[0])
 
 
-@scene('T09B', 'Genesis 28:12-15', 'Jacob sleeps with his head on a stone at Bethel and dreams of a ladder with angels going up and down.', 'Natutulog si Jacob na nakahilig sa bato sa Bethel at nananaginip ng hagdang may mga anghel na umaakyat at bumababa.', 'Natulog si Jacob nga nag-unlan og bato sa Betel ug nagdamgo og hagdan nga may mga anghel nga nagsaka ug nanaog.')
+@scene('T09B', 'Genesis 28:11-15', 'Jacob sleeps with his head on a stone at Bethel and dreams of a ladder with angels going up and down.', 'Natutulog si Jacob na nakahilig sa bato sa Bethel at nananaginip ng hagdang may mga anghel na umaakyat at bumababa.', 'Natulog si Jacob nga nag-unlan og bato sa Betel ug nagdamgo og hagdan nga may mga anghel nga nagsaka ug nanaog.')
 def _(c):
     land(c, night=True, rocks=6); glow(c, 1080, 40, 420, '#fff0c0', .85); wood = ('#e9dcb8', '#a99a78', '#fffbe9')
     foot, top = ((700, 820), (900, 820)), ((1030, -30), (1110, -30))
@@ -158,7 +158,7 @@ def _(c):
     jar(c, 1400, 900, .8)
 
 
-@scene('T11', 'Exodus 2:3-6', 'Miriam watches the basket with baby Moses among the reeds.', 'Binabantayan ni Miriam ang basket ng sanggol na si Moises sa mga tambo.', 'Gibantayan ni Miriam ang bukag sa masuso nga si Moises taliwala sa mga bugang.')
+@scene('T11', 'Exodus 2:3-6', 'The sister of baby Moses watches his basket among the reeds.', 'Binabantayan ng kapatid na babae ng sanggol na si Moises ang kanyang basket sa mga tambo.', 'Gibantayan sa igsoong babaye sa masuso nga si Moises ang iyang bukag taliwala sa mga bugang.')
 def _(c):
     painted(c, 'nile')
     picture(c, 'foregrounds/FG-NILE-BASKET-WATERLINE.projection.webp', 560, 740, 340 * 1.2, 80 * 1.2); picture(c, 'objects/OBJ-NILE-BASKET-INFANT.projection.webp', 540, 588, 440, 279)
@@ -254,7 +254,7 @@ def _(c):
     P(c, 'm1', 330, 1000, .44, flip=True, near=REST, far=dict(up=20, fore=60)); sheep(c, 480, 1000, .22)
 
 
-@scene('T18', 'Numbers 13:23-30', 'Joshua and Caleb carry a great cluster of grapes and speak with faith.', 'Buhat nina Josue at Caleb ang malaking kumpol ng ubas at nagsasalita nang may pananampalataya.', 'Gipas-an ni Josue ug Caleb ang dakong pungpong sa ubas ug misulti uban sa pagtoo.')
+@scene('T18', 'Numbers 13:23-30', 'Two of the spies carry a great cluster of grapes on a staff.', 'Buhat ng dalawa sa mga tiktik ang malaking kumpol ng ubas sa isang pingga.', 'Gipas-an sa duha sa mga espiya ang dakong pungpong sa ubas sa usa ka yayongan.')
 def _(c):
     painted(c, 'hill')
     c.shape(c.ribbon([(390, 452), (780, 458), (1130, 452)], [15, 16, 15]), WOOD, depth=(-3, -3), blur=3, outline=3)
@@ -279,7 +279,7 @@ def _(c):
     P(c, 'w1', 360, 950, .62, flip=True, pose='kneel', mood='joy', far=dict(up=60, fore=156, hand='open', side='palm'), near=REST, **up); P(c, 'm5', 190, 930, .62, flip=True, mood='smile', **CHEST, **up); P(c, 'b1', 640, 960, .7, flip=True, mood='joy', near=REST, far=REST, **up); P(c, 'm2', 1300, 940, .62, mood='calm', **CHEST, **up)
 
 
-@scene('T20', 'Joshua 4:4-7', 'Joshua and the children look at the twelve stones by the river Jordan.', 'Tinitingnan ni Josue at ng mga bata ang labindalawang bato sa tabi ng ilog Jordan.', 'Gitan-aw ni Josue ug sa mga bata ang napulo ug duha ka bato tupad sa suba sa Jordan.')
+@scene('T20', 'Joshua 4:4-7; Joshua 4:20-22', 'Joshua tells children about the twelve stones taken from the Jordan.', 'Ikinukuwento ni Josue sa mga bata ang labindalawang bato na kinuha sa Jordan.', 'Gisuginlan ni Josue ang mga bata bahin sa napulo ug duha ka bato nga gikuha sa Jordan.')
 def _(c):
     painted(c, 'water')
     for i, (x, y) in enumerate([(690, 900), (790, 905), (890, 900), (990, 896), (740, 850), (840, 852), (940, 848), (790, 800), (890, 800), (820, 754), (870, 752), (846, 712)]):
@@ -300,7 +300,7 @@ def _(c):
     P(c, 'joshua', 1150, 960, .66, pose='walk', mood='calm', near=REST, far=REST); P(c, 'soldier', 1440, 960, .62, pose='walk', near=REST, far=dict(up=20, fore=80, hand='grip', under=held(spear)))
 
 
-@scene('T22', 'Judges 7:16-20', 'Gideon and his men hold torches, pitchers and trumpets on a hill at night.', 'May hawak na sulo, banga at trumpeta si Gideon at ang mga tauhan niya sa burol sa gabi.', 'Naggunit og sulo, banga ug trumpeta si Gideon ug ang iyang mga tawo sa bungtod sa kagabhion.')
+@scene('T22', 'Judges 7:16-20', 'Gideon and his men hold torches and pitchers at night near the camp of Midian.', 'May hawak na sulo at banga si Gideon at ang mga tauhan niya sa gabi, malapit sa kampo ng Midian.', 'Naggunit og sulo ug banga si Gideon ug ang iyang mga tawo sa kagabhion, duol sa kampo sa Midian.')
 def _(c):
     land(c, night=True, rocks=4)
     for x, y, k in ((960, 560, .35), (1120, 575, .42), (1300, 560, .36), (1440, 580, .4), (820, 575, .3)):
@@ -409,7 +409,7 @@ def _(c):
         bird(c, x, y, k, '#3f3a44', f); bread(c, x + (72 if f else -72) * k, y + 2, .5)
 
 
-@scene('T31', '1 Kings 18:36-39', 'Elijah prays as fire from the LORD burns on the altar.', 'Nananalangin si Elias habang nagliliyab ang apoy mula sa PANGINOON sa dambana.', 'Nag-ampo si Elias samtang nagdilaab ang kalayo gikan sa GINOO sa halaran.')
+@scene('T31', '1 Kings 18:36-39', 'The fire of the LORD falls on the altar after Elijah prays, and the people fall on their faces.', 'Bumaba ang apoy ng PANGINOON sa dambana pagkatapos manalangin ni Elias, at nagpatirapa ang mga tao.', 'Nahulog ang kalayo sa GINOO sa halaran human mag-ampo si Elias, ug mihapa ang mga tawo.')
 def _(c):
     painted(c, 'horeb', True)
     c.fill(c.smooth([(560, -20, 'c'), (700, -20, 'c'), (690, 300), (720, 560, 'c'), (560, 560, 'c'), (590, 300)]), '#f6b443', .85, 14); c.fill(c.smooth([(600, -20, 'c'), (660, -20, 'c'), (655, 300), (680, 560, 'c'), (600, 560, 'c'), (620, 300)]), '#fff3b8', .9, 8)
@@ -466,7 +466,7 @@ def _(c):
     beast(c, 1130, 860, .95, 'lion'); beast(c, 360, 880, .95, 'lion', True); P(c, 'daniel', 780, 950, .78, pose='kneel', **PRAY_HELD); beast(c, 1350, 985, 1.0, 'lion', look='female'); beast(c, 210, 1000, .9, 'lion', True, 'female')
 
 
-@scene('T36', 'Esther 5:1-2; Esther 7:3-6', 'Queen Esther speaks to the king for her people.', 'Nakikipag-usap si Reina Esther sa hari para sa kanyang bayan.', 'Nakigsulti si Rayna Ester sa hari alang sa iyang katawhan.')
+@scene('T36', 'Esther 5:1-2; Esther 7:3-6', 'Queen Esther touches the top of the king\'s golden sceptre.', 'Hinihipo ni Reina Esther ang dulo ng gintong setro ng hari.', 'Gihikap ni Rayna Ester ang tumoy sa bulawan nga setro sa hari.')
 def _(c):
     hall(c, '#dcc08c', drape='#4b5f8a'); seat(c, 1090, 920, .76, 'throne')
 
@@ -486,7 +486,7 @@ def _(c):
         box(c, ((x, 985), (x + 70, 985), (x + 70, 945), (x, 945)), tones('#c4ad86'), depth=(-6, -5), blur=5, outline=2.8)
 
 
-@scene('T38', 'Job 1:20-22', 'Job sits in sorrow and still looks up to God, with friends beside him.', 'Nakaupo si Job sa kalungkutan at tumitingala pa rin sa Dios, kasama ang mga kaibigan.', 'Naglingkod si Job sa kaguol ug nagyahat gihapon sa Dios, uban ang mga higala.')
+@scene('T38', 'Job 1:20-22; Job 2:11-13', 'Job sits in sorrow and still looks up to God, with friends beside him.', 'Nakaupo si Job sa kalungkutan at tumitingala pa rin sa Dios, kasama ang mga kaibigan.', 'Naglingkod si Job sa kaguol ug nagyahat gihapon sa Dios, uban ang mga higala.')
 def _(c):
     c.rng.seed(3); land(c, sky=('#b9b6b4', '#ecd9b6'), hills=('#b3a68c', '#a5946f', '#b59c70')); tree(c, 200, 640, 1.0, '#8a8558')
     P(c, 'job', 780, 960, .8, pose='floor', mood='sad', look=(-.2, -1), tilt=8, near=dict(up=6, fore=60), far=dict(up=50, fore=120, hand='open', side='palm')); seat(c, 1130, 940, .66); P(c, 'm2', 1130, 940, .66, pose='sit', mood='sad', tilt=-6, near=dict(up=20, fore=80), far=dict(up=24, fore=76)); P(c, 'm3', 390, 950, .68, flip=True, pose='floor', mood='sad', tilt=-8, near=dict(up=20, fore=70), far=dict(up=30, fore=70)); P(c, 'm4', 1360, 930, .66, mood='worry', **CHEST)

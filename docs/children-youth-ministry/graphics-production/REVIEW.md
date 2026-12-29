@@ -1,9 +1,9 @@
 # Quality review of the ministry artwork
 
-2026-12-29. **Everything is still a draft.** Claude looked at all 203 pictures and at every hand close up. "Pass" means
-Claude found no fault left; only the owner approves.
+2026-12-29. **The owner approved all 203 pictures and the 47 backgrounds** (`approvals.csv` lists the exact files). They are not
+in the app: the integration waits for the owner's approval. "Passed" below is Claude's own review before that.
 
-| | Pictures | Passed as they were | Corrected | For the owner to decide |
+| | Pictures | Passed as they were | Corrected | Flagged for the owner |
 | --- | --- | --- | --- | --- |
 | Lesson pictures | 108 | 21 | 87 | 7 |
 | Who Am I? portraits | 19 | 9 | 10 | 1 |
@@ -14,19 +14,34 @@ Claude found no fault left; only the owner approves.
 After the corrections Claude knows of no wrong hand, reversed palm or cut finger. The drawing program also refuses a
 thumb on the wrong side, a wrist bent too far or palms pressed together in prayer.
 
-## For the owner to decide
-| Picture | Question |
+## The owner's decisions on the eight flagged pictures (2026-12-29)
+| Picture | Decision |
 | --- | --- |
-| T02 | before clothes: bushes cover him. Is this right for children? |
-| T03 | fig leaves drawn as modest green robes |
-| ADAM | plain brown clothing after Eden (Genesis 3:21, coats of skins) |
-| J01 | the ox, sheep and lamp are not in the text; only the manger is |
-| J02 | three wise men and Joseph are drawn; Matthew gives no number and names Mary |
-| J13 | far crowd: some small faces repeat |
-| T26 | far soldiers: some small faces repeat |
-| T31 | no water jars or prophets shown; is it clear enough? |
+| T02 | Keep Adam modestly concealed by the plants. |
+| T03 | Keep the modest fig-leaf clothing. |
+| ADAM | Keep the plain brown clothing. |
+| J01 | Keep the stable. Do not teach that the ox, sheep or lamp are in the birth account. |
+| J02 | Never present exactly three wise men as a Bible fact. |
+| T31 | The missing water jars and prophets of Baal are acceptable. |
+| J13, T26 | Small repeated faces far away are acceptable. |
 
-All Tagalog and Cebuano picture descriptions still need a native reader.
+## Bible facts and imagined details
+Every lesson picture, portrait and colouring sheet now has a **note** beside its description (`engine/descriptions.py`): what kind of
+picture it is (a Bible event, a story Jesus told, a picture for words, something still to come, or an example from today), its
+Bible reference, and what the artist imagined. All 163 references were found in the KJV files. Tagalog and Cebuano
+descriptions and notes are marked `native review pending`.
+
+These descriptions said more than the Bible does, and were corrected: T03, T04 (altars), T11 (Miriam is not named there),
+T18 (the two grape carriers are not named), T20 (the stones stood in Gilgal), T22, T31, T36, J01, J24 (no hill is named), J25,
+J35. Card links were corrected too: the ox card no longer belongs to the birth of Jesus, the stone altar card not to the
+tabernacle or to Cain and Abel, and the fishing boat card not to Paul's journey.
+
+**Found while checking; the approved pictures were not changed.** The notes say it openly until the owner decides:
+| Picture | The Bible says | The picture shows |
+| --- | --- | --- |
+| T26 | Goliath's helmet and coat of mail were of brass (1 Samuel 17:5) | grey armour |
+| J13 | "much grass in the place" (John 6:10) | dry ground |
+| T28 | God spoke with Solomon in a dream at Gibeon (1 Kings 3:5) | Solomon awake, kneeling in a palace |
 
 ## Checked
 - **Hands:** the close-up sheets `sheets/*-hands-*.jpg` show every hand.
