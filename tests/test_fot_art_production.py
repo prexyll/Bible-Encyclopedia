@@ -66,6 +66,9 @@ class Production(Patched):
             for name, p in asset['profiles'].items():
                 data = (ART / p['src']).read_bytes()
                 self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (p['bytes'], p['sha256']), key)
+                if p['src'].endswith('.svg'):  # a light layer
+                    self.assertIn(f"viewBox=\"0 0 {p['width']} {p['height']}\"", data.decode('utf-8')[:200], key)
+                    continue
                 with Image.open(ART / p['src']) as image:
                     self.assertEqual(image.size, (p['width'], p['height']), key)
                 if name == 'lesson' and asset.get('use') != 'coloring':  # a colouring sheet is printed, not part of a lesson
@@ -122,7 +125,8 @@ class Production(Patched):
 
 
 class OwnerApproval(Patched):
-    """The owner approved 203 pictures and 47 backgrounds on 2026-12-29, and then their use in the app on a review branch."""
+    """The owner approved 203 pictures and 47 backgrounds on 2026-12-29, then their use in the app on a review branch, and
+    last the final gallery: T26, J13 and T28 corrected, F11, R12 and the 15 light layers."""
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -131,8 +135,8 @@ class OwnerApproval(Patched):
         cls.ids = {r['Artwork ID'] for r in cls.rows}
 
     def test_the_approved_files_are_the_ones_the_owner_saw(self):
-        kinds = [k for k in self.ids if not k.startswith('BG-')]
-        self.assertEqual((len(kinds), len(self.ids) - len(kinds)), (203, 47))
+        count = lambda start: sum(k.startswith(start) for k in self.ids)
+        self.assertEqual((len(self.ids) - count('BG-') - count('OBJ-LIGHT-'), count('BG-'), count('OBJ-LIGHT-')), (205, 47, 15))
         for row in self.rows:
             self.assertEqual(hashlib.sha256((ART / row['File']).read_bytes()).hexdigest(), row['SHA-256'], row['File'])
 
@@ -148,8 +152,8 @@ class OwnerApproval(Patched):
         import produce
         for key, scene in self.approved['scenes'].items():
             if scene['lesson'] in produce.SHARED and key.endswith('-01'):  # reused only where it fits the lesson
-                self.assertEqual(scene['status'], 'draft' if scene['lesson'] in ('F11', 'R12') else 'approved', key)
-        self.assertEqual({k for k, a in self.approved['assets'].items() if a.get('use') == 'light' and a['status'] != 'draft'}, set())
+                self.assertEqual(scene['status'], 'approved', key)
+        self.assertEqual({a['status'] for a in self.approved['assets'].values() if a.get('use') == 'light'}, {'approved'})
 
     def test_a_changed_picture_is_not_approved(self):
         with children.memory_database(BEFORE_V53) as db:
@@ -165,13 +169,29 @@ class OwnerApproval(Patched):
         with self.assertRaises(SystemExit):
             approval.put(ART / self.rows[0]['File'], b'another picture')
 
-    def test_the_corrected_pictures_wait_for_the_owner(self):
+    def test_the_app_has_the_corrected_pictures_the_owner_approved(self):
         sys.path.insert(0, str(WORK / 'engine'))
         import corrections
-        for name in set(corrections.REPLACES) - set(corrections.accepted()):  # accepted ones have new hashes in approvals.csv
+        self.assertEqual(corrections.accepted(), ['T26', 'J13', 'T28'])
+        for name in corrections.REPLACES:
             for group in corrections.files(name).values():
-                for file in group:  # test_the_approved_files_are_the_ones_the_owner_saw proves that the app has the approved one
-                    self.assertNotEqual((corrections.OUT / Path(file).name).read_bytes(), (ART / file).read_bytes(), file)
+                for file in group:
+                    self.assertEqual((corrections.OUT / Path(file).name).read_bytes(), (ART / file).read_bytes(), file)
+        say = lambda key: self.approved['scenes'][key]
+        self.assertIn('1 Samuel 17:5-6', say('SCN-T26-LE-01')['note']['en'])
+        self.assertIn('much grass', say('SCN-J13-LE-01')['note']['en'])
+        self.assertIn('sleeps at Gibeon', say('SCN-T28-LE-01')['alt']['en'])
+
+    def test_every_approved_light_can_be_used_with_its_places(self):
+        assets, used = self.approved['assets'], set()
+        for place, asset in assets.items():
+            for light in asset.get('lights', ()):
+                scene = dict(lesson='F01', age='LE', status='approved', size=[960, 640], alt=dict.fromkeys(fot_art.LANGUAGES, 'x'),
+                             layers=[dict(asset=a, x=0, y=0) for a in (place, light)])
+                shown = fot_art.pictures({'assets': assets, 'scenes': {'SCN-F01-LE-09': scene}})['SCN-F01-LE-09']
+                self.assertEqual([x[1:] for x in shown['layers']], [[0, 0, 960, 640, 0]] * 2, (place, light))  # they cover each other exactly
+                used.add(light)
+        self.assertEqual(used, {k for k, a in assets.items() if a.get('use') == 'light'})
 
     def test_descriptions_keep_bible_facts_and_imagined_details_apart(self):
         pictures = {**{k: s for k, s in self.approved['scenes'].items() if s != self.before['scenes'].get(k) and 'review' in s},

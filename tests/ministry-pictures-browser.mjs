@@ -48,6 +48,31 @@ try {
   }
   assert.equal(buttons.size, 33); assert.deepEqual([...buttons].sort(), course.coloring);
   console.log('PASS lessons:', shown, 'pictures in lessons of all ages; coloring button on', buttons.size);
+
+  // The pictures approved last (2026-12-29) are the ones shown: in the lesson, and in "Show to the class".
+  for (const [id, say] of [['T26', /brass armour/], ['J13', /five loaves/], ['T28', /sleeps at Gibeon/], ['F11', /wind moves the leaves/], ['R12', /asks for help/]]) {
+    await go(page, `#/teach/children/RT/${id}`);
+    await page.waitForFunction(h => document.querySelector(`#view [data-tools] a[href="${h}"]`), `#/teach/children/RT/games/${id}`);
+    const seen = box => page.locator(`${box} svg`).first().evaluate(s => [s.getAttribute('aria-label'), s.querySelector('image').getAttribute('href')]);
+    const right = ([alt, file]) => { assert.match(alt, say, id); assert.ok(file.includes(`SCN-${id}-ART.webp`), file); };
+    right(await seen('#view')); await page.locator('#view svg[data-picture]').first().scrollIntoViewIfNeeded(); await shot(page, 'last-' + id);
+    await page.setViewportSize({width: 1366, height: 768}); await page.locator('#view [data-tool="slides"]').click();
+    await page.locator('#ministry-slides [data-show]').selectOption('picture'); await page.locator('#ministry-slides svg').waitFor(); await page.waitForLoadState('networkidle');
+    right(await seen('#ministry-slides')); await shot(page, 'last-slide-' + id);
+    await page.locator('#ministry-slides [data-show]').selectOption('text'); await page.keyboard.press('Escape'); await page.setViewportSize({width: 390, height: 844});
+  }
+  // Every light layer is drawn over each place it was made for, and changes how the place looks.
+  const places = fs.readFileSync(path.join(root, 'docs/children-youth-ministry/graphics-production/backgrounds.csv'), 'utf8').split(/\r?\n/).map(l => [l.split(',')[0], l.match(/OBJ-LIGHT-[A-Z-]+/g) || [...l.split(',').at(-1).matchAll(/\b(MORNING|SUNSET|NIGHT|RAIN|LAMPLIGHT-[A-Z-]+)\b/g)].map(m => 'OBJ-LIGHT-' + m[1])]).filter(x => x[0].startsWith('BG-'));
+  const lit = await page.evaluate(async list => {
+    const load = async f => { const i = new Image(); i.src = `ministry/art/backgrounds/library/${f}`; await i.decode(); return i; }, out = [], kept = {};
+    const look = (...images) => { const c = document.createElement('canvas'); c.width = 96; c.height = 64; const x = c.getContext('2d'); images.forEach(i => x.drawImage(i, 0, 0, 96, 64)); return x.getImageData(0, 0, 96, 64).data; };
+    const sum = f => { let n = 0; for (let i = 0; i < 96 * 64 * 4; i++) if (i % 4 < 3) n += f(i); return n / (96 * 64 * 3); };
+    for (const [place, lights] of list) { const day = await load(place + '.webp'); for (const l of lights) { const a = look(day), b = look(day, kept[l] ||= await load(l + '.svg')); out.push([place, l, sum(i => Math.abs(b[i] - a[i])), sum(i => b[i] - a[i])]); } }
+    return out;
+  }, places);
+  assert.equal(new Set(lit.map(x => x[1])).size, 15);
+  assert.deepEqual(lit.filter(([, l, change, brighter]) => change < 3 || (/NIGHT|RAIN|LAMPLIGHT/.test(l) && brighter > -8)), []);  // sunset warms the colours, the others darken
+  console.log('PASS last approved pictures; light layers:', lit.length, 'views, smallest change', Math.min(...lit.map(x => x[2])).toFixed(1));
   await page.close();
 
   // The projector, a phone on its side, a phone and a computer; and the five themes.

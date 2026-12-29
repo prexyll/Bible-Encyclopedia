@@ -42,7 +42,8 @@ def put(path, data):
 def patch(assets, scenes):
     """Approve the listed assets, and the scenes made only of them."""
     ok = approved()
-    out = ['-- The owner\'s approval of 2026-12-29: 203 pictures and 47 backgrounds. Made by graphics-production/engine/produce.py from approvals.csv.',
+    places, light = (sum(k.startswith(p) for k in ok) for p in ('BG-', 'OBJ-LIGHT-'))
+    out = [f'-- The owner\'s approval of 2026-12-29: {len(ok) - places - light} pictures, {places} backgrounds and {light} light layers. Made by graphics-production/engine/produce.py from approvals.csv.',
            '-- Part of schema step v53, after fot_art_production.sql (the owner allowed the integration on a review branch, 2026-12-29).',
            '-- A record is approved only while its files are the approved ones. Tagalog and Cebuano descriptions still wait for a native reader (review).']
     for key, asset in assets.items():

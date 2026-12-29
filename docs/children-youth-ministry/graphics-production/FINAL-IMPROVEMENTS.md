@@ -3,14 +3,14 @@
 2026-12-29, branch `claude/ministry-artwork-integration`, version 249 of the app, schema v53. **For review only. Not merged, not
 published.**
 
-## Waits for the owner
+## Waited for the owner; all approved on 2026-12-29 (v251)
 | What | Look at |
 | --- | --- |
 | T26, J13, T28 corrected (and the coloring sheets of T26 and J13) | `corrections/before-after.jpg` |
 | F11 and R12, new pictures | `sheets/f11-r12-for-approval.jpg` |
 | Five light layers | `sheets/lights-for-approval.jpg` |
 
-The app still shows the earlier approved T26, J13 and T28. It does not show F11, R12 or the light layers.
+The app shows the corrected T26, J13 and T28, and F11 and R12. The light layers are approved, but no lesson picture uses them yet.
 
 ## F11 and R12
 - **F11, The Holy Ghost Lives in Believers.** A mother with an open Bible and two children; the wind moves the leaves and the washing.

@@ -1,4 +1,4 @@
-"""Three pictures corrected to the Bible text (owner, 2026-12-29). They wait for the owner's approval.
+"""Three pictures corrected to the Bible text (owner, 2026-12-29). The owner approved them on the same day.
 
 Drawn into ../corrections/, never over the approved files: the app's folder keeps the pictures the owner approved until the
 owner approves these.

@@ -57,7 +57,7 @@ def lights():
         if old.stem[10:] not in places.LIGHTS:
             old.unlink()
     for kind in places.LIGHTS:
-        light_file(kind).write_text(places.light(kind), encoding='utf-8')
+        approval.put(light_file(kind), places.light(kind).encode('utf-8'))
 
 
 def listing():

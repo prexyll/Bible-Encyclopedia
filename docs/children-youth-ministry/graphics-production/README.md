@@ -1,9 +1,9 @@
 # Graphics production: batches 11 to 15
 
-Status (2026-12-29): **the 203 pictures and 47 backgrounds are approved by the owner. Not in the app, merged or published.**
+Status (2026-12-29): **205 pictures, 47 backgrounds and 15 light layers are approved by the owner. In the app on the review branch only; not merged or published.**
 
 `approvals.csv` ties the approval to the exact files; `engine/approval.py` stops the drawing program when an approved file
-would change. Still drafts: the 5 kinds of light and the new pictures for F11 and R12.
+would change. Nothing waits for approval.
 `sheets/all-faces-and-hair.jpg` shows the approved faces and hair.
 
 | Batch | Contents | Contact sheet |
@@ -22,7 +22,7 @@ would change. Still drafts: the 5 kinds of light and the new pictures for F11 an
 - **[FINAL-INVENTORY.md](FINAL-INVENTORY.md): what exists, what is approved, sizes and tests. [INTEGRATION-HANDOVER.md](INTEGRATION-HANDOVER.md): joining with the curriculum branch.**
 - [FINAL-IMPROVEMENTS.md](FINAL-IMPROVEMENTS.md): F11, R12, the light layers, pictures in "Show to the class", and the sizes.
 - [INTEGRATION-PLAN.md](INTEGRATION-PLAN.md): the plan the owner approved for it.
-- `corrections/`: T26, J13 and T28 drawn again; they wait for the owner (`engine/corrections.py`).
+- `corrections/`: T26, J13 and T28 drawn again; approved and in use (`engine/corrections.py`).
 - [CHECKLIST.md](CHECKLIST.md) (and `checklist.csv`): every lesson, activity and picture with its status and size.
 - [HANDS.md](HANDS.md): hands, necks and praying. Read it before drawing a person.
 - `sheets/*-hands-*.jpg`: every hand, close up. `hand-samples/`: the samples the owner looked at.

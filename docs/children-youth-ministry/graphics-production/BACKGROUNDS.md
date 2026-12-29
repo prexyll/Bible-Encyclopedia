@@ -1,6 +1,6 @@
 # Background library
 
-2026-12-29. **The 47 places are approved by the owner; the 5 kinds of light are still drafts. Not in the app.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
+2026-12-29. **The 47 places and the 5 kinds of light are approved by the owner. No lesson picture uses them yet, so they are in no download.** List: `backgrounds.csv`. Sheets: `sheets/backgrounds-1.jpg`, `backgrounds-2.jpg`
 (all places) and `lights-for-approval.jpg`, `lamplight-for-approval.jpg` (light layers). Drawn by `engine/places.py`, exported by `engine/backgrounds.py`.
 
 | | Before | New library |

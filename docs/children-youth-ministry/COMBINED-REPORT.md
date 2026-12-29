@@ -1,4 +1,4 @@
-# The combined ministry version, v250 (2026-12-29)
+# The combined ministry version, v251 (2026-12-29)
 
 Branch `claude/ministry-final-integration`, **for testing only**. Not merged, not published; the public site is v245.
 
@@ -7,13 +7,29 @@ Branch `claude/ministry-final-integration`, **for testing only**. Not merged, no
 | Curriculum | `claude/ministry-safeguarding-review`, `31f42e59` |
 | Pictures | `claude/ministry-artwork-integration`, `968e1c51` |
 | Joined | `f76fe2c8`, by the agreed procedure ([INTEGRATION-PROCEDURE.md](INTEGRATION-PROCEDURE.md)), without a conflict left |
-| Tested | `7f22f36e`; after it only documents changed |
+| First version, v250 | `7f22f36e`, accepted by the owner on 2026-12-29 |
+| This version, v251 | The tests are running; results follow |
 
-## Nothing was lost
+## New in v251: the last approved pictures
+The owner approved the final gallery of 14 images on 2026-12-29, as they are. No artwork waits any more.
+
+| What | In the app |
+| --- | --- |
+| Corrected T26, J13 and T28 | In the lessons and class slides of all ages |
+| Corrected coloring sheets T26 and J13 | Printed on one A4 page each |
+| New F11 and R12 | F11 for all ages, R12 for youth |
+| Morning, sunset, night, rain, and lamplight in 11 rooms | Approved and ready for use. **No lesson picture uses them yet**, so nobody sees or downloads them |
+
+- Approval list: 439 rows with the SHA-256 of each file. The old T26, J13 and T28 are refused now.
+- 208 pictures in the downloads (205 and the earlier F08, F10, F12). A trial package with all English lessons took exactly these 208.
+- Games use portraits and picture cards, not lesson pictures, so this change does not touch them.
+- Lessons, quizzes and translations did not change. All are still drafts.
+
+## Nothing was lost (v250)
 - 125 subjects, 335 lessons, 1,005 lesson files, 4,404 quiz questions. Lessons, Bible text, safeguarding reports, offline packs and
   release tool are the same, byte for byte, as on the curriculum branch.
 - Every picture, background and approval record is the same, byte for byte, as on the pictures branch. 420 approval rows.
-- 206 pictures in the downloads (203 and the earlier F08, F10, F12). Each has exactly the bytes that were approved.
+- 206 pictures in the downloads then (203 and the earlier F08, F10, F12). Each has exactly the bytes that were approved.
 - The eight shared files hold the work of both sessions.
 
 ## One fault found and repaired
@@ -48,21 +64,15 @@ All on `7f22f36e`, the corrected version.
 | English lessons, all ages | 2.05 MB | 6.05 MB |
 | Tagalog lessons, all ages | 2.16 MB | 7.05 MB |
 | Cebuano lessons, all ages | 2.21 MB | 7.20 MB |
-| Pictures, once for all languages | 7.20 MB | 7.30 MB |
-| Coloring sheets, once for all languages | 1.79 MB | 1.88 MB |
-| **Everything, English** | **10.98 MB** | **15.02 MB** |
-| **Everything, three languages** | **15.23 MB** | **28.89 MB** |
+| Pictures, once for all languages | 7.33 MB | 7.44 MB |
+| Coloring sheets, once for all languages | 1.84 MB | 1.93 MB |
+| **Everything, English** | **11.17 MB** | **15.21 MB** |
+| **Everything, three languages** | **15.42 MB** | **29.08 MB** |
 
 Downloads are measured with gzip; the real server was not measured. No picture is stored twice. Someone who downloads the ZIP of the
 branch gets the drafts and source drawings too (about 190 MB); that is not what users of the app receive.
 
-## Waiting for the owner. All of it is inactive
-| What | Where to look (`graphics-production/`) |
-| --- | --- |
-| Corrected T26, J13, T28, and the coloring sheets of T26 and J13. The app shows the approved ones | `corrections/before-after.jpg` |
-| F11 and R12 | `sheets/f11-r12-for-approval.jpg` |
-| Morning, sunset, night, rain, lamplight | `sheets/lights-for-approval.jpg`, `sheets/lamplight-for-approval.jpg` |
-
+## Waiting for the owner
 - **All 335 lessons and all activities are drafts** in three languages. `APPROVED` is empty, so the public package holds nothing of the ministry.
 - **Tagalog and Cebuano:** the owner's review in batches of 12, not started. Picture descriptions are in English until then.
 - **Safeguarding:** a person responsible for child protection has not yet read the Real Life lessons and the safeguarding reports.

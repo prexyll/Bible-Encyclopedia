@@ -158,8 +158,11 @@ def coloring():
 
 def profile(file):
     data = (ART / file).read_bytes()
-    with Image.open(ART / file) as im:
-        w, h = im.size
+    if file.endswith('.svg'):
+        w, h = 960, 640  # a light layer has the size of a scene
+    else:
+        with Image.open(ART / file) as im:
+            w, h = im.size
     return dict(src=file, width=w, height=h, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
 
 
@@ -183,7 +186,8 @@ def registry():
     for n, p in places.PLACES.items():  # the background library: one file for the lesson page and the projector
         assets[f'BG-{n}'] = asset('background', f'backgrounds/library/BG-{n}', [960, 640], False, about=p['title'], group=p['group'], lights=[f'OBJ-LIGHT-{k}' for k in places.lights_of(n)], **(dict(note=said.thing(said.PLACES[n]), review=said.REVIEW) if n in said.PLACES else {}))
     for k, about in places.LIGHTS.items():
-        assets[f'OBJ-LIGHT-{k}'] = dict(kind='object', status='draft', file=f'backgrounds/library/OBJ-LIGHT-{k}.svg', size=[960, 640], anchor=[0, 0], points={}, profiles={}, about=about, use='light')
+        assets[f'OBJ-LIGHT-{k}'] = dict(kind='object', status='draft', file=f'backgrounds/library/OBJ-LIGHT-{k}.svg', size=[960, 640], anchor=[0, 0], points={},
+                                         profiles={'lesson': profile(f'backgrounds/library/OBJ-LIGHT-{k}.svg')}, lighting='neutral', expression='none', attachments={}, about=about, use='light')
     uses = [(n, *lesson_of(n)) for n in SCENES] + [(source, lesson, '01') for lesson, source in SHARED.items()]
     for n, lesson, number in uses:
         for age in (('RT',) if lesson[0] == 'R' else AGES):
@@ -238,7 +242,7 @@ def lists(assets, scenes):
     for n, p in places.PLACES.items():
         rows.append([f'BG-{n}', p['use'], 'Background library', p['title'], 'new', status(f'BG-{n}'), kb(f'BG-{n}'), 'same file', 'engine: scenery, places', todo(f'BG-{n}', 'not used by a lesson yet')])
     for k, about in places.LIGHTS.items():
-        rows.append([f'OBJ-LIGHT-{k}', '', 'Light layer over a background', about, 'new', 'draft', '<1.5', 'same file', 'gradients only', 'owner review'])
+        rows.append([f'OBJ-LIGHT-{k}', '', 'Light layer over a background', about, 'new', status(f'OBJ-LIGHT-{k}'), '<1.5', 'same file', 'gradients only', todo(f'OBJ-LIGHT-{k}', 'not used by a lesson yet')])
     need = {'ACT-003': '19 portraits (CHR-…)', 'ACT-018': 'lesson pictures in Bible order (SCN-…-ART); no new drawing', 'ACT-024': 'cards OBJ-CARD-LAMB, SCROLL, MANGER, DONKEY, COINS, EMPTY-TOMB',
             'ACT-027': 'picture cards for ages 3–6 (OBJ-CARD-…)', 'ACT-028': 'picture cards, two of each (OBJ-CARD-…)', 'ACT-001': 'picture cards for picture questions, ages 3–6', 'ACT-039': 'projection copies of portraits and cards',
             'ACT-045': 'lesson pictures and cards as teaching cards', 'ACT-037': 'F07, F08 and F15 lesson pictures', 'ACT-019': 'none: the app\'s own map', 'ACT-020': 'none: the app\'s own map', 'ACT-021': 'none: a family tree is text and lines',
@@ -253,7 +257,7 @@ def lists(assets, scenes):
     text = ['# Graphics production checklist', '', 'Made by `engine/produce.py`; do not edit by hand. The same table is in `checklist.csv`.', '',
             f"- **{len(SCENES)}** new lesson pictures; one picture serves all ages and the three languages.", f'- **{len(portraits.PORTRAITS)}** Who Am I? portraits, **{len(cards.CARDS)}** picture cards, **{len(COLORING)}** colouring sheets, **{len(places.PLACES)}** backgrounds with **{len(places.LIGHTS)}** light layers.',
             f'- **{len(scenes)}** scene records. New files: {total / 1e6:.1f} MB in all.',
-            f'- **{len(ok)}** pictures and backgrounds are approved by the owner (`approvals.csv`). They are in the app on the review branch only.',
+            f'- **{len(ok)}** pictures, backgrounds and light layers are approved by the owner (`approvals.csv`). They are in the app on the review branch only.',
             '- F08, F10 and F12 are unchanged. J09 has the approved v5 woman.', '', '| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head)]
     text += ['| ' + ' | '.join(str(v).replace('|', '/') for v in r) + ' |' for r in rows]
     (HERE / 'CHECKLIST.md').write_text('\n'.join(text) + '\n', encoding='utf-8')

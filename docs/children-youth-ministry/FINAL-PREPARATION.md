@@ -51,6 +51,6 @@ On commit `d8b3a6b1`; after it only these guides changed. The joined files were 
 - A person responsible for child protection reads the Real Life lessons and the safeguarding reports.
 - The owner decides about emergency numbers and reporting rules for the church's country.
 - Tagalog and Cebuano: the owner's review in batches of 12. No translation is approved.
-- Pictures waiting for the owner: corrected T26, J13, T28; new F11, R12; the light layers. The artwork session handles them.
+- Pictures: nothing waits. The owner approved T26, J13, T28, F11, R12 and the light layers on 2026-12-29 (v251; with them 208 pictures go in).
 - Real devices, a real projector and a printer were not tried. Safari and Firefox were not tried.
 - The GitHub repository is public, so the drafts can be read there.
