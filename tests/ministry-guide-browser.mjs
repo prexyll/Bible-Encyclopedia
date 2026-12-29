@@ -92,4 +92,20 @@ try {
   for (const kind of kinds) { await p.locator(`#view [data-game="${kind}"]`).click(); const s = +await p.locator('[name=seconds]').inputValue(); await p.keyboard.press('h'); const text = await p.locator('.gs-panel').textContent(); assert.equal(/No time limit/.test(text), s === 0, kind); if (s) assert.ok(text.includes(s === 60 ? '1 minute' : '2 minutes'), kind); await p.keyboard.press('Escape'); await leave(p); }
   await p.close(); assert.deepEqual(errors, []);
   console.log('PASS the clock waits while the instructions are read');
+
+  // The header holds all its buttons with four teams and the clock, at every width (v256: the new button pushed the last one out at 1024).
+  const wide = [];
+  await Promise.all(['en', 'tl', 'ceb'].map(async lang => {
+    const p = await open(lang);
+    for (const kind of await games(p, 'RT')) {
+      await p.locator(`#view [data-game="${kind}"]`).click(); await start(p, {teams: 4, seconds: 300});
+      for (const w of [320, 360, 480, 600, 601, 641, 768, 900, 961, 1024, 1101, 1251, 1366]) {
+        await p.setViewportSize({width: w, height: 768});
+        const over = await p.evaluate(() => Math.max(...[...document.querySelectorAll('.gs-top button')].map(b => b.getBoundingClientRect().right - innerWidth))); if (over > 0) wide.push(`${lang} ${kind} ${w}: ${Math.round(over)} px`);
+      }
+      await p.setViewportSize({width: 1280, height: 720}); await leave(p);
+    }
+    await p.close();
+  }));
+  assert.deepEqual(wide, []); console.log('PASS the header holds its buttons at every width');
 } finally { await browser.close(); }

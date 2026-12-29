@@ -100,7 +100,7 @@ FOTChildren.add("guide.en", {
   "teaching": [ "Cut along the lines. The leader keeps the cards.", "Choose the cards for today. Read the verse card first.", "Read a question card aloud and let the class answer. The small words are the answer or a note for the leader.", "There is no score. Stop while the class still enjoys it."],
   "secret": [ "Each number is a letter: {key}.", "Write the letter under or beside its number. A and E are written already.", "Example: 7 · 15 · 4 is G · O · D.", "When you finish, find the verse in your Bible and check it."],
   "secretLE": "Ages 3–6: a grown-up reads the verse aloud. The child says it, and finds the letters A and E.",
-  "apply": "Choose one thing to do this week. Tick the box when you have done it.",
+  "apply": "Pick one thing and do it this week. Tick the box when you have done it.",
   "cards": { "charades": "Show the card to one learner only. That learner acts with no words, for about 1 minute. The others guess.", "drawing": "Show the card to one learner only. That learner draws with no words or letters, for about 1 minute. The others guess. You need paper and pencils.", "treasure": "Before class, put a safe object or picture for the clue where children can see it. Read the verse. The children find it.", "gospel": "Practise in pairs, about 2 minutes each. Use a Bible. Nobody is graded.", "peer": "Work in pairs, about 2 minutes each. One teaches and one listens. Then change places."},
   "find": "The words go across or down. Circle each one.",
   "fill": "Write the missing word on each line. Look in your Bible if you need help.",
