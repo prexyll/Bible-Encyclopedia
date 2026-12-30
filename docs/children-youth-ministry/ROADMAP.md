@@ -29,6 +29,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 12 | Crossword on Easy has one puzzle, so teams solve it together. The instructions say so; a second puzzle would let two teams play |
 | 13 | The ministry home and the lists of lessons carry no draft note. Every lesson, the activities and the teacher resources do. The same in v255 |
 | 14 | Codex's 83 corrections are missing. Nothing here replaces them |
+| 14b | **Coloring sheets in Tagalog and Cebuano:** the print button and the download card show only in English (the same in v257), because their three texts in `ministry/view.js` have no translation. The sheets themselves have no words |
 | 15 | Coloring sheets: done in v258 for every lesson except R02 Purity (no artwork, by the owner's decision). The full J01 and J13 sheets have many tiny parts for ages 3–6; the owner leaves them unchanged for now, because each lesson also prints a simpler sheet |
 
 ## Technical
@@ -40,8 +41,12 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 19 | At the next release add v258 (its commit on `main`) to `RELEASED` in `tests/update-browser.mjs` |
 | 20 | The Bible Timeline audit is a separate session. Its corrections, if the owner approves them, are v259 and start from the published v258 |
 
-## v258: what was checked before publishing
-- Full regression 82 of 82, low-end and slow internet 2 of 2, stress 2 of 2. Artwork, sizes and the two older faults that were fixed:
+## v258 as published: what was checked on the public site
+- App files: `63e51518`. The site served v258 57 seconds after the push. All 2,444 app files are the same, byte for byte, as in that commit.
+- A browser with the public v257 updated by itself in 5.2 seconds. Language, theme, taught lessons, a typed note, the schedule, church details, a media
+  file and the saved downloads were kept. The pictures and coloring sheets updated by themselves, also after the browser was closed halfway.
+- Without internet after a restart: new pictures, and coloring sheets on A4 (one page each).
+- Before publishing: full regression 82 of 82, low-end and slow internet 2 of 2, stress 2 of 2. Artwork, sizes and the two older faults that were fixed:
   [artwork-expansion/README.md](artwork-expansion/README.md).
 
 ## v256 as published: what was checked on the public site
