@@ -2,8 +2,9 @@
 
 Six improvements the owner asked for: one Back on each page, a balanced Study page, popups of about 80% on phones, the lesson
 “The Seven Feasts of Israel — Jesus Christ Revealed”, prophets and kings on the Timeline, and an icon for each kind of entry.
-**Waiting for owner approval; not merged, not published.** Report and pictures: docs/study-navigation/REVIEW.md. Made from v255.
-When v256 is published, its changes are joined here and everything is tested again.
+**Joined with the published v256 (2026-12-30).** Added since: four Timeline switches, one Back in the ministry, the Seven Feasts and the Timeline people in
+Tagalog and Cebuano (drafts, waiting for a native reader), and how sure each date is. **Waiting for the owner's approval of the combined version; not merged,
+not published.** Report and pictures: docs/study-navigation/REVIEW.md. Dates: docs/study-navigation/DATES.md.
 
 # Combined review branch `claude/ministry-final-integration` (v251, 2026-12-29)
 
