@@ -58,7 +58,7 @@ const atCross = (y, basis = 33) => y + crossYear() - basis;
 // Only years up to `basis` move: what was written as later than the Cross, such as AD 34, does not hang on it.
 const crossWords = (text, basis) => {
   const other = text.match(/^AD (33|30) \(others say AD (?:30|33)\)$/);
-  if (other) return `AD ${crossYear()} (others say AD ${crossYear() === 33 ? 30 : 33})`;
+  if (other) return crossYear() === 33 ? 'AD 33 (others say AD 30)' : `AD ${crossYear()} (main date AD 33)`;
   const move = y => +y >= 24 && +y <= basis ? atCross(+y, basis) : y;
   return text.replace(/AD (\d+)( to (\d+))?/g, (all, a, to, b) => `AD ${move(a)}${to ? ' to ' + move(b) : ''}`);
 };

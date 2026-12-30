@@ -221,6 +221,10 @@
    ""
   ],
   [
+   "crossYear() === 33 ? 'AD 33 (others say AD 30)' : `AD ${crossYear()} (main date AD 33",
+   "`AD ${crossYear()} (others say AD ${crossYear() === 33 ? 30 : 33}"
+  ],
+  [
    "timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], ",
    ""
   ],

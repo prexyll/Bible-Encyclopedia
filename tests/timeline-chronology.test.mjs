@@ -29,6 +29,15 @@ test('the choice of AD 30 moves the Cross, the Gospels, the church bar and the e
     assert.equal(arc(D, 'cross').b, y); assert.equal(arc(D, 'weeks').b, 33, 'the seventy weeks are counted to AD 33');
   }
 });
+// Owner, 2026-12-30: AD 33 is the default and authoritative year of the Cross; AD 30 is for comparison only.
+test('AD 33 is the default, and every prophecy fulfilled in Christ ends on it', () => {
+  const D = load(''); assert.match(read('js/core.js'), /const crossYear = \(\) => store\.get\('be-cross', 33\);/); assert.equal(D.evYear(D.HISTORY.find(e => e.id === 'cross')), 33);
+  const birth = '4 BC', want = {seed: [birth, 'AD 33', 'AD 33'], abraham: ['AD 33'], passover: Array(4).fill('AD 33'), brazen: ['AD 33'], sceptre: Array(3).fill(birth), virgin: Array(3).fill(birth), donkey: Array(4).fill('AD 33'), cross: Array(5).fill('AD 33'), servant: ['AD 29', ...Array(4).fill('AD 33')], resurrection: Array(4).fill('AD 33'), feasts: Array(4).fill('AD 33'), weeks: ['AD 33', 'AD 33'], pentecost: ['AD 33', 'AD 33']};
+  const christ = a => ['birth', 'baptism', 'cross', 'pentecost'].includes(a.e) && D.linkKind(a) === 'fulfil', got = {};
+  for (const q of D.PROPHECIES) { const l = q.steps.flatMap(s => s.at.filter(christ).map(a => D.endName(D.linkYear(a, q)))); if (l.length) got[q.id] = l; }
+  assert.deepEqual(got, want);
+  for (const q of D.PROPHECIES) for (const s of q.steps) assert.doesNotMatch(JSON.stringify(s), /AD 30\b/, q.id);
+});
 test('no prophecy line runs backwards, and each one ends where its own last step stands', () => {
   for (const q of A.PROPHECIES) { const { a, b, c } = A.pEnds(q); assert.ok(b >= a, q.id); assert.ok(c == null || c > b, q.id); }
   const at = x => A.endName(x);

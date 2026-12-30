@@ -27,7 +27,7 @@ try {
     const app = await open(cross), {page, view} = app, chosen = `AD ${cross}`, say = m => `${m} (Cross AD ${cross})`;
     assert.match(await view('story', '.sv, a'), new RegExp(`${chosen} to AD 95 ?The church begins`), say('Part 14 starts with the chosen year'));
     const maps = await mapYears(app);
-    for (const t of ['The Cross and the empty tomb', 'Jesus goes up to heaven', 'Pentecost']) assert.equal(maps[t], `${chosen} (others say AD ${other})`, say(t));
+    for (const t of ['The Cross and the empty tomb', 'Jesus goes up to heaven', 'Pentecost']) assert.equal(maps[t], chosen === 'AD 33' ? 'AD 33 (others say AD 30)' : 'AD 30 (main date AD 33)', say(t));
     // One dating for the whole life of Jesus: entries written with AD 33 and with AD 30 agree.
     assert.equal(maps['Lazarus is raised'], `about ${chosen}`, say('Lazarus'));
     assert.equal(maps['Bartimaeus and Zacchaeus at Jericho'], `about ${chosen}`, say('Jericho'));

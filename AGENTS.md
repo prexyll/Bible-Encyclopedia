@@ -47,6 +47,8 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
   - Revelation 12: Christ's birth and ascension are past; the flight of
     the woman (Israel) is in the Tribulation.
   - Daniel's Seventy Weeks stay as approved.
+  - AD 33 is the default and authoritative year of the Cross (owner, 2026-12-30). By default every Messianic fulfilment tied to the
+    Cross stands at AD 33. AD 30 is a choice for comparison only and is never called the main date (tests/timeline-chronology.test.mjs).
   - "Today" follows the calendar (NOW in js/core.js). Never write the
     current year into the chart. Everything tied to the Cross follows
     the AD 33 / AD 30 switch: use atCross, storyYear, prophecyYear.

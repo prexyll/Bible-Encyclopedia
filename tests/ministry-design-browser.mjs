@@ -5,13 +5,16 @@
 // Run:  node tests/ministry-design-browser.mjs [words of a part]
 import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
-import {HOME, SIZES, THEMES, look, open, scores, turn} from './ministry-play.mjs';
+import {HOME, SIZES, THEMES, cards, look, open, scores, seeded, turn} from './ministry-play.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
+// The same questions in the same order in every run, so a failure always comes back. SEED=7 tries another order.
+const SEED = Number(process.env.SEED || 259); console.log(`SEED=${SEED}`);
 const page = async ({size = [1280, 720], theme = 'classic', lang = 'EN', ...rest} = {}) => {
   const context = await browser.newContext({viewport: {width: size[0], height: size[1]}, ...rest}), p = await context.newPage();
   p.setDefaultTimeout(15000);
   p.on('pageerror', e => errors.push(e.message));
+  await p.addInitScript(seeded, SEED);
   await p.addInitScript(t => { if (location.protocol !== 'about:' && !localStorage.getItem('be-theme')) localStorage.setItem('be-theme', t); }, theme);
   p.at = async hash => { await p.goto('about:blank'); await p.goto(app + hash); await p.waitForSelector('.mh h1'); await p.evaluate(() => document.fonts.ready); };
   await p.goto(app); if (lang !== 'EN') await p.locator('#langs button', {hasText: lang}).click();
@@ -138,13 +141,18 @@ parts['points, turns, pause and results'] = async () => {
 };
 
 parts['full screen, keyboard, sound, verse and leaving'] = async () => {
-  const p = await page(); await open(p, 'BA', 'trivia'); await p.waitForTimeout(500);
+  const p = await page(); await open(p, 'BA', 'trivia', {}, 'F02'); await p.waitForTimeout(500);
   await p.click('[data-act=full]'); await p.waitForFunction(() => document.fullscreenElement?.id === 'game-stage'); await p.keyboard.press('f'); await p.waitForFunction(() => !document.fullscreenElement);
   assert.equal(await p.getAttribute('[data-act=sound]', 'aria-pressed'), 'false', 'quiet until it is turned on'); await p.keyboard.press('m'); assert.equal(await p.getAttribute('[data-act=sound]', 'aria-pressed'), 'true');
-  // The questions come in any order, and 7 of the 526 name no verse under the answer: go on to one that does.
-  await p.keyboard.press('a'); await p.waitForSelector('.gs-why'); for (let i = 0; i < 8 && !await p.locator('.gs-why a.ref').count(); i++) { await p.click('[data-act=next]'); await p.waitForSelector('[data-pick]:not(:disabled)'); await p.keyboard.press('a'); await p.waitForSelector('.gs-why'); }
+  // The round holds questions with and without a verse under the answer (tests/ministry-quiz-links.test.mjs lists them). Each card shows
+  // exactly the verses its question names; the first one that names a verse is used below. The order is the same in every run (SEED).
+  const made = await cards(p), names = made.map(c => (c.why.match(/data-ref=/g) || []).length), at = names.findIndex(Boolean);
+  assert.ok(names.includes(0) && at >= 0, `this round has both kinds: ${names}`);
+  const answer = async i => { await p.waitForSelector('[data-pick]:not(:disabled)'); await p.keyboard.press('a'); await p.waitForSelector('.gs-why'); assert.equal(await p.locator('.gs-why a.ref').count(), names[i], made[i].ask); assert.ok((await p.textContent('.gs-why p')).trim(), 'it always says why'); };
+  for (let i = 0; i <= at; i++) { if (i) await p.click('[data-act=next]'); await answer(i); }
   await p.locator('.gs-why a.ref').first().click(); await p.waitForSelector('.gs-verse'); assert.ok((await p.textContent('.gs-verse')).length > 20); await p.keyboard.press('Escape'); assert.equal(await p.locator('.gs-tile.right').count(), 1, 'the game is still there');
   await p.keyboard.press('Escape'); assert.match(await p.textContent('.gs-panel'), /Leave this game/); await p.keyboard.press('Escape'); assert.equal(await p.locator('.gs-panel').count(), 0);
+  for (let i = at + 1; i < made.length; i++) { await p.click('[data-act=next]'); await answer(i); }
   await p.goBack(); await p.waitForFunction(() => !document.querySelector('#game-stage')); await p.context().close();
 };
 

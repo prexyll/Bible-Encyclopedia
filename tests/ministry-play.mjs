@@ -31,6 +31,9 @@ export const look = game => {
 // The cards of a round, as the builders made them: the test knows the answers from here, never from the screen.
 export const record = () => { if (globalThis.__kept) return; globalThis.__kept = true; const all = FOTGames.builders(); for (const k of Object.keys(all)) { const make = all[k]; all[k] = async c => { const cards = await make(c); (globalThis.__made ||= []).push({ kind: k, cards, c }); return cards; }; } };
 
+// Makes chance the same in every run (mulberry32): for addInitScript, before the page's own scripts.
+export const seeded = seed => { let a = seed >>> 0; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
 export const start = async (p, {teams = 1, seconds, level} = {}) => {
   await p.waitForSelector('.gs-setup'); await p.evaluate(record);
   await p.click(`.gs-who label:has(input[value="${teams}"])`); await p.waitForSelector(`.gs-who input[value="${teams}"]:checked`, {state: 'attached'});
