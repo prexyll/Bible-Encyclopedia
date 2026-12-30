@@ -80,6 +80,24 @@ try {
     assert.deepEqual(errors, [], 'the whole-Bible connections, then another page');
     await context.close();
   }
+  // ---------- The map writes its address a moment after it opens: a page asked for in that moment must still open ----------
+  for (const map of ['#/map/wilderness', '#/map', '#/map/history']) {
+    const {context, page} = await open();
+    await go(page, map);
+    await page.waitForFunction(() => document.querySelector('#minfo')?.childNodes.length); // its files are loaded now
+    assert.match(await page.evaluate(() => location.hash), /^#\/map\/\w+\/./, map + ': the chosen event is in the address');
+    await page.locator('#minfo [data-go]:not([disabled])').last().click();
+    assert.ok((await page.evaluate(() => location.hash)).endsWith('/' + await page.evaluate(() => VISITED.at(-1).split('/').at(-1))), map + ': the next event too');
+    await go(page, '#/about');
+    await page.locator('#view #fot-version').waitFor();
+    await page.evaluate(() => new MutationObserver((_, me) => { if (document.querySelector('#msvg')) { me.disconnect(); location.hash = '#/about'; } }).observe(document.querySelector('#view'), {childList: true, subtree: true}));
+    await go(page, map);
+    await page.waitForTimeout(700);
+    assert.equal(await page.evaluate(() => location.hash), '#/about', map + ': the map took the reader back');
+    assert.equal(await page.locator('#view #fot-version').count(), 1, map + ': the asked page is open');
+    assert.deepEqual(errors, [], map + ', then another page');
+    await context.close();
+  }
 } finally {
   await browser.close();
 }
