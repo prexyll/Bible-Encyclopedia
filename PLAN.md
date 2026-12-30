@@ -3,6 +3,8 @@
 The chart shows when Bible events happened; the writing date stands only in a book's popup. Isaiah and Jeremiah event by event, book popups
 in three languages, corrected prophecy ends (Daniel 2, 3, 6, 7 and 12, Revelation 12, Israel 1948), lines that can be chosen one by one, and a
 "today" that follows the calendar. Schema v56. The permanent rules are in AGENTS.md. Report: docs/timeline-v259/README.md.
+Also in v259, approved by the owner: coloring sheets printed and saved in Tagalog and Cebuano (`ed23b416`). AD 33 is the authoritative year
+of the Cross and AD 30 is only for comparison. Full regression 83 of 83, low-end 2 of 2, stress 2 of 2.
 
 # v258 Ministry artwork expansion - approved for publishing (owner, 2026-12-30)
 
