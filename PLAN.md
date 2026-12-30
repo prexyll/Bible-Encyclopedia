@@ -1,4 +1,8 @@
-# v257 Navigation, Study page, Seven Feasts and Timeline - approved for publishing (owner, 2026-12-30)
+# v257 Navigation, Study page, Seven Feasts and Timeline - approved and published (owner, 2026-12-30)
+`main` is `1379be24`. Checked on the live site: all 2,059 published files are the same as that commit; an installed v256 with changed settings updated by
+itself in 5 s and kept them; with no network the main pages, the Seven Feasts in three languages and, after the full offline download, the Bible in
+three languages opened; all 66 books opened from the Timeline (three languages online, English with no network). Not checked: a real phone, Safari, Firefox.
+For the next release: add `v257: '1379be2'` to `RELEASED` in both update tests.
 
 Six improvements the owner asked for: one Back on each page, a balanced Study page, popups of about 80% on phones, the lesson
 “The Seven Feasts of Israel — Jesus Christ Revealed”, prophets and kings on the Timeline, and an icon for each kind of entry.
