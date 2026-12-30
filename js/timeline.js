@@ -26,9 +26,11 @@ const OWN_STEP = { gog: 1, whitethrone: 2 };
 PROPHECIES.forEach(q => { if (q.id in OWN_STEP) q.steps.forEach(s => s.at.forEach(a => { if (a.f != null) a.step = OWN_STEP[q.id]; })); });
 const T1 = SEGS.at(-1)[2], SPAN = T1 - T0;
 const ERA_KEYS = ['Creation', 'Exodus', 'Kings', 'Exile', 'Silence', 'Jesus', 'Church', 'Canon', 'Dark Ages', 'Reformation', 'Rapture', 'Tribulation', 'Armageddon', 'Millennium', 'Eternity'];
-const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', people: 'Prophets and servants', kings: 'Kings and rulers', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world' };
+const LAYERS = { disp: 'Dispensations', arcs: 'Prophecy', bible: 'Bible', people: 'Prophets', kings: 'Kings', nations: 'Nations', jewish: 'Israel', church: 'Church', baptist: 'Baptist trail', canon: 'Our Bible', world: 'World', spirit: 'Unseen world', ev: 'Events', bk: 'Bible Books' };
+// Four switches by kind; the other switches are rows. An entry shows when its kind and its row are both on.
+const TL_KINDS = { ev: 'ev', bk: 'book', people: 'people', kings: 'kings' }, TL_NEEDS = { bk: 'bible', canon: 'ev', world: 'ev', baptist: 'ev' };
 // The rows a new reader starts with, and that Reset goes back to. The others are one tap away under Layers.
-const FIRST_LAYERS = ['arcs', 'bible', 'people', 'kings', 'jewish', 'church'], FIRST_OFF = Object.keys(LAYERS).filter(k => !FIRST_LAYERS.includes(k));
+const FIRST_LAYERS = ['arcs', 'bible', 'people', 'kings', 'jewish', 'church', 'ev', 'bk'], FIRST_OFF = Object.keys(LAYERS).filter(k => !FIRST_LAYERS.includes(k));
 // One small picture for each kind of thing, 12 by 12. The legend explains them (js/guide.js).
 const TL_ICON = {
   ev: 'M2,0h1.6v12h-1.6zM4.4,.8h7l-2.2,2.7 2.2,2.7h-7z',
@@ -96,7 +98,7 @@ function viewTime(el) {
     <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
     <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button><button class="btn" id="keyb" aria-label="${ceb('Timeline legend')}">${ceb('Legend')}</button>
     <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
-    <div id="layers" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>
+    <div id="layers" hidden>${[Object.keys(TL_KINDS), Object.keys(LAYERS).filter(k => !TL_KINDS[k])].map((g, i) => `<div role="group" aria-label="${ceb(i ? 'Rows' : 'Show')}"><b>${ceb(i ? 'Rows' : 'Show')}</b>${g.map(k => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${i ? '' : `<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">${tlIcon(TL_KINDS[k], 0, 0)}</svg>`}${LAYERS[k]}</label>`).join('')}</div>`).join('')}</div></div>
   <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
@@ -149,18 +151,18 @@ function viewTime(el) {
     // A book is a bar over the years it tells about, with a pen where it was written (dotted line if later).
     if (!off.has('bible')) {
       const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(storyYear(h.a))), b: p(astro(storyYear(h.b))) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: ceb(s.chip), when: ceb('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4, ins = v => Math.min(total, v);
-      const evs = HISTORY.filter(e => e.layer === 'bible');
+      const evs = HISTORY.filter(e => e.layer === 'bible'), events = !off.has('ev');
       let mid0 = null, tb = null;
       const build = short => {
         const items = []; mid0 = null; tb = null;
-        BOOK_STORY.forEach(([s0, s1], i) => {
+        if (!off.has('bk')) BOOK_STORY.forEach(([s0, s1], i) => {
           const a = p(astro(storyYear(s0))), b = i === 65 ? p(PHASES[FUT][1]) - 4 : Math.max(p(astro(storyYear(s1))), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy)));
           const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[i].replace(/^(\d)/, '$1 ') : LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
           const yr = short ? '' : '✎ ' + bookYear(wy), tw = s.length * 7 + 17 + ICON + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);
           items.push({ k: 'book', i, a, b, wx, wy, s, yr, tw, x: Math.min(a, wx - 7), e: Math.max(b, wx + 7, a + tw), act: 'book:' + i });
         });
-        for (const e of evs) { const x = p(evYear(e)), t = short && e.title.length > 15 ? e.title.slice(0, 14) + '…' : e.title, w = TW(t) + ICON; items.push({ k: 'ev', x: Math.min(x, total - w), dot: x - Math.min(x, total - w), e: Math.min(x, total - w) + w, w, s: t, t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty }); }
-        { // the Tribulation: its events in order when there is room; otherwise one button that zooms in
+        if (events) for (const e of evs) { const x = p(evYear(e)), t = short && e.title.length > 15 ? e.title.slice(0, 14) + '…' : e.title, w = TW(t) + ICON; items.push({ k: 'ev', x: Math.min(x, total - w), dot: x - Math.min(x, total - w), e: Math.min(x, total - w) + w, w, s: t, t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty }); }
+        if (events) { // the Tribulation: its events in order when there is room; otherwise one button that zooms in
           const t0 = p(PHASES[FUT + 1][1]), t1 = p(PHASES[FUT + 1][2]), mid = (t0 + t1) / 2, n = TRIB.map(e => e[0]);
           if (t1 - t0 >= Math.min(700, W - G - 16)) {
             const half = [0, 1, 2].map(h => TRIB.map((e, i) => ({ e, i, s: `${i + 1}. ${e[1]}` })).filter(o => o.e[0] === h)), cw = l => Math.max(...l.map(o => TW(o.s))) + 8;
@@ -181,11 +183,11 @@ function viewTime(el) {
             mid0 = narrow ? null : mid;
           } else { const s = `${TRIB.length} ${ceb('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
         }
-        { const e0 = p(PHASES[FUT + 4][1]) + 6, t0 = p(SEGS[STEP1 + 2][1]) + 6; ETERNAL.forEach(([t, , pid], i) => { const s = `${i + 1}. ${t}`, w = TW(s), x = Math.min(pid === 'whitethrone' ? t0 : e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
-        ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
+        if (events) { const e0 = p(PHASES[FUT + 4][1]) + 6, t0 = p(SEGS[STEP1 + 2][1]) + 6; ETERNAL.forEach(([t, , pid], i) => { const s = `${i + 1}. ${t}`, w = TW(s), x = Math.min(pid === 'whitethrone' ? t0 : e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
+        if (!off.has('bk')) ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
         // What comes after the 1,000 years keeps lines 2 to 5, each under its own picture, above the later lists, so all
         // of them read downward in order. Other items go round it.
-        const tight = W - G < 360, held = KINGDOM_END.map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0], w = tight && i === 1 ? s.length * 6.3 + 16 : TW(s), x = Math.min(p(SEGS[STEP1 + Math.min(i, 1)][1]) + 6, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
+        const tight = W - G < 360, held = (events ? KINGDOM_END : []).map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0], w = tight && i === 1 ? s.length * 6.3 + 16 : TW(s), x = Math.min(p(SEGS[STEP1 + Math.min(i, 1)][1]) + 6, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
         const kept = [...held, ...items.filter(m => m.k === 'et').map(m => ({ ...m, r: m.fix }))];
         const taken = (r, it) => kept.some(m => m.r === r && it.x < m.e + 5 && m.x < it.e + 5);
         const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
@@ -194,7 +196,7 @@ function viewTime(el) {
         return { mix: items, rows: Math.max(ends.length, 1 + held.length), mid: mid0, tb };
       };
       let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
-      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });
+      lane('bible', LAYERS.bible, r.mix.length ? 52 + r.rows * 27 : 62, { chs, top: 52, ...r });
     }
     if (who()) for (const id of ['people', 'kings']) if (!off.has(id)) { const r = TimelinePeople.lane(id, p, SPAN * k - 4, W - G); lane(id, r.name, r.h, r); }
     const chips = (id, name, items, max) => { if (off.has(id)) return; const hk = { church: 'church', jewish: 'israel' }[id], hl = [], head = hk ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === hk).map(({ s, i }) => { const a = p(s[1]), b = p(s[2]); let r = hl.findIndex(e => e <= a + 1); if (r < 0) r = hl.length; hl[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; }) : null, ht = head ? hl.length * 25 + 5 : 0; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20 - ICON) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, ht + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: ht } : r); };
@@ -202,7 +204,7 @@ function viewTime(el) {
     // The Baptist trail checkbox lights up its events in this row (see the trail chart page for the whole story).
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const MARK = { father: '✎ ', martyr: '† ' }, inRow = l => l === 'church' ? ['church', 'father', 'martyr'] : [l];
-    const row = l => chips(l, LAYERS[l], HISTORY.filter(e => inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + e.title; return { x: p(evYear(e)), w: TW(t) + ICON, t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
+    const row = l => off.has('ev') && TL_NEEDS[l] ? 0 : chips(l, LAYERS[l], HISTORY.filter(e => !off.has('ev') && inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + e.title; return { x: p(evYear(e)), w: TW(t) + ICON, t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
     const streams = unseen => { // all nations share one row, and so do angels, Satan and demons: each bar takes the first free line
       if (off.has(unseen ? 'spirit' : 'nations')) return;
       const room = Math.max(160, W - G - 8), ends = [], notes = [], all = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && SPIRIT.includes(o.s[0]) === unseen);
@@ -549,7 +551,7 @@ function viewTime(el) {
   };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(SEGS[g][1], SEGS[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
-  $('#layers').onchange = e => { e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store.set('be-off2', [...off]); wantWho(); lay = null; draw(); };
+  $('#layers').onchange = e => { const v = e.target.value; off[e.target.checked ? 'delete' : 'add'](v); if (e.target.checked && off.delete(TL_NEEDS[v])) $(`#layers input[value=${TL_NEEDS[v]}]`).checked = true; store.set('be-off2', [...off]); wantWho(); lay = null; draw(); };
   const press = () => { $$('[data-scale]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.scale === TL.scale)); $$('[data-cross]', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.cross === crossYear())); };
   $('.tools', el).onclick = e => {
     const d = e.target.dataset;

@@ -80,5 +80,5 @@ test('Lessons, search, the Teaching Library and offline all use the one record',
   assert.ok(index.subs[0].includes('Prayer and Christian Living'));
   const sw = read('sw.js');
   assert.ok(sw.includes("'topic-lessons'"));
-  assert.equal(sw.match(/topic-lessons/g).length, 2, 'the data file and the page file');
+  assert.equal(sw.match(/'topic-lessons'/g).length, 2, 'the data file and the page file');
 });

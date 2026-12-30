@@ -24,7 +24,7 @@ async function snapshot(page){await fontReady(page);return page.evaluate(()=>({
   // This includes original arcs, endpoint dots/arrows, label paths, names, links and row positions.
   arcs:[...document.querySelectorAll('#chart .arc')].map(e=>e.outerHTML),
   labels:[...document.querySelectorAll('#chart .atx,#chart .endt,#chart .band,#chart .gut')].map(e=>e.outerHTML),
-  layers:[...document.querySelectorAll('#layers input')].filter(e=>!['people','kings'].includes(e.value)).map(e=>[e.value,e.checked]),
+  layers:[...document.querySelectorAll('#layers input')].filter(e=>!['people','kings','ev','bk'].includes(e.value)).map(e=>[e.value,e.checked]),
   typography:['body','#stage text','.atx'].map(s=>{const e=document.querySelector(s),c=e&&getComputedStyle(e);return c&&[c.fontFamily,c.fontSize,c.lineHeight,c.fontWeight];})
 }));}
 try{

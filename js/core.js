@@ -184,9 +184,12 @@ function loadLaterFile(f) {
   const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?'));
   return laterWait[f] ||= fetchScript(tag.getAttribute('src')).catch(e => { delete laterWait[f]; throw e; });
 }
-const laterReady = groups => groups.every(g => laterDone.has(g));
+// Tagalog and Cebuano words of a group, loaded only in that language. Without the file the page stays English.
+const TRANSLATED = { timelinePeople: 'data/timeline-people', discipleship: 'data/topic-lessons' };
+const words2 = g => LANG !== 'en' && TRANSLATED[g] ? `${TRANSLATED[g]}.${LANG}.js` : '';
+const laterReady = groups => groups.every(g => laterDone.has(g) && (!words2(g) || laterDone.has(words2(g))));
 // In one group the files run in order, because js/theology.js reads data/theology.js.
-const loadLater = groups => Promise.all(groups.map(async g => { for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
+const loadLater = groups => Promise.all(groups.map(async g => { const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
 // Ask for the front page early.
 if (globalThis.location?.hash === '') (laterWait['js/home.js'] = fetchScript('js/home.js' + new URL(document.currentScript.src).search).catch(e => { delete laterWait['js/home.js']; throw e; })).catch(() => {});
 

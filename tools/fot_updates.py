@@ -20,7 +20,7 @@ STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v1
          # The owner's approved ministry artwork (approval of 2026-12-29). Lessons and activities do not change.
          53: ('fot_art_j09_woman_v5.sql', 'fot_art_production.sql', 'fot_art_production_approval.sql', 'fot_art_v53.sql'),
          # The Seven Feasts lesson, and the people and kings of the Timeline (owner request, 2026-12-29).
-         54: ('fot_feasts_v54.sql', 'fot_timeline_people_v54.sql')}
+         54: ('fot_feasts_v54.sql', 'fot_timeline_people_v54.sql', 'fot_translations_v54.sql')}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.

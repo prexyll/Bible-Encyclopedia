@@ -80,6 +80,40 @@ try {
     await context.close();
   }
 
+  // ---------- Four switches of their own: Events, Bible Books, Prophets and Kings (owner, 2026-12-30) ----------
+  {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' }), page = await context.newPage();
+    page.on('pageerror', e => { throw e; });
+    await page.goto(app + '#/time'); await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    const boxes = () => page.locator('#layers input').evaluateAll(all => Object.fromEntries(all.map(x => [x.value, x.checked])));
+    const four = ['ev', 'bk', 'people', 'kings'], seen = () => page.evaluate(() => { const n = kind => document.querySelectorAll(`#chart .ti[d="${TL_ICON[kind]}"]`).length > 0; return { ev: n('ev'), bk: n('book'), people: n('people'), kings: n('kings') }; });
+    const set = async (value, on) => { await page.locator(`#layers input[value="${value}"]`).setChecked(on); await frame(page); await frame(page); };
+    const rowsDown = v => page.evaluate(v => { document.querySelector('#rows').scrollTop = v; }, v);
+    await page.locator('#layb').click();
+    const first = await boxes(); for (const k of four) assert.equal(first[k], true, k + ' is on for a new reader');
+    assert.deepEqual(await page.locator('#layers [role=group]').first().locator('label').allInnerTexts(), ['Events', 'Bible Books', 'Prophets', 'Kings']);
+    // Every one of the 16 combinations shows exactly the kinds that are on.
+    for (let mix = 0; mix < 16; mix++) {
+      const want = Object.fromEntries(four.map((k, i) => [k, !!(mix >> i & 1)]));
+      for (const k of four) await set(k, want[k]);
+      await rowsDown(1200); await page.waitForTimeout(60); const low = await seen(); await rowsDown(0); await page.waitForTimeout(60); const top = await seen();
+      assert.deepEqual(Object.fromEntries(four.map(k => [k, low[k] || top[k]])), want);
+      assert.ok(await page.locator('#chart .chap').count() > 0, 'the story parts stay');
+    }
+    // The choice is remembered, and one kind alone comes back alone.
+    for (const k of four) await set(k, k === 'kings');
+    await page.reload(); await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    assert.deepEqual(Object.entries(await boxes()).filter(([k, on]) => four.includes(k) && on).map(x => x[0]), ['kings']);
+    // A row that needs a kind switches it on, so what is ticked is always seen.
+    await page.locator('#layb').click(); await set('bible', false); await set('bk', true); assert.equal((await boxes()).bible, true);
+    await set('world', true); assert.equal((await boxes()).ev, true);
+    await page.locator('#zr').click(); await frame(page); for (const k of four) assert.equal((await boxes())[k], true, 'Reset switches on ' + k);
+    // A returning reader who saved a choice before these rows existed sees all four.
+    await page.evaluate(() => localStorage.setItem('be-off2', '["world","spirit"]')); await page.reload(); await page.locator('#chart .who').first().waitFor({ state: 'attached' });
+    const back = await boxes(); for (const k of four) assert.equal(back[k], true, k + ' for a returning reader'); assert.equal(back.world, false);
+    await context.close();
+  }
+
   // ---------- Every Bible book opens, before and after the later lessons have loaded ----------
   {
     const { context, page } = await open(1366, 800);

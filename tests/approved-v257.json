@@ -15,11 +15,11 @@
    "const LCOL = {"
   ],
   [
-   "bible: 'Bible', people: 'Prophets and servants', kings: 'Kings and rulers', nations:",
+   "bible: 'Bible', people: 'Prophets', kings: 'Kings', nations:",
    "bible: 'Bible', nations:"
   ],
   [
-   "const FIRST_LAYERS = ['arcs', 'bible', 'people', 'kings', 'jewish', 'church']",
+   "const FIRST_LAYERS = ['arcs', 'bible', 'people', 'kings', 'jewish', 'church', 'ev', 'bk']",
    "const FIRST_LAYERS = ['arcs', 'bible', 'jewish', 'church']"
   ],
   [
@@ -35,7 +35,7 @@
    "e.title.slice(0, 14) + '…' : e.title, w = TW(t); items.push({ k: 'ev',"
   ],
   [
-   "      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });\n    }\n    if (who()) for (const id of ['people', 'kings']) if (!off.has(id)) { const r = TimelinePeople.lane(id, p, SPAN * k - 4, W - G); lane(id, r.name, r.h, r); }\n",
+   "      lane('bible', LAYERS.bible, r.mix.length ? 52 + r.rows * 27 : 62, { chs, top: 52, ...r });\n    }\n    if (who()) for (const id of ['people', 'kings']) if (!off.has(id)) { const r = TimelinePeople.lane(id, p, SPAN * k - 4, W - G); lane(id, r.name, r.h, r); }\n",
    "      lane('bible', LAYERS.bible, 52 + r.rows * 27, { chs, top: 52, ...r });\n    }\n"
   ],
   [
@@ -97,11 +97,55 @@
   [
    "    press(); wantWho(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);",
    "    press(); lay = null; rows.scrollTop = 0; fly(minK(), 0, 450);"
+  ],
+  [
+   "spirit: 'Unseen world', ev: 'Events', bk: 'Bible Books' };\n// Four switches by kind; the other switches are rows. An entry shows when its kind and its row are both on.\nconst TL_KINDS = { ev: 'ev', bk: 'book', people: 'people', kings: 'kings' }, TL_NEEDS = { bk: 'bible', canon: 'ev', world: 'ev', baptist: 'ev' };\n",
+   "spirit: 'Unseen world' };\n"
+  ],
+  [
+   "<div id=\"layers\" hidden>${[Object.keys(TL_KINDS), Object.keys(LAYERS).filter(k => !TL_KINDS[k])].map((g, i) => `<div role=\"group\" aria-label=\"${ceb(i ? 'Rows' : 'Show')}\"><b>${ceb(i ? 'Rows' : 'Show')}</b>${g.map(k => `<label><input type=\"checkbox\" value=\"${k}\" ${off.has(k) ? '' : 'checked'}>${i ? '' : `<svg viewBox=\"0 0 12 12\" width=\"14\" height=\"14\" aria-hidden=\"true\">${tlIcon(TL_KINDS[k], 0, 0)}</svg>`}${LAYERS[k]}</label>`).join('')}</div>`).join('')}</div></div>",
+   "<div id=\"layers\" hidden>${Object.entries(LAYERS).map(([k, n]) => `<label><input type=\"checkbox\" value=\"${k}\" ${off.has(k) ? '' : 'checked'}>${n}</label>`).join('')}</div></div>"
+  ],
+  [
+   "const evs = HISTORY.filter(e => e.layer === 'bible'), events = !off.has('ev');",
+   "const evs = HISTORY.filter(e => e.layer === 'bible');"
+  ],
+  [
+   "        if (!off.has('bk')) BOOK_STORY.forEach(([s0, s1], i) => {",
+   "        BOOK_STORY.forEach(([s0, s1], i) => {"
+  ],
+  [
+   "        if (events) for (const e of evs) { const x = p(evYear(e)), t = short",
+   "        for (const e of evs) { const x = p(evYear(e)), t = short"
+  ],
+  [
+   "        if (events) { // the Tribulation: its events",
+   "        { // the Tribulation: its events"
+  ],
+  [
+   "        if (events) { const e0 = p(PHASES[FUT + 4][1]) + 6,",
+   "        { const e0 = p(PHASES[FUT + 4][1]) + 6,"
+  ],
+  [
+   "held = (events ? KINGDOM_END : []).map(",
+   "held = KINGDOM_END.map("
+  ],
+  [
+   "        if (!off.has('bk')) ENDS.forEach((en, i) => i === 1",
+   "        ENDS.forEach((en, i) => i === 1"
+  ],
+  [
+   "const row = l => off.has('ev') && TL_NEEDS[l] ? 0 : chips(l, LAYERS[l], HISTORY.filter(e => !off.has('ev') && inRow(l).includes(e.layer))",
+   "const row = l => chips(l, LAYERS[l], HISTORY.filter(e => inRow(l).includes(e.layer))"
+  ],
+  [
+   "const v = e.target.value; off[e.target.checked ? 'delete' : 'add'](v); if (e.target.checked && off.delete(TL_NEEDS[v])) $(`#layers input[value=${TL_NEEDS[v]}]`).checked = true; store",
+   "e.target.checked ? off.delete(e.target.value) : off.add(e.target.value); store"
   ]
  ],
  "tests/app.test.mjs": [
   [
-   "assert.deepEqual(k.slice(k.indexOf('bible') + 1, k.indexOf('nations')), ['people', 'kings']); assert.equal(k.length, 12); // v257 (owner, 2026-12-29): prophets and kings stand right under the Bible",
+   "assert.deepEqual(k.slice(k.indexOf('bible') + 1, k.indexOf('nations')), ['people', 'kings']); assert.deepEqual(k.slice(12), ['ev', 'bk']); // v257 (owner, 2026-12-29): prophets and kings stand right under the Bible",
    "assert.equal(k[k.indexOf('bible') + 1], 'nations'); assert.equal(k.length, 10);"
   ]
  ]

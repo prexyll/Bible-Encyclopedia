@@ -82,6 +82,7 @@ FOTChildren.add("ui.en", {
   "noLesson": "No lesson fits.",
   "reset": "Show all lessons",
   "back": "Back",
+  "before": "Previous",
   "next": "Next",
   "group": "Group",
   "everyone": "Everyone",

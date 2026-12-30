@@ -23,25 +23,25 @@ t: God called him a perfect and an upright man. He suffered great loss and learn
 b: The book gives no date. Many place him in the days of the patriarchs, because he lived long and offered sacrifices for his own house.
 r: Job 1:1; Job 1:5; Job 42:16; Ezekiel 14:14
 bk: Job
-@ abraham | people | Abraham | The patriarchs | From his call to his death | -2091 | -1991 | span | about | 1 | Abraham
+@ abraham | people | Abraham | The patriarchs | From his call to his death | -2091 | -1991 | span | disputed | 1 | Abraham
 t: God called him, promised him a land, a great nation and a blessing for all families of the earth, and counted his faith for righteousness.
-b: He was 75 when he entered Canaan and died at 175. The first year is counted back from the Exodus in 1446 BC.
+b: He was 75 when he entered Canaan and died at 175. The first year is counted back from the Exodus in 1446 BC, with 430 years in Egypt (Exodus 12:40). Some count fewer years there.
 r: Genesis 12:1-4; Genesis 15:6; Genesis 20:7; Genesis 25:7-8
 bk: Genesis
 e: abraham; isaac
-@ isaac | people | Isaac | The patriarchs | Life | -2066 | -1886 | span | about | 2 | Isaac
+@ isaac | people | Isaac | The patriarchs | Life | -2066 | -1886 | span | disputed | 2 | Isaac
 t: The son God promised to Abraham and Sarah. God gave the covenant promises to him too.
 b: He was born when Abraham was 100 and died at 180.
 r: Genesis 21:5; Genesis 26:2-5; Genesis 35:28-29
 bk: Genesis
 e: isaac
-@ jacob | people | Jacob | The patriarchs | Life | -2006 | -1859 | span | about | 2 | Jacob
+@ jacob | people | Jacob | The patriarchs | Life | -2006 | -1859 | span | disputed | 2 | Jacob
 t: God named him Israel. His twelve sons became the fathers of the tribes of Israel.
 b: Isaac was 60 when he was born. He was 130 when he entered Egypt and died at 147.
 r: Genesis 25:26; Genesis 32:28; Genesis 47:9; Genesis 47:28
 bk: Genesis
 e: joseph
-@ joseph | people | Joseph | The patriarchs | From standing before Pharaoh to his death | -1885 | -1805 | span | about | 1 | Joseph
+@ joseph | people | Joseph | The patriarchs | From standing before Pharaoh to his death | -1885 | -1805 | span | disputed | 1 | Joseph
 t: Sold by his brothers, he ruled Egypt under Pharaoh and saved many lives in the famine.
 b: He was 30 when he stood before Pharaoh, nine years before Jacob came, and he died at 110.
 r: Genesis 41:46; Genesis 45:5-8; Genesis 45:11; Genesis 50:26
@@ -231,9 +231,9 @@ r: Daniel 1:1-6; Daniel 2:47-48; Daniel 9:24; Daniel 10:1
 k: jehoiakim; nebuchadnezzar; belshazzar; darius-mede; cyrus
 bk: Daniel
 e: daniel_taken; babylon_falls
-@ ezekiel | people | Ezekiel | Babylon | Prophet to the captives | -593 | -571 | span | about | 1 | Ezekiel
+@ ezekiel | people | Ezekiel | Babylon | Dated messages | -593 | -571 | span | exact | 1 | Ezekiel
 t: A priest among the captives in Babylon. God showed him His glory, and promised to give Israel a new heart and bring them back.
-b: He dates his messages by the captivity of Jehoiachin: the first is in the fifth year, the last in the twenty-seventh.
+b: He dates his messages by the captivity of Jehoiachin, which began in 597 BC: the first is in the fifth year, 593 BC, and the last in the twenty-seventh, 571 BC.
 r: Ezekiel 1:1-3; Ezekiel 29:17; Ezekiel 36:24-26; Ezekiel 40:1
 k: zedekiah; nebuchadnezzar; hophra
 bk: Ezekiel
@@ -257,16 +257,16 @@ r: Ezra 3:2; Haggai 1:1; Zechariah 3:1-4; Zechariah 6:11-12
 k: cyrus; darius1
 bk: Ezra; Haggai; Zechariah
 e: cyrus_decree; temple2
-@ haggai | people | Haggai | The return | Prophet | -520 | -520 | once | about | 2 | Haggai
+@ haggai | people | Haggai | The return | Dated messages | -520 | -520 | once | exact | 2 | Haggai
 t: He called the people to finish the house of the LORD.
 b: All his messages are dated in the second year of Darius I, 520 BC, within four months.
 r: Haggai 1:1; Haggai 1:8; Haggai 2:10; Ezra 5:1
 k: darius1
 bk: Haggai; Ezra
 e: temple2
-@ zechariah | people | Zechariah | The return | Prophet | -520 | -518 | span | about | 1 | Zechariah
+@ zechariah | people | Zechariah | The return | Dated messages | -520 | -518 | span | exact | 1 | Zechariah
 t: He encouraged the builders and foretold Christ: the king riding on an ass, the One who was pierced, and the LORD king over all the earth.
-b: His dated messages run from the second to the fourth year of Darius I. Chapters 9 to 14 have no date and may be later.
+b: His dated messages run from the second to the fourth year of Darius I, 520 to 518 BC. Chapters 9 to 14 have no date and may be later.
 r: Zechariah 1:1; Zechariah 7:1; Zechariah 9:9; Zechariah 12:10
 k: darius1
 bk: Zechariah; Ezra

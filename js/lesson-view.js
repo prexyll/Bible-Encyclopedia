@@ -7,6 +7,8 @@ const LessonView = (() => {
       return layout === 'parallel' ? `<section class="gospel-passage"><h3>${link}</h3>${holder}</section>` : `<div class="quote">${link}${holder}</div>`;
     }).join('');
   }
+  // References written in English inside a translated text are shown with the book names of that language.
+  const local = html => LANG === 'en' ? html : html.replace(/(<a class="ref" data-ref="([\d.]+)"[^>]*>)[^<]*/g, (_, tag, r) => tag + esc(refName(refFromData(r), LANG === 'tl' ? 'ADB' : 'BUGNA')));
   function table(rows = []) {
     return rows.length ? `<div class="tblw"><table class="ltbl"><thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
   }
@@ -34,5 +36,5 @@ const LessonView = (() => {
     el.innerHTML = `<div class="page">${prefix}${html}</div>`;
     fillVerses(el);
   }
-  return Object.freeze({passages, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
+  return Object.freeze({passages, local, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
 })();
