@@ -141,7 +141,9 @@ parts['full screen, keyboard, sound, verse and leaving'] = async () => {
   const p = await page(); await open(p, 'BA', 'trivia'); await p.waitForTimeout(500);
   await p.click('[data-act=full]'); await p.waitForFunction(() => document.fullscreenElement?.id === 'game-stage'); await p.keyboard.press('f'); await p.waitForFunction(() => !document.fullscreenElement);
   assert.equal(await p.getAttribute('[data-act=sound]', 'aria-pressed'), 'false', 'quiet until it is turned on'); await p.keyboard.press('m'); assert.equal(await p.getAttribute('[data-act=sound]', 'aria-pressed'), 'true');
-  await p.keyboard.press('a'); await p.locator('.gs-why a.ref').first().click(); await p.waitForSelector('.gs-verse'); assert.ok((await p.textContent('.gs-verse')).length > 20); await p.keyboard.press('Escape'); assert.equal(await p.locator('.gs-tile.right').count(), 1, 'the game is still there');
+  // The questions come in any order, and 7 of the 526 name no verse under the answer: go on to one that does.
+  await p.keyboard.press('a'); await p.waitForSelector('.gs-why'); for (let i = 0; i < 8 && !await p.locator('.gs-why a.ref').count(); i++) { await p.click('[data-act=next]'); await p.waitForSelector('[data-pick]:not(:disabled)'); await p.keyboard.press('a'); await p.waitForSelector('.gs-why'); }
+  await p.locator('.gs-why a.ref').first().click(); await p.waitForSelector('.gs-verse'); assert.ok((await p.textContent('.gs-verse')).length > 20); await p.keyboard.press('Escape'); assert.equal(await p.locator('.gs-tile.right').count(), 1, 'the game is still there');
   await p.keyboard.press('Escape'); assert.match(await p.textContent('.gs-panel'), /Leave this game/); await p.keyboard.press('Escape'); assert.equal(await p.locator('.gs-panel').count(), 0);
   await p.goBack(); await p.waitForFunction(() => !document.querySelector('#game-stage')); await p.context().close();
 };
