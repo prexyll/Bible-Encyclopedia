@@ -1,3 +1,8 @@
+# v260 Print Studio and performance - audit and plan wait for the owner (2026-12-30)
+
+Branch `review/v260-print-studio`, from v259. The app is unchanged. Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings:
+docs/v260/DRAWINGS.md. 14 samples: content-review/drawings-v260/index.html. Nothing is replaced, merged or published before approval.
+
 # v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 
 The chart shows when Bible events happened; the writing date stands only in a book's popup. Isaiah and Jeremiah event by event, book popups
