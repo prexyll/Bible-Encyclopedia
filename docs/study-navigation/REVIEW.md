@@ -130,9 +130,39 @@ changed to the new version by itself afterwards:
 
 - **Slides in the app's own window:** started, turned, closed with "Exit presentation". New test.
 - **Teaching Mode** and **the Live Window** of the Presentation desk, live on a second window.
-- After each one the presentation lock is given back. A lesson that is open on the screen is still left alone until the reader changes page.
+- After slides the presentation lock is given back, so the next version can open. A lesson that is open on the screen is still left alone until the reader changes page.
 
-@@CHECKS@@
+## Checks on the combined version
+
+| Check | Result |
+|---|---|
+| Full Regression (`83242efe`), with offline use, automatic updates and updates from every older release | 81 of 82 passed. `first-use-browser` still expected the Layers list without the new switches. I corrected its list and it passes. No app file changed after this run |
+| Slow devices and slow internet | 2 of 2 passed |
+| Stress, with the ministry's own | 2 of 2 passed |
+| Offline use, once more alone | passed |
+| First page | 337 KB of the 340 KB limit (v256: 339 KB) |
+| Loaded only when needed | The lesson, the Timeline people, and each language's file. English readers load no translation; a test checks it |
+| Database built again from the start (schema v54) | 474 of 474 files the same as the app's |
+| Pages with a second Back button | **0 of 143** (v255: 109 of 141) |
+| Pages where Back keeps words, choices and place | 22 of 22 (v255: 17 of 22) |
+
+New tests since the last report: the four switches, all 66 books before and after lessons, the translations, the date groups, the ministry's page button, and
+the update after a slide presentation.
+
+Speed on a computer slowed 6 times (middle of four runs, v256 and v257 side by side):
+
+| | v256 | v257 |
+|---|---|---|
+| Open the Timeline again | 327 ms | 311 ms |
+| Open a popup | 320 ms | 349 ms |
+| Timeline to a lesson | 391 ms | 408 ms |
+| Timeline to About | 434 ms | 617 ms (runs from 427 to 675 ms) |
+
+**Leaving the Timeline and opening a popup are a little slower than in v256.** The figure for About moved a lot between runs; a single earlier run gave 406 and 471 ms.
+The speed tests of the app, with their limits, pass.
+
+**Not checked:** real phones, tablets and old computers (only simulated), Safari and Firefox, a screen reader, a real projector, and the
+Tagalog and Cebuano by a native reader.
 
 ## After approval
 
