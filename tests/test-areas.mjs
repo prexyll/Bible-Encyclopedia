@@ -49,9 +49,9 @@ export const AREAS = {
   },
   timeline: {
     about: 'Timeline and prophecy charts',
-    files: [/^js\/(timeline|timeline-people|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|timeline-people|timeline-people\.(tl|ceb)|history)\.js$/, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
+    files: [/^js\/(timeline|timeline-people|timeline-books|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|timeline-(people|books)(\.(tl|ceb))?|history)\.js$/, /^tests\/chart-v259\//, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
     tests: ['browser', 'mobile-compat', 'prophecy-lines-browser', 'teaching-browser', 'timeline-end-wide-browser', 'timeline-end-narrow-browser',
-      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'timeline-people-browser', 'timeline-books-browser', 'translations-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
+      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'timeline-people-browser', 'timeline-books-browser', 'timeline-v259-browser', 'translations-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
   },
   bible: {
     about: 'Bible reading, links and dictionary',

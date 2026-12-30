@@ -144,7 +144,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v258';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v259';
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
   addEventListener('hashchange', () => { typed = false; });

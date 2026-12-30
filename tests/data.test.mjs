@@ -16,7 +16,7 @@ test('every prophecy has a drawing with one part for each step', () => {
   assert.equal(Object.keys(SCENES).length, PROPHECIES.length);
 });
 test('future prophecies never carry a fulfilment year', () => {
-  for (const p of PROPHECIES) if (p.status === 'future') assert.equal(p.done, null, p.id);
+  for (const p of PROPHECIES) if (['future', 'type'].includes(p.status)) assert.equal(p.done, null, p.id);
 });
 test('history has no year 0 and every event has a source', () => {
   for (const e of HISTORY) { assert.notEqual(e.year, 0); assert.ok(e.source, e.id); }

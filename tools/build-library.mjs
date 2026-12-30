@@ -26,7 +26,7 @@ export function load() {
   const core = fs.readFileSync(path.join(ROOT, 'js/core.js'), 'utf8');
   const between = (from, to) => { const a = core.indexOf(from), b = core.indexOf(to, a); if (a < 0 || b < 0) throw Error('js/core.js changed: ' + from); return core.slice(a, b); };
   run("const EDITIONS = { KJV: 'KJV', ADB: 'ADB', BUGNA: 'BUGNA' };\n" + between('const CODES =', 'const refName =') + between('const PGROUPS', '\nconst pById')
-    + '\nconst crossYear = () => 33;\n' + between('const atCross', '// End of the Cross rule.'), 'js/core.js (parts)');
+    + '\nconst crossYear = () => 33, NOW = 2026;\n' + between('const atCross', '// End of the Cross rule.'), 'js/core.js (parts)');
   // Bisaya titles: the list at the top of js/ceb.js.
   const titles = fs.readFileSync(path.join(ROOT, 'js/ceb.js'), 'utf8').match(/const CEB_TITLES = `[\s\S]*?`;/);
   if (!titles) throw Error('js/ceb.js changed: CEB_TITLES');

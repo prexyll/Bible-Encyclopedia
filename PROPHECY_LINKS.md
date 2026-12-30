@@ -194,11 +194,11 @@ Line ends: given at **Ezekiel 37:11**, fulfilled at **Ezekiel 37:21**
 
 ## Daniel 2: the Great Image
 
-Line ends: given at **Daniel 2:31**, fulfilled at **Daniel 2:39**
+Line ends: given at **Daniel 2:31**, fulfilled at **Daniel 2:40**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
-| 1 | Head of gold | Daniel 2:32; Daniel 2:37-38 | fulfil: 605 BC (exact) |
+| 1 | Head of gold | Daniel 2:32; Daniel 2:37-38 | given: 603 BC (about) |
 | 2 | Chest and arms of silver | Daniel 2:32; Daniel 2:39 | fulfil: 539 BC (exact) = Babylon falls to Persia |
 | 3 | Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | fulfil: 332 BC (exact) = Alexander takes Tyre |
 | 4 | Legs of iron | Daniel 2:33; Daniel 2:40 | fulfil: 146 BC (exact) = Rome destroys Corinth |
@@ -214,7 +214,7 @@ Line ends: given at **Daniel 3:1**, fulfilled at **Revelation 13:15**
 | 1 | The image of gold | Daniel 3:1; Daniel 3:4-6 | given: 600 BC (disputed) |
 | 2 | They will not bow | Daniel 3:16-18 | given: 600 BC (disputed) |
 | 3 | The fourth man in the fire | Daniel 3:24-25; Isaiah 43:2 | given: 600 BC (disputed) |
-| 4 | A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | fulfil: Tribulation, no date |
+| 4 | A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | shadow: Tribulation, no date |
 
 ## Daniel 4: the Great Tree Cut Down
 
@@ -248,15 +248,15 @@ Line ends: given at **Daniel 6:16**, fulfilled at **Jeremiah 30:7**
 | 1 | A law against prayer | Daniel 6:7-9 | given: 538 BC (about) |
 | 2 | Daniel still prays | Daniel 6:10; Psalms 55:17 | given: 538 BC (about) |
 | 3 | The angel shuts their mouths | Daniel 6:16; Daniel 6:22; Hebrews 11:33 | given: 538 BC (about) |
-| 4 | Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | fulfil: Tribulation, no date |
+| 4 | Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | shadow: Tribulation, no date |
 
 ## Daniel 7: Four Beasts From the Sea
 
-Line ends: given at **Daniel 7:3**, fulfilled at **Daniel 7:17**
+Line ends: given at **Daniel 7:3**, fulfilled at **Daniel 7:23**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
-| 1 | Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | fulfil: 605 BC (exact) |
+| 1 | Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | given: 553 BC (about) |
 | 2 | Bear with three ribs | Daniel 7:5 | fulfil: 539 BC (exact) = Babylon falls to Persia |
 | 3 | Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | fulfil: 332 BC (exact) = Alexander takes Tyre |
 | 4 | The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | fulfil: 146 BC (exact) = Rome destroys Corinth; fulfil: Tribulation, no date |
@@ -309,8 +309,9 @@ Line ends: given at **Daniel 12:1**, fulfilled at **Matthew 24:21**
 |---|---|---|---|
 | 1 | Michael stands up | Daniel 12:1; Revelation 12:7 | fulfil: Tribulation, no date |
 | 2 | A time of trouble | Daniel 12:1; Matthew 24:21 | fulfil: Tribulation, no date |
-| 3 | The dead awake | Daniel 12:2; John 5:28-29 | fulfil: Rapture, no date; fulfil: Eternity, no date |
-| 4 | The sealed book | Daniel 12:4; Daniel 12:9 | lesson: no date |
+| 3 | Some awake to everlasting life | Daniel 12:2; John 5:28-29; Revelation 20:4-6 | fulfil: Second Coming, no date |
+| 4 | Some awake to shame and everlasting contempt | Daniel 12:2; John 5:28-29; Revelation 20:11-15 | fulfil: Eternity, no date |
+| 5 | The sealed book | Daniel 12:4; Daniel 12:9 | lesson: no date |
 
 ## The Spirit Poured Out
 
@@ -441,8 +442,8 @@ Line ends: given at **Revelation 12:1**, fulfilled at **Revelation 12:14**
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | lesson: no date |
-| 2 | The great red dragon | Revelation 12:3-4; Revelation 12:9 | lesson: no date |
-| 3 | The Man child caught up | Revelation 12:5; Psalms 2:7-9 | lesson: no date |
+| 2 | The great red dragon | Revelation 12:3-4; Revelation 12:9 | past: 4 BC (disputed) = Jesus Christ is born |
+| 3 | The Man child caught up | Revelation 12:5; Psalms 2:7-9 | past: 4 BC (disputed) = Jesus Christ is born; past: AD 33 (disputed) |
 | 4 | War in heaven | Revelation 12:7-12 | fulfil: Tribulation, no date |
 | 5 | Kept in the wilderness | Revelation 12:6; Revelation 12:14 | fulfil: Tribulation, no date |
 

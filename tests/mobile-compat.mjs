@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium,root,output,fileURL,frame,launchOptions,copyOf,APPROVED,fontReady} from './browser-support.mjs';
+import {chartRecord,yearOfRecord} from './chart-record.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED),browser=await chromium.launch(launchOptions),results=[],errors=[];
 await fs.mkdir(output,{recursive:true});
 const snap=async page=>{await fontReady(page);return page.evaluate(()=>({
@@ -12,7 +13,7 @@ const snap=async page=>{await fontReady(page);return page.evaluate(()=>({
 }));};
 try{
  for(const [device,width,height]of [['phone',390,844],['landscape',844,390],['tablet',768,1024]]){
-  const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),old=await context.newPage(),page=await context.newPage();page.on('pageerror',e=>errors.push(e.stack));
+  const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),old=await context.newPage(),page=await context.newPage(),record=chartRecord('mobile-'+device);await yearOfRecord(context);page.on('pageerror',e=>errors.push(e.stack));
   for(const [p,dir]of [[old,baseline],[page,root]]){await p.goto(fileURL(dir)+'#/time');await p.locator('#chart .arc').first().waitFor();await frame(p);}
   // v243 (owner request 2026-12-27): the header has new menus. Both get one header height and the section page button
   // is left out, so the pages are still compared like for like. tests/navigation-browser.mjs checks the header.
@@ -24,9 +25,11 @@ try{
   assert.equal(await page.locator('#teaching-toolbar,#teaching-reader,#teaching-measure').count(),0,'Mobile initialized teaching UI');
   await page.evaluate(()=>Teaching.enter());assert.equal(await page.evaluate(()=>Teaching.active),false,'Programmatic mobile teaching entry was not blocked');
   await page.keyboard.press('Alt+Enter');assert.equal(await page.evaluate(()=>Teaching.active),false);
-  assert.deepEqual(await snap(page),await snap(old),device+' timeline or header differs from the approved release');
+  // v259 (owner decisions 2026-12-30): the prophecy lines have their own record; everything else is compared live.
+  const same=async(state,message)=>{const {arcs,...now}=await snap(page),{arcs:before,...was}=await snap(old);assert.ok(before.length);assert.deepEqual(now,was,message);record.check(state,{arcs});};
+  await same('start',device+' timeline or header differs from the approved release');
   for(const p of [old,page]){await p.locator('#zi').tap();await frame(p);}
-  assert.deepEqual(await snap(page),await snap(old),device+' normal timeline zoom differs');
+  await same('zoomed in',device+' normal timeline zoom differs');record.done();
   for(const [p,dir]of [[old,baseline],[page,root]]){await p.goto(fileURL(dir)+'#/bible/43/3');await p.locator('#text .vrow').first().waitFor();await frame(p);}
   await sameHeader();
   assert.deepEqual(await snap(page),await snap(old),device+' Bible typography/content/layout differs');

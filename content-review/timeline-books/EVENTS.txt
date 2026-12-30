@@ -1,0 +1,251 @@
+# Events in Isaiah and Jeremiah (owner, 2026-12-30), apart from the years of the two ministries.
+# @ id | book | kind | year (blank = the book gives none) | certainty | the Timeline event it is, if it already has one
+#   kind: told = the book tells it as history; foretold = the prophet said it before it happened
+# r: Scripture    s: source    en/tl/ceb: title | what happened        Tagalog and Cebuano are DRAFTS.
+:: status draft
+@ isa-call | Isaiah | told | -740 | about | isaiah
+r: Isaiah 6:1-8
+s: Isaiah 6
+en: Isaiah sees the Lord and is sent | In the year that King Uzziah died.
+tl: Nakita ni Isaias ang Panginoon at isinugo siya | Sa taong namatay si Haring Uzias.
+ceb: Nakita ni Isaias ang Ginoo ug gipadala siya | Sa tuig nga namatay si Haring Uzias.
+@ isa-ahaz | Isaiah | told | -734 | about |
+r: Isaiah 7:1-2; Isaiah 7:14; 2 Kings 16:5
+s: Isaiah 7; 2 Kings 16
+en: Syria and Israel come against Jerusalem | Rezin of Syria and Pekah of Israel cannot take the city in the days of Ahaz. God gives the sign of the virgin's son.
+tl: Lumaban sa Jerusalem ang Siria at Israel | Hindi nakuha nina Rezin ng Siria at Pecah ng Israel ang lunsod noong mga araw ni Achaz. Ibinigay ng Dios ang tanda ng anak ng birhen.
+ceb: Misulong sa Jerusalem ang Siria ug Israel | Wala mailog nila Rezin sa Siria ug Pecah sa Israel ang siyudad sa mga adlaw ni Achaz. Gihatag sa Dios ang timaan sa anak sa ulay.
+@ isa-son | Isaiah | told | -733 | about |
+r: Isaiah 8:1-4
+s: Isaiah 8
+en: Isaiah's son is born as a sign | Maher-shalal-hash-baz is born. Before the child can say "My father", Assyria will carry away the riches of Damascus and Samaria.
+tl: Ipinanganak ang anak ni Isaias bilang tanda | Ipinanganak si Maher-salal-hash-baz. Bago masabi ng bata ang "Ama ko", dadalhin ng Asiria ang kayamanan ng Damasco at Samaria.
+ceb: Natawo ang anak ni Isaias isip timaan | Natawo si Maher-salal-hash-baz. Sa dili pa makasulti ang bata og "Amahan ko", pagadad-on sa Asiria ang bahandi sa Damasco ug Samaria.
+@ isa-damascus | Isaiah | foretold | -732 | about |
+r: Isaiah 8:4; Isaiah 17:1; 2 Kings 16:9
+s: 2 Kings 16; records of Tiglath-pileser III
+en: Assyria takes Damascus | The king of Assyria takes the city and kills Rezin, as Isaiah had said.
+tl: Kinuha ng Asiria ang Damasco | Kinuha ng hari ng Asiria ang lunsod at pinatay si Rezin, gaya ng sinabi ni Isaias.
+ceb: Giilog sa Asiria ang Damasco | Giilog sa hari sa Asiria ang siyudad ug gipatay si Rezin, sumala sa giingon ni Isaias.
+@ isa-samaria | Isaiah | foretold | -722 | about | samaria
+r: Isaiah 8:4; Isaiah 28:1-4; 2 Kings 17:6
+s: 2 Kings 17
+en: Assyria takes Samaria | The northern kingdom falls, as Isaiah had said.
+tl: Kinuha ng Asiria ang Samaria | Bumagsak ang hilagang kaharian, gaya ng sinabi ni Isaias.
+ceb: Giilog sa Asiria ang Samaria | Napukan ang amihanang gingharian, sumala sa giingon ni Isaias.
+@ isa-ahaz-dies | Isaiah | told | -715 | about |
+r: Isaiah 14:28-29; 2 Kings 16:20
+s: Isaiah 14; 2 Kings 16
+en: King Ahaz dies | In that year God warns Philistia not to rejoice.
+tl: Namatay si Haring Achaz | Sa taong iyon ay binalaan ng Dios ang Filistia na huwag magalak.
+ceb: Namatay si Haring Achaz | Niadtong tuiga gipasidan-an sa Dios ang Filistia nga dili magmaya.
+@ isa-ashdod | Isaiah | told | -711 | about |
+r: Isaiah 20:1-4
+s: Isaiah 20; annals of Sargon II (712 or 711 BC)
+en: Assyria takes Ashdod | Sargon sends his commander against the city. Isaiah's bare feet are a sign against Egypt and Ethiopia.
+tl: Kinuha ng Asiria ang Asdod | Isinugo ni Sargon ang kaniyang punong-kawal laban sa lunsod. Ang hubad na paa ni Isaias ay tanda laban sa Egipto at Etiopia.
+ceb: Giilog sa Asiria ang Asdod | Gipadala ni Sargon ang iyang komandante batok sa siyudad. Ang tiniil ni Isaias timaan batok sa Ehipto ug Etiopia.
+@ isa-sennacherib | Isaiah | told | -701 | exact | hezekiah
+r: Isaiah 36:1; Isaiah 37:33-37
+s: Isaiah 36-37; prism of Sennacherib
+en: Sennacherib fails at Jerusalem | The angel of the LORD strikes the camp of Assyria, and the king goes home.
+tl: Nabigo si Sennacherib sa Jerusalem | Sinaktan ng anghel ng PANGINOON ang kampo ng Asiria, at umuwi ang hari.
+ceb: Napakyas si Sennacherib sa Jerusalem | Gihampak sa anghel sa GINOO ang kampo sa Asiria, ug mipauli ang hari.
+@ isa-sickness | Isaiah | told | -701 | disputed |
+r: Isaiah 38:1-8
+s: Isaiah 38; 2 Kings 20
+en: Hezekiah is healed and given fifteen years | God promises also to save the city from Assyria (Isaiah 38:6), so it belongs near 701 BC. Writers differ by a year or two.
+tl: Pinagaling si Ezechias at binigyan ng labinlimang taon | Nangako rin ang Dios na ililigtas ang lunsod mula sa Asiria (Isaiah 38:6), kaya malapit ito sa 701 BC. Isa o dalawang taon ang pagkakaiba ng mga manunulat.
+ceb: Giayo si Ezechias ug gihatagan og napulo ug lima ka tuig | Misaad usab ang Dios nga luwason ang siyudad gikan sa Asiria (Isaiah 38:6), busa duol kini sa 701 BC. Usa o duha ka tuig ang kalainan sa mga magsusulat.
+@ isa-envoys | Isaiah | told | -701 | disputed |
+r: Isaiah 39:1-8; 2 Kings 20:12-19
+s: Isaiah 39; 2 Kings 20
+en: Messengers come from Babylon | Hezekiah shows them all his treasures. Isaiah says that everything will be carried to Babylon.
+tl: Dumating ang mga sugo mula sa Babilonia | Ipinakita ni Ezechias ang lahat ng kaniyang kayamanan. Sinabi ni Isaias na dadalhin ang lahat sa Babilonia.
+ceb: Miabot ang mga sinugo gikan sa Babilonia | Gipakita ni Ezechias ang tanan niyang bahandi. Miingon si Isaias nga ang tanan pagadad-on sa Babilonia.
+@ isa-shebna | Isaiah | told | | disputed |
+r: Isaiah 22:15-22
+s: Isaiah 22
+en: Shebna is put out of his office | Eliakim takes his place over the king's house.
+tl: Inalis si Sebna sa kaniyang katungkulan | Pumalit sa kaniya si Eliacim sa sambahayan ng hari.
+ceb: Gitangtang si Sebna sa iyang katungdanan | Mipuli kaniya si Eliacim sa panimalay sa hari.
+@ isa-killed | Isaiah | told | -681 | exact |
+r: Isaiah 37:38; 2 Kings 19:37
+s: Isaiah 37; Babylonian Chronicle
+en: Sennacherib is killed by his sons | Esar-haddon reigns in his place.
+tl: Pinatay si Sennacherib ng kaniyang mga anak | Naghari si Esar-hadon na kahalili niya.
+ceb: Gipatay si Sennacherib sa iyang mga anak | Mihari si Esar-hadon puli kaniya.
+@ isa-babylon | Isaiah | foretold | -539 | exact | babylon_falls
+r: Isaiah 13:17-19; Isaiah 21:9
+s: Isaiah 13; Nabonidus Chronicle
+en: Babylon falls to the Medes and Persians | Isaiah names the Medes long before.
+tl: Bumagsak ang Babilonia sa mga Medo at Persa | Binanggit ni Isaias ang mga Medo matagal na bago nito.
+ceb: Napukan ang Babilonia sa mga Medo ug Persiahanon | Gihinganlan ni Isaias ang mga Medo sa dugay na sa wala pa kini.
+@ isa-cyrus | Isaiah | foretold | -538 | about | cyrus_decree
+r: Isaiah 44:28; Isaiah 45:1; Ezra 1:1-3
+s: Isaiah 44-45; Ezra 1
+en: Cyrus sends the Jews home | Isaiah calls him by name before he is born.
+tl: Pinauwi ni Ciro ang mga Judio | Tinawag siya ni Isaias sa pangalan bago siya ipanganak.
+ceb: Gipapauli ni Ciro ang mga Judio | Gitawag siya ni Isaias sa ngalan sa wala pa siya matawo.
+@ jer-call | Jeremiah | told | -627 | about |
+r: Jeremiah 1:2-10; Jeremiah 25:3
+s: Jeremiah 1
+en: Jeremiah is called | In the thirteenth year of Josiah. God knew him before he was born.
+tl: Tinawag si Jeremias | Sa ikalabintatlong taon ni Josias. Kilala na siya ng Dios bago siya ipanganak.
+ceb: Gitawag si Jeremias | Sa ikanapulo ug tulo ka tuig ni Josias. Nailhan na siya sa Dios sa wala pa siya matawo.
+@ jer-shallum | Jeremiah | told | -609 | exact |
+r: Jeremiah 22:10-12; 2 Kings 23:29-34
+s: Jeremiah 22; 2 Kings 23; Babylonian Chronicle
+en: Josiah dies, and Shallum is taken to Egypt | Shallum is Jehoahaz. Jeremiah says that he will not see his land again.
+tl: Namatay si Josias, at dinala si Sallum sa Egipto | Si Sallum ay si Joachaz. Sinabi ni Jeremias na hindi na niya makikitang muli ang kaniyang lupain.
+ceb: Namatay si Josias, ug gidala si Sallum sa Ehipto | Si Sallum mao si Joachaz. Miingon si Jeremias nga dili na niya makita pag-usab ang iyang yuta.
+@ jer-temple | Jeremiah | told | -608 | about |
+r: Jeremiah 26:1-16; Jeremiah 26:20-23; Jeremiah 7:1-4
+s: Jeremiah 26
+en: Jeremiah speaks in the Temple and is nearly killed | At the beginning of the reign of Jehoiakim. The king kills another prophet, Urijah.
+tl: Nagsalita si Jeremias sa Templo at muntik nang patayin | Sa pasimula ng paghahari ni Joacim. Pinatay ng hari ang isa pang propeta, si Urias.
+ceb: Misulti si Jeremias sa Templo ug hapit patyon | Sa sinugdan sa paghari ni Joacim. Gipatay sa hari ang laing propeta, si Urias.
+@ jer-carchemish | Jeremiah | told | -605 | exact |
+r: Jeremiah 46:2
+s: Jeremiah 46; Babylonian Chronicle
+en: Babylon defeats Egypt at Carchemish | In the fourth year of Jehoiakim, by the river Euphrates.
+tl: Tinalo ng Babilonia ang Egipto sa Carchemis | Sa ikaapat na taon ni Joacim, sa tabi ng ilog Eufrates.
+ceb: Gipildi sa Babilonia ang Ehipto sa Carchemis | Sa ikaupat nga tuig ni Joacim, sa daplin sa suba sa Eufrates.
+@ jer-seventy | Jeremiah | told | -605 | about |
+r: Jeremiah 25:1-12
+s: Jeremiah 25
+en: Jeremiah foretells seventy years | Judah and the nations will serve the king of Babylon seventy years.
+tl: Inihula ni Jeremias ang pitumpung taon | Maglilingkod ang Juda at ang mga bansa sa hari ng Babilonia nang pitumpung taon.
+ceb: Gitagna ni Jeremias ang kapitoan ka tuig | Mag-alagad ang Juda ug ang mga nasod sa hari sa Babilonia sulod sa kapitoan ka tuig.
+@ jer-scroll | Jeremiah | told | -604 | about |
+r: Jeremiah 36:1-4; Jeremiah 36:9; Jeremiah 36:22-32
+s: Jeremiah 36
+en: King Jehoiakim burns the scroll | Baruch wrote the words of Jeremiah in the fourth year of the king. They were read in the fifth. Then God had them written again.
+tl: Sinunog ni Haring Joacim ang balumbon | Isinulat ni Baruch ang mga salita ni Jeremias sa ikaapat na taon ng hari. Binasa ang mga ito sa ikalima. Pagkatapos ay ipinasulat muli ng Dios.
+ceb: Gisunog ni Haring Joacim ang linukot | Gisulat ni Baruch ang mga pulong ni Jeremias sa ikaupat nga tuig sa hari. Gibasa kini sa ikalima. Unya gipasulat kini pag-usab sa Dios.
+@ jer-rechabites | Jeremiah | told | -598 | disputed |
+r: Jeremiah 35:1-14
+s: Jeremiah 35
+en: The Rechabites keep their father's word | They drink no wine. It was in the days of Jehoiakim, when Babylon's army was in the land. The chapter gives no year.
+tl: Tinupad ng mga Rechabita ang salita ng kanilang ama | Hindi sila umiinom ng alak. Noong mga araw ito ni Joacim, nang nasa lupain ang hukbo ng Babilonia. Walang taong ibinibigay ang kabanata.
+ceb: Gituman sa mga Rechabinhon ang pulong sa ilang amahan | Dili sila moinom og bino. Sa mga adlaw kini ni Joacim, sa dihang ang kasundalohan sa Babilonia diha sa yuta. Walay tuig nga gihatag ang kapitulo.
+@ jer-jeconiah | Jeremiah | told | -597 | exact |
+r: Jeremiah 24:1; Jeremiah 52:28; 2 Kings 24:12-16
+s: Jeremiah 24; 2 Kings 24; Babylonian Chronicle
+en: King Jeconiah is taken to Babylon | He is also called Jehoiachin. The princes and craftsmen go with him.
+tl: Dinala si Haring Jeconias sa Babilonia | Tinatawag din siyang Joachin. Kasama niya ang mga prinsipe at mga manggagawa.
+ceb: Gidala si Haring Jeconias sa Babilonia | Gitawag usab siya nga Joachin. Miuban kaniya ang mga prinsipe ug mga magbubuhat.
+@ jer-letter | Jeremiah | told | -596 | about |
+r: Jeremiah 29:1-14
+s: Jeremiah 29
+en: Jeremiah writes to the captives | Build houses, and pray for the city. God will bring you back after seventy years. The letter gives no year.
+tl: Sumulat si Jeremias sa mga bihag | Magtayo kayo ng mga bahay, at ipanalangin ang lunsod. Ibabalik kayo ng Dios pagkatapos ng pitumpung taon. Walang taong ibinibigay ang sulat.
+ceb: Misulat si Jeremias sa mga binihag | Pagtukod kamo og mga balay, ug pag-ampo alang sa siyudad. Ibalik kamo sa Dios human sa kapitoan ka tuig. Walay tuig nga gihatag ang sulat.
+@ jer-yokes | Jeremiah | told | -593 | about |
+r: Jeremiah 27:2-7; Jeremiah 28:1-17
+s: Jeremiah 27-28
+en: Hananiah breaks the yoke | In the fourth year of Zedekiah he promises peace in two years. He dies that same year, as Jeremiah said.
+tl: Binali ni Hananias ang pamatok | Sa ikaapat na taon ni Zedechias ay nangako siya ng kapayapaan sa loob ng dalawang taon. Namatay siya sa taon ding iyon, gaya ng sinabi ni Jeremias.
+ceb: Gibali ni Hananias ang yugo | Sa ikaupat nga tuig ni Zedechias misaad siya og kalinaw sulod sa duha ka tuig. Namatay siya nianang tuiga, sumala sa giingon ni Jeremias.
+@ jer-seraiah | Jeremiah | told | -593 | about |
+r: Jeremiah 51:59-64
+s: Jeremiah 51
+en: Seraiah carries Jeremiah's book to Babylon | He goes with King Zedekiah, reads it there, and sinks it in the Euphrates.
+tl: Dinala ni Seraias ang aklat ni Jeremias sa Babilonia | Sumama siya kay Haring Zedechias, binasa ito roon, at inilubog sa Eufrates.
+ceb: Gidala ni Seraias ang basahon ni Jeremias sa Babilonia | Miuban siya kang Haring Zedechias, gibasa kini didto, ug gilunod sa Eufrates.
+@ jer-siege | Jeremiah | told | -588 | about |
+r: Jeremiah 39:1; Jeremiah 52:4
+s: Jeremiah 39; Jeremiah 52
+en: Babylon besieges Jerusalem | In the ninth year of Zedekiah, in the tenth month.
+tl: Kinubkob ng Babilonia ang Jerusalem | Sa ikasiyam na taon ni Zedechias, sa ikasampung buwan.
+ceb: Gilibotan sa Babilonia ang Jerusalem | Sa ikasiyam nga tuig ni Zedechias, sa ikanapulo nga bulan.
+@ jer-servants | Jeremiah | told | -588 | about |
+r: Jeremiah 34:8-22; Jeremiah 37:5-11
+s: Jeremiah 34; Jeremiah 37
+en: Servants are set free, then taken back | Egypt's army comes out, and Babylon leaves for a time. The masters break their covenant.
+tl: Pinalaya ang mga alipin, saka binawi | Lumabas ang hukbo ng Egipto, at umalis muna ang Babilonia. Sinira ng mga panginoon ang kanilang tipan.
+ceb: Gipagawas ang mga ulipon, unya gibawi | Migula ang kasundalohan sa Ehipto, ug mibiya una ang Babilonia. Gilapas sa mga agalon ang ilang pakigsaad.
+@ jer-field | Jeremiah | told | -587 | about |
+r: Jeremiah 32:1-15
+s: Jeremiah 32
+en: Jeremiah buys a field in Anathoth | He is shut up in prison in the tenth year of Zedekiah. The field is a sign that Israel will live in the land again.
+tl: Bumili si Jeremias ng bukid sa Anathoth | Nakakulong siya sa ikasampung taon ni Zedechias. Ang bukid ay tanda na titira muli ang Israel sa lupain.
+ceb: Mipalit si Jeremias og uma sa Anathoth | Gibilanggo siya sa ikanapulo nga tuig ni Zedechias. Ang uma timaan nga mopuyo pag-usab ang Israel sa yuta.
+@ jer-dungeon | Jeremiah | told | -587 | about |
+r: Jeremiah 37:15-21; Jeremiah 38:6-13
+s: Jeremiah 37-38
+en: Jeremiah is let down into the dungeon | He sinks in the mire. Ebed-melech the Ethiopian pulls him out.
+tl: Inihulog si Jeremias sa hukay | Lumubog siya sa putik. Hinila siya palabas ni Ebed-melech na Etiope.
+ceb: Gitonton si Jeremias sa gahong | Milubog siya sa lapok. Gibira siya pagawas ni Ebed-melech nga Etiopiahanon.
+@ jer-fall | Jeremiah | told | -586 | about | temple1_falls
+r: Jeremiah 39:2-10; Jeremiah 52:12-14
+s: Jeremiah 39; Jeremiah 52
+en: Jerusalem falls and the Temple is burned | In the eleventh year of Zedekiah. He is blinded and taken to Babylon.
+tl: Bumagsak ang Jerusalem at sinunog ang Templo | Sa ikalabing-isang taon ni Zedechias. Binulag siya at dinala sa Babilonia.
+ceb: Napukan ang Jerusalem ug gisunog ang Templo | Sa ikanapulo ug usa ka tuig ni Zedechias. Gibutahan siya ug gidala sa Babilonia.
+@ jer-gedaliah | Jeremiah | told | -586 | disputed |
+r: Jeremiah 40:7; Jeremiah 41:1-3
+s: Jeremiah 40-41
+en: Ishmael murders Gedaliah the governor | At Mizpah, in the seventh month. The year is not named, and some place it later.
+tl: Pinatay ni Ismael ang gobernador na si Gedalias | Sa Mizpa, sa ikapitong buwan. Hindi binanggit ang taon, at inilalagay ito ng iba nang mas huli.
+ceb: Gipatay ni Ismael ang gobernador nga si Gedalias | Sa Mizpa, sa ikapito nga bulan. Wala hinganli ang tuig, ug ang uban nagbutang niini sa mas ulahi.
+@ jer-egypt | Jeremiah | told | -586 | disputed |
+r: Jeremiah 42:19; Jeremiah 43:4-7
+s: Jeremiah 42-43
+en: The people flee to Egypt and take Jeremiah | God had told them to stay. The year is not named.
+tl: Tumakas ang bayan sa Egipto at isinama si Jeremias | Sinabi ng Dios sa kanila na manatili. Hindi binanggit ang taon.
+ceb: Mikalagiw ang katawhan sa Ehipto ug gidala si Jeremias | Giingnan sila sa Dios nga magpabilin. Wala hinganli ang tuig.
+@ jer-last | Jeremiah | told | -585 | about |
+r: Jeremiah 44:1-14
+s: Jeremiah 44
+en: Jeremiah's last words in Egypt | He warns the Jews there, who burn incense to other gods. The year is not named.
+tl: Ang mga huling salita ni Jeremias sa Egipto | Binalaan niya ang mga Judio roon, na nagsusunog ng kamangyan sa ibang mga dios. Hindi binanggit ang taon.
+ceb: Ang kataposang mga pulong ni Jeremias sa Ehipto | Gipasidan-an niya ang mga Judio didto, nga nagsunog og insenso sa ubang mga dios. Wala hinganli ang tuig.
+@ jer-third | Jeremiah | told | -582 | about |
+r: Jeremiah 52:30
+s: Jeremiah 52
+en: A last group is taken to Babylon | 745 people, in the twenty-third year of Nebuchadrezzar.
+tl: Dinala ang huling pangkat sa Babilonia | 745 katao, sa ikadalawampu't tatlong taon ni Nabucodonosor.
+ceb: Gidala ang kataposang pundok sa Babilonia | 745 ka tawo, sa ikakaluhaan ug tulo ka tuig ni Nabucodonosor.
+@ jer-nebuchadnezzar | Jeremiah | foretold | -568 | about |
+r: Jeremiah 43:10-13
+s: Jeremiah 43; Babylonian tablet BM 33041
+en: Babylon comes against Egypt | A broken Babylonian tablet names a march to Egypt in the king's thirty-seventh year. Jeremiah had foretold such a coming.
+tl: Dumating ang Babilonia laban sa Egipto | Binabanggit ng isang basag na tapyas ng Babilonia ang pagmartsa sa Egipto sa ikatatlumpu't pitong taon ng hari. Inihula ni Jeremias ang ganitong pagdating.
+ceb: Miabot ang Babilonia batok sa Ehipto | Usa ka buak nga papan sa Babilonia naghisgot og pagmartsa ngadto sa Ehipto sa ikakatloan ug pito ka tuig sa hari. Gitagna ni Jeremias ang maong pag-abot.
+@ jer-release | Jeremiah | told | -561 | exact |
+r: Jeremiah 52:31-34; 2 Kings 25:27-30
+s: Jeremiah 52; 2 Kings 25
+en: Jehoiachin is let out of prison | In the thirty-seventh year of his captivity, when Evil-merodach begins to reign.
+tl: Pinalaya si Joachin sa bilangguan | Sa ikatatlumpu't pitong taon ng kaniyang pagkabihag, nang magsimulang maghari si Evil-merodach.
+ceb: Gibuhian si Joachin sa bilanggoan | Sa ikakatloan ug pito ka tuig sa iyang pagkabihag, sa pagsugod sa paghari ni Evil-merodach.
+@ jer-babylon | Jeremiah | foretold | -539 | exact | babylon_falls
+r: Jeremiah 25:12; Jeremiah 51:11; Jeremiah 51:28-31
+s: Jeremiah 51; Nabonidus Chronicle
+en: Babylon falls | Jeremiah had named the kings of the Medes.
+tl: Bumagsak ang Babilonia | Binanggit na ni Jeremias ang mga hari ng mga Medo.
+ceb: Napukan ang Babilonia | Gihinganlan na ni Jeremias ang mga hari sa mga Medo.
+@ jer-return | Jeremiah | foretold | -538 | about | cyrus_decree
+r: Jeremiah 29:10; Ezra 1:1-3
+s: Jeremiah 29; Ezra 1
+en: The captives may go home | The word of the LORD by the mouth of Jeremiah is fulfilled (Ezra 1:1).
+tl: Makakauwi na ang mga bihag | Natupad ang salita ng PANGINOON sa bibig ni Jeremias (Ezra 1:1).
+ceb: Makapauli na ang mga binihag | Natuman ang pulong sa GINOO pinaagi sa baba ni Jeremias (Ezra 1:1).
+@ jer-anathoth | Jeremiah | told | | disputed |
+r: Jeremiah 11:18-23
+s: Jeremiah 11
+en: The men of Anathoth plan to kill Jeremiah | His own town does not want him to prophesy.
+tl: Nagbalak ang mga taga-Anathoth na patayin si Jeremias | Ayaw ng sarili niyang bayan na manghula siya.
+ceb: Naglaraw ang mga taga-Anathoth sa pagpatay kang Jeremias | Dili gusto sa iyang kaugalingong lungsod nga siya managna.
+@ jer-drought | Jeremiah | told | | disputed |
+r: Jeremiah 14:1-6
+s: Jeremiah 14
+en: A great drought in Judah | The wells are empty, and the ground is cracked.
+tl: Malaking tagtuyot sa Juda | Walang laman ang mga balon, at bitak-bitak ang lupa.
+ceb: Dakong hulaw sa Juda | Walay sulod ang mga atabay, ug nangaliki ang yuta.
+@ jer-stocks | Jeremiah | told | | disputed |
+r: Jeremiah 20:1-3
+s: Jeremiah 20
+en: Pashur puts Jeremiah in the stocks | A chief officer of the Temple beats him for his words.
+tl: Ikinulong ni Pashur si Jeremias sa mga panggapos | Sinaktan siya ng isang punong opisyal ng Templo dahil sa kaniyang mga salita.
+ceb: Gibutang ni Pashur si Jeremias sa sepohan | Gibunalan siya sa usa ka pangulong opisyal sa Templo tungod sa iyang mga pulong.

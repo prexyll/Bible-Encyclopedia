@@ -1,0 +1,270 @@
+# When what each Bible book tells about took place (owner, 2026-12-30). Not when it was written: that stays in the book's popup.
+# @ book | first year | last year | what the years are | certainty        (negative = BC; Job has no years)
+#   what: story, ministry, life (Daniel), letter, words (songs and wisdom), patmos, none
+# en: how the years are known          tl/ceb: what the book is about | how the years are known
+# Tagalog and Cebuano are DRAFTS: a native reader has not checked them. Then: python tools/fot_timeline_books.py generate
+:: status draft
+@ Genesis | -4004 | -1805 | story | disputed
+en: From Creation (Genesis 1:1) to the death of Joseph (Genesis 50:26). 4004 BC is Ussher's date. Other Bible chronologies differ.
+tl: Mula sa Paglalang hanggang kay Jose | Mula sa Paglalang (Genesis 1:1) hanggang sa kamatayan ni Jose (Genesis 50:26). Ang 4004 BC ay petsa ni Ussher. Magkakaiba ang ibang kronolohiya ng Biblia.
+ceb: Gikan sa Paglalang hangtod kang Jose | Gikan sa Paglalang (Genesis 1:1) hangtod sa kamatayon ni Jose (Genesis 50:26). Ang 4004 BC mao ang petsa ni Ussher. Nagkalahi ang ubang kronolohiya sa Biblia.
+@ Exodus | -1805 | -1445 | story | disputed
+en: It begins with the death of Joseph and his brothers (Exodus 1:6) and ends when the tabernacle is set up (Exodus 40:17). Moses was born about 1526 BC. The Exodus in 1446 BC follows 1 Kings 6:1. Many scholars prefer the 1200s BC.
+tl: Si Moises, ang Paskua at ang Kautusan | Nagsisimula sa kamatayan ni Jose at ng kaniyang mga kapatid (Exodus 1:6) at nagtatapos nang itayo ang tabernakulo (Exodus 40:17). Ipinanganak si Moises noong mga 1526 BC. Ang Exodo noong 1446 BC ay ayon sa 1 Kings 6:1. Mas pinipili ng maraming iskolar ang dekada 1200 BC.
+ceb: Si Moises, ang Pasko ug ang Balaod | Nagsugod sa kamatayon ni Jose ug sa iyang mga igsoon (Exodus 1:6) ug natapos sa pagpatindog sa tabernakulo (Exodus 40:17). Natawo si Moises sa mga 1526 BC. Ang Paggawas sa 1446 BC nagsunod sa 1 Kings 6:1. Daghang iskolar ang mopili sa katuigang 1200 BC.
+@ Leviticus | -1445 | -1445 | story | disputed
+en: God spoke from the tabernacle (Leviticus 1:1), before Israel left Sinai in the second year (Numbers 10:11). It follows the early date of the Exodus.
+tl: Mga saserdote, mga handog at kabanalan | Nagsalita ang Dios mula sa tabernakulo (Leviticus 1:1), bago umalis ang Israel sa Sinai sa ikalawang taon (Numbers 10:11). Sumusunod ito sa maagang petsa ng Exodo.
+ceb: Mga saserdote, mga halad ug pagkabalaan | Misulti ang Dios gikan sa tabernakulo (Leviticus 1:1), sa wala pa mobiya ang Israel sa Sinai sa ikaduhang tuig (Numbers 10:11). Nagsunod kini sa sayo nga petsa sa Paggawas.
+@ Numbers | -1445 | -1406 | story | disputed
+en: From the second year after the Exodus (Numbers 1:1) to the plains of Moab, at the end of the forty years (Numbers 36:13).
+tl: Ang paglalakbay sa ilang | Mula sa ikalawang taon pagkatapos ng Exodo (Numbers 1:1) hanggang sa mga kapatagan ng Moab, sa dulo ng apatnapung taon (Numbers 36:13).
+ceb: Ang panaw sa kamingawan | Gikan sa ikaduhang tuig human sa Paggawas (Numbers 1:1) hangtod sa mga patag sa Moab, sa kataposan sa kap-atan ka tuig (Numbers 36:13).
+@ Deuteronomy | -1406 | -1406 | story | disputed
+en: The last words of Moses, in the eleventh month of the fortieth year (Deuteronomy 1:3), and his death (Deuteronomy 34:5).
+tl: Ang mga huling salita ni Moises | Ang mga huling salita ni Moises, sa ikalabing-isang buwan ng ikaapatnapung taon (Deuteronomy 1:3), at ang kaniyang kamatayan (Deuteronomy 34:5).
+ceb: Ang kataposang mga pulong ni Moises | Ang kataposang mga pulong ni Moises, sa ikanapulo ug usa ka bulan sa ikakap-atan ka tuig (Deuteronomy 1:3), ug ang iyang kamatayon (Deuteronomy 34:5).
+@ Joshua | -1406 | -1380 | story | disputed
+en: From crossing the Jordan (Joshua 3:17) to the death of Joshua (Joshua 24:29). The Bible gives no year for his death, so the end is an estimate.
+tl: Ang pagpasok sa Canaan | Mula sa pagtawid sa Jordan (Joshua 3:17) hanggang sa kamatayan ni Josue (Joshua 24:29). Walang taong ibinibigay ang Biblia sa kaniyang kamatayan, kaya tantiya ang dulo.
+ceb: Ang pagsulod sa Canaan | Gikan sa pagtabok sa Jordan (Joshua 3:17) hangtod sa kamatayon ni Josue (Joshua 24:29). Walay tuig nga gihatag ang Biblia sa iyang kamatayon, busa banabana ang kataposan.
+@ Judges | -1380 | -1050 | story | disputed
+en: From the death of Joshua (Judges 1:1) to the time before Israel had a king (Judges 21:25). The years of some judges overlap, so the dates are estimates.
+tl: Ang panahon ng mga Hukom | Mula sa kamatayan ni Josue (Judges 1:1) hanggang sa panahong wala pang hari ang Israel (Judges 21:25). Nagkakasabay ang mga taon ng ilang hukom, kaya tantiya ang mga petsa.
+ceb: Ang panahon sa mga Maghuhukom | Gikan sa kamatayon ni Josue (Judges 1:1) hangtod sa panahon nga wala pay hari ang Israel (Judges 21:25). Nagdungan ang mga tuig sa pipila ka maghuhukom, busa banabana ang mga petsa.
+@ Ruth | -1120 | -1100 | story | about
+en: In the days when the judges ruled (Ruth 1:1). Boaz was the great-grandfather of David (Ruth 4:21-22), so the story is placed about 1100 BC.
+tl: Si Ruth at ang angkan ni David | Noong mga araw na humahatol ang mga hukom (Ruth 1:1). Si Booz ay lolo sa tuhod ni David (Ruth 4:21-22), kaya inilagay ang kuwento sa mga 1100 BC.
+ceb: Si Ruth ug ang kaliwat ni David | Sa mga adlaw nga nagmando ang mga maghuhukom (Ruth 1:1). Si Booz apohan sa tuhod ni David (Ruth 4:21-22), busa gibutang ang istorya sa mga 1100 BC.
+@ 1 Samuel | -1100 | -1010 | story | about
+en: From the birth of Samuel (1 Samuel 1:20) to the death of Saul (1 Samuel 31:6).
+tl: Si Samuel, si Saul at si David | Mula sa kapanganakan ni Samuel (1 Samuel 1:20) hanggang sa kamatayan ni Saul (1 Samuel 31:6).
+ceb: Si Samuel, si Saul ug si David | Gikan sa pagkatawo ni Samuel (1 Samuel 1:20) hangtod sa kamatayon ni Saul (1 Samuel 31:6).
+@ 2 Samuel | -1010 | -970 | story | about
+en: The reign of David, forty years (2 Samuel 5:4).
+tl: Si Haring David | Ang paghahari ni David, apatnapung taon (2 Samuel 5:4).
+ceb: Si Haring David | Ang paghari ni David, kap-atan ka tuig (2 Samuel 5:4).
+@ 1 Kings | -970 | -852 | story | about
+en: From the last days of David (1 Kings 1:1) to Ahaziah of Israel (1 Kings 22:51).
+tl: Mula kay Solomon hanggang kay Ochozias ng Israel | Mula sa mga huling araw ni David (1 Kings 1:1) hanggang kay Ochozias ng Israel (1 Kings 22:51).
+ceb: Gikan kang Salomon hangtod kang Ochozias sa Israel | Gikan sa kataposang mga adlaw ni David (1 Kings 1:1) hangtod kang Ochozias sa Israel (1 Kings 22:51).
+@ 2 Kings | -853 | -561 | story | about
+en: From Ahaziah of Israel (2 Kings 1:2) to the day Jehoiachin was let out of prison in Babylon (2 Kings 25:27).
+tl: Mula sa mga hari hanggang sa pagkabihag sa Babilonia | Mula kay Ochozias ng Israel (2 Kings 1:2) hanggang sa araw na pinalaya si Joachin sa bilangguan sa Babilonia (2 Kings 25:27).
+ceb: Gikan sa mga hari hangtod sa pagkabihag sa Babilonia | Gikan kang Ochozias sa Israel (2 Kings 1:2) hangtod sa adlaw nga gibuhian si Joachin sa bilanggoan sa Babilonia (2 Kings 25:27).
+@ 1 Chronicles | -1010 | -970 | story | about
+en: The first nine chapters are family lists from Adam (1 Chronicles 1:1). The bar shows the story, from the death of Saul (1 Chronicles 10:6) to Solomon made king (1 Chronicles 29:22).
+tl: Mula kay Adan hanggang kay David, at ang Templo | Ang unang siyam na kabanata ay mga talaan ng angkan mula kay Adan (1 Chronicles 1:1). Ang kuwento ang ipinakikita ng guhit, mula sa kamatayan ni Saul (1 Chronicles 10:6) hanggang sa gawing hari si Solomon (1 Chronicles 29:22).
+ceb: Gikan kang Adan hangtod kang David, ug ang Templo | Ang unang siyam ka kapitulo mga listahan sa kaliwat gikan kang Adan (1 Chronicles 1:1). Ang istorya ang gipakita sa linya, gikan sa kamatayon ni Saul (1 Chronicles 10:6) hangtod gihimong hari si Salomon (1 Chronicles 29:22).
+@ 2 Chronicles | -970 | -538 | story | about
+en: From Solomon (2 Chronicles 1:1) to the decree of Cyrus (2 Chronicles 36:22-23).
+tl: Mula kay Solomon hanggang sa pagbabalik | Mula kay Solomon (2 Chronicles 1:1) hanggang sa utos ni Ciro (2 Chronicles 36:22-23).
+ceb: Gikan kang Salomon hangtod sa pagbalik | Gikan kang Salomon (2 Chronicles 1:1) hangtod sa mando ni Ciro (2 Chronicles 36:22-23).
+@ Ezra | -538 | -457 | story | about
+en: From the decree of Cyrus (Ezra 1:1) to Ezra's journey in the seventh year of Artaxerxes (Ezra 7:7-8).
+tl: Ang pagbabalik at ang muling pagtatayo ng Templo | Mula sa utos ni Ciro (Ezra 1:1) hanggang sa paglalakbay ni Ezra sa ikapitong taon ni Artajerjes (Ezra 7:7-8).
+ceb: Ang pagbalik ug ang pagtukod pag-usab sa Templo | Gikan sa mando ni Ciro (Ezra 1:1) hangtod sa panaw ni Ezra sa ikapitong tuig ni Artajerjes (Ezra 7:7-8).
+@ Nehemiah | -445 | -430 | story | about
+en: From the twentieth year of Artaxerxes (Nehemiah 1:1) to Nehemiah's second visit, after the thirty-second year (Nehemiah 13:6).
+tl: Ang muling pagtatayo ng pader ng Jerusalem | Mula sa ikadalawampung taon ni Artajerjes (Nehemiah 1:1) hanggang sa ikalawang pagdalaw ni Nehemias, pagkatapos ng ikatatlumpu't dalawang taon (Nehemiah 13:6).
+ceb: Ang pagtukod pag-usab sa paril sa Jerusalem | Gikan sa ikakaluhaan ka tuig ni Artajerjes (Nehemiah 1:1) hangtod sa ikaduhang pagduaw ni Nehemias, human sa ikakatloan ug duha ka tuig (Nehemiah 13:6).
+@ Esther | -483 | -473 | story | about
+en: From the third year of Ahasuerus (Esther 1:3) to the end of his twelfth year (Esther 3:7). Ahasuerus is Xerxes of Persia.
+tl: Si Esther sa Persia | Mula sa ikatlong taon ni Assuero (Esther 1:3) hanggang sa dulo ng kaniyang ikalabindalawang taon (Esther 3:7). Si Assuero ay si Xerxes ng Persia.
+ceb: Si Ester sa Persia | Gikan sa ikatulong tuig ni Assuero (Esther 1:3) hangtod sa kataposan sa iyang ikanapulo ug duha ka tuig (Esther 3:7). Si Assuero mao si Xerxes sa Persia.
+@ Job | -2091 | -1805 | none | disputed
+en: The Bible gives no date for Job. The book is often placed in the days of the patriarchs, so it stands there with a broken frame.
+tl: Ang pagdurusa ni Job | Walang petsang ibinibigay ang Biblia para kay Job. Madalas ilagay ang aklat sa panahon ng mga patriarka, kaya naroon ito na may putol-putol na kuwadro.
+ceb: Ang pag-antos ni Job | Walay petsa nga gihatag ang Biblia alang kang Job. Sagad ibutang ang basahon sa panahon sa mga patriarka, busa anaa kini didto nga may putol-putol nga kuwadro.
+@ Psalms | -1406 | -538 | words | about
+en: Songs of many times, from the prayer of Moses (Psalms 90:1) to the return from Babylon (Psalms 126:1). Many are David's.
+tl: Mga awit, mula kay Moises hanggang sa pagbabalik | Mga awit ng maraming panahon, mula sa panalangin ni Moises (Psalms 90:1) hanggang sa pagbabalik mula sa Babilonia (Psalms 126:1). Marami ang kay David.
+ceb: Mga awit, gikan kang Moises hangtod sa pagbalik | Mga awit sa daghang panahon, gikan sa pag-ampo ni Moises (Psalms 90:1) hangtod sa pagbalik gikan sa Babilonia (Psalms 126:1). Daghan ang iya ni David.
+@ Proverbs | -970 | -931 | words | about
+en: The reign of Solomon, whose proverbs these are (Proverbs 1:1). The men of Hezekiah copied out more of them later (Proverbs 25:1).
+tl: Ang karunungan ni Solomon | Ang paghahari ni Solomon, na may-ari ng mga kawikaang ito (Proverbs 1:1). Kinopya ng mga tao ni Ezechias ang iba pa nang bandang huli (Proverbs 25:1).
+ceb: Ang kaalam ni Salomon | Ang paghari ni Salomon, ang tag-iya niining mga proverbio (Proverbs 1:1). Gikopya sa mga tawo ni Ezechias ang uban pa sa ulahi (Proverbs 25:1).
+@ Ecclesiastes | -970 | -931 | words | about
+en: The Preacher was king over Israel in Jerusalem (Ecclesiastes 1:12). We read him as Solomon, so the bar is Solomon's reign.
+tl: Ang kahulugan ng buhay | Ang Mangangaral ay hari sa Israel sa Jerusalem (Ecclesiastes 1:12). Binabasa namin siya bilang si Solomon, kaya ang guhit ay ang paghahari ni Solomon.
+ceb: Ang kahulogan sa kinabuhi | Ang Magwawali hari sa Israel sa Jerusalem (Ecclesiastes 1:12). Among gisabot nga siya si Salomon, busa ang linya mao ang paghari ni Salomon.
+@ Song of Solomon | -970 | -931 | words | about
+en: The song of songs, which is Solomon's (Song of Solomon 1:1). The bar is his reign.
+tl: Awit ng pag-ibig | Ang awit ng mga awit, na kay Solomon (Song of Solomon 1:1). Ang guhit ay ang kaniyang paghahari.
+ceb: Awit sa gugma | Ang awit sa mga awit, nga iya ni Salomon (Song of Solomon 1:1). Ang linya mao ang iyang paghari.
+@ Isaiah | -740 | -700 | ministry | about
+en: From the year King Uzziah died (Isaiah 6:1) into the days of Hezekiah (Isaiah 1:1). He also names the death of Sennacherib in 681 BC (Isaiah 37:38). What he foretold reaches far beyond his own time.
+tl: Mga propesiya tungkol sa Mesiyas | Mula sa taong namatay si Haring Uzias (Isaiah 6:1) hanggang sa mga araw ni Ezechias (Isaiah 1:1). Binanggit din niya ang kamatayan ni Sennacherib noong 681 BC (Isaiah 37:38). Ang inihula niya ay malayong lampas sa sarili niyang panahon.
+ceb: Mga propesiya bahin sa Mesiyas | Gikan sa tuig nga namatay si Haring Uzias (Isaiah 6:1) hangtod sa mga adlaw ni Ezechias (Isaiah 1:1). Gihisgotan usab niya ang kamatayon ni Sennacherib sa 681 BC (Isaiah 37:38). Ang iyang gitagna milapas pag-ayo sa iyang kaugalingong panahon.
+@ Jeremiah | -627 | -585 | ministry | about
+en: From the thirteenth year of Josiah (Jeremiah 1:2) to his last words in Egypt (Jeremiah 44:1). The last lines of the book tell of 561 BC (Jeremiah 52:31).
+tl: Babala at pagkabihag | Mula sa ikalabintatlong taon ni Josias (Jeremiah 1:2) hanggang sa kaniyang mga huling salita sa Egipto (Jeremiah 44:1). Ang mga huling linya ng aklat ay tungkol sa 561 BC (Jeremiah 52:31).
+ceb: Pasidaan ug pagkabihag | Gikan sa ikanapulo ug tulo ka tuig ni Josias (Jeremiah 1:2) hangtod sa iyang kataposang mga pulong sa Ehipto (Jeremiah 44:1). Ang kataposang mga linya sa basahon naghisgot sa 561 BC (Jeremiah 52:31).
+@ Lamentations | -586 | -586 | story | about
+en: Jerusalem has just fallen, and her king is among the Gentiles (Lamentations 1:1; Lamentations 2:9).
+tl: Ang pagbagsak ng Jerusalem | Kababagsak pa lamang ng Jerusalem, at ang kaniyang hari ay nasa gitna ng mga Gentil (Lamentations 1:1; Lamentations 2:9).
+ceb: Ang pagkapukan sa Jerusalem | Bag-o pa lang napukan ang Jerusalem, ug ang iyang hari atua sa taliwala sa mga Gentil (Lamentations 1:1; Lamentations 2:9).
+@ Ezekiel | -593 | -571 | ministry | exact
+en: Ezekiel dates his own messages, from the fifth year of Jehoiachin's captivity (Ezekiel 1:2) to the twenty-seventh year (Ezekiel 29:17).
+tl: Mga pangitain sa pagkabihag | Si Ezekiel mismo ang naglagay ng petsa sa kaniyang mga mensahe, mula sa ikalimang taon ng pagkabihag ni Joachin (Ezekiel 1:2) hanggang sa ikadalawampu't pitong taon (Ezekiel 29:17).
+ceb: Mga panan-awon sa pagkabihag | Si Ezequiel mismo ang nagbutang og petsa sa iyang mga mensahe, gikan sa ikalimang tuig sa pagkabihag ni Joachin (Ezekiel 1:2) hangtod sa ikakaluhaan ug pito ka tuig (Ezekiel 29:17).
+@ Daniel | -605 | -536 | life | about
+en: The life of Daniel in Babylon, from the third year of Jehoiakim (Daniel 1:1) to the third year of Cyrus (Daniel 10:1). His visions reach to the time of the end. The Prophecy lines show them.
+tl: Mga kaharian at propesiya | Ang buhay ni Daniel sa Babilonia, mula sa ikatlong taon ni Joacim (Daniel 1:1) hanggang sa ikatlong taon ni Ciro (Daniel 10:1). Umaabot ang kaniyang mga pangitain hanggang sa panahon ng wakas. Ipinakikita ang mga ito ng mga guhit ng Propesiya.
+ceb: Mga gingharian ug propesiya | Ang kinabuhi ni Daniel sa Babilonia, gikan sa ikatulong tuig ni Joacim (Daniel 1:1) hangtod sa ikatulong tuig ni Ciro (Daniel 10:1). Ang iyang mga panan-awon miabot hangtod sa panahon sa kataposan. Gipakita kini sa mga linya sa Propesiya.
+@ Hosea | -755 | -715 | ministry | about
+en: In the days of Jeroboam II of Israel, and of Uzziah, Jotham, Ahaz and Hezekiah of Judah (Hosea 1:1).
+tl: Ang di-tapat na Israel | Noong mga araw ni Jeroboam II ng Israel, at nina Uzias, Jotam, Achaz at Ezechias ng Juda (Hosea 1:1).
+ceb: Ang dili-matinumanon nga Israel | Sa mga adlaw ni Jeroboam II sa Israel, ug nila Uzias, Jotam, Achaz ug Ezechias sa Juda (Hosea 1:1).
+@ Joel | -830 | -830 | ministry | disputed
+en: The book names no king and no year (Joel 1:1). This chart keeps an early date. Other dates are also taught.
+tl: Mga balang at ang Espiritu; pinagtatalunan ang petsa | Walang binabanggit na hari o taon ang aklat (Joel 1:1). Maagang petsa ang ginagamit ng tsart na ito. May itinuturo ring ibang mga petsa.
+ceb: Mga dulon ug ang Espiritu; gilalisan ang petsa | Walay hari o tuig nga gihisgotan ang basahon (Joel 1:1). Sayo nga petsa ang gigamit niining tsart. Aduna usab laing mga petsa nga gitudlo.
+@ Amos | -767 | -753 | ministry | about
+en: In the days of Uzziah of Judah and Jeroboam II of Israel, two years before the earthquake (Amos 1:1).
+tl: Katarungan | Noong mga araw ni Uzias ng Juda at ni Jeroboam II ng Israel, dalawang taon bago ang lindol (Amos 1:1).
+ceb: Hustisya | Sa mga adlaw ni Uzias sa Juda ug ni Jeroboam II sa Israel, duha ka tuig sa wala pa ang linog (Amos 1:1).
+@ Obadiah | -586 | -586 | ministry | disputed
+en: The book names no year. It stands here at the fall of Jerusalem, when strangers entered her gates (Obadiah 1:11). Some teach an earlier date.
+tl: Ang paghatol sa Edom | Walang binabanggit na taon ang aklat. Narito ito sa pagbagsak ng Jerusalem, nang pumasok ang mga dayuhan sa kaniyang mga pintuan (Obadiah 1:11). May nagtuturo ng mas maagang petsa.
+ceb: Ang paghukom sa Edom | Walay tuig nga gihisgotan ang basahon. Ania kini sa pagkapukan sa Jerusalem, sa dihang misulod ang mga langyaw sa iyang mga ganghaan (Obadiah 1:11). Ang uban nagtudlo og mas sayo nga petsa.
+@ Jonah | -793 | -753 | ministry | about
+en: Jonah prophesied in the days of Jeroboam II (2 Kings 14:25). The bar is that king's reign. The Bible gives no year for the journey to Nineveh.
+tl: Ang Ninive | Nanghula si Jonas noong mga araw ni Jeroboam II (2 Kings 14:25). Ang guhit ay ang paghahari ng haring iyon. Walang taong ibinibigay ang Biblia para sa paglalakbay sa Ninive.
+ceb: Ang Ninive | Nanagna si Jonas sa mga adlaw ni Jeroboam II (2 Kings 14:25). Ang linya mao ang paghari niadtong haria. Walay tuig nga gihatag ang Biblia alang sa panaw ngadto sa Ninive.
+@ Micah | -740 | -700 | ministry | about
+en: In the days of Jotham, Ahaz and Hezekiah (Micah 1:1).
+tl: Ang propesiya tungkol sa Bethlehem | Noong mga araw nina Jotam, Achaz at Ezechias (Micah 1:1).
+ceb: Ang propesiya bahin sa Betlehem | Sa mga adlaw nila Jotam, Achaz ug Ezechias (Micah 1:1).
+@ Nahum | -663 | -612 | ministry | about
+en: After the fall of populous No, the city of Thebes, in 663 BC (Nahum 3:8-10), and before the fall of Nineveh in 612 BC (Nahum 3:7), which he foretold.
+tl: Ang pagbagsak ng Ninive | Pagkatapos bumagsak ang mataong No, ang lunsod ng Tebas, noong 663 BC (Nahum 3:8-10), at bago bumagsak ang Ninive noong 612 BC (Nahum 3:7), na kaniyang inihula.
+ceb: Ang pagkapukan sa Ninive | Human mapukan ang No, ang siyudad sa Tebas, sa 663 BC (Nahum 3:8-10), ug sa wala pa mapukan ang Ninive sa 612 BC (Nahum 3:7), nga iyang gitagna.
+@ Habakkuk | -612 | -605 | ministry | about
+en: Shortly before the Chaldeans came against Judah (Habakkuk 1:6). The book names no king.
+tl: Pananampalataya sa kagipitan | Bago dumating ang mga Caldeo laban sa Juda (Habakkuk 1:6). Walang binabanggit na hari ang aklat.
+ceb: Pagtuo sa kalisdanan | Sa wala pa moabot ang mga Caldeahanon batok sa Juda (Habakkuk 1:6). Walay hari nga gihisgotan ang basahon.
+@ Zephaniah | -640 | -612 | ministry | about
+en: In the days of Josiah (Zephaniah 1:1), before Nineveh fell in 612 BC (Zephaniah 2:13).
+tl: Ang araw ng PANGINOON | Noong mga araw ni Josias (Zephaniah 1:1), bago bumagsak ang Ninive noong 612 BC (Zephaniah 2:13).
+ceb: Ang adlaw sa GINOO | Sa mga adlaw ni Josias (Zephaniah 1:1), sa wala pa mapukan ang Ninive sa 612 BC (Zephaniah 2:13).
+@ Haggai | -520 | -520 | ministry | exact
+en: The second year of Darius (Haggai 1:1). Haggai dates every message.
+tl: Ang muling pagtatayo ng Templo | Ang ikalawang taon ni Dario (Haggai 1:1). May petsa ang bawat mensahe ni Haggeo.
+ceb: Ang pagtukod pag-usab sa Templo | Ang ikaduhang tuig ni Dario (Haggai 1:1). May petsa ang matag mensahe ni Haggeo.
+@ Zechariah | -520 | -518 | ministry | exact
+en: From the second year of Darius (Zechariah 1:1) to the fourth (Zechariah 7:1). Chapters 9 to 14 give no date.
+tl: Mga pangitain tungkol sa Mesiyas | Mula sa ikalawang taon ni Dario (Zechariah 1:1) hanggang sa ikaapat (Zechariah 7:1). Walang petsa ang mga kabanata 9 hanggang 14.
+ceb: Mga panan-awon bahin sa Mesiyas | Gikan sa ikaduhang tuig ni Dario (Zechariah 1:1) hangtod sa ikaupat (Zechariah 7:1). Walay petsa ang mga kapitulo 9 hangtod 14.
+@ Malachi | -430 | -430 | ministry | about
+en: The Temple stood again (Malachi 3:10). The book names no year.
+tl: Ang huling propeta ng Lumang Tipan | Nakatayo na muli ang Templo (Malachi 3:10). Walang binabanggit na taon ang aklat.
+ceb: Ang kataposang propeta sa Daang Tugon | Nagtindog na pag-usab ang Templo (Malachi 3:10). Walay tuig nga gihisgotan ang basahon.
+@ Matthew | -5 | 33 | story | about
+en: From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is the other main date.
+tl: Si Jesus na Hari | Mula bago ipanganak si Jesus (Matthew 1:18) hanggang sa Kaniyang pagkabuhay na maguli (Matthew 28:6). Ang pangunahing petsa ng Krus dito ay AD 33. Ang AD 30 ang isa pang pangunahing petsa.
+ceb: Si Jesus nga Hari | Gikan sa wala pa matawo si Jesus (Matthew 1:18) hangtod sa Iyang pagkabanhaw (Matthew 28:6). Ang panguna nga petsa sa Krus dinhi AD 33. Ang AD 30 mao ang lain nga panguna nga petsa.
+@ Mark | 29 | 33 | story | about
+en: From the baptism of Jesus (Mark 1:9) to His ascension (Mark 16:19). The years follow the date you choose for the Cross.
+tl: Si Jesus na Lingkod | Mula sa bautismo ni Jesus (Mark 1:9) hanggang sa Kaniyang pag-akyat sa langit (Mark 16:19). Sumusunod ang mga taon sa petsa ng Krus na pipiliin mo.
+ceb: Si Jesus nga Alagad | Gikan sa bautismo ni Jesus (Mark 1:9) hangtod sa Iyang pagkayab (Mark 16:19). Nagsunod ang mga tuig sa petsa sa Krus nga imong gipili.
+@ Luke | -5 | 33 | story | about
+en: From the promise of the birth of John the Baptist (Luke 1:13) to the ascension of Jesus (Luke 24:51).
+tl: Si Jesus, Anak ng tao | Mula sa pangako ng kapanganakan ni Juan Bautista (Luke 1:13) hanggang sa pag-akyat ni Jesus sa langit (Luke 24:51).
+ceb: Si Jesus, Anak sa tawo | Gikan sa saad sa pagkatawo ni Juan Bautista (Luke 1:13) hangtod sa pagkayab ni Jesus (Luke 24:51).
+@ John | 29 | 33 | story | about
+en: From the witness of John the Baptist (John 1:29) to the risen Christ by the sea (John 21:1). The first verse looks back to the beginning (John 1:1).
+tl: Si Jesus, Anak ng Dios, ang Verbo | Mula sa patotoo ni Juan Bautista (John 1:29) hanggang sa nabuhay na Cristo sa tabi ng dagat (John 21:1). Ang unang talata ay tumitingin pabalik sa pasimula (John 1:1).
+ceb: Si Jesus, Anak sa Dios, ang Pulong | Gikan sa pamatuod ni Juan Bautista (John 1:29) hangtod sa nabanhaw nga Cristo sa daplin sa dagat (John 21:1). Ang unang bersikulo naglantaw balik sa sinugdan (John 1:1).
+@ Acts | 33 | 62 | story | about
+en: From the ascension of Jesus (Acts 1:9) to the end of Paul's two years in Rome (Acts 28:30).
+tl: Ang simula ng iglesia, at si Pablo | Mula sa pag-akyat ni Jesus sa langit (Acts 1:9) hanggang sa dulo ng dalawang taon ni Pablo sa Roma (Acts 28:30).
+ceb: Ang sinugdanan sa iglesia, ug si Pablo | Gikan sa pagkayab ni Jesus (Acts 1:9) hangtod sa kataposan sa duha ka tuig ni Pablo sa Roma (Acts 28:30).
+@ Romans | 57 | 57 | letter | about
+en: Paul was about to carry the gift of the churches to Jerusalem (Romans 15:25-26). That is his stay in Greece (Acts 20:2-3).
+tl: Ang ebanghelyo na ipinaliwanag | Dadalhin na ni Pablo ang kaloob ng mga iglesia sa Jerusalem (Romans 15:25-26). Iyon ang pagtira niya sa Grecia (Acts 20:2-3).
+ceb: Ang ebanghelyo nga gipatin-aw | Dad-on na ni Pablo ang gasa sa mga iglesia ngadto sa Jerusalem (Romans 15:25-26). Mao kadto ang iyang pagpuyo sa Gresya (Acts 20:2-3).
+@ 1 Corinthians | 55 | 55 | letter | about
+en: Paul was at Ephesus (1 Corinthians 16:8), where he worked for two years (Acts 19:10).
+tl: Mga suliranin ng iglesia | Nasa Efeso si Pablo (1 Corinthians 16:8), kung saan siya naglingkod nang dalawang taon (Acts 19:10).
+ceb: Mga suliran sa iglesia | Atua si Pablo sa Efeso (1 Corinthians 16:8), diin siya nag-alagad og duha ka tuig (Acts 19:10).
+@ 2 Corinthians | 56 | 56 | letter | about
+en: Paul had come to Macedonia (2 Corinthians 7:5), on the way to Greece (Acts 20:1-2).
+tl: Ang ministeryo ni Pablo | Dumating na si Pablo sa Macedonia (2 Corinthians 7:5), papunta sa Grecia (Acts 20:1-2).
+ceb: Ang ministeryo ni Pablo | Miabot na si Pablo sa Macedonia (2 Corinthians 7:5), padulong sa Gresya (Acts 20:1-2).
+@ Galatians | 49 | 49 | letter | disputed
+en: Placed soon after Paul's first journey (Acts 14:21-23), near the meeting at Jerusalem (Acts 15:2). Others place it some years later.
+tl: Pananampalataya, hindi kautusan | Inilagay agad pagkatapos ng unang paglalakbay ni Pablo (Acts 14:21-23), malapit sa pagpupulong sa Jerusalem (Acts 15:2). Inilalagay ito ng iba makalipas ang ilang taon.
+ceb: Pagtuo, dili balaod | Gibutang human dayon sa unang panaw ni Pablo (Acts 14:21-23), duol sa tigom sa Jerusalem (Acts 15:2). Ang uban nagbutang niini paglabay sa pipila ka tuig.
+@ Ephesians | 60 | 62 | letter | about
+en: Paul was a prisoner (Ephesians 3:1). This chart follows his two years in Rome (Acts 28:30).
+tl: Ang iglesia at ang kagayakan ng Dios | Bilanggo si Pablo (Ephesians 3:1). Sinusundan ng tsart na ito ang dalawang taon niya sa Roma (Acts 28:30).
+ceb: Ang iglesia ug ang hinagiban sa Dios | Binilanggo si Pablo (Ephesians 3:1). Nagsunod kining tsart sa iyang duha ka tuig sa Roma (Acts 28:30).
+@ Philippians | 60 | 62 | letter | about
+en: Paul was in bonds (Philippians 1:13) and sends greetings from Caesar's household (Philippians 4:22).
+tl: Kagalakan sa bilangguan | Nasa tanikala si Pablo (Philippians 1:13) at nagpapadala ng bati mula sa sambahayan ni Cesar (Philippians 4:22).
+ceb: Kalipay sa bilanggoan | Gigapos si Pablo (Philippians 1:13) ug nagpadala og pangumusta gikan sa panimalay ni Cesar (Philippians 4:22).
+@ Colossians | 60 | 62 | letter | about
+en: Paul was in bonds (Colossians 4:3). Onesimus went with this letter (Colossians 4:9).
+tl: Si Cristo ang kataastaasan | Nasa tanikala si Pablo (Colossians 4:3). Sumama si Onesimo sa sulat na ito (Colossians 4:9).
+ceb: Si Cristo ang labaw sa tanan | Gigapos si Pablo (Colossians 4:3). Miuban si Onesimo niining sulat (Colossians 4:9).
+@ 1 Thessalonians | 51 | 51 | letter | about
+en: Timotheus had just come back from Thessalonica (1 Thessalonians 3:6). Paul was then at Corinth (Acts 18:5).
+tl: Si Jesus ay babalik | Kababalik pa lamang ni Timoteo mula sa Tesalonica (1 Thessalonians 3:6). Nasa Corinto noon si Pablo (Acts 18:5).
+ceb: Si Jesus mobalik | Bag-o pa lang mibalik si Timoteo gikan sa Tesalonica (1 Thessalonians 3:6). Atua si Pablo sa Corinto niadtong panahona (Acts 18:5).
+@ 2 Thessalonians | 51 | 51 | letter | about
+en: Soon after the first letter, while Silvanus and Timotheus were still with Paul (2 Thessalonians 1:1).
+tl: Ang araw ng Panginoon | Hindi nagtagal pagkatapos ng unang sulat, habang kasama pa ni Pablo sina Silvano at Timoteo (2 Thessalonians 1:1).
+ceb: Ang adlaw sa Ginoo | Wala madugay human sa unang sulat, samtang kauban pa ni Pablo si Silvano ug Timoteo (2 Thessalonians 1:1).
+@ 1 Timothy | 64 | 64 | letter | about
+en: Paul had gone to Macedonia and left Timothy at Ephesus (1 Timothy 1:3). This is placed after his two years in Rome. The letter gives no year.
+tl: Mga pinuno ng iglesia | Pumunta si Pablo sa Macedonia at iniwan si Timoteo sa Efeso (1 Timothy 1:3). Inilagay ito pagkatapos ng dalawang taon niya sa Roma. Walang taong ibinibigay ang sulat.
+ceb: Mga pangulo sa iglesia | Miadto si Pablo sa Macedonia ug gibilin si Timoteo sa Efeso (1 Timothy 1:3). Gibutang kini human sa iyang duha ka tuig sa Roma. Walay tuig nga gihatag ang sulat.
+@ 2 Timothy | 67 | 67 | letter | about
+en: Paul was in prison again, and his death was near (2 Timothy 4:6). The letter gives no year.
+tl: Ang huling sulat ni Pablo | Nasa bilangguan muli si Pablo, at malapit na ang kaniyang kamatayan (2 Timothy 4:6). Walang taong ibinibigay ang sulat.
+ceb: Ang kataposang sulat ni Pablo | Napriso pag-usab si Pablo, ug duol na ang iyang kamatayon (2 Timothy 4:6). Walay tuig nga gihatag ang sulat.
+@ Titus | 63 | 63 | letter | about
+en: Paul had left Titus in Crete (Titus 1:5). This is placed after his two years in Rome. The letter gives no year.
+tl: Kaayusan ng iglesia | Iniwan ni Pablo si Tito sa Creta (Titus 1:5). Inilagay ito pagkatapos ng dalawang taon niya sa Roma. Walang taong ibinibigay ang sulat.
+ceb: Kahusay sa iglesia | Gibilin ni Pablo si Tito sa Creta (Titus 1:5). Gibutang kini human sa iyang duha ka tuig sa Roma. Walay tuig nga gihatag ang sulat.
+@ Philemon | 60 | 62 | letter | about
+en: Paul was a prisoner (Philemon 1:9) and sent Onesimus back to his master (Philemon 1:12).
+tl: Patawarin si Onesimo | Bilanggo si Pablo (Philemon 1:9) at pinabalik niya si Onesimo sa kaniyang panginoon (Philemon 1:12).
+ceb: Pasayloa si Onesimo | Binilanggo si Pablo (Philemon 1:9) ug iyang gipabalik si Onesimo ngadto sa iyang agalon (Philemon 1:12).
+@ Hebrews | 68 | 68 | letter | about
+en: The priests still stood daily at the altar (Hebrews 10:11). So it is placed before the Temple fell in AD 70. The letter gives no year.
+tl: Si Jesus ang dakilang Saserdote | Araw-araw pang tumatayo ang mga saserdote sa dambana (Hebrews 10:11). Kaya inilagay ito bago bumagsak ang Templo noong AD 70. Walang taong ibinibigay ang sulat.
+ceb: Si Jesus ang labawng Saserdote | Matag adlaw pa nga nagtindog ang mga saserdote sa halaran (Hebrews 10:11). Busa gibutang kini sa wala pa mapukan ang Templo sa AD 70. Walay tuig nga gihatag ang sulat.
+@ James | 48 | 48 | letter | disputed
+en: James was a leader of the church at Jerusalem (Acts 15:13). The letter gives no year, and other dates are taught.
+tl: Pananampalatayang may gawa | Si Santiago ay pinuno ng iglesia sa Jerusalem (Acts 15:13). Walang taong ibinibigay ang sulat, at may itinuturong ibang mga petsa.
+ceb: Pagtuo nga may buhat | Si Santiago pangulo sa iglesia sa Jerusalem (Acts 15:13). Walay tuig nga gihatag ang sulat, ug adunay laing mga petsa nga gitudlo.
+@ 1 Peter | 64 | 64 | letter | about
+en: Believers were reproached for the name of Christ (1 Peter 4:14). The letter gives no year.
+tl: Mga Cristianong nagdurusa | Inaalipusta ang mga mananampalataya dahil sa pangalan ni Cristo (1 Peter 4:14). Walang taong ibinibigay ang sulat.
+ceb: Mga Cristohanon nga nag-antos | Gitamay ang mga magtotoo tungod sa ngalan ni Cristo (1 Peter 4:14). Walay tuig nga gihatag ang sulat.
+@ 2 Peter | 67 | 67 | letter | about
+en: Peter knew that his death was near (2 Peter 1:14). The letter gives no year.
+tl: Mga bulaang guro | Alam ni Pedro na malapit na ang kaniyang kamatayan (2 Peter 1:14). Walang taong ibinibigay ang sulat.
+ceb: Mga bakakong magtutudlo | Nahibalo si Pedro nga duol na ang iyang kamatayon (2 Peter 1:14). Walay tuig nga gihatag ang sulat.
+@ 1 John | 90 | 90 | letter | about
+en: John writes as one who saw and touched the Lord (1 John 1:1). The letter gives no year.
+tl: Pag-ibig at katotohanan | Sumusulat si Juan bilang nakakita at nakahipo sa Panginoon (1 John 1:1). Walang taong ibinibigay ang sulat.
+ceb: Gugma ug kamatuoran | Nagsulat si Juan isip nakakita ug nakahikap sa Ginoo (1 John 1:1). Walay tuig nga gihatag ang sulat.
+@ 2 John | 90 | 90 | letter | about
+en: John calls himself the elder (2 John 1:1). The letter gives no year.
+tl: Lumakad sa katotohanan | Tinatawag ni Juan ang sarili na matanda (2 John 1:1). Walang taong ibinibigay ang sulat.
+ceb: Lakaw sa kamatuoran | Gitawag ni Juan ang iyang kaugalingon nga anciano (2 John 1:1). Walay tuig nga gihatag ang sulat.
+@ 3 John | 90 | 90 | letter | about
+en: John calls himself the elder (3 John 1:1). The letter gives no year.
+tl: Pagtanggap sa mga panauhin | Tinatawag ni Juan ang sarili na matanda (3 John 1:1). Walang taong ibinibigay ang sulat.
+ceb: Pagdawat sa mga bisita | Gitawag ni Juan ang iyang kaugalingon nga anciano (3 John 1:1). Walay tuig nga gihatag ang sulat.
+@ Jude | 65 | 65 | letter | about
+en: Jude was the brother of James (Jude 1:1). The letter gives no year.
+tl: Ipaglaban ang pananampalataya | Si Judas ay kapatid ni Santiago (Jude 1:1). Walang taong ibinibigay ang sulat.
+ceb: Panalipdi ang pagtuo | Si Judas igsoon ni Santiago (Jude 1:1). Walay tuig nga gihatag ang sulat.
+@ Revelation | 95 | 95 | patmos | about
+en: The bar is John on the isle called Patmos (Revelation 1:9). What he saw of the things "hereafter" (Revelation 4:1) stands in the future parts of the Timeline, with no dates.
+tl: Propesiya at ang Bagong Jerusalem | Ang guhit ay si Juan sa pulo na tinatawag na Patmos (Revelation 1:9). Ang nakita niya na mangyayari "pagkatapos" (Revelation 4:1) ay nasa mga hinaharap na bahagi ng Timeline, na walang petsa.
+ceb: Propesiya ug ang Bag-ong Jerusalem | Ang linya mao si Juan sa pulo nga ginganlan og Patmos (Revelation 1:9). Ang iyang nakita nga mahitabo "sa ulahi" (Revelation 4:1) anaa sa umaabot nga mga bahin sa Timeline, nga walay petsa.

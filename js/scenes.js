@@ -203,8 +203,9 @@ const SCENES = (() => {
   S.timeend = () => sky('storm') + ground(400, '#5a5c3c', '#3b3d28') +
     P(1, glow(140, 230, 170), Art.michael(140, 300, 1.7), label(140, 388, 'Michael', 24), label(140, 414, 'shown as light: a symbol', 16)) +
     P(2, cloud(350, 90, 1.2, '#3a3d45'), cloud(440, 70, 1, '#4a4d55'), line('M340,110 L322,170 L350,166 L330,232 M430,90 L412,150 L438,146 L424,200', C.gold2, 6, 'class="fk"'), city(380, 400, .9, '#8d8063', '#6f6348'), fires(330, 340, 110, 4, .7)) +
-    P(3, rep(3, i => path(`M${500 + i * 54},452 v-30 a16,16 0 0 1 32,0 v30Z`, C.stone)), glow(566, 360, 90), person(516, 410, .95, { robe: C.white, arms: 'up' }), person(570, 396, .95, { robe: C.white, arms: 'up' }), person(626, 430, .95, { robe: '#4a4038', arms: 'down' })) +
-    P(4, scroll(706, 240, 1, 4), chain(640, 210, 772, 210, 10), chain(640, 270, 772, 270, 10), label(706, 336, 'sealed', 26));
+    P(3, rep(3, i => path(`M${500 + i * 54},452 v-30 a16,16 0 0 1 32,0 v30Z`, C.stone)), glow(566, 360, 90), person(516, 410, .95, { robe: C.white, arms: 'up' }), person(570, 396, .95, { robe: C.white, arms: 'up' })) +
+    P(4, person(626, 430, .95, { robe: '#4a4038', arms: 'down' })) +
+    P(5, scroll(706, 240, 1, 4), chain(640, 210, 772, 210, 10), chain(640, 270, 772, 270, 10), label(706, 336, 'sealed', 26));
 
   // ---------- church ----------
   S.pentecost = () => sky('day') + ground(410, '#b49d67', '#86713f') +

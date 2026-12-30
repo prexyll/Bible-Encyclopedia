@@ -89,7 +89,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 56), "Expected FOT schema-v2 through v55 master")
+    audit.require(version in range(2, 57), "Expected FOT schema-v2 through v56 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -152,6 +152,11 @@ def validate(db, baseline=False):
         validate_timeline_people(db)
         from fot_translations import validate as validate_translations
         validate_translations(db)
+    if version >= 56:
+        from fot_timeline_books import validate as validate_timeline_books
+        validate_timeline_books(db)
+        from fot_timeline_v56 import validate as validate_timeline
+        validate_timeline(db)
     if version >= 35:
         validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -375,9 +380,10 @@ def render_asset(db,path,treasury_data=None):
 # App files that only a later schema produces. An export from an older master would leave them out, or overwrite
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 39,
-             "data/history.js": 40, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
+             "data/history.js": 56, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
              "data/related-studies.js": 33, "data/topic-lessons.js": 54, "data/timeline-people.js": 54,
              "data/topic-lessons.tl.js": 54, "data/topic-lessons.ceb.js": 54, "data/timeline-people.tl.js": 54, "data/timeline-people.ceb.js": 54,
+             "data/timeline-books.js": 56, "data/timeline-books.tl.js": 56, "data/timeline-books.ceb.js": 56,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
              "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
@@ -528,6 +534,11 @@ def export(master,dest,root,allow_older=False):
                 for asset_path, raw in render_translations(db).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 56:
+                from fot_timeline_books import render as render_timeline_books
+                for asset_path, raw in render_timeline_books(db).items():
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         if version >= 50:
             from fot_static_art import copy_art
@@ -664,6 +675,9 @@ def verify_master_generated(database, generated):
             expected[people_asset] = render_timeline_people(db)
             from fot_translations import render as render_translations
             expected.update(render_translations(db))
+        if version >= 56:
+            from fot_timeline_books import render as render_timeline_books
+            expected.update(render_timeline_books(db))
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
         roots = ['data', 'ministry/data', 'ministry/art/data']
         actual = sorted(p.relative_to(generated).as_posix() for folder in roots for p in (generated/folder).rglob('*') if p.is_file())

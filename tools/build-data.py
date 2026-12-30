@@ -232,7 +232,7 @@ for n, line in enumerate((root / "db/prophecies.txt").read_text(encoding="utf-8"
         continue
     if line.startswith("@"):
         pid, group, status, given, done, lessons = (x.strip() for x in line[1:].split("|"))
-        need(status in ("fulfilled", "partly", "future"), f"{where}: unknown status")
+        need(status in ("fulfilled", "partly", "future", "type"), f"{where}: unknown status")
         cur = dict(id=pid, group=group, status=status, given=int(given), done=int(done) if done else None,
                    lessons=[int(x) for x in lessons.split(",") if x], steps=[])
         prophecies.append(cur)
@@ -265,7 +265,7 @@ for e in events:
     need(e["year"] != 0, f"{where}: there is no year 0")
 
 # Each prophecy step points to where it happens on the timeline: a real event, a year, or a future part (no date set).
-FUTURE, KINDS, byid = "RTAKE", ("given", "fulfil", "part", "shadow", "age", "lesson", "possible"), {e["id"]: e for e in events}
+FUTURE, KINDS, byid = "RTAKE", ("given", "fulfil", "part", "shadow", "age", "lesson", "possible", "past"), {e["id"]: e for e in events}
 for p in prophecies:
     for s in p["steps"]:
         where, at = s.pop("where"), []

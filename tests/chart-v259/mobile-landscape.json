@@ -1,0 +1,56 @@
+{
+ "start": {
+  "lines": [
+   "pr:seed 92→832",
+   "pr:abraham 234→832",
+   "pr:passover 282→832",
+   "pr:brazen 301→832",
+   "pr:sceptre 251→832",
+   "pr:virgin 601→832",
+   "pr:donkey 745→832",
+   "ends:cross,resurrection 492→832",
+   "pr:servant 615→832",
+   "pr:feasts 282→832",
+   "pr:nineveh 636→651",
+   "pr:tyre 662→832",
+   "pr:seventy 654→720",
+   "pr:cyrus 615→719",
+   "pr:bones 663→832",
+   "pr:statue 655→832",
+   "pr:furnace 656→832",
+   "pr:tree 681→691",
+   "pr:wall 719→719",
+   "pr:lions 720→832",
+   "pr:beasts 702→832",
+   "pr:ramgoat 705→832",
+   "pr:weeks 719→832",
+   "pr:kings 723→832",
+   "pr:timeend 723→832",
+   "pr:pentecost 562→832",
+   "pr:olives 745→832",
+   "pr:millennium 615→832",
+   "pr:ezektemple 678→832"
+  ],
+  "all": "c166a47ab3bf3e562b1d"
+ },
+ "zoomed in": {
+  "lines": [
+   "pr:passover 133→832",
+   "pr:brazen 167→832",
+   "pr:virgin 708→832",
+   "ends:cross,resurrection 512→832",
+   "pr:servant 733→832",
+   "pr:feasts 134→832",
+   "pr:nineveh 770→798",
+   "pr:tyre 817→832",
+   "pr:seventy 803→832",
+   "pr:cyrus 733→832",
+   "pr:bones 819→832",
+   "pr:statue 805→832",
+   "pr:furnace 807→832",
+   "pr:pentecost 637→832",
+   "pr:millennium 733→832"
+  ],
+  "all": "610d07654fdb6ad85e3d"
+ }
+}

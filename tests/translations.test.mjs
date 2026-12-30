@@ -53,7 +53,7 @@ test('each file waits for its own page and language, and is saved for offline us
   const html = read('index.html'), first = html.replace(/<template id="later">[\s\S]*?<\/template>/, ''), core = read('js/core.js');
   const saved = new Function('self', 'caches', read('sw.js') + ';return CORE')({ addEventListener() {} }, {});
   for (const f of FILES) { assert.ok(!first.includes(f) && html.includes(f), f); assert.ok(saved.includes(f), f); }
-  assert.match(core, /TRANSLATED = \{ timelinePeople: 'data\/timeline-people', discipleship: 'data\/topic-lessons' \}/);
+  assert.match(core, /TRANSLATED = \{ timelinePeople: 'data\/timeline-people', timelineBooks: 'data\/timeline-books', discipleship: 'data\/topic-lessons' \}/);
 });
 
 test('three groups of dates: established, approximate, and unknown', () => {

@@ -281,7 +281,7 @@ const FOTLibrary = (() => {
   });
 
   // ---------- Prophecy ----------
-  const STATUS = { fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future' };
+  const STATUS = { fulfilled: 'Fulfilled', partly: 'Partly fulfilled', future: 'Still future', type: 'A picture (type), not a prophecy' };
   source('prophecy', () => PROPHECIES.map(p => entry('Prophecy', PGROUPS[p.group] || p.group, 'prophecy:' + p.id, p.en, () => {
     const svg = Art.svg(SCENES[p.id]());
     return { title: p.en, own: { tl: p.tl, ceb: p.ceb }, sections: [
@@ -313,7 +313,7 @@ const FOTLibrary = (() => {
   const events = rows => rows.length ? [table('What happened', [['Year', 'What happened', 'Verses'], ...rows])] : [];
   source('biblestory', () => [
     ...BSTORY.map((h, i) => {
-      const years = h.c === 'future' ? 'No dates given' : `${plainYear(storyYear(h.a))} to ${h.b >= 2026 ? 'today' : plainYear(storyYear(h.b))}${h.c === 'disputed' ? ' (dates disputed)' : ' (about)'}`;
+      const years = h.c === 'future' ? 'No dates given' : `${plainYear(storyYear(h.a))} to ${h.b >= NOW ? 'today' : plainYear(storyYear(h.b))}${h.c === 'disputed' ? ' (dates disputed)' : ' (about)'}`;
       const year = y => y === null ? '' : y === 'cross' ? 'The Cross' : y === 'baptism' ? 'Before the Cross' : plainYear(storyYear(y));
       return entry('Bible Story', 'The story in 16 parts', 'biblestory:' + (i + 1), `${i + 1}. ${h.t}`, () => ({
         title: h.t, sections: [sec(h.t, `${years}\n${h.s}`), drawn('Picture', CH_ART[i]),
@@ -388,7 +388,7 @@ const FOTLibrary = (() => {
       const dated = own().filter(s => s[1] !== null && s[1] !== undefined);
       return { title: I.t, sections: [
         sec(I.t, I.d),
-        ...(dated.length ? [art(I.t, FOTLibraryArt.timeline(dated.map(s => ({ from: s[1], to: Math.min(s[2] ?? s[1], 2026), label: s[3], color: s[4] })), { label: I.t }))] : []),
+        ...(dated.length ? [art(I.t, FOTLibraryArt.timeline(dated.map(s => ({ from: s[1], to: Math.min(s[2] ?? s[1], NOW), label: s[3], color: s[4] })), { label: I.t }))] : []),
         sec('Bible', I.b), ...(I.h ? [sec('History', I.h)] : []), ...(I.p ? [sec('Prophecy', I.p)] : []),
       ] };
     }, { keys: own().map(s => s[3]) });
@@ -397,7 +397,7 @@ const FOTLibrary = (() => {
     title: 'The Trail of Blood: churches through history',
     sections: [sec('A view of history', 'This is the Baptist succession view of J. M. Carroll (1931) and John T. Christian (1922). Most historians, and many Baptists, say that no record shows one unbroken chain of churches; some of these groups also held beliefs Baptists reject. The promise of Christ to keep His church does not depend on this chart.', ['Matthew 16:18']),
       art('The groups followed', FOTLibraryArt.timeline(TRAIL.map(g => ({ from: g[1], to: g[2], label: g[0], color: g[7] })), { label: 'Baptist trail chart' })),
-      ...TRAIL.map(g => sec(g[0], `About AD ${g[1]} to ${g[2] >= 2026 ? 'today' : 'AD ' + g[2]} · ${g[3]}\n${g[4]}`))],
+      ...TRAIL.map(g => sec(g[0], `About AD ${g[1]} to ${g[2] >= NOW ? 'today' : 'AD ' + g[2]} · ${g[3]}\n${g[4]}`))],
   }), { keys: TRAIL.map(g => g[0]) })]);
   source('lines', () => [
     ...[['good', 'From Antioch to the King James Bible'], ['bad', 'The line from Alexandria to the modern versions']].map(([side, title]) => entry('Church & World History', 'How the Bible came to us', 'lines:' + side, title, () => ({

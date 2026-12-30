@@ -8,7 +8,7 @@ function viewProphecy(el, [id, step]) {
     <nav class="section-panel prophecy-tools" aria-label="${esc(t('endtimes'))}">${LessonView.linkRow({href:'#/end',label:t('endtimes'),description:'View the complete prophetic timeline'})}</nav>
     <p class="hint">Teaching view: Biblical Truth — Rightly Divided, dispensational. Each page also says where other Christians differ.</p>${langNote()}
     <div class="filters"><div class="seg wrap">${btn('g', '', 'All')}${Object.entries(PGROUPS).map(([k, n]) => btn('g', k, n)).join('')}</div>
-    <div class="seg wrap">${btn('s', '', 'Any status')}${['fulfilled', 'partly', 'future'].map(k => btn('s', k, t(k))).join('')}</div></div>
+    <div class="seg wrap">${btn('s', '', 'Any status')}${['fulfilled', 'partly', 'future', 'type'].map(k => btn('s', k, t(k))).join('')}</div></div>
     <p class="hint">${list.length} of ${PROPHECIES.length} drawings</p>
     <div class="gallery">${list.map(pThumb).join('') || `<p>${t('none')}</p>`}</div></div>`;
   $('.filters', el).onclick = e => { const d = e.target.dataset, k = 'g' in d ? 'g' : 's' in d ? 's' : ''; if (!k) return; PF[k] = d[k]; viewProphecy(el, []); $(`[data-${k}="${d[k]}"]`, el)?.focus(); };

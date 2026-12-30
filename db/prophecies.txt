@@ -1,11 +1,11 @@
 # Prophecy database. One block per prophecy; edit freely, then run tools/build-data.py
-# @ id | group | status (fulfilled, partly, future) | year given | year fulfilled (blank = future) | lesson numbers
+# @ id | group | status (fulfilled, partly, future, type = a picture of what is to come, not a prophecy) | year given | year fulfilled (blank = future) | lesson numbers
 # en/tl/ceb = title, sum = short meaning, view = how other Christians read it
 # key = the verse where it is given | the verse where it is fulfilled (shown at the two ends on the timeline)
 # src = book reference, with a note where its dates differ from this app
 # - step title | Bible refs | explanation | when / match | timeline link(s), separated by ";"
 #   link: "= kind event" (year from db/history.csv), "YEAR:exact|about|disputed kind", "R|T|A|K|E kind" (future part: Rapture, Tribulation, Second Coming, Kingdom, Eternity; no date), "- kind" (no date)
-#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), possible (a connection Scripture does not name), age (church-age view), lesson (no timeline point)
+#   kind: given (the type or promise itself), fulfil, part (partly), shadow (a picture only, not the fulfilment), possible (a connection Scripture does not name), age (church-age view), lesson (no timeline point), past (history that a vision looks back to)
 # Years: negative = BC. Teaching view: Biblical Truth — Rightly Divided, dispensational. No dates are set for future events.
 
 @ seed | messiah | partly | -4004 | 33 | 2,88
@@ -209,29 +209,29 @@ key: Ezekiel 37:11 | Ezekiel 37:21
 en: Dry Bones Live: Israel Regathered
 tl: Nabuhay ang mga Tuyong Buto
 ceb: Nabuhi ang mga Uga nga Bukog
-sum: Ezekiel sees scattered Israel come back first as a nation, and later alive to God.
-view: Dispensational teachers see a beginning in 1948. Others see the return from Babylon, or the Church.
+sum: Ezekiel sees scattered Israel come back first as a nation, and later alive to God. The nation of 1948 is a beginning only. The breath has not yet come.
+view: Many dispensational teachers see a beginning in 1948. Scripture does not name that year. Others see the return from Babylon, or the Church.
 - Very dry bones | Ezekiel 37:1-3; Ezekiel 37:11 | Israel says its hope is lost. | Scattered for centuries | = part temple70
-- Bone to his bone | Ezekiel 37:7-8 | The body comes together, but has no breath yet. | Israel reborn, 14 May 1948 | = part israel1948
-- Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives. | Still future | A fulfil
+- Bone to his bone | Ezekiel 37:7-8 | The body comes together, but has no breath yet. Israel became a nation again in history, but the people have not yet turned to Christ. | A beginning only, 14 May 1948 | = part israel1948
+- Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives. This is the spiritual restoration. | Still future | A fulfil
 - One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | The two sticks become one under one shepherd. | The Kingdom | K fulfil
 
-@ statue | daniel | partly | -603 | -539 | 2,41
-key: Daniel 2:31 | Daniel 2:39
+@ statue | daniel | partly | -603 | -146 | 2,41
+key: Daniel 2:31 | Daniel 2:40
 en: Daniel 2: the Great Image
 tl: Daniel 2: Ang Malaking Larawan
 ceb: Daniel 2: Ang Dakong Larawan
 sum: One statue shows the Gentile kingdoms from Babylon until Christ's Kingdom fills the earth.
 view: Conservative teachers agree on Babylon, Persia, Greece and Rome. Critical scholars split Media and Persia and end with Greece. Amillennial teachers see the stone as the Church.
 src: Larkin, The Book of Daniel (1929), pp. 28-55
-- Head of gold | Daniel 2:32; Daniel 2:37-38 | Daniel tells Nebuchadnezzar: thou art this head of gold. | Babylon, 605-539 BC | -605:exact fulfil
-- Chest and arms of silver | Daniel 2:32; Daniel 2:39 | Two arms, two peoples: Medes and Persians. | Medo-Persia, 539-331 BC | = fulfil babylon_falls
-- Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | Alexander's kingdom rules widely. | Greece, 331 to about 146 BC | = fulfil alexander
+- Head of gold | Daniel 2:32; Daniel 2:37-38 | Daniel tells Nebuchadnezzar: thou art this head of gold. | Babylon, already ruling, 605-539 BC | -603:about given
+- Chest and arms of silver | Daniel 2:32; Daniel 2:39 | Two arms, two peoples: Medes and Persians. | Medo-Persia, 539-332 BC | = fulfil babylon_falls
+- Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | Alexander's kingdom rules widely. | Greece, 332 to about 146 BC | = fulfil alexander
 - Legs of iron | Daniel 2:33; Daniel 2:40 | Strong as iron, it breaks all others. | Rome, about 146 BC to AD 476 in the west | = fulfil corinth146
 - Feet of iron and clay | Daniel 2:33; Daniel 2:41-43 | Partly strong and partly broken. Ten toes match ten kings. | Last form of Rome, future | T fulfil
 - The stone cut without hands | Daniel 2:34-35; Daniel 2:44-45 | Christ's Kingdom strikes the feet and fills the earth. | Second Coming, future | A fulfil
 
-@ furnace | daniel | partly | -600 | | 40
+@ furnace | daniel | type | -600 | | 40
 key: Daniel 3:1 | Revelation 13:15
 en: Daniel 3: the Golden Image and the Furnace
 tl: Daniel 3: Ang Larawang Ginto at ang Hurno
@@ -242,7 +242,7 @@ src: Larkin, The Book of Daniel (1929), pp. 56-68. He calls the golden image a t
 - The image of gold | Daniel 3:1; Daniel 3:4-6 | Nebuchadnezzar makes it all gold and commands everyone to worship it. | Babylon, date not given | -600:disputed given
 - They will not bow | Daniel 3:16-18 | God is able to deliver us. But if not, we will not serve thy gods. | Shadrach, Meshach and Abednego | -600:disputed given
 - The fourth man in the fire | Daniel 3:24-25; Isaiah 43:2 | Four men walk loose, and the fire has not hurt them. | Delivered | -600:disputed given
-- A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | Another image will be worshipped, and God will again keep a faithful remnant of Israel. | Tribulation, future | T fulfil
+- A picture of the last days | Revelation 13:14-15; Revelation 7:3-4 | Daniel 3 is history, not a prophecy. It pictures the day when another image will be worshipped, and God will keep a faithful remnant of Israel. | A picture of the Tribulation | T shadow
 
 @ tree | daniel | fulfilled | -570 | -562 | 91
 key: Daniel 4:10 | Daniel 4:33
@@ -271,7 +271,7 @@ src: Larkin, The Book of Daniel (1929), pp. 78-105
 - Tekel | Daniel 5:27 | Weighed in the balances and found wanting. | Weighed | = fulfil babylon_falls
 - Peres | Daniel 5:28; Daniel 5:30-31 | Divided and given to the Medes and Persians. | That night | = fulfil babylon_falls
 
-@ lions | daniel | partly | -538 | | 94
+@ lions | daniel | type | -538 | | 94
 key: Daniel 6:16 | Jeremiah 30:7
 en: Daniel 6: the Lions' Den
 tl: Daniel 6: Ang Yungib ng mga Leon
@@ -282,20 +282,20 @@ src: Larkin, The Book of Daniel (1929), pp. 106-114. He sees Daniel as a type of
 - A law against prayer | Daniel 6:7-9 | For thirty days no one may ask anything except of King Darius. | After 539 BC | -538:about given
 - Daniel still prays | Daniel 6:10; Psalms 55:17 | His window is open toward Jerusalem, three times a day. | As before | -538:about given
 - The angel shuts their mouths | Daniel 6:16; Daniel 6:22; Hebrews 11:33 | No hurt is found on him, because he believed in his God. | One night | -538:about given
-- Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | The king writes to all nations. It pictures Israel saved out of Jacob's trouble. | Tribulation, future | T fulfil
+- Delivered, and God honoured | Daniel 6:25-27; Jeremiah 30:7 | The king writes to all nations. Daniel 6 is history, not a prophecy. It pictures Israel saved out of Jacob's trouble. | A picture of the Tribulation | T shadow
 
-@ beasts | daniel | partly | -553 | -539 | 2,41
-key: Daniel 7:3 | Daniel 7:17
+@ beasts | daniel | partly | -553 | -146 | 2,41
+key: Daniel 7:3 | Daniel 7:23
 en: Daniel 7: Four Beasts From the Sea
 tl: Daniel 7: Apat na Hayop Mula sa Dagat
 ceb: Daniel 7: Upat ka Mananap Gikan sa Dagat
 sum: The same four kingdoms as the statue, now seen as God sees them: wild beasts.
 view: Futurist: the little horn is the coming Antichrist. Historicist Reformers saw the papacy. Critical scholars see Antiochus IV; our lessons see him only as a shadow of the Antichrist.
 src: Larkin, The Book of Daniel (1929), pp. 117-154
-- Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | Its wings are plucked and it stands like a man. | Babylon | -605:exact fulfil
-- Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia | = fulfil babylon_falls
-- Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | Very fast, then divided in four. | Greece | = fulfil alexander
-- The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | Iron teeth and ten horns. | Rome, then ten future kings | = fulfil corinth146; T fulfil
+- Lion with eagle's wings | Daniel 7:4; Jeremiah 4:7 | Its wings are plucked and it stands like a man. | Babylon, already ruling, 605-539 BC | -553:about given
+- Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia, 539-332 BC | = fulfil babylon_falls
+- Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | Very fast, then divided in four. | Greece, 332 to about 146 BC | = fulfil alexander
+- The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | Iron teeth and ten horns. The beast is Rome. Its ten kings are still to come. | Rome from about 146 BC; ten kings, future | = fulfil corinth146; T fulfil
 - The little horn | Daniel 7:8; Daniel 7:25 | He speaks great words and wears out the saints for three and a half times. | Antichrist, future | T fulfil
 - The Son of man receives the Kingdom | Daniel 7:9-10; Daniel 7:13-14 | He comes with the clouds of heaven. | Second Coming, future | A fulfil
 
@@ -348,12 +348,13 @@ key: Daniel 12:1 | Matthew 24:21
 en: Daniel 12: the Time of the End
 tl: Daniel 12: Ang Panahon ng Wakas
 ceb: Daniel 12: Ang Panahon sa Katapusan
-sum: Michael stands up, trouble comes, and the dead awake. The book is sealed until then.
-view: All agree on a future resurrection. The numbers 1290 and 1335 are read in several ways, so we set no date.
+sum: Michael stands up, trouble comes, and the dead awake: some to everlasting life, and some to everlasting contempt. The book is sealed until then.
+view: All agree on a future resurrection. Our lessons teach two, with the 1,000 years between them (Revelation 20:4-6 and 20:11-15). Others teach one general resurrection. The numbers 1290 and 1335 are read in several ways, so we set no date.
 src: Larkin, The Book of Daniel (1929), pp. 246 onward
 - Michael stands up | Daniel 12:1; Revelation 12:7 | The prince of Israel defends his people. | Tribulation | T fulfil
 - A time of trouble | Daniel 12:1; Matthew 24:21 | Worse than any time before it. | Great Tribulation | T fulfil
-- The dead awake | Daniel 12:2; John 5:28-29 | Some to everlasting life, some to everlasting contempt. | Two resurrections | R fulfil; E fulfil
+- Some awake to everlasting life | Daniel 12:2; John 5:28-29; Revelation 20:4-6 | The first resurrection. Old Testament and Tribulation saints rise when Christ returns, and reign with Him. | When Christ returns, before the 1,000 years | A fulfil
+- Some awake to shame and everlasting contempt | Daniel 12:2; John 5:28-29; Revelation 20:11-15 | The rest of the dead rise after the 1,000 years and stand before the Great White Throne. | After the 1,000 years | E fulfil
 - The sealed book | Daniel 12:4; Daniel 12:9 | Many run to and fro, and knowledge is increased. | Until the time of the end | - lesson
 
 @ pentecost | church | partly | -830 | 33 | 26,52,77
@@ -493,11 +494,11 @@ key: Revelation 12:1 | Revelation 12:14
 en: The Woman and the Dragon
 tl: Ang Babae at ang Dragon
 ceb: Ang Babaye ug ang Dragon
-sum: Israel brings forth the Man child. The dragon fails to destroy Him and turns on Israel.
+sum: The vision looks back to the birth and ascension of Christ. Then it looks ahead to the Tribulation, when the dragon persecutes Israel and God keeps her.
 view: Our lessons: the woman is Israel. Others see God's people of all ages. Roman Catholics often see Mary.
 - A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | Joseph's dream gives the key: sun, moon and twelve stars are Israel. | Israel | - lesson
-- The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. | Herod tried to kill Jesus | - lesson
-- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ ascends and will rule all nations. | The Ascension | - lesson
+- The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. He stood ready to devour the child as soon as it was born. | History: Herod tried to kill Jesus | = past birth
+- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ was born, and was caught up to God and to His throne. He will rule all nations. | History: the birth and the Ascension | = past birth; 33:disputed past
 - War in heaven | Revelation 12:7-12 | Michael and his angels fight the dragon and his angels, and Satan is cast to the earth. Michael's form is not described here, so the light and sword in the picture are symbols. | Middle of the Tribulation | T fulfil
 - Kept in the wilderness | Revelation 12:6; Revelation 12:14 | God has prepared her a place in the wilderness, where she is fed 1,260 days (Revelation 12:6). Two wings of a great eagle bear her there for a time, and times, and half a time (Revelation 12:14). Our view: God protects Israel through the last half of the Tribulation. | Last half | T fulfil
 

@@ -70,7 +70,7 @@ test('the timeline ends with the Rapture, Tribulation, Armageddon, Millennium an
   // The line has no gaps: three steps stand between the Millennium and Eternity (Revelation 20:7-15).
   assert.deepEqual(A.SEGS.slice(-5).map(p => p[0].split(' ·')[0]), ['Millennium', 'Satan Released', 'Final Gog and Magog Rebellion', 'Great White Throne', 'Eternity']);
   assert.equal(A.SEGS.length, A.PHASES.length + 3); A.SEGS.forEach((p, i) => { if (i) assert.equal(p[1], A.SEGS[i - 1][2]); });
-  for (const p of A.PROPHECIES.filter(p => p.done == null)) assert.equal(A.ENDS.filter(e => e.pr.includes(p.id)).length, 1, p.id);
+  for (const p of A.PROPHECIES.filter(p => p.done == null)) assert.deepEqual(A.ENDS.map((e, i) => e.pr.includes(p.id) ? i : -1).filter(i => i >= 0).length, p.id === 'timeend' ? 3 : 1, p.id); // Daniel 12: the trouble, and two resurrections with the 1,000 years between them (owner, 2026-12-30)
   for (const e of A.ENDS) for (const [b, c] of e.tell) for (const n of c.split('-')) assert.ok(+n <= A.BIBLE_BOOKS[A.bookId(b) - 1].counts.length, b);
 });
 test('Genesis lives add up as the text says', () => {
@@ -174,13 +174,13 @@ test('timeline rows: prophecy stands right above ONE Bible row (story, events an
 
 test('every prophecy line has a start and an end, and a part still to come only when it is partly done', () => {
   const src = read('js/timeline.js'), still = [...src.match(/const STILL = \{(.+?)\}/)[1].matchAll(/(\w+): (\d)/g)];
-  assert.equal(still.length, 11); // proposal: Revelation 12 (woman) is wholly future, so it has no fulfilled part
+  assert.equal(still.length, 11); // v259: Revelation 12 (woman) looks back to history and ahead, so no part of it is a prophecy already fulfilled
   for (const [, id, i] of still) { const q = A.PROPHECIES.find(p => p.id === id); assert.equal(q?.status, 'partly', id); assert.ok(q.done != null && +i < 5, id); }
   for (const q of A.PROPHECIES) assert.ok(q.given != null && (q.done != null || q.status !== 'fulfilled'), q.id);
 });
 
 test('every prophecy step has a timeline link to a real event, year or future part', () => {
-  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson', 'possible'];
+  const ev = new Set(A.HISTORY.map(e => e.id)), kinds = ['given', 'fulfil', 'part', 'shadow', 'age', 'lesson', 'possible', 'past'];
   for (const p of A.PROPHECIES) for (const s of p.steps) {
     assert.ok(s.at && s.at.length, p.id + ' ' + s.t);
     for (const a of s.at) { assert.ok(kinds.includes(a.k), s.t); if (a.e) assert.ok(ev.has(a.e), a.e); if (a.f != null) assert.ok(a.f >= 0 && a.f < 5 && a.y == null, s.t); if (a.y != null) assert.ok(['exact', 'about', 'disputed'].includes(a.c), s.t); }

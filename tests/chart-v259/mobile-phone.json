@@ -1,0 +1,27 @@
+{
+ "start": {
+  "lines": [
+   "pr:seed 58→378",
+   "pr:abraham 148→378",
+   "pr:passover 178→378",
+   "pr:brazen 190→378",
+   "pr:sceptre 159→378",
+   "pr:virgin 380→378",
+   "ends:cross,resurrection 311→378",
+   "pr:feasts 178→378",
+   "pr:pentecost 355→378"
+  ],
+  "all": "a7ec41c736137fd4ee79"
+ },
+ "zoomed in": {
+  "lines": [
+   "pr:abraham 87→378",
+   "pr:passover 141→378",
+   "pr:brazen 162→378",
+   "pr:sceptre 106→378",
+   "ends:cross,resurrection 380→378",
+   "pr:feasts 142→378"
+  ],
+  "all": "b7ef77091496e455f29e"
+ }
+}

@@ -14,13 +14,13 @@ const TRAIL = [
   ['Albigenses', 1150, 1250, 'Southern France', 'A large dissenting movement in Languedoc. A crusade and the Inquisition destroyed them. Some of their teaching is debated.', [5], ['albigenses', 'lateran4', 'montsegur'], '#c97a6a'],
   ['Waldenses', 1173, 1700, 'France, Italy, the Alps', 'Followers of Peter Waldo who preached the Bible in the common tongue. Hunted for five hundred years in the valleys of the Alps.', [6], ['waldo', 'verona1184', 'merindol', 'piedmont1655'], '#8fa79a'],
   ['Anabaptists', 1525, 1650, 'Switzerland, Germany, the Netherlands', 'They baptized believers only and separated church from state. Catholics and Protestants both put them to death.', [7, 8, 9, 10, 11, 12, 13], ['anabaptist', 'schleitheim', 'manz', 'hubmaier', 'speyer1529', 'willems'], '#a3c9e0'],
-  ['English Baptists', 1609, 2026, 'Holland, England, Wales', 'General and Particular Baptists. They asked for freedom of conscience for all, and from them came the missionary movement.', [14, 15, 16, 17, 18, 19, 20], ['baptists', 'smyth1610', 'helwys', 'spilsbury', 'london1644', 'collins1691', 'carey', 'spurgeon1861'], '#f2a65a'],
-  ['American Baptists', 1639, 2026, 'Rhode Island, New England, Virginia', 'Baptists who were fined, whipped and jailed for their faith, and who helped win religious liberty in America.', [21], ['providence', 'holmes'], '#e0bd58'],
+  ['English Baptists', 1609, NOW, 'Holland, England, Wales', 'General and Particular Baptists. They asked for freedom of conscience for all, and from them came the missionary movement.', [14, 15, 16, 17, 18, 19, 20], ['baptists', 'smyth1610', 'helwys', 'spilsbury', 'london1644', 'collins1691', 'carey', 'spurgeon1861'], '#f2a65a'],
+  ['American Baptists', 1639, NOW, 'Rhode Island, New England, Virginia', 'Baptists who were fined, whipped and jailed for their faith, and who helped win religious liberty in America.', [21], ['providence', 'holmes'], '#e0bd58'],
 ];
 const TRAIL_SEEN = ['martyr']; // events in these layers are drawn as a red drop
 
 function viewTrail(el) {
-  const ev = id => HISTORY.find(h => h.id === id), S = 1.38, L = 70, X = y => L + (y - 30) * S, W = X(2030) + 60, MID = 300;
+  const ev = id => HISTORY.find(h => h.id === id), S = 1.38, L = 70, X = y => L + (y - 30) * S, W = X(NOW + 4) + 60, MID = 300;
   // lanes above and below the trail line, so that no two groups cover each other
   const lanes = [], put = TRAIL.map((g, i) => {
     const w = Math.max(X(g[2]) - X(g[1]), (g[0].length + 14) * 7.2), a = X(g[1]);
@@ -32,12 +32,12 @@ function viewTrail(el) {
   // centuries
   for (let c = 100; c <= 2000; c += 100) o.push(`<line class="tcen" x1="${X(c)}" x2="${X(c)}" y1="0" y2="${H + sh - 30}"/><text class="tcent" x="${X(c) + 4}" y="${H + sh - 12}">AD ${c}</text>`);
   // the trail itself: one line of witness through the centuries (as these writers saw it)
-  const pts = []; for (let y = 30; y <= 2026; y += 20) pts.push(`${X(y)},${MID + sh + Math.sin(y / 90) * 9}`);
+  const pts = []; for (let y = 30; y <= NOW; y += 20) pts.push(`${X(y)},${MID + sh + Math.sin(y / 90) * 9}`);
   o.push(`<polyline class="river" points="${pts.join(' ')}"/><text class="rivt" x="${X(40)}" y="${MID + sh + 30}">${ceb('The trail of witnesses')} →</text>`);
   for (const { g, i, a, w, k } of put) {
     const y = yOf(k) + sh, b = X(g[2]), up = y < MID + sh, ry = MID + sh + Math.sin(g[1] / 90) * 9;
     o.push(`<path class="branch" d="M${a + 8},${ry} C${a + 8},${(ry + y + 15) / 2} ${a + 8},${(ry + y + 15) / 2} ${a + 8},${up ? y + 30 : y}" style="stroke:${g[7]}"/>`);
-    o.push(`<g class="tgrp${b - a < w - 4 ? ' out' : ''}" data-g="${i}" tabindex="0" role="button" aria-label="${esc(g[0])}, about AD ${g[1]} to ${g[2] >= 2026 ? 'today' : 'AD ' + g[2]}"><rect class="tbar" x="${a}" y="${y}" width="${b - a}" height="30" rx="6" style="fill:${g[7]}"/><rect class="thit" x="${a}" y="${y}" width="${w}" height="30"/><text x="${a + 10}" y="${y + 20}"><tspan class="tn">${esc(g[0])}</tspan> <tspan class="ty">${g[1]}–${g[2] >= 2026 ? ceb('today') : g[2]}</tspan></text>`);
+    o.push(`<g class="tgrp${b - a < w - 4 ? ' out' : ''}" data-g="${i}" tabindex="0" role="button" aria-label="${esc(g[0])}, about AD ${g[1]} to ${g[2] >= NOW ? 'today' : 'AD ' + g[2]}"><rect class="tbar" x="${a}" y="${y}" width="${b - a}" height="30" rx="6" style="fill:${g[7]}"/><rect class="thit" x="${a}" y="${y}" width="${w}" height="30"/><text x="${a + 10}" y="${y + 20}"><tspan class="tn">${esc(g[0])}</tspan> <tspan class="ty">${g[1]}–${g[2] >= NOW ? ceb('today') : g[2]}</tspan></text>`);
     for (const id of g[6]) { const e = ev(id); if (!e) continue; const x = X(histYear(e)), red = TRAIL_SEEN.includes(e.layer) || /persecut|burned|drowned|whipped|death law|destroyed|killed|stoned/i.test(e.title);
       o.push(red ? `<path class="drop" d="M${x},${y + 31} c-5,7 -6,10 -6,13 a6,6 0 0 0 12,0 c0,-3 -1,-6 -6,-13z"><title>${esc(e.title)}, ${fy(histYear(e))}</title></path>` : `<circle class="tdot" cx="${x}" cy="${y + 36}" r="4"><title>${esc(e.title)}, ${fy(histYear(e))}</title></circle>`); }
     o.push('</g>');
@@ -53,7 +53,7 @@ function viewTrail(el) {
   const open = i => {
     const g = TRAIL[i];
     $$('.tgrp', el).forEach((n, j) => n.classList.toggle('on', i === j));
-    openPanel(`<h2>${esc(g[0])}</h2><p class="meta">${ceb('About')} AD ${g[1]} ${ceb('to')} ${g[2] >= 2026 ? ceb('today') : 'AD ' + g[2]} · ${esc(g[3])}</p><p>${esc(g[4])}</p>
+    openPanel(`<h2>${esc(g[0])}</h2><p class="meta">${ceb('About')} AD ${g[1]} ${ceb('to')} ${g[2] >= NOW ? ceb('today') : 'AD ' + g[2]} · ${esc(g[3])}</p><p>${esc(g[4])}</p>
       ${g[6].length ? `<h3>${ceb('On the timeline')}</h3>${g[6].map(ev).filter(Boolean).map(e => `<a class="rowb stack" href="#/study/story/baptist/${e.id}"><b>${esc(e.title)}</b><span>${fy(histYear(e))} · ${esc(e.text)}</span></a>`).join('')}` : ''}
       <h3>John T. Christian, <i>A History of the Baptists</i></h3><ul>${g[5].map(n => `<li>${ceb('Chapter')} ${n}: ${esc(CHRISTIAN_CH[n - 1])}</li>`).join('')}</ul>
       <p class="hint">${ceb('A view of history: historians differ on how these groups are linked.')}</p>`);

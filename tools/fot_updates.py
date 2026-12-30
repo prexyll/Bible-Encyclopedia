@@ -22,13 +22,15 @@ STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v1
          # The Seven Feasts lesson, and the people and kings of the Timeline (owner request, 2026-12-29).
          54: ('fot_feasts_v54.sql', 'fot_timeline_people_v54.sql', 'fot_translations_v54.sql'),
          # The ministry artwork expansion (owner, 2026-12-30). Lessons and activities do not change.
-         55: ('fot_art_v55.sql', 'fot_art_v55_approval.sql')}
+         55: ('fot_art_v55.sql', 'fot_art_v55_approval.sql'),
+         # The Timeline's chronology (owner decisions, 2026-12-30): the years of the 66 books, Isaiah and Jeremiah, and the prophecies.
+         56: ('fot_timeline_books_v56.sql', 'fot_timeline_v56.sql')}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.
 MAY_CHANGE = {14: (), 15: ('comparative_',), 16: PDF_TABLES, 17: PDF_TABLES, 18: PDF_TABLES, 19: PDF_TABLES, 20: PDF_TABLES, 21: PDF_TABLES, 22: ('dataset', 'dataset_record'), 23: (),
               24: ('source_asset', 'dataset_record', 'calendar_lesson', 'bible_history_lesson', 'church_event', 'historical_', 'pdf_note_enrichment', 'comparative_', 'daniel_seventy_weeks_lesson'), 25: ('dataset', 'dataset_record'), 26: ('dataset', 'dataset_record'), 27: ('dataset', 'dataset_record'), 28: ('dataset_record', 'visual', 'visual_link'), 29: ('dataset_record',), 30: (), 31: ('source_asset', 'dataset', 'dataset_record'), 32: (), 33: (), 34: ('visual', 'visual_link'), 35: ('dataset_record',), 36: ('discipleship_step',), 37: (), 38: (), 39: ('dataset_record', 'map_study', 'jesus_lesson_block', 'jesus_lesson_reference', 'jesus_lesson_event'), 40: ('visual', 'dataset_record'), 41: ('comparative_source',), 42: ('comparative_',), 43: ('comparative_',), 44: ('comparative_',), 45: (), 46: (), 47: ('print_',), 48: ('verse_text',), 49: (), 50: ('children_course',), 51: ('children_course',), 52: ('verse_text',), 53: ('children_course',),
-              54: ('topic_lesson',), 55: ('children_course',)}
+              54: ('topic_lesson',), 55: ('children_course',), 56: ('dataset_record',)}
 
 
 def notes_untouched(before, after):
