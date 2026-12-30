@@ -510,9 +510,9 @@ try {
   // The slides in the app's own window, started and closed with their own buttons (owner request 2026-12-30).
   await scenario('a slide presentation is never interrupted, and the update follows its Exit button', '#/study/lesson/57', async page => {
     await page.locator('#present-launch').click();
-    const slide = () => page.locator('.presentation-paper, #presentation output').first().innerText(), exit = page.locator('[data-present-close]'), next = page.locator('[data-present-next]');
+    const slide = () => page.locator('#presentation-count').innerText(), exit = page.locator('[data-present-close]'), next = page.locator('[data-present-next]');
     await until('the slides', () => next.isEnabled()); await next.click(); await next.click();
-    const shown = await slide();
+    const shown = await slide(); await screenSeen(page);
     await publishNext(page);
     await waiting(page);
     await untouched(page);
