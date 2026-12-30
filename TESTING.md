@@ -38,6 +38,8 @@ So do the two update tests, which are long: beside other tests on Windows, `upda
   again works; a file that never arrives blocks nothing.
 
 Updates over a bad connection, a failed update and offline use are in `update-browser` and `offline-browser`.
+The start download with every request counted is `startup-browser`. Before a release also run `node tools/measure-updates.mjs`
+(small and major update, on fast, slow, very slow and interrupted lines) and compare with the tables in SPEED.md.
 
 To measure speed, downloads and memory, before and after a change:
 

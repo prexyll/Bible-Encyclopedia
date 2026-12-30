@@ -28,8 +28,9 @@ function waitForFiles() {
   const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = needsOf(name, p);
   const words = name !== 'home' && LANG !== 'en' && !wordsFailed && !laterReady(['uiWords']); // the front page has its own words
   if (!words && laterReady(need)) return false;
-  // A search of the whole Bible must not go on downloading while the next page waits for its files.
-  if (document.body.dataset.view === 'search') { leave?.(); leave = null; }
+  // The page being left stands still while the next one waits for its files: a search must not go on downloading, nor the
+  // Timeline go on gliding.
+  if (/^(search|time)$/.test(document.body.dataset.view)) { leave?.(); leave = null; }
   const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
   if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
   (words ? loadLater(['uiWords']).catch(() => { wordsFailed = true; }) : Promise.resolve()).then(() => loadLater(need)).then(() => { doneLoading(); if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {

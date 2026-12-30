@@ -61,7 +61,20 @@ If one fails, it names the biggest files. Move something to "later". Do not rais
 
 | To start, v259 → v260 (KB) | Front page | Timeline | Prophecy | Teach | Print Studio |
 |---|---|---|---|---|---|
-| Measured 2026-12-30, `node tests/startup-browser.mjs [folder] --report` | 484 → 323 | 418 → 284 | 418 → 284 | 421 → 260 | 578 → 279 |
+| Measured 2026-12-30, `node tests/startup-browser.mjs [folder] --report` | 484 → 323 | 418 → 285 | 418 → 285 | 421 → 260 | 578 → 279 |
+
+| Old devices and weak lines, `node tools/measure-lowend.mjs` (2026-12-30) | v259 | v260 |
+|---|---|---|
+| First visit until the Timeline is drawn, slow / very slow line | 3.7 s / 10.8 s | 2.7 s / 7.8 s |
+| Start, processor 4× / 6× slower | 1680 / 2651 ms | 1495 / 2427 ms |
+| Bible chapter, 4× / 6× | 305 / 378 ms | 289 / 393 ms |
+| Prophecy, 4× / 6× | 697 / 1160 ms | 772 / 1236 ms |
+| Lessons, 4× / 6× | 185 / 290 ms | 180 / 347 ms |
+| Memory after opening / after a tour | 4 / 18 MB | 3 / 18 MB |
+| Leave a running Bible search on a slow line, open John 3 | 3.3 s | 4.4 s |
+
+The last row is slower because John 3 then still waits for its own parts, which v259 had already downloaded at the start.
+Differences of under about 100 ms are within what two runs of the same version differ.
 
 ## Do not
 
@@ -108,17 +121,17 @@ slow (0.4 Mbit/s) line, and on one that breaks halfway.
 
 | Update (seconds until the new version is open / seconds the app could not be used) | v259 | v260 |
 |---|---|---|
-| Small, fast line | 6.5 / 6.1 | 2.4 / 1.2 |
-| Small, slow line | 7.6 / 7.0 | 3.9 / 1.4 |
-| Small, very slow line | 11.1 / 9.9 | 6.8 / 1.2 |
-| Major, fast line | 6.2 / 5.9 | 2.0 / 1.2 |
-| Major, slow line | 10.0 / 9.4 | 5.9 / 1.2 |
-| Major, very slow line | 18.4 / 17.2 | 14.2 / 1.2 |
-| Major, very slow line, connection lost halfway for 5 seconds | 85.9 / 12.9 | 36.3 / 1.2 |
+| Small, fast line | 6.5 / 6.1 | 2.7 / 1.3 |
+| Small, slow line | 7.6 / 7.0 | 4.4 / 1.4 |
+| Small, very slow line | 11.1 / 9.9 | 7.4 / 1.3 |
+| Major, fast line | 6.2 / 5.9 | 2.5 / 1.3 |
+| Major, slow line | 10.0 / 9.4 | 6.8 / 1.2 |
+| Major, very slow line | 18.4 / 17.2 | 14.8 / 1.3 |
+| Major, very slow line, connection lost halfway for 5 seconds | 85.9 / 12.9 | 36.7 / 1.2 |
 
 The download was already small and is the same: about 45 KB for the small release and 365 KB for the major one (the whole app
 is 7.9 MB, or 60 MB with the library). What took the time was looking up each saved file (20 ms each, 160 times) and a screen that
-covered the page. The first update **from** v259 still shows that old screen, because the version on the device rules.
+covered the page. The 1.2 to 1.4 seconds are the app opening and the page being drawn again under the new version. The first update **from** v259 still shows that old screen, because the version on the device rules.
 
 After a push to main, GitHub needs a minute or two, sometimes up to 10, before phones can see the update.
 The Bible text, Strong's and dictionary files have no version number: `offline-manifest.json` finds the changed ones by their hash.

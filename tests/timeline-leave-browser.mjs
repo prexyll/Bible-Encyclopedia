@@ -21,7 +21,9 @@ const settled = async page => { let was; for (let now = await view(page); String
 const whenMoving = (page, then) => page.evaluate(then => {
   const act = new Function(then);
   window.moved = false;
-  const arm = () => { const x = TL.x, k = TL.k; const watch = () => { if (TL.x === x && TL.k === k) return requestAnimationFrame(watch); window.moved = true; act(); }; requestAnimationFrame(watch); };
+  // A swipe that did not glide leaves its watcher behind. It must not act in the middle of the next swipe.
+  const mine = window.turn = (window.turn || 0) + 1;
+  const arm = () => { const x = TL.x, k = TL.k; const watch = () => { if (window.turn !== mine) return; if (TL.x === x && TL.k === k) return requestAnimationFrame(watch); window.moved = true; act(); }; requestAnimationFrame(watch); };
   if (window.afterRelease) { window.afterRelease = false; document.querySelector('#stage').addEventListener('pointerup', arm, {once: true}); } else arm();
 }, then);
 const moved = page => page.waitForFunction(() => window.moved, null, {timeout: 5000});
@@ -31,7 +33,12 @@ const flick = async (page, then) => {
     await page.evaluate(() => { window.afterRelease = true; });
     await whenMoving(page, then);
     const x = go % 2 ? [900, 500] : [500, 900];
-    await page.mouse.move(x[0], 500); await page.mouse.down(); await page.mouse.move(x[1], 500, {steps: 3}); await page.mouse.up();
+    // The times of a real finger: a move every 16 ms. The test's own mouse is slower than the 60 ms that make a swipe a flick.
+    const mouse = await page.context().newCDPSession(page), t = Date.now() / 1000;
+    const send = (type, at, ms) => mouse.send('Input.dispatchMouseEvent', {type, x: at, y: 500, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, timestamp: t + ms / 1000});
+    await page.mouse.move(x[0], 500); await send('mousePressed', x[0], 0);
+    for (let n = 1; n <= 5; n++) await send('mouseMoved', x[0] + (x[1] - x[0]) * n / 5, n * 16);
+    await send('mouseReleased', x[1], 90); await mouse.detach();
     try { await page.waitForFunction(() => window.moved, null, {timeout: 1500}); return; }
     catch (e) { if (go === 6) throw new Error('the chart never glided after a swipe'); }
   }
@@ -95,6 +102,8 @@ try {
     await atEdge();
     const before = await view(page);
     await page.locator(`#chart [data-act="${await step()}"]`).first().click({position: {x: 5, y: 5}, force: true});
+    // The move begins 120 ms after the tap, later on a busy computer.
+    await page.waitForFunction(at => TL.x !== at[0] || TL.k !== at[1], before, {timeout: 5000}).catch(() => {});
     assert.notDeepEqual(await settled(page), before, 'staying on the page, the chart moves to show the tapped step');
     await page.locator('#pclose').click();
     await atEdge();
@@ -114,11 +123,14 @@ try {
   {
     const {context, page} = await open();
     await page.evaluate(() => { location.hash = '#/about'; });
+    const about = () => page.waitForFunction(() => document.body.dataset.view === 'about' && location.hash === '#/about', null, {timeout: 20000}); // its files can still be loading
+    await about();
     await page.evaluate(() => {
       TL.goto = 'ev:' + HISTORY[5].id;
       addEventListener('hashchange', () => { location.hash = '#/about'; }, {once: true}); // runs as soon as the Timeline is built
       location.hash = '#/time';
     });
+    await page.waitForTimeout(100); await about();
     await page.waitForTimeout(700);
     noErrors('leaving right after arriving from a link');
     assert.equal(await page.locator('#panel').isVisible(), false, 'a Timeline panel opened on another page');

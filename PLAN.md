@@ -1,7 +1,19 @@
-# v260 Print Studio and performance - audit and plan wait for the owner (2026-12-30)
+# v260 Print Studio and performance - Phase 1 done on the review branch, not published (2026-12-30)
 
-Branch `review/v260-print-studio`, from v259. The app is unchanged. Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings:
-docs/v260/DRAWINGS.md. 14 samples: content-review/drawings-v260/index.html. Nothing is replaced, merged or published before approval.
+Branch `review/v260-print-studio`, from v259. The owner approved the plan, the drawing standard and the corrections (subject to a final
+Scripture and doctrine check). Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings: docs/v260/DRAWINGS.md.
+
+Phase 1 (figures in SPEED.md):
+- Start download with every request counted, 340 KB enforced by `startup-browser`: front page 484 → 323 KB, Timeline 418 → 285, Print
+  Studio 578 → 279. Nothing removed: lessons, Bible reader, maps, Timeline and tracts load when a page needs them, or quietly afterwards.
+- Automatic updates: in the background with a true percentage, resumed after a break, every file checked before the switch, no covering screen.
+- An older fault found and fixed: an update whose first question was lost waited 30 minutes. Two faults of the new loading found by tests
+  and fixed: a search, and the Timeline's glide, went on while the next page was still loading.
+- Full Regression: 80 of 84; the 4 others then passed after the fixes above and in the tests' own waiting. Low-end 2 of 2, stress 2 of 2.
+  The complete run is repeated before release.
+
+Next: Bible Drawings (all 78, readable on upright phones, zoom and full screen; the gallery still draws all 78 at once), then the Print
+Studio sections, with the performance checks after each phase. Nothing is merged or published before the owner's final approval.
 
 # v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 

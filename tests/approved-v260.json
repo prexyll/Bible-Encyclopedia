@@ -89,7 +89,7 @@
 "  const h = location.hash, p = h.replace(/^#\\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [];\n"
 ],
 [
-"  // A search of the whole Bible must not go on downloading while the next page waits for its files.\n  if (document.body.dataset.view === 'search') { leave?.(); leave = null; }\n",
+"  // The page being left stands still while the next one waits for its files: a search must not go on downloading, nor the\n  // Timeline go on gliding.\n  if (/^(search|time)$/.test(document.body.dataset.view)) { leave?.(); leave = null; }\n",
 ""
 ],
 [
