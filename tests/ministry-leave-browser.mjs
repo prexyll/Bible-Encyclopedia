@@ -54,7 +54,7 @@ const parts = {
   'the language changes while a page waits for the first one: the last choice stays': async () => {
     for (const [at, file] of [['/BA', 'titles.en'], ['/BA/games', 'quiz.BA.en'], ['/BA/J05', 'BA-J05.en'], ['/resources/BA', 'resources.en']]) {
       const p = await visit(HOME), held = await p.hold(`**/data/${file}.js*`); await p.go(HOME + at); await held.asked();
-      await p.locator('#langs [data-lang="tl"]').click(); await p.locator('.mh-nav').waitFor(); const seen = await p.locator('.mh').innerText(); await held.letGo(); quiet(p);
+      await p.locator('#langs [data-lang="tl"]').click(); await p.locator('.mh-nav').waitFor(); await p.waitForFunction(() => [...document.querySelectorAll('[data-verse]')].every(d => d.textContent.trim())); const seen = await p.locator('.mh').innerText(); await held.letGo(); quiet(p);
       assert.equal(await p.locator('.mh').innerText(), seen, `${at}: English came over the Tagalog page`); await p.context().close();
     }
   },

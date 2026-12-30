@@ -18,7 +18,13 @@ try{for(const [name,width,height] of [['desktop',1440,900],['portrait',390,844],
   const point=()=>page.evaluate(()=>{for(const g of [...document.querySelectorAll('#chart .arc')].reverse()){const p=g.querySelector('.hit'),m=p.getScreenCTM(),L=p.getTotalLength();for(const f of [.3,.7,.4,.6]){const q=p.getPointAtLength(L*f),x=q.x+m.e,y=q.y+m.f;if(L>120&&x>90&&x>(innerHeight<500?innerWidth*.6:0)&&x<innerWidth-60&&document.elementFromPoint(x,y)?.closest('.arc')===g)return{x,y,act:g.dataset.act};}}});
   const at=await point();assert.ok(at,'a line can be reached');
   if(name==='desktop'){await page.mouse.move(at.x,at.y);await page.waitForTimeout(200);assert.equal(await page.evaluate(a=>getComputedStyle(document.querySelector(`#chart .arc[data-act="${a}"] path:not(.hit)`)).strokeWidth,at.act),'3.5px');await shot('hover');await page.mouse.click(at.x,at.y);}else await page.touchscreen.tap(at.x,at.y);
-  await page.locator('#chart .arc.on').waitFor({state:'attached'});await page.waitForTimeout(900);
+  // v259: where several lines run together a list opens, and exactly its lines stand out. Then choose the first of them.
+  await page.locator('#pbody h2').waitFor();await page.waitForTimeout(200);
+  if(await page.locator('#pbody .endl [data-act^="pr:"]').count()){
+    const [list,on]=await page.evaluate(()=>[[...document.querySelectorAll('#pbody .endl [data-act^="pr:"]')].map(e=>e.dataset.act.slice(3)),[...document.querySelectorAll('#chart .arc.on')].flatMap(e=>e.dataset.act.slice(e.dataset.act.indexOf(':')+1).split(','))]);
+    assert.ok(list.length>1&&at.act.slice(at.act.indexOf(':')+1).split(',').every(id=>list.includes(id)),at.act+' is not in '+list);assert.ok(on.length&&on.every(id=>list.includes(id)),on+' stand out, but the list has '+list);
+    await clear('list');await page.locator('#pbody .endl [data-act^="pr:"]').first().click();}
+  await page.waitForFunction(()=>document.querySelectorAll('#chart .arc.on').length===1);await page.locator('#chart .arc.on').waitFor({state:'attached'});await page.waitForTimeout(900);
   assert.equal(await page.evaluate(()=>location.hash),'#/time','a tap opens the panel, not the drawing page');assert.ok(await page.locator('#panel h2').isVisible());
   await clear('selected');assert.ok(await page.locator('#chart .guide').count());await shot('selected');
   await page.locator('#pclose').click();

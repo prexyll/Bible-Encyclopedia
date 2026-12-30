@@ -45,7 +45,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "9ed4205cc4df377d9868"
+  "all": "828d59446b98781f3107"
  },
  "#zi": {
   "lines": [
@@ -89,7 +89,7 @@
    "pr:whitethrone 259→832",
    "pr:newjerusalem 259→832"
   ],
-  "all": "810d91d1136c2d3fa810"
+  "all": "d63cbbe3df62f90dde75"
  },
  "#goR": {
   "lines": [
@@ -122,7 +122,7 @@
    "pr:whitethrone 100→731",
    "pr:newjerusalem 100→806"
   ],
-  "all": "c480867a330970711d01"
+  "all": "4c08e11b7971d0d35d7e"
  },
  "#zo": {
   "lines": [
@@ -170,7 +170,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "9ed4205cc4df377d9868"
+  "all": "828d59446b98781f3107"
  },
  "[data-scale=\"true\"]": {
   "lines": [
@@ -209,7 +209,7 @@
    "pr:ezektemple 510→834",
    "pr:newjerusalem 591→832"
   ],
-  "all": "a2bda6c48da45743cc8b"
+  "all": "3815da9deacd68b31991"
  },
  "[data-scale=\"era\"]": {
   "lines": [
@@ -257,7 +257,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "9ed4205cc4df377d9868"
+  "all": "828d59446b98781f3107"
  },
  "prophecy off": {
   "lines": [],
@@ -308,7 +308,7 @@
    "pr:newjerusalem 223→521",
    "pr:seed 58→468"
   ],
-  "all": "02dfda61846d6fb50f34"
+  "all": "26523d3597a9a80e6488"
  },
  "pr:kings": {
   "lines": [
@@ -355,7 +355,7 @@
    "pr:newjerusalem 223→521",
    "pr:kings 146→362"
   ],
-  "all": "2ad490838fd8e75d8b1c"
+  "all": "cd543ab54a51d712667d"
  },
  "pr:newjerusalem": {
   "lines": [
@@ -402,6 +402,6 @@
    "pr:whitethrone 223→494",
    "pr:newjerusalem 223→521"
   ],
-  "all": "c7fdf1c919b80c9a5b2d"
+  "all": "34512bdb3d69a705a5c4"
  }
 }

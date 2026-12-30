@@ -261,8 +261,8 @@ function viewTime(el) {
     if (cx > G && cx < W) o.push(`<line x1="${cx}" x2="${cx}" y2="${H}" class="crossline"/>`);
     // straight lines down from the chosen prophecy or book: where it begins and where it ends
     const pq = PROPHECIES.find(q => q.id === TL.sel && q.given != null), pl = pq ? new Set(pq.steps.flatMap(s => s.at.map(a => a.e)).filter(Boolean)) : null, bq = /^book:/.test(TL.sel) && bookYears(+TL.sel.slice(5)), wq = who() && TimelinePeople.years(TL.sel);
-    const grp = lay.lanes.find(l => l.sets)?.sets.find(g => endsOf(g) === TL.sel); // one line that stands for several prophecies
-    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(a => linkYear(a, pq)))].filter(y => y != null))] : bq ? [...new Set(bq)] : wq ? [...new Set(wq)] : grp ? ['a', 'b', 'c'].map(e => pEnds(grp.list[0].q)[e]).filter(y => y != null) : [];
+    const ids = /^ends:/.test(TL.sel) ? TL.sel.slice(5).split(',') : [], grps = lay.lanes.find(l => l.sets)?.sets.filter(g => g.list.some(o => ids.includes(o.q.id))) || [], grp = grps[0]; // the lines of a list to choose from
+    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(a => linkYear(a, pq)))].filter(y => y != null))] : bq ? [...new Set(bq)] : wq ? [...new Set(wq)] : grp ? [...new Set(grps.flatMap(g => Object.values(pEnds(g.list[0].q))).filter(y => y != null))] : [];
     for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="guide" style="stroke:${pq || grp ? GCOL[(pq || grp.list[0].q).group] : 'var(--pr-messiah)'}"/>`); }
     lay.lanes.forEach((L, i) => o.push(`<rect class="band${i % 2 ? ' odd' : ''}" x="${G}" y="${L.y - 4}" width="${W - G}" height="${L.h + 8}"/>`));
     for (const L of lay.lanes) {
@@ -275,12 +275,12 @@ function viewTime(el) {
         const on = L.arcs.find(e => e.q.id === TL.sel), own = L.sets.find(g => g.list.includes(on)), topOf = own?.top;
         // A line with neither end on the screen is not drawn; the "‹ n ›" button lists those.
         const seen0 = v => v != null && !far0(v), here = g => seen0(g.a) || seen0(g.b) || seen0(g.c), gone = g => g.c != null && [g.a, g.b].every(v => v - sx < G - 1), pass = L.sets.filter(g => gone(g) && g.again || !here(g) && g.lo - sx < G && g.hi - sx > W).flatMap(g => g.list).filter(e => e !== on);
-        const lines = L.sets.filter(g => here(g) && !(gone(g) && g.again && !g.list.includes(on))).map(g => on && g.list.includes(on) ? { ...g, ...on, list: [on], me: true } : g === grp ? { ...g, pick: true } : g); if (on && !lines.some(g => g.me)) lines.push({ ...own, ...on, list: [on], me: true });
+        const lines = L.sets.filter(g => here(g) && !(gone(g) && g.again && !g.list.includes(on))).map(g => on && g.list.includes(on) ? { ...g, ...on, list: [on], me: true } : grps.includes(g) ? { ...g, pick: true } : g); if (on && !lines.some(g => g.me)) lines.push({ ...own, ...on, list: [on], me: true });
         lines.forEach((g, i) => { if (gone(g)) lines[i] = { ...g, a: g.b, b: g.c, c: null, top: g.top2, fut: true }; }); // only its part still to come is on the screen
         for (const e of [...lines].sort((m, n) => !!(m.me || m.pick) - !!(n.me || n.pick))) {
           const { q, a, b, c, fut, me, list, type } = e, col = GCOL[q.group], tail = c != null && (me || e.pick || !e.again) && Math.abs(at(b) - at(c)) > 1, many = list.length > 1;
           const d = curve(a, b, e.top), say = many ? list.map(o => pTitle(o.q)).join(', ') : `${pTitle(q)}: ${givenRef(q)} → ${doneRef(q)}`; // the part still to come is always shown, dashed
-          o.push(`<g class="arc${me || e.pick ? ' on' : on || grp ? ' dim' : ''}" data-act="${many ? endsOf(e) : `pr:${q.id}`}"><title>${esc(say)}</title><path class="hit" d="${d}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${type ? 'stroke-dasharray="1 5" stroke-linecap="round"' : fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me || e.pick ? '' : 'tl'}" d="${curve(b, c, e.top2)}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start', e.top)}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done', e.top)}${tail || c != null && !far0(c) ? dot(c, col, 'future', e.top2) : ''}</g>`);
+          o.push(`<g class="arc${me || e.pick ? ' on' : on || grp ? ' dim' : ''}" data-act="${many ? endsOf(e) : `pr:${q.id}`}"><title>${esc(say)}</title><path class="hit" d="${d}${tail ? ' ' + curve(b, c, e.top2) : ''}"/><path id="ap-${q.id}" d="${d}" stroke="${col}" ${type ? 'stroke-dasharray="1 5" stroke-linecap="round"' : fut ? 'stroke-dasharray="5 5"' : ''}/>${tail ? `<path class="${me || e.pick ? '' : 'tl'}" d="${curve(b, c, e.top2)}" stroke="${col}" stroke-dasharray="5 5"/>` : ''}${dot(a, col, 'start', e.top)}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done', e.top)}${tail || c != null && !far0(c) ? dot(c, col, 'future', e.top2) : ''}</g>`);
         }
         if (on) { // each step lands where it happens: gold fulfilled, green in part, orange a shadow only, blue still to come
           const seen = new Set();
@@ -294,7 +294,7 @@ function viewTime(el) {
         const put = [], named = on || grp ? lines.filter(g => g.me || g.pick) : [...lines].sort((m, n) => Math.abs(m.b - m.a) - Math.abs(n.b - n.a));
         // the text follows the curve, so measure where it really lies: small boxes along that part of it
         const along = (a, b, top) => { const c = bend(a, b, top), P = [...Array(61)].map((_, i) => { const t = i / 60, u = 1 - t; return [0, 1].map(k => u * u * u * c[k] + 3 * u * u * t * c[k + 2] + 3 * u * t * t * c[k + 4] + t * t * t * c[k + 6]); }), d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, d, total: d[60] }; };
-        const boxes = (g, f, len) => g.P.filter((_, i) => Math.abs(g.d[i] - f * g.total) <= len / 2 + 8).map(([x, y]) => { const m = Math.max(8, g.total / 100); return [x - m, x + m, y - 18, y + 2]; }), hits = bs => bs.some(a => put.some(b => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]));
+        const boxes = (g, f, len) => g.P.filter((_, i) => Math.abs(g.d[i] - f * g.total) <= len / 2 + 12).map(([x, y]) => { const m = Math.max(8, g.total / 100); return [x - m, x + m, y - 20, y + 3]; }), hits = bs => bs.some(a => put.some(b => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]));
         for (const e of named) {
           const back = at(e.b) < at(e.a), A = at(e.a), B = at(e.b), P = pEnds(e.q), n = e.list.length, s = e.me ? `${pTitle(e.q)} · ${fy(P.a)} ${shortRef(givenRef(e.q))} → ${endName(P.b)} ${shortRef(doneRef(e.q))}` : n > 1 ? `${t('prophecy')} · ${n}` : pTitle(e.q), g = along(e.a, e.b, e.top), wide = s => s.length * 6.1 + 10 + (s.match(/[mMwW]/g) || []).length * 3, act = n > 1 ? endsOf(e) : `pr:${e.q.id}`;
           if (back) continue;
@@ -481,7 +481,7 @@ function viewTime(el) {
   const act = a => {
     const i = a.indexOf(':'), kind = a.slice(0, i), id = a.slice(i + 1); if (kind === 'read') { location.hash = '#/bible/' + id; return; } TL.sel = kind === 'pr' ? id : a; TL.year = null;
     if (kind === 'ev') eventPanel(HISTORY.find(e => e.id === id));
-    else if (/^(books?|be|et|ke|rv|tr|ends)$/.test(kind)) { if (books()) TimelineBooks.open(kind, id); else { toast(t('loading')); wantBooks().then(() => { doneLoading(); if (TL.sel === a) act(a); }, () => toast(ceb('This page could not be loaded.'))); } }
+    else if (/^(books?|be|et|ke|rv|tr|ends)$/.test(kind)) { if (books()) TimelineBooks.open(kind, id); else { toast(t('loading')); wantBooks().then(() => { doneLoading(); if (TL.sel === a) act(a); }, () => toast(ceb('This book could not be loaded. Check your internet connection and try again.'))); } }
     else if (kind === 'ch') storyPanel(+id);
     else if (kind === 'end') endPanel(+id);
     else if (kind === 'disp') dispPanel(+id);
@@ -536,7 +536,8 @@ function viewTime(el) {
     tapped = e.pointerType === 'touch';
     const px = e.clientX - stage.getBoundingClientRect().left;
     if (downAct?.dataset.era) return eraTap(+downAct.dataset.era);
-    if (!downAct || downAct.matches('.arc')) { const a = nearLine(e.clientX, e.clientY, tapped ? 14 : 7) || downAct?.dataset.act; if (a) return act(a); }
+    if (downAct ? downAct.matches('.arc') : tapped) { // a finger may land beside a line; a mouse is exact
+      const a = nearLine(e.clientX, e.clientY, tapped ? 14 : 7) || downAct?.dataset.act; if (a) return act(a); }
     if (downAct) return act(downAct.dataset.act);
     if (px < G) return; const now = Date.now(); if (now - lastTap < 320) { lastTap = 0; return zoom(2.2, px); } lastTap = now;
     readYear(Math.round(toY(TL.x + (px - G) / TL.k)));

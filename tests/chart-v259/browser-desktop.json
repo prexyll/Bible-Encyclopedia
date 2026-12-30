@@ -45,7 +45,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "1ff43f577fdb897a416a"
+  "all": "40334c44fb34169be841"
  },
  "#zi": {
   "lines": [
@@ -90,7 +90,7 @@
    "pr:whitethrone 391→1428",
    "pr:newjerusalem 391→1428"
   ],
-  "all": "cadbb51a8dee2fa00249"
+  "all": "d488ae13f37d12d3c513"
  },
  "#goR": {
   "lines": [
@@ -124,7 +124,7 @@
    "pr:whitethrone 100→1238",
    "pr:newjerusalem 100→1373"
   ],
-  "all": "6f7b367fe9a70d720351"
+  "all": "335cfc5d48414e6a463a"
  },
  "#zo": {
   "lines": [
@@ -172,7 +172,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "1ff43f577fdb897a416a"
+  "all": "40334c44fb34169be841"
  },
  "[data-scale=\"true\"]": {
   "lines": [
@@ -214,7 +214,7 @@
    "pr:ezektemple 841→1422",
    "pr:newjerusalem 987→1428"
   ],
-  "all": "8f5d2dfa2af997d5e8c3"
+  "all": "bbe26f02a92527ae5d4b"
  },
  "[data-scale=\"era\"]": {
   "lines": [
@@ -262,7 +262,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "1ff43f577fdb897a416a"
+  "all": "40334c44fb34169be841"
  },
  "prophecy off": {
   "lines": [],
@@ -314,7 +314,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seed 92→926"
   ],
-  "all": "c91f45dea4646f22a485"
+  "all": "61c0eb8b11fcc1963b6e"
  },
  "pr:abraham": {
   "lines": [
@@ -362,7 +362,7 @@
    "pr:newjerusalem 427→1033",
    "pr:abraham 132→818"
   ],
-  "all": "99672e9ff4c73d893487"
+  "all": "3aef00a6b515aefee414"
  },
  "pr:passover": {
   "lines": [
@@ -410,7 +410,7 @@
    "pr:newjerusalem 427→1033",
    "pr:passover 146→415"
   ],
-  "all": "36a811edd1775569d9c2"
+  "all": "3b7328b2a52b72560699"
  },
  "pr:brazen": {
   "lines": [
@@ -458,7 +458,7 @@
    "pr:newjerusalem 427→1033",
    "pr:brazen 151→415"
   ],
-  "all": "baf007983e53f5b8c3a9"
+  "all": "a1434a31522a5d27ca73"
  },
  "pr:sceptre": {
   "lines": [
@@ -506,7 +506,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sceptre 137→818"
   ],
-  "all": "3e4e2b727b1ec17718ca"
+  "all": "66eb90d80254b302309d"
  },
  "pr:virgin": {
   "lines": [
@@ -554,7 +554,7 @@
    "pr:newjerusalem 427→1033",
    "pr:virgin 236→361"
   ],
-  "all": "17d23c33d313ed2b6dd4"
+  "all": "c0676463d54d164a3ec5"
  },
  "pr:donkey": {
   "lines": [
@@ -602,7 +602,7 @@
    "pr:newjerusalem 427→1033",
    "pr:donkey 277→415"
   ],
-  "all": "939d15f7a1f9422d6a98"
+  "all": "28f8cfda833b3efca76e"
  },
  "pr:cross": {
   "lines": [
@@ -650,7 +650,7 @@
    "pr:newjerusalem 427→1033",
    "pr:cross 205→415"
   ],
-  "all": "8b00af48ec0d31cf1e5e"
+  "all": "0d0d6d2338fcf8b88a31"
  },
  "pr:servant": {
   "lines": [
@@ -698,7 +698,7 @@
    "pr:newjerusalem 427→1033",
    "pr:servant 240→415"
   ],
-  "all": "fea0cb54028b4a37ab71"
+  "all": "d914cea0c3a98cae596b"
  },
  "pr:resurrection": {
   "lines": [
@@ -746,7 +746,7 @@
    "pr:newjerusalem 427→1033",
    "pr:resurrection 205→415"
   ],
-  "all": "2308fb9a8c016ee52f47"
+  "all": "19427c276f6f1d13b1a6"
  },
  "pr:feasts": {
   "lines": [
@@ -794,7 +794,7 @@
    "pr:newjerusalem 427→1033",
    "pr:feasts 146→818"
   ],
-  "all": "76a958641e5432284566"
+  "all": "24f7411705ca98dd8ba6"
  },
  "pr:nineveh": {
   "lines": [
@@ -842,7 +842,7 @@
    "pr:newjerusalem 427→1033",
    "pr:nineveh 246→250"
   ],
-  "all": "b2108a5fb050b11c4691"
+  "all": "ee062ae52ae2b3fcdd34"
  },
  "pr:tyre": {
   "lines": [
@@ -890,7 +890,7 @@
    "pr:newjerusalem 427→1033",
    "pr:tyre 253→319"
   ],
-  "all": "15d6e9439373c8c1dc89"
+  "all": "ce298ccb1765bb104c66"
  },
  "pr:seventy": {
   "lines": [
@@ -938,7 +938,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seventy 251→270"
   ],
-  "all": "bfbb95dd3e47acee2346"
+  "all": "88b6206e19813a560e93"
  },
  "pr:cyrus": {
   "lines": [
@@ -986,7 +986,7 @@
    "pr:newjerusalem 427→1033",
    "pr:cyrus 240→270"
   ],
-  "all": "7d4afeb5d0eaf5079b33"
+  "all": "8b29648c20339033c003"
  },
  "pr:temple70": {
   "lines": [
@@ -1034,7 +1034,7 @@
    "pr:newjerusalem 427→1033",
    "pr:temple70 415→422"
   ],
-  "all": "a6adfe8c41910a314fc9"
+  "all": "ca06f3bd6d8380560a2c"
  },
  "pr:bones": {
   "lines": [
@@ -1082,7 +1082,7 @@
    "pr:newjerusalem 427→1033",
    "pr:bones 254→818"
   ],
-  "all": "52aa206383ad946e5ff1"
+  "all": "1a8d55525cb36493cef1"
  },
  "pr:statue": {
   "lines": [
@@ -1130,7 +1130,7 @@
    "pr:newjerusalem 427→1033",
    "pr:statue 251→764"
   ],
-  "all": "584de027fc251ae2ba12"
+  "all": "8998b31045623592df2f"
  },
  "pr:furnace": {
   "lines": [
@@ -1178,7 +1178,7 @@
    "pr:newjerusalem 427→1033",
    "pr:furnace 252→710"
   ],
-  "all": "09e7a351ec2a03275fa8"
+  "all": "e6aef2071e73bdc8e891"
  },
  "pr:tree": {
   "lines": [
@@ -1226,7 +1226,7 @@
    "pr:newjerusalem 427→1033",
    "pr:tree 259→262"
   ],
-  "all": "30d3cf1c56ddce5d0b13"
+  "all": "d13a22269bb2aa971f3a"
  },
  "pr:wall": {
   "lines": [
@@ -1274,7 +1274,7 @@
    "pr:newjerusalem 427→1033",
    "pr:wall 270→270"
   ],
-  "all": "231f12092db25cfc1789"
+  "all": "a7aa2d7d5236ca5255ec"
  },
  "pr:lions": {
   "lines": [
@@ -1322,7 +1322,7 @@
    "pr:newjerusalem 427→1033",
    "pr:lions 270→710"
   ],
-  "all": "5055e6b7cb23b569f524"
+  "all": "34e9e82bcad3e23a080c"
  },
  "pr:beasts": {
   "lines": [
@@ -1370,7 +1370,7 @@
    "pr:newjerusalem 427→1033",
    "pr:beasts 265→764"
   ],
-  "all": "b5c0bf0083a3bf8dcac6"
+  "all": "e02d05bbaf3b0974b4e1"
  },
  "pr:ramgoat": {
   "lines": [
@@ -1418,7 +1418,7 @@
    "pr:newjerusalem 427→1033",
    "pr:ramgoat 265→710"
   ],
-  "all": "3c62c89d10f29893c81b"
+  "all": "bbb333366e5ea6f44454"
  },
  "pr:weeks": {
   "lines": [
@@ -1466,7 +1466,7 @@
    "pr:newjerusalem 427→1033",
    "pr:weeks 270→685"
   ],
-  "all": "d5af72b2ff9938331b5b"
+  "all": "6cd06453902a05b3fab1"
  },
  "pr:kings": {
   "lines": [
@@ -1514,7 +1514,7 @@
    "pr:newjerusalem 427→1033",
    "pr:kings 271→710"
   ],
-  "all": "9d3b05e089725a0f1dd5"
+  "all": "66840cadb7cfa9736323"
  },
  "pr:timeend": {
   "lines": [
@@ -1562,7 +1562,7 @@
    "pr:newjerusalem 427→1033",
    "pr:timeend 271→979"
   ],
-  "all": "117d4bbedab39e2158b2"
+  "all": "2329d728d639e48056c0"
  },
  "pr:pentecost": {
   "lines": [
@@ -1610,7 +1610,7 @@
    "pr:newjerusalem 427→1033",
    "pr:pentecost 225→710"
   ],
-  "all": "0d1b8efec5a0e6349864"
+  "all": "69eac56fc94ac31ade95"
  },
  "pr:olivet": {
   "lines": [
@@ -1658,7 +1658,7 @@
    "pr:newjerusalem 427→1033",
    "pr:olivet 415→710"
   ],
-  "all": "f6e80c58f9dc2596c9ec"
+  "all": "365692b75a59fcc31452"
  },
  "pr:rapture": {
   "lines": [
@@ -1706,7 +1706,7 @@
    "pr:newjerusalem 427→1033",
    "pr:rapture 418→657"
   ],
-  "all": "3b4b44ee3ef1effbd211"
+  "all": "7ed18983d683b5aa248a"
  },
  "pr:bema": {
   "lines": [
@@ -1754,7 +1754,7 @@
    "pr:newjerusalem 427→1033",
    "pr:bema 419→657"
   ],
-  "all": "0ea24ea4850be7623aa5"
+  "all": "7e2d6f2e9d49ef01cb04"
  },
  "pr:candlesticks": {
   "lines": [
@@ -1802,7 +1802,7 @@
    "pr:newjerusalem 427→1033",
    "pr:candlesticks 427→427"
   ],
-  "all": "3af0c3697d639ad2c28c"
+  "all": "06e4fdad635721cee2b7"
  },
  "pr:throne": {
   "lines": [
@@ -1850,7 +1850,7 @@
    "pr:newjerusalem 427→1033",
    "pr:throne 427→657"
   ],
-  "all": "399e42f2db36dde0f73c"
+  "all": "ff139a55016ebd7bee22"
  },
  "pr:seals": {
   "lines": [
@@ -1898,7 +1898,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seals 427→685"
   ],
-  "all": "ee898ce5e0ebc1931fe8"
+  "all": "1192b39dae68f6b05364"
  },
  "pr:sealed": {
   "lines": [
@@ -1946,7 +1946,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sealed 427→686"
   ],
-  "all": "6bd6a43b5b5d90c99394"
+  "all": "63503a6c2685606e66ba"
  },
  "pr:trumpets": {
   "lines": [
@@ -1994,7 +1994,7 @@
    "pr:newjerusalem 427→1033",
    "pr:trumpets 427→703"
   ],
-  "all": "3fabcb213f55b2361edb"
+  "all": "c84ce78b8ad45d9dd1bc"
  },
  "pr:witnesses": {
   "lines": [
@@ -2042,7 +2042,7 @@
    "pr:newjerusalem 427→1033",
    "pr:witnesses 427→685"
   ],
-  "all": "d29b9ab62a039103261a"
+  "all": "f236ff772922c48edb81"
  },
  "pr:woman": {
   "lines": [
@@ -2090,7 +2090,7 @@
    "pr:newjerusalem 427→1033",
    "pr:woman 427→710"
   ],
-  "all": "e9dbd83f430dd026ca84"
+  "all": "c6d2904af2da8ea23cb1"
  },
  "pr:mark": {
   "lines": [
@@ -2138,7 +2138,7 @@
    "pr:newjerusalem 427→1033",
    "pr:mark 427→710"
   ],
-  "all": "cdb46ce88185fbfcd80a"
+  "all": "5aa8fa3c38a698207f82"
  },
  "pr:angels14": {
   "lines": [
@@ -2186,7 +2186,7 @@
    "pr:newjerusalem 427→1033",
    "pr:angels14 427→712"
   ],
-  "all": "f2fb81ee625e75f5b68d"
+  "all": "2fc58d62175419d19453"
  },
  "pr:vials": {
   "lines": [
@@ -2234,7 +2234,7 @@
    "pr:newjerusalem 427→1033",
    "pr:vials 427→713"
   ],
-  "all": "dd58a2ca0f82bf83caaa"
+  "all": "99eb494c2c3a1818ac75"
  },
  "pr:babylon": {
   "lines": [
@@ -2282,7 +2282,7 @@
    "pr:newjerusalem 427→1033",
    "pr:babylon 427→731"
   ],
-  "all": "ee49dec31ad33c87a879"
+  "all": "d500faf561a277141621"
  },
  "pr:gog": {
   "lines": [
@@ -2330,7 +2330,7 @@
    "pr:newjerusalem 427→1033",
    "pr:gog 427→926"
   ],
-  "all": "154b91d467bfcf58de92"
+  "all": "2634085d8a4af95f5c0a"
  },
  "pr:coming": {
   "lines": [
@@ -2378,7 +2378,7 @@
    "pr:newjerusalem 427→1033",
    "pr:coming 427→764"
   ],
-  "all": "ece10a914215146e8da5"
+  "all": "f3704885e7a6de64de4e"
  },
  "pr:olives": {
   "lines": [
@@ -2426,7 +2426,7 @@
    "pr:newjerusalem 427→1033",
    "pr:olives 277→764"
   ],
-  "all": "110f834e842a20ee263e"
+  "all": "c915c97c80de4c08ed33"
  },
  "pr:sheep": {
   "lines": [
@@ -2474,7 +2474,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sheep 415→764"
   ],
-  "all": "4010cecbcf9089153739"
+  "all": "b0d1cd43023ba32caafa"
  },
  "pr:millennium": {
   "lines": [
@@ -2522,7 +2522,7 @@
    "pr:newjerusalem 427→1033",
    "pr:millennium 240→818"
   ],
-  "all": "750ea3d138af787f38f1"
+  "all": "b40843324c42fcffbcb7"
  },
  "pr:ezektemple": {
   "lines": [
@@ -2570,7 +2570,7 @@
    "pr:newjerusalem 427→1033",
    "pr:ezektemple 258→818"
   ],
-  "all": "9b036cef42ac936f6e41"
+  "all": "db1012dd0a3679a81f9f"
  },
  "pr:whitethrone": {
   "lines": [
@@ -2618,7 +2618,7 @@
    "pr:newjerusalem 427→1033",
    "pr:whitethrone 427→979"
   ],
-  "all": "ce01a49f08ee1ab58556"
+  "all": "54e15f5d1aff29d9488b"
  },
  "pr:newjerusalem": {
   "lines": [
@@ -2666,6 +2666,6 @@
    "pr:whitethrone 427→979",
    "pr:newjerusalem 427→1033"
   ],
-  "all": "ee83a52b1ce8b1edad19"
+  "all": "ebafdaffb60bdf15452d"
  }
 }
