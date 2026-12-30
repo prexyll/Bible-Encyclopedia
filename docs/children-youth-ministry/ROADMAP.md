@@ -1,6 +1,6 @@
-# Children and Youth Ministry: what remains after v256
+# Children and Youth Ministry: what remains after v258
 
-Written on 2026-12-30, after v256 (`865d6137`) was approved by the owner, merged into `main` and published. Remove a line only when it is done
+Brought up to date on 2026-12-30 for v258 (the artwork expansion, approved by the owner for publishing). Remove a line only when it is done
 and checked. "Owner" means that nobody else may mark it as done.
 
 ## Reviews that are outstanding
@@ -9,7 +9,8 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 1 | **Child protection:** a responsible person reads the Real Life lessons and both reports (`content-review/children-youth-safeguarding.md`, `children-youth-review.md`). Not approved | Owner |
 | 2 | **Local emergency guidance:** which numbers and reporting rules apply where the church is. The lessons give none. Not approved | Owner |
 | 3 | **Doctrine and lessons:** the lessons and the activity content are drafts. They are public with the note "Draft — awaiting the owner's approval. Not for class use yet." | Owner |
-| 4 | **Tagalog and Cebuano:** native-language review of all lessons and words, in the owner's batches of 12. New in v256: the instructions of the 46 activities and of the printed sheets ([GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md)) and "Choose a lesson" | Owner, native readers |
+| 4 | **Tagalog and Cebuano:** native-language review of all lessons and words, in the owner's batches of 12. New in v256: the instructions of the 46 activities and of the printed sheets ([GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md)) and "Choose a lesson". New in v258: the picture and coloring sheet descriptions (the app shows the English until a native reader has checked them) | Owner, native readers |
+| 4b | **Tagalog and Cebuano from v257:** the Seven Feasts lesson and the 127 people and rulers of the Timeline are draft translations and say so (docs/study-navigation/REVIEW.md) | Owner, native readers |
 | 5 | **Small things and movement in lessons for ages 3–6:** F09 bead, F10 small stone, J11 seeds and stones, J19 coins, T01 stone, J09 running and water | Owner |
 
 ## Printed sheets
@@ -28,16 +29,20 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 12 | Crossword on Easy has one puzzle, so teams solve it together. The instructions say so; a second puzzle would let two teams play |
 | 13 | The ministry home and the lists of lessons carry no draft note. Every lesson, the activities and the teacher resources do. The same in v255 |
 | 14 | Codex's 83 corrections are missing. Nothing here replaces them |
-| 15 | More coloring drawings are made by hand later. The automatic converter is cancelled |
+| 15 | Coloring sheets: done in v258 for every lesson except R02 Purity (no artwork, by the owner's decision). The full J01 and J13 sheets have many tiny parts for ages 3–6; the owner leaves them unchanged for now, because each lesson also prints a simpler sheet |
 
 ## Technical
 | # | What remains |
 | --- | --- |
-| 16 | **First page: 339 KB of 340 KB.** Something must be moved out of it before anything is added |
-| 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer, a projector with a second screen, Windows |
+| 16 | **First page: 338 KB of 340 KB.** Something must be moved out of it before anything is added |
+| 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to the ministry's version; only rebuilt test copies were used |
-| 19 | At the next release add `v256: '865d613'` to `RELEASED` in `tests/update-browser.mjs` |
-| 20 | Another session works on navigation, the Study arrangement, mobile popups, the Seven Feasts and the Bible timeline. That work must start from, or be brought up to, `865d6137` before it is released, with a new version number |
+| 19 | At the next release add v258 (its commit on `main`) to `RELEASED` in `tests/update-browser.mjs` |
+| 20 | The Bible Timeline audit is a separate session. Its corrections, if the owner approves them, are v259 and start from the published v258 |
+
+## v258: what was checked before publishing
+- Full regression 82 of 82, low-end and slow internet 2 of 2, stress 2 of 2. Artwork, sizes and the two older faults that were fixed:
+  [artwork-expansion/README.md](artwork-expansion/README.md).
 
 ## v256 as published: what was checked on the public site
 - `main` is `865d6137`; the site served v256 57 seconds after the push. All 2,200 app files are the same, byte for byte, as in that commit.

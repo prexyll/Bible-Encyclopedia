@@ -1,6 +1,6 @@
 # Ministry artwork expansion (2026-12-30)
 
-Branch `claude/ministry-artwork-expansion`, version 258, schema step v55. **Artwork approved by the owner on 2026-12-30. Not merged, not published: that waits for the owner's final approval.**
+Branch `claude/ministry-artwork-expansion`, version 258, schema step v55. **Artwork approved by the owner on 2026-12-30. Merging and publishing approved by the owner on 2026-12-30.**
 The audit that came before is in this file's history (commit `8d5d10a0`).
 
 | File | What it is |

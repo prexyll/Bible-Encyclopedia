@@ -1,3 +1,9 @@
+# v258 Ministry artwork expansion - approved for publishing (owner, 2026-12-30)
+
+51 new pictures and 136 new coloring sheets, approved by the owner: every ministry lesson except R02 Purity has a picture and a coloring sheet
+that prints on A4. Schema v55. Two older faults fixed: letters too small in Doctrine Matching (Tagalog, small phones), and the Bible map
+that could take the reader back. The lessons are still drafts and say so. Report: docs/children-youth-ministry/artwork-expansion/README.md.
+
 # v257 Navigation, Study page, Seven Feasts and Timeline - approved for publishing (owner, 2026-12-30)
 
 Six improvements the owner asked for: one Back on each page, a balanced Study page, popups of about 80% on phones, the lesson
