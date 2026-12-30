@@ -82,9 +82,6 @@ None covered all seven feasts with Christ in full. I kept them, added one comple
 
 ![Timeline, before and now](pictures/compare-timeline-top.png)
 ![Prophets and kings](pictures/timeline-people-computer.png)
-![One person](pictures/person-white.png)
-![On a phone](pictures/timeline-people-phone.png)
-![The legend](pictures/legend-phone.png)
 
 ## Two faults found in the released version
 
