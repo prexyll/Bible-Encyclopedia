@@ -161,9 +161,9 @@ en: The Temple stood again (Malachi 3:10). The book names no year.
 tl: Ang huling propeta ng Lumang Tipan | Nakatayo na muli ang Templo (Malachi 3:10). Walang binabanggit na taon ang aklat.
 ceb: Ang kataposang propeta sa Daang Tugon | Nagtindog na pag-usab ang Templo (Malachi 3:10). Walay tuig nga gihisgotan ang basahon.
 @ Matthew | -5 | 33 | story | about
-en: From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is the other main date.
-tl: Si Jesus na Hari | Mula bago ipanganak si Jesus (Matthew 1:18) hanggang sa Kaniyang pagkabuhay na maguli (Matthew 28:6). Ang pangunahing petsa ng Krus dito ay AD 33. Ang AD 30 ang isa pang pangunahing petsa.
-ceb: Si Jesus nga Hari | Gikan sa wala pa matawo si Jesus (Matthew 1:18) hangtod sa Iyang pagkabanhaw (Matthew 28:6). Ang panguna nga petsa sa Krus dinhi AD 33. Ang AD 30 mao ang lain nga panguna nga petsa.
+en: From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is given only for comparison.
+tl: Si Jesus na Hari | Mula bago ipanganak si Jesus (Matthew 1:18) hanggang sa Kaniyang pagkabuhay na maguli (Matthew 28:6). Ang pangunahing petsa ng Krus dito ay AD 33. Ang AD 30 ay ibinibigay lamang para sa paghahambing.
+ceb: Si Jesus nga Hari | Gikan sa wala pa matawo si Jesus (Matthew 1:18) hangtod sa Iyang pagkabanhaw (Matthew 28:6). Ang panguna nga petsa sa Krus dinhi AD 33. Ang AD 30 gihatag lamang alang sa pagtandi.
 @ Mark | 29 | 33 | story | about
 en: From the baptism of Jesus (Mark 1:9) to His ascension (Mark 16:19). The years follow the date you choose for the Cross.
 tl: Si Jesus na Lingkod | Mula sa bautismo ni Jesus (Mark 1:9) hanggang sa Kaniyang pag-akyat sa langit (Mark 16:19). Sumusunod ang mga taon sa petsa ng Krus na pipiliin mo.

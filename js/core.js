@@ -51,7 +51,7 @@ const fy = a => { a = Math.round(a); return a <= 0 ? `${1 - a} BC` : `AD ${a}`; 
 // The year the chart calls today. Its data was drawn in 2026; every later year moves today, and what is future, along.
 const NOW = Math.max(2026, new Date().getFullYear());
 const crossYear = () => store.get('be-cross', 33);
-// The one rule for dates that hang on the year of the Cross. AD 33 is the app's date and AD 30 the other main view.
+// The one rule for dates that hang on the year of the Cross. AD 33 is the app's date; AD 30 is only for comparison.
 // The Cross and Pentecost are that year and the baptism of Jesus four years before it. `basis` is the choice a
 // date was written with: a date of the life of Jesus, or of the first days of the church, moves with the choice.
 const atCross = (y, basis = 33) => y + crossYear() - basis;

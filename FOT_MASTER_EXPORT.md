@@ -207,12 +207,12 @@ Waiting for owner approval. Two steps in `tools/fot_updates.py` (`STEPS[56]`).
 - `fot_timeline_books_v56.sql`, made by `tools/fot_timeline_books.py` from `content-review/timeline-books/`: five new tables
   (`timeline_book`, `timeline_book_event`, their references and their translations). It only adds. Exported to
   `data/timeline-books.js`, `.tl.js` and `.ceb.js`. The Tagalog and Cebuano texts are drafts.
-- `fot_timeline_v56.sql`, made by `tools/fot_timeline_v56.py`: 19 records of `data/history.js` and `data/timeline.js` are corrected.
+- `fot_timeline_v56.sql`, made by `tools/fot_timeline_v56.py`: 20 records of `data/history.js` and `data/timeline.js` are corrected.
   Each change also names the old words: a record that holds other words is left alone, and the comparison with the app in
   `fot_migration_rehearsal.py` then shows it.
 
 Rehearsed on 2026-12-30: a master was built from the published v258, replayed to v55, and updated on a backup copy with
-`fot_migration_rehearsal.py`. Result READY: 128 of 130 tables unchanged, 19 records corrected, 0 Bible verses changed, the starting
+`fot_migration_rehearsal.py`. Result READY: 128 of 130 tables unchanged, 20 records corrected, 0 Bible verses changed, the starting
 file untouched. Its export and the app: 477 files, 477 files, 0 differences. **The owner's own master has not been tested**: run
 `fot_migration_rehearsal.py` on it before release.
 

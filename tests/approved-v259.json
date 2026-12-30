@@ -5,6 +5,10 @@
    "1,\"end_year\":null,\"certainty\":\"about\",\"layer\":\"bible\",\"title\":\"Ezekiel writes his last dated vision\",\"text\":\"Among the exiles he sees dry bones live and a future Temple.\",\"refs\":\"Ezekiel 37:11; Ezekiel 40:2\",\"place\":\"Babylon\",\"people\":\"Ezekiel\",\"source\":\"Ezekiel 29:17"
   ],
   [
+   "given only for comparison",
+   "the other main date"
+  ],
+  [
    "The nation is restored in history. Many dispensational teachers see a beginning of Ezekiel 37, but Scripture does not name this year. Israel’s turning to Christ, and one nation under one King, are still to come.\",\"refs\":\"Ezekiel 37:7-8; Romans 11:26",
    "Dispensational teachers connect it with Ezekiel 36-37.\",\"refs\":\"Ezekiel 37:21; Isaiah 66:8"
   ],
@@ -83,6 +87,10 @@
   [
    "3,,about,bible,Ezekiel sees the future Temple,\"Among the exiles he sees dry bones live, and in the twenty-fifth year of the captivity a future Temple. His last dated message is two years later (Ezekiel 29:17).\",Ezekiel 40:1-2; Ezekiel 37:11,Babylon,Ezekiel,Ezekiel 40:1",
    "1,,about,bible,Ezekiel writes his last dated vision,Among the exiles he sees dry bones live and a future Temple.,Ezekiel 37:11; Ezekiel 40:2,Babylon,Ezekiel,Ezekiel 29:17"
+  ],
+  [
+   "given only for comparison",
+   "the other main date"
   ],
   [
    "\"Independence is declared on 14 May 1948. The nation is restored in history. Many dispensational teachers see a beginning of Ezekiel 37, but Scripture does not name this year. Israel’s turning to Christ, and one nation under one King, are still to come.\",Ezekiel 37:7-8; Romans 11:26",
@@ -219,6 +227,10 @@
   [
    "// The year the chart calls today. Its data was drawn in 2026; every later year moves today, and what is future, along.\nconst NOW = Math.max(2026, new Date().getFullYear());\n",
    ""
+  ],
+  [
+   "; AD 30 is only for comparison",
+   " and AD 30 the other main view"
   ],
   [
    "crossYear() === 33 ? 'AD 33 (others say AD 30)' : `AD ${crossYear()} (main date AD 33",
@@ -485,6 +497,10 @@
   [
    "((linkYear(a, q) ?? 1e9) - ",
    "((linkYear(a) ?? 1e9) - "
+  ],
+  [
+   "only for comparison",
+   "the other main date"
   ],
   [
    "'')}`; };\n}\n",

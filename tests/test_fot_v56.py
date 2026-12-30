@@ -25,7 +25,7 @@ class Step56(unittest.TestCase):
     def test_the_second_step_changes_only_the_reviewed_records(self):
         """Each change names one record and the words it must still hold, so that an owner's own change is never overwritten."""
         rows = [l for l in timeline.SQL.read_text(encoding='utf-8').splitlines() if not l.startswith('--')]
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
         for line in rows:
             self.assertRegex(line, r"^UPDATE dataset_record SET payload='.*' WHERE asset_path='data/(history|timeline)\.js' AND dataset_name='\w+' AND ordinal=\d+ AND payload='.*';$")
         self.assertEqual(fot_updates.MAY_CHANGE[56], ('dataset_record',))

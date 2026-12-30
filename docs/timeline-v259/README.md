@@ -55,7 +55,7 @@ dates are named on purpose, and in Daniel's Seventy Weeks, whose approved count 
 
 ## Database
 
-Schema v56, two steps, rehearsed on a backup copy of a master built from the published v258: READY. 128 of 130 tables unchanged, 19 records
+Schema v56, two steps, rehearsed on a backup copy of a master built from the published v258: READY. 128 of 130 tables unchanged, 20 records
 corrected, 5 new tables, 0 Bible verses changed, 477 of 477 app files equal. **Your own master file is not here and has not been tested.**
 
 ## The seven failures of the first report

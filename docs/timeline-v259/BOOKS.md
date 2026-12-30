@@ -45,7 +45,7 @@ The bar stands at the years in the third column. The writing date is shown only 
 | 37 | Haggai | 520 BC | the prophet’s ministry | established | The second year of Darius (Haggai 1:1). Haggai dates every message. | about 520 BC |
 | 38 | Zechariah | 520 BC – 518 BC | the prophet’s ministry | established | From the second year of Darius (Zechariah 1:1) to the fourth (Zechariah 7:1). Chapters 9 to 14 give no date. | about 518 BC |
 | 39 | Malachi | 430 BC | the prophet’s ministry | approximate | The Temple stood again (Malachi 3:10). The book names no year. | about 430 BC |
-| 40 | Matthew | 5 BC – AD 33 | the years of its story | approximate | From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is the other main date. | about AD 60 |
+| 40 | Matthew | 5 BC – AD 33 | the years of its story | approximate | From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is given only for comparison. | about AD 60 |
 | 41 | Mark | AD 29 – AD 33 | the years of its story | approximate | From the baptism of Jesus (Mark 1:9) to His ascension (Mark 16:19). The years follow the date you choose for the Cross. | about AD 55 |
 | 42 | Luke | 5 BC – AD 33 | the years of its story | approximate | From the promise of the birth of John the Baptist (Luke 1:13) to the ascension of Jesus (Luke 24:51). | about AD 60 |
 | 43 | John | AD 29 – AD 33 | the years of its story | approximate | From the witness of John the Baptist (John 1:29) to the risen Christ by the sea (John 21:1). The first verse looks back to the beginning (John 1:1). | about AD 90 |

@@ -80,7 +80,9 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     // Owner commit eacf9ae shows the installed version on About. It must be the offline cache version; all other bytes are unchanged.
     const line='<p class="hint">Application version: <strong id="fot-version">v'+fs.readFileSync('sw.js','utf8').match(/be-v(\d+)/)[1]+'</strong></p>',about=current.about();
     assert.equal(about.split(line).length,2,lang+' About version');
-    assert.equal(about.replace(line,''),relabel(prior.about()),lang+' About testimony');
+    // Owner, 2026-12-30: AD 33 is authoritative and AD 30 is only for comparison. Exactly this sentence changed.
+    const cross='You can switch to AD 30 on the timeline, only to compare.'; assert.equal(about.split(cross).length,2,lang+' About dates');
+    assert.equal(about.replace(line,'').replace(cross,'AD 30 is the other main date, and you can switch on the timeline.'),relabel(prior.about()),lang+' About testimony');
   }
   console.log('Exact HTML parity:',current.lessonIds.length,'Bible lessons,',current.theologyIds.length,'theology lessons,',current.termIds.length,'terms,',current.gospelCount,'Gospel panels and About in three languages');
 });

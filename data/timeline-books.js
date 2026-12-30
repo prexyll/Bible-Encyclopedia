@@ -39,7 +39,7 @@ const TIMELINE_BOOKS=[
 [-520,-520,"ministry","exact","The second year of Darius (Haggai 1:1). Haggai dates every message."],
 [-520,-518,"ministry","exact","From the second year of Darius (Zechariah 1:1) to the fourth (Zechariah 7:1). Chapters 9 to 14 give no date."],
 [-430,-430,"ministry","about","The Temple stood again (Malachi 3:10). The book names no year."],
-[-5,33,"story","about","From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is the other main date."],
+[-5,33,"story","about","From before the birth of Jesus (Matthew 1:18) to His resurrection (Matthew 28:6). The main date for the Cross here is AD 33. AD 30 is given only for comparison."],
 [29,33,"story","about","From the baptism of Jesus (Mark 1:9) to His ascension (Mark 16:19). The years follow the date you choose for the Cross."],
 [-5,33,"story","about","From the promise of the birth of John the Baptist (Luke 1:13) to the ascension of Jesus (Luke 24:51)."],
 [29,33,"story","about","From the witness of John the Baptist (John 1:29) to the risen Christ by the sea (John 21:1). The first verse looks back to the beginning (John 1:1)."],
