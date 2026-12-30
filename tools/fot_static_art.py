@@ -83,7 +83,7 @@ def validate(db):
     for ident,entry in art.items():
         if not isinstance(entry,dict) or not (entry.get('poses') or entry.get('composition')):
             continue
-        require(entry.get('status') in ('draft','approved'),ident+': missing review status')
+        require(entry.get('status') in ('draft','review','approved'),ident+': missing review status')
         for pose in entry.get('poses',{}).values():
             require(pair(pose.get('size'),1,4096) and pair(pose.get('anchor'),0,1),ident+': bad geometry')
             require(isinstance(pose.get('lighting'),str),ident+': missing lighting')

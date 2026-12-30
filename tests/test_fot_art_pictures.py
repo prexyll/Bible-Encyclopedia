@@ -28,17 +28,19 @@ def shown(files):
 
 
 class Pictures(unittest.TestCase):
-    def test_the_build_applies_the_whole_v50_v51_and_v53_steps(self):
-        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50] + fot_updates.STEPS[51] + fot_updates.STEPS[53])
+    def test_the_build_applies_the_whole_v50_v51_v53_and_v55_steps(self):
+        self.assertEqual(children.LATER_ART, fot_updates.STEPS[50] + fot_updates.STEPS[51] + fot_updates.STEPS[53] + fot_updates.STEPS[55])
 
     def test_the_approved_pictures_are_in_the_app_files(self):
         pictures = shown(children.build())
         self.assertEqual(pictures, shown({'ministry/data/art.en.js': (ROOT / 'ministry/data/art.en.js').read_bytes()}))
         for key, (lesson, age) in APPROVED.items():
-            self.assertEqual((pictures[key]['lesson'], pictures[key]['ages']), (lesson, [age]))
+            self.assertEqual(pictures[key]['lesson'], lesson)
+            self.assertEqual(sorted(pictures[key]['ages']), ['BA', 'LE', 'RT'], 'since v55 the painting serves the three ages')
+            self.assertEqual(age in pictures[key]['ages'], True)
         with children.memory_database() as db:
             art = art_of(db)
-        lessons = {(s['lesson'], s['age']) for s in art['scenes'].values() if s['status'] == 'approved'}
+        lessons = {(s['lesson'], s['age']) for s in art['scenes'].values() if s['status'] in fot_art.SHOWN}
         self.assertEqual({(p['lesson'], age) for p in pictures.values() if 'lesson' in p for age in p['ages']}, lessons)
         for key, picture in pictures.items():
             self.assertTrue(picture['alt'], key)
@@ -77,7 +79,7 @@ class Pictures(unittest.TestCase):
             art = art_of(db)
         out, course = fot_art.exports(art)
         self.assertEqual(set(out), {'art.en', 'cards.en', 'coloring.en'})
-        self.assertEqual((course['pictures'], course['cards'], len(course['coloring'])), (['en'], ['en'], 33))
+        self.assertEqual((course['pictures'], course['cards'], len(course['coloring'])), (['en'], ['en'], 124))
         for key, asset in art['assets'].items():  # when a native reader has checked every card, that list is written
             if key.startswith('OBJ-CARD-'):
                 asset['review']['tl'] = 'checked by a native reader'

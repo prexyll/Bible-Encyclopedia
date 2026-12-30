@@ -258,7 +258,7 @@ class Lessons(unittest.TestCase):
         import fot_static_art
         lists, _ = fot_art.exports(art)
         files = {layer[0] for picture in lists['art.en'].values() for layer in picture['layers']}
-        files |= {card['file'] for card in lists['cards.en']} | {sheet['file'] for sheet in lists['coloring.en'].values()}
+        files |= {card['file'] for card in lists['cards.en']} | {sheet['file'] for sheets in lists['coloring.en'].values() for sheet in sheets}
         self.assertGreater(len(files), 200)
         if fot_static_art.REVIEW:
             files |= {asset['file'] for asset in art['assets'].values() if asset.get('file')}

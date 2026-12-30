@@ -68,7 +68,7 @@ def _(c):
        'Ipinagbili si Jose ng kanyang mga kapatid sa mga mangangalakal na may mga kamelyo, at malungkot siyang lumilingon.', 'Gibaligya si Jose sa iyang mga igsoon ngadto sa mga magpapatigayon nga may mga kamelyo, ug masulob-on siyang milingi.', ('some',))
 def _(c):
     place(c, 'WILDERNESS')
-    beast(c, 690, 700, .62, 'camel', True); beast(c, 1190, 940, 1.2, 'camel', True)
+    beast(c, 480, 690, .6, 'camel', True); beast(c, 1190, 940, 1.2, 'camel', True)
     for q, col in ((-1, '#a9573a'), (1, '#5f8a94')):
         x, y = 1180 + q * 66, 590
         c.shape(c.smooth([(x - 74, y + 90), (x - 80, y + 10), (x - 40, y - 34), (x + 40, y - 30), (x + 78, y + 14), (x + 70, y + 100), (x, y + 116)]), tones(col), depth=(-8, -8), outline=3)
@@ -308,7 +308,7 @@ def _(c):
 def _(c):
     place(c, 'JORDAN')
     c.shape(c.smooth([(-30, 900, 'c'), (300, 888), (800, 902), (1200, 890), (1570, 902, 'c'), (1570, 1060, 'c'), (-30, 1060, 'c')]), tones('#5fa3b4'), depth=(-6, -18), blur=18, outline=3)
-    for n, x in (('m6', 1250), ('m2', 1130)):
+    for n, x in (('m6', 1250), ('m2', 1130)) if not c.simple else ():
         P(c, n, x, 700, .5, mood='calm', near=REST, far=dict(up=20, fore=80, hand='grip', under=held(spear)))
     P(c, 'gideon', 140, 860, .92, flip=True, mood='calm', look=(-.5, .7), tilt=-10, near=dict(to=(-30, -640), bend=-1, hand='rest', ha=140), far=dict(up=26, fore=84, hand='grip', under=staff()))
     lap = dict(near=dict(to=(-66, -738), bend=-1, hand='rest', ha=150, over=True), far=dict(up=10, fore=50))

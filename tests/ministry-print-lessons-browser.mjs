@@ -30,7 +30,7 @@ const source = (age, id, lang) => {
   return out;
 };
 const lessons = lang => course.lessons.flatMap(l => AGES.filter(age => fs.existsSync(path.join(root, `content-review/children-youth/${age}-${l.id}.${lang}.txt`)))
-  .map(age => ({age, id: l.id, lang, subject: l.title[lang], group: course.ages.find(a => a.id === age).title[lang], reading: l.reading[age], memory: l.memory[age], coloring: lang === 'en' && coloring[l.id]?.file || '', ...source(age, l.id, lang)})));
+  .map(age => ({age, id: l.id, lang, subject: l.title[lang], group: course.ages.find(a => a.id === age).title[lang], reading: l.reading[age], memory: l.memory[age], coloring: lang === 'en' && coloring[l.id]?.filter(x => !x.ages || x.ages.includes(age)).map(x => x.file) || '', ...source(age, l.id, lang)})));
 
 const browser = await chromium.launch(launchOptions), errors = [];
 const open = async (base, lang, context) => {
@@ -76,7 +76,7 @@ const open = async (base, lang, context) => {
         }
         if (kind === 'plan') { verse.forEach(x => has(x, 'the memory verse')); l.discussion.forEach(x => has(bare(x), 'a question')); l.application.forEach(x => has(bare(x), 'a step')); }
         if (kind === 'activity') l.application.forEach(x => has(bare(x), 'a step'));
-        if (kind === 'coloring' && !box.querySelector('img').src.endsWith(l.coloring)) bad(box.querySelector('img').src);
+        if (kind === 'coloring' && [...box.querySelectorAll('img')].map(i => i.getAttribute('src').replace(/^.*ministry\/art\//, '')).join() !== l.coloring.join()) bad(box.querySelector('img').src);
       }
       return faults;
     };

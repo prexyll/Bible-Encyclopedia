@@ -128,7 +128,7 @@ def purse(c):
 
 
 @scene('J14X', 'J14', 'The Samaritan Brings Him to an Inn', 'Luke 10:34-35', 'The Samaritan brings the hurt man to an inn and asks the host to take care of him.',
-       'Dinala ng Samaritano ang sugatang lalaki sa bahay-panuluyan at hiniling sa may-ari na alagaan siya.', 'Gidala sa Samaritano ang samaran nga tawo ngadto sa balay-abotanan ug gihangyo ang tag-iya nga atimanon siya.')
+       'Dinala ng Samaritano ang sugatang lalaki sa bahay-panuluyan at hiniling sa may-ari na alagaan siya.', 'Gidala sa Samaritano ang samaran nga tawo ngadto sa balay-abotanan ug gihangyo ang tag-iya nga atimanon siya.', kind='story')
 def _(c):
     land(c, sky=('#8fa8c0', '#f6d8a6'), hills=('#b0a07c', '#a2936c', '#a99665'), ground=('#cfae78', '#a28252'), horizon=380, tufts=8, rocks=2, bushes=2, clouds=2)
     house(c, 1330, 800, 620, 620, '#d9c197', door=False)

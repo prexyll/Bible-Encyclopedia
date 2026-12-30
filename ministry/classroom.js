@@ -358,13 +358,11 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     const clues = down => `<h2>${down ? w.down : w.across}</h2><ul>${made.words.filter(p => p.down === down).map(p => `<li>${p.number}. ${esc(p.clue)} (${p.letters.length})</li>`).join('')}</ul>`;
     sheet(`<div class="page">${head(what)}<h2>${w.crossword}</h2>${frame(guide, [...guide.crossword, age === 'LE' && guide.crosswordLE])}${grid(false)}${clues(false)}${clues(true)}</div>${head(what)}<h2>${w.crossword}: ${w.key}</h2><p><em>${esc(guide.crosswordLeader)}</em></p>${grid(true)}<ul>${made.words.map(p => `<li>${p.number}. ${p.down ? w.down : w.across}: <strong>${esc(p.word)}</strong></li>`).join('')}</ul>`, what);
   }
-  // One line drawing on one A4 page. It prints only after the picture has come; without it nothing prints.
+  // Each line drawing on an A4 page of its own. They print only after every picture has come; without them nothing prints.
   async function coloring(what) {
-    const { file, note, rich } = what;
-    const image = new Image();
-    image.src = `ministry/art/${file}`;
-    await image.decode();
-    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${head(what)}<img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`, what);
+    const { sheets, rich } = what;
+    const images = await Promise.all(sheets.map(async x => { const image = new Image(); image.src = `ministry/art/${x.file}`; await image.decode(); return image; }));
+    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${sheets.map((x, n) => `<div${n ? ' style="break-before:page"' : ''}>${head(what)}<img src="${esc(images[n].src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(x.note)}</p></div>`).join('')}`, what);
   }
   // The lesson's own truths, verse, story, questions and practice, to cut out. Cards about sharing the gospel are for ages 7 and up.
   async function teaching(what) {

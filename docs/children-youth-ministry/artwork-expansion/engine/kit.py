@@ -54,6 +54,8 @@ def cloud(c, x, y, k=1.0, color='#fffaf0'):
     """On a sheet a cloud has an edge; in the picture it is the engine's own."""
     if not c.plain:
         return _cloud(c, x, y, k, color)
+    if getattr(c, 'box', None) and y - 62 * k * 1.35 < c.box[1]:
+        return  # the edge of the sheet would cut it
     with c.push(x, y, k * 1.35):
         c.shape(c.smooth([(-100, 14), (-112, -8), (-84, -26), (-58, -44), (-20, -40), (6, -62), (52, -58), (70, -32), (104, -28), (116, 0), (98, 16), (0, 20)]), tones('#ffffff'), outline=2)
 
@@ -62,6 +64,19 @@ def cloud(c, x, y, k=1.0, color='#fffaf0'):
 
 for _m in (scenery, scenes_t, scenes_j, scenes_flr, samples, __import__('places'), sys.modules[__name__]):
     _m.cloud = cloud
+
+
+def _water(c, y0, y1, *more, _paint=scenery.water, **kw):
+    """Water on a sheet: an edge and a few waves, so that who stands in it does not stand on the ground."""
+    if not c.plain:
+        return _paint(c, y0, y1, *more, **kw)
+    c.shape(c.smooth([(-30, y0, 'c'), (400, y0 + 5), (800, y0 - 4), (1200, y0 + 5), (1570, y0, 'c'), (1570, 1060, 'c'), (-30, 1060, 'c')]), tones('#ffffff'), depth=(0, 0), blur=1, outline=3)
+    for i, y in enumerate(range(int(y0) + 46, int(y1), 62)):
+        for x in range(120 + i % 2 * 190, 1536, 380):
+            c.line([(x - 80, y), (x, y + 13), (x + 80, y)], [1, 4, 1])
+
+
+scenes_j.water = _water
 
 
 def canvas(name, draw, plain=False, simple=False, box=None, least=0):
@@ -79,13 +94,19 @@ def _only_near(module):
     P = module.P
 
     def near(c, name, x, y, k=.6, **pose):
-        if not (getattr(c, 'simple', False) and k < getattr(c, 'least', 0)):
+        if not (getattr(c, 'simple', False) and k < getattr(c, 'least', 0) and name != 'angel'):
             P(c, name, x, y, k, **pose)
     module.P = near
 
 
-for _m in (scenes_t, scenes_j, scenes_flr):
+def _only_big_sheep(c, x, y, k=.6, *more, _sheep=samples.sheep, **kw):
+    if not (getattr(c, 'simple', False) and k < getattr(c, 'least', 0) * .36):
+        _sheep(c, x, y, k, *more, **kw)
+
+
+for _m in (scenes_t, scenes_j, scenes_flr, samples):
     _only_near(_m)
+samples.sheep = _only_big_sheep
 
 
 def place(c, name):

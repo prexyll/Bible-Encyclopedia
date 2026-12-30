@@ -95,7 +95,8 @@ def shown_art(kind, value, lessons, approved):
     if kind == 'cards':  # for the games of the youngest
         return value if any(age == 'LE' for _, age, _ in lessons) else []
     if kind == 'coloring':
-        return {lesson: x for lesson, x in value.items() if any((lesson, age, 'en') in lessons for age in AGES)}
+        mine = {lesson: [x for x in many if any((lesson, age, 'en') in lessons for age in x.get('ages', AGES))] for lesson, many in value.items()}
+        return {lesson: many for lesson, many in mine.items() if many}
     out = {}
     for key, picture in value.items():
         if 'lesson' not in picture:  # a portrait: the answer of a Who Am I? question
@@ -108,6 +109,17 @@ def shown_art(kind, value, lessons, approved):
         elif (picture['lesson'], picture['age'], 'en') in lessons:
             out[key] = picture
     return out
+
+
+def without_waiting(kind, value, art=None):
+    """The same list without the pictures that still wait for the owner's review (status 'review')."""
+    waiting = {a['file'] for a in (art or art_registry()).get('assets', {}).values() if a.get('status') == 'review'}
+    good = lambda x: not waiting.intersection(art_names(fot_children.dump(x)))
+    if kind == 'cards':
+        return [x for x in value if good(x)]
+    if kind == 'coloring':
+        return {lesson: [x for x in many if good(x)] for lesson, many in value.items()}
+    return {key: x for key, x in value.items() if good(x)}
 
 
 def art_names(text):
@@ -163,7 +175,7 @@ def ministry_files(approved):
         if not found or (found[2] or 'en') not in langs:
             continue
         kind, lang = found.groups()
-        shown = shown_art(kind, script_value(raw.decode('utf-8')), lessons, approved)
+        shown = shown_art(kind, without_waiting(kind, script_value(raw.decode('utf-8'))), lessons, approved)
         if not shown:
             continue
         if kind == 'art' and not lang:

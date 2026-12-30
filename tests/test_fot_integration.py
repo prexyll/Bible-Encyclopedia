@@ -12,7 +12,7 @@ import fot_children as children
 import fot_static_art
 import fot_updates
 
-BEFORE_V53 = children.LATER_ART[:-len(fot_updates.STEPS[53])]
+BEFORE_V53 = fot_updates.STEPS[50] + fot_updates.STEPS[51]
 
 APPROVED = {'SCN-F08-LE-01', 'SCN-F10-RT-01', 'SCN-F12-BA-01'}
 PROFILE_FIELDS = ('size', 'lighting', 'expression', 'profiles', 'attachments')

@@ -119,7 +119,7 @@ const FOTChildren = (() => {
           const what = { lesson, id, age, code: `${age}-${id}`, here: () => location.hash === from && here() && tool.isConnected, lang: shown, words: WORDS[shown], rich, title: lesson.title, subject: entry.title[shown], group: group.title[shown], reading: entry.reading[age], memory: entry.memory[age] };
           const name = tool.dataset.tool;
           if (name === 'slides') Object.assign(what, { pictures: shownHere, picture: p => picture({ ...p, note: '' }, drawnIn(course, shown)), noteLang: drawnIn(course, shown) });
-          if (name === 'coloring') Object.assign(what, (await load(`coloring.${shown}`))[id]);
+          if (name === 'coloring') what.sheets = (await load(`coloring.${shown}`))[id].filter(x => !x.ages || x.ages.includes(age)); // some sheets are simpler ones for ages 3–6
           if (name === 'student' || name === 'activity') what.guide = (await guideOf(shown)).print;
           if (name === 'plan' || name === 'activity') {
             what.minutes = entry.minutes[age];

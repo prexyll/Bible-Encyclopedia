@@ -86,7 +86,7 @@ def _(c):
 
 
 @scene('F10', 'F10', 'Salvation and Baptism', 'Acts 8:36-39; Romans 6:4', 'A pastor lifts a believer up out of the river after baptizing him, while the church watches with joy.',
-       'Itinataas ng pastor mula sa ilog ang isang mananampalatayang binautismuhan niya, at masayang nanonood ang iglesia.', 'Gipatindog sa pastor gikan sa suba ang usa ka magtotoo nga iyang gibautismohan, ug malipayong nagtan-aw ang iglesya.', ('immersion',), 'today', box=(110, 40, 1476))
+       'Itinataas ng pastor mula sa ilog ang isang mananampalatayang binautismuhan niya, at masayang nanonood ang iglesia.', 'Gipatindog sa pastor gikan sa suba ang usa ka magtotoo nga iyang gibautismohan, ug malipayong nagtan-aw ang iglesya.', ('immersion',), 'today', box=(60, 40, 1476))
 def _(c):
     land(c, horizon=330, tufts=8, rocks=0, bushes=5, clouds=2, **GRASS_LAND)
     tree(c, 1400, 500, 1.2, '#6f9152'); palm(c, 120, 500, .9)
@@ -115,14 +115,6 @@ def _(c):
             x, y, s = r.uniform(x0, x1), r.uniform(y0, y1), r.uniform(7, 12)
             c.shape(c.smooth([(x, y - s * 1.8, 'c'), (x + s, y), (x, y + s), (x - s, y)]), ('#dff2f4', '#8fc3cf', '#ffffff'), depth=(-1, -1), blur=1, outline=1.8)
 
-
-def furs(name, color):
-    """Coats of skins (Genesis 3:21)."""
-    def fur(c, up):
-        for y, w, a in ((-700, 82, 0), (-300, 86, 0)):
-            pts = [up((x, y + (10 if i % 2 else -8))) for i, x in enumerate(range(-int(w), int(w) + 1, 18))]
-            c.shape(c.ribbon(pts, [20] * len(pts)), tones(mix(color, '#fff3d4', .35)), depth=(-3, -3), blur=3, outline=2.2)
-    return like(name, robe=color, sash='#5a3a22', collar=color, sleeve='short', extra=lambda c, up: None)
 
 
 @scene('T03X', 'T03', 'God’s Promise and Care', 'Genesis 3:15, 21', 'Adam and Eve wear coats of skins that God made for them, and look up as they remember His promise.',

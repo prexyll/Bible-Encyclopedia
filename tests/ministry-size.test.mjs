@@ -17,6 +17,6 @@ test('shared artwork is not repeated for each language', () => {
   assert.deepEqual(drawn.filter(f => /[.-](?:en|tl|ceb)\.\w+(?:\?|$)/.test(f[0])), [], 'no picture is made for one language');
 });
 test('the artwork stays inside its limits', () => {
-  assert.ok(total(pack.art) <= 8_000_000, `pictures ${total(pack.art)}`);
-  assert.ok(total(pack.coloring) <= 2_200_000, `coloring sheets ${total(pack.coloring)}`);
+  assert.ok(total(pack.art) <= 10_500_000, `pictures ${total(pack.art)}`);
+  assert.ok(total(pack.coloring) <= 6_000_000, `coloring sheets ${total(pack.coloring)}`);
 });

@@ -9,6 +9,9 @@ import re
 KINDS = {'character': 'CHR', 'pose': 'POS', 'expression': 'EXP', 'background': 'BG', 'object': 'OBJ', 'scene-image': 'SCN', 'foreground': 'FG'}
 FILES = ('.svg', '.webp')
 LANGUAGES = ('en', 'tl', 'ceb')
+# 'review': finished and shown on the review branch, but the owner has not seen it yet. tools/public_release.py never takes it.
+STATUS = ('planned', 'draft', 'review', 'approved')
+SHOWN = ('review', 'approved')
 
 
 def require(condition, message):
@@ -27,7 +30,7 @@ def check(art):
     for key, asset in assets.items():
         require(asset.get('kind') in KINDS, f'{key}: unknown kind')
         require(re.fullmatch(rf"{KINDS[asset['kind']]}-[A-Z0-9-]+", key), f'{key}: the ID does not fit the kind')
-        require(asset.get('status') in ('planned', 'draft', 'approved'), f'{key}: unknown status')
+        require(asset.get('status') in STATUS, f'{key}: unknown status')
         if asset.get('of'):
             require(asset['of'] in assets, f'{key}: belongs to an unknown asset')
         if asset.get('file') is None:
@@ -42,7 +45,7 @@ def check(art):
     for key, scene in scenes.items():
         require(re.fullmatch(r'SCN-[FTJLR]\d\d-(LE|BA|RT)-\d\d', key), f'{key}: a scene ID names its lesson and age')
         require(key[4:].startswith(f"{scene['lesson']}-{scene['age']}-"), f'{key}: the ID and the lesson differ')
-        require(scene.get('status') in ('planned', 'draft', 'approved'), f'{key}: unknown status')
+        require(scene.get('status') in STATUS, f'{key}: unknown status')
         layers = scene.get('layers', [])
         require(layers or scene['status'] == 'planned', f'{key}: only a planned scene has no layers')
         names = [layer['id'] for layer in layers if 'id' in layer]
@@ -96,7 +99,8 @@ def compose(key, scene, assets):
 
 
 def pictures(art):
-    """What the app may show: approved scenes whose every asset is approved, and approved portraits (for Who Am I?)."""
+    """What the app may show: approved scenes whose every asset is approved, approved portraits (for Who Am I?), and what waits
+    for the owner's review (such a scene may use approved assets too)."""
     check(art)
     assets = art.get('assets', {})
     out = {}
@@ -106,14 +110,14 @@ def pictures(art):
         return alt
 
     for key, scene in art.get('scenes', {}).items():
-        if scene['status'] != 'approved':
+        if scene['status'] not in SHOWN:
             continue
         for layer in scene['layers']:
-            require(assets[layer['asset']]['status'] == 'approved', f"{key}: {layer['asset']} is not approved")
+            require(assets[layer['asset']]['status'] in SHOWN[SHOWN.index(scene['status']):], f"{key}: {layer['asset']} is not approved")
         out[key] = {'size': pair(scene.get('size'), f'{key} size'), 'alt': described(key, scene.get('alt')),
                     'lesson': scene['lesson'], 'age': scene['age'], 'layers': compose(key, scene, assets)}
     for key, asset in assets.items():
-        if asset['kind'] == 'character' and asset['status'] == 'approved':
+        if asset['kind'] == 'character' and asset['status'] in SHOWN:
             out[key] = {'size': asset['size'], 'alt': described(key, asset.get('alt')),
                         'layers': [[asset['file'], 0, 0, *asset['size'], 0]]}
     return out
@@ -128,16 +132,29 @@ def checked(record, lang):
     return lang == 'en' or str(record.get('review', {}).get(lang, '')).startswith('checked')
 
 
+def sheets(records, note):
+    """{lesson: [{file, note, ages?}]}: the sheet of the main picture, then those of its other scenes.
+
+    A simpler sheet for ages 3 to 6 (`ages`, `simple_of`) takes the place of the full one for that age only."""
+    simple = {a['simple_of']: a['ages'] for a in records.values() if 'simple_of' in a}
+    out = {}
+    for key, a in sorted(records.items(), key=lambda x: (x[1].get('order', 1), x[0])):
+        for lesson in a['lessons']:
+            ages = a.get('ages') or ([x for x in ('LE', 'BA', 'RT') if x not in simple[key]] if key in simple and lesson == a['lessons'][0] else None)
+            out.setdefault(lesson, []).append({'file': a['file'], **note(a), **({'ages': ages} if ages else {})})
+    return dict(sorted(out.items()))
+
+
 def exports(art):
     """({name: data} for ministry/data/, {field: value} for the course list): one file for each kind and language.
 
     A language is written only when a native reader has checked every record of that kind. Until then the app shows the
     English description, and never an unchecked one."""
     shown, assets, scenes = pictures(art), art.get('assets', {}), art.get('scenes', {})
-    approved = {k: a for k, a in assets.items() if a['status'] == 'approved'}
+    ready_made = {k: a for k, a in assets.items() if a['status'] in SHOWN}
     kinds = {'art': {k: scenes.get(k) or assets[k] for k in shown},
-             'cards': {k: a for k, a in approved.items() if k.startswith('OBJ-CARD-')},
-             'coloring': {k: a for k, a in approved.items() if a.get('use') == 'coloring'}}
+             'cards': {k: a for k, a in ready_made.items() if k.startswith('OBJ-CARD-')},
+             'coloring': {k: a for k, a in ready_made.items() if a.get('use') == 'coloring' and not a.get('replaced_by')}}
     out, course = {}, {}
     for kind, records in kinds.items():
         ready = [lang for lang in LANGUAGES if records and all(checked(r, lang) for r in records.values())]
@@ -158,7 +175,7 @@ def exports(art):
             elif kind == 'cards':
                 data = [{'word': a['alt'][lang], 'file': a['file']} for a in records.values()]
             else:
-                data = {lesson: {'file': a['file'], **note(a)} for a in records.values() for lesson in a['lessons']}
+                data = sheets(records, note)
             out[f'{kind}.{lang}'] = data
         if ready:
             course[{'art': 'pictures'}.get(kind, kind)] = sorted(data) if kind == 'coloring' else ready

@@ -18,7 +18,7 @@ import fot_art
 import fot_children as children
 import fot_updates
 
-BEFORE_V53 = children.LATER_ART[:-len(fot_updates.STEPS[53])]  # the art map as it was before this artwork
+BEFORE_V53 = fot_updates.STEPS[50] + fot_updates.STEPS[51]  # the art map as it was before this artwork
 PATCHES = (ROOT / 'tools/fot_art_j09_woman_v5.sql', ROOT / 'tools/fot_art_production.sql')
 APPROVAL = ROOT / 'tools/fot_art_production_approval.sql'
 LESSON_LIMIT = 100_000  # GRAPHICS.md, "Visual requirements"

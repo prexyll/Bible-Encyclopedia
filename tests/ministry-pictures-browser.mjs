@@ -9,7 +9,7 @@ import {play, leave} from './ministry-play.mjs';
 
 const data = name => { const t = fs.readFileSync(path.join(root, `ministry/data/${name}.js`), 'utf8'); const head = `add(${JSON.stringify(name)},`; return JSON.parse(t.slice(t.indexOf(head) + head.length, t.lastIndexOf(')'))); };
 const course = data('course'), art = data('art.en'), cards = data('cards.en'), coloring = data('coloring.en');
-const files = [...new Set([...Object.values(art).flatMap(a => a.layers.map(l => l[0])), ...cards.map(c => c.file), ...Object.values(coloring).map(c => c.file)])];
+const files = [...new Set([...Object.values(art).flatMap(a => a.layers.map(l => l[0])), ...cards.map(c => c.file), ...Object.values(coloring).flat().map(c => c.file)])];
 fs.mkdirSync(output, {recursive: true});
 const site = await serve(root), app = site.url + 'index.html', browser = await chromium.launch(launchOptions);
 const shot = (page, name) => page.screenshot({path: path.join(output, `ministry-${name}.png`)});
@@ -47,7 +47,7 @@ try {
     if (got.coloring) buttons.add(lesson.id);
     shown += want.length;
   }
-  assert.equal(buttons.size, 33); assert.deepEqual([...buttons].sort(), course.coloring);
+  assert.equal(buttons.size, 124); assert.deepEqual([...buttons].sort(), course.coloring);
   console.log('PASS lessons:', shown, 'pictures in lessons of all ages; coloring button on', buttons.size);
 
   // The pictures approved last (2026-12-29) are the ones shown: in the lesson, and in "Show to the class".
@@ -156,8 +156,8 @@ try {
   for (const lang of ['tl', 'ceb']) {
     const asked = [];
     page = await open('#/teach/children/BA/J02', {lang}); page.on('request', r => asked.push(r.url())); await page.reload();
-    const note = page.locator('#view [data-picture-note]'); await note.waitFor();
-    assert.equal(await note.getAttribute('lang'), 'en'); assert.equal(await page.locator('#view svg[data-picture]').getAttribute('lang'), 'en');
+    const note = page.locator('#view [data-picture-note]').first(); await note.waitFor();
+    assert.equal(await note.getAttribute('lang'), 'en'); assert.equal(await page.locator('#view svg[data-picture]').first().getAttribute('lang'), 'en');
     assert.match(await note.innerText(), /does not say how many wise men/);
     assert.equal(await page.locator('[data-tool="coloring"]').count(), 0);
     assert.ok(asked.some(u => u.includes('art.en.js')) && !asked.some(u => /(art|cards|coloring)\.(tl|ceb)\.js/.test(u)));
@@ -186,23 +186,24 @@ try {
   assert.equal(await card().locator('[data-side="0"]').count(), 3, 'without the list the word game is played'); await page.close();
   console.log('PASS missing files');
 
-  // E. Every coloring sheet prints on one A4 page, sideways, with its drawing; from a folder opened by double click too.
+  // E. Every coloring sheet of a lesson prints on one A4 page of its own, sideways, with its drawing; from a folder opened by double click too.
   for (const base of [app, fileURL(root)]) {
     page = await open('#/teach/children/LE/J01', {base}); await lessonReady(page);
     await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
     let n = 0;
-    for (const id of base === app ? course.coloring : ['J01', 'T26']) {
-      const lesson = course.lessons.find(x => x.id === id), age = ['LE', 'BA', 'RT'].find(a => course.ready[`${a}-${id}`]);
+    const all = course.coloring.flatMap(id => { const ages = ['LE', 'BA', 'RT'].filter(a => course.ready[`${a}-${id}`]); return ages.slice(0, coloring[id].some(x => x.ages) ? 2 : 1).map(age => [id, age]); }); // two ages where the youngest have a simpler sheet
+    for (const [id, age] of base === app ? all : [['J01', 'LE'], ['T26', 'LE']]) {
+      const lesson = course.lessons.find(x => x.id === id), mine = coloring[id].filter(x => !x.ages || x.ages.includes(age));
       await go(page, `#/teach/children/${age}/${id}`);
       await page.waitForFunction(h => document.querySelector(`#view [data-tools] a[href="${h}"]`), `#/teach/children/${age}/games/${id}`);
       await page.locator('[data-tool="coloring"]').click(); n++;
       await page.waitForFunction(k => window.printed === k, n);
       const sheet = page.locator('#ministry-print');
-      assert.ok(await sheet.locator('img').evaluate(i => i.complete && i.naturalWidth > 1400), id + ': the drawing has come before printing');
-      assert.equal(await sheet.locator('h1').textContent(), await page.locator('#view h1').textContent(), id); assert.match(await sheet.textContent(), new RegExp(`${age}-${id}`)); // the lesson's own title and number
+      assert.deepEqual(await sheet.locator('img').evaluateAll(l => l.map(i => i.complete && i.naturalWidth > 1400 && i.getAttribute('src').replace(/^.*ministry\/art\//, ''))), mine.map(x => x.file), id + ': the drawings have come before printing');
+      assert.equal(await sheet.locator('h1').first().textContent(), await page.locator('#view h1').textContent(), id); assert.match(await sheet.textContent(), new RegExp(`${age}-${id}`)); // the lesson's own title and number
       assert.ok((await sheet.textContent()).includes(lesson.title.en), id);
       const pdf = (await page.pdf({preferCSSPageSize: true})), text = pdf.toString('latin1');
-      assert.equal([...text.matchAll(/\/Type\s*\/Page\b(?!s)/g)].length, 1, id + ': one page');
+      assert.equal([...text.matchAll(/\/Type\s*\/Page\b(?!s)/g)].length, mine.length, id + ': one page for each drawing');
       const [, w, h] = text.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/); assert.ok(Math.abs(w - 842) < 2 && Math.abs(h - 595) < 2, `${id}: A4 on its side, ${w}×${h}`);
       if (base === app && ['J01', 'J13'].includes(id)) fs.writeFileSync(path.join(output, `ministry-coloring-${id}.pdf`), pdf);
       await page.evaluate(() => dispatchEvent(new Event('afterprint')));
@@ -215,9 +216,9 @@ try {
   await page.route(/OBJ-COLORING-J01/, async r => { await held; await r.continue(); });
   await page.goto(app + '#/teach/children/LE/J01'); await lessonReady(page);
   await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
-  const asked = page.waitForRequest(/OBJ-COLORING-J01/); await page.locator('[data-tool="coloring"]').click(); await asked;
+  const asked = page.waitForRequest(/OBJ-COLORING-J01\.webp/); await page.locator('[data-tool="coloring"]').click(); await asked;
   await go(page, '#/teach/children'); await page.locator('#view .mh-age[href="#/teach/children/LE"]').waitFor();
-  const came = page.waitForResponse(/OBJ-COLORING-J01/); let_go(); await (await came).finished(); await page.waitForTimeout(500);
+  const came = page.waitForResponse(/OBJ-COLORING-J01\.webp/); let_go(); await (await came).finished(); await page.waitForTimeout(500);
   assert.equal(await page.evaluate(() => window.printed), 0); assert.equal(await page.locator('#ministry-print').count(), 0);
   console.log('PASS leaving the page before the sheet has come');
 } finally { await browser.close(); await site.close(); }

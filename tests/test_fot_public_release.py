@@ -97,7 +97,11 @@ class PublicRelease(unittest.TestCase):
         art = {'SCN-J01-LE-01': {'lesson': 'J01', 'ages': ['LE', 'BA', 'RT']}, 'SCN-J03-LE-01': {'lesson': 'J03', 'ages': ['LE']}, 'CHR-PAUL': {}, 'CHR-RUTH': {}}
         shown = public_release.shown_art('art', art, lessons, {('WHO-PAUL', 'en')})
         self.assertEqual(shown, {'SCN-J01-LE-01': {'lesson': 'J01', 'ages': ['LE']}, 'CHR-PAUL': {}})
-        self.assertEqual(public_release.shown_art('coloring', {'J01': 1, 'J02': 2, 'J03': 3}, lessons, ()), {'J01': 1, 'J02': 2})
+        self.assertEqual(public_release.shown_art('coloring', {'J01': [{'ages': ['LE']}, {'ages': ['BA', 'RT']}], 'J02': [{}], 'J03': [{}]}, lessons, ()), {'J01': [{'ages': ['LE']}], 'J02': [{}]})
+        waits = {'assets': {'A': {'status': 'review', 'file': 'new.webp'}, 'B': {'status': 'approved', 'file': 'old.webp'}}}
+        two = {'J01': [{'file': 'old.webp'}, {'file': 'new.webp'}], 'J02': [{'file': 'new.webp'}]}
+        self.assertEqual(public_release.without_waiting('coloring', two, waits), {'J01': [{'file': 'old.webp'}], 'J02': []})
+        self.assertEqual(public_release.without_waiting('art', {'X': {'layers': [['new.webp', 0]]}, 'Y': {'layers': [['old.webp', 0]]}}, waits), {'Y': {'layers': [['old.webp', 0]]}})
         self.assertEqual(public_release.shown_art('cards', [1], {('J02', 'BA', 'en')}, ()), [])
         record = {'status': 'approved', 'review': {'en': 'checked against the KJV', 'tl': 'native review pending', 'ceb': 'checked by a native reader'}}
         self.assertEqual([public_release.described('X', record, lang, ()) for lang in ('en', 'tl', 'ceb')], [True, False, True])
