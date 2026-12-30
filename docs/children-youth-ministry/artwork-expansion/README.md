@@ -34,7 +34,7 @@ The owner approved the artwork and coloring sheets on 2026-12-30. `approvals.csv
 |---|---|---|
 | Pictures download | 7.44 MB | 10.15 MB |
 | Coloring download | 1.95 MB | 5.67 MB |
-| First page | 339 KB | 339 KB (limit 340) |
+| First page | 339 KB | 338 KB (limit 340) |
 
 Two size limits in `tests/ministry-size.test.mjs` were raised for this order: pictures 8.0 to 10.5 MB, coloring 2.2 to 6.0 MB.
 
@@ -48,6 +48,23 @@ v258. `ministry/pack.json` and `offline-manifest.json` were made again with the 
 
 Make again: `cd engine; python3 make_all.py 1` (to 6), `python3 records.py`, `python3 galleries.py FOLDER`.
 
-## Tests (2026-12-30)
-Full: 77 of 78 passed in one run. `ministry-slides-browser` expected two pictures for T33, which now has three; the number in
-the test was corrected and the test then passed alone. Low-end 2 of 2. Stress 2 of 2.
+## Tests of the final version (2026-12-30, app files of commit c1cadb4b)
+| Level | Result |
+|---|---|
+| Full regression | 82 of 82 |
+| Low-end devices and slow internet | 2 of 2 |
+| Stress | 2 of 2, and six more random orders |
+
+Two older faults were found on the way. Each was fixed, and each has a test that fails without the fix:
+- Doctrine Matching, Tagalog, small phone: the word "Pananampalataya" made all letters 10.9 px. Now at least 12.1 px.
+- Bible map: a page asked for while the map was opening was replaced by the map (`js/map.js`).
+
+## Download and storage
+| Optional ministry download | Download | Storage |
+|---|---|---|
+| Lesson pictures (all languages) | 10.03 MB | 10.15 MB |
+| Coloring sheets (all languages) | 5.55 MB | 5.67 MB |
+| English lessons, all ages | 5.40 MB | 17.17 MB |
+| Tagalog lessons, all ages | 5.67 MB | 20.06 MB |
+| Cebuano lessons, all ages | 5.84 MB | 20.61 MB |
+| Everything, three languages | 32.28 MB | 73.0 MB |
