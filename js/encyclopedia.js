@@ -101,8 +101,7 @@ const Encyclopedia = (() => {
 
   // ---------- Drawings, from the one central record ----------
   const drawingIds = (type, target) => Object.entries(data().drawings).filter(([, links]) => links.some(([k, v]) => k === type && v === target)).map(([n]) => +n);
-  const thumbs = ids => ids.length ? `<div class="fot-gallery">${ids.map(id => FOTVisuals.get(id)).filter(Boolean).map(v =>
-    `<a href="#/study/visuals/${v.id}">${FOTVisuals.svg(v.id).replace(/<a [^>]*>|<\/a>/g, '')}<span>${esc(v.title)}</span><small class="hint">${esc(v.label || '')}</small></a>`).join('')}</div>` : '';
+  const thumbs = ids => ids.length ? `<div class="fot-gallery">${ids.map(id => FOTVisuals.get(id)).filter(Boolean).map(v => FOTVisuals.card(v, v.label || '')).join('')}</div>` : '';
   const drawingSection = ids => typeof FOTVisuals === 'undefined' || !ids.length ? '' : group(ids.length > 1 ? 'Drawings' : 'Drawing', thumbs(ids));
 
   // The links of one drawing, shown on its own page.
@@ -331,7 +330,6 @@ const Encyclopedia = (() => {
 .enc-later{opacity:.65;border-style:dashed}
 .enc-sec .fot-gallery,.verse-section .fot-gallery{margin-top:.4em}
 .verse-section .fot-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
-.fot-gallery small{display:block;padding:0 4px 4px}
 @media(max-width:650px){.enc-controls,.enc-controls.four{grid-template-columns:repeat(2,minmax(0,1fr))}.enc-controls label:first-child{grid-column:1/-1}.enc-facts th{width:7.5em}}`;
     document.head.append(style);
   }

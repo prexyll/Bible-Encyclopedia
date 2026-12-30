@@ -31,7 +31,7 @@ async function open(options = { viewport: { width: 1366, height: 768 } }) {
 }
 const filled = page => page.waitForFunction(() => { const v = [...document.querySelectorAll('#view [data-verse]')]; return v.length && v.every(x => x.textContent.trim() && !x.textContent.includes('could not be loaded')); });
 // Lesson pages have since gained a "Related in the encyclopedia" box below them: compare the lesson itself.
-const lessonText = page => page.evaluate(() => { document.querySelector('#view #related')?.remove(); return document.querySelector('#view').innerText; });
+const lessonText = page => page.evaluate(() => { document.querySelector('#view #related')?.remove(); document.querySelectorAll('#view .fot-visual').forEach(b => { b.remove(); }); /* redrawn in v260; drawings-browser checks its words */ return document.querySelector('#view').innerText; });
 const visit = async (page, url, marker = '#view .lpt') => { await page.goto(url); await page.locator(marker).first().waitFor(); await filled(page); };
 const fits = (page, what) => page.evaluate(() => Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth,
   document.querySelector('#view').scrollWidth - document.querySelector('#view').clientWidth)).then(wide => assert.ok(wide <= 1, `${what}: ${wide}px too wide`));

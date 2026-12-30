@@ -12,12 +12,12 @@ const FIELD = '#view input[type=search], #view #lf, #view #tf';
 const state = page => page.evaluate(FIELD => { const v = document.querySelector('#view'); return {
   words: document.querySelector(FIELD)?.value ?? null, rows: [...v.querySelectorAll('a[href^="#/"]')].filter(a => a.getClientRects().length).length,
   choices: [...v.querySelectorAll('select')].map(s => s.value).join(), pressed: [...v.querySelectorAll('[aria-pressed=true]')].map(s => s.textContent.trim()).join(), top: Math.round(v.scrollTop) }; }, FIELD);
-const settled = async page => { let was; for (let i = 0; i < 40; i++) { const now = JSON.stringify(await state(page)); if (now === was) return JSON.parse(now); was = now; await page.waitForTimeout(150); } return JSON.parse(was); };
+const settled = async page => { let was; for (let i = 0; i < 40; i++) { const now = JSON.stringify(await state(page)); if (now === was && await page.evaluate(() => !Object.keys(onTheWay).length)) return JSON.parse(now); was = now; await page.waitForTimeout(150); } return JSON.parse(was); };
 
 async function one([hash, words]) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', offline: true }), page = await context.newPage();
   await page.goto(app + '#/about'); await page.locator('#view h1').waitFor();
-  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForFunction(h => currentPage === h, h); };
+  const go = async h => { await page.evaluate(h => { location.hash = h; }, h); await page.waitForFunction(h => currentPage === h || currentPage.startsWith(h + '/'), h); }; // the map adds its own part to the address at once
   await go(hash); await settled(page);
   if (words) { const field = page.locator(FIELD).first(); await field.fill(words); await field.press('Enter'); await settled(page); }
   await page.evaluate(() => { const v = document.querySelector('#view'); v.scrollTop = Math.min(700, Math.round((v.scrollHeight - v.clientHeight) * .6)); });

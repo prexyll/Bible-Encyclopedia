@@ -46,6 +46,7 @@ theology: 227 127
 == 5 | dispensations | line | The Seven Dispensations
 label: Interpretation: dispensational outline. Scripture does not number seven
 note: No length is given for Innocence and no date for the Kingdom. People are saved by grace through faith in every one.
+refs: Romans 4:1-8; Hebrews 11:4-7
 lesson: 45 104
 theology: 218 219 224
 - Eden | Innocence | One command | Genesis 2:16-17 | past
@@ -70,7 +71,7 @@ theology: 228 229 230 231 232 233 234 235
 == 7 | prophecy-fulfilment | table | Prophecy and Fulfilment
 cols: Spoken beforehand | Where foretold | Where fulfilled
 label: Bible text
-note: Each of these is stated as fulfilled in the New Testament.
+note: Each of these is stated as fulfilled, or quoted of Christ, in the New Testament.
 lesson: 2 88
 theology: 39
 - Born of a virgin | Isaiah 7:14 | Matthew 1:22-23
@@ -88,8 +89,8 @@ theology: 10 12
 - Who is the serpent? | Genesis 3:1 | Revelation 12:9
 - What are the seven stars? | Revelation 1:16 | Revelation 1:20
 - Who is the lamb of Isaiah 53? | Isaiah 53:7 | Acts 8:32-35
-- What is the seed? | Genesis 22:18 | Galatians 3:16
-- Who is the sower's seed? | Luke 8:5 | Luke 8:11
+- Who is the promised seed? | Genesis 22:18 | Galatians 3:16
+- What is the sower's seed? | Luke 8:5 | Luke 8:11
 == 9 | creation-days | flow | The Creation Week
 label: Bible text
 note: This app reads the days as six literal days. Other readings exist.
@@ -113,7 +114,7 @@ theology: 80 81
 - Hiddekel | Genesis 2:14
 - Euphrates | Genesis 2:14
 - Tree of life | Genesis 2:9
-- Tree of knowledge | Genesis 2:17
+- Tree of the knowledge of good and evil | Genesis 2:9; Genesis 2:17; Genesis 3:3
 - East: cherubims and flaming sword | Genesis 3:24
 - A river went out of Eden | Genesis 2:10
 == 11 | adam-family | tree | The Family of Adam and Eve
@@ -140,7 +141,7 @@ note: God forbade such marriages later, in the law of Moses.
 lesson: 109
 - One first pair | All people come from Adam; Eve is the mother of all living | Genesis 3:20; Acts 17:26
 - Many children | Adam had sons and daughters besides those named | Genesis 5:4
-- Cain's wife | She is mentioned, not named. She was a sister or later relative | Genesis 4:17
+- Cain's wife | She is mentioned, not named. She was likely a sister or another near relative | Genesis 4:17
 - Early marriage | Even Abraham married his half-sister | Genesis 20:12
 - Later forbidden | The law of Moses forbids near-kin marriage | Leviticus 18:9
 == 13 | cain-and-abel | table | Cain and Abel
@@ -171,10 +172,11 @@ theology: 73
 - Noah | 500 (first of three) | 950 | Genesis 5:32; Genesis 9:29
 == 15 | noahs-ark | art | Noah's Ark
 art: ark
-label: Schematic. Scripture gives the sizes, stories, window and door, not the outline
+label: Drawn to the Bible's measure. Scripture gives the sizes, stories, window and door, not the outline
 note: A cubit was about the length of the forearm, roughly 18 inches or more.
 lesson: 91
 theology: 98
+- Its size | 300 cubits long, 50 broad and 30 high, with three stories | Genesis 6:15-16
 - Gopher wood | Rooms within, pitched inside and out | Genesis 6:14
 - Window and door | A window above and a door in the side | Genesis 6:16; Genesis 8:6
 - Who was saved | Noah and seven others | 1 Peter 3:20
@@ -207,7 +209,7 @@ label: Bible text
 note: Sarah bore Isaac. The promise passes through Isaac and Jacob, whose twelve sons head the tribes of Israel.
 theology: 231
 links: terah-abram terah-nahor terah-haran haran-lot abram-ishmael abram-isaac abram-six isaac-esau isaac-jacob jacob-sons
-refs: Genesis 11:26-31; Genesis 16:15; Genesis 21:2-3; Genesis 25:1-6; Genesis 25:24-26; Genesis 35:22-26
+refs: Genesis 11:26-31; Genesis 16:15; Genesis 21:2-3; Genesis 25:1-6; Genesis 25:24-26; Genesis 35:22-26; Genesis 17:19; Genesis 28:13-15
 - terah | 480 | 108 | Terah | father of three
 - nahor | 140 | 196 | Nahor | Genesis 11:26
 - abram | 480 | 196 | Abraham | husband of Sarah
@@ -301,14 +303,18 @@ theology: 75 74
 - Spirit | By which man knows the things of man and worships God | 1 Thessalonians 5:23; 1 Corinthians 2:11
 == 27 | death-intermediate-state | flow | Death and What Follows
 label: Interpretation: the soul is conscious between death and resurrection
+paths: 1 / 2 3 4 / 5 6 7
 note: "Sleep" in Scripture describes the body that will wake. Some teach that the soul sleeps.
 lesson: 75 111
 theology: 192 193 194
 - Physical death | The body returns to dust; the spirit to God | Ecclesiastes 12:7
 - The believer | Absent from the body, present with the Lord | 2 Corinthians 5:8; Philippians 1:23
+- His body | "Sleeps" in the grave until Christ comes | 1 Thessalonians 4:13-16
+- Raised to life | The dead in Christ are raised incorruptible | John 5:29; 1 Corinthians 15:51-53
 - The unbeliever | In torment, awaiting judgment | Luke 16:22-24
-- The body | "Sleeps" in the grave | 1 Thessalonians 4:13-14
-- Resurrection | The body is raised | 1 Corinthians 15:51-53
+- Raised to damnation | The dead stand before God and are judged | John 5:29; Revelation 20:12-13
+- The second death | The lake of fire | Revelation 20:14-15
+
 == 28 | resurrection-eternal-life | table | Resurrection and Eternal Destiny
 cols: | Believers | Unbelievers
 label: Interpretation: premillennial order of the resurrections
@@ -319,7 +325,7 @@ theology: 197 120 214
 - When | Before the thousand years | After the thousand years
 - Judged at | The judgment seat of Christ, for reward | The great white throne
 - For ever | With the Lord | The lake of fire
-- Scripture | 1 Thessalonians 4:16-17; 2 Corinthians 5:10 | Revelation 20:5; Revelation 20:11-15
+- Scripture | John 5:29; 1 Thessalonians 4:16-17; 2 Corinthians 5:10 | John 5:29; Revelation 20:5; Revelation 20:11-15
 == 29 | satan-origin-fall | flow | Satan's Origin and Fall
 label: Traditional interpretation. Isaiah 14 and Ezekiel 28 speak first to the kings of Babylon and Tyre
 note: God made all things good. Satan is a created being, not God's equal. Scripture gives no date for his fall.
@@ -335,7 +341,7 @@ label: Bible text. Revelation 12:9 names the old serpent as Satan
 note: His method: question God's word, deny it, then offer something better.
 lesson: 63 108
 theology: 177 175
-- He questions | "Yea, hath God said?" | Genesis 3:1
+- He questions | "Yea, hath God said, Ye shall not eat of every tree of the garden?" | Genesis 3:1
 - He denies | "Ye shall not surely die" | Genesis 3:4
 - He offers | "Ye shall be as gods" | Genesis 3:5
 - They eat | Sin enters the world | Genesis 3:6; Romans 5:12
@@ -382,7 +388,7 @@ theology: 174 189
 - Seeks to devour | As a roaring lion | 1 Peter 5:8
 - Blinds minds | Lest the gospel shine to them | 2 Corinthians 4:4
 - Disguises himself | As an angel of light | 2 Corinthians 11:14
-- Snatches the word | From the careless heart | Matthew 13:19
+- Catches away the word | From him that understandeth it not | Matthew 13:19
 - Accuses | The brethren, day and night | Revelation 12:10
 - Resist him | Submit to God and he will flee | James 4:7
 == 35 | satan-future | flow | Satan's Future Activity
@@ -404,9 +410,10 @@ theology: 211
 - Satan is bound | For a thousand years | Revelation 20:2
 - Shut up and sealed | That he should deceive the nations no more | Revelation 20:3
 - Christ reigns | With His saints | Revelation 20:4-6
-- Loosed a little season | After the thousand years | Revelation 20:7
+- Loosed a little season | After the thousand years | Revelation 20:3; Revelation 20:7
 == 37 | satan-final-judgment | flow | Satan's Final Judgment
 label: Bible text; premillennial order
+aside: 5
 note: The lake of fire was prepared for the devil and his angels.
 lesson: 108
 theology: 180 212
@@ -414,7 +421,7 @@ theology: 180 212
 - Deceives | The nations, Gog and Magog, are gathered to battle | Revelation 20:8
 - Fire from God | Devours them | Revelation 20:9
 - Lake of fire | Tormented for ever | Revelation 20:10
-- Prepared for him | Everlasting fire | Matthew 25:41
+- Prepared for him | The everlasting fire, for the devil and his angels | Matthew 25:41
 == 38 | genealogy-of-jesus | tree | The Genealogy of Jesus Christ
 width: 190
 label: Bible text. That Luke gives Mary's line is a common interpretation, not stated
@@ -483,7 +490,7 @@ theology: 43
 - A leper cleansed | By His touch | Mark 1:40-42
 - A paralytic | Forgiven and healed | Mark 2:3-12
 - Storm stilled | Wind and sea obey | Mark 4:35-41
-- Legion cast out | At Gadara | Mark 5:1-20
+- Legion cast out | In the country of the Gadarenes | Mark 5:1-20
 - Jairus's daughter | Raised | Mark 5:35-42
 - Five thousand fed | Five loaves, two fishes | John 6:5-14
 - Walking on the sea | By night | Matthew 14:22-33
@@ -579,17 +586,17 @@ label: Teaching summary. Churches differ on the number and role of elders
 note: Christ is the head. Leaders serve and are examples, not lords.
 lesson: 24 35
 theology: 138 139 140
-links: christ-pastor pastor-deacons deacons-members
+links: christ-pastor christ-deacons pastor-members deacons-members
 refs: Ephesians 4:11-12; 1 Peter 5:1-4; Acts 6:3-6
-- christ | 480 | 116 | Christ the Head | Colossians 1:18
-- pastor | 480 | 220 | Pastor (bishop, elder) | 1 Timothy 3:1-7
-- deacons | 480 | 324 | Deacons | 1 Timothy 3:8-13
-- members | 480 | 428 | Every member serving | Ephesians 4:16
+- christ | 480 | 120 | Christ the Head | Colossians 1:18
+- pastor | 300 | 264 | Pastor (bishop, elder) | 1 Timothy 3:1-7
+- deacons | 660 | 264 | Deacons | 1 Timothy 3:8-13
+- members | 480 | 412 | Every member serving | Ephesians 4:16
 == 50 | baptism-immersion | art | Baptism by Immersion
 art: baptism
 label: Teaching view: believers are baptized by immersion. Other churches practise differently
 note: Baptism follows salvation and pictures it. It does not save.
-refs: Ephesians 2:8-9; Acts 8:36-39
+refs: Ephesians 2:8-9; Acts 8:36-39; 1 Corinthians 15:3-4
 lesson: 26 74
 theology: 143 144 126
 - He has believed | One who has trusted Christ comes to be baptized | Acts 2:41
@@ -624,8 +631,8 @@ note: Gifts are given by the Spirit as He wills, to profit the body, and are use
 lesson: 35
 theology: 67
 - Romans 12:6-8 | Prophecy, ministry, teaching, exhortation, giving, ruling, mercy | Romans 12:4-5
-- 1 Corinthians 12:8-10 | Wisdom, knowledge, faith, healing, miracles, prophecy, discerning, tongues | 1 Corinthians 12:7
-- 1 Corinthians 12:28 | Apostles, prophets, teachers, miracles, healings, helps, governments | 1 Corinthians 12:25
+- 1 Corinthians 12:8-10 | Wisdom, knowledge, faith, healing, miracles, prophecy, discerning, tongues, interpretation of tongues | 1 Corinthians 12:7
+- 1 Corinthians 12:28 | Apostles, prophets, teachers, miracles, healings, helps, governments, diversities of tongues | 1 Corinthians 12:25
 - Ephesians 4:11 | Apostles, prophets, evangelists, pastors and teachers | Ephesians 4:12
 == 54 | apostolic-signs | line | Signs in the New Testament
 label: The events are Bible text. That sign gifts ceased with the apostles is interpretation
@@ -662,7 +669,7 @@ theology: 116 121
 - Irresistible Grace | The inward call surely brings the elect | Grace draws, and can be resisted
 - Perseverance | The regenerate are kept and continue | Eternal security of every believer
 - Verses | Ephesians 2:1-3; Ephesians 1:4-5; John 10:11 | 1 John 2:2; Acts 7:51; John 5:24
-== 57 | election-foreknowledge | flow | Election and Foreknowledge
+== 57 | election-foreknowledge | cards | Election and Foreknowledge
 label: Interpretation. Christians differ on how these fit together
 note: Scripture teaches both God's choosing and man's duty to believe.
 lesson: 114
@@ -675,15 +682,15 @@ theology: 116 117
 - Come | Whosoever will, let him take | Revelation 22:17
 == 58 | tabernacle-complete | art | The Way In: the Tabernacle and Its Furniture
 art: tabernacle
-label: Schematic. Order from the gate inward; not to scale
-note: The court was 100 by 50 cubits. The pictures show the items simply, not as exact copies.
-refs: Exodus 27:18
+label: Plan from above, drawn to scale; the furniture is simplified
+note: The court was 100 by 50 cubits. Scripture does not tell where in the court the tent and the altar stood.
+refs: Exodus 27:18; Exodus 26:35
 lesson: 129
 theology: 146
 - Gate | One way in, on the east | Exodus 27:16
 - Altar | Burnt offering | Exodus 27:1-8
 - Laver | Washing | Exodus 30:18-21
-- Table | Shewbread | Exodus 25:23-30
+- Table | Twelve cakes of shewbread | Exodus 25:23-30; Leviticus 24:5-6
 - Lampstand | Seven lamps | Exodus 25:31-37
 - Incense altar | Before the veil | Exodus 30:1-8
 - Veil | Divides the holy from the most holy | Exodus 26:31-33
@@ -694,8 +701,8 @@ keys: gate altar laver
 label: Schematic drawing
 note: Here the sinner came with a sacrifice and the priests washed before serving.
 lesson: 129
-- The gate | Hanging of blue, purple, scarlet and fine linen | Exodus 27:16
-- Altar of burnt offering | Wood overlaid with brass, with four horns | Exodus 27:1-8
+- The gate | Twenty cubits of blue, purple, scarlet and fine linen, on four pillars | Exodus 27:16
+- Altar of burnt offering | Wood overlaid with brass, five cubits square and three high, with four horns | Exodus 27:1-8
 - The laver | Of brass, between the altar and the tent | Exodus 30:18-21
 == 60 | holy-place | art | The Holy Place
 art: furniture
@@ -706,7 +713,7 @@ refs: Exodus 26:35
 lesson: 129
 - Table of shewbread | Twelve cakes before the LORD | Leviticus 24:5-8
 - Lampstand | One piece of pure gold, seven lamps | Exodus 25:31-37
-- Altar of incense | Sweet incense morning and evening | Exodus 30:7-8
+- Altar of incense | One cubit square and two high, with horns; incense morning and evening | Exodus 30:1-8
 == 61 | most-holy-place | art | The Most Holy Place
 art: furniture
 keys: veil ark
@@ -717,18 +724,18 @@ lesson: 129
 - The veil | Blue, purple, scarlet and fine linen with cherubims | Exodus 26:31-33
 - Ark and mercy seat | The testimony inside; cherubims above; God met Moses there | Exodus 25:16-22; Hebrews 9:4-5
 == 62 | day-of-atonement | flow | The High Priest on the Day of Atonement
-label: Bible text
-note: It was done once a year. Christ entered once for all.
-refs: Hebrews 9:12
+label: Bible text. Once a year, an everlasting statute for Israel
+note: The high priest entered every year. Christ entered in once, by His own blood.
+refs: Leviticus 16:34; Hebrews 9:12
 lesson: 129 100
 theology: 109 110
-- Washes | And puts on holy linen | Leviticus 16:4
-- For himself | A bullock for his own sin | Leviticus 16:6; Leviticus 16:11
+- Washes | And puts on the holy linen | Leviticus 16:4
+- Two goats | Lots are cast for them | Leviticus 16:7-10
+- For himself | The bullock is killed for his own sin | Leviticus 16:11
 - Incense | A cloud covers the mercy seat | Leviticus 16:12-13
-- Two goats | Lots are cast | Leviticus 16:7-10
 - Blood within | Sprinkled on the mercy seat | Leviticus 16:14-15
 - Scapegoat | Sins confessed; it is sent away | Leviticus 16:20-22
-- Once a year | An everlasting statute for Israel | Leviticus 16:34
+
 == 63 | tabernacle-christ | table | The Tabernacle and Christ
 cols: In the tabernacle | In Christ | Scripture
 label: Hebrews 9 teaches the fulfilment. Some item-by-item matches are traditional teaching
@@ -751,6 +758,7 @@ note: All are to teach, admonish and give thanks to the Lord from the heart.
 refs: Ephesians 5:19; Colossians 3:16
 lesson: 76 123
 theology: 146
+- All three | For teaching, admonishing and singing to the Lord | Ephesians 5:19; Colossians 3:16
 - Psalms | Songs from the book of Psalms | Luke 20:42
 - Hymns | Songs of praise to God and Christ | Matthew 26:30
 - Spiritual songs | Songs of spiritual experience and truth | Revelation 5:9
@@ -765,7 +773,7 @@ theology: 146
 - Trumpet | For calling and feasts | Numbers 10:2; Psalm 150:3
 - Timbrel | A hand drum | Exodus 15:20; Psalm 150:4
 - Cymbals | Loud and high sounding | Psalm 150:5; 1 Chronicles 15:19
-- Pipe | A wind instrument | 1 Samuel 10:5; Psalm 150:4
+- Pipe | A wind instrument | 1 Samuel 10:5
 == 66 | praise-and-worship | table | Praise and Worship
 cols: | Praise | Worship
 label: Teaching distinction. The two overlap in Scripture
@@ -806,7 +814,8 @@ theology: 191
 - Gold | Babylon | Daniel 2:37-38
 - Silver | Media and Persia | Daniel 5:28; Daniel 8:20
 - Brass | Greece | Daniel 2:39; Daniel 8:21
-- Iron and clay | The fourth kingdom | Daniel 2:40-43
+- Legs of iron | The fourth kingdom | Daniel 2:33; Daniel 2:40
+- Feet of iron and clay | Ten kings, still to come | Daniel 2:41-44; Daniel 7:24
 - The stone | The kingdom of God | Daniel 2:44-45
 == 70 | rapture | scene | The Rapture
 scene: rapture
@@ -821,16 +830,18 @@ theology: 198 199
 - Changed | In the twinkling of an eye | 1 Corinthians 15:51-52
 == 71 | tribulation-chronology | line | The Tribulation in Order
 label: Dispensational interpretation of the order. No dates are set
-note: The seals, trumpets and vials may overlap; teachers arrange them differently.
+note: That the trumpets fall in the first half is our prophetic interpretation; no verse dates them. Teachers arrange the judgments differently.
 lesson: 40
 theology: 204
 - Beginning | Covenant | For one week | Daniel 9:27 | future
-- First half | Seals | Opened by the Lamb | Revelation 6:1-8 | future
+- First half | Seals | Opened by the Lamb | Revelation 6:1-17 | future
+- First half | Trumpets | From the seventh seal | Revelation 8:1-6 | future
 - Midst | Abomination | Sacrifice made to cease | Daniel 9:27; Matthew 24:15 | future
 - Second half | Great tribulation | Such as never was | Matthew 24:21 | future
-- Judgments | Trumpets and vials | God's wrath | Revelation 8:6; Revelation 16:1 | future
+- Second half | Vials | The wrath of God | Revelation 16:1 | future
 - End | Armageddon | Kings gathered | Revelation 16:14-16 | future
 - After | Christ appears | In power and glory | Matthew 24:29-30 | future
+
 == 72 | antichrist | flow | The Antichrist
 label: Interpretation: a future person (futurist). Other views exist
 note: We do not name any living person.
@@ -850,6 +861,7 @@ note: Every eye shall see Him.
 lesson: 42
 theology: 210 209
 - He comes | With power and great glory | Matthew 24:30
+- Many crowns | And out of His mouth a sharp sword | Revelation 19:12-15
 - With His saints | The armies of heaven follow | Revelation 19:14; Jude 1:14
 - Every eye | Shall see Him | Revelation 1:7
 - Judgment | On the beast and the armies | Revelation 19:19-21
@@ -862,6 +874,7 @@ theology: 211 225
 - A thousand years | Saints reign with Christ | Revelation 20:4-6
 - Satan bound | He deceives no more | Revelation 20:1-3
 - Peace | Nations learn war no more | Isaiah 2:4
+- The animals | The wolf and the lamb together | Isaiah 11:6-9
 - From Jerusalem | The LORD shall be king over all | Zechariah 14:9
 == 75 | great-white-throne | scene | The Great White Throne Judgment
 scene: whitethrone
@@ -882,6 +895,8 @@ lesson: 13
 theology: 215 216 217
 - All things new | The first heaven and earth passed away | Revelation 21:1
 - The holy city | New Jerusalem comes down | Revelation 21:2
+- Twelve gates | Three on each side, each of one pearl | Revelation 21:12-13; Revelation 21:21
+- Twelve foundations | With the names of the twelve apostles | Revelation 21:14
 - No more death | Nor sorrow, crying or pain | Revelation 21:4
 - River and tree | Of life, for ever | Revelation 22:1-5
 == 77 | prophetic-overview | line | The Prophetic Overview

@@ -89,7 +89,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 57), "Expected FOT schema-v2 through v56 master")
+    audit.require(version in range(2, 58), "Expected FOT schema-v2 through v57 master")
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -385,7 +385,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/topic-lessons.tl.js": 54, "data/topic-lessons.ceb.js": 54, "data/timeline-people.tl.js": 54, "data/timeline-people.ceb.js": 54,
              "data/timeline-books.js": 56, "data/timeline-books.tl.js": 56, "data/timeline-books.ceb.js": 56,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
-             "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44,
+             "data/survey.js": 35, "data/visuals.js": 57, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
              "data/print-tracts.js": 47,
              "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49,

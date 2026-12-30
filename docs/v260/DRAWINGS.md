@@ -1,6 +1,6 @@
 # v260: the 78 Bible Drawings
 
-For the owner's approval. Nothing in the app has changed. The gallery is Study, Bible Drawings (`#/study/visuals`).
+Approved by the owner on 2026-12-30. State of the work: PLAN.md. The table below is the audit as it was approved. The gallery is Study, Bible Drawings (`#/study/visuals`).
 
 - **Kinds stay as they are:** a table stays a table, a flowchart a flowchart, a chart a chart. Only illustrations get new artwork.
 - **14 samples** are made (order S). **22 drawings** have something in the words or the picture to correct (order 1). 17 need a clearer picture (order 2).

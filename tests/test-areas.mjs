@@ -64,7 +64,7 @@ export const AREAS = {
     files: [/^js\/(study|lesson-view|lesson-figures|curriculum|discipleship|theology|topic-lessons|comparative-studies|survey|church-history|bible-history-lessons|encyclopedia|jesus-lessons|visuals|visual-art)\.js$/,
       /^css\/jesus\.css$/, /^data\/(lessons|curriculum-lessons|discipleship|theology|topic-lessons|topic-lessons\.(tl|ceb)|comparative-studies|historical-studies|survey|church-history|bible-history-lessons|jesus-lessons|visuals|places|encyclopedia-[a-z]+|fot-daniel-lesson|fot-gospel-[a-z-]+)\.js$/,
       /^db\/lessons\.txt$/],
-    tests: ['lesson-renderer-browser', 'three-requirements-browser', 'baptism-browser', 'prayer-lesson-browser', 'translations-browser', 'comparative-browser', 'jesus-lessons-browser',
+    tests: ['lesson-renderer-browser', 'three-requirements-browser', 'drawings-browser', 'baptism-browser', 'prayer-lesson-browser', 'translations-browser', 'comparative-browser', 'jesus-lessons-browser',
       'jesus-menu-browser', 'related-study-browser', 'history-browser', 'survey-writer-browser', 'pdf-note-browser', 'presentation-browser',
       'language-switch-browser', 'parallel-events-browser', 'fot-library-browser'],
   },

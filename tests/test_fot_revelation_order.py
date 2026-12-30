@@ -1,5 +1,6 @@
 """The v40 step changes two teaching drawings and three text records, and the app files hold what the database would export."""
 import json
+import re
 import sqlite3
 import sys
 import unittest
@@ -41,8 +42,16 @@ class RevelationOrder(unittest.TestCase):
 
         after = dict(db.execute('SELECT id,payload FROM visual'))
         self.assertEqual([i for i in after if after[i] != drawings[i]], [37, 77])
-        for ident in (37, 77):
-            self.assertIn(after[ident], (ROOT / visuals.ASSET).read_text(encoding='utf-8'))
+        # v57 corrects the drawings; before it runs, each one it names must still hold the words it expects.
+        script = step('fot_visuals_v57.sql')
+        db.executescript(step('fot_gospel_requirements_v34.sql') if '"id":22,' in script else '')
+        db.executescript(script)
+        latest = dict(db.execute('SELECT id,payload FROM visual'))
+        named = {int(n) for n in re.findall(r'WHERE id=(\d+) AND', script)}
+        self.assertEqual({i for i in latest if latest[i] != after[i]}, named)
+        shown = (ROOT / visuals.ASSET).read_text(encoding='utf-8')
+        for ident in named | {37, 77}:
+            self.assertIn(latest[ident], shown)
 
         self.assertEqual(sum(a != b for a, b in zip(texts, db.execute('SELECT payload FROM dataset_record'))), 3)
         for path, name, _, _ in RECORDS:

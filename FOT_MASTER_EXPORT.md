@@ -217,6 +217,13 @@ Rehearsed on 2026-12-30: a master was built from the published v258, replayed to
 file untouched. Its export and the app: 477 files, 477 files, 0 differences. **The owner's own master has not been tested**: run
 `fot_migration_rehearsal.py` on it before release.
 
+## Schema v57 (Bible Drawings corrections, v260 review, not released)
+
+`fot_visuals_v57.sql`, made by `tools/fot_visuals.py` from `db/visuals.txt`: 29 of the 78 drawings are corrected as the owner approved on
+2026-12-30. No drawing is added, renamed or linked anew. Each change names the v259 words, so a record that holds other words is left
+alone. `tests/test_fot_revelation_order.py` runs steps v27, v28, v40, v34 and v57 and compares the result with `data/visuals.js`.
+**Not yet done:** the full rehearsal (`fot_migration_rehearsal.py`) on a rebuilt master and on the owner's master. Freeze the step on release.
+
 ## Replaying the whole chain without the owner's master (2026-12-28)
 
 `fot_sync_master.py` updates a real master. A master rebuilt from today's app cannot be updated that way past v21,

@@ -12,8 +12,13 @@ Phase 1 (figures in SPEED.md):
 - Full Regression: 80 of 84; the 4 others then passed after the fixes above and in the tests' own waiting. Low-end 2 of 2, stress 2 of 2.
   The complete run is repeated before release.
 
-Next: Bible Drawings (all 78, readable on upright phones, zoom and full screen; the gallery still draws all 78 at once), then the Print
-Studio sections, with the performance checks after each phase. Nothing is merged or published before the owner's final approval.
+Bible Drawings, first part done:
+- The 14 approved samples are in the app (`js/drawing-art.js`); the 17 tables are real tables on pages, with the same look on slides.
+- Gallery with readable thumbnails, drawn only near the screen. On an upright phone the words stand under the picture. Full screen with zoom.
+- The approved word corrections (29 drawings, schema v57). Test: `tests/drawings-browser.mjs`.
+- Still to do: new artwork for 59, 60, 65, 73, 74 and 76 (their words are corrected, their pictures are not), then orders 2 and 3.
+
+Then the Print Studio sections, with the performance checks after each phase. Nothing is merged or published before the owner's final approval.
 
 # v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 

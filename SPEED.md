@@ -76,6 +76,13 @@ If one fails, it names the biggest files. Move something to "later". Do not rais
 The last row is slower because John 3 then still waits for its own parts, which v259 had already downloaded at the start.
 Differences of under about 100 ms are within what two runs of the same version differ.
 
+| Bible Drawings gallery, phone size, processor 4× slower (2026-12-30) | v259 | v260 |
+|---|---|---|
+| Open the gallery | 707 ms | 221 ms |
+| Parts on the page | 6471 | 441 |
+| Open one drawing (the Tabernacle) | 152 ms | 163 ms |
+| Drawing files, compressed, loaded only when a drawing is opened | 32 KB | 61 KB |
+
 ## Do not
 
 - Do not put big content in the normal script list in `index.html`.
