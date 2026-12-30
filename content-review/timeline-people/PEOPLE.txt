@@ -134,8 +134,8 @@ k: baasha; jehoshaphat
 bk: 1 Kings; 2 Chronicles
 @ elijah | people | Elijah | Israel | Prophet | -873 | -852 | span | about | 1 | Elijah
 t: He called Israel from Baal to the living God, and the LORD answered by fire on mount Carmel. He was taken up by a whirlwind into heaven.
-b: The drought came before Carmel, about 870 BC on this chart, and he spoke to Ahaziah before that king died, about 852 BC. The year he was taken up is not given.
-r: 1 Kings 17:1; 1 Kings 18:36-39; 2 Kings 1:16-17; 2 Kings 2:11
+b: The drought came before Carmel, about 870 BC on this chart, and he spoke to Ahaziah before that king died, about 852 BC. 2 Chronicles 21:12 also tells of a writing from him that came to Jehoram of Judah, whose reign is shown here from 848 BC. Scripture does not say when he wrote it, nor in what year he was taken up, so his last year is not certain.
+r: 1 Kings 17:1; 1 Kings 18:36-39; 2 Kings 1:16-17; 2 Kings 2:11; 2 Chronicles 21:12
 k: ahab; ahaziah-israel; jehoshaphat
 bk: 1 Kings; 2 Kings
 e: elijah
@@ -474,10 +474,10 @@ t: An evil king. In his days God gave the sign of the virgin who would bear a so
 b: Scripture gives sixteen years. His reign overlaps the reigns before and after it, and writers explain the overlap in different ways.
 r: 2 Kings 16:1-3; Isaiah 7:10-14
 bk: 2 Kings; Isaiah
-@ hezekiah | kings | Hezekiah | Judah | Reign | -715 | -686 | span | about | 1 | Hezekiah
+@ hezekiah | kings | Hezekiah | Judah | Reign | -715 | -686 | span | disputed | 1 | Hezekiah
 t: He trusted in the LORD, removed the high places, and saw God deliver Jerusalem from Assyria.
-b: Scripture gives twenty-nine years. Sennacherib came in his fourteenth year, 701 BC. He may first have ruled together with Ahaz.
-r: 2 Kings 18:1-5; 2 Kings 18:13; 2 Kings 19:35
+b: Scripture gives twenty-nine years. He began in the third year of Hoshea (2 Kings 18:1), and Samaria fell in his sixth year (2 Kings 18:10). With the fall in 722 BC, as on this chart, he began about 728 BC. But Sennacherib came in his fourteenth year (2 Kings 18:13), and 701 BC for that counts from 715 BC, the year shown here. Many think that he first ruled together with Ahaz. Writers differ.
+r: 2 Kings 18:1-5; 2 Kings 18:9-10; 2 Kings 18:13; 2 Kings 19:35
 bk: 2 Kings; 2 Chronicles; Isaiah
 e: hezekiah
 @ manasseh | kings | Manasseh | Judah | Reign | -697 | -642 | span | about | 1 | Manasseh

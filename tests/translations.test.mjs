@@ -63,4 +63,9 @@ test('three groups of dates: established, approximate, and unknown', () => {
   assert.deepEqual(Array.from(people).filter(x => x.p === 'none').map(x => x.id).sort(), ['job', 'joel', 'obadiah', 'other-apostles', 'pharaohs']);
   // Everything counted back from the Exodus, whose date is debated, says that writers differ.
   for (const id of ['abraham', 'isaac', 'jacob', 'joseph', 'moses', 'aaron', 'miriam', 'caleb', 'joshua']) assert.equal(people.find(x => x.id === id).c, 'disputed', id);
+  // The hard places are named, not hidden: Hezekiah's two counts, and the writing from Elijah to Jehoram (owner, 2026-12-30).
+  const hezekiah = people.find(x => x.id === 'hezekiah'), elijah = people.find(x => x.id === 'elijah');
+  assert.equal(hezekiah.c, 'disputed');
+  for (const verse of ['2 Kings 18:1)', '2 Kings 18:10)', '2 Kings 18:13)']) assert.ok(hezekiah.b.includes(verse), verse);
+  assert.equal(elijah.c, 'about'); assert.ok(elijah.b.includes('2 Chronicles 21:12'));
 });

@@ -128,9 +128,9 @@ b: Nagsalita siya nang mahati ang kaharian at muli sa ikalimang taon ni Roboam.
 @ jehu-hanani | Jehu, anak ni Hanani | 929b66ed761696c1
 t: Dinala niya ang hatol ng Dios laban kay Baasa, at pagkaraan ng maraming taon ay sinaway si Josaphat dahil tumulong kay Achab.
 b: Dumating ang kaniyang unang mensahe bago namatay si Baasa, mga 886 BC. Dumating ang huli pagkamatay ni Achab, mga 853 BC.
-@ elijah | Elias | b5ae672bc0cc27ed
+@ elijah | Elias | 899e544aca4cd314
 t: Tinawag niya ang Israel mula kay Baal tungo sa Dios na buhay, at sumagot ang Panginoon sa pamamagitan ng apoy sa bundok ng Carmelo. Iniakyat siya sa langit sa isang ipoipo.
-b: Nauna ang tagtuyot sa pangyayari sa Carmelo, mga 870 BC sa talaang ito, at nakipag-usap siya kay Ochozias bago namatay ang haring iyon, mga 852 BC. Hindi ibinibigay ang taon nang iakyat siya.
+b: Nauna ang tagtuyot sa pangyayari sa Carmelo, mga 870 BC sa talaang ito, at nakipag-usap siya kay Ochozias bago namatay ang haring iyon, mga 852 BC. Binabanggit din ng 2 Chronicles 21:12 ang isang sulat mula sa kaniya na dumating kay Joram ng Juda, na ang paghahari ay ipinapakita rito mula 848 BC. Hindi sinasabi ng Kasulatan kung kailan niya ito isinulat, ni kung anong taon siya iniakyat, kaya hindi tiyak ang kaniyang huling taon.
 @ micaiah | Micheas | 2780a098f397aaa1
 t: Siya lamang ang nagsabi ng katotohanan kay Achab nang mangako ng tagumpay ang apat na raang propeta.
 b: Nagsalita siya bago mismo ang labanang ikinamatay ni Achab, mga 853 BC. Kilala na siya ni Achab, kaya naglingkod na siya noon pa.
@@ -293,9 +293,9 @@ b: Labing-anim na taon ang ibinibigay ng Kasulatan. Namahala muna siya para sa k
 @ ahaz | Achaz | 9d9c4a4231a78ad3
 t: Isang masamang hari. Sa kaniyang mga araw ay ibinigay ng Dios ang tanda ng birheng manganganak ng isang lalaki.
 b: Labing-anim na taon ang ibinibigay ng Kasulatan. Nagkakapatong ang kaniyang paghahari sa mga paghaharing nauna at sumunod, at magkakaiba ang paliwanag ng mga manunulat tungkol dito.
-@ hezekiah | Ezechias | 7661e7cc67a45172
+@ hezekiah | Ezechias | 17f60af4d4fa2dde
 t: Nagtiwala siya sa Panginoon, inalis ang mga mataas na dako, at nakita ang pagliligtas ng Dios sa Jerusalem mula sa Asiria.
-b: Dalawampu't siyam na taon ang ibinibigay ng Kasulatan. Dumating si Sennacherib sa kaniyang ikalabing-apat na taon, 701 BC. Maaaring namahala muna siya kasama ni Achaz.
+b: Dalawampu't siyam na taon ang ibinibigay ng Kasulatan. Nagsimula siya sa ikatlong taon ni Oseas (2 Kings 18:1), at bumagsak ang Samaria sa kaniyang ikaanim na taon (2 Kings 18:10). Kung 722 BC ang pagbagsak, gaya ng nasa talaang ito, nagsimula siya noong mga 728 BC. Ngunit dumating si Sennacherib sa kaniyang ikalabing-apat na taon (2 Kings 18:13), at kung 701 BC iyon, ang bilang ay mula sa 715 BC, ang taong ipinapakita rito. Marami ang nag-aakalang namahala muna siya kasama ni Achaz. Nagkakaiba ang mga manunulat.
 @ manasseh | Manases | dd54af00870da116
 t: Pinuno niya ang Jerusalem ng mga diosdiosan at dugo, ngunit nang mapighati siya ay nagpakumbaba siya, at dininig siya ng Dios.
 b: Limampu't limang taon ang ibinibigay ng Kasulatan. Waring kasabay ni Ezechias ang mga unang taon.

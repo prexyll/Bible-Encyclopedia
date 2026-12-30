@@ -26,7 +26,7 @@ They come from dated records, or the prophet dates his own messages by a known y
 | Claudius Caesar | Reign | AD 41 to AD 54 | The years are from Roman history. |
 | Nero | Reign | AD 54 to AD 68 | The years are from Roman history. The Bible says "Caesar" and does not give his name in the text. |
 
-## Approximate dates (86)
+## Approximate dates (85)
 
 Worked out from Scripture and from kings whose years are known. The Timeline writes “c.” before them.
 
@@ -37,7 +37,7 @@ Worked out from Scripture and from kings whose years are known. The Timeline wri
 | Ahijah | Prophet at Shiloh | 935 BC to 912 BC | He spoke before Solomon died, about 931 BC, and again in his old age before Jeroboam died, about 910 BC. The exact years are not given. |
 | Shemaiah | Prophet to Rehoboam | 931 BC to 926 BC | He spoke when the kingdom divided and again in the fifth year of Rehoboam. |
 | Jehu, son of Hanani | Prophet | 887 BC to 853 BC | His first message came before Baasha died, about 886 BC. The last came after Ahab died, about 853 BC. |
-| Elijah | Prophet | 873 BC to 852 BC | The drought came before Carmel, about 870 BC on this chart, and he spoke to Ahaziah before that king died, about 852 BC. The year he was taken up is not given. |
+| Elijah | Prophet | 873 BC to 852 BC | The drought came before Carmel, about 870 BC on this chart, and he spoke to Ahaziah before that king died, about 852 BC. 2 Chronicles 21:12 also tells of a writing from him that came to Jehoram of Judah, whose reign is shown here from 848 BC. Scripture does not say when he wrote it, nor in what year he was taken up, so his last year is not certain. |
 | Micaiah | Prophet | 853 BC | He spoke just before the battle in which Ahab died, about 853 BC. Ahab already knew him, so he had served before. |
 | Elisha | Prophet | 852 BC to 797 BC | He followed Elijah and died in the reign of Jehoash of Israel, which began about 798 BC. The exact years are not given. |
 | Jonah | Prophet | between 793 BC and 753 BC | 2 Kings 14:25 places him with Jeroboam II, who reigned about 793 to 753 BC. The year of the journey to Nineveh is not given. This chart shows it about 760 BC. |
@@ -82,7 +82,6 @@ Worked out from Scripture and from kings whose years are known. The Timeline wri
 | Uzziah (Azariah) | Reign | 792 BC to 740 BC | Scripture gives fifty-two years. The early years seem to be shared with Amaziah, and the last with Jotham. |
 | Jotham | Reign | 750 BC to 735 BC | Scripture gives sixteen years. He first ruled for his father, who was a leper. |
 | Ahaz | Reign | 735 BC to 715 BC | Scripture gives sixteen years. His reign overlaps the reigns before and after it, and writers explain the overlap in different ways. |
-| Hezekiah | Reign | 715 BC to 686 BC | Scripture gives twenty-nine years. Sennacherib came in his fourteenth year, 701 BC. He may first have ruled together with Ahaz. |
 | Manasseh | Reign | 697 BC to 642 BC | Scripture gives fifty-five years. The first years seem to be shared with Hezekiah. |
 | Amon | Reign | 642 BC to 640 BC | Scripture gives two years. |
 | Josiah | Reign | 640 BC to 609 BC | Scripture gives thirty-one years. He died in battle against Pharaoh-nechoh, 609 BC. |
@@ -119,7 +118,7 @@ Worked out from Scripture and from kings whose years are known. The Timeline wri
 | Herod Agrippa I | Ruled | AD 37 to AD 44 | He ruled a part from AD 37 and all Judaea from AD 41. Josephus also tells of his death. |
 | Herod Agrippa II | Ruled | AD 50 to AD 100 | The years are from Josephus and coins. The year of his death is disputed. |
 
-## Approximate dates; writers differ (19)
+## Approximate dates; writers differ (20)
 
 “c.” and a broken frame. Everything counted back from the Exodus stands here, because its date is debated.
 
@@ -142,6 +141,7 @@ Worked out from Scripture and from kings whose years are known. The Timeline wri
 | Habakkuk | Prophet | between 612 BC and 605 BC | The book gives no king. He writes when the Chaldeans were about to come, so he is often placed shortly before 605 BC. |
 | Malachi | Prophet | 430 BC | The book gives no year. The Temple stood, and the sins are those of Nehemiah's time, so it is usually dated about 430 BC. |
 | John the Baptist | Prophet and forerunner | AD 29 to AD 32 | The word of God came to him in the fifteenth year of Tiberius. Herod killed him before the Passover of John 6:4, about a year before the Cross. |
+| Hezekiah | Reign | 715 BC to 686 BC | Scripture gives twenty-nine years. He began in the third year of Hoshea (2 Kings 18:1), and Samaria fell in his sixth year (2 Kings 18:10). With the fall in 722 BC, as on this chart, he began about 728 BC. But Sennacherib came in his fourteenth year (2 Kings 18:13), and 701 BC for that counts from 715 BC, the year shown here. Many think that he first ruled together with Ahaz. Writers differ. |
 | Pekah | Reign | 752 BC to 732 BC | Scripture gives twenty years. Many understand that he first ruled a part of Israel against Menahem and Pekahiah, and all of it from about 740 BC. |
 | Darius the Mede | Ruled in Babylon | 539 BC to 537 BC | He ruled when Babylon fell. Records outside the Bible do not name him, and writers differ on who he was. The last year here is an estimate. |
 

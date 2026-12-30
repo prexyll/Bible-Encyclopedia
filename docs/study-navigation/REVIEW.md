@@ -1,7 +1,16 @@
 # v257 for review: navigation, Study page, popups, Seven Feasts, Timeline — joined with v256
 
 Branch `claude/study-navigation-improvements`. It holds the published v256 (`865d6137`) and the newest `main` (`c1ddd45b`).
-**Not merged, not published: it waits for the owner's approval of this combined version.**
+**Approved by the owner on 2026-12-30** (technical, doctrinal and historical), to be published after the four corrections below and their tests.
+
+## Corrections of the last review (2026-12-30), in three languages
+
+1. **Hezekiah:** the note names 2 Kings 18:1, 18:10 and 18:13, gives both counts (about 728 BC and 715 BC) and stands under "writers differ".
+2. **Elijah:** the note names the writing that came to Jehoram of Judah (2 Chronicles 21:12). The years are the same; his last year is called not certain.
+3. **The Rapture** in the Trumpets part is supported by Titus 2:13, no longer by Mark 13:32.
+4. **Part 5** has John 7:37-39 among the plain statements for Tabernacles.
+5. **New at the end of Part 6, "Five truths to keep apart":** Christ's completed sacrifice, the Rapture, Christ's coming in glory, Israel's national
+   repentance, and His earthly Millennial Kingdom. `tests/feasts-lesson.test.mjs` guards all five in each language.
 
 ## The ten points of 2026-12-30
 
@@ -21,8 +30,6 @@ Branch `claude/study-navigation-improvements`. It holds the published v256 (`865
 
 1. **The translations are drafts.** I wrote the Tagalog and Cebuano; no native reader has checked them. Each page and popup says so ("Burador na salin", "Draft nga hubad").
    Texts to check: `content-review/seven-feasts/LESSON.tl.md`, `LESSON.ceb.md`, `content-review/timeline-people/PEOPLE.tl.txt`, `PEOPLE.ceb.txt`.
-2. **The lesson.** Please read `content-review/seven-feasts/LESSON.md`, above all Part 5 (plainly stated and typology).
-3. **Dates.** Please read [DATES.md](DATES.md). The years follow the dates already on the Timeline or common Bible dates.
 
 ## 1. Navigation
 
@@ -96,8 +103,8 @@ None covered all seven feasts with Christ in full. I kept them, added one comple
 | Group | On the Timeline | Prophets and servants | Kings and rulers |
 |---|---|---|---|
 | Established | years alone, "520 BC" | 3: Ezekiel, Haggai, Zechariah | 14 |
-| Approximate | "c. 740–700 BC" | 35 | 51 |
-| Approximate, writers differ | "c." and a broken frame | 17 | 2 |
+| Approximate | "c. 740–700 BC" | 35 | 50 |
+| Approximate, writers differ | "c." and a broken frame | 17 | 3 |
 | Unknown | no years, no line | 4 | 1 |
 
   Changed in this check: Ezekiel, Haggai and Zechariah became established, because they date their own messages. Abraham, Isaac, Jacob and

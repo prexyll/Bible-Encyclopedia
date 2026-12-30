@@ -128,9 +128,9 @@ b: Misulti siya sa dihang nabahin ang gingharian ug pag-usab sa ikalimang tuig n
 @ jehu-hanani | Jehu, anak ni Hanani | 929b66ed761696c1
 t: Gidala niya ang hukom sa Dios batok kang Baasa, ug human sa daghang tuig gibadlong si Josaphat tungod sa pagtabang kang Achab.
 b: Miabot ang iyang unang mensahe sa wala pa mamatay si Baasa, mga 886 BC. Miabot ang kataposan human mamatay si Achab, mga 853 BC.
-@ elijah | Elias | b5ae672bc0cc27ed
+@ elijah | Elias | 899e544aca4cd314
 t: Gitawag niya ang Israel gikan kang Baal ngadto sa buhi nga Dios, ug mitubag ang Ginoo pinaagi sa kalayo sa bukid sa Carmelo. Gidala siya sa langit sa usa ka alimpulos.
-b: Nauna ang hulaw sa nahitabo sa Carmelo, mga 870 BC niining talaan, ug nakigsulti siya kang Ochozias sa wala pa mamatay kadtong haria, mga 852 BC. Wala ihatag ang tuig nga gikuha siya.
+b: Nauna ang hulaw sa nahitabo sa Carmelo, mga 870 BC niining talaan, ug nakigsulti siya kang Ochozias sa wala pa mamatay kadtong haria, mga 852 BC. Naghisgot usab ang 2 Chronicles 21:12 og usa ka sulat gikan kaniya nga miabot kang Joram sa Juda, kansang paghari gipakita dinhi gikan sa 848 BC. Wala mag-ingon ang Kasulatan kon kanus-a niya kini gisulat, ni kon unsang tuiga siya gikuha, busa dili sigurado ang iyang kataposang tuig.
 @ micaiah | Micheas | 2780a098f397aaa1
 t: Siya lamang ang misulti sa kamatuoran kang Achab sa dihang upat ka gatos ka propeta ang nagsaad og kadaogan.
 b: Misulti siya sa wala pa gayod ang gubat nga gikamatyan ni Achab, mga 853 BC. Nailhan na siya ni Achab, busa nag-alagad na siya niadto pa.
@@ -293,9 +293,9 @@ b: Napulo ug unom ka tuig ang gihatag sa Kasulatan. Nagmando una siya alang sa i
 @ ahaz | Achaz | 9d9c4a4231a78ad3
 t: Usa ka daotang hari. Sa iyang mga adlaw gihatag sa Dios ang timaan sa birhen nga manganak og usa ka lalaki.
 b: Napulo ug unom ka tuig ang gihatag sa Kasulatan. Ang iyang paghari nagsapaw sa mga paghari nga nauna ug misunod, ug lainlain ang pagpasabot sa mga magsusulat niini.
-@ hezekiah | Ezechias | 7661e7cc67a45172
+@ hezekiah | Ezechias | 17f60af4d4fa2dde
 t: Misalig siya sa Ginoo, gikuha ang mga hatag-as nga dapit, ug nakita ang pagluwas sa Dios sa Jerusalem gikan sa Asiria.
-b: Kaluhaan ug siyam ka tuig ang gihatag sa Kasulatan. Miabot si Senacherib sa iyang ikanapulo ug upat ka tuig, 701 BC. Tingali nagmando una siya uban ni Achaz.
+b: Kaluhaan ug siyam ka tuig ang gihatag sa Kasulatan. Nagsugod siya sa ikatulong tuig ni Oseas (2 Kings 18:1), ug napukan ang Samaria sa iyang ikaunom nga tuig (2 Kings 18:10). Kon 722 BC ang pagkapukan, sama sa niining talaan, nagsugod siya sa mga 728 BC. Apan miabot si Senacherib sa iyang ikanapulo ug upat ka tuig (2 Kings 18:13), ug kon 701 BC kadto, ang ihap gikan sa 715 BC, ang tuig nga gipakita dinhi. Daghan ang naghunahuna nga nagmando una siya uban ni Achaz. Nagkalahi ang mga magsusulat.
 @ manasseh | Manases | dd54af00870da116
 t: Gipuno niya ang Jerusalem sa mga diosdios ug dugo, apan sa dihang gisakit siya nagpaubos siya, ug gidungog siya sa Dios.
 b: Kalim-an ug lima ka tuig ang gihatag sa Kasulatan. Morag ang unang mga tuig nadungan kang Ezechias.

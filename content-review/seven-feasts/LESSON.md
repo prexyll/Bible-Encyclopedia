@@ -68,7 +68,7 @@ Israel's observance: the first day of the seventh month was a day of rest, "a me
 Typology: the feast pictures the day when God gathers scattered Israel back to her land. Isaiah speaks of a "great trumpet" on that day. Jesus says that at His coming in glory His angels will gather His elect "with a great sound of a trumpet." We understand this as the gathering of Israel after the Tribulation.
 @ Isaiah 27:12-13; Matthew 24:29-31
 Is this the Rapture? The Rapture also has a trumpet, "the trump of God" (1 Thessalonians 4:16). But no verse joins the Rapture to the feast of Trumpets. The Rapture is for the Church and can happen at any time. The feasts were given to Israel. So this feast must never be used to work out a date for the Rapture.
-@ 1 Thessalonians 4:16-17; Mark 13:32
+@ 1 Thessalonians 4:16-17; Titus 2:13
 ## 6. The Day of Atonement — Sin Covered, Sin Put Away
 Israel's observance: once a year the high priest went into the most holy place with blood, first for himself and then for the people. One goat was killed. The other was sent away into the wilderness, bearing the sins of the people. Everyone was to stop work and afflict his soul.
 @ Leviticus 23:27-28; Leviticus 16:15-16; Leviticus 16:21-22
@@ -93,7 +93,8 @@ Typology: the joy of the harvest and of God's care in the wilderness pictures th
 3. Firstfruits: the risen Christ is the firstfruits of them that slept (1 Corinthians 15:20; 15:23).
 4. Pentecost: the Holy Ghost came on this day (Acts 2:1-4).
 5. The Day of Atonement: Christ entered once by His own blood (Hebrews 9:7-12).
-6. Tabernacles: the nations will keep this feast in the Kingdom (Zechariah 14:16-19).
+6. Tabernacles: at this feast Jesus called the thirsty to come to Him and drink, and John says that He spoke of the Holy Ghost (John 7:37-39).
+7. Tabernacles: the nations will keep this feast in the Kingdom (Zechariah 14:16-19).
 ## Typology, held with care
 1. Unleavened Bread as the burial of Christ.
 2. The two loaves of Pentecost as Jews and Gentiles in one body.
@@ -121,6 +122,13 @@ This order is the premillennial and pretribulational understanding of the Bible.
 4. Israel is gathered and turns to Him: the pictures of Trumpets and the Day of Atonement (Matthew 24:31; Zechariah 12:10).
 5. The earthly Kingdom: Christ reigns a thousand years, and the nations keep the feast of Tabernacles (Revelation 20:4-6; Zechariah 14:16).
 After the thousand years come the last judgment and the new heaven and new earth (Revelation 20:11-15; 21:1).
+## Five truths to keep apart
+Scripture speaks plainly of each of these. They are five different things, and we must not mix them. The order given here is our premillennial and pretribulational understanding.
+1. Christ's completed sacrifice — past. He offered one sacrifice for sins for ever, and it is finished (Hebrews 10:12; John 19:30). No feast, no work and no later event can add to it.
+2. The Rapture — for the Church, in the air, before the Tribulation. The dead in Christ rise, and living believers are caught up with them to meet the Lord (1 Thessalonians 4:16-17). It can happen at any time, and no feast gives its date.
+3. Christ's coming in glory — to the earth, after the Tribulation. He comes with the armies of heaven, and every eye will see Him (Matthew 24:29-30; Revelation 1:7; Revelation 19:11-16).
+4. Israel's national repentance — when He comes in glory. Israel will look on Him whom they pierced, will mourn, and will be saved (Zechariah 12:10; Romans 11:26). This is not a new sacrifice. Israel will then receive by faith what Christ finished at the Cross.
+5. His earthly Millennial Kingdom — after He comes in glory. He will reign on the earth for a thousand years, with Israel in her land (Revelation 20:4-6; Zechariah 14:9). The Church today is not this Kingdom.
 
 # Part 7 — What This Means for Us
 ## Trust the Lamb

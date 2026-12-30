@@ -1,7 +1,7 @@
 :: slug seven-feasts
 :: language tl
 :: status draft
-:: english 105a156f15681e1a
+:: english 2b9190a65b9463e2
 :: group Propesiya at Israel
 :: title Ang Pitong Kapistahan ng Israel — Nahayag si Jesucristo
 Binigyan ng Dios ang Israel ng pitong kapistahan sa bawat taon sa Levitico 23. Tunay na mga araw ito sa pagsamba ng Israel, at nakaturo rin ang mga ito kay Jesucristo. Pinaghihiwalay ng araling ito ang dalawang bagay: ang hayagang sinasabi ng Kasulatan na natupad na, at ang nakikita ng mga guro ng Biblia bilang larawan, o tipolohiya.
@@ -71,7 +71,8 @@ Tipolohiya: ang kagalakan sa pag-aani at sa pag-aalaga ng Dios sa ilang ay laraw
 3. Unang Bunga: ang nabuhay na Cristo ang pangunahing bunga ng nangatutulog (1 Corinthians 15:20; 15:23).
 4. Pentecostes: dumating ang Espiritu Santo sa araw na ito (Acts 2:1-4).
 5. Ang Araw ng Pagtubos: minsan pumasok si Cristo sa pamamagitan ng Kaniyang sariling dugo (Hebrews 9:7-12).
-6. Mga Balag: ipangingilin ng mga bansa ang kapistahang ito sa Kaharian (Zechariah 14:16-19).
+6. Mga Balag: sa kapistahang ito ay tinawag ni Jesus ang mga nauuhaw na lumapit sa Kaniya at uminom, at sinasabi ni Juan na ang Espiritu Santo ang tinutukoy Niya (John 7:37-39).
+7. Mga Balag: ipangingilin ng mga bansa ang kapistahang ito sa Kaharian (Zechariah 14:16-19).
 ## Tipolohiya, na pinanghahawakan nang may pag-iingat
 1. Ang Tinapay na Walang Lebadura bilang paglilibing kay Cristo.
 2. Ang dalawang tinapay ng Pentecostes bilang mga Judio at mga Gentil sa iisang katawan.
@@ -99,6 +100,13 @@ Ang pagkakasunod-sunod na ito ay ang premillennial at pretribulational na pagkau
 4. Titipunin ang Israel at manunumbalik sa Kaniya: ang mga larawan ng mga Pakakak at ng Araw ng Pagtubos (Matthew 24:31; Zechariah 12:10).
 5. Ang Kaharian sa lupa: maghahari si Cristo ng isang libong taon, at ipangingilin ng mga bansa ang kapistahan ng mga Balag (Revelation 20:4-6; Zechariah 14:16).
 Pagkatapos ng isang libong taon ay darating ang huling paghuhukom at ang bagong langit at bagong lupa (Revelation 20:11-15; 21:1).
+## Limang katotohanang dapat pag-ibahin
+Malinaw na binabanggit ng Kasulatan ang bawat isa sa mga ito. Limang magkakaibang bagay ang mga ito, at hindi natin dapat paghaluin. Ang pagkakasunod-sunod dito ay ang ating premillennial at pretribulational na pagkaunawa.
+1. Ang natapos na hain ni Cristo — nakaraan. Naghandog Siya ng isang hain para sa mga kasalanan magpakailanman, at tapos na ito (Hebrews 10:12; John 19:30). Walang kapistahan, walang gawa at walang susunod na pangyayari ang makapagdaragdag dito.
+2. Ang Pag-agaw (Rapture) — para sa Iglesia, sa alapaap, bago ang Kapighatian. Babangon ang mga namatay kay Cristo, at aagawing kasama nila ang mga nabubuhay na mananampalataya upang salubungin ang Panginoon (1 Thessalonians 4:16-17). Maaari itong mangyari anumang oras, at walang kapistahang nagbibigay ng petsa nito.
+3. Ang pagparito ni Cristo sa kaluwalhatian — sa lupa, pagkatapos ng Kapighatian. Darating Siya kasama ang mga hukbo ng langit, at makikita Siya ng bawat mata (Matthew 24:29-30; Revelation 1:7; Revelation 19:11-16).
+4. Ang pagsisisi ng buong bansang Israel — sa Kaniyang pagparito sa kaluwalhatian. Titingin ang Israel sa Kaniya na kanilang pinalagpasan, tatangis, at maliligtas (Zechariah 12:10; Romans 11:26). Hindi ito bagong hain. Tatanggapin noon ng Israel sa pamamagitan ng pananampalataya ang tinapos ni Cristo sa Krus.
+5. Ang Kaniyang Kaharian sa lupa na isang libong taon (Millennial Kingdom) — pagkatapos ng Kaniyang pagparito sa kaluwalhatian. Maghahari Siya sa lupa nang isang libong taon, at titira ang Israel sa kaniyang lupain (Revelation 20:4-6; Zechariah 14:9). Hindi ang Iglesia ngayon ang Kahariang ito.
 
 # Bahagi 7 — Ang Kahulugan Nito sa Atin
 ## Magtiwala sa Kordero

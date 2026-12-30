@@ -34,6 +34,25 @@ test('it runs from the first coming to the Kingdom, with no date set', () => {
   assert.match(words, /not by|not of works|only by trusting/i);
 });
 
+test('five truths stay apart: the finished sacrifice, the Rapture, the coming in glory, Israel\'s repentance, the Kingdom', () => {
+  // Owner, 2026-12-30. The same five, in the same order, in each language.
+  const local = l => { const w = {}; vm.runInNewContext(read(`data/topic-lessons.${l}.js`).replaceAll('globalThis.', 'w.'), { w }); return w.FOT_TRANSLATED[`topic-lessons.${l}`]['seven-feasts'].blocks; };
+  const at = blocks.findIndex(b => b[0] === 'heading' && b[2] === 'Five truths to keep apart'), refs = ['John 19:30', '1 Thessalonians 4:16-17', 'Matthew 24:29-30', 'Zechariah 12:10', 'Revelation 20:4-6'];
+  assert.ok(at > 0);
+  for (const [own, need] of [
+    [blocks, [/completed sacrifice.*finished/, /Rapture.*Church.*in the air, before the Tribulation.*any time/, /coming in glory.*to the earth, after the Tribulation/, /national repentance.*not a new sacrifice/, /Millennial Kingdom.*thousand years.*Church today is not this Kingdom/]],
+    [local('tl'), [/natapos na hain.*tapos na/, /Rapture.*Iglesia.*bago ang Kapighatian/, /kaluwalhatian.*sa lupa, pagkatapos ng Kapighatian/, /pagsisisi.*Hindi ito bagong hain/, /isang libong taon.*Hindi ang Iglesia ngayon/]],
+    [local('ceb'), [/nahuman nga halad.*nahuman na/, /Rapture.*Iglesia.*sa wala pa ang Kasakitan/, /himaya.*sa yuta, human sa Kasakitan/, /paghinulsol.*Dili kini bag-ong halad/, /libo ka tuig.*Ang Iglesia karon dili/]]]) {
+    const items = JSON.parse(own[at + 2][2]);
+    assert.equal(items.length, 5);
+    need.forEach((x, i) => { assert.match(items[i], x); assert.ok(items[i].includes(refs[i]), refs[i]); });
+  }
+  // The Rapture is supported by its own hope, not by a verse about the coming in glory; Part 5 keeps John 7 with Tabernacles.
+  const trumpets = blocks.findIndex(b => /^Is this the Rapture\?/.test(b[2]));
+  assert.equal(blocks[trumpets + 1][2], '1 Thessalonians 4:16-17|Titus 2:13');
+  assert.match(blocks[blocks.findIndex(b => b[2] === 'Plainly stated in Scripture') + 1][2], /John 7:37-39/);
+});
+
 test('every passage exists and every quotation is exact KJV', () => {
   const plain = s => s.replace(/<[^>]+>|[[\]¶]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
   const refs = blocks.filter(b => b[0] === 'passage').flatMap(b => b[2].split('|'));

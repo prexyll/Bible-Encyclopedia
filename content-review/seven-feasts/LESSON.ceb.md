@@ -1,7 +1,7 @@
 :: slug seven-feasts
 :: language ceb
 :: status draft
-:: english 105a156f15681e1a
+:: english 2b9190a65b9463e2
 :: group Propesiya ug Israel
 :: title Ang Pito ka Fiesta sa Israel — Napadayag si Jesu-Kristo
 Gihatagan sa Dios ang Israel og pito ka tinuig nga fiesta sa Levitico 23. Tinuod kini nga mga adlaw sa pagsimba sa Israel, ug nagtudlo usab kini kang Jesu-Kristo. Kining leksiyona nagbulag sa duha ka butang: ang dayag nga giingon sa Kasulatan nga natuman na, ug ang nakita sa mga magtutudlo sa Biblia isip hulagway, o tipolohiya.
@@ -71,7 +71,8 @@ Tipolohiya: ang kalipay sa ani ug sa pag-atiman sa Dios sa kamingawan naghulagwa
 3. Unang mga Bunga: ang nabanhaw nga Kristo ang unang bunga sa mga nangatulog (1 Corinthians 15:20; 15:23).
 4. Pentecostes: miabot ang Espiritu Santo niining adlawa (Acts 2:1-4).
 5. Ang Adlaw sa Pagtabon sa Sala: kas-a misulod si Kristo pinaagi sa Iyang kaugalingong dugo (Hebrews 9:7-12).
-6. Mga Tabernakulo: saulogon sa mga nasod kining fiestaha sa Gingharian (Zechariah 14:16-19).
+6. Mga Tabernakulo: niining fiestaha gitawag ni Jesus ang mga giuhaw nga moduol Kaniya ug moinom, ug si Juan nag-ingon nga ang Espiritu Santo ang Iyang gipasabot (John 7:37-39).
+7. Mga Tabernakulo: saulogon sa mga nasod kining fiestaha sa Gingharian (Zechariah 14:16-19).
 ## Tipolohiya, nga gihuptan uban ang pag-amping
 1. Ang Tinapay nga Walay Levadura isip paglubong kang Kristo.
 2. Ang duha ka tinapay sa Pentecostes isip mga Judio ug mga Gentil sa usa ka lawas.
@@ -99,6 +100,13 @@ Kining han-aya mao ang premillennial ug pretribulational nga pagsabot sa Biblia.
 4. Tigomon ang Israel ug mobalik ngadto Kaniya: ang mga hulagway sa mga Trompeta ug sa Adlaw sa Pagtabon sa Sala (Matthew 24:31; Zechariah 12:10).
 5. Ang Gingharian sa yuta: maghari si Kristo sulod sa usa ka libo ka tuig, ug saulogon sa mga nasod ang fiesta sa mga Tabernakulo (Revelation 20:4-6; Zechariah 14:16).
 Human sa usa ka libo ka tuig moabot ang kataposang paghukom ug ang bag-ong langit ug bag-ong yuta (Revelation 20:11-15; 21:1).
+## Lima ka kamatuoran nga kinahanglang lainon
+Ang Kasulatan dayag nga naghisgot sa matag usa niini. Lima kini ka lainlaing butang, ug dili nato kini angay sagolon. Ang han-ay dinhi mao ang atong premillennial ug pretribulational nga pagsabot.
+1. Ang nahuman nga halad ni Kristo — nangagi. Mihalad Siya og usa ka halad alang sa mga sala sa kahangtoran, ug nahuman na kini (Hebrews 10:12; John 19:30). Walay fiesta, walay buhat ug walay umaabot nga panghitabo nga makadugang niini.
+2. Ang Pagsakgaw (Rapture) — alang sa Iglesia, sa kahanginan, sa wala pa ang Kasakitan. Mabanhaw ang mga nangamatay diha kang Kristo, ug ang buhi nga mga magtutuo sakgawon uban kanila aron sugaton ang Ginoo (1 Thessalonians 4:16-17). Mahimo kining mahitabo bisan unsang orasa, ug walay fiesta nga naghatag sa petsa niini.
+3. Ang pag-abot ni Kristo sa himaya — sa yuta, human sa Kasakitan. Moabot Siya uban sa mga sundalo sa langit, ug makakita Kaniya ang matag mata (Matthew 24:29-30; Revelation 1:7; Revelation 19:11-16).
+4. Ang paghinulsol sa tibuok nasod sa Israel — sa Iyang pag-abot sa himaya. Ang Israel motan-aw Kaniya nga ilang gilagbasan, magbangotan, ug maluwas (Zechariah 12:10; Romans 11:26). Dili kini bag-ong halad. Unya dawaton sa Israel pinaagi sa pagtuo ang gihuman ni Kristo sa Krus.
+5. Ang Iyang Gingharian sa yuta nga usa ka libo ka tuig (Millennial Kingdom) — human sa Iyang pag-abot sa himaya. Maghari Siya sa yuta sulod sa usa ka libo ka tuig, ug ang Israel mopuyo sa iyang yuta (Revelation 20:4-6; Zechariah 14:9). Ang Iglesia karon dili mao kining Ginghariana.
 
 # Bahin 7 — Ang Kahulogan Niini Alang Kanato
 ## Salig sa Cordero
