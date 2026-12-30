@@ -48,3 +48,7 @@ joined: keep its v54, keep v55 after it, then run `tools/fot_children.py generat
 - Printing on a real printer, and use by real children.
 
 Make again: `cd engine; python3 make_all.py 1` (to 6), `python3 records.py`, `python3 galleries.py FOLDER`.
+
+## Tests (2026-12-30)
+Full: 77 of 78 passed in one run. `ministry-slides-browser` expected two pictures for T33, which now has three; the number in
+the test was corrected and the test then passed alone. Low-end 2 of 2. Stress 2 of 2.

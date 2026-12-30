@@ -102,11 +102,11 @@ try {
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
   const where = await at(page), heading = () => box(page).locator('h2').innerText(), idea = await heading();
   await mode(page, 'both'); assert.equal(await heading(), idea, 'the same idea stays on the screen'); await shot(page, 'both');
-  await mode(page, 'picture'); assert.equal(await at(page), '1 / 2'); await shot(page, 'picture'); await page.keyboard.press('ArrowRight'); assert.equal(await at(page), '2 / 2');
+  await mode(page, 'picture'); assert.equal(await at(page), '1 / 3'); await shot(page, 'picture'); await page.keyboard.press('ArrowRight'); assert.equal(await at(page), '2 / 3');
   await mode(page, 'text'); assert.equal(await at(page), where, 'back where the words were'); await shot(page, 'text');
   await mode(page, 'both'); await page.keyboard.press('Escape'); await show(page); await page.waitForFunction(() => document.querySelector('#ministry-slides svg')); assert.equal(await pick(page).inputValue(), 'both', 'remembered');
   const two = async () => page.evaluate(() => { const s = new Set(), n = document.querySelector('#ministry-slides [data-go="1"]'); for (;;) { s.add(document.querySelector('#ministry-slides svg')?.getAttribute('aria-label')); if (n.disabled) return [...s].filter(Boolean).length; n.click(); } });
-  assert.equal(await two(), 2, 'both pictures of the lesson are used');
+  assert.equal(await two(), 3, 'all three pictures of the lesson are used');
   // Turned while an answer is open: the same question and its answer stay.
   await page.evaluate(() => { const q = s => document.querySelector('#ministry-slides ' + s); while (!q('[data-answer]')) q('[data-go="-1"]').click(); q('[data-answer]').click(); });
   const open_ = await box(page).locator('[data-slide]').innerText(); await page.setViewportSize({width: 390, height: 844}); await page.waitForTimeout(300);
