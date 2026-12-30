@@ -187,7 +187,7 @@ tl: Si Ciro ay Pinangalanan Bago Isilang
 ceb: Si Ciro Ginganlan Una pa Matawo
 sum: Isaiah names the king who will open Babylon's gates and free the Jews.
 view: Believers take it as written about 150 years before. Many critical scholars date this part of Isaiah later.
-- Called by name | Isaiah 44:28; Isaiah 45:1 | God names Cyrus as His shepherd. | Written about 700 BC | -700:about given
+- Called by name | Isaiah 44:28; Isaiah 45:1 | God names Cyrus as His shepherd. | About 700 BC | -700:about given
 - The river dried, the gates open | Isaiah 44:27; Isaiah 45:1-2 | Ancient writers say Cyrus's men lowered the river and walked in. | October 539 BC | = fulfil babylon_falls
 - Babylon falls in one night | Daniel 5:30-31; Isaiah 21:9 | Belshazzar feasts as the city is taken. | 539 BC | = fulfil babylon_falls
 - Build My house | Ezra 1:2; Isaiah 44:28 | Cyrus sends the Jews home to build the Temple. | 538 BC | = fulfil cyrus_decree
