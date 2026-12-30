@@ -310,7 +310,6 @@ const PrintStudio = (() => {
   const clearSheets = () => { document.getElementById('ps-print')?.remove(); document.getElementById('ps-page')?.remove(); document.body.classList.remove('ps-printing'); };
 
   // ---------- Pages ----------
-  const crumbs = (...links) => `<p class="crumbs">${links.map(([href, label]) => `<a class="btn" href="${href}">← ${label}</a>`).join(' ')}</p>`;
   async function hub(el) {
     el.innerHTML = `<div class="page wide ps"><h1>Print Studio</h1><p class="lead">Make your own Bible literature, ready for any printer, without internet.</p><div class="ps-hub">${SECTIONS.map(([to, name, about, art]) =>
       `<${to ? `a href="#/print/${to}"` : 'div'} class="ps-section${to ? '' : ' later'}"><span class="thumb-art t-olive">${PrintArt.own(PrintArt.scene(art))}</span><b>${name}</b><small>${about}</small>${to ? '' : '<em>Later phase</em>'}</${to ? 'a' : 'div'}>`).join('')}</div></div>`;
@@ -318,7 +317,7 @@ const PrintStudio = (() => {
   }
   function library(el) {
     let query = '', category = '';
-    el.innerHTML = `<div class="page wide ps">${crumbs(['#/print', 'Print Studio'])}<h1>Gospel Tracts</h1>
+    el.innerHTML = `<div class="page wide ps">${LessonView.crumb('#/print', 'Print Studio')}<h1>Gospel Tracts</h1>
       <div class="ps-filter"><label>Search <input type="search" id="ps-q" placeholder="Title or number"></label>
       <label>Language <select id="ps-lib-lang">${options(Object.entries(LANG_NAMES), settings.lang)}</select></label></div>
       <div class="ps-chips" role="group" aria-label="Category">${[['', 'All'], ...Object.entries(CATEGORY_NAMES)].map(([k, n]) => `<button type="button" class="btn" data-cat="${k}" aria-pressed="${k === category}">${n}</button>`).join('')}</div>
@@ -384,7 +383,7 @@ const PrintStudio = (() => {
   function editor(el, slug) {
     const tract = DATA.library.find(t => t.slug === slug && t.ready);
     let made = null, ticket = 0, timer = 0, tab = 'one', alive = true;
-    el.innerHTML = `<div class="page full ps ps-editor">${crumbs(['#/print/tracts', 'Gospel Tracts'])}<h1>${esc(tract.title[settings.lang])}</h1>
+    el.innerHTML = `<div class="page full ps ps-editor">${LessonView.crumb('#/print/tracts', 'Gospel Tracts')}<h1>${esc(tract.title[settings.lang])}</h1>
       <div class="ps-grid"><form class="ps-controls" onsubmit="return false">${controls(slug)}</form>
       <section class="ps-preview" aria-label="Preview">
         <div class="ps-actions"><button type="button" class="btn main" data-act="print" disabled>Print</button><button type="button" class="btn" data-act="pdf" disabled>Save as PDF</button>

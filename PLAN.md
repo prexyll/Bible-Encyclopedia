@@ -1,3 +1,12 @@
+# v257 Navigation, Study page, Seven Feasts and Timeline - approved for publishing (owner, 2026-12-30)
+
+Six improvements the owner asked for: one Back on each page, a balanced Study page, popups of about 80% on phones, the lesson
+“The Seven Feasts of Israel — Jesus Christ Revealed”, prophets and kings on the Timeline, and an icon for each kind of entry.
+**Joined with the published v256 (2026-12-30).** Added since: four Timeline switches, one Back in the ministry, the Seven Feasts and the Timeline people in
+Tagalog and Cebuano (drafts, waiting for a native reader), and how sure each date is. Then corrected after the owner's last
+review: Hezekiah, Elijah, Titus 2:13, John 7:37-39 and the five truths kept apart (Christ's sacrifice, the Rapture, the coming in glory, Israel's
+repentance, the Kingdom). Report and pictures: docs/study-navigation/REVIEW.md. Dates: docs/study-navigation/DATES.md.
+
 # Combined review branch `claude/ministry-final-integration` (v251, 2026-12-29)
 
 The curriculum (`31f42e59`) and the pictures (`968e1c51`), joined for the owner's test. **Not merged into `main`, not published.** Report, sizes,

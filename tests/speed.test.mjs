@@ -15,7 +15,11 @@ test('the first page stays small', () => {
 });
 test('files loaded later match the list in js/core.js', () => {
   const groups = new Function('return ' + read('js/core.js').match(/const LATER = (\{.*\});/)[1])();
-  assert.deepEqual(Object.values(groups).flat().sort(), names(later).sort());
+  // Tagalog and Cebuano words of a group, loaded with it in that language only (v257).
+  const translated = new Function('return ' + read('js/core.js').match(/const TRANSLATED = (\{.*\});/)[1])();
+  for (const g of Object.keys(translated)) assert.ok(groups[g], g);
+  const own = Object.values(translated).flatMap(f => ['tl', 'ceb'].map(l => `${f}.${l}.js`));
+  assert.deepEqual([...Object.values(groups).flat(), ...own].sort(), names(later).sort());
   for (const f of names(later)) assert.ok(!names(first).includes(f), `${f} is also on the first page`);
 });
 test('sw.js saves every app file for offline use', () => {

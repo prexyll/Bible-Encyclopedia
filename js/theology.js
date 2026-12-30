@@ -17,6 +17,7 @@ function theoIndex() {
 function theoFilter(el) {
   const f = el.querySelector('#tf'); if (!f) return;
   f.oninput = () => { const q = f.value.toLowerCase().trim(); el.querySelectorAll('#tl section').forEach(s => { let any = 0; s.querySelectorAll('.rowb').forEach(a => { const on = !q || a.dataset.k.includes(q); a.hidden = !on; any += on; }); s.hidden = q && !any; }); };
+  keepChoices('theology', [f]); if (f.value) f.oninput();
 }
 
 function theoLesson(r, quotes = LessonView.passages) {

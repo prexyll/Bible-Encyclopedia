@@ -51,7 +51,7 @@ for (const [name, viewport] of Object.entries(sizes)) {
   }
   await page.evaluate(() => { document.documentElement.dataset.theme = 'olive'; });
   assert.equal(await page.locator('.jesus-list a').evaluateAll(a => a.every((x, i) => x.getAttribute('href') === '#/study/lesson/jesus-' + (i + 1))), true, name + ' links');
-  assert.equal(await page.locator('#view .crumbs, #view a[href="#/study"]').count() > 0, true, name + ' Back to Study');
+  assert.equal(await page.locator('#view .lesson-back a[href="#/study"]').count(), 1, name + ' Go to Study, because the page was opened directly');
   let verses = 0, slowest = 0;
   const wide = [];
   for (let n = 1; n <= 52; n++) {

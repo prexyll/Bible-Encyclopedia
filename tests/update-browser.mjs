@@ -12,7 +12,7 @@ import { chromium, root, output, copyOf } from './browser-support.mjs';
 const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
-const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613' };
+const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613', v257: '1379be2' };
 // Two tests share this file, so that neither is near the runner's time limit:
 //   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
 //   update-history-browser  readers who stayed away: every older release, and the installed app from v238 onward
@@ -506,6 +506,26 @@ try {
     assert.equal(await page.evaluate(() => FOTOffline.apply()), false, 'The lesson was stopped');
     await page.evaluate(async () => { await Teaching.exit(); location.hash = '#/time'; });
     await onVersion(page, N + 1, 20000);
+  });
+  // The slides in the app's own window, started and closed with their own buttons (owner request 2026-12-30).
+  await scenario('a slide presentation is never interrupted, and the update follows its Exit button', '#/study/lesson/57', async page => {
+    await page.locator('#present-launch').click();
+    const slide = () => page.locator('#presentation-count').innerText(), exit = page.locator('[data-present-close]'), next = page.locator('[data-present-next]');
+    await until('the slides', () => next.isEnabled()); await next.click(); await next.click();
+    const shown = await slide(); await screenSeen(page);
+    await publishNext(page);
+    await waiting(page);
+    await untouched(page);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('presenting')), true); assert.equal(await slide(), shown, 'Another slide');
+    assert.equal(await page.evaluate(() => FOTOffline.apply()), false, 'The presentation was stopped');
+    assert.equal(await screenSeen(page), 0, 'The Updating screen showed over the slides');
+    await next.click(); assert.notEqual(await slide(), shown, 'The slides still turn');
+    await exit.click(); await until('closed', async () => !await page.evaluate(() => document.body.classList.contains('presenting')));
+    assert.match(page.url(), /lesson\/57$/);
+    await page.evaluate(() => { location.hash = '#/time'; });
+    await onVersion(page, N + 1, 20000);
+    assert.equal((await page.evaluate(async () => (await navigator.locks.query()).held.filter(l => l.name === 'fot-busy').length)), 0, 'The lock of the presentation stayed');
+    await page.evaluate(() => { location.hash = '#/study/lesson/57'; }); await page.locator('#present-launch').click(); await until('the slides again', () => next.isEnabled());
   });
   await scenario('typed words are not thrown away', '#/about', async page => {
     await page.locator('#q').fill('mercy');

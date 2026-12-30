@@ -15,8 +15,8 @@ test('Study first opens a dedicated responsive category menu instead of the Term
  ctx.viewStudy(el,[]);
  assert.match(el.innerHTML,/<nav class="section-grid study-groups" aria-label="Study">/);
  for(const key of ['term','story','bc-ad','bible-history','church-history','missionary-history','philippine-history','word','lesson','gospel-roads','theo','comparative','name']) assert.ok(el.innerHTML.includes('#/study/'+key+'"'));
- assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,31); // v244: five groups; the pages once listed in the header each have one entry (owner, 2026-12-28)
- assert.deepEqual([...el.innerHTML.matchAll(/<h2>([^<]+)<\/h2>/g)].map(x=>x[1]),['Start Here','Lessons and Doctrine','History','Calendar and Time','Look Up']);
+ assert.equal((el.innerHTML.match(/class="rowb section-link"/g)||[]).length,38); // v244: five groups; the pages once listed in the header each have one entry. v257: more in Start Here (owner, 2026-12-29)
+ assert.deepEqual([...el.innerHTML.matchAll(/<h2>([^<]+)<\/h2>/g)].map(x=>x[1]),['Start Here','Lessons and Doctrine','Calendar and Time','Look Up','History']);
  // Jesus’ Life and Ministry opens the 52 lessons directly, and is the only menu entry for his life.
  assert.equal((el.innerHTML.match(/href="#\/study\/lesson\/jesus"/g)||[]).length,1);
  assert.doesNotMatch(el.innerHTML,/#\/study\/gospel"/);

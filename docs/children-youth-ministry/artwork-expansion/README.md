@@ -39,9 +39,9 @@ schema step sets them to `approved`.
 
 Two size limits in `tests/ministry-size.test.mjs` were raised for this order: pictures 8.0 to 10.5 MB, coloring 2.2 to 6.0 MB.
 
-## Joining with the Study Navigation branch
-That branch uses v257 and schema v54. Here v54 is an empty step kept for it, and this work is v55 and v258. When both are
-joined: keep its v54, keep v55 after it, then run `tools/fot_children.py generate` and `tools/build-offline.mjs` again.
+## Joined with v257 (2026-12-30)
+The published v257 (`main` 1379be2) is in this branch. Schema v54 is its three files, unchanged; v55 is this artwork. The app is
+v258. `ministry/pack.json` and `offline-manifest.json` were made again with the project's tools.
 
 ## Not checked
 - Tagalog and Cebuano descriptions still need a native reader; the app shows the English ones, as before.

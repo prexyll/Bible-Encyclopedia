@@ -1,0 +1,760 @@
+# Prophets, servants of God, kings and rulers for the Timeline (owner request, 2026-12-29).
+# @ id | row | name | group | what the years are | from | to | placing | how sure | rank | profile name
+#   row: people or kings. Years: BC is negative. A year with "+" moves with the Cross AD 33 / AD 30 choice.
+#   placing: span = from the first year to the last; within = somewhere between the two years, not all of them;
+#   once = one dated time; none = the Bible gives no date, so no bar is drawn.
+#   how sure: exact, about, disputed. rank 1 is drawn first when there is little room.
+# t: who  b: how the date is known  r: Scripture  k: kings of that time  bk: Bible books  e: Timeline events
+
+# ---------- Prophets and servants of God ----------
+@ enoch | people | Enoch | Before the Flood | Life | -3382 | -3017 | span | disputed | 3 | Enoch
+t: He walked with God, and God took him. Jude calls him the seventh from Adam and records his prophecy of the Lord's coming.
+b: Added up from the ages in Genesis 5, starting from Ussher's year for creation, 4004 BC. Other chronologies differ.
+r: Genesis 5:22-24; Hebrews 11:5; Jude 1:14-15
+bk: Genesis; Jude
+@ noah | people | Noah | Before the Flood | From his birth to the Flood | -2948 | -2348 | span | disputed | 2 | Noah
+t: He found grace in the eyes of the LORD, built the ark by faith, and is called a preacher of righteousness.
+b: He was 600 when the Flood came. The Flood stands here at Ussher's year, 2348 BC. He lived 350 years more, but this chart counts Abraham's years in another way, back from the Exodus, so the two lives cannot be compared here.
+r: Genesis 6:8-9; Genesis 7:6; Genesis 9:28-29; Hebrews 11:7; 2 Peter 2:5
+bk: Genesis
+e: flood
+@ job | people | Job | The East | Life | | | none | disputed | 3 | Job
+t: God called him a perfect and an upright man. He suffered great loss and learned to trust God who is over all.
+b: The book gives no date. Many place him in the days of the patriarchs, because he lived long and offered sacrifices for his own house.
+r: Job 1:1; Job 1:5; Job 42:16; Ezekiel 14:14
+bk: Job
+@ abraham | people | Abraham | The patriarchs | From his call to his death | -2091 | -1991 | span | disputed | 1 | Abraham
+t: God called him, promised him a land, a great nation and a blessing for all families of the earth, and counted his faith for righteousness.
+b: He was 75 when he entered Canaan and died at 175. The first year is counted back from the Exodus in 1446 BC, with 430 years in Egypt (Exodus 12:40). Some count fewer years there.
+r: Genesis 12:1-4; Genesis 15:6; Genesis 20:7; Genesis 25:7-8
+bk: Genesis
+e: abraham; isaac
+@ isaac | people | Isaac | The patriarchs | Life | -2066 | -1886 | span | disputed | 2 | Isaac
+t: The son God promised to Abraham and Sarah. God gave the covenant promises to him too.
+b: He was born when Abraham was 100 and died at 180.
+r: Genesis 21:5; Genesis 26:2-5; Genesis 35:28-29
+bk: Genesis
+e: isaac
+@ jacob | people | Jacob | The patriarchs | Life | -2006 | -1859 | span | disputed | 2 | Jacob
+t: God named him Israel. His twelve sons became the fathers of the tribes of Israel.
+b: Isaac was 60 when he was born. He was 130 when he entered Egypt and died at 147.
+r: Genesis 25:26; Genesis 32:28; Genesis 47:9; Genesis 47:28
+bk: Genesis
+e: joseph
+@ joseph | people | Joseph | The patriarchs | From standing before Pharaoh to his death | -1885 | -1805 | span | disputed | 1 | Joseph
+t: Sold by his brothers, he ruled Egypt under Pharaoh and saved many lives in the famine.
+b: He was 30 when he stood before Pharaoh, nine years before Jacob came, and he died at 110.
+r: Genesis 41:46; Genesis 45:5-8; Genesis 45:11; Genesis 50:26
+k: pharaohs
+bk: Genesis
+e: joseph
+@ moses | people | Moses | The Exodus | From the Exodus to his death | -1446 | -1406 | span | disputed | 1 | Moses
+t: The prophet whom the LORD knew face to face. Through him God brought Israel out of Egypt and gave the Law.
+b: 1 Kings 6:1 puts the Exodus 480 years before Solomon's Temple was begun, about 966 BC. He led Israel for 40 years. Others date the Exodus in the 1200s BC.
+r: Exodus 3:10; Deuteronomy 34:7; Deuteronomy 34:10; 1 Kings 6:1
+k: pharaohs
+bk: Exodus; Leviticus; Numbers; Deuteronomy
+e: exodus; sinai
+@ aaron | people | Aaron | The Exodus | From the Exodus to his death | -1446 | -1407 | span | disputed | 2 | Aaron
+t: Moses' brother and Israel's first high priest. God made him Moses' prophet before Pharaoh.
+b: He died in the fortieth year after Israel left Egypt.
+r: Exodus 7:1; Exodus 28:1; Numbers 33:38-39
+k: pharaohs
+bk: Exodus; Leviticus; Numbers
+e: exodus; sinai
+@ miriam | people | Miriam | The Exodus | From the Exodus to her death | -1446 | -1407 | span | disputed | 3 | Miriam
+t: A prophetess, the sister of Moses and Aaron. She led the women of Israel in praise at the Red sea.
+b: She died at Kadesh in the first month. The year is understood to be the fortieth, because Aaron died a little later in that year.
+r: Exodus 15:20-21; Numbers 20:1; Micah 6:4
+bk: Exodus; Numbers
+e: exodus
+@ caleb | people | Caleb | The Exodus and Canaan | From spying out the land to his inheritance | -1445 | -1400 | span | disputed | 3 | Caleb
+t: God called him "my servant Caleb," for he followed the LORD fully.
+b: He was 40 when Moses sent him from Kadesh-barnea and 85 when he received Hebron.
+r: Numbers 14:24; Joshua 14:7; Joshua 14:10-14
+bk: Numbers; Joshua
+e: jericho
+@ joshua | people | Joshua | Canaan | From leading Israel to his death | -1406 | -1380 | span | disputed | 1 | Joshua
+t: Moses' minister, whom God chose to lead Israel into the land.
+b: He began when Moses died. He died at 110, but Scripture does not say in what year. This chart begins the time of the Judges about 1380 BC.
+r: Numbers 27:18-20; Joshua 1:1-2; Joshua 24:29
+bk: Joshua
+e: jericho
+@ judges | people | The judges | The Judges | Time of the Judges | -1380 | -1050 | span | disputed | 1 |
+t: The LORD raised up judges who delivered Israel: Othniel, Ehud, Deborah with Barak, Gideon, Jephthah, Samson and others. Deborah was also a prophetess.
+b: The book gives years of service and years of rest (40 after Deborah, 40 after Gideon, 20 for Samson), but some judges may have served at the same time in different parts of the land. So this chart does not give each one a year of his own.
+r: Judges 2:16-18; Judges 4:4-5; Judges 5:31; Judges 8:28; Judges 16:31
+bk: Judges; Ruth
+e: judges
+@ jephthah | people | Jephthah | The Judges | Judged Israel | -1106 | -1100 | span | disputed | 4 | Jephthah
+t: A judge from Gilead. The Spirit of the LORD came upon him, and the LORD delivered the children of Ammon into his hands.
+b: He said that Israel had lived beside the Ammonites for 300 years, counted here from about 1406 BC, and he judged six years.
+r: Judges 11:26; Judges 11:29; Judges 11:32; Judges 12:7
+bk: Judges
+@ samuel | people | Samuel | From Judges to kings | Prophet and judge | -1080 | -1012 | span | disputed | 1 | Samuel
+t: All Israel knew that he was established to be a prophet of the LORD. He judged Israel all his life and anointed Saul and David.
+b: He was already old when Saul became king, about 1050 BC, and he died before Saul. Scripture gives no year for his first service, so the beginning is only an estimate.
+r: 1 Samuel 3:20; 1 Samuel 7:15; 1 Samuel 8:1; 1 Samuel 10:1; 1 Samuel 16:13; 1 Samuel 25:1
+k: saul
+bk: 1 Samuel
+e: saul
+@ gad | people | Gad | United kingdom | Prophet and seer to David | -1015 | -975 | span | about | 3 |
+t: He told David where to go when Saul hunted him, and brought God's word when David numbered the people.
+b: He served David before David became king about 1010 BC and near the end of his reign. The exact first and last years are not given.
+r: 1 Samuel 22:5; 2 Samuel 24:11-13; 1 Chronicles 29:29
+k: saul; david
+bk: 1 Samuel; 2 Samuel
+e: david
+@ nathan | people | Nathan | United kingdom | Prophet to David | -1003 | -970 | span | about | 2 | Nathan
+t: Through him God promised David a throne for ever. He also reproved David for his sin and helped to make Solomon king.
+b: He appears after David began to reign in Jerusalem, about 1003 BC, and until Solomon was made king, about 970 BC.
+r: 2 Samuel 7:4-5; 2 Samuel 7:16; 2 Samuel 12:7; 1 Kings 1:38-39
+k: david; solomon
+bk: 2 Samuel; 1 Kings
+e: david
+@ ahijah | people | Ahijah | Divided kingdom | Prophet at Shiloh | -935 | -912 | span | about | 3 |
+t: He tore his garment in twelve pieces to show Jeroboam that the kingdom would be divided, and later told of the fall of Jeroboam's house.
+b: He spoke before Solomon died, about 931 BC, and again in his old age before Jeroboam died, about 910 BC. The exact years are not given.
+r: 1 Kings 11:29-31; 1 Kings 14:2; 1 Kings 14:7-10
+k: solomon; jeroboam1
+bk: 1 Kings
+e: split
+@ shemaiah | people | Shemaiah | Judah | Prophet to Rehoboam | -931 | -926 | span | about | 4 |
+t: He told Rehoboam not to fight against Israel, and later called the king to humble himself when Egypt came.
+b: He spoke when the kingdom divided and again in the fifth year of Rehoboam.
+r: 1 Kings 12:22-24; 2 Chronicles 12:2; 2 Chronicles 12:5-7
+k: rehoboam; shishak
+bk: 1 Kings; 2 Chronicles
+e: split
+@ jehu-hanani | people | Jehu, son of Hanani | Israel and Judah | Prophet | -887 | -853 | span | about | 4 |
+t: He brought God's judgment against Baasha, and many years later reproved Jehoshaphat for helping Ahab.
+b: His first message came before Baasha died, about 886 BC. The last came after Ahab died, about 853 BC.
+r: 1 Kings 16:1-4; 2 Chronicles 19:2-3; 2 Chronicles 20:34
+k: baasha; jehoshaphat
+bk: 1 Kings; 2 Chronicles
+@ elijah | people | Elijah | Israel | Prophet | -873 | -852 | span | about | 1 | Elijah
+t: He called Israel from Baal to the living God, and the LORD answered by fire on mount Carmel. He was taken up by a whirlwind into heaven.
+b: The drought came before Carmel, about 870 BC on this chart, and he spoke to Ahaziah before that king died, about 852 BC. 2 Chronicles 21:12 also tells of a writing from him that came to Jehoram of Judah, whose reign is shown here from 848 BC. Scripture does not say when he wrote it, nor in what year he was taken up, so his last year is not certain.
+r: 1 Kings 17:1; 1 Kings 18:36-39; 2 Kings 1:16-17; 2 Kings 2:11; 2 Chronicles 21:12
+k: ahab; ahaziah-israel; jehoshaphat
+bk: 1 Kings; 2 Kings
+e: elijah
+@ micaiah | people | Micaiah | Israel | Prophet | -853 | -853 | once | about | 4 | Micaiah
+t: He alone told Ahab the truth when four hundred prophets promised victory.
+b: He spoke just before the battle in which Ahab died, about 853 BC. Ahab already knew him, so he had served before.
+r: 1 Kings 22:8; 1 Kings 22:14; 1 Kings 22:17; 1 Kings 22:28
+k: ahab; jehoshaphat
+bk: 1 Kings; 2 Chronicles
+@ elisha | people | Elisha | Israel | Prophet | -852 | -797 | span | about | 1 | Elisha
+t: He took up the mantle of Elijah. God worked many miracles by him, and he healed Naaman through the word of the LORD.
+b: He followed Elijah and died in the reign of Jehoash of Israel, which began about 798 BC. The exact years are not given.
+r: 1 Kings 19:16; 2 Kings 2:13-15; 2 Kings 5:14; 2 Kings 13:14-20
+k: joram-israel; jehu; jehoahaz-israel; jehoash-israel
+bk: 1 Kings; 2 Kings
+@ joel | people | Joel | Judah | Prophet | | | none | disputed | 3 | Joel
+t: He called Judah to turn to the LORD, and spoke of the day of the LORD and the pouring out of the Spirit. Peter quoted him at Pentecost.
+b: The book names no king and gives no date. Dates from the 800s to the 400s BC have been proposed.
+r: Joel 1:1; Joel 2:12-13; Joel 2:28; Acts 2:16-17
+bk: Joel
+e: pentecost
+@ jonah | people | Jonah | Israel | Prophet | -793 | -753 | within | about | 2 | Jonah
+t: He spoke of Jeroboam II's victories. God sent him to Nineveh, and the city repented at his preaching.
+b: 2 Kings 14:25 places him with Jeroboam II, who reigned about 793 to 753 BC. The year of the journey to Nineveh is not given. This chart shows it about 760 BC.
+r: 2 Kings 14:25; Jonah 1:1-2; Jonah 3:5; Matthew 12:40-41
+k: jeroboam2
+bk: Jonah; 2 Kings
+e: jonah
+@ amos | people | Amos | Israel | Prophet | -767 | -753 | within | about | 2 | Amos
+t: A herdman of Tekoa whom God sent from Judah to prophesy to Israel about judgment and righteousness.
+b: He spoke "two years before the earthquake," when Uzziah and Jeroboam II both reigned. The year of the earthquake is not known.
+r: Amos 1:1; Amos 5:24; Amos 7:14-15; Zechariah 14:5
+k: uzziah; jeroboam2
+bk: Amos
+@ hosea | people | Hosea | Israel | Prophet | -755 | -715 | span | about | 2 | Hosea
+t: His own sorrow in marriage pictured Israel's unfaithfulness and God's lasting love.
+b: He prophesied from the days of Jeroboam II, who died about 753 BC, until the days of Hezekiah. The exact years are not given.
+r: Hosea 1:1-2; Hosea 3:4-5; Hosea 11:1
+k: uzziah; jotham; ahaz; hezekiah; jeroboam2; hoshea
+bk: Hosea
+e: samaria
+@ isaiah | people | Isaiah | Judah | Prophet | -740 | -700 | span | about | 1 | Isaiah
+t: He saw the LORD on His throne, and foretold the virgin birth, the sufferings and the Kingdom of Christ.
+b: He was called in the year that king Uzziah died, about 740 BC, and was still serving in Hezekiah's days after 701 BC. The year of his death is not given.
+r: Isaiah 1:1; Isaiah 6:1; Isaiah 7:14; Isaiah 53:5; 2 Kings 19:20
+k: uzziah; jotham; ahaz; hezekiah; sennacherib
+bk: Isaiah; 2 Kings
+e: isaiah; hezekiah
+@ micah | people | Micah | Judah | Prophet | -740 | -700 | within | about | 2 | Micah
+t: He foretold that the ruler of Israel would come out of Bethlehem.
+b: He prophesied in the days of Jotham, Ahaz and Hezekiah. The first and last years are not given.
+r: Micah 1:1; Micah 5:2; Jeremiah 26:18
+k: jotham; ahaz; hezekiah
+bk: Micah
+e: samaria
+@ nahum | people | Nahum | Judah | Prophet | -663 | -612 | within | about | 3 | Nahum
+t: He foretold the end of Nineveh.
+b: He speaks of the fall of No (Thebes), which was in 663 BC, as past, and of the fall of Nineveh, 612 BC, as still to come.
+r: Nahum 1:1; Nahum 3:7-8
+k: manasseh; amon; josiah
+bk: Nahum
+e: nineveh
+@ zephaniah | people | Zephaniah | Judah | Prophet | -640 | -612 | within | about | 3 | Zephaniah
+t: He warned Judah of the day of the LORD and spoke of the joy to come when the LORD is in the midst of Israel.
+b: He prophesied in the days of Josiah, and before Nineveh fell in 612 BC.
+r: Zephaniah 1:1; Zephaniah 2:13; Zephaniah 3:15-17
+k: josiah
+bk: Zephaniah
+e: nineveh
+@ jeremiah | people | Jeremiah | Judah | Prophet | -627 | -585 | span | about | 1 | Jeremiah
+t: He warned Judah for more than forty years, saw Jerusalem fall, and promised a new covenant with the house of Israel.
+b: He was called in the thirteenth year of Josiah, about 627 BC. He was taken to Egypt after Jerusalem fell in 586 BC. His last year is not given.
+r: Jeremiah 1:1-3; Jeremiah 31:31; Jeremiah 39:1-2; Jeremiah 43:6-8
+k: josiah; jehoahaz-judah; jehoiakim; jehoiachin; zedekiah; nebuchadnezzar
+bk: Jeremiah; Lamentations; 2 Chronicles
+e: daniel_taken; temple1_falls
+@ huldah | people | Huldah | Judah | Prophetess | -622 | -622 | once | about | 4 |
+t: A prophetess in Jerusalem. She gave Josiah God's answer when the book of the law was found.
+b: The book was found in the eighteenth year of Josiah, about 622 BC. No other date is given for her.
+r: 2 Kings 22:3; 2 Kings 22:14-20
+k: josiah
+bk: 2 Kings; 2 Chronicles
+@ habakkuk | people | Habakkuk | Judah | Prophet | -612 | -605 | within | disputed | 3 | Habakkuk
+t: He asked God about evil and judgment, and learned that the just shall live by his faith.
+b: The book gives no king. He writes when the Chaldeans were about to come, so he is often placed shortly before 605 BC.
+r: Habakkuk 1:1; Habakkuk 1:6; Habakkuk 2:4
+k: josiah; jehoiakim
+bk: Habakkuk
+@ daniel | people | Daniel | Babylon and Persia | Served from his captivity to his last dated vision | -605 | -536 | span | about | 1 | Daniel
+t: Taken to Babylon as a youth, he served kings and stayed faithful to God. He was shown the kingdoms to come and the seventy weeks.
+b: He was taken in the third year of Jehoiakim, 605 BC. His last dated vision is in the third year of Cyrus, about 536 BC.
+r: Daniel 1:1-6; Daniel 2:47-48; Daniel 9:24; Daniel 10:1
+k: jehoiakim; nebuchadnezzar; belshazzar; darius-mede; cyrus
+bk: Daniel
+e: daniel_taken; babylon_falls
+@ ezekiel | people | Ezekiel | Babylon | Dated messages | -593 | -571 | span | exact | 1 | Ezekiel
+t: A priest among the captives in Babylon. God showed him His glory, and promised to give Israel a new heart and bring them back.
+b: He dates his messages by the captivity of Jehoiachin, which began in 597 BC: the first is in the fifth year, 593 BC, and the last in the twenty-seventh, 571 BC.
+r: Ezekiel 1:1-3; Ezekiel 29:17; Ezekiel 36:24-26; Ezekiel 40:1
+k: zedekiah; nebuchadnezzar; hophra
+bk: Ezekiel
+e: temple1_falls; ezekiel_vision
+@ obadiah | people | Obadiah | Judah | Prophet | | | none | disputed | 3 | Obadiah
+t: He foretold God's judgment on Edom for violence against his brother Jacob.
+b: The book gives no king and no year. It is often placed after the fall of Jerusalem in 586 BC, and by others in the 800s BC.
+r: Obadiah 1:1; Obadiah 1:10-11; Obadiah 1:21
+bk: Obadiah
+@ zerubbabel | people | Zerubbabel | The return | Governor of Judah | -538 | -516 | span | about | 1 | Zerubbabel
+t: He led the first return from Babylon and laid the foundation of the second Temple. He is in the line of Christ.
+b: He went up after Cyrus gave leave, about 538 BC. God said his hands would finish the Temple, and it was finished about 516 BC.
+r: Ezra 2:1-2; Ezra 3:8; Zechariah 4:9; Ezra 6:15; Matthew 1:12
+k: cyrus; darius1
+bk: Ezra; Haggai; Zechariah
+e: cyrus_decree; temple2
+@ jeshua | people | Joshua the high priest | The return | High priest | -538 | -518 | span | about | 3 |
+t: He rebuilt the altar with Zerubbabel. Zechariah saw him cleansed and clothed, and crowned him as a sign of the Branch.
+b: He came with the first return, about 538 BC, and is named in the visions of the second to fourth years of Darius I. His last year is not given.
+r: Ezra 3:2; Haggai 1:1; Zechariah 3:1-4; Zechariah 6:11-12
+k: cyrus; darius1
+bk: Ezra; Haggai; Zechariah
+e: cyrus_decree; temple2
+@ haggai | people | Haggai | The return | Dated messages | -520 | -520 | once | exact | 2 | Haggai
+t: He called the people to finish the house of the LORD.
+b: All his messages are dated in the second year of Darius I, 520 BC, within four months.
+r: Haggai 1:1; Haggai 1:8; Haggai 2:10; Ezra 5:1
+k: darius1
+bk: Haggai; Ezra
+e: temple2
+@ zechariah | people | Zechariah | The return | Dated messages | -520 | -518 | span | exact | 1 | Zechariah
+t: He encouraged the builders and foretold Christ: the king riding on an ass, the One who was pierced, and the LORD king over all the earth.
+b: His dated messages run from the second to the fourth year of Darius I, 520 to 518 BC. Chapters 9 to 14 have no date and may be later.
+r: Zechariah 1:1; Zechariah 7:1; Zechariah 9:9; Zechariah 12:10
+k: darius1
+bk: Zechariah; Ezra
+e: temple2
+@ esther | people | Esther and Mordecai | Persia | Saved their people | -479 | -473 | span | about | 1 | Esther
+t: God kept the Jews from destruction through queen Esther and her cousin Mordecai.
+b: She became queen in the seventh year of Ahasuerus. The Jews were delivered at the end of his twelfth year.
+r: Esther 2:16-17; Esther 3:7; Esther 4:14; Esther 9:1
+k: ahasuerus
+bk: Esther
+e: esther
+@ ezra | people | Ezra | The return | Priest and scribe | -458 | -444 | span | about | 1 | Ezra
+t: He had prepared his heart to seek the law of the LORD, to do it, and to teach it in Israel.
+b: He came to Jerusalem in the seventh year of Artaxerxes, about 458 BC, and read the law when Nehemiah's wall was finished. His last year is not given.
+r: Ezra 7:7-10; Nehemiah 8:1-2; Nehemiah 8:8
+k: artaxerxes
+bk: Ezra; Nehemiah
+e: decree
+@ nehemiah | people | Nehemiah | The return | Governor of Judah | -444 | -432 | span | about | 1 | Nehemiah
+t: He prayed, rebuilt the wall of Jerusalem in fifty-two days, and led the people back to God's law.
+b: He governed from the twentieth to the thirty-second year of Artaxerxes, then returned for a second visit that has no date. Some count the first year as 445 BC.
+r: Nehemiah 2:1-5; Nehemiah 5:14; Nehemiah 6:15; Nehemiah 13:6-7
+k: artaxerxes
+bk: Nehemiah
+e: decree
+@ malachi | people | Malachi | The return | Prophet | -430 | -430 | once | disputed | 1 | Malachi
+t: The last prophet of the Old Testament. He foretold the messenger who would prepare the way of the Lord.
+b: The book gives no year. The Temple stood, and the sins are those of Nehemiah's time, so it is usually dated about 430 BC.
+r: Malachi 1:1; Malachi 3:1; Malachi 4:5-6
+k: artaxerxes
+bk: Malachi
+e: malachi
+@ john-baptist | people | John the Baptist | Before Christ's ministry | Prophet and forerunner | 29+ | 32+ | span | disputed | 1 | John the Baptist
+t: He prepared the way of the Lord, baptized Jesus, and said, "Behold the Lamb of God, which taketh away the sin of the world."
+b: The word of God came to him in the fifteenth year of Tiberius. Herod killed him before the Passover of John 6:4, about a year before the Cross.
+r: Luke 3:1-4; John 1:29; Matthew 11:11; Matthew 14:10-13
+k: tiberius; antipas; pilate
+bk: Matthew; Mark; Luke; John
+e: baptism
+@ peter | people | Peter | The apostles | Apostle | 30+ | 64 | span | about | 1 | Peter
+t: He preached at Pentecost, opened the Gospel to Cornelius, and strengthened suffering believers.
+b: Jesus called him early in His ministry. Early tradition places his death at Rome under Nero, about AD 64 to 68. Scripture does not give the year.
+r: Matthew 4:18-20; Acts 2:14; Acts 10:34-36; John 21:18-19; 2 Peter 1:14
+k: agrippa1; nero
+bk: Acts; 1 Peter; 2 Peter
+e: pentecost; nero
+@ john-apostle | people | John the apostle | The apostles | Apostle | 30+ | 95 | span | about | 1 | John
+t: The disciple whom Jesus loved. He wrote the fourth Gospel, three letters and the Revelation.
+b: Jesus called him early in His ministry. The usual date for Patmos is about AD 95. The year of his death is not given.
+r: Matthew 4:21-22; John 21:24; Revelation 1:9
+bk: John; 1 John; 2 John; 3 John; Revelation
+e: pentecost; patmos
+@ james-zebedee | people | James, brother of John | The apostles | Apostle | 30+ | 44 | span | about | 2 | James
+t: One of the three who were closest to Jesus, and the first of the twelve to be killed.
+b: Jesus called him early in His ministry. Herod Agrippa I killed him not long before that king died in AD 44.
+r: Matthew 4:21-22; Mark 9:2; Acts 12:1-2
+k: agrippa1
+bk: Matthew; Mark; Acts
+e: james
+@ other-apostles | people | The other apostles | The apostles | Apostles | | | none | about | 3 |
+t: Andrew, Philip, Bartholomew, Thomas, Matthew, James the son of Alphaeus, Lebbaeus Thaddaeus, Simon the Canaanite, and Matthias, who took the place of Judas.
+b: They began in the ministry of Jesus and were in Jerusalem at Pentecost. Scripture does not tell when each one died, and later traditions differ, so no years are given.
+r: Matthew 10:2-4; Acts 1:13; Acts 1:26
+bk: Matthew; Acts
+e: pentecost
+@ stephen | people | Stephen | The early church | Served and witnessed | 34 | 34 | once | about | 2 | Stephen
+t: A man full of faith and of the Holy Ghost, and the first martyr of the church.
+b: He died before Paul was saved. Both are placed about AD 34 on this chart.
+r: Acts 6:5; Acts 6:8; Acts 7:59-60
+bk: Acts
+e: stephen
+@ philip-evangelist | people | Philip the evangelist | The early church | Evangelist | 34 | 57 | span | about | 3 | Philip (the evangelist)
+t: He preached Christ in Samaria and to the Ethiopian eunuch, who believed and was baptized.
+b: He preached after Stephen died, and Paul stayed in his house on the last journey to Jerusalem, about AD 57. His last year is not given.
+r: Acts 8:5; Acts 8:35-38; Acts 21:8
+bk: Acts
+@ paul | people | Paul | The early church | Apostle of the Gentiles | 34 | 67 | span | about | 1 | Paul
+t: The persecutor whom Christ saved and sent to the Gentiles. God used him to write thirteen letters of the New Testament, or fourteen if Hebrews is his.
+b: The years are worked out from Acts, from Gallio's time in Achaia (about AD 51 to 52) and from his letters. Tradition places his death at Rome under Nero, about AD 64 to 68.
+r: Acts 9:15; Galatians 1:15-18; Acts 18:12; 2 Timothy 4:6-8
+k: claudius; nero; agrippa2
+bk: Acts; Romans; 1 Corinthians; 2 Corinthians; Galatians; Ephesians; Philippians; Colossians; 1 Thessalonians; 2 Thessalonians; 1 Timothy; 2 Timothy; Titus; Philemon
+e: paul_saved; nero
+@ barnabas | people | Barnabas | The early church | Teacher and missionary | 35 | 56 | span | about | 3 | Barnabas
+t: The apostles named him the son of consolation. He brought Paul to them and went with him on the first missionary journey.
+b: He appears in the first years of the church, and Paul still speaks of his work when he writes to Corinth, about AD 55 or 56. His last year is not given.
+r: Acts 4:36-37; Acts 9:27; Acts 13:2; 1 Corinthians 9:6
+k: agrippa1; claudius
+bk: Acts
+@ james-lord | people | James, the Lord's brother | The early church | Leader at Jerusalem | 44 | 62 | span | about | 2 | James (brother of the Lord)
+t: He believed after the resurrection, led the church at Jerusalem, and is usually understood to be the writer of the letter of James.
+b: He is prominent from the time Peter left prison, about AD 44. Josephus (Antiquities 20.9.1) places his death between two governors, about AD 62.
+r: 1 Corinthians 15:7; Galatians 1:19; Acts 12:17; Acts 15:13; James 1:1
+k: claudius; nero; agrippa2
+bk: Acts; James
+@ silas | people | Silas | The early church | Prophet and missionary | 49 | 64 | span | about | 3 | Silas
+t: Acts calls him a prophet. He went with Paul on the second journey and sang praises in the prison at Philippi.
+b: He was at the Jerusalem meeting, about AD 49. Peter names Silvanus, usually understood as the same man, about AD 64. His last year is not given.
+r: Acts 15:32; Acts 15:40; Acts 16:25; 1 Peter 5:12
+k: claudius
+bk: Acts; 1 Thessalonians; 1 Peter
+@ timothy | people | Timothy | The early church | Fellow worker with Paul | 50 | 67 | span | about | 2 | Timothy
+t: Paul's son in the faith, who served the churches and received two of Paul's letters.
+b: He joined Paul on the second journey, about AD 50, and was still serving when Paul wrote last, about AD 67. His last year is not given.
+r: Acts 16:1-3; 1 Timothy 1:2; Philippians 2:19-22; 2 Timothy 4:9
+k: claudius; nero
+bk: Acts; 1 Timothy; 2 Timothy
+@ luke | people | Luke | The early church | Physician and writer | 50 | 67 | span | about | 2 | Luke
+t: The beloved physician who travelled with Paul. He wrote the Gospel of Luke and the Acts.
+b: He joins the journey where Acts begins to say "we," about AD 50, and was with Paul at the end, about AD 67. His last year is not given.
+r: Acts 16:10; Colossians 4:14; 2 Timothy 4:11; Luke 1:1-3
+k: claudius; nero
+bk: Luke; Acts
+@ titus | people | Titus | The early church | Fellow worker with Paul | 48 | 67 | span | about | 3 | Titus (companion of Paul)
+t: A Greek believer who worked with Paul and set in order the churches in Crete.
+b: He went with Paul to Jerusalem, about AD 48 or 49, and is named in Paul's last letter, about AD 67. His last year is not given.
+r: Galatians 2:1-3; 2 Corinthians 8:23; Titus 1:4-5; 2 Timothy 4:10
+k: claudius; nero
+bk: 2 Corinthians; Galatians; Titus
+
+# ---------- Kings and rulers ----------
+@ pharaohs | kings | Pharaohs of Genesis and Exodus | Egypt | Reign | | | none | disputed | 2 |
+t: The Bible speaks of the Pharaohs in the days of Abraham, Joseph and Moses, but does not give their names.
+b: Scripture does not name them, and writers do not agree who they were. So no years are given here.
+r: Genesis 12:15; Genesis 41:46; Exodus 1:8; Exodus 5:2
+bk: Genesis; Exodus
+e: joseph; exodus
+@ saul | kings | Saul | United kingdom | Reign | -1050 | -1010 | span | about | 1 | Saul
+t: Israel's first king. He began well, but disobeyed the word of the LORD.
+b: Acts gives him forty years. The years are counted back from David.
+r: 1 Samuel 10:24; 1 Samuel 15:22-23; Acts 13:21
+bk: 1 Samuel
+e: saul
+@ david | kings | David | United kingdom | Reign | -1010 | -970 | span | about | 1 | David
+t: A man after God's own heart, the sweet psalmist of Israel. God promised that his throne would be established for ever.
+b: He reigned forty years: seven in Hebron and thirty-three in Jerusalem.
+r: 2 Samuel 5:4-5; 2 Samuel 7:16; Acts 13:22
+bk: 2 Samuel; 1 Chronicles; Psalms
+e: david
+@ solomon | kings | Solomon | United kingdom | Reign | -970 | -931 | span | about | 1 | Solomon
+t: God gave him wisdom, and he built the Temple. In old age his wives turned away his heart.
+b: He reigned forty years. He began the Temple in his fourth year, about 966 BC.
+r: 1 Kings 3:12; 1 Kings 6:1; 1 Kings 11:4; 1 Kings 11:42
+bk: 1 Kings; Proverbs; Ecclesiastes; Song of Solomon
+e: temple1
+@ rehoboam | kings | Rehoboam | Judah | Reign | -931 | -913 | span | about | 1 | Rehoboam
+t: Solomon's son. His hard answer divided the kingdom.
+b: Scripture gives seventeen years.
+r: 1 Kings 12:13-16; 1 Kings 14:21
+bk: 1 Kings; 2 Chronicles
+e: split
+@ abijam | kings | Abijam (Abijah) | Judah | Reign | -913 | -911 | span | about | 3 |
+t: Rehoboam's son. He walked in the sins of his father.
+b: Scripture gives three years, counting parts of years.
+r: 1 Kings 15:1-3; 2 Chronicles 13:1-2
+bk: 1 Kings; 2 Chronicles
+@ asa | kings | Asa | Judah | Reign | -911 | -870 | span | about | 1 |
+t: He did right in the eyes of the LORD and removed idols, but in later years he trusted in Syria.
+b: Scripture gives forty-one years.
+r: 1 Kings 15:9-11; 2 Chronicles 16:7-9
+bk: 1 Kings; 2 Chronicles
+@ jehoshaphat | kings | Jehoshaphat | Judah | Reign | -872 | -848 | span | about | 1 | Jehoshaphat
+t: He sought the LORD and sent teachers of the law through Judah, but he joined with Ahab.
+b: Scripture gives twenty-five years. He seems to have reigned at first together with Asa.
+r: 1 Kings 22:41-43; 2 Chronicles 17:3-9; 2 Chronicles 20:20
+bk: 1 Kings; 2 Chronicles
+@ jehoram-judah | kings | Jehoram of Judah | Judah | Reign | -848 | -841 | span | about | 2 |
+t: He married Ahab's daughter and led Judah into evil.
+b: Scripture gives eight years.
+r: 2 Kings 8:16-18; 2 Chronicles 21:6
+bk: 2 Kings; 2 Chronicles
+@ ahaziah-judah | kings | Ahaziah of Judah | Judah | Reign | -841 | -841 | once | about | 4 |
+t: He reigned one year and died when Jehu came against the house of Ahab.
+b: Scripture gives one year.
+r: 2 Kings 8:25-27; 2 Kings 9:27
+bk: 2 Kings; 2 Chronicles
+@ athaliah | kings | Athaliah | Judah | Ruled | -841 | -835 | span | about | 3 |
+t: She killed the royal family and took the throne, but the child Joash was hidden and the line of David was kept.
+b: Joash was hidden six years and made king in the seventh.
+r: 2 Kings 11:1-4; 2 Chronicles 23:1-3
+bk: 2 Kings; 2 Chronicles
+@ joash-judah | kings | Joash of Judah | Judah | Reign | -835 | -796 | span | about | 1 |
+t: Made king at seven years old. He repaired the Temple, but turned from God after Jehoiada the priest died.
+b: Scripture gives forty years.
+r: 2 Kings 12:1-2; 2 Chronicles 24:1-2; 2 Chronicles 24:17-18
+bk: 2 Kings; 2 Chronicles
+@ amaziah | kings | Amaziah | Judah | Reign | -796 | -767 | span | about | 2 | Amaziah
+t: He did right, but not with a perfect heart.
+b: Scripture gives twenty-nine years.
+r: 2 Kings 14:1-3; 2 Chronicles 25:1-2
+bk: 2 Kings; 2 Chronicles
+@ uzziah | kings | Uzziah (Azariah) | Judah | Reign | -792 | -740 | span | about | 1 | Uzziah
+t: He prospered while he sought the LORD, but pride brought him to sin in the Temple, and he became a leper.
+b: Scripture gives fifty-two years. The early years seem to be shared with Amaziah, and the last with Jotham.
+r: 2 Kings 15:1-2; 2 Chronicles 26:3-5; 2 Chronicles 26:16-21
+bk: 2 Kings; 2 Chronicles
+e: isaiah
+@ jotham | kings | Jotham | Judah | Reign | -750 | -735 | span | about | 2 |
+t: He did right and became mighty, because he prepared his ways before the LORD.
+b: Scripture gives sixteen years. He first ruled for his father, who was a leper.
+r: 2 Kings 15:5; 2 Kings 15:32-34; 2 Chronicles 27:6
+bk: 2 Kings; 2 Chronicles
+@ ahaz | kings | Ahaz | Judah | Reign | -735 | -715 | span | about | 1 | Ahaz
+t: An evil king. In his days God gave the sign of the virgin who would bear a son.
+b: Scripture gives sixteen years. His reign overlaps the reigns before and after it, and writers explain the overlap in different ways.
+r: 2 Kings 16:1-3; Isaiah 7:10-14
+bk: 2 Kings; Isaiah
+@ hezekiah | kings | Hezekiah | Judah | Reign | -715 | -686 | span | disputed | 1 | Hezekiah
+t: He trusted in the LORD, removed the high places, and saw God deliver Jerusalem from Assyria.
+b: Scripture gives twenty-nine years. He began in the third year of Hoshea (2 Kings 18:1), and Samaria fell in his sixth year (2 Kings 18:10). With the fall in 722 BC, as on this chart, he began about 728 BC. But Sennacherib came in his fourteenth year (2 Kings 18:13), and 701 BC for that counts from 715 BC, the year shown here. Many think that he first ruled together with Ahaz. Writers differ.
+r: 2 Kings 18:1-5; 2 Kings 18:9-10; 2 Kings 18:13; 2 Kings 19:35
+bk: 2 Kings; 2 Chronicles; Isaiah
+e: hezekiah
+@ manasseh | kings | Manasseh | Judah | Reign | -697 | -642 | span | about | 1 | Manasseh
+t: He filled Jerusalem with idols and blood, but when he was afflicted he humbled himself, and God heard him.
+b: Scripture gives fifty-five years. The first years seem to be shared with Hezekiah.
+r: 2 Kings 21:1-2; 2 Chronicles 33:10-13
+bk: 2 Kings; 2 Chronicles
+@ amon | kings | Amon | Judah | Reign | -642 | -640 | span | about | 4 |
+t: He did evil and did not humble himself. His servants killed him.
+b: Scripture gives two years.
+r: 2 Kings 21:19-23; 2 Chronicles 33:22-23
+bk: 2 Kings; 2 Chronicles
+@ josiah | kings | Josiah | Judah | Reign | -640 | -609 | span | about | 1 | Josiah
+t: King at eight years old. He turned to the LORD with all his heart, and the book of the law was found in his days.
+b: Scripture gives thirty-one years. He died in battle against Pharaoh-nechoh, 609 BC.
+r: 2 Kings 22:1-2; 2 Kings 23:25; 2 Kings 23:29
+bk: 2 Kings; 2 Chronicles
+@ jehoahaz-judah | kings | Jehoahaz of Judah | Judah | Reign | -609 | -609 | once | about | 4 |
+t: Pharaoh-nechoh removed him and took him to Egypt.
+b: Scripture gives three months.
+r: 2 Kings 23:31-34
+bk: 2 Kings; 2 Chronicles
+@ jehoiakim | kings | Jehoiakim | Judah | Reign | -609 | -598 | span | about | 1 |
+t: He burned the scroll of Jeremiah's words. Nebuchadnezzar came against him.
+b: Scripture gives eleven years.
+r: 2 Kings 23:36-37; Jeremiah 36:22-23; Daniel 1:1-2
+bk: 2 Kings; Jeremiah; Daniel
+e: daniel_taken
+@ jehoiachin | kings | Jehoiachin | Judah | Reign | -598 | -597 | span | about | 3 |
+t: Taken to Babylon with ten thousand captives. Years later the king of Babylon lifted him out of prison.
+b: Scripture gives three months and ten days.
+r: 2 Chronicles 36:9-10; 2 Kings 24:12-14; 2 Kings 25:27-30
+bk: 2 Kings; 2 Chronicles
+@ zedekiah | kings | Zedekiah | Judah | Reign | -597 | -586 | span | about | 1 | Zedekiah
+t: Judah's last king. He would not humble himself before Jeremiah, and Jerusalem fell.
+b: Scripture gives eleven years.
+r: 2 Kings 24:18-20; 2 Chronicles 36:11-12; Jeremiah 39:4-7
+bk: 2 Kings; Jeremiah
+e: temple1_falls
+@ jeroboam1 | kings | Jeroboam I | Israel | Reign | -931 | -910 | span | about | 1 | Jeroboam
+t: First king of the northern kingdom. He made two calves of gold and caused Israel to sin.
+b: Scripture gives twenty-two years, counting parts of years.
+r: 1 Kings 12:20; 1 Kings 12:28-30; 1 Kings 14:20
+bk: 1 Kings
+e: split
+@ nadab | kings | Nadab | Israel | Reign | -910 | -909 | span | about | 4 |
+t: Jeroboam's son. Baasha killed him, as God had said of Jeroboam's house.
+b: Scripture gives two years, counting parts of years.
+r: 1 Kings 15:25-30
+bk: 1 Kings
+@ baasha | kings | Baasha | Israel | Reign | -909 | -886 | span | about | 2 | Baasha
+t: He destroyed the house of Jeroboam, but walked in the same sins.
+b: Scripture gives twenty-four years, counting parts of years.
+r: 1 Kings 15:33-34; 1 Kings 16:1-4
+bk: 1 Kings
+@ elah | kings | Elah | Israel | Reign | -886 | -885 | span | about | 4 |
+t: Baasha's son. Zimri his servant killed him.
+b: Scripture gives two years, counting parts of years.
+r: 1 Kings 16:8-10
+bk: 1 Kings
+@ zimri | kings | Zimri | Israel | Reign | -885 | -885 | once | about | 4 | Zimri
+t: He took the throne by murder and died in the burning palace.
+b: Scripture gives seven days.
+r: 1 Kings 16:15-19
+bk: 1 Kings
+@ omri | kings | Omri | Israel | Reign | -885 | -874 | span | about | 2 | Omri
+t: He built Samaria and did worse than all before him.
+b: Scripture gives twelve years. For the first part Tibni ruled over half of the people.
+r: 1 Kings 16:21-25
+bk: 1 Kings
+@ ahab | kings | Ahab | Israel | Reign | -874 | -853 | span | about | 1 | Ahab
+t: He married Jezebel and served Baal. Elijah stood against him.
+b: Scripture gives twenty-two years. Assyrian records name him at the battle of Qarqar, 853 BC.
+r: 1 Kings 16:29-33; 1 Kings 22:37-38
+bk: 1 Kings; 2 Chronicles
+e: elijah
+@ ahaziah-israel | kings | Ahaziah of Israel | Israel | Reign | -853 | -852 | span | about | 4 | Ahaziah
+t: He sent to ask Baal-zebub about his illness, and Elijah told him that he would die.
+b: Scripture gives two years, counting parts of years.
+r: 1 Kings 22:51-53; 2 Kings 1:2-4
+bk: 1 Kings; 2 Kings
+@ joram-israel | kings | Joram (Jehoram) of Israel | Israel | Reign | -852 | -841 | span | about | 2 |
+t: Ahab's son. He was king in many of Elisha's miracles, and Jehu killed him.
+b: Scripture gives twelve years.
+r: 2 Kings 3:1-3; 2 Kings 9:24
+bk: 2 Kings
+@ jehu | kings | Jehu | Israel | Reign | -841 | -814 | span | about | 1 | Jehu
+t: God used him to judge the house of Ahab and destroy Baal worship, but he kept the golden calves.
+b: Scripture gives twenty-eight years. Assyria's Black Obelisk shows his tribute, about 841 BC.
+r: 2 Kings 9:6-8; 2 Kings 10:28-31; 2 Kings 10:36
+bk: 2 Kings
+@ jehoahaz-israel | kings | Jehoahaz of Israel | Israel | Reign | -814 | -798 | span | about | 3 |
+t: He did evil, and Syria oppressed Israel. He besought the LORD, and the LORD heard him.
+b: Scripture gives seventeen years.
+r: 2 Kings 13:1-5
+bk: 2 Kings
+@ jehoash-israel | kings | Jehoash of Israel | Israel | Reign | -798 | -782 | span | about | 3 |
+t: He wept over Elisha, and defeated Syria three times as Elisha had said.
+b: Scripture gives sixteen years.
+r: 2 Kings 13:10-11; 2 Kings 13:14; 2 Kings 13:25
+bk: 2 Kings
+@ jeroboam2 | kings | Jeroboam II | Israel | Reign | -793 | -753 | span | about | 1 |
+t: Israel was strong and rich in his days, but far from God. Jonah, Amos and Hosea spoke then.
+b: Scripture gives forty-one years. The first years seem to be shared with his father.
+r: 2 Kings 14:23-27; Amos 7:10-11
+bk: 2 Kings; Amos; Hosea
+e: jonah
+@ zachariah-king | kings | Zachariah, king of Israel | Israel | Reign | -753 | -752 | span | about | 4 |
+t: The last king of Jehu's house, in the fourth generation, as God had said.
+b: Scripture gives six months.
+r: 2 Kings 15:8-12
+bk: 2 Kings
+@ shallum | kings | Shallum | Israel | Reign | -752 | -752 | once | about | 4 |
+t: He killed Zachariah and was killed by Menahem.
+b: Scripture gives a full month.
+r: 2 Kings 15:13-14
+bk: 2 Kings
+@ menahem | kings | Menahem | Israel | Reign | -752 | -742 | span | about | 3 |
+t: He paid a thousand talents of silver to Pul, king of Assyria.
+b: Scripture gives ten years.
+r: 2 Kings 15:17-20
+bk: 2 Kings
+@ pekahiah | kings | Pekahiah | Israel | Reign | -742 | -740 | span | about | 4 |
+t: Menahem's son. Pekah, his captain, killed him.
+b: Scripture gives two years.
+r: 2 Kings 15:23-25
+bk: 2 Kings
+@ pekah | kings | Pekah | Israel | Reign | -752 | -732 | span | disputed | 2 |
+t: He joined with Syria against Ahaz. Assyria took much of Israel in his days.
+b: Scripture gives twenty years. Many understand that he first ruled a part of Israel against Menahem and Pekahiah, and all of it from about 740 BC.
+r: 2 Kings 15:27-30; Isaiah 7:1
+bk: 2 Kings; Isaiah
+@ hoshea | kings | Hoshea | Israel | Reign | -732 | -722 | span | about | 1 | Hoshea
+t: Israel's last king. Assyria took Samaria and carried Israel away.
+b: Scripture gives nine years.
+r: 2 Kings 17:1-6
+bk: 2 Kings
+e: samaria
+@ shishak | kings | Shishak | Egypt | Reign | -943 | -922 | span | about | 3 |
+t: Jeroboam fled to him. Later he took the treasures of the Temple in Rehoboam's fifth year.
+b: Usually identified with Sheshonq I. Egyptian dates for him differ by a few years.
+r: 1 Kings 11:40; 1 Kings 14:25-26
+bk: 1 Kings; 2 Chronicles
+@ necho | kings | Pharaoh-nechoh | Egypt | Reign | -610 | -595 | span | about | 3 |
+t: Josiah died fighting him. He set Jehoiakim on Judah's throne, and Babylon defeated him at Carchemish.
+b: The years are from Egyptian and Babylonian records.
+r: 2 Kings 23:29; 2 Kings 23:34; Jeremiah 46:2
+bk: 2 Kings; Jeremiah
+@ hophra | kings | Pharaoh-hophra | Egypt | Reign | -589 | -570 | span | about | 4 |
+t: Zedekiah hoped for Egypt's help. God said that Hophra would be given into the hand of his enemies.
+b: The years are from Egyptian records, where he is called Wahibre.
+r: Jeremiah 44:30; Jeremiah 37:5-7
+bk: Jeremiah; Ezekiel
+@ pul | kings | Pul (Tiglath-pileser) | Assyria | Reign | -745 | -727 | span | exact | 2 |
+t: Menahem paid him, and Ahaz asked him for help. He carried away the north and east of Israel.
+b: The years are from the Assyrian lists of yearly officers.
+r: 2 Kings 15:19; 2 Kings 15:29; 2 Kings 16:7-9; 1 Chronicles 5:26
+bk: 2 Kings; 1 Chronicles
+@ shalmaneser | kings | Shalmaneser | Assyria | Reign | -727 | -722 | span | exact | 2 | Shalmaneser
+t: He came against Hoshea and besieged Samaria for three years.
+b: Shalmaneser V. The years are from Assyrian and Babylonian records.
+r: 2 Kings 17:3-6; 2 Kings 18:9-10
+bk: 2 Kings
+e: samaria
+@ sargon | kings | Sargon | Assyria | Reign | -722 | -705 | span | exact | 2 | Sargon
+t: Isaiah names him when his captain took Ashdod.
+b: Sargon II. The years are from Assyrian records.
+r: Isaiah 20:1
+bk: Isaiah
+e: samaria
+@ sennacherib | kings | Sennacherib | Assyria | Reign | -705 | -681 | span | exact | 1 | Sennacherib
+t: He took the fenced cities of Judah, but the angel of the LORD destroyed his army before Jerusalem.
+b: The years are from Assyrian and Babylonian records.
+r: 2 Kings 18:13; 2 Kings 19:35-37
+bk: 2 Kings; 2 Chronicles; Isaiah
+e: hezekiah
+@ esarhaddon | kings | Esar-haddon | Assyria | Reign | -681 | -669 | span | exact | 3 |
+t: Sennacherib's son, who reigned after his brothers killed their father.
+b: The years are from Assyrian and Babylonian records.
+r: 2 Kings 19:37; Ezra 4:2
+bk: 2 Kings; Ezra
+@ nebuchadnezzar | kings | Nebuchadnezzar | Babylon | Reign | -605 | -562 | span | exact | 1 | Nebuchadnezzar
+t: He took Jerusalem and burned the Temple. God humbled him, and he praised the King of heaven.
+b: The years are from Babylonian records.
+r: Jeremiah 25:9; 2 Kings 25:8-9; Daniel 4:34-37
+bk: 2 Kings; Jeremiah; Ezekiel; Daniel
+e: daniel_taken; temple1_falls
+@ evil-merodach | kings | Evil-merodach | Babylon | Reign | -562 | -560 | span | exact | 4 |
+t: He lifted up the head of Jehoiachin out of prison.
+b: The years are from Babylonian records.
+r: 2 Kings 25:27-30; Jeremiah 52:31-34
+bk: 2 Kings; Jeremiah
+@ belshazzar | kings | Belshazzar | Babylon | Ruled for his father | -553 | -539 | span | about | 1 | Belshazzar
+t: He drank from the Temple vessels, and God's hand wrote on the wall. That night he was slain.
+b: Babylonian records call him the son of king Nabonidus, who left the rule in his hand from about 553 BC. Babylon fell in 539 BC.
+r: Daniel 5:1-6; Daniel 5:25-30; Daniel 7:1
+bk: Daniel
+e: babylon_falls
+@ darius-mede | kings | Darius the Mede | Babylon | Ruled in Babylon | -539 | -537 | span | disputed | 3 |
+t: He took the kingdom when he was about 62 years old. Daniel was cast to the lions in his time.
+b: He ruled when Babylon fell. Records outside the Bible do not name him, and writers differ on who he was. The last year here is an estimate.
+r: Daniel 5:31; Daniel 6:16; Daniel 6:25-28; Daniel 9:1
+bk: Daniel
+e: babylon_falls
+@ cyrus | kings | Cyrus | Persia | Reign | -559 | -530 | span | about | 1 | Cyrus
+t: Isaiah named him long before. He let the Jews go home and build the Temple.
+b: He ruled Persia from about 559 BC and Babylon from 539 BC. Ezra counts his first year over Babylon.
+r: Isaiah 44:28; Ezra 1:1-3; Daniel 10:1
+bk: Ezra; Isaiah; Daniel
+e: babylon_falls; cyrus_decree
+@ darius1 | kings | Darius I | Persia | Reign | -522 | -486 | span | exact | 1 | Darius I
+t: He found the decree of Cyrus and ordered that the Temple work should go on.
+b: The years are from Persian and Babylonian records.
+r: Ezra 6:1-3; Ezra 6:12-15; Haggai 1:1
+bk: Ezra; Haggai; Zechariah
+e: temple2
+@ ahasuerus | kings | Ahasuerus | Persia | Reign | -486 | -465 | span | exact | 1 | Ahasuerus
+t: The king who made Esther queen.
+b: Usually identified with Xerxes I. The years are from Persian and Babylonian records.
+r: Esther 1:1-3; Esther 2:16-17
+bk: Esther
+e: esther
+@ artaxerxes | kings | Artaxerxes | Persia | Reign | -465 | -424 | span | exact | 1 | Artaxerxes
+t: He sent Ezra to Jerusalem and let Nehemiah build the wall.
+b: Artaxerxes I. The years are from Persian and Babylonian records.
+r: Ezra 7:11-13; Nehemiah 2:1-8
+bk: Ezra; Nehemiah
+e: decree
+@ herod | kings | Herod the Great | Judaea | Reign | -37 | -4 | span | about | 1 | Herod the Great
+t: King when Jesus was born. He killed the children of Bethlehem.
+b: Josephus gives the length of his rule. Most place his death in 4 BC, and some in 1 BC.
+r: Matthew 2:1-3; Matthew 2:16; Luke 1:5
+bk: Matthew; Luke
+e: herod_temple; birth
+@ augustus | kings | Caesar Augustus | Rome | Reign | -27 | 14 | span | exact | 1 | Augustus
+t: His decree brought Joseph and Mary to Bethlehem.
+b: The years are from Roman history.
+r: Luke 2:1-5
+bk: Luke
+e: birth
+@ tiberius | kings | Tiberius Caesar | Rome | Reign | 14 | 37 | span | exact | 1 |
+t: Caesar during the ministry, death and resurrection of Jesus.
+b: The years are from Roman history. Luke counts his fifteenth year for the beginning of John's ministry.
+r: Luke 3:1-2
+bk: Luke
+e: baptism; cross
+@ antipas | kings | Herod Antipas | Galilee | Ruled | -4 | 39 | span | about | 2 | Herod Antipas
+t: The tetrarch who killed John the Baptist and mocked Jesus.
+b: The years are from Josephus.
+r: Luke 3:1; Mark 6:17-18; Luke 23:7-11
+bk: Matthew; Mark; Luke
+e: cross
+@ pilate | kings | Pontius Pilate | Judaea | Roman governor | 26 | 36 | span | about | 1 | Pontius Pilate
+t: He found no fault in Jesus, but gave Him up to be crucified.
+b: The years are from Josephus and Roman records.
+r: Luke 3:1; John 18:38; John 19:15-16
+bk: Matthew; Mark; Luke; John
+e: cross
+@ agrippa1 | kings | Herod Agrippa I | Judaea | Ruled | 37 | 44 | span | about | 1 | Herod Agrippa I
+t: He killed James and put Peter in prison. The angel of the Lord smote him because he did not give God the glory.
+b: He ruled a part from AD 37 and all Judaea from AD 41. Josephus also tells of his death.
+r: Acts 12:1-3; Acts 12:21-23
+bk: Acts
+e: james
+@ claudius | kings | Claudius Caesar | Rome | Reign | 41 | 54 | span | exact | 2 |
+t: The great dearth came in his days, and he commanded all Jews to leave Rome.
+b: The years are from Roman history.
+r: Acts 11:28; Acts 18:2
+bk: Acts
+@ agrippa2 | kings | Herod Agrippa II | North-east of Galilee | Ruled | 50 | 100 | span | about | 3 | Agrippa II
+t: Paul spoke before him, and he said, "Almost thou persuadest me to be a Christian."
+b: The years are from Josephus and coins. The year of his death is disputed.
+r: Acts 25:13; Acts 26:27-28
+bk: Acts
+@ nero | kings | Nero | Rome | Reign | 54 | 68 | span | exact | 1 | Nero
+t: Paul appealed to Caesar in his time. He persecuted Christians after the fire of Rome.
+b: The years are from Roman history. The Bible says "Caesar" and does not give his name in the text.
+r: Acts 25:11-12; Philippians 4:22; 2 Timothy 4:16-17
+bk: Acts; Philippians; 2 Timothy
+e: nero

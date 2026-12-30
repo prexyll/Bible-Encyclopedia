@@ -106,6 +106,11 @@ Our Bible|Atong Biblia
 World|Kalibotan
 Nations|Mga nasod
 Unseen world|Dili makita nga kalibotan
+Prophets|Mga propeta
+Events|Mga panghitabo
+Bible Books|Mga basahon sa Biblia
+Rows|Mga laray
+Show|Ipakita
 The Fall and the first promise|Ang Pagkahulog sa sala ug ang unang saad
 Great Pyramid built in Egypt|Gitukod ang Dakong Piramide sa Ehipto
 The Flood|Ang Lunop

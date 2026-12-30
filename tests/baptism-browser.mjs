@@ -43,12 +43,14 @@ const lines = page => page.evaluate(() => {
   return [...copy.querySelectorAll('h1,h2,h3,p,li,blockquote,.quote,a.chip,a.btn')].map(x => x.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
 });
 
+// v257 (owner request 2026-12-29): the link to the page above says "Go to", because Back is in the header. Only these words differ.
+const worded = text => { assert.match(text, /^Back to (New Believers|Lessons)$/m); return text.replace(/^Back to (New Believers|Lessons)$/gm, 'Go to $1'); };
 try {
   const { context, page } = await open();
   await visit(page, fileURL(before) + STEP);
-  const old = await lines(page), oldDrawings = await page.locator('#view .fot-visual').count();
+  const old = worded((await lines(page)).join('\n')).split('\n'), oldDrawings = await page.locator('#view .fot-visual').count();
   await visit(page, fileURL(before) + '#/study/lesson/26');
-  const oldLesson = await lessonText(page);
+  const oldLesson = worded(await lessonText(page));
 
   await visit(page, fileURL(root) + STEP);
   const now = await lines(page);

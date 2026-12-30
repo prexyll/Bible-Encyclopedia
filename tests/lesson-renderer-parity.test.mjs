@@ -67,7 +67,7 @@ test('owner-authorized renderer extraction preserves every lesson and Gospel pan
     .replace(/<h2>Related study<\/h2><div class="row">[\s\S]*?<\/div>/, '')
     .replace(/<a class="btn" href="#\/study\/lesson\/103">[^<]*<\/a>/, '')
     .replace(/<nav class="seg wrap" aria-label="Study">[\s\S]*?<\/nav>/, '')
-    .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">Back to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>');
+    .replace(/<p class="crumbs lesson-back"><a class="btn" href="([^"]+)">(?:Back|Go) to ([^<]+)<\/a><\/p>/, '<p class="crumbs"><a href="$1">← $2</a></p>'); // v257: "Go to" when the page was opened directly
   // v233: the terms with a written glossary entry have new pages; tests/test_fot_encyclopedia.py pins their text.
   const written=new Set(JSON.parse(read('data/encyclopedia-index.js').match(/const ENCYCLOPEDIA=(.*);/)[1]).entries.term.map(e=>e.slug));
   assert.deepEqual(current.termIds.filter(id=>!written.has(id)),[]);

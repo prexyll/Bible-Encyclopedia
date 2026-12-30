@@ -83,6 +83,7 @@ FOTChildren.add("ui.tl", {
   "noLesson": "Walang aralin na tumutugma.",
   "reset": "Ipakita ang lahat ng aralin",
   "back": "Bumalik",
+  "before": "Nauna",
   "next": "Susunod",
   "group": "Pangkat",
   "everyone": "Lahat",

@@ -34,6 +34,8 @@ parts['lessons: levels, pages, search, filters and coming back'] = async () => {
   for (const [age, count] of [['LE', 105], ['BA', 105], ['RT', 125]]) {
     await p.at(`${HOME}/${age}`); const seen = [], titles = () => p.$$eval('.mh-lesson a', l => l.map(a => [a.hash.split('/').at(-1), a.textContent]));
     assert.equal(await p.locator('.mh-lesson').count(), 12, 'twelve on a page');
+    // Regression (v256): the list's own page button also said "Back", beside the Back of the header.
+    assert.match(await p.locator('.mh-pages button').first().innerText(), /Previous/); assert.equal(await p.locator('#view button, #view a').filter({hasText: /^\s*(Back|Return)\s*$/}).filter({visible: true}).count(), 0, 'one Back, in the header');
     for (const level of await p.$$eval('[data-level]', l => l.map(b => b.dataset.level).filter(x => x !== 'all'))) {
       await p.click(`[data-level="${level}"]`);
       for (;;) { const now = await titles(); assert.ok(now.every(([id]) => id[0] === level)); now.forEach(([id, t]) => { seen.push(id); assert.equal(parseInt(t), seen.filter(x => x[0] === level).length, `${id} keeps its number`); }); const next = p.locator('.mh-pages button:last-child:not(:disabled)'); if (!await next.count()) break; await next.click(); }

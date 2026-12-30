@@ -1,6 +1,7 @@
 import {beforeV233} from './approved-v233.mjs';
 import {beforeV234} from './approved-v234.mjs';
 import {beforeV240} from './approved-v240.mjs';
+import {beforeV257} from './approved-v257.mjs';
 import {beforeV241} from './approved-v241.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import test from 'node:test';
@@ -111,7 +112,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,read(file).replaceAll('\r\n','\n'))))));
+    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,read(file).replaceAll('\r\n','\n')))))));
     // v177 replaced the old operator-workspace rules (the last block of the file) with css/fot-control.css.
     // Everything before that block must still equal the approved typography.
     if(file==='css/presentation.css'){
@@ -137,7 +138,8 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // v222 (waiting for owner approval): the prayer lesson adds data/topic-lessons.js; tests/test_fot_prayer.py pins its source.
   // v233 (waiting for owner approval): the glossary and profiles add generated data files; tests/test_fot_encyclopedia.py pins them.
   // v234 (waiting for owner approval): the Print Studio tracts; tests/test_fot_print.py pins them.
-  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/encyclopedia-index.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/encyclopedia-terms.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/jesus-lessons.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/print-tracts.js','data/related-studies.js','data/survey.js','data/teaching-library.js','data/topic-lessons.js','data/visuals.js'];
+  // v257 (waiting for owner approval): the prophets and kings of the Timeline; tests/timeline-people.test.mjs pins them.
+  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/encyclopedia-index.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/encyclopedia-terms.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/jesus-lessons.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/print-tracts.js','data/related-studies.js','data/survey.js','data/teaching-library.js','data/timeline-people.ceb.js','data/timeline-people.js','data/timeline-people.tl.js','data/topic-lessons.ceb.js','data/topic-lessons.js','data/topic-lessons.tl.js','data/visuals.js'];
   // v204 (owner approval 2026-12-24): events 305-320 are appended. Everything before them must be exactly the approved file.
   const harmony=read('data/gospel-harmony.js').replaceAll('\r\n','\n'),block=/\n\/\/ Added by the chronology review[\s\S]*?(?=\n\];)/;
   assert.match(harmony,block);

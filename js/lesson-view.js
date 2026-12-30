@@ -7,6 +7,8 @@ const LessonView = (() => {
       return layout === 'parallel' ? `<section class="gospel-passage"><h3>${link}</h3>${holder}</section>` : `<div class="quote">${link}${holder}</div>`;
     }).join('');
   }
+  // References written in English inside a translated text are shown with the book names of that language.
+  const local = html => LANG === 'en' ? html : html.replace(/(<a class="ref" data-ref="([\d.]+)"[^>]*>)[^<]*/g, (_, tag, r) => tag + esc(refName(refFromData(r), LANG === 'tl' ? 'ADB' : 'BUGNA')));
   function table(rows = []) {
     return rows.length ? `<div class="tblw"><table class="ltbl"><thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
   }
@@ -15,7 +17,9 @@ const LessonView = (() => {
     const label = (number == null ? '' : number + '. ') + esc(title);
     return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? `<p>${linkify(text)}</p>` : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
   }
-  const crumb = (href, label) => `<p class="crumbs lesson-back"><a class="btn" href="${esc(href)}">Back to ${esc(label)}</a></p>`;
+  // There is one Back, in the header. The page above is offered here only when Back would not open it.
+  const cameFrom = href => typeof VISITED !== 'undefined' && VISITED.at(-2) === href;
+  const crumb = (href, label) => cameFrom(href) ? '' : `<p class="crumbs lesson-back"><a class="btn" href="${esc(href)}">Go to ${esc(label)}</a></p>`;
   const heading = (number, title, meta) => `<h1>${number}. ${esc(title)}</h1><p class="meta">${esc(meta)}</p>`;
   function navigation(previous, next) {
     const link = x => `<a class="btn" href="${esc(x.href)}">${esc(x.label)}</a>`;
@@ -32,5 +36,5 @@ const LessonView = (() => {
     el.innerHTML = `<div class="page">${prefix}${html}</div>`;
     fillVerses(el);
   }
-  return Object.freeze({passages, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
+  return Object.freeze({passages, local, point, table, crumb, heading, navigation, linkRow, linkPanel, mount});
 })();

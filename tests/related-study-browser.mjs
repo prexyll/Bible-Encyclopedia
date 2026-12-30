@@ -62,16 +62,13 @@ for (const [name, viewport] of Object.entries(sizes)) {
     if (shots) { await page.evaluate(() => document.querySelector('#view').scrollTo(0, 0)); await page.screenshot({ path: `${shots}/study-${name}-${theme}.png` }); }
   }
   await page.evaluate(() => { document.documentElement.dataset.theme = 'olive'; });
-  // Back to The First Sign at Cana, from the top and from the end of the study.
-  const back = page.getByRole('link', { name: 'Back to The First Sign at Cana', exact: true });
-  assert.equal(await back.count(), 2, name + ': two Back buttons');
-  for (const which of [0, 1]) {
-    await back.nth(which).click();
-    await onLesson(page);
-    await link.click();
-    await onStudy(page);
-  }
-  console.log(`${name}: link and both Back buttons work, ${counts.shown} KJV verses, five themes`);
+  // Back to The First Sign at Cana with the app's one Back button (v257: the page repeats it no more).
+  assert.equal(await page.locator('#view .lesson-back').count(), 0, name + ': a second Back button');
+  await page.locator('#back').click();
+  await onLesson(page);
+  await link.click();
+  await onStudy(page);
+  console.log(`${name}: link and Back work, ${counts.shown} KJV verses, five themes`);
 
   // Teaching: open on the study; from lesson 8 the link leads to the study and Return comes back.
   if (await page.locator('#teach-enter').isVisible()) {

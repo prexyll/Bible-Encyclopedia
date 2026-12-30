@@ -83,6 +83,7 @@ FOTChildren.add("ui.ceb", {
   "noLesson": "Walay leksiyon nga mohaom.",
   "reset": "Ipakita ang tanang leksiyon",
   "back": "Balik",
+  "before": "Miagi",
   "next": "Sunod",
   "group": "Grupo",
   "everyone": "Tanan",

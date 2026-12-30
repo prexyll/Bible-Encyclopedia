@@ -147,6 +147,11 @@ def validate(db, baseline=False):
     if version >= 50:
         from fot_static_art import validate as validate_static_art
         validate_static_art(db)
+    if version >= 54:
+        from fot_timeline_people import validate as validate_timeline_people
+        validate_timeline_people(db)
+        from fot_translations import validate as validate_translations
+        validate_translations(db)
     if version >= 35:
         validate_writers(db)
     audit.require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Master integrity failed")
@@ -371,7 +376,8 @@ def render_asset(db,path,treasury_data=None):
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 39,
              "data/history.js": 40, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
-             "data/related-studies.js": 33, "data/topic-lessons.js": 38,
+             "data/related-studies.js": 33, "data/topic-lessons.js": 54, "data/timeline-people.js": 54,
+             "data/topic-lessons.tl.js": 54, "data/topic-lessons.ceb.js": 54, "data/timeline-people.tl.js": 54, "data/timeline-people.ceb.js": 54,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
              "data/survey.js": 35, "data/visuals.js": 40, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
@@ -513,6 +519,15 @@ def export(master,dest,root,allow_older=False):
                     (stage/asset_path).parent.mkdir(parents=True,exist_ok=True)
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 54:
+                from fot_timeline_people import render as render_timeline_people, ASSET as people_asset
+                raw = render_timeline_people(db)
+                (stage/people_asset).write_bytes(raw)
+                manifest["assets"].append({"path":people_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+                from fot_translations import render as render_translations
+                for asset_path, raw in render_translations(db).items():
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")
         if version >= 50:
             from fot_static_art import copy_art
@@ -644,6 +659,11 @@ def verify_master_generated(database, generated):
         if version >= 49:
             from fot_children import render as render_children
             expected.update(render_children(db))
+        if version >= 54:
+            from fot_timeline_people import render as render_timeline_people, ASSET as people_asset
+            expected[people_asset] = render_timeline_people(db)
+            from fot_translations import render as render_translations
+            expected.update(render_translations(db))
         assets = [{"path":path,"sha256":audit.digest(raw),"bytes":len(raw)} for path,raw in expected.items()]
         roots = ['data', 'ministry/data', 'ministry/art/data']
         actual = sorted(p.relative_to(generated).as_posix() for folder in roots for p in (generated/folder).rglob('*') if p.is_file())

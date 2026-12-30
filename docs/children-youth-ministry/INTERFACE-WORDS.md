@@ -85,6 +85,7 @@ The files are `ministry/ui.en.js`, `ui.tl.js` and `ui.ceb.js`. `{n}`, `{of}` and
 | noLesson | No lesson fits. | Walang aralin na tumutugma. | Walay leksiyon nga mohaom. |
 | reset | Show all lessons | Ipakita ang lahat ng aralin | Ipakita ang tanang leksiyon |
 | back | Back | Bumalik | Balik |
+| before | Previous (the page before, in the list of lessons) | Nauna | Miagi |
 | next | Next | Susunod | Sunod |
 | group | Group | Pangkat | Grupo |
 | everyone | Everyone | Lahat | Tanan |

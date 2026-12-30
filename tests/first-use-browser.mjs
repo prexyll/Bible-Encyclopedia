@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL, serve} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
-const FIRST = ['arcs', 'bible', 'jewish', 'church'];
+const FIRST = ['ev', 'bk', 'people', 'kings', 'arcs', 'bible', 'jewish', 'church'];
 // `saved` is what the app had stored on this device before it was opened.
 const open = async ({saved, viewport = {width: 1366, height: 800}} = {}) => {
   const context = await browser.newContext({viewport, reducedMotion: 'reduce', offline: true});
@@ -28,7 +28,7 @@ try {
     }
     await page.locator('.hhero .hbtn[href="#/time"]').click();
     await timeline(page);
-    assert.deepEqual(await shown(page), FIRST, 'four rows to begin with');
+    assert.deepEqual(await shown(page), FIRST, 'the four switches and four more rows to begin with');
     // Opening the app again shows the front page, with the way back to the Timeline.
     await page.goto('about:blank');
     await page.goto(app);
@@ -94,7 +94,7 @@ try {
     await context.close();
     await server.close();
   }
-  console.log('PASS: new readers start on the front page, four starting rows, saved choices stay, the legend opens, Reset restores every default.');
+  console.log('PASS: new readers start on the front page, six starting rows, saved choices stay, the legend opens, Reset restores every default.');
 } finally {
   await browser.close();
 }
