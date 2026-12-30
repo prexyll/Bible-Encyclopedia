@@ -13,7 +13,7 @@ Phase 1 (figures in SPEED.md):
   The complete run is repeated before release.
 
 Bible Drawings, first part done:
-- The 14 approved samples are in the app (`js/drawing-art.js`); the 17 tables are real tables on pages, with the same look on slides.
+- The 14 approved samples are in the app (`js/drawing-art.js`); the 15 tables are real tables on pages, with the same look on slides.
 - Gallery with readable thumbnails, drawn only near the screen. On an upright phone the words stand under the picture. Full screen with zoom.
 - The approved word corrections (29 drawings, schema v57). Test: `tests/drawings-browser.mjs`.
 - Still to do: new artwork for 59, 60, 65, 73, 74 and 76 (their words are corrected, their pictures are not), then orders 2 and 3.
