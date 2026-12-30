@@ -528,7 +528,7 @@ def export(master,dest,root,allow_older=False):
                 copy_art(art_db, root, stage)
         # Copy only the tracked browser shell/verification scripts, never the DB,
         # audit assets, private sources, node_modules or untracked user files.
-        for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","ministry/view.js","ministry/home.js","ministry/icons.js","ministry/games.js","ministry/games-more.js","ministry/scenes.js","ministry/stage.js","ministry/classroom.js","ministry/ministry.css","ministry/ui.en.js","ministry/ui.tl.js","ministry/ui.ceb.js","ministry/art","ministry/pack.js","ministry/pack.json","tests","PLAN.md").decode("utf-8").split("\0"):
+        for path in audit.git(root,"ls-files","-z","--","index.html","fot-live.html","hymnal-review.html","media-review.html","protected-hymnal-setup.html","sw.js","manifest.webmanifest","icon.svg",".nojekyll","css","js","ministry/view.js","ministry/home.js","ministry/icons.js","ministry/games.js","ministry/games-more.js","ministry/scenes.js","ministry/stage.js","ministry/classroom.js","ministry/ministry.css","ministry/ui.en.js","ministry/ui.tl.js","ministry/ui.ceb.js","ministry/guide.en.js","ministry/guide.tl.js","ministry/guide.ceb.js","ministry/art","ministry/pack.js","ministry/pack.json","tests","PLAN.md").decode("utf-8").split("\0"):
             if not path:
                 continue
             src,out = root/path,stage/path

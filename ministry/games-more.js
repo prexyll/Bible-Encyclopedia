@@ -220,5 +220,5 @@ var FOTMore = globalThis.FOTMore || (() => {
     };
   }
 
-  return { WORDS, GROUPS, available, build, wordsearch, crossword, code };
+  return { WORDS, GROUPS, available, build, wordsearch, crossword, code, letters };
 })();

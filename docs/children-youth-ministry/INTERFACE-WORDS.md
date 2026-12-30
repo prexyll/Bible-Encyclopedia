@@ -56,11 +56,6 @@ The files are `ministry/ui.en.js`, `ui.tl.js` and `ui.ceb.js`. `{n}`, `{of}` and
 | game.treasure | A search with verses as clues. | Paghahanap na mga talata ang palatandaan. | Pagpangita nga mga bersikulo ang timaan. |
 | game.peer | Teach it to one another. | Ituro ito sa isa’t isa. | Itudlo kini sa usag usa. |
 | game.discussion | Questions to talk about together. | Mga tanong na pag-uusapan nang sama-sama. | Mga pangutana nga hisgotan og dungan. |
-| how.challenge | The teams answer in turn. Each team gets the same number of questions. | Halinhinan ang mga koponan sa pagsagot. Pare-pareho ang bilang ng tanong. | Magpulipuli ang mga team sa pagtubag. Parehas ang gidaghanon sa pangutana. |
-| how.quizshow | Choose a topic and its points. Harder questions give more points. | Pumili ng paksa at puntos. Mas maraming puntos ang mas mahirap na tanong. | Pili og hilisgotan ug puntos. Mas daghang puntos ang mas lisod nga pangutana. |
-| how.progressive | Each right answer takes you one camp higher. The questions get harder on the way up. | Bawat tamang sagot ay isang kampo pataas. Humihirap ang mga tanong habang umaakyat. | Matag hustong tubag usa ka kampo pataas. Molisod ang mga pangutana samtang mosaka. |
-| how.escape | A right answer opens the lock. After a wrong answer you may try again. | Bubuksan ng tamang sagot ang kandado. Kung mali, maaaring subukan muli. | Ang hustong tubag moabli sa kandado. Kon sayop, mahimong mosulay pag-usab. |
-| how.drill | Hold the Bibles up. When the reference is shown, find it. The first team to find it gets the point. | Itaas ang mga Biblia. Kapag ipinakita ang sanggunian, hanapin ito. Ang unang koponang makahanap ang may puntos. | Ipataas ang mga Biblia. Kon ipakita ang reperensiya, pangitaa kini. Ang unang team nga makakita ang makapuntos. |
 | who.1 | One or a group | Isa o isang grupo | Usa o usa ka grupo |
 | who.2 | Teams | Mga koponan | Mga team |
 | who.3 | Teacher leads | Guro ang namumuno | Magtutudlo ang manguna |
@@ -198,3 +193,6 @@ The files are `ministry/ui.en.js`, `ui.tl.js` and `ui.ceb.js`. `{n}`, `{of}` and
 | gs.wordsLeft | Words found: {n} of {of} | Mga salitang nahanap: {n} sa {of} | Mga pulong nga nakit-an: {n} sa {of} |
 | gs.clues | Clues | Mga palatandaan | Mga timaan |
 | gs.called | Listen for: | Pakinggan: | Paminawa: |
+| chooseLesson | Choose a lesson | Pumili ng aralin | Pagpili og leksiyon |
+
+The instructions of the 46 activities and of the printed sheets are in [GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md).

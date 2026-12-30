@@ -134,7 +134,7 @@ var FOTHome = globalThis.FOTHome || (() => {
         if (d.cat !== undefined) { s.cat = d.cat; draw(); } else if (d.who) { s.who = d.who; draw(); }
         else if (d.game) {
           const kind = d.game;
-          FOTStage.open({ kind, title: names[kind], how: ui.how[kind] || ui.game[kind], age, progress, ui, data: { ...data, only, w: w2 } });
+          FOTStage.open({ kind, title: names[kind], guide: data.guide, age, progress, ui, data: { ...data, only, w: w2, close: ui.back } });
           // A new best score is shown on its card when the game closes.
           addEventListener('fot-game-closed', () => { if (there()) { draw(); $(`[data-game="${kind}"]`, el)?.focus({ preventScroll: true }); } }, { once: true });
         }

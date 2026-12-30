@@ -53,12 +53,6 @@ FOTChildren.add("ui.ceb", {
     "treasure": "Pagpangita nga mga bersikulo ang timaan.",
     "peer": "Itudlo kini sa usag usa.",
     "discussion": "Mga pangutana nga hisgotan og dungan." },
-  "how": {
-    "challenge": "Magpulipuli ang mga team sa pagtubag. Parehas ang gidaghanon sa pangutana.",
-    "quizshow": "Pili og hilisgotan ug puntos. Mas daghang puntos ang mas lisod nga pangutana.",
-    "progressive": "Matag hustong tubag usa ka kampo pataas. Molisod ang mga pangutana samtang mosaka.",
-    "escape": "Ang hustong tubag moabli sa kandado. Kon sayop, mahimong mosulay pag-usab.",
-    "drill": "Ipataas ang mga Biblia. Kon ipakita ang reperensiya, pangitaa kini. Ang unang team nga makakita ang makapuntos." },
   "who": {
     "1": "Usa o usa ka grupo",
     "2": "Mga team",
@@ -155,7 +149,7 @@ FOTChildren.add("ui.ceb", {
     "startAgain": "Sugdi pag-usab",
     "settings": "Mga setting",
     "leave": "Biyai",
-    "keys": "{a}–{d} o {1}–{9} pili · {T} {F} tinuod, sayop · {→} sunod · {P} hunong · {R} usba · {Shift}+{F} tibuok screen · {M} tingog",
+    "keys": "{a}–{d} o {1}–{9} pili · {T} {F} tinuod, sayop · {→} sunod · {P} hunong · {R} usba · {Shift}+{F} tibuok screen · {M} tingog · {H} unsaon pagdula",
     "sureLeave": "Biyaan kini nga dula?",
     "sureAgain": "Sugdan pag-usab?",
     "notKept": "Dili matipigan ang puntos niining dulaa.",

@@ -47,6 +47,14 @@ part of it that names one of these bugs fails on v254.
 | 23 | Two lessons ask some questions with the same words ("Where was Jesus born?"): one round could ask it twice. In True or False two questions could also make the same sentence. All 4,404 questions stay | `ministry-content-browser`, `children-games-browser` |
 | 24 | About one verse card in four hundred was 2 to 4 pixels too high on a phone: smaller letters broke a line at another place | `ministry-games-browser`: every memory verse |
 
+## Reported by the owner after v255, corrected in v256
+| # | Bug | Test |
+| --- | --- | --- |
+| 25 | **Bingo cards, Crossword, Teaching cards** printed the same content for every lesson: they were made from one list of 20 words, and from all acting, drawing and gospel cards of the ministry. Now each is made from the chosen lesson: its quiz, its memory verse and its own sentences | `ministry-lesson-sheets-browser`: 335 lessons in three languages, one after another, compared with their source |
+| 26 | **Class record** did not name a lesson | same |
+| 27 | Teacher resources asked for no lesson. Now age group and lesson are chosen there; the lesson opened last is chosen already | same |
+| 28 | Printed crossword: the answers had no lesson heading | same |
+
 ## Seen, and not a bug
 Four quiz explanations give a reason without a Bible reference: BA-F01 question 3, BA-F10 question 3, LE-F04 question 1, RT-F13 question 5. They are
 left for the review of the lessons.

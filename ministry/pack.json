@@ -1,20 +1,21 @@
 {"version":257,
 "files":{
 "app":[
-  ["ministry/ministry.css?v=257",53066,"b4dd5de86e52aeee",12195],
-  ["ministry/view.js?v=257",30955,"f2abc7f16be21b6c",10496],
+  ["ministry/ministry.css?v=257",53594,"51e9803efb00e184",12313],
+  ["ministry/view.js?v=257",33573,"bf639cdc14a0230c",11151],
   ["ministry/pack.js?v=257",10499,"74a1baba013ff4a2",3969],
-  ["ministry/home.js?v=257",18997,"91096863727074b4",6731],
+  ["ministry/home.js?v=257",18996,"0a600413ee410816",6732],
   ["ministry/icons.js?v=257",5510,"d0cc7fd3c9c71a16",2466],
   ["ministry/games.js?v=257",19538,"4d7d0e6132e13e64",7293],
-  ["ministry/games-more.js?v=257",24448,"8461f738c48898bd",8683],
+  ["ministry/games-more.js?v=257",24457,"b5cea55b08227a9c",8686],
   ["ministry/scenes.js?v=257",40684,"a7b73905b4a6b929",12805],
-  ["ministry/stage.js?v=257",27768,"b8a1292c0f7483be",10041],
-  ["ministry/classroom.js?v=257",29828,"db31cec6b2e04073",10269],
+  ["ministry/stage.js?v=257",30013,"c0abd1f55e780402",10765],
+  ["ministry/classroom.js?v=257",45129,"0a1c92e9d6f39b0f",16425],
   ["ministry/data/course.js?v=257",48689,"943e8c2d95451930",10714]
 ],
 "en":[
-  ["ministry/ui.en.js?v=257",7931,"76b71352b6fac026",3060],
+  ["ministry/ui.en.js?v=257",7450,"393aaa25e31b843d",2915],
+  ["ministry/guide.en.js?v=257",33435,"e47a0814266444f7",9663],
   ["ministry/data/titles.en.js?v=257",10908,"d9b9a6a4a8394bea",4498],
   ["ministry/data/play.en.js?v=257",10535,"0264f0c66a268122",3882],
   ["ministry/data/more.en.js?v=257",32428,"1186c7f3b90c43fd",10172],
@@ -563,7 +564,8 @@
   ["data/bible/KJV/9.js",131219,"2dfcc325f381b518",39241]
 ],
 "tl":[
-  ["ministry/ui.tl.js?v=257",8826,"d261014eac503d57",3330],
+  ["ministry/ui.tl.js?v=257",8323,"cad8ceafad9b7ba3",3182],
+  ["ministry/guide.tl.js?v=257",38951,"b0e6ab6c3f5dd87c",10038],
   ["ministry/data/titles.tl.js?v=257",12541,"c05ca9eb03928ebe",4710],
   ["ministry/data/play.tl.js?v=257",11547,"321c91ffbed9a238",4068],
   ["ministry/data/more.tl.js?v=257",34436,"cafb1a7a6ca788e0",10324],
@@ -1112,7 +1114,8 @@
   ["data/bible/ADB/9.js",153948,"e89f596eddd56bcf",41294]
 ],
 "ceb":[
-  ["ministry/ui.ceb.js?v=257",8783,"a2a484f1d16f30a2",3295],
+  ["ministry/ui.ceb.js?v=257",8275,"5668e3e8c41209c5",3145],
+  ["ministry/guide.ceb.js?v=257",38667,"e8176d1b29d78ed4",9900],
   ["ministry/data/titles.ceb.js?v=257",12506,"f38a2daa4af46e0c",4697],
   ["ministry/data/play.ceb.js?v=257",11560,"d42c746db6ca7b77",4074],
   ["ministry/data/more.ceb.js?v=257",34396,"76e5d8c8c4f41ab4",10290],
@@ -1661,7 +1664,7 @@
   ["data/bible/BUGNA/9.js",161479,"a05ef683a23531a0",42986]
 ],
 "art":[
-  ["ministry/view.js?v=257",30955,"f2abc7f16be21b6c",10496],
+  ["ministry/view.js?v=257",33573,"bf639cdc14a0230c",11151],
   ["ministry/pack.js?v=257",10499,"74a1baba013ff4a2",3969],
   ["ministry/data/course.js?v=257",48689,"943e8c2d95451930",10714],
   ["ministry/data/art.en.js?v=257",44992,"ca0207d83107a258",8645],
@@ -1843,10 +1846,10 @@
   ["ministry/art/storybook/scenes/SCN-F12-BA-01.webp?v=257",86028,"45d24ececc10abac",86028]
 ],
 "coloring":[
-  ["ministry/view.js?v=257",30955,"f2abc7f16be21b6c",10496],
+  ["ministry/view.js?v=257",33573,"bf639cdc14a0230c",11151],
   ["ministry/pack.js?v=257",10499,"74a1baba013ff4a2",3969],
   ["ministry/data/course.js?v=257",48689,"943e8c2d95451930",10714],
-  ["ministry/classroom.js?v=257",29828,"db31cec6b2e04073",10269],
+  ["ministry/classroom.js?v=257",45129,"0a1c92e9d6f39b0f",16425],
   ["ministry/data/coloring.en.js?v=257",6291,"4519b1d84aa80a2c",1607],
   ["ministry/art/coloring/OBJ-COLORING-F03.webp?v=257",55426,"f7cbffc36f1662ba",55426],
   ["ministry/art/coloring/OBJ-COLORING-F13.webp?v=257",80088,"b1558e0eb9b823f1",80088],

@@ -65,6 +65,7 @@ try {
       for (const tool of ['student', 'teacher', 'plan', 'activity']) { faults.push(...await paper(page, page.locator(`#view [data-tool="${tool}"]`), `${tool}-${id.replace('/', '-')}-${lang}`)); sheets++; }
     }
     await go(page, '#/teach/children/resources', '#view [data-sheet="record"]');
+    await page.locator('#view [data-of-age]').selectOption('BA'); await page.locator('#view [data-of-lesson]').selectOption('J28');
     // The bingo cards and the crossword are mixed anew each time, so several are looked at.
     for (const kind of ['bingo', 'crossword', 'crossword', 'crossword', 'crossword', 'teaching', 'record']) {
       const button = page.locator(`#view [data-sheet="${kind}"]`); if (!await button.count()) { faults.push(`${kind} ${lang}: no button`); continue; }

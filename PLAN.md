@@ -75,6 +75,17 @@ The owner now authorizes graphics samples while Claude continues text and system
 
 Codex holds only `ministry/art/`, `docs/children-youth-ministry/graphics-review/`, and this graphics status note. No lesson, course/art source registry, engine, migration, navigation, startup, service-worker or offline-manifest edits. `GRAPHICS.md` stays unchanged; the proposed supplementary standards are in `graphics-review/VISUAL-STANDARDS.md` for later adoption. The owner selected hybrid storybook/SVG graphics and authorized pushing this review branch and samples to GitHub. Hybrid direction and palette are now provisionally approved. Revision-2 individual character pairs and optimized WebP exports are in graphics-review/characters-r2/; identities, Jesus’ appearance and matching treatments require final visual approval. Mass production, merge and site publication await owner approval.
 
+# v256 Printed sheets and How to Play - on review, not published (2026-12-29)
+Branch `claude/ministry-game-instructions` (it contains `claude/ministry-lesson-sheets`).
+- Bingo, crossword, teaching cards and class record follow the chosen lesson; Teacher resources has an age and lesson selector.
+- Every one of the 46 activities has its own instructions in three languages (`ministry/guide.<lang>.js`), before the start and behind
+  a How to Play button; printed activities carry theirs on the paper. Tagalog and Cebuano are drafts for the native review.
+- Tests: `ministry-lesson-sheets-browser`, `ministry-guide-browser`.
+
+# v255 Children and Youth Ministry - approved and published (owner, 2026-12-29)
+`main` is `7945584e`. All published app files were compared with that commit, and an installed v245 updated by itself on the live site.
+The lessons and translations are still drafts and say so; safeguarding and local emergency guidance are still outstanding.
+
 # v245 Teach icon spacing - approved for publishing (owner, 2026-12-28)
 
 Styling only: the Teach words sit 14px after a 32px icon column, all from one line; Study group headings use the same.

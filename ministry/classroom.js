@@ -5,15 +5,15 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     en: { back: 'Back', next: 'Next', close: 'Close', answer: 'Show the answer', fill: 'Fill in the missing words', search: 'Find these words from the memory verse', mine: 'My answer', key: 'Teacher sheet (answers)',
       plan: 'Lesson plan', steps: ['Welcome and prayer', 'Bible reading', 'Memory verse', 'Lesson', 'Activity', 'Discussion and quiz', 'Application and prayer'], minutes: 'minutes', need: 'Bibles, this plan, paper and pencils. No screen is needed.', suggest: 'Activities that need no screen', taught: 'Taught on:', notes: 'Notes for next time:',
       activity: 'Activity sheet', secret: 'Secret message: each number is a letter (A is 1)', cards: 'Cards to cut out (the leader keeps the answers)',
-      bingo: 'Bible bingo', bingoNote: 'The leader reads a meaning. Mark the word. Fill one line.', calls: 'For the leader: what to read', crossword: 'Crossword', across: 'Across', down: 'Down', teaching: 'Teaching cards', record: 'Class record', recordHead: ['Date', 'Lesson', 'How many came', 'What to review'] },
+      bingo: 'Bible bingo', calls: 'For the leader: what to read', crossword: 'Crossword', across: 'Across', down: 'Down', teaching: 'Teaching cards', record: 'Class record', recordHead: ['Date', 'Lesson', 'How many came', 'What to review'] },
     tl: { back: 'Bumalik', next: 'Susunod', close: 'Isara', answer: 'Ipakita ang sagot', fill: 'Punan ang nawawalang salita', search: 'Hanapin ang mga salitang ito mula sa talata', mine: 'Sagot ko', key: 'Pang-guro (mga sagot)',
       plan: 'Plano ng aralin', steps: ['Pagbati at panalangin', 'Pagbasa ng Biblia', 'Talatang sauluhin', 'Aralin', 'Gawain', 'Talakayan at pagsusulit', 'Pagsasabuhay at panalangin'], minutes: 'minuto', need: 'Mga Biblia, ang planong ito, papel at lapis. Hindi kailangan ng screen.', suggest: 'Mga gawaing walang screen', taught: 'Itinuro noong:', notes: 'Tala para sa susunod:',
       activity: 'Pahina ng gawain', secret: 'Lihim na mensahe: bawat numero ay isang titik (A ay 1)', cards: 'Mga kard na gugupitin (hawak ng tagapanguna ang sagot)',
-      bingo: 'Bingo sa Biblia', bingoNote: 'Babasahin ng tagapanguna ang kahulugan. Markahan ang salita. Punan ang isang hanay.', calls: 'Para sa tagapanguna: ang babasahin', crossword: 'Crossword', across: 'Pahalang', down: 'Pababa', teaching: 'Mga kard sa pagtuturo', record: 'Talaan ng klase', recordHead: ['Petsa', 'Aralin', 'Ilan ang dumalo', 'Babalikan'] },
+      bingo: 'Bingo sa Biblia', calls: 'Para sa tagapanguna: ang babasahin', crossword: 'Crossword', across: 'Pahalang', down: 'Pababa', teaching: 'Mga kard sa pagtuturo', record: 'Talaan ng klase', recordHead: ['Petsa', 'Aralin', 'Ilan ang dumalo', 'Babalikan'] },
     ceb: { back: 'Balik', next: 'Sunod', close: 'Sirad-i', answer: 'Ipakita ang tubag', fill: 'Sudli ang nawala nga mga pulong', search: 'Pangitaa kining mga pulong gikan sa bersikulo', mine: 'Akong tubag', key: 'Alang sa magtutudlo (mga tubag)',
       plan: 'Plano sa leksiyon', steps: ['Pag-abiabi ug pag-ampo', 'Pagbasa sa Biblia', 'Bersikulo nga sag-uloon', 'Leksiyon', 'Buluhaton', 'Panaghisgot ug pagsulay', 'Pagkinabuhi ug pag-ampo'], minutes: 'ka minuto', need: 'Mga Biblia, kining plano, papel ug lapis. Dili kinahanglan og screen.', suggest: 'Mga buluhaton nga walay screen', taught: 'Gitudlo niadtong:', notes: 'Nota alang sa sunod:',
       activity: 'Panid sa buluhaton', secret: 'Tinagong mensahe: matag numero usa ka letra (A mao ang 1)', cards: 'Mga kard nga guntingon (ang nanguna magkupot sa tubag)',
-      bingo: 'Bingo sa Biblia', bingoNote: 'Basahon sa nanguna ang kahulogan. Markahi ang pulong. Pun-a ang usa ka laray.', calls: 'Alang sa nanguna: ang basahon', crossword: 'Crossword', across: 'Pahigda', down: 'Paubos', teaching: 'Mga kard sa pagtudlo', record: 'Talaan sa klase', recordHead: ['Petsa', 'Leksiyon', 'Pila ang mitambong', 'Balikan'] },
+      bingo: 'Bingo sa Biblia', calls: 'Alang sa nanguna: ang basahon', crossword: 'Crossword', across: 'Pahigda', down: 'Paubos', teaching: 'Mga kard sa pagtudlo', record: 'Talaan sa klase', recordHead: ['Petsa', 'Leksiyon', 'Pila ang mitambong', 'Balikan'] },
   };
   const list = (items, rich) => `<ul>${items.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`;
   const passages = async (refs, lang) => Promise.all(refs.split(';').map(async part => {
@@ -203,7 +203,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     box.innerHTML = `<style>#ministry-print{display:none}@media print{body>*:not(#ministry-print){display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important}
       #ministry-print{display:block;color:#000;font:12pt/1.45 Georgia,serif}#ministry-print a{color:#000;text-decoration:none}#ministry-print h1{font-size:18pt;margin:0}#ministry-print h2{font-size:13pt;margin:12pt 0 4pt;break-after:avoid}
       #ministry-print .write{border-bottom:1px solid #777;height:22pt}#ministry-print table{border-collapse:collapse;break-inside:avoid}#ministry-print td{width:18pt;height:18pt;text-align:center;font:12pt monospace}#ministry-print li{break-inside:avoid}#ministry-print .grid td{border:1px solid #000}#ministry-print .bingo td{width:110pt;height:48pt;font:12pt Georgia,serif}
-      #ministry-print .page{break-after:page}#ministry-print .cut{border:1px dashed #000;padding:8pt;margin:0 0 8pt;break-inside:avoid}#ministry-print .wide{width:100%}#ministry-print .wide td,#ministry-print .wide th{border:1px solid #000;height:30pt;font:11pt Georgia,serif;text-align:left;padding:0 4pt}}</style>${html}`;
+      #ministry-print .how{border:1px solid #000;border-radius:6pt;padding:5pt 8pt;margin:8pt 0;break-inside:avoid;font-size:11.5pt;line-height:1.35}#ministry-print .how :is(ol,ul){margin:2pt 0 0;padding-left:16pt}#ministry-print .page{break-after:page}#ministry-print .cut{border:1px dashed #000;padding:8pt;margin:0 0 8pt;break-inside:avoid}#ministry-print .wide{width:100%}#ministry-print .wide td,#ministry-print .wide th{border:1px solid #000;height:30pt;font:11pt Georgia,serif;text-align:left;padding:0 4pt}}</style>${html}`;
     document.body.append(box);
     const over = ['afterprint', 'hashchange', 'pointerdown', 'keydown'], end = () => { box.remove(); over.forEach(k => removeEventListener(k, end, true)); };
     over.forEach(k => addEventListener(k, end, true));
@@ -224,16 +224,18 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     const letters = 'ABDEGHIKLMNOPRSTUWY', any = () => letters[Math.floor(Math.random() * letters.length)];
     return { words: placed, html: `<table>${grid.map(row => `<tr>${row.map(c => `<td>${esc(c || any())}</td>`).join('')}</tr>`).join('')}</table>` };
   }
+  // What to do with the sheet, in a frame above the work. Words: ministry/guide.<lang>.js, print.
+  const frame = (guide, lines, tag = 'ol') => `<div class="how"><strong>${guide.title}</strong><${tag}>${lines.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</${tag}></div>`;
   // The lesson's title, then its age group, number and subject, so that no two sheets look alike.
   const head = ({ rich, title, subject, code, group, reading }) => `<h1>${rich(title)}</h1><p>${esc(group)} · ${esc(code)}${subject === title ? '' : ` · ${esc(subject)}`} · ${reading.split(';').map(r => rich(`[${r.trim()}]`)).join('; ')}</p>`;
   async function student(what) {
-    const { lesson, lang, words, rich, memory } = what, w = WORDS[lang], verse = await passages(memory, lang);
+    const { lesson, lang, words, rich, memory, guide } = what, w = WORDS[lang], verse = await passages(memory, lang);
     const gaps = text => text.split(' ').map((x, i) => i % 4 === 2 ? x.replace(/[\p{L}’'-]+/u, '________') : x).join(' ');
     const find = puzzle(verse.map(v => v.text).join(' '));
-    sheet(`${head(what)}<h2>${words.memory}: ${w.fill}</h2>${verse.map(v => `<p>${esc(gaps(v.text))} (${esc(v.name)})</p>`).join('')}
+    sheet(`${head(what)}<h2>${words.memory}: ${w.fill}</h2><p><em>${esc(guide.fill)}</em></p>${verse.map(v => `<p>${esc(gaps(v.text))} (${esc(v.name)})</p>`).join('')}
       <h2>${words.discussion}</h2><ol>${lesson.discussion.map(([q]) => `<li>${rich(q)}<div class="write"></div><div class="write"></div></li>`).join('')}</ol>
-      <h2>${words.quiz}</h2><ol>${lesson.quiz.map(q => `<li>${rich(q.q)}<br>${q.choices.map(c => `☐ ${esc(c.replace(/[[\]]/g, ''))}`).join(' &nbsp; ')}</li>`).join('')}</ol>
-      <h2>${w.search}</h2>${find.html}<p>${find.words.map(esc).join(' · ')}</p>
+      <h2>${words.quiz}</h2><p><em>${esc(guide.quiz)}</em></p><ol>${lesson.quiz.map(q => `<li>${rich(q.q)}<br>${q.choices.map(c => `☐ ${esc(c.replace(/[[\]]/g, ''))}`).join(' &nbsp; ')}</li>`).join('')}</ol>
+      <h2>${w.search}</h2><p><em>${esc(guide.find)}</em></p>${find.html}<p>${find.words.map(esc).join(' · ')}</p>
       <h2>${words.application}</h2>${list(lesson.application, rich)}<p>${w.mine}:</p><div class="write"></div><div class="write"></div>`, what);
   }
   async function teacher(what) {
@@ -288,29 +290,73 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
   const reading = ({ reading: refs, rich }) => refs.split(';').map(r => rich(`[${r.trim()}]`)).join('; ');
   // The memory verse as a secret message, and this lesson's acting, drawing, treasure, gospel and teaching cards.
   const PROMPT_KINDS = ['charades', 'drawing', 'treasure', 'gospel', 'peer'];
-  const cards = (more, lang, rich, only) => PROMPT_KINDS.flatMap(kind => (more[kind] || []).filter(x => !only || x.lessons.includes(only))
-    .map(x => `<div class="cut"><strong>${esc(FOTMore.WORDS[lang][kind])}</strong><br>${esc(x.prompt)}<br><small>${esc(x.notes)} (${rich(`[${x.ref}]`)})</small></div>`)).join('');
+  const cards = (more, lang, rich, only, guide) => PROMPT_KINDS.flatMap(kind => (more[kind] || []).filter(x => !only || x.lessons.includes(only))
+    .map((x, i) => `${i ? '' : `<p style="break-after:avoid"><strong>${esc(FOTMore.WORDS[lang][kind])}:</strong> <em>${esc(guide.cards[kind])}</em></p>`}<div class="cut"><strong>${esc(FOTMore.WORDS[lang][kind])}</strong><br>${esc(x.prompt)}<br><small>${esc(x.notes)} (${rich(`[${x.ref}]`)})</small></div>`)).join('');
   async function activity(what) {
-    const { lesson, lang, words, rich, memory, more, id } = what, w = WORDS[lang], verse = await passages(memory, lang);
-    const mine = cards(more, lang, rich, id);
+    const { lesson, lang, words, rich, memory, more, id, age, guide } = what, w = WORDS[lang], verse = await passages(memory, lang);
+    const mine = cards(more, lang, rich, id, guide), key = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((x, i) => `${i + 1} = ${x}`).join(', ');
     sheet(`${head(what)}<p><strong>${w.activity}</strong></p>
-      <h2>${w.secret}</h2>${verse.map(v => `<p style="font-family:monospace;white-space:pre-wrap;line-height:2.4">${esc(FOTMore.code(v.text, new Set(['E', 'A'])))}</p><p>(${esc(v.name)}) · 1=A 5=E</p>`).join('')}
-      <h2>${words.application}</h2>${lesson.application.map(x => `<p>☐ ${rich(x)}</p>`).join('')}${mine ? `<h2>${w.cards}</h2>${mine}` : ''}`, what);
+      <h2>${w.secret}</h2>${frame(guide, [...guide.secret.map(x => x.replace('{key}', key)), age === 'LE' && guide.secretLE])}${verse.map(v => `<p style="font-family:monospace;white-space:pre-wrap;line-height:2.4">${esc(FOTMore.code(v.text, new Set(['E', 'A'])))}</p><p>(${esc(v.name)}) · 1=A 5=E</p>`).join('')}
+      <h2>${words.application}</h2><p><em>${esc(guide.apply)}</em></p>${lesson.application.map(x => `<p>☐ ${rich(x)}</p>`).join('')}${mine ? `<h2>${w.cards}</h2>${mine}` : ''}`, what);
   }
-  // Sheets that are not for one lesson: bingo cards, a crossword with its answers, teaching cards and a class record.
+  // ---------- Bingo, crossword, teaching cards and class record of one lesson ----------
+  // Words too common to be worth finding: the most frequent ones in the lessons, without the Bible's own great words.
+  const COMMON = {
+    en: 'thus ones around straight female male kinds tight holds else twice themselves yourself yourselves myself whose wherefore wherein thereof hereby whosoever anyone everyone enough along until during within what with that when does them said from this they your about have good will tell unto then were would before someone word which help come answers question their shall person without first where vary never every should give name says things told some only read came through trust there like many child after others made keep know gave those away make even also thou asked being work time answer still need shows must into than right another again three wrong think speak himself other more write believe something same went difficult because take friend later works each hath show thank great these start called gives given cannot could both thing means week real place fear against thee today christians received find look want down body back together over upon mean kind saying grown save done safe talk honest call just home heard adult whom questions while hand spoke died alone trusted teach kept choose hard faithful comes between days bring anyone true might sent believed further care often leave keeps ever feel answered speaks change promised water receive listen wise small hold learn well therefore took under live brought been hear short long part different hurt stop prayed trusting such power knew follow nothing doing parent lost little once serve near coming among voice stay calls very living here behold test walk needed promises picture most makes matters honestly helps turn seek next left differ young seen share tells neither confess daily believing dead enough strong used understand matter harm night difference already much though able self better testament become loved acts point knowledge teaching whether saith wants wait stand shalt yourself whosoever saves blood reading found according always pride taken return treat rose city years message judgment warning wisdom forgive jerusalem looked rule kindness news born asks whole wrote rightly gifts perish truly everyone remember purpose alive explain last order sheep giving times sinned servant eternal written needs refuse resurrection whose cares passage fruit follows fell light teachers praying open loves toward knows afraid believeth forgiveness rather ready offered repentance safety sorry abraham moses brethren danger everything taught names plan began fall',
+    tl: 'sapagkat sapagkat nanatiling pitong kaninong panig kanya kanyang bantayang kaninong sinuman anuman araw-araw saanman gayundin samantala samakatuwid doon ganito ganyan hindi isang nang siya niya upang sinabi kung bakit walang kaniyang huwag lahat kaniya sila paano tungkol salita natin tayo sapagka para kapag sagot tanong sabihin sinasabi nito bagay dapat sino araw bago dahil kasama kayo gaya sarili mula nila ngayon bata iyon maaaring bawat pamamagitan maging tapat gawa iyong aking ginawa nasa niyang saan loob mabuti pagkatapos mabuting atin ayon lamang kundi ating ibig bilang inyong saka ngunit tunay mong kanila matanda gumawa kaya ibinigay kailangan siyang ipinakikita akin inyo basahin ibang manalangin kailanman gusto buong kanilang dalawang tulong taong gawin sumunod tatlong bagong humingi datapuwa linggo wala paraan mahirap gayon ninyo dumating mali mahalaga maraming tayong lang alam ginagawa nguni totoo maaari sariling isulat ngayong magsabi cristiano panahon naman ilang ikaw nakita sinoman kang magsimula unang anong muna nakikita bahagi nating dito hanggang ipanalangin namatay pasalamatan naging gawain kailan sumampalataya tinatawag marami iisang kahit magsalita pumili matuwid nagbibigay pang pagiging laban itanong habang utos nagtitiwala kuwento anomang bang masama pasasalamat muling sumasampalataya gagawin higit batang mabait ibinibigay tinatanggap magiging sumagot muli narito oras madalas itinuturo lugar sumusunod lalaki kayong malakas tama guro bawa silang baga nabuhay nagsalita isipan malapit pagkain makinig mabubuting babae itong rito mahihirap kong tumulong mismo lumapit harap kailangang sinomang tinanggap pumunta malaking salitang hanapin nagliligtas dahilan pagkakaiba nagbigay parang sapat taon tahimik ayaw pinuno kanino kabaitan patuloy halaga magtiwala mahal sasabihin nagsasalita dakilang akong kahulugan kaysa nagkasala maliit ring lalaking tinawag aling sabi kaaway ilalim dalawa magagawa nalalaman hanggan nanalangin usapan galit malinaw lalake pangalanan panginoong kanyang nilang magbigay binabanggit magpakailan binigyan nangyari gumagawa sumulat patay nilalang gabi babala maikling layunin maliliit tupa agad nangangailangan bansa narinig panganib habag gawing bumalik darating magtanong karamihan dako namin dugo nagsasabi roon paggawa bato binabasa pangangailangan jerusalem mensahe pagkabuhay tiyak makita tagapagligtas dalhin doon kalooban tumutulong tanggapin nagiging pagsamba umalis isip taga ganap noong tumanggi malayo kaibigang gamitin lingkod gitna payo alin pangungusap alalahanin lubos lumalapit pananaw gayunman mayroon dagat ganito nagsabi tingnan nangako kapalit abraham kabutihan iligtas naparito hilingin tiwala makatutulong maling paglilingkod mananampalatayang hakbang kausapin inilagay naiiba susunod malinis pastor ipinahahayag panahong',
+    ceb: 'makaingon pagkahuman niadto didto bisag samtang busa tingali kinsang unsaon nakakaplag adtong niadtong dili iyang siya unsa wala tawo kini kang uban aron imong kaniya miingon niya nganong walay alang sila kinsa kita pulong bahin apan usab niini bisan gikan adunay pangutana tanan pinaagi ingon ayaw kanimo tungod tubag butang atong karon matag maayong kamo adlaw unya ilang bata tinuod magtutuo akong gibuhat giunsa kaugalingon maayo mahimong buhat lainlain duha nato kinabuhi kanato ngadto tanang sultihi kanila unsaon isulti hamtong lisod sama diha niining gusto kanako nimo gayod anaa kong busa lang gihatag sayop kaninyo unsang gipakita mahimo kondili amahan angay ngalan tabang basaha isip kaugalingong kaayo nila inyong ikaw kining sulod ninyo kinahanglan gihapon kinahanglang yuta giingon sumala gitawag matinud buhata kanunay isulat dapit paagi panahon anon kamot tulo gayud daghang ulahi diin kana human nakita kristohanon luwas lamang katapusan naghatag buhaton makita pasalamati husto daghan batok samtang iampo gisulti unsay unang nahibalo atubangan namatay hunahunaa pangayo niana pagtuman labaw lahi hulagway makasasala pagsulti importante pagsugod gidawat asoy gihigugma gikinahanglan magtutudlo labing gisugo karong nagaingon ubang miabot niadtong pagkaon moabot pasalamat buot maoy pagbuhat sunod makatabang babaye moingon laing hunahuna ania pagkamatarung kalainan didto dinhi mitubag maluwas semanaha andam kanus buluhaton nakakita motuo misulti tibuok kalipay anong nangutana matinumanon lain pagbati naluwas gawas duol miadto katawohan timaan paghatag gitudlo ibabaw mawala batasan dakong gisultihan mobalik buhi tibook mosalig kusog hain taliwala pagtoo mismo nabanhaw tinun nagbuhat maong kataposan dautan hingpit nagsulti mubo dayon kaaway nanginahanglan gibutang hangtod gigamit tuig gihatagan nganli bili kami atiman semana pagtabang jesucristo nagpakita nahadlok moduol pagbasa lalake makaluwas hilom tudling gidala gabii ubos nimong gihimo kinaiya misalig pangutan daotan maluloton nadungog giluwas bayad pagluwas kahulogan pagsimba inusara paghukom kitang giingnan sulti kabubut pakig ipasabot gituman panon antos matarong nagsugod kaniadto mianhi makahimo oras kauban gipasabot nagtudlo kasaligang magbuhat panimalay gibautismohan mosunod higayon pipila moadto mensahe kaalam mituo gahom misaad paghimo pagsulay ipakita mahitungod siyang nagpabilin hisgoti mosulti malumo motabang bato pagtubag dihang garbo nagdala ihatag manluluwas jerusalem nagtuo pangitaa nangayo dugo apil pagkabanhaw awtoridad hangyoa gracia panginahanglan mata abuso tagsatagsa kalooy gihisgotan pagkamatinumanon nahimong pakigdait makaila dako basahon butanga ginoong ambit nagsalig adlawa niyang nako hangtud gamita uyon misulat kahimtang misunod yano nakasala mamatay',
+  };
   const shuffled = items => items.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  function bingo({ lang, more }) {
-    const w = WORDS[lang], pool = more.terms.filter(x => x.level < 3);
-    const card = () => { const some = shuffled(pool).slice(0, 9); return `<div style="break-inside:avoid;margin-bottom:18pt"><strong>${w.bingo}</strong><table class="grid bingo">${[0, 3, 6].map(i => `<tr>${some.slice(i, i + 3).map(x => `<td>${esc(x.word)}</td>`).join('')}</tr>`).join('')}</table></div>`; };
-    sheet(`<p>${w.bingoNote}</p>${Array.from({ length: 6 }, card).join('')}<h2 style="break-before:page">${w.calls}</h2><ul>${pool.map(x => `<li><strong>${esc(x.word)}</strong>: ${esc(x.meaning)}</li>`).join('')}</ul>`);
+// Remarks in round brackets are left out. A Bible reference stays whole while a sentence is cut, and is then named in the reader's language.
+  const whole = s => String(s).replace(/\s*\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, x => x.replace(/ /g, '\u00a0')).trim();
+  const named = (s, lang) => s.replace(/\[([^\]]*)\]/g, (all, ref) => { const at = parseRef(ref.replace(/\u00a0/g, ' ')); return `(${at ? refName(at, LANG_ED[lang]) : ref.replace(/\u00a0/g, ' ')})`; });
+  const plain = s => String(s).replace(/\s*\(?\[[^\]]*\]\)?/g, '').replace(/\s*\([^)]*\)/g, '').trim();
+  const sentencesOf = s => whole(s).split(/(?<=[.!?]["”’]?)\s+/).reduce((all, x) => { // a reference after a sentence belongs to that sentence
+    const lead = all.length && x.match(/^(\[[^\]]*\][.;,]?)(?:\s+(?=["“‘]?\p{Lu})|$)/u); if (lead) { all[all.length - 1] += ` ${lead[1]}`; x = x.slice(lead[0].length); }
+    return x ? [...all, x] : all;
+  }, []);
+  // The words of a lesson, each with its question: what the quiz asks, the words the course explains, then sentences of the
+  // memory verse and the lesson with the word left out. Every word and every sentence stands in the lesson itself.
+  function wordsOf({ lesson, lang, more, id, age, title }, verse) {
+    const common = new Set((COMMON[lang] + ' ' + COMMON.en.split(' ').slice(0, 60).join(' ')).split(' ')), found = new Map(), WORD = /(?<![\p{L}\p{N}’'\-[\u00a0])\p{L}{4,11}(?![\p{L}\p{N}’'\-\u00a0])/gu;
+    const add = (word, clue) => { const key = FOTMore.letters(word).join(''); if (key.length > 2 && !found.has(key) && !new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu').test(clue)) found.set(key, { word: word[0].toUpperCase() + word.slice(1), clue }); };
+    for (const q of lesson.quiz) { const answer = plain(q.choices[q.correct]).replace(/[.!]$/, ''); if (/^\p{L}{4,11}$/u.test(answer) && !common.has(answer.toLowerCase())) { const ask = plain(q.q); add(answer, /[.?!:]$/.test(ask) ? ask : `${ask} _____`); } }
+    for (const x of more.terms) if (x.lessons.includes(id) && /^\p{L}{3,11}$/u.test(x.word)) add(x.word, x.meaning);
+    const sentences = [...verse.map(v => ({ text: v.text, from: ` (${v.name})` })),
+      ...[...lesson.doctrine, ...lesson.explanation.filter(([k]) => k === 'p').map(x => x[1]), ...lesson.discussion.map(d => d[1])].flatMap(sentencesOf).map(text => ({ text, from: '' }))]
+      .filter(s => s.text.split(' ').length > 3);
+    const main = plain(`${title} ${lesson.doctrine.join(' ')}`).toLowerCase(), many = age === 'LE' ? 12 : 16, times = {}; for (const s of sentences) for (const [x] of s.text.matchAll(WORD)) times[x.toLowerCase()] = (times[x.toLowerCase()] || 0) + 1;
+    const used = new Map(), all = [];
+    sentences.forEach((s, at) => { for (const m of s.text.matchAll(WORD)) { const x = m[0].toLowerCase(); if (!common.has(x)) all.push({ s, at, word: m[0], here: s.text.slice(0, m.index).split(' ').length - 1, score: times[x] * 2 + Math.min(m[0].length, 8) / 4 + (s.from ? 3 : 0) + (main.includes(x) ? 3 : 0) }); } });
+    all.sort((a, b) => b.score - a.score);
+    // One word from a sentence first; a second one only when the lesson is short.
+    for (const most of [1, 2, 4]) for (const { s, at, word, here } of all) {
+      if (found.size >= many) break;
+      if ((used.get(at) || 0) >= most || found.has(FOTMore.letters(word).join(''))) continue;
+      const parts = s.text.split(' '), from = parts.length > 18 ? Math.max(0, here - 8) : 0, to = parts.length > 18 ? Math.min(parts.length, here + 7) : parts.length;
+      const gap = new RegExp(`(?<![\\p{L}[\\u00a0])${word}(?![\\p{L}\\u00a0])`, 'giu');
+      let said = named(parts.slice(from, to).join(' ').replace(gap, '_____'), lang);
+      if ((said.match(/“/g) || []).length !== (said.match(/”/g) || []).length) said = said.replace(/[“”]/g, ''); // half of a quotation
+      add(word, `${from ? '… ' : ''}${said}${to < parts.length ? ' …' : ''}${s.from}`);
+      used.set(at, (used.get(at) || 0) + 1);
+    }
+    return [...found.values()];
   }
-  function crossword({ lang, more }) {
-    const w = WORDS[lang], made = FOTMore.crossword(shuffled(more.terms).slice(0, 10).map(x => ({ word: x.word, clue: x.meaning })));
+  async function bingo(what) {
+    const { lang, age, guide } = what, w = WORDS[lang], pool = wordsOf(what, await passages(what.memory, lang));
+    const card = () => { const some = shuffled(pool).slice(0, 9); return `<div style="break-inside:avoid;margin-bottom:18pt"><strong>${w.bingo}</strong><table class="grid bingo">${[0, 3, 6].map(i => `<tr>${some.slice(i, i + 3).map(x => `<td>${esc(x.word)}</td>`).join('')}</tr>`).join('')}</table></div>`; };
+    sheet(`${head(what)}<h2>${w.bingo}</h2>${frame(guide, guide.bingo)}${Array.from({ length: 6 }, card).join('')}<div style="break-before:page">${head(what)}<h2>${w.calls}</h2>${frame(guide, [...guide.bingoLeader, age === 'LE' && guide.bingoLE])}<ul>${shuffled(pool).map(x => `<li><strong>${esc(x.word)}</strong>: ${esc(x.clue)}</li>`).join('')}</ul></div>`, what);
+  }
+  async function crossword(what) {
+    const { lang, age, guide } = what, w = WORDS[lang], pool = wordsOf(what, await passages(what.memory, lang)), many = { LE: 6, BA: 9 }[age] || 11;
+    // Some choices of words do not cross each other: the fullest of several tries is printed.
+    let made = null;
+    for (let i = 0; i < 40 && !(made?.words.length >= many); i++) { const one = FOTMore.crossword(shuffled(pool).slice(0, many + 2)); if (one.cols <= 24 && one.rows <= 24 && one.words.length > (made?.words.length || 0)) made = one; }
     const cells = new Map(), numbers = new Map();
     for (const p of made.words) { numbers.set(`${p.y},${p.x}`, p.number); p.letters.forEach((c, i) => cells.set(`${p.y + (p.down ? i : 0)},${p.x + (p.down ? 0 : i)}`, c)); }
     const grid = answers => `<table>${Array.from({ length: made.rows }, (_, y) => `<tr>${Array.from({ length: made.cols }, (_, x) => { const at = `${y},${x}`; return cells.has(at) ? `<td style="border:1px solid #000;position:relative"><small style="position:absolute;left:1pt;top:0;font-size:6pt">${numbers.get(at) || ''}</small>${answers ? esc(cells.get(at)) : ''}</td>` : '<td></td>'; }).join('')}</tr>`).join('')}</table>`;
     const clues = down => `<h2>${down ? w.down : w.across}</h2><ul>${made.words.filter(p => p.down === down).map(p => `<li>${p.number}. ${esc(p.clue)} (${p.letters.length})</li>`).join('')}</ul>`;
-    sheet(`<div class="page"><h1>${w.crossword}</h1>${grid(false)}${clues(false)}${clues(true)}</div><h2>${w.key}</h2>${grid(true)}`);
+    sheet(`<div class="page">${head(what)}<h2>${w.crossword}</h2>${frame(guide, [...guide.crossword, age === 'LE' && guide.crosswordLE])}${grid(false)}${clues(false)}${clues(true)}</div>${head(what)}<h2>${w.crossword}: ${w.key}</h2><p><em>${esc(guide.crosswordLeader)}</em></p>${grid(true)}<ul>${made.words.map(p => `<li>${p.number}. ${p.down ? w.down : w.across}: <strong>${esc(p.word)}</strong></li>`).join('')}</ul>`, what);
   }
   // One line drawing on one A4 page. It prints only after the picture has come; without it nothing prints.
   async function coloring(what) {
@@ -320,7 +366,18 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
     await image.decode();
     sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${head(what)}<img src="${esc(image.src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(note)}</p>`, what);
   }
-  const teaching = ({ lang, more, rich }) => sheet(`<h1>${WORDS[lang].teaching}</h1><p>${WORDS[lang].cards}. ${esc(FOTMore.WORDS[lang].quiet)}</p>${cards(more, lang, rich)}`);
-  const record = ({ lang }) => sheet(`<h1>${WORDS[lang].record}</h1><table class="wide"><tr>${WORDS[lang].recordHead.map(x => `<th>${x}</th>`).join('')}</tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(18)}</table>`);
+  // The lesson's own truths, verse, story, questions and practice, to cut out. Cards about sharing the gospel are for ages 7 and up.
+  async function teaching(what) {
+    const { lesson, lang, words, rich, more, id, age, guide } = what, w = WORDS[lang], verse = await passages(what.memory, lang);
+    const card = (name, text, small = '') => `<div class="cut"><strong>${esc(name)}</strong><br>${text}${small ? `<br><small>${small}</small>` : ''}</div>`, told = [];
+    for (const [kind, text] of lesson.explanation) { if (kind === 'h') told.push([text, '']); else if (kind === 'p' && told.length && !told.at(-1)[1]) told.at(-1)[1] = text; }
+    const own = age === 'LE' ? { ...more, gospel: [], peer: [] } : more;
+    sheet(`${head(what)}<h2>${w.teaching}</h2>${frame(guide, guide.teaching)}<p>${esc(FOTMore.WORDS[lang].quiet)}</p>${lesson.status === 'approved' ? '' : `<p>${lang === 'en' ? words.draft : words.draftLang}</p>`}
+      ${verse.map(v => card(words.memory, `${esc(v.text)} (${esc(v.name)})`)).join('')}${lesson.doctrine.map(x => card(words.doctrine, rich(x))).join('')}
+      ${told.filter(x => x[1]).map(([name, text]) => card(bare(name), rich(text))).join('')}${lesson.discussion.map(([q, a]) => card(words.discussion, rich(q), rich(a))).join('')}
+      ${lesson.application.map(x => card(words.application, rich(x))).join('')}${cards(own, lang, rich, id, guide)}`, what);
+  }
+  // With a lesson its name stands above and on the first line; without one the record is empty, for any lesson.
+  const record = what => sheet(`${what.lesson ? `${head(what)}<h2>${WORDS[what.lang].record}</h2>` : `<h1>${WORDS[what.lang].record}</h1>`}<table class="wide"><tr>${WORDS[what.lang].recordHead.map(x => `<th>${x}</th>`).join('')}</tr>${what.lesson ? `<tr><td></td><td>${esc(what.code)} ${esc(bare(what.title))}</td><td></td><td></td></tr>` : ''}${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(what.lesson ? 16 : 18)}</table>`, what);
   return { coloring, slides, student, teacher, schedule, plan, activity, bingo, crossword, teaching, record, deck };
 })();
