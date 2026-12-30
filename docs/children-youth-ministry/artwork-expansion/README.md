@@ -1,6 +1,6 @@
 # Ministry artwork expansion (2026-12-30)
 
-Branch `claude/ministry-artwork-expansion`, version 258, schema step v55. **For the owner's review. Not merged, not published.**
+Branch `claude/ministry-artwork-expansion`, version 258, schema step v55. **Artwork approved by the owner on 2026-12-30. Not merged, not published: that waits for the owner's final approval.**
 The audit that came before is in this file's history (commit `8d5d10a0`).
 
 | File | What it is |
@@ -21,10 +21,9 @@ The audit that came before is in this file's history (commit `8d5d10a0`).
 - R02 Purity has no picture and no sheet. The order also said "all 92 subjects"; R02 is the 92nd, so 91 subjects got sheets.
 - 14 of the 47 approved backgrounds are used in 20 new pictures, drawn again so that they have a coloring version too.
 
-## Status "review"
-New pictures and sheets have the status `review`. The review branch shows them; `tools/public_release.py` leaves them out of
-every public package. After the owner's approval their files go into `graphics-production/approvals.csv`, and a short
-schema step sets them to `approved`.
+## Approval
+The owner approved the artwork and coloring sheets on 2026-12-30. `approvals.csv` holds the SHA-256 of all 238 files, and
+`tools/fot_art_v55_approval.sql` approves a record only while its file is that one. A changed picture waits for the owner again.
 
 ## In the app
 - A lesson with two scenes shows the main picture first. "Coloring sheet" prints each drawing on an A4 page of its own.

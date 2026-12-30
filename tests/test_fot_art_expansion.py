@@ -33,6 +33,7 @@ class Expansion(unittest.TestCase):
             cls.before, lessons = art_of(db), rows(db)
             for script in step:
                 db.executescript(script)
+                cls.made = getattr(cls, 'made', None) or {k for g in ('assets', 'scenes') for k, r in art_of(db)[g].items() if r['status'] == 'review'}
             cls.after = art_of(db)
             for script in step:
                 db.executescript(script)
@@ -52,8 +53,11 @@ class Expansion(unittest.TestCase):
             self.assertEqual({k: v for k, v in now.items() if k not in ('replaced_by', 'lessons')}, {k: v for k, v in asset.items() if k != 'lessons'}, key)
         changed = {k for k, s in self.before['scenes'].items() if s['status'] == 'approved' and s != self.after['scenes'][k]}
         self.assertEqual({k[:7] + k[10:] for k in changed}, {'SCN-T09-02', 'SCN-T11-01', 'SCN-T21-01', 'SCN-J02-01', 'SCN-F05-01'}, 'only the five corrections')
-        with (ROOT / 'docs/children-youth-ministry/graphics-production/approvals.csv').open(newline='', encoding='utf-8') as f:
-            for row in csv.DictReader(f):
+        for path in public_release.APPROVALS:
+            with path.open(newline='', encoding='utf-8') as f:
+                rows = list(csv.DictReader(f))
+            self.assertTrue(rows, path)
+            for row in rows:
                 self.assertEqual(hashlib.sha256((ART / row['File']).read_bytes()).hexdigest(), row['SHA-256'], row['File'])
 
     def test_every_lesson_has_a_picture_and_a_coloring_sheet_but_purity(self):
@@ -101,7 +105,7 @@ class Expansion(unittest.TestCase):
     def test_new_files_are_the_registered_ones_and_small(self):
         self.assertGreater(len(self.new), 180)
         for key, asset in self.new.items():
-            self.assertTrue(asset['status'] in ('review', 'approved'), key)
+            self.assertEqual(asset['status'], 'approved', key)
             for name, p in asset['profiles'].items():
                 data = (ART / p['src']).read_bytes()
                 self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (p['bytes'], p['sha256']), key)
@@ -113,20 +117,33 @@ class Expansion(unittest.TestCase):
                     self.assertLessEqual(p['bytes'], 100_000, key)
 
     def test_descriptions_and_notes(self):
+        self.assertEqual(len(self.made), 337)
         for group in ('assets', 'scenes'):
             for key, record in self.after[group].items():
-                if record.get('status') != 'review' or key.endswith(('-ART', '-V2')) and 'use' not in record:
+                if key not in self.made or key.endswith(('-ART', '-V2')) and 'use' not in record:
                     continue
                 for lang in fot_art.LANGUAGES:
                     self.assertTrue(record['alt'][lang] and record['note'][lang], key)
                 self.assertEqual((record['review']['tl'], record['review']['ceb']), ('native review pending',) * 2)
                 self.assertRegex(record['note']['en'], r'\[[1-3]? ?[A-Z][a-z]+ \d+', key)
 
-    def test_what_waits_for_the_owner_never_goes_to_the_public(self):
-        approved = set(public_release.approved_art(self.after))
+    def test_the_owner_approved_every_new_file_and_only_these_files(self):
+        self.assertFalse([k for g in ('assets', 'scenes') for k, r in self.after[g].items() if r['status'] == 'review'])
+        approved = public_release.approved_art(self.after)
         for key, asset in self.new.items():
-            if asset['status'] == 'review':
-                self.assertNotIn(asset['file'], approved, key)
+            self.assertEqual(approved.get(asset['file']), asset['profiles']['lesson']['sha256'], key)
+
+    def test_another_file_would_wait_for_the_owner_again(self):
+        first, approval = [(ROOT / 'tools' / s).read_text(encoding='utf-8') for s in fot_updates.STEPS[55]]
+        with children.memory_database(BEFORE) as db:
+            db.executescript(first)
+            waiting = art_of(db)
+            db.execute("""UPDATE children_course SET payload=json_set(payload,'$.art.assets."SCN-T12-ART".profiles.lesson.sha256','other')""")
+            db.executescript(approval)
+            art = art_of(db)
+        self.assertEqual((art['assets']['SCN-T12-ART']['status'], art['scenes']['SCN-T12-LE-02']['status'], art['assets']['SCN-F01-ART']['status']), ('review', 'review', 'approved'))
+        public = public_release.approved_art(waiting)
+        self.assertFalse([k for k, a in self.new.items() if a['file'] in public], 'nothing is public before the approval')
 
 
 if __name__ == '__main__':

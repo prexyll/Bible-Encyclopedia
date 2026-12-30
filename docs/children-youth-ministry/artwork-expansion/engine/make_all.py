@@ -13,13 +13,14 @@ from PIL import Image, ImageDraw, ImageFont
 from produce import encode, scene_files
 from studio import raster
 
+import approve  # noqa: E402  (what the owner approved of the expansion)
 ART = ROOT / 'ministry/art'
 OUT = HERE / 'gallery'
 WIDE = 2304  # pixels of a sheet; an A4 page prints it at about 200 dots an inch
 
 
 def put(path, data):
-    if path.exists() and path.relative_to(ART).as_posix() in approval.FILES:
+    if path.exists() and path.relative_to(ART).as_posix() in {**approval.FILES, **approve.files()}:
         raise SystemExit(f'{path.name} is approved and is kept')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)

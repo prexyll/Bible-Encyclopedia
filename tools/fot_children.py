@@ -30,7 +30,7 @@ LATER_ART = ('fot_static_art_v50.sql', 'fot_art_v50.sql',
              'fot_art_batch07_reuse.sql', 'fot_art_batch08_nile.sql', 'fot_art_batch09_samaria.sql', 'fot_art_batch10_classroom.sql',
              'fot_art_v51.sql',
              'fot_art_j09_woman_v5.sql', 'fot_art_production.sql', 'fot_art_production_approval.sql', 'fot_art_v53.sql',
-             'fot_art_v55.sql')
+             'fot_art_v55.sql', 'fot_art_v55_approval.sql')
 # What the owner has approved for the public. Only this goes into the public package (tools/public_release.py):
 # a lesson as (lesson, age, language); an activity, a teacher's page or a picture's description as (its ID, language).
 APPROVED = frozenset()

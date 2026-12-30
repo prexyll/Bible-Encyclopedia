@@ -41,7 +41,7 @@ PROGRAM = ('view', 'pack', 'home', 'icons', 'games', 'games-more', 'scenes', 'st
 MARKED = re.compile(r'[ \t]*/\* ministry(?:: [^*]*)? \*/\n.*?/\* end ministry \*/\n', re.S)
 PUBLISHED = 'origin/main'
 # The owner's approval of each picture file: written by graphics-production/engine/approval.py on the artwork branch.
-APPROVALS = ROOT / 'docs/children-youth-ministry/graphics-production/approvals.csv'
+APPROVALS = [ROOT / 'docs/children-youth-ministry' / folder / 'approvals.csv' for folder in ('graphics-production', 'artwork-expansion')]
 # Approved before that list was made (tools/fot_art_v50.sql); their hashes are in the SQLite record only.
 EARLIER = frozenset(f'storybook/scenes/{key}.webp' for key in ('SCN-F08-LE-01', 'SCN-F10-RT-01', 'SCN-F12-BA-01'))
 # The lists of pictures: art.js (all languages in one), or art.en.js, cards.en.js and coloring.en.js for each language.
@@ -70,9 +70,10 @@ def approved_art(art=None, listed=None):
     art = art_registry() if art is None else art
     if listed is None:
         listed = {}
-        if APPROVALS.exists():
-            with APPROVALS.open(newline='', encoding='utf-8') as f:
-                listed = {row['File']: row['SHA-256'] for row in csv.DictReader(f)}
+        for path in APPROVALS:
+            if path.exists():
+                with path.open(newline='', encoding='utf-8') as f:
+                    listed.update({row['File']: row['SHA-256'] for row in csv.DictReader(f)})
     out, refused = {}, set()
     for asset in art.get('assets', {}).values():
         file = asset.get('file')

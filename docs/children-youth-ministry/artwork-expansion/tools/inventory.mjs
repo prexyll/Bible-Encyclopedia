@@ -7,7 +7,7 @@ const OUT = 'docs/children-youth-ministry/artwork-expansion/', D = 'ministry/dat
 globalThis.FOTChildren = { add: (k, v) => { S[k] = v; } };
 for (const f of ['course', 'art.en', 'coloring.en']) (0, eval)(fs.readFileSync(path.join(D, f + '.js'), 'utf8'));
 const sql = fs.readFileSync('tools/fot_art_v55.sql', 'utf8');
-const isNew = file => sql.includes(`"file":"${file}"`), mark = file => path.basename(file) + (isNew(file) ? ' (new, for review)' : ' (approved)');
+const isNew = file => sql.includes(`"file":"${file}"`), mark = file => path.basename(file) + (isNew(file) ? ' (new)' : '');
 const art = Object.values(S['art.en']).filter(a => a.lesson), rows = [], levels = ['LE', 'BA', 'RT'];
 const n = { lessons: 0, picture: 0, 'two or more pictures': 0, sheet: 0, 'simple sheet': 0 }, files = { pictures: new Set(), sheets: new Set() };
 for (const l of S.course.lessons) for (const g of levels) {
@@ -20,7 +20,7 @@ for (const l of S.course.lessons) for (const g of levels) {
 if (rows.length !== Object.keys(S.course.ready).length) throw new Error('some lessons were not listed');
 const HEAD = ['Lesson ID', 'Title', 'Pictures', 'Coloring sheets', 'Still missing'], q = s => /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 fs.writeFileSync(OUT + 'INVENTORY.csv', '\ufeff' + [HEAD, ...rows].map(r => r.map(q).join(',')).join('\r\n') + '\r\n');
-const count = set => `${set.size} (${[...set].filter(isNew).length} new, for review)`;
+const count = set => `${set.size} (${[...set].filter(isNew).length} new)`;
 let md = `# Final artwork inventory: all ${rows.length} lessons\n\nMade by \`tools/inventory.mjs\` from the app's own files. LE = ages 3-6, BA = 7-12, RT = 13-18. The same table opens in Excel: INVENTORY.csv.\n\n| | |\n|---|---|\n${Object.entries(n).map(([k, v]) => `| ${k === 'lessons' ? 'Lessons' : 'Lessons with ' + (k.startsWith('two') ? k : 'a ' + k)} | ${v} |`).join('\n')}\n| Different picture files | ${count(files.pictures)} |\n| Different coloring sheets | ${count(files.sheets)} |\n\n`;
 for (const g of levels) { const r = rows.filter(x => x[0].startsWith(g + '-')); md += `## ${g}: ${r.length} lessons\n\n| ${HEAD.join(' | ')} |\n|${'---|'.repeat(HEAD.length)}\n` + r.map(x => '| ' + x.join(' | ') + ' |').join('\n') + '\n\n'; }
 fs.writeFileSync(OUT + 'INVENTORY.md', md);
