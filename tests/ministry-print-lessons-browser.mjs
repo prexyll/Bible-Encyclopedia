@@ -120,7 +120,7 @@ try {
   await quick.locator('#view [data-tool="teacher"]').click(); await lesson(quick, 'LE/J01'); await quick.waitForTimeout(1500);
   assert.deepEqual(await quick.evaluate(() => window.sheets.map(b => b?.dataset.lesson)), [], 'the lesson before was printed on the page of the next one');
   // After Print Studio, whose sheets hide everything else, a lesson prints itself.
-  await quick.evaluate(() => { location.hash = '#/print/tracts/romans-road'; }); await quick.locator('.ps-actions button').first().waitFor(); await quick.waitForTimeout(800); await quick.evaluate(() => { dispatchEvent(new Event('beforeprint')); }); assert.equal(await quick.locator('#ps-print').count(), 1);
+  await quick.evaluate(() => { location.hash = '#/print/tracts/romans-road'; }); await quick.locator('.ps-actions button').first().waitFor(); await quick.waitForFunction(() => { dispatchEvent(new Event('beforeprint')); return document.getElementById('ps-print'); }, null, { polling: 200, timeout: 10000 }).catch(() => {}); assert.equal(await quick.locator('#ps-print').count(), 1);
   await lesson(quick, 'BA/J05'); await press(quick, 'student');
   assert.deepEqual(await quick.evaluate(() => [window.sheets.at(-1).dataset.lesson, !!document.querySelector('#ps-print'), document.body.classList.contains('ps-printing')]), ['BA-J05.en', false, false]);
   await quick.close();

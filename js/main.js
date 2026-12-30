@@ -1,5 +1,5 @@
 // Routes: #/home  #/time  #/prophecy/id  #/end  #/bible/43/3/16  #/links/43/3/16  #/calendar  #/study/term/grace  #/search/word  #/about
-const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: el => viewTrail(el), time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: (el,p) => viewTeach(el,p), more: el => viewMore(el), search: viewSearch };
+const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: el => viewGospelHarmony(el), trail: el => viewTrail(el), time: (el, p) => viewTime(el, p), story: (el, p) => viewStory(el, p), dispensations: (el, p) => viewDisps(el, p), map: (el, p) => viewMap(el, p), words: (el, p) => viewWords(el, p), survey: (el, p) => viewSurvey(el, p), lines: (el, p) => viewLines(el, p), prophecy: (el, p) => viewProphecy(el, p), end: (el, p) => viewEnd(el, p), bible: (el, p) => viewBible(el, p), links: (el, p) => viewLinks(el, p), calendar: (el, p) => viewCalendar(el, p), study: (el, p) => viewStudy(el, p), about: (el, p) => viewAbout(el, p), teach: (el,p) => viewTeach(el,p), more: el => viewMore(el), search: (el, p) => viewSearch(el, p) };
 const NAV = ['home', 'bible', 'time', 'study', 'teach', 'about'];
 const MENU = {
   home: ['home'], bible: ['bible', 'links', 'survey', 'gospel', 'reading'], time: ['time', 'prophecy', 'story', 'dispensations', 'end', 'map'],
@@ -19,18 +19,23 @@ function track() {
 // The map writes the chosen event in the address. Back must know the page by that address.
 function renamed() { if (VISITED.length) { VISITED[VISITED.length - 1] = currentPage = location.hash; remember('map', '', $('#view')); } }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
-const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: () => ['printStudio'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: p => p[1] ? ['printHome', 'printStudio'] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+// Pages that open with only the parts named here. Every other page also waits for all of PARTS (js/core.js).
+const LIGHT = { home: () => [], print: () => [], teach: () => [], more: () => [], hymnal: () => ['slideshow'], time: () => ['timeline'], story: () => ['timeline'], dispensations: () => ['timeline'], end: () => ['timeline'], trail: () => ['timeline'], prophecy: p => p[1] ? ['timeline', 'lessons'] : ['timeline'], bible: () => ['reader', 'lessons'], links: () => ['reader', 'lessons'] };
+const needsOf = (name, p) => [...(Object.hasOwn(LIGHT, name) ? LIGHT[name](p) : PARTS), ...(Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [])];
 let wordsFailed = false; // without the Tagalog or Cebuano words the page still opens, with English labels
 function waitForFiles() {
-  const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [];
+  const h = location.hash, p = h.replace(/^#\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = needsOf(name, p);
   const words = name !== 'home' && LANG !== 'en' && !wordsFailed && !laterReady(['uiWords']); // the front page has its own words
   if (!words && laterReady(need)) return false;
+  // A search of the whole Bible must not go on downloading while the next page waits for its files.
+  if (document.body.dataset.view === 'search') { leave?.(); leave = null; }
   const v = $('#view'), first = !v.childNodes.length; // keep the old page on screen until the new one is ready
   if (first) v.innerHTML = '<div class="page"><p class="hint" role="status">' + t('loading') + '</p></div>'; else toast(t('loading'));
   (words ? loadLater(['uiWords']).catch(() => { wordsFailed = true; }) : Promise.resolve()).then(() => loadLater(need)).then(() => { doneLoading(); if (location.hash === h) { if (first) v.replaceChildren(); route(); } }, error => {
     doneLoading();
     if (location.hash !== h) return;
-    if (!h) return void (location.hash = '#/time'); // the front page could not load: the Timeline is on the first page
+    if (!h) return void (location.hash = '#/time'); // the front page could not load: try the Timeline
     const detail=String(error?.message||'Unknown loading error');
     v.replaceChildren();
     const page=document.createElement('div');page.className='page';
@@ -111,28 +116,6 @@ function notePlace() {
 }
 addEventListener('pagehide', notePlace);
 document.addEventListener('visibilitychange', () => { if (document.hidden) notePlace(); });
-// Opening the app when a newer version is published: it is fetched before the app is used, with a short message over the
-// old page. Offline, too slow (20 seconds) or failed: the saved version opens and works, and the update is tried again.
-let opening = false;
-function openingScreen(on) {
-  opening = on;
-  if (!on) return $('#updating')?.remove();
-  if ($('#updating')) return;
-  const screen = document.createElement('div');
-  screen.id = 'updating'; screen.setAttribute('role', 'status'); screen.textContent = 'Updating Foundation of Truth. Please wait…';
-  document.body.append(screen);
-}
-async function openUpdated(reg, checked) {
-  if (!reg.waiting) await Promise.race([checked, new Promise(ok => setTimeout(ok, 8000))]);
-  const locks = navigator.locks ? (await navigator.locks.query()).held : [];
-  // Read the new version only after those waits: its install can fail during them, and the message that would take
-  // the screen down has then already passed. Not over a page in use, and not while another window teaches or presents.
-  const coming = [reg.installing, reg.waiting].some(worker => worker && worker.state !== 'redundant');
-  if (!coming || lastTouch || switchedTooOften() || presenting() || locks.some(l => l.name === 'fot-busy')) return;
-  openingScreen(true);
-  setTimeout(openingScreen, 20000, false);
-  loadLater(['offline']).catch(() => openingScreen(false)); // it prepares the new version and switches to it
-}
 // A guard against update loops: after six new versions within ten minutes, the next one waits for a later opening.
 const SWITCHES = 'fot-switches';
 const switches = () => { try { return JSON.parse(localStorage.getItem(SWITCHES)).filter(t => Date.now() - t < 600000); } catch { return []; } };
@@ -144,30 +127,33 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v259';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v260';
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
   addEventListener('hashchange', () => { typed = false; });
   let had = !!sw.controller; // the very first save is not an update
-  sw.addEventListener('controllerchange', () => { if (had) { noteSwitch(); updateReady = true; if (!refreshIfReady(opening)) openingScreen(false); } had = true; });
+  sw.addEventListener('controllerchange', () => { if (had) { noteSwitch(); updateReady = true; refreshIfReady(); } had = true; });
   setInterval(refreshIfReady, 3000, false);
   return sw.register('sw.js').then(reg => {
     let last = 0; // check immediately on every launch, then periodically while open
-    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); return reg.update().catch(() => { last = 0; }); } }; // no internet: ask again next time
+    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); return reg.update().catch(() => { last = 0; again(); }); } };
     // Right after a release the server can still send old files, and the new version refuses to install.
-    // Try again soon, three times at most, instead of waiting half an hour.
+    // Try again soon, four times at most, instead of waiting half an hour. What has arrived is kept: it goes on from there.
+    // The same when the question itself was lost on a weak connection. Without internet the 'online' event asks again.
     let retries = 0;
+    const again = () => { if (retries < 4 && navigator.onLine !== false) setTimeout(look, [15000, 60000, 180000, 600000][retries++], 0); };
     const follow = worker => {
       let installed = false;
+      // The saved version opens and works at once; js/offline.js shows how far the new one is and opens it when it is complete.
+      if (worker && had) loadLater(['offline']).catch(() => {});
       worker?.addEventListener('statechange', () => {
         if (worker.state === 'installed') { installed = true; retries = 0; }
-        else if (worker.state === 'redundant' && !installed) { openingScreen(false); if (retries < 3) setTimeout(look, [60000, 180000, 600000][retries++], 0); }
+        else if (worker.state === 'redundant' && !installed) again();
       });
     };
     follow(reg.installing);
     reg.addEventListener('updatefound', () => follow(reg.installing));
-    const checked = look(0); // do not leave a newly opened tab on an older offline shell
-    if (had) openUpdated(reg, checked).catch(() => openingScreen(false));
+    look(0); // do not leave a newly opened tab on an older offline shell
     document.addEventListener('visibilitychange', () => { refreshIfReady(); look(60000); });
     addEventListener('online', () => look(0));
     setInterval(look, 60000, 1800000);
@@ -266,8 +252,17 @@ const afterFirstPage = () => {
   if ('serviceWorker' in navigator && location.protocol === 'https:') loadLater(['offline']).catch(() => {});
   // The menu files too: none is then asked for while a new version is taking over.
   loadLater(['menus']).then(() => loadStyle('menus'), () => {});
-  // Optional content must never block the update check.
-  loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});
+  // The other parts, one at a time and only when nothing else is going on, so that the first taps are answered at once
+  // on a slow phone too. A page that needs one of them sooner asks for it itself (waitForFiles).
+  const pause = ms => new Promise(ok => setTimeout(ok, ms));
+  const idle = async () => {
+    while (Date.now() - lastTouch < 1500 || Object.keys(onTheWay).length) await pause(300);
+    await new Promise(ok => typeof requestIdleCallback === 'function' ? requestIdleCallback(ok, { timeout: 4000 }) : setTimeout(ok, 200));
+  };
+  (async () => {
+    await pause(1500);
+    for (const part of ['timeline', 'reader', 'lessons', 'studyPages', 'maps', 'slideshow', 'gospel', 'lines', 'links', 'theology', 'reading', 'survey', 'curriculum']) { await idle(); await loadLater([part]); }
+  })().catch(() => {});
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   // Register as soon as the app scripts have loaded, independently of later content.

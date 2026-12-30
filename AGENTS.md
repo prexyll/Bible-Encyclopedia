@@ -144,7 +144,13 @@ publication.
 
 ## Automatic updates (permanent requirement, owner 2026-12-26)
 Every time users open Foundation of Truth with an internet connection, the app checks for and installs available updates by itself, with no technical knowledge and no action from them. Never add a change that needs a manual refresh, cache clearing, reinstalling, a confirmation or an "Update" button.
-- The only ordinary messages: “Updating Foundation of Truth. Please wait…” and “Foundation of Truth is up to date.”
+- The only ordinary messages: “Updating Foundation of Truth — 45%. You can keep using it.” (a true figure), for the moment of the switch “Updating Foundation of Truth. Please wait…”, and “Foundation of Truth is up to date.”
+- **Update performance (permanent, owner 2026-12-30), for every release:**
+  - Download only new and changed files; reuse unchanged Bibles, lessons, drawings and other saved files. Change a file only when its content changes.
+  - Download in the background. The saved version opens at once and stays usable; nothing may cover the page while an update downloads.
+  - An interrupted download goes on where it stopped. A new version opens only when every file on its list is there and checked by hash.
+  - No blank screen, endless loading, or mixture of two versions. The earlier version's files stay until no window uses them.
+  - Before each release, run `node tools/measure-updates.mjs` (small and major release; fast, slow, very slow and interrupted line), record time and download size in SPEED.md, and do not release when it is slower or larger than the last release without a reason the owner has accepted.
 - Saved settings, schedules, church details, hymns and media stay. Offline use keeps working; a failed update keeps the last working version and is tried again.
 - Never interrupt teaching, a presentation, Bible reading or printing: the update then waits for a safe moment (SPEED.md, "How updates reach a phone or computer"). New pages or players with work a reload would lose must be added to `presenting()` or `reading()` in `js/main.js`.
 - Each release: raise the version in `index.html`, `fot-live.html` (`?v=`), `sw.js` (`be-v`), `js/main.js` and `js/study.js`, run `node tools/build-offline.mjs`, then `node tests/run.mjs targeted updates` (it needs the full git history). Updates from older releases are in `update-history-browser`: Full Regression, or `node tests/run.mjs targeted history`.
@@ -152,7 +158,8 @@ Every time users open Foundation of Truth with an internet connection, the app c
 - After publishing, open the live site on a device that had the previous version and see that it updates by itself.
 
 ## Speed (permanent; read SPEED.md before adding anything)
-- The first page must stay small. `tests/speed.test.mjs` fails when it grows past its limit. Do not raise the limit to make a change pass; load the new part later instead.
+- **Every development includes performance (permanent, owner 2026-12-30):** measure before and after, and check for regressions after every phase and before every release: start download (`node tests/startup-browser.mjs`), updates (`node tools/measure-updates.mjs`), old devices (`node tools/measure-lowend.mjs`), memory. Write the figures in SPEED.md or the plan.
+- The start of the app must stay within 340 KB, **every request counted** (`tests/startup-browser.mjs`; `tests/speed.test.mjs` is only the quick check). Do not raise the limit to make a change pass; load the new part later instead. Do not remove a feature just to make the download smaller.
 - New big content (over about 20 KB) goes in the `<template id="later">` list in index.html and in `LATER` in js/core.js, never in the normal script list.
 - Content per Bible book goes in one file per book, loaded only when that book opens.
 - Raising the version number is what sends an update to phones. The app then refreshes itself. Before release, run `node tests/run.mjs targeted updates`.

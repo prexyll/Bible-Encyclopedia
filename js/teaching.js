@@ -28,7 +28,7 @@ const Teaching = (() => {
     return { hash: extensions.map?.hash || rendered || hash(), scale, reader:TeachingReader.snapshot(), scroll: containers.map(el => ({path:pathOf(el),top:el.scrollTop,left:el.scrollLeft})),
       expanded:[...view().querySelectorAll('[aria-expanded][aria-controls]')].map(el=>({path:pathOf(el),open:el.getAttribute('aria-expanded')==='true'})),
       step: +(view().querySelector('.steps li.on')?.dataset.n || 0), details: [...view().querySelectorAll('details')].map(el=>({path:pathOf(el),open:el.open})), forms:[...view().querySelectorAll('input,select')].map(el=>({path:pathOf(el),value:el.value,checked:el.checked})), focus: view().contains(document.activeElement)?pathOf(document.activeElement):null,
-      timeline: {...TL}, map: {...MAP_CAM}, extensions };
+      timeline: typeof TL === 'undefined' ? null : {...TL}, map: typeof MAP_CAM === 'undefined' ? null : {...MAP_CAM}, extensions };
   }
   function stopRestore() { restoreGeneration++; cancelAnimationFrame(restoreFrame); clearTimeout(restoreTimer); observer?.disconnect(); observer = null; }
   function setScale(n) {
@@ -92,7 +92,7 @@ const Teaching = (() => {
       session.excursion=true;
     }
     TeachingReader.beforeRoute();
-    if (pending) { Object.assign(TL,pending.timeline); Object.assign(MAP_CAM,pending.map); scale = pending.scale; }
+    if (pending) { if (pending.timeline && typeof TL !== 'undefined') Object.assign(TL,pending.timeline); if (pending.map && typeof MAP_CAM !== 'undefined') Object.assign(MAP_CAM,pending.map); scale = pending.scale; }
   }
   function restoreLesson(el) {
     const origin = session?.origin;

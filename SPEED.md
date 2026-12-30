@@ -1,14 +1,15 @@
 # How to add something without making the app slow
 
-The first page (the timeline) must open fast on weak phone internet.
-Everything else can load after it, or when it is opened.
+The first page must open fast on weak phone internet.
+Everything else loads after it, or when it is opened. Since v260 the Timeline, lessons, Bible reader, maps and Print
+Studio sections are such parts too: each page waits only for its own (`LIGHT` and `NEEDS` in `js/main.js`).
 
 ## Where does the new thing go?
 
 | You want to add | Edit | Then run | Speed |
 |---|---|---|---|
 | A theology lesson | `db/theology.txt`, `db/theology-list.txt` | `tools/build-data.py` | Safe. Loads later. |
-| A Bible lesson | `db/lessons.txt` | `tools/build-data.py` | Watch the limit. Loads on the first page. |
+| A Bible lesson | `db/lessons.txt` | `tools/build-data.py` | Safe. Loads later (group `lessons`). |
 | A history event or prophecy | `db/history.csv`, `db/prophecies.txt` | `tools/build-data.py` | Watch the limit. Loads on the first page. |
 | Text for each Bible book | One file per book, like `data/tsk/43.js` | | Safe. Loads when that book opens. |
 | A new section with a lot of text | A new `data/` file, loaded later (steps below) | | Safe. |
@@ -50,8 +51,17 @@ Example: a section named `martyrs`.
 
 ## The speed limit
 
-`tests/speed.test.mjs` adds up what the first page downloads. The limit is 340 KB.
-If it fails, it names the biggest files. Move something to "later". Do not raise the limit.
+The limit is 340 KB, for everything a first visit downloads before the app can be used. Two tests hold it:
+
+- `tests/startup-browser.mjs` opens the front page, Timeline, Prophecy, Teach and Print Studio in a real browser and counts
+  every request, with fonts, style sheets and headers. This is the true figure.
+- `tests/speed.test.mjs` only adds up the files named in `index.html`. It is quick, and it is not the whole download.
+
+If one fails, it names the biggest files. Move something to "later". Do not raise the limit.
+
+| To start, v259 → v260 (KB) | Front page | Timeline | Prophecy | Teach | Print Studio |
+|---|---|---|---|---|---|
+| Measured 2026-12-30, `node tests/startup-browser.mjs [folder] --report` | 484 → 323 | 418 → 284 | 418 → 284 | 421 → 260 | 578 → 279 |
 
 ## Do not
 
@@ -76,14 +86,39 @@ If it fails, it names the biggest files. Move something to "later". Do not raise
 Nobody has to do anything. No refresh, no cache clearing, no reinstalling.
 
 1. The app checks for a new version every time it opens, when you come back to it, when the internet returns, and every 30 minutes.
-2. **On opening:** if a newer version is published, “Updating Foundation of Truth. Please wait…” covers the page while it is fetched, then the new version opens. Offline, after 20 seconds on a slow connection, or if it fails, the saved version opens instead.
-3. Only the files that changed are downloaded. `sw.js` copies the rest from the version already saved, after checking each against `offline-manifest.json`.
-4. **While the app is in use:** the new version is fetched quietly and opens at the next page change, when the window is put away, or after two quiet minutes. The reader's place and the Back button are kept.
-5. It never switches while you teach, show slides, print, play music or video, hold imported hymns or have a projector window open. It does not reload a page of Bible text or a lesson in front of the reader, or discard words typed on the Presentation desk.
-6. A failed update leaves the last working version in place and is tried again (after 1, 3 and 10 minutes, then at the next check).
-7. After an update the app says “Foundation of Truth is up to date.”
+2. **The saved version opens at once and can be used.** The new one is downloaded beside it. A small bar says how far it is: “Updating Foundation of Truth — 45%. You can keep using it.” Nothing covers the page (since v260).
+3. Only the files that changed are downloaded. `sw.js` copies the rest from the version already saved. Every file, copied or downloaded, is checked against `offline-manifest.json`; the new version can only open when all of them are right.
+4. An interrupted update goes on where it stopped: each file that has arrived is kept.
+5. If nobody has touched the page, the new version opens as soon as it is complete. **While the app is in use** it opens at the next page change, when the window is put away, or after two quiet minutes. The reader's place and the Back button are kept.
+6. It never switches while you teach, show slides, print, play music or video, hold imported hymns or have a projector window open. It does not reload a page of Bible text or a lesson in front of the reader, or discard words typed on the Presentation desk.
+7. A failed update leaves the last working version in place and is tried again (after 15 seconds, 1, 3 and 10 minutes, then at the next check).
+8. The files of the earlier version are removed only when no window uses them.
+9. After an update the app says “Foundation of Truth is up to date.”
 
 The rules for “safe” are `reading()` and `presenting()` in `js/main.js`. A release always uses the rules of the version the device **already has**: devices on v238 or earlier take their first update under the old rules (it opens when the app is left idle at the top of a page, or is closed completely and opened again).
+
+### How fast an update must be (permanent, owner 2026-12-30)
+
+Measure every release before publishing, and compare with the last row here:
+
+    node tools/measure-updates.mjs [folder of the version] --json file
+
+It makes a small release (4 changed files) and a major one (17) and updates a real browser on a fast, slow (1.6 Mbit/s) and very
+slow (0.4 Mbit/s) line, and on one that breaks halfway.
+
+| Update (seconds until the new version is open / seconds the app could not be used) | v259 | v260 |
+|---|---|---|
+| Small, fast line | 6.5 / 6.1 | 2.4 / 1.2 |
+| Small, slow line | 7.6 / 7.0 | 3.9 / 1.4 |
+| Small, very slow line | 11.1 / 9.9 | 6.8 / 1.2 |
+| Major, fast line | 6.2 / 5.9 | 2.0 / 1.2 |
+| Major, slow line | 10.0 / 9.4 | 5.9 / 1.2 |
+| Major, very slow line | 18.4 / 17.2 | 14.2 / 1.2 |
+| Major, very slow line, connection lost halfway for 5 seconds | 85.9 / 12.9 | 36.3 / 1.2 |
+
+The download was already small and is the same: about 45 KB for the small release and 365 KB for the major one (the whole app
+is 7.9 MB, or 60 MB with the library). What took the time was looking up each saved file (20 ms each, 160 times) and a screen that
+covered the page. The first update **from** v259 still shows that old screen, because the version on the device rules.
 
 After a push to main, GitHub needs a minute or two, sometimes up to 10, before phones can see the update.
 The Bible text, Strong's and dictionary files have no version number: `offline-manifest.json` finds the changed ones by their hash.

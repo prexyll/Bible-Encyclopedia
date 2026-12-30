@@ -86,21 +86,6 @@ const SPIRIT = ['angels', 'satan', 'demons'];
 const streamYears = s => [s[1], s[2]].map(storyYear);
 
 const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];
-const ERA_ART = (() => {
-  const A = Art, sc = (sky, y, inner, g) => A.sky(sky) + A.ground(y, g?.[0], g?.[1]) + inner, r = [];
-  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.purple }) + A.palm(560, 420, 2)));
-  r.push(() => sc('dusk', 370, A.mountain(400, 390, 420, 290, '#8b6f4c') + A.glow(400, 100, 90) + A.palm(680, 430, 1.6), ['#c7a765', '#9a7b45']));
-  r.push(() => sc('day', 380, A.temple(400, 400, 2.2) + A.crown(400, 60, 1.2)));
-  r.push(() => sc('dusk', 380, A.city(400, 400, 2.4, '#5d7fb0', '#44639a') + A.lion(130, 430, 1.1)));
-  r.push(() => sc('night', 380, A.stars(50, 300, 9) + A.scroll(400, 250, 1.9)));
-  r.push(() => sc('dusk', 380, A.rays(400, 190, 230) + A.glow(400, 190, 190) + A.mountain(400, 440, 620, 120, '#59633a') + A.cross(400, 340, 1.35)));
-  r.push(() => sc('night', 400, [160, 320, 480, 640].map(x => A.lampstand(x, 420, 1.8)).join('')));
-  r.push(() => sc('day', 400, A.book(400, 260, 3)));
-  r.push(() => sc('night', 380, A.stars(50, 300, 4) + A.mountain(240, 400, 420, 260, '#48506a', 1) + A.mountain(560, 400, 420, 200, '#39425c', 1) + A.flame(400, 430, 1.6)));
-  r.push(() => sc('day', 390, A.globe(400, 230, 150) + A.book(400, 340, 1.6)));
-  for (const id of ['rapture', 'seals', 'coming', 'millennium', 'newjerusalem']) r.push(() => SCENES[id]());
-  return r.map(f => { try { return f(); } catch { return ''; } });
-})();
 
 const endsOf = g => g.list.length > 1 ? `ends:${g.list.map(o => o.q.id)}` : '';
 const dashRef = r => refName(parseRef(r)).replace('-', '–');
@@ -606,9 +591,12 @@ function eventPanel(e) {
     ${p ? pThumb(p) : ''}<p>${esc(crossGaps(e.text))}</p>${(f => f.length ? `<h3>${ceb('Prophecy that points here')}</h3>${f.map(([q, s, a]) => `<button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span><i class="lkdot" style="background:${LINK_COL[linkKind(a)]}"></i>${esc(s.t)}: ${LINK_NAME[linkKind(a)].toLowerCase()}</span></button>`).join('')}` : '')(PROPHECIES.flatMap(q => q.steps.flatMap(s => s.at.filter(a => a.e === e.id).map(a => [q, s, a]))))}${e.refs ? `<h3>Read</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
     ${e.place || e.people ? `<h3>People and places</h3>${[...e.people.split(','), ...e.place.split(',')].map(s => s.trim()).filter(Boolean).map(s => `<a class="chip" href="#/study/name/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}` : ''}
     ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">Story: ${esc(s.t)}</a>`).join(' ')}
-    ${mapPlace(e.place.split(',')[0].trim()) ? `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>` : ''}
+    <span id="tmap"></span>
     ${['origen', 'erasmus', 'tyndale_nt', 'stephanus', 'genevabible', 'beza', 'elzevir', 'kjv', 'kjv1769', 'vulgate'].includes(e.id) ? `<a class="btn" href="#/lines">${ceb('Two lines of Bible text')}</a>` : ''}
     <div id="tcon"></div><h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
+  const map = $('#tmap'); // the map's places are not on the first page
+  const showMap = () => { if (map.isConnected && mapPlace(e.place.split(',')[0].trim())) map.innerHTML = `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>`; };
+  if (laterReady(['maps'])) showMap(); else loadLater(['maps']).then(showMap, () => {});
   connectStudy($('#tcon'), 'event', e.id);
   $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
 }
@@ -617,3 +605,6 @@ function streamPanel(s) {
   const [y0, y1] = streamYears(s);
   openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > NOW ? 'the future' : y1 === NOW ? 'today' : fy(y1)}`}</p>${p ? pThumb(p) : ''}<p>${linkify(crossGaps(I.d))}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
 }
+// These names change language by themselves, as the others do in js/ceb.js.
+ERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));
+Object.keys(LAYERS).forEach(k => cebKey(LAYERS, k));

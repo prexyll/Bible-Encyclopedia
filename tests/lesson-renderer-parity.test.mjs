@@ -13,6 +13,8 @@ const changedRenderers=['js/study.js','js/theology.js','js/gospel-harmony.js'];
 function app(legacy=false){
   const html=legacy?old(baseline,'index.html'):read('index.html');
   const paths=[...html.matchAll(/script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]).filter(f=>f!=='js/main.js');
+  // Since v260 the Timeline loads after the first page, so after js/ceb.js: read it last in both.
+  paths.push(...paths.splice(paths.indexOf('js/timeline.js'),1));
   const code=paths.map(f=>legacy&&changedRenderers.includes(f)?old(baseline,f):read(f)).join('\n');
   const fake='const document={addEventListener(){},querySelectorAll(){return []},body:{classList:{add(){}}},getElementById(){return {querySelector(){return {}}}}},localStorage={getItem(){return null},setItem(){}},navigator={language:"en"},innerWidth=1200;';
   return new Function(fake+code+`

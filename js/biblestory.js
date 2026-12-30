@@ -135,6 +135,22 @@ const FLOOD_AM = 1656;
 const chYears = h => h.c === 'future' ? 'No dates given' : `${h.a < 0 && h.b < 0 ? fy(astro(h.a)).replace(' BC', '') : fy(astro(storyYear(h.a)))} to ${h.b === NOW ? 'today' : fy(astro(storyYear(h.b)))}`;
 const chEvYear = y => y === null ? '' : fy(y === 'cross' ? crossYear() : y === 'baptism' ? atCross(29) : astro(y));
 const chBook = (n, ch) => { const id = bookId(n), [a, b] = ch ? ch.split('-') : [1]; return `<a class="bk ${id < 40 ? 'ot' : 'nt'}" href="#/bible/${id}/${a}"><b>${esc(bookName(id))}${ch ? ` ${a}${b ? '–' + b : ''}` : ''}</b><span>${bookSpan(id - 1)}</span></a>`; };
+// The pictures of the fifteen parts of the Timeline; the front page and the story use them too.
+const ERA_ART = (() => {
+  const A = Art, sc = (sky, y, inner, g) => A.sky(sky) + A.ground(y, g?.[0], g?.[1]) + inner, r = [];
+  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.purple }) + A.palm(560, 420, 2)));
+  r.push(() => sc('dusk', 370, A.mountain(400, 390, 420, 290, '#8b6f4c') + A.glow(400, 100, 90) + A.palm(680, 430, 1.6), ['#c7a765', '#9a7b45']));
+  r.push(() => sc('day', 380, A.temple(400, 400, 2.2) + A.crown(400, 60, 1.2)));
+  r.push(() => sc('dusk', 380, A.city(400, 400, 2.4, '#5d7fb0', '#44639a') + A.lion(130, 430, 1.1)));
+  r.push(() => sc('night', 380, A.stars(50, 300, 9) + A.scroll(400, 250, 1.9)));
+  r.push(() => sc('dusk', 380, A.rays(400, 190, 230) + A.glow(400, 190, 190) + A.mountain(400, 440, 620, 120, '#59633a') + A.cross(400, 340, 1.35)));
+  r.push(() => sc('night', 400, [160, 320, 480, 640].map(x => A.lampstand(x, 420, 1.8)).join('')));
+  r.push(() => sc('day', 400, A.book(400, 260, 3)));
+  r.push(() => sc('night', 380, A.stars(50, 300, 4) + A.mountain(240, 400, 420, 260, '#48506a', 1) + A.mountain(560, 400, 420, 200, '#39425c', 1) + A.flame(400, 430, 1.6)));
+  r.push(() => sc('day', 390, A.globe(400, 230, 150) + A.book(400, 340, 1.6)));
+  for (const id of ['rapture', 'seals', 'coming', 'millennium', 'newjerusalem']) r.push(() => SCENES[id]());
+  return r.map(f => { try { return f(); } catch { return ''; } });
+})();
 const CH_ART = (() => {
   const A = Art, C = A.C, tent = (x, y, s) => A.path(`M${x - 60 * s},${y} L${x},${y - 72 * s} L${x + 60 * s},${y}Z`, C.cream) + A.path(`M${x - 14 * s},${y} L${x},${y - 46 * s} L${x + 14 * s},${y}Z`, C.brown);
   return [

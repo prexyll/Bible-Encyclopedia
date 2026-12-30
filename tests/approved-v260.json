@@ -1,0 +1,254 @@
+{
+"css/app.css": [
+[
+".course-kind{margin:.1em 0;font-size:.82em;font-weight:600;color:var(--gold)}.course-refs{margin-top:.2em;font-size:.93em}\n",
+".course-kind{margin:.1em 0;font-size:.82em;font-weight:600;color:var(--gold)}.course-refs{margin-top:.2em;font-size:.93em}\n/* Over the old page while a new version is fetched at opening (js/main.js). */\n#updating{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:var(--bg);color:var(--ink);font-size:1.4rem;line-height:1.5;text-align:center}\n#updating::before{content:\"\";width:48px;height:48px;border:5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:fot-spin 1s linear infinite}\n@keyframes fot-spin{to{transform:rotate(1turn)}}\n@media (prefers-reduced-motion:reduce){#updating::before{animation:none}}\n\n"
+]
+],
+"index.html": [
+[
+"<link rel=\"stylesheet\" href=\"css/teaching.css?v=260\">\n",
+"<link rel=\"stylesheet\" href=\"css/teaching.css?v=259\">\n<link rel=\"stylesheet\" href=\"css/presentation.css?v=259\">\n<link rel=\"stylesheet\" href=\"css/gospel-harmony.css?v=259\">\n<link rel=\"stylesheet\" href=\"css/reading-calendar.css?v=259\">\n"
+],
+[
+"<script src=\"data/books.js?v=260\"></script>\n",
+"<script src=\"data/books.js?v=259\"></script>\n<script src=\"data/gospel-harmony.js?v=259\"></script>\n"
+],
+[
+"<script src=\"data/timeline.js?v=260\"></script>\n",
+"<script src=\"data/timeline.js?v=259\"></script>\n<script src=\"data/places.js?v=259\"></script>\n"
+],
+[
+"<script src=\"js/art.js?v=260\"></script>\n<script src=\"js/scenes.js?v=260\"></script>\n<script src=\"js/stories.js?v=260\"></script>\n<script src=\"js/core.js?v=260\"></script>\n<script src=\"js/lesson-view.js?v=260\"></script>\n<script src=\"js/biblestory.js?v=260\"></script>\n<script src=\"js/dispensations.js?v=260\"></script>\n<script src=\"js/ceb.js?v=260\"></script>\n<script src=\"js/prophecy.js?v=260\"></script>\n<!-- Loaded after the first page shows, or when a page needs them (LATER in js/core.js). See SPEED.md. -->\n<script src=\"js/teaching-reader.js?v=260\"></script>\n<script src=\"js/teaching.js?v=260\"></script>\n<template id=\"later\">\n<script src=\"js/timeline.js?v=260\"></script>\n",
+""
+],
+[
+"<script src=\"data/strongs.js?v=260\"></script>\n",
+"<script src=\"data/strongs.js?v=259\"></script>\n<script src=\"js/art.js?v=259\"></script>\n<script src=\"js/scenes.js?v=259\"></script>\n<script src=\"js/stories.js?v=259\"></script>\n<script src=\"js/calendar.js?v=259\"></script>\n<script src=\"js/core.js?v=259\"></script>\n<script src=\"js/lesson-view.js?v=259\"></script>\n<script src=\"js/timeline.js?v=259\"></script>\n<script src=\"js/biblestory.js?v=259\"></script>\n<script src=\"js/dispensations.js?v=259\"></script>\n<script src=\"js/ceb.js?v=259\"></script>\n<script src=\"js/map.js?v=259\"></script>\n<script src=\"js/prophecy.js?v=259\"></script>\n<script src=\"js/lines.js?v=259\"></script>\n"
+],
+[
+"<script src=\"data/places.js?v=260\"></script>\n<script src=\"js/map.js?v=260\"></script>\n<script src=\"js/lines.js?v=260\"></script>\n<script src=\"js/presentation.js?v=260\"></script>\n<script src=\"data/gospel-harmony.js?v=260\"></script>\n<script src=\"js/gospel-harmony.js?v=260\"></script>\n<script src=\"js/calendar.js?v=260\"></script>\n<script src=\"js/study.js?v=260\"></script>\n",
+"<!-- Loaded after the first page shows, or when a page needs them (LATER in js/core.js). See SPEED.md. -->\n<template id=\"later\">\n"
+],
+[
+"<script src=\"js/print-art.js?v=260\"></script>\n<script src=\"js/print-home.js?v=260\"></script>\n<script src=\"data/print-tracts.js?v=260\"></script>\n",
+"<script src=\"data/print-tracts.js?v=259\"></script>\n<script src=\"js/print-art.js?v=259\"></script>\n"
+],
+[
+"</template>\n<script src=\"js/main.js?v=260\"></script>\n",
+"</template>\n<script src=\"js/study.js?v=259\"></script>\n<script src=\"js/teaching-reader.js?v=259\"></script>\n<script src=\"js/teaching.js?v=259\"></script>\n<script src=\"js/gospel-harmony.js?v=259\"></script>\n<script src=\"js/main.js?v=259\"></script>\n<script src=\"js/presentation.js?v=259\"></script>\n"
+]
+],
+"js/biblestory.js": [
+[
+"// The pictures of the fifteen parts of the Timeline; the front page and the story use them too.\nconst ERA_ART = (() => {\n  const A = Art, sc = (sky, y, inner, g) => A.sky(sky) + A.ground(y, g?.[0], g?.[1]) + inner, r = [];\n  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.purple }) + A.palm(560, 420, 2)));\n  r.push(() => sc('dusk', 370, A.mountain(400, 390, 420, 290, '#8b6f4c') + A.glow(400, 100, 90) + A.palm(680, 430, 1.6), ['#c7a765', '#9a7b45']));\n  r.push(() => sc('day', 380, A.temple(400, 400, 2.2) + A.crown(400, 60, 1.2)));\n  r.push(() => sc('dusk', 380, A.city(400, 400, 2.4, '#5d7fb0', '#44639a') + A.lion(130, 430, 1.1)));\n  r.push(() => sc('night', 380, A.stars(50, 300, 9) + A.scroll(400, 250, 1.9)));\n  r.push(() => sc('dusk', 380, A.rays(400, 190, 230) + A.glow(400, 190, 190) + A.mountain(400, 440, 620, 120, '#59633a') + A.cross(400, 340, 1.35)));\n  r.push(() => sc('night', 400, [160, 320, 480, 640].map(x => A.lampstand(x, 420, 1.8)).join('')));\n  r.push(() => sc('day', 400, A.book(400, 260, 3)));\n  r.push(() => sc('night', 380, A.stars(50, 300, 4) + A.mountain(240, 400, 420, 260, '#48506a', 1) + A.mountain(560, 400, 420, 200, '#39425c', 1) + A.flame(400, 430, 1.6)));\n  r.push(() => sc('day', 390, A.globe(400, 230, 150) + A.book(400, 340, 1.6)));\n  for (const id of ['rapture', 'seals', 'coming', 'millennium', 'newjerusalem']) r.push(() => SCENES[id]());\n  return r.map(f => { try { return f(); } catch { return ''; } });\n})();\n",
+""
+]
+],
+"js/ceb.js": [
+[
+"PHASES.forEach(p => cebKey(p, 0));\n",
+"PHASES.forEach(p => cebKey(p, 0));\nERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));\nObject.keys(LAYERS).forEach(k => cebKey(LAYERS, k));\n"
+]
+],
+"js/core.js": [
+[
+"const LATER = { timeline: ['js/timeline.js'], lessons: ['data/lessons.js', 'data/fot-daniel-lesson.js', 'data/fot-gospel-five-things.js', 'data/fot-gospel-roads.js', 'data/fot-gospel-three-standards.js'], reader: ['data/strongs.js', 'js/words.js', 'js/bible.js'], maps: ['data/places.js', 'js/map.js'], lines: ['js/lines.js'], slideshow: ['js/presentation.js'], gospel: ['data/gospel-harmony.js', 'js/gospel-harmony.js'], studyPages: ['js/calendar.js', 'js/study.js'], menus: ['js/menus.js'], home: ['js/home.js'], offline: ['js/offline.js'], uiWords: ['js/ui-words.js'], trail: ['js/trail.js'], timelinePeople: ['data/timeline-people.js', 'js/timeline-people.js'], timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], guide: ['js/guide.js'], printHome: ['js/print-art.js', 'js/print-home.js'], printStudio: ['data/print-tracts.js', 'js/print-qr.js', 'js/print-layout.js', 'js/print-studio.js'], encyclopedia: ['data/encyclopedia-index.js', 'js/encyclopedia.js'], encTerms: ['data/encyclopedia-terms.js'], encNames: ['data/encyclopedia-people.js', 'data/encyclopedia-places.js'], discipleship: ['data/topic-lessons.js', 'js/topic-lessons.js', 'data/discipleship.js', 'js/discipleship.js'], gospelChron: ['data/gospel-chronology.js'], jesus: ['data/jesus-lessons.js', 'js/jesus-lessons.js'], library: ['data/teaching-library.js'], related: ['data/related-studies.js'], atlas: ['data/atlas.js', 'data/map-study.js', 'js/atlas.js'], mapWild: ['data/map-wild.js'], atlasHills: ['data/atlas-hills.js'], atlasHoly: ['data/atlas-holy.js'], visuals: ['data/visuals.js', 'js/visual-art.js', 'js/visuals.js'], curriculum: ['data/curriculum-lessons.js', 'js/curriculum.js', 'js/lesson-figures.js'], survey: ['data/survey.js', 'js/survey.js'], wordVerses: ['js/word-verses.js'], bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], office: ['js/fot-office.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-show.js', 'js/fot-library-art.js', 'js/fot-library.js', 'js/fot-library-view.js', 'js/fot-control-center.js'], present: ['js/fot-slides.js', 'js/fot-translate.js', 'js/fot-content.js', 'js/fot-bible-search.js', 'js/fot-hymn-vault.js', 'js/fot-hymn-sheet.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };\n// Parts that were on the first page until v260. Every page but the first ones (LIGHT in js/main.js) waits for all of them.\nconst PARTS = ['timeline', 'lessons', 'reader', 'maps', 'lines', 'slideshow', 'gospel', 'studyPages'];\n// Groups that another group reads, loaded before it.\nconst FIRST = { studyPages: ['lessons'], gospel: ['slideshow'], curriculum: ['lessons'], theology: ['lessons'], discipleship: ['lessons'], timelineBooks: ['lessons'], visuals: ['lessons'], encyclopedia: ['lessons', 'maps'], atlas: ['maps'] };\n// Styles of a group, asked for with it.\nconst STYLES = { slideshow: 'presentation', gospel: 'gospel-harmony', reading: 'reading-calendar' };\n",
+"const LATER = { menus: ['js/menus.js'], home: ['js/home.js'], offline: ['js/offline.js'], uiWords: ['js/ui-words.js'], trail: ['js/trail.js'], timelinePeople: ['data/timeline-people.js', 'js/timeline-people.js'], timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], guide: ['js/guide.js'], printStudio: ['data/print-tracts.js', 'js/print-art.js', 'js/print-qr.js', 'js/print-layout.js', 'js/print-studio.js'], encyclopedia: ['data/encyclopedia-index.js', 'js/encyclopedia.js'], encTerms: ['data/encyclopedia-terms.js'], encNames: ['data/encyclopedia-people.js', 'data/encyclopedia-places.js'], discipleship: ['data/topic-lessons.js', 'js/topic-lessons.js', 'data/discipleship.js', 'js/discipleship.js'], gospelChron: ['data/gospel-chronology.js'], jesus: ['data/jesus-lessons.js', 'js/jesus-lessons.js'], library: ['data/teaching-library.js'], related: ['data/related-studies.js'], atlas: ['data/atlas.js', 'data/map-study.js', 'js/atlas.js'], mapWild: ['data/map-wild.js'], atlasHills: ['data/atlas-hills.js'], atlasHoly: ['data/atlas-holy.js'], visuals: ['data/visuals.js', 'js/visual-art.js', 'js/visuals.js'], curriculum: ['data/curriculum-lessons.js', 'js/curriculum.js', 'js/lesson-figures.js'], survey: ['data/survey.js', 'js/survey.js'], wordVerses: ['js/word-verses.js'], bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], office: ['js/fot-office.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-show.js', 'js/fot-library-art.js', 'js/fot-library.js', 'js/fot-library-view.js', 'js/fot-control-center.js'], present: ['js/fot-slides.js', 'js/fot-translate.js', 'js/fot-content.js', 'js/fot-bible-search.js', 'js/fot-hymn-vault.js', 'js/fot-hymn-sheet.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };\n"
+],
+[
+"const loadLater = groups => Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));\n",
+"const loadLater = groups => Promise.all(groups.map(async g => { const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));\n"
+],
+[
+"// Filled by data/lessons.js and js/curriculum.js when they load.\nlet lessonIndex = [], lessonCount = 0;\nconst lessonsAt = (b, c, v) => {\n  const all = typeof LESSONS === 'undefined' ? [] : LESSONS;\n  if (all.length !== lessonCount) { lessonIndex = all.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) })); lessonCount = all.length; }\n  return lessonIndex.filter(x => x.refs.some(r => covers(r, b, c, v))).map(x => x.l);\n};\n",
+"const lessonRefs = LESSONS.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) }));\nconst lessonsAt = (b, c, v) => lessonRefs.filter(x => x.refs.some(r => covers(r, b, c, v))).map(x => x.l);\n"
+],
+[
+"  const need = ['links', 'lessons', 'reader'];\n  if (laterReady(need)) return versePanelNow(r);\n  toast(t('loading')); loadLater(need).then(show, show);\n",
+"  if (laterReady(['links'])) return versePanelNow(r);\n  toast(t('loading')); loadLater(['links']).then(show, show);\n"
+]
+],
+"js/curriculum.js": [
+[
+"LESSONS.push(...CURRICULUM);\n",
+"LESSONS.push(...CURRICULUM);\nlessonRefs.push(...CURRICULUM.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) })));\n"
+]
+],
+"js/main.js": [
+[
+"const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: el => viewGospelHarmony(el), trail: el => viewTrail(el), time: (el, p) => viewTime(el, p), story: (el, p) => viewStory(el, p), dispensations: (el, p) => viewDisps(el, p), map: (el, p) => viewMap(el, p), words: (el, p) => viewWords(el, p), survey: (el, p) => viewSurvey(el, p), lines: (el, p) => viewLines(el, p), prophecy: (el, p) => viewProphecy(el, p), end: (el, p) => viewEnd(el, p), bible: (el, p) => viewBible(el, p), links: (el, p) => viewLinks(el, p), calendar: (el, p) => viewCalendar(el, p), study: (el, p) => viewStudy(el, p), about: (el, p) => viewAbout(el, p), teach: (el,p) => viewTeach(el,p), more: el => viewMore(el), search: (el, p) => viewSearch(el, p) };\n",
+"const ROUTES = { home: el => viewHome(el), print: (el, p) => viewPrintStudio(el, p), 'philippine-history': (el,p) => viewChurchHistory(el,p,13), 'missionary-history': (el,p) => viewChurchHistory(el,p,12), 'church-history': (el,p) => viewChurchHistory(el,p), 'bible-history': (el,p) => viewBibleHistoryLessons(el,p), 'bc-ad': (el,p) => viewBcAdLessons(el,p), 'calendar-tools': (el, p) => viewCalendarTools(el, p), 'calendar-lessons': (el, p) => viewCalendarLessons(el, p), control: (el) => viewFOTControlCenter(el), hymnal: (el) => viewFOTHymnal(el), reading: (el, p) => viewReadingCalendar(el, p), gospel: viewGospelHarmony, trail: el => viewTrail(el), time: viewTime, story: viewStory, dispensations: viewDisps, map: viewMap, words: viewWords, survey: (el, p) => viewSurvey(el, p), lines: viewLines, prophecy: viewProphecy, end: viewEnd, bible: viewBible, links: viewLinks, calendar: viewCalendar, study: viewStudy, about: viewAbout, teach: (el,p) => viewTeach(el,p), more: el => viewMore(el), search: viewSearch };\n"
+],
+[
+"const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: p => p[1] ? ['printHome', 'printStudio'] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };\n// Pages that open with only the parts named here. Every other page also waits for all of PARTS (js/core.js).\nconst LIGHT = { home: () => [], print: () => [], teach: () => [], more: () => [], hymnal: () => ['slideshow'], time: () => ['timeline'], story: () => ['timeline'], dispensations: () => ['timeline'], end: () => ['timeline'], trail: () => ['timeline'], prophecy: p => p[1] ? ['timeline', 'lessons'] : ['timeline'], bible: () => ['reader', 'lessons'], links: () => ['reader', 'lessons'] };\nconst needsOf = (name, p) => [...(Object.hasOwn(LIGHT, name) ? LIGHT[name](p) : PARTS), ...(Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [])];\n",
+"const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: () => ['printStudio'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], bible: () => ['links', 'curriculum'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };\n"
+],
+[
+"  const h = location.hash, p = h.replace(/^#\\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = needsOf(name, p);\n",
+"  const h = location.hash, p = h.replace(/^#\\/?/, '').split('/'), name = Object.hasOwn(ROUTES, p[0]) ? p[0] : 'home', need = Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [];\n"
+],
+[
+"  // A search of the whole Bible must not go on downloading while the next page waits for its files.\n  if (document.body.dataset.view === 'search') { leave?.(); leave = null; }\n",
+""
+],
+[
+"    if (!h) return void (location.hash = '#/time'); // the front page could not load: try the Timeline\n",
+"    if (!h) return void (location.hash = '#/time'); // the front page could not load: the Timeline is on the first page\n"
+],
+[
+"document.addEventListener('visibilitychange', () => { if (document.hidden) notePlace(); });\n",
+"document.addEventListener('visibilitychange', () => { if (document.hidden) notePlace(); });\n// Opening the app when a newer version is published: it is fetched before the app is used, with a short message over the\n// old page. Offline, too slow (20 seconds) or failed: the saved version opens and works, and the update is tried again.\nlet opening = false;\nfunction openingScreen(on) {\n  opening = on;\n  if (!on) return $('#updating')?.remove();\n  if ($('#updating')) return;\n  const screen = document.createElement('div');\n  screen.id = 'updating'; screen.setAttribute('role', 'status'); screen.textContent = 'Updating Foundation of Truth. Please wait…';\n  document.body.append(screen);\n}\nasync function openUpdated(reg, checked) {\n  if (!reg.waiting) await Promise.race([checked, new Promise(ok => setTimeout(ok, 8000))]);\n  const locks = navigator.locks ? (await navigator.locks.query()).held : [];\n  // Read the new version only after those waits: its install can fail during them, and the message that would take\n  // the screen down has then already passed. Not over a page in use, and not while another window teaches or presents.\n  const coming = [reg.installing, reg.waiting].some(worker => worker && worker.state !== 'redundant');\n  if (!coming || lastTouch || switchedTooOften() || presenting() || locks.some(l => l.name === 'fot-busy')) return;\n  openingScreen(true);\n  setTimeout(openingScreen, 20000, false);\n  loadLater(['offline']).catch(() => openingScreen(false)); // it prepares the new version and switches to it\n}\n"
+],
+[
+"  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v260';\n",
+"  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v259';\n"
+],
+[
+"  sw.addEventListener('controllerchange', () => { if (had) { noteSwitch(); updateReady = true; refreshIfReady(); } had = true; });\n",
+"  sw.addEventListener('controllerchange', () => { if (had) { noteSwitch(); updateReady = true; if (!refreshIfReady(opening)) openingScreen(false); } had = true; });\n"
+],
+[
+"    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); return reg.update().catch(() => { last = 0; again(); }); } };\n",
+"    const look = wait => { if (!document.hidden && Date.now() - last >= wait) { last = Date.now(); return reg.update().catch(() => { last = 0; }); } }; // no internet: ask again next time\n"
+],
+[
+"    // Try again soon, four times at most, instead of waiting half an hour. What has arrived is kept: it goes on from there.\n    // The same when the question itself was lost on a weak connection. Without internet the 'online' event asks again.\n",
+"    // Try again soon, three times at most, instead of waiting half an hour.\n"
+],
+[
+"    const again = () => { if (retries < 4 && navigator.onLine !== false) setTimeout(look, [15000, 60000, 180000, 600000][retries++], 0); };\n",
+""
+],
+[
+"      // The saved version opens and works at once; js/offline.js shows how far the new one is and opens it when it is complete.\n      if (worker && had) loadLater(['offline']).catch(() => {});\n",
+""
+],
+[
+"        else if (worker.state === 'redundant' && !installed) again();\n",
+"        else if (worker.state === 'redundant' && !installed) { openingScreen(false); if (retries < 3) setTimeout(look, [60000, 180000, 600000][retries++], 0); }\n"
+],
+[
+"    look(0); // do not leave a newly opened tab on an older offline shell\n",
+"    const checked = look(0); // do not leave a newly opened tab on an older offline shell\n    if (had) openUpdated(reg, checked).catch(() => openingScreen(false));\n"
+],
+[
+"  // The other parts, one at a time and only when nothing else is going on, so that the first taps are answered at once\n  // on a slow phone too. A page that needs one of them sooner asks for it itself (waitForFiles).\n  const pause = ms => new Promise(ok => setTimeout(ok, ms));\n  const idle = async () => {\n    while (Date.now() - lastTouch < 1500 || Object.keys(onTheWay).length) await pause(300);\n    await new Promise(ok => typeof requestIdleCallback === 'function' ? requestIdleCallback(ok, { timeout: 4000 }) : setTimeout(ok, 200));\n  };\n  (async () => {\n    await pause(1500);\n    for (const part of ['timeline', 'reader', 'lessons', 'studyPages', 'maps', 'slideshow', 'gospel', 'lines', 'links', 'theology', 'reading', 'survey', 'curriculum']) { await idle(); await loadLater([part]); }\n  })().catch(() => {});\n",
+"  // Optional content must never block the update check.\n  loadLater(['links']).then(() => loadLater(['theology'])).then(() => loadLater(['reading', 'survey', 'curriculum'])).catch(() => {});\n"
+]
+],
+"js/offline.js": [
+[
+"  let replaced = false; // a newer version has taken over while this window stays open\n  const current = async () => !replaced && await caches.has(SHELL);\n",
+"  const current = () => caches.has(SHELL);\n"
+],
+[
+"  // sw.js says how much of the app files has arrived. later: library files it changes, which prepare() downloads after them.\n  let first = 0, later = 0;\n  if (typeof BroadcastChannel === 'function') new BroadcastChannel('fot-update').onmessage = ({ data }) => {\n    if (!(data.version > N) || !navigator.serviceWorker.controller || preparing) return;\n    first = data.total; later = wanted() ? data.later : 0;\n    set(update, 'installing', data.done, first + later);\n  };\n",
+""
+],
+[
+"        // The app files were the first part of the same download, so the figure goes on from there.\n        const before = later ? first : 0;\n        set(update, 'downloading', before, before + total);\n        await download(missing, f => set(update, 'downloading', before + (done += f[1]), before + total), async () => registration.waiting === worker);\n",
+"        set(update, 'downloading', 0, total);\n        await download(missing, f => set(update, 'downloading', done += f[1], total), async () => registration.waiting === worker);\n"
+],
+[
+"  // Chrome can lose the switch when it is asked for while the page is still loading its own files (found in v260: the\n  // version waited until the app was closed). So first the page is calm for half a second; ten seconds at most.\n  async function calm() {\n    for (let quiet = 0, tries = 0; tries < 100; tries++) {\n      quiet = document.readyState === 'complete' && !Object.keys(onTheWay).length ? quiet + 1 : 0;\n      if (quiet > 5) return true;\n      await pause(100);\n    }\n    return false;\n  }\n",
+""
+],
+[
+"  let asked = Promise.resolve(); // one question at a time\n  const apply = page => asked = asked.then(() => change(page)).catch(() => false);\n  async function change(page) {\n    const worker = registration?.waiting, may = () => !inUse() && !switchedTooOften() && (page || typeof reading !== 'function' || !reading());\n    if (!worker || prepared !== worker || !may() || !await calm() || !may()) return false;\n",
+"  async function apply(page) {\n    const worker = registration?.waiting;\n    if (!worker || prepared !== worker || inUse()) return false;\n    if (switchedTooOften() || (!page && !opening && typeof reading === 'function' && reading())) return false;\n"
+],
+[
+"    else {\n      navigator.serviceWorker.removeEventListener('controllerchange', reload);\n      // Lost all the same: loading the page again lets the switch through. Once only for each version.\n      const stuck = 'fot-stuck';\n      if (answer === 'silent' && may() && sessionStorage.getItem(stuck) !== String(N)) { sessionStorage.setItem(stuck, String(N)); reloadHere(); }\n    }\n",
+"    else navigator.serviceWorker.removeEventListener('controllerchange', reload);\n"
+],
+[
+"    if (registration?.installing && controlled && !preparing) return set(update, 'installing', update.phase === 'installing' ? update.done : 0, update.phase === 'installing' ? update.total : 0);\n",
+"    if (registration?.installing && controlled && !preparing) return set(update, 'installing', 0, 0);\n"
+],
+[
+"    await apply();\n",
+"    // Refused or failed while the app is opening: show the saved version now.\n    if (!await apply() && opening) openingScreen(false);\n"
+],
+[
+"  const updateWords = () => update.phase === 'applying' ? 'Updating Foundation of Truth. Please wait…'\n    : `Updating Foundation of Truth${update.total ? ` — ${percent(update)}%` : ''}. You can keep using it.`;\n",
+"  const UPDATING = 'Updating Foundation of Truth. Please wait…';\n"
+],
+[
+"        + '<div data-part=\"update\" hidden><p class=\"offline-state\"></p><progress max=\"100\" aria-label=\"Update download\"></progress></div>';\n",
+"        + '<div data-part=\"update\" hidden><p class=\"offline-state\" role=\"status\"></p></div>';\n"
+],
+[
+"    const box2 = part('update'), [uState, uBar] = box2.children;\n    put(uState, 'textContent', updateWords());\n    uBar.setAttribute('value', percent(update));\n    put(uBar, 'hidden', !updating() || !update.total);\n",
+"    const box2 = part('update');\n    put(box2.firstChild, 'textContent', UPDATING);\n"
+],
+[
+"    if (updating()) { kind = 'update'; words = updateWords(); }\n",
+"    if (updating()) { kind = 'update'; words = UPDATING; }\n"
+],
+[
+"  let had = !!navigator.serviceWorker.controller; // the first save of the app replaces nothing\n  navigator.serviceWorker.addEventListener('controllerchange', () => { replaced = had; had = true; });\n",
+""
+],
+[
+"  // The files of the version before this one go when every open window has this version (sw.js, tidy).\n  const tidy = () => { if (!replaced) navigator.serviceWorker.controller?.postMessage({ type: 'fot-tidy' }); };\n  if (navigator.locks) navigator.locks.request(`fot-window-${N}`, { mode: 'shared' }, () => { tidy(); return new Promise(() => {}); }).catch(() => {});\n  else tidy();\n",
+""
+]
+],
+"js/print-studio.js": [
+[
+"// Print Studio, Gospel Tracts: #/print/tracts, #/print/tracts/<slug>. Loaded only when opened (SPEED.md).\n",
+"// Print Studio: #/print, #/print/tracts, #/print/tracts/<slug>. Loaded only when opened (SPEED.md).\n"
+],
+[
+"  const CATEGORY_NAMES = { salvation: 'Salvation', assurance: 'Assurance', 'christian-life': 'Christian life', eternity: 'Eternity', prophecy: 'Prophecy' };\n",
+"  const CATEGORY_NAMES = { salvation: 'Salvation', assurance: 'Assurance', 'christian-life': 'Christian life', eternity: 'Eternity', prophecy: 'Prophecy' };\n  const SECTIONS = [['tracts', 'Gospel Tracts', 'Printable tracts in English, Tagalog and Cebuano', 'way'],\n    ['', 'Bible Lesson Handouts', 'Lessons on one or two pages', 'light'], ['', 'New Believers Booklets', 'The first steps of a new believer', 'water'],\n    ['', 'Scripture Cards', 'Memory verses to carry and give', 'gift'], ['', 'Bible Maps and Charts', 'Large sheets for teaching', 'road'], ['', 'Custom Print Layouts', 'Your own words and pictures', 'ways']];\n"
+],
+[
+"  // ---------- Pages ----------\n",
+"  // ---------- Pages ----------\n  async function hub(el) {\n    el.innerHTML = `<div class=\"page wide ps\"><h1>Print Studio</h1><p class=\"lead\">Make your own Bible literature, ready for any printer, without internet.</p><div class=\"ps-hub\">${SECTIONS.map(([to, name, about, art]) =>\n      `<${to ? `a href=\"#/print/${to}\"` : 'div'} class=\"ps-section${to ? '' : ' later'}\"><span class=\"thumb-art t-olive\">${PrintArt.own(PrintArt.scene(art))}</span><b>${name}</b><small>${about}</small>${to ? '' : '<em>Later phase</em>'}</${to ? 'a' : 'div'}>`).join('')}</div></div>`;\n    stylesReady().catch(() => {});\n  }\n"
+],
+[
+"    return PrintHome.view(el);\n",
+"    return hub(el), null;\n"
+],
+[
+"})();\n",
+"})();\nfunction viewPrintStudio(el, p) { return PrintStudio.view(el, p); }\n"
+]
+],
+"js/study.js": [
+[
+"  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v260</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
+"  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v259</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n"
+]
+],
+"js/teaching.js": [
+[
+"      timeline: typeof TL === 'undefined' ? null : {...TL}, map: typeof MAP_CAM === 'undefined' ? null : {...MAP_CAM}, extensions };\n",
+"      timeline: {...TL}, map: {...MAP_CAM}, extensions };\n"
+],
+[
+"    if (pending) { if (pending.timeline && typeof TL !== 'undefined') Object.assign(TL,pending.timeline); if (pending.map && typeof MAP_CAM !== 'undefined') Object.assign(MAP_CAM,pending.map); scale = pending.scale; }\n",
+"    if (pending) { Object.assign(TL,pending.timeline); Object.assign(MAP_CAM,pending.map); scale = pending.scale; }\n"
+]
+],
+"js/timeline.js": [
+[
+"const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];\n",
+"const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c', '#1d2740', '#8fa79a', '#1d2740', '#8fa79a', '#5b4a63', '#4d2f33', '#5b4a63', '#8fa79a', '#d9c88a'];\nconst ERA_ART = (() => {\n  const A = Art, sc = (sky, y, inner, g) => A.sky(sky) + A.ground(y, g?.[0], g?.[1]) + inner, r = [];\n  r.push(() => sc('day', 380, A.sun(620, 110, 40) + A.tree(260, 420, 2.6, '#6b8741', { fruit: A.C.purple }) + A.palm(560, 420, 2)));\n  r.push(() => sc('dusk', 370, A.mountain(400, 390, 420, 290, '#8b6f4c') + A.glow(400, 100, 90) + A.palm(680, 430, 1.6), ['#c7a765', '#9a7b45']));\n  r.push(() => sc('day', 380, A.temple(400, 400, 2.2) + A.crown(400, 60, 1.2)));\n  r.push(() => sc('dusk', 380, A.city(400, 400, 2.4, '#5d7fb0', '#44639a') + A.lion(130, 430, 1.1)));\n  r.push(() => sc('night', 380, A.stars(50, 300, 9) + A.scroll(400, 250, 1.9)));\n  r.push(() => sc('dusk', 380, A.rays(400, 190, 230) + A.glow(400, 190, 190) + A.mountain(400, 440, 620, 120, '#59633a') + A.cross(400, 340, 1.35)));\n  r.push(() => sc('night', 400, [160, 320, 480, 640].map(x => A.lampstand(x, 420, 1.8)).join('')));\n  r.push(() => sc('day', 400, A.book(400, 260, 3)));\n  r.push(() => sc('night', 380, A.stars(50, 300, 4) + A.mountain(240, 400, 420, 260, '#48506a', 1) + A.mountain(560, 400, 420, 200, '#39425c', 1) + A.flame(400, 430, 1.6)));\n  r.push(() => sc('day', 390, A.globe(400, 230, 150) + A.book(400, 340, 1.6)));\n  for (const id of ['rapture', 'seals', 'coming', 'millennium', 'newjerusalem']) r.push(() => SCENES[id]());\n  return r.map(f => { try { return f(); } catch { return ''; } });\n})();\n"
+],
+[
+"    <span id=\"tmap\"></span>\n",
+"    ${mapPlace(e.place.split(',')[0].trim()) ? `<a class=\"btn\" href=\"#/map/history/${e.id}\">${ceb('See it on the map')}</a>` : ''}\n"
+],
+[
+"  const map = $('#tmap'); // the map's places are not on the first page\n  const showMap = () => { if (map.isConnected && mapPlace(e.place.split(',')[0].trim())) map.innerHTML = `<a class=\"btn\" href=\"#/map/history/${e.id}\">${ceb('See it on the map')}</a>`; };\n  if (laterReady(['maps'])) showMap(); else loadLater(['maps']).then(showMap, () => {});\n",
+""
+],
+[
+"// These names change language by themselves, as the others do in js/ceb.js.\nERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));\nObject.keys(LAYERS).forEach(k => cebKey(LAYERS, k));\n",
+""
+]
+]
+}

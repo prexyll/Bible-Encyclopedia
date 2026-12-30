@@ -34,6 +34,8 @@ await timelineTest('Timeline end of story pictures: ' + sizes.join(', ') + ' x 5
       await open(); await bring(page, act);
       const p = await picture(page, era(act));
       await page.mouse.click((p.left + p.right) / 2, p.top + 20); await page.waitForTimeout(250);
+      // On a busy computer the verse can need longer than that; without it the check below still fails.
+      await page.waitForFunction(() => document.querySelector('#panel [data-verse]')?.textContent.length > 20, null, {timeout: 5000}).catch(() => {});
       const panel = await page.evaluate(() => { const n = document.querySelector('#panel'); return n.hidden ? null : {heading: n.querySelector('h2').textContent, ref: n.querySelector('a.ref').textContent, verse: n.querySelector('[data-verse]').textContent}; });
       assert.ok(panel, where + ': tapping ' + act + ' opened nothing');
       await page.waitForTimeout(500);

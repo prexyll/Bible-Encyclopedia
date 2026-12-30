@@ -12,7 +12,7 @@ import { chromium, root, output, copyOf } from './browser-support.mjs';
 const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
-const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613', v257: '1379be2', v258: '63e5151' };
+const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613', v257: '1379be2', v258: '63e5151', v259: '7fb22bf' };
 // Two tests share this file, so that neither is near the runner's time limit:
 //   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
 //   update-history-browser  readers who stayed away: every older release, and the installed app from v238 onward
@@ -32,7 +32,7 @@ function link(from, to) {
   fs.mkdirSync(to, { recursive: true });
   for (const name of fs.readdirSync(from)) link(path.join(from, name), path.join(to, name));
 }
-function publish(from, version) {
+function publish(from, version, changed = []) {
   const dir = path.join(work, 'v' + version), old = versionOf(from);
   link(from, dir);
   // A changed file is removed first: writing into a linked file would change the earlier release too.
@@ -44,6 +44,7 @@ function publish(from, version) {
   edit('sw.js', [[`be-v${old}`, `be-v${version}`]]);
   edit('js/main.js', [[`'v${old}'`, `'v${version}'`]]);
   edit('js/study.js', [[`>v${old}<`, `>v${version}<`]]);
+  for (const file of changed) { const at = path.join(dir, file), text = fs.readFileSync(at, 'utf8'); fs.rmSync(at); fs.writeFileSync(at, `${text}\n// changed in v${version}\n`); }
   fs.rmSync(path.join(dir, 'offline-manifest.json'));
   execFileSync(process.execPath, [path.join(dir, 'tools/build-offline.mjs')], { stdio: 'ignore' });
   return dir;
@@ -52,6 +53,8 @@ function publish(from, version) {
 const release = { [N]: now };
 for (let v = N + 1; v <= N + 6; v++) release[v] = publish(release[v - 1], v);
 const next = release[N + 1];
+// A bigger release, straight after this one.
+const larger = publish(now, N + 7, ['js/timeline.js', 'js/scenes.js', 'js/prophecy.js', 'js/map.js', 'js/ceb.js']);
 
 // ---------- the web server: caches for ten minutes like GitHub Pages; what it serves can be swapped ----------
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', path.join(work, 'key.pem'), '-out', path.join(work, 'cert.pem'), '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'], { stdio: 'ignore' });
@@ -61,7 +64,7 @@ const net = { dir: now, down: false, delay: null, stale: null, hold: null, reque
 const types = { '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const server = https.createServer({ key: fs.readFileSync(path.join(work, 'key.pem')), cert }, (req, res) => {
   const url = new URL(req.url, 'https://localhost');
-  if (net.down) return req.socket.destroy();
+  if (net.down || (net.lose?.path === url.pathname && net.lose.times-- > 0)) return req.socket.destroy();
   net.requests.push(url.pathname);
   const name = decodeURIComponent(url.pathname).replace(/\/$/, '/index.html');
   // stale: the server still hands out the previous page right after a release.
@@ -97,13 +100,16 @@ async function launch(profile, device = {}) {
     channel: 'chromium', headless: false, viewport: { width: 1280, height: 800 }, ...settings,
     args: ['--ignore-certificate-errors-spki-list=' + spki, '--autoplay-policy=no-user-gesture-required'],
   });
-  // Counts the loads of each window, and notes the version that showed the "Updating" screen.
+  // Counts the loads of each window, and notes every update message and anything that covered the page (up to v259).
   // These run in every document. The browser's blank and "no connection" pages refuse storage and hold no app.
   await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; sessionStorage.setItem('test-loads', String(+sessionStorage.getItem('test-loads') + 1)); });
   await ctx.addInitScript(() => { if (/^(about|chrome-error):$/.test(location.protocol)) return; new MutationObserver(() => {
-    const main = document.querySelector('script[src^="js/main.js"]');
-    if (main && document.getElementById('updating')) localStorage.setItem('test-screen', main.src.split('v=')[1]);
-  }).observe(document, { childList: true, subtree: true }); });
+    const main = document.querySelector('script[src^="js/main.js"]'); if (!main) return;
+    const from = main.src.split('v=')[1], words = document.querySelector('#offline-chip.offline-update a')?.textContent;
+    if (document.getElementById('updating')) localStorage.setItem('test-screen', from);
+    const said = JSON.parse(localStorage.getItem('test-said') || '[]');
+    if (words && said.at(-1) !== words) localStorage.setItem('test-said', JSON.stringify([...said, words]));
+  }).observe(document, { childList: true, subtree: true, attributes: true, characterData: true }); });
   return ctx;
 }
 // Every time a page is loaded, its address is noted, so reload loops are seen.
@@ -120,6 +126,9 @@ const ready = page => until('offline code', () => page.evaluate(() => navigator.
 const chip = page => page.evaluate(() => { const c = document.getElementById('offline-chip'); return c && !c.hidden ? c.innerText.replace(/\s+/g, ' ').trim() : ''; });
 const caches_ = page => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('be-')).join());
 const screenSeen = page => page.evaluate(() => { const v = +localStorage.getItem('test-screen'); localStorage.removeItem('test-screen'); return v; });
+// Everything the update bar said since the last look, and the percentages in it.
+const said = page => page.evaluate(() => { const v = JSON.parse(localStorage.getItem('test-said') || '[]'); localStorage.removeItem('test-said'); return v; });
+const UPDATE_WORDS = /^Updating Foundation of Truth(?: — \d+%)?\. (?:You can keep using it\.|Please wait…)$|^Updating Foundation of Truth\. Please wait…$/;
 const check = page => page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()).catch(() => {}));
 async function open(ctx, hash = '') {
   const page = watch(ctx.pages()[0] || await ctx.newPage());
@@ -231,7 +240,8 @@ try {
     const before = net.requests.length, start = Date.now(), { ctx: context, page } = await open_();
     await onVersion(page, to);
     results[`${label} v${from} to v${to} seconds`] = +((Date.now() - start) / 1000).toFixed(1);
-    assert.equal(await screenSeen(page), from, `${label}: the Updating screen over v${from}`);
+    assert.notEqual(await screenSeen(page), from, `${label}: something covered v${from} during the update`);
+    for (const words of await said(page)) assert.match(words, UPDATE_WORDS);
     await until('message', async () => (await chip(page)).startsWith('Foundation of Truth is up to date.'), 15000);
     assert.equal(await page.locator('#updating').count(), 0);
     await until('old files removed', async () => await caches_(page) === `be-v${to}`);
@@ -274,7 +284,7 @@ try {
 
   if (!HISTORY) { // The rest is about the release being made; it is not run a second time for the older releases.
 
-  step('what the screen looks like while it updates');
+  step('what the app looks like while it updates');
   for (const [name, device] of [['desktop', {}], ['phone', devices['Pixel 7']]]) {
     net.dir = now;
     let context = await launch('look-' + name, device), page = await open(context);
@@ -284,14 +294,31 @@ try {
     context = await launch('look-' + name, device);
     page = watch(context.pages()[0] || await context.newPage());
     await page.goto(home);
-    await until('the screen', () => page.locator('#updating').isVisible());
-    assert.equal(await page.locator('#updating').innerText(), 'Updating Foundation of Truth. Please wait…');
+    await until('the message', async () => UPDATE_WORDS.test((await chip(page)).replace(' ×', '')));
+    assert.equal(await page.locator('#updating').count(), 0, 'Something covers the page');
+    assert.ok(await page.evaluate(() => document.querySelector('#view').innerText.length > 100), 'The page cannot be read during the update');
     assert.equal(await page.locator('button:visible', { hasText: /update|refresh|reload/i }).count(), 0);
     await page.screenshot({ path: path.join(output, `update-screen-${name}.png`) });
     await onVersion(page, N + 1);
     await until('message', async () => (await chip(page)).startsWith('Foundation of Truth is up to date.'), 15000);
     await page.screenshot({ path: path.join(output, `update-done-${name}-message.png`) });
     net.delay = null;
+    await context.close();
+  }
+
+  // Opened on a page that loads files of its own: the switch came while they were loading, and Chrome lost it (found while
+  // v260 was made). Several times, because it was a matter of milliseconds.
+  step('opened on the Timeline, the story and Prophecy: the new version opens there too');
+  for (const hash of ['#/time', '#/story', '#/prophecy', '#/time']) {
+    net.dir = now;
+    const profile = 'opened-on-' + hash.slice(2) + '-' + Math.random().toString(36).slice(2, 6);
+    let context = await launch(profile); await open(context); await sleep(3000); await context.close();
+    net.dir = next;
+    context = await launch(profile);
+    const page = watch(context.pages()[0] || await context.newPage());
+    await page.goto(home + hash);
+    await onVersion(page, N + 1, 15000);
+    assert.equal(await page.evaluate(() => location.hash), hash);
     await context.close();
   }
 
@@ -314,20 +341,42 @@ try {
     try { await body(page, context); } finally { net.delay = null; net.stale = null; net.hold = null; net.down = false; await context.close(); }
   };
   const usable = async page => {
-    assert.equal(await page.locator('#updating').count(), 0, 'The Updating screen stayed');
+    assert.equal(await page.locator('#updating').count(), 0, 'Something covers the page');
     await page.evaluate(() => { location.hash = '#/prophecy'; });
     await until('a page of the app', () => page.evaluate(() => document.querySelector('#view').innerText.length > 20));
   };
 
-  await closedThenPublished('very slow connection: the saved version opens after 20 seconds', () => {
-    net.dir = next; net.delay = url => url.pathname === '/index.html' ? 30000 : 0;
+  await closedThenPublished('slow connection: the saved version is usable at once, the figures are true, and the new one follows', () => {
+    // A bigger release: seven app files changed.
+    net.dir = larger; net.delay = url => url.pathname === '/index.html' ? 3000 : /\.js$/.test(url.pathname) ? 1500 + 700 * (url.pathname.length % 5) : 0;
   }, async page => {
     const start = Date.now();
-    await until('the screen', () => page.locator('#updating').isVisible());
-    await until('the saved version', async () => !(await page.locator('#updating').count()), 30000);
-    results['slow connection screen seconds'] = +((Date.now() - start) / 1000).toFixed(1);
+    await until('a readable page', () => page.evaluate(() => document.querySelector('#view').innerText.length > 100), 5000);
+    results['slow connection: readable after seconds'] = +((Date.now() - start) / 1000).toFixed(1);
+    await until('the message', async () => (await chip(page)).startsWith('Updating Foundation of Truth'), 15000);
     assert.equal(await version(page), N);
-    await onVersion(page, N + 1); // it arrives, and nobody has touched the page
+    await usable(page);
+    await onVersion(page, N + 7);
+    assert.equal(await screenSeen(page), 0, 'Something covered the page');
+    const words = await said(page), figures = words.map(w => +w.match(/(\d+)%/)?.[1]).filter(n => n >= 0);
+    for (const w of words) assert.match(w, UPDATE_WORDS);
+    assert.ok(figures.length >= 3, 'No progress was shown: ' + words.join(' | '));
+    assert.ok(figures.every((n, i) => !i || n >= figures[i - 1]) && figures.at(-1) <= 100, 'The figures went back: ' + figures);
+  });
+
+  await closedThenPublished('the connection breaks halfway: nothing that has arrived is downloaded again', () => {
+    net.dir = larger; net.delay = url => /\/(timeline|scenes)\.js$/.test(url.pathname) ? 4000 : 0;
+  }, async page => {
+    await until('the first files', () => page.evaluate(async v => { const c = await caches.open('be-v' + v); return (await c.keys()).some(r => r.url.includes('js/prophecy.js')); }, N + 7), 20000);
+    net.down = true; server.closeAllConnections();
+    await sleep(6000);
+    assert.equal(await version(page), N); await usable(page);
+    net.down = false; net.delay = null; net.requests.length = 0;
+    await page.reload(); // opened again later
+    await onVersion(page, N + 7);
+    const again = net.requests.filter(u => /\/(prophecy|map|ceb|main|study)\.js$/.test(u));
+    assert.deepEqual(again, [], 'Files that had arrived were downloaded again');
+    assert.ok(net.requests.some(u => u.endsWith('/js/timeline.js')));
   });
 
   await closedThenPublished('no internet while opening', () => { net.dir = next; net.down = true; }, async page => {
@@ -344,6 +393,15 @@ try {
     await onVersion(page, N + 1);
   });
 
+  // The question for a new version was lost, and nobody asked again for half an hour (found in v260, older than that).
+  await closedThenPublished('the first question for a new version is lost: the app asks again by itself', () => {
+    net.dir = next; net.lose = { path: '/sw.js', times: 3 }; // Chrome itself tries more than once
+  }, async page => {
+    await until('the lost question', async () => net.lose.times < 3, 10000);
+    net.lose.times = Math.min(net.lose.times, 0);
+    await onVersion(page, N + 1, 40000);
+  });
+
   await closedThenPublished('the update fails: the last working version stays, and it is tried again', () => { net.dir = next; net.stale = now; }, async page => {
     await ready(page);
     await sleep(4000);
@@ -358,53 +416,22 @@ try {
     assert.equal(await version(page), N + 1);
   });
 
-  // The app sees a new version installing, asks whether another window is busy, and only then puts up the screen. In
-  // the next two cases the install fails (the server still sends the old page) exactly before and after that point.
-  let letThrough, asked = 0;
+  // The install is made to fail (the server still sends the old page) while the message is up.
+  let letThrough;
   const holdInstall = () => { let release; net.hold = new Promise(ok => { release = ok; }); return () => { net.hold = null; release(); }; };
-
-  await closedThenPublished('the install fails while the app asks about other windows: no Updating screen', () => {
+  await closedThenPublished('the install fails while the message is up: it goes away, and the saved version works', () => {
     net.dir = next; net.stale = now; letThrough = holdInstall();
   }, async page => {
-    await ready(page);
-    await until('the install to fail during the question', () => page.evaluate(() => window.testFailedMidway));
-    await sleep(1000);
-    assert.equal(asked, 1);
-    assert.equal(await screenSeen(page), 0, 'The Updating screen showed for an install that had already failed');
+    await until('the message', async () => (await chip(page)).startsWith('Updating Foundation of Truth'), 15000);
+    await usable(page);
+    letThrough();
+    await until('the message to go', async () => !(await chip(page)).startsWith('Updating'), 5000);
     assert.equal(await version(page), N);
     await usable(page);
     // The last working version also still opens with no internet.
     net.down = true;
     await page.reload();
     await ready(page);
-    assert.equal(await version(page), N);
-    await usable(page);
-  }, async context => {
-    await context.exposeFunction('testLetInstallFail', () => { asked++; letThrough(); });
-    await context.addInitScript(() => {
-      if (/^(about|chrome-error):$/.test(location.protocol)) return;
-      const query = navigator.locks.query.bind(navigator.locks);
-      navigator.locks.query = async () => {
-        navigator.locks.query = query; // the first question only
-        const worker = (await navigator.serviceWorker.getRegistration()).installing;
-        if (worker) {
-          const failed = new Promise(ok => worker.addEventListener('statechange', () => worker.state === 'redundant' && ok()));
-          testLetInstallFail();
-          await failed;
-          window.testFailedMidway = true;
-        }
-        return query();
-      };
-    });
-  });
-
-  await closedThenPublished('the install fails while the screen is up: the saved version opens at once', () => {
-    net.dir = next; net.stale = now; letThrough = holdInstall();
-  }, async page => {
-    await until('the screen', () => page.locator('#updating').isVisible(), 15000);
-    letThrough();
-    // Well inside the 20-second safety timer: it is the failure itself that takes the screen down.
-    await until('the screen to come down', async () => !(await page.locator('#updating').count()), 3000);
     assert.equal(await version(page), N);
     await usable(page);
   });
@@ -438,7 +465,7 @@ try {
     const second = watch(await context.newPage());
     await second.goto(home);
     await sleep(10000);
-    assert.equal(await screenSeen(second), 0, 'The Updating screen showed during a presentation');
+    assert.equal(await screenSeen(second), 0, 'Something covered the page during a presentation');
     assert.deepEqual(await page.evaluate(() => ({ same: window.__sameLoad === true, live: FOTShow.output() })), { same: true, live: 'live' });
     assert.equal(await version(second), N);
     await context.close();
@@ -518,7 +545,7 @@ try {
     await untouched(page);
     assert.equal(await page.evaluate(() => document.body.classList.contains('presenting')), true); assert.equal(await slide(), shown, 'Another slide');
     assert.equal(await page.evaluate(() => FOTOffline.apply()), false, 'The presentation was stopped');
-    assert.equal(await screenSeen(page), 0, 'The Updating screen showed over the slides');
+    assert.equal(await screenSeen(page), 0, 'Something covered the slides');
     await next.click(); assert.notEqual(await slide(), shown, 'The slides still turn');
     await exit.click(); await until('closed', async () => !await page.evaluate(() => document.body.classList.contains('presenting')));
     assert.match(page.url(), /lesson\/57$/);
@@ -561,8 +588,11 @@ try {
   fs.writeFileSync(path.join(output, 'update-results.json'), JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results));
   console.log(HISTORY ? 'PASS every older release, and the installed app from v238, update by themselves; saved data kept'
-    : `PASS ${PREVIOUS} updates by itself; later releases are fetched at opening on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music are not interrupted`);
+    : `PASS ${PREVIOUS} updates by itself; later releases are fetched while the app is used on desktop, phone screens and the installed app, one after another; saved data kept; offline, slow, failed and looping cases; presentation, Teaching Mode, Bible reading, printing, typed words and music are not interrupted`);
+} catch (error) {
+  console.error(error); // before the clean-up, which can fail too while Chrome is still closing
+  throw error;
 } finally {
   server.closeAllConnections(); server.close();
-  fs.rmSync(work, { recursive: true, force: true });
+  try { fs.rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch (error) { console.warn('Temporary folder left behind: ' + error.message); }
 }

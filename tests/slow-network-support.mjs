@@ -34,7 +34,7 @@ async function certificate() {
 
 // With {secure: true} the address is https, and the browser must be started with the argument in `trust`.
 export async function slowServer(dir, profile = 'fast', {secure = false} = {}) {
-  const net = {...PROFILES[profile], offline: false, fail: null, stall: null, sent: 0, requests: [], open: new Set()};
+  const net = {...PROFILES[profile], dir, offline: false, fail: null, stall: null, sent: 0, requests: [], open: new Set()};
   let free = 0; // when the shared line is next free
   const zipped = new Map();
   const own = secure ? await certificate() : null;
@@ -44,16 +44,16 @@ export async function slowServer(dir, profile = 'fast', {secure = false} = {}) {
     if (net.offline) return req.socket.destroy();
     if (net.stall?.test(rel)) return; // never answered
     if (net.fail?.test(rel)) { res.statusCode = 503; return res.end('failed on purpose'); }
-    const target = path.resolve(dir, rel);
+    const target = path.resolve(net.dir, rel);
     let data;
-    try { if (!target.startsWith(path.resolve(dir) + path.sep)) throw Error(); data = await fs.readFile(target); }
+    try { if (!target.startsWith(path.resolve(net.dir) + path.sep)) throw Error(); data = await fs.readFile(target); }
     catch { res.statusCode = 404; return res.end('Not found'); }
     const ext = path.extname(target);
     res.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
     res.setHeader('Cache-Control', 'max-age=600'); // as GitHub Pages
     if (/\.(js|css|html|svg|json|webmanifest)$/.test(ext)) { // and compressed, as it sends them
-      if (!zipped.has(rel)) zipped.set(rel, zlib.gzipSync(data));
-      data = zipped.get(rel);
+      if (!zipped.has(target)) zipped.set(target, zlib.gzipSync(data));
+      data = zipped.get(target);
       res.setHeader('Content-Encoding', 'gzip');
     }
     res.setHeader('Content-Length', data.length);
@@ -66,6 +66,8 @@ export async function slowServer(dir, profile = 'fast', {secure = false} = {}) {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   return {
     url: own ? `https://localhost:${server.address().port}/` : `http://127.0.0.1:${server.address().port}/`, trust: own?.trust, net,
+    // Breaks what is under way, as a lost connection does.
+    drop: () => { net.open.forEach(clearTimeout); net.open.clear(); free = 0; server.closeAllConnections(); },
     use: name => { Object.assign(net, PROFILES[name]); free = 0; },
     close: () => new Promise(r => { net.open.forEach(clearTimeout); server.closeAllConnections(); server.close(r); }),
   };

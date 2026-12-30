@@ -46,7 +46,6 @@ test('every item builds into sections with something to show', () => {
   run(read('js/curriculum.js').match(/function tabernacleDiagram\(\) \{[\s\S]*?\n\}/)[0]);
   run(read('js/calendar.js'));
   run(read('js/calendar-tools.js').match(/const FOTCalendarTools = \(\(\) => \{[\s\S]*?\n\}\)\(\);/)[0]);
-  run(read('js/timeline.js').match(/const ERA_ART[\s\S]*?\n\];/)?.[0] || read('js/timeline.js').match(/const ERA_ART = [\s\S]*?\}\)\(\);/)[0]);
   run(read('js/map.js').match(/const mercY = .*;/)[0]);
   run(read('js/fot-library-art.js'));
   const library = run('FOTLibrary');

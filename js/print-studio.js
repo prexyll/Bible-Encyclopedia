@@ -1,13 +1,10 @@
-// Print Studio: #/print, #/print/tracts, #/print/tracts/<slug>. Loaded only when opened (SPEED.md).
+// Print Studio, Gospel Tracts: #/print/tracts, #/print/tracts/<slug>. Loaded only when opened (SPEED.md).
 // Tract words come from data/print-tracts.js (the SQLite export), verses from the app's own Bibles, drawings from
 // js/print-art.js, sheet geometry from js/print-layout.js. Printable pages are made only when asked for.
 const PrintStudio = (() => {
   const L = PrintLayout, DATA = PRINT_TRACTS;
   const LANG_NAMES = { en: 'English — King James Version', tl: 'Tagalog — Ang Dating Biblia', ceb: 'Cebuano / Bisaya — Bugna' };
   const CATEGORY_NAMES = { salvation: 'Salvation', assurance: 'Assurance', 'christian-life': 'Christian life', eternity: 'Eternity', prophecy: 'Prophecy' };
-  const SECTIONS = [['tracts', 'Gospel Tracts', 'Printable tracts in English, Tagalog and Cebuano', 'way'],
-    ['', 'Bible Lesson Handouts', 'Lessons on one or two pages', 'light'], ['', 'New Believers Booklets', 'The first steps of a new believer', 'water'],
-    ['', 'Scripture Cards', 'Memory verses to carry and give', 'gift'], ['', 'Bible Maps and Charts', 'Large sheets for teaching', 'road'], ['', 'Custom Print Layouts', 'Your own words and pictures', 'ways']];
   const DEFAULTS = { lang: 'en', back: '', design: 'olive', format: 'double', paper: 'a4', customW: 210, customH: 330, orient: 'portrait', mode: 'count', count: 4, cols: 2, rows: 2, tractW: 90, tractH: 140,
     margin: 8, gap: 0, bleed: 0, guides: 'marks', edition: 'compact', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0, wanted: 100, appLang: '' };
   const CHURCH_FIELDS = [['name', 'Church name'], ['pastor', 'Pastor’s name'], ['address', 'Address'], ['contact', 'Contact number'], ['website', 'Website'], ['qr', 'QR code (web address or short message)'], ['services', 'Service schedule'], ['invite', 'Personal invitation']];
@@ -310,11 +307,6 @@ const PrintStudio = (() => {
   const clearSheets = () => { document.getElementById('ps-print')?.remove(); document.getElementById('ps-page')?.remove(); document.body.classList.remove('ps-printing'); };
 
   // ---------- Pages ----------
-  async function hub(el) {
-    el.innerHTML = `<div class="page wide ps"><h1>Print Studio</h1><p class="lead">Make your own Bible literature, ready for any printer, without internet.</p><div class="ps-hub">${SECTIONS.map(([to, name, about, art]) =>
-      `<${to ? `a href="#/print/${to}"` : 'div'} class="ps-section${to ? '' : ' later'}"><span class="thumb-art t-olive">${PrintArt.own(PrintArt.scene(art))}</span><b>${name}</b><small>${about}</small>${to ? '' : '<em>Later phase</em>'}</${to ? 'a' : 'div'}>`).join('')}</div></div>`;
-    stylesReady().catch(() => {});
-  }
   function library(el) {
     let query = '', category = '';
     el.innerHTML = `<div class="page wide ps">${LessonView.crumb('#/print', 'Print Studio')}<h1>Gospel Tracts</h1>
@@ -596,8 +588,7 @@ const PrintStudio = (() => {
     loadStyle('print-studio');
     if (section === 'tracts' && DATA.tracts[slug]) return editor(el, slug);
     if (section === 'tracts') return library(el);
-    return hub(el), null;
+    return PrintHome.view(el);
   }
   return Object.freeze({ EDITIONS, view, compose, sheetHTML, allSheets, scriptureOf });
 })();
-function viewPrintStudio(el, p) { return PrintStudio.view(el, p); }

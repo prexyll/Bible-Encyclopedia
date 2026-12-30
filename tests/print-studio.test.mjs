@@ -169,7 +169,7 @@ test('the QR code keeps its three finder squares and refuses text that is too lo
 });
 
 test('the studio asks nothing from outside and builds no page from unescaped church words', () => {
-  for (const f of ['js/print-studio.js', 'js/print-art.js', 'js/print-qr.js', 'js/print-layout.js', 'css/print-studio.css'])
+  for (const f of ['js/print-home.js', 'js/print-studio.js', 'js/print-art.js', 'js/print-qr.js', 'js/print-layout.js', 'css/print-studio.css'])
     assert.doesNotMatch(read(f).replaceAll('http://www.w3.org/', ''), /https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/, f);
   const studio = read('js/print-studio.js');
   assert.match(studio, /esc\(has\(k\)\)/);

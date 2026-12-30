@@ -173,7 +173,13 @@ const refFromData = s => { const [b, c, v, c2, v2] = s.split('.').map(Number); r
 
 // ---------- Large files loaded after the first page (SPEED.md) ----------
 // The file names are in <template id="later"> in index.html. Each group loads once; a failed file can be tried again.
-const LATER = { menus: ['js/menus.js'], home: ['js/home.js'], offline: ['js/offline.js'], uiWords: ['js/ui-words.js'], trail: ['js/trail.js'], timelinePeople: ['data/timeline-people.js', 'js/timeline-people.js'], timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], guide: ['js/guide.js'], printStudio: ['data/print-tracts.js', 'js/print-art.js', 'js/print-qr.js', 'js/print-layout.js', 'js/print-studio.js'], encyclopedia: ['data/encyclopedia-index.js', 'js/encyclopedia.js'], encTerms: ['data/encyclopedia-terms.js'], encNames: ['data/encyclopedia-people.js', 'data/encyclopedia-places.js'], discipleship: ['data/topic-lessons.js', 'js/topic-lessons.js', 'data/discipleship.js', 'js/discipleship.js'], gospelChron: ['data/gospel-chronology.js'], jesus: ['data/jesus-lessons.js', 'js/jesus-lessons.js'], library: ['data/teaching-library.js'], related: ['data/related-studies.js'], atlas: ['data/atlas.js', 'data/map-study.js', 'js/atlas.js'], mapWild: ['data/map-wild.js'], atlasHills: ['data/atlas-hills.js'], atlasHoly: ['data/atlas-holy.js'], visuals: ['data/visuals.js', 'js/visual-art.js', 'js/visuals.js'], curriculum: ['data/curriculum-lessons.js', 'js/curriculum.js', 'js/lesson-figures.js'], survey: ['data/survey.js', 'js/survey.js'], wordVerses: ['js/word-verses.js'], bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], office: ['js/fot-office.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-show.js', 'js/fot-library-art.js', 'js/fot-library.js', 'js/fot-library-view.js', 'js/fot-control-center.js'], present: ['js/fot-slides.js', 'js/fot-translate.js', 'js/fot-content.js', 'js/fot-bible-search.js', 'js/fot-hymn-vault.js', 'js/fot-hymn-sheet.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
+const LATER = { timeline: ['js/timeline.js'], lessons: ['data/lessons.js', 'data/fot-daniel-lesson.js', 'data/fot-gospel-five-things.js', 'data/fot-gospel-roads.js', 'data/fot-gospel-three-standards.js'], reader: ['data/strongs.js', 'js/words.js', 'js/bible.js'], maps: ['data/places.js', 'js/map.js'], lines: ['js/lines.js'], slideshow: ['js/presentation.js'], gospel: ['data/gospel-harmony.js', 'js/gospel-harmony.js'], studyPages: ['js/calendar.js', 'js/study.js'], menus: ['js/menus.js'], home: ['js/home.js'], offline: ['js/offline.js'], uiWords: ['js/ui-words.js'], trail: ['js/trail.js'], timelinePeople: ['data/timeline-people.js', 'js/timeline-people.js'], timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], guide: ['js/guide.js'], printHome: ['js/print-art.js', 'js/print-home.js'], printStudio: ['data/print-tracts.js', 'js/print-qr.js', 'js/print-layout.js', 'js/print-studio.js'], encyclopedia: ['data/encyclopedia-index.js', 'js/encyclopedia.js'], encTerms: ['data/encyclopedia-terms.js'], encNames: ['data/encyclopedia-people.js', 'data/encyclopedia-places.js'], discipleship: ['data/topic-lessons.js', 'js/topic-lessons.js', 'data/discipleship.js', 'js/discipleship.js'], gospelChron: ['data/gospel-chronology.js'], jesus: ['data/jesus-lessons.js', 'js/jesus-lessons.js'], library: ['data/teaching-library.js'], related: ['data/related-studies.js'], atlas: ['data/atlas.js', 'data/map-study.js', 'js/atlas.js'], mapWild: ['data/map-wild.js'], atlasHills: ['data/atlas-hills.js'], atlasHoly: ['data/atlas-holy.js'], visuals: ['data/visuals.js', 'js/visual-art.js', 'js/visuals.js'], curriculum: ['data/curriculum-lessons.js', 'js/curriculum.js', 'js/lesson-figures.js'], survey: ['data/survey.js', 'js/survey.js'], wordVerses: ['js/word-verses.js'], bibleNotes: ['js/bible-notes.js'], churchHistory: ['data/church-history.js', 'js/church-history.js'], historicalStudies: ['data/historical-studies.js'], comparative: ['data/comparative-studies.js', 'js/comparative-studies.js'], bibleHistory: ['data/bible-history-lessons.js', 'js/bible-history-lessons.js'], bcAd: ['data/bc-ad-lessons.js', 'js/bc-ad-lessons.js'], office: ['js/fot-office.js'], calendarTools: ['js/calendar-tools.js'], calendarLessons: ['data/calendar-lessons.js', 'js/calendar-lessons.js'], control: ['js/fot-service-schedule.js', 'js/fot-hymn-editor.js', 'js/fot-media.js', 'js/fot-media-player.js', 'js/fot-show.js', 'js/fot-library-art.js', 'js/fot-library.js', 'js/fot-library-view.js', 'js/fot-control-center.js'], present: ['js/fot-slides.js', 'js/fot-translate.js', 'js/fot-content.js', 'js/fot-bible-search.js', 'js/fot-hymn-vault.js', 'js/fot-hymn-sheet.js'], links: ['data/xrefs.js', 'data/passage-notes.js'], theology: ['data/theology.js', 'js/theology.js'], reading: ['data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-calendar-view.js'], hymnal: ['data/fot-english-hymns.js', 'js/fot-hymnal.js', 'js/fot-hymn-slides.js', 'js/fot-private-hymn-slides.js', 'js/fot-hymn-crypto.js', 'js/fot-hymnal-view.js', 'js/fot-hymnal-app.js'] };
+// Parts that were on the first page until v260. Every page but the first ones (LIGHT in js/main.js) waits for all of them.
+const PARTS = ['timeline', 'lessons', 'reader', 'maps', 'lines', 'slideshow', 'gospel', 'studyPages'];
+// Groups that another group reads, loaded before it.
+const FIRST = { studyPages: ['lessons'], gospel: ['slideshow'], curriculum: ['lessons'], theology: ['lessons'], discipleship: ['lessons'], timelineBooks: ['lessons'], visuals: ['lessons'], encyclopedia: ['lessons', 'maps'], atlas: ['maps'] };
+// Styles of a group, asked for with it.
+const STYLES = { slideshow: 'presentation', gospel: 'gospel-harmony', reading: 'reading-calendar' };
 const laterDone = new Set(), laterWait = {};
 // Styles for a later page, added when it first opens so the first page stays small.
 function loadStyle(name) {
@@ -191,7 +197,7 @@ const TRANSLATED = { timelinePeople: 'data/timeline-people', timelineBooks: 'dat
 const words2 = g => LANG !== 'en' && TRANSLATED[g] ? `${TRANSLATED[g]}.${LANG}.js` : '';
 const laterReady = groups => groups.every(g => laterDone.has(g) && (!words2(g) || laterDone.has(words2(g))));
 // In one group the files run in order, because js/theology.js reads data/theology.js.
-const loadLater = groups => Promise.all(groups.map(async g => { const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
+const loadLater = groups => Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
 // Ask for the front page early.
 if (globalThis.location?.hash === '') (laterWait['js/home.js'] = fetchScript('js/home.js' + new URL(document.currentScript.src).search).catch(e => { delete laterWait['js/home.js']; throw e; })).catch(() => {});
 
@@ -236,8 +242,13 @@ async function allLinks(b, c, v) {
 const groupHtml = (gs, url) => gs.map(([w, rs]) => `<p class="tg">${w ? `<b translate="no" lang="en">${esc(w)}</b>` : ''}${rs.map(r => url ? `<a class="ref" translate="no" href="${url(r)}">${esc(refName(r))}</a>` : refLink(r)).join(' ')}</p>`).join('');
 const prophecyRefs = PROPHECIES.map(p => ({ p, refs: p.steps.flatMap((s, i) => refList(s.r).map(r => ({ r, i }))) }));
 const propheciesAt = (b, c, v) => prophecyRefs.filter(x => x.refs.some(y => y.r.v && covers(y.r, b, c, v))).map(x => x.p);
-const lessonRefs = LESSONS.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) }));
-const lessonsAt = (b, c, v) => lessonRefs.filter(x => x.refs.some(r => covers(r, b, c, v))).map(x => x.l);
+// Filled by data/lessons.js and js/curriculum.js when they load.
+let lessonIndex = [], lessonCount = 0;
+const lessonsAt = (b, c, v) => {
+  const all = typeof LESSONS === 'undefined' ? [] : LESSONS;
+  if (all.length !== lessonCount) { lessonIndex = all.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) })); lessonCount = all.length; }
+  return lessonIndex.filter(x => x.refs.some(r => covers(r, b, c, v))).map(x => x.l);
+};
 const termRefs = TERMS.map(x => ({ x, refs: refList(x.r) }));
 const termsAt = (b, c, v) => termRefs.filter(y => y.refs.some(r => covers(r, b, c, v))).map(y => y.x);
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -308,8 +319,9 @@ const doneLoading = () => { const e = $('#toast'); if (e.textContent === t('load
 let panelAsk = 0;
 function versePanel(r) {
   const ask = ++panelAsk, at = location.hash, show = () => { doneLoading(); if (ask === panelAsk && at === location.hash) versePanelNow(r); };
-  if (laterReady(['links'])) return versePanelNow(r);
-  toast(t('loading')); loadLater(['links']).then(show, show);
+  const need = ['links', 'lessons', 'reader'];
+  if (laterReady(need)) return versePanelNow(r);
+  toast(t('loading')); loadLater(need).then(show, show);
 }
 // Bible Study Notes: one set of records for this panel, the chapter button and Lessons (js/bible-notes.js).
 const noteTitle = () => ({en:"Bible Study Notes",tl:"Mga Tala sa Pag-aaral",ceb:"Mga Nota sa Pagtuon"}[LANG]);

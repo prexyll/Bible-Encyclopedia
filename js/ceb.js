@@ -388,5 +388,3 @@ ENDS.forEach(e => ['t', 'u', 'when'].forEach(k => cebKey(e, k)));
 DISPS.forEach(d => cebKey(d, 't'));
 STORIES.forEach(s => { s.en = cebKey(s, 't'); });
 PHASES.forEach(p => cebKey(p, 0));
-ERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));
-Object.keys(LAYERS).forEach(k => cebKey(LAYERS, k));

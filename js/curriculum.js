@@ -2,7 +2,6 @@
 // then gives lessons related links, the tabernacle plan and the Satan timeline. Lessons are found by title.
 Object.assign(LESSON_TOPICS, CURRICULUM_TOPICS);
 LESSONS.push(...CURRICULUM);
-lessonRefs.push(...CURRICULUM.map(l => ({ l, refs: l[6].map(parseRef).filter(Boolean) })));
 for (const l of CURRICULUM) for (const book of l[5]) (BOOKLESSONS[book] ||= []).push([l[0], l[1], l[6].filter(r => r.startsWith(book + ' ')).length]); // the same shape as in data/lessons.js
 const LESSON_LINKS = (() => {
   const L = title => ['lesson', title], theo = (n, name) => ['#/study/theo/' + n, 'Theology: ' + name],

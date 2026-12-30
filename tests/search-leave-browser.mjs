@@ -52,6 +52,26 @@ try {
     await context.close();
   }
 
+  // ---------- The next page still waits for its own files: the search must not go on downloading (found in v260) ----------
+  {
+    const {context, page} = await open();
+    await page.goto(app + '#/study');
+    await search(page, 'love');
+    await found(page);
+    await page.evaluate(() => { laterDone.delete('curriculum'); const real = loadLaterFile; const wait = new Promise(ok => { window.letIn = ok; }); loadLaterFile = f => { if (!f.includes('curriculum')) return real(f); window.waits = true; return wait.then(() => real(f)); }; });
+    const gate = await holdBooks(page);
+    await pick(page, 'nt');
+    await page.evaluate(() => { location.hash = '#/bible/43/3'; });
+    await page.waitForFunction(() => window.waits);
+    const asked = await page.evaluate(i => gates[i].calls.length, gate);
+    assert.ok(asked < 20, 'the whole New Testament was already asked for: the test shows nothing');
+    assert.equal(await arrive(page, gate), asked, 'the search asked for more books after it was left');
+    await page.evaluate(() => letIn());
+    await page.locator('#text .vrow').first().waitFor();
+    noErrors('leaving a search for a page that waits');
+    await context.close();
+  }
+
   // ---------- Leaving while the books are still on the way ----------
   for (const [name, range, leave] of [
     ['New Testament, then the Timeline', 'nt', page => page.evaluate(() => { location.hash = '#/time'; })],

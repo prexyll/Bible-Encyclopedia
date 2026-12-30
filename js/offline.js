@@ -84,7 +84,8 @@ const FOTOffline = (() => {
     if (failed) throw new Error(`${failed} file${failed === 1 ? '' : 's'} could not be downloaded.`);
   }
   // A new version deletes this one's cache. Writing to it again would bring the old one back.
-  const current = () => caches.has(SHELL);
+  let replaced = false; // a newer version has taken over while this window stays open
+  const current = async () => !replaced && await caches.has(SHELL);
   // One window downloads at a time. It says so every two seconds, and a window that waits shows its progress.
   // A phone can freeze the browser tab that was installing; after 15 silent seconds the app on screen takes over.
   const talk = typeof BroadcastChannel === 'function' ? new BroadcastChannel(WANT) : null;
@@ -175,6 +176,13 @@ const FOTOffline = (() => {
 
   // ---------- New versions ----------
   let preparing = false, prepared = null, retryAt = 0;
+  // sw.js says how much of the app files has arrived. later: library files it changes, which prepare() downloads after them.
+  let first = 0, later = 0;
+  if (typeof BroadcastChannel === 'function') new BroadcastChannel('fot-update').onmessage = ({ data }) => {
+    if (!(data.version > N) || !navigator.serviceWorker.controller || preparing) return;
+    first = data.total; later = wanted() ? data.later : 0;
+    set(update, 'installing', data.done, first + later);
+  };
   // The library files the waiting version changes are fetched beside the old ones, which stay in use.
   async function prepare(worker) {
     preparing = true;
@@ -191,8 +199,10 @@ const FOTOffline = (() => {
         for (const f of list.library) if (await find(library, f[0]) && !await saved(library, f, true) && !await saved(staged, f, true)) missing.push([staged, f]);
         const total = missing.reduce((n, x) => n + x[1][1], 0);
         let done = 0;
-        set(update, 'downloading', 0, total);
-        await download(missing, f => set(update, 'downloading', done += f[1], total), async () => registration.waiting === worker);
+        // The app files were the first part of the same download, so the figure goes on from there.
+        const before = later ? first : 0;
+        set(update, 'downloading', before, before + total);
+        await download(missing, f => set(update, 'downloading', before + (done += f[1]), before + total), async () => registration.waiting === worker);
       });
       prepared = worker; retryAt = 0;
       set(update, 'ready', update.total, update.total);
@@ -210,12 +220,23 @@ const FOTOffline = (() => {
     if (inUse() && !release) { const over = new Promise(done => { release = done; }); holding = navigator.locks.request(BUSY, { mode: 'shared' }, () => over); }
     else if (!inUse() && release) { release(); release = null; }
   }
+  // Chrome can lose the switch when it is asked for while the page is still loading its own files (found in v260: the
+  // version waited until the app was closed). So first the page is calm for half a second; ten seconds at most.
+  async function calm() {
+    for (let quiet = 0, tries = 0; tries < 100; tries++) {
+      quiet = document.readyState === 'complete' && !Object.keys(onTheWay).length ? quiet + 1 : 0;
+      if (quiet > 5) return true;
+      await pause(100);
+    }
+    return false;
+  }
   // Switch to the waiting version. It is never done while something is in use. page: the reader moved from the page at
   // this address to another, which is drawn from the start anyway. Without it, the reader must not be reading or working.
-  async function apply(page) {
-    const worker = registration?.waiting;
-    if (!worker || prepared !== worker || inUse()) return false;
-    if (switchedTooOften() || (!page && !opening && typeof reading === 'function' && reading())) return false;
+  let asked = Promise.resolve(); // one question at a time
+  const apply = page => asked = asked.then(() => change(page)).catch(() => false);
+  async function change(page) {
+    const worker = registration?.waiting, may = () => !inUse() && !switchedTooOften() && (page || typeof reading !== 'function' || !reading());
+    if (!worker || prepared !== worker || !may() || !await calm() || !may()) return false;
     // This window may have stopped presenting or playing just now: give its lock back before looking for others.
     if (release) { markBusy(); await holding; }
     // Unsaved words on the Presentation desk stay, and turning from one text to the next is still reading.
@@ -231,7 +252,12 @@ const FOTOffline = (() => {
       worker.postMessage({ type: 'fot-apply' }, [channel.port2]);
     });
     if (answer === 'ok') set(update, 'applying', 0, 0);
-    else navigator.serviceWorker.removeEventListener('controllerchange', reload);
+    else {
+      navigator.serviceWorker.removeEventListener('controllerchange', reload);
+      // Lost all the same: loading the page again lets the switch through. Once only for each version.
+      const stuck = 'fot-stuck';
+      if (answer === 'silent' && may() && sessionStorage.getItem(stuck) !== String(N)) { sessionStorage.setItem(stuck, String(N)); reloadHere(); }
+    }
     return answer === 'ok';
   }
   async function tick() {
@@ -239,7 +265,7 @@ const FOTOffline = (() => {
     registration ||= await navigator.serviceWorker.getRegistration();
     const worker = registration?.waiting, controlled = !!navigator.serviceWorker.controller;
     // A newer one still arriving goes first.
-    if (registration?.installing && controlled && !preparing) return set(update, 'installing', 0, 0);
+    if (registration?.installing && controlled && !preparing) return set(update, 'installing', update.phase === 'installing' ? update.done : 0, update.phase === 'installing' ? update.total : 0);
     if (!worker || !controlled) {
       if (preparing) return;
       prepared = null;
@@ -248,8 +274,7 @@ const FOTOffline = (() => {
     }
     if (preparing) return;
     if (prepared !== worker) { if (Date.now() < retryAt) return; await prepare(worker); } // then switch, with no wait
-    // Refused or failed while the app is opening: show the saved version now.
-    if (!await apply() && opening) openingScreen(false);
+    await apply();
   }
   const look = () => { tick().catch(() => {}); };
   // Look at once when something happens, not only every two seconds.
@@ -322,7 +347,8 @@ const FOTOffline = (() => {
   // browsers that cannot say the app was installed. Not Safari: its installed app keeps separate storage.
   const byHand = (how, browser) => how === 'standalone' || how === 'installed' || ['other', 'firefoxandroid'].includes(browser);
 
-  const UPDATING = 'Updating Foundation of Truth. Please wait…';
+  const updateWords = () => update.phase === 'applying' ? 'Updating Foundation of Truth. Please wait…'
+    : `Updating Foundation of Truth${update.total ? ` — ${percent(update)}%` : ''}. You can keep using it.`;
   const updating = () => ['installing', 'downloading', 'applying'].includes(update.phase);
   function box() {
     const view = document.getElementById('view'), name = document.body.dataset.view;
@@ -342,7 +368,7 @@ const FOTOffline = (() => {
       el.innerHTML = '<h2>Install app and offline use</h2>'
         + '<div data-part="install"><p class="offline-state" role="status"></p><p class="hint"></p><ol></ol><button type="button" class="btn main">Install Offline App</button></div>'
         + '<div data-part="copy"><p class="offline-state" role="status"></p><progress max="100" aria-label="Offline download"></progress><p class="hint"></p><button type="button" class="btn"></button></div>'
-        + '<div data-part="update" hidden><p class="offline-state" role="status"></p></div>';
+        + '<div data-part="update" hidden><p class="offline-state"></p><progress max="100" aria-label="Update download"></progress></div>';
       el.querySelector('[data-part=install] button').onclick = install;
       el.querySelector('[data-part=copy] button').onclick = repairNow;
       version.closest('p').after(el);
@@ -382,15 +408,17 @@ const FOTOffline = (() => {
     put(cButton, 'textContent', phase === 'ready' ? 'Check and repair offline content'
       : phase !== 'failed' ? 'Download offline content' : repair ? 'Repair download' : 'Retry download');
 
-    const box2 = part('update');
-    put(box2.firstChild, 'textContent', UPDATING);
+    const box2 = part('update'), [uState, uBar] = box2.children;
+    put(uState, 'textContent', updateWords());
+    uBar.setAttribute('value', percent(update));
+    put(uBar, 'hidden', !updating() || !update.total);
     put(box2, 'hidden', !updating());
   }
   function show() {
     const phase = state.phase;
     let kind = '', words = '';
     // A version that is waiting for a safe moment, or one that will be tried again, needs no words.
-    if (updating()) { kind = 'update'; words = UPDATING; }
+    if (updating()) { kind = 'update'; words = updateWords(); }
     else if (updated && phase !== 'downloading' && phase !== 'failed') { kind = 'updated'; words = 'Foundation of Truth is up to date.'; }
     else if (phase === 'downloading' || phase === 'failed' || phase === 'ready') {
       kind = phase;
@@ -436,7 +464,13 @@ const FOTOffline = (() => {
   // Putting the window away, or coming back, is a good moment; so is moving to another page.
   document.addEventListener('visibilitychange', look);
   addEventListener('hashchange', e => { apply(e.oldURL).catch(() => {}); });
+  let had = !!navigator.serviceWorker.controller; // the first save of the app replaces nothing
+  navigator.serviceWorker.addEventListener('controllerchange', () => { replaced = had; had = true; });
   watch().catch(() => {});
+  // The files of the version before this one go when every open window has this version (sw.js, tidy).
+  const tidy = () => { if (!replaced) navigator.serviceWorker.controller?.postMessage({ type: 'fot-tidy' }); };
+  if (navigator.locks) navigator.locks.request(`fot-window-${N}`, { mode: 'shared' }, () => { tidy(); return new Promise(() => {}); }).catch(() => {});
+  else tidy();
   // sw.js leaves this note when it replaces an older version.
   caches.open(SHELL).then(async c => { if (await c.delete('fot-updated')) { updated = true; show(); } }).catch(() => {});
   show();
