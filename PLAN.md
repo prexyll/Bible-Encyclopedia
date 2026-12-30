@@ -1,4 +1,4 @@
-# v259 Timeline corrections - WAITING FOR OWNER APPROVAL (branch `claude/timeline-v259`, not published)
+# v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 
 The chart shows when Bible events happened; the writing date stands only in a book's popup. Isaiah and Jeremiah event by event, book popups
 in three languages, corrected prophecy ends (Daniel 2, 3, 6, 7 and 12, Revelation 12, Israel 1948), lines that can be chosen one by one, and a

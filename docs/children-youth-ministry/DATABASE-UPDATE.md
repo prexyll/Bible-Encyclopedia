@@ -4,11 +4,17 @@
 READY or NOT READY. Putting the new file in place is always done by the owner.
 
 ## Before
-1. Wait until the owner has approved the combined version (v252). Use the app folder of that version. The master is then updated once: v52 (lessons and Bible
-   corrections) and v53 (pictures).
-   A rehearsal copy that was made with v250 is out of date: step v53 now holds the last approved pictures. Delete that copy and rehearse again.
+1. Use the app folder of v259 (download `main` from GitHub, or update your copy). The master is then updated once, from its own version to **v56**.
+   Delete a rehearsal copy that was made with an older app folder, and rehearse again.
 2. Close every program that uses the master.
-3. Copy the master to a USB drive or another disk, and leave that copy there.
+3. **Make your own backup.** Copy the master to a USB drive or another disk, and leave that copy there. In PowerShell, with your own paths:
+   ```
+   Copy-Item "C:\path\to\master.sqlite" "E:\FOT-backup\master-before-v56.sqlite"
+   ```
+   Then prove that the copy is good. The two long codes must be the same:
+   ```
+   Get-FileHash "C:\path\to\master.sqlite", "E:\FOT-backup\master-before-v56.sqlite" | Format-List
+   ```
 4. Free space: about 15 times the size of the master (for a 116 MB master, 1.8 GB). Node.js and Python must be installed.
 
 ## Rehearse
@@ -29,17 +35,27 @@ It takes two to three minutes. The master is only read.
 | The master at the end | One byte is different |
 
 ## Read `REPORT.txt`
-Expected from v47: three new tables (`children_course` 1 row, `children_lesson` 1,005, `children_bank` 233), 14 changed verses
-(13 KJV, 1 Cebuano), and changes in `verse_text` and `schema_migration` only. Fewer verses is right when some were corrected before.
-Anything else: stop and ask.
+The last line must begin with **READY**, and near the end it must say "The master itself has the same bytes as at the start." What is expected:
+
+| The master is now at | New tables | Changed tables | Changed verses |
+| --- | --- | --- | --- |
+| v55 (app v258) | five `timeline_book…` tables: 66, 41, 73, 82 and 132 rows | `dataset_record` (20 records of the Timeline, the number of rows stays) and `schema_migration` | 0 |
+| v47 | the same five; `children_course` 1, `children_lesson` 1,005, `children_bank` 233; four `timeline_person…` tables 127, 426, 373 and 254; two `topic_lesson…_translation` tables 150 and 2 | also `topic_lesson` 1 to 2, `topic_lesson_block` 206 to 308, `topic_lesson_reference` 59 to 115 | up to 14, spaces only (13 KJV, 1 Cebuano); fewer when some were corrected before |
+
+A master between them shows a part of the second line. **Anything else, or NOT READY: stop, change nothing, and send `REPORT.txt` to Claude.** Do not send the
+master itself.
 
 ## Put it in place (only the owner, only after READY)
-1. Rename the old master, for example to `master-before-v53.sqlite`. Do not delete it.
-2. Copy `rehearsal\work\master-v53.sqlite` to its place, under the old name.
-3. Open the programs that use it and look at a lesson and at Acts 4:20.
+1. Rename the old master, for example to `master-before-v56.sqlite`. Do not delete it.
+2. Copy `rehearsal\work\master-v56.sqlite` to its place, under the old name.
+3. Open the programs that use it and look at a lesson, at Acts 4:20, and at the Cross event: it says that AD 30 is given only for comparison.
 4. Keep the old master and the backup until the next release has worked for a while.
 
 **Going back:** close the programs, and give the old file its name again. Work done in the new file after the change is lost in that case.
+
+## Tried on 2026-12-30 for v259
+Two masters rebuilt from the app's own data, at v55 and at v47: both READY, the backup the same row by row, 0 changed verses, 477 of 477 exported files equal
+to the app, the starting file unchanged.
 
 ## Tried on 2026-12-29
 A master was rebuilt from the app's own data up to v47 (121 tables, 692,114 rows), and the 14 old verse errors were put back.

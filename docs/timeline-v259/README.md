@@ -1,6 +1,6 @@
-# v259 Timeline corrections: for the owner's review
+# v259 Timeline corrections
 
-**Not published.** Branch `claude/timeline-v259`. Nothing was merged. Base: the published v258 (`63e5151`).
+**Approved by the owner and published on 2026-12-30** as `7fb22bf8`. Base: v258 (`63e5151`).
 
 - [BOOKS.md](BOOKS.md): all 66 books, where each stands, how sure the years are, and how they are known.
 - [EVENTS.md](EVENTS.md): 199 events of the chart, and Isaiah (14) and Jeremiah (27) event by event.
@@ -111,6 +111,24 @@ on v258 too. No lesson text was changed.
 
 The test now plays the same questions in every run, and the whole round of a lesson that has both kinds. Each card must show exactly the verses its
 question names. `ministry-quiz-links.test` holds the list of 24: a new question without a verse fails.
+
+## Live check after publishing (2026-12-30)
+
+| Checked on the public site | Result |
+| --- | --- |
+| Version | `main` and the site are v259, 52 seconds after the push |
+| Published files against `7fb22bf8` | 2,445 of 2,445 the same, with all 797 artwork files |
+| Update from the public v258, computer and phone | by itself in 5 seconds; every saved value, the media file, the taught mark and the saved downloads kept; no page error |
+| The Cross | AD 33 for a new reader and after Reset, also on the phone that had chosen AD 30. The label "Date disputed" and the AD 30 button are there |
+| Daniel's Seventy Weeks | the same record as in v258; its line ends in AD 33, then the Tribulation |
+| Bible books | 66 bars with the years of their story; the writing date only in the popup. The three ✎ on the chart are church writers (Clement, Origen, Augustine) |
+| Prophecies | the app's Timeline tests run on the public address: lines one by one, corrected ends, 66 popups in three languages, five themes on three screens |
+| Coloring sheets | saved once, printed without internet in three languages |
+| Without internet, after a restart | Timeline, Bible, prophecy, map, ministry and About open |
+| First page | 339 KB of 340 by the project's test. GitHub compresses less: the 42 files, with the page itself, are 343.7 KB on the wire |
+
+On a small sideways phone the live line test first missed: it aimed 0.3 pixel above the chart's lower edge, and the browser rounded the tap onto the strip
+below. With a spot inside the chart it passes; the app is not at fault.
 
 ## Still open
 

@@ -1,6 +1,6 @@
-# Children and Youth Ministry: what remains after v258
+# Children and Youth Ministry: what remains after v259
 
-Brought up to date on 2026-12-30 for v258 (the artwork expansion, approved by the owner for publishing). Remove a line only when it is done
+Brought up to date on 2026-12-30 for v259 (Timeline corrections and coloring sheets in three languages, approved and published). Remove a line only when it is done
 and checked. "Owner" means that nobody else may mark it as done.
 
 ## Reviews that are outstanding
@@ -11,6 +11,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 3 | **Doctrine and lessons:** the lessons and the activity content are drafts. They are public with the note "Draft — awaiting the owner's approval. Not for class use yet." | Owner |
 | 4 | **Tagalog and Cebuano:** native-language review of all lessons and words, in the owner's batches of 12. New in v256: the instructions of the 46 activities and of the printed sheets ([GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md)) and "Choose a lesson". New in v258: the picture and coloring sheet descriptions (the app shows the English until a native reader has checked them), also in the small note under a printed coloring sheet; and the words of the coloring button and download (in the app from v259, approved by the owner, not yet read by a native reader: "pahinang kukulayan", "panid nga koloran") | Owner, native readers |
 | 4b | **Tagalog and Cebuano from v257:** the Seven Feasts lesson and the 127 people and rulers of the Timeline are draft translations and say so (docs/study-navigation/REVIEW.md) | Owner, native readers |
+| 4c | **Tagalog and Cebuano from v259:** the Timeline's 66 book notes and 41 events of Isaiah and Jeremiah are draft translations (docs/timeline-v259/README.md) | Owner, native readers |
 | 5 | **Small things and movement in lessons for ages 3–6:** F09 bead, F10 small stone, J11 seeds and stones, J19 coins, T01 stone, J09 running and water | Owner |
 
 ## Printed sheets
@@ -25,7 +26,8 @@ and checked. "Owner" means that nobody else may mark it as done.
 ## Lessons and activities
 | # | What remains |
 | --- | --- |
-| 11 | Four quiz explanations have no Bible reference: BA-F01 question 3, BA-F10 question 3, LE-F04 question 1, RT-F13 question 5 |
+| 11 | **Four quiz questions name no Scripture** (question, answers and explanation): LE-F04 question 1 "What is sin?"; BA-F01 question 3 "How many books are in the Bible?"; BA-F10 question 3 "Baptize means"; RT-F13 question 5 "A safe response to abuse is to". The same in the three languages. The lesson texts stay as approved: a verse is added only with the owner's separate approval. `tests/ministry-quiz-links.test.mjs` holds the list |
+| 11b | **Lessons on the life of Jesus: wording on the year of the Cross.** They place the Cross in AD 33 and call AD 30 "the other main view" (`data/jesus-lessons.js`, two places in the lesson on the Cross, from schema step v32). The rest of the app says that AD 30 is only for comparison. Not changed: the owner decides, with separate approval, whether the lesson gets the same words |
 | 12 | Crossword on Easy has one puzzle, so teams solve it together. The instructions say so; a second puzzle would let two teams play |
 | 13 | The ministry home and the lists of lessons carry no draft note. Every lesson, the activities and the teacher resources do. The same in v255 |
 | 14 | Codex's 83 corrections are missing. Nothing here replaces them |
@@ -34,11 +36,18 @@ and checked. "Owner" means that nobody else may mark it as done.
 ## Technical
 | # | What remains |
 | --- | --- |
-| 16 | **First page: 338 KB of 340 KB.** Something must be moved out of it before anything is added |
+| 16 | **First page: 339 KB of 340 KB.** Something must be moved out of it before anything is added |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
-| 18 | The owner's SQLite master has not been moved to the ministry's version; only rebuilt test copies were used |
-| 19 | At the next release add v258 (its commit on `main`) to `RELEASED` in `tests/update-browser.mjs` |
-| 20 | The Bible Timeline audit is a separate session. Its corrections, if the owner approves them, are v259 and start from the published v258 |
+| 18 | The owner's SQLite master has not been moved to v56 (v259); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
+| 19 | At the next release add `v259: '7fb22bf8'` to `RELEASED` in `tests/update-browser.mjs` |
+
+## v259 as published: what was checked on the public site
+- `main` was set to the approved commit `7fb22bf8`; the site served v259 52 seconds after the push. All 2,445 app files, with the 797 artwork files, are the
+  same, byte for byte, as in that commit.
+- Two browsers with the public v258, a computer and a phone, updated by themselves in 5 seconds. Language, theme, taught lesson, schedules, church details,
+  print settings, a media file, the saved coloring sheets and a chosen AD 30 were kept.
+- Coloring sheets saved once and printed without internet in English, Tagalog and Cebuano. The details: docs/timeline-v259/README.md, "Live check".
+- Before publishing: full regression 83 of 83, low-end and slow internet 2 of 2, stress 2 of 2.
 
 ## v258 as published: what was checked on the public site
 - App files: `63e51518`. The site served v258 57 seconds after the push. All 2,444 app files are the same, byte for byte, as in that commit.

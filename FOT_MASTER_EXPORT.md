@@ -202,7 +202,8 @@ generate`, then replay the chain below. After the release both steps are frozen.
 
 ## Schema v56 (Timeline corrections of app v259)
 
-Waiting for owner approval. Two steps in `tools/fot_updates.py` (`STEPS[56]`).
+Released in v259 (owner, 2026-12-30) and frozen. Two steps in `tools/fot_updates.py` (`STEPS[56]`). How the owner updates the master:
+docs/children-youth-ministry/DATABASE-UPDATE.md.
 
 - `fot_timeline_books_v56.sql`, made by `tools/fot_timeline_books.py` from `content-review/timeline-books/`: five new tables
   (`timeline_book`, `timeline_book_event`, their references and their translations). It only adds. Exported to
