@@ -362,7 +362,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
   async function coloring(what) {
     const { sheets, rich } = what;
     const images = await Promise.all(sheets.map(async x => { const image = new Image(); image.src = `ministry/art/${x.file}`; await image.decode(); return image; }));
-    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${sheets.map((x, n) => `<div${n ? ' style="break-before:page"' : ''}>${head(what)}<img src="${esc(images[n].src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p style="font-size:9pt;margin:4pt 0 0">${rich(x.note)}</p></div>`).join('')}`, what);
+    sheet(`<style>@page{size:A4 landscape;margin:10mm}</style>${sheets.map((x, n) => `<div${n ? ' style="break-before:page"' : ''}>${head(what)}<img src="${esc(images[n].src)}" alt="" style="display:block;margin:auto;max-width:100%;height:150mm"><p lang="en" style="font-size:9pt;margin:4pt 0 0">${rich(x.note)}</p></div>`).join('')}`, what);
   }
   // The lesson's own truths, verse, story, questions and practice, to cut out. Cards about sharing the gospel are for ages 7 and up.
   async function teaching(what) {

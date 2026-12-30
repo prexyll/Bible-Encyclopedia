@@ -161,7 +161,9 @@ try {
     const note = page.locator('#view [data-picture-note]').first(); await note.waitFor();
     assert.equal(await note.getAttribute('lang'), 'en'); assert.equal(await page.locator('#view svg[data-picture]').first().getAttribute('lang'), 'en');
     assert.match(await note.innerText(), /does not say how many wise men/);
-    assert.equal(await page.locator('[data-tool="coloring"]').count(), 0);
+    assert.equal(await page.locator('[data-tool="coloring"]').innerText(), {tl: 'I-print ang pahinang kukulayan', ceb: 'I-print ang panid nga koloran'}[lang]);
+    await go(page, '#/teach/children/RT/R02'); await page.locator('#view [data-tools] a[href$="/RT/games/R02"]').waitFor();
+    assert.equal(await page.locator('[data-tool="coloring"], #view svg[data-picture]').count(), 0, 'R02 Purity has no artwork');
     assert.ok(asked.some(u => u.includes('art.en.js')) && !asked.some(u => /(art|cards|coloring)\.(tl|ceb)\.js/.test(u)));
     await page.close();
   }
@@ -189,12 +191,13 @@ try {
   console.log('PASS missing files');
 
   // E. Every coloring sheet of a lesson prints on one A4 page of its own, sideways, with its drawing; from a folder opened by double click too.
-  for (const base of [app, fileURL(root)]) {
-    page = await open('#/teach/children/LE/J01', {base}); await lessonReady(page);
+  // All sheets in English; in the other languages the same drawings, for lessons with one, two and simpler sheets.
+  for (const [base, lang] of [[app, 'en'], [fileURL(root), 'en'], [app, 'tl'], [app, 'ceb'], [fileURL(root), 'tl']]) {
+    page = await open('#/teach/children/LE/J01', {base, lang}); await lessonReady(page);
     await page.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
     let n = 0;
     const all = course.coloring.flatMap(id => { const ages = ['LE', 'BA', 'RT'].filter(a => course.ready[`${a}-${id}`]); return ages.slice(0, coloring[id].some(x => x.ages) ? 2 : 1).map(age => [id, age]); }); // two ages where the youngest have a simpler sheet
-    for (const [id, age] of base === app ? all : [['J01', 'LE'], ['T26', 'LE']]) {
+    for (const [id, age] of base !== app ? [['J01', 'LE'], ['T26', 'LE']] : lang === 'en' ? all : [['J01', 'LE'], ['J13', 'BA'], ['J09', 'LE'], ['T12', 'BA'], ['T26', 'RT'], ['L07', 'RT'], ['F05', 'LE']]) {
       const lesson = course.lessons.find(x => x.id === id), mine = coloring[id].filter(x => !x.ages || x.ages.includes(age));
       await go(page, `#/teach/children/${age}/${id}`);
       await page.waitForFunction(h => document.querySelector(`#view [data-tools] a[href="${h}"]`), `#/teach/children/${age}/games/${id}`);
@@ -203,15 +206,15 @@ try {
       const sheet = page.locator('#ministry-print');
       assert.deepEqual(await sheet.locator('img').evaluateAll(l => l.map(i => i.complete && i.naturalWidth > 1400 && i.getAttribute('src').replace(/^.*ministry\/art\//, ''))), mine.map(x => x.file), id + ': the drawings have come before printing');
       assert.equal(await sheet.locator('h1').first().textContent(), await page.locator('#view h1').textContent(), id); assert.match(await sheet.textContent(), new RegExp(`${age}-${id}`)); // the lesson's own title and number
-      assert.ok((await sheet.textContent()).includes(lesson.title.en), id);
+      assert.ok((await sheet.textContent()).includes(lesson.title[lang]), id); assert.equal(await sheet.locator('p[lang=en]').count(), mine.length, id + ': the note says it is English');
       const pdf = (await page.pdf({preferCSSPageSize: true})), text = pdf.toString('latin1');
       assert.equal([...text.matchAll(/\/Type\s*\/Page\b(?!s)/g)].length, mine.length, id + ': one page for each drawing');
       const [, w, h] = text.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/); assert.ok(Math.abs(w - 842) < 2 && Math.abs(h - 595) < 2, `${id}: A4 on its side, ${w}×${h}`);
-      if (base === app && ['J01', 'J13'].includes(id)) fs.writeFileSync(path.join(output, `ministry-coloring-${id}.pdf`), pdf);
+      if (base === app && ['J01', 'J13'].includes(id)) fs.writeFileSync(path.join(output, `ministry-coloring-${id}${lang === 'en' ? '' : '-' + lang}.pdf`), pdf);
       await page.evaluate(() => dispatchEvent(new Event('afterprint')));
     }
     await page.close();
-    console.log('PASS coloring sheets:', n, base.slice(0, 5));
+    console.log('PASS coloring sheets:', n, lang, base.slice(0, 5));
   }
   // A reader who has gone to another page while the drawing comes is not interrupted by a print window.
   page = await browser.newPage(); let let_go; const held = new Promise(r => { let_go = r; });
