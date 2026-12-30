@@ -507,6 +507,26 @@ try {
     await page.evaluate(async () => { await Teaching.exit(); location.hash = '#/time'; });
     await onVersion(page, N + 1, 20000);
   });
+  // The slides in the app's own window, started and closed with their own buttons (owner request 2026-12-30).
+  await scenario('a slide presentation is never interrupted, and the update follows its Exit button', '#/study/lesson/57', async page => {
+    await page.locator('#present-launch').click();
+    const slide = () => page.locator('.presentation-paper, #presentation output').first().innerText(), exit = page.locator('[data-present-close]'), next = page.locator('[data-present-next]');
+    await until('the slides', () => next.isEnabled()); await next.click(); await next.click();
+    const shown = await slide();
+    await publishNext(page);
+    await waiting(page);
+    await untouched(page);
+    assert.equal(await page.evaluate(() => document.body.classList.contains('presenting')), true); assert.equal(await slide(), shown, 'Another slide');
+    assert.equal(await page.evaluate(() => FOTOffline.apply()), false, 'The presentation was stopped');
+    assert.equal(await screenSeen(page), 0, 'The Updating screen showed over the slides');
+    await next.click(); assert.notEqual(await slide(), shown, 'The slides still turn');
+    await exit.click(); await until('closed', async () => !await page.evaluate(() => document.body.classList.contains('presenting')));
+    assert.match(page.url(), /lesson\/57$/);
+    await page.evaluate(() => { location.hash = '#/time'; });
+    await onVersion(page, N + 1, 20000);
+    assert.equal((await page.evaluate(async () => (await navigator.locks.query()).held.filter(l => l.name === 'fot-busy').length)), 0, 'The lock of the presentation stayed');
+    await page.evaluate(() => { location.hash = '#/study/lesson/57'; }); await page.locator('#present-launch').click(); await until('the slides again', () => next.isEnabled());
+  });
   await scenario('typed words are not thrown away', '#/about', async page => {
     await page.locator('#q').fill('mercy');
     await publishNext(page);
