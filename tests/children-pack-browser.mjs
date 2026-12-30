@@ -142,7 +142,26 @@ try {
   await page.goto(home + '#/teach/children');
   await color(); await page.waitForFunction(() => window.printed === 1 && document.querySelector('#ministry-print img').naturalWidth > 1400);
   await page.evaluate(() => dispatchEvent(new Event('afterprint')));
-  console.log('PASS coloring sheets: separate, optional, printed offline once saved');
+  // One download serves the three languages: saved in English, the sheets print offline in the others, and the page says that they are saved.
+  await context.close(); net.down = false; ({context, page} = await start());
+  await page.goto(home + '#/teach/children'); await page.locator('#ministry-coloring').waitFor();
+  const oneSet = async () => (await cached(page)).filter(f => /coloring/.test(f)).sort(), sheetsKept = await oneSet();
+  for (const [lang, title, button, saved] of [['tl', 'Mga pahinang kukulayan', 'I-print ang pahinang kukulayan', 'Naka-save'], ['ceb', 'Mga panid nga koloran', 'I-print ang panid nga koloran', 'Na-save']]) {
+    await page.evaluate(l => localStorage.setItem('be-lang', l), lang); await page.goto('about:blank'); await page.goto(home + '#/teach/children');
+    await page.waitForFunction(s => document.querySelector('#ministry-coloring [role=status]')?.textContent.startsWith(s), saved);
+    assert.equal(await page.locator('#ministry-coloring h2').innerText(), title);
+    await page.evaluate(() => { location.hash = '#/teach/children/LE/J01'; }); await page.locator('[data-tool="coloring"]').waitFor(); // the lesson itself is kept by a visit
+    await context.close(); net.down = true; ({context, page} = await start());
+    await page.goto(home + '#/teach/children/LE/J01'); await page.locator('[data-tool="coloring"]').waitFor();
+    assert.equal(await page.locator('[data-tool="coloring"]').innerText(), button);
+    await color(); await page.waitForFunction(() => window.printed === 1 && document.querySelector('#ministry-print img').naturalWidth > 1400);
+    await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+    assert.deepEqual(await oneSet(), sheetsKept, lang + ': the same files, none twice');
+    await context.close(); net.down = false; ({context, page} = await start()); await page.goto(home + '#/teach/children');
+  }
+  await page.evaluate(() => localStorage.setItem('be-lang', 'en'));
+  await context.close(); net.down = true; ({context, page} = await start()); await page.goto(home + '#/teach/children'); await page.evaluate(() => { window.print = () => { window.printed++; }; }); // a real print window would stop the test
+  console.log('PASS coloring sheets: separate, optional, printed offline once saved, in three languages from one download');
   // Without internet too, each lesson prints itself: one after another, in one window that is not reloaded.
   for (const id of ['LE/T01', 'BA/J05', 'RT/L07', 'LE/F08', 'BA/T26', 'RT/R02']) for (const kind of ['student', 'teacher', 'activity', 'plan']) {
     await page.evaluate(h => { location.hash = h; window.printed = 0; }, '#/teach/children/' + id);

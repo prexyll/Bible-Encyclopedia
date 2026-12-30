@@ -9,7 +9,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 1 | **Child protection:** a responsible person reads the Real Life lessons and both reports (`content-review/children-youth-safeguarding.md`, `children-youth-review.md`). Not approved | Owner |
 | 2 | **Local emergency guidance:** which numbers and reporting rules apply where the church is. The lessons give none. Not approved | Owner |
 | 3 | **Doctrine and lessons:** the lessons and the activity content are drafts. They are public with the note "Draft — awaiting the owner's approval. Not for class use yet." | Owner |
-| 4 | **Tagalog and Cebuano:** native-language review of all lessons and words, in the owner's batches of 12. New in v256: the instructions of the 46 activities and of the printed sheets ([GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md)) and "Choose a lesson". New in v258: the picture and coloring sheet descriptions (the app shows the English until a native reader has checked them) | Owner, native readers |
+| 4 | **Tagalog and Cebuano:** native-language review of all lessons and words, in the owner's batches of 12. New in v256: the instructions of the 46 activities and of the printed sheets ([GAME-INSTRUCTIONS.md](GAME-INSTRUCTIONS.md)) and "Choose a lesson". New in v258: the picture and coloring sheet descriptions (the app shows the English until a native reader has checked them), also in the small note under a printed coloring sheet; and the words of the coloring button and download (in the app from v259, approved by the owner, not yet read by a native reader: "pahinang kukulayan", "panid nga koloran") | Owner, native readers |
 | 4b | **Tagalog and Cebuano from v257:** the Seven Feasts lesson and the 127 people and rulers of the Timeline are draft translations and say so (docs/study-navigation/REVIEW.md) | Owner, native readers |
 | 5 | **Small things and movement in lessons for ages 3–6:** F09 bead, F10 small stone, J11 seeds and stones, J19 coins, T01 stone, J09 running and water | Owner |
 
@@ -29,7 +29,6 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 12 | Crossword on Easy has one puzzle, so teams solve it together. The instructions say so; a second puzzle would let two teams play |
 | 13 | The ministry home and the lists of lessons carry no draft note. Every lesson, the activities and the teacher resources do. The same in v255 |
 | 14 | Codex's 83 corrections are missing. Nothing here replaces them |
-| 14b | **Coloring sheets in Tagalog and Cebuano:** the print button and the download card show only in English (the same in v257), because their three texts in `ministry/view.js` have no translation. The sheets themselves have no words |
 | 15 | Coloring sheets: done in v258 for every lesson except R02 Purity (no artwork, by the owner's decision). The full J01 and J13 sheets have many tiny parts for ages 3–6; the owner leaves them unchanged for now, because each lesson also prints a simpler sheet |
 
 ## Technical
