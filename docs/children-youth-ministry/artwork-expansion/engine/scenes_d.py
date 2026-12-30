@@ -46,10 +46,9 @@ def _(c):
     rug(c, 640, 970, 860, 90, '#7f4a52')
     P(c, 'josephn', 1400, 960, 1.0, mood='smile', look=(-.5, .5), tilt=-6, near=dict(to=(-10, -622), bend=-1, hand='rest', ha=112), far=REST)
     seat(c, 1130, 1000, 1.04, 'stool')
-    P(c, 'mary', 1130, 1000, 1.06, pose='sit', mood='smile', look=(-.5, .6), tilt=-8, near=dict(hidden=True, up=14, fore=60), far=dict(to=(-126, -520), bend=-1, hand='rest', ha=84))
+    P(c, 'mary', 1130, 1000, 1.06, pose='sit', mood='smile', look=(-.5, .6), tilt=-8, near=dict(to=(-84, -470), bend=-1, hand='rest', ha=84), far=dict(to=(-126, -520), bend=-1, hand='rest', ha=84))
     child = like('jesusboy', age=1, robe='#f3ead2', sash=None)
     P(c, child, 1056, 826, 1.0, pose='sit', mood='joy', look=(-.6, .1), shadow=False, near=dict(up=30, fore=80, hand='open'), far=dict(up=60, fore=100, hand='open'))
-    P(c, 'mary', 1130, 1000, 1.06, pose='sit', only='near', near=dict(to=(-84, -470), bend=-1, hand='rest', ha=84))
     for n, x, y, k, pose, f in ((MAGI[1], 120, 930, .92, 'stand', phial), (MAGI[2], 370, 965, .96, 'kneel', pot), (MAGI[0], 680, 1005, 1.0, 'kneel', chest)):
         P(c, n, x, y, k, flip=True, pose=pose, mood='smile', look=(-.6, .1), tilt=-3, lean=5 if pose == 'kneel' else 0, front=f, **CARRY)
 

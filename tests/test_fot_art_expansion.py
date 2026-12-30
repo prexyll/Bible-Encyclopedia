@@ -62,6 +62,12 @@ class Expansion(unittest.TestCase):
         sheets = {(lesson, age) for lesson, many in self.lists['coloring.en'].items() for x in many for age in x.get('ages', AGES)}
         self.assertEqual(self.lessons - sheets, {('R02', 'RT')})
 
+    def test_every_new_file_is_shown_somewhere(self):
+        # J32 had two scenes with one number: the second took the place of the first, and its picture was never shown.
+        text = json.dumps(self.lists)
+        for key, asset in self.new.items():
+            self.assertIn(asset['file'], text, key)
+
     def test_the_youngest_get_the_simple_sheet_in_place_of_the_full_one(self):
         simple = 0
         for lesson, many in self.lists['coloring.en'].items():

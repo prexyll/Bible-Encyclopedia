@@ -16,7 +16,7 @@ NEW = {**scenes_new.SCENES, **samples_words.SCENES}
 CORRECTED = {'T09B': 'T09B', 'J02': 'J02', 'T21': 'T21', 'T11': 'T11', 'F05': 'F07'}  # new picture -> the approved one it takes the place of
 REUSED = {'F08': ('SCN-F08-LE-01', 'BA RT'), 'F10': ('SCN-F10-RT-01', 'LE BA'), 'F12': ('SCN-F12-BA-01', 'LE RT'), 'L01': ('SCN-F08-LE-01', 'LE BA RT')}
 FIRST = ('F01', 'T12', 'J09', 'J32', 'R15')  # subjects that had no picture
-NUMBER = {'F10': '04', 'F12X': '03', 'T33X': '03', 'J09X': '03'}  # the next free scene number; 02 for all others
+NUMBER = {'F10': '04', 'F12X': '03', 'T33X': '03', 'J09X': '03', 'J32X': '03'}  # the next free scene number; 02 for all others
 EXTRA = [n for n in NEW if n not in CORRECTED and n not in FIRST and NEW[n]['picture']]
 
 SHARED_SHEET = {'F02': 'J05', 'L01': 'F08', 'L08': 'F15', 'R16': 'F15', 'L10': 'J28', 'R17': 'R11', 'R20': 'F13'}

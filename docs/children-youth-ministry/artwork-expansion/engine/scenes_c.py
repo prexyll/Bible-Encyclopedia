@@ -24,7 +24,7 @@ def _(c):
     place(c, 'COUNTRY-ROAD')
     P(c, like('w2', mantle='shawl', mantlecolor='#5f8a94'), 880, 640, .42, flip=True, pose='walk', back=True, near=REST, far=REST)
     bundle = lambda c, up: c.shape(c.smooth([up(q) for q in ((60, -690), (150, -700), (196, -640), (186, -560), (120, -530), (70, -570))]), tones('#c98a5a'), depth=(-9, -9), blur=8, outline=3, folds=[([up((90, -680)), up((120, -620)), up((110, -550))], 9)])
-    P(c, like('naomi', extra=bundle), 600, 1000, 1.06, mood='sad', look=(-.6, .3), tilt=-10, near=dict(hidden=True, up=16, fore=50), far=REST)
+    P(c, like('naomi', extra=bundle, mantle=None), 600, 1000, 1.06, mood='sad', look=(-.6, .3), tilt=-10, near=dict(hidden=True, up=16, fore=50), far=REST)
     P(c, 'ruth', 360, 1000, 1.02, flip=True, mood='calm', look=(-.6, -.1), tilt=6, lean=13, near=dict(to=(-120, -600), bend=-1, hand='rest', ha=100), far=dict(to=(-170, -660), bend=-1, hand='rest', ha=100))
     P(c, 'naomi', 600, 1000, 1.06, only='near', near=dict(to=(-148, -560), bend=-1, hand='rest', ha=94))
 
