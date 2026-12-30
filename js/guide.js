@@ -8,7 +8,7 @@ const GUIDE = {
     within: 'A broken line: somewhere in these years, but not all of them', nodate: 'Unknown date: the Bible gives none, so there is no line over the years',
     dates: 'How sure the dates are', exact: 'Years alone: an established date', about: 'With “c.”: an approximate date', differ: 'With “c.” and a broken frame: approximate, and writers differ',
     shapes: 'Shapes and marks', event: 'A historical event', disputed: 'Its date is disputed', book: 'A Bible book, over the years it tells about',
-    pen: 'A writer, or about when a book was written', martyr: 'A martyr: someone killed for the faith',
+    pen: 'A writer of the early church', martyr: 'A martyr: someone killed for the faith',
     arcs: 'Prophecy lines', arc: 'From when a prophecy was given to when it is fulfilled', dashed: 'The part still to come', colours: 'The colour shows the subject:',
     groups: ['Messiah', 'Nations and Israel', 'Daniel', 'Church', 'Revelation', 'Last things'],
     rows: 'Rows', more: 'The Layers button has four switches, for Events, Bible Books, Prophets and Kings, and one for each row. A new Timeline starts with all four on and six rows: Prophecy, Bible, Prophets, Kings, Israel and Church.'
@@ -21,7 +21,7 @@ const GUIDE = {
     within: 'Putol-putol na guhit: sa loob ng mga taong ito, pero hindi lahat', nodate: 'Hindi alam ang petsa: walang ibinigay ang Biblia, kaya walang guhit sa mga taon',
     dates: 'Gaano katiyak ang mga petsa', exact: 'Mga taon lamang: tiyak na petsa', about: 'May “mga”: tinatayang petsa', differ: 'May “mga” at putol-putol na kuwadro: tinataya, at magkakaiba ang mga manunulat',
     shapes: 'Mga hugis at marka', event: 'Isang pangyayari sa kasaysayan', disputed: 'Pinagtatalunan ang petsa nito', book: 'Aklat ng Biblia, sa mga taong isinasalaysay nito',
-    pen: 'Isang manunulat, o kung kailan humigit-kumulang isinulat ang aklat', martyr: 'Martir: pinatay dahil sa pananampalataya',
+    pen: 'Isang manunulat ng unang iglesia', martyr: 'Martir: pinatay dahil sa pananampalataya',
     arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari pa', colours: 'Ipinakikita ng kulay ang paksa:',
     groups: ['Mesiyas', 'Mga bansa at Israel', 'Daniel', 'Iglesia', 'Apocalipsis', 'Mga huling bagay'],
     rows: 'Mga hanay', more: 'May apat na switch ang buton na Hanay: para sa mga pangyayari, mga aklat ng Biblia, mga propeta at mga hari. May switch din ang bawat hanay. Sa bagong Timeline, bukas ang apat, at anim ang hanay: Propesiya, Biblia, Mga propeta, Mga hari, Israel at Iglesia.'
@@ -34,7 +34,7 @@ const GUIDE = {
     within: 'Putol-putol nga linya: sulod niini nga mga tuig, apan dili tanan', nodate: 'Wala mahibaloi ang petsa: walay gihatag ang Biblia, busa walay linya sa mga tuig',
     dates: 'Unsa ka tino ang mga petsa', exact: 'Mga tuig lamang: tino nga petsa', about: 'May “mga”: banabana nga petsa', differ: 'May “mga” ug putol-putol nga kuwadro: banabana, ug nagkalahi ang mga magsusulat',
     shapes: 'Mga porma ug timaan', event: 'Usa ka panghitabo sa kasaysayan', disputed: 'Gilalisan ang petsa niini', book: 'Basahon sa Biblia, sa mga tuig nga gisaysay niini',
-    pen: 'Usa ka magsusulat, o kon kanus-a mga gisulat ang basahon', martyr: 'Martir: gipatay tungod sa pagtuo',
+    pen: 'Usa ka magsusulat sa unang iglesia', martyr: 'Martir: gipatay tungod sa pagtuo',
     arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo pa', colours: 'Ang kolor nagpakita sa hilisgutan:',
     groups: ['Mesiyas', 'Mga nasod ug Israel', 'Daniel', 'Iglesia', 'Pinadayag', 'Kataposang mga butang'],
     rows: 'Mga laray', more: 'Adunay upat ka switch ang buton nga Laray: alang sa mga panghitabo, mga basahon sa Biblia, mga propeta ug mga hari. Adunay switch usab ang matag laray. Sa bag-ong Timeline, abli ang upat, ug unom ang laray: Propesiya, Biblia, Mga propeta, Mga hari, Israel ug Iglesia.'

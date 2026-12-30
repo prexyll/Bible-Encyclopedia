@@ -1,12 +1,12 @@
 // Timeline streams, books and phases. Years here are astronomical: 1 BC = 0, 2 BC = -1.
 const STREAMS=[
-["israel",-1999,-1445,"Abraham → Joseph","#e8b84b","abraham"],
+["israel",-2090,-1445,"Abraham → Joseph","#e8b84b","abraham"],
 ["israel",-1445,-1049,"Exodus → Judges","#d9a441","exodus"],
 ["israel",-1049,-930,"David · Solomon","#f0c75e","david"],
 ["israel",-930,-721,"Israel (north)","#c98f2e","split"],
 ["israel",-930,-585,"Judah (south)","#e8b84b","split"],
-["israel",-538,-332,"Return · Temple rebuilt","#d9a441","return"],
-["israel",-166,69,"Maccabees → Herod → AD 70","#b97f26","temple70"],
+["israel",-537,-332,"Return · Temple rebuilt","#d9a441","return"],
+["israel",-166,70,"Maccabees → Herod → AD 70","#b97f26","temple70"],
 ["egypt",-3100,-1069,"Egypt · Pharaohs","#7fb069","egypt"],
 ["egypt",-664,-524,"Egypt late","#6a9a58","egypt"],
 ["assyria",-934,-608,"Assyria","#9b5de5","assyria"],
@@ -113,10 +113,10 @@ const BOOK_DATES=[
 ["Jude",65,"Contend for faith"],
 ["Revelation",95,"Prophecy, New Jerusalem"]
 ];
-const PHASES=[["Creation · Patriarchs",-4003,-1445],["Exodus · Judges",-1445,-1049],["Kings",-1049,-585],["Exile · Return",-585,-332],["Silence Years",-332,-3],["Jesus",-3,33],["Church · Martyrs",33,313],["Canon · Empire",313,1054],["Dark Ages",1054,1517],["Reformation · Modern",1517,2026],["Rapture",2026,2044],["Tribulation · 7 years",2044,2062],["Armageddon",2062,2080],["Millennium · 1,000 years",2080,2100],["Eternity",2100,2118]];
+const PHASES=[["Creation · Patriarchs",-4003,-1445],["Exodus · Judges",-1445,-1049],["Kings",-1049,-585],["Exile · Return",-585,-429],["Silence Years",-429,-3],["Jesus",-3,33],["Church · Martyrs",33,313],["Canon · Empire",313,1054],["Dark Ages",1054,1517],["Reformation · Modern",1517,2026],["Rapture",2026,2044],["Tribulation · 7 years",2044,2062],["Armageddon",2062,2080],["Millennium · 1,000 years",2080,2100],["Eternity",2100,2118]];
 const STREAM_INFO={
 "creation":{"t":"Creation & Flood","d":"Genesis 1-11 · Ussher: 4004 BC (one chronology view)","b":"Gen 1:1 beginning. H7225 reshiyth. See also John 1:1, Rev 21 new creation.","h":"Other chronology views exist; app labels the view, never hides it.","p":"Gen 3:15 first promise → line runs to the Cross center.","pr":"seed"},
-"abraham":{"t":"Abraham","d":"about 2000 BC · ~2,032 years before the Cross","b":"Gen 12 covenant: blessing to all nations. Gal 3:16 seed = Christ.","h":"Egypt + Mesopotamia powers at the same time: read straight down the chart.","p":"Covenant promise → Jesus → all nations.","pr":"abraham"},
+"abraham":{"t":"Abraham","d":"about 2091 BC · 2,123 years before the Cross","b":"Gen 12 covenant: blessing to all nations. Gal 3:16 seed = Christ.","h":"Egypt + Mesopotamia powers at the same time: read straight down the chart.","p":"Covenant promise → Jesus → all nations.","pr":"abraham"},
 "exodus":{"t":"Exodus & Passover","d":"about 1446 BC (date debated)","b":"Ex 12 Passover lamb. John 1:29 Lamb of God. 1 Cor 5:7.","h":"Egypt was strong at this time. The feast calendar begins here: Passover on Nisan 14.","p":"Passover → Cross at Passover, AD 33.","pr":"passover"},
 "david":{"t":"David & Solomon","d":"about 1010-930 BC","b":"2 Sam 7 everlasting kingdom promise. Temple built about 966 BC.","h":"Israel is united, then splits about 931 BC. Watch the stream divide.","p":"Son of David → Messiah (Matt 1).","pr":"sceptre"},
 "split":{"t":"Kingdom Splits","d":"930 BC → Israel falls 722 BC · Judah exiled 586 BC","b":"1 Kings 12 division. Prophets warn both kingdoms.","h":"Assyria swallows north stream; Babylon swallows Judah stream.","p":"Daniel prophecy begins in exile."},
