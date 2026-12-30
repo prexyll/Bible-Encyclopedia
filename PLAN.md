@@ -75,8 +75,8 @@ The owner now authorizes graphics samples while Claude continues text and system
 
 Codex holds only `ministry/art/`, `docs/children-youth-ministry/graphics-review/`, and this graphics status note. No lesson, course/art source registry, engine, migration, navigation, startup, service-worker or offline-manifest edits. `GRAPHICS.md` stays unchanged; the proposed supplementary standards are in `graphics-review/VISUAL-STANDARDS.md` for later adoption. The owner selected hybrid storybook/SVG graphics and authorized pushing this review branch and samples to GitHub. Hybrid direction and palette are now provisionally approved. Revision-2 individual character pairs and optimized WebP exports are in graphics-review/characters-r2/; identities, Jesus’ appearance and matching treatments require final visual approval. Mass production, merge and site publication await owner approval.
 
-# v256 Printed sheets and How to Play - on review, not published (2026-12-29)
-Branch `claude/ministry-game-instructions` (it contains `claude/ministry-lesson-sheets`).
+# v256 Printed sheets and How to Play - approved and published (owner, 2026-12-30)
+`main` is `865d6137`. **What remains: docs/children-youth-ministry/ROADMAP.md.**
 - Bingo, crossword, teaching cards and class record follow the chosen lesson; Teacher resources has an age and lesson selector.
 - Every one of the 46 activities has its own instructions in three languages (`ministry/guide.<lang>.js`), before the start and behind
   a How to Play button; printed activities carry theirs on the paper. Tagalog and Cebuano are drafts for the native review.

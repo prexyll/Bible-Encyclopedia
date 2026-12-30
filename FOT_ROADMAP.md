@@ -59,6 +59,8 @@ This owner-approved identity and latest task scope supersede conflicting older p
 
 ## Ordered roadmap
 
+Children and Youth Ministry (published in v256, 2026-12-30): the remaining issues are in docs/children-youth-ministry/ROADMAP.md.
+
 1. Review architecture, reconcile the existing DB/main/export divergence and source permissions, approve schema and engine contracts.
 2. Preserve and separately integrate approved Phase 6 after merge review; study tip `08ebd2f` is not merged into main `8b11cce`. Allocate a new coordinated cache version. Preserve original assignments and weekday/year-boundary rules.
 3. In separately authorized changes, introduce candidate DB migrations/validation/export parity and progressively consolidate existing engines/design components without redesign.
