@@ -85,6 +85,12 @@ class Expansion(unittest.TestCase):
         self.assertEqual(simple, 11)
         self.assertEqual([x['file'] for x in self.lists['coloring.en']['R20']], ['coloring/OBJ-COLORING-F13.webp'])
 
+    def test_the_main_picture_comes_first(self):
+        files = lambda lesson: [p['layers'][0][0].split('/')[-1] for p in self.lists['art.en'].values() if p.get('lesson') == lesson]
+        self.assertEqual(files('J09'), ['SCN-J09-ART.webp', 'SCN-J09X-ART.webp'])  # the well, then the city
+        self.assertEqual(files('J32'), ['SCN-J32-ART.webp', 'SCN-J32X-ART.webp'])  # the chariot, then the water
+        self.assertEqual(files('F12'), ['SCN-F12-BA-01.webp', 'SCN-F12X-ART.webp'])
+
     def test_replaced_sheets_are_kept_but_not_shown(self):
         text = json.dumps(self.lists)
         for name in ('T11', 'J02'):

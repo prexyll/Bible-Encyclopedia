@@ -2,7 +2,7 @@
 import random
 
 from kit import *  # noqa: F401,F403
-from kit import P, place, sheep, slab_table, coals
+from kit import P, place, samples, sheep, slab_table, coals
 from scenery import boat, boat_front, cross, lamp, tomb, water  # noqa: F401
 import scenes_a
 from places import swell
@@ -71,7 +71,7 @@ def _(c):
        'Iniwan ng babae ang kanyang banga at sinabi sa mga tao sa lunsod na halina at tingnan si Jesus.', 'Gibiyaan sa babaye ang iyang banga ug giingnan ang mga tawo sa siyudad nga umari ug tan-awa si Jesus.')
 def _(c):
     place(c, 'CITY-GATE')
-    P(c, 'w1', 560, 990, 1.06, flip=True, mood='joy', look=(-.6, 0), lean=9, tilt=5, near=dict(to=(-10, -622), bend=-1, hand='rest', ha=112), far=dict(up=44, fore=88, hand='open'))
+    P(c, 'samaritan', 560, 990, 1.06, flip=True, mood='joy', look=(-.6, 0), lean=9, tilt=5, near=dict(to=(-10, -622), bend=-1, hand='rest', ha=112), far=dict(up=44, fore=88, hand='open'))
     P(c, 'm2', 900, 960, .96, mood='smile', look=(-.6, 0), tilt=-5, near=dict(to=(-40, -742), bend=-1, hand='rest', ha=150), far=REST)
     P(c, 'm5', 1130, 985, 1.0, mood='joy', look=(-.6, 0), pose='walk', near=dict(up=-20, fore=10), far=dict(up=30, fore=76))
     P(c, 'm4', 1370, 970, .96, mood='calm', look=(-.6, 0), near=REST, far=REST)
@@ -114,12 +114,12 @@ def _(c):
             x = 50 + i * 96 + c.rng.uniform(-14, 14)
             P(c, ('m1', 'w1', 'm3', 'w2', 'm5', 'w3', 'm2')[i % 7], x, 640 + (i % 3) * 24, .24, pose='floor', near=REST, far=REST, flip=x < 760)
     P(c, 'jesus', 300, 960, .98, flip=True, mood='smile', look=(-.6, .1), near=REST, far=dict(up=50, fore=96, hand='open'))
-    P(c, 'andrew', 700, 850, .84, flip=True, pose='walk', mood='joy', look=(-.6, .2), front=lambda c: basket(c, -168, -536, 1.0, loaves(4)), **CARRY)
+    P(c, 'andrew', 700, 850, .84, flip=True, pose='walk', mood='joy', look=(-.6, .2), front=lambda c: basket(c, -168, -536, 1.0, loaves(5)), **CARRY)
     P(c, 'philip', 1330, 890, .9, mood='smile', look=(-.5, .4), tilt=-6, front=lambda c: basket(c, -168, -536, 1.0, loaves(5)), **CARRY)
     P(c, 'b1', 540, 990, 1.0, flip=True, mood='joy', look=(-.6, .1), tilt=5, near=dict(up=-40, fore=-70, hand='open'), far=dict(up=36, fore=70, hand='open'))
     spots = [(x, 930) for x in (760, 880, 1000, 1120)] + [(x, 1000) for x in (700, 820, 940, 1060, 1180, 1300)]  # with the two carried: twelve
-    for i, (x, y) in enumerate(spots):
-        basket(c, x, y, 1.0, loaves(3 + i % 3))
+    for x, y in spots:
+        basket(c, x, y, 1.0, loaves(5))
 
 
 def purse(c):
@@ -180,9 +180,9 @@ def _(c):
     P(c, 'w3', 1210, 985, .98, mood='joy', look=(-.6, .2), tilt=-5, near=dict(to=(-10, -622), bend=-1, hand='rest', ha=112), far=REST)
     P(c, 'b2', 1420, 1000, 1.06, mood='smile', look=(-.6, .1), near=REST, far=REST)
     table(c, 640, 1000, 400, 190, 1.0)
-    c.shape(c.smooth([(540, 740), (516, 676), (548, 632), (536, 600, 'c'), (604, 600, 'c'), (592, 632), (628, 676), (606, 742)]), tones('#8a5c34'), depth=(-8, -7), outline=3.2)
-    c.shape(c.ribbon([(546, 634), (594, 634)], [10, 10]), tones('#d9b98a'), depth=(-1, -1), blur=1, outline=2.4)
-    for i, (x, y) in enumerate(((672, 752), (700, 740), (730, 752), (690, 726), (716, 724), (762, 756), (790, 750))):
+    c.shape(c.smooth([(540, 786), (516, 722), (548, 678), (536, 646, 'c'), (604, 646, 'c'), (592, 678), (628, 722), (606, 788)]), tones('#8a5c34'), depth=(-8, -7), outline=3.2)
+    c.shape(c.ribbon([(546, 680), (594, 680)], [10, 10]), tones('#d9b98a'), depth=(-1, -1), blur=1, outline=2.4)
+    for i, (x, y) in enumerate(((672, 796), (700, 784), (730, 796), (690, 771), (716, 769), (762, 799), (790, 792))):
         c.shape(c.smooth(circle(x, y, 19, 11)), GOLD if i % 2 else tones('#d9d2c0'), depth=(-3, -2), blur=2, outline=2.4)
 
 
@@ -265,7 +265,7 @@ def _(c):
     palm(c, 110, 600, 1.0); palm(c, 1440, 590, 1.1)
     c.shape(c.smooth([(-30, 730, 'c'), (300, 690), (800, 700), (1200, 684), (1570, 720, 'c'), (1570, 1060, 'c'), (-30, 1060, 'c')]), tones('#5fa3b4'), depth=(-6, -18), blur=18, outline=3)
     P(c, 'soldier', 1250, 670, .46, mood='smile', near=REST, far=REST); beast(c, 330, 670, .55, 'donkey', True)
-    man = like('m4', robe='#f3ecd8', mantle=None, gear=None, sash='#d9a93f')
+    man = dict(samples.ETHIOPIAN, mantle=None)  # the man of the chariot scene
     P(c, man, 640, 1170, 1.08, flip=True, mood='joy', look=(-.2, -.6), tilt=8, lean=-15, shadow=False, near=dict(to=(-6, -570), bend=-1, hand='rest', ha=110), far=dict(up=70, fore=120, hand='open', side='palm'))
     P(c, 'philip', 980, 1160, 1.1, mood='joy', look=(-.6, .1), shadow=False, near=dict(to=(-190, -560), bend=-1, hand='rest', ha=100), far=dict(to=(-220, -640), bend=-1, hand='rest', ha=100))
     c.shape(c.smooth([(-30, 880, 'c'), (300, 872), (700, 884), (1100, 870), (1570, 886, 'c'), (1570, 1060, 'c'), (-30, 1060, 'c')]), tones('#5fa3b4'), depth=(-6, -16), blur=18, outline=2.6)

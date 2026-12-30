@@ -163,10 +163,9 @@ def _(c):
         rock(c, x, y, k)
     tuft(c, 860, 990, 1.5); tuft(c, 1250, 900, 1.4); bush(c, 1420, 700, .9, '#7c8c4a')
 
-    def pot(c):
-        with c.push(0, 10):
-            bowl(c, 0, 44, .9, '#7a5a40'); fire(c, 0, 14, .8, False)
-    P(c, 'abraham', 380, 962, .98, flip=True, pose='walk', mood='sad', look=(-.5, .5), tilt=-9, lean=5, near=dict(up=6, fore=66, hand='grip', under=held(pot)), far=dict(up=46, fore=70))
+    def pot(c):  # both hands under the bowl, none in the fire
+        fire(c, -168, -572, .66, False); bowl(c, -168, -536, 1.1, '#7a5a40')
+    P(c, 'abraham', 380, 962, .98, flip=True, pose='walk', mood='sad', look=(-.5, .5), tilt=-9, lean=5, front=pot, **CARRY)
 
     def load(c, up):
         for i, (a, b) in enumerate(((0, 0), (26, 12), (12, 30), (44, 34), (-8, 46), (30, 56))):

@@ -109,7 +109,7 @@ def pictures(art):
         require(alt and all(alt.get(lang) for lang in LANGUAGES), f'{key}: a picture needs its description in three languages')
         return alt
 
-    for key, scene in art.get('scenes', {}).items():
+    for key, scene in sorted(art.get('scenes', {}).items(), key=lambda x: x[0].rsplit('-', 1)[1]):  # by number: the main picture of a lesson before its other scenes
         if scene['status'] not in SHOWN:
             continue
         for layer in scene['layers']:
