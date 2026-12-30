@@ -141,6 +141,9 @@ changed to the new version by itself afterwards:
 
 ## Checks on the combined version
 
+After the last corrections (`a2fb94f6`; only lesson and Timeline text changed): targeted tests 42 of 42 (unit, database, Timeline, lessons, presentation,
+offline, automatic updates), 2 of 2 more for Back and Search, and the database built again: 474 of 474 files the same. First page 337 KB. Before them:
+
 | Check | Result |
 |---|---|
 | Full Regression (`83242efe`), with offline use, automatic updates and updates from every older release | 81 of 82 passed. `first-use-browser` still expected the Layers list without the new switches. I corrected its list and it passes. No app file changed after this run |
