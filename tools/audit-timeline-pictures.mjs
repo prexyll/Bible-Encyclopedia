@@ -20,6 +20,6 @@ async function shot(dir, j) {
 }
 const queue = [...jobs]; await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = queue.shift());) {
   const [a, b] = [await shot(before, j), await shot(after, j)], tall = j.size[1] > j.size[0], page = await browser.newPage({ viewport: { width: tall ? j.size[0] * 2 + 12 : j.size[0], height: tall ? j.size[1] + 30 : j.size[1] * 2 + 60 } });
-  await page.setContent(`<body style="margin:0;background:#fff;font:700 18px sans-serif;display:flex;gap:12px;flex-direction:${tall ? 'row' : 'column'};${tall ? '' : 'gap:0'}">${[['BEFORE (v257, published)', a], ['AFTER (proposal, not published)', b]].map(([t, x]) => `<div><div style="height:30px;line-height:30px;padding-left:8px">${t}</div><img style="display:block" src="data:image/jpeg;base64,${x}"></div>`).join('')}`);
+  await page.setContent(`<body style="margin:0;background:#fff;font:700 18px sans-serif;display:flex;gap:12px;flex-direction:${tall ? 'row' : 'column'};${tall ? '' : 'gap:0'}">${[['BEFORE (v258, published)', a], ['AFTER (v259, waiting for approval)', b]].map(([t, x]) => `<div><div style="height:30px;line-height:30px;padding-left:8px">${t}</div><img style="display:block" src="data:image/jpeg;base64,${x}"></div>`).join('')}`);
   await page.waitForTimeout(100); fs.writeFileSync(`${out}/${j.n}.jpg`, await page.screenshot({ type: 'jpeg', quality: 70 })); await page.close();
 } })); await browser.close();
