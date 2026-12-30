@@ -1,0 +1,528 @@
+{
+ "data/history.js": [
+  [
+   "3,\"end_year\":null,\"certainty\":\"about\",\"layer\":\"bible\",\"title\":\"Ezekiel sees the future Temple\",\"text\":\"Among the exiles he sees dry bones live, and in the twenty-fifth year of the captivity a future Temple. His last dated message is two years later (Ezekiel 29:17).\",\"refs\":\"Ezekiel 40:1-2; Ezekiel 37:11\",\"place\":\"Babylon\",\"people\":\"Ezekiel\",\"source\":\"Ezekiel 40:1",
+   "1,\"end_year\":null,\"certainty\":\"about\",\"layer\":\"bible\",\"title\":\"Ezekiel writes his last dated vision\",\"text\":\"Among the exiles he sees dry bones live and a future Temple.\",\"refs\":\"Ezekiel 37:11; Ezekiel 40:2\",\"place\":\"Babylon\",\"people\":\"Ezekiel\",\"source\":\"Ezekiel 29:17"
+  ],
+  [
+   "The nation is restored in history. Many dispensational teachers see a beginning of Ezekiel 37, but Scripture does not name this year. Israel’s turning to Christ, and one nation under one King, are still to come.\",\"refs\":\"Ezekiel 37:7-8; Romans 11:26",
+   "Dispensational teachers connect it with Ezekiel 36-37.\",\"refs\":\"Ezekiel 37:21; Isaiah 66:8"
+  ],
+  [
+   "\"given\":-1445,\"done\":33,\"",
+   "\"given\":-1446,\"done\":33,\""
+  ],
+  [
+   "5,\"done\":1948,\"lessons\":[44,46],\"steps\":[{\"t\":\"Very dry bones\",\"r\":\"Ezekiel 37:1-3; Ezekiel 37:11\",\"x\":\"Israel says its hope is lost.\",\"w\":\"Scattered for centuries\",\"at\":[{\"y\":70,\"c\":\"exact\",\"k\":\"part\",\"e\":\"temple70\"}]},{\"t\":\"Bone to his bone\",\"r\":\"Ezekiel 37:7-8\",\"x\":\"The body comes together, but has no breath yet. Israel became a nation again in history, but the people have not yet turned to Christ.\",\"w\":\"A beginning only, 14 May 1948\",\"at\":[{\"y\":1948,\"c\":\"exact\",\"k\":\"part\",\"e\":\"israel1948\"}]},{\"t\":\"Breath enters them\",\"r\":\"Ezekiel 37:9-10; Romans 11:26\",\"x\":\"Israel turns to Messiah and lives. This is the spiritual restoration.\",\"w\":\"Still future\",\"at\":[{\"f\":2,\"k\":\"fulfil\"}]},{\"t\":\"One nation, one King\",\"r\":\"Ezekiel 37:21-24; Amos 9:14-15\",\"x\":\"The two sticks become one under one shepherd.\",\"w\":\"The Kingdom\",\"at\":[{\"f\":3,\"k\":\"fulfil\"}]}],\"key\":[\"Ezekiel 37:11\",\"Ezekiel 37:21\"],\"en\":\"Dry Bones Live: Israel Regathered\",\"tl\":\"Nabuhay ang mga Tuyong Buto\",\"ceb\":\"Nabuhi ang mga Uga nga Bukog\",\"sum\":\"Ezekiel sees scattered Israel come back first as a nation, and later alive to God. The nation of 1948 is a beginning only. The breath has not yet come.\",\"view\":\"Many dispensational teachers see a beginning in 1948. Scripture does not name that year. Others see the return from Babylon, or the Church.\"},{\"id\":\"statue\",\"group\":\"daniel\",\"status\":\"partly\",\"given\":-603,\"done\":-146,\"lessons\":[2,41],\"steps\":[{\"t\":\"Head of gold\",\"r\":\"Daniel 2:32; Daniel 2:37-38\",\"x\":\"Daniel tells Nebuchadnezzar: thou art this head of gold.\",\"w\":\"Babylon, already ruling, 605-539 BC\",\"at\":[{\"y\":-603,\"c\":\"about\",\"k\":\"given\"}]},{\"t\":\"Chest and arms of silver\",\"r\":\"Daniel 2:32; Daniel 2:39\",\"x\":\"Two arms, two peoples: Medes and Persians.\",\"w\":\"Medo-Persia, 539-332 BC\",\"at\":[{\"y\":-539,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"babylon_falls\"}]},{\"t\":\"Belly and thighs of brass\",\"r\":\"Daniel 2:32; Daniel 2:39\",\"x\":\"Alexander's kingdom rules widely.\",\"w\":\"Greece, 332",
+   "6,\"done\":1948,\"lessons\":[44,46],\"steps\":[{\"t\":\"Very dry bones\",\"r\":\"Ezekiel 37:1-3; Ezekiel 37:11\",\"x\":\"Israel says its hope is lost.\",\"w\":\"Scattered for centuries\",\"at\":[{\"y\":70,\"c\":\"exact\",\"k\":\"part\",\"e\":\"temple70\"}]},{\"t\":\"Bone to his bone\",\"r\":\"Ezekiel 37:7-8\",\"x\":\"The body comes together, but has no breath yet.\",\"w\":\"Israel reborn, 14 May 1948\",\"at\":[{\"y\":1948,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"israel1948\"}]},{\"t\":\"Breath enters them\",\"r\":\"Ezekiel 37:9-10; Romans 11:26\",\"x\":\"Israel turns to Messiah and lives.\",\"w\":\"Still future\",\"at\":[{\"f\":2,\"k\":\"fulfil\"}]},{\"t\":\"One nation, one King\",\"r\":\"Ezekiel 37:21-24; Amos 9:14-15\",\"x\":\"The two sticks become one under one shepherd.\",\"w\":\"The Kingdom\",\"at\":[{\"f\":3,\"k\":\"fulfil\"}]}],\"key\":[\"Ezekiel 37:11\",\"Ezekiel 37:21\"],\"en\":\"Dry Bones Live: Israel Regathered\",\"tl\":\"Nabuhay ang mga Tuyong Buto\",\"ceb\":\"Nabuhi ang mga Uga nga Bukog\",\"sum\":\"Ezekiel sees scattered Israel come back first as a nation, and later alive to God.\",\"view\":\"Dispensational teachers see a beginning in 1948. Others see the return from Babylon, or the Church.\"},{\"id\":\"statue\",\"group\":\"daniel\",\"status\":\"partly\",\"given\":-603,\"done\":-539,\"lessons\":[2,41],\"steps\":[{\"t\":\"Head of gold\",\"r\":\"Daniel 2:32; Daniel 2:37-38\",\"x\":\"Daniel tells Nebuchadnezzar: thou art this head of gold.\",\"w\":\"Babylon, 605-539 BC\",\"at\":[{\"y\":-605,\"c\":\"exact\",\"k\":\"fulfil\"}]},{\"t\":\"Chest and arms of silver\",\"r\":\"Daniel 2:32; Daniel 2:39\",\"x\":\"Two arms, two peoples: Medes and Persians.\",\"w\":\"Medo-Persia, 539-331 BC\",\"at\":[{\"y\":-539,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"babylon_falls\"}]},{\"t\":\"Belly and thighs of brass\",\"r\":\"Daniel 2:32; Daniel 2:39\",\"x\":\"Alexander's kingdom rules widely.\",\"w\":\"Greece, 331"
+  ],
+  [
+   "40\"],\"en\":\"Daniel 2: the Great Image\",\"tl\":\"Daniel 2: Ang Malaking Larawan\",\"ceb\":\"Daniel 2: Ang Dakong Larawan\",\"sum\":\"One statue shows the Gentile kingdoms from Babylon until Christ's Kingdom fills the earth.\",\"view\":\"Conservative teachers agree on Babylon, Persia, Greece and Rome. Critical scholars split Media and Persia and end with Greece. Amillennial teachers see the stone as the Church.\",\"src\":\"Larkin, The Book of Daniel (1929), pp. 28-55\"},{\"id\":\"furnace\",\"group\":\"daniel\",\"status\":\"type",
+   "39\"],\"en\":\"Daniel 2: the Great Image\",\"tl\":\"Daniel 2: Ang Malaking Larawan\",\"ceb\":\"Daniel 2: Ang Dakong Larawan\",\"sum\":\"One statue shows the Gentile kingdoms from Babylon until Christ's Kingdom fills the earth.\",\"view\":\"Conservative teachers agree on Babylon, Persia, Greece and Rome. Critical scholars split Media and Persia and end with Greece. Amillennial teachers see the stone as the Church.\",\"src\":\"Larkin, The Book of Daniel (1929), pp. 28-55\"},{\"id\":\"furnace\",\"group\":\"daniel\",\"status\":\"partly"
+  ],
+  [
+   "Daniel 3 is history, not a prophecy. It pictures the day when another image will be worshipped, and God will keep a faithful remnant of Israel.\",\"w\":\"A picture of the Tribulation\",\"at\":[{\"f\":1,\"k\":\"shadow",
+   "Another image will be worshipped, and God will again keep a faithful remnant of Israel.\",\"w\":\"Tribulation, future\",\"at\":[{\"f\":1,\"k\":\"fulfil"
+  ],
+  [
+   "\",\"status\":\"type\",\"given\":-5",
+   "\",\"status\":\"partly\",\"given\":-5"
+  ],
+  [
+   "Daniel 6 is history, not a prophecy. It pictures Israel saved out of Jacob's trouble.\",\"w\":\"A picture of the Tribulation\",\"at\":[{\"f\":1,\"k\":\"shadow\"}]}],\"key\":[\"Daniel 6:16\",\"Jeremiah 30:7\"],\"en\":\"Daniel 6: the Lions' Den\",\"tl\":\"Daniel 6: Ang Yungib ng mga Leon\",\"ceb\":\"Daniel 6: Ang Langob sa mga Leon\",\"sum\":\"Daniel prays and is thrown to the lions. God's angel shuts their mouths.\",\"view\":\"The history is told in Daniel 6. Seeing Daniel as a picture of Israel's remnant is dispensational teaching.\",\"src\":\"Larkin, The Book of Daniel (1929), pp. 106-114. He sees Daniel as a type of the Jewish remnant kept through the Tribulation.\"},{\"id\":\"beasts\",\"group\":\"daniel\",\"status\":\"partly\",\"given\":-553,\"done\":-146,\"lessons\":[2,41],\"steps\":[{\"t\":\"Lion with eagle's wings\",\"r\":\"Daniel 7:4; Jeremiah 4:7\",\"x\":\"Its wings are plucked and it stands like a man.\",\"w\":\"Babylon, already ruling, 605-539 BC\",\"at\":[{\"y\":-553,\"c\":\"about\",\"k\":\"given\"}]},{\"t\":\"Bear with three ribs\",\"r\":\"Daniel 7:5\",\"x\":\"Raised on one side, because Persia became stronger than Media.\",\"w\":\"Medo-Persia, 539-332 BC\",\"at\":[{\"y\":-539,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"babylon_falls\"}]},{\"t\":\"Leopard with four wings and four heads\",\"r\":\"Daniel 7:6; Daniel 8:22\",\"x\":\"Very fast, then divided in four.\",\"w\":\"Greece, 332 to about 146 BC\",\"at\":[{\"y\":-332,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"alexander\"}]},{\"t\":\"The dreadful fourth beast\",\"r\":\"Daniel 7:7; Daniel 7:23-24\",\"x\":\"Iron teeth and ten horns. The beast is Rome. Its ten kings are still to come.\",\"w\":\"Rome from about 146 BC; ten kings, future",
+   "It pictures Israel saved out of Jacob's trouble.\",\"w\":\"Tribulation, future\",\"at\":[{\"f\":1,\"k\":\"fulfil\"}]}],\"key\":[\"Daniel 6:16\",\"Jeremiah 30:7\"],\"en\":\"Daniel 6: the Lions' Den\",\"tl\":\"Daniel 6: Ang Yungib ng mga Leon\",\"ceb\":\"Daniel 6: Ang Langob sa mga Leon\",\"sum\":\"Daniel prays and is thrown to the lions. God's angel shuts their mouths.\",\"view\":\"The history is told in Daniel 6. Seeing Daniel as a picture of Israel's remnant is dispensational teaching.\",\"src\":\"Larkin, The Book of Daniel (1929), pp. 106-114. He sees Daniel as a type of the Jewish remnant kept through the Tribulation.\"},{\"id\":\"beasts\",\"group\":\"daniel\",\"status\":\"partly\",\"given\":-553,\"done\":-539,\"lessons\":[2,41],\"steps\":[{\"t\":\"Lion with eagle's wings\",\"r\":\"Daniel 7:4; Jeremiah 4:7\",\"x\":\"Its wings are plucked and it stands like a man.\",\"w\":\"Babylon\",\"at\":[{\"y\":-605,\"c\":\"exact\",\"k\":\"fulfil\"}]},{\"t\":\"Bear with three ribs\",\"r\":\"Daniel 7:5\",\"x\":\"Raised on one side, because Persia became stronger than Media.\",\"w\":\"Medo-Persia\",\"at\":[{\"y\":-539,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"babylon_falls\"}]},{\"t\":\"Leopard with four wings and four heads\",\"r\":\"Daniel 7:6; Daniel 8:22\",\"x\":\"Very fast, then divided in four.\",\"w\":\"Greece\",\"at\":[{\"y\":-332,\"c\":\"exact\",\"k\":\"fulfil\",\"e\":\"alexander\"}]},{\"t\":\"The dreadful fourth beast\",\"r\":\"Daniel 7:7; Daniel 7:23-24\",\"x\":\"Iron teeth and ten horns.\",\"w\":\"Rome, then ten future kings"
+  ],
+  [
+   "\",\"Daniel 7:23\"],\"en\":\"Dan",
+   "\",\"Daniel 7:17\"],\"en\":\"Dan"
+  ],
+  [
+   "Some awake to everlasting life\",\"r\":\"Daniel 12:2; John 5:28-29; Revelation 20:4-6\",\"x\":\"The first resurrection. Old Testament and Tribulation saints rise when Christ returns, and reign with Him.\",\"w\":\"When Christ returns, before the 1,000 years\",\"at\":[{\"f\":2,\"k\":\"fulfil\"}]},{\"t\":\"Some awake to shame and everlasting contempt\",\"r\":\"Daniel 12:2; John 5:28-29; Revelation 20:11-15\",\"x\":\"The rest of the dead rise after the 1,000 years and stand before the Great White Throne.\",\"w\":\"After the 1,000 years\",\"at\":[{\"f\":4,\"k\":\"fulfil\"}]},{\"t\":\"The sealed book\",\"r\":\"Daniel 12:4; Daniel 12:9\",\"x\":\"Many run to and fro, and knowledge is increased.\",\"w\":\"Until the time of the end\",\"at\":[{\"k\":\"lesson\"}]}],\"key\":[\"Daniel 12:1\",\"Matthew 24:21\"],\"en\":\"Daniel 12: the Time of the End\",\"tl\":\"Daniel 12: Ang Panahon ng Wakas\",\"ceb\":\"Daniel 12: Ang Panahon sa Katapusan\",\"sum\":\"Michael stands up, trouble comes, and the dead awake: some to everlasting life, and some to everlasting contempt. The book is sealed until then.\",\"view\":\"All agree on a future resurrection. Our lessons teach two, with the 1,000 years between them (Revelation 20:4-6 and 20:11-15). Others teach one general",
+   "The dead awake\",\"r\":\"Daniel 12:2; John 5:28-29\",\"x\":\"Some to everlasting life, some to everlasting contempt.\",\"w\":\"Two resurrections\",\"at\":[{\"f\":0,\"k\":\"fulfil\"},{\"f\":4,\"k\":\"fulfil\"}]},{\"t\":\"The sealed book\",\"r\":\"Daniel 12:4; Daniel 12:9\",\"x\":\"Many run to and fro, and knowledge is increased.\",\"w\":\"Until the time of the end\",\"at\":[{\"k\":\"lesson\"}]}],\"key\":[\"Daniel 12:1\",\"Matthew 24:21\"],\"en\":\"Daniel 12: the Time of the End\",\"tl\":\"Daniel 12: Ang Panahon ng Wakas\",\"ceb\":\"Daniel 12: Ang Panahon sa Katapusan\",\"sum\":\"Michael stands up, trouble comes, and the dead awake. The book is sealed until then.\",\"view\":\"All agree on a future"
+  ],
+  [
+   "future\",\"given\":95,\"done\":null,\"lessons\":[40,94],\"steps\":[{\"t\":\"A woman clothed with the sun\",\"r\":\"Revelation 12:1-2; Genesis 37:9\",\"x\":\"Joseph's dream gives the key: sun, moon and twelve stars are Israel.\",\"w\":\"Israel\",\"at\":[{\"k\":\"lesson\"}]},{\"t\":\"The great red dragon\",\"r\":\"Revelation 12:3-4; Revelation 12:9\",\"x\":\"Seven heads and ten horns. He is Satan. He stood ready to devour the child as soon as it was born.\",\"w\":\"History: Herod tried to kill Jesus\",\"at\":[{\"y\":-4,\"c\":\"disputed\",\"k\":\"past\",\"e\":\"birth\"}]},{\"t\":\"The Man child caught up\",\"r\":\"Revelation 12:5; Psalms 2:7-9\",\"x\":\"Christ was born, and was caught up to God and to His throne. He will rule all nations.\",\"w\":\"History: the birth and the Ascension\",\"at\":[{\"y\":-4,\"c\":\"disputed\",\"k\":\"past\",\"e\":\"birth\"},{\"y\":33,\"c\":\"disputed\",\"k\":\"past",
+   "partly\",\"given\":95,\"done\":33,\"lessons\":[40,94],\"steps\":[{\"t\":\"A woman clothed with the sun\",\"r\":\"Revelation 12:1-2; Genesis 37:9\",\"x\":\"Joseph's dream gives the key: sun, moon and twelve stars are Israel.\",\"w\":\"Israel\",\"at\":[{\"k\":\"lesson\"}]},{\"t\":\"The great red dragon\",\"r\":\"Revelation 12:3-4; Revelation 12:9\",\"x\":\"Seven heads and ten horns. He is Satan.\",\"w\":\"Herod tried to kill Jesus\",\"at\":[{\"y\":-4,\"c\":\"disputed\",\"k\":\"fulfil\",\"e\":\"birth\"}]},{\"t\":\"The Man child caught up\",\"r\":\"Revelation 12:5; Psalms 2:7-9\",\"x\":\"Christ ascends and will rule all nations.\",\"w\":\"The Ascension\",\"at\":[{\"y\":33,\"c\":\"disputed\",\"k\":\"fulfil\",\"e\":\"cross"
+  ],
+  [
+   "14\"],\"en\":\"The Woman and the Dragon\",\"tl\":\"Ang Babae at ang Dragon\",\"ceb\":\"Ang Babaye ug ang Dragon\",\"sum\":\"The vision looks back to the birth and ascension of Christ. Then it looks ahead to the Tribulation, when the dragon persecutes Israel and God keeps her",
+   "5\"],\"en\":\"The Woman and the Dragon\",\"tl\":\"Ang Babae at ang Dragon\",\"ceb\":\"Ang Babaye ug ang Dragon\",\"sum\":\"Israel brings forth the Man child. The dragon fails to destroy Him and turns on Israel"
+  ],
+  [
+   "Isaiah 2:2\",\"Revelation 20:4",
+   "Revelation 20:4\",\"Revelation 20:6"
+  ]
+ ],
+ "data/timeline.js": [
+  [
+   "2090",
+   "1999"
+  ],
+  [
+   "7,-332,\"Return · Temple rebuilt\",\"#d9a441\",\"return\"],\n[\"israel\",-166,70",
+   "8,-332,\"Return · Temple rebuilt\",\"#d9a441\",\"return\"],\n[\"israel\",-166,69"
+  ],
+  [
+   "429],[\"Silence Years\",-429",
+   "332],[\"Silence Years\",-332"
+  ],
+  [
+   "91 BC · 2,123",
+   "00 BC · ~2,032"
+  ],
+  [
+   "1789 → today\",\"b\":\"Bible",
+   "1789 → today AD 2026\",\"b\":\"Bible"
+  ]
+ ],
+ "db/history.csv": [
+  [
+   "3,,about,bible,Ezekiel sees the future Temple,\"Among the exiles he sees dry bones live, and in the twenty-fifth year of the captivity a future Temple. His last dated message is two years later (Ezekiel 29:17).\",Ezekiel 40:1-2; Ezekiel 37:11,Babylon,Ezekiel,Ezekiel 40:1",
+   "1,,about,bible,Ezekiel writes his last dated vision,Among the exiles he sees dry bones live and a future Temple.,Ezekiel 37:11; Ezekiel 40:2,Babylon,Ezekiel,Ezekiel 29:17"
+  ],
+  [
+   "\"Independence is declared on 14 May 1948. The nation is restored in history. Many dispensational teachers see a beginning of Ezekiel 37, but Scripture does not name this year. Israel’s turning to Christ, and one nation under one King, are still to come.\",Ezekiel 37:7-8; Romans 11:26",
+   "Independence is declared on 14 May 1948. Dispensational teachers connect it with Ezekiel 36-37.,Ezekiel 37:21; Isaiah 66:8"
+  ]
+ ],
+ "db/prophecies.txt": [
+  [
+   ", type = a picture of what is to come, not a prophecy",
+   ""
+  ],
+  [
+   ", past (history that a vision looks back to)",
+   ""
+  ],
+  [
+   "artly | -1445 | 33 | 90\n",
+   "artly | -1446 | 33 | 90\n"
+  ],
+  [
+   "partly | -585 | 1948 | 44",
+   "partly | -586 | 1948 | 44"
+  ],
+  [
+   " The nation of 1948 is a beginning only. The breath has not yet come.\nview: Many dispensational teachers see a beginning in 1948. Scripture does not name that year",
+   "\nview: Dispensational teachers see a beginning in 1948"
+  ],
+  [
+   "Israel became a nation again in history, but the people have not yet turned to Christ. | A beginning only, 14 May 1948 | = part israel1948\n- Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives. This is the spiritual restoration",
+   "| Israel reborn, 14 May 1948 | = fulfil israel1948\n- Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives"
+  ],
+  [
+   "146 | 2,41\nkey: Daniel 2:31 | Daniel 2:40",
+   "539 | 2,41\nkey: Daniel 2:31 | Daniel 2:39"
+  ],
+  [
+   "already ruling, 605-539 BC | -603:about given\n- Chest and arms of silver | Daniel 2:32; Daniel 2:39 | Two arms, two peoples: Medes and Persians. | Medo-Persia, 539-332 BC | = fulfil babylon_falls\n- Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | Alexander's kingdom rules widely. | Greece, 332",
+   "605-539 BC | -605:exact fulfil\n- Chest and arms of silver | Daniel 2:32; Daniel 2:39 | Two arms, two peoples: Medes and Persians. | Medo-Persia, 539-331 BC | = fulfil babylon_falls\n- Belly and thighs of brass | Daniel 2:32; Daniel 2:39 | Alexander's kingdom rules widely. | Greece, 331"
+  ],
+  [
+   " | daniel | type | -600 | | ",
+   " | daniel | partly | -600 | | "
+  ],
+  [
+   "Daniel 3 is history, not a prophecy. It pictures the day when another image will be worshipped, and God will keep a faithful remnant of Israel. | A picture of the Tribulation | T shadow",
+   "Another image will be worshipped, and God will again keep a faithful remnant of Israel. | Tribulation, future | T fulfil"
+  ],
+  [
+   " | daniel | type | -538 | | ",
+   " | daniel | partly | -538 | | "
+  ],
+  [
+   "Daniel 6 is history, not a prophecy. It pictures Israel saved out of Jacob's trouble. | A picture of the Tribulation | T shadow",
+   "It pictures Israel saved out of Jacob's trouble. | Tribulation, future | T fulfil"
+  ],
+  [
+   "146 | 2,41\nkey: Daniel 7:3 | Daniel 7:23",
+   "539 | 2,41\nkey: Daniel 7:3 | Daniel 7:17"
+  ],
+  [
+   ", already ruling, 605-539 BC | -553:about given\n- Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia, 539-332 BC | = fulfil babylon_falls\n- Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | Very fast, then divided in four. | Greece, 332 to about 146 BC | = fulfil alexander\n- The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | Iron teeth and ten horns. The beast is Rome. Its ten kings are still to come. | Rome from about 146 BC; ten kings, future",
+   " | -605:exact fulfil\n- Bear with three ribs | Daniel 7:5 | Raised on one side, because Persia became stronger than Media. | Medo-Persia | = fulfil babylon_falls\n- Leopard with four wings and four heads | Daniel 7:6; Daniel 8:22 | Very fast, then divided in four. | Greece | = fulfil alexander\n- The dreadful fourth beast | Daniel 7:7; Daniel 7:23-24 | Iron teeth and ten horns. | Rome, then ten future kings"
+  ],
+  [
+   ": some to everlasting life, and some to everlasting contempt. The book is sealed until then.\nview: All agree on a future resurrection. Our lessons teach two, with the 1,000 years between them (Revelation 20:4-6 and 20:11-15). Others teach one general",
+   ". The book is sealed until then.\nview: All agree on a future"
+  ],
+  [
+   "Some awake to everlasting life | Daniel 12:2; John 5:28-29; Revelation 20:4-6 | The first resurrection. Old Testament and Tribulation saints rise when Christ returns, and reign with Him. | When Christ returns, before the 1,000 years | A fulfil\n- Some awake to shame and everlasting contempt | Daniel 12:2; John 5:28-29; Revelation 20:11-15 | The rest of the dead rise after the 1,000 years and stand before the Great White Throne. | After the 1,000 years |",
+   "The dead awake | Daniel 12:2; John 5:28-29 | Some to everlasting life, some to everlasting contempt. | Two resurrections | R fulfil;"
+  ],
+  [
+   "future | 95 |  | 40,94\nkey: Revelation 12:1 | Revelation 12:14",
+   "partly | 95 | 33 | 40,94\nkey: Revelation 12:1 | Revelation 12:5"
+  ],
+  [
+   "The vision looks back to the birth and ascension of Christ. Then it looks ahead to the Tribulation, when the dragon persecutes Israel and God keeps her",
+   "Israel brings forth the Man child. The dragon fails to destroy Him and turns on Israel"
+  ],
+  [
+   "He stood ready to devour the child as soon as it was born. | History: Herod tried to kill Jesus | = past birth\n- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ was born, and was caught up to God and to His throne. He will rule all nations. | History: the birth and the Ascension | = past birth; 33:disputed past",
+   "| Herod tried to kill Jesus | = fulfil birth\n- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ ascends and will rule all nations. | The Ascension | = fulfil cross"
+  ],
+  [
+   "Isaiah 2:2 | Revelation 20:4",
+   "Revelation 20:4 | Revelation 20:6"
+  ]
+ ],
+ "js/biblestory.js": [
+  [
+   ", a: 95, b: NOW, c: 'about'",
+   ", a: 95, b: 2026, c: 'about'"
+  ],
+  [
+   "NOW, b: NOW + 74",
+   "2026, b: 2100"
+  ],
+  [
+   ", 'throne'] },\n  { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and rules by a false peace. The seals are opened; the seventh seal brings the trumpets. In the middle he defiles the Temple, and the seventh trumpet brings the bowls of wrath in the Great Tribulation.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'woman', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },\n  { t: 'Armageddon', u: 'Armageddon', when: 'End of the 7 years', pic: 'coming', s: 'The armies of the world gather at Armageddon. Christ comes back with His saints and defeats them.', tell: [['Joel', '3'], ['Zechariah', '14'], ['Revelation', '16'], ['Revelation', '19']], pr: ['coming', 'olives', 'sheep', 'timeend",
+   "] },\n  { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and rules by a false peace. The seals are opened; the seventh seal brings the trumpets. In the middle he defiles the Temple, and the seventh trumpet brings the bowls of wrath in the Great Tribulation.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'throne', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },\n  { t: 'Armageddon', u: 'Armageddon', when: 'End of the 7 years', pic: 'coming', s: 'The armies of the world gather at Armageddon. Christ comes back with His saints and defeats them.', tell: [['Joel', '3'], ['Zechariah', '14'], ['Revelation', '16'], ['Revelation', '19']], pr: ['coming', 'olives', 'sheep"
+  ],
+  [
+   "ewjerusalem', 'timeend'] },\n",
+   "ewjerusalem'] },\n"
+  ],
+  [
+   "what each book tells about took place, in Bible order: [first year, last year]. It is not when the book was written.\n// A prophet's book stands on his ministry, a letter on the time it was sent, and Revelation on John's days at Patmos.\nconst BOOK_STORY = [[-4004, -1805], [-1805, -1445], [-1445, -1445], [-1445, -1406], [-1406, -1406], [-1406, -1380], [-1380, -1050], [-1120, -1100], [-1100, -1010], [-1010, -970], [-970, -852], [-853, -561], [-1010, -970], [-970, -538], [-538, -457], [-445, -430], [-483, -473], [-2091, -1805], [-1406, -538], [-970, -931], [-970, -931], [-970, -931], [-740, -700], [-627, -585], [-586, -586], [-593, -571], [-605, -536], [-755, -715], [-830, -830], [-767, -753], [-586, -586], [-793, -753], [-740, -700], [-663, -612], [-612, -605], [-640, -612], [-520, -520], [-520, -518], [-430, -430],\n  [-5, 33], [29, 33], [-5, 33], [29, 33], [33, 62], [57, 57], [55, 55], [56, 56], [49, 49], [60, 62], [60, 62], [60, 62], [51, 51], [51, 51], [64, 64], [67, 67], [63, 63], [60, 62], [68, 68], [48, 48], [64, 64], [67, 67], [90, 90], [90, 90], [90, 90], [65, 65], [95, 95]];\n// How sure those years are, one letter for each book: exact, about or disputed. data/timeline-books.js says why.\nconst BOOK_SURE = 'dddddddaaaaaaaaaadaaaaaaaeaadadaaaaaeeaaaaaaaaadaaaaaaaaaadaaaaaaa'",
+   "the story inside each book takes place, in Bible order: [first year, last year]. Letters use the year they were written.\n// Psalms, the wisdom books and the prophets use the time of their main writer.\nconst BOOK_STORY = [[-4004, -1805], [-1526, -1445], [-1445, -1445], [-1445, -1406], [-1406, -1406], [-1406, -1380], [-1380, -1050], [-1120, -1100], [-1100, -1010], [-1010, -970], [-970, -853], [-853, -560], [-1010, -970], [-970, -538], [-538, -457], [-445, -430], [-483, -473], [-2000, -1900], [-1010, -450], [-970, -931], [-970, -931], [-970, -931], [-740, -681], [-627, -580], [-586, -586], [-593, -571], [-605, -536], [-755, -715], [-830, -830], [-760, -750], [-586, -586], [-780, -760], [-735, -700], [-650, -612], [-625, -620], [-609, -605], [-520, -520], [-520, -518], [-430, -430],\n  [-5, 33], [29, 33], [-5, 33], [29, 33], [33, 62], [57, 57], [55, 55], [56, 56], [49, 49], [62, 62], [62, 62], [62, 62], [51, 51], [51, 51], [64, 64], [67, 67], [63, 63], [62, 62], [68, 68], [48, 48], [64, 64], [67, 67], [90, 90], [90, 90], [90, 90], [65, 65], [95, 95]]"
+  ],
+  [
+   "o ${h.b === NOW ? 'today' :",
+   "o ${h.b === 2026 ? 'today' :"
+  ],
+  [
+   "${bookSpan(id - 1",
+   "written about ${bookYear(BOOK_DATES[id - 1][1]"
+  ]
+ ],
+ "js/ceb.js": [
+  [
+   "sees the future Temple|Nakita ni Ezequiel ang umaabot nga Templo",
+   "writes his last dated vision|Gisulat ni Ezequiel ang iyang kataposang panan-awon nga may petsa"
+  ]
+ ],
+ "js/core.js": [
+  [
+   "type: 'A picture (type)', save: 'Save', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '', chosen: 'Showing {0}, your choice. The language buttons use {1}.', useTop: 'Use {0}' },\n  tl: { teach: 'Pagtuturo', home: 'Simula', time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', about: 'Tungkol sa FOT', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', type: 'Larawan (tipo)', save: 'I-save', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag.', chosen: '{0} ang pinili mong ipakita. {1} ang gamit ng napiling wika.', useTop: 'Gamitin ang {0}' },\n  ceb: { teach: 'Pagtudlo', home: 'Sinugdanan', time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', about: 'Bahin sa FOT', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa', type: 'Hulagway (tipo)",
+   "save: 'Save', copy: 'Copy', today: 'Today', given: 'Given', done: 'Fulfilled', lessons: 'Lessons', endtimes: 'End times chart', loading: 'Loading…', none: 'Nothing found.', nosave: 'This browser blocks saving. Your change was not kept.', english: '', chosen: 'Showing {0}, your choice. The language buttons use {1}.', useTop: 'Use {0}' },\n  tl: { teach: 'Pagtuturo', home: 'Simula', time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Ugnayan', calendar: 'Kalendaryo', study: 'Pag-aaral', about: 'Tungkol sa FOT', more: 'Iba pa', search: 'Hanapin', find: 'Salita o talata', all: 'Lahat ng panahon', back: 'Bumalik', next: 'Susunod', prev: 'Nauna', play: 'I-play', pause: 'Ihinto', compare: 'Ihambing ang 3 Biblia', related: 'Mga kaugnay na talata', map: 'Mapa ng ugnayan', openBible: 'Buksan sa Biblia', fulfilled: 'Natupad na', partly: 'Bahagyang natupad', future: 'Mangyayari pa', save: 'I-save', copy: 'Kopyahin', today: 'Ngayon', given: 'Ibinigay', done: 'Natupad', lessons: 'Mga aralin', endtimes: 'Tsart ng huling panahon', loading: 'Naglo-load…', none: 'Walang nakita.', nosave: 'Hindi pinapayagan ng browser ang pag-save. Hindi naitago ang binago mo.', english: 'Nasa Ingles pa ang mga paliwanag.', chosen: '{0} ang pinili mong ipakita. {1} ang gamit ng napiling wika.', useTop: 'Gamitin ang {0}' },\n  ceb: { teach: 'Pagtudlo', home: 'Sinugdanan', time: 'Timeline', prophecy: 'Propesiya', bible: 'Biblia', links: 'Koneksyon', calendar: 'Kalendaryo', study: 'Pagtuon', about: 'Bahin sa FOT', more: 'Uban pa', search: 'Pangita', find: 'Pulong o bersikulo', all: 'Tanang panahon', back: 'Balik', next: 'Sunod', prev: 'Nauna', play: 'I-play', pause: 'Hunong', compare: 'Itandi ang 3 ka Biblia', related: 'Mga may kalabotan nga bersikulo', map: 'Mapa sa koneksyon', openBible: 'Ablihi sa Biblia', fulfilled: 'Natuman na', partly: 'Natuman ang uban', future: 'Mahitabo pa"
+  ],
+  [
+   "// The year the chart calls today. Its data was drawn in 2026; every later year moves today, and what is future, along.\nconst NOW = Math.max(2026, new Date().getFullYear());\n",
+   ""
+  ],
+  [
+   "timelineBooks: ['data/timeline-books.js', 'js/timeline-books.js'], ",
+   ""
+  ],
+  [
+   "timelineBooks: 'data/timeline-books', ",
+   ""
+  ]
+ ],
+ "js/fot-library.js": [
+  [
+   ", type: 'A picture (type), not a prophecy'",
+   ""
+  ],
+  [
+   "to ${h.b >= NOW ? 'today' :",
+   "to ${h.b >= 2026 ? 'today' :"
+  ],
+  [
+   "2] ?? s[1], NOW), label: s[",
+   "2] ?? s[1], 2026), label: s["
+  ],
+  [
+   "o ${g[2] >= NOW ? 'today' :",
+   "o ${g[2] >= 2026 ? 'today' :"
+  ]
+ ],
+ "js/guide.js": [
+  [
+   " of the early church', martyr: 'A martyr: someone killed for the faith',\n    arcs: 'Prophecy lines', arc: 'From when a prophecy was given to when it is fulfilled', dashed: 'The part still to come', type: 'A picture (type): history that shows what is to come. It is not a prophecy",
+   ", or about when a book was written', martyr: 'A martyr: someone killed for the faith',\n    arcs: 'Prophecy lines', arc: 'From when a prophecy was given to when it is fulfilled', dashed: 'The part still to come"
+  ],
+  [
+   " ng unang iglesia', martyr: 'Martir: pinatay dahil sa pananampalataya',\n    arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari pa', type: 'Larawan (tipo): kasaysayan na nagpapakita ng darating. Hindi ito propesiy",
+   ", o kung kailan humigit-kumulang isinulat ang aklat', martyr: 'Martir: pinatay dahil sa pananampalataya',\n    arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari p"
+  ],
+  [
+   " sa unang iglesia', martyr: 'Martir: gipatay tungod sa pagtuo',\n    arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo pa', type: 'Hulagway (tipo): kasaysayan nga nagpakita sa umaabot. Dili kini propesiy",
+   ", o kon kanus-a mga gisulat ang basahon', martyr: 'Martir: gipatay tungod sa pagtuo',\n    arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo p"
+  ],
+  [
+   "(dash = '') => shape(`<path d=\"M4 21 C4 2 40 2 40 21\" fill=\"none\" stroke=\"var(--pr-messiah)\" stroke-width=\"2\"${dash",
+   "dash => shape(`<path d=\"M4 21 C4 2 40 2 40 21\" fill=\"none\" stroke=\"var(--pr-messiah)\" stroke-width=\"2\"${dash ? ' stroke-dasharray=\"5 4\"' : ''"
+  ],
+  [
+   "' stroke-dasharray=\"5 4\"'), g.dashed)}${row(curve(' stroke-dasharray=\"1 5\" stroke-linecap=\"round\"'), g.type",
+   "true), g.dashed"
+  ]
+ ],
+ "js/prophecy.js": [
+  [
+   ", 'type'",
+   ""
+  ]
+ ],
+ "js/scenes.js": [
+  [
+   ") +\n    P(4, person(626, 430, .95, { robe: '#4a4038', arms: 'down' })) +\n    P(5",
+   ", person(626, 430, .95, { robe: '#4a4038', arms: 'down' })) +\n    P(4"
+  ]
+ ],
+ "js/timeline.js": [
+  [
+   "PHASES.concat(STREAMS).forEach(r => [1, 2].forEach(i => { if (r[i] >= 2026) r[i] += NOW - 2026; })); // today moves with the calendar\n",
+   ""
+  ],
+  [
+   "// The Cross ends the era of Jesus and begins the era of the Church, in AD 33 or AD 30.\nconst crossEdge = () => { PHASES[5][2] = PHASES[6][1] = crossYear(); };\ncrossEdge();\n",
+   ""
+  ],
+  [
+   ", LAST_STEP = { seed: 1, timeend: 2 }; // Revelation 20:10 and 20:12 stand before Eternity\nPROPHECIES.forEach(q => { if (q.id in OWN_STEP) q.steps.forEach(s => s.at.forEach(a => { if (a.f != null) a.step = OWN_STEP[q.id]; })); else if (q.id in LAST_STEP) q.steps.forEach(s => s.at.forEach(a => { if (a.f === 4) a.step = LAST",
+   ";\nPROPHECIES.forEach(q => { if (q.id in OWN_STEP) q.steps.forEach(s => s.at.forEach(a => { if (a.f != null) a.step = OWN"
+  ],
+  [
+   "// A book stands on the years it tells about. When it was written is told only in its own popup.\nconst bookYears = i => BOOK_STORY[i].map(y => astro(storyYear(y)));\nconst sureOf = i => BOOK_SURE[i]; // exact, about or disputed, as the legend shows them\nconst bookSpan = i => { const [a, b] = bookYears(i), u = sureOf(i) !== 'e'; return i === 17 ? ceb('No date given') : (u ? LANG === 'en' ? 'c. ' : 'mga ' : '') + (a === b ? fy(a) : b <= 0 ? `${1 - a}–${1 - b} BC` : a > 0 ? `AD ${a}–${b}` : `${fy(a)} – ${fy(b)}`); };\n",
+   ""
+  ],
+  [
+   "pentecost: 1 }; // Danie",
+   "pentecost: 1, woman: 1 }; // Danie"
+  ],
+  [
+   "// Daniel's Seventy Weeks is counted to AD 33 and keeps that year. In the Tribulation a line ends at the first event of\n// its own prophecy (TRIB), so the seals, the mark and the bowls end in their Bible order. That is an order, not a date.\nconst ownYear = (q, y) => q.id === 'weeks' ? astro(y) : crossed(y);\nconst futYear = (id, i) => { const f = PHASES[FUT + i], own = i === 1 && TRIB.find(e => e[3] === id); return own ? f[1] + (.02 + .96 * own[4] / 2520) * (f[2] - f[1]) : (f[1] + f[2]) / 2; };\n// Daniel 12 is all still to come, but it has two ends: the trouble, and after the 1,000 years the last judgment.\nconst pEnds = q => { const i = STILL[q.id], j = ENDS.findIndex(e => e.pr.includes(q.id)); return { a: ownYear(q, q.given), b: q.done != null ? ownYear(q, q.done) : q.id in OWN_STEP ? stepMid(OWN_STEP[q.id]) : futYear(q.id, Math.max(0, j)), c: q.id === 'timeend' ? stepMid(2) : i == null ? null : q.id in LAST_STEP ? stepMid(LAST_STEP[q.id]) : futYear(q.id, i) }; };\nconst endName = y => y > NOW",
+   "const pEnds = q => { const i = STILL[q.id], f = PHASES[FUT + i]; return { a: crossed(q.given), b: q.done != null ? crossed(q.done) : q.id in OWN_STEP ? stepMid(OWN_STEP[q.id]) : endMid(q.id), c: f ? (f[1] + f[2]) / 2 : null }; };\nconst endName = y => y > 2026"
+  ],
+  [
+   "// Bars that beg",
+   "// Its bars that beg"
+  ],
+  [
+   "ears = s => [s[1], s[2]]",
+   "ears = s => !SPIRIT.includes(s[0]) ? [s[1], s[2]] : [s[1], s[2]]"
+  ],
+  [
+   "const endsOf = g => g.list.length > 1 ? `ends:${g.list.map(o => o.q.id)}` : '';\n",
+   ""
+  ],
+  [
+   "books = () => laterReady(['timelineBooks']) && TimelineBooks, wantBooks = () => loadLater(['timelineBooks']).then(() => { if (chart.isConnected) { lay = null; draw(); } });\n  const wantWho = () => { if (!books() && chart.isConnected) wantBooks().catch(() => {});",
+   "wantWho = () => {"
+  ],
+  [
+   ", type: q.status === 'type' }; });\n      // Lines with the same two ends at this zoom are one line with a number; tapping it lists them all. Zooming in parts them.\n      const sets = [];\n      for (const e of arcs) { const g = sets.find(g => Math.abs(g.a - e.a) < 4 && Math.abs(g.b - e.b) < 4 && g.fut === e.fut && g.type === e.type && (g.c == null) === (e.c == null) && (e.c == null || Math.abs(g.c - e.c) < 4)); if (g) g.list.push(e); else sets.push({ ...e, list: [e] }); }\n      // Every line gets a height of its own among those it meets: short ones low, longer ones above them. The part still to\n      // come has its own height too; where several run between the same two places it is drawn once.\n      const segs = [], seg = (g, k, a, b) => { const lo = Math.min(a, b), hi = Math.max(a, b), o = k && segs.find(o => o.k && Math.abs(o.lo - lo) < 4 && Math.abs(o.hi - hi) < 4); if (o) { g.again = true; o.of.push(g); } else segs.push({ k, lo, hi, of: [g] }); };\n      for (const g of sets) { seg(g, 0, g.a, g.b); if (g.c != null) seg(g, 1, g.b, g.c); g.lo = Math.min(g.a, g.b, g.c ?? g.b); g.hi = Math.max(g.a, g.b, g.c ?? g.b); }\n      const done = []; let levels = 1;\n      for (const g of segs.sort((m, n) => m.hi - m.lo - n.hi + n.lo)) {\n        const used = new Set(); let lv = 0;\n        for (const o of done) if (o.lo < g.hi - 6 && g.lo < o.hi - 6) { used.add(o.lv); if (o.lo >= g.lo - 6 && o.hi <= g.hi + 6) lv = Math.max(lv, o.lv + 1); }\n        while (used.has(lv)) lv++; g.lv = lv; levels = Math.max(levels, lv + 1); done",
+   " }; }), tags = [];\n      // One label under each end. Ends that stand too close share a label with the number of prophecies.\n      const name = g => { const a = g.list[0].y, b = g.list.at(-1).y, n = g.list.length; g.s = (a === b || endName(a) === endName(b) ? endName(a) : g.fut ? ceb('Still future') : a < 0 && b < 0 ? `${fy(a).replace(' BC', '')}–${fy(b)}` : `${fy(a)} – ${fy(b)}`) + (n > 1 ? ` · ${n}` : ` · ${shortRef(doneRef(g.list[0].q))}`); g.w = g.s.length * 6.7 + 16; g.x = (g.list[0].b + g.list.at(-1).b) / 2; };\n      for (const e of [...arcs].sort((m, n) => m.b - n.b)) {\n        let g = { list: [e], fut: e.fut, k: e.fut ? 3 : Math.sign(e.y - crossYear()) }; name(g); // the Cross always keeps its own label\n        for (let t = tags.at(-1); t && t.k === g.k && t.x + t.w / 2 + 4 > g.x - g.w / 2; t = tags.at(-1)) { tags.pop(); g = { list: [...t.list, ...g.list], fut: g.fut, k: g.k }; name(g); }\n        tags"
+  ],
+  [
+   "const hgt = Math.min(Math.max(120, Math.min(290, innerHeight * (G < 90 ? .2 : .28))), Math.max(120, 46 + levels * 15)), gap = Math.min(16, (hgt - 48) / Math.max(1, levels - 1));\n      for (const g of segs) for (const o of g.of) o[g.k ? 'top2' : 'top'] = hgt - 24 - gap * g.lv;\n      lane('arcs', LAYERS.arcs, hgt, { arcs, set",
+   "lane('arcs', LAYERS.arcs, 120, { arcs, tag"
+  ],
+  [
+   "; a dashed frame when the book itself gives no date",
+   ", with a pen where it was written (dotted line if later)"
+  ],
+  [
+   ";\n      const evs = HISTORY.filter(e => e.layer === 'bible'), events = !off.has('ev'), more = events && books() && p(-585) - p(-739) > 1400 ? books().marks() : []; // Isaiah and Jeremiah, event by event, when there is room",
+   ", ins = v => Math.min(total, v);\n      const evs = HISTORY.filter(e => e.layer === 'bible'), events = !off.has('ev');"
+  ],
+  [
+   "_, i) => {\n          const [a, z] = bookYears(i).map(p), b = Math.max(z, a + 5",
+   "[s0, s1], i) => {\n          const a = p(astro(storyYear(s0))), b = i === 65 ? p(PHASES[FUT][1]) - 4 : Math.max(p(astro(storyYear(s1))), a + 5), wy = BOOK_DATES[i][1], wx = ins(p(astro(wy))"
+  ],
+  [
+   "bookSpan(i), tw = s.length * 7 + 17 + ICON + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);\n          items.push({ k: 'book', i, a, b, s, yr, tw, x: a, e: Math.max(b",
+   "'✎ ' + bookYear(wy), tw = s.length * 7 + 17 + ICON + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);\n          items.push({ k: 'book', i, a, b, wx, wy, s, yr, tw, x: Math.min(a, wx - 7), e: Math.max(b, wx + 7"
+  ],
+  [
+   "        for (const e of more) { const x = p(e.y), w = TW(e.t) + ICON; items.push({ k: 'ev', x, dot: 0, e: x + w, w, s: e.t, t: e.t, act: 'be:' + e.id, y: e.y, c: e.c }); }\n",
+   ""
+  ],
+  [
+   " => { const [a, b] = streamYears(s).map(p); let r = h",
+   " => { const a = p(s[1]), b = p(s[2]); let r = h"
+  ],
+  [
+   "bookYears(+TL.sel.slice(5)), wq = who() && TimelinePeople.years(TL.sel);\n    const grp = lay.lanes.find(l => l.sets)?.sets.find(g => endsOf(g) === TL.sel); // one line that stands for several prophecies\n    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(a => linkYear(a, pq)))].filter(y => y != null))] : bq ? [...new Set(bq)] : wq ? [...new Set(wq)] : grp ? ['a', 'b', 'c'].map(e => pEnds(grp.list[0].q)[e]).filter(y => y != null) : [];\n    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1=\"${x}\" x2=\"${x}\" y2=\"${H}\" class=\"guide\" style=\"stroke:${pq || grp ? GCOL[(pq || grp.list[0].q)",
+   "BOOK_STORY[TL.sel.slice(5)], wq = who() && TimelinePeople.years(TL.sel);\n    const guide = pq ? [...new Set([...Object.values(pEnds(pq)), ...pq.steps.flatMap(s => s.at.map(linkYear))].filter(y => y != null))] : bq ? [...new Set(bq)].map(astro) : wq ? [...new Set(wq)] : [];\n    for (const y of guide) { const x = X(y); if (x > G && x < W) o.push(`<line x1=\"${x}\" x2=\"${x}\" y2=\"${H}\" class=\"guide\" style=\"stroke:${pq ? GCOL[pq"
+  ],
+  [
+   "it meets the edge with an arrow, at its own height, so that lines do not run together there.\n        const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, bend = (a, b, top) => { const A = at(a), B = at(b), h = (BASE - top) * 4 / 3, u = far0(a), v = far0(b), m = (A + B) / 2; return [A, u ? top : BASE, u ? m : A, u || v ? top : BASE - h, v ? m : B, u || v ? top : BASE - h, B, v ? top : BASE]; }, curve = (a, b, top) => { const c = bend(a, b, top); return `M${c[0]},${c[1]} C${c[2]},${c[3]} ${c[4]},${c[5]} ${c[6]},${c[7]}`; };\n        const dot = (x, col, kind, top) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class=\"tip\" d=\"M${X - 4 * far},${top - 6} l${9 * far},6 l${-9 * far},6 z\" style=\"fill:${col}\"/>` : kind === 'start' ? `<circle cx=\"${X}\" cy=\"${BASE}\" r=\"3\" fill=\"${col}\"/>` : `<circle cx=\"${X}\" cy=\"${BASE}\" r=\"5\" fill=\"${kind === 'done' ? col : 'var(--pr-hole)'}\" stroke=\"${col}\" stroke-width=\"2\"/>${kind === 'part' ? `<path class=\"tip\" d=\"M${X},${BASE - 5} a5,5 0 0 0 0,10 z\" style=\"fill:${col}\"/>` : ''}`; };\n        const on = L.arcs.find(e => e.q.id === TL.sel), own = L.sets.find(g => g.list.includes(on)), topOf = own?.top;\n        // A line with neither end on the screen is not drawn; the \"‹ n ›\" button lists those.\n        const seen0 = v => v != null && !far0(v), here = g => seen0(g.a) || seen0(g.b) || seen0(g.c), gone = g => g.c != null && [g.a, g.b].every(v => v - sx < G - 1), pass = L.sets.filter(g => gone(g) && g.again || !here(g) && g.lo - sx < G && g.hi - sx > W).flatMap(g => g.list).filter(e => e !== on);\n        const lines = L.sets.filter(g => here(g) && !(gone(g) && g.again && !g.list.includes(on))).map(g => on && g.list.includes(on) ? { ...g, ...on, list: [on], me: true } : g === grp ? { ...g, pick: true } : g); if (on && !lines.some(g => g.me)) lines.push({ ...own, ...on, list: [on], me: true });\n        lines.forEach((g, i) => { if (gone(g)) lines[i] = { ...g, a: g.b, b: g.c, c: null, top: g.top2, fut: true }; }); // only its part still to come is on the screen\n        for (const e of [...lines].sort((m, n) => !!(m.me || m.pick) - !!(n.me || n.pick))) {\n          const { q, a, b, c, fut, me, list, type } = e, col = GCOL[q.group], tail = c != null && (me || e.pick || !e.again) && Math.abs(at(b) - at(c)) > 1, many = list.length > 1;\n          const d = curve(a, b, e.top), say = many ? list.map(o => pTitle(o.q)).join(', ') : `${pTitle(q)}: ${givenRef(q)} → ${doneRef(q)}`; // the part still to come is always shown, dashed\n          o.push(`<g class=\"arc${me || e.pick ? ' on' : on || grp ? ' dim' : ''}\" data-act=\"${many ? endsOf(e) : `pr:${q.id}`}\"><title>${esc(say)}</title><path class=\"hit\" d=\"${d}\"/><path id=\"ap-${q.id}\" d=\"${d}\" stroke=\"${col}\" ${type ? 'stroke-dasharray=\"1 5\" stroke-linecap=\"round\"' : fut ? 'stroke-dasharray=\"5 5\"' : ''}/>${tail ? `<path class=\"${me || e.pick ? '' : 'tl'}\" d=\"${curve(b, c, e.top2)}\" stroke=\"${col}\" stroke-dasharray=\"5 5\"/>` : ''}${dot(a, col, 'start', e.top)}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done', e.top)}${tail || c != null && !far0(c) ? dot(c, col, 'future', e.top2",
+   "at the edge it lands on an arrow.\n        const R = W - 12, lo = G + 8, far0 = x => x - sx > W - 2 || x - sx < G - 1, at = x => far0(x) ? Math.max(lo, Math.min(R, x - sx)) : x - sx, curve = (A, B) => { const h = Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33; return `M${A},${BASE} C${A},${BASE - h} ${B},${BASE - h} ${B},${BASE}`; };\n        const dot = (x, col, kind) => { const X = far0(x) ? at(x) : x - sx, far = x - sx > W - 2 ? 1 : x - sx < G - 1 ? -1 : 0; return far ? `<path class=\"tip\" d=\"M${X - 4 * far},${BASE - 6} l${9 * far},6 l${-9 * far},6 z\" style=\"fill:${col}\"/>` : kind === 'start' ? `<circle cx=\"${X}\" cy=\"${BASE}\" r=\"3\" fill=\"${col}\"/>` : `<circle cx=\"${X}\" cy=\"${BASE}\" r=\"5\" fill=\"${kind === 'done' ? col : 'var(--pr-hole)'}\" stroke=\"${col}\" stroke-width=\"2\"/>${kind === 'part' ? `<path class=\"tip\" d=\"M${X},109 a5,5 0 0 0 0,10 z\" style=\"fill:${col}\"/>` : ''}`; };\n        const on = L.arcs.find(e => e.q.id === TL.sel);\n        for (const e of [...L.arcs].sort((m, n) => (m === on) - (n === on))) {\n          const { q, a, b, c, fut } = e, col = GCOL[q.group], me = e === on, tail = c != null; // the part still to come is always shown, dashed if (!vis(Math.min(a, b), Math.max(a, b, tail ? c : a))) continue;\n          const d = curve(at(a), at(b)); // the part still to come is drawn when the prophecy is chosen\n          o.push(`<g class=\"arc${me ? ' on' : on ? ' dim' : ''}\" data-act=\"pr:${q.id}\"><title>${esc(pTitle(q))}: ${esc(givenRef(q))} → ${esc(doneRef(q))}</title><path class=\"hit\" d=\"${d}\"/><path id=\"ap-${q.id}\" d=\"${d}\" stroke=\"${col}\" ${fut ? 'stroke-dasharray=\"5 5\"' : ''}/>${tail ? `<path class=\"${me ? '' : 'tl'}\" d=\"${curve(at(b), at(c))}\" stroke=\"${col}\" stroke-dasharray=\"5 5\"/>` : ''}${dot(a, col, 'start')}${dot(b, col, fut ? 'future' : q.status === 'partly' ? 'part' : 'done')}${tail ? dot(c, col, 'future'"
+  ],
+  [
+   ", on.q",
+   ""
+  ],
+  [
+   "const top = BASE - Math.min(BASE - topOf, 22 + Math.abs(at(x) - at(on.a)) * .22); o.push(`<path class=\"lk\" d=\"${curve(on.a, x, top)}\" style=\"stroke:${LINK_COL[kd]}\" ${kd === 'fulfil' ? '' : `stroke-dasharray=\"${kd === 'age' ? '2 4' : '7 4'}\"`}/><circle class=\"lkd\" cx=\"${at(x)}\" cy=\"${far0(x) ? top : ",
+   "o.push(`<path class=\"lk\" d=\"${curve(at(on.a), at(x))}\" style=\"stroke:${LINK_COL[kd]}\" ${kd === 'fulfil' ? '' : `stroke-dasharray=\"${kd === 'age' ? '2 4' : '7 4'}\"`}/><circle class=\"lkd\" cx=\"${at(x)}\" cy=\"${"
+  ],
+  [
+   "line, at the first free place along it, and shortened if it must be.\n        const put = [], named = on || grp ? lines.filter(g => g.me || g.pick) : [...lines].sort((m, n) => Math.abs(m.b - m.a) - Math.abs(n.b - n.a));\n        // the text follows the curve, so measure where it really lies: small boxes along that part of it\n        const along = (a, b, top) => { const c = bend(a, b, top), P = [...Array(61)].map((_, i) => { const t = i / 60, u = 1 - t; return [0, 1].map(k => u * u * u * c[k] + 3 * u * u * t * c[k + 2] + 3 * u * t * t * c[k + 4] + t * t * t * c[k + 6]); }), d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, d, total: d[60] }; };\n        const boxes = (g, f, len) => g.P.filter((_, i) => Math.abs(g.d[i] - f * g.total) <= len / 2 + 8).map(([x, y]) => { const m = Math.max(8, g.total / 100); return [x - m, x + m, y - 18, y + 2]; }),",
+   "arc. Where names would overlap, the shorter arc wins; zoom in to see more.\n        const put = [], hgt = (A, B) => Math.min(100, 22 + Math.abs(B - A) * .22) * 1.33;\n        const named = on ? [on] : [...L.arcs].sort((m, n) => Math.abs(m.b - m.a) - Math.abs(n.b - n.a));\n        // the text follows the curve, so measure where it really lies: small boxes along the middle of the arc\n        const along = (A, B, len) => { const h = hgt(A, B), pt = t => { const u = 1 - t; return [u * u * u * A + 3 * u * u * t * A + 3 * u * t * t * B + t * t * t * B, BASE - 3 * u * t * h]; }, P = [...Array(81)].map((_, i) => pt(i / 80)), d = [0];\n          for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));\n          const m = d[40]; return { total: d[80], boxes: P.filter((_, i) => Math.abs(d[i] - m) <= len / 2 + 4).map(([x, y]) => [x - 6, x + 6, y - 17, y + 1]) }; };\n        const"
+  ],
+  [
+   "back = at(e.b) < at(e.a), A = at(e.a), B = at(e.b), P = pEnds(e.q), n = e.list.length, s = e.me ? `${pTitle(e.q)} · ${fy(P.a)} ${shortRef(givenRef(e.q))} → ${endName(P.b)} ${shortRef(doneRef(e.q))}` : n > 1 ? `${t('prophecy')} · ${n}` : pTitle(e.q), g = along(e.a, e.b, e.top), wide = s => s.length * 6.1 + 10 + (s.match(/[mMwW]/g) || []).length * 3, act = n > 1 ? endsOf(e) : `pr:${e.q.id}`;\n          if (back) continue;\n          let spot = null; const most = Math.abs(B - A) * .8;\n          for (const len of e.me ? [s.length] : [s.length, 22, 15, 10]) { if (len > s.length || spot) continue; const w = s === s.slice(0, len) ? s : s.slice(0, len - 1).trimEnd() + '…', tw = wide(w); if (tw > most) continue;\n            for (const f of [.5, .43, .57, .36, .64, .3, .7]) { if (tw / 2 > Math.min(f, 1 - f) * g.total * .82) continue; const bs = boxes(g, f, tw); if (bs.some(b => b[2] < 0) || !e.me && hits(bs)) continue; spot = { w, f, bs }; break; } }\n          if (spot) { put.push(...spot.bs); o.push(`<text class=\"atx${e.me ? ' on' : ''}\" dy=\"-4\" data-act=\"${act}\" style=\"fill:${GCOL[e.q.group]}\"><textPath href=\"#ap-${e.q.id}\" startOffset=\"${spot.f * 100}%\" text-anchor=\"middle\">${esc(spot.w)}</textPath></text>`); }\n          else if (e.me) { const w = s.length * 6.9 + 10, x = Math.max(G + 4 + w / 2, Math.min(W - 70 - w / 2, (A + B) / 2)); o.push(`<text class=\"atx on\" x=\"${x}\" y=\"16\" text-anchor=\"middle\" style=\"fill:${GCOL[e.q.group]}\">${esc(s)}</text>`); } // too small to write on: the chosen one goes on top",
+   "A = at(e.a), B = at(e.b); if (!vis(Math.min(e.a, e.b), Math.max(e.a, e.b))) continue;\n          const P = pEnds(e.q), me = e === on, s = me ? `${pTitle(e.q)} · ${fy(P.a)} ${shortRef(givenRef(e.q))} → ${endName(P.b)} ${shortRef(doneRef(e.q))}` : pTitle(e.q), tw = s.length * 6.1 + 10, g = along(A, B, tw), room = Math.min(g.total * .9, Math.abs(B - A) * .72); // only the flatter top of the curve\n          if (tw <= room) { if (!me && hits(g.boxes)) continue; put.push(...g.boxes); o.push(`<text class=\"atx${me ? ' on' : ''}\" dy=\"-4\" data-act=\"pr:${e.q.id}\" style=\"fill:${GCOL[e.q.group]}\"><textPath href=\"#ap-${e.q.id}\" startOffset=\"50%\" text-anchor=\"middle\">${esc(s)}</textPath></text>`); continue; }\n          if (me) { const w = s.length * 6.9 + 10, x = Math.max(G + 4 + w / 2, Math.min(W - 70 - w / 2, (A + B) / 2)); o.push(`<text class=\"atx on\" x=\"${x}\" y=\"16\" text-anchor=\"middle\" style=\"fill:${GCOL[e.q.group]}\">${esc(s)}</text>`); continue; } // too small to write on: the chosen one goes on top\n          const n = Math.floor((room - 10) / 6.1); if (n < 9) continue; const short = s.slice(0, n - 1) + '…', g2 = along(A, B, short.length * 6.1 + 10); if (hits(g2.boxes)) continue;\n          put.push(...g2.boxes); o.push(`<text class=\"atx\" dy=\"-4\" data-act=\"pr:${e.q.id}\" style=\"fill:${GCOL[e.q.group]}\"><textPath href=\"#ap-${e.q.id}\" startOffset=\"50%\" text-anchor=\"middle\">${esc(short)}</textPath></text>`);"
+  ],
+  [
+   " && !pass.includes(e)), chip = (list, s, x, say) => { const w = s.length * 6.7 + 16; o.push(`<g class=\"endt\" data-act=\"ends:${list.map(e => e.q.id).join(',')}\" tabindex=\"0\" role=\"button\" aria-label=\"${list.length} ${say}\" transform=\"translate(${x < 0 ? W - w - 4 : x} 2)\"><rect width=\"${w}\" height=\"20\" rx=\"10\"/><text x=\"${w / 2}\" y=\"14\" text-anchor=\"middle\">${esc(s)}</text></g>`); };\n        if (later.length) chip(later, `+${later.length} ›`, -1, 'prophecies end later');\n        if (pass.length) chip(pass, `‹ ${pass.length} ›`, G + 4, 'prophecies begin before and end after this view');",
+   ");\n        if (later.length) { const s = `+${later.length} ›`, w = s.length * 6.7 + 16; o.push(`<g class=\"endt\" data-act=\"ends:${later.map(e => e.q.id).join(',')}\" tabindex=\"0\" role=\"button\" aria-label=\"${later.length} prophecies end later\" transform=\"translate(${W - w - 4} 2)\"><rect width=\"${w}\" height=\"20\" rx=\"10\"/><text x=\"${w / 2}\" y=\"14\" text-anchor=\"middle\">${esc(s)}</text></g>`); }"
+  ],
+  [
+   "nd - 7) / 7.95), cut = (s,",
+   "nd - 7) / 7.4), cut = (s,"
+  ],
+  [
+   "const col = LCOL[L.id], top = L.top || 0;",
+   "if (L.spans) {\n        o.push(`<text x=\"${G + 6}\" y=\"13\" class=\"bnote\">${ceb(W < 700 ? 'The years each book tells about' : 'Each line shows the years the book tells about, in Bible order.')}</text>`);\n        for (const c of L.spans) if (vis(c.a, Math.max(c.b, c.a + 5) + c.w)) {\n          const y = 22 + c.r * 19, a = c.a - sx, e = Math.max(c.b - sx, a + 5), A = Math.max(G, a), w = Math.min(W, e) - A, inside = w > c.w, tx = inside ? A + 7 : Math.max(G, e) + 6, f = X(2026);\n          o.push(`<g class=\"span ${c.i < 39 ? 'ot' : 'nt'}${TL.sel === 'book:' + c.i ? ' on' : ''}\" data-act=\"book:${c.i}\" tabindex=\"${a > G ? 0 : -1}\" role=\"button\" aria-label=\"${esc(c.s)}, ${c.y}\"><rect class=\"hit\" x=\"${A}\" y=\"${y}\" width=\"${Math.max(0, inside ? w : tx + c.w - A)}\" height=\"18\"/>${w > 0 ? `<rect x=\"${A}\" y=\"${y + 1}\" width=\"${w}\" height=\"16\" rx=\"2\"/>` : ''}<text x=\"${tx}\" y=\"${y + 13.5}\"${inside ? ' class=\"in\"' : ''}><tspan class=\"sn\">${esc(c.s)}</tspan><tspan dx=\"7\">${c.y}</tspan></text></g>`);\n        }\n      }\n      const col = LCOL[L.id], top = L.top || 0, picked = L.id === 'books' && /^book:/.test(TL.sel) ? BOOK_DATES[TL.sel.slice(5)][1] : null;\n      if (L.note) o.push(`<text x=\"${G + 6}\" y=\"13\" class=\"bnote\">${ceb(W < 700 ? 'Dot = story begins. Year = written' : 'White dot: the story begins here. No dot: moved a little right to fit. The year shows when the book was written.')}</text>`);\n      for (const e of L.ends || []) { const w = e.s.length * 7 + 22; if (vis(e.x, e.x + w)) o.push(`<g class=\"ev endb ${e.id < 40 ? 'ot' : 'nt'}\" data-act=\"read:${e.id}/${parseInt(e.c)}\" transform=\"translate(${e.x - sx} ${top + e.r * 27})\" tabindex=\"${e.x - sx > G ? 0 : -1}\" role=\"link\" aria-label=\"Read ${esc(e.s)}\"><rect width=\"${w}\" height=\"23\" rx=\"4\" style=\"--c:${col}\"/><text x=\"8\" y=\"16\">${esc(e.s)}</text></g>`); }"
+  ],
+  [
+   "''}\" data-act=\"${c.act}\" transform=\"translate(${x} ${top + c.r * 27})\" tabindex=\"${x > G ? 0 : -1}\" role=\"button\" aria-label=\"${esc(c.t)}, ${fy(c.y)}\"><rect width=\"${c.w}\" height=\"23\" rx=\"11\" style=\"--c:${c.k ? LCOL[c.k] : col}\" ${c.c === 'disputed' ? 'stroke-dasharray=\"4 3\"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x=\"${10 + ICON}\" y=\"16\">${esc(c.s)}</text>",
+   "picked !== null && L.id === 'books' && Math.abs(c.y - picked) <= 5 ? ' same' : ''}${L.id === 'books' ? c.i < 39 ? ' ot' : ' nt' : ''}\" data-act=\"${c.act}\" transform=\"translate(${x} ${top + c.r * 27})\" tabindex=\"${x > G ? 0 : -1}\" role=\"button\" aria-label=\"${esc(c.t)}, ${L.id === 'books' ? 'about ' + bookYear(c.y) : fy(c.y)}\"><rect width=\"${c.w}\" height=\"23\" rx=\"${L.id === 'books' ? 4 : 11}\" style=\"--c:${c.k ? LCOL[c.k] : col}\" ${c.c === 'disputed' ? 'stroke-dasharray=\"4 3\"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x=\"${10 + ICON}\" y=\"16\">${esc(c.s)}</text>${c.yr ? `<text x=\"${c.w - 7}\" y=\"16\" text-anchor=\"end\" class=\"yr\">${c.yr}</text>` : ''}"
+  ],
+  [
+   "storyYear(ch.a)) - .5 && y <= astro(storyYear(ch.b)",
+   "ch.a) - .5 && y <= astro(ch.b"
+  ],
+  [
+   "F = c.e - sx, T = Math.max(A, Math.min(Math.max(A, G), F - c.tw)) + 8, on = c.act === TL.sel, say = `${bookName(c.i + 1)}: ${bookSpan(c.i)}`; // the name slides along, but stays in its own frame\n          o.push(`<g class=\"bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}\" data-act=\"${c.act}\" transform=\"translate(0 ${y})\" tabindex=\"${A > G ? 0 : -1}\" role=\"button\" aria-label=\"${esc(say)}\"><title>${esc(say)}</title><rect class=\"hit\" x=\"${A}\" width=\"${F - A}\" height=\"23\"/><rect class=\"fr\" x=\"${A}\" width=\"${F - A}\" height=\"23\" rx=\"4\"${sureOf(c.i) === 'd' ? ' stroke-dasharray=\"4 3\"' : ''}/><rect class=\"tb\" x=\"${A}\" width=\"${Math.max(5, B - A)}\" height=\"23\" rx=\"4\"/>${tlIcon('book', T, 5.5)}<text x=\"${T + ICON}\" y=\"16\"><tspan class=\"sn\">${esc(c.s)}</tspan>${c.yr ? `<tspan class=\"yr\" dx=\"6\">${c.yr}</tspan>` : ''}</text>",
+   "P = c.wx - sx, T = Math.max(A, G) + 8, F = Math.max(A + Math.max(B - A, c.tw), T - 8 + c.tw), on = c.act === TL.sel; // the frame grows when the name slides right\n          const inF = P >= A - 3 && P <= F + 3, dl = inF ? '' : P > F ? `<line class=\"dl\" x1=\"${F}\" x2=\"${P - 6}\" y1=\"11.5\" y2=\"11.5\"/>` : `<line class=\"dl\" x1=\"${P + 6}\" x2=\"${A}\" y1=\"11.5\" y2=\"11.5\"/>`;\n          o.push(`<g class=\"bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}\" data-act=\"${c.act}\" transform=\"translate(0 ${y})\" tabindex=\"${A > G ? 0 : -1}\" role=\"button\" aria-label=\"${esc(bookName(c.i + 1))}: tells about ${esc(chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] }))}, written about ${bookYear(c.wy)}\"><title>${esc(bookName(c.i + 1))}: the story ${c.i === 65 ? fy(BOOK_STORY[65][0]) + ' → ' + ceb('the Kingdom') : chYears({ a: BOOK_STORY[c.i][0], b: BOOK_STORY[c.i][1] })}; written about ${bookYear(c.wy)}</title><rect class=\"hit\" x=\"${c.x - sx}\" width=\"${c.e - c.x}\" height=\"23\"/><rect class=\"fr\" x=\"${A}\" width=\"${F - A}\" height=\"23\" rx=\"4\"/><rect class=\"tb\" x=\"${A}\" width=\"${Math.max(5, B - A)}\" height=\"23\" rx=\"4\"/>${dl}${inF ? `<path class=\"pen\" d=\"M${P},18 l4.5,6 h-9z\"/>` : `<path class=\"pen\" d=\"M${P},3 l5,6 -5,14 -5,-14z\"/>`}${T + 20 < F || A >= G ? `${tlIcon('book', T, 5.5)}<text x=\"${T + ICON}\" y=\"16\"><tspan class=\"sn\">${esc(c.s)}</tspan>${c.yr ? `<tspan class=\"yr\" dx=\"6\">${c.yr}</tspan>` : ''}</text>` : ''}"
+  ],
+  [
+   " if (w <= 0) continue; // wholly behind the row names\n        o.push(`<g class=\"bar\" data-act=\"st:${b.i}\"><title>${esc(s[3])}, ${fy(streamYears(s)[0])} to ${s[2] > NOW ? 'the future' : fy(streamYears(s)[1",
+   "\n        o.push(`<g class=\"bar\" data-act=\"st:${b.i}\"><title>${esc(s[3])}, ${fy(s[1])} to ${s[2] > 2026 ? 'the future' : fy(s[2"
+  ],
+  [
+   "NOW) - 60 || W - X(NOW) < 80)) { tk.push(`<line x1=\"${x}\" x2=\"${x}\" y1=\"${EH}\" y2=\"${EH + 6}\"/><text x=\"${x + 3}\" y=\"${EH + 17}\">${y > NOW ? '' : fy(y)}</text>`); last.x = x; } };\n    if (step) for (let h = Math.ceil((toY(TL.x) - 1) / step) * step; h <= NOW",
+   "2026) - 60 || W - X(2026) < 80)) { tk.push(`<line x1=\"${x}\" x2=\"${x}\" y1=\"${EH}\" y2=\"${EH + 6}\"/><text x=\"${x + 3}\" y=\"${EH + 17}\">${y > 2026 ? '' : fy(y)}</text>`); last.x = x; } };\n    if (step) for (let h = Math.ceil((toY(TL.x) - 1) / step) * step; h <= 2026"
+  ],
+  [
+   "NOW) < 440) { const fx = X(NOW",
+   "2026) < 440) { const fx = X(2026"
+  ],
+  [
+   "const s = ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i]), room = X(PHASES[FUT + i][2]) - fx - 5; const wide = s.length * 6.9, tight = i < 4 && wide > room; if (fx >= G && W - fx > 80) tk.push(`<text x=\"${tight ? fx + room : i > 3 ? Math.max(G, Math.min(fx + 5, W - wide - 4)) : fx + 5}\" y=\"${EH + 17}\" class=\"cx\"${tight ? ' text-anchor=\"end\"' : ''}>${s",
+   "if (fx >= G && W - fx > 80) tk.push(`<text x=\"${fx + 5}\" y=\"${EH + 17}\" class=\"cx\">${ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i])"
+  ],
+  [
+   "NOW ? 'the future' : fy(y1)}</title>${box}${b.lines.map((line, k) => `<text x=\"${x + 6}\" y=\"${y + 15.5 + k * 25}\" style=\"fill:${ink}\">${esc(line)}</text>`).join('')}</g>`;\n  }",
+   "2026 ? 'the future' : fy(y1)}</title>${box}${b.lines.map((line, k) => `<text x=\"${x + 6}\" y=\"${y + 15.5 + k * 25}\" style=\"fill:${ink}\">${esc(line)}</text>`).join('')}</g>`;\n  }\n  const f_w = s => s.length * 8 + 10;"
+  ],
+  [
+   "/^(books?|be|et|ke|rv|tr|ends)$/.test(kind)) { if (books()) TimelineBooks.open(kind, id); else { toast(t('loading')); wantBooks().then(() => { doneLoading(); if (TL.sel === a) act(a); }, () => toast(ceb('This page could not be loaded.'))); } }",
+   "kind === 'book') bookPanel(+id);"
+  ],
+  [
+   "d === 'disp') dispPanel(+id);\n",
+   "d === 'disp') dispPanel(+id);\n    else if (kind === 'books') {\n      const byDate = id === 'date', list = BOOK_DATES.map((b, i) => ({ b, i })).sort((m, n) => m.b[1] - n.b[1] || m.i - n.i);\n      openPanel(`<h2>${ceb('All 66 books')}</h2><div class=\"seg\"><button data-act=\"books:all\" aria-pressed=\"${!byDate}\">${ceb('Bible order')}</button><button data-act=\"books:date\" aria-pressed=\"${byDate}\">${ceb('Date order')}</button></div><p class=\"hint\">Tap a book to find it on the timeline.${byDate ? ' The years are about when each book was written. Scholars differ on many of them.' : ''}</p>${byDate ? `<ol class=\"bydate\">${list.map(({ b, i }) => `<li><button class=\"rowb\" data-act=\"book:${i}\"><b>${esc(bookName(i + 1))}</b><span>${bookYear(b[1])}</span></button></li>`).join('')}</ol>` : bookGrid('button', b => `data-act=\"book:${b - 1}\"`)}`);\n    }\n"
+  ],
+  [
+   "[...Object.values(pEnds(p)), ...p.steps.flatMap(s => s.at.filter(a => a.k === 'past').map(a => linkYear(a, p)))]",
+   "Object.values(pEnds(p))"
+  ],
+  [
+   " }, 120); }\n",
+   " }, 120); }\n    else if (kind === 'et') { const [title, refs, pid] = ETERNAL[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class=\"meta\">${ceb('Eternity')} · ${ceb('After the 1,000 years')} · ${ceb('For ever')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse=\"${refData(r)}\" data-max=\"4\"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class=\"rowb stack\" data-act=\"pr:${q.id}\"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class=\"row between\">${+id ? `<button class=\"btn\" data-act=\"et:${+id - 1}\">← ${+id}</button>` : '<span></span>'}${+id < ETERNAL.length - 1 ? `<button class=\"btn\" data-act=\"et:${+id + 1}\">${+id + 2} →</button>` : ''}</div>`); }\n    else if (kind === 'ke') { const [title, refs, pid, short] = KINGDOM_END[+id], q = pById(pid); openPanel(`<h2>${esc(short || title)}</h2><p class=\"meta\">${ceb('After the 1,000 years')} · Before the Great White Throne</p>${refList(refs).map(r => `${refLink(r)}<div data-verse=\"${refData(r)}\" data-max=\"4\"></div>`).join('')}${GOG_NOTES.map(([h, x, r]) => `<h3>${h}</h3><p>${x}</p><p>${refLinks(r)}</p>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class=\"rowb stack\" data-act=\"pr:${q.id}\"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class=\"row between\"><button class=\"btn\" data-act=\"${+id ? `ke:${+id - 1}` : 'end:3'}\">‹ ${t('prev')}</button><button class=\"btn\" data-act=\"${+id < KINGDOM_END.length - 1 ? `ke:${+id + 1}` : 'rv:7'}\">${t('next')} ›</button></div>`); }\n    else if (kind === 'rv') { const [title, refs, pid] = REV_ORDER[+id], q = pById(pid); openPanel(`<h2>${esc(title)}</h2><p class=\"meta\">${ceb('After the 1,000 years')} · Before the new heaven and new earth</p>${refList(refs).map(r => `${refLink(r)}<div data-verse=\"${refData(r)}\" data-max=\"5\"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class=\"rowb stack\" data-act=\"pr:${q.id}\"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<div class=\"row between\"><button class=\"btn\" data-act=\"ke:${KINGDOM_END.length - 1}\">‹ ${t('prev')}</button><button class=\"btn\" data-act=\"end:4\">${t('next')} ›</button></div>`); }\n"
+  ],
+  [
+   "list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class=\"hint\">These are close together. Zoom in to spread them out.</p><ul class=\"plain\">${ids.split(',').map(x => { const e = HISTORY.find(h => h.id === x); return `<li><button class=\"rowb\" data-act=\"ev:${x}\"><b>${esc(e.title)}</b><span>${fy(",
+   "tr') { const [h, title, refs, pid] = TRIB[+id], q = pById(pid); openPanel(`<h2>${+id + 1}. ${esc(title)}</h2><p class=\"meta\">${ceb('The Tribulation')} · ${TRIB_HALF[h]} · ${ceb('No date set')}</p>${refList(refs).map(r => `${refLink(r)}<div data-verse=\"${refData(r)}\" data-max=\"4\"></div>`).join('')}${q ? `<h3>${ceb('Prophecy')}</h3><button class=\"rowb stack\" data-act=\"pr:${q.id}\"><b>${esc(pTitle(q))}</b><span>${esc(q.sum)}</span></button>` : ''}<p class=\"hint\">${ceb('The Bible gives the order of these events, not their dates. This app follows one line: the seventh seal brings the trumpets, and the seventh trumpet brings the bowls. Some teachers run the seals, trumpets and bowls side by side, or put the trumpets in the second half.')}</p><div class=\"row between\">${+id ? `<button class=\"btn\" data-act=\"tr:${+id - 1}\">← ${+id}</button>` : '<span></span>'}${+id < TRIB.length - 1 ? `<button class=\"btn\" data-act=\"tr:${+id + 1}\">${+id + 2} →</button>` : ''}</div>`); }\n    else if (kind === 'ends') { TL.sel = null; openPanel(`<h2>${ceb('Where these prophecies end')}</h2><ul class=\"plain endl\">${id.split(',').map(pById).map(q => { const e = pEnds(q); return `<li><button class=\"rowb\" data-act=\"pr:${q.id}\"><b>${esc(pTitle(q))}</b><span>${t('given')} ${fy(e.a)} · ${esc(shortRef(givenRef(q)))}</span><span>→ ${endName(e.b)} · ${esc(shortRef(doneRef(q)))}${e.c == null ? '' : ' → ' + endName(e.c)}</span></button></li>`; }).join('')}</ul>`); }\n    else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class=\"hint\">These are close together. Zoom in to spread them out.</p><ul class=\"plain\">${ids.split(',').map(x => { const a = l === 'books' ? 'book:' + x : 'ev:' + x, e = l === 'books' ? { title: BOOK_DATES[x][0], y: BOOK_DATES[x][1] } : HISTORY.find(h => h.id === x); return `<li><button class=\"rowb\" data-act=\"${a}\"><b>${esc(e.title)}</b><span>${fy(e.y ?? "
+  ],
+  [
+   "NOW) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + PHASES.slice(FUT, -1).filter(p => y >= p[2]).length); return; }\n    const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_STORY.map((_, i) => ({ i, b: bookYears(i) })).filter(o => o.b[0] <= y + 1 && o.b[1] >= y - 1",
+   "2026) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + PHASES.slice(FUT, -1).filter(p => y >= p[2]).length); return; }\n    const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_DATES.map((b, i) => ({ b, i })).filter(o => Math.abs(o.b[1] - y) <= Math.max(15, span)"
+  ],
+  [
+   "that tell about",
+   "written near"
+  ],
+  [
+   "goTo(a.dataset.act); } };\n  const goTo = a => { const m = a.match(/^(ev|book|be):(.+)/), y = m && (m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : m[1] === 'be' ? books() && TimelineBooks.year(m[2]) : bookYears(+m[2])[0]); if (Number.isFinite(y)) center(y); };\n\n  // The prophecy line nearest to the finger or the mouse. Where several run together there, a list to choose from.\n  const nearLine = (cx, cy, r) => {\n    const box = chart.getBoundingClientRect(), x = cx - box.left, y = cy - box.top, L = lay?.lanes.find(l => l.id === 'arcs'); if (!L || y < L.y || y > L.y + L.h + 5) return null;\n    const near = $$('.arc', chart).map(g => { let d = 1e9; for (const p of $$('path[stroke]', g)) { const n = p.getTotalLength(), steps = Math.max(8, Math.min(80, n / 12)); let u = null; for (let i = 0; i <= steps; i++) { const v = p.getPointAtLength(n * i / steps), dy = y - L.y; if (u) { const a = v.x - u.x, b = v.y - u.y, f = Math.max(0, Math.min(1, ((x - u.x) * a + (dy - u.y) * b) / (a * a + b * b || 1))); d = Math.min(d, Math.hypot(u.x + f * a - x, u.y + f * b - dy)); } u = v; } } return { d, a: g.dataset.act }; }).filter(o => o.d <= r).sort((m, n) => m.d - n.d);\n    const ids = [...new Set(near.filter(o => o.d <= near[0].d + 3).flatMap(o => o.a.slice(o.a.indexOf(':') + 1).split(',')))];\n    return ids.length > 1 ? 'ends:' + ids : ids.length ? 'pr:' + ids[0] : null;\n ",
+   "const m = a.dataset.act.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])); }"
+  ],
+  [
+   "    if (!downAct || downAct.matches('.arc')) { const a = nearLine(e.clientX, e.clientY, tapped ? 14 : 7) || downAct?.dataset.act; if (a) return act(a); }\n",
+   ""
+  ],
+  [
+   "ross', 33); crossEdge(); TL.scale = '",
+   "ross', 33); TL.scale = '"
+  ],
+  [
+   "const mid = toY(TL.x + (W - G) / TL.k / 2); store.set('be-cross', +d.cross); crossEdge(); TL.x = toU(mid) - (W - G) / TL.k / 2; clamp(",
+   "store.set('be-cross', +d.cross"
+  ],
+  [
+   "goTo(g",
+   "const m = g.match(/^(ev|book):(.+)/); if (m) center(m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : astro(BOOK_STORY[m[2]][0])"
+  ],
+  [
+   ", past: 'var(--mut)' };\nconst LINK_NAME = { given: 'The type or promise', fulfil: 'Fulfilled', part: 'Fulfilled in part', shadow: 'A shadow only, not the fulfilment', age: 'Church-age view', lesson: 'A lesson for us, no date', past: 'History that the vision looks back to",
+   " };\nconst LINK_NAME = { given: 'The type or promise', fulfil: 'Fulfilled', part: 'Fulfilled in part', shadow: 'A shadow only, not the fulfilment', age: 'Church-age view', lesson: 'A lesson for us, no date"
+  ],
+  [
+   "(a, q) => a.step != null ? stepMid(a.step) : a.f != null ? futYear(q?.id, a.f) : a.y == null ? null : q?.id === 'weeks' ? astro(a.y) : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);\nconst linkWhen = (a, q) => a.step != null ? `${ceb(STEPS[a.step].t)}, no date set` : a.f != null ? `${ceb(ENDS[a.f].u)}, no date set` : a.y != null ? `${fy(linkYear(a, q))}, ${certain[a.c].toLowerCase()}` : 'no date';\nconst linkList = p => `<h3>${ceb('On the timeline')}</h3><ul class=\"plain lks\">${p.steps.map(s => s.at.map(a => `<li><i style=\"background:${LINK_COL[linkKind(a)]}\"></i><div><b>${esc(s.t)}</b><span>${LINK_NAME[linkKind(a)]} · ${linkWhen(a, p",
+   "a => a.step != null ? stepMid(a.step) : a.f != null ? (PHASES[FUT + a.f][1] + PHASES[FUT + a.f][2]) / 2 : a.y == null ? null : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);\nconst linkWhen = a => a.step != null ? `${ceb(STEPS[a.step].t)}, no date set` : a.f != null ? `${ceb(ENDS[a.f].u)}, no date set` : a.y != null ? `${fy(linkYear(a))}, ${certain[a.c].toLowerCase()}` : 'no date';\nconst linkList = p => `<h3>${ceb('On the timeline')}</h3><ul class=\"plain lks\">${p.steps.map(s => s.at.map(a => `<li><i style=\"background:${LINK_COL[linkKind(a)]}\"></i><div><b>${esc(s.t)}</b><span>${LINK_NAME[linkKind(a)]} · ${linkWhen(a"
+  ],
+  [
+   "((linkYear(a, q) ?? 1e9) - ",
+   "((linkYear(a) ?? 1e9) - "
+  ],
+  [
+   "'')}`; };\n}\n",
+   "'')}`; };\n}\nfunction bookPanel(i) {\n  const [name, y, about] = BOOK_DATES[i], id = bookId(name), les = BOOKLESSONS[name] || BOOKLESSONS[name.replace('Psalms', 'Psalm')] || [];\n  const same = BOOK_DATES.map((b, j) => ({ b, j })).filter(o => o.j !== i && Math.abs(o.b[1] - y) <= 5), pr = prophecyRefs.filter(x => x.refs.some(q => q.r.b === id)).map(x => x.p);\n  openPanel(`<h2>${esc(bookName(id))}</h2><p class=\"meta\">${((a, b) => a === b ? '' : `Its story: about ${a < 0 && b < 0 ? -a : fy(astro(storyYear(a)))} to ${fy(astro(storyYear(b)))}. `)(...BOOK_STORY[i])}Written about ${bookYear(y)}. Scholars differ on many book dates.</p><p>${esc(about)}.</p>\n    <div class=\"row\"><a class=\"btn main\" href=\"#/bible/${id}/1\">${t('openBible')}</a><a class=\"btn\" href=\"#/survey/${id}\">${ceb('Bible survey')}</a>${i ? `<button class=\"btn\" data-act=\"book:${i - 1}\">← ${esc(bookName(i))}</button>` : ''}${i < 65 ? `<button class=\"btn\" data-act=\"book:${i + 1}\">${esc(bookName(i + 2))} →</button>` : ''}</div>\n    ${pr.length ? `<h3>${t('prophecy')}</h3>${pr.map(pChip).join('')}` : ''}${same.length ? `<h3>Written near the same time</h3>${same.map(o => `<button class=\"chip\" data-act=\"book:${o.j}\">${esc(bookName(o.j + 1))}</button>`).join('')}` : ''}\n    ${les.length ? `<h3>${t('lessons')}</h3>${les.map(([n, title, c]) => `<a class=\"chip\" href=\"#/study/lesson/${n}\">${n}. ${esc(title)} (${c} verses)</a>`).join('')}` : ''}`);\n}\n"
+  ],
+  [
+   "NOW ? 'the future' : y1 === NOW",
+   "2026 ? 'the future' : y1 === 2026"
+  ]
+ ],
+ "js/trail.js": [
+  [
+   "NOW, 'Holland, England, Wales', 'General and Particular Baptists. They asked for freedom of conscience for all, and from them came the missionary movement.', [14, 15, 16, 17, 18, 19, 20], ['baptists', 'smyth1610', 'helwys', 'spilsbury', 'london1644', 'collins1691', 'carey', 'spurgeon1861'], '#f2a65a'],\n  ['American Baptists', 1639, NOW",
+   "2026, 'Holland, England, Wales', 'General and Particular Baptists. They asked for freedom of conscience for all, and from them came the missionary movement.', [14, 15, 16, 17, 18, 19, 20], ['baptists', 'smyth1610', 'helwys', 'spilsbury', 'london1644', 'collins1691', 'carey', 'spurgeon1861'], '#f2a65a'],\n  ['American Baptists', 1639, 2026"
+  ],
+  [
+   "NOW + 4",
+   "2030"
+  ],
+  [
+   " = 30; y <= NOW; y += 20) p",
+   " = 30; y <= 2026; y += 20) p"
+  ],
+  [
+   "NOW ? 'today' : 'AD ' + g[2]}\"><rect class=\"tbar\" x=\"${a}\" y=\"${y}\" width=\"${b - a}\" height=\"30\" rx=\"6\" style=\"fill:${g[7]}\"/><rect class=\"thit\" x=\"${a}\" y=\"${y}\" width=\"${w}\" height=\"30\"/><text x=\"${a + 10}\" y=\"${y + 20}\"><tspan class=\"tn\">${esc(g[0])}</tspan> <tspan class=\"ty\">${g[1]}–${g[2] >= NOW",
+   "2026 ? 'today' : 'AD ' + g[2]}\"><rect class=\"tbar\" x=\"${a}\" y=\"${y}\" width=\"${b - a}\" height=\"30\" rx=\"6\" style=\"fill:${g[7]}\"/><rect class=\"thit\" x=\"${a}\" y=\"${y}\" width=\"${w}\" height=\"30\"/><text x=\"${a + 10}\" y=\"${y + 20}\"><tspan class=\"tn\">${esc(g[0])}</tspan> <tspan class=\"ty\">${g[1]}–${g[2] >= 2026"
+  ],
+  [
+   "} ${g[2] >= NOW ? ceb('toda",
+   "} ${g[2] >= 2026 ? ceb('toda"
+  ]
+ ],
+ "tests/app.test.mjs": [
+  [
+   "deepEqual(A.ENDS.map((e, i) => e.pr.includes(p.id) ? i : -1).filter(i => i >= 0).length, p.id === 'timeend' ? 3 : 1, p.id); // Daniel 12: the trouble, and two resurrections with the 1,000 years between them (owner, 2026-12-30)",
+   "equal(A.ENDS.filter(e => e.pr.includes(p.id)).length, 1, p.id);"
+  ],
+  [
+   "1); // v259: Revelation 12 (woman) looks back to history and ahead, so no part of it is a prophecy already fulfilled",
+   "2);"
+  ],
+  [
+   ", 'past'",
+   ""
+  ]
+ ],
+ "tests/data.test.mjs": [
+  [
+   "['future', 'type'].includes(p.status)",
+   "p.status === 'future'"
+  ]
+ ]
+}

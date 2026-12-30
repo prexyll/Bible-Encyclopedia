@@ -1,3 +1,9 @@
+# v259 Timeline corrections - WAITING FOR OWNER APPROVAL (branch `claude/timeline-v259`, not published)
+
+The chart shows when Bible events happened; the writing date stands only in a book's popup. Isaiah and Jeremiah event by event, book popups
+in three languages, corrected prophecy ends (Daniel 2, 3, 6, 7 and 12, Revelation 12, Israel 1948), lines that can be chosen one by one, and a
+"today" that follows the calendar. Schema v56. The permanent rules are in AGENTS.md. Report: docs/timeline-v259/README.md.
+
 # v258 Ministry artwork expansion - approved for publishing (owner, 2026-12-30)
 
 51 new pictures and 136 new coloring sheets, approved by the owner: every ministry lesson except R02 Purity has a picture and a coloring sheet

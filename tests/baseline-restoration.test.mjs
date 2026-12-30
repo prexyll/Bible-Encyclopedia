@@ -6,6 +6,7 @@ import {beforeV234} from './approved-v234.mjs';
 import {beforeV240Timeline} from './approved-v240-timeline.mjs';
 import {beforeV241} from './approved-v241.mjs';
 import {beforeV257} from './approved-v257.mjs';
+import {beforeV259,V259_FILES} from './approved-v259.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ test('prophecy, all content, artwork and other application modules exactly match
   // Approved later increments are listed explicitly; Phase 7 adds dictionary assets; Phase 8 adds isolated calendar lesson and calculator modules.
   // v141-v167 add the Daniel 9, Gospel Sharing and comparative study files listed first.
   // v257 (waiting for owner approval): the prophets and kings of the Timeline; tests/timeline-people.test.mjs pins them.
-  const listed=['data/timeline-people.js','data/timeline-people.tl.js','data/timeline-people.ceb.js','data/topic-lessons.tl.js','data/topic-lessons.ceb.js','js/timeline-people.js','data/related-studies.js','data/jesus-lessons.js','js/jesus-lessons.js','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','js/comparative-studies.js','js/bible-notes.js','data/church-history.js','data/historical-studies.js','js/church-history.js','data/bible-history-lessons.js','js/bible-history-lessons.js','data/bc-ad-lessons.js','js/bc-ad-lessons.js','data/calendar-lessons.js','js/calendar-lessons.js','js/calendar-tools.js','js/words.js','js/word-verses.js','js/timeline.js','js/generated/dictionary-index.js','js/fot-hymn-editor.js','js/bible.js','js/core.js','js/main.js','js/study.js','js/prophecy.js','js/lesson-view.js','js/theology.js','js/themes.js','js/teaching.js','js/teaching-reader.js','js/map.js','data/reading-plan.js','js/reading-calendar.js','js/reading-calendar-view.js','data/gospel-harmony.js','js/gospel-harmony.js','js/presentation.js','js/fot-media.js','js/fot-media-player.js','js/fot-media-catalog.js','js/fot-hymnal.js','js/fot-hymnal-view.js','js/fot-hymnal-app.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-service-schedule.js','js/fot-control-center.js','data/fot-english-hymns.js',
+  const listed=[...V259_FILES,'data/timeline-people.js','data/timeline-people.tl.js','data/timeline-people.ceb.js','data/topic-lessons.tl.js','data/topic-lessons.ceb.js','js/timeline-people.js','data/related-studies.js','data/jesus-lessons.js','js/jesus-lessons.js','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','js/comparative-studies.js','js/bible-notes.js','data/church-history.js','data/historical-studies.js','js/church-history.js','data/bible-history-lessons.js','js/bible-history-lessons.js','data/bc-ad-lessons.js','js/bc-ad-lessons.js','data/calendar-lessons.js','js/calendar-lessons.js','js/calendar-tools.js','js/words.js','js/word-verses.js','js/timeline.js','js/generated/dictionary-index.js','js/fot-hymn-editor.js','js/bible.js','js/core.js','js/main.js','js/study.js','js/prophecy.js','js/lesson-view.js','js/theology.js','js/themes.js','js/teaching.js','js/teaching-reader.js','js/map.js','data/reading-plan.js','js/reading-calendar.js','js/reading-calendar-view.js','data/gospel-harmony.js','js/gospel-harmony.js','js/presentation.js','js/fot-media.js','js/fot-media-player.js','js/fot-media-catalog.js','js/fot-hymnal.js','js/fot-hymnal-view.js','js/fot-hymnal-app.js','js/fot-hymn-crypto.js','js/fot-hymn-slides.js','js/fot-private-hymn-slides.js','js/fot-service-schedule.js','js/fot-control-center.js','data/fot-english-hymns.js',
   // v177 (owner request 2026-12-22): shared slide, translation, content, hymn-lock and service modules.
   'js/fot-slides.js','js/fot-translate.js','js/fot-content.js','js/fot-hymn-vault.js','js/fot-show.js','js/fot-bible-search.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json',
   // Owner request 2026-12-22: source links became plain text.
@@ -57,12 +58,12 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v234 (waiting for owner approval): the Print Studio, loaded only on use; tests/test_fot_print.py pins its data file.
   'data/print-tracts.js','js/print-art.js','js/print-qr.js','js/print-layout.js','js/print-studio.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
-  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,source)))));
+  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,beforeV259(file,source))))));
   assert.deepEqual(changed.sort(),listed.sort());
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,source)))))));
+    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,beforeV259(f,source))))))));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

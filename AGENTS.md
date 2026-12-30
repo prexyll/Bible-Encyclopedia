@@ -12,9 +12,8 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
   preterist/idealist) and agreed/debated. No date-setting
   for future Revelation events.
 - ONE Bible row (owner, 2026-12-20): story parts on top, then Bible
-  events and the 66 books together. Each book = bar over the years
-  its story tells about + pen (✎) at its approx. WRITTEN date, dotted
-  line when written later. All 66 books clickable.
+  events and the 66 books together. All 66 books clickable. Each book =
+  bar over the years its story tells about (see the chronology rules).
 - Rows (owner, 2026-12-20): one Nations row (all empires packed),
   one Israel row (periods on top of Jewish events), one Church row
   (church events + ✎ writers + † martyrs; Baptist trail checkbox
@@ -23,6 +22,37 @@ Owner: Prexyll. Read PLAN.md and [QUALITY-STANDARDS.md](QUALITY-STANDARDS.md) be
   db/prophecies.txt): fulfil / part / shadow / age / given / lesson.
   Antiochus = shadow only; Antichrist = fulfilment. Owner checks
   PROPHECY_LINKS.md (built by tools/build-data.py).
+- Timeline chronology, permanent (owner, 2026-12-30):
+  - The chart shows when things HAPPENED, never when a book was written.
+    The writing date stands only in the book's popup. A prophet's book
+    stands at the prophet's ministry; the events it foretells stand at
+    their own places. Revelation stands at John on Patmos.
+  - Every date is checked against Scripture and says how it is known:
+    a full frame = established; "c." = approximate; "c." and a broken
+    frame = disputed. Where Scripture gives no date, say so. Never
+    invent one, and never give a year to anything still to come.
+  - Isaiah and Jeremiah: ministry and events are kept apart. Their
+    texts live in content-review/timeline-books/ (tools/fot_timeline_books.py).
+  - A prophecy line ends where its description and its verses end. A
+    step that only looks back to history is "past", not a fulfilment.
+  - Daniel 12:2 has two ends: everlasting life at the first resurrection
+    (Revelation 20:4-6), everlasting contempt at the Great White Throne
+    (Revelation 20:11-15). Never both at the White Throne.
+  - Israel 1948 is a restoration in history and at most a beginning of
+    Ezekiel 37. The turning of Israel to Christ is still to come.
+  - Daniel 3 and 6 are types (pictures), status "type", dotted line.
+    They are not prophecies and are never "partly fulfilled".
+  - Daniel 2 and 7: Babylon, Medo-Persia, Greece and Rome are history;
+    the ten kings, the little horn and the kingdom are still to come.
+  - Revelation 12: Christ's birth and ascension are past; the flight of
+    the woman (Israel) is in the Tribulation.
+  - Daniel's Seventy Weeks stay as approved.
+  - "Today" follows the calendar (NOW in js/core.js). Never write the
+    current year into the chart. Everything tied to the Cross follows
+    the AD 33 / AD 30 switch: use atCross, storyYear, prophecyYear.
+  - Every line can be chosen by itself; where lines meet, a list opens.
+    tests/chart-v259/ is the record of the approved chart: make it again
+    (RECORD_CHART=1) only for a change the owner has seen.
 - Data: public-domain / CC-BY sources only, with credits.
   Never copy paid translations or paid dictionary text.
   Do not copy Adams chart artwork/text; build our own.
@@ -61,7 +91,7 @@ complexity and "AI slop"; stronger automated tests.
   was not measured.
 
 ## Where the work stands (owner, 2026-12-28)
-v258 is the current release, approved for publishing on 2026-12-30 (PLAN.md; what remains: docs/children-youth-ministry/ROADMAP.md). Front-page and testing-system development are stopped. The next and final major
+v258 is the current release, approved for publishing on 2026-12-30 (PLAN.md; what remains: docs/children-youth-ministry/ROADMAP.md). **v259 (Timeline corrections, branch `claude/timeline-v259`) waits for the owner's approval: do not merge or publish it.** Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and
 `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work. No
 other feature or redesign is started.
