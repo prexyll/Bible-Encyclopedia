@@ -1053,7 +1053,7 @@ const FOT_LIBRARY = {"subs":[["The Bible and God","Salvation","Heaven, Hell and 
 ["event:hezekiah",7,3,"Sennacherib fails at Jerusalem · 701 BC","hezekiah isaiah","75ly3-1"],
 ["event:daniel_taken",7,3,"Daniel taken to Babylon · 605 BC","nebuchadnezzar","eaxtf g2q3t-5"],
 ["event:temple1_falls",7,3,"Jerusalem and the first Temple destroyed · 586 BC","zedekiah jeremiah nebuchadnezzar","75qk0-2 evuw9"],
-["event:ezekiel_vision",7,3,"Ezekiel writes his last dated vision · 571 BC","babylon","fi2ab fi4le"],
+["event:ezekiel_vision",7,3,"Ezekiel sees the future Temple · 573 BC","babylon","fi2ab fi4ld-1"],
 ["event:cyrus_decree",7,3,"Cyrus sends the Jews home · 538 BC","zerubbabel babylon jerusalem","8xiuh-2 8xjo0-1"],
 ["event:temple2",7,3,"Second Temple finished · 516 BC","zerubbabel haggai zechariah jerusalem","8xmpr m12xl"],
 ["event:esther",7,3,"Esther becomes queen · 479 BC","mordecai ahasuerus susa","a4eu8-1 a4k8y"],

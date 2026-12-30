@@ -188,7 +188,7 @@ Line ends: given at **Ezekiel 37:11**, fulfilled at **Ezekiel 37:21**
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | Very dry bones | Ezekiel 37:1-3; Ezekiel 37:11 | part: AD 70 (exact) = Jerusalem and the Temple destroyed |
-| 2 | Bone to his bone | Ezekiel 37:7-8 | fulfil: AD 1948 (exact) = Israel becomes a nation |
+| 2 | Bone to his bone | Ezekiel 37:7-8 | part: AD 1948 (exact) = Israel becomes a nation |
 | 3 | Breath enters them | Ezekiel 37:9-10; Romans 11:26 | fulfil: Second Coming, no date |
 | 4 | One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | fulfil: Kingdom, no date |
 
@@ -436,13 +436,13 @@ Line ends: given at **Revelation 11:3**, fulfilled at **Revelation 11:12**
 
 ## The Woman and the Dragon
 
-Line ends: given at **Revelation 12:1**, fulfilled at **Revelation 12:5**
+Line ends: given at **Revelation 12:1**, fulfilled at **Revelation 12:14**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|
 | 1 | A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | lesson: no date |
-| 2 | The great red dragon | Revelation 12:3-4; Revelation 12:9 | fulfil: 4 BC (disputed) = Jesus Christ is born |
-| 3 | The Man child caught up | Revelation 12:5; Psalms 2:7-9 | fulfil: AD 33 (disputed) = The Cross and Resurrection |
+| 2 | The great red dragon | Revelation 12:3-4; Revelation 12:9 | lesson: no date |
+| 3 | The Man child caught up | Revelation 12:5; Psalms 2:7-9 | lesson: no date |
 | 4 | War in heaven | Revelation 12:7-12 | fulfil: Tribulation, no date |
 | 5 | Kept in the wilderness | Revelation 12:6; Revelation 12:14 | fulfil: Tribulation, no date |
 
@@ -545,7 +545,7 @@ Line ends: given at **Matthew 25:31**, fulfilled at **Matthew 25:34**
 
 ## The Thousand-Year Kingdom
 
-Line ends: given at **Revelation 20:4**, fulfilled at **Revelation 20:6**
+Line ends: given at **Isaiah 2:2**, fulfilled at **Revelation 20:4**
 
 | # | Step | Verses | Timeline link |
 |---|---|---|---|

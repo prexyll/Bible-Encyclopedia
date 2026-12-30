@@ -140,7 +140,7 @@ Sennacherib fails at Jerusalem|Napakyas si Senaquerib sa Jerusalem
 Nineveh falls|Napukan ang Ninive
 Daniel taken to Babylon|Gidala si Daniel sa Babilonia
 Jerusalem and the first Temple destroyed|Nalaglag ang Jerusalem ug ang unang Templo
-Ezekiel writes his last dated vision|Gisulat ni Ezequiel ang iyang kataposang panan-awon nga may petsa
+Ezekiel sees the future Temple|Nakita ni Ezequiel ang umaabot nga Templo
 Siddhartha Gautama, the Buddha, is born|Natawo si Siddhartha Gautama, ang Buddha
 Babylon falls to Persia|Napukan sa Persia ang Babilonia
 Cyrus sends the Jews home|Gipauli ni Ciro ang mga Judio

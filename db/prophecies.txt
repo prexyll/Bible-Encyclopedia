@@ -129,7 +129,7 @@ view: The Resurrection is agreed by all who hold the faith. The weekday of the C
 - The stone rolled away | Matthew 28:2-6 | The tomb is empty. | First day of the week | = fulfil cross
 - Firstfruits of the dead | 1 Corinthians 15:20-23 | Because He lives, His people will rise too. | Our future | = fulfil cross; R fulfil
 
-@ feasts | messiah | partly | -1446 | 33 | 90
+@ feasts | messiah | partly | -1445 | 33 | 90
 key: Leviticus 23:5 | 1 Corinthians 5:7
 en: The Seven Feasts of the LORD
 tl: Ang Pitong Kapistahan ng Panginoon
@@ -204,7 +204,7 @@ view: All agree on AD 70. Preterists see most of Matthew 24 fulfilled then; our 
 - Every stone thrown down | Matthew 24:1-2 | Fire burns the Temple and soldiers pull it apart. | AD 70 | = fulfil temple70
 - Led away into all nations | Luke 21:24; Deuteronomy 28:64 | Jewish people are scattered, and Gentiles tread the city. | AD 70 until the times of the Gentiles end | = fulfil temple70
 
-@ bones | nations | partly | -586 | 1948 | 44,46
+@ bones | nations | partly | -585 | 1948 | 44,46
 key: Ezekiel 37:11 | Ezekiel 37:21
 en: Dry Bones Live: Israel Regathered
 tl: Nabuhay ang mga Tuyong Buto
@@ -212,7 +212,7 @@ ceb: Nabuhi ang mga Uga nga Bukog
 sum: Ezekiel sees scattered Israel come back first as a nation, and later alive to God.
 view: Dispensational teachers see a beginning in 1948. Others see the return from Babylon, or the Church.
 - Very dry bones | Ezekiel 37:1-3; Ezekiel 37:11 | Israel says its hope is lost. | Scattered for centuries | = part temple70
-- Bone to his bone | Ezekiel 37:7-8 | The body comes together, but has no breath yet. | Israel reborn, 14 May 1948 | = fulfil israel1948
+- Bone to his bone | Ezekiel 37:7-8 | The body comes together, but has no breath yet. | Israel reborn, 14 May 1948 | = part israel1948
 - Breath enters them | Ezekiel 37:9-10; Romans 11:26 | Israel turns to Messiah and lives. | Still future | A fulfil
 - One nation, one King | Ezekiel 37:21-24; Amos 9:14-15 | The two sticks become one under one shepherd. | The Kingdom | K fulfil
 
@@ -488,16 +488,16 @@ view: Often named as Moses and Elijah, or Enoch and Elijah, but the text gives n
 - Killed by the beast | Revelation 11:7-10 | The world sees their bodies for three and a half days. | Jerusalem | T fulfil
 - They rise and ascend | Revelation 11:11-13 | A voice says, Come up hither. | Their enemies see it | T fulfil
 
-@ woman | revelation | partly | 95 | 33 | 40,94
-key: Revelation 12:1 | Revelation 12:5
+@ woman | revelation | future | 95 |  | 40,94
+key: Revelation 12:1 | Revelation 12:14
 en: The Woman and the Dragon
 tl: Ang Babae at ang Dragon
 ceb: Ang Babaye ug ang Dragon
 sum: Israel brings forth the Man child. The dragon fails to destroy Him and turns on Israel.
 view: Our lessons: the woman is Israel. Others see God's people of all ages. Roman Catholics often see Mary.
 - A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | Joseph's dream gives the key: sun, moon and twelve stars are Israel. | Israel | - lesson
-- The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. | Herod tried to kill Jesus | = fulfil birth
-- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ ascends and will rule all nations. | The Ascension | = fulfil cross
+- The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. | Herod tried to kill Jesus | - lesson
+- The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ ascends and will rule all nations. | The Ascension | - lesson
 - War in heaven | Revelation 12:7-12 | Michael and his angels fight the dragon and his angels, and Satan is cast to the earth. Michael's form is not described here, so the light and sword in the picture are symbols. | Middle of the Tribulation | T fulfil
 - Kept in the wilderness | Revelation 12:6; Revelation 12:14 | God has prepared her a place in the wilderness, where she is fed 1,260 days (Revelation 12:6). Two wings of a great eagle bear her there for a time, and times, and half a time (Revelation 12:14). Our view: God protects Israel through the last half of the Tribulation. | Last half | T fulfil
 
@@ -607,7 +607,7 @@ view: Many see one final judgment of everyone. Our lessons separate this from th
 - Goats on the left | Matthew 25:41-46 | They go away into everlasting punishment. | Judgment | A fulfil
 
 @ millennium | end | future | -700 | | 43,45
-key: Revelation 20:4 | Revelation 20:6
+key: Isaiah 2:2 | Revelation 20:4
 en: The Thousand-Year Kingdom
 tl: Ang Sanlibong Taong Paghahari
 ceb: Ang Usa ka Libo ka Tuig nga Paghari
