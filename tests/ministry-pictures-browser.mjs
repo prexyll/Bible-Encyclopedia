@@ -79,11 +79,13 @@ try {
   // The projector, a phone on its side, a phone and a computer; and the five themes.
   for (const [name, width, height] of [['phone', 390, 844], ['landscape', 844, 390], ['computer', 1366, 768], ['projector', 1920, 1080]]) {
     page = await open('#/teach/children/LE/J01', {width, height});
-    await page.locator('#view svg[data-picture]').waitFor(); await page.waitForLoadState('networkidle');
-    await page.locator('#view svg[data-picture]').scrollIntoViewIfNeeded();
-    const box = await page.locator('#view svg[data-picture]').boundingBox();
-    assert.ok(box.width <= width && box.height <= height, name + ': the whole picture fits on the screen');
-    assert.ok(Math.abs(box.width / box.height - 1.5) < 0.02, name + ': no empty bars beside the picture');
+    const drawn = page.locator('#view svg[data-picture]'); await drawn.first().waitFor(); await page.waitForLoadState('networkidle');
+    assert.equal(await drawn.count(), 2, 'the main picture and the shepherds in the field');
+    for (const n of [1, 0]) {
+      await drawn.nth(n).scrollIntoViewIfNeeded(); const box = await drawn.nth(n).boundingBox();
+      assert.ok(box.width <= width && box.height <= height, name + ': the whole picture fits on the screen');
+      assert.ok(Math.abs(box.width / box.height - 1.5) < 0.02, name + ': no empty bars beside the picture');
+    }
     await fits(page, 'lesson ' + name); await shot(page, 'lesson-' + name);
     await go(page, '#/teach/children/LE/games'); await page.locator('#view [data-game="match"]').waitFor();
     for (const game of ['match', 'bingo']) {
