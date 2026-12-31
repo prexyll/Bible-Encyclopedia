@@ -39,7 +39,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 16 | **First page:** 336 KB of 340 KB since v261, with every request counted. Never raise the limit: move something to "later" before adding anything there |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
-| 19 | At the next release add v261's commit to `RELEASED` in `tests/update-browser.mjs` (v260 is in) |
+| 19 | At the next release add v261's commit (`896f3d9`) to `RELEASED` in `tests/update-browser.mjs` (v260 is in) |
 | 26 | The Tagalog and Bisaya words of the reading plan and of the booklet descriptions (v261) are drafts for a native reader (docs/v261/README.md) |
 
 ## v260: Print Studio, Bible Drawings and presenting from a phone
@@ -51,6 +51,16 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 23 | **Real equipment:** two-sided printing, large posters, an iPhone and an Android phone mirrored to a TV or projector | Owner |
 | 24 | Lessons open about 50 ms later the first time on a slow computer (SPEED.md). Accepted for the lighter start; look at it again if more is added to that page | Claude |
 | 25 | Gospel studies with their own page (Gospel roads, Three standards) have no phone button yet; they can be presented from the Control Center | Claude |
+
+## v261 as published: what was checked on the public site
+- `main` was set to `896f3d9c`; the site served v261 58 seconds after the push. All 2,461 app files are the same, byte for byte, as in that commit.
+- Two browsers with the public v260, a computer and a phone, updated by themselves in 5.6 and 4.6 seconds with one reload. Language, theme, church details, print presets, schedules,
+  a media file and the computer's complete offline library were kept.
+- Daily Bible Reading: a personal starting date and a chapter marked as read stayed after a reload, after closing the browser and without internet.
+- Network cut off completely, both browsers: front page with the reading, day and month, drawings 10, 60, 61 and 78, the booklet page, John 3; on the computer also Revelation 21, a booklet, the
+  hymnal and the Timeline. No page errors.
+- Download until the first page is loaded, as Chrome counted it on the public site: front page 272 → 286 KB, Timeline 233 → 234, Print Studio 231 → 232.
+- Before publishing: full regression 89 of 89, low-end and slow internet 2 of 2, stress 2 of 2. Not tried on real devices or paper.
 
 ## v260 as published: what was checked on the public site
 - `main` was set to the approved commit `40fd5a27`; the site served v260 57 seconds after the push. All 2,459 app files are the same, byte for byte, as in that commit.

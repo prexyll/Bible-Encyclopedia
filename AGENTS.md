@@ -93,7 +93,7 @@ complexity and "AI slop"; stronger automated tests.
   was not measured.
 
 ## Where the work stands (owner, 2026-12-28)
-v261 is the current release (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings), approved by the owner on 2026-12-31 (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
+v261 is the current release (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings), approved and published on 2026-12-31 as `896f3d9c` (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and
 `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work. No
 other feature or redesign is started.

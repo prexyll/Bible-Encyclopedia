@@ -1,6 +1,6 @@
 # v261: Daily Bible Reading with personal progress, and full language names
 
-Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v260. Approved by the owner for publishing on 2026-12-31, drawings included.
+Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v260. Approved by the owner, drawings included, and published on 2026-12-31 as `896f3d9c`.
 
 ## The reading plan is the approved one
 - `data/reading-plan.js` (52 weeks × 7 readings = 364) is unchanged and is the only copy of the assignments.

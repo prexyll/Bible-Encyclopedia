@@ -1,4 +1,4 @@
-# v261 Daily Bible Reading and full language names - approved for publishing (owner, 2026-12-31)
+# v261 Daily Bible Reading and full language names - approved and published (owner, 2026-12-31, `896f3d9c`)
 
 Branch `review/v261-daily-reading`, from v260. What it does and the rules: docs/v261/README.md. Figures: SPEED.md.
 - Daily Bible Reading comes first on the front page: today's chapters, a mark for each, progress, missed readings.
