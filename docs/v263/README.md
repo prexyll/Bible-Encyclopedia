@@ -61,6 +61,12 @@ The second Full Regression ran on the Search and Timeline work, before the twelv
 Full Regression 92 of 92, low-end 2 of 2, stress 2 of 2. The intermittent faults above did not appear in these runs;
 their causes marked "not found" are still open.
 
+### After the tribes map corrections (commit c0ae2382, 2026-12-31)
+Full Regression **91 of 92**, low-end 2 of 2, stress 2 of 2, startup within the limit (front page 298 KB, Teach 223,
+Print Studio 244, Timeline and Prophecy 288). The one failure: `timeline-books-browser` hung until the 15-minute limit,
+the fault already listed above; it then passed 3 of 3 runs alone. **Its cause is still not found.** The map's own test
+passed.
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.
