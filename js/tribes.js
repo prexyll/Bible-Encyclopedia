@@ -130,10 +130,10 @@ const Tribes = (() => {
     // Where the whole name of a water has no room (a narrow phone), its name without the part in brackets is written.
     // Only the small Sea of Chinnereth may be named from outside, with a line to it.
     TRIBES.seas.forEach(([[lon, lat], words], i) => {
-      const pointed = i === 2, tries = (w, h) => [...near(w, h), [-w / 2 - 14, 0], ...(i === 1 || i === 3 ? [-1, 1, -3, 3, -4, 4, -5, 5, 6, -6].flatMap(n => [[0, n * h], [w / 2 + 6, n * h], [-w / 2 - 6, n * h]]) : []), ...(pointed ? [2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7].flatMap(n => [[w / 2 + 14, n * h], [-w / 2 - 14, n * h]]) : [])];
-      // The whole name close by, then the short one close by, before either is set farther off.
+      const pointed = i === 2, tries = (w, h) => [...near(w, h), [-w / 2 - 14, 0], ...(pointed ? [] : [-1, 1, -3, 3, -4, 4, -5, 5, 6, -6, -8, 8, -10, -12, -14].flatMap(n => [[0, n * h], [w / 2 + 6, n * h], [-w / 2 - 6, n * h], [w / 4, n * h]])), ...(pointed ? [2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7].flatMap(n => [[w / 2 + 14, n * h], [-w / 2 - 14, n * h]]) : [])];
+      // The lake is small: its whole name close by, then its short one close by, before either is set farther off.
       const names = [T(words), T(words).split(' (')[0]];
-      [true, false].some(close => names.some(n => write(n, X(lon), Y(lat), small, 'fill="rgb(18,58,77)" font-style="italic"', tries, { point: pointed, close })));
+      (pointed ? [true, false] : [false]).some(close => names.some(n => write(n, X(lon), Y(lat), small, 'fill="rgb(18,58,77)" font-style="italic"', tries, { point: pointed, close })));
     });
     towns(() => true);
     for (const [[lon, lat], words] of TRIBES.nations) write(T(words), X(lon), Y(lat), small, 'fill="rgb(110,63,34)" font-weight="700" letter-spacing=".04em"', near);

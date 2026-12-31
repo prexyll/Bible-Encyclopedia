@@ -70,6 +70,7 @@ try {
     assert.equal(map.names.filter(n => /^MANAS/.test(n)).length, 2, at + ': Manasseh east and west');
     for (const word of [...WORDS[lang], 'Jordan', 'Jerusalem', 'Shiloh', 'Jericho']) assert.ok(map.names.some(n => n === word || n === word.split(' (')[0]), `${at}: ${word} is not named`);
     assert.ok(map.wide <= 0, at + ': the page is wider than the screen');
+    if (width >= 1366) assert.ok(map.names.some(n => /Medit/.test(n)), at + ': the Mediterranean is not named as such');
     await page.context().close();
   }
   for (const theme of ['classic', 'olive', 'navy', 'burgundy', 'white']) {
