@@ -166,7 +166,8 @@ try {
     }
     assert.deepEqual([woven[0].wings, woven[0].cut, woven[0].over], [4, true, 'path']); assert.equal(woven[0].art, woven[1].art, 'the same cherub on both veils');
     // Its face has natural proportions (it was too long, owner 2026-12-31): about 1.4 times as high as wide, two level eyes at half the height of the head.
-    const face = await page.evaluate(() => { const f = document.querySelector('#view svg [id$=cherub]'), b = f.querySelector('[data-part=face]').getBBox(), eyes = [...f.querySelectorAll('[data-part=eye]')].map(x => x.getBBox()); return {ratio: b.height / b.width, eyes: eyes.map(q => (q.y + q.height / 2 - b.y) / b.height), sides: eyes.map(q => (q.x + q.width / 2 - b.x) / b.width)}; });
+    const face = await page.evaluate(() => { const f = document.querySelector('#view svg [id$=cherub]'), b = f.querySelector('[data-part=face]').getBBox(), eyes = [...f.querySelectorAll('[data-part=eye]')].map(x => x.getBBox()); return {ratio: b.height / b.width, eyes: eyes.map(q => (q.y + q.height / 2 - b.y) / b.height), sides: eyes.map(q => (q.x + q.width / 2 - b.x) / b.width), hair: (h => (h.y + h.height - b.y) / b.height)(f.querySelector('[data-part=hair]').getBBox())}; });
+    assert.ok(face.hair < .5, 'short hair, not below the eyes: ' + face.hair);
     assert.ok(face.ratio > 1.25 && face.ratio < 1.5, 'the face is ' + face.ratio); assert.ok(face.eyes.length === 2 && face.eyes.every(y => y > .4 && y < .52) && Math.abs(face.sides[0] + face.sides[1] - 1) < .01, JSON.stringify(face));
     await context.close();
     const phone = await open({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}); await go(phone.page, '#/study/visuals/78', '#view svg.th-art [data-kind=beasts]');

@@ -55,7 +55,8 @@ are about, and are for the owner to read.
 - **One feathered wing** (`wingDefs`, `foldedWing` in `js/drawing-art.js`) is used by all of them, so each figure has one wing colour and every wing can be counted. A picture holds each wing shape once.
 - **78:** seraphim with six wings (two rise from behind the shoulders and fold down before the face, two fly, two fold in over the feet); Ezekiel's cherubim with four wings (two up, two down over the body),
   four faces, hands under the wings, calf-like feet, a wheel in a wheel with eyes; the four beasts of Revelation 4 with six wings and eyes each. On a phone the three pictures stand one under another.
-- **60 and 61, the veil:** blue, purple, scarlet and fine linen; the cherubims are woven into the cloth, under its weave and folds and behind the pillars. They have four wings after Ezekiel 1:11.
+- **60 and 61, the veil:** blue, purple, scarlet and fine linen; the cherubims are woven into the cloth, under its weave and folds and behind the pillars. They have four wings after Ezekiel 1:11
+  and the face of a man: short hair, strong brows, a square jaw, calm (owner, 2026-12-31).
   The page and the drawings say that this is the artist's: Exodus gives no number. The words are in `FOTDrawingArt.artist`; the database text did not change.
 - **58 and 62:** the small arks show the same cherubims as 61. Drawing 58 now also has the "Artist's picture" mark.
 - Drawing 10 (Eden) keeps its own cherubims: Genesis 3:24 does not describe them.
