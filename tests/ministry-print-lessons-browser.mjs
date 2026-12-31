@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {chromium, launchOptions, root, fileURL, serve} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, serve, chooseLanguage} from './browser-support.mjs';
 
 const read = f => fs.readFileSync(path.join(root, f), 'utf8'), course = JSON.parse(read('content-review/children-youth/course.json'));
 const AGES = ['LE', 'BA', 'RT'], LANGS = ['en', 'tl', 'ceb'], list = f => { const t = read(f); return JSON.parse(t.slice(t.indexOf(',', t.indexOf('FOTChildren.add(')) + 1, t.lastIndexOf(')'))); };
@@ -107,7 +107,7 @@ try {
   assert.equal(await left(), '', 'a browser that does not say when printing ended: the sheet of the lesson before is still in the page');
   await press(page, 'student'); await page.keyboard.press('Shift');
   assert.equal(await left(), '', 'the sheet stays in the page after the reader goes on');
-  await press(page, 'student'); await page.locator('[data-lang="tl"], #lang [value="tl"]').first().click();
+  await press(page, 'student'); await chooseLanguage(page, 'tl');
   await page.waitForFunction(() => document.querySelector('#view article')?.lang !== 'en' && document.querySelector('#view [data-tools]'));
   assert.equal(await left(), '', 'the sheet of the language before is still in the page');
   await page.close();

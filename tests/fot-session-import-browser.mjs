@@ -27,7 +27,7 @@ try {
     const live = () => page.locator('.fot-live-panel .fot-main').innerText();
     const fits = async what => assert.ok(await page.evaluate(() => { const b = document.querySelector('.fot-library-body'); return b.scrollWidth - b.clientWidth; }) <= 1, `${what} is too wide on ${name}`);
     const importHymns = async () => {
-      await page.getByRole('tab', {name: 'Cebuano / Bisaya'}).click();
+      await page.getByRole('tab', {name: 'Bisaya (Cebuano)'}).click();
       await page.getByLabel('Choose encrypted Cebuano hymnal').setInputFiles(pack);
       await page.getByLabel('Cebuano hymnal password').fill(password);
       await page.getByRole('button', {name: 'Unlock Cebuano'}).click();

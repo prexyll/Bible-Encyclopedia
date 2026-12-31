@@ -93,7 +93,7 @@ complexity and "AI slop"; stronger automated tests.
   was not measured.
 
 ## Where the work stands (owner, 2026-12-28)
-v260 is the current release (Print Studio, 78 Bible Drawings, presenting from a phone, lighter start and background updates), approved and published on 2026-12-31 as `40fd5a27` (PLAN.md; what remains: docs/children-youth-ministry/ROADMAP.md). Front-page and testing-system development are stopped. The next and final major
+v260 is the current release (Print Studio, 78 Bible Drawings, presenting from a phone, lighter start and background updates), approved and published on 2026-12-31 as `40fd5a27` (PLAN.md; what remains: docs/children-youth-ministry/ROADMAP.md). v261 (personal Daily Bible Reading, full language names; asked for by the owner) is on `review/v261-daily-reading` and waits for approval: docs/v261/README.md. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and
 `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work. No
 other feature or redesign is started.

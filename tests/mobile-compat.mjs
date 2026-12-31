@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,output,fileURL,frame,launchOptions,copyOf,APPROVED,fontReady} from './browser-support.mjs';
+import {chromium,root,output,fileURL,frame,launchOptions,copyOf,APPROVED,fontReady,chooseLanguage} from './browser-support.mjs';
 import {chartRecord,yearOfRecord} from './chart-record.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED),browser=await chromium.launch(launchOptions),results=[],errors=[];
 await fs.mkdir(output,{recursive:true});
@@ -41,7 +41,7 @@ try{
   await page.screenshot({path:path.join(output,'mobile-'+device+'-lesson.png')});
   await page.reload();await page.locator('.lvl').first().waitFor();
   for(const theme of ['olive','classic','navy','burgundy','white']){await page.locator('#theme-toggle').tap();await page.locator('[data-theme-choice="'+theme+'"]').tap();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);}
-  for(const lang of ['tl','ceb','en']){await page.locator('[data-lang="'+lang+'"]').tap();assert.equal(await page.locator('html').getAttribute('lang'),lang==='tl'?'fil':lang);assert.equal(await page.locator('#teach-enter').isHidden(),true);}
+  for(const lang of ['tl','ceb','en']){await chooseLanguage(page,lang);assert.equal(await page.locator('html').getAttribute('lang'),lang==='tl'?'fil':lang);assert.equal(await page.locator('#teach-enter').isHidden(),true);}
   assert.equal(await page.locator('#teaching-toolbar').count(),0);results.push({device,width,height,approvedLayout:'identical',normalTypography:true,normalBible:true,normalLessons:true,originalTimelineZoom:true,themes:5,languages:3,teachingHidden:true,teachingEntryBlocked:true});
   console.log('PASS mobile compatibility '+device);await context.close();
  }

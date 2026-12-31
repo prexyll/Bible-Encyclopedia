@@ -1,3 +1,11 @@
+# v261 Daily Bible Reading and full language names - waiting for the owner's approval
+
+Branch `review/v261-daily-reading`, from v260. Not merged, not published. What it does and the rules: docs/v261/README.md. Figures: SPEED.md.
+- Daily Bible Reading comes first on the front page: today's chapters, a mark for each, progress, missed readings.
+- The Bible reader has Mark as Read / Unread, Next Scheduled Reading and Return to Reading Plan for a chapter opened from the plan.
+- Day, month, year, missed readings and settings (own starting date, January 1 calendar, backup, restore, restart).
+- English | Tagalog | Bisaya (Cebuano) in the language selector.
+
 # v260 Print Studio and performance - approved and published (owner, 2026-12-31, `40fd5a27`)
 
 Branch `review/v260-print-studio`, from v259. The owner approved the plan, the drawing standard and the corrections (subject to a final
@@ -1158,9 +1166,8 @@ Requirements:
 - Include complete Scripture and chapter headings.
 - Full-screen reading support.
 
-No personal start date.
-No personal reading progress.
-No completion checkboxes.
+(Superseded by the owner on 2026-12-31, v261: personal starting dates and progress, docs/v261/README.md.)
+~~No personal start date. No personal reading progress. No completion checkboxes.~~
 No login or accounts.
 
 The annual calendar boundary rule is January 1. Annual reset confirmed by owner on 2026-12-20: January 1 every year, regardless of weekday. Define and test the treatment of day 365 and leap day without shifting the original Sunday–Saturday reading categories. Original 52-week PDF has been located in the owner's Library. Owner confirmed permission to reproduce its schedule publicly on 2026-12-20. The source credits Michael Coley (1995–2009) and says Used With Permission; retain visible attribution and source URL. Preserve the exact 52-by-7 reading assignments.

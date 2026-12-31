@@ -304,6 +304,7 @@ function viewHome(el) {
       <div class="hwords"><p class="hmotto">Biblical Truth — Rightly Divided</p><h1>Foundation of Truth</h1>
         <p class="hverse">${verse([19, 119, 105])}</p><p class="href">${where([19, 119, 105])} · ${ED() === 'KJV' ? 'King James Version' : ED_SHORT[ED()]}</p>
         <div class="hbtns">${stop ? `<button type="button" class="hbtn main" data-continue><span>${w.cont}</span><small>${esc(stop.label)}</small></button>` : ''}<a class="hbtn ${stop ? '' : 'main'}" href="#/bible">${w.read1}</a><a class="hbtn" href="#/time">${w.walk}</a></div></div></section>
+    <section class="rp" id="home-reading"></section>
     <section><h2>${w.start}</h2><div class="hgrid hbegin">${HOME_BEGIN.map(c => card(c, 'big')).join('')}</div></section>
     <section class="htime"><div class="htimehead"><div><h2>${w.timeline[0]}</h2><p>${w.timeline[1]}</p></div><a class="hbtn main" href="#/time">${w.timeline[2]} →</a></div>
       <div class="hline" aria-hidden="true"><i style="width:${place(crossYear())}%"></i>${mark('up first', 0, w.marks[0], '4004 BC*')}${mark('down', place(-2348), w.marks[1], '2348 BC*')}${mark('up', place(-1446), w.marks[2], '1446 BC*')}${mark('down cross', place(crossYear()), w.marks[3], fy(crossYear()) + '*')}${mark('up last', 100, w.marks[4], w.marks[5])}</div>
@@ -312,6 +313,7 @@ function viewHome(el) {
     ${HOME_GROUPS.map(([key, icon, ref, cards, chips]) => `<section id="h-${key}" class="hgroup"><div class="hhead"><div><h2>${homeIcon(icon)}<span>${w[key][0]}</span></h2><p>${w[key][1]}</p></div><p class="hquote">${verse(ref)}<small>${where(ref)}</small></p></div>
       <div class="hgrid hlist">${cards.map(c => card(c)).join('')}</div><p class="halso"><span>${w.also}</span>${chips.map(small).join('')}</p></section>`).join('')}
     <footer class="hfoot"><b>Foundation of Truth · Biblical Truth — Rightly Divided</b><span>${w.foot[0]}</span><span>${w.foot[1]}</span><span>${w.foot[2]} <b>Prexyll Palma</b></span></footer></div>`;
+  ReadingPlan.home($('#home-reading'));
   el.onclick = e => {
     const go = e.target.closest('[data-go]');
     if (go) return $('#' + go.dataset.go).scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, root, output, fileURL, launchOptions } from './browser-support.mjs';
+import { chromium, root, output, fileURL, launchOptions, chooseLanguage } from './browser-support.mjs';
 
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch(launchOptions), ok = text => console.log('PASS', text);
@@ -113,7 +113,7 @@ async function untranslated() {
   for (const [lang, note] of [['ceb', /Sa Iningles lang kini/], ['tl', /Sa Ingles lang ito/]]) {
     const { page, context } = await open('#/study/lesson/12');
     await page.evaluate(() => { window.asked = 0; globalThis.Translator = { availability: async () => { window.asked++; return 'available'; }, create: async () => ({ translate: async () => 'MACHINE' }) }; });
-    await page.locator(`[data-lang=${lang}]`).tap(); await start(page);
+    await chooseLanguage(page, lang); await start(page);
     assert.match(await page.locator('.ph-hint').textContent(), note); assert.match(await count(page), /^1 \/ \d+ · English$/);
     const s = await page.evaluate(() => ({ asked: window.asked, words: JSON.stringify(FOTShow.live.deck), scripture: FOTShow.live.deck.find(x => x.kind === 'scripture' || x.kind === 'bible')?.lang }));
     assert.equal(s.asked, 0); assert.ok(!s.words.includes('MACHINE')); assert.match(s.words, /Trust God's promise/);

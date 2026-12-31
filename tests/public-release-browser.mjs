@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {chromium, launchOptions, root} from './browser-support.mjs';
+import {chromium, launchOptions, root, chooseLanguage} from './browser-support.mjs';
 import {PAGES, slowServer} from './slow-network-support.mjs';
 import {leave} from './ministry-play.mjs';
 
@@ -69,7 +69,7 @@ try {
     }
     // Every activity that is offered has something to play, also with little content.
     for (const [lang, hash] of [['en', 'LE/games'], ['en', 'BA/games'], ['tl', 'LE/games'], ['ceb', 'LE/games']]) {
-      await page.locator(`#langs [data-lang="${lang}"]`).click();
+      await chooseLanguage(page, lang);
       await go('teach');
       await go('teach/children/' + hash);
       const box = page.locator('#game-stage');

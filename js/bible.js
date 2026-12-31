@@ -14,6 +14,7 @@ function viewBible(el, [b, c, v]) {
     <h1 translate="no">${esc(bookName(b, shown))} ${c}</h1>${chosen}<div id="cnotes"></div><p><a href="#/survey/${b}">${ceb('About this book')}</a> · <a href="#/gospel">Gospel Chronology (Matthew–John and Acts)</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
     <div id="text" translate="no" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
+  if (typeof ReadingPlan !== 'undefined') ReadingPlan.reader(el, b, c);
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
   $('#all66').onclick = e => { const g = $('#grid66'); g.hidden = !g.hidden; e.target.setAttribute('aria-expanded', !g.hidden); };
   $('#plus').onclick = () => { store.set('be-plus', true); store.set('be-compare', false); viewBible(el, [b, c, v]); };

@@ -1,7 +1,7 @@
 // What every part of the Print Studio shares: church details, the logo, the controls and the way sheets go to the printer.
 // js/print-layout.js has the geometry, js/print-qr.js the codes, css/print-studio.css the five designs.
 const PrintBase = (() => {
-  const LANG_NAMES = { en: 'English — King James Version', tl: 'Tagalog — Ang Dating Biblia', ceb: 'Cebuano / Bisaya — Bugna' };
+  const LANG_NAMES = { en: 'English — King James Version', tl: 'Tagalog — Ang Dating Biblia', ceb: 'Bisaya (Cebuano) — Bugna' };
   const DESIGNS = [['olive', 'Olive and Parchment'], ['illustrated', 'Illustrated Gospel'], ['storybook', 'Biblical Storybook'], ['modern', 'Modern Minimalist'], ['ink', 'Black-and-white Ink Saving']];
   const CHURCH_FIELDS = [['name', 'Church name'], ['pastor', 'Pastor’s name'], ['address', 'Address'], ['contact', 'Contact number'], ['website', 'Website'], ['qr', 'QR code (web address or short message)'], ['services', 'Service schedule'], ['invite', 'Personal invitation']];
   const CHURCH = 'fot-print-church', LOGO = /^data:image\/png;base64,/;

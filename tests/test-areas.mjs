@@ -75,9 +75,9 @@ export const AREAS = {
   },
   calendar: {
     about: 'Calendar and reading plan',
-    files: [/^js\/(calendar|calendar-tools|calendar-lessons|reading-calendar|reading-calendar-view|bc-ad-lessons)\.js$/, /^css\/reading-calendar\.css$/,
+    files: [/^js\/(calendar|calendar-tools|calendar-lessons|reading-calendar|reading-calendar-view|reading-progress|reading-schedule|bc-ad-lessons)\.js$/, /^css\/reading-calendar\.css$/,
       /^data\/(calendar-lessons|bc-ad-lessons|reading-plan)\.js$/],
-    tests: ['calendar-tools-browser', 'reading-calendar-browser'],
+    tests: ['calendar-tools-browser', 'reading-calendar-browser', 'reading-progress-browser'],
   },
   testing: {
     about: 'The test system itself',

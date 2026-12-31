@@ -22,7 +22,7 @@ try{
  const button=name=>page.getByRole('button',{name,exact:true});
  const status=text=>page.locator('.fot-hymn-status',{hasText:text}).waitFor();
  const password=page.getByLabel('Cebuano hymnal password',{exact:true});
- await tab('Cebuano / Bisaya');
+ await tab('Bisaya (Cebuano)');
  assert.equal(requested,0,'encrypted package must not load before unlock');
  await password.fill('correct horse battery staple');
  await button('Unlock Cebuano').click();
@@ -32,7 +32,7 @@ try{
  assert.equal(await listed(),english+254);
  await button('Lock / Clear Imported Hymns').click();
  assert.equal(await listed(),english);
- await tab('Cebuano / Bisaya');
+ await tab('Bisaya (Cebuano)');
  await password.fill('incorrect password value');
  await button('Unlock Cebuano').click();
  await status('Unlock failed:');

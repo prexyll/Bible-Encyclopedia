@@ -1,7 +1,7 @@
 // Old computers and cheap phones: every page on a processor 4× and 6× slower, and the whole app in little memory.
 // Run:  node tests/run.mjs lowend
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, chooseLanguage} from './browser-support.mjs';
 import {PAGES} from './slow-network-support.mjs';
 
 const app = fileURL(root), LIMIT = 30000; // a page that takes longer than this is frozen or blank to the person waiting
@@ -41,7 +41,7 @@ async function tour(name, {cpu, args = [], searches = ['love']}) {
       await page.locator('#game-stage [data-act=exit]').click({timeout: LIMIT}); await page.locator('#game-stage .gs-over [data-act=leave]').click({timeout: LIMIT});
     }
     for (const [lang, word] of searches.map((w, i) => [['en', 'tl', 'ceb'][i], w])) {
-      await page.locator(`#langs [data-lang="${lang}"]`).click();
+      await chooseLanguage(page, lang);
       await page.evaluate(w => { location.hash = '#/search/' + w; }, word);
       await page.waitForFunction(w => document.querySelector('#view h1')?.textContent.endsWith(w) && /verse/.test(document.querySelector('#prog')?.textContent || ''), word, {timeout: LIMIT * 2});
     }

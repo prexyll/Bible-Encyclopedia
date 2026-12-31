@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,output,fileURL,serve,launchOptions} from './browser-support.mjs';
+import {chromium,root,output,fileURL,serve,launchOptions, chooseLanguage} from './browser-support.mjs';
 
 const browser=await chromium.launch(launchOptions),errors=[],done={push:x=>console.log('PASS '+x+' ['+Math.round(process.uptime())+'s]')};
 await fs.mkdir(output,{recursive:true});
@@ -155,7 +155,7 @@ try{
  await fresh.goto(local+'#/study/gospel');await fresh.locator('.gospel-period').first().waitFor();
  assert.equal(await fresh.locator('.gospel-event').count(),320);
  for(const lang of ['TL','CEB','EN']){
-  await fresh.locator('#langs [data-lang="'+lang.toLowerCase()+'"]').click();
+  await chooseLanguage(fresh,lang.toLowerCase());
   await fresh.locator('.gospel-period').first().waitFor();
   assert.equal(await fresh.locator('.gospel-event').count(),320,lang);
   await fresh.locator('[data-gospel-event="0"]').click();

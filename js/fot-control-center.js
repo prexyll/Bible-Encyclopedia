@@ -86,7 +86,7 @@ function viewFOTControlCenter(target) {
 
   loadStyle('fot-stage'); loadStyle('fot-control'); loadStyle('fot-hymnal');
   const page = el('div', 'fot-cc');
-  const lang = choose('Content language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Cebuano / Bisaya']], FOTControlMemory.lang || (typeof LANG === 'string' ? LANG : 'en'));
+  const lang = choose('Content language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Bisaya (Cebuano)']], FOTControlMemory.lang || (typeof LANG === 'string' ? LANG : 'en'));
   const notice = el('p', 'fot-note'); notice.setAttribute('role', 'status');
   const say = text => { notice.textContent = text || ''; notice.title = notice.textContent; };
   const bar = el('header', 'fot-cc-bar');
@@ -592,7 +592,7 @@ function viewFOTControlCenter(target) {
     const memory = (data?.slides ? null : data) || FOTControlMemory.text || {};
     const title = field('input', 'Title (optional)', { value: memory.title || '', maxLength: 200 });
     const text = field('textarea', 'Type or paste the text to present', { value: memory.body || '' });
-    const from = choose('Written in', [['en', 'Written in English'], ['tl', 'Written in Tagalog'], ['ceb', 'Written in Cebuano']], memory.from || 'en');
+    const from = choose('Written in', [['en', 'Written in English'], ['tl', 'Written in Tagalog'], ['ceb', 'Written in Bisaya (Cebuano)']], memory.from || 'en');
     const remember = () => { FOTControlMemory.text = { title: title.value, body: text.value, from: from.value }; };
     title.oninput = text.oninput = from.onchange = remember;
     const apply = () => { remember(); show({ type: 'text', ...FOTControlMemory.text }, title.value.trim() || text.value.trim().split('\n')[0].slice(0, 80)); };
@@ -661,7 +661,7 @@ function viewFOTControlCenter(target) {
     search.oninput = filter;
     const filters = el('div', 'fot-row fot-hymn-filters'); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Hymn collection');
     const press = () => [...filters.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === hymnState.filter)));
-    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Cebuano / Bisaya']]) {
+    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)']]) {
       const b = button(label, () => { hymnState.filter = key; renderTab(); }); b.dataset.filter = key; filters.append(b);
     }
     press();
@@ -677,7 +677,7 @@ function viewFOTControlCenter(target) {
     }
 
     // Manual entry (session only; kept from the earlier editor).
-    const manual = el('details', 'fot-manual'), title = field('input', 'Content title'), hymnLang = choose('Hymn language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Cebuano']], hymnState.filter === 'all' ? lang.value : hymnState.filter);
+    const manual = el('details', 'fot-manual'), title = field('input', 'Content title'), hymnLang = choose('Hymn language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Bisaya (Cebuano)']], hymnState.filter === 'all' ? lang.value : hymnState.filter);
     const text = field('textarea', 'Manual content text', { rows: 3 });
     manual.append(el('summary', '', 'Create a hymn manually'), row(title, hymnLang), text);
     const editor = FOTHymnEditor.mount(manual, { title, language: hymnLang, body: text });

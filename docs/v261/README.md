@@ -1,0 +1,45 @@
+# v261: Daily Bible Reading with personal progress, and full language names
+
+Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v260. **Not merged or published: the owner approves first.**
+
+## The reading plan is the approved one
+- `data/reading-plan.js` (52 weeks × 7 readings = 364) is unchanged and is the only copy of the assignments.
+- **Which day is which reading.** Every weekday keeps its kind (Sunday Epistles, Monday Law, Tuesday History, Wednesday Psalms, Thursday Poetry,
+  Friday Prophecy, Saturday Gospels), as in the original plan. Day 1 is the chosen date. If that is a Wednesday, Day 1 is the first *Psalms*
+  reading, and each weekday then goes from week 1 to week 52. All 364 readings are given once, and the plan ends 363 days after Day 1, also over New Year and
+  29 February.
+- **January 1 calendar**: the same reading on every date as before v261 (checked for each day of five years). It begins again every January 1.
+  The days after the 364th repeat week 52, and are not counted twice.
+
+## The files
+| File | What it does | When it loads |
+|---|---|---|
+| `js/reading-calendar.js` | dates and assignments (moved here from the page's file, one copy) | with the front page |
+| `js/reading-progress.js` | the reader's plan, marks, counting, backup; the front-page card; the buttons in the Bible reader | with the front page; in the reader only for a chapter opened from the plan |
+| `js/reading-calendar-view.js` | `#/reading` and `#/reading/2027-03-10`: one day and its week | when opened |
+| `js/reading-schedule.js` | month, year, missed readings, settings | when opened |
+
+The first three files are fetched side by side and may arrive in any order: they may use each other only later, never while they load.
+(A fault of exactly this kind was found and has a test.)
+
+## What is saved, and where
+`localStorage['fot-reading']`, on this device only: `{v, mode: 'year'|'own', year, start, from, done: {place: [chapters]}, past: {year: …}}`.
+- A mark belongs to the *reading* (its place in the plan), not to the date. So another starting date keeps everything that was read.
+- `from` is the day from which missed days are counted. A reader who has not started has no missed readings. Who joins the January 1 calendar
+  in July is not half a year behind, unless they choose to count since January 1.
+- At New Year the January 1 calendar begins empty and the old year is kept in `past`. A personal plan simply goes on.
+- Opening a chapter never marks it. `sessionStorage['fot-reading-at']` only remembers from which day of the plan the reader came.
+- Only *Restart Reading Plan* clears marks, and it asks first. A backup file is checked and compared before it replaces anything.
+
+## Language names
+**English | Tagalog | Bisaya (Cebuano)** in the header, and in every place where a language is chosen. The codes inside (`en`, `tl`, `ceb`) are the same. Up
+to 1240 px wide, and on a phone held sideways, a list with the same full names takes the place of the three buttons. The names of the *Bibles* (KJV,
+Tagalog, Cebuano) are unchanged.
+
+## Tests
+`tests/reading-progress.test.mjs` (counting, missed days, leap day, New Year, starting dates, restart, backup), `tests/reading-progress-browser.mjs` (as a reader uses it; 3
+languages, 5 themes with readable colours, phone and computer), `tests/update-browser.mjs` (progress is kept by an update).
+`tests/approved-v261.json` holds each changed piece of the approved v260 files.
+
+## For the owner
+- The Tagalog and Bisaya words of the reading plan are drafts for a native reader (`js/reading-progress.js`, `js/reading-calendar-view.js`, `js/reading-schedule.js`).

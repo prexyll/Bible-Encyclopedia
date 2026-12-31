@@ -256,7 +256,7 @@ try {
   await page.eval(`location.href='http://127.0.0.1:${server.address().port}/index.html#/hymnal'; 1`);
   await browser.sleep(1500); await page.eval(HELPERS); await run(`await until(() => q('.fot-hymnal'))`);
   const unlock = field => run(`set(q('[aria-label="Cebuano hymnal password"]'),${JSON.stringify(field)}); btn('Unlock Cebuano').click()`);
-  await run(`btn('Cebuano / Bisaya').click()`);
+  await run(`btn('Bisaya (Cebuano)').click()`);
   assert.equal(requests, 0, 'the package is not fetched before unlock');
   await unlock('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-status').includes('Unlock failed'))`);
   await unlock(pass); await run(`await until(() => btn('Lock / Clear Imported Hymns'))`);

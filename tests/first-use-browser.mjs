@@ -1,7 +1,7 @@
 // First use (owner, v241 and v242): the front page, the starting Timeline rows, the legend and a true Reset.
 // Run:  node tests/first-use-browser.mjs
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL, serve} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, serve, chooseLanguage} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const FIRST = ['ev', 'bk', 'people', 'kings', 'arcs', 'bible', 'jewish', 'church'];
@@ -23,7 +23,7 @@ try {
     await page.locator('.home h1').waitFor();
     // Changing the language draws the front page again, not another page. (Its other checks are in home-browser.)
     for (const [lang, title] of [['tl', 'Saan mo gustong magsimula?'], ['ceb', 'Asa nimo gustong magsugod?'], ['en', 'Where would you like to begin?']]) {
-      await page.locator(`#langs [data-lang="${lang}"], #langs button:text-is("${lang.toUpperCase()}")`).first().click();
+      await chooseLanguage(page, lang);
       await page.locator('.home h2', {hasText: title}).waitFor();
     }
     await page.locator('.hhero .hbtn[href="#/time"]').click();

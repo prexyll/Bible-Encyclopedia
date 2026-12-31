@@ -48,7 +48,7 @@ try {
 
     await page.goto(server.url + 'index.html#/hymnal'); await page.locator('.fot-hymnal').waitFor();
     // Three filters; All is the default and shows English while Cebuano is locked.
-    assert.deepEqual(await page.locator('.fot-hymn-tabs button').allTextContents(), ['All Hymns', 'English', 'Cebuano / Bisaya']);
+    assert.deepEqual(await page.locator('.fot-hymn-tabs button').allTextContents(), ['All Hymns', 'English', 'Bisaya (Cebuano)']);
     assert.equal(await page.locator('.fot-hymn-tabs [aria-selected=true]').textContent(), 'All Hymns');
     assert.equal(await count(), '292 hymns');
     await tools();
@@ -61,7 +61,7 @@ try {
     assert.equal(english.ready.length, 292, JSON.stringify(english.errors.slice(0, 3).map(e => [e.item.row, e.messages])));
     await closeTools(); assert.equal(await page.locator('.fot-sheet-dialog').isVisible(), false);
 
-    await page.getByRole('tab', {name: 'Cebuano / Bisaya'}).click();
+    await page.getByRole('tab', {name: 'Bisaya (Cebuano)'}).click();
     await page.getByLabel('Choose encrypted Cebuano hymnal').setInputFiles(pack);
     await page.getByLabel('Cebuano hymnal password').fill(password);
     await button('Unlock Cebuano').click(); await page.locator('.fot-hymn-row').first().waitFor();
@@ -84,10 +84,10 @@ try {
     const found = async (q, tab) => { await page.getByRole('tab', {name: tab}).click(); await search.fill(q); return count(); };
     assert.equal(await found('zebra', 'All Hymns'), '2 hymns');
     assert.equal(await found('zebra', 'English'), '1 hymn');
-    assert.equal(await found('zebra', 'Cebuano / Bisaya'), '1 hymn');
+    assert.equal(await found('zebra', 'Bisaya (Cebuano)'), '1 hymn');
     assert.equal(await found('5', 'All Hymns'), '2 hymns');
     assert.equal(await found('E5', 'All Hymns'), '1 hymn');
-    for (const tab of ['All Hymns', 'English', 'Cebuano / Bisaya']) await found('', tab);
+    for (const tab of ['All Hymns', 'English', 'Bisaya (Cebuano)']) await found('', tab);
     assert.equal(await count(), '256 hymns', 'switching filters keeps the collection');
 
     // The reader keeps every line, and the repeated chorus, in order.
@@ -104,7 +104,7 @@ try {
     assert.equal(await filters.locator('[aria-pressed=true]').textContent(), 'All Hymns');
     await find.fill('zebra'); assert.deepEqual(await results(), ['E901 · Zebra English Song', '901 · Zebra Cebuano']);
     await filter('English'); await find.fill('zebra'); assert.deepEqual(await results(), ['E901 · Zebra English Song']);
-    await filter('Cebuano / Bisaya'); await find.fill('cebuano-added'); assert.deepEqual(await results(), ['901 · Zebra Cebuano']);
+    await filter('Bisaya (Cebuano)'); await find.fill('cebuano-added'); assert.deepEqual(await results(), ['901 · Zebra Cebuano']);
     await filter('All Hymns'); await find.fill('PRIVATE-MARKER 7'); assert.match((await results())[0], /^7 · Sulayan 7$/);
     for (const [title, marker] of [['901 · Zebra Cebuano', 'CEBUANO-ADDED'], ['E901 · Zebra English Song', 'ENGLISH-MARKER']]) {
       await find.fill(title.slice(title.indexOf('·') + 2));

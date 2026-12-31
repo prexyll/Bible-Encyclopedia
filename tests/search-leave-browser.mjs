@@ -1,7 +1,7 @@
 // Leaving a search while its books are still loading (issue #15), and searching again before an older search ends.
 // Run:  node tests/search-leave-browser.mjs      (from file://; books are held back so the timing is chosen, not luck)
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, chooseLanguage} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
 const open = async () => {
@@ -78,7 +78,7 @@ try {
     ['Old Testament, then a lesson list', 'ot', page => page.evaluate(() => { location.hash = '#/study/lesson'; })],
     ['New Testament, then the Back button', 'nt', page => page.locator('#back').click()],
     ['New Testament, then an empty search', 'nt', page => page.evaluate(() => { location.hash = '#/search/'; })],
-    ['New Testament, another language, then away', 'nt', async page => { await page.locator('#langs [data-lang="tl"]').click(); await page.evaluate(() => { location.hash = '#/about'; }); }],
+    ['New Testament, another language, then away', 'nt', async page => { await chooseLanguage(page, 'tl'); await page.evaluate(() => { location.hash = '#/about'; }); }],
   ]) {
     const {context, page} = await open();
     await page.goto(app + '#/study');
@@ -100,7 +100,7 @@ try {
   {
     const {context, page} = await open();
     await page.goto(app + '#/study');
-    await page.locator('#langs [data-lang="tl"]').click();
+    await chooseLanguage(page, 'tl');
     await search(page, 'shepherd');
     await found(page);
     assert.match(await page.locator('#prog').innerText(), /King James Bible/);

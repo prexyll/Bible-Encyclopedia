@@ -4,7 +4,7 @@
 // What the questions say: tests/ministry-content-browser.mjs.
 // Run:  node tests/ministry-design-browser.mjs [words of a part]
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, chooseLanguage} from './browser-support.mjs';
 import {HOME, SIZES, THEMES, cards, look, open, scores, seeded, turn} from './ministry-play.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
@@ -17,7 +17,7 @@ const page = async ({size = [1280, 720], theme = 'classic', lang = 'EN', ...rest
   await p.addInitScript(seeded, SEED);
   await p.addInitScript(t => { if (location.protocol !== 'about:' && !localStorage.getItem('be-theme')) localStorage.setItem('be-theme', t); }, theme);
   p.at = async hash => { await p.goto('about:blank'); await p.goto(app + hash); await p.waitForSelector('.mh h1'); await p.evaluate(() => document.fonts.ready); };
-  await p.goto(app); if (lang !== 'EN') await p.locator('#langs button', {hasText: lang}).click();
+  await p.goto(app); if (lang !== 'EN') await chooseLanguage(p, lang.toLowerCase());
   return p;
 };
 const ok = async (p, where, game) => assert.deepEqual(await p.evaluate(look, game), [], where);

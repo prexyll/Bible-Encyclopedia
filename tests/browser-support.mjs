@@ -56,3 +56,10 @@ export async function serve(dir){
 }
 
 export const launchOptions=process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{};
+// The language, as a reader chooses it: three buttons where there is room, one list on small screens (v261). A list that is
+// there but hidden, or a button that is hidden, is never pressed: the choice that can be seen is used.
+export async function chooseLanguage(page, lang) {
+  const list = page.locator('#lang-list');
+  if (await list.count() && await list.isVisible()) await list.selectOption(lang);
+  else await page.locator(`#langs [data-lang="${lang}"], #langs button:text-is("${lang.toUpperCase()}")`).first().click();
+}

@@ -20,7 +20,11 @@ function track() {
 function renamed() { if (VISITED.length) { VISITED[VISITED.length - 1] = currentPage = location.hash; remember('map', '', $('#view')); } showButton(); }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
 const PRINT_PARTS = { handouts: ['printHandouts'], booklets: ['printBooklets'], cards: ['printCards'], charts: ['printCharts'], custom: ['printCustom'] };
-const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: p => p[1] ? ['printHome', ...PRINT_PARTS[p[1]] || ['printStudio']] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
+// Today's readings on the front page, and their buttons in the Bible reader when a chapter was opened from the plan. Three small files
+// that only call each other later, so they load side by side (js/reading-progress.js).
+const PLAN = ['planData', 'planDates', 'planProgress'];
+const fromPlan = () => { try { return Boolean(sessionStorage.getItem('fot-reading-at')); } catch { return false; } };
+const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home', ...PLAN], bible: () => fromPlan() ? PLAN : [], print: p => p[1] ? ['printHome', ...PRINT_PARTS[p[1]] || ['printStudio']] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
 // Pages that open with only the parts named here. Every other page also waits for all of PARTS (js/core.js).
 const LIGHT = { home: () => [], print: () => [], teach: () => [], more: () => [], hymnal: () => ['slideshow'], time: () => ['timeline'], story: () => ['timeline'], dispensations: () => ['timeline'], end: () => ['timeline'], trail: () => ['timeline'], prophecy: p => p[1] ? ['timeline', 'lessons'] : ['timeline'], bible: () => ['reader'], links: () => ['reader', 'lessons'] };
 const needsOf = (name, p) => [...(Object.hasOwn(LIGHT, name) ? LIGHT[name](p) : PARTS), ...(Object.hasOwn(NEEDS, name) ? NEEDS[name](p) : [])];
@@ -131,7 +135,7 @@ function noteSwitch() {
 }
 function watchForUpdates() {
   const sw = navigator.serviceWorker;
-  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v260';
+  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v261';
   // Typed words that are not saved yet; a new page starts clean.
   addEventListener('input', () => { typed = true; }, { capture: true });
   addEventListener('hashchange', () => { typed = false; });
@@ -220,11 +224,13 @@ function route() {
   document.title = name === 'home' ? 'Foundation of Truth' : `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
 const HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>';
+// The same three names everywhere the app's language is chosen (js/teaching.js too).
+const LANG_NAMES = [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Bisaya (Cebuano)']];
 function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;
   $('#nav').innerHTML = NAV.map(n => `<a href="#/${n}" data-to="${n}">${n === 'home' ? HOUSE : ''}${t(n)}</a>`).join('');
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
-  $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
+  $('#langs').innerHTML = LANG_NAMES.map(([k, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" lang="en" translate="no">${n}</button>`).join('') + `<select id="lang-list" aria-label="Language" translate="no">${LANG_NAMES.map(([k, n]) => `<option value="${k}" lang="en"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
 }
 // On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.
 const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel-9|five-things|(bible-notes|discipleship)\/.)))/;
@@ -248,7 +254,9 @@ if (touchOnly) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   });
 }
-$('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; setLang(l); chrome(); route(); };
+const speak = l => { if (!l) return; setLang(l); chrome(); route(); };
+$('#langs').onclick = e => speak(e.target.dataset.lang);
+$('#langs').onchange = e => { speak(e.target.value); $('#lang-list').focus({ preventScroll: true }); };
 $('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const r = parseRef(q); $('#q').blur(); location.hash = r ? refUrl(r) : '#/search/' + encodeURIComponent(q); };
 $('#pclose').onclick = closePanel;
 $('#pback').onclick = panelBack;

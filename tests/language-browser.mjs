@@ -2,7 +2,7 @@
 // it, English stays English, and changing the language back and forth leaves nothing behind.
 // Run:  node tests/language-browser.mjs
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, chooseLanguage} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const EXPECT = {
@@ -19,7 +19,7 @@ try {
   const page = await context.newPage();
   await page.goto(app + '#/time');
   const bar = () => page.locator('.tools').evaluate(t => ['.btn.main', '#mapb', '[data-scale="era"]', '[data-scale="true"]', '[data-cross="33"]', '#layb', '#keyb', '#zr'].map(s => t.querySelector(s).textContent));
-  const speak = lang => page.locator(`#langs [data-lang="${lang}"]`).click();
+  const speak = lang => chooseLanguage(page, lang);
   const go = hash => page.evaluate(h => { location.hash = h; }, hash);
   const has = (selector, text) => page.locator(selector, {hasText: text}).first().waitFor({state: 'attached', timeout: 5000});
   await page.locator('#chart .chap').first().waitFor({state: 'attached'});

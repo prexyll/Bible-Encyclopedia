@@ -27,7 +27,7 @@ try{
     await page.getByLabel('Cebuano hymnal password',{exact:true}).fill(password);
     await button('Unlock Cebuano').click();
   };
-  await tab('Cebuano / Bisaya');
+  await tab('Bisaya (Cebuano)');
   await unlock('incorrect password value');
   await status('Unlock failed:');
   assert.equal(await page.locator('.fot-hymn-row').count(),0,'nothing private is listed after a wrong password');
@@ -48,7 +48,7 @@ try{
   assert.equal(await page.evaluate(()=>FOTHymnVault.unlocked),true);
   await page.getByRole('link',{name:/open Presentation → Content Library → Hymnal/}).click();
   await tab('Hymnal');
-  await button('Cebuano / Bisaya').click();
+  await button('Bisaya (Cebuano)').click();
   await page.locator('.fot-result',{hasText:'1 · Local test hymn'}).first().click();
   const body=page.locator('.fot-preview .fot-main .fot-body'),next=page.locator('[title="Next preview slide"]'),slides=[];
   await page.locator('.fot-preview .fot-heading',{hasText:'Local test hymn'}).waitFor();
@@ -59,7 +59,7 @@ try{
 
   // Nothing private is stored: a reload starts locked.
   await page.evaluate(()=>location.hash='#/hymnal');
-  await tab('Cebuano / Bisaya');
+  await tab('Bisaya (Cebuano)');
   await unlock('correct horse battery staple');
   await status('254 Cebuano hymns unlocked.');
   await page.context().setOffline(false);

@@ -3,7 +3,7 @@
 // Run:  node tests/home-browser.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {chromium, launchOptions, root, output, fileURL, serve} from './browser-support.mjs';
+import {chromium, launchOptions, root, output, fileURL, serve, chooseLanguage} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions);
 const open = async ({saved, viewport = {width: 1366, height: 800}, touch = false} = {}) => {
@@ -143,7 +143,7 @@ try {
     await page.locator('#nav a[href="#/home"]').click();
     await front(page);
     assert.match(await page.locator('[data-continue] small').textContent(), /\S{3}/);
-    await page.locator('#langs [data-lang="tl"], #langs button:text-is("TL")').first().click();
+    await chooseLanguage(page, 'tl');
     await page.locator('.home', {hasText: 'Magpatuloy kung saan ka huminto'}).waitFor();
     await page.locator('[data-continue]').click();
     await page.waitForFunction(() => location.hash === '#/study/lesson/jesus');
@@ -186,7 +186,7 @@ try {
     await page.goto(app);
     await front(page);
     for (const lang of ['en', 'tl', 'ceb']) {
-      await page.locator(`#langs [data-lang="${lang}"], #langs button:text-is("${lang.toUpperCase()}")`).first().click();
+      await chooseLanguage(page, lang);
       await page.waitForFunction(l => LANG === l && document.querySelector('.hbtns'), lang);
       for (const theme of ['classic', 'olive', 'navy', 'burgundy', 'white']) {
         await page.evaluate(t => { localStorage.setItem('be-theme', t); }, theme);

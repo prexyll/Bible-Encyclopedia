@@ -51,13 +51,13 @@ function viewFOTHymnal(target) {
     for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
     lockBar.replaceChildren();
     if (tab === 'ceb' && !vault.unlocked) unlockPanel();
-    else if (tab === 'all' && !vault.records().length) lockBar.append(el('p', '', 'Only English is listed. Choose Cebuano / Bisaya to unlock the Cebuano hymns.'));
+    else if (tab === 'all' && !vault.records().length) lockBar.append(el('p', '', 'Only English is listed. Choose Bisaya (Cebuano) to unlock the Cebuano hymns.'));
     if (vault.holding) lockBar.append(button('Lock / Clear Imported Hymns', () => vault.lock('user'), 'btn'));
     lockBar.hidden = !lockBar.childNodes.length;
     if (tab !== 'ceb' || vault.records().length) mounted = FOTHymnalView.mount(stage, collections[tab](), { state: FOTHymnalMemory[tab], extra: excel });
     else { lockBar.append(excel); lockBar.hidden = false; } // still reachable while Cebuano is locked
   }
-  for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Cebuano / Bisaya']]) {
+  for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)']]) {
     const b = button(label, () => { FOTHymnalMemory.tab = key; say(''); render(); });
     b.dataset.tab = key; b.setAttribute('role', 'tab'); tabs.append(b);
   }

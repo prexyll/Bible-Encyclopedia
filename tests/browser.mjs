@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions} from './browser-support.mjs';
+import {chromium,root,copyOf,APPROVED,fontReady,output,frame,fileURL,serve,launchOptions, chooseLanguage} from './browser-support.mjs';
 import {chartRecord,yearOfRecord} from './chart-record.mjs';
 const baseline=process.env.APPROVED_ROOT||copyOf(APPROVED);
 const sameAs=async p=>{await p.evaluate(()=>document.querySelector('link[href^="css/menus.css"]')?.remove());await p.addStyleTag({content:SAME_HEADER});};
@@ -106,7 +106,7 @@ try{
     assert.ok(boxes.back.right>=boxes['theme-picker'].right-1,name+' Back must be right of theme');
     await shot(page,name+'-lesson');
     await page.locator('#back').click();await page.waitForFunction(()=>location.hash.startsWith('#/prophecy/'));
-    for(const lang of ['tl','ceb','en']){await page.locator('[data-lang="'+lang+'"]').click();assert.equal(await page.locator('html').getAttribute('lang'),lang==='tl'?'fil':lang);}
+    for(const lang of ['tl','ceb','en']){await chooseLanguage(page,lang);assert.equal(await page.locator('html').getAttribute('lang'),lang==='tl'?'fil':lang);}
     for(const hash of ['#/more','#/study','#/bible/43/3','#/links/43/3/16']){
       await page.goto(server.url+hash);await frame(page);
       if(hash.includes('bible')){await page.locator('#text .vrow').first().waitFor();await page.locator('#text button[data-ref]').first().click();}

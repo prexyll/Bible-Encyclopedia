@@ -1,0 +1,112 @@
+// Daily Bible Reading (v261) as a reader uses it: the front page, the Bible reader, catching up, the calendars, settings,
+// backup and restart, in three languages and five themes, on a computer and a phone; and the language list.
+//   node tests/reading-progress-browser.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium, root, output, fileURL, launchOptions, chooseLanguage } from './browser-support.mjs';
+fs.mkdirSync(output, { recursive: true });
+const browser = await chromium.launch(launchOptions), app = fileURL(root), ok = text => console.log('PASS', text), errors = [];
+const computer = { width: 1366, height: 768 }, phone = { width: 360, height: 740 };
+async function open(hash, { viewport = computer, lang = 'en', theme = 'classic', day = '2027-03-10', saved } = {}) {
+  const small = viewport.width < 700, context = await browser.newContext({ viewport, isMobile: small, hasTouch: small, reducedMotion: 'reduce', acceptDownloads: true });
+  const page = await context.newPage();
+  // Saved from a small file of the app, not from an init script: Chromium can lose what is written while a page is being made.
+  await page.goto(app.replace('index.html', 'README.md')); await page.evaluate(([l, th, s]) => { localStorage.setItem('be-lang', l); localStorage.setItem('be-theme', th); if (s) localStorage.setItem('fot-reading', s); }, [lang, theme, saved]); page.on('pageerror', e => errors.push(e.stack)); await page.clock.setFixedTime(new Date(day + 'T09:00:00')); await page.goto(app + hash); return { context, page };
+}
+const go = async (page, hash, wait) => { await page.evaluate(h => { location.hash = h; }, hash); await page.locator(wait).first().waitFor(); };
+const own = JSON.stringify({ v: 1, mode: 'own', year: 2027, start: '2027-03-01', from: '2027-03-01', done: { 1: [1, 2, 3], 2: [1] }, past: {} });
+
+async function daily() {
+  const { page, context } = await open('');
+  const card = page.locator('#home-reading'); await card.locator('.rp-list li').first().waitFor();
+  assert.deepEqual(await card.locator('.rp-list a').allTextContents(), ['Psalms 27', 'Psalms 28', 'Psalms 29']);
+  assert.ok(await page.evaluate(() => { const [hero, next] = document.querySelector('.home').children; return hero.classList.contains('hhero') && next.id === 'home-reading' && next.getBoundingClientRect().top < innerHeight; }), 'the first feature, in sight at once');
+  assert.equal(await page.evaluate(() => typeof ReadingSchedule), 'undefined', 'the calendar is not loaded for the front page');
+  // Start today: 10 March 2027 is Day 1, a Wednesday, so the first Psalms.
+  await card.getByRole('link', { name: 'Choose your starting date' }).click(); await page.locator('[data-do=today]').click(); await page.locator('#rc-say', { hasText: 'Saved' }).waitFor();
+  await page.locator('#nav a[href="#/home"]').click(); await card.locator('.rp-list a', { hasText: 'Psalms 1' }).first().waitFor(); assert.match(await card.innerText(), /Day 1 of 364/);
+  await card.locator('.rp-list a').first().click(); await page.locator('#v6').waitFor();
+  assert.equal(await page.evaluate(() => location.hash), '#/bible/19/1', 'the real Bible reader');
+  assert.equal(await page.evaluate(() => localStorage.getItem('fot-reading').includes('"done":{}')), true, 'opening a chapter marks nothing');
+  const end = page.locator('.rp-end'); assert.match(await end.innerText(), /Mark as Read[\s\S]*Next Scheduled Reading: Psalms 2[\s\S]*Return to Reading Plan/);
+  await end.getByRole('button', { name: 'Mark as Read' }).click(); assert.match(await end.innerText(), /Psalms 1 · ✓ Read[\s\S]*Mark as Unread/); assert.match(await page.locator('.rp-top').innerText(), /1 of 2 read/);
+  await end.getByRole('button', { name: 'Mark as Unread' }).click(); assert.match(await page.locator('.rp-top').innerText(), /0 of 2 read/); await end.getByRole('button', { name: 'Mark as Read' }).click();
+  await end.getByRole('link', { name: /Next Scheduled Reading/ }).click(); await page.locator('#v12').waitFor(); assert.equal(await page.evaluate(() => location.hash), '#/bible/19/2');
+  await page.locator('.rp-end [data-rp]').click(); assert.match(await page.locator('.rp-end').innerText(), /Next Scheduled Reading: Job 1 \(March 11\)/, 'then the reading of the next day');
+  // Another Bible in the reader keeps the plan; another chapter has no plan buttons; opening it again after a reload has them.
+  await page.locator('[data-ed=ADB]').click(); await page.locator('.rp-end', { hasText: 'Mark as Unread' }).waitFor(); assert.equal(await page.locator('.rp-top').count(), 1);
+  await page.reload(); await page.locator('.rp-end').waitFor(); assert.equal(await page.locator('[data-ed=ADB]').getAttribute('aria-pressed'), 'true', 'the chosen Bible is kept');
+  await go(page, '#/bible/43/3', '#v16'); assert.equal(await page.locator('.rp-top, .rp-end').count(), 0);
+  await page.goBack(); await page.locator('.rp-end').getByRole('link', { name: 'Return to Reading Plan' }).click(); await page.locator('#reading-day').waitFor(); assert.match(await page.locator('#reading-day').innerText(), /Completed/);
+  await context.close(); ok('front page, reader, marks, next reading and the chosen Bible');
+}
+async function schedule() {
+  const { page, context } = await open('#/reading/missed', { saved: own });
+  await page.locator('.rc-late').first().waitFor(); assert.equal(await page.locator('.rc-late').count(), 8); assert.match(await page.locator('.rc-late').first().innerText(), /Tuesday, March 2, 2027[\s\S]*Partly completed · 4 chapters left/);
+  await page.locator('.rc-late').first().getByRole('button', { name: 'Mark all as Read', exact: true }).click(); assert.equal(await page.locator('.rc-late').count(), 7, 'one caught up');
+  await go(page, '#/reading/month', '.rc-month'); const state = d => page.locator(`.rc-month a[href="#/reading/2027-03-${d}"]`).getAttribute('class');
+  assert.deepEqual(await Promise.all(['01', '02', '03', '10', '11'].map(state)), ['rc is-done', 'rc is-done', 'rc is-missed', 'rc is-today', 'rc is-next']);
+  await page.locator('.rc-month a[href="#/reading/2027-03-03"]').click(); await page.locator('#reading-day', { hasText: 'Missed' }).waitFor(); await page.locator('#reading-day [data-rp$=":1:1"]').click(); assert.match(await page.locator('#reading-week .reading-day-selected').innerText(), /Partly completed/);
+  await go(page, '#/reading/year', '.rc-year'); assert.equal(await page.locator('.rc-year section').count(), 12); assert.equal(await page.locator('.rc-year a[href="#/reading/2028-02-27"]').count(), 1, 'over the new year');
+  // Progress in two windows of the app stays the same.
+  const second = await context.newPage(); await second.clock.setFixedTime(new Date('2027-03-10T09:00:00')); await second.goto(app + '#/reading/2027-03-04'); await second.locator('#reading-day [data-rp]').first().click();
+  await page.waitForFunction(() => document.querySelector('.rc-year a[href="#/reading/2027-03-04"]').classList.contains('is-part')); await second.close();
+  // A changed date keeps the marks; a restart asks first.
+  await go(page, '#/reading/settings', '#rc-start'); const read = () => page.evaluate(() => ReadingPlan.totals().read), before = await read();
+  await page.locator('#rc-start').fill('2027-02-01'); await page.locator('[data-do=save]').click(); await page.locator('#rc-say', { hasText: 'kept' }).waitFor(); assert.equal(await read(), before); assert.match(await page.locator('#reading-part').innerText(), /Began: Monday, February 1, 2027\s+Expected completion: Sunday, January 30, 2028/);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-do=backup]').click()]), file = await download.path(); assert.match(download.suggestedFilename(), /^FOT-reading-progress-2027-03-10\.json$/);
+  await page.locator('[data-do=restart]').click(); await page.locator('.rc-ask').waitFor(); assert.equal(await read(), before, 'nothing goes before the answer'); await page.locator('.rc-ask [data-do=cancel]').click(); assert.equal(await read(), before);
+  await page.locator('[data-do=restart]').click(); await page.locator('[data-do=clear]').click(); assert.equal(await read(), 0);
+  await page.locator('.rc-file input').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await page.locator('#rc-say', { hasText: 'Nothing was changed' }).waitFor();
+  await page.locator('.rc-file input').setInputFiles(file); await page.locator('.rc-ask').waitFor(); assert.equal(await read(), 0); await page.locator('[data-do=restore]').click(); assert.equal(await read(), before, 'the backup is back');
+  // January 1 calendar: everything read stays.
+  await page.locator('[name=rc-mode][value=year]').check(); await page.locator('[data-do=save]').click(); assert.equal(await read(), before); assert.match(await page.locator('#reading-part').innerText(), /Began: Friday, January 1, 2027/);
+  await context.close(); ok('missed readings, month, year, two windows, new date, backup, restore and restart');
+}
+// Every part in each language and theme: nothing outside the screen, targets large enough, no English left on the page.
+async function looks() {
+  const THEMES = ['classic', 'white', 'olive', 'burgundy', 'navy'];
+  await Promise.all([['en', phone], ['tl', phone], ['ceb', phone], ['ceb', computer], ['tl', { width: 844, height: 390 }]].map(async ([lang, viewport], i) => {
+    const { page, context } = await open('', { viewport, lang, theme: THEMES[i], saved: own });
+    for (const [name, hash, wait] of [['home', '#/home', '#home-reading .rp-list li'], ['day', '#/reading', '#reading-week .reading-day-card'], ['month', '#/reading/month', '.rc-month'], ['year', '#/reading/year', '.rc-year'], ['missed', '#/reading/missed', '.rc-late'], ['settings', '#/reading/settings', '#rc-start']]) {
+      await go(page, hash, wait); await page.waitForFunction(h => currentPage === h, hash);
+      const bad = await page.evaluate(() => {
+        const out = [], box = document.querySelector('#home-reading') || document.querySelector('.reading-calendar'), view = document.querySelector('#view');
+        if (view.scrollWidth > view.clientWidth + 1) out.push('wider than the screen');
+        for (const x of box.querySelectorAll('a,button,select,input:not([type=file],[type=radio],[type=checkbox])')) { const r = x.getBoundingClientRect(); if (!r.width) continue; if (r.right > innerWidth + 1 || r.left < -1) out.push('outside: ' + x.textContent); if (r.height < 40 && !x.closest('p,h3,.reading-day-card')) out.push('small: ' + x.textContent + r.height); if (x.scrollWidth > x.clientWidth + 2 && !x.closest('.rc-month')) out.push('cut: ' + x.textContent); }
+        return out;
+      });
+      assert.deepEqual(bad, [], `${name} ${lang} ${viewport.width}`); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), THEMES[i]);
+      // The words can be read in this theme: 4.5 to 1 or better, measured on what is really drawn behind them.
+      const pale = await page.evaluate(() => {
+        const rgb = c => (c.match(/[\d.]+/g) || []).map(Number), lum = c => { const [r, g, b] = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+        const behind = e => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] === 1) return c; } return [255, 255, 255]; }, out = new Set();
+        for (const e of document.querySelectorAll(':is(#home-reading, .reading-calendar) *, #langs button, #lang-list')) { if (!e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && e.id !== 'lang-list') continue; let o = 1; for (let p = e; p; p = p.parentElement) o *= +getComputedStyle(p).opacity; const bg = behind(e), fg = rgb(getComputedStyle(e).color).slice(0, 3).map((v, i) => v * o + bg[i] * (1 - o)), [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + .05) / (b + .05); if (ratio < 4.5) out.add(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 20)}" ${ratio.toFixed(1)}`); }
+        return [...out].slice(0, 6);
+      });
+      assert.deepEqual(pale, [], `${name} in ${THEMES[i]}`);
+      const words = await page.locator(name === 'home' ? '#home-reading' : '.reading-calendar').innerText().then(x => x.replace(/^52 Week Bible Reading Plan ©.*$/m, '')); // the credit line stays as its owner wrote it
+      if (lang !== 'en') assert.doesNotMatch(words, /Mark as|Missed|Completed|Reading Plan|Overall|starting date|Sunday|January|Epistles/, `${name} in ${lang}`);
+      if (name === 'home' && viewport.width < 1000) assert.ok(await page.evaluate(() => document.querySelector('#home-reading').getBoundingClientRect().top < document.querySelector('.hhero').getBoundingClientRect().top), 'first on a phone');
+      if (i < 4) await page.screenshot({ path: path.join(output, `reading-${name}-${lang}-${viewport.width}.png`) });
+    }
+    await context.close();
+  }));
+  ok('all parts: 3 languages, 5 themes, phone upright and sideways, computer');
+}
+// English, Tagalog, Bisaya (Cebuano): buttons where there is room, a list on small screens, the same codes inside.
+async function languages() {
+  for (const viewport of [computer, phone]) {
+    const { page, context } = await open('#/reading', { viewport, saved: own }); await page.locator('#reading-day h2').waitFor(); const before = await page.evaluate(() => localStorage.getItem('fot-reading'));
+    const small = viewport === phone; assert.equal(await page.locator('#lang-list').isVisible(), small); assert.equal(await page.locator('#langs button').first().isVisible(), !small);
+    assert.deepEqual(await page.locator(small ? '#lang-list option' : '#langs button').allTextContents(), ['English', 'Tagalog', 'Bisaya (Cebuano)']);
+    await chooseLanguage(page, 'ceb'); await page.locator('#reading-day h2', { hasText: 'Mga Salmo' }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem('be-lang')), 'ceb', 'the code inside is the same'); assert.equal(await page.evaluate(() => localStorage.getItem('fot-reading')), before, 'progress is not touched');
+    assert.equal(small ? await page.locator('#lang-list').inputValue() : await page.locator('#langs [aria-pressed=true]').textContent(), small ? 'ceb' : 'Bisaya (Cebuano)');
+    await page.reload(); await page.locator('#reading-day h2', { hasText: 'Mga Salmo' }).waitFor(); await go(page, '#/bible/43/3', '#v16'); assert.equal(await page.locator('#v16 [lang=ceb]').count(), 1);
+    await context.close();
+  }
+  ok('full language names: buttons on a computer, a list on a phone, remembered');
+}
+try { await Promise.all([daily(), schedule(), looks(), languages()]); assert.deepEqual(errors, []); } finally { await browser.close(); }

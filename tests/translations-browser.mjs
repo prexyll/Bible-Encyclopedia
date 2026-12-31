@@ -3,7 +3,7 @@
 // English stands and nothing breaks.
 // Run:  node tests/translations-browser.mjs      (from file://, offline)
 import assert from 'node:assert/strict';
-import { chromium, launchOptions, root, fileURL } from './browser-support.mjs';
+import { chromium, launchOptions, root, fileURL, chooseLanguage } from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), LESSON = '#/study/lesson/seven-feasts';
 const SAY = {
@@ -47,8 +47,8 @@ try {
       }, null, { polling: 200, timeout: 15000 });
       const names = await page.evaluate(() => [...document.querySelectorAll('#chart .who')].map(g => g.getAttribute('aria-label'))); assert.ok(names.some(n => /, mga (AD )?\d+/.test(n)), names.join('; '));
       // Another language, on the open page.
-      const other = lang === 'tl' ? 'ceb' : 'tl'; await page.goto(app + LESSON); await page.locator('.page h1').waitFor(); await page.locator('#langs button', { hasText: other.toUpperCase() }).click();
-      await page.locator('.page h1', { hasText: SAY[other].title }).waitFor(); await page.locator('#langs button', { hasText: 'EN' }).click(); await page.locator('.page h1', { hasText: 'The Seven Feasts of Israel' }).waitFor();
+      const other = lang === 'tl' ? 'ceb' : 'tl'; await page.goto(app + LESSON); await page.locator('.page h1').waitFor(); await chooseLanguage(page, other);
+      await page.locator('.page h1', { hasText: SAY[other].title }).waitFor(); await chooseLanguage(page, 'en'); await page.locator('.page h1', { hasText: 'The Seven Feasts of Israel' }).waitFor();
       assert.equal(await page.locator('.page .draft').count(), 0); assert.deepEqual(page.bad, []); await page.context().close();
     }),
     (async () => {
