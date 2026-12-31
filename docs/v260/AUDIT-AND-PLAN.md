@@ -1,7 +1,7 @@
 # v260 Print Studio and performance: audit and plan
 
 For the owner's approval (2026-12-30). Branch `review/v260-print-studio`, from the published v259 (`613c970e`). **The app is unchanged:** this
-branch only adds these reports, the drawing samples and one measuring tool. Not merged, not published. The drawings: [DRAWINGS.md](DRAWINGS.md).
+branch only adds these reports, the drawing samples and one measuring tool. Released on 2026-12-31 with the owner's approval. The drawings: [DRAWINGS.md](DRAWINGS.md).
 
 ## 1. What a visitor really downloads (v259 on GitHub Pages)
 Measured in Chrome with `tools/measure-live.mjs`: compressed files with their headers, until the page has loaded. 1 KB = 1024 bytes.

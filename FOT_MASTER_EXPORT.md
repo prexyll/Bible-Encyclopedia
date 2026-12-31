@@ -217,7 +217,9 @@ Rehearsed on 2026-12-30: a master was built from the published v258, replayed to
 file untouched. Its export and the app: 477 files, 477 files, 0 differences. **The owner's own master has not been tested**: run
 `fot_migration_rehearsal.py` on it before release.
 
-## Schema v57 (Bible Drawings corrections, v260 review, not released)
+## Schema v57 (Bible Drawings corrections and Print Studio of app v260)
+
+Released in v260 (owner, 2026-12-31) and frozen: a change needs a new step. `tests/test_fot_print_sets.py` holds the two fingerprints.
 
 `fot_visuals_v57.sql`, made by `tools/fot_visuals.py` from `db/visuals.txt`: 29 of the 78 drawings are corrected as the owner approved on
 2026-12-30. No drawing is added, renamed or linked anew. Each change names the v259 words, so a record that holds other words is left
@@ -226,7 +228,6 @@ alone. `tests/test_fot_revelation_order.py` runs steps v27, v28, v40, v34 and v5
 print_set_verse and print_page_label (Print Studio booklets, verse subjects and labels).
 Rehearsed on 2026-12-31: a master rebuilt from v259 (v56) was updated on a copy with `fot_migration_rehearsal.py`. READY: 133 of 135 tables
 unchanged, 5 new, 0 Bible verses changed, 478 exported and 478 app files, 0 differences. **The owner's own master has not been tested.**
-Freeze the step on release.
 
 ## Replaying the whole chain without the owner's master (2026-12-28)
 

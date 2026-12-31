@@ -52,14 +52,15 @@ const FOTTranslate = (() => {
     } catch { delete translators[from + to]; return null; }
   }
 
-  async function translate(text, to, from = 'en') {
+  // approved: nobody reads the words before they are shown (js/phone-show.js), so a machine translation is never used.
+  async function translate(text, to, from = 'en', approved = false) {
     const source = String(text ?? '');
     if (!source.trim() || to === from || !LANGS[to]) return { text: source, status: 'original' };
     const known = from === 'en' && verified(source, to);
     if (known) return { text: known, status: 'verified' };
     const saved = all()[id(from, to, source)];
-    if (saved) return { text: saved.t, status: saved.s };
-    const out = await machine(source, from, to);
+    if (saved && !(approved && saved.s === 'machine')) return { text: saved.t, status: saved.s };
+    const out = approved ? null : await machine(source, from, to);
     if (out) { cache[id(from, to, source)] = { t: out, s: 'machine' }; save(); return { text: out, status: 'machine' }; }
     return { text: source, status: 'unavailable' };
   }

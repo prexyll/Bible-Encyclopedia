@@ -108,9 +108,26 @@ async function service() {
   ok('Control Center: the schedule is swiped through from item to item');
   await context.close();
 }
+// Words that are not translated stay English and say so; a machine translation nobody has read is never shown.
+async function untranslated() {
+  for (const [lang, note] of [['ceb', /Sa Iningles lang kini/], ['tl', /Sa Ingles lang ito/]]) {
+    const { page, context } = await open('#/study/lesson/12');
+    await page.evaluate(() => { window.asked = 0; globalThis.Translator = { availability: async () => { window.asked++; return 'available'; }, create: async () => ({ translate: async () => 'MACHINE' }) }; });
+    await page.locator(`[data-lang=${lang}]`).tap(); await start(page);
+    assert.match(await page.locator('.ph-hint').textContent(), note); assert.match(await count(page), /^1 \/ \d+ · English$/);
+    const s = await page.evaluate(() => ({ asked: window.asked, words: JSON.stringify(FOTShow.live.deck), scripture: FOTShow.live.deck.find(x => x.kind === 'scripture' || x.kind === 'bible')?.lang }));
+    assert.equal(s.asked, 0); assert.ok(!s.words.includes('MACHINE')); assert.match(s.words, /Trust God's promise/);
+    // Scripture is in the reader's own Bible and is not marked English.
+    const at = await page.evaluate(() => FOTShow.live.deck.findIndex(x => /1:|5:/.test(x.heading || '') && !x.status)); assert.ok(at > 0); await page.evaluate(i => FOTShow.step(i - FOTShow.live.index), at); assert.doesNotMatch(await count(page), /English/);
+    await page.screenshot({ path: path.join(output, `phone-show-${lang}.png`) });
+    await page.evaluate(() => { document.querySelector('.ph-show').dispatchEvent(new Event('cancel', { cancelable: true })); });
+    await page.waitForFunction(() => !document.querySelector('.ph-show')); await context.close();
+  }
+  ok('Tagalog and Cebuano: verses in their own Bible; what is not translated stays English and is marked');
+}
 async function computer() {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 } }), page = await context.newPage(); await page.goto(fileURL(root) + '#/control'); await page.waitForSelector('.fot-cc');
   assert.equal(await page.locator('.fot-here, .ph-start').count(), 0); assert.ok(await page.locator('#teach-enter').isVisible()); await page.click('#teach-enter'); await page.waitForFunction(() => Teaching.active);
   ok('a computer keeps Teaching Mode and the Live window as they were'); await context.close();
 }
-try { await Promise.all([bible(), pages(), fallback(), service(), computer()]); } finally { await browser.close(); }
+try { await Promise.all([bible(), pages(), fallback(), service(), untranslated(), computer()]); } finally { await browser.close(); }

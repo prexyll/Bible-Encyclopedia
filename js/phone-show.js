@@ -3,9 +3,9 @@
 // Presentation Control Center (js/fot-show.js, js/fot-slides.js); nothing is made or stored a second time.
 const PhoneShow = (() => {
   const WORDS = {
-    en: { exit: 'Exit', prev: 'Previous slide', next: 'Next slide', small: 'Smaller letters', large: 'Larger letters', black: 'Black screen', play: 'Play or pause', hint: 'Swipe to move. Tap to show the buttons.', turn: 'Turn the phone sideways to fill the TV.', none: 'Nothing to present on this page.', hymn: 'Open a hymn first.', first: 'Preview something first.', here: 'Present on this device' },
-    tl: { exit: 'Lumabas', prev: 'Nakaraang slide', next: 'Susunod na slide', small: 'Paliitin ang titik', large: 'Palakihin ang titik', black: 'Itim na screen', play: 'I-play o i-pause', hint: 'Mag-swipe para lumipat. Mag-tap para makita ang mga button.', turn: 'Ihiga ang phone para mapuno ang TV.', none: 'Walang maipapakita sa pahinang ito.', hymn: 'Magbukas muna ng himno.', first: 'Mag-preview muna.', here: 'Ipakita sa device na ito' },
-    ceb: { exit: 'Gawas', prev: 'Miaging slide', next: 'Sunod nga slide', small: 'Gamyan ang letra', large: 'Dak-an ang letra', black: 'Itom nga screen', play: 'I-play o i-pause', hint: 'Pag-swipe aron mobalhin. Pag-tap aron makita ang mga buton.', turn: 'Ihigda ang phone aron mapuno ang TV.', none: 'Walay mapakita niining panid.', hymn: 'Pag-abli una og himno.', first: 'Pag-preview una.', here: 'Ipakita niining device' },
+    en: { exit: 'Exit', prev: 'Previous slide', next: 'Next slide', small: 'Smaller letters', large: 'Larger letters', black: 'Black screen', play: 'Play or pause', hint: 'Swipe to move. Tap to show the buttons.', english: '', turn: 'Turn the phone sideways to fill the TV.', none: 'Nothing to present on this page.', hymn: 'Open a hymn first.', first: 'Preview something first.', here: 'Present on this device' },
+    tl: { exit: 'Lumabas', prev: 'Nakaraang slide', next: 'Susunod na slide', small: 'Paliitin ang titik', large: 'Palakihin ang titik', black: 'Itim na screen', play: 'I-play o i-pause', hint: 'Mag-swipe para lumipat. Mag-tap para makita ang mga button.', english: 'Sa Ingles lang ito, hindi pa naisasalin.', turn: 'Ihiga ang phone para mapuno ang TV.', none: 'Walang maipapakita sa pahinang ito.', hymn: 'Magbukas muna ng himno.', first: 'Mag-preview muna.', here: 'Ipakita sa device na ito' },
+    ceb: { exit: 'Gawas', prev: 'Miaging slide', next: 'Sunod nga slide', small: 'Gamyan ang letra', large: 'Dak-an ang letra', black: 'Itom nga screen', play: 'I-play o i-pause', hint: 'Pag-swipe aron mobalhin. Pag-tap aron makita ang mga buton.', english: 'Sa Iningles lang kini, wala pa mahubad.', turn: 'Ihigda ang phone aron mapuno ang TV.', none: 'Walay mapakita niining panid.', hymn: 'Pag-abli una og himno.', first: 'Pag-preview una.', here: 'Ipakita niining device' },
   };
   const word = k => (WORDS[LANG] || WORDS.en)[k];
   const root = document.documentElement;
@@ -36,6 +36,9 @@ const PhoneShow = (() => {
   // The slides are measured with their own style sheet, so it must be there before the words are divided.
   const styles = () => Promise.all(['fot-stage', 'phone-show'].map(name => { loadStyle(name); const link = document.querySelector(`link[href^="css/${name}.css"]`); return link.sheet || new Promise(done => { link.addEventListener('load', done, { once: true }); link.addEventListener('error', done, { once: true }); }); }));
 
+  // Words that are not translated yet stay English on the slide, and the reader is told so.
+  const foreign = s => LANG !== 'en' && (s.status === 'unavailable' || (['visual', 'table'].includes(s.kind) && s.lang === 'en'));
+
   // beyond(±1): asked at either end of the slides; true when it has put the next ones there.
   function open({ beyond = async () => false } = {}) {
     if (box) return;
@@ -64,7 +67,7 @@ const PhoneShow = (() => {
       if (!box) return;
       const live = FOTShow.live, view = FOTShow.view(), kind = view.slide?.kind;
       slides.set(view);
-      count.textContent = live.standby || !live.deck.length ? '—' : `${live.index + 1} / ${live.deck.length}`;
+      count.textContent = live.standby || !live.deck.length ? '—' : `${live.index + 1} / ${live.deck.length}${foreign(live.deck[live.index]) ? ' · English' : ''}`;
       its('play').hidden = !['video', 'audio'].includes(kind);
       its('black').setAttribute('aria-pressed', String(live.screen === 'black'));
       its('small').disabled = live.zoom <= FOTSlides.ZOOMS[0]; its('large').disabled = live.zoom >= FOTSlides.ZOOMS.at(-1);
@@ -130,7 +133,7 @@ const PhoneShow = (() => {
     if (!canFill()) { try { history.pushState({ ...history.state, phoneShow: true }, ''); pushed = true; } catch { /* Back leaves the page */ } }
 
     measure(); draw(); awake(); show();
-    say(word('hint') + (turned() ? '' : ' ' + word('turn')));
+    say((FOTShow.live.deck.some(foreign) ? word('english') + ' ' : '') + word('hint') + (turned() ? '' : ' ' + word('turn')));
     glass.focus({ preventScroll: true });
     fill();
   }
@@ -145,7 +148,7 @@ const PhoneShow = (() => {
   // A whole chapter, from the verse in the address or else the first one on the screen. The next and earlier chapters follow by swiping on.
   const chapter = (b, c) => ({ type: 'bible', ref: { b, c, c2: c }, edition: EDITIONS[store.get('be-ed', '')] ? store.get('be-ed') : ED() });
   async function put(request, title, at = () => 0) {
-    const build = async () => (await FOTContent.build({ background: { id: 'classic' }, ...request }, LANG, { hymn: () => request.hymn })).slides;
+    const build = async () => (await FOTContent.build({ background: { id: 'classic' }, ...request }, LANG, { approved: true, hymn: () => request.hymn })).slides;
     const deck = await build();
     FOTShow.go(deck, at(deck), { title, rebuild: build, isPrivate: Boolean(request.isPrivate) });
   }

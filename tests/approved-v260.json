@@ -137,6 +137,28 @@
 ".verse-section .fot-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}\n.fot-gallery small{display:block;padding:0 4px 4px}\n"
 ]
 ],
+"js/fot-content.js": [
+[
+"  async function translated(source, lang, from, statuses, approved) {\n    const r = await FOTTranslate.translate(source, lang, from, approved);\n",
+"  async function translated(source, lang, from, statuses) {\n    const r = await FOTTranslate.translate(source, lang, from);\n"
+],
+[
+"      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses, ctx.approved);\n",
+"      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses);\n"
+],
+[
+"        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses, ctx.approved) }, lang, { body: text, from: 'en' }, title.text, pages));\n",
+"        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses) }, lang, { body: text, from: 'en' }, title.text, pages));\n"
+],
+[
+"        const title = s.title ? await translated(s.title, lang, from, statuses, ctx.approved) : none;\n        const body = s.body ? await translated(s.body, lang, from, statuses, ctx.approved) : none;\n",
+"        const title = s.title ? await translated(s.title, lang, from, statuses) : none;\n        const body = s.body ? await translated(s.body, lang, from, statuses) : none;\n"
+],
+[
+"      const title = request.title ? await translated(request.title, lang, from, statuses, ctx.approved) : { text: '', status: 'original' };\n      const body = await translated(request.body, lang, from, statuses, ctx.approved);\n",
+"      const title = request.title ? await translated(request.title, lang, from, statuses) : { text: '', status: 'original' };\n      const body = await translated(request.body, lang, from, statuses);\n"
+]
+],
 "js/fot-control-center.js": [
 [
 "    const shown = show(data, itemName(item)).then(ok => { if (ok && preview) preview.item = item.id; return ok; });\n",
@@ -177,6 +199,16 @@
 [
 "    live, view, openWindow, reconnect, go, step, zoomBy, fit, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,\n",
 "    live, view, openWindow, reconnect, go, step, zoomBy, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,\n"
+]
+],
+"js/fot-translate.js": [
+[
+"  // approved: nobody reads the words before they are shown (js/phone-show.js), so a machine translation is never used.\n  async function translate(text, to, from = 'en', approved = false) {\n",
+"  async function translate(text, to, from = 'en') {\n"
+],
+[
+"    if (saved && !(approved && saved.s === 'machine')) return { text: saved.t, status: saved.s };\n    const out = approved ? null : await machine(source, from, to);\n",
+"    if (saved) return { text: saved.t, status: saved.s };\n    const out = await machine(source, from, to);\n"
 ]
 ],
 "js/main.js": [

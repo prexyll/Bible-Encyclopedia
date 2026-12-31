@@ -1,5 +1,6 @@
 """data/print-sets.js must match its source: approved lessons by name, real verses, no doctrine written here."""
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,6 +19,12 @@ class PrintSets(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads((ROOT / sets.ASSET).read_text(encoding='utf-8').split('PRINT_SETS=', 1)[1].rstrip().rstrip(';'))
+
+    def test_released_step_is_frozen(self):
+        # Released in v260: a change needs a new schema step.
+        for name, code in {'fot_visuals_v57.sql': '02d3956d9378f41a2351222c6fffebfdeca266b27b1ea967f456ce1e5da2dc38',
+                           'fot_print_sets_v57.sql': '49d765a757c5cfa02e31d6be163f12f3176ba2fca3bc8ea36a28ad64af994eca'}.items():
+            self.assertEqual(hashlib.sha256((ROOT / 'tools' / name).read_bytes()).hexdigest(), code, name)
 
     def test_step_and_app_file_are_current(self):
         self.assertEqual(sets.SQL_57.read_text(encoding='utf-8'), sets.step_sql())

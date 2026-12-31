@@ -1,6 +1,6 @@
-# Children and Youth Ministry: what remains after v259
+# Children and Youth Ministry: what remains after v260
 
-Brought up to date on 2026-12-30 for v259 (Timeline corrections and coloring sheets in three languages, approved and published). Remove a line only when it is done
+Brought up to date on 2026-12-31 for v260 (Print Studio, Bible Drawings, presenting from a phone; approved by the owner). Remove a line only when it is done
 and checked. "Owner" means that nobody else may mark it as done.
 
 ## Reviews that are outstanding
@@ -36,10 +36,20 @@ and checked. "Owner" means that nobody else may mark it as done.
 ## Technical
 | # | What remains |
 | --- | --- |
-| 16 | **First page: 339 KB of 340 KB.** Something must be moved out of it before anything is added |
+| 16 | **First page:** 324 KB of 340 KB since v260, now with every request counted. Never raise the limit |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
-| 18 | The owner's SQLite master has not been moved to v56 (v259); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
-| 19 | At the next release add `v259: '7fb22bf8'` to `RELEASED` in `tests/update-browser.mjs` |
+| 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
+| 19 | At the next release add v260's released commit to `RELEASED` in `tests/update-browser.mjs` |
+
+## v260: Print Studio, Bible Drawings and presenting from a phone
+| # | What remains | Who |
+| --- | --- | --- |
+| 20 | **Tagalog and Cebuano:** the new printed labels, booklet titles and phone buttons are drafts (`content-review/print-sets/sets.txt`, `js/phone-show.js`) | Owner, native readers |
+| 21 | **Not translated yet, and marked English in the app:** six of the ten booklets, the explanations of most lesson handouts, the words inside the 78 drawings, and the Print Studio's own buttons | Owner decides what is translated |
+| 22 | **New words to read:** booklet titles, the choice of lessons and verses, the question "What does it teach about …?", and the starting pages of Custom Layouts (`js/print-custom.js`) | Owner |
+| 23 | **Real equipment:** two-sided printing, large posters, an iPhone and an Android phone mirrored to a TV or projector | Owner |
+| 24 | Lessons open about 50 ms later the first time on a slow computer (SPEED.md). Accepted for the lighter start; look at it again if more is added to that page | Claude |
+| 25 | Gospel studies with their own page (Gospel roads, Three standards) have no phone button yet; they can be presented from the Control Center | Claude |
 
 ## v259 as published: what was checked on the public site
 - `main` was set to the approved commit `7fb22bf8`; the site served v259 52 seconds after the push. All 2,445 app files, with the 797 artwork files, are the

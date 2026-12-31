@@ -27,6 +27,8 @@ casting server and no pairing.
   Presentation Control Center, which goes on through the whole schedule. Computers keep Teaching Mode and the Live window there.
 - **Use:** a Bible chapter begins at the verse you looked up. Swipe to move, tap to show or hide the buttons (exit, previous, next, smaller, larger, black). A clicker or keyboard works too.
   At the end of a chapter the next chapter follows.
+- **Languages:** verses are shown in the reader's own Bible. Nobody reads the slides before they are shown, so a machine translation is never used
+  here: words that are not translated stay English, the first message says so, and the slide number says "English".
 - **Screen:** full screen and sideways where the browser allows it. An iPhone does not allow it for a page: there the slide covers the whole
   page, and the app opened from the Home Screen has no browser bars. The screen stays on where the phone supports it.
 - **Leaving:** Exit or the phone's Back returns to the same place on the page. An update never reloads the page while slides are shown.

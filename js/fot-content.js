@@ -193,8 +193,8 @@ const FOTContent = (() => {
   }
 
   // ---------- translated text ----------
-  async function translated(source, lang, from, statuses) {
-    const r = await FOTTranslate.translate(source, lang, from);
+  async function translated(source, lang, from, statuses, approved) {
+    const r = await FOTTranslate.translate(source, lang, from, approved);
     statuses.push(r.status);
     return r;
   }
@@ -250,7 +250,7 @@ const FOTContent = (() => {
       const doc = typeof FOTLibrary !== 'undefined' ? await FOTLibrary.doc(request.id) : lesson(request.id)?.make();
       if (!doc) throw Error('This lesson is no longer available.');
       // A title the app's own data already has in this language is used as it is.
-      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses);
+      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses, ctx.approved);
       const title = await words(doc.title, doc.own);
       slides.push({ kind: 'title', heading: title.text, body: doc.credit || '', lang, source: doc.title, from: 'en', status: title.status });
       const chosen = request.sections ? doc.sections.filter((_, i) => request.sections.includes(i)) : doc.sections;
@@ -272,7 +272,7 @@ const FOTContent = (() => {
         // In English a table is shown as a table; other languages keep the translated lines.
         // The library's own tables are names, dates and verses, so they stay tables and are labelled English.
         const table = s.rows && (lang === 'en' || s.table), text = table ? s.intro : s.text;
-        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses) }, lang, { body: text, from: 'en' }, title.text, pages));
+        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses, ctx.approved) }, lang, { body: text, from: 'en' }, title.text, pages));
         if (table) { slides.push(...tableSlides(heading.text, s.rows, title.text)); if (lang !== 'en') statuses.push('unavailable'); }
         for (const ref of s.refs) {
           const found = parseRef(ref);
@@ -283,15 +283,15 @@ const FOTContent = (() => {
       // Slides imported from Word or Excel: each keeps its own title, lines and background.
       for (const s of request.slides) {
         const none = { text: '', status: 'original' };
-        const title = s.title ? await translated(s.title, lang, from, statuses) : none;
-        const body = s.body ? await translated(s.body, lang, from, statuses) : none;
+        const title = s.title ? await translated(s.title, lang, from, statuses, ctx.approved) : none;
+        const body = s.body ? await translated(s.body, lang, from, statuses, ctx.approved) : none;
         const made = textSlides(title, { body }, lang, { body: s.body, from });
         slides.push(...(s.background ? made.map(x => ({ ...x, background: { id: s.background } })) : made));
       }
       if (!slides.length) throw Error('This file has no slides.');
     } else if (request.type === 'text') {
-      const title = request.title ? await translated(request.title, lang, from, statuses) : { text: '', status: 'original' };
-      const body = await translated(request.body, lang, from, statuses);
+      const title = request.title ? await translated(request.title, lang, from, statuses, ctx.approved) : { text: '', status: 'original' };
+      const body = await translated(request.body, lang, from, statuses, ctx.approved);
       slides = textSlides(title, { body }, lang, { body: request.body, from });
       if (!slides.length) throw Error('Type the text to present.');
     } else if (request.type === 'hymn') {

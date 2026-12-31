@@ -1,4 +1,4 @@
-# v260 Print Studio and performance - finished on the review branch, waiting for the owner's approval, not published
+# v260 Print Studio and performance - approved for merging and publishing (owner, 2026-12-31)
 
 Branch `review/v260-print-studio`, from v259. The owner approved the plan, the drawing standard and the corrections (subject to a final
 Scripture and doctrine check). Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings: docs/v260/DRAWINGS.md.
@@ -10,7 +10,6 @@ Phase 1 (figures in SPEED.md):
 - An older fault found and fixed: an update whose first question was lost waited 30 minutes. Two faults of the new loading found by tests
   and fixed: a search, and the Timeline's glide, went on while the next page was still loading.
 - Full Regression: 80 of 84; the 4 others then passed after the fixes above and in the tests' own waiting. Low-end 2 of 2, stress 2 of 2.
-  The complete run is repeated before release.
 
 Bible Drawings: all 78 done. Tables stay tables, flowcharts stay flowcharts, drawing 68 is unchanged (docs/v260/DRAWINGS.md).
 In drawing 49 the pastor's oversight and the deacons' serving stand side by side under Christ, the Head of the church. Drawing 71 says
@@ -24,8 +23,7 @@ Presenting from a phone: FOT_PRESENTATION_ENGINE.md, "On a phone".
 
 Final checks (2026-12-31): Full Regression 88 of 88, low-end 2 of 2, stress 2 of 2, database update rehearsal READY on a rebuilt master.
 
-Before release: the owner's approval; a native reader for the Tagalog and Cebuano labels; the rehearsal on the owner's own master; a real
-printer, phone and projector. Nothing is merged or published before the owner's final approval.
+What remains after the release (a native reader, the owner's master, real devices): docs/children-youth-ministry/ROADMAP.md, "v260".
 
 # v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 
