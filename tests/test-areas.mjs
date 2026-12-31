@@ -4,8 +4,9 @@
 // Speed measurements: never run beside another test, or their timings mean nothing.
 export const SPEED = ['performance', 'teaching-performance'];
 // Run one at a time: the speed measurements, and the update tests, which are so long that running beside others took
-// them past the runner's time limit (Windows, 2026-12-27).
-export const ALONE = [...SPEED, 'update-browser', 'update-history-browser'];
+// them past the runner's time limit (Windows, 2026-12-27), and timeline-books, because under a heavy load Chromium
+// itself can stop drawing a page: it waits for ever to finish a new picture of the Timeline (docs/v263/README.md).
+export const ALONE = [...SPEED, 'update-browser', 'update-history-browser', 'timeline-books-browser'];
 
 // A change here can affect any page, so it runs the Full Regression.
 export const EVERYTHING = [

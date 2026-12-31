@@ -20,7 +20,9 @@ try {
         // On a wide screen a popup makes the chart narrower, so its rows change when it opens and closes: wait until they stand still.
         const at = await page.evaluate(async i => {
           const mark = () => document.querySelector(`#chart [data-act="book:${i}"]`), rows = document.querySelector('#rows');
-          const still = async () => { let was, same = 0; for (let n = 0; same < 4 && n < 120; n++) { await new Promise(requestAnimationFrame); const now = mark().getBoundingClientRect(), key = [now.x, now.y, innerWidth - rows.clientWidth].join(); same = key === was ? same + 1 : 0; was = key; } };
+          // Under a heavy load Chromium can stop giving a page animation frames (docs/v263/README.md). Say so; do not hang.
+          const next = () => new Promise((done, fail) => { const t = setTimeout(() => fail(new Error('Chromium stopped giving this page animation frames (book ' + i + ')')), 30000); requestAnimationFrame(() => { clearTimeout(t); done(); }); });
+          const still = async () => { let was, same = 0; for (let n = 0; same < 4 && n < 120; n++) { await next(); const now = mark().getBoundingClientRect(), key = [now.x, now.y, innerWidth - rows.clientWidth].join(); same = key === was ? same + 1 : 0; was = key; } };
           await still(); rows.scrollTop += mark().getBoundingClientRect().top - rows.getBoundingClientRect().top - rows.clientHeight / 2; await still();
           const m = mark(), b = m.getBoundingClientRect();
           for (const f of [.5, .2, .8, .1, .9]) for (const g of [.5, .3, .7]) { const x = b.x + b.width * f, y = b.y + b.height * g; if (document.elementFromPoint(x, y)?.closest('[data-act]') === m) return [x, y]; }

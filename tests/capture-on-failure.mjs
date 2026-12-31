@@ -21,7 +21,10 @@ if (dir) {
   };
   const shoot = async context => {
     for (const page of context.pages()) {
-      try { keep(await page.screenshot({timeout: 3000}), page.url()); } catch { /* the page is already gone */ }
+      try { keep(await page.screenshot({timeout: 3000}), page.url()); } catch {
+        // Gone, or stuck. Say so: pictures of the other pages alone have misled us.
+        if (!page.isClosed()) { fs.mkdirSync(dir, {recursive: true}); fs.appendFileSync(path.join(dir, 'not-photographed.txt'), page.url() + '\n'); }
+      }
     }
   };
   const watchContext = context => {
