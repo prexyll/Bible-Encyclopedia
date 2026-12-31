@@ -22,6 +22,8 @@ Bible chapters: the words show first (figures in SPEED.md).
 
 Presenting from a phone: FOT_PRESENTATION_ENGINE.md, "On a phone".
 
+Final checks (2026-12-31): Full Regression 88 of 88, low-end 2 of 2, stress 2 of 2, database update rehearsal READY on a rebuilt master.
+
 Before release: the owner's approval; a native reader for the Tagalog and Cebuano labels; the rehearsal on the owner's own master; a real
 printer, phone and projector. Nothing is merged or published before the owner's final approval.
 
