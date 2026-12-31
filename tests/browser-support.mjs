@@ -23,8 +23,8 @@ export const APPROVED='fe3ae4d';
 // The header of the six menus (v243, owner review): how it is drawn now is what later changes are compared with,
 // picture and positions. Move this on only when the owner approves a changed header. Merge without squashing, or set
 // this to the merged commit: the test reads it from git history.
-// v261: the owner asked for the full language names (English, Tagalog, Bisaya (Cebuano)) in the header.
-export const APPROVED_HEADER='8966157';
+// v261: the owner asked for the full language names (English, Tagalog, Bisaya (Cebuano)), a globe and the word Language in the header.
+export const APPROVED_HEADER='026c24d';
 export const headerShot=async page=>({
   boxes:await page.evaluate(()=>[...document.querySelectorAll('#top, #top :is(a, button, input)')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return[e.id||e.getAttribute('href')||e.className||e.dataset.themeChoice||e.textContent,Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)];})),
   picture:await page.locator('#top').screenshot({animations:'disabled',caret:'hide'})});
