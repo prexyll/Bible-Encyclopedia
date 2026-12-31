@@ -82,7 +82,7 @@ async function looks() {
       const pale = await page.evaluate(() => {
         const rgb = c => (c.match(/[\d.]+/g) || []).map(Number), lum = c => { const [r, g, b] = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
         const behind = e => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] === 1) return c; } return [255, 255, 255]; }, out = new Set();
-        for (const e of document.querySelectorAll(':is(#home-reading, .reading-calendar) *, #langs button, #lang-list')) { if (!e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && e.id !== 'lang-list') continue; let o = 1; for (let p = e; p; p = p.parentElement) o *= +getComputedStyle(p).opacity; const bg = behind(e), fg = rgb(getComputedStyle(e).color).slice(0, 3).map((v, i) => v * o + bg[i] * (1 - o)), [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + .05) / (b + .05); if (ratio < 4.5) out.add(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 20)}" ${ratio.toFixed(1)}`); }
+        for (const e of document.querySelectorAll(':is(#home-reading, .reading-calendar) *, #langs button, #lang-word, #lang-list')) { if (!e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && e.id !== 'lang-list') continue; let o = 1; for (let p = e; p; p = p.parentElement) o *= +getComputedStyle(p).opacity; const bg = behind(e), fg = rgb(getComputedStyle(e).color).slice(0, 3).map((v, i) => v * o + bg[i] * (1 - o)), [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + .05) / (b + .05); if (ratio < 4.5) out.add(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 20)}" ${ratio.toFixed(1)}`); }
         return [...out].slice(0, 6);
       });
       assert.deepEqual(pale, [], `${name} in ${THEMES[i]}`);
@@ -97,9 +97,24 @@ async function looks() {
 }
 // English, Tagalog, Bisaya (Cebuano): buttons where there is room, a list on small screens, the same codes inside.
 async function languages() {
-  for (const viewport of [computer, phone]) {
+  // The globe and the word "Language" stand beside the choice at every size, in every language and theme, and cover nothing.
+  const wide = { width: 1920, height: 1000 }, THEMES = ['classic', 'white', 'olive', 'burgundy', 'navy'];
+  await Promise.all([[320, 640], [360, 740], [430, 932], [768, 1024], [844, 390], [1366, 768], [1920, 1000]].map(async ([width, height], i) => {
+    const { page, context } = await open('#/about', { viewport: { width, height }, theme: THEMES[i % 5] }); await page.locator('#view h1').waitFor();
+    for (const lang of ['en', 'tl', 'ceb']) for (const theme of THEMES) {
+      await chooseLanguage(page, lang); await page.evaluate(t => { document.documentElement.dataset.theme = t; }, theme);
+      const seen = await page.evaluate(() => {
+        const word = document.querySelector('#lang-word'), globe = word.querySelector('svg').getBoundingClientRect(), box = e => e.getBoundingClientRect(), all = [...document.querySelectorAll('#top :is(a, button, input, select, label)')].filter(e => e.getClientRects().length && !e.closest('#theme-menu')), over = [];
+        for (const a of all) { const r = box(a); if (r.left < 0 || r.right > innerWidth + 1) over.push('outside ' + (a.id || a.textContent)); for (const b of all) if (a !== b && !a.contains(b) && !b.contains(a)) { const s = box(b); if (Math.min(r.right, s.right) - Math.max(r.left, s.left) > 1.5 && Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top) > 1.5) over.push(`${a.id || a.textContent} on ${b.id || b.textContent}`); } }
+        const point = box(word); return { text: word.textContent, cut: word.scrollWidth > word.clientWidth + 1, globe: globe.width >= 16 && globe.height >= 16, over, free: word.contains(document.elementFromPoint(point.x + point.width / 2, point.y + point.height / 2)) };
+      });
+      assert.deepEqual(seen, { text: 'Language', cut: false, globe: true, over: [], free: true }, `${width} ${lang} ${theme}`);
+    }
+    await context.close();
+  }));
+  for (const viewport of [wide, computer, phone]) {
     const { page, context } = await open('#/reading', { viewport, saved: own }); await page.locator('#reading-day h2').waitFor(); const before = await page.evaluate(() => localStorage.getItem('fot-reading'));
-    const small = viewport === phone; assert.equal(await page.locator('#lang-list').isVisible(), small); assert.equal(await page.locator('#langs button').first().isVisible(), !small);
+    const small = viewport !== wide; assert.equal(await page.locator('#lang-list').isVisible(), small); assert.equal(await page.locator('#langs button').first().isVisible(), !small);
     assert.deepEqual(await page.locator(small ? '#lang-list option' : '#langs button').allTextContents(), ['English', 'Tagalog', 'Bisaya (Cebuano)']);
     await chooseLanguage(page, 'ceb'); await page.locator('#reading-day h2', { hasText: 'Mga Salmo' }).waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem('be-lang')), 'ceb', 'the code inside is the same'); assert.equal(await page.evaluate(() => localStorage.getItem('fot-reading')), before, 'progress is not touched');
@@ -107,6 +122,6 @@ async function languages() {
     await page.reload(); await page.locator('#reading-day h2', { hasText: 'Mga Salmo' }).waitFor(); await go(page, '#/bible/43/3', '#v16'); assert.equal(await page.locator('#v16 [lang=ceb]').count(), 1);
     await context.close();
   }
-  ok('full language names: buttons on a computer, a list on a phone, remembered');
+  ok('full language names: globe and label at 7 sizes, buttons where there is room, else a list, remembered');
 }
 try { await Promise.all([daily(), schedule(), looks(), languages()]); assert.deepEqual(errors, []); } finally { await browser.close(); }

@@ -230,7 +230,8 @@ function chrome() {
   document.documentElement.lang = LANG === 'tl' ? 'fil' : LANG;
   $('#nav').innerHTML = NAV.map(n => `<a href="#/${n}" data-to="${n}">${n === 'home' ? HOUSE : ''}${t(n)}</a>`).join('');
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
-  $('#langs').innerHTML = LANG_NAMES.map(([k, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" lang="en" translate="no">${n}</button>`).join('') + `<select id="lang-list" aria-label="Language" translate="no">${LANG_NAMES.map(([k, n]) => `<option value="${k}" lang="en"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  // A globe and the word "Language", the same in every language: who has the wrong one can still find it.
+  $('#langs').innerHTML = '<label id="lang-word" for="lang-list" lang="en" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5.5 5.6 5.5 13.4 0 19M12 2.5c-5.5 5.6-5.5 13.4 0 19"/></svg>Language</label>' + LANG_NAMES.map(([k, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" lang="en" translate="no">${n}</button>`).join('') + `<select id="lang-list" aria-label="Language" translate="no">${LANG_NAMES.map(([k, n]) => `<option value="${k}" lang="en"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
 }
 // On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.
 const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel-9|five-things|(bible-notes|discipleship)\/.)))/;

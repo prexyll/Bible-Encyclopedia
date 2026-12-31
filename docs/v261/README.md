@@ -32,8 +32,9 @@ The first three files are fetched side by side and may arrive in any order: they
 - Only *Restart Reading Plan* clears marks, and it asks first. A backup file is checked and compared before it replaces anything.
 
 ## Language names
-**English | Tagalog | Bisaya (Cebuano)** in the header, and in every place where a language is chosen. The codes inside (`en`, `tl`, `ceb`) are the same. Up
-to 1240 px wide, and on a phone held sideways, a list with the same full names takes the place of the three buttons. The names of the *Bibles* (KJV,
+**English | Tagalog | Bisaya (Cebuano)** in the header, and in every place where a language is chosen. The codes inside (`en`, `tl`, `ceb`) are the same. A globe and the word
+**Language** stand beside the choice at every size. The word is the same in every language, so that a person who has the wrong one can still find it. Up to 1640 px wide, and on a
+phone held sideways, a list with the same full names takes the place of the three buttons. The names of the *Bibles* (KJV,
 Tagalog, Cebuano) are unchanged.
 
 ## Tests
