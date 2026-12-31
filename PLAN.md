@@ -1,4 +1,4 @@
-# v262 Front page order and language list on phones - approved for publishing (owner, 2026-12-31)
+# v262 Front page order and language list on phones - approved and published (owner, 2026-12-31, `81737383`)
 
 Branch `review/v262-home-order`, from v261. A small correction (owner, 2026-12-31): on phones the Daily Bible Reading stood above the banner. The order is now the same on every
 screen: header with search and language, banner, Daily Bible Reading, the rest. One style rule was taken out. Second correction: one choice in the language list is enough; phones opened

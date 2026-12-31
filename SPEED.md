@@ -67,7 +67,7 @@ If one fails, it names the biggest files. Move something to "later". Do not rais
 |---|---|---|---|---|---|
 | Final v261 (2026-12-31), the same command | 324 → 336 | 286 → 287 | 286 → 287 | 261 → 262 | 282 → 283 |
 
-The 12 KB on the front page are the Daily Bible Reading card. Only 4 KB are left under the limit: move something to "later" before anything is added there.
+The 12 KB on the front page are the Daily Bible Reading card. v262 measures the same (336 to 337 KB). Only 3 to 4 KB are left under the limit: move something to "later" before anything is added there.
 
 | Old devices and weak lines, final v261, the middle one of three runs each (2026-12-31) | v260 | v261 |
 |---|---|---|

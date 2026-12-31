@@ -1,4 +1,4 @@
-# Children and Youth Ministry: what remains after v261
+# Children and Youth Ministry: what remains after v262
 
 Brought up to date on 2026-12-31 for v261 (Daily Bible Reading, language names, booklet page, Bible Drawings; approved by the owner). Remove a line only when it is done
 and checked. "Owner" means that nobody else may mark it as done.
@@ -36,10 +36,10 @@ and checked. "Owner" means that nobody else may mark it as done.
 ## Technical
 | # | What remains |
 | --- | --- |
-| 16 | **First page:** 336 KB of 340 KB since v261, with every request counted. Never raise the limit: move something to "later" before adding anything there |
+| 16 | **First page:** 337 KB of 340 KB since v262, with every request counted. Never raise the limit: move something to "later" before adding anything there |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
-| 19 | At the release after v262 add v262's commit to `RELEASED` in `tests/update-browser.mjs` (v261 is in) |
+| 19 | At the release after v262 add v262's commit (`8173738`) to `RELEASED` in `tests/update-browser.mjs` (v261 is in) |
 | 26 | The Tagalog and Bisaya words of the reading plan and of the booklet descriptions (v261) are drafts for a native reader (docs/v261/README.md) |
 
 ## v260: Print Studio, Bible Drawings and presenting from a phone
@@ -51,6 +51,14 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 23 | **Real equipment:** two-sided printing, large posters, an iPhone and an Android phone mirrored to a TV or projector | Owner |
 | 24 | Lessons open about 50 ms later the first time on a slow computer (SPEED.md). Accepted for the lighter start; look at it again if more is added to that page | Claude |
 | 25 | Gospel studies with their own page (Gospel roads, Three standards) have no phone button yet; they can be presented from the Control Center | Claude |
+| 27 | **Language list on real phones:** one choice on Android Chrome and one on iPhone Safari. Only Chromium with the size and touch of phones was used here | Owner |
+
+## v262 as published: what was checked on the public site
+- `main` was set to `81737383`; the site served v262 57 seconds after the push. All 2,461 app files are the same, byte for byte, as in that commit.
+- Two browsers with the public v261, a computer and one with the size and touch of a phone, updated by themselves in 5.6 and 4.4 seconds with one reload. Reading plan with its starting date and marks, language,
+  theme, church details, print presets, schedules, a media file and the computer's complete offline library were kept.
+- With and without internet: banner above the Daily Bible Reading; English, Bisaya and Tagalog each with one choice, on the same page, with the same list and no focus from the app; missed readings, drawing 61, booklets.
+- Before publishing: full regression 89 of 89, low-end and slow internet 2 of 2, stress 2 of 2.
 
 ## v261 as published: what was checked on the public site
 - `main` was set to `896f3d9c`; the site served v261 58 seconds after the push. All 2,461 app files are the same, byte for byte, as in that commit.
