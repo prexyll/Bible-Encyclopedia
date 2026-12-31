@@ -6,12 +6,36 @@ const PrintBooklets = (() => {
   const DEFAULTS = { lang: '', appLang: '', design: 'olive', paper: 'a4', fold: 'fold', size: 10, margin: 12, length: 'two', words: true, verses: true, questions: true, apply: true, contents: true, skip: '', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0 };
   const skipKey = (slug, id) => `${slug}/${id}`;
 
+  // One line for each card, only naming what the lessons inside are about (their titles). Not printed. Drafts, for the owner to read.
+  const ABOUT = {
+    salvation: ['How to be saved, by grace and not by works.', 'Kung paano maligtas: sa biyaya, hindi sa mga gawa.', 'Unsaon pagkaluwas: pinaagi sa grasya, dili sa mga buhat.'],
+    assurance: ['How to know from the Bible that you are saved.', 'Kung paano malalaman mula sa Biblia na ikaw ay ligtas.', 'Unsaon pagkahibalo gikan sa Biblia nga ikaw naluwas.'],
+    security: ['Why a believer is kept safe forever in Christ.', 'Kung bakit ligtas magpakailanman kay Cristo ang mananampalataya.', 'Nganong ang magtutuo luwas sa kahangtoran diha kang Cristo.'],
+    baptism: ['Why a believer should be baptized.', 'Kung bakit dapat magpabautismo ang mananampalataya.', 'Nganong ang magtutuo kinahanglan magpabautismo.'],
+    bible: ['Reading, studying and rightly dividing the Bible.'],
+    prayer: ['What to do, and what not to do, when you pray.'],
+    church: ['Joining a local church, going to church and the Lord’s Supper.'],
+    growth: ['Obeying God, growing in grace and being filled with the Spirit.'],
+    temptation: ['How temptation works, resisting the devil, and victory over sin.'],
+    witness: ['Why and how to tell others the gospel.'],
+  };
+  // Small covers, as the front page is printed: the picture whole (4 to 3), the title below it, on paper of the A5 shape. A drawing is
+  // made only when its card comes near the screen. The full-size cover is on the booklet's own page.
   function shelf(el) {
     const lang = store.get(KEY, {}).appLang === LANG && store.get(KEY, {}).lang || LANG, design = store.get(KEY, {}).design || 'olive';
     loadStyle('print-studio');
-    el.innerHTML = `<div class="page wide ps">${LessonView.crumb('#/print', 'Print Studio')}<h1>New Believers Booklets</h1>
+    el.innerHTML = `<div class="page wide ps ps-shelf">${LessonView.crumb('#/print', 'Print Studio')}<h1>New Believers Booklets</h1>
       <p class="lead">Ten small booklets made from the lessons already in Foundation of Truth. Print on A4, fold once and staple.</p>
-      <div class="ps-sections">${LIST.map((x, i) => `<a class="ps-section" href="#/print/booklets/${x.slug}"><span class="ps-thumb t-${design}">${PrintArt.own(PrintArt.scene(x.art))}</span><b>${i + 1}. ${esc(x.title[lang] || x.title.en)}</b><span>${Object.keys(x.title).length > 1 ? 'English, Tagalog, Cebuano' : 'English'}</span></a>`).join('')}</div></div>`;
+      <ul class="ps-books">${LIST.map((x, i) => {
+        const own = x.title[lang] ? lang : 'en', title = esc(x.title[own]), words = own === 'tl' ? 'fil' : own;
+        return `<li class="ps-book"><span class="ps-cover t-${design}" aria-hidden="true"><span class="ps-pic" data-art="${x.art}"></span><b lang="${words}">${title}</b></span>
+          <div><h2 lang="${words}">${i + 1}. ${title}</h2><p lang="${words}">${ABOUT[x.slug][own === 'tl' ? 1 : own === 'ceb' ? 2 : 0]}</p><small>${Object.keys(x.title).length > 1 ? 'English, Tagalog, Bisaya (Cebuano)' : 'English'}</small><a class="btn main" href="#/print/booklets/${x.slug}" aria-label="Select ${title}">Select</a></div></li>`;
+      }).join('')}</ul></div>`;
+    const draw = box => { box.innerHTML = PrintArt.own(PrintArt.scene(box.dataset.art)); }, boxes = [...el.querySelectorAll('.ps-pic')];
+    if (typeof IntersectionObserver !== 'function') { boxes.forEach(draw); return null; }
+    const watch = new IntersectionObserver(seen => seen.forEach(x => { if (x.isIntersecting) { watch.unobserve(x.target); draw(x.target); } }), { root: el, rootMargin: '200px' });
+    boxes.forEach(x => watch.observe(x));
+    return () => watch.disconnect();
   }
 
   async function compose(slug, s, current = () => true) {

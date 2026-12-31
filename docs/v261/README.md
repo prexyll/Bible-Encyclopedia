@@ -37,6 +37,12 @@ The first three files are fetched side by side and may arrive in any order: they
 phone held sideways, a list with the same full names takes the place of the three buttons. The names of the *Bibles* (KJV,
 Tagalog, Cebuano) are unchanged.
 
+## New Believers Booklets, the page to choose from
+Small covers (112 px wide, the whole 4 to 3 drawing and the title on A5-shaped paper), a title, one line about the booklet and *Select*. Four in a row from 1600 px, three from
+1025, two from 600, else one. A drawing is made only when its card comes near the screen. The covers were huge because the page used style names that did not exist.
+The booklets, the drawings and the printed sizes are unchanged; the full-size cover is in the preview. The one-line descriptions (`ABOUT` in `js/print-booklets.js`) are new, only name what the lessons
+are about, and are for the owner to read.
+
 ## Tests
 `tests/reading-progress.test.mjs` (counting, missed days, leap day, New Year, starting dates, restart, backup), `tests/reading-progress-browser.mjs` (as a reader uses it; 3
 languages, 5 themes with readable colours, phone and computer), `tests/update-browser.mjs` (progress is kept by an update).

@@ -15,6 +15,8 @@ try{
   // Warm content before the memory comparison, including the original lesson's lazy Scripture files.
   await page.goto(fileURL(root)+'#/bible/43/3');await ready('#text .vrow');
   await page.goto(fileURL(root)+'#/study/theo/1');await ready('.lvl');await page.waitForFunction(()=>[...document.querySelectorAll('#view [data-verse]')].every(d=>d.textContent.trim()));await page.waitForTimeout(100);
+  // The app also fetches the front page's parts quietly (v261: with today's reading). They come once: before the comparison, not during it.
+  await page.evaluate(()=>loadLater(NEEDS.home()));
   const metrics=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
   await cdp.send('HeapProfiler.collectGarbage');const before=await metrics(),domBefore=await cdp.send('Memory.getDOMCounters'),timings=[];
   for(let i=0;i<8;i++){

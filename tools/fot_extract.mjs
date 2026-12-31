@@ -24,7 +24,7 @@ for (const file of files) {
   }));
 }
 const aliases = vm.runInNewContext(
-  fs.readFileSync(path.join(root,'js/reading-calendar-view.js'),'utf8') + '\n;READING_ALIASES',
+  fs.readFileSync(path.join(root,'js/reading-calendar.js'),'utf8') + '\n;READING_ALIASES',
   Object.create(null), {timeout:5000,codeGeneration:{strings:false,wasm:false}}
 );
 // Reject anything that JSON would silently lose or change.

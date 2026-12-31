@@ -205,7 +205,7 @@ var FOTClassroom = globalThis.FOTClassroom || (() => {
       #ministry-print .write{border-bottom:1px solid #777;height:22pt}#ministry-print table{border-collapse:collapse;break-inside:avoid}#ministry-print td{width:18pt;height:18pt;text-align:center;font:12pt monospace}#ministry-print li{break-inside:avoid}#ministry-print .grid td{border:1px solid #000}#ministry-print .bingo td{width:110pt;height:48pt;font:12pt Georgia,serif}
       #ministry-print .how{border:1px solid #000;border-radius:6pt;padding:5pt 8pt;margin:8pt 0;break-inside:avoid;font-size:11.5pt;line-height:1.35}#ministry-print .how :is(ol,ul){margin:2pt 0 0;padding-left:16pt}#ministry-print .page{break-after:page}#ministry-print .cut{border:1px dashed #000;padding:8pt;margin:0 0 8pt;break-inside:avoid}#ministry-print .wide{width:100%}#ministry-print .wide td,#ministry-print .wide th{border:1px solid #000;height:30pt;font:11pt Georgia,serif;text-align:left;padding:0 4pt}}</style>${html}`;
     document.body.append(box);
-    const over = ['afterprint', 'hashchange', 'pointerdown', 'keydown'], end = () => { box.remove(); over.forEach(k => removeEventListener(k, end, true)); };
+    const over = ['afterprint', 'hashchange', 'pointerdown', 'keydown', 'change'], end = () => { box.remove(); over.forEach(k => removeEventListener(k, end, true)); };
     over.forEach(k => addEventListener(k, end, true));
     window.print();
   }

@@ -76,6 +76,30 @@ async function handouts() {
   await context.close();
 }
 
+// The page to choose a booklet from: small covers of one size, 1 to 4 in a row, drawn only when they come near (owner, 2026-12-31).
+async function shelf() {
+  const sizes = new Set();
+  await Promise.all([[1920, 1000, 4], [1366, 768, 3], [1100, 800, 3], [820, 1180, 2], [844, 390, 2], [390, 844, 1], [320, 640, 1]].map(async ([width, height, cols], i) => {
+    const { page, context } = await open({ width, height }); await page.evaluate(() => { location.hash = '#/print/booklets'; }); await page.locator('.ps-book').first().waitFor(); await page.evaluate(() => PrintBase.stylesReady());
+    if (cols === 1) { await page.locator('.ps-pic svg').first().waitFor(); assert.ok(await page.locator('.ps-pic svg').count() < 10, 'covers further down wait'); }
+    for (const lang of ['en', 'tl', 'ceb']) {
+      await page.evaluate(([l, t]) => { document.documentElement.dataset.theme = t; setLang(l); chrome(); route(); }, [lang, ['classic', 'white', 'olive', 'burgundy', 'navy'][i % 5]]);
+      await page.waitForFunction(l => document.querySelector('.ps-book h2')?.lang === (l === 'tl' ? 'fil' : l), lang);
+      const seen = await page.evaluate(() => { const all = s => [...document.querySelectorAll(s)], top = document.querySelector('.ps-book').offsetTop;
+        return { cards: all('.ps-book').length, cols: all('.ps-book').filter(x => x.offsetTop === top).length, size: [...new Set(all('.ps-cover').map(x => `${x.offsetWidth}x${x.offsetHeight}`))], whole: all('.ps-pic').every(x => Math.abs(x.offsetWidth / x.offsetHeight - 4 / 3) < .03),
+          cut: all('.ps-cover, .ps-book').filter(x => x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1).length, empty: all('.ps-book h2, .ps-book p, .ps-cover b, .ps-book a.btn').filter(x => !x.textContent.trim()).length, wide: document.documentElement.scrollWidth - innerWidth }; });
+      sizes.add(...seen.size); assert.deepEqual({ ...seen, size: seen.size.length }, { cards: 10, cols, size: 1, whole: true, cut: 0, empty: 0, wide: 0 }, `${width} ${lang}`);
+    }
+    await page.locator('.ps-book').last().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('.ps-book:last-child .ps-pic svg'));
+    if (i < 5) { await page.evaluate(() => { document.querySelector('#view').scrollTop = 0; }); await page.screenshot({ path: path.join(output, `booklet-shelf-${width}.png`) }); }
+    if (width === 1366) { // The full-size cover: after Select, in the preview.
+      const small = await page.locator('.ps-pic').first().evaluate(x => x.offsetWidth); await page.locator('.ps-book a.btn').first().click(); await ready(page);
+      const big = page.locator('.pg-cover svg').first(); await big.waitFor(); assert.ok((await big.boundingBox()).width > small * 1.5, 'the full cover is on the booklet page');
+    }
+    await context.close();
+  }));
+  assert.equal(sizes.size, 1, 'the same size on every screen'); ok('booklet page: 4, 3, 2 or 1 in a row, small whole covers of one size, drawn when near, full size after Select');
+}
 async function booklets() {
   const { page, context } = await open(); await page.evaluate(HELP);
   const r = await page.evaluate(async groups => {
@@ -219,4 +243,4 @@ async function paper() {
   await context.close();
 }
 
-try { await Promise.all([handouts(), charts()]); await Promise.all([booklets(), cards()]); await Promise.all([custom(), paper()]); assert.deepEqual(outside, [], 'nothing is asked from the internet'); } finally { await browser.close(); }
+try { await Promise.all([handouts(), charts()]); await Promise.all([booklets(), cards()]); await Promise.all([custom(), paper()]); await shelf(); assert.deepEqual(outside, [], 'nothing is asked from the internet'); } finally { await browser.close(); }

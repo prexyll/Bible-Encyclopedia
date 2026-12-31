@@ -100,7 +100,7 @@ def safe_asset(root, path):
 
 def require_clean(root):
     state = git(root, "status", "--porcelain", "--untracked-files=no", "--", "data", "db",
-                "js/reading-calendar-view.js")
+                "js/reading-calendar.js")
     require(not state.strip(), "Tracked content is modified; commit or use a clean review worktree.")
 
 

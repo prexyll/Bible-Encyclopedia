@@ -10,7 +10,7 @@
   ["ministry/games-more.js?v=261",24457,"b5cea55b08227a9c",8686],
   ["ministry/scenes.js?v=261",40684,"a7b73905b4a6b929",12805],
   ["ministry/stage.js?v=261",30013,"c0abd1f55e780402",10765],
-  ["ministry/classroom.js?v=261",45314,"8a93816a620e2728",16485],
+  ["ministry/classroom.js?v=261",45324,"01e51f89ec313c5d",16487],
   ["ministry/data/course.js?v=261",49235,"03319ab834f4e76f",10972]
 ],
 "en":[
@@ -1896,7 +1896,7 @@
   ["ministry/view.js?v=261",34087,"2b287bb70b72a2a7",11272],
   ["ministry/pack.js?v=261",10499,"74a1baba013ff4a2",3969],
   ["ministry/data/course.js?v=261",49235,"03319ab834f4e76f",10972],
-  ["ministry/classroom.js?v=261",45314,"8a93816a620e2728",16485],
+  ["ministry/classroom.js?v=261",45324,"01e51f89ec313c5d",16487],
   ["ministry/data/coloring.en.js?v=261",31490,"c4bee9ad9b71929e",5039],
   ["ministry/art/coloring/OBJ-COLORING-F01.webp?v=261",22952,"6dee9806bc761246",22952],
   ["ministry/art/coloring/OBJ-COLORING-F03.webp?v=261",55426,"f7cbffc36f1662ba",55426],

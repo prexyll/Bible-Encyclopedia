@@ -305,6 +305,7 @@ header#top #theme-menu{max-height:calc(100dvh - 120px);overflow:auto}
 #lang-list{display:none;font:inherit;font-size:.9rem;font-weight:700;min-height:36px;padding:6px 8px;border:0;border-radius:0;background:var(--gold);color:var(--bg);cursor:pointer}#lang-list option{background:var(--panel);color:var(--ink);font-weight:400}#lang-list option:checked{background:var(--gold);color:var(--bg);font-weight:700}#lang-list:focus-visible{outline-offset:-4px;outline-color:var(--bg)}
 @media (max-width:1640px),(max-height:500px) and (orientation:landscape){#langs button{display:none}#lang-list{display:block}}
 @media (max-width:700px),(pointer:coarse){#lang-list{min-height:44px}}
+@media (max-width:345px){header#top #lang-word{gap:4px;padding-inline:5px;font-size:.8rem}header#top #lang-word svg{width:16px;height:16px}header#top #lang-list{font-size:.8rem;padding-inline:4px}}
 @media (min-width:1241px) and (max-width:1640px){header#top #find input{width:122px;padding-inline:8px}header#top #nav a{padding-inline:7px}header#top{gap:10px}}
 @media (min-width:701px) and (max-width:900px) and (min-height:501px){header#top #find input{width:104px;padding-inline:8px}header#top{gap:8px}header#top #lang-word{padding-inline:7px}}
 @media (min-width:701px) and (max-width:739px) and (min-height:501px){header#top #find input{width:84px}header#top #lang-word{gap:4px;padding-inline:5px}}
