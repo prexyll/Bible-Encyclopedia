@@ -276,9 +276,10 @@ function viewFOTControlCenter(target) {
     if (item.data.type !== 'bible') { lang.value = item.language; FOTControlMemory.lang = lang.value; }
     const data = { background: { id: 'classic' }, ...item.data };
     if (data.type === 'bible') picked.edition = data.edition || FOTContent.EDITION[item.language];
-    show(data, itemName(item));
+    const shown = show(data, itemName(item)).then(ok => { if (ok && preview) preview.item = item.id; return ok; });
     if (tab === 'hymn') renderTab();
     if (tab === 'bible') { const b = body.querySelector('.fot-editions'); b?.refresh?.(); }
+    return shown;
   }
   function stopEditing() { if (!editing) return; editing = null; renderSchedule(); drawPreview(); }
   function editItem(item) {
@@ -355,6 +356,18 @@ function viewFOTControlCenter(target) {
     row(alertText, alertMode, button('Alert / Announcement', showAlert), button('Clear Alert', () => FOTShow.clearAlert())));
   // The window controls sit beside the title (owner's layout), which leaves more height for the picture.
   liveHead.append(displayMode, button('Open Live Window', () => FOTShow.openWindow(displayMode.value)), button('Reconnect Live', () => FOTShow.reconnect()));
+  // A phone or tablet has no second window: it shows the slides itself and is mirrored. At the end of an item the next one of the schedule follows.
+  if (typeof PhoneShow !== 'undefined' && !teachingDesktopAvailable()) liveBox.insertBefore(row(button('⛶ ' + PhoneShow.word('here'), presentHere, 'fot-go fot-here')), liveFrame);
+  async function presentHere() {
+    const live = FOTShow.live;
+    if (preview) goLive(); else if (live.standby || !live.deck.length) { const first = FOTShow.items()[0]; if (!first?.data || !await select(first)) return say(PhoneShow.word('first')); goLive(); }
+    PhoneShow.open({ beyond: async by => {
+      const items = FOTShow.items(), next = items[items.findIndex(x => x.id === preview?.item) + by];
+      if (!preview?.item || !next?.data || !await select(next)) return false;
+      if (by < 0) stepPreview(preview.slides.length);
+      goLive(); return true;
+    } });
+  }
   function renderLive() {
     const live = FOTShow.live, view = FOTShow.view();
     liveScreen.set(view);

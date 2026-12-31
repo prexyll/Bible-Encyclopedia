@@ -1,0 +1,19 @@
+/* Presenting from a phone (js/phone-show.js): the slide alone, on black, from edge to edge. */
+.ph-show{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
+.ph-show::backdrop{background:#000}
+.ph-stage,.ph-glass{position:absolute;inset:0}
+.ph-show{-webkit-tap-highlight-color:transparent}
+.ph-glass{touch-action:none;outline:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ph-tube .ph-glass{display:none}
+.ph-tools{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 16px);padding:6px;border-radius:12px;background:rgba(12,18,30,.88);font:16px/1.2 var(--fot-font,sans-serif);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.ph-tools.on,.ph-tube .ph-tools{opacity:1;visibility:visible}
+.ph-tools button{min-width:48px;min-height:48px;padding:6px 12px;border:1px solid #7486a4;border-radius:8px;background:#263852;color:#fff;font:inherit;touch-action:manipulation}
+.ph-tools button[hidden]{display:none}
+.ph-tools button:disabled{opacity:.45}
+.ph-tools button[aria-pressed=true]{background:#dfc47e;color:#101b30}
+.ph-tools button:focus-visible{outline:3px solid #dfc47e}
+.ph-tools output{min-width:64px;text-align:center}
+.ph-hint{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 24px);padding:8px 16px;border-radius:10px;background:rgba(12,18,30,.88);font:16px/1.35 var(--fot-font,sans-serif);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.ph-hint.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.ph-tools,.ph-hint{transition:none}}
+@media print{.ph-show{display:none}}

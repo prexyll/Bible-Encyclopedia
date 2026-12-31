@@ -20,6 +20,7 @@ const FOTHymnalView = (() => {
   // In a list of both collections, English comes first, then Cebuano, each in its own number order.
   const byLanguage = (a, b) => Number(a.language === 'ceb') - Number(b.language === 'ceb');
   const key = h => h.language + ':' + h.number;
+  let current = null; // the hymn that is open, for presenting it from a phone
   function select(hymns, { q = '', category = '', sort = 'number' } = {}) {
     const needle = plain(q), numeric = /^[a-z]?\d+$/i.test(String(q).trim());
     const digits = s => Number(String(s).replace(/\D/g, ''));
@@ -90,7 +91,7 @@ const FOTHymnalView = (() => {
       return line;
     }
     function show(hymn, scroll = true) {
-      state.open = hymn ? key(hymn) : '';
+      state.open = hymn ? key(hymn) : ''; current = hymn || null;
       listing.hidden = Boolean(hymn); reader.hidden = !hymn;
       reader.replaceChildren();
       if (!hymn) return redraw();
@@ -128,8 +129,8 @@ const FOTHymnalView = (() => {
     sort.onchange = () => { state.sort = sort.value; state.page = 0; redraw(); };
     redraw();
     show(hymns.find(h => key(h) === state.open) || null, false);
-    return { element: root, dispose() { root.remove(); } };
+    return { element: root, dispose() { root.remove(); current = null; } };
   }
-  return Object.freeze({ mount, lyrics, select, PER_PAGE });
+  return Object.freeze({ mount, opened: () => current, lyrics, select, PER_PAGE });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTHymnalView;

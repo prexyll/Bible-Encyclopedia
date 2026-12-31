@@ -42,9 +42,9 @@ export const AREAS = {
   },
   presentation: {
     about: 'Presentation and projector',
-    files: [/^fot-live\.html$/, /^js\/fot-(control-center|content|show|slides|media|office|translate|library|service-schedule|bible-search)/,
+    files: [/^fot-live\.html$/, /^(js|css)\/phone-show\./, /^js\/fot-(control-center|content|show|slides|media|office|translate|library|service-schedule|bible-search)/,
       /^js\/presentation\.js$/, /^css\/(fot-control|fot-stage|presentation)\.css$/, /^data\/(teaching-library|related-studies)\.js$/],
-    tests: ['fot-control-editor-browser', 'fot-control-live-browser', 'fot-display-verify-browser', 'fot-library-browser', 'fot-presentation-browser',
+    tests: ['phone-show-browser', 'fot-control-editor-browser', 'fot-control-live-browser', 'fot-display-verify-browser', 'fot-library-browser', 'fot-presentation-browser',
       'fot-session-import-browser', 'presentation-browser', 'projector-text-browser', 'related-study-browser'],
   },
   timeline: {

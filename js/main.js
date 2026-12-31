@@ -17,7 +17,7 @@ function track() {
   $('#back').hidden = VISITED.length < 2;
 }
 // The map writes the chosen event in the address. Back must know the page by that address.
-function renamed() { if (VISITED.length) { VISITED[VISITED.length - 1] = currentPage = location.hash; remember('map', '', $('#view')); } }
+function renamed() { if (VISITED.length) { VISITED[VISITED.length - 1] = currentPage = location.hash; remember('map', '', $('#view')); } showButton(); }
 // Large files a page needs before it can be drawn. Every other page opens without waiting (SPEED.md).
 const PRINT_PARTS = { handouts: ['printHandouts'], booklets: ['printBooklets'], cards: ['printCards'], charts: ['printCharts'], custom: ['printCustom'] };
 const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: p => p[1] ? ['printHome', ...PRINT_PARTS[p[1]] || ['printStudio']] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };
@@ -59,7 +59,7 @@ addEventListener('afterprint', () => { printing = false; });
 // The browser may offer installation before js/offline.js has loaded. Keep the offer for its Install button.
 let installOffer = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installOffer = e; document.dispatchEvent(new Event('fot-install')); });
-const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing || !!$('[data-round], .fv-view[open], .ps-view.editing, .cu-parts');
+const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing || !!$('[data-round], .fv-view[open], .ps-view.editing, .cu-parts, .ph-show');
 // A reload would stop a video or song. A YouTube frame cannot say whether it is playing, so it counts.
 const playing = () => [...document.querySelectorAll('video, audio')].some(x => !x.paused && !x.ended) || !!document.querySelector('iframe[src*="youtube"]');
 // Pages where work is done (printing, choosing a file, preparing a service) and pages of text that are being read.
@@ -214,6 +214,7 @@ function route() {
   const page = name === 'study' && (parts[1] === 'reading' || parts[1] === 'gospel') ? parts[1] : name;
   const on = Object.keys(MENU).find(k => MENU[k].includes(page));
   $$('#nav a').forEach(a => a.dataset.to === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  showButton();
   document.title = name === 'home' ? 'Foundation of Truth' : `${$('h1', v)?.textContent || t(name)} · Foundation of Truth`;
 }
 const HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>';
@@ -223,6 +224,18 @@ function chrome() {
   $('#q').placeholder = t('find'); $('#q').setAttribute('aria-label', t('find')); $('#find button').textContent = t('search');
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }
+// On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.
+const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel$|(bible-notes|discipleship)\/.)))/;
+const touchOnly = !teachingDesktopAvailable();
+function showButton() { if (touchOnly) $('#teach-enter').hidden = !SHOWS.test(location.hash); }
+if (touchOnly) $('#teach-enter').onclick = async () => {
+  const root = document.documentElement, at = location.hash;
+  // Asked at once: a browser allows it only directly after the tap, not after a download.
+  root.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+  toast(t('loading'));
+  try { await loadLater(['phoneShow']); if (location.hash === at) { await PhoneShow.page(); return doneLoading(); } } catch (e) { toast(e.message); }
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+};
 $('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; setLang(l); chrome(); route(); };
 $('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const r = parseRef(q); $('#q').blur(); location.hash = r ? refUrl(r) : '#/search/' + encodeURIComponent(q); };
 $('#pclose').onclick = closePanel;

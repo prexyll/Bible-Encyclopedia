@@ -137,6 +137,12 @@ const FOTShow = (() => {
     screenSize = { width, height };
     clearTimeout(settle); settle = setTimeout(reshape, 250);
   }
+  // Presenting on this device itself (js/phone-show.js): its own screen gives the shape, and null gives the usual one back.
+  function fit(size) {
+    if (connected()) return;
+    if (size) return measured(size);
+    screenSize = null; clearTimeout(settle); reshape();
+  }
   function zoomBy(step) {
     const zooms = FOTSlides.ZOOMS, at = Math.max(0, zooms.indexOf(live.zoom));
     live.zoom = zooms[Math.max(0, Math.min(zooms.length - 1, at + step))];
@@ -212,7 +218,7 @@ const FOTShow = (() => {
 
   return Object.freeze({
     items, add, update, remove, move, saveAs, open, forget, savedNames, exportText, importText, media,
-    live, view, openWindow, reconnect, go, step, zoomBy, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
+    live, view, openWindow, reconnect, go, step, zoomBy, fit, reshape, samePlace, standby, black, setAlert, clearAlert, dropPrivate, toggleMedia,
     connected, output, notice: () => notice,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   });

@@ -207,7 +207,7 @@ const Teaching = (() => {
     if (active) { await TeachingReader.reflow(entryAnchor); if(!active||revision!==modeRevision)return;rememberOrigin(); wake(); view().focus({preventScroll:true}); }
   }
   function init() {
-    const button = document.getElementById('teach-enter'); if (!button) return;button.hidden=!teachingDesktopAvailable();if(button.hidden)return;
+    const button = document.getElementById('teach-enter'); if (!button||!teachingDesktopAvailable()) return;button.hidden=false; // js/main.js uses it on phones
     button.onclick = enter;
     const control = (key,i,icon) => `<button type="button" data-teach="${key}" data-label="${i}">${icon}<span>${text(i)}</span></button>`;
     bar = document.createElement('aside'); bar.id='teaching-toolbar'; bar.hidden=true;
