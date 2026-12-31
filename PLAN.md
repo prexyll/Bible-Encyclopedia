@@ -1,4 +1,4 @@
-# v260 Print Studio and performance - approved for merging and publishing (owner, 2026-12-31)
+# v260 Print Studio and performance - approved and published (owner, 2026-12-31, `40fd5a27`)
 
 Branch `review/v260-print-studio`, from v259. The owner approved the plan, the drawing standard and the corrections (subject to a final
 Scripture and doctrine check). Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings: docs/v260/DRAWINGS.md.

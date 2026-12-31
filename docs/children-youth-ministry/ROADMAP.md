@@ -39,7 +39,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 16 | **First page:** 324 KB of 340 KB since v260, now with every request counted. Never raise the limit |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
-| 19 | At the next release add v260's released commit to `RELEASED` in `tests/update-browser.mjs` |
+| 19 | At the next release add `v260: '40fd5a27'` to `RELEASED` in `tests/update-browser.mjs` |
 
 ## v260: Print Studio, Bible Drawings and presenting from a phone
 | # | What remains | Who |
@@ -50,6 +50,15 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 23 | **Real equipment:** two-sided printing, large posters, an iPhone and an Android phone mirrored to a TV or projector | Owner |
 | 24 | Lessons open about 50 ms later the first time on a slow computer (SPEED.md). Accepted for the lighter start; look at it again if more is added to that page | Claude |
 | 25 | Gospel studies with their own page (Gospel roads, Three standards) have no phone button yet; they can be presented from the Control Center | Claude |
+
+## v260 as published: what was checked on the public site
+- `main` was set to the approved commit `40fd5a27`; the site served v260 57 seconds after the push. All 2,459 app files are the same, byte for byte, as in that commit.
+- Two browsers with the public v259, a computer and a phone, updated by themselves in 5.7 and 5.5 seconds with one reload. Language, theme, church details,
+  print presets, schedules, a media file and the computer's complete offline library were kept.
+- Network cut off completely: the Bible, drawings 49 and 71, all six Print Studio sections, the hymnal, the Timeline and the reading calendar on the computer;
+  on the phone the chapter opened before, and its full-screen presentation. A Bible book never opened, on a device without the offline download, still needs internet once.
+- Download until the first page is loaded, as Chrome counted it on the public site: front page 395 → 272 KB, Timeline 377 → 233, Print Studio 545 → 231.
+- Before publishing: full regression 88 of 88, low-end and slow internet 2 of 2, stress 2 of 2.
 
 ## v259 as published: what was checked on the public site
 - `main` was set to the approved commit `7fb22bf8`; the site served v259 52 seconds after the push. All 2,445 app files, with the 797 artwork files, are the
