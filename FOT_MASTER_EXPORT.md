@@ -224,7 +224,9 @@ file untouched. Its export and the app: 477 files, 477 files, 0 differences. **T
 alone. `tests/test_fot_revelation_order.py` runs steps v27, v28, v40, v34 and v57 and compares the result with `data/visuals.js`.
 `fot_print_sets_v57.sql` is the second script of the same step. It only adds tables: print_set, print_set_title, print_set_source,
 print_set_verse and print_page_label (Print Studio booklets, verse subjects and labels).
-**Not yet done:** the full rehearsal (`fot_migration_rehearsal.py`) on a rebuilt master and on the owner's master. Freeze the step on release.
+Rehearsed on 2026-12-31: a master rebuilt from v259 (v56) was updated on a copy with `fot_migration_rehearsal.py`. READY: 133 of 135 tables
+unchanged, 5 new, 0 Bible verses changed, 478 exported and 478 app files, 0 differences. **The owner's own master has not been tested.**
+Freeze the step on release.
 
 ## Replaying the whole chain without the owner's master (2026-12-28)
 
