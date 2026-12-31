@@ -278,6 +278,7 @@ a.ps-item:hover .thumb{outline:3px solid var(--gold);outline-offset:1px}
 
 .pg h2.cu-h{padding-top:0;line-height:1.12;text-wrap:balance}.cu-line{border:0;border-top:.5mm solid var(--pg);margin:.4em 0}.cu-photo{display:block;max-width:100%;margin:0 auto}.cu-miss{border:.3mm dashed #999;padding:.4em;color:#777}
 .cu .art-box{margin:0 auto}.cu:is(.at-middle,.at-spread) .pg-in{display:flex;flex-direction:column;justify-content:center}.cu.at-spread .pg-in{justify-content:space-between}
+.pf.pc::after,.pf.t-modern:has(.pc-pic)::after{display:none}
 #ps-print .cu-miss{visibility:hidden}.cu-ground{position:absolute;inset:0;opacity:.16}.cu-ground .art-box{border:0;border-radius:0}
 .pf.cu:not(.bd-design)::after{all:unset}.pf.cu.bd-thin::after,.pf.cu.bd-thick::after,.pf.cu.bd-double::after,.pf.cu.bd-round::after{content:"";position:absolute;inset:4mm;border:.3mm solid var(--pa);pointer-events:none}
 .pf.cu.bd-thick::after{border-width:1.6mm}.pf.cu.bd-double::after{border:1.4mm double var(--pa)}.pf.cu.bd-round::after{border-width:.7mm;border-radius:7mm}

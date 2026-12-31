@@ -146,7 +146,9 @@ const PrintDocs = (() => {
       label(T.apply);
       if (doc.apply) text('apply', short ? first(doc.apply) : doc.apply);
       if (doc.end && !short) text('end', doc.end);
-      if (!o.teacher) { add({ tag: 'p', cls: 'qu', text: T.response, keep: true }); add({ tag: 'div', cls: 'wl', lines: 2 }); }
+      // The teacher asks it, so the heading never stands alone.
+      add({ tag: 'p', cls: 'qu', text: T.response, keep: true });
+      if (!o.teacher) add({ tag: 'div', cls: 'wl', lines: 2 });
     }
     if (o.questions && trim < 3) {
       const own = doc.review?.length ? doc.review.map(q => [q]) : asked.map(([h, refs, answer]) => [`${T.read} ${nameOf(refs[0], ed)}. ${/\?$/.test(h) ? h : T.ask.replace('{x}', h)}`, answer, refs]);

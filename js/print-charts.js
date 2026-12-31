@@ -81,7 +81,7 @@ const PrintCharts = (() => {
       const svg = $('#msvg', host), sea = getComputedStyle(box).backgroundColor, w = box.clientWidth, h = box.clientHeight;
       const html = still(svg).replace(/^<svg[^>]*>/, `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="FOT Sans, Arial, sans-serif"><rect width="${w}" height="${h}" fill="${sea}"/>`);
       const places = e.p.map(mapPlace).filter(Boolean);
-      return { title: e.t, svg: html, x: 0, y: 0, w, h, words: [say(`${e.y}. ${e.x}`), ...(e.r ? [say(names(e.r), 'also')] : []), ...(places.length ? [{ tag: 'h2', cls: 'lb', text: 'Places today', keep: true }, say(places.map((p, i) => `${i + 1}. ${p.n}: ${[p.now, p.land !== 'region' && p.land !== p.now && p.land].filter(Boolean).join(', ')}${p.sure === 'sure' ? '' : ` (${SURE[p.sure].toLowerCase()})`}`).join('\n'))] : []), say('Coasts, rivers and heights: Natural Earth and public elevation data. Today’s shores and rivers differ from Bible times.', 'sm')] };
+      return { title: e.t, svg: html, x: 0, y: 0, w, h, words: [say(`${e.y[0].toUpperCase()}${e.y.slice(1)}. ${e.x}`), ...(e.r ? [say(names(e.r), 'also')] : []), ...(places.length ? [{ tag: 'h2', cls: 'lb', text: 'Places today', keep: true }, say(places.map((p, i) => `${i + 1}. ${p.n}: ${[p.now, p.land !== 'region' && p.land !== p.now && p.land].filter(Boolean).join(', ')}${p.sure === 'sure' ? '' : ` (${SURE[p.sure].toLowerCase()})`}`).join('\n'))] : []), say('Coasts, rivers and heights: Natural Earth and public elevation data. Today’s shores and rivers differ from Bible times.', 'sm')] };
     } finally { stop?.(); Object.assign(MAP_CAM, camera); host.remove(); }
   }
   function endChart() {

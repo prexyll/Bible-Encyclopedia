@@ -222,6 +222,8 @@ file untouched. Its export and the app: 477 files, 477 files, 0 differences. **T
 `fot_visuals_v57.sql`, made by `tools/fot_visuals.py` from `db/visuals.txt`: 29 of the 78 drawings are corrected as the owner approved on
 2026-12-30. No drawing is added, renamed or linked anew. Each change names the v259 words, so a record that holds other words is left
 alone. `tests/test_fot_revelation_order.py` runs steps v27, v28, v40, v34 and v57 and compares the result with `data/visuals.js`.
+`fot_print_sets_v57.sql` is the second script of the same step. It only adds tables: print_set, print_set_title, print_set_source,
+print_set_verse and print_page_label (Print Studio booklets, verse subjects and labels).
 **Not yet done:** the full rehearsal (`fot_migration_rehearsal.py`) on a rebuilt master and on the owner's master. Freeze the step on release.
 
 ## Replaying the whole chain without the owner's master (2026-12-28)

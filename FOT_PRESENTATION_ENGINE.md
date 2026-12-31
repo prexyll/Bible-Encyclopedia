@@ -17,3 +17,19 @@ Run node --test tests/*.test.mjs and the existing SQLite audit/master/export/par
 ## Boundaries
 
 This is a refactor of the existing text-and-Scripture preview, not a general slide editor. Existing lesson tables, artwork and timeline presentation remain in their original views. Hymnal, service schedules, rich slide design, video/YouTube, PowerPoint handling, dual screens, database authoring and Windows installation/updating remain future increments. Review branch only; owner local approval is required before main merge or deployment.
+
+## On a phone (v260)
+
+A phone has no second window. It shows the slides itself, and its own screen mirroring puts them on the TV or projector. The app has no
+casting server and no pairing.
+
+- **Where:** the ⛶ button at the top of a Bible chapter, hymn, lesson, drawing, chart or map; and **Present on this device** in the
+  Presentation Control Center, which goes on through the whole schedule. Computers keep Teaching Mode and the Live window there.
+- **Use:** swipe to move, tap to show or hide the buttons (exit, previous, next, smaller, larger, black). A clicker or keyboard works too.
+  At the end of a chapter the next chapter follows.
+- **Screen:** full screen and sideways where the browser allows it. An iPhone does not allow it for a page: there the slide covers the whole
+  page, and the app opened from the Home Screen has no browser bars. The screen stays on where the phone supports it.
+- **Leaving:** Exit or the phone's Back returns to the same place on the page. An update never reloads the page while slides are shown.
+- **Code:** `js/phone-show.js` and `css/phone-show.css`, on the same slides and Live state as the Control Center (`js/fot-slides.js`,
+  `js/fot-show.js`). Loaded only when asked for. Test: `tests/phone-show-browser.mjs`.
+- **Not checked yet:** a real phone, TV or projector.

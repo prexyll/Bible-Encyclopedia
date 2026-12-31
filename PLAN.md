@@ -1,4 +1,4 @@
-# v260 Print Studio and performance - Phase 1 done on the review branch, not published (2026-12-30)
+# v260 Print Studio and performance - finished on the review branch, waiting for the owner's approval, not published
 
 Branch `review/v260-print-studio`, from v259. The owner approved the plan, the drawing standard and the corrections (subject to a final
 Scripture and doctrine check). Audit and plan: docs/v260/AUDIT-AND-PLAN.md. All 78 Bible Drawings: docs/v260/DRAWINGS.md.
@@ -12,13 +12,18 @@ Phase 1 (figures in SPEED.md):
 - Full Regression: 80 of 84; the 4 others then passed after the fixes above and in the tests' own waiting. Low-end 2 of 2, stress 2 of 2.
   The complete run is repeated before release.
 
-Bible Drawings, first part done:
-- The 14 approved samples are in the app (`js/drawing-art.js`); the 15 tables are real tables on pages, with the same look on slides.
-- Gallery with readable thumbnails, drawn only near the screen. On an upright phone the words stand under the picture. Full screen with zoom.
-- The approved word corrections (29 drawings, schema v57). Test: `tests/drawings-browser.mjs`.
-- Still to do: new artwork for 59, 60, 65, 73, 74 and 76 (their words are corrected, their pictures are not), then orders 2 and 3.
+Bible Drawings: all 78 done. Tables stay tables, flowcharts stay flowcharts, drawing 68 is unchanged (docs/v260/DRAWINGS.md).
+In drawing 49 the pastor's oversight and the deacons' serving stand side by side under Christ, the Head of the church. Drawing 71 says
+that the place of the trumpets in the first half is our interpretation.
 
-Then the Print Studio sections, with the performance checks after each phase. Nothing is merged or published before the owner's final approval.
+Print Studio: all six sections work (FOT_PRINT_STUDIO.md). The Gospel Tracts are unchanged.
+
+Bible chapters: the words show first (figures in SPEED.md).
+
+Presenting from a phone: FOT_PRESENTATION_ENGINE.md, "On a phone".
+
+Before release: the owner's approval; a native reader for the Tagalog and Cebuano labels; the rehearsal on the owner's own master; a real
+printer, phone and projector. Nothing is merged or published before the owner's final approval.
 
 # v259 Timeline corrections - approved and published (owner, 2026-12-30, `7fb22bf8`)
 

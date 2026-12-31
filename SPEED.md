@@ -83,6 +83,16 @@ Differences of under about 100 ms are within what two runs of the same version d
 | Open one drawing (the Tabernacle) | 152 ms | 163 ms |
 | Drawing files, compressed, loaded only when a drawing is opened | 32 KB | 61 KB |
 
+| Bible chapter, from the tap to the words (2026-12-30) | v259 | v260 |
+|---|---|---|
+| Processor 4× slower: opened directly / from the Timeline | 577 / 389 ms | 403 / 296 ms |
+| Slow line: opened directly / from the Timeline / after leaving a search | 5.9 / 4.0 / 4.3 s | 3.5 / 1.7 / 2.4 s |
+
+The words come first now; notes, references and study links follow. `tests/bible-first-browser.mjs` guards this.
+
+Print Studio: a handout takes 10 to 15 ms to make on a fast computer. Forty openings of all sections left about 3 MB and no
+extra page parts (`tests/print-sections-browser.mjs`).
+
 ## Do not
 
 - Do not put big content in the normal script list in `index.html`.

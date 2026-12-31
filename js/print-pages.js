@@ -88,9 +88,7 @@ const PrintPages = (() => {
 
   // The app's colours on white paper. Ink saving uses the list in js/drawing-art.js.
   const PAPER = '--bg:#fffefa;--panel:#f8f2df;--p2:#efe7cf;--ink:#22261a;--mut:#55523f;--gold:#8a6212;--line:#c6b88f;--red:#a8382b;--olive:#5c6b2f';
-  // Names inside a picture must differ on every sheet: the browser takes the first one, even when that one is hidden.
-  let copies = 0;
-  const fresh = html => { const k = `z${++copies}-`; return html.replace(/\bid="([^"]+)"/g, `id="${k}$1"`).replace(/url\((["']|&quot;)?[^"'()#]*#([^"')&]+)(?:["']|&quot;)?\)/g, `url(#${k}$2)`).replace(/href="#([^"]+)"/g, `href="#${k}$1"`); };
+  const fresh = B.fresh;
 
   // One of the studio's own drawings, cropped to the box without losing its subject. Sizes in mm.
   const picture = (key, w, h, cls = '') => `<div class="art-box ${cls}" style="width:${w.toFixed(2)}mm;height:${h.toFixed(2)}mm">${PrintArt.own(PrintArt.scene(key).replace(/viewBox="[^"]*"/, `viewBox="${PrintArt.viewBox(key, w / h)}"`))}</div>`;

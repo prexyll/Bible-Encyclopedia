@@ -1,11 +1,33 @@
 # Print Studio
 
 Make Gospel literature and print it without internet. Menu: **Print Studio** (under **More** on screens up to 1580 px).
-Addresses: `#/print`, `#/print/tracts`, `#/print/tracts/<name>`.
+Addresses: `#/print`, then `/tracts`, `/handouts`, `/booklets`, `/cards`, `/charts` and `/custom`.
 
-## What is in it
+## The six sections (v260)
 
-- Six sections are shown. Only **Gospel Tracts** works. The other five are later phases.
+| Section | What it makes | Languages |
+|---|---|---|
+| **Gospel Tracts** | The 20 approved tracts, unchanged since v238 | English, Tagalog, Cebuano |
+| **Bible Lesson Handouts** | Any lesson, theology entry or study on one page, two pages or in full; student or teacher copy; outline, questions, note lines | English; the 20 tract studies, and all verses and labels, also in Tagalog and Cebuano |
+| **New Believers Booklets** | Ten booklets with cover, contents, page numbers and folding order | Four in three languages, six in English |
+| **Scripture Cards** | Any verses, eight subjects or your own choice, seven sizes, one or two sides, cutting guides | English, Tagalog, Cebuano |
+| **Bible Maps and Charts** | The app's own maps, journeys, prophecy pictures, End Times, dispensations, chronology and all 78 drawings; A4 or A3, one page or a poster of several sheets, colour or ink saving | As in the app |
+| **Custom Print Layouts** | Your own page of words, verses, pictures, a photo and church details; front and back, undo and redo, saved pages | As typed |
+
+Rules that stay:
+- A lesson is never changed. Words changed for paper are kept on the device, apart from the lesson, and can be put back.
+- A verse on paper is always the installed Bible text and cannot be typed over in a handout, booklet or card.
+- Long lessons are shortened for one page in fixed steps, and the page says what was left out. Letters never go under 8.5 points.
+- Nothing is stored twice: verses, lessons, maps and drawings are read from the app when a page is made.
+- Maps and charts are not redesigned here, and there is no master atlas. AD 33 stays the default.
+- Every section loads its own files only when it is opened. Leaving it leaves no timer, listener or hidden page behind.
+
+**For the owner's review** (words written for v260): the booklet titles, the choice of lessons and verses, the printed labels and the
+question pattern “What does it teach about …?” are all in `content-review/print-sets/sets.txt`. The starting pages of Custom Print Layouts
+are in `js/print-custom.js`. No new doctrinal text was written: the booklets are made of the approved lessons and tracts.
+
+## Gospel Tracts
+
 - All 20 Gospel tracts are ready. Each is in English (KJV), Tagalog (Ang Dating Biblia) and Cebuano (Bugna), and in
   three content formats: 60 language editions, 180 versions.
 - Each tract has its own cover drawing. Spare room is filled with a drawing that follows the subject.
@@ -119,13 +141,20 @@ Opening a tract also saves the Bible books that all 20 tracts quote, a few at a 
 | `js/print-layout.js` | Paper, grids, front-to-back positions, folds, guides (no page code) |
 | `js/print-art.js` | Original drawings; colours come from the design |
 | `js/print-qr.js` | QR codes made on the device |
+| `js/print-base.js` | What every section shares: designs, church details, print layer, languages |
+| `js/print-pages.js` | Pouring text into pages, preview, folding order, changed words |
+| `js/print-docs.js` | Reads lessons, theology, studies and tracts as one kind of document |
+| `js/print-handouts.js`, `-booklets`, `-cards`, `-charts`, `-custom` | One file for each section |
+| `content-review/print-sets/sets.txt` | Booklets, verse subjects and printed labels. Edit this. |
+| `tools/fot_print_sets.py` | `generate` writes `fot_print_sets_v57.sql`, `build` writes `data/print-sets.js` |
 | `css/print-studio.css` | Studio pages and the five designs |
 
 - A new tract: add `<name>.tract` in all three languages, set it to `ready` in `library.txt`, then run `generate`,
   `build` and `review`. Card parts are written `== card:kind` at the end of the file. Steps 46 (v236) and 47
   (v238) are released and frozen: a change to the words now needs a new step (48) before `generate`.
 - Tests: `node --test tests/print-studio.test.mjs`, `python -m unittest tests.test_fot_print`,
-  `node tests/print-studio-browser.mjs`.
+  `node tests/print-studio-browser.mjs`. The other sections: `node tests/print-sections-browser.mjs` and
+  `python -m unittest tests.test_fot_print_sets`.
 
 ## Sources
 

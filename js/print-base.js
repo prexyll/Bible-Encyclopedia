@@ -52,13 +52,16 @@ const PrintBase = (() => {
 
   // ---------- Paper ----------
   const linesSVG = (W, H, lines, cls) => lines.length ? `<svg class="marks ${cls}" viewBox="0 0 ${W} ${H}" style="width:${W}mm;height:${H}mm" aria-hidden="true">${lines.map(([x1, y1, x2, y2]) => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}"/>`).join('')}</svg>` : '';
+  // Names inside a picture must differ on every sheet: the browser takes the first one, even when that one is hidden.
+  let copies = 0;
+  const fresh = html => { const k = `z${++copies}-`; return html.replace(/\bid="([^"]+)"/g, `id="${k}$1"`).replace(/url\((["']|&quot;)?[^"'()#]*#([^"')&]+)(?:["']|&quot;)?\)/g, `url(#${k}$2)`).replace(/href="#([^"]+)"/g, `href="#${k}$1"`); };
   function placeSheets(sheets, W, H) {
     let root = document.getElementById('ps-print');
     if (!root) { root = document.createElement('div'); root.id = 'ps-print'; document.body.append(root); }
     let page = document.getElementById('ps-page');
     if (!page) { page = document.createElement('style'); page.id = 'ps-page'; document.head.append(page); }
     page.textContent = `@page{size:${W}mm ${H}mm;margin:0}`;
-    root.innerHTML = sheets.join('');
+    root.innerHTML = sheets.map(fresh).join(''); // the hidden preview has the same pictures
     document.body.classList.add('ps-printing');
     return root;
   }
@@ -73,5 +76,5 @@ const PrintBase = (() => {
     if (!bench?.isConnected) { bench = document.createElement('div'); bench.id = 'ps-bench'; bench.setAttribute('aria-hidden', 'true'); document.body.append(bench); }
     return bench;
   }
-  return Object.freeze({ LANG_NAMES, DESIGNS, CHURCH_FIELDS, church, saveChurch, clearChurch, stylesReady, options, group, churchControls, logoView, readPicture, linesSVG, placeSheets, clearSheets, print, benchEl });
+  return Object.freeze({ LANG_NAMES, DESIGNS, CHURCH_FIELDS, church, saveChurch, clearChurch, stylesReady, options, group, churchControls, logoView, readPicture, linesSVG, placeSheets, fresh, clearSheets, print, benchEl });
 })();

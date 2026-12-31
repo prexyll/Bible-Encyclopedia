@@ -101,6 +101,7 @@ other feature or redesign is started.
 **Two stages (owner, 2026-12-28; a temporary division, not permanent).** Read docs/children-youth-ministry/GRAPHICS.md.
 1. **Claude:** curriculum, lessons, translations, question bank, text games, activity engines, classroom functions,
    printables, offline architecture. No new artwork, drawings or animations.
+   (This is about the ministry. The owner asked Claude to correct and redraw the 78 Bible Drawings for v260.)
 2. **Codex**, after stage 1 is approved: first artwork, graphics library, animation system and visual standards.
 3. After that, **both** may make artwork, following the shared style guide in GRAPHICS.md.
 
@@ -118,6 +119,8 @@ publication.
 - An update downloads only what changed; a failed update keeps the last working version. Never interrupt teaching, a
   presentation or printing.
 - Run `node tests/run.mjs lowend` and `stress` before a release (TESTING.md).
+- Every phase of a development is measured against the released version: start download, page changes, memory and updates (SPEED.md).
+- Presenting on a phone covers the page with the slide alone, keeps the screen on, and returns to the same place. An update waits for it.
 
 ## Doctrine (permanent, for every lesson, theology entry and explanation)
 - Teaching identity: "Biblical Truth — Rightly Divided" (2 Timothy 2:15). Bible-believing; the Bible is the final authority for faith, doctrine and practice.

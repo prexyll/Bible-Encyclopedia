@@ -50,7 +50,7 @@ async function handouts() {
   });
   assert.deepEqual(r.bad, [], 'nothing is cut off'); assert.ok(r.same, 'the lessons are not changed');
   assert.ok(r.one.length <= 3, `long lessons that need a second page: ${r.one}`);
-  assert.ok(r.student.lines > 8 && !/Answers:/.test(r.student.text)); assert.ok(/Answers:/.test(r.teacher.text));
+  assert.ok(r.student.lines > 8 && !/Answers:/.test(r.student.text)); assert.ok(/Answers:/.test(r.teacher.text)); assert.ok(!/PRACTICAL APPLICATION\s*QUESTIONS/i.test(r.teacher.text), 'no heading without words');
   assert.ok(r.tl.text.includes(r.verse) && /PANGUNAHING TALATA/i.test(r.tl.text), 'Tagalog verses and labels');
   ok(`${r.n} handouts in five settings: nothing cut off, lessons unchanged, student and teacher copies`);
 
@@ -197,9 +197,10 @@ async function custom() {
 async function paper() {
   const { page, context } = await open();
   // What reaches the printer: the right paper, the right number of pages, no blank page at the end.
-  for (const [hash, key, set, w, h, n] of [['#/print/booklets/salvation', 'fot-print-booklets', {}, 297, 210, 6], ['#/print/charts/chart:end', 'fot-print-charts', { mode: 'poster', across: 2, paper: 'a3' }, 420, 297, 2], ['#/print/handouts/lesson%3A12', 'fot-print-handouts', { length: 'two', paper: 'letter' }, 215.9, 279.4, 2]]) {
+  for (const [hash, key, set, w, h, n] of [['#/print/charts/drawing:49', 'fot-print-charts', { color: 'ink' }, 297, 210, 1], ['#/print/booklets/salvation', 'fot-print-booklets', {}, 297, 210, 6], ['#/print/charts/chart:end', 'fot-print-charts', { mode: 'poster', across: 2, paper: 'a3' }, 420, 297, 2], ['#/print/handouts/lesson%3A12', 'fot-print-handouts', { length: 'two', paper: 'letter' }, 215.9, 279.4, 2]]) {
     await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify({ ...v, lang: 'en', appLang: 'en' })), [key, set]);
     await go(page, hash); await page.evaluate(() => { dispatchEvent(new Event('beforeprint')); });
+    assert.deepEqual(await page.evaluate(() => [...document.getElementById('ps-print').innerHTML.matchAll(/url\(#([^)]+)\)/g)].map(m => m[1]).filter(id => !document.getElementById(id)?.closest('#ps-print'))), [], 'cut-outs and shading come from the paper, not from the hidden preview');
     const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1'), boxes = [...pdf.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/g)].map(m => [m[1] * 25.4 / 72, m[2] * 25.4 / 72]);
     assert.equal(boxes.length, n, `${hash}: pages`); for (const [a, b] of boxes) assert.ok(near(a, w) && near(b, h), `${hash}: ${a} x ${b}`);
     await page.evaluate(() => dispatchEvent(new Event('afterprint')));
