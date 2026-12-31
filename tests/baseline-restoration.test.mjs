@@ -57,7 +57,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v233 (waiting for owner approval): the glossary and profiles add generated data files; tests/test_fot_encyclopedia.py pins them.
   'data/encyclopedia-index.js','data/encyclopedia-terms.js','data/encyclopedia-people.js','data/encyclopedia-places.js','js/encyclopedia.js',
   // v234 (waiting for owner approval): the Print Studio, loaded only on use; tests/test_fot_print.py pins its data file.
-  'data/print-tracts.js','js/print-art.js','js/print-qr.js','js/print-layout.js','js/print-studio.js','js/print-home.js'];
+  'data/print-tracts.js','js/print-art.js','js/print-qr.js','js/print-layout.js','js/print-studio.js','js/print-home.js',
+  // v260 (waiting for owner approval): the other five parts of the Print Studio; tests/test_fot_print_sets.py pins the data file.
+  'data/print-sets.js',...['base','pages','docs','handouts','booklets','cards','charts','custom'].map(n=>`js/print-${n}.js`)];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,beforeV259(file,beforeV260(file,source)))))));
   assert.deepEqual(changed.sort(),listed.sort());

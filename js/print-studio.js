@@ -3,12 +3,11 @@
 // js/print-art.js, sheet geometry from js/print-layout.js. Printable pages are made only when asked for.
 const PrintStudio = (() => {
   const L = PrintLayout, DATA = PRINT_TRACTS;
-  const LANG_NAMES = { en: 'English — King James Version', tl: 'Tagalog — Ang Dating Biblia', ceb: 'Cebuano / Bisaya — Bugna' };
+  const { LANG_NAMES, CHURCH_FIELDS, church, stylesReady, options, group, linesSVG, placeSheets, clearSheets, benchEl } = PrintBase;
   const CATEGORY_NAMES = { salvation: 'Salvation', assurance: 'Assurance', 'christian-life': 'Christian life', eternity: 'Eternity', prophecy: 'Prophecy' };
   const DEFAULTS = { lang: 'en', back: '', design: 'olive', format: 'double', paper: 'a4', customW: 210, customH: 330, orient: 'portrait', mode: 'count', count: 4, cols: 2, rows: 2, tractW: 90, tractH: 140,
     margin: 8, gap: 0, bleed: 0, guides: 'marks', edition: 'compact', duplex: 'long', sides: 'both', nudgeX: 0, nudgeY: 0, wanted: 100, appLang: '' };
-  const CHURCH_FIELDS = [['name', 'Church name'], ['pastor', 'Pastor’s name'], ['address', 'Address'], ['contact', 'Contact number'], ['website', 'Website'], ['qr', 'QR code (web address or short message)'], ['services', 'Service schedule'], ['invite', 'Personal invitation']];
-  const SETTINGS = 'fot-print-settings', CHURCH = 'fot-print-church', PRESETS = 'fot-print-presets';
+  const SETTINGS = 'fot-print-settings', PRESETS = 'fot-print-presets';
   const MM = 96 / 25.4;
   // The three content formats. The format alone decides the words and the Scripture; the number on a sheet never does.
   // layout: the paper layout chosen with the format. per and single: how many on a sheet, front and back or one side.
@@ -31,16 +30,9 @@ const PrintStudio = (() => {
     return s;
   }
   let settings = clean(store.get(SETTINGS, {}));
-  const church = () => store.get(CHURCH, {}) || {};
   const ready = () => DATA.library.filter(t => t.ready);
 
   // ---------- Loading ----------
-  async function stylesReady() {
-    loadStyle('print-studio');
-    const link = document.querySelector('link[href^="css/print-studio.css"]');
-    if (!link.sheet) await new Promise((ok, bad) => { link.addEventListener('load', ok, { once: true }); link.addEventListener('error', () => { link.remove(); bad(new Error('styles')); }, { once: true }); });
-    if (document.fonts) await Promise.all(['400 16px "FOT Print Serif"', '700 16px "FOT Print Serif"', 'italic 500 16px "FOT Print Verse"', '400 16px "FOT Sans"', '700 16px "FOT Sans"'].map(f => document.fonts.load(f).catch(() => {})));
-  }
   const blocksOf = (slug, edition) => DATA.tracts[slug][edition === 'card' ? 'card' : 'blocks'];
   const booksOf = (slug, lang) => [...new Set([...blocksOf(slug, 'full'), ...blocksOf(slug, 'card')].flatMap(b => b.refs.map(r => r[1])))].map(id => [LANG_ED[lang], id]);
   // Which verses of a part are written out and which are only named. The pages and the Scripture list both use this.
@@ -126,11 +118,6 @@ const PrintStudio = (() => {
     const pad = padOf(panel, edition), count = !folded && panel[0] > panel[1] * 1.12 ? 2 : 1, gutter = count > 1 ? pad * 1.2 : 0;
     const width = (panel[0] - 2 * pad - gutter) / count;
     return { count, gutter, pad, width, one: [width + 2 * pad, panel[1]] };
-  }
-  let bench = null;
-  function benchEl() {
-    if (!bench?.isConnected) { bench = document.createElement('div'); bench.id = 'ps-bench'; bench.setAttribute('aria-hidden', 'true'); document.body.append(bench); }
-    return bench;
   }
   const capacityOf = (panel, edition) => (panel[1] - 2 * padOf(panel, edition)) * MM;
   function measure(design, col, size, list) {
@@ -256,7 +243,6 @@ const PrintStudio = (() => {
     const under = bleed && (bleed.left || bleed.top || bleed.right || bleed.bottom) ? `<div class="bleed t-${s.design}" style="left:${-bleed.left}mm;top:${-bleed.top}mm;right:${-bleed.right}mm;bottom:${-bleed.bottom}mm"><div class="pf-paper"></div></div>` : '';
     return under + list.map((face, i) => { const html = `<div class="panel" style="left:${x.toFixed(3)}mm;width:${widths[i].toFixed(3)}mm">${faceAt(made, face, widths[i])}</div>`; x += widths[i]; return html; }).join('');
   }
-  const linesSVG = (W, H, lines, cls) => lines.length ? `<svg class="marks ${cls}" viewBox="0 0 ${W} ${H}" style="width:${W}mm;height:${H}mm" aria-hidden="true">${lines.map(([x1, y1, x2, y2]) => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}"/>`).join('')}</svg>` : '';
   // Where each piece of one side goes, with its bleed. The back is mirrored so it lands behind its front.
   function places(layout, s, side) {
     const axis = L.flipAxis(layout.W, layout.H, s.duplex);
@@ -294,17 +280,6 @@ const PrintStudio = (() => {
   }
 
   // ---------- Printing ----------
-  function placeSheets(sheets, W, H) {
-    let root = document.getElementById('ps-print');
-    if (!root) { root = document.createElement('div'); root.id = 'ps-print'; document.body.append(root); }
-    let page = document.getElementById('ps-page');
-    if (!page) { page = document.createElement('style'); page.id = 'ps-page'; document.head.append(page); }
-    page.textContent = `@page{size:${W}mm ${H}mm;margin:0}`;
-    root.innerHTML = sheets.join('');
-    document.body.classList.add('ps-printing');
-    return root;
-  }
-  const clearSheets = () => { document.getElementById('ps-print')?.remove(); document.getElementById('ps-page')?.remove(); document.body.classList.remove('ps-printing'); };
 
   // ---------- Pages ----------
   function library(el) {
@@ -333,10 +308,8 @@ const PrintStudio = (() => {
     stylesReady().then(draw).catch(() => {});
   }
 
-  const options = (list, chosen) => list.map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(n)}</option>`).join('');
   const select = (key, label, list) => `<label>${label}<select data-set="${key}">${options(list, settings[key])}</select></label>`;
   const numberBox = (key, label, min, max, step = 1) => `<label>${label}<input type="number" data-set="${key}" min="${min}" max="${max}" step="${step}" value="${settings[key]}" inputmode="decimal"></label>`;
-  const group = (title, html, open = true) => `<details class="ps-group"${open ? ' open' : ''}><summary>${title}</summary><div>${html}</div></details>`;
 
   function controls(slug) {
     const info = church();
@@ -364,10 +337,7 @@ const PrintStudio = (() => {
         <p class="hint" data-note="manual"></p></div>
         <p class="hint" data-when="single">This format prints on one side only.</p>
         <button type="button" class="btn" data-act="test">Print alignment test sheet</button>`, false) +
-      group('Church and personal details', `<p class="hint">All fields are optional. They are saved on this device only.</p>
-        ${CHURCH_FIELDS.map(([k, n]) => k === 'services' || k === 'invite' || k === 'address' ? `<label>${n}<textarea rows="2" data-church="${k}" maxlength="240">${esc(info[k] || '')}</textarea></label>` : `<label>${n}<input type="text" data-church="${k}" maxlength="${k === 'qr' ? 200 : 100}" value="${esc(info[k] || '')}"></label>`).join('')}
-        <label>Church logo<input type="file" data-logo accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
-        <p class="ps-logo"></p><button type="button" class="btn" data-act="clear-church">Clear these details</button>`, false) +
+      group('Church and personal details', PrintBase.churchControls(info), false) +
       group('Saved print settings', `<label>Name<input type="text" id="ps-preset" maxlength="40" placeholder="Example: A4, four per sheet"></label>
         <button type="button" class="btn" data-act="save-preset">Save these settings</button><ul class="ps-presets"></ul>`, false);
   }
@@ -403,10 +373,7 @@ const PrintStudio = (() => {
       const all = store.get(PRESETS, []) || [];
       $('.ps-presets', el).innerHTML = all.map((p, i) => `<li><button type="button" class="btn" data-preset="${i}">${esc(p.name)}</button><button type="button" class="btn" data-drop="${i}" aria-label="Delete ${esc(p.name)}">×</button></li>`).join('');
     }
-    function logoView() {
-      const info = church();
-      $('.ps-logo', el).innerHTML = /^data:image\/png/.test(info.logo || '') ? `<img src="${info.logo}" alt="Church logo"> <button type="button" class="btn" data-act="drop-logo">Remove logo</button>` : '';
-    }
+    const logoView = () => PrintBase.logoView(el);
 
     function fitView() {
       $$('.ps-scale', view).forEach(box => {
@@ -503,21 +470,17 @@ const PrintStudio = (() => {
     function onInput(e) {
       const t = e.target;
       if (t.dataset.set && t.type === 'number') { if (t.value !== '' && Number.isFinite(Number(t.value))) set(t.dataset.set, t.value, t); }
-      else if (t.dataset.church) { const info = church(); info[t.dataset.church] = t.value; store.set(CHURCH, info); later(450); }
+      else if (t.dataset.church) { const info = church(); info[t.dataset.church] = t.value; PrintBase.saveChurch(info); later(450); }
     }
     function onChange(e) {
       const t = e.target;
       if (t.dataset.set && t.type !== 'number') set(t.dataset.set, t.type === 'checkbox' ? t.checked : t.value, t);
-      else if (t.matches('[data-logo]') && t.files[0]) readLogo(t.files[0]).then(logo => {
+      else if (t.matches('[data-logo]') && t.files[0]) PrintBase.readPicture(t.files[0]).then(logo => {
         const info = church(); info.logo = logo;
-        if (store.set(CHURCH, info)) { logoView(); later(0); }
+        if (PrintBase.saveChurch(info)) { logoView(); later(0); }
       }, () => toast('That picture could not be read.'));
     }
-    function print(sheets) {
-      placeSheets(sheets, made.layout.W, made.layout.H);
-      const images = [...document.querySelectorAll('#ps-print img')].map(i => i.decode().catch(() => {}));
-      return Promise.all(images).then(() => window.print());
-    }
+    const print = sheets => PrintBase.print(sheets, made.layout.W, made.layout.H);
     el.querySelector('.ps-editor').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.tab) { tab = b.dataset.tab; $$('[data-tab]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); return; }
@@ -533,8 +496,8 @@ const PrintStudio = (() => {
         const name = $('#ps-preset', el).value.trim(); if (!name) { toast('Give the settings a name first.'); return; }
         const kept = all.filter(p => p.name !== name); kept.push({ name, settings: { ...settings } });
         if (store.set(PRESETS, kept.slice(-20))) { presetList(); toast('Settings saved on this device'); }
-      } else if (act === 'clear-church') { if (window.confirm('Remove the church details and logo saved on this device?')) { try { localStorage.removeItem(CHURCH); } catch {} reopen(); } }
-      else if (act === 'drop-logo') { const info = church(); delete info.logo; store.set(CHURCH, info); logoView(); later(0); }
+      } else if (act === 'clear-church') { if (window.confirm('Remove the church details and logo saved on this device?')) { PrintBase.clearChurch(); reopen(); } }
+      else if (act === 'drop-logo') { const info = church(); delete info.logo; PrintBase.saveChurch(info); logoView(); later(0); }
     };
     form.addEventListener('input', onInput); form.addEventListener('change', onChange);
     $('.ps-actions', el).addEventListener('input', onInput);
@@ -561,26 +524,6 @@ const PrintStudio = (() => {
         if (location.protocol === 'https:') note.insertAdjacentHTML('beforeend', ' To be sure they are still there another day, use <a href="#/about/install">offline use</a>.');
       }, () => { if (alive) note.textContent = 'Some verses are not saved yet. Open this page with internet before printing offline.'; });
     return () => close();
-  }
-
-  // The logo is made small and kept as a PNG on this device. It is never sent anywhere.
-  function readLogo(file) {
-    return new Promise((ok, bad) => {
-      if (file.size > 8e6) return bad(new Error('large'));
-      const url = URL.createObjectURL(file), img = new Image();
-      img.onload = () => {
-        let side = 500, data = '';
-        do {
-          const w = img.naturalWidth || side, h = img.naturalHeight || side, k = Math.min(1, side / Math.max(w, h));
-          const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(w * k)); canvas.height = Math.max(1, Math.round(h * k));
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          data = canvas.toDataURL('image/png'); side *= .7;
-        } while (data.length > 300000 && side > 100);
-        URL.revokeObjectURL(url); ok(data);
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('image')); };
-      img.src = url;
-    });
   }
 
   function view(el, [section, slug] = []) {

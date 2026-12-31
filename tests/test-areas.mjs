@@ -31,8 +31,8 @@ export const AREAS = {
   },
   print: {
     about: 'Print Studio and Gospel tracts',
-    files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-tracts\.js$/, /^content-review\/gospel-tracts\//, /^tools\/fot_print/],
-    tests: ['print-studio-browser', 'startup-browser', 'offline-browser'],
+    files: [/^js\/print-/, /^css\/print-studio\.css$/, /^css\/fonts\/print-/, /^data\/print-(tracts|sets)\.js$/, /^content-review\/(gospel-tracts|print-sets)\//, /^tools\/fot_print/],
+    tests: ['print-studio-browser', 'print-sections-browser', 'startup-browser', 'offline-browser'],
   },
   hymnal: {
     about: 'Hymnal',

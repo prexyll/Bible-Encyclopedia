@@ -26,7 +26,8 @@ STEPS = {14: lessons.SOURCES, 15: ('fot_comparative_v15.sql',), 16: ('fot_pdf_v1
          # The Timeline's chronology (owner decisions, 2026-12-30): the years of the 66 books, Isaiah and Jeremiah, and the prophecies.
          56: ('fot_timeline_books_v56.sql', 'fot_timeline_v56.sql'),
          # The approved corrections of the Bible Drawings (owner, 2026-12-30). No drawing is added, renamed or linked anew.
-         57: ('fot_visuals_v57.sql',)}
+         # With them the booklets, verse groups and labels of the Print Studio, in new tables.
+         57: ('fot_visuals_v57.sql', 'fot_print_sets_v57.sql')}
 PDF_TABLES = ('pdf_page_review', 'pdf_page_assessment', 'pdf_review_batch', 'pdf_note_enrichment', 'pdf_enrichment_source', 'dataset_record')
 LATEST = max(STEPS)
 # The only existing tables that a step may change.

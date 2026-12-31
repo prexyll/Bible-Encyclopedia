@@ -18,7 +18,7 @@ test('no list names a test that does not exist', () => {
 test('a change selects its own feature', () => {
   const print = select(['js/print-studio.js', 'css/print-studio.css']);
   assert.equal(print.full, false);
-  assert.deepEqual(print.tests, ['offline-browser', 'print-studio-browser', 'startup-browser']);
+  assert.deepEqual(print.tests, ['offline-browser', 'print-sections-browser', 'print-studio-browser', 'startup-browser']);
   assert.ok(select(['js/fot-hymnal-app.js']).tests.includes('fot-hymnal-browser'));
   assert.ok(select(['data/prophecy.js', 'js/prophecy.js']).tests.includes('prophecy-lines-browser'));
   assert.deepEqual(select(['tests/baptism-browser.mjs']).tests, ['baptism-browser']);
