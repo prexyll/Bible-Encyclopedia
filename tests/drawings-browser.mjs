@@ -25,6 +25,15 @@ try {
         const svg = box.firstElementChild, all = svg.getBoundingClientRect();
         if (svg.localName !== 'svg') { out.push(v.id + ' is not one picture for the slides'); continue; }
         for (const t of svg.querySelectorAll('text')) { const r = t.getBoundingClientRect(); if (r.width && (r.left < all.left - 1 || r.right > all.right + 1 || r.bottom > all.bottom + 1)) out.push(`${v.id}: "${t.textContent}" leaves the picture`); }
+        // Letters of at least 14 in a picture 960 wide, a small picture for every step, and no name shared with another copy.
+        if (v.type !== 'table') for (const t of svg.querySelectorAll('text')) if (+t.getAttribute('font-size') < (t.closest('.ld') ? 12 : v.id === 68 ? 0 : 14)) out.push(`${v.id}: "${t.textContent}" has small letters`);
+        if (typeof FOTDrawingPics !== 'undefined' && FOTDrawingPics.ids.includes(v.id)) {
+          const again = document.createElement('div'); again.innerHTML = FOTVisuals.svg(v.id);
+          const ids = [...svg.querySelectorAll('[id]')].map(x => x.id);
+          if (new Set(ids).size !== ids.length || ids.some(id => again.querySelector('#' + CSS.escape(id)))) out.push(v.id + ' shares names with another copy');
+          if (/undefined|NaN/.test(box.innerHTML)) out.push(v.id + ' has a broken number');
+          if (/var\(--d-[0-9a-f]{6}/.test(FOTDrawingArt.ink(box.innerHTML))) out.push(v.id + ' keeps full colours in ink saving');
+        }
         box.innerHTML = FOTVisuals.figure(v.id);
         const words = box.textContent;
         if (v.type === 'table' ? !box.querySelector('table th[scope]') : v.type !== 'tree' && !box.querySelector('.fv-words li')) out.push(v.id + ' has no readable words');
@@ -38,6 +47,9 @@ try {
     const item = (id, n) => page.evaluate(([id, n]) => FOTVisuals.get(id).items[n], [id, n]);
     assert.deepEqual((await page.evaluate(() => FOTVisuals.get(62).items.map(x => x[0]))).slice(0, 4), ['Washes', 'Two goats', 'For himself', 'Incense'], 'the order of Leviticus 16');
     assert.deepEqual((await item(71, 2)).slice(0, 2), ['First half', 'Trumpets']);
+    // 49: Christ is the Head; the oversight of pastors and the serving of deacons are two different works.
+    const church = await page.evaluate(() => FOTVisuals.get(49).items.map(x => x.slice(3).join(' ')));
+    assert.match(church[0], /^Christ the Head/); assert.match(church[1], /^Pastor.*Oversight:.*1 Peter 5:1-4/); assert.match(church[2], /^Deacons Serving:.*Acts 6:1-4/);
     assert.match(await page.evaluate(() => FOTVisuals.get(71).note), /our prophetic interpretation; no verse dates them/);
 
     // Full screen: opens, zooms, and gives the page back.

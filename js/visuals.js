@@ -143,12 +143,16 @@ const FOTVisuals = (() => {
 
   const LAYOUT = { flow, cards, table, line: timeline, tree, scene, art: v => (typeof FOTVisualArt !== 'undefined' ? FOTVisualArt[v.art] : null)?.(v, { text, block, rect, path, circle, arrow, TOP, BOTTOM }) || '' };
 
-  const redrawn = id => typeof FOTDrawingArt !== 'undefined' && FOTDrawingArt.ids.includes(+id);
+  // Who draws it: the first redrawn pictures, the pictures made from the drawing's own words, or the plain layouts below.
+  const first = id => typeof FOTDrawingArt !== 'undefined' && FOTDrawingArt.ids.includes(+id), later = id => typeof FOTDrawingPics !== 'undefined' && FOTDrawingPics.ids.includes(+id);
+  const redrawn = id => first(id) || later(id);
+  const small = (id, how) => first(id) ? FOTDrawingArt[how](+id) : later(id) ? FOTDrawingPics[how](byId(id)) : '';
   // One picture, for slides, Live Output, full screen and wide pages.
   function svg(id) {
     const v = byId(id);
     if (!v) return '';
-    if (redrawn(id)) return FOTDrawingArt.svg(+id);
+    if (first(id)) return FOTDrawingArt.svg(+id);
+    if (later(id)) return FOTDrawingPics.svg(v);
     const note = wrap(v.note || '', 900, 15), label = v.label || '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(v.title)}" font-family="inherit"><desc>${e(label)}. ${e(v.note || '')}</desc>
       <rect width="${W}" height="${H}" rx="14" fill="var(--bg)"/>${block(20, 8, 920, 52, { title: v.title, size: 27, color: 'var(--gold)' })}
@@ -166,22 +170,23 @@ const FOTVisuals = (() => {
   function words(v) {
     const line = v.type === 'line', last = (v.paths || '').split('/').map(g => +g.trim().split(/\s+/).at(-1)); // no arrow from one way to the other
     return `<ol class="fv-words ${v.type}${v.paths ? ' ways' : ''}">${v.items.map((item, i) => {
-      const [when, title, body, ref, kind] = line ? item : ['', ...item];
+      const [when, title, body, ref, kind] = line ? item : ['', ...v.type === 'tree' ? item.slice(3) : item];
       const cls = [kind === 'future' && 'future', (last.includes(i + 1) || i + 2 === +v.aside) && 'end', i + 1 === +v.aside && 'aside'].filter(Boolean).join(' ');
-      return `<li${cls ? ` class="${cls}"` : ''}>${when ? `<em>${e(when)}</em>` : ''}<b>${e(title)}</b>${body ? `<span>${refCell(v, body) ? refHtml(body) : e(body)}</span>` : ''}${ref ? `<span class="refs">${refHtml(ref)}</span>` : ''}</li>`;
+      const pic = later(v.id) ? FOTDrawingPics.pic(v, i) : '';
+      return `<li${cls || pic ? ` class="${cls}${pic ? ' has-pic' : ''}"` : ''}>${pic}${when ? `<em>${e(when)}</em>` : ''}<b>${e(title)}</b>${body ? `<span>${refCell(v, body) ? refHtml(body) : e(body)}</span>` : ''}${ref ? `<span class="refs">${refHtml(ref)}</span>` : ''}</li>`;
     }).join('')}</ol><p class="fv-note"><b>${e(v.label)}</b> ${e(v.note)}</p>`;
   }
   function figure(id) {
     const v = byId(id);
     if (!v) return '';
-    const phone = v.type === 'tree' || v.type === 'table' ? '' : `<div class="fv-phone">${redrawn(id) ? FOTDrawingArt.phone(+id) : v.type === 'art' || v.type === 'scene' ? svg(id).replace(/<a [^>]*>|<\/a>/g, '') : ''}${words(v)}</div>`;
+    const phone = v.type === 'tree' && v.items[0].length < 6 || v.type === 'table' ? '' : `<div class="fv-phone">${later(id) && FOTDrawingPics.pic(v, 0) ? '' : redrawn(id) ? small(id, 'phone') : v.type === 'art' || v.type === 'scene' ? svg(id).replace(/<a [^>]*>|<\/a>/g, '') : ''}${words(v)}</div>`;
     return `<figure class="fot-visual k-${v.type}${phone ? ' has-phone' : ''}" data-visual="${v.id}">${v.type === 'table' ? tableHtml(v) : `<div class="fv-wide">${svg(v.id)}</div>${phone}`}<figcaption class="fot-visual-cap"><p>${refHtml(v.all.join('; '))}</p><p class="row"><button type="button" class="btn" data-fv-open="${v.id}">Full screen and zoom</button><a class="chip" href="#/study/visuals/${v.id}">Open this drawing</a></p></figcaption></figure>`;
   }
 
   // ---------- Gallery: each picture is drawn only when it comes near the screen ----------
   const KIND = { art: 'Illustration', scene: 'Illustration', flow: 'Flowchart', line: 'Time chart', tree: 'Family tree', table: 'Table', cards: 'Chart' };
   const tableThumb = v => `<span class="tt" style="--n:${Math.min(3, v.cols.length)}">${v.cols.slice(0, 3).map(c => `<b>${e(c)}</b>`).join('')}${v.items.slice(0, 4).map(row => row.slice(0, 3).map((c, i) => `<span${i ? '' : ' class="h"'}>${e(c)}</span>`).join('')).join('')}</span>`;
-  const thumb = id => { const v = byId(id); return v.type === 'table' ? tableThumb(v) : redrawn(id) && FOTDrawingArt.thumb(+id) || svg(id).replace(/<a [^>]*>|<\/a>/g, ''); };
+  const thumb = id => { const v = byId(id); return v.type === 'table' ? tableThumb(v) : small(id, 'thumb') || svg(id).replace(/<a [^>]*>|<\/a>/g, ''); };
   const drawThumb = box => { if (!box.firstChild) box.innerHTML = thumb(box.dataset.fvThumb); };
   const waitingThumbs = () => document.querySelectorAll('[data-fv-thumb]:empty');
   let near = null, asked = false;
@@ -193,7 +198,7 @@ const FOTVisuals = (() => {
   }
   const card = (v, small = KIND[v.type]) => {
     if (!asked) { asked = true; setTimeout(wake, 0); } // the page puts the text in place first
-    return `<a href="#/study/visuals/${v.id}"><span class="tc-p${redrawn(v.id) && v.type !== 'tree' ? ' cut' : ''}" data-fv-thumb="${v.id}" aria-hidden="true"></span><span class="tc-n">${e(v.title)}<small>${e(small)}</small></span></a>`;
+    return `<a href="#/study/visuals/${v.id}"><span class="tc-p${redrawn(v.id) && v.type !== 'table' ? ' cut' : ''}" data-fv-thumb="${v.id}" aria-hidden="true"></span><span class="tc-n">${e(v.title)}<small>${e(small)}</small></span></a>`;
   };
 
   // ---------- Full screen with zoom ----------
@@ -286,7 +291,7 @@ const FOTVisuals = (() => {
 .fv-words.flow>li{counter-increment:w;padding-left:3em}.fv-words.flow>li:before{content:counter(w);position:absolute;left:.7em;top:.65em;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:700}
 .fv-words.flow>.aside{border-left-style:dashed}.fv-words.flow>.aside:before,.fv-words.ways>li:before{display:none!important}.fv-words.flow>.aside,.fv-words.ways>li{padding-left:1em}
 .fv-words.flow>li:not(:last-child):not(.end):after{content:"";position:absolute;left:50%;bottom:-19px;border:9px solid transparent;border-top-color:var(--gold);border-bottom:0}
-.fv-words:not(.flow){gap:10px}.fv-note{color:var(--mut)}
+.fv-words:not(.flow){gap:10px}.fv-words>.has-pic{display:block;min-height:74px;padding-left:88px!important}.fv-words .th-pic{position:absolute;left:10px;top:9px;width:68px;height:68px}.fv-words.flow>.has-pic:before{left:6px!important;top:6px!important;width:1.5em!important;height:1.5em!important;line-height:1.5em!important;font-size:.85em;z-index:1;box-shadow:0 0 0 2px var(--bg)}.fv-note{color:var(--mut)}
 @media screen and (max-width:700px){
   .has-phone .fv-wide,.has-phone~.fv-explain{display:none}.fv-phone{display:block}
   .fv-phone>svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.fv-phone>svg.th-art .ld,.fv-phone>svg.th-art text{display:none}.fv-phone>svg.th-art .num text{display:block}

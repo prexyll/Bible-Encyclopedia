@@ -2825,7 +2825,7 @@ const FOT_LIBRARY = {"subs":[["The Bible and God","Salvation","Heaven, Hell and 
 ["drawing:46",13,4,"Appearances of the Risen Christ","mary magdalene tomb john other women matthew disciples road emmaus"],
 ["drawing:47",13,4,"The Ascension and the Promised Return","commission witnesses uttermost part acts taken cloud received promise come like manner"],
 ["drawing:48",13,5,"B.A.P.T.I.S.T.S.","biblical authority scripture enough timothy autonomy each church under colossians priesthood believers"],
-["drawing:49",13,5,"Leadership in a New Testament Church","head colossians pastor"],
+["drawing:49",13,5,"Leadership in a New Testament Church","head pastors deacons members under colossians ephesians pastor"],
 ["drawing:50",13,5,"Baptism by Immersion","believed trusted comes baptized acts buried under water death burial romans raised walk newness life"],
 ["drawing:51",13,5,"The Lord's Supper","bread body given corinthians testament blood remember remembrance"],
 ["drawing:52",13,5,"Church Membership and Fellowship","saved baptized added acts steadfast doctrine bread prayers assembling forsake"],

@@ -583,15 +583,15 @@ theology: 158
 == 49 | church-leadership | tree | Leadership in a New Testament Church
 width: 250
 label: Teaching summary. Churches differ on the number and role of elders
-note: Christ is the head. Leaders serve and are examples, not lords.
+note: Christ is the head. Pastors oversee the flock as examples, not lords; deacons serve. Acts 6 does not use the name deacon, but many see the first deacons there.
 lesson: 24 35
 theology: 138 139 140
 links: christ-pastor christ-deacons pastor-members deacons-members
-refs: Ephesians 4:11-12; 1 Peter 5:1-4; Acts 6:3-6
-- christ | 480 | 120 | Christ the Head | Colossians 1:18
-- pastor | 300 | 264 | Pastor (bishop, elder) | 1 Timothy 3:1-7
-- deacons | 660 | 264 | Deacons | 1 Timothy 3:8-13
-- members | 480 | 412 | Every member serving | Ephesians 4:16
+refs: Hebrews 13:17; Acts 6:3-6
+- christ | 480 | 120 | Christ the Head of the church | Pastors, deacons and members are all under Him | Colossians 1:18; Ephesians 5:23
+- pastor | 300 | 264 | Pastor (bishop, elder) | Oversight: feeds the flock, leads and teaches the word, and is an example | 1 Peter 5:1-4; Acts 20:28; 1 Timothy 3:1-7
+- deacons | 660 | 264 | Deacons | Serving: help with the practical needs of the church, so that prayer and the ministry of the word are not left | Acts 6:1-4; 1 Timothy 3:8-13
+- members | 480 | 412 | Every member serving | Fitly joined together, each part does its work, and the body grows in love | Ephesians 4:11-16
 == 50 | baptism-immersion | art | Baptism by Immersion
 art: baptism
 label: Teaching view: believers are baptized by immersion. Other churches practise differently

@@ -11,7 +11,7 @@ function viewBible(el, [b, c, v]) {
   const pv = c > 1 ? go(b, c - 1) : b > 1 ? go(b - 1, BIBLE_BOOKS[b - 2].counts.length) : '', nx = c < counts.length ? go(b, c + 1) : b < 66 ? go(b + 1, 1) : '';
   el.innerHTML = `<div class="page ${cmp ? 'wide' : ''}"><div class="bbar"><select id="bk" aria-label="Book" translate="no">${BIBLE_BOOKS.map(x => `<option value="${x.id}" ${x.id === b ? 'selected' : ''}>${esc(x[shown])}</option>`).join('')}</select>
     <select id="ch" aria-label="Chapter">${counts.map((_, i) => `<option ${i + 1 === c ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><button class="btn" id="all66" aria-expanded="false" aria-controls="grid66">All 66 books</button><div class="seg ebar" role="group" aria-label="Bible translation">${Object.keys(EDITIONS).map(e => `<button data-ed="${e}" aria-pressed="${!cmp && !plus && RED === e}" title="${EDITIONS[e]}">${{ KJV: 'KJV', ADB: 'Tagalog', BUGNA: 'Cebuano' }[e]}</button>`).join('')}<button id="plus" aria-pressed="${plus}">KJV+ Strong's</button><button id="cmp" aria-pressed="${cmp}">${t('compare')}</button></div></div><div id="grid66" hidden>${bookGrid('a', id => `href="#/bible/${id}/1"`, b)}</div>
-    <h1 translate="no">${esc(bookName(b, shown))} ${c}</h1>${chosen}${chapterNotes(b, c)}<p><a href="#/survey/${b}">${ceb('About this book')}</a> · <a href="#/gospel">Gospel Chronology (Matthew–John and Acts)</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
+    <h1 translate="no">${esc(bookName(b, shown))} ${c}</h1>${chosen}<div id="cnotes"></div><p><a href="#/survey/${b}">${ceb('About this book')}</a> · <a href="#/gospel">Gospel Chronology (Matthew–John and Acts)</a></p><p class="hint">${plus ? "King James with Strong's numbers. Tap a word for its Hebrew or Greek meaning. Tap the verse number" : `${cmp ? 'Three public-domain Bibles side by side.' : EDITIONS[RED]}. Tap a verse`} for its cross references and prophecy.${plus ? '' : ' A small number shows how many links a verse has.'}</p>
     <div id="text" translate="no" class="${cmp ? 'cmp' : plus ? 'plus' : ''}"><p>${t('loading')}</p></div>
     <div class="row between">${pv ? `<a class="btn" href="${pv}">← ${t('prev')}</a>` : '<span></span>'}${nx ? `<a class="btn" href="${nx}">${t('next')} →</a>` : ''}</div></div>`;
   $('#bk').onchange = e => location.hash = go(e.target.value, 1); $('#ch').onchange = e => location.hash = go(b, e.target.value);
@@ -21,13 +21,33 @@ function viewBible(el, [b, c, v]) {
   $$('[data-ed]', el).forEach(x => x.onclick = () => { store.set('be-ed', x.dataset.ed); store.set('be-plus', false); store.set('be-compare', false); viewBible(el, [b, c, v]); });
   if (chosen) $('#use-top').onclick = () => { store.set('be-ed', ''); store.set('be-plus', false); viewBible(el, [b, c, v]); };
   let live = true; viewBible.stop = () => { live = false; };
-  Promise.all([loadTsk(b).catch(() => null), plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([td, pd, ...bs]) => {
+  // The words of the Bible first. The small link numbers, prophecy marks and study notes come from large files: they are added
+  // when those arrive, without moving the verse that is being read (SPEED.md).
+  const MARKS = ['links'];
+  function marks() {
+    if (!live || !laterReady(MARKS)) return;
+    const view = $('#view'), top = view.getBoundingClientRect().top, read = view.scrollTop > 5 && $$('#text .vrow').find(x => x.getBoundingClientRect().bottom > top), was = read && read.getBoundingClientRect().top;
+    if ($('#cnotes')) $('#cnotes').innerHTML = chapterNotes(b, c);
+    if (!plus) $$('#text .vrow[data-ref]').forEach((row, i) => {
+      const x = new Set([...crossOut(b, c, i + 1), ...(tskCache[b] ? tskOut(tskCache[b], c, i + 1).flatMap(g => g[1]) : [])].map(same)).size, p = propheciesAt(b, c, i + 1).length, words = row.firstElementChild;
+      words.querySelectorAll('small').forEach(s => s.remove());
+      words.insertAdjacentHTML('beforeend', `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}`);
+    });
+    if (read) view.scrollTop += read.getBoundingClientRect().top - was;
+  }
+  Promise.all([plus ? loadPlus(b) : null, ...eds.map(e => loadBook(e, b))]).then(([pd, ...bs]) => {
     if (!live) return; const n = Math.max(...bs.map(x => x[c - 1]?.length || 0));
     $('#text').innerHTML = (cmp ? `<div class="vrow chead">${eds.map(e => `<b>${EDITIONS[e]}</b>`).join('')}</div>` : '') + Array.from({ length: n }, (_, i) => {
-      const k = `${b}.${c}.${i + 1}`, x = new Set([...crossOut(b, c, i + 1), ...(td ? tskOut(td, c, i + 1).flatMap(g => g[1]) : [])].map(same)).size, p = propheciesAt(b, c, i + 1).length;
+      const k = `${b}.${c}.${i + 1}`;
       if (plus) return `<div class="vrow${i + 1 === v ? ' target' : ''}" data-k="${k}" id="v${i + 1}"><button class="vn" data-ref="${k}.${c}.${i + 1}" aria-label="Verse ${i + 1}, cross references and prophecy">${i + 1}</button> <span lang="en">${plusVerse(pd, b, c, i + 1)}</span></div>`;
-      return `<button class="vrow${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class="xn" title="${x} cross references">${x}</small>` : ''}${p ? '<small class="pn" title="Has a prophecy drawing">◆</small>' : ''}`}</span>`).join('')}</button>`;
+      return `<button class="vrow${i + 1 === v ? ' target' : ''}" data-ref="${k}.${c}.${i + 1}" id="v${i + 1}">${bs.map((bk, j) => `<span lang="${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}</span>`).join('')}</button>`;
     }).join('');
+    if (laterReady(MARKS)) marks(); // here already: nothing is added later
+    // One file after the other, so that another book chosen now does not wait behind them.
+    if (!laterReady(MARKS) || !tskCache[b]) (async () => {
+      if (!laterReady(MARKS)) await loadLater(MARKS).then(marks, () => {});
+      if (live && !tskCache[b]) await loadTsk(b).then(marks, () => {});
+    })();
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
   }, () => {
     if (!live) return;
@@ -40,11 +60,11 @@ function viewBible(el, [b, c, v]) {
 // ---------- Search everything ----------
 const SR = { range: 'all' };
 // Spelling help: the closest known names and title words for each word that nothing matches.
-const WORDS = (() => { const m = new Map(); const add = s => { for (const x of String(s).match(/[A-Za-z]{4,}/g) || []) if (!m.has(x.toLowerCase())) m.set(x.toLowerCase(), x); }; HISTORY.forEach(e => { add(e.people); add(e.place); add(e.title); }); TERMS.forEach(x => add(x.t)); PROPHECIES.forEach(p => add(p.en)); BIBLE_BOOKS.forEach(b => add(b.KJV)); return m; })();
+const WORDS = () => WORDS.all ||= (() => { const m = new Map(); const add = s => { for (const x of String(s).match(/[A-Za-z]{4,}/g) || []) if (!m.has(x.toLowerCase())) m.set(x.toLowerCase(), x); }; HISTORY.forEach(e => { add(e.people); add(e.place); add(e.title); }); TERMS.forEach(x => add(x.t)); PROPHECIES.forEach(p => add(p.en)); BIBLE_BOOKS.forEach(b => add(b.KJV)); return m; })();
 const dist = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; };
 function guess(q) {
   const out = new Set(), bare = s => s.replace(/(.)\1+/g, '$1').replace(/c?k|c/g, 'k');
-  for (const w of q.split(/\s+/)) { if (w.length < 4 || [...WORDS.keys()].some(k => k.includes(w))) continue; const a = bare(w), max = a.length < 6 ? 1 : 2; [...WORDS].map(([k, v]) => [dist(a, bare(k)), v]).filter(x => x[0] <= max).sort((x, y) => x[0] - y[0]).slice(0, 3).forEach(x => out.add(x[1])); }
+  for (const w of q.split(/\s+/)) { if (w.length < 4 || [...WORDS().keys()].some(k => k.includes(w))) continue; const a = bare(w), max = a.length < 6 ? 1 : 2; [...WORDS()].map(([k, v]) => [dist(a, bare(k)), v]).filter(x => x[0] <= max).sort((x, y) => x[0] - y[0]).slice(0, 3).forEach(x => out.add(x[1])); }
   return [...out].slice(0, 5);
 }
 function viewSearch(el, [q = '']) {

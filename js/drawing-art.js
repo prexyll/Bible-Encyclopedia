@@ -310,8 +310,10 @@ const FOTDrawingArt = (() => {
   const all = { 5: dispensations, 6: covenants, 9: creation, 10: eden, 15: ark, 18: abraham, 20: romansRoad, 33: armour, 50: baptism, 58: tabernacle, 61: mostHoly, 69: kingdoms };
   // Ink saving: white paper, pale fills, dark lines. Only the variables change.
   const pale = hex => { const [a, b, c] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), l = .3 * a + .59 * b + .11 * c, v = Math.round(255 - (255 - l) * .28).toString(16).padStart(2, '0'); return `#${v}${v}${v}`; };
-  const INK = { '--bg': '#ffffff', '--ink': '#111111', '--gold': '#222222', '--mut': '#333333', '--panel': '#ffffff', '--line': '#999999', '--k-B': '#ffffff', '--k-R': '#ffffff', '--k-T': '#ffffff', '--k-A': '#ffffff', '--k-t': '#111111', ...Object.fromEntries(Object.entries(HEX).filter(([k]) => !['line', 'pitch', 'dark'].includes(k)).map(([k, v]) => ['--d-' + k, pale(v)])), '--d-linen': '#ffffff', '--d-light': '#ffffff', '--d-pitch': '#555555', '--d-dark': '#dddddd', '--d-hair': '#777777', '--d-line': '#111111', '--on-dark': '#111111' };
+  const INK = { '--bg': '#ffffff', '--ink': '#111111', '--gold': '#222222', '--mut': '#333333', '--panel': '#ffffff', '--line': '#999999', '--k-B': '#ffffff', '--k-R': '#ffffff', '--k-T': '#ffffff', '--k-A': '#ffffff', '--k-t': '#111111', ...Object.fromEntries(Object.entries(HEX).filter(([k]) => !['line', 'pitch', 'dark'].includes(k)).map(([k, v]) => ['--d-' + k, pale(v)])), '--d-linen': '#ffffff', '--d-light': '#ffffff', '--d-pitch': '#555555', '--d-dark': '#dddddd', '--d-hair': '#777777', '--d-line': '#111111', '--on-dark': '#111111', '--lab': '#111111', '--lab-e': '#ffffff' };
   const inkStyle = Object.entries(INK).map(([k, v]) => `${k}:${v}`).join(';');
-  return { ids: Object.keys(all).map(Number), svg: id => all[id](), thumb, phone, inkStyle };
+  // Any finished picture for ink saving: colours of the app's own drawing kit (js/art.js) are written into the picture itself.
+  const ink = s => s.replace(/var\(--d-[0-9a-f]{6},(#[0-9a-f]{6})\)/gi, (_, h) => pale(h));
+  return { ids: Object.keys(all).map(Number), svg: id => all[id](), thumb, phone, inkStyle, ink, pale, kit: { C, K, P, R, O, G, T, rep, wide, wrap, tree, bush, flame, person, bird, rays, stars, r, e, mark, sheet, lead } };
 })();
 if (typeof module !== 'undefined') module.exports = FOTDrawingArt;
