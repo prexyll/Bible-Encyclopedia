@@ -173,7 +173,7 @@ INSERT INTO tribe_map_record VALUES('areas','0',0,'["asher","205,170,214",[35.14
 INSERT INTO tribe_map_record VALUES('areas','1',1,'["naphtali","150,190,222",[35.47,33.02],"a1 a2 a3 a4 n1 t j0 j1 l1 j2 j3 j4 h nt"]');
 INSERT INTO tribe_map_record VALUES('areas','2',2,'["zebulun","244,190,128",[35.26,32.76],"a4 a5 a6 z1 z2 z3 t n1"]');
 INSERT INTO tribe_map_record VALUES('areas','3',3,'["issachar","214,205,122",[35.43,32.58],"z2 z3 t j0 j5 j6 i1 i2"]');
-INSERT INTO tribe_map_record VALUES('areas','4',4,'["manasseh","160,204,150",[35.15,32.42],"m0 a7 z1 z2 i2 i1 j6 j7 j8 s1 s2 s3 k1 k2"]');
+INSERT INTO tribe_map_record VALUES('areas','4',4,'["manasseh","160,204,150",[35.15,32.42],"m0 a7 a6 z1 z2 i2 i1 j6 j7 j8 s1 s2 s3 k1 k2"]');
 INSERT INTO tribe_map_record VALUES('areas','5',5,'["manasseh-east","160,204,150",[36.1,32.85],"j0 j1 l1 j2 j3 j4 h h2 h3 h4 h5 h6 g6 g7 g8 g9 g10","manasseh"]');
 INSERT INTO tribe_map_record VALUES('areas','6',6,'["ephraim","240,157,148",[35.23,32.04],"k2 k1 s3 s2 s1 j8 j9 j10 b1 b2 b3 e1 e2 e3"]');
 INSERT INTO tribe_map_record VALUES('areas','7',7,'["dan","181,166,218",[34.89,31.93],"e3 e2 e1 b3 d1 d2 d3 d4 d5"]');

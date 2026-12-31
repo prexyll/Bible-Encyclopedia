@@ -160,7 +160,7 @@ const PrintCharts = (() => {
     const [W, H] = size(s.orient !== 'auto' ? s.orient : words.length && !item.parts ? 'portrait' : room('landscape') >= room('portrait') ? 'landscape' : 'portrait'), pad = [m, m, m + 5, m], width = W - 2 * m, tall = H - pad[0] - pad[2];
     const measure = list => { const bench = B.benchEl(); bench.innerHTML = `<div class="pf pg t-${design}" style="width:${width}mm;font-size:${pt * (['modern', 'ink'].includes(design) ? 1 : 1.1)}pt">${list.map(b => `<div class="bx">${P.blockHTML(b)}</div>`).join('')}</div>`; return bench.firstElementChild.getBoundingClientRect().height * 25.4 / 96; };
     const head = s.title && !item.own ? P.blockHTML({ tag: 'h1', text: item.title }) : '', headTall = head ? measure([{ tag: 'h1', text: item.title }]) : 0, under = words.length ? measure(words) + 3 : 0;
-    const most = Math.min(width, (tall - headTall) * aspect), least = most * .72; // the picture may give way a little to its words
+    const most = Math.min(width, (tall - headTall) * aspect), least = most * (item.least || .72); // the picture may give way a little to its words
     const space = (tall - headTall - under) * aspect, w = space >= least ? Math.min(most, space) : most, h = w / aspect, together = words.length && !item.parts && space >= least, inner = [];
     parts.forEach(([a, b], i) => {
       const pw = w * (b - a) / widest;

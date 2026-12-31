@@ -211,6 +211,10 @@
  ],
  "js/print-charts.js": [
   [
+   "    const most = Math.min(width, (tall - headTall) * aspect), least = most * (item.least || .72); // the picture may give way a little to its words\n",
+   "    const most = Math.min(width, (tall - headTall) * aspect), least = most * .72; // the picture may give way a little to its words\n"
+  ],
+  [
    "    tribes: ['The twelve tribes (Joshua 13–21)', ['maps', 'tribes'], () => [['map', Tribes.title()]], () => Tribes.sheet()],\n",
    ""
   ]
