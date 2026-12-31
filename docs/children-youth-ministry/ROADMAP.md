@@ -1,6 +1,6 @@
-# Children and Youth Ministry: what remains after v260
+# Children and Youth Ministry: what remains after v261
 
-Brought up to date on 2026-12-31 for v260 (Print Studio, Bible Drawings, presenting from a phone; approved by the owner). Remove a line only when it is done
+Brought up to date on 2026-12-31 for v261 (Daily Bible Reading, language names, booklet page, Bible Drawings; approved by the owner). Remove a line only when it is done
 and checked. "Owner" means that nobody else may mark it as done.
 
 ## Reviews that are outstanding
@@ -36,11 +36,11 @@ and checked. "Owner" means that nobody else may mark it as done.
 ## Technical
 | # | What remains |
 | --- | --- |
-| 16 | **First page:** 324 KB of 340 KB since v260, now with every request counted. Never raise the limit |
+| 16 | **First page:** 336 KB of 340 KB since v261, with every request counted. Never raise the limit: move something to "later" before adding anything there |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
 | 19 | At the next release add v261's commit to `RELEASED` in `tests/update-browser.mjs` (v260 is in) |
-| 26 | v261 waits for the owner's approval; its Tagalog and Bisaya words are drafts for a native reader (docs/v261/README.md) |
+| 26 | The Tagalog and Bisaya words of the reading plan and of the booklet descriptions (v261) are drafts for a native reader (docs/v261/README.md) |
 
 ## v260: Print Studio, Bible Drawings and presenting from a phone
 | # | What remains | Who |

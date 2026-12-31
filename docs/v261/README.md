@@ -1,6 +1,6 @@
 # v261: Daily Bible Reading with personal progress, and full language names
 
-Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v260. **Not merged or published: the owner approves first.**
+Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v260. Approved by the owner for publishing on 2026-12-31, drawings included.
 
 ## The reading plan is the approved one
 - `data/reading-plan.js` (52 weeks × 7 readings = 364) is unchanged and is the only copy of the assignments.
@@ -41,7 +41,7 @@ Tagalog, Cebuano) are unchanged.
 Small covers (112 px wide, the whole 4 to 3 drawing and the title on A5-shaped paper), a title, one line about the booklet and *Select*. Four in a row from 1600 px, three from
 1025, two from 600, else one. A drawing is made only when its card comes near the screen. The covers were huge because the page used style names that did not exist.
 The booklets, the drawings and the printed sizes are unchanged; the full-size cover is in the preview. The one-line descriptions (`ABOUT` in `js/print-booklets.js`) are new, only name what the lessons
-are about, and are for the owner to read.
+are about, and were on the page that the owner approved.
 
 ## Bible Drawings 33 and 61
 - **33, The Whole Armour of God:** each of the six lines ends in a rimmed dot on its own piece and crosses nothing (before, line 1 crossed the hand, line 2 ended on the shoulder guard, line 3 touched a box).
@@ -64,6 +64,7 @@ are about, and are for the owner to read.
 ## Tests
 `tests/reading-progress.test.mjs` (counting, missed days, leap day, New Year, starting dates, restart, backup), `tests/reading-progress-browser.mjs` (as a reader uses it; 3
 languages, 5 themes with readable colours, phone and computer), `tests/update-browser.mjs` (progress is kept by an update).
+Before publishing (2026-12-31): full regression 89 of 89 in 43 minutes, low-end and slow internet 2 of 2, stress 2 of 2.
 `tests/approved-v261.json` holds each changed piece of the approved v260 files.
 
 ## For the owner

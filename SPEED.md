@@ -63,6 +63,24 @@ If one fails, it names the biggest files. Move something to "later". Do not rais
 |---|---|---|---|---|---|
 | Final v260 (2026-12-31), `node tests/startup-browser.mjs [folder] --report` | 484 → 324 | 418 → 286 | 418 → 286 | 421 → 261 | 578 → 282 |
 
+| To start, v260 → v261 (KB) | Front page | Timeline | Prophecy | Teach | Print Studio |
+|---|---|---|---|---|---|
+| Final v261 (2026-12-31), the same command | 324 → 336 | 286 → 287 | 286 → 287 | 261 → 262 | 282 → 283 |
+
+The 12 KB on the front page are the Daily Bible Reading card. Only 4 KB are left under the limit: move something to "later" before anything is added there.
+
+| Old devices and weak lines, final v261, the middle one of three runs each (2026-12-31) | v260 | v261 |
+|---|---|---|
+| First visit until the Timeline is drawn, slow / very slow line | 2.7 s / 7.7 s | 2.7 s / 7.7 s |
+| Leave a running Bible search on a slow line, open John 3 | 2.8 s | 2.8 s |
+| Start, processor 4× / 6× slower | 689 / 1032 ms | 656 / 1051 ms |
+| Bible chapter, 4× / 6× | 145 / 168 ms | 145 / 183 ms |
+| Prophecy, 4× / 6× | 328 / 468 ms | 317 / 462 ms |
+| Lessons, 4× / 6× | 162 / 278 ms | 156 / 270 ms |
+| Memory after opening / after a tour | 3 / 18 MB | 3 / 18 MB |
+
+Single runs of the same version differ by up to 200 ms on this computer, so these two versions are equally fast.
+
 | Old devices and weak lines, final v260, `node tools/measure-lowend.mjs`, two runs each (2026-12-31) | v259 | v260 |
 |---|---|---|
 | First visit until the Timeline is drawn, slow / very slow line | 3.4 s / 10.5 s | 2.7 s / 7.7 s |
@@ -145,6 +163,12 @@ slow (0.4 Mbit/s) line, and on one that breaks halfway.
 | Major, slow line | 10.0 / 9.4 | 6.1 / 1.1 |
 | Major, very slow line | 18.4 / 17.2 | 14.3 / 1.1 |
 | Major, very slow line, connection lost halfway for 5 seconds | 85.9 / 12.9 | 36.2 / 1.1 |
+
+| The same, measured again for v261 (2026-12-31) | v260 | v261 |
+|---|---|---|
+| Small, fast / slow / very slow line | 2.2 / 3.9 / 7.1, 1.1 not usable | 2.2 / 3.7 / 6.8, 1.1 to 1.2 not usable |
+| Major, fast / slow / very slow line | 2.2 / 6.1 / 14.4, 1.1 not usable | 2.1 / 6.1 / 14.4, 1.1 to 1.2 not usable |
+| Major, very slow line, connection lost halfway | 36.3 / 1.1 | 36.2 / 1.1 |
 
 The download was already small and is the same: about 45 KB for the small release and 365 KB for the major one (the whole app
 is 7.9 MB, or 60 MB with the library). What took the time was looking up each saved file (20 ms each, 160 times) and a screen that

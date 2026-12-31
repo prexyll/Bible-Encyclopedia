@@ -1,10 +1,12 @@
-# v261 Daily Bible Reading and full language names - waiting for the owner's approval
+# v261 Daily Bible Reading and full language names - approved for publishing (owner, 2026-12-31)
 
-Branch `review/v261-daily-reading`, from v260. Not merged, not published. What it does and the rules: docs/v261/README.md. Figures: SPEED.md.
+Branch `review/v261-daily-reading`, from v260. What it does and the rules: docs/v261/README.md. Figures: SPEED.md.
 - Daily Bible Reading comes first on the front page: today's chapters, a mark for each, progress, missed readings.
 - The Bible reader has Mark as Read / Unread, Next Scheduled Reading and Return to Reading Plan for a chapter opened from the plan.
 - Day, month, year, missed readings and settings (own starting date, January 1 calendar, backup, restore, restart).
-- English | Tagalog | Bisaya (Cebuano) in the language selector.
+- English | Tagalog | Bisaya (Cebuano) in the language selector, with a globe and the word Language.
+- New Believers Booklets: a page of small covers to choose from.
+- Bible Drawings 10, 33, 58, 60, 61, 62 and 78 corrected: armour lines and sword, cherubims, veil, heavenly beings. No other drawing changed.
 
 # v260 Print Studio and performance - approved and published (owner, 2026-12-31, `40fd5a27`)
 
