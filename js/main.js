@@ -225,7 +225,7 @@ function chrome() {
   $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type="button" data-lang="${k}" aria-pressed="${k === LANG}" title="${n}" aria-label="${n}">${s}</button>`).join('');
 }
 // On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.
-const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel$|(bible-notes|discipleship)\/.)))/;
+const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel-9|five-things|(bible-notes|discipleship)\/.)))/;
 const touchOnly = !teachingDesktopAvailable();
 function showButton() { if (touchOnly) $('#teach-enter').hidden = !SHOWS.test(location.hash); }
 if (touchOnly) $('#teach-enter').onclick = async () => {

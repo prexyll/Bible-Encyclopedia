@@ -139,7 +139,7 @@ const PhoneShow = (() => {
   const PAGES = [[/^study\/visuals\/(\d+)$/, 'drawing:'], [/^study\/lesson\/(\d+)$/, 'lesson:'], [/^study\/lesson\/jesus-(\d+)$/, 'jesus:'], [/^study\/lesson\/discipleship\/(\d+)$/, 'disciple:'], [/^study\/lesson\/bible-notes\/([\w-]+)$/, 'note:'],
     [/^study\/theo\/(\d+)$/, 'theology:'], [/^study\/(?:lesson\/)?comparative\/([\w-]+)$/, 'comparative:'], [/^study\/story\/([\w-]+)$/, 'story:'], [/^prophecy\/([\w-]+)$/, 'prophecy:'], [/^survey\/(\d+)$/, 'survey:'],
     [/^dispensations\/(\d+)$/, 'disp:'], [/^map\/bible\/([\w-]+)$/, 'map:'], [/^map\/wilderness\/([\w-]+)$/, 'wild:'], [/^dispensations$/, 'disp:chart'], [/^end$/, 'endtimes:chart'], [/^lines$/, 'lines:good'], [/^trail$/, 'trail:churches'],
-    [/^study\/lesson\/daniel$/, 'daniel']];
+    [/^study\/lesson\/daniel-9-seventy-weeks$/, 'daniel'], [/^study\/lesson\/five-things-to-know-to-be-saved$/, 'gospel:five']];
   function idOf(path) { for (const [is, id] of PAGES) { const found = path.match(is); if (found) return found[1] ? id + found[1] : id; } return ''; }
 
   // A whole chapter, from the verse that is on the screen. The next and earlier chapters follow by swiping on.

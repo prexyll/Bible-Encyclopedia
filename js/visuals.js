@@ -271,7 +271,7 @@ const FOTVisuals = (() => {
     const links = (v.lesson || []).map(n => [n === 'daniel' ? 'daniel-9-seventy-weeks' : n === 'five-things' ? 'five-things-to-know-to-be-saved' : n, typeof LESSONS !== 'undefined' && LESSONS.find(l => l[0] === +n)?.[1] || (n === 'daniel' ? 'Daniel 9: the Seventy Weeks' : n === 'five-things' ? 'Five Things People Need to Know' : 'Lesson ' + n)])
       .map(([to, name]) => `<a class="chip" href="#/study/lesson/${to}">${e(name)}</a>`).join('') + (v.theology || []).map(n => `<a class="chip" href="#/study/theo/${n}">Theology ${n}</a>`).join('');
     return `${crumb}<h1>${e(v.title)}</h1>${figure(v.id).replace(/<a class="chip" href="#\/study\/visuals\/\d+">Open this drawing<\/a>/, '')}${explain(v)}${links ? `<h2>Used in</h2><div class="row">${links}</div>` : ''}${typeof Encyclopedia !== 'undefined' ? Encyclopedia.drawingLinks(v) : ''}
-      <p class="row">${byId(v.id - 1) ? `<a class="btn" href="#/study/visuals/${v.id - 1}">← Previous drawing</a> ` : ''}${byId(v.id + 1) ? `<a class="btn" href="#/study/visuals/${v.id + 1}">Next drawing →</a>` : ''}</p>`;
+      <p class="row">${byId(v.id - 1) ? `<a class="btn" href="#/study/visuals/${v.id - 1}">← Previous drawing</a> ` : ''}${byId(v.id + 1) ? `<a class="btn" href="#/study/visuals/${v.id + 1}">Next drawing →</a> ` : ''}<a class="btn" href="#/print/charts/drawing:${v.id}">Print this drawing</a></p>`;
   }
   if (typeof document !== 'undefined' && document.head) {
     document.addEventListener('click', ev => { const b = ev.target.closest?.('[data-fv-open]'); if (b) open(b.dataset.fvOpen); });
