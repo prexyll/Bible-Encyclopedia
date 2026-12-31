@@ -4,12 +4,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, root, output, fileURL, launchOptions, chooseLanguage } from './browser-support.mjs';
+import { chromium, devices, root, output, fileURL, launchOptions, chooseLanguage } from './browser-support.mjs';
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch(launchOptions), app = fileURL(root), ok = text => console.log('PASS', text), errors = [];
 const computer = { width: 1366, height: 768 }, phone = { width: 360, height: 740 };
-async function open(hash, { viewport = computer, lang = 'en', theme = 'classic', day = '2027-03-10', saved } = {}) {
-  const small = viewport.width < 700, context = await browser.newContext({ viewport, isMobile: small, hasTouch: small, reducedMotion: 'reduce', acceptDownloads: true });
+async function open(hash, { viewport = computer, lang = 'en', theme = 'classic', day = '2027-03-10', saved, device } = {}) {
+  const small = viewport.width < 700, context = await browser.newContext({ viewport, isMobile: small, hasTouch: small, reducedMotion: 'reduce', acceptDownloads: true, ...device });
   const page = await context.newPage();
   // Saved from a small file of the app, not from an init script: Chromium can lose what is written while a page is being made.
   await page.goto(app.replace('index.html', 'README.md')); await page.evaluate(([l, th, s]) => { localStorage.setItem('be-lang', l); localStorage.setItem('be-theme', th); if (s) localStorage.setItem('fot-reading', s); }, [lang, theme, saved]); page.on('pageerror', e => errors.push(e.stack)); await page.clock.setFixedTime(new Date(day + 'T09:00:00')); await page.goto(app + hash); return { context, page };
@@ -138,4 +138,33 @@ async function languages() {
   }
   ok('full language names: globe and label at 7 sizes, buttons where there is room, else a list, remembered');
 }
-try { await Promise.all([daily(), schedule(), looks(), order(), languages()]); assert.deepEqual(errors, []); } finally { await browser.close(); }
+// On a phone one tap opens the list and one choice closes it for good (v262). v261 replaced the list while the phone was closing it and gave the new one the focus,
+// and the phone opened it again. The phone's own list cannot be seen here, so everything that opens one is counted: focus given by the app, showPicker, a new list.
+async function once() {
+  const THEMES = ['classic', 'white', 'olive', 'burgundy', 'navy'];
+  await Promise.all(['Pixel 7', 'iPhone 14', 'iPhone SE', 'iPad Mini', 'Galaxy S9+'].map(async (name, i) => {
+    const { defaultBrowserType, ...device } = devices[name], { page, context } = await open('#/bible/43/3', { device, theme: THEMES[i], saved: own }); await page.locator('#v16').waitFor();
+    await page.evaluate(() => {
+      window.seen = { opened: 0, change: 0, drawn: 0, list: document.querySelector('#lang-list') };
+      for (const type of ['focus', 'showPicker', 'click']) { const was = HTMLSelectElement.prototype[type]; HTMLSelectElement.prototype[type] = function (...a) { if (this.id === 'lang-list') seen.opened++; return type === 'showPicker' ? undefined : was.apply(this, a); }; }
+      document.addEventListener('change', () => seen.change++, true); new MutationObserver(l => { seen.drawn += l.length; }).observe(document.querySelector('#langs'), { childList: true, subtree: true });
+    });
+    const plan = await page.evaluate(() => localStorage.getItem('fot-reading'));
+    for (const lang of ['tl', 'ceb', 'en', 'ceb', 'tl', 'en']) {
+      await page.evaluate(() => Object.assign(seen, { opened: 0, change: 0, drawn: 0 }));
+      await page.locator('#lang-list').selectOption(lang); await page.waitForTimeout(500); await page.locator('#v16').waitFor();
+      assert.deepEqual(await page.evaluate(() => ({ opened: seen.opened, change: seen.change, drawn: seen.drawn, same: seen.list === document.querySelector('#lang-list'), value: seen.list.value, lang: localStorage.getItem('be-lang'), shown: document.documentElement.lang, hash: location.hash, theme: document.documentElement.dataset.theme, plan: localStorage.getItem('fot-reading') })),
+        { opened: 0, change: 1, drawn: 0, same: true, value: lang, lang, shown: lang === 'tl' ? 'fil' : lang, hash: '#/bible/43/3', theme: THEMES[i], plan }, `${name} ${lang}`);
+    }
+    await page.evaluate(() => { seen.opened = 0; }); await page.locator('#lang-word').tap(); await page.waitForTimeout(350); assert.equal(await page.evaluate(() => seen.opened), 1, name + ': the globe and the word open the list once');
+    await page.locator('#lang-list').selectOption('tl'); await page.reload(); await page.locator('#v16').waitFor(); assert.equal(await page.locator('#lang-list').inputValue(), 'tl', 'remembered');
+    await context.close();
+  }));
+  // With a keyboard on a computer the list, or the button, keeps the focus after a choice.
+  for (const [viewport, part, key] of [[computer, '#lang-list', 't'], [{ width: 1920, height: 1000 }, '#langs [data-lang=tl]', 'Enter']]) {
+    const { page, context } = await open('#/about', { viewport }); await page.locator('#view h1').waitFor(); await page.locator(part).focus(); await page.keyboard.press(key);
+    await page.locator('#nav a', { hasText: 'Simula' }).waitFor(); assert.ok(await page.locator(part).evaluate(e => e === document.activeElement), part); assert.equal(await page.locator('#langs [aria-pressed=true]').getAttribute('data-lang'), 'tl'); await context.close();
+  }
+  ok('language list: one choice is enough on 5 phones and tablets, nothing opens it again, focus kept with a keyboard');
+}
+try { await Promise.all([daily(), schedule(), looks(), order(), languages(), once()]); assert.deepEqual(errors, []); } finally { await browser.close(); }

@@ -19,11 +19,11 @@
 ],
 "index.html": [
 [
-"<script src=\"js/reading-progress.js?v=261\"></script>\n",
+"<script src=\"js/reading-progress.js?v=262\"></script>\n",
 ""
 ],
 [
-"<script src=\"js/reading-schedule.js?v=261\"></script>\n",
+"<script src=\"js/reading-schedule.js?v=262\"></script>\n",
 ""
 ]
 ],
@@ -187,7 +187,7 @@
 "const NEEDS = { trail: () => ['trail'], teach: () => ['menus'], more: () => ['menus'], home: () => ['home'], print: p => p[1] ? ['printHome', ...PRINT_PARTS[p[1]] || ['printStudio']] : ['printHome'], map: p => p[1] === 'wilderness' ? ['atlas', 'mapWild'] : ['atlas'], calendar: () => ['calendarTools'], survey: () => ['survey'], 'philippine-history': () => ['churchHistory','historicalStudies'], 'missionary-history': () => ['churchHistory','historicalStudies'], 'church-history': () => ['churchHistory','historicalStudies'], 'bible-history': () => ['bibleHistory'], 'bc-ad': () => ['bcAd'], 'calendar-tools': () => ['calendarTools'], 'calendar-lessons': () => ['calendarLessons'], control: () => ['hymnal', 'present', 'trail', 'control'], hymnal: () => ['hymnal', 'present'], about: () => ['links'], links: () => ['links', 'theology', 'curriculum'], search: () => ['theology', 'curriculum', 'related', 'discipleship', 'encyclopedia'], reading: () => ['links', 'reading'], gospel: () => ['gospelChron'], study: p => !p[1] ? ['menus'] : p[1] === 'term' ? (p[2] ? ['encyclopedia', 'encTerms', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'name' ? (p[2] ? ['encyclopedia', 'encNames', 'visuals', 'theology', 'curriculum'] : ['encyclopedia']) : p[1] === 'gospel' ? ['gospelChron'] : p[1] === 'lesson' && p[2] === 'bible-notes' ? ['links', 'bibleNotes'] : p[1] === 'comparative' || (p[1] === 'lesson' && p[2] === 'comparative') ? ['comparative', 'curriculum'] : p[1] === 'philippine-history' ? ['churchHistory','historicalStudies'] : p[1] === 'missionary-history' ? ['churchHistory','historicalStudies'] : p[1] === 'church-history' ? ['churchHistory','historicalStudies'] : p[1] === 'bible-history' ? ['bibleHistory'] : p[1] === 'bc-ad' ? ['bcAd'] : p[1] === 'lesson' && p[2]?.startsWith('jesus') ? ['gospelChron', 'jesus', 'related'] : p[1] === 'lesson' && p[2] === 'wine' ? ['jesus', 'related'] : p[1] === 'lesson' ? (!p[2] ? ['curriculum', 'visuals', 'discipleship', 'related'] : p[2] === 'discipleship' ? ['curriculum', 'visuals', 'theology', 'discipleship'] : ['biblical-prayer', 'seven-feasts'].includes(p[2]) ? ['discipleship'] : ['curriculum', 'visuals']) : p[1] === 'theo' ? ['theology', 'visuals'] : p[1] === 'visuals' ? ['visuals', 'encyclopedia'] : p[1] === 'reading' ? ['links', 'reading'] : [] };\n"
 ],
 [
-"  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v261';\n",
+"  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v262';\n",
 "  if (document.getElementById('fot-version')) document.getElementById('fot-version').textContent = 'v260';\n"
 ],
 [
@@ -195,11 +195,11 @@
 ""
 ],
 [
-"  // A globe and the word \"Language\", the same in every language: who has the wrong one can still find it.\n  $('#langs').innerHTML = '<label id=\"lang-word\" for=\"lang-list\" lang=\"en\" translate=\"no\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M2.5 12h19M12 2.5c5.5 5.6 5.5 13.4 0 19M12 2.5c-5.5 5.6-5.5 13.4 0 19\"/></svg>Language</label>' + LANG_NAMES.map(([k, n]) => `<button type=\"button\" data-lang=\"${k}\" aria-pressed=\"${k === LANG}\" lang=\"en\" translate=\"no\">${n}</button>`).join('') + `<select id=\"lang-list\" aria-label=\"Language\" translate=\"no\">${LANG_NAMES.map(([k, n]) => `<option value=\"${k}\" lang=\"en\"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select>`;\n",
+"  // A globe and the word \"Language\", the same in every language: who has the wrong one can still find it.\n  // Made once and then only marked: a phone opens its list again when the list it is closing is replaced or given the focus.\n  if (!$('#lang-list')) $('#langs').innerHTML = '<label id=\"lang-word\" for=\"lang-list\" lang=\"en\" translate=\"no\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M2.5 12h19M12 2.5c5.5 5.6 5.5 13.4 0 19M12 2.5c-5.5 5.6-5.5 13.4 0 19\"/></svg>Language</label>' + LANG_NAMES.map(([k, n]) => `<button type=\"button\" data-lang=\"${k}\" lang=\"en\" translate=\"no\">${n}</button>`).join('') + `<select id=\"lang-list\" aria-label=\"Language\" translate=\"no\">${LANG_NAMES.map(([k, n]) => `<option value=\"${k}\" lang=\"en\">${n}</option>`).join('')}</select>`;\n  $$('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG)); $('#lang-list').value = LANG;\n",
 "  $('#langs').innerHTML = [['en', 'EN', 'English'], ['tl', 'TL', 'Tagalog'], ['ceb', 'CEB', 'Cebuano']].map(([k, s, n]) => `<button type=\"button\" data-lang=\"${k}\" aria-pressed=\"${k === LANG}\" title=\"${n}\" aria-label=\"${n}\">${s}</button>`).join('');\n"
 ],
 [
-"const speak = l => { if (!l) return; setLang(l); chrome(); route(); };\n$('#langs').onclick = e => speak(e.target.dataset.lang);\n$('#langs').onchange = e => { speak(e.target.value); $('#lang-list').focus({ preventScroll: true }); };\n",
+"const speak = l => { if (!l) return; setLang(l); chrome(); route(); };\n$('#langs').onclick = e => {\n  speak(e.target.dataset.lang);\n  // The globe and the word open the list with one tap too, where the browser can do that.\n  const list = $('#lang-list');\n  if (e.target.closest('#lang-word') && list.showPicker && list.offsetWidth) try { list.showPicker(); e.preventDefault(); } catch { /* the label then does what it always did */ }\n};\n$('#langs').onchange = e => speak(e.target.value);\n",
 "$('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; setLang(l); chrome(); route(); };\n"
 ]
 ],
@@ -253,7 +253,7 @@
 ],
 "js/study.js": [
 [
-"  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v261</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
+"  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v262</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n",
 "  el.innerHTML = `<div class=\"page\"><h1>${t('about')}</h1><p class=\"hint\">Application version: <strong id=\"fot-version\">v260</strong></p><p class=\"lead\">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class=\"by\">Designed by <b>Prexyll Palma</b></p>\n"
 ]
 ],

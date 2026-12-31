@@ -1,4 +1,4 @@
-// v261 (waiting for owner approval): daily Bible reading with progress, and full language names (docs/v261/README.md).
+// v261 (approved by the owner, 2026-12-31): daily Bible reading with progress, and full language names; v262: one choice in the language list is enough (docs/v261/README.md).
 // tests/approved-v261.json holds each new piece of a file that an older release locks, with the piece of v260 it replaced.
 // Undo exactly them, so that everything else stays frozen. Any other change to these files still fails the locks.
 import assert from 'node:assert/strict';

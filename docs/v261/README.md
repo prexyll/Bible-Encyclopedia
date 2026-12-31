@@ -40,6 +40,11 @@ corrected that. `tests/reading-progress-browser.mjs` checks the order at ten siz
 phone held sideways, a list with the same full names takes the place of the three buttons. The names of the *Bibles* (KJV,
 Tagalog, Cebuano) are unchanged.
 
+**One tap, one choice (v262).** After every choice v261 made the whole selector anew, while the phone was still closing its list, and gave the new list the focus. A phone opens a list that gets the
+focus, so it came up a second time (Android Chrome and iPhone Safari, reported by the owner). There was no double touch, click or change event. Now the selector is made once and only marked, and the app
+never gives it the focus: rule for later, do not rebuild or focus `#lang-list` in `js/main.js`. A tap on the globe or the word opens the list too (`showPicker`, where the browser has it). The test
+counts everything that can open the list. It runs in Chromium with the sizes, touch and names of five phones and tablets; the real lists of Android and iPhone cannot be seen there.
+
 ## New Believers Booklets, the page to choose from
 Small covers (112 px wide, the whole 4 to 3 drawing and the title on A5-shaped paper), a title, one line about the booklet and *Select*. Four in a row from 1600 px, three from
 1025, two from 600, else one. A drawing is made only when its card comes near the screen. The covers were huge because the page used style names that did not exist.
