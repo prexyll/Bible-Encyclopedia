@@ -10,7 +10,7 @@ const FOTLibrary = (() => {
     chron: ['Chronology'], 'chron-event': ['Gospel event'], prophecy: ['Prophecy'], endtimes: ['Chart'],
     story: ['Story'], biblestory: ['Bible story'], disp: ['Dispensation'], stream: ['Timeline'], era: ['Timeline'], event: ['History'],
     bh: ['History'], bcad: ['History'], study: ['Study'], trail: ['History'], lines: ['History'],
-    comparative: ['Comparison'], map: ['Map'], wild: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
+    comparative: ['Comparison'], map: ['Map'], wild: ['Map'], tribes: ['Map'], survey: ['Book survey'], term: ['Word'], word: ['Word'],
     calendar: ['Calendar'], calview: ['Calendar'], reading: ['Reading plan'], drawing: ['Drawing'], daniel: ['Lesson'], topic: ['Lesson'],
     gloss: ['Term'], person: ['Person'], place: ['Place'],
   };
@@ -23,7 +23,7 @@ const FOTLibrary = (() => {
     note: ['data/passage-notes.js'], jesus: ['gospelChron', 'data/jesus-lessons.js', 'js/jesus-lessons.js', 'atlas', 'visuals'], disciple: ['data/topic-lessons.js', 'data/discipleship.js', 'curriculum', 'theology', 'visuals'], topic: ['data/topic-lessons.js'], chron: ['gospelChron'], 'chron-event': ['gospelChron', 'atlas'],
     bcad: ['data/bc-ad-lessons.js'], bh: ['data/bible-history-lessons.js'], study: ['data/historical-studies.js', 'related'],
     calendar: ['data/calendar-lessons.js'], calview: ['calendarTools'], reading: ['data/reading-plan.js'], survey: ['data/survey.js'],
-    drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'],
+    drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'], tribes: ['maps', 'tribes'],
     term: ['encyclopedia', 'encTerms'], gloss: ['encyclopedia', 'encTerms'], person: ['encyclopedia', 'encNames'], place: ['encyclopedia', 'encNames'],
   };
   const loadOne = name => name.includes('/') ? loadLaterFile(name) : loadLater([name]);
@@ -461,6 +461,13 @@ const FOTLibrary = (() => {
   });
   source('wild', () => typeof Atlas === 'undefined' || typeof MAP_WILD === 'undefined' ? [] :
     Atlas.wild().map((e, i) => mapEntry('wild:' + e.id, 'The 40-year journey', { ...e, t: MAP_WILD.stages[i].t })));
+
+  // The twelve tribes: the whole map, then each tribe's words. Offered once its files are here (NEEDS above).
+  source('tribes', () => typeof Tribes === 'undefined' ? [] : [entry('Bible Maps', 'The twelve tribes', 'tribes:map', 'The Division of the Promised Land: the twelve tribes of Israel', () => ({
+    title: Tribes.title(), sections: [art(Tribes.title(), Tribes.svg(1000, 1250, { paper: true })),
+      ...Object.values(TRIBES.tribes).map(([n, ref, words]) => sec(n[0], `${ref}. ${words[0]}`)),
+      sec(TRIBES.words.levi[0], TRIBES.words.leviText[0], 'Joshua 13:33'), sec(TRIBES.words.joseph[0], TRIBES.words.josephText[0], 'Joshua 14:4'), sec('About this map', TRIBES.words.note[0])],
+  }), { refs: ['Joshua 13-19', 'Joshua 21'], keys: Object.values(TRIBES.tribes).map(x => x[0][0]) })]);
 
   // ---------- Books of the Bible and Bible words ----------
   const SURVEY_CREDIT = 'From “Bible Survey, Lecture Notes” by Matthew B. Gage, BaptistBasics.org. Licence: CC BY-NC-SA 3.0. The dates are the ones in these notes. The Writer lines were added for this app.';

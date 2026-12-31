@@ -89,7 +89,10 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 58), "Expected FOT schema-v2 through v57 master")
+    audit.require(version in range(2, 59), "Expected FOT schema-v2 through v58 master")
+    if version >= 58:
+        from fot_tribes import validate as validate_tribes
+        validate_tribes(db)
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -387,7 +390,7 @@ APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
              "data/survey.js": 35, "data/visuals.js": 57, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
-             "data/print-tracts.js": 47, "data/print-sets.js": 57,
+             "data/print-tracts.js": 47, "data/print-sets.js": 57, "data/tribes.js": 58,
              "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49,
              "ministry/data/art.en.js": 53, "data/bible/BUGNA/43.js": 52}
 # The draft picture library is only in a review tree (fot_static_art.REVIEW).
@@ -519,6 +522,11 @@ def export(master,dest,root,allow_older=False):
                 raw = render_print(db)
                 (stage/print_asset).write_bytes(raw)
                 manifest["assets"].append({"path":print_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 58:
+                from fot_tribes import render as render_tribes, ASSET as tribes_asset
+                raw = render_tribes(db)
+                (stage/tribes_asset).write_bytes(raw)
+                manifest["assets"].append({"path":tribes_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             if version >= 57:
                 from fot_print_sets import render as render_print_sets, ASSET as print_sets_asset
                 raw = render_print_sets(db)
@@ -672,6 +680,9 @@ def verify_master_generated(database, generated):
         if version >= 46:
             from fot_print import render as render_print, ASSET as print_asset
             expected[print_asset] = render_print(db)
+        if version >= 58:
+            from fot_tribes import render as render_tribes, ASSET as tribes_asset
+            expected[tribes_asset] = render_tribes(db)
         if version >= 57:
             from fot_print_sets import render as render_print_sets, ASSET as print_sets_asset
             expected[print_sets_asset] = render_print_sets(db)

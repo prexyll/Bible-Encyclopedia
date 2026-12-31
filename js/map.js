@@ -10,6 +10,7 @@ const doubt = p => p.sure === 'debated' || p.sure === 'region';
 const latOf = y => Math.atan(Math.sinh(-y * Math.PI / 180)) * 180 / Math.PI;
 const mercY = lat => -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI;
 function viewMap(el, [tab, id], options = {}) {
+  if (tab === 'tribes') return Tribes.page(el, id); // Joshua 13–21 (js/tribes.js)
   const mapPlace = s => options.places?.[s] || PLACES[PLACE_SAME[s] || s];
   // The atlas adds the study events, corrections and the 40-year journey. Without it, the plain events still work.
   const hist = tab === 'history', wild = tab === 'wilderness' && typeof MAP_WILD !== 'undefined' && typeof Atlas !== 'undefined';
@@ -19,7 +20,7 @@ function viewMap(el, [tab, id], options = {}) {
   const head = e => options.title || (hist ? PHASES[e.g][0] : wild ? 'The 40-year wilderness journey' : `${e.g + 1}. ${BSTORY[e.g].t}`);
   const base = hist ? 'history' : wild ? 'wilderness' : 'bible';
   el.innerHTML = `<div class="mapp"><h1>${esc(options.title || ceb('Bible map'))}</h1>
-    <div class="mtop">${options.back ? LessonView.crumb(options.back, 'lesson') : `<div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist || wild ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/wilderness" ${wild ? 'aria-current="true"' : ''}>${ceb('40-year journey')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a></div>`}
+    <div class="mtop">${options.back ? LessonView.crumb(options.back, 'lesson') : `<div class="seg" role="group" aria-label="Which events"><a href="#/map" ${hist || wild ? '' : 'aria-current="true"'}>${ceb('Genesis to Revelation')}</a><a href="#/map/wilderness" ${wild ? 'aria-current="true"' : ''}>${ceb('40-year journey')}</a><a href="#/map/history" ${hist ? 'aria-current="true"' : ''}>${ceb('All history')}</a><a href="#/map/tribes">${{ tl: '12 lipi', ceb: '12 ka banay' }[LANG] || '12 tribes'}</a></div>`}
       <select id="msel" aria-label="Choose an event">${[...new Set(list.map(e => e.g))].map(g => `<optgroup label="${esc(head(list.find(e => e.g === g)))}">${list.map((e, i) => e.g === g ? `<option value="${i}">${esc(e.t)} (${esc(e.y)})</option>` : '').join('')}</optgroup>`).join('')}</select><label class="mmod"><input type="checkbox" id="mmod" ${modern ? 'checked' : ''}> ${ceb('Modern names')}</label></div>
     <div class="mgrid"><div class="mbox"><svg id="msvg" role="img" aria-label="Map"></svg><div class="seg mzoom"><button id="mo" aria-label="Zoom out">−</button><button id="mi" aria-label="Zoom in">+</button></div></div>
       <section id="minfo" aria-live="polite"></section></div>

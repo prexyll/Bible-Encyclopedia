@@ -34,7 +34,8 @@ test('search by title, topic, category and Scripture reference', () => {
   assert.ok(find('Daniel 9:25').includes('prophecy:weeks'));
   assert.ok(find('Ang Kapitoan ka Semana').includes('prophecy:weeks'), 'by the Bisaya title');
   const maps = library.search(index, { cat: library.CATEGORIES.indexOf('Bible Maps') });
-  assert.ok(maps.length > 100 && maps.every(x => /^(map|wild):/.test(x.id)));
+  assert.ok(maps.length > 100 && maps.every(x => /^(map|wild):/.test(x.id) || x.id === 'tribes:map'));
+  assert.ok(find('twelve tribes').includes('tribes:map'), 'the tribes map is found');
   assert.equal(find('zzzzz').length, 0);
 });
 

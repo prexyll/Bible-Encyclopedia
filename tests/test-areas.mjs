@@ -70,8 +70,8 @@ export const AREAS = {
   },
   map: {
     about: 'Gospel chronology and Bible maps',
-    files: [/^js\/(gospel-harmony|map|atlas)\.js$/, /^css\/gospel-harmony\.css$/, /^data\/(gospel-chronology|gospel-harmony|atlas|atlas-hills|atlas-holy|map-study|map-wild)\.js$/],
-    tests: ['gospel-chronology-browser', 'jesus-lessons-browser', 'jesus-menu-browser', 'parallel-events-browser'],
+    files: [/^js\/(gospel-harmony|map|atlas|tribes)\.js$/, /^data\/tribes\.js$/, /^css\/gospel-harmony\.css$/, /^data\/(gospel-chronology|gospel-harmony|atlas|atlas-hills|atlas-holy|map-study|map-wild)\.js$/],
+    tests: ['gospel-chronology-browser', 'jesus-lessons-browser', 'jesus-menu-browser', 'parallel-events-browser', 'tribes-map-browser'],
   },
   calendar: {
     about: 'Calendar and reading plan',

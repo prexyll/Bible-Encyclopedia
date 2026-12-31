@@ -6,6 +6,8 @@ Branch `claude/nifty-shannon-b6sl4j`, from v262. What changed, what is not check
 - Timeline: fuller labels, legend for +N, new-reader hint, Tagalog and Cebuano wording
   (native review needed: docs/v263/TRANSLATIONS-FOR-REVIEW.md).
 - Home: the three hero buttons line up.
+- Twelve tribes territorial map (Joshua 13–21), `#/map/tribes`, schema v58: docs/twelve-tribes/README.md. Borders are
+  reconstructions and wait for the owner's biblical and visual review.
 
 # v262 Front page order and language list on phones - approved and published (owner, 2026-12-31, `81737383`)
 

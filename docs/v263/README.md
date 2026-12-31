@@ -51,6 +51,12 @@ requested together (test: `tests/timeline-usability-browser.mjs`).
 - `ministry-stress` with `SEED=883108`: a picture did not appear within 60 s, on v263 and on v262. It passes with other
   seeds and passed when extra logging slowed it. **Cause not found.** v263 does not change the ministry.
 
+- `fot-control-editor-browser`: timed out once in the second Full Regression (90 of 91 passed) while choosing the
+  content language. It passed alone and 12 times four-to-six at once, on v263 and v262. **Not reproduced.**
+
+The second Full Regression ran on the Search and Timeline work, before the twelve tribes map was added
+(docs/twelve-tribes/).
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.

@@ -10,6 +10,7 @@ const PrintCharts = (() => {
     map: ['Bible maps, Genesis to Revelation', ['maps', 'atlas', 'atlasHoly', 'atlasHills', 'timeline'], () => Atlas.list().map(e => [e.id, e.t]), (id, shape) => map('bible', Atlas.list(), id, shape)],
     journey: ['Maps of the 40-year journey', ['maps', 'atlas', 'atlasHoly', 'atlasHills', 'mapWild', 'timeline'], () => Atlas.wild().map(e => [e.id, e.t]), (id, shape) => map('wilderness', Atlas.wild(), id, shape)],
     prophecy: ['Prophecy: Daniel, feasts, Revelation', ['timeline'], () => PROPHECIES.map(p => [p.id, p.en]), prophecy],
+    tribes: ['The twelve tribes (Joshua 13–21)', ['maps', 'tribes'], () => [['map', Tribes.title()]], () => Tribes.sheet()],
     chart: ['Large charts', ['timeline'], () => [['end', 'End Times chart, from Babylon to eternity'], ['disp', 'The seven dispensations'], ['chron', 'Bible chronology, all events'], ...PHASES.map((p, i) => [`chron-${i}`, `Bible chronology: ${p[0]}`]).filter((_, i) => byYear().some(({ y }) => phaseOf(y) === i))], chart],
   };
   const phaseOf = y => PHASES.findIndex(p => y < p[2]);
