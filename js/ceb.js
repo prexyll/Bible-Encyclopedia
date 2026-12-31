@@ -380,9 +380,13 @@ const CEB_CODES = 'Gen Exo Lev Num Deut Jos Mghk Ruth 1Sam 2Sam 1Hari 2Hari 1Cro
 // Then the interface words that are loaded later for Tagalog and Cebuano (js/ui-words.js).
 let uiWord = null;
 const ceb = s => LANG === 'ceb' && CEB[s] || uiWord?.(s) || s;
+// The Timeline's own words come with the Timeline (js/timeline-words.*.js). Only the Timeline uses tlw().
+const MORE_WORDS = {};
+const tlw = s => MORE_WORDS[LANG]?.[s] || ceb(s);
 // Titles change language by themselves wherever they are shown. The English stays in .en for search.
 const cebKey = (o, k) => { const en = o[k]; Object.defineProperty(o, k, { get: () => ceb(en), enumerable: true, configurable: true }); return en; };
-HISTORY.forEach(e => { e.en = cebKey(e, 'title'); });
+// data/history.js comes after the first page: js/core.js calls this when it arrives.
+const historyWords = () => HISTORY.forEach(e => { e.en = cebKey(e, 'title'); });
 BSTORY.forEach(h => { h.en = cebKey(h, 't'); });
 ENDS.forEach(e => ['t', 'u', 'when'].forEach(k => cebKey(e, k)));
 DISPS.forEach(d => cebKey(d, 't'));

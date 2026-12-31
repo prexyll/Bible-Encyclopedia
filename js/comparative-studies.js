@@ -18,7 +18,9 @@ const comparisonMatches = q => { const words = q.trim().toLocaleLowerCase().spli
 function comparativeSearch(el, q) {
   if ($('#cmp-found', el)) return;
   const found = q.trim() ? [...comparativeMatches(q).map(s => ({ href: comparativeRoute(s), title: s.title })), ...comparisonMatches(q)] : [], at = $('#rg', el);
-  if (found.length && at) at.previousElementSibling.insertAdjacentHTML('beforebegin', `<h2 id="cmp-found">Comparative studies (${found.length})</h2><div>${found.map(x => `<a class="chip" href="${x.href}">${esc(x.title)}</a>`).join('')}</div>`);
+  if (!found.length || !at) return;
+  at.previousElementSibling.insertAdjacentHTML('beforebegin', `<h2 id="cmp-found">Comparative studies (${found.length})</h2>${foundList('cmp', 30, found.length, i => `<a class="chip" href="${found[i].href}">${esc(found[i].title)}</a>`)}`);
+  showFound($('.page', el), 'cmp', openedFound('cmp'));
 }
 function viewComparative(el, [slugId = '', part = '']) {
   const D = FOT_COMPARATIVE, group = D.categories.find(c => c.id === slugId), tradition = comparativeTraditions().find(t => t.slug === slugId);

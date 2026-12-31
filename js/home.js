@@ -292,6 +292,7 @@ function homeStop() {
 }
 function viewHome(el) {
   const at = ({ tl: 1, ceb: 2 })[LANG] || 0, w = HOME_WORDS[LANG] || HOME_WORDS.en, stop = homeStop();
+  try { localStorage.setItem('be-nohint', '1'); } catch {} // Home has been seen: the Timeline no longer points to it
   if (!$('#home-css')) { const style = document.createElement('style'); style.id = 'home-css'; style.textContent = HOME_CSS; document.head.append(style); }
   const verse = ref => `<span lang="${['en', 'fil', 'ceb'][at]}" translate="no">“${esc(HOME_VERSES[ref.join('.')][at])}”</span>`;
   const where = ([b, c, v]) => `${b === 19 && ED() === 'KJV' ? 'Psalm' : bookName(b)} ${c}:${v}`; // one psalm
@@ -303,7 +304,7 @@ function viewHome(el) {
     <section class="hhero"><span class="hpic" data-art="front" aria-hidden="true"></span>
       <div class="hwords"><p class="hmotto">Biblical Truth — Rightly Divided</p><h1>Foundation of Truth</h1>
         <p class="hverse">${verse([19, 119, 105])}</p><p class="href">${where([19, 119, 105])} · ${ED() === 'KJV' ? 'King James Version' : ED_SHORT[ED()]}</p>
-        <div class="hbtns">${stop ? `<button type="button" class="hbtn main" data-continue><span>${w.cont}</span><small>${esc(stop.label)}</small></button>` : ''}<a class="hbtn ${stop ? '' : 'main'}" href="#/bible">${w.read1}</a><a class="hbtn" href="#/time">${w.walk}</a></div></div></section>
+        <div class="hbtns${stop ? ' three' : ''}">${stop ? `<button type="button" class="hbtn main" data-continue><span>${w.cont}</span><small>${esc(stop.label)}</small></button>` : ''}<a class="hbtn ${stop ? '' : 'main'}" href="#/bible">${w.read1}</a><a class="hbtn" href="#/time">${w.walk}</a></div></div></section>
     <section class="rp" id="home-reading"></section>
     <section><h2>${w.start}</h2><div class="hgrid hbegin">${HOME_BEGIN.map(c => card(c, 'big')).join('')}</div></section>
     <section class="htime"><div class="htimehead"><div><h2>${w.timeline[0]}</h2><p>${w.timeline[1]}</p></div><a class="hbtn main" href="#/time">${w.timeline[2]} →</a></div>
@@ -347,6 +348,8 @@ const HOME_CSS = `@font-face{font-family:"FOT Heading";src:url("css/fonts/print-
 .hverse{font-size:1.45rem;line-height:1.35;max-width:26em}
 .href{font-size:.92rem;opacity:.92}
 .hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+/* With Continue there are three buttons: it takes one line, the other two share the next one evenly. */
+.hbtns.three{display:grid;grid-template-columns:repeat(2,1fr);width:max-content;max-width:100%}.hbtns.three [data-continue]{grid-column:1/-1}
 .home .hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:6px 22px;border-radius:10px;border:2px solid var(--gold);background:var(--panel);color:var(--ink);font:inherit;font-size:1.08rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
 .hhero .hbtn{border-color:#fffaf0;background:rgba(20,18,30,.55);color:#fffaf0}
 .home .hbtn.main{background:var(--gold);border-color:var(--gold);color:var(--bg)}
@@ -397,7 +400,7 @@ const HOME_CSS = `@font-face{font-family:"FOT Heading";src:url("css/fonts/print-
   .hhero{flex-direction:column;min-height:0;margin:0 -14px;border-radius:0;background:none;color:var(--ink)}
   .hhero>.hpic{position:relative;height:232px;background:#1b2147}.hhero>.hpic img{object-position:90% 100%}
   .hwords{width:auto;padding:14px 14px 0;gap:6px;background:none;align-items:stretch}.hmotto{color:var(--gold);font-size:.9rem}.hwords h1{font-size:2.2rem}.hverse{font-size:1.24rem}
-  .hbtns{flex-direction:column;gap:8px;margin-top:6px}.hhero .hbtn{border-color:var(--gold);background:var(--panel);color:var(--ink)}.hhero .hbtn.main{background:var(--gold);color:var(--bg)}
+  .hbtns{flex-direction:column;gap:8px;margin-top:6px}.hbtns.three{display:flex;width:auto}.hhero .hbtn{border-color:var(--gold);background:var(--panel);color:var(--ink)}.hhero .hbtn.main{background:var(--gold);color:var(--bg)}
   .hgrid{grid-template-columns:minmax(0,1fr);gap:12px}.hlist{gap:10px}
   .hlist .hcard{flex-direction:row;min-height:108px}.hlist .hcard .hpic{flex:none;width:108px;padding-top:0}.hlist .htext{flex:1;justify-content:center;padding:10px 12px;gap:2px}.hlist .hq{font-size:1.12rem}.hlist .htext b{font-size:1.05rem}.hlist .hd{font-size:.9rem}
   .htime{padding:16px 14px}.htimehead .hbtn{width:100%}.hmark{font-size:.76rem}.hmark small{font-size:.72rem}.hjump{gap:10px}.hjump button{font-size:.94rem;padding:8px 10px}

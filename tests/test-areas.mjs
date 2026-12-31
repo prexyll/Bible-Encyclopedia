@@ -49,15 +49,15 @@ export const AREAS = {
   },
   timeline: {
     about: 'Timeline and prophecy charts',
-    files: [/^js\/(timeline|timeline-people|timeline-books|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|timeline-(people|books)(\.(tl|ceb))?|history)\.js$/, /^tests\/chart-v259\//, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
+    files: [/^js\/(timeline|timeline-people|timeline-books|timeline-words\.(tl|ceb)|lines|prophecy|scenes|stories|art|dispensations|biblestory|trail)\.js$/, /^data\/(timeline|timeline-(people|books)(\.(tl|ceb))?|history)\.js$/, /^tests\/chart-v259\//, /^db\/(history\.csv|prophecies\.txt)$/, /^tests\/timeline-end-support\.mjs$/],
     tests: ['browser', 'mobile-compat', 'prophecy-lines-browser', 'teaching-browser', 'timeline-end-wide-browser', 'timeline-end-narrow-browser',
-      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'timeline-people-browser', 'timeline-books-browser', 'timeline-v259-browser', 'translations-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
+      'timeline-end-taps-browser', 'timeline-end-walk-browser', 'timeline-leave-browser', 'timeline-people-browser', 'timeline-books-browser', 'timeline-usability-browser', 'timeline-v259-browser', 'translations-browser', 'chronology-browser', 'first-use-browser', 'loading-browser', 'language-browser', 'performance'],
   },
   bible: {
     about: 'Bible reading, links and dictionary',
     files: [/^js\/(bible|bible-notes|words|word-verses|ceb)\.js$/, /^css\/(links-map|word-verses)\.css$/, /^data\/(bible|plus|strongs|tsk|webster)\//,
       /^data\/(strongs|xrefs|passage-notes|terms)\.js$/],
-    tests: ['reading-browser', 'bible-first-browser', 'strongs-verses-browser', 'dictionary-browser', 'connection-map-browser', 'bible-notes-browser', 'pdf-note-browser', 'search-leave-browser', 'reader-leave-browser', 'mobile-compat'],
+    tests: ['reading-browser', 'bible-first-browser', 'strongs-verses-browser', 'dictionary-browser', 'connection-map-browser', 'bible-notes-browser', 'pdf-note-browser', 'search-leave-browser', 'search-results-browser', 'reader-leave-browser', 'mobile-compat'],
   },
   lessons: {
     about: 'Lessons, theology, history and survey',

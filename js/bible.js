@@ -62,6 +62,46 @@ function viewBible(el, [b, c, v]) {
 
 // ---------- Search everything ----------
 const SR = { range: 'all' };
+// Every result of every kind can be reached. A list shows one page of them; Show more draws the next page, so a long list
+// never lands on a slow phone at once. How far a list was opened is kept with the page, for the Back button.
+const FOUND_WORDS = {
+  en: { one: 'Showing {0} of {1} result', many: 'Showing {0} of {1} results', more: 'Show more', fewer: 'Show fewer' },
+  tl: { one: 'Ipinapakita ang {0} sa {1} resulta', many: 'Ipinapakita ang {0} sa {1} resulta', more: 'Magpakita pa', fewer: 'Magpakita nang mas kaunti' },
+  ceb: { one: 'Gipakita ang {0} sa {1} ka resulta', many: 'Gipakita ang {0} sa {1} ka resulta', more: 'Ipakita pa', fewer: 'Ipakita ang mas gamay' }
+};
+let FOUND = {};
+const foundWords = () => FOUND_WORDS[LANG] || FOUND_WORDS.en;
+// The place of one list: its items, the count and the two buttons. showFound() fills it. `item(i)` is one element.
+function foundList(id, size, total, item, tag = 'div', attrs = '') {
+  const w = foundWords();
+  FOUND[id] = { size, total, item };
+  return `<${tag} ${attrs} data-items="${id}"></${tag}><p class="found-foot" data-foot="${id}"><span class="hint" role="status"></span><button type="button" class="btn" data-more="${id}">${w.more}</button><button type="button" class="btn" data-fewer="${id}">${w.fewer}</button></p>`;
+}
+function showFound(page, id, want) {
+  const f = FOUND[id], w = foundWords(), box = $(`[data-items="${id}"]`, page), foot = $(`[data-foot="${id}"]`, page);
+  const shown = Math.min(f.total, Math.max(f.size, want || 0)), from = box.childElementCount;
+  if (shown > from) box.insertAdjacentHTML('beforeend', Array.from({ length: shown - from }, (_, i) => f.item(from + i)).join(''));
+  while (box.childElementCount > shown) box.lastElementChild.remove();
+  $('span', foot).textContent = (f.total === 1 ? w.one : w.many).replace('{0}', shown.toLocaleString()).replace('{1}', f.total.toLocaleString());
+  $('[data-more]', foot).hidden = shown >= f.total;
+  $('[data-fewer]', foot).hidden = shown <= f.size;
+}
+const openedFound = id => history.state?.found?.[id];
+const keepFound = (id, n) => { try { history.replaceState({ ...history.state, found: { ...history.state?.found, [id]: n } }, ''); } catch {} };
+function foundClicks(page) {
+  page.addEventListener('click', e => {
+    const event = e.target.closest('[data-ev]');
+    if (event) TL.goto = 'ev:' + event.dataset.ev;
+    const b = e.target.closest('[data-more],[data-fewer]');
+    if (!b) return;
+    const more = !!b.dataset.more, id = b.dataset.more || b.dataset.fewer, f = FOUND[id], box = $(`[data-items="${id}"]`, page);
+    showFound(page, id, more ? box.childElementCount + f.size : f.size);
+    keepFound(id, box.childElementCount);
+    // The button may be gone now: the other one takes the keyboard. After Show fewer the list's end comes back into view.
+    if (b.hidden) $(`[data-foot="${id}"] [data-${more ? 'fewer' : 'more'}]`, page).focus({ preventScroll: true });
+    if (!more) $(`[data-foot="${id}"]`, page).scrollIntoView({ block: 'nearest' });
+  });
+}
 // Spelling help: the closest known names and title words for each word that nothing matches.
 const WORDS = () => WORDS.all ||= (() => { const m = new Map(); const add = s => { for (const x of String(s).match(/[A-Za-z]{4,}/g) || []) if (!m.has(x.toLowerCase())) m.set(x.toLowerCase(), x); }; HISTORY.forEach(e => { add(e.people); add(e.place); add(e.title); }); TERMS.forEach(x => add(x.t)); PROPHECIES.forEach(p => add(p.en)); BIBLE_BOOKS.forEach(b => add(b.KJV)); return m; })();
 const dist = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; };
@@ -72,7 +112,8 @@ function guess(q) {
 }
 function viewSearch(el, [q = '']) {
   viewSearch.stop?.(); // one search at a time: an older one must never write into this page
-  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length})</h2><div>${a.slice(0, 30).join('')}</div>` : '';
+  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';
+  FOUND = {};
   if (!w) { el.innerHTML = `<div class="page"><h1>${t('search')}</h1><p>Type a word, a name or a verse in the search box.</p></div>`; return; }
   const strong = STRONGS.filter(s => hit(s[0], s[1], s[2], s[4]));
   const written = typeof Encyclopedia === 'undefined' ? { terms: [], names: [] } : Encyclopedia.search(hit);
@@ -83,9 +124,11 @@ function viewSearch(el, [q = '']) {
     sec('Related studies', (typeof RELATED_STUDIES === 'undefined' ? [] : RELATED_STUDIES).filter(s => hit(s.t, ...s.blocks.map(b => b[2]))).map(s => `<a class="chip" href="#/study/lesson/${s.id}">${esc(s.t)}</a>`));
   const tip = guess(w);
   el.innerHTML = `<div class="page"><h1>${t('search')}: ${esc(q)}</h1>${tip.length ? `<p>Did you mean ${tip.map(x => `<a class="chip" href="#/search/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>` : ''}${found}<h2 id="bible-h">${t('bible')}: ${EDITIONS[ED()]}</h2>
-    <div class="seg wrap" id="rg">${[['all', 'Whole Bible'], ['ot', 'Old Testament'], ['nt', 'New Testament']].map(([k, n]) => `<button data-r="${k}" aria-pressed="${SR.range === k}">${n}</button>`).join('')}</div><p class="hint" id="prog" aria-live="polite">${t('loading')}</p><ul id="hits" class="xl"></ul></div>`;
-  $$('[data-ev]', el).forEach(a => a.onclick = () => { TL.goto = 'ev:' + a.dataset.ev; });
-  $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; viewSearch(el, [q]); } };
+    <div class="seg wrap" id="rg">${[['all', 'Whole Bible'], ['ot', 'Old Testament'], ['nt', 'New Testament']].map(([k, n]) => `<button data-r="${k}" aria-pressed="${SR.range === k}">${n}</button>`).join('')}</div><p class="hint" id="prog" aria-live="polite">${t('loading')}</p><div id="verses-found"><ul id="hits" class="xl"></ul></div></div>`;
+  const page = $('.page', el);
+  for (const id of Object.keys(FOUND)) showFound(page, id, openedFound(id));
+  foundClicks(page);
+  $('#rg').onclick = e => { if (e.target.dataset.r) { SR.range = e.target.dataset.r; keepFound('bible', 0); viewSearch(el, [q]); } };
   let live = true; viewSearch.stop = () => { live = false; };
   (async () => {
     const ed = ED(), ids = BIBLE_BOOKS.map(b => b.id).filter(i => SR.range === 'all' || (SR.range === 'ot') === (i < 40));
@@ -101,9 +144,15 @@ function viewSearch(el, [q = '']) {
     const rx = new RegExp(w.split(/\s+/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'gi'); let n = 0, kjv = '';
     // English words are not in the Tagalog or Cebuano text, so look in the King James Bible and say so.
     if (ed !== 'KJV' && !bs.some(x => x.value?.some(ch => ch.some(s => s.search(rx) >= 0)))) { kjv = `${t('none')} King James Bible (English): `; used = 'KJV'; $('#bible-h').textContent = `${t('bible')}: ${EDITIONS.KJV}`; bs = await books('KJV'); if (!live) return; }
-    const out = [], failed = bs.filter(x => x.status === 'rejected').length;
-    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) < 0) return; n++; if (out.length >= 150) return; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } const r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; out.push(`<li>${refLink(r, refName(r, used))}<p translate="no" lang="${ED_LANG[used]}">${h}${esc(s.slice(at))}</p></li>`); })));
-    $('#prog').textContent = `${n ? kjv : ''}${n ? `${n.toLocaleString()} verse${n === 1 ? '' : 's'}${n > 150 ? ', first 150 shown' : ''}` : t('none')}${failed ? `. ${failed} books could not be loaded.` : ''}`; $('#hits').innerHTML = out.join('');
+    // Only where each verse is found is kept; a verse is prepared when it is shown.
+    const hits = [], failed = bs.filter(x => x.status === 'rejected').length;
+    bs.forEach((x, j) => x.value?.forEach((ch, c) => ch.forEach((s, v) => { if (s.search(rx) >= 0) hits.push([j, c, v]); })));
+    n = hits.length;
+    const verse = i => { const [j, c, v] = hits[i], s = bs[j].value[c][v], r = { b: ids[j], c: c + 1, v: v + 1, c2: c + 1, v2: v + 1 }; let h = '', at = 0; for (const m of s.matchAll(rx)) { h += esc(s.slice(at, m.index)) + `<mark>${esc(m[0])}</mark>`; at = m.index + m[0].length; } return `<li>${refLink(r, refName(r, used))}<p translate="no" lang="${ED_LANG[used]}">${h}${esc(s.slice(at))}</p></li>`; };
+    $('#prog').textContent = `${n ? kjv : ''}${n ? `${n.toLocaleString()} verse${n === 1 ? '' : 's'}` : t('none')}${failed ? `. ${failed} books could not be loaded.` : ''}`;
+    if (!n) return;
+    $('#verses-found').innerHTML = foundList('bible', 150, n, verse, 'ul', 'id="hits" class="xl"');
+    showFound(page, 'bible', openedFound('bible'));
   })();
   return () => viewSearch.stop(); // leaving stops the search running now, which a range button may have started
 }

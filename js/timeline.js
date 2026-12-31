@@ -62,7 +62,7 @@ const evYear = e => astro(histYear(e));
 // A book stands on the years it tells about. When it was written is told only in its own popup.
 const bookYears = i => BOOK_STORY[i].map(y => astro(storyYear(y)));
 const sureOf = i => BOOK_SURE[i]; // exact, about or disputed, as the legend shows them
-const bookSpan = i => { const [a, b] = bookYears(i), u = sureOf(i) !== 'e'; return i === 17 ? ceb('No date given') : (u ? LANG === 'en' ? 'c. ' : 'mga ' : '') + (a === b ? fy(a) : b <= 0 ? `${1 - a}–${1 - b} BC` : a > 0 ? `AD ${a}–${b}` : `${fy(a)} – ${fy(b)}`); };
+const bookSpan = i => { const [a, b] = bookYears(i), u = sureOf(i) !== 'e'; return i === 17 ? tlw('No date given') : (u ? LANG === 'en' ? 'c. ' : 'mga ' : '') + (a === b ? fy(a) : b <= 0 ? `${1 - a}–${1 - b} BC` : a > 0 ? `AD ${a}–${b}` : `${fy(a)} – ${fy(b)}`); };
 // Dark or light letters, whichever is easier to read on a bar of this colour.
 const inkOn = hex => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -78,7 +78,7 @@ const ownYear = (q, y) => q.id === 'weeks' ? astro(y) : crossed(y);
 const futYear = (id, i) => { const f = PHASES[FUT + i], own = i === 1 && TRIB.find(e => e[3] === id); return own ? f[1] + (.02 + .96 * own[4] / 2520) * (f[2] - f[1]) : (f[1] + f[2]) / 2; };
 // Daniel 12 is all still to come, but it has two ends: the trouble, and after the 1,000 years the last judgment.
 const pEnds = q => { const i = STILL[q.id], j = ENDS.findIndex(e => e.pr.includes(q.id)); return { a: ownYear(q, q.given), b: q.done != null ? ownYear(q, q.done) : q.id in OWN_STEP ? stepMid(OWN_STEP[q.id]) : futYear(q.id, Math.max(0, j)), c: q.id === 'timeend' ? stepMid(2) : i == null ? null : q.id in LAST_STEP ? stepMid(LAST_STEP[q.id]) : futYear(q.id, i) }; };
-const endName = y => y > NOW ? ceb(SEGS.find(s => y < s[2])?.[3]?.t || ENDS[PHASES.findIndex(p => y < p[2]) - FUT].u) : fy(y);
+const endName = y => y > NOW ? tlw(SEGS.find(s => y < s[2])?.[3]?.t || ENDS[PHASES.findIndex(p => y < p[2]) - FUT].u) : fy(y);
 const certain = { exact: 'Known year', about: 'About this year', disputed: 'Date disputed' };
 // The unseen world. A bar with no years (null) is undated: it is never placed on the years.
 // Bars that begin or end at the Cross or at the baptism of Jesus follow the Cross AD 33 / AD 30 choice.
@@ -89,16 +89,18 @@ const ERA_BG = ['#7d9a8f', '#5b4a63', '#8fa79a', '#4d4560', '#1d2740', '#4a3f5c'
 
 const endsOf = g => g.list.length > 1 ? `ends:${g.list.map(o => o.q.id)}` : '';
 const dashRef = r => refName(parseRef(r)).replace('-', '–');
+const codes = () => LANG === 'ceb' ? CEB_CODES : LANG === 'tl' && MORE_WORDS.tlCodes || CODES;
 function viewTime(el) {
   const off = new Set(store.get('be-off2', NEW_HERE ? FIRST_OFF : [])); // saved choices stay as they are
-  el.innerHTML = `<h1 class="sr">Timeline from Genesis to Revelation</h1>
+  el.innerHTML = `<h1 class="sr">${tlw('Timeline from Genesis to Revelation')}</h1>
   <div class="tlbar"><div class="crumbs" id="crumbs"></div>
-    <div class="tools"><a class="btn main" href="#/story">${ceb('Bible story')}</a><a class="btn" href="#/prophecy">${t('prophecy')}</a><a class="btn" id="mapb" href="#/map">${ceb('Map')}</a><div class="seg" role="group" aria-label="Scale"><button data-scale="era">${ceb('Even eras')}</button><button data-scale="true">${ceb('True years')}</button></div>
-    <div class="seg" role="group" aria-label="Year of the Cross"><button data-cross="33">${ceb('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
-    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${ceb('Layers')}</button><button class="btn" id="keyb" aria-label="${ceb('Timeline legend')}">${ceb('Legend')}</button>
-    <div class="seg"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div><button class="btn" id="zr" title="Back to the starting view">${ceb('Reset')}</button></div>
-    <div id="layers" hidden>${[Object.keys(TL_KINDS), Object.keys(LAYERS).filter(k => !TL_KINDS[k])].map((g, i) => `<div role="group" aria-label="${ceb(i ? 'Rows' : 'Show')}"><b>${ceb(i ? 'Rows' : 'Show')}</b>${g.map(k => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${i ? '' : `<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">${tlIcon(TL_KINDS[k], 0, 0)}</svg>`}${LAYERS[k]}</label>`).join('')}</div>`).join('')}</div></div>
-  <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="Timeline. Arrow keys move, plus and minus zoom."><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="Move left">‹</button><button class="side r" id="goR" aria-label="Move right">›</button></div>
+    <div class="tools"><a class="btn main" href="#/story">${tlw('Bible story')}</a><a class="btn" href="#/prophecy">${t('prophecy')}</a><a class="btn" id="mapb" href="#/map">${tlw('Map')}</a><div class="seg" role="group" aria-label="${tlw('Scale')}"><button data-scale="era">${tlw('Even eras')}</button><button data-scale="true">${tlw('True years')}</button></div>
+    <div class="seg" role="group" aria-label="${tlw('Year of the Cross')}"><button data-cross="33">${tlw('Cross AD 33')}</button><button data-cross="30">AD 30</button></div>
+    <button class="btn" id="layb" aria-expanded="false" aria-controls="layers">${tlw('Layers')}</button><button class="btn" id="keyb" aria-label="${tlw('Timeline legend')}">${tlw('Legend')}</button>
+    <div class="seg"><button id="zo" aria-label="${tlw('Zoom out')}">−</button><button id="zi" aria-label="${tlw('Zoom in')}">+</button></div><button class="btn" id="zr" title="${tlw('Back to the starting view')}">${tlw('Reset')}</button></div>
+    <div id="layers" hidden>${[Object.keys(TL_KINDS), Object.keys(LAYERS).filter(k => !TL_KINDS[k])].map((g, i) => `<div role="group" aria-label="${tlw(i ? 'Rows' : 'Show')}"><b>${tlw(i ? 'Rows' : 'Show')}</b>${g.map(k => `<label><input type="checkbox" value="${k}" ${off.has(k) ? '' : 'checked'}>${i ? '' : `<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">${tlIcon(TL_KINDS[k], 0, 0)}</svg>`}${tlw(LAYERS[k])}</label>`).join('')}</div>`).join('')}</div></div>
+  <div id="tlwrap"><div id="stage" tabindex="0" role="group" aria-label="${tlw('Timeline. Arrow keys move, plus and minus zoom.')}"><svg id="head"></svg><div id="rows"><svg id="chart"></svg></div></div><button class="side l" id="goL" aria-label="${tlw('Move left')}">‹</button><button class="side r" id="goR" aria-label="${tlw('Move right')}">›</button></div>
+  ${NEW_HERE && /^#\/time/.test(ARRIVED) && !store.get('be-nohint', 0) ? `<p class="newhint"><a href="#/home">${tlw('New here?')} <b>${tlw('Start at Home')}</b></a><button type="button" aria-label="${tlw('Dismiss')}">×</button></p>` : ''}
   <div id="hbar" tabindex="-1" aria-hidden="true"><div></div></div><svg id="mini" aria-hidden="true"></svg>`;
   const stage = $('#stage'), head = $('#head'), chart = $('#chart'), mini = $('#mini'), rows = $('#rows'), hbar = $('#hbar');
   let W = 0, G = 0, lay = null, layK = 0, raf = 0, anim = 0;
@@ -122,6 +124,15 @@ function viewTime(el) {
     return { placed, extra, rows: ends.length };
   }
   const TW = s => s.length * 6.7 + 20;
+  // A shortened name takes the free room up to the next label on its line: no new lines, and nothing overlaps.
+  const grow = (list, end) => {
+    const lines = new Map(); for (const c of list) (lines.get(c.r) || lines.set(c.r, []).get(c.r)).push(c);
+    for (const line of lines.values()) line.sort((a, b) => a.x - b.x).forEach((c, i) => {
+      const w = c.t && c.s !== c.t ? Math.min(TW(c.t) + ICON, (line[i + 1] ? line[i + 1].x - 5 : end) - c.x, end - c.x) : 0, n = Math.floor((w - 20 - ICON) / 6.7);
+      if (!(w > c.w)) return; // books have no w
+      c.w = w; if (c.e != null) c.e = c.x + w; c.s = c.t.length <= n ? c.t : c.t.slice(0, n - 1).trimEnd() + '…';
+    });
+  };
   const who = () => laterReady(['timelinePeople']) && TimelinePeople; // prophets, servants of God, kings and rulers
   const far = L => L.y > rows.scrollTop + rows.clientHeight + 200 || L.y + L.h < rows.scrollTop - 200; // a row of people out of sight
   const books = () => laterReady(['timelineBooks']) && TimelineBooks, wantBooks = () => loadLater(['timelineBooks']).then(() => { if (chart.isConnected) { lay = null; draw(); } });
@@ -158,25 +169,25 @@ function viewTime(el) {
     // ONE Bible row: the story parts on top, then the Bible events and the 66 books together under them.
     // A book is a bar over the years it tells about; a dashed frame when the book itself gives no date.
     if (!off.has('bible')) {
-      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(storyYear(h.a))), b: p(astro(storyYear(h.b))) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: ceb(s.chip), when: ceb('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4;
+      const chs = [...BSTORY.slice(0, 15).map((h, i) => ({ h, act: 'ch:' + i, n: i + 1, a: p(astro(storyYear(h.a))), b: p(astro(storyYear(h.b))) })), ...ENDS.map((h, i) => ({ h, act: 'end:' + i, a: p(PHASES[FUT + i][1]), b: p(PHASES[FUT + i][2]) })), ...STEPS.map((s, i) => ({ h: { t: tlw(s.chip), when: tlw('After the 1,000 years'), tell: [['Revelation', s.verses]] }, act: s.act, a: p(SEGS[STEP1 + i][1]), b: p(SEGS[STEP1 + i][2]) }))], total = SPAN * k - 4;
       const evs = HISTORY.filter(e => e.layer === 'bible'), events = !off.has('ev'), more = events && books() && p(-585) - p(-739) > 1400 ? books().marks() : []; // Isaiah and Jeremiah, event by event, when there is room
       let mid0 = null, tb = null;
       const build = short => {
         const items = []; mid0 = null; tb = null;
         if (!off.has('bk')) BOOK_STORY.forEach((_, i) => {
           const [a, z] = bookYears(i).map(p), b = Math.max(z, a + 5);
-          const s = short ? (LANG === 'ceb' ? CEB_CODES : CODES)[i].replace(/^(\d)/, '$1 ') : LANG === 'ceb' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
+          const s = short ? codes()[i].replace(/^(\d)/, '$1 ') : LANG !== 'en' ? bookName(i + 1).replace(/^(Mga|Sa Mga) /, '').replace(/ (Mga|Kang) /, ' ').replace(/^Kang |^Ang /, '') : BOOK_DATES[i][0];
           const yr = short ? '' : bookSpan(i), tw = s.length * 7 + 17 + ICON + (s.match(/[mMNOwW]/g) || []).length * 3 + (yr ? yr.length * 6.6 + 6 : 0);
           items.push({ k: 'book', i, a, b, s, yr, tw, x: a, e: Math.max(b, a + tw), act: 'book:' + i });
         });
-        if (events) for (const e of evs) { const x = p(evYear(e)), t = short && e.title.length > 15 ? e.title.slice(0, 14) + '…' : e.title, w = TW(t) + ICON; items.push({ k: 'ev', x: Math.min(x, total - w), dot: x - Math.min(x, total - w), e: Math.min(x, total - w) + w, w, s: t, t: e.title, act: 'ev:' + e.id, y: evYear(e), c: e.certainty }); }
+        if (events) for (const e of evs) { const x = p(evYear(e)), name = tlw(e.title), t = short && name.length > 15 ? name.slice(0, 14) + '…' : name, w = TW(t) + ICON; items.push({ k: 'ev', x: Math.min(x, total - w), dot: x - Math.min(x, total - w), e: Math.min(x, total - w) + w, w, s: t, t: name, act: 'ev:' + e.id, y: evYear(e), c: e.certainty }); }
         for (const e of more) { const x = p(e.y), w = TW(e.t) + ICON; items.push({ k: 'ev', x, dot: 0, e: x + w, w, s: e.t, t: e.t, act: 'be:' + e.id, y: e.y, c: e.c }); }
         if (events) { // the Tribulation: its events in order when there is room; otherwise one button that zooms in
           const t0 = p(PHASES[FUT + 1][1]), t1 = p(PHASES[FUT + 1][2]), mid = (t0 + t1) / 2, n = TRIB.map(e => e[0]);
           if (t1 - t0 >= Math.min(700, W - G - 16)) {
-            const half = [0, 1, 2].map(h => TRIB.map((e, i) => ({ e, i, s: `${i + 1}. ${e[1]}` })).filter(o => o.e[0] === h)), cw = l => Math.max(...l.map(o => TW(o.s))) + 8;
+            const half = [0, 1, 2].map(h => TRIB.map((e, i) => ({ e, i, s: `${i + 1}. ${tlw(e[1])}` })).filter(o => o.e[0] === h)), cw = l => Math.max(...l.map(o => TW(o.s))) + 8;
             const mw = cw(half[1]), region = [[t0 + 6, mid - mw / 2 - 12], [mid - mw / 2, mid + mw / 2], [mid + mw / 2 + 12, t1 - 6]];
-            const heads = [`${ceb('First 3½ years')} · ${ceb('false peace')}`, ceb('The middle'), `${ceb('Last 3½ years')} · ${ceb('the Great Tribulation')}`];
+            const heads = [`${tlw('First 3½ years')} · ${tlw('false peace')}`, tlw('The middle'), `${tlw('Last 3½ years')} · ${tlw('the Great Tribulation')}`];
             const narrow = region[0][1] - region[0][0] < cw(half[0]) || region[2][1] - region[2][0] < cw(half[2]);
             if (narrow) { // narrow screen: the three parts one under the other
               let r = 0; const x = t0 + 6; half.forEach((list, h) => { const w = Math.max(...list.map(o => TW(o.s))); items.push({ k: 'trh', h, x, e: x + w, w, s: heads[h], fix: r++ }); list.forEach(({ i, s: t }) => items.push({ k: 'tr', i, h, x, e: x + TW(t), w: TW(t), s: t, fix: r++ })); });
@@ -190,37 +201,37 @@ function viewTime(el) {
               tb = [t0 + 8, t1 - 8];
             }
             mid0 = narrow ? null : mid;
-          } else { const s = `${TRIB.length} ${ceb('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
+          } else { const s = `${TRIB.length} ${tlw('Tribulation events')} ›`, w = TW(s); items.push({ k: 'trz', x: t0 + 6, e: t0 + 6 + w, w, s }); }
         }
-        if (events) { const e0 = p(PHASES[FUT + 4][1]) + 6, t0 = p(SEGS[STEP1 + 2][1]) + 6; ETERNAL.forEach(([t, , pid], i) => { const s = `${i + 1}. ${t}`, w = TW(s), x = Math.min(pid === 'whitethrone' ? t0 : e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
-        if (!off.has('bk')) ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${(LANG === 'ceb' ? CEB_CODES : CODES)[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
+        if (events) { const e0 = p(PHASES[FUT + 4][1]) + 6, t0 = p(SEGS[STEP1 + 2][1]) + 6; ETERNAL.forEach(([t, , pid], i) => { const s = `${i + 1}. ${tlw(t)}`, w = TW(s), x = Math.min(pid === 'whitethrone' ? t0 : e0, total - w); items.push({ k: 'et', i, x, e: x + w, w, s, fix: 1 + KINGDOM_END.length + i }); }); }
+        if (!off.has('bk')) ENDS.forEach((en, i) => i === 1 || i === 4 || en.tell.forEach(([bk, c]) => { const id = bookId(bk), x = p(PHASES[FUT + i][1]) + 6, room = p(PHASES[FUT + i][2]) - x - 4, fit = s => s.length * 7 + 22 < room && s, s = fit(`${bookName(id)} ${c}`) || fit(`${codes()[id - 1].replace(/^(\d)/, '$1 ')} ${c}`); if (s) items.push({ k: 'end', id, c, x, e: x + s.length * 7 + 22, s }); }));
         // What comes after the 1,000 years keeps lines 2 to 5, each under its own picture, above the later lists, so all
         // of them read downward in order. Other items go round it.
-        const tight = W - G < 360, held = (events ? KINGDOM_END : []).map((o, i) => { const s = i === 1 ? `${o[3]} — ${tight ? dashRef(o[1]).replace('Revelation', 'Rev') : dashRef(o[1])}` : o[0], w = tight && i === 1 ? s.length * 6.3 + 16 : TW(s), x = Math.min(p(SEGS[STEP1 + Math.min(i, 1)][1]) + 6, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
+        const tight = W - G < 360, held = (events ? KINGDOM_END : []).map((o, i) => { const s = i === 1 ? `${tlw(o[3])} — ${tight ? dashRef(o[1]).replace('Revelation', tlw('Rev')) : dashRef(o[1]).replace('Revelation', tlw('Revelation'))}` : tlw(o[0]), w = tight && i === 1 ? s.length * 6.3 + 16 : TW(s), x = Math.min(p(SEGS[STEP1 + Math.min(i, 1)][1]) + 6, total - w); return { k: 'ke', i, x, e: x + w, w, s, r: 1 + i }; });
         const kept = [...held, ...items.filter(m => m.k === 'et').map(m => ({ ...m, r: m.fix }))];
         const taken = (r, it) => kept.some(m => m.r === r && it.x < m.e + 5 && m.x < it.e + 5);
         const ends = []; // each item takes the first free line; nothing folds away and nothing overlaps
         for (const it of items.sort((m, n) => m.x - n.x || (m.k === 'ev') - (n.k === 'ev'))) { let r = it.fix ?? ends.findIndex((v, j) => v + 5 <= it.x && !taken(j, it)); if (r < 0) { r = ends.length; while (taken(r, it)) r++; } while (ends.length < r) ends.push(-1e9); ends[r] = Math.max(ends[r] ?? -1e9, it.e); it.r = r; }
-        items.push(...held);
+        items.push(...held); grow(items, total);
         return { mix: items, rows: Math.max(ends.length, 1 + held.length), mid: mid0, tb };
       };
       let r = build(false); if (r.rows > 22) { const sh = build(true); if (sh.rows <= r.rows * .75) r = sh; } // short codes only when they really save room
       lane('bible', LAYERS.bible, r.mix.length ? 52 + r.rows * 27 : 62, { chs, top: 52, ...r });
     }
     if (who()) for (const id of ['people', 'kings']) if (!off.has(id)) { const r = TimelinePeople.lane(id, p, SPAN * k - 4, W - G); lane(id, r.name, r.h, r); }
-    const chips = (id, name, items, max) => { if (off.has(id)) return; const hk = { church: 'church', jewish: 'israel' }[id], hl = [], head = hk ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === hk).map(({ s, i }) => { const [a, b] = streamYears(s).map(p); let r = hl.findIndex(e => e <= a + 1); if (r < 0) r = hl.length; hl[r] = b; return { i, r, a, b, t: s[3], c: s[4] }; }) : null, ht = head ? hl.length * 25 + 5 : 0; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20 - ICON) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); lane(id, name, ht + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: ht } : r); };
+    const chips = (id, name, items, max) => { if (off.has(id)) return; const hk = { church: 'church', jewish: 'israel' }[id], hl = [], head = hk ? STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] === hk).map(({ s, i }) => { const [a, b] = streamYears(s).map(p); let r = hl.findIndex(e => e <= a + 1); if (r < 0) r = hl.length; hl[r] = b; return { i, r, a, b, t: tlw(s[3]), c: s[4] }; }) : null, ht = head ? hl.length * 25 + 5 : 0; const all = SPAN * k - 4, r = pack(items.map(i => { const w = Math.min(i.w, Math.max(120, all * .62)), n = w < i.w ? Math.floor((w - 20 - ICON) / 6.7) : 99, x = Math.min(i.x, all - w); return { ...i, w, x, dot: i.x - x, s: i.t.length > n ? i.t.slice(0, n - 1) + '…' : i.t }; }), max); grow(r.placed, all); lane(id, name, ht + r.rows * 27 + (r.extra.length ? 25 : 0), head ? { ...r, bars: head, top: ht } : r); };
     // One Church row: church events, the early writers (✎) and the martyrs (†), each shown once.
     // The Baptist trail checkbox lights up its events in this row (see the trail chart page for the whole story).
     const trail = new Set(STORIES.filter(s => ['baptist', 'hunted', 'smyth'].includes(s.id)).flatMap(s => s.ev).filter(id => id !== 'pentecost'));
     const MARK = { father: '✎ ', martyr: '† ' }, inRow = l => l === 'church' ? ['church', 'father', 'martyr'] : [l];
-    const row = l => off.has('ev') && TL_NEEDS[l] ? 0 : chips(l, LAYERS[l], HISTORY.filter(e => !off.has('ev') && inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + e.title; return { x: p(evYear(e)), w: TW(t) + ICON, t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
+    const row = l => off.has('ev') && TL_NEEDS[l] ? 0 : chips(l, LAYERS[l], HISTORY.filter(e => !off.has('ev') && inRow(l).includes(e.layer)).map(e => { const t = (MARK[e.layer] || '') + tlw(e.title); return { x: p(evYear(e)), w: TW(t) + ICON, t, act: 'ev:' + e.id, y: evYear(e), c: e.certainty, k: e.layer, trl: l === 'church' && trail.has(e.id) && !off.has('baptist') }; }), (W < 700 ? 3 : 4) + (l === 'church' ? 3 : 0));
     const streams = unseen => { // all nations share one row, and so do angels, Satan and demons: each bar takes the first free line
       if (off.has(unseen ? 'spirit' : 'nations')) return;
       const room = Math.max(160, W - G - 8), ends = [], notes = [], all = STREAMS.map((s, i) => ({ s, i })).filter(o => o.s[0] !== 'church' && o.s[0] !== 'israel' && SPIRIT.includes(o.s[0]) === unseen);
       let top = 0; // undated entries get their own lines above the years
-      for (const { s, i } of all.filter(o => o.s[1] == null)) { const lines = wrapName(`${s[3]} · ${ceb('No date given')}`, room); notes.push({ i, y: top, lines, tw: Math.max(...lines.map(TW)), t: s[3], c: s[4] }); top += lines.length * 25; }
+      for (const { s, i } of all.filter(o => o.s[1] == null)) { const lines = wrapName(`${tlw(s[3])} · ${tlw('No date given')}`, room); notes.push({ i, y: top, lines, tw: Math.max(...lines.map(TW)), t: tlw(s[3]), c: s[4] }); top += lines.length * 25; }
       // a name near the end of the chart begins early enough to stay inside it
-      const bars = all.filter(o => o.s[1] != null).map(({ s, i }) => { const [a, b] = streamYears(s).map(p), lines = unseen ? wrapName(s[3], room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0; return { i, a, b, x: lines ? Math.max(0, Math.min(a, SPAN * k - 4 - tw)) : a, tw, lines, n: lines?.length || 1, t: s[3], c: s[4] }; }).sort((m, n) => m.a - n.a);
+      const bars = all.filter(o => o.s[1] != null).map(({ s, i }) => { const [a, b] = streamYears(s).map(p), lines = unseen ? wrapName(tlw(s[3]), room) : null, tw = lines ? Math.max(...lines.map(TW)) : 0; return { i, a, b, x: lines ? Math.max(0, Math.min(a, SPAN * k - 4 - tw)) : a, tw, lines, n: lines?.length || 1, t: tlw(s[3]), c: s[4] }; }).sort((m, n) => m.a - n.a);
       for (const o of bars) {
         o.e = Math.max(o.b, o.x + o.tw);
         let r = 0; while ([...Array(o.n).keys()].some(k => (ends[r + k] ?? -Infinity) + 2 > o.x)) r++;
@@ -290,24 +301,24 @@ function viewTime(el) {
           else if (e.me) { const w = s.length * 6.9 + 10, x = Math.max(G + 4 + w / 2, Math.min(W - 70 - w / 2, (A + B) / 2)); o.push(`<text class="atx on" x="${x}" y="16" text-anchor="middle" style="fill:${GCOL[e.q.group]}">${esc(s)}</text>`); } // too small to write on: the chosen one goes on top
         }
         const later = L.arcs.filter(e => e.b - sx > W - 2 && e.a - sx < W && !pass.includes(e)), chip = (list, s, x, say) => { const w = s.length * 6.7 + 16; o.push(`<g class="endt" data-act="ends:${list.map(e => e.q.id).join(',')}" tabindex="0" role="button" aria-label="${list.length} ${say}" transform="translate(${x < 0 ? W - w - 4 : x} 2)"><rect width="${w}" height="20" rx="10"/><text x="${w / 2}" y="14" text-anchor="middle">${esc(s)}</text></g>`); };
-        if (later.length) chip(later, `+${later.length} ›`, -1, 'prophecies end later');
-        if (pass.length) chip(pass, `‹ ${pass.length} ›`, G + 4, 'prophecies begin before and end after this view');
+        if (later.length) chip(later, `+${later.length} ›`, -1, tlw('prophecies end later'));
+        if (pass.length) chip(pass, `‹ ${pass.length} ›`, G + 4, tlw('prophecies begin before and end after this view'));
       }
 
       for (const c of L.chs || []) if (vis(c.a, c.b)) { // the Bible story: 16 numbered parts, the foundation of the chart
-        const h = c.h, a = Math.max(G, c.a - sx), w = Math.min(W, c.b - sx) - a, ind = c.n ? 27 : 7, n = Math.floor((w - ind - 7) / 7.95), cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, by = h.tell.map(([b, c]) => `${bookName(bookId(b))} ${c}`).join(', ') || ceb('No Bible book');
+        const h = c.h, a = Math.max(G, c.a - sx), w = Math.min(W, c.b - sx) - a, ind = c.n ? 27 : 7, n = Math.floor((w - ind - 7) / 7.95), cut = (s, m) => s.length > m ? s.slice(0, m - 1) + '…' : s, by = h.tell.map(([b, c]) => `${bookName(bookId(b))} ${c}`).join(', ') || tlw('No Bible book'), name = tlw(h.t), short = h.u && tlw(h.u), when = h.when ? tlw(h.when) : chYears(h).replace(' to ', ` ${tlw('to')} `).replace('today', tlw('today'));
         if (w < 1) continue;
-        o.push(`<g class="chap${TL.sel === c.act ? ' on' : ''}${c.n ? c.n % 2 ? '' : ' alt' : ' end'}${c.k ? ' ' + c.k : ''}" data-act="${c.act}" tabindex="0" role="button" aria-label="${c.n ? `${c.k ? 'Dispensation' : 'Part'} ${c.n}, ` : ''}${esc(h.t)}"><title>${c.n ? c.n + '. ' : ''}${esc(h.t)}, ${h.when || chYears(h)}</title><rect x="${a}" width="${Math.max(2, w - 1.5)}" height="42" rx="3"/>${w > 17 && c.n ? `<text x="${w > 62 ? a + 7 : a + w / 2}" y="${w > 62 ? 17 : 26}" ${w > 62 ? '' : 'text-anchor="middle"'} class="cn">${c.n}</text>` : ''}${w > 62 ? `<text x="${a + ind}" y="17" class="ct">${esc(cut(h.u && h.t.length > n ? h.u : h.t, n))}</text><text x="${a + ind}" y="34" class="cb">${esc(cut(by, Math.floor(n * 1.12)))}</text>` : ''}</g>`);
+        o.push(`<g class="chap${TL.sel === c.act ? ' on' : ''}${c.n ? c.n % 2 ? '' : ' alt' : ' end'}${c.k ? ' ' + c.k : ''}" data-act="${c.act}" tabindex="0" role="button" aria-label="${c.n ? `${tlw(c.k ? 'Dispensation' : 'Part')} ${c.n}, ` : ''}${esc(name)}"><title>${c.n ? c.n + '. ' : ''}${esc(name)}, ${when}</title><rect x="${a}" width="${Math.max(2, w - 1.5)}" height="42" rx="3"/>${w > 17 && c.n ? `<text x="${w > 62 ? a + 7 : a + w / 2}" y="${w > 62 ? 17 : 26}" ${w > 62 ? '' : 'text-anchor="middle"'} class="cn">${c.n}</text>` : ''}${w > 62 ? `<text x="${a + ind}" y="17" class="ct">${esc(cut(short && name.length > n ? short : name, n))}</text><text x="${a + ind}" y="34" class="cb">${esc(cut(by, Math.floor(n * 1.12)))}</text>` : ''}</g>`);
       }
       const col = LCOL[L.id], top = L.top || 0;
       if (L.placed) {
-        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.trl ? ' trl' : ''}${c.act === TL.sel ? ' on' : pl?.has(c.act.slice(3)) ? ' same' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}"><rect width="${c.w}" height="23" rx="11" style="--c:${c.k ? LCOL[c.k] : col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x="${10 + ICON}" y="16">${esc(c.s)}</text>${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
-        for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${top + L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} more"><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
+        for (const c of L.placed) if (vis(c.x, c.x + c.w)) { const x = c.x - sx; o.push(`<g class="ev${c.trl ? ' trl' : ''}${c.act === TL.sel ? ' on' : pl?.has(c.act.slice(3)) ? ' same' : ''}" data-act="${c.act}" transform="translate(${x} ${top + c.r * 27})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}">${c.s === c.t ? '' : `<title>${esc(c.t)}</title>`}<rect width="${c.w}" height="23" rx="11" style="--c:${c.k ? LCOL[c.k] : col}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x="${10 + ICON}" y="16">${esc(c.s)}</text>${c.dot < 0 ? '' : `<circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${col}"/>`}</g>`); }
+        for (const c of L.extra) if (vis(c.x, c.x + 34)) o.push(`<g class="more" data-act="list:${L.id}:${c.list.map(i => i.act.slice(i.act.indexOf(':') + 1)).join(',')}" transform="translate(${c.x - sx} ${top + L.rows * 27})" tabindex="0" role="button" aria-label="${c.list.length} ${tlw('more')}"><title>${esc(c.list.map(i => i.t).join('\n'))}</title><rect width="34" height="21" rx="10"/><text x="17" y="15" text-anchor="middle">+${c.list.length}</text></g>`);
       }
       if (L.mix) { // the one Bible row: events, books and the future chapters, under the story parts
-        if (L.tb) for (let k = 1; k < 7; k++) { if (k === 3.5) continue; const x = L.tb[0] + k / 7 * (L.tb[1] - L.tb[0]) - sx, mx = L.mid - sx; if (x > G && x < W && Math.abs(x - mx) > 120) o.push(`<line class="tryr" x1="${x}" x2="${x}" y1="${L.top + 25}" y2="${L.h}"/><text class="tryrt" x="${x + 4}" y="${L.h - 6}">${ceb('Year')} ${k + 1}</text>`); }
-        if (L.tb) { const x = L.tb[0] - sx; if (x > G - 2) o.push(`<text class="tryrt" x="${Math.max(G, x) + 4}" y="${L.h - 6}">${ceb('Year')} 1</text>`); }
-        if (L.mid != null && vis(L.mid - 60, L.mid + 60)) { const x = L.mid - sx; o.push(`<line class="trmid" x1="${x}" x2="${x}" y1="${L.top - 4}" y2="${L.h}"/><text class="trmidt" x="${x + 5}" y="${L.h - 6}">${ceb('Middle')} · 3½ ${ceb('years')}</text>`); }
+        if (L.tb) for (let k = 1; k < 7; k++) { if (k === 3.5) continue; const x = L.tb[0] + k / 7 * (L.tb[1] - L.tb[0]) - sx, mx = L.mid - sx; if (x > G && x < W && Math.abs(x - mx) > 120) o.push(`<line class="tryr" x1="${x}" x2="${x}" y1="${L.top + 25}" y2="${L.h}"/><text class="tryrt" x="${x + 4}" y="${L.h - 6}">${tlw('Year')} ${k + 1}</text>`); }
+        if (L.tb) { const x = L.tb[0] - sx; if (x > G - 2) o.push(`<text class="tryrt" x="${Math.max(G, x) + 4}" y="${L.h - 6}">${tlw('Year')} 1</text>`); }
+        if (L.mid != null && vis(L.mid - 60, L.mid + 60)) { const x = L.mid - sx; o.push(`<line class="trmid" x1="${x}" x2="${x}" y1="${L.top - 4}" y2="${L.h}"/><text class="trmidt" x="${x + 5}" y="${L.h - 6}">${tlw('Middle')} · 3½ ${tlw('years')}</text>`); }
         const ch = /^ch:/.test(TL.sel) && BSTORY[TL.sel.slice(3)], chBooks = ch ? new Set(ch.tell.map(([b]) => bookId(b) - 1)) : null, inCh = y => ch && y >= astro(storyYear(ch.a)) - .5 && y <= astro(storyYear(ch.b)) + .5;
         for (const c of L.mix) if (vis(c.x, c.e)) {
           const y = L.top + c.r * 27;
@@ -316,9 +327,9 @@ function viewTime(el) {
           if (c.k === 'trh') { const x = c.x - sx; o.push(`<g class="trh h${c.h}" transform="translate(${x} ${y})"><rect width="${c.w}" height="23" rx="4"/><text x="${c.h === 1 ? c.w / 2 : 10}" y="16" ${c.h === 1 ? 'text-anchor="middle"' : ''}>${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'et') { const x = c.x - sx; o.push(`<g class="ev tr etn${TL.sel === 'et:' + c.i ? ' on' : ''}" data-act="et:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'ke') { const x = c.x - sx; o.push(`<g class="ev tr etn ke${TL.sel === 'ke:' + c.i ? ' on' : ''}" data-act="ke:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
-          if (c.k === 'trz') { const x = c.x - sx; o.push(`<g class="ev trz" data-act="trz:1" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="Zoom into the Tribulation events"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
-          if (c.k === 'end') { const w = c.e - c.x; o.push(`<g class="ev endb ${c.id < 40 ? 'ot' : 'nt'}" data-act="read:${c.id}/${parseInt(c.c)}" transform="translate(${c.x - sx} ${y})" tabindex="${c.x - sx > G ? 0 : -1}" role="link" aria-label="Read ${esc(c.s)}"><rect width="${w}" height="23" rx="4" style="--c:${LCOL.books}"/><text x="8" y="16">${esc(c.s)}</text></g>`); continue; }
-          if (c.k === 'ev') { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : inCh(c.y) || pl?.has(c.act.slice(3)) ? ' same' : ''}" data-act="${c.act}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}"><rect width="${c.w}" height="23" rx="11" style="--c:${LCOL.bible}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x="${10 + ICON}" y="16">${esc(c.s)}</text><circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${LCOL.bible}"/></g>`); continue; }
+          if (c.k === 'trz') { const x = c.x - sx; o.push(`<g class="ev trz" data-act="trz:1" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${tlw('Zoom into the Tribulation events')}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
+          if (c.k === 'end') { const w = c.e - c.x; o.push(`<g class="ev endb ${c.id < 40 ? 'ot' : 'nt'}" data-act="read:${c.id}/${parseInt(c.c)}" transform="translate(${c.x - sx} ${y})" tabindex="${c.x - sx > G ? 0 : -1}" role="link" aria-label="${tlw('Read')} ${esc(c.s)}"><rect width="${w}" height="23" rx="4" style="--c:${LCOL.books}"/><text x="8" y="16">${esc(c.s)}</text></g>`); continue; }
+          if (c.k === 'ev') { const x = c.x - sx; o.push(`<g class="ev${c.act === TL.sel ? ' on' : inCh(c.y) || pl?.has(c.act.slice(3)) ? ' same' : ''}" data-act="${c.act}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.t)}, ${fy(c.y)}">${c.s === c.t ? '' : `<title>${esc(c.t)}</title>`}<rect width="${c.w}" height="23" rx="11" style="--c:${LCOL.bible}" ${c.c === 'disputed' ? 'stroke-dasharray="4 3"' : ''}/>${tlIcon('ev', 9, 5.5)}<text x="${10 + ICON}" y="16">${esc(c.s)}</text><circle r="3" cx="${Math.min(c.dot, c.w)}" cy="${c.dot > 1 ? 23 : 11.5}" fill="${LCOL.bible}"/></g>`); continue; }
           const A = c.a - sx, B = c.b - sx, F = c.e - sx, T = Math.max(A, Math.min(Math.max(A, G), F - c.tw)) + 8, on = c.act === TL.sel, say = `${bookName(c.i + 1)}: ${bookSpan(c.i)}`; // the name slides along, but stays in its own frame
           o.push(`<g class="bk ${c.i < 39 ? 'ot' : 'nt'}${on ? ' on' : chBooks?.has(c.i) ? ' same' : ''}" data-act="${c.act}" transform="translate(0 ${y})" tabindex="${A > G ? 0 : -1}" role="button" aria-label="${esc(say)}"><title>${esc(say)}</title><rect class="hit" x="${A}" width="${F - A}" height="23"/><rect class="fr" x="${A}" width="${F - A}" height="23" rx="4"${sureOf(c.i) === 'd' ? ' stroke-dasharray="4 3"' : ''}/><rect class="tb" x="${A}" width="${Math.max(5, B - A)}" height="23" rx="4"/>${tlIcon('book', T, 5.5)}<text x="${T + ICON}" y="16"><tspan class="sn">${esc(c.s)}</tspan>${c.yr ? `<tspan class="yr" dx="6">${c.yr}</tspan>` : ''}</text></g>`);
         }
@@ -329,12 +340,12 @@ function viewTime(el) {
       if (L.bars) for (const b of L.bars) if (vis(b.x, b.e)) {
         if (b.lines) { o.push(namedBar(b, sx, used, L.top)); continue; }
         const a = Math.max(G, b.a - sx), e = Math.min(W, b.b - sx), w = e - a, n = Math.floor((w - 12) / 6.6), s = STREAMS[b.i]; if (w <= 0) continue; // wholly behind the row names
-        o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(streamYears(s)[0])} to ${s[2] > NOW ? 'the future' : fy(streamYears(s)[1])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
+        o.push(`<g class="bar" data-act="st:${b.i}"><title>${esc(tlw(s[3]))}, ${fy(streamYears(s)[0])} ${tlw('to')} ${s[2] > NOW ? tlw('the future') : fy(streamYears(s)[1])}</title><rect x="${a}" y="${b.r * 25}" width="${Math.max(2, w)}" height="22" fill="${b.c}"/>${n > 3 ? `<text x="${a + 6}" y="${b.r * 25 + 15.5}" style="fill:${inkOn(b.c)}">${esc(b.t.length > n ? b.t.slice(0, n - 1) + '…' : b.t)}</text>` : ''}</g>`);
       }
       o.push('</g>');
     }
     if (TL.year != null) { const x = X(TL.year); if (x > G && x < W) o.push(`<line x1="${x}" x2="${x}" y2="${H}" class="readline"/>`); }
-    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.id === 'st-spirit' ? L.name.split(' ').map((w, i) => `<tspan x="8" dy="${i ? 14 : 0}">${w}</tspan>`).join('') : W < 700 && L.name.length > 8 ? L.name.slice(0, 7) + '.' : L.name}</text>${L.who ? tlIcon(L.id, 8, L.y + 22) : ''}${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="List all 66 books"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${ceb('All 66')}</text></g>` : ''}`));
+    o.push(`<rect width="${G}" height="${H}" class="gut"/>`, ...lay.lanes.map((L, i) => `<rect class="band gb${i % 2 ? ' odd' : ''}" y="${L.y - 4}" width="${G}" height="${L.h + 8}"/>`), ...lay.lanes.map(L => `<text x="8" y="${L.y + 15}" class="ln">${W < 700 && L.id === 'st-spirit' ? tlw(L.name).split(' ').map((w, i) => `<tspan x="8" dy="${i ? 14 : 0}">${w}</tspan>`).join('') : W < 700 && tlw(L.name).length > 8 ? tlw(L.name).slice(0, 7) + '.' : tlw(L.name)}</text>${L.who ? tlIcon(L.id, 8, L.y + 22) : ''}${L.id === 'bible' ? `<g class="all66" data-act="books:all" tabindex="0" role="button" aria-label="${tlw('List all 66 books')}"><rect x="4" y="${L.y + 24}" width="${W < 700 ? 50 : 62}" height="30" rx="5"/><text x="${W < 700 ? 29 : 35}" y="${L.y + 44}" text-anchor="middle">${tlw('All 66')}</text></g>` : ''}`));
     const focused = document.activeElement?.closest?.('#chart [data-act]')?.dataset.act;
     chart.innerHTML = `<defs>${[['sl', '#e08a7c'], ['tp', '#e8b04a'], ['bw', '#c9a4dc'], ['ot', '#8fa79a']].map(([g, c]) => `<linearGradient id="tg-${g}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".35" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity=".08"/></linearGradient>`).join('')}<pattern id="fut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9a94e" opacity=".07"/><rect width="4" height="10" fill="#c9a94e" opacity=".1"/></pattern></defs>${o.join('')}`;
     if (focused) $$('[data-act]', chart).find(n => n.dataset.act === focused)?.focus({ preventScroll: true });
@@ -347,7 +358,7 @@ function viewTime(el) {
     const EH = eraHeight(), H = EH + 24, key = [W, EH, TL.scale].join(); head.setAttribute('width', W); head.setAttribute('height', H);
     if (key !== headKey) { // pictures are built once, then only moved
       headKey = key;
-      head.innerHTML = SEGS.map(f => { const step = f[3], j = PHASES.indexOf(f); return `<g class="era" ${step ? `data-act="${step.act}"` : `data-era="${j}"`} role="button" tabindex="0" aria-label="${esc(step ? `${f[0]}, Revelation ${step.verses}` : ceb(`Zoom to ${f[0]}`))}"><title>${esc(f[0])}</title><rect class="eb" fill="${step ? step.bg : ERA_BG[j]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${step ? step.art() : ERA_ART[j]}</svg><rect class="shade"/><text class="en"></text></g>`; }).join('') + '<g id="ticks"></g>';
+      head.innerHTML = SEGS.map(f => { const step = f[3], j = PHASES.indexOf(f); return `<g class="era" ${step ? `data-act="${step.act}"` : `data-era="${j}"`} role="button" tabindex="0" aria-label="${esc(step ? `${tlw(f[0])}, ${tlw('Revelation')} ${step.verses}` : ceb(`Zoom to ${f[0]}`))}"><title>${esc(tlw(f[0]))}</title><rect class="eb" fill="${step ? step.bg : ERA_BG[j]}"/><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">${step ? step.art() : ERA_ART[j]}</svg><rect class="shade"/><text class="en"></text></g>`; }).join('') + '<g id="ticks"></g>';
     }
     $$('.era', head).forEach((g, i) => {
       const a = X(SEGS[i][1]), b = X(SEGS[i][2]), va = Math.max(G, a), vb = Math.min(W, b), w = b - a, show = vb - va > 3;
@@ -362,10 +373,10 @@ function viewTime(el) {
     if (step) for (let h = Math.ceil((toY(TL.x) - 1) / step) * step; h <= NOW && h < toY(TL.x + (W - G) / TL.k); h += step) put(h <= 0 ? h + 1 : h);
     else PHASES.forEach(([, a, b]) => { const px = X(b) - X(a), s = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1].filter(s => s * px / (b - a) > 66).at(-1); put(a); if (s) for (let h = Math.ceil(a / s) * s; h < b - s * .3; h += s) put(h <= 0 ? h + 1 : h); });
     if (cx >= G && cx < W) tk.push(`<text x="${cx}" y="${EH + 17}" class="cx" text-anchor="middle">✝ AD ${crossYear()}</text>`);
-    if (X(T1) - X(NOW) < 440) { const fx = X(NOW); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb('No dates set')}</text>`); }
+    if (X(T1) - X(NOW) < 440) { const fx = X(NOW); if (fx >= G && W - fx > 80) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${tlw('No dates set')}</text>`); }
     else {
-      ENDS.forEach((e, i) => { const fx = X(PHASES[FUT + i][1]); const s = ceb(['No date given', '7 years', '', '1,000 years', 'For ever'][i]), room = X(PHASES[FUT + i][2]) - fx - 5; const wide = s.length * 6.9, tight = i < 4 && wide > room; if (fx >= G && W - fx > 80) tk.push(`<text x="${tight ? fx + room : i > 3 ? Math.max(G, Math.min(fx + 5, W - wide - 4)) : fx + 5}" y="${EH + 17}" class="cx"${tight ? ' text-anchor="end"' : ''}>${s}</text>`); });
-      const fx = X(SEGS[STEP1][1]); if (fx >= G && W - fx > 130) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${ceb('After the 1,000 years')}</text>`);
+      ENDS.forEach((e, i) => { const fx = X(PHASES[FUT + i][1]); const s = tlw(['No date given', '7 years', '', '1,000 years', 'For ever'][i]), room = X(PHASES[FUT + i][2]) - fx - 5; const wide = s.length * 6.9, tight = i < 4 && wide > room; if (fx >= G && W - fx > 80) tk.push(`<text x="${tight ? fx + room : i > 3 ? Math.max(G, Math.min(fx + 5, W - wide - 4)) : fx + 5}" y="${EH + 17}" class="cx"${tight ? ' text-anchor="end"' : ''}>${s}</text>`); });
+      const fx = X(SEGS[STEP1][1]); if (fx >= G && W - fx > 130) tk.push(`<text x="${fx + 5}" y="${EH + 17}" class="cx">${tlw('After the 1,000 years')}</text>`);
     }
     tk.push(`<rect width="${G}" height="${H}" class="gut"/>`);
     $('#ticks').innerHTML = tk.join('');
@@ -373,7 +384,7 @@ function viewTime(el) {
   // Something with no date: a dashed box beside the row name, with no bar over any year.
   function noteBar(n) {
     const x = G + 6, h = n.lines.length * 25 - 3;
-    return `<g class="bar undated" data-act="st:${n.i}"><title>${esc(n.t)}: ${ceb('No date given')}</title><rect x="${x}" y="${n.y}" width="${n.tw}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)" stroke-dasharray="4 3"/><rect x="${x}" y="${n.y}" width="4" height="${h}" fill="${n.c}"/>${n.lines.map((line, k) => `<text x="${x + 9}" y="${n.y + 15.5 + k * 25}" style="fill:var(--ink)">${esc(line)}</text>`).join('')}</g>`;
+    return `<g class="bar undated" data-act="st:${n.i}"><title>${esc(n.t)}: ${tlw('No date given')}</title><rect x="${x}" y="${n.y}" width="${n.tw}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)" stroke-dasharray="4 3"/><rect x="${x}" y="${n.y}" width="4" height="${h}" fill="${n.c}"/>${n.lines.map((line, k) => `<text x="${x + 9}" y="${n.y + 15.5 + k * 25}" style="fill:var(--ink)">${esc(line)}</text>`).join('')}</g>`;
   }
   // A bar that shows its whole name. The colour still marks only its own years.
   function namedBar(b, sx, used, top) {
@@ -386,7 +397,7 @@ function viewTime(el) {
     const box = inside ? `<rect x="${from}" y="${y}" width="${w}" height="${h}" fill="${b.c}"/>`
       : `<rect x="${x}" y="${y}" width="${Math.max(b.tw, from + w - x)}" height="${h}" rx="3" fill="var(--p2)" stroke="var(--mut)"/><rect x="${from}" y="${y + h - 4}" width="${w}" height="4" fill="${b.c}"/>`;
     for (const r of rows) used[r] = inside ? from + w : x + Math.max(b.tw, from + w - x);
-    return `<g class="bar" data-act="st:${b.i}"><title>${esc(s[3])}, ${fy(y0)} to ${y1 > NOW ? 'the future' : fy(y1)}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
+    return `<g class="bar" data-act="st:${b.i}"><title>${esc(tlw(s[3]))}, ${fy(y0)} ${tlw('to')} ${y1 > NOW ? tlw('the future') : fy(y1)}</title>${box}${b.lines.map((line, k) => `<text x="${x + 6}" y="${y + 15.5 + k * 25}" style="fill:${ink}">${esc(line)}</text>`).join('')}</g>`;
   }
   // Every era shows its name inside its own width: on one line, on more lines, smaller, the short name,
   // or upright. Only a sliver is left to the hover or tap label.
@@ -394,9 +405,9 @@ function viewTime(el) {
   function eraName(i, vw, EH) {
     const room = vw - 8, wide = (s, size) => s.length * size * .6, fits = (lines, size) => lines.every(s => wide(s, size) <= room) && lines.length * (size + 2) + 4 <= EH;
     const wrap = (s, size) => s.split(' ').reduce((l, w) => { if (l.length && wide(l.at(-1) + ' ' + w, size) <= room) l[l.length - 1] += ' ' + w; else l.push(w); return l; }, []);
-    const step = SEGS[i][3], key = ceb(step ? step.key : ERA_KEYS[PHASES.indexOf(SEGS[i])]), name = ceb(SEGS[i][0]);
+    const step = SEGS[i][3], key = tlw(step ? step.key : ERA_KEYS[PHASES.indexOf(SEGS[i])]), name = tlw(SEGS[i][0]);
     // The rebellion also carries its verses; the no-break spaces keep them together.
-    const full = step?.act === 'ke:1' ? `${name} — ${dashRef('Revelation ' + step.verses).replace(/ /g, '\u00a0')}` : name;
+    const full = step?.act === 'ke:1' ? `${name} — ${dashRef('Revelation ' + step.verses).replace('Revelation', tlw('Revelation')).replace(/ /g, '\u00a0')}` : name;
     for (const [name, sizes] of [[full, full === SEGS[i][0] || !step ? [13.5, 12, 11] : [13.5, 12, 11, 10, 9]], [key, [13.5, 12, 11, 10, 9]]]) for (const size of sizes) { const lines = wrap(name, size); if (fits(lines, size)) return { lines, size }; }
     for (const size of [11, 10, 9, 8]) if (vw >= size + 3) for (const name of [full, key]) if (wide(name, size) <= EH - 6) return { lines: [name], size, up: true };
     for (const size of [10, 9, 8]) { const n = Math.floor(room / (size * .6)) - 1; if (n >= 3) { const lines = key.match(new RegExp(`.{1,${n}}`, 'g')).map((s, k, all) => k < all.length - 1 ? s + '-' : s); if (lines.length * (size + 2) + 4 <= EH) return { lines, size }; } }
@@ -417,7 +428,7 @@ function viewTime(el) {
   }
   function crumbs() {
     const full = TL.k <= minK() * 1.02, mid = toY(TL.x + (W - G) / TL.k / 2), i = SEGS.findIndex(p => mid < p[2]);
-    const h = `<button data-go="all">${t('all')}</button>${full ? '' : `<span>›</span><button data-go="${i}">${esc(ceb(SEGS[i][0]))}</button>`}`;
+    const h = `<button data-go="all">${t('all')}</button>${full ? '' : `<span>›</span><button data-go="${i}">${esc(tlw(SEGS[i][0]))}</button>`}`;
     if ($('#crumbs').innerHTML !== h) $('#crumbs').innerHTML = h;
   }
   // a normal scroll bar and side arrows, kept in step with the camera
@@ -466,20 +477,20 @@ function viewTime(el) {
   const act = a => {
     const i = a.indexOf(':'), kind = a.slice(0, i), id = a.slice(i + 1); if (kind === 'read') { location.hash = '#/bible/' + id; return; } TL.sel = kind === 'pr' ? id : a; TL.year = null;
     if (kind === 'ev') eventPanel(HISTORY.find(e => e.id === id));
-    else if (/^(books?|be|et|ke|rv|tr|ends)$/.test(kind)) { if (books()) TimelineBooks.open(kind, id); else { toast(t('loading')); wantBooks().then(() => { doneLoading(); if (TL.sel === a) act(a); }, () => toast(ceb('This book could not be loaded. Check your internet connection and try again.'))); } }
+    else if (/^(books?|be|et|ke|rv|tr|ends)$/.test(kind)) { if (books()) TimelineBooks.open(kind, id); else { toast(t('loading')); wantBooks().then(() => { doneLoading(); if (TL.sel === a) act(a); }, () => toast(tlw('This book could not be loaded. Check your internet connection and try again.'))); } }
     else if (kind === 'ch') storyPanel(+id);
     else if (kind === 'end') endPanel(+id);
     else if (kind === 'disp') dispPanel(+id);
     else if (kind === 'who') TimelinePeople.panel(id);
     else if (kind === 'st') streamPanel(STREAMS[+id]);
-    else if (kind === 'pr') { const p = pById(id); openPanel(`<h2>${esc(pTitle(p))}</h2>${pThumb(p)}<p>${esc(p.sum)}</p>${timesOf(p)}<a class="btn main" href="#/prophecy/${id}">Open the drawing, step by step</a>${linkList(p)}`); setTimeout(() => { // move back until both the start and the end can be seen
+    else if (kind === 'pr') { const p = pById(id); openPanel(`<h2>${esc(pTitle(p))}</h2>${pThumb(p)}<p>${esc(p.sum)}</p>${timesOf(p)}<a class="btn main" href="#/prophecy/${id}">${tlw('Open the drawing, step by step')}</a>${linkList(p)}`); setTimeout(() => { // move back until both the start and the end can be seen
         if (TL.sel !== id || p.given == null || !el.isConnected) return; const e = [...Object.values(pEnds(p)), ...p.steps.flatMap(s => s.at.filter(a => a.k === 'past').map(a => linkYear(a, p)))].filter(y => y != null), a = Math.min(...e), b = Math.max(...e);
         if (X(a) < G - 1 || X(b) > W - 2) range(a, b, .12);
         const L = lay?.lanes.find(l => l.id === 'arcs'), top = rows.getBoundingClientRect().top, pn = $('#panel'), low = rows.getBoundingClientRect().bottom, sheet = getComputedStyle(pn).position === 'absolute', free = (sheet ? Math.min(pn.offsetParent.getBoundingClientRect().bottom - pn.offsetHeight, low) : low) - top;
         if (L && (L.y + 148 - rows.scrollTop > free || L.y + 100 < rows.scrollTop)) rows.scrollTop = Math.max(0, L.y + 148 - free); // keep both ends above the panel
       }, 120); }
     else if (kind === 'trz') { range(PHASES[FUT + 1][1], PHASES[FUT + 1][2], .01); return; }
-    else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${LAYERS[l]}</h2><p class="hint">These are close together. Zoom in to spread them out.</p><ul class="plain">${ids.split(',').map(x => { const e = HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="ev:${x}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
+    else if (kind === 'list') { const [l, ids] = id.split(':'); openPanel(`<h2>${tlw(LAYERS[l])}</h2><p class="hint">${tlw('These are close together. Zoom in to spread them out.')}</p><ul class="plain">${ids.split(',').map(x => { const e = HISTORY.find(h => h.id === x); return `<li><button class="rowb" data-act="ev:${x}"><b>${esc(tlw(e.title))}</b><span>${fy(evYear(e))}</span></button></li>`; }).join('')}</ul>`); }
     draw();
     // The panel narrows the chart: keep the tapped step's picture whole, clear of the right arrow.
     const n = STEPS.findIndex(o => o.act === a);
@@ -489,9 +500,9 @@ function viewTime(el) {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
     if (y > NOW) { const step = SEGS.find(s => y < s[2])?.[3]; act(step ? step.act : 'end:' + PHASES.slice(FUT, -1).filter(p => y >= p[2]).length); return; }
     const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y), ev = HISTORY.map(e => ({ e, d: Math.abs(evYear(e) - y) })).sort((a, b) => a.d - b.d).slice(0, 6), bk = BOOK_STORY.map((_, i) => ({ i, b: bookYears(i) })).filter(o => o.b[0] <= y + 1 && o.b[1] >= y - 1);
-    openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('') || '<p>No stream on the chart.</p>'}${who() ? TimelinePeople.at(y) : ''}
-      <h3>Nearest events</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
-      ${bk.length ? `<h3>Bible books that tell about this time</h3>${bk.map(o => `<button class="chip" data-act="book:${o.i}">${esc(bookName(o.i + 1))}</button>`).join('')}` : ''}`); draw();
+    openPanel(`<h2>${fy(y)}</h2><p class="hint">${fromCross(y)}</p><h3>${tlw('At the same time')}</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(tlw(s[3]))}</button>`).join('') || `<p>${tlw('No stream on the chart.')}</p>`}${who() ? TimelinePeople.at(y) : ''}
+      <h3>${tlw('Nearest events')}</h3><ul class="plain">${ev.sort((a, b) => evYear(a.e) - evYear(b.e)).map(({ e }) => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(tlw(e.title))}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>
+      ${bk.length ? `<h3>${tlw('Bible books that tell about this time')}</h3>${bk.map(o => `<button class="chip" data-act="book:${o.i}">${esc(bookName(o.i + 1))}</button>`).join('')}` : ''}`); draw();
   };
   $('#panel').onclick = e => { const a = e.target.closest('[data-act]'); if (a) { act(a.dataset.act); const wy = who() && TimelinePeople.years(a.dataset.act); if (wy) center((wy[0] + wy[1]) / 2); goTo(a.dataset.act); } };
   const goTo = a => { const m = a.match(/^(ev|book|be):(.+)/), y = m && (m[1] === 'ev' ? evYear(HISTORY.find(h => h.id === m[2])) : m[1] === 'be' ? books() && TimelineBooks.year(m[2]) : bookYears(+m[2])[0]); if (Number.isFinite(y)) center(y); };
@@ -540,6 +551,8 @@ function viewTime(el) {
   };
   const miniGo = e => { const r = mini.getBoundingClientRect(); cancelAnimationFrame(anim); TL.x = (e.clientX - r.left) / r.width * SPAN - (W - G) / TL.k / 2; clamp(); draw(); };
   mini.onpointerdown = e => { eraBack = null; mini.setPointerCapture(e.pointerId); if (TL.k <= minK() * 1.02) TL.k = minK() * 5; miniGo(e); }; mini.onpointermove = e => { if (e.buttons) miniGo(e); };
+  const hint = $('.newhint', el);
+  if (hint) $('button', hint).onclick = () => { store.set('be-nohint', 1); hint.remove(); };
   $('#zi').onclick = () => zoom(1.8); $('#zo').onclick = () => zoom(1 / 1.8);
   // Reset: every Timeline default. The Cross in AD 33, even eras, the first rows, all of time, from the top.
   $('#zr').onclick = () => {
@@ -551,7 +564,7 @@ function viewTime(el) {
   };
   $('#keyb').onclick = () => {
     const at = location.hash, show = () => { doneLoading(); if (chart.isConnected && at === location.hash) openPanel(timelineKey()); };
-    if (laterReady(['guide'])) show(); else { toast(t('loading')); loadLater(['guide']).then(show, () => toast(ceb('The legend could not be loaded.'))); }
+    if (laterReady(['guide'])) show(); else { toast(t('loading')); loadLater(['guide']).then(show, () => toast(tlw('The legend could not be loaded.'))); }
   };
   $('#crumbs').onclick = e => { const g = e.target.dataset.go; eraBack = null; if (g === 'all') range(T0, T1, 0); else if (g) range(SEGS[g][1], SEGS[g][2]); };
   $('#layb').onclick = e => { const l = $('#layers'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
@@ -579,31 +592,31 @@ const LINK_NAME = { given: 'The type or promise', fulfil: 'Fulfilled', part: 'Fu
 LINK_COL.possible = LINK_COL.lesson; LINK_NAME.possible = 'Possible connection, not named as fulfilment';
 const linkKind = a => a.f != null && a.k === 'fulfil' ? 'future' : a.k;
 const linkYear = (a, q) => a.step != null ? stepMid(a.step) : a.f != null ? futYear(q?.id, a.f) : a.y == null ? null : q?.id === 'weeks' ? astro(a.y) : a.e ? evYear(HISTORY.find(h => h.id === a.e)) : crossed(a.y);
-const linkWhen = (a, q) => a.step != null ? `${ceb(STEPS[a.step].t)}, no date set` : a.f != null ? `${ceb(ENDS[a.f].u)}, no date set` : a.y != null ? `${fy(linkYear(a, q))}, ${certain[a.c].toLowerCase()}` : 'no date';
-const linkList = p => `<h3>${ceb('On the timeline')}</h3><ul class="plain lks">${p.steps.map(s => s.at.map(a => `<li><i style="background:${LINK_COL[linkKind(a)]}"></i><div><b>${esc(s.t)}</b><span>${LINK_NAME[linkKind(a)]} · ${linkWhen(a, p)}</span>${a.e ? `<button class="chip" data-act="ev:${a.e}">${esc(HISTORY.find(h => h.id === a.e).title)}</button>` : ''}</div></li>`).join('')).join('')}</ul>`;
-const shortRef = r => { const m = r.trim().match(/^(.+) (\d+:[\d-]+)$/); return m ? `${(LANG === 'ceb' ? CEB_CODES : CODES)[bookId(m[1]) - 1]} ${m[2]}` : r; };
+const linkWhen = (a, q) => a.step != null ? `${tlw(STEPS[a.step].t)}, ${tlw('no date set')}` : a.f != null ? `${tlw(ENDS[a.f].u)}, ${tlw('no date set')}` : a.y != null ? `${fy(linkYear(a, q))}, ${tlw(certain[a.c]).toLowerCase()}` : tlw('no date');
+const linkList = p => `<h3>${tlw('On the timeline')}</h3><ul class="plain lks">${p.steps.map(s => s.at.map(a => `<li><i style="background:${LINK_COL[linkKind(a)]}"></i><div><b>${esc(s.t)}</b><span>${tlw(LINK_NAME[linkKind(a)])} · ${linkWhen(a, p)}</span>${a.e ? `<button class="chip" data-act="ev:${a.e}">${esc(tlw(HISTORY.find(h => h.id === a.e).title))}</button>` : ''}</div></li>`).join('')).join('')}</ul>`;
+const shortRef = r => { const m = r.trim().match(/^(.+) (\d+:[\d-]+)$/); return m ? `${codes()[bookId(m[1]) - 1]} ${m[2]}` : r; };
 const givenRef = q => q.key ? q.key[0] : q.steps[0].r.split(';')[0].trim();
 const doneRef = q => { if (q.key) return q.key[1]; const y = pEnds(q).b, s = [...q.steps].reverse().find(s => s.at.some(a => a.k !== 'given' && a.k !== 'shadow' && Math.abs((linkYear(a, q) ?? 1e9) - y) < 1.5)) || q.steps.at(-1), r = s.r.split(';'); return r.at(-1).trim(); };
-const timesOf = p => `<p class="meta">${t('given')}: ${p.given != null ? 'about ' + fy(astro(prophecyYear(p, p.given))) : 'see steps'}${p.done != null ? ` · ${t('done')}${p.status === 'partly' ? ' in part' : ''}: ${fy(astro(prophecyYear(p, p.done)))}` : ''} · <span class="tag ${p.status}">${t(p.status)}</span></p>`;
+const timesOf = p => `<p class="meta">${t('given')}: ${p.given != null ? tlw('about') + ' ' + fy(astro(prophecyYear(p, p.given))) : tlw('see steps')}${p.done != null ? ` · ${t('done')}${p.status === 'partly' ? ' ' + tlw('in part') : ''}: ${fy(astro(prophecyYear(p, p.done)))}` : ''} · <span class="tag ${p.status}">${t(p.status)}</span></p>`;
 function eventPanel(e) {
-  const p = e.prophecy && pById(e.prophecy), y = evYear(e), span = e.end_year ? ` to ${fy(astro(e.end_year))}` : '';
-  openPanel(`<h2>${esc(e.title)}</h2><p class="meta">${fy(y)}${span} · ${certain[e.certainty]} · ${fromCross(y)}${['cross', 'pentecost'].includes(e.id) ? ` · ${crossYear() === 33 ? 'AD 30 is only for comparison' : 'AD 33 is the app’s main date'}` : ''}</p>
-    ${p ? pThumb(p) : ''}<p>${esc(crossGaps(e.text))}</p>${(f => f.length ? `<h3>${ceb('Prophecy that points here')}</h3>${f.map(([q, s, a]) => `<button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span><i class="lkdot" style="background:${LINK_COL[linkKind(a)]}"></i>${esc(s.t)}: ${LINK_NAME[linkKind(a)].toLowerCase()}</span></button>`).join('')}` : '')(PROPHECIES.flatMap(q => q.steps.flatMap(s => s.at.filter(a => a.e === e.id).map(a => [q, s, a]))))}${e.refs ? `<h3>Read</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
-    ${e.place || e.people ? `<h3>People and places</h3>${[...e.people.split(','), ...e.place.split(',')].map(s => s.trim()).filter(Boolean).map(s => `<a class="chip" href="#/study/name/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}` : ''}
-    ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">Story: ${esc(s.t)}</a>`).join(' ')}
+  const p = e.prophecy && pById(e.prophecy), y = evYear(e), span = e.end_year ? ` ${tlw('to')} ${fy(astro(e.end_year))}` : '';
+  openPanel(`<h2>${esc(tlw(e.title))}</h2><p class="meta">${fy(y)}${span} · ${tlw(certain[e.certainty])} · ${fromCross(y)}${['cross', 'pentecost'].includes(e.id) ? ` · ${tlw(crossYear() === 33 ? 'AD 30 is only for comparison' : 'AD 33 is the app’s main date')}` : ''}</p>
+    ${p ? pThumb(p) : ''}${langNote()}<p>${esc(crossGaps(e.text))}</p>${(f => f.length ? `<h3>${ceb('Prophecy that points here')}</h3>${f.map(([q, s, a]) => `<button class="rowb stack" data-act="pr:${q.id}"><b>${esc(pTitle(q))}</b><span><i class="lkdot" style="background:${LINK_COL[linkKind(a)]}"></i>${esc(s.t)}: ${tlw(LINK_NAME[linkKind(a)]).toLowerCase()}</span></button>`).join('')}` : '')(PROPHECIES.flatMap(q => q.steps.flatMap(s => s.at.filter(a => a.e === e.id).map(a => [q, s, a]))))}${e.refs ? `<h3>${tlw('Read')}</h3>${refList(e.refs).map(r => `${refLink(r)}<div data-verse="${refData(r)}" data-max="3"></div>`).join('')}` : ''}
+    ${e.place || e.people ? `<h3>${tlw('People and places')}</h3>${[...e.people.split(','), ...e.place.split(',')].map(s => s.trim()).filter(Boolean).map(s => `<a class="chip" href="#/study/name/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}` : ''}
+    ${STORIES.filter(s => s.ev.includes(e.id)).map(s => `<a class="btn" href="#/study/story/${s.id}/${e.id}">${tlw('Story:')} ${esc(s.t)}</a>`).join(' ')}
     <span id="tmap"></span>
-    ${['origen', 'erasmus', 'tyndale_nt', 'stephanus', 'genevabible', 'beza', 'elzevir', 'kjv', 'kjv1769', 'vulgate'].includes(e.id) ? `<a class="btn" href="#/lines">${ceb('Two lines of Bible text')}</a>` : ''}
-    <div id="tcon"></div><h3>Source</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">What else was happening?</button>`);
+    ${['origen', 'erasmus', 'tyndale_nt', 'stephanus', 'genevabible', 'beza', 'elzevir', 'kjv', 'kjv1769', 'vulgate'].includes(e.id) ? `<a class="btn" href="#/lines">${tlw('Two lines of Bible text')}</a>` : ''}
+    <div id="tcon"></div><h3>${tlw('Source')}</h3><p class="hint">${esc(e.source)}</p><button class="btn" data-near="${y}">${tlw('What else was happening?')}</button>`);
   const map = $('#tmap'); // the map's places are not on the first page
-  const showMap = () => { if (map.isConnected && mapPlace(e.place.split(',')[0].trim())) map.innerHTML = `<a class="btn" href="#/map/history/${e.id}">${ceb('See it on the map')}</a>`; };
+  const showMap = () => { if (map.isConnected && mapPlace(e.place.split(',')[0].trim())) map.innerHTML = `<a class="btn" href="#/map/history/${e.id}">${tlw('See it on the map')}</a>`; };
   if (laterReady(['maps'])) showMap(); else loadLater(['maps']).then(showMap, () => {});
   connectStudy($('#tcon'), 'event', e.id);
-  $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y); $('[data-near]').outerHTML = `<h3>At the same time</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(s[3])}</button>`).join('')}`; };
+  $('[data-near]').onclick = () => { const st = STREAMS.filter(s => s[1] != null && streamYears(s)[0] <= y && streamYears(s)[1] >= y); $('[data-near]').outerHTML = `<h3>${tlw('At the same time')}</h3>${st.map(s => `<button class="chip" style="border-color:${s[4]}" data-act="st:${STREAMS.indexOf(s)}">${esc(tlw(s[3]))}</button>`).join('')}`; };
 }
 function streamPanel(s) {
   const I = STREAM_INFO[s[5]], p = I.pr && pById(I.pr);
   const [y0, y1] = streamYears(s);
-  openPanel(`<h2>${esc(s[3])}</h2><p class="meta">${s[1] == null ? ceb('No date given') : `${fy(y0)} to ${y1 > NOW ? 'the future' : y1 === NOW ? 'today' : fy(y1)}`}</p>${p ? pThumb(p) : ''}<p>${linkify(crossGaps(I.d))}</p><h3>Bible</h3><p>${linkify(I.b)}</p><h3>History</h3><p>${linkify(I.h)}</p><h3>Prophecy</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">Story: ${esc(x.t)}</a>`).join('') : ''}`);
+  openPanel(`<h2>${esc(tlw(s[3]))}</h2><p class="meta">${s[1] == null ? tlw('No date given') : `${fy(y0)} ${tlw('to')} ${y1 > NOW ? tlw('the future') : y1 === NOW ? tlw('today') : fy(y1)}`}</p>${p ? pThumb(p) : ''}${langNote()}<p>${linkify(crossGaps(I.d))}</p><h3>${tlw('Bible')}</h3><p>${linkify(I.b)}</p><h3>${tlw('History')}</h3><p>${linkify(I.h)}</p><h3>${tlw('Prophecy')}</h3><p>${linkify(I.p)}</p>${I.s ? STORIES.filter(x => x.id === I.s).map(x => `<a class="btn main" href="#/study/story/${x.id}">${tlw('Story:')} ${esc(x.t)}</a>`).join('') : ''}`);
 }
 // These names change language by themselves, as the others do in js/ceb.js.
 ERA_KEYS.forEach((_, i) => cebKey(ERA_KEYS, i));

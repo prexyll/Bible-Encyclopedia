@@ -81,7 +81,7 @@ const TimelinePeople = (() => {
       out.push(`<g class="who ${cls(x)}" data-act="who:${x.id}" tabindex="${F > G ? 0 : -1}" role="button" aria-label="${esc(name(x))}, ${esc(term(x.m))}, ${esc(when(x))}"><title>${esc(name(x))}: ${esc(term(x.m))}, ${esc(when(x))}</title><rect class="fr" x="${F}" y="${y}" width="${end - F}" height="23" rx="4"${x.c === 'disputed' ? ' stroke-dasharray="4 3"' : ''}/>${
         x.p === 'within' ? `<line class="yrs" x1="${A + 1}" x2="${B - 1}" y1="${y + 20.5}" y2="${y + 20.5}" stroke="${colour(x)}" stroke-width="4" stroke-dasharray="5 4"/>` : `<rect class="yrs" x="${A + .6}" y="${y + 18.5}" width="${B - A - 1.2}" height="4" fill="${colour(x)}"/>`}${tlIcon(x.row, T, y + 3.5)}<text x="${T + ICON}" y="${y + 14}">${esc(name(x))}${o.yr ? `<tspan class="yr" dx="7">${esc(o.yr)}</tspan>` : ''}</text></g>`);
     }
-    for (const m of L.more) if (put(m.a, m.a + 36)) out.push(`<g class="more" data-act="who:list:${m.list.map(x => x.id).join(',')}" transform="translate(${m.a - sx} ${L.moreAt})" tabindex="0" role="button" aria-label="${m.list.length} more"><rect width="36" height="21" rx="10"/><text x="18" y="15" text-anchor="middle">+${m.list.length}</text></g>`);
+    for (const m of L.more) if (put(m.a, m.a + 36)) out.push(`<g class="more" data-act="who:list:${m.list.map(x => x.id).join(',')}" transform="translate(${m.a - sx} ${L.moreAt})" tabindex="0" role="button" aria-label="${m.list.length} ${tlw('more')}"><rect width="36" height="21" rx="10"/><text x="18" y="15" text-anchor="middle">+${m.list.length}</text></g>`);
     if (far) { const keys = out.filter(s => s.includes('tabindex="0"')); return keys.length > 1 ? keys[0] + keys.at(-1) : keys.join(''); }
     return out.join('');
   }
@@ -101,7 +101,7 @@ const TimelinePeople = (() => {
       <h3>${w(x.y ? 'How the years are known' : 'Why no years are shown')}</h3><p>${said ? LessonView.local(linkify(said[2])) : linkify(x.b)}</p>
       ${chips('Kings and rulers of that time', kings)}${chips('Prophets and servants of that time', served)}${chips('Others at the same time', others)}
       ${x.bk ? `<h3>${w('Bible books')}</h3>${x.bk.map(b => `<button class="chip" data-act="book:${bookId(b) - 1}">${esc(bookName(bookId(b)))}</button>`).join('')}` : ''}
-      ${x.e ? `<h3>${w('Events on the Timeline')}</h3><ul class="plain">${x.e.map(e => HISTORY.find(h => h.id === e)).map(e => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(e.title)}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>` : ''}
+      ${x.e ? `<h3>${w('Events on the Timeline')}</h3><ul class="plain">${x.e.map(e => HISTORY.find(h => h.id === e)).map(e => `<li><button class="rowb" data-act="ev:${e.id}"><b>${esc(tlw(e.title))}</b><span>${fy(evYear(e))}</span></button></li>`).join('')}</ul>` : ''}
       <h3>${w('Scripture')}</h3><p>${x.r.map(r => refLinks(r)).join(' ')}</p>
       ${x.pr ? `<a class="btn" href="#/study/name/${encodeURIComponent(x.pr)}">${w('Open the profile')}</a>` : ''}`);
   }

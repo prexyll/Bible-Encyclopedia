@@ -30,7 +30,7 @@ const dispList = d => `<ul class="chev dq">${d.q.map(([k, x, r]) => `<li><time>$
 const DISP_VIEW = 'This is Biblical Truth — Rightly Divided, a dispensational view. The Bible uses the word "dispensation" (Ephesians 1:10; Ephesians 3:2), but it does not give a list of seven. In every dispensation people are saved by grace through faith, never by works (Genesis 15:6; Romans 4:3-5). Covenant theology reads the Bible as one covenant of grace. Some dispensational teachers count fewer or more than seven.';
 function dispPanel(i) {
   const d = DISPS[i];
-  openPanel(`<h2>${i + 1}. ${esc(d.t)}</h2><p class="meta">${esc(d.when)}</p><span class="pic">${Art.svg(DISP_ART[i]())}</span><p>${esc(d.s)}</p>${dispList(d)}<p class="hint">${linkify(DISP_VIEW)}</p>
+  openPanel(`<h2>${i + 1}. ${esc(tlw(d.t))}</h2><p class="meta">${esc(tlw(d.when))}</p><span class="pic">${Art.svg(DISP_ART[i]())}</span>${langNote()}<p>${esc(d.s)}</p>${dispList(d)}<p class="hint">${linkify(DISP_VIEW)}</p>
     <a class="btn main" href="#/dispensations/${i + 1}">${ceb('The 7 dispensations')}</a><div class="row between">${i ? `<button class="btn" data-act="disp:${i - 1}">‹ ${t('prev')}</button>` : '<span></span>'}${i < 6 ? `<button class="btn" data-act="disp:${i + 1}">${t('next')} ›</button>` : ''}</div>`);
 }
 function viewDisps(el, [n]) {

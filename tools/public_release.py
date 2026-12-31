@@ -36,7 +36,7 @@ import fot_children  # noqa: E402
 LANGS, AGES = ('en', 'tl', 'ceb'), ('LE', 'BA', 'RT')
 # The public app, as it is on the site today, without its ministry.
 SITE = re.compile(r'\.nojekyll|(?:index|fot-live|hymnal-review|media-review|protected-hymnal-setup)\.html|sw\.js|icon\.svg|manifest\.webmanifest'
-                  r'|offline-manifest\.json|icons/[\w-]+\.png|css/[\w-]+\.css|css/fonts/[\w.-]+\.(?:woff2|txt)|js/(?:generated/)?[\w-]+\.js|data/(?:[\w-]+/)*[\w-]+(?:\.(?:tl|ceb))?\.js')
+                  r'|offline-manifest\.json|icons/[\w-]+\.png|css/[\w-]+\.css|css/fonts/[\w.-]+\.(?:woff2|txt)|js/(?:generated/)?[\w-]+(?:\.(?:tl|ceb))?\.js|data/(?:[\w-]+/)*[\w-]+(?:\.(?:tl|ceb))?\.js')
 PROGRAM = ('view', 'pack', 'home', 'icons', 'games', 'games-more', 'scenes', 'stage', 'classroom')
 MARKED = re.compile(r'[ \t]*/\* ministry(?:: [^*]*)? \*/\n.*?/\* end ministry \*/\n', re.S)
 PUBLISHED = 'origin/main'

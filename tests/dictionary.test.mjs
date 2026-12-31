@@ -5,6 +5,7 @@ import {beforeV257} from './approved-v257.mjs';
 import {beforeV259} from './approved-v259.mjs';
 import {beforeV260} from './approved-v260.mjs';
 import {beforeV261} from './approved-v261.mjs';
+import {beforeV263} from './approved-v263.mjs';
 import {beforeV241} from './approved-v241.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import test from 'node:test';
@@ -115,7 +116,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,read(file).replaceAll('\r\n','\n'))))))))));
+    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,read(file).replaceAll('\r\n','\n')))))))))));
     // v177 replaced the old operator-workspace rules (the last block of the file) with css/fot-control.css.
     // Everything before that block must still equal the approved typography.
     if(file==='css/presentation.css'){
@@ -152,6 +153,6 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   assert.deepEqual(surveyRows(read('data/survey.js')),surveyRows(relabel(execFileSync('git',['show','4e14fd9:data/survey.js'],{encoding:'utf8'}))),'the earlier survey');
   const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
   assert.deepEqual(lessonRows(beforeV225('data/lessons.js',read('data/lessons.js'))).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,source))))))),added);
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,source)))))))),added);
 });
 

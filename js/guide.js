@@ -9,7 +9,7 @@ const GUIDE = {
     dates: 'How sure the dates are', exact: 'Years alone: an established date', about: 'With “c.”: an approximate date', differ: 'With “c.” and a broken frame: approximate, and writers differ',
     shapes: 'Shapes and marks', event: 'A historical event', disputed: 'Its date is disputed', book: 'A Bible book, over the years it tells about',
     pen: 'A writer of the early church', martyr: 'A martyr: someone killed for the faith',
-    arcs: 'Prophecy lines', arc: 'From when a prophecy was given to when it is fulfilled', dashed: 'The part still to come', type: 'A picture (type): history that shows what is to come. It is not a prophecy', colours: 'The colour shows the subject:',
+    arcs: 'Prophecy lines', arc: 'From when a prophecy was given to when it is fulfilled', dashed: 'The part still to come', type: 'A picture (type): history that shows what is to come. It is not a prophecy', group: "A number such as +3: more entries are here than there is room to show. Tap it to see them all, or zoom in to spread them out.", ends: "A number with an arrow (+4 › or ‹ 2 ›): prophecy lines that end further on, or that run past both sides of the screen. Tap it to list them.", colours: 'The colour shows the subject:',
     groups: ['Messiah', 'Nations and Israel', 'Daniel', 'Church', 'Revelation', 'Last things'],
     rows: 'Rows', more: 'The Layers button has four switches, for Events, Bible Books, Prophets and Kings, and one for each row. A new Timeline starts with all four on and six rows: Prophecy, Bible, Prophets, Kings, Israel and Church.'
   },
@@ -22,7 +22,7 @@ const GUIDE = {
     dates: 'Gaano katiyak ang mga petsa', exact: 'Mga taon lamang: tiyak na petsa', about: 'May “mga”: tinatayang petsa', differ: 'May “mga” at putol-putol na kuwadro: tinataya, at magkakaiba ang mga manunulat',
     shapes: 'Mga hugis at marka', event: 'Isang pangyayari sa kasaysayan', disputed: 'Pinagtatalunan ang petsa nito', book: 'Aklat ng Biblia, sa mga taong isinasalaysay nito',
     pen: 'Isang manunulat ng unang iglesia', martyr: 'Martir: pinatay dahil sa pananampalataya',
-    arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari pa', type: 'Larawan (tipo): kasaysayan na nagpapakita ng darating. Hindi ito propesiya', colours: 'Ipinakikita ng kulay ang paksa:',
+    arcs: 'Mga guhit ng propesiya', arc: 'Mula nang ibigay ang propesiya hanggang sa matupad ito', dashed: 'Ang bahaging mangyayari pa', type: 'Larawan (tipo): kasaysayan na nagpapakita ng darating. Hindi ito propesiya', group: "Bilang gaya ng +3: mas marami ang nandito kaysa sa kasya. Pindutin para makita ang lahat, o mag-zoom in para magkahiwa-hiwalay.", ends: "Bilang na may arrow (+4 › o ‹ 2 ›): mga guhit ng propesiya na natatapos pa sa dako roon, o lumalampas sa magkabilang gilid. Pindutin para mailista.", colours: 'Ipinakikita ng kulay ang paksa:',
     groups: ['Mesiyas', 'Mga bansa at Israel', 'Daniel', 'Iglesia', 'Apocalipsis', 'Mga huling bagay'],
     rows: 'Mga hanay', more: 'May apat na switch ang buton na Hanay: para sa mga pangyayari, mga aklat ng Biblia, mga propeta at mga hari. May switch din ang bawat hanay. Sa bagong Timeline, bukas ang apat, at anim ang hanay: Propesiya, Biblia, Mga propeta, Mga hari, Israel at Iglesia.'
   },
@@ -35,7 +35,7 @@ const GUIDE = {
     dates: 'Unsa ka tino ang mga petsa', exact: 'Mga tuig lamang: tino nga petsa', about: 'May “mga”: banabana nga petsa', differ: 'May “mga” ug putol-putol nga kuwadro: banabana, ug nagkalahi ang mga magsusulat',
     shapes: 'Mga porma ug timaan', event: 'Usa ka panghitabo sa kasaysayan', disputed: 'Gilalisan ang petsa niini', book: 'Basahon sa Biblia, sa mga tuig nga gisaysay niini',
     pen: 'Usa ka magsusulat sa unang iglesia', martyr: 'Martir: gipatay tungod sa pagtuo',
-    arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo pa', type: 'Hulagway (tipo): kasaysayan nga nagpakita sa umaabot. Dili kini propesiya', colours: 'Ang kolor nagpakita sa hilisgutan:',
+    arcs: 'Mga linya sa propesiya', arc: 'Gikan sa paghatag sa propesiya hangtod sa pagkatuman niini', dashed: 'Ang bahin nga mahitabo pa', type: 'Hulagway (tipo): kasaysayan nga nagpakita sa umaabot. Dili kini propesiya', group: "Numero sama sa +3: mas daghan ang ania dinhi kay sa masulod. Pislita aron makita ang tanan, o i-zoom in aron magkalayo.", ends: "Numero nga may arrow (+4 › o ‹ 2 ›): mga linya sa propesiya nga matapos pa sa unahan, o milapas sa duha ka kilid. Pislita aron malista.", colours: 'Ang kolor nagpakita sa hilisgutan:',
     groups: ['Mesiyas', 'Mga nasod ug Israel', 'Daniel', 'Iglesia', 'Pinadayag', 'Kataposang mga butang'],
     rows: 'Mga laray', more: 'Adunay upat ka switch ang buton nga Laray: alang sa mga panghitabo, mga basahon sa Biblia, mga propeta ug mga hari. Adunay switch usab ang matag laray. Sa bag-ong Timeline, abli ang upat, ug unom ang laray: Propesiya, Biblia, Mga propeta, Mga hari, Israel ug Iglesia.'
   }
@@ -54,8 +54,8 @@ function timelineKey() {
   const row = (mark, text) => `<li>${mark}<span>${text}</span></li>`;
   return `<div class="tlkey"><h2>${g.key}</h2><p>${g.tap}</p><p>${g.sides}</p><p>${g.pictures}</p>
     <h3>${g.icons}</h3><ul class="tlicons">${row(icon('ev'), g.event)}${row(icon('people'), g.person)}${row(icon('book'), g.book)}${row(icon('kings'), g.king)}</ul>
-    <h3>${g.shapes}</h3><ul>${row(pill(true), g.disputed)}${row(bar(''), g.years)}${row(bar(' stroke-dasharray="5 4"'), g.within)}${row(sign('✎'), g.pen)}${row(sign('†'), g.martyr)}</ul>
+    <h3>${g.shapes}</h3><ul>${row(pill(true), g.disputed)}${row(bar(''), g.years)}${row(bar(' stroke-dasharray="5 4"'), g.within)}${row(sign('✎'), g.pen)}${row(sign('†'), g.martyr)}${row(sign('+3'), g.group)}</ul>
     <h3>${g.dates}</h3><ul>${row(years(''), g.exact)}${row(years(c), g.about)}${row(years(c, 1), g.differ)}${row(years('', 1, '?'), g.nodate)}</ul>
-    <h3>${g.arcs}</h3><ul>${row(curve(), g.arc)}${row(curve(' stroke-dasharray="5 4"'), g.dashed)}${row(curve(' stroke-dasharray="1 5" stroke-linecap="round"'), g.type)}</ul><p>${g.colours}</p><ul class="cols">${Object.keys(PGROUPS).map((k, i) => `<li><i style="background:var(--pr-${k})"></i><span>${g.groups[i]}</span></li>`).join('')}</ul>
+    <h3>${g.arcs}</h3><ul>${row(curve(), g.arc)}${row(curve(' stroke-dasharray="5 4"'), g.dashed)}${row(curve(' stroke-dasharray="1 5" stroke-linecap="round"'), g.type)}${row(sign('+4 ›'), g.ends)}</ul><p>${g.colours}</p><ul class="cols">${Object.keys(PGROUPS).map((k, i) => `<li><i style="background:var(--pr-${k})"></i><span>${g.groups[i]}</span></li>`).join('')}</ul>
     <h3>${g.rows}</h3><p>${g.more}</p></div>`;
 }
