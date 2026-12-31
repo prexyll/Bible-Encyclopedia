@@ -88,17 +88,21 @@ const FOTDrawingArt = (() => {
     return `<g id="${id}" fill="currentColor">${set(a, 1.1)}<path d="${a.map(f => shaft(...f)).join('')}" fill="none" ${line} stroke-width=".7" opacity=".45"/>${set(b, 1)}<path d="${arm}" ${line} stroke-width="1.1"/></g>`;
   };
   const wing = (id, x, y, deg, s, color, left) => `<use href="#${id}wing" class="wing"${color ? ` style="color:${color}"` : ''} transform="translate(${r(x)} ${r(y)}) scale(${left ? -r3(s) : r3(s)} ${r3(s)}) rotate(${deg})"/>`, r3 = v => Math.round(v * 1000) / 1000;
+  // The approved cherub (owner, 2026-12-31) of the veil and of Eden: two large wings stretched up and two down over the body, as Ezekiel 1:11
+  // describes, and the face of a man. Exodus 26 and Genesis 3 do not tell this, so it is marked as the artist's.
+  function cherub(id, { line = C.line, face = C.line, robe = C.linen2 } = {}) {
+    const up = wing(id, 7, -30, -54, .5) + wing(id, -7, -30, -54, .5, 0, 1), down = wing(id, 17, -28, 78, .56) + wing(id, -17, -28, 78, .56, 0, 1);
+    return `<g style="color:${C.linen};--wl:${line}">${up}` + P('M-13,-31C-6,-37 6,-37 13,-31C15,-8 14,18 17,48H-17C-14,18 -15,-8 -13,-31Z', robe, line, 1.6) + P('M-6,-20L-8,44M0,-24V44M6,-20L8,44', 'none', C.linen, 1.4) + down +
+      // The head of a man: short hair above the ears, strong brows, a square jaw, a solemn mouth; the eyes at half its height.
+      P('M-5.4,-42V-33.6Q0,-30 5.4,-33.6V-42Z', C.linen, line, .8) + P('M-9.2,-51.6C-11.8,-53 -12,-46.4 -9,-45.6ZM9.2,-51.6C11.8,-53 12,-46.4 9,-45.6Z', C.linen, line, .7) + P('M-9.4,-53C-9.4,-60 -5.6,-62 0,-62C5.6,-62 9.4,-60 9.4,-53L9.1,-44.6L7.4,-39.6L3.4,-36.2H-3.4L-7.4,-39.6L-9.1,-44.6Z', C.linen, line, 1, 'data-part="face"') +
+      P('M-9.5,-50.6C-11.4,-60 -7,-65.6 0,-65.6C7,-65.6 11.4,-60 9.5,-50.6L8.6,-51.4C8.8,-54 8.4,-55.8 7.4,-57.2Q5.4,-56.8 4.2,-58Q2.2,-57 0,-58.2Q-2.2,-57 -4.2,-58Q-5.4,-56.8 -7.4,-57.2C-8.4,-55.8 -8.8,-54 -8.6,-51.4Z', robe, line, .9, 'data-part="hair"') + P('M-7.8,-59Q-7,-62.4 -4.4,-63M-4,-59.6Q-3.6,-62 -1.6,-63.2M0,-59.8V-62.6M4,-59.6Q3.6,-62 1.6,-63.2M7.8,-59Q7,-62.4 4.4,-63', 'none', line, .55) +
+      P('M-6.7,-52.4Q-4.4,-53.9 -1.9,-53.1M6.7,-52.4Q4.4,-53.9 1.9,-53.1', 'none', face, 1.1) + P('M-1.2,-51.8L-1.7,-46.6Q0,-45.4 1.7,-46.6M-2.8,-42.6Q0,-42.2 2.8,-42.6M-1.4,-41Q0,-40.6 1.4,-41', 'none', face, .65) + P('M-6.6,-43.4L-5.6,-41.2M6.6,-43.4L5.6,-41.2', 'none', line, .5) + [-4, 4].map(a => P(`M${a - 2},-49.9Q${a},-51.7 ${a + 2},-49.9Q${a},-48.9 ${a - 2},-49.9Z`, C.light, face, .6, 'data-part="eye"') + `<circle cx="${a}" cy="-50.2" r=".85" fill="${face}"/>`).join('') + '</g>';
+  }
   // The veil (Exodus 26:31-33): blue, purple, scarlet and fine linen, four pillars of gold on silver sockets. The cherubims are of the cloth
   // itself: thread colour, no dark outline, crossed by the weave and the folds, and behind the pillars. Their number, look and wings are not told.
   function veil(id, x, y, w, h, o = {}) {
-    const TH = `var(--thread,${C.linen2})`, edge = `var(--thread,${C.stone2})`, face = `var(--thread,${C.wood2})`, rows = o.rows || 2, bay = w / 3, thread = `style="color:${C.linen};--wl:${edge}"`, sc = Math.min(bay / 126, h / rows / 124);
-    // One figure for every veil. Four wings, two stretched up and two down over the body, as Ezekiel 1:11 describes: for the veil that is the artist's choice.
-    const up = wing(id, 7, -30, -54, .5) + wing(id, -7, -30, -54, .5, 0, 1), down = wing(id, 17, -28, 78, .56) + wing(id, -17, -28, 78, .56, 0, 1);
-    const woven = `<g ${thread}>${up}` + P('M-13,-31C-6,-37 6,-37 13,-31C15,-8 14,18 17,48H-17C-14,18 -15,-8 -13,-31Z', C.linen2, edge, 1.6) + P('M-6,-20L-8,44M0,-24V44M6,-20L8,44', 'none', C.linen, 1.4) + down +
-      // The head of a man: short hair above the ears, strong brows, a square jaw, a solemn mouth; the eyes at half its height.
-      P('M-5.4,-42V-33.6Q0,-30 5.4,-33.6V-42Z', C.linen, edge, .8) + P('M-9.2,-51.6C-11.8,-53 -12,-46.4 -9,-45.6ZM9.2,-51.6C11.8,-53 12,-46.4 9,-45.6Z', C.linen, edge, .7) + P('M-9.4,-53C-9.4,-60 -5.6,-62 0,-62C5.6,-62 9.4,-60 9.4,-53L9.1,-44.6L7.4,-39.6L3.4,-36.2H-3.4L-7.4,-39.6L-9.1,-44.6Z', C.linen, edge, 1, 'data-part="face"') +
-      P('M-9.5,-50.6C-11.4,-60 -7,-65.6 0,-65.6C7,-65.6 11.4,-60 9.5,-50.6L8.6,-51.4C8.8,-54 8.4,-55.8 7.4,-57.2Q5.4,-56.8 4.2,-58Q2.2,-57 0,-58.2Q-2.2,-57 -4.2,-58Q-5.4,-56.8 -7.4,-57.2C-8.4,-55.8 -8.8,-54 -8.6,-51.4Z', C.linen2, edge, .9, 'data-part="hair"') + P('M-7.8,-59Q-7,-62.4 -4.4,-63M-4,-59.6Q-3.6,-62 -1.6,-63.2M0,-59.8V-62.6M4,-59.6Q3.6,-62 1.6,-63.2M7.8,-59Q7,-62.4 4.4,-63', 'none', edge, .55) +
-      P('M-6.7,-52.4Q-4.4,-53.9 -1.9,-53.1M6.7,-52.4Q4.4,-53.9 1.9,-53.1', 'none', face, 1.1) + P('M-1.2,-51.8L-1.7,-46.6Q0,-45.4 1.7,-46.6M-2.8,-42.6Q0,-42.2 2.8,-42.6M-1.4,-41Q0,-40.6 1.4,-41', 'none', face, .65) + P('M-6.6,-43.4L-5.6,-41.2M6.6,-43.4L5.6,-41.2', 'none', edge, .5) + [-4, 4].map(a => P(`M${a - 2},-49.9Q${a},-51.7 ${a + 2},-49.9Q${a},-48.9 ${a - 2},-49.9Z`, C.light, face, .6, 'data-part="eye"') + `<circle cx="${a}" cy="-50.2" r=".85" fill="${face}"/>`).join('') + '</g>';
+    const TH = `var(--thread,${C.linen2})`, edge = `var(--thread,${C.stone2})`, face = `var(--thread,${C.wood2})`, rows = o.rows || 2, bay = w / 3, sc = Math.min(bay / 126, h / rows / 124);
+    const woven = cherub(id, { line: edge, face });
     const cloth = [C.blue, C.purple, C.scarlet].map((c, i) => R(x + i * bay, y, bay, h, c, null)).join('') + [0, 1, 2, 3].map(i => R(x + i * bay - (i === 3 ? 9 : i ? 4.5 : 0), y, 9, h, C.linen, null)).join('') + [y + 5, y + h - 15].map(b => R(x, b, w, 10, C.linen, null) + P(`M${x},${b + 5}${rep(Math.round(w / 8), () => 'l4,-3.4l4,3.4')}`, 'none', C.purple, 1.6)).join('');
     const figures = rep(rows * 3, i => G(x + (i % 3 + .5) * bay, y + 15 + (h - 30) * ((i / 3 | 0) + .5) / rows + 18 * sc, sc, `<use href="#${id}cherub"/>`));
     const weave = `<path d="${rep(Math.floor(h / 3), i => `M${r(x)},${r(y + 1.5 + i * 3)}h${r(w)}`)}" stroke="${C.line}" stroke-width=".8" opacity=".2"/>`;
@@ -135,15 +139,15 @@ const FOTDrawingArt = (() => {
   function eden() {
     uid = 'd10';
     const river = (d, w) => P(d, 'none', C.water2, w + 3) + P(d, 'none', C.water, w) + P(d, 'none', C.foam, w * .1, 'opacity=".55"');
-    const cherub = (x, y, s, f) => G(x, y, s, O(0, -44, 34, 52, url('glow'), null) + P('M-6,-58C-30,-92 -52,-84 -58,-60C-48,-62 -44,-56 -46,-48C-36,-52 -32,-44 -34,-36C-24,-40 -12,-40 -6,-36Z', C.linen) + P('M6,-58C30,-92 52,-84 58,-60C48,-62 44,-56 46,-48C36,-52 32,-44 34,-36C24,-40 12,-40 6,-36Z', C.linen) + P('M-9,-62C-4,-66 4,-66 9,-62L15,0H-15Z', C.gold3) + O(0, -72, 8, 9.5, C.light), f);
+    const guard = (x, y) => O(x, y - 44, 40, 56, url('glow'), null) + G(x, y - 31, .64, `<use href="#d10cherub"/>`);
     const a = `<defs>${lin('sky', C.sky1, C.sky2)}${rad('glow', C.light, C.light)}${lin('gd', C.leaf3, C.land2)}</defs>` + R(20, 52, 920, 436, url('sky'), null) + hills(150, [[110, 70, 230, 140], [300, 96, 460, 146], [640, 60, 980, 150]], C.hill1) + hills(180, [[180, 130, 380, 172], [700, 120, 980, 176]], C.hill2) + R(20, 176, 920, 320, C.land, null) +
       O(470, 282, 292, 112, C.leaf2, null, 0, 'opacity=".55"') + O(470, 276, 284, 106, url('gd'), C.leaf2, 2) +
       river('M352,146C362,176 432,196 466,238C492,272 484,320 470,372', 19) + river('M470,366C430,396 250,394 110,470', 13) + river('M470,366C452,404 400,430 356,494', 13) + river('M470,366C500,404 556,430 600,494', 13) + river('M470,366C530,392 720,392 850,470', 13) +
       O(352, 143, 40, 15, C.hill2, null) + bush(336, 152, 1) + bush(368, 152, .8) + [[230, 262, .5], [274, 224, .5], [306, 206, .44], [640, 218, .46], [690, 248, .52], [596, 204, .42], [252, 318, .56], [330, 352, .56], [610, 356, .56], [676, 322, .56], [560, 200, .4]].map(q => tree(...q)).join('') + [[300, 300, 1], [360, 330, .9], [566, 338, 1], [640, 290, .9], [330, 262, .8], [520, 214, .8]].map(q => bush(...q)).join('') +
       tree(398, 296, 1.02, C.gold) + tree(570, 296, 1.02, C.fruit) +
-      cherub(806, 268, .72) + cherub(886, 292, .72) + G(846, 262, 1, `<g transform="rotate(14)">${P('M-3,10L-5,-52L0,-64L5,-52L3,10Z', C.flame2, C.flame, 2) + R(-12, 10, 24, 5, C.gold) + R(-2.5, 15, 5, 14, C.wood2)}</g>` + flame(-9, -8, .7) + flame(9, -24, .8) + flame(-2, -48, .8));
+      wingDefs('d10') + `<defs><g id="d10cherub">${cherub('d10', { robe: C.gold3 })}</g></defs>` + guard(792, 292) + guard(899, 304) + G(842, 268, 1, `<g transform="rotate(14)">${P('M-3,10L-5,-52L0,-64L5,-52L3,10Z', C.flame2, C.flame, 2) + R(-12, 10, 24, 5, C.gold) + R(-2.5, 15, 5, 14, C.wood2)}</g>` + flame(-9, -8, .7) + flame(9, -24, .8) + flame(-2, -48, .8));
     const tag = (x, y, w, k, t, ref) => `<g class="ld">` + R(x, y, w, 42, K.bg, K.gold, 1.2, 'rx="7"') + mark(x + 15, y + 14, k) + T(x + 28, y + 18, t, 14.5, { a: 'start', b: 1 }) + T(x + 28, y + 35, ref, 14, { a: 'start', f: K.gold }) + '</g>';
-    return sheet(10, 'The Garden of Eden', scene('c', 20, 52, 920, 436, a) + tag(34, 62, 242, 'B', 'A river went out of Eden', 'Genesis 2:10') + lead(392, 132, 399, 184) + lead(578, 132, 571, 184) + tag(296, 90, 138, 'B', 'Tree of life', 'Genesis 2:9') + tag(446, 90, 266, 'B', 'Tree of knowledge of good and evil', 'Genesis 2:9, 17; 3:3') + tag(724, 90, 206, 'B', 'East: cherubims and sword', 'Genesis 3:24') + lead(842, 132, 842, 186) +
+    return sheet(10, 'The Garden of Eden', scene('c', 20, 52, 920, 436, a) + tag(34, 62, 242, 'B', 'A river went out of Eden', 'Genesis 2:10') + lead(392, 132, 399, 184) + lead(578, 132, 571, 184) + tag(296, 90, 138, 'B', 'Tree of life', 'Genesis 2:9') + tag(446, 90, 266, 'B', 'Tree of knowledge of good and evil', 'Genesis 2:9, 17; 3:3') + tag(724, 90, 206, 'B', 'East: cherubims and sword', 'Genesis 3:24') + lead(842, 132, 842, 186) + `<g class="ld">${R(754, 322, 178, 24, K.bg, K.gold, 1.2, 'rx="7"')}${mark(768, 334, 'A')}${T(781, 339, 'Their look is not told', 14, { a: 'start' })}</g>` +
       tag(30, 436, 176, 'B', 'Pison (Havilah)', 'Genesis 2:11-12') + tag(248, 436, 180, 'B', 'Gihon (Ethiopia)', 'Genesis 2:13') + tag(520, 436, 158, 'B', 'Hiddekel', 'Genesis 2:14') + tag(764, 436, 158, 'B', 'Euphrates', 'Genesis 2:14'), ['B', 'A'], 'Not a map: positions and river courses are not known. The Flood may have changed the land.');
   }
 
@@ -368,7 +372,7 @@ const FOTDrawingArt = (() => {
   // Any finished picture for ink saving: colours of the app's own drawing kit (js/art.js) are written into the picture itself.
   const ink = s => s.replace(/var\(--d-[0-9a-f]{6},(#[0-9a-f]{6})\)/gi, (_, h) => pale(h));
   // What a picture shows and its verses do not tell; said under the drawing, on the phone and in the explanation (v261).
-  const VEIL = 'The four wings of the cherubims on the veil are the artist’s; Exodus gives no number.', artist = { 60: VEIL, 61: VEIL };
+  const VEIL = 'The four wings of the cherubims on the veil are the artist’s; Exodus gives no number.', artist = { 10: 'The four wings and the look of the cherubims are the artist’s; Genesis does not describe them.', 60: VEIL, 61: VEIL };
   return { artist, ids: Object.keys(all).map(Number), svg: id => own(all[id]()), thumb, phone, inkStyle, ink, pale, kit: { C, K, P, R, O, G, T, rep, wide, wrap, tree, bush, flame, person, bird, rays, stars, r, e, mark, sheet, lead, wing, wingDefs, foldedWing, veil, arkArt } };
 })();
 if (typeof module !== 'undefined') module.exports = FOTDrawingArt;

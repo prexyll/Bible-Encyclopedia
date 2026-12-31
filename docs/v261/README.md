@@ -51,7 +51,7 @@ are about, and are for the owner to read.
 - **61, The Most Holy Place** (Exodus 25:10-22; 37:1-9): two feathered cherubims, one on each end and of one piece with the mercy seat, wings on high over it and not touching, faces one to another and down
   toward the mercy seat. The mercy seat is exactly as long as the ark. All three measures are written: 2½, 1½ and 1½ cubits. The look of the cherubims stays marked as the artist's picture.
 
-## The heavenly beings: drawings 58, 60, 61, 62 and 78
+## The heavenly beings: drawings 10, 58, 60, 61, 62 and 78
 - **One feathered wing** (`wingDefs`, `foldedWing` in `js/drawing-art.js`) is used by all of them, so each figure has one wing colour and every wing can be counted. A picture holds each wing shape once.
 - **78:** seraphim with six wings (two rise from behind the shoulders and fold down before the face, two fly, two fold in over the feet); Ezekiel's cherubim with four wings (two up, two down over the body),
   four faces, hands under the wings, calf-like feet, a wheel in a wheel with eyes; the four beasts of Revelation 4 with six wings and eyes each. On a phone the three pictures stand one under another.
@@ -59,7 +59,7 @@ are about, and are for the owner to read.
   and the face of a man: short hair, strong brows, a square jaw, calm (owner, 2026-12-31).
   The page and the drawings say that this is the artist's: Exodus gives no number. The words are in `FOTDrawingArt.artist`; the database text did not change.
 - **58 and 62:** the small arks show the same cherubims as 61. Drawing 58 now also has the "Artist's picture" mark.
-- Drawing 10 (Eden) keeps its own cherubims: Genesis 3:24 does not describe them.
+- **10, Eden:** the same four-winged cherub as on the veil (`cherub` in `js/drawing-art.js`), in place of two plain winged shapes. Genesis 3:24 does not describe them, and the drawing says so.
 
 ## Tests
 `tests/reading-progress.test.mjs` (counting, missed days, leap day, New Year, starting dates, restart, backup), `tests/reading-progress-browser.mjs` (as a reader uses it; 3
