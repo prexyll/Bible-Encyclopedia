@@ -22,6 +22,9 @@ Asked for by the owner on 2026-12-31. Branch `review/v261-daily-reading`, from v
 The first three files are fetched side by side and may arrive in any order: they may use each other only later, never while they load.
 (A fault of exactly this kind was found and has a test.)
 
+**Order of the front page, on every screen (v262):** header with search and language, banner, Daily Bible Reading, the rest. v261 moved the reading above the banner on phones; the owner
+corrected that. `tests/reading-progress-browser.mjs` checks the order at ten sizes in the five themes.
+
 ## What is saved, and where
 `localStorage['fot-reading']`, on this device only: `{v, mode: 'year'|'own', year, start, from, done: {place: [chapters]}, past: {year: …}}`.
 - A mark belongs to the *reading* (its place in the plan), not to the date. So another starting date keeps everything that was read.

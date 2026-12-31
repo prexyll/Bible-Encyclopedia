@@ -88,12 +88,26 @@ async function looks() {
       assert.deepEqual(pale, [], `${name} in ${THEMES[i]}`);
       const words = await page.locator(name === 'home' ? '#home-reading' : '.reading-calendar').innerText().then(x => x.replace(/^52 Week Bible Reading Plan ©.*$/m, '')); // the credit line stays as its owner wrote it
       if (lang !== 'en') assert.doesNotMatch(words, /Mark as|Missed|Completed|Reading Plan|Overall|starting date|Sunday|January|Epistles/, `${name} in ${lang}`);
-      if (name === 'home' && viewport.width < 1000) assert.ok(await page.evaluate(() => document.querySelector('#home-reading').getBoundingClientRect().top < document.querySelector('.hhero').getBoundingClientRect().top), 'first on a phone');
       if (i < 4) await page.screenshot({ path: path.join(output, `reading-${name}-${lang}-${viewport.width}.png`) });
     }
     await context.close();
   }));
   ok('all parts: 3 languages, 5 themes, phone upright and sideways, computer');
+}
+// Header, then the banner, then the reading, then the rest: on every screen and theme, for the eye and for the keyboard (v261 put the reading above the banner on phones; owner, 2026-12-31).
+async function order() {
+  const THEMES = ['classic', 'white', 'olive', 'burgundy', 'navy'], SIZES = [[320, 568], [390, 844], [430, 932], [700, 900], [701, 900], [768, 1024], [1024, 768], [844, 390], [1366, 768], [1920, 1080]];
+  await Promise.all(THEMES.map(async (theme, i) => {
+    const { page, context } = await open('', { theme, lang: ['en', 'tl', 'ceb'][i % 3], saved: own }); await page.locator('#home-reading .rp-list li').first().waitFor();
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      const seen = await page.evaluate(() => { const box = e => e.getBoundingClientRect(), parts = [...document.querySelector('.home').children], shown = [...parts].sort((a, b) => box(a).top - box(b).top), bars = ['#langs', '#q'].map(q => document.querySelector(q)).filter(e => e && e.getClientRects().length);
+        return { names: shown.slice(0, 2).map(e => e.id || e.classList[0]), same: shown.every((e, i) => e === parts[i]), over: parts.slice(1).some((e, i) => box(e).top < box(parts[i]).bottom - 1), bars: bars.length, header: bars.every(e => box(e).bottom <= box(parts[0]).top + 1), wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      assert.deepEqual(seen, { names: ['hhero', 'home-reading'], same: true, over: false, bars: 2, header: true, wide: false }, `${theme} ${width}x${height}`);
+    }
+    await context.close();
+  }));
+  ok('front page order: header, banner, daily reading, the rest; 10 sizes in 5 themes');
 }
 // English, Tagalog, Bisaya (Cebuano): buttons where there is room, a list on small screens, the same codes inside.
 async function languages() {
@@ -124,4 +138,4 @@ async function languages() {
   }
   ok('full language names: globe and label at 7 sizes, buttons where there is room, else a list, remembered');
 }
-try { await Promise.all([daily(), schedule(), looks(), languages()]); assert.deepEqual(errors, []); } finally { await browser.close(); }
+try { await Promise.all([daily(), schedule(), looks(), order(), languages()]); assert.deepEqual(errors, []); } finally { await browser.close(); }

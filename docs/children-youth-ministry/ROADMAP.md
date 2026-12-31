@@ -39,7 +39,7 @@ and checked. "Owner" means that nobody else may mark it as done.
 | 16 | **First page:** 336 KB of 340 KB since v261, with every request counted. Never raise the limit: move something to "later" before adding anything there |
 | 17 | Not tried on real devices: an old phone, iPhone and Safari, Firefox, a printer (also the new coloring sheets), a projector with a second screen, Windows |
 | 18 | The owner's SQLite master has not been moved to v57 (v260); only rebuilt test copies were used. The steps: [DATABASE-UPDATE.md](DATABASE-UPDATE.md) |
-| 19 | At the next release add v261's commit (`896f3d9`) to `RELEASED` in `tests/update-browser.mjs` (v260 is in) |
+| 19 | At the release after v262 add v262's commit to `RELEASED` in `tests/update-browser.mjs` (v261 is in) |
 | 26 | The Tagalog and Bisaya words of the reading plan and of the booklet descriptions (v261) are drafts for a native reader (docs/v261/README.md) |
 
 ## v260: Print Studio, Bible Drawings and presenting from a phone

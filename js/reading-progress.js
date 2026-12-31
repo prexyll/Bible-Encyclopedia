@@ -162,7 +162,7 @@ const ReadingPlan = (() => {
 .rp-bar{height:12px;border-radius:6px;background:var(--p2);border:1px solid var(--line);overflow:hidden}.rp-bar i{display:block;height:100%;background:var(--gold)}
 .rp-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.rp-acts .btn{min-height:46px;font-size:1rem;padding:8px 16px}.rp-acts .btn.main{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:700}
 .rp-top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--gold);background:var(--panel)}.rp-end{margin:22px 0}
-@media(max-width:700px),(max-height:500px){#home-reading{order:-1;margin-top:14px}}@media(max-width:700px){.rp{padding:14px}.rp-list{grid-template-columns:minmax(0,1fr)}.rp-end .rp-acts .btn{width:100%}}
+@media(max-width:700px){.rp{padding:14px}.rp-list{grid-template-columns:minmax(0,1fr)}.rp-end .rp-acts .btn{width:100%}}
 body.teaching .rp-top,body.teaching .rp-end{display:none}@media print{.rp-top,.rp-end{display:none}}`;
   function styles() { if (!$('#rp-css')) { const el = document.createElement('style'); el.id = 'rp-css'; el.textContent = CSS; document.head.append(el); } }
   const url = (d, c) => `#/bible/${d.book}/${c}`;

@@ -1,3 +1,8 @@
+# v262 Front page order on phones - waiting for the owner's approval
+
+Branch `review/v262-home-order`, from v261. A small correction (owner, 2026-12-31): on phones the Daily Bible Reading stood above the banner. The order is now the same on every
+screen: header with search and language, banner, Daily Bible Reading, the rest. One style rule was taken out; nothing else changed (docs/v261/README.md).
+
 # v261 Daily Bible Reading and full language names - approved and published (owner, 2026-12-31, `896f3d9c`)
 
 Branch `review/v261-daily-reading`, from v260. What it does and the rules: docs/v261/README.md. Figures: SPEED.md.
