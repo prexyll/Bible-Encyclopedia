@@ -3,7 +3,7 @@
 // followed a link to the Timeline is shown the way to Home once, and the three hero buttons of Home line up.
 // Run:  node tests/timeline-usability-browser.mjs
 import assert from 'node:assert/strict';
-import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+import {chromium, launchOptions, root, fileURL, serve} from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
 const open = async (lang, width, height) => {
@@ -74,6 +74,19 @@ try {
     await page.goto(app + '#/time'); await page.locator('#chart g.ev').first().waitFor();
     assert.equal(await page.locator('.newhint').count(), 0, width + ': no hint after Home');
     await context.close();
+  }
+  // The Timeline's files are asked for beside the history data, not after it (one more trip on a slow line).
+  {
+    const server = await serve(root), context = await browser.newContext({serviceWorkers: 'block'}), page = await context.newPage();
+    let release; const held = new Promise(ok => release = ok), asked = [];
+    page.on('request', r => asked.push(r.url()));
+    await page.route(/data\/history\.js/, async r => { await held; await r.continue(); });
+    await page.goto(server.url + '#/time', {waitUntil: 'domcontentloaded'});
+    const beside = () => asked.some(u => u.includes('js/timeline.js'));
+    for (let i = 0; i < 100 && !beside(); i++) await page.waitForTimeout(100);
+    assert.ok(beside(), 'js/timeline.js waited for data/history.js');
+    release(); await page.locator('#chart g.ev').first().waitFor({timeout: 60000});
+    await context.close(); await server.close();
   }
   assert.deepEqual(errors, []);
   console.log('PASS  Timeline names, legend, translations, new-visitor hint and Home buttons');

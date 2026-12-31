@@ -37,7 +37,7 @@ export async function bringSel(page, sel) {
 export const ACTS = ['end:0', 'end:1', 'end:2', 'end:3', 'ke:0', 'ke:1', 'ke:2', 'ke:3', 'rv:7', 'end:4'];
 export const STORY = ['The Rapture', 'The Tribulation', 'Armageddon', 'The Millennium', 'Satan released', 'Final Gog and Magog Rebellion',
   'Fire from God destroys the rebellion', 'Satan cast into the lake of fire', 'The Great White Throne', 'Eternity'];
-export const titles = page => page.evaluate(() => [...ENDS.slice(0, 4).map(e => e.t), ...KINGDOM_END.map(o => o[3] || o[0]), REV_ORDER[7][0], ENDS[4].t]);
+export const titles = page => page.evaluate(() => [...ENDS.slice(0, 4).map(e => e.t), ...KINGDOM_END.map(o => o[3] || o[0]), REV_ORDER[7][0], ENDS[4].t].map(tlw)); // as the popup says it (v263: in Tagalog and Cebuano too)
 export const heading = page => page.locator('#pbody h2').textContent();
 export async function openTime(page, base) { await page.goto('about:blank'); await page.goto(base + '#/time'); await page.locator('#head .era').first().waitFor(); await frame(page); }
 // Tap empty space under future part i.
@@ -81,6 +81,8 @@ export async function tapRow(page, act, where) {
 // From the Rapture press Next to the end, then Back to the start. Nothing is skipped.
 export async function walk(page, where) {
   await tapUnder(page, 0, false, where);
+  // The steps after the 1,000 years come with the book popups. Pressed before they arrive, Next says Loading first.
+  await page.waitForFunction(() => laterReady(['timelineBooks']));
   const want = await titles(page), button = mark => page.locator('#pbody .row.between button', {hasText: mark});
   const step = async (mark, i) => {
     await button(mark).click();

@@ -69,6 +69,27 @@ If one fails, it names the biggest files. Move something to "later". Do not rais
 
 The 12 KB on the front page are the Daily Bible Reading card. v262 measures the same (336 to 337 KB). Only 3 to 4 KB are left under the limit: move something to "later" before anything is added there.
 
+| To start, v262 → v263 (KB) | Front page | Timeline | Prophecy | Teach | Print Studio |
+|---|---|---|---|---|---|
+| v263 for review (2026-12-31), `node tests/startup-browser.mjs` | 337 → 298 | 287 → 288 | 287 → 288 | 262 → 223 | 283 → 244 |
+
+The history data (`data/history.js`, 40 KB) is no longer in the first list: only the Timeline, Prophecy and the pages
+that show their links load it. Those parts are asked for beside it (`rel=preload`), so no extra trip is added.
+
+| v262 → v263 (2026-12-31), the middle one of three runs each, same computer | v262 | v263 |
+|---|---|---|
+| First visit until the Timeline is drawn, slow / very slow line | 2.7 s / 7.7 s | 2.7 s / 7.7 s |
+| Leave a running Bible search on a slow line, open John 3 | 2.8 s | 2.8 s |
+| Start, processor 4× / 6× slower | 575 / 896 ms | 659 / 954 ms |
+| Bible chapter, 4× / 6× | 130 / 188 ms | 143 / 188 ms |
+| Memory after opening / after a tour | 3 / 18 MB | 3 / 18 MB |
+| Small release: KB, ready on a fast / very slow line | 53 and 48, 2 / 6.8 s | 53 and 48, 2 / 6.8 s |
+| Major release: KB, ready on a fast / very slow line | 372 and 367, 2 / 14.4 s | 373 and 368, 2 / 14.3 s |
+| Major release, very slow line broken halfway | 385 KB, 36.1 s | 386 KB, 36.1 s |
+
+The processor figures swing by about 100 ms between runs of one version (v262 alone gave 538 to 642 ms at 4×), so no
+difference is claimed. Without the preload the first Timeline visit took 3.2 s and 8.7 s; it was fixed before release.
+
 | Old devices and weak lines, final v261, the middle one of three runs each (2026-12-31) | v260 | v261 |
 |---|---|---|
 | First visit until the Timeline is drawn, slow / very slow line | 2.7 s / 7.7 s | 2.7 s / 7.7 s |

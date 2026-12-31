@@ -1,0 +1,57 @@
+# v263: Search, Timeline and usability
+
+Asked for by the owner on 2026-12-31. Branch `claude/nifty-shannon-b6sl4j`, from v262 as published (`e6aa4be`).
+**Not merged and not published.** It waits for the owner's testing and approval.
+
+## What changed
+1. **Lighter start.** The history events (`data/history.js`, 40 KB) load after the first page. Nothing was removed; the
+   Timeline, lessons, Bible reader and search ask for them when they need them, and they also arrive quietly.
+2. **Search results.** Every kind of result says its true total and how many are shown ("Showing 30 of 39 results").
+   Show more adds the next page, Show fewer returns to the first, and Back keeps the list as it was. Lists start at 30;
+   Bible verses still start at 150, as before.
+3. **Timeline.**
+   - A shortened event name now takes the free room up to the next label on its line. No new lines are made.
+   - A name that is still shortened shows in full on hover, and on a tap as before.
+   - The legend explains the `+3` groups and the `+4 ›` / `‹ 2 ›` arrows. The group popup works as before.
+   - A new reader who follows a link to the Timeline sees "New here? Start at Home". It goes away for good when
+     dismissed, or after Home has been opened.
+4. **Tagalog and Cebuano on the Timeline.** Event names, part and box titles, Bible book names (Tagalog showed the
+   English ones), controls, legend, popup headings and messages. The words are in `js/timeline-words.tl.js` and
+   `.ceb.js`, loaded only with the Timeline in that language. Approved wording already in the app is reused.
+   **The new wording is not yet checked by a native reader:** [TRANSLATIONS-FOR-REVIEW.md](TRANSLATIONS-FOR-REVIEW.md).
+   Longer texts (event descriptions, essays, story popups) stay in English and say so.
+5. **Home.** When "Continue where you stopped" is shown, it takes one line and the other two buttons share the next
+   evenly. Phones already stacked the three and are unchanged. The banner is unchanged.
+
+Not changed: biblical chronology, AD 33 (default) and AD 30, Daniel's Seventy Weeks, Scripture, doctrine, the Daily
+Bible Reading and saved progress, the phone language list, artwork.
+
+## A fault found and fixed on the way
+`tools/public_release.py` did not accept a `js` file with a language in its name, so the public package would have been
+built without the two new word files. `tests/test_fot_public_release.py` fails without the fix.
+
+## Tests
+- New: `tests/search-results-browser.mjs`, `tests/timeline-usability-browser.mjs`.
+- `tests/approved-v263.json` records each changed piece of a locked file beside the v262 piece it replaced.
+- Changed for the new loading order: `tests/app.test.mjs` calls `historyWords()` as the app does, and
+  `tests/translations.test.mjs` lists the Timeline words.
+
+Figures: SPEED.md.
+
+### Found and fixed during checking
+The first Timeline visit had become 0.5 to 1 s slower on a slow line: its files waited for the history data. They are now
+requested together (test: `tests/timeline-usability-browser.mjs`).
+
+### Intermittent test faults seen, all also found in v262
+- `timeline-end-walk-browser`: it pressed Next before the book popups had arrived; the app says "Loading…" and then moves
+  on. Proven the same in v262 by delaying that one file. The test now waits for it.
+- `timeline-books-browser`: with four copies running at once it sometimes stops without an answer: once in eight runs on
+  v262 and once in eight on v263. It also failed once in the v263 Full Regression (a popup did not open in 30 s) and
+  passed when run alone. **Cause not found.**
+- `ministry-stress` with `SEED=883108`: a picture did not appear within 60 s, on v263 and on v262. It passes with other
+  seeds and passed when extra logging slowed it. **Cause not found.** v263 does not change the ministry.
+
+## Not checked
+- No native-language review yet.
+- No test on a real phone or an old computer: the low-end figures come from a slowed browser.
+- The live site: nothing was published.

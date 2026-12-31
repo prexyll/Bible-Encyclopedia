@@ -73,12 +73,24 @@
    "const prophecyRefs = PROPHECIES.map(p => ({ p, refs: p.steps.flatMap((s, i) => refList(s.r).map(r => ({ r, i }))) }));\nconst propheciesAt = (b, c, v) => prophecyRefs.filter(x => x.refs.some(y => y.r.v && covers(y.r, b, c, v))).map(x => x.p);\n"
   ],
   [
+   "const loadLater = groups => warm(groups) || Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));\n",
+   "const loadLater = groups => Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));\n"
+  ],
+  [
+   "// The parts that wait for data/history.js are downloaded beside it, not after it. They still run in order.\nconst warm = groups => { if (!laterWait['data/history.js']) for (const g of groups) if (FIRST[g]?.includes('history')) for (const f of [...LATER.history, ...LATER[g], words2(g)]) if (f && !laterWait[f]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: laterSrc(f) })); };\n",
+   ""
+  ],
+  [
    "const TRANSLATED = { timelinePeople: 'data/timeline-people', timelineBooks: 'data/timeline-books', discipleship: 'data/topic-lessons', timeline: 'js/timeline-words' };\n",
    "const TRANSLATED = { timelinePeople: 'data/timeline-people', timelineBooks: 'data/timeline-books', discipleship: 'data/topic-lessons' };\n"
   ],
   [
-   "  return laterWait[f] ||= fetchScript(tag.getAttribute('src')).then(() => { if (f === 'data/history.js') historyWords(); }).catch(e => { delete laterWait[f]; throw e; });\n",
-   "  return laterWait[f] ||= fetchScript(tag.getAttribute('src')).catch(e => { delete laterWait[f]; throw e; });\n"
+   "  return laterWait[f] ||= fetchScript(laterSrc(f)).then(() => { if (f === 'data/history.js') historyWords(); }).catch(e => { delete laterWait[f]; throw e; });\n",
+   "  const tag = [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?'));\n  return laterWait[f] ||= fetchScript(tag.getAttribute('src')).catch(e => { delete laterWait[f]; throw e; });\n"
+  ],
+  [
+   "const laterSrc = f => [...$('#later').content.querySelectorAll('script')].find(x => x.getAttribute('src').startsWith(f + '?')).getAttribute('src');\n",
+   ""
   ],
   [
    "const FIRST = { timeline: ['history'], lessons: ['history'], reader: ['history'], showLibrary: ['history'], reading: ['planData', 'planDates', 'planProgress'], studyPages: ['lessons'], gospel: ['slideshow'], curriculum: ['lessons'], theology: ['lessons'], discipleship: ['lessons'], timelineBooks: ['lessons'], visuals: ['lessons'], encyclopedia: ['lessons', 'maps'], printStudio: ['printBase', 'printTracts'], printPages: ['printBase'], printHandouts: ['printPages', 'printDocs'], printBooklets: ['printPages', 'printDocs'], printCards: ['printPages', 'printDocs', 'bibleSearch'], present: ['history', 'lessonText', 'bibleSearch'], phoneShow: ['present'], control: ['phoneShow', 'showLibrary'], printCharts: ['printPages'], printCustom: ['printPages', 'printDocs'], atlas: ['maps'] };\n",

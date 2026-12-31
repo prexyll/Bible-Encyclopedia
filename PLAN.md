@@ -1,3 +1,12 @@
+# v263 Search, Timeline and usability - for the owner's review, not merged, not published (2026-12-31)
+
+Branch `claude/nifty-shannon-b6sl4j`, from v262. What changed, what is not checked and the figures: docs/v263/README.md and SPEED.md.
+- Front page start download 337 → 297 KB: history events load after the first page.
+- Search: true totals, Show more and Show fewer.
+- Timeline: fuller labels, legend for +N, new-reader hint, Tagalog and Cebuano wording
+  (native review needed: docs/v263/TRANSLATIONS-FOR-REVIEW.md).
+- Home: the three hero buttons line up.
+
 # v262 Front page order and language list on phones - approved and published (owner, 2026-12-31, `81737383`)
 
 Branch `review/v262-home-order`, from v261. A small correction (owner, 2026-12-31): on phones the Daily Bible Reading stood above the banner. The order is now the same on every
