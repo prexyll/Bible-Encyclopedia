@@ -19,7 +19,7 @@ async function open(viewport = { width: 1366, height: 900 }) {
   return { context, page };
 }
 const ready = page => page.waitForFunction(() => /yes|error/.test(document.querySelector('.ps-editor')?.dataset.ready || ''), null, { timeout: 40000 });
-const go = async (page, hash) => { await page.evaluate(h => { document.querySelector('.ps-editor')?.removeAttribute('data-ready'); location.hash = h; }, hash); await page.waitForFunction(h => document.body && location.hash === h && document.querySelector('.ps-editor'), hash); await ready(page); };
+const go = async (page, hash) => { await page.evaluate(h => { document.querySelector('.ps-editor')?.removeAttribute('data-ready'); location.hash = h; }, hash); await page.waitForFunction(h => location.hash === h && !!document.querySelector('.ps-editor'), hash); await ready(page); };
 const act = async (page, step) => { await page.evaluate(() => { document.querySelector('.ps-editor').dataset.ready = ''; }); await step(); await ready(page); };
 // Is anything outside its box? parts are looked at inside each box.
 const HELP = () => {
@@ -208,7 +208,7 @@ async function paper() {
   // Opened and left again and again: no printing layer, bench or listener stays behind.
   const cdp = await context.newCDPSession(page), heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); const { metrics } = await cdp.send('Performance.getMetrics'); const at = n => metrics.find(m => m.name === n).value; return { mb: at('JSHeapUsedSize') / 1e6, nodes: at('Nodes'), listeners: at('JSEventListeners') }; };
   await cdp.send('Performance.enable');
-  const round = async () => { for (const hash of ['#/print/handouts/lesson%3A12', '#/print/booklets/salvation', '#/print/cards', '#/print/charts/drawing:5', '#/print/custom']) await go(page, hash); await page.evaluate(() => { location.hash = '#/print'; }); await page.waitForSelector('.ps-section'); };
+  const round = async () => { for (const hash of ['#/print/handouts/lesson%3A12', '#/print/booklets/salvation', '#/print/cards', '#/print/charts/drawing:5', '#/print/custom']) await go(page, hash); await page.evaluate(() => { location.hash = '#/print'; }); await page.waitForFunction(() => !!document.querySelector('.ps-section')); };
   await page.evaluate(() => { location.hash = '#/print'; }); await page.waitForSelector('.ps-section');
   await round(); await round(); const a = await heap(); for (let i = 0; i < 6; i++) await round(); const b = await heap();
   assert.equal(await page.evaluate(() => document.querySelectorAll('#ps-bench, #ps-print, #ps-page').length), 0);
