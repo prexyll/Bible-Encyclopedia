@@ -57,6 +57,10 @@ requested together (test: `tests/timeline-usability-browser.mjs`).
 The second Full Regression ran on the Search and Timeline work, before the twelve tribes map was added
 (docs/twelve-tribes/).
 
+### Final runs, with the twelve tribes map (commit da6b392d, 2026-12-31)
+Full Regression 92 of 92, low-end 2 of 2, stress 2 of 2. The intermittent faults above did not appear in these runs;
+their causes marked "not found" are still open.
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.
