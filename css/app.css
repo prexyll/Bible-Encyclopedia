@@ -120,7 +120,8 @@ body[data-view=time] #view{display:flex;flex-direction:column;overflow:hidden}
   .page.full .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.page.full .chip{flex:none;margin:0}
   #toast{bottom:20px}.gallery{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 }
-@media print{#top,#nav,#panel,.controls{display:none}body,#view{height:auto;overflow:visible;background:#fff;color:#000}}
+.ph-start{margin:0 8px 8px 0}
+@media print{#top,#nav,#panel,.controls,.ph-start{display:none}body,#view{height:auto;overflow:visible;background:#fff;color:#000}}
 
 /* Bible map */
 :root[data-theme=olive]{--map-land:#e8dfb8;--map-sea:#8fb9bd}:root[data-theme=navy]{--map-land:#eadfbc;--map-sea:#8db2d3}:root[data-theme=burgundy]{--map-land:#eeddc2;--map-sea:#93b3c4}:root[data-theme=white]{--map-land:#f1ead4;--map-sea:#b3d3e4}

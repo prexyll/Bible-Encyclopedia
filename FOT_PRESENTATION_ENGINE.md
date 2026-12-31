@@ -23,9 +23,9 @@ This is a refactor of the existing text-and-Scripture preview, not a general sli
 A phone has no second window. It shows the slides itself, and its own screen mirroring puts them on the TV or projector. The app has no
 casting server and no pairing.
 
-- **Where:** the ⛶ button at the top of a Bible chapter, hymn, lesson, drawing, chart or map; and **Present on this device** in the
+- **Where:** the **⛶ Present full screen** button under the title of a Bible chapter, hymn, lesson, drawing, chart or map; and **Present on this device** in the
   Presentation Control Center, which goes on through the whole schedule. Computers keep Teaching Mode and the Live window there.
-- **Use:** swipe to move, tap to show or hide the buttons (exit, previous, next, smaller, larger, black). A clicker or keyboard works too.
+- **Use:** a Bible chapter begins at the verse you looked up. Swipe to move, tap to show or hide the buttons (exit, previous, next, smaller, larger, black). A clicker or keyboard works too.
   At the end of a chapter the next chapter follows.
 - **Screen:** full screen and sideways where the browser allows it. An iPhone does not allow it for a page: there the slide covers the whole
   page, and the app opened from the Home Screen has no browser bars. The screen stays on where the phone supports it.

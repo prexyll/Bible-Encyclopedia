@@ -103,7 +103,9 @@ function returnTo({ hash, top }, tries = 50, since = 0) {
   if (lastTouch > since || (location.hash || HOME) !== hash) return;
   const view = $('#view'), drawn = currentPage === hash; // a page that waits for its files is not there yet
   if (drawn) view.scrollTop = top;
-  if ((!drawn || Math.abs(view.scrollTop - top) > 2) && tries) setTimeout(returnTo, 100, { hash, top }, tries - 1, since);
+  // Letters in a stand-in font, and verses without their small marks yet, take another height: the place is set until they are there.
+  const moving = drawn && (document.documentElement.classList.contains('fot-font-pending') || !!$('#text[data-wait]'));
+  if (moving || (!drawn || Math.abs(view.scrollTop - top) > 2) && tries) setTimeout(returnTo, 100, { hash, top }, moving ? tries : tries - 1, since);
 }
 // For "Continue where you stopped"; blocked saving only loses the button.
 const saveStop = s => { try { localStorage.setItem('be-stop', JSON.stringify(s)); } catch {} };
@@ -227,15 +229,25 @@ function chrome() {
 // On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.
 const SHOWS = /^#\/(bible\/\d+\/\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\/(bible|wilderness))\/.|study\/((visuals|theo|story|comparative|lesson\/comparative)\/.|lesson\/(\d|jesus-\d|daniel-9|five-things|(bible-notes|discipleship)\/.)))/;
 const touchOnly = !teachingDesktopAvailable();
-function showButton() { if (touchOnly) $('#teach-enter').hidden = !SHOWS.test(location.hash); }
-if (touchOnly) $('#teach-enter').onclick = async () => {
-  const root = document.documentElement, at = location.hash;
-  // Asked at once: a browser allows it only directly after the tap, not after a download.
-  root.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
-  toast(t('loading'));
-  try { await loadLater(['phoneShow']); if (location.hash === at) { await PhoneShow.page(); return doneLoading(); } } catch (e) { toast(e.message); }
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-};
+// The approved header stays as it is: the button stands on the page, under its title, also after the page is drawn again.
+function showButton() {
+  const view = $('#view'), title = $('h1', view);
+  if (!touchOnly || !title || !SHOWS.test(location.hash) || $('.ph-start', view)) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ph-start'; b.textContent = '⛶ ' + ({ tl: 'Ipakita sa buong screen', ceb: 'Ipakita sa tibuok screen' }[LANG] || 'Present full screen');
+  title.after(b);
+}
+if (touchOnly) {
+  new MutationObserver(showButton).observe($('#view'), { childList: true });
+  $('#view').addEventListener('click', async e => {
+    if (!e.target.closest('.ph-start')) return;
+    const at = location.hash;
+    // Asked at once: a browser allows it only directly after the tap, not after a download.
+    document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    toast(t('loading'));
+    try { await loadLater(['phoneShow']); if (location.hash === at) { await PhoneShow.page(); return doneLoading(); } } catch (error) { toast(error.message); }
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  });
+}
 $('#langs').onclick = e => { const l = e.target.dataset.lang; if (!l) return; setLang(l); chrome(); route(); };
 $('#find').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (!q) return; const r = parseRef(q); $('#q').blur(); location.hash = r ? refUrl(r) : '#/search/' + encodeURIComponent(q); };
 $('#pclose').onclick = closePanel;

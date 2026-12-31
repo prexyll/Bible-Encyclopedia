@@ -142,7 +142,7 @@ const PhoneShow = (() => {
     [/^study\/lesson\/daniel-9-seventy-weeks$/, 'daniel'], [/^study\/lesson\/five-things-to-know-to-be-saved$/, 'gospel:five']];
   function idOf(path) { for (const [is, id] of PAGES) { const found = path.match(is); if (found) return found[1] ? id + found[1] : id; } return ''; }
 
-  // A whole chapter, from the verse that is on the screen. The next and earlier chapters follow by swiping on.
+  // A whole chapter, from the verse in the address or else the first one on the screen. The next and earlier chapters follow by swiping on.
   const chapter = (b, c) => ({ type: 'bible', ref: { b, c, c2: c }, edition: EDITIONS[store.get('be-ed', '')] ? store.get('be-ed') : ED() });
   async function put(request, title, at = () => 0) {
     const build = async () => (await FOTContent.build({ background: { id: 'classic' }, ...request }, LANG, { hymn: () => request.hymn })).slides;
@@ -156,7 +156,7 @@ const PhoneShow = (() => {
     FOTSlides.setShape(FOTSlides.shapeFor(Math.max(innerWidth, innerHeight), Math.min(innerWidth, innerHeight), FOTShow.live.zoom));
     if (bible) {
       let b = +bible[1], c = +bible[2];
-      const top = $('#view').getBoundingClientRect().top, row = $$('#text [id^=v]').find(x => /^v\d+$/.test(x.id) && x.getBoundingClientRect().bottom > top + 30), verse = row ? +row.id.slice(1) : 1;
+      const top = $('#view').getBoundingClientRect().top, row = $$('#text [id^=v]').find(x => /^v\d+$/.test(x.id) && x.getBoundingClientRect().bottom > top + 30), verse = +path.split('/')[3] || (row ? +row.id.slice(1) : 1);
       const has = s => Number(s.numbers?.at(-1)) >= verse;
       await put(chapter(b, c), `${bookName(b)} ${c}`, d => Math.max(0, d.findIndex(has)));
       return open({ beyond: async by => {

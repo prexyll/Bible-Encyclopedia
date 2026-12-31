@@ -45,8 +45,10 @@ function viewBible(el, [b, c, v]) {
     if (laterReady(MARKS)) marks(); // here already: nothing is added later
     // One file after the other, so that another book chosen now does not wait behind them.
     if (!laterReady(MARKS) || !tskCache[b]) (async () => {
+      const text = $('#text'); text.dataset.wait = ''; // a place kept for this page is set again when they are in (returnTo in js/main.js)
       if (!laterReady(MARKS)) await loadLater(MARKS).then(marks, () => {});
       if (live && !tskCache[b]) await loadTsk(b).then(marks, () => {});
+      delete text.dataset.wait;
     })();
     if (v) $(`#v${v}`)?.scrollIntoView({ block: 'center' });
   }, () => {

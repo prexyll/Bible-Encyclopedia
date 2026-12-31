@@ -19,7 +19,7 @@ async function open(hash, { viewport = wide, fallback = false } = {}) {
   }, fallback);
   const page = await context.newPage(); await page.goto(fileURL(root) + hash); await page.waitForSelector('#view h1, #view .page, .fot-cc'); return { context, page };
 }
-const start = async page => { await page.waitForSelector('#teach-enter:not([hidden])'); await page.tap('#teach-enter'); await page.waitForSelector('.ph-show .fot-main > *', { state: 'attached', timeout: 30000 }); };
+const start = async page => { await page.waitForSelector('#view .ph-start'); await page.locator('#view .ph-start').tap(); await page.waitForSelector('.ph-show .fot-main > *', { state: 'attached', timeout: 30000 }); };
 const count = page => page.locator('.ph-tools output').textContent();
 const swipe = (page, by) => page.evaluate(async by => {
   const g = document.querySelector('.ph-glass'), x = innerWidth / 2 - by / 2, y = innerHeight / 2, fire = (name, at) => g.dispatchEvent(new PointerEvent(name, { pointerId: 7, isPrimary: true, clientX: at, clientY: y, bubbles: true }));
@@ -35,11 +35,11 @@ const fits = page => page.evaluate(() => {
 });
 
 async function bible() {
-  const { page, context } = await open('#/bible/43/3');
-  await page.evaluate(() => { document.getElementById('v16').scrollIntoView(); }); await page.waitForTimeout(1500); await page.evaluate(() => { document.getElementById('v16').scrollIntoView(); });
+  const { page, context } = await open('#/bible/43/3/16');
+  await page.evaluate(() => { document.getElementById('v16').scrollIntoView(); }); await page.waitForTimeout(1500); await page.evaluate(() => { document.getElementById('view').scrollTop = 0; });
   const place = () => page.evaluate(() => Math.round(document.getElementById('v16').getBoundingClientRect().top - document.getElementById('view').getBoundingClientRect().top)), top = await place();
   await start(page);
-  assert.match(await page.locator('.ph-show .fot-body').textContent(), /For God so loved the world/, 'begins at the verse on the screen');
+  assert.match(await page.locator('.ph-show .fot-body').textContent(), /For God so loved the world/, 'begins at the verse that was asked for');
   const s = await page.evaluate(() => { const at = document.elementFromPoint(60, 20), d = document.querySelector('.ph-show').getBoundingClientRect(); return { covered: !!at.closest('.ph-show'), w: d.width, h: d.height, full: !!document.fullscreenElement, locks: window.locks, waits: presenting() }; });
   assert.ok(s.covered && s.w === wide.width && s.h === wide.height, 'menus and bars are covered'); assert.ok(s.full); assert.equal(s.locks, 1, 'the screen stays on'); assert.ok(s.waits, 'an update waits');
   assert.deepEqual(await fits(page), []); await page.screenshot({ path: path.join(output, 'phone-show-bible.png') });
@@ -58,9 +58,10 @@ async function bible() {
   await page.touchscreen.tap(420, 120); for (let i = 0; i < 3; i++) await page.tap('[data-ph=large]'); await page.waitForTimeout(500); assert.deepEqual(await fits(page), []);
   if (!await shown(page)) await page.touchscreen.tap(420, 100);
   await page.tap('[data-ph=exit]'); await page.waitForFunction(() => !document.querySelector('.ph-show') && !document.fullscreenElement);
-  assert.deepEqual(await page.evaluate(() => [window.locks, location.hash, presenting(), PhoneShow.active]), [0, '#/bible/43/3', false, false]);
+  assert.deepEqual(await page.evaluate(() => [window.locks, location.hash, presenting(), PhoneShow.active]), [0, '#/bible/43/3/16', false, false]);
   assert.ok(Math.abs(await place() - top) <= 2, 'the same place on the page');
   await page.locator('#nav a[data-to=study]').click(); await page.waitForFunction(() => document.body.dataset.view === 'study', null, { timeout: 15000 });
+  assert.ok(await page.locator('#teach-enter').isHidden(), 'the approved phone header is not changed');
   ok('Bible: slide alone, swipes, taps, next chapter, keep-awake, and back to the same place');
   await context.close();
 }
@@ -73,13 +74,13 @@ async function pages() {
     if (/49|bible\/3/.test(hash)) await page.screenshot({ path: path.join(output, `phone-show-${/49/.test(hash) ? 'drawing' : 'map'}.png`) });
     await page.evaluate(() => document.querySelector('.ph-show').dispatchEvent(new Event('cancel', { cancelable: true }))); await page.waitForFunction(() => !document.querySelector('.ph-show') && !document.fullscreenElement);
   }
-  for (const hash of ['#/home', '#/study', '#/bible', '#/control']) { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForFunction(h => currentPage === h, hash); assert.ok(await page.locator('#teach-enter').isHidden(), hash); }
+  for (const hash of ['#/home', '#/study', '#/bible', '#/control']) { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForFunction(h => currentPage === h, hash); assert.equal(await page.locator('.ph-start').count(), 0, hash); }
   ok('drawings, lessons, prophecy, charts and maps fit the screen; no button where there is nothing to present');
   await context.close();
 }
 async function fallback() {
   const { page, context } = await open('#/hymnal', { viewport: tall, fallback: true });
-  await page.waitForSelector('#teach-enter:not([hidden])'); await page.tap('#teach-enter'); await page.waitForFunction(() => /Open a hymn/.test(document.getElementById('toast').textContent));
+  await page.waitForSelector('#view .ph-start'); await page.locator('#view .ph-start').tap(); await page.waitForFunction(() => /Open a hymn/.test(document.getElementById('toast').textContent));
   await page.getByText('Amazing Grace').first().click(); await start(page);
   await swipe(page, -200); assert.match(await page.locator('.ph-show .fot-main').textContent(), /Amazing grace/i); assert.deepEqual(await fits(page), []);
   assert.match(await page.locator('.ph-hint').textContent(), /sideways/); assert.equal(await page.evaluate(() => document.elementFromPoint(20, 830).closest('.ph-show') !== null), true, 'covers the page');
@@ -109,7 +110,7 @@ async function service() {
 }
 async function computer() {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 } }), page = await context.newPage(); await page.goto(fileURL(root) + '#/control'); await page.waitForSelector('.fot-cc');
-  assert.equal(await page.locator('.fot-here').count(), 0); assert.ok(await page.locator('#teach-enter').isVisible()); await page.click('#teach-enter'); await page.waitForFunction(() => Teaching.active);
+  assert.equal(await page.locator('.fot-here, .ph-start').count(), 0); assert.ok(await page.locator('#teach-enter').isVisible()); await page.click('#teach-enter'); await page.waitForFunction(() => Teaching.active);
   ok('a computer keeps Teaching Mode and the Live window as they were'); await context.close();
 }
 try { await Promise.all([bible(), pages(), fallback(), service(), computer()]); } finally { await browser.close(); }

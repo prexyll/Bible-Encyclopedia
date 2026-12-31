@@ -1,6 +1,10 @@
 {
 "css/app.css": [
 [
+".ph-start{margin:0 8px 8px 0}\n@media print{#top,#nav,#panel,.controls,.ph-start{display:none}body,#view{height:auto;overflow:visible;background:#fff;color:#000}}\n",
+"@media print{#top,#nav,#panel,.controls{display:none}body,#view{height:auto;overflow:visible;background:#fff;color:#000}}\n"
+],
+[
 ".course-kind{margin:.1em 0;font-size:.82em;font-weight:600;color:var(--gold)}.course-refs{margin-top:.2em;font-size:.93em}\n",
 ".course-kind{margin:.1em 0;font-size:.82em;font-weight:600;color:var(--gold)}.course-refs{margin-top:.2em;font-size:.93em}\n/* Over the old page while a new version is fetched at opening (js/main.js). */\n#updating{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:var(--bg);color:var(--ink);font-size:1.4rem;line-height:1.5;text-align:center}\n#updating::before{content:\"\";width:48px;height:48px;border:5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:fot-spin 1s linear infinite}\n@keyframes fot-spin{to{transform:rotate(1turn)}}\n@media (prefers-reduced-motion:reduce){#updating::before{animation:none}}\n\n"
 ]
@@ -75,7 +79,7 @@
 "      return `<button class=\"vrow${i + 1 === v ? ' target' : ''}\" data-ref=\"${k}.${c}.${i + 1}\" id=\"v${i + 1}\">${bs.map((bk, j) => `<span lang=\"${['en', 'fil', 'ceb'][Object.keys(EDITIONS).indexOf(eds[j])]}\"><sup>${i + 1}</sup> ${esc(bk[c - 1][i] || '')}${j ? '' : `${x ? `<small class=\"xn\" title=\"${x} cross references\">${x}</small>` : ''}${p ? '<small class=\"pn\" title=\"Has a prophecy drawing\">◆</small>' : ''}`}</span>`).join('')}</button>`;\n"
 ],
 [
-"    if (laterReady(MARKS)) marks(); // here already: nothing is added later\n    // One file after the other, so that another book chosen now does not wait behind them.\n    if (!laterReady(MARKS) || !tskCache[b]) (async () => {\n      if (!laterReady(MARKS)) await loadLater(MARKS).then(marks, () => {});\n      if (live && !tskCache[b]) await loadTsk(b).then(marks, () => {});\n    })();\n",
+"    if (laterReady(MARKS)) marks(); // here already: nothing is added later\n    // One file after the other, so that another book chosen now does not wait behind them.\n    if (!laterReady(MARKS) || !tskCache[b]) (async () => {\n      const text = $('#text'); text.dataset.wait = ''; // a place kept for this page is set again when they are in (returnTo in js/main.js)\n      if (!laterReady(MARKS)) await loadLater(MARKS).then(marks, () => {});\n      if (live && !tskCache[b]) await loadTsk(b).then(marks, () => {});\n      delete text.dataset.wait;\n    })();\n",
 ""
 ],
 [
@@ -205,6 +209,10 @@
 "const presenting = () => Teaching.active || document.body.classList.contains('presenting') || $('#present-return')?.hidden === false || (typeof FOTShow !== 'undefined' && FOTShow.connected()) || playing() || printing || !!$('[data-round]');\n"
 ],
 [
+"  // Letters in a stand-in font, and verses without their small marks yet, take another height: the place is set until they are there.\n  const moving = drawn && (document.documentElement.classList.contains('fot-font-pending') || !!$('#text[data-wait]'));\n  if (moving || (!drawn || Math.abs(view.scrollTop - top) > 2) && tries) setTimeout(returnTo, 100, { hash, top }, moving ? tries : tries - 1, since);\n",
+"  if ((!drawn || Math.abs(view.scrollTop - top) > 2) && tries) setTimeout(returnTo, 100, { hash, top }, tries - 1, since);\n"
+],
+[
 "document.addEventListener('visibilitychange', () => { if (document.hidden) notePlace(); });\n",
 "document.addEventListener('visibilitychange', () => { if (document.hidden) notePlace(); });\n// Opening the app when a newer version is published: it is fetched before the app is used, with a short message over the\n// old page. Offline, too slow (20 seconds) or failed: the saved version opens and works, and the update is tried again.\nlet opening = false;\nfunction openingScreen(on) {\n  opening = on;\n  if (!on) return $('#updating')?.remove();\n  if ($('#updating')) return;\n  const screen = document.createElement('div');\n  screen.id = 'updating'; screen.setAttribute('role', 'status'); screen.textContent = 'Updating Foundation of Truth. Please wait…';\n  document.body.append(screen);\n}\nasync function openUpdated(reg, checked) {\n  if (!reg.waiting) await Promise.race([checked, new Promise(ok => setTimeout(ok, 8000))]);\n  const locks = navigator.locks ? (await navigator.locks.query()).held : [];\n  // Read the new version only after those waits: its install can fail during them, and the message that would take\n  // the screen down has then already passed. Not over a page in use, and not while another window teaches or presents.\n  const coming = [reg.installing, reg.waiting].some(worker => worker && worker.state !== 'redundant');\n  if (!coming || lastTouch || switchedTooOften() || presenting() || locks.some(l => l.name === 'fot-busy')) return;\n  openingScreen(true);\n  setTimeout(openingScreen, 20000, false);\n  loadLater(['offline']).catch(() => openingScreen(false)); // it prepares the new version and switches to it\n}\n"
 ],
@@ -245,7 +253,7 @@
 ""
 ],
 [
-"// On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.\nconst SHOWS = /^#\\/(bible\\/\\d+\\/\\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\\/(bible|wilderness))\\/.|study\\/((visuals|theo|story|comparative|lesson\\/comparative)\\/.|lesson\\/(\\d|jesus-\\d|daniel-9|five-things|(bible-notes|discipleship)\\/.)))/;\nconst touchOnly = !teachingDesktopAvailable();\nfunction showButton() { if (touchOnly) $('#teach-enter').hidden = !SHOWS.test(location.hash); }\nif (touchOnly) $('#teach-enter').onclick = async () => {\n  const root = document.documentElement, at = location.hash;\n  // Asked at once: a browser allows it only directly after the tap, not after a download.\n  root.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});\n  toast(t('loading'));\n  try { await loadLater(['phoneShow']); if (location.hash === at) { await PhoneShow.page(); return doneLoading(); } } catch (e) { toast(e.message); }\n  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});\n};\n",
+"}\n// On a phone or tablet the full-screen button presents the page as slides (js/phone-show.js). Computers have Teaching Mode there.\nconst SHOWS = /^#\\/(bible\\/\\d+\\/\\d|(hymnal|end|trail|lines|dispensations)$|(dispensations|prophecy|survey|map\\/(bible|wilderness))\\/.|study\\/((visuals|theo|story|comparative|lesson\\/comparative)\\/.|lesson\\/(\\d|jesus-\\d|daniel-9|five-things|(bible-notes|discipleship)\\/.)))/;\nconst touchOnly = !teachingDesktopAvailable();\n// The approved header stays as it is: the button stands on the page, under its title, also after the page is drawn again.\nfunction showButton() {\n  const view = $('#view'), title = $('h1', view);\n  if (!touchOnly || !title || !SHOWS.test(location.hash) || $('.ph-start', view)) return;\n  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ph-start'; b.textContent = '⛶ ' + ({ tl: 'Ipakita sa buong screen', ceb: 'Ipakita sa tibuok screen' }[LANG] || 'Present full screen');\n  title.after(b);\n}\nif (touchOnly) {\n  new MutationObserver(showButton).observe($('#view'), { childList: true });\n  $('#view').addEventListener('click', async e => {\n    if (!e.target.closest('.ph-start')) return;\n    const at = location.hash;\n    // Asked at once: a browser allows it only directly after the tap, not after a download.\n    document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});\n    toast(t('loading'));\n    try { await loadLater(['phoneShow']); if (location.hash === at) { await PhoneShow.page(); return doneLoading(); } } catch (error) { toast(error.message); }\n    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});\n  });\n",
 ""
 ],
 [
@@ -411,10 +419,6 @@
 [
 "    if (pending) { if (pending.timeline && typeof TL !== 'undefined') Object.assign(TL,pending.timeline); if (pending.map && typeof MAP_CAM !== 'undefined') Object.assign(MAP_CAM,pending.map); scale = pending.scale; }\n",
 "    if (pending) { Object.assign(TL,pending.timeline); Object.assign(MAP_CAM,pending.map); scale = pending.scale; }\n"
-],
-[
-"    const button = document.getElementById('teach-enter'); if (!button||!teachingDesktopAvailable()) return;button.hidden=false; // js/main.js uses it on phones\n",
-"    const button = document.getElementById('teach-enter'); if (!button) return;button.hidden=!teachingDesktopAvailable();if(button.hidden)return;\n"
 ]
 ],
 "js/timeline.js": [
