@@ -43,6 +43,23 @@ Small covers (112 px wide, the whole 4 to 3 drawing and the title on A5-shaped p
 The booklets, the drawings and the printed sizes are unchanged; the full-size cover is in the preview. The one-line descriptions (`ABOUT` in `js/print-booklets.js`) are new, only name what the lessons
 are about, and are for the owner to read.
 
+## Bible Drawings 33 and 61
+- **33, The Whole Armour of God:** each of the six lines ends in a rimmed dot on its own piece and crosses nothing (before, line 1 crossed the hand, line 2 ended on the shoulder guard, line 3 touched a box).
+  The sword is broader, with the same width down to the handle (owner).
+- **The cause of the "disconnected" line:** on a phone, in full screen, the steel had no colour: sword, helmet and breastplate were gone. Twelve drawings (`js/drawing-art.js`) used the same internal names in every
+  copy, and the first copy on that page is hidden. Every copy now has its own names.
+- **61, The Most Holy Place** (Exodus 25:10-22; 37:1-9): two feathered cherubims, one on each end and of one piece with the mercy seat, wings on high over it and not touching, faces one to another and down
+  toward the mercy seat. The mercy seat is exactly as long as the ark. All three measures are written: 2½, 1½ and 1½ cubits. The look of the cherubims stays marked as the artist's picture.
+
+## The heavenly beings: drawings 58, 60, 61, 62 and 78
+- **One feathered wing** (`wingDefs`, `foldedWing` in `js/drawing-art.js`) is used by all of them, so each figure has one wing colour and every wing can be counted. A picture holds each wing shape once.
+- **78:** seraphim with six wings (two rise from behind the shoulders and fold down before the face, two fly, two fold in over the feet); Ezekiel's cherubim with four wings (two up, two down over the body),
+  four faces, hands under the wings, calf-like feet, a wheel in a wheel with eyes; the four beasts of Revelation 4 with six wings and eyes each. On a phone the three pictures stand one under another.
+- **60 and 61, the veil:** blue, purple, scarlet and fine linen; the cherubims are woven into the cloth, under its weave and folds and behind the pillars. They have four wings after Ezekiel 1:11.
+  The page and the drawings say that this is the artist's: Exodus gives no number. The words are in `FOTDrawingArt.artist`; the database text did not change.
+- **58 and 62:** the small arks show the same cherubims as 61. Drawing 58 now also has the "Artist's picture" mark.
+- Drawing 10 (Eden) keeps its own cherubims: Genesis 3:24 does not describe them.
+
 ## Tests
 `tests/reading-progress.test.mjs` (counting, missed days, leap day, New Year, starting dates, restart, backup), `tests/reading-progress-browser.mjs` (as a reader uses it; 3
 languages, 5 themes with readable colours, phone and computer), `tests/update-browser.mjs` (progress is kept by an update).

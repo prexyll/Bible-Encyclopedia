@@ -1,64 +1,48 @@
-// Original line art of the heavenly beings (drawing 78), used by js/drawing-pics.js. Drawing area y 70–482.
-// Shapes are teaching pictures, not reconstructions. Where Scripture gives no shape, a plain shape is used.
+// The heavenly beings of drawing 78, used by js/drawing-pics.js: only what each passage states (owner, 2026-12-31).
+// Isaiah 6:1-3, Ezekiel 1:4-21 with 10:9-22, and Revelation 4:6-8 are three descriptions, so three different pictures. Every wing is one
+// <use class="wing"> of the shared wing (js/drawing-art.js), so it can be counted. Colours, sizes and proportions are the artist's.
 const FOTVisualArt = (() => {
-  const G = 'var(--gold)', I = 'var(--ink)', P = 'var(--p2)', M = 'var(--mut)';
-  const WOOD = '#8a5a34', BRONZE = '#b5793a', GOLD = '#d9b24c', CLOTH = '#4d87a0', LINEN = '#f1e8d0', WATER = '#4d87a0';
-  const shape = (d, fill, stroke = I, sw = 1.5) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const box = (x, y, w, h, fill, stroke = I) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
-  const at = (x, y, inner, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+  // Each picture is 288 wide and 246 high.
+  function heavenly(id) {
+    const { C, K, P, R, O, G, T, rep, r, wing, wingDefs, foldedWing } = FOTDrawingArt.kit, use = (k, x = 0, y = 0, s = 1, f = 0) => G(x, y, s, `<use href="#${id}${k}"/>`, f);
+    const ln = (d, w = 1, c = C.line, x = '') => P(d, 'none', c, w, x), word = (x, y, s) => T(x, y, s, 14, { b: 1 });
+    const pair = (x, y, dx, deg, s, c) => wing(id, x - dx, y, deg, s, c, 1) + wing(id, x + dx, y, deg, s, c);
+    const eyes = (list, s = 1) => list.map(([x, y]) => use('eye', x, y, s)).join('');
+    // Pointed locks round a head: the mane, or the feathers of a neck.
+    const locks = (n, a, b, q, from = 0) => { const at = (i, k) => { const t = from + i / n * 6.283; return `${r(k * Math.sin(t))},${r(-k * q * Math.cos(t))}`; }; return `M${at(0, a)}` + rep(n, i => `Q${at(i + .35, b * .96)} ${at(i + .62, b)}Q${at(i + .72, a * 1.02)} ${at(i + 1, a)}`) + 'Z'; };
+    // Heads, about 44 high, the middle at 0,0.
+    const head = {
+      eye: O(0, 0, 4.4, 2.7, C.light, C.line, .9) + `<circle r="1.7" fill="${C.line}"/>`,
+      man: P('M-6,12V24H6V12Z', C.skin2, C.line, .8) + P('M-13,16C-18,2 -16,-20 0,-21C16,-20 18,2 13,16C9,20 9,8 9,2H-9C-9,8 -9,20 -13,16Z', C.hair, C.line, .9) + P('M-10,-4C-10,-14 -5,-16 0,-16C5,-16 10,-14 10,-4C10,6 6,17 0,17C-6,17 -10,6 -10,-4Z', C.skin, C.line, .9) + P('M-11,-2C-11,-14 -6,-18 0,-18C6,-18 11,-14 11,-2C9,-9 5,-13 0,-13.5C-5,-13 -9,-9 -11,-2Z', C.hair, null) +
+        ln('M-7.4,-4.6q3,-2 5.4,-.4M7.4,-4.6q-3,-2 -5.4,-.4', 1.3, C.hair) + P('M-7,-1.4q2.6,-2.4 5,0q-2.4,1.6 -5,0ZM7,-1.4q-2.6,-2.4 -5,0q2.4,1.6 5,0Z', C.light, C.line, .6) + `<circle cx="-4.5" cy="-1.4" r="1.1" fill="${C.line}"/><circle cx="4.5" cy="-1.4" r="1.1" fill="${C.line}"/>` + ln('M-.8,-2C-1,2 -2,4 -2,5.4q2,1.4 4,0', .9, C.skin2) + ln('M-3.6,9.6q1.8,-1 3.6,-.2q1.8,-.8 3.6,.2M-2.4,11.8q2.4,.9 4.8,0', .9, C.skin2),
+      lion: P(locks(17, 17, 26, 1.06), C.wood2, C.line, .9) + P(locks(15, 13, 21, 1.06, .2), C.wood3, C.wood2, .8) + P('M-13,-11C-18,-20 -9,-22 -6,-15ZM13,-11C18,-20 9,-22 6,-15Z', C.sand2, C.line, .8) + P('M0,-16C8,-16 12,-10 11,-3C10,2 8,5 8,10C7,16 4,18 0,18C-4,18 -7,16 -8,10C-8,5 -10,2 -11,-3C-12,-10 -8,-16 0,-16Z', C.sand, C.line, .9) + P('M-2.6,-12C-1.6,-6 -3,2 -4,6H4C3,2 1.6,-6 2.6,-12Z', C.sand2, null, 0, 'opacity=".6"') +
+        P('M-9,-4.4L-3,-1.4q-3.6,1.8 -6,-3ZM9,-4.4L3,-1.4q3.6,1.8 6,-3Z', C.gold3, C.line, .7) + ln('M-10,-5.6Q-6,-7 -2.6,-3.4M10,-5.6Q6,-7 2.6,-3.4', 1.2) + P('M-4,5.4Q0,4 4,5.4L0,9.6Z', C.line, null) + ln('M0,9.6V12C-1,14.6 -5,14.6 -6.4,12M0,12C1,14.6 5,14.6 6.4,12', 1.1) + ln('M-7,9l-6,-1M-7,10.8l-6,1M7,9l6,-1M7,10.8l6,1', .5),
+      ox: P('M-9,-12C-20,-12 -26,-20 -22,-30C-19,-22 -14,-19 -6,-18ZM9,-12C20,-12 26,-20 22,-30C19,-22 14,-19 6,-18Z', C.linen, C.line, 1) + P('M-10,-10C-18,-12 -23,-8 -25,-3C-19,0 -13,-2 -9,-6ZM10,-10C18,-12 23,-8 25,-3C19,0 13,-2 9,-6Z', C.wood2, C.line, .9) + P('M0,-19C9,-19 12,-13 11,-6C10,2 7,6 8,13C8,19 4,21 0,21C-4,21 -8,19 -8,13C-7,6 -10,2 -11,-6C-12,-13 -9,-19 0,-19Z', C.wood, C.line, 1) + P('M-6,-17C-4,-22 4,-22 6,-17C5,-11 3,-9 0,-7C-3,-9 -5,-11 -6,-17Z', C.wood2, null) +
+        P('M-7.6,10C-5,7 5,7 7.6,10C9,17 5,20.4 0,20.4C-5,20.4 -9,17 -7.6,10Z', C.sand2, C.line, .7) + O(-3.6, 13, 1.5, 1.1, C.line, null) + O(3.6, 13, 1.5, 1.1, C.line, null) + ln('M-4,17q4,1.6 8,0', .8) + P('M-9,-4.6q2.6,-2.4 5,.6q-3,1.8 -5,-.6ZM9,-4.6q-2.6,-2.4 -5,.6q3,1.8 5,-.6Z', C.line, C.line, .5) + ln('M-9.4,-7.4q3,-1.6 6,1M9.4,-7.4q-3,-1.6 -6,1', 1),
+      eagle: P('M-15,22L-13,10C-17,-6 -10,-20 3,-20C12,-20 17,-14 17,-8C15,-2 12,4 12,10L15,20L10,17L8,24L3,18L-1,25L-5,18L-9,24Z', C.linen, C.line, 1) + ln('M-10,2l3,5M-4,6l3,5M3,8l2,5M-10,-6l3,5M-8,12l2,4M7,12l1,4M-4,-3l2,4', .8, C.linen2) + P('M13,-13C22,-15 29,-10 28,0C27,3 25,4 24.6,1C24,-3 20,-3.6 13,-3.4C11.6,-6 11.6,-10 13,-13Z', C.gold, C.line, 1) + ln('M13,-5.6C18,-6.4 21,-6 24,-4', .8) + `<circle cx="7.4" cy="-9.4" r="2.7" fill="${C.gold}" stroke="${C.line}" stroke-width=".8"/><circle cx="7.8" cy="-9.4" r="1.3" fill="${C.line}"/>` + ln('M2,-13.4Q8,-14.4 13,-10.6', 1.8),
+    };
+    // A wheel in the middle of a wheel, the rings full of eyes (Ezekiel 1:15-18). Drawn as one wheel standing across the other.
+    const ring = (a, b) => `<ellipse rx="${a}" ry="${b}" fill="none" stroke="${C.line}" stroke-width="10"/><ellipse rx="${a}" ry="${b}" fill="none" stroke="${C.water}" stroke-width="7.6"/><ellipse rx="${a}" ry="${b}" fill="none" stroke="${C.foam}" stroke-width="1" opacity=".6"/>`, round = (n, a, b, t = 0) => Array.from({ length: n }, (_, i) => [r(a * Math.cos(t + i / n * 6.283)), r(b * Math.sin(t + i / n * 6.283))]);
+    head.wheel = ln(rep(8, i => `M0,0L${r(38 * Math.cos(i * .785))},${r(38 * Math.sin(i * .785))}`), 3, C.water2) + ring(38, 38) + ring(15, 38) + `<circle r="6" fill="${C.water}" stroke="${C.line}"/>` + eyes(round(10, 38, 38, .31), .86) + eyes(round(6, 15, 38, .52), .8);
+    const glow = (x, y, a) => `<circle cx="${x}" cy="${y}" r="${a}" fill="url(#${id}glow)"/>`;
 
-  // ---------- heavenly beings: only what each passage states ----------
-  // A feathered wing from (x, y), pointing at the angle in degrees (0 is right, -90 is up).
-  const wing = (x, y, angle, len, fill = LINEN) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${len / 100})">${shape('M0,0C20,-22 70,-24 100,-6C90,-4 86,0 92,4C80,4 74,8 78,13C64,11 58,15 60,20C40,22 12,14 0,0Z', fill)}${shape('M6,1C34,-6 64,-8 88,-4M10,7C30,6 52,5 72,9', 'none', '#9c875a', 1.5)}</g>`;
-  const eyes = spots => spots.map(([x, y]) => `<g transform="translate(${x} ${y})"><ellipse rx="4.6" ry="2.8" fill="#fffdf4" stroke="#2a2f1d" stroke-width=".8"/><circle r="1.5" fill="#2a2f1d"/></g>`).join('');
-  const dot = (x, y, r = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2f1d"/>`;
-  const HEAD = {
-    man: `<circle r="14" fill="#c99a6f" stroke="#2a2f1d"/>${shape('M-14,-3C-14,-20 14,-20 14,-3C6,-12 -6,-12 -14,-3Z', WOOD, 'none')}${dot(-5, 0)}${dot(5, 0)}${shape('M-5,7Q0,10 5,7', 'none', '#2a2f1d')}`,
-    lion: `<circle r="17" fill="#8a5a34" stroke="#2a2f1d"/><circle r="11" fill="#dcb166"/>${dot(-4, -2)}${dot(4, -2)}${shape('M-3,3H3L0,6Z M0,6V9', '#2a2f1d', '#2a2f1d')}`,
-    ox: `${shape('M-11,-8C-22,-10 -22,-20 -18,-22C-16,-15 -10,-14 -6,-13Z M11,-8C22,-10 22,-20 18,-22C16,-15 10,-14 6,-13Z', LINEN)}${shape('M-12,-10Q0,-17 12,-10L9,10Q0,17 -9,10Z', '#a9713f')}<ellipse cy="8" rx="8" ry="6" fill="#dcb166" stroke="#2a2f1d"/>${dot(-6, -3)}${dot(6, -3)}${dot(-3, 8, 1.3)}${dot(3, 8, 1.3)}`,
-    eagle: `<circle r="13" fill="#f1e8d0" stroke="#2a2f1d"/>${shape('M2,0L19,3C18,10 13,12 12,8L2,7Z', GOLD)}${dot(2, -4, 2.2)}`
-  };
-  const face = (k, x, y, s = 1) => at(x, y, HEAD[k], s);
-  const glowDisc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff3c4" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#fff3c4" opacity=".35"/>`;
-
-  // Isaiah 6:2. Face and feet are covered, so neither is drawn.
-  const seraph = (x, y) => glowDisc(x, y, 96) + `<ellipse cx="${x}" cy="${y}" rx="19" ry="48" fill="#e88a35" stroke="#2a2f1d"/>` +
-    wing(x - 14, y - 8, 196, 108, GOLD) + wing(x + 14, y - 8, -16, 108, GOLD) +
-    wing(x - 16, y - 20, -54, 62) + wing(x + 16, y - 20, -126, 62) +
-    wing(x - 16, y + 24, 56, 66) + wing(x + 16, y + 24, 124, 66);
-
-  // A wheel within a wheel, its rings full of eyes (Ezekiel 1:16-18).
-  const wheel = (x, y) => [34, 24].map(r => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${BRONZE}" stroke-width="7"/>`).join('') +
-    shape(`M${x - 24},${y}H${x + 24}M${x},${y - 24}V${y + 24}`, 'none', BRONZE, 4) + eyes([0, 45, 90, 135, 180, 225, 270, 315].map(a => [Math.round(x + 34 * Math.cos(a * Math.PI / 180)), Math.round(y + 34 * Math.sin(a * Math.PI / 180))]));
-
-  // Ezekiel 1:5-11: one being with four faces and four wings; two stretched upward, two covering the body; feet like a calf's.
-  const cherub = (x, y) => glowDisc(x, y, 96) +
-    wing(x - 14, y - 14, -128, 92, GOLD) + wing(x + 14, y - 14, -52, 92, GOLD) +
-    shape(`M${x - 18},${y - 26}H${x + 18}L${x + 14},${y + 52}H${x - 14}Z`, '#c99a6f') +
-    shape(`M${x - 9},${y + 52}V${y + 80}M${x + 9},${y + 52}V${y + 80}`, 'none', '#c99a6f', 8) + shape(`M${x - 15},${y + 80}h12l-2,9h-8Z M${x + 3},${y + 80}h12l-2,9h-8Z`, BRONZE) +
-    wing(x - 16, y - 16, 68, 78) + wing(x + 16, y - 16, 112, 78) +
-    face('eagle', x, y - 70) + face('man', x, y - 40, 1.15) + face('lion', x - 33, y - 40) + face('ox', x + 33, y - 40);
-
-  // Revelation 4:6-8: each of the four has one likeness, six wings, and is full of eyes.
-  const creature = (kind, x, y) => [[-150, 46], [-30, 46], [180, 52], [0, 52], [140, 44], [40, 44]].map(([a, l]) => wing(x + (Math.cos(a * Math.PI / 180) < 0 ? -9 : 9), y + 2, a, l)).join('') +
-    `<ellipse cx="${x}" cy="${y + 8}" rx="13" ry="25" fill="#dcb166" stroke="#2a2f1d"/>` + face(kind, x, y - 25) +
-    eyes([[x - 4, y + 2], [x + 5, y + 14], [x - 5, y + 24], [x - 36, y + 3], [x + 36, y + 3], [x - 30, y - 19], [x + 30, y - 19], [x - 30, y + 28], [x + 30, y + 28]]);
-
-  const art = {
-    heavenly(v, h) {
-      const X = [24, 336, 648], W = 288;
-      const named = (x, y, label) => h.text(x, y, label, 13, { bold: true });
-      let out = X.map((x, i) => h.rect(x, 74, W, 408) + h.block(x, 316, W, 166, { title: v.items[i][0], body: v.items[i][1], ref: v.items[i][2], size: 18 })).join('');
-      // Seraphim
-      out += seraph(168, 188) + h.text(168, 298, '“Holy, holy, holy”', 19, { bold: true, italic: true, fill: 'var(--gold)' });
-      // Cherubim as Ezekiel saw them, with a wheel
-      out += cherub(452, 190) + wheel(580, 256) + named(452, 298, 'man (front), lion, ox, eagle') + named(580, 308, 'wheel');
-      // Four separate living creatures before the throne
-      out += glowDisc(792, 182, 44) + shape('M778,196V160q14,-16 28,0V196ZM770,196h44v10h-44Z', GOLD) +
-        [['lion', 718, 122, 'like a lion'], ['ox', 866, 122, 'like a calf'], ['man', 718, 244, 'face as a man'], ['eagle', 866, 244, 'flying eagle']].map(([k, x, y, label]) => creature(k, x, y) + named(x, y + 56, label)).join('') +
-        h.text(792, 219, 'throne', 12, { bold: true });
-      return out;
-    },
-  };
-  return Object.freeze(art);
+    // Isaiah 6:2: with twain he covered his face, and with twain he covered his feet, and with twain he did fly. Six wings of one being: the upper
+    // pair rises from behind the shoulders, bends over the head and comes down before the face; the lower pair folds in over the feet.
+    const folds = foldedWing(id + 'over', [[15, 6], [60, -8], [52, -88], [3, -78]], 10, [.22, .98], [128, 92], [46, 94]) + foldedWing(id + 'down', [[10, 34], [42, 28], [54, 60], [32, 86]], 9, [.14, 1], [106, 134], [38, 54]);
+    const both = k => [1, -1].map(f => `<use href="#${id}${k}" class="wing" style="color:${C.gold3}" transform="translate(144 114) scale(${f} 1)"/>`).join('');
+    const seraph = glow(144, 122, 118) + pair(144, 117, 12, -14, .98, C.gold3) + O(144, 78, 12.5, 16, C.hair, C.line, 1) + P('M126,111C134,101 154,101 162,111C166,136 160,180 154,226H134C129,180 122,136 126,111Z', C.linen, C.line, 1.1) + ln('M136,134C136,160 137,190 139,222M152,134C152,160 151,190 149,222', 1, C.linen2) + both('down') + both('over') +
+      word(238, 36, 'two cover') + word(238, 54, 'his face') + word(242, 164, 'two to fly') + word(238, 208, 'two cover') + word(238, 226, 'his feet') + T(50, 208, '“Holy, holy,', 14, { b: 1, f: K.gold }) + T(50, 226, 'holy”', 14, { b: 1, f: K.gold });
+    // Ezekiel 1:5-11: the likeness of a man, four faces, four wings (two stretched upward, two covering the body), the hands of a man under the wings,
+    // straight feet like a calf's, shining as burnished brass. 10:12: the body and the wings full of eyes too.
+    const leg = x => R(x - 5, 196, 10, 24, C.brass, C.line, 1) + P(`M${x - 6},219H${x + 6}L${x + 9},233H${x + 1}L${x},224L${x - 1},233H${x - 9}Z`, C.brass, C.line, 1) + ln(`M${x - 2},199v17`, 1.2, C.gold3);
+    const hand = (x, f) => G(x, 146, 1, P('M-22,-26C-10,-22 6,-12 18,-6L14,3C2,0 -12,-8 -24,-14Z', C.brass, C.line, 1) + P('M15,-6L23,-8L24,-5L29,-4L28,-1L23,3L13,3Z', C.skin, C.line, .9), f);
+    const cherub = glow(104, 112, 112) + pair(104, 104, 14, -50, .94, C.linen2) + hand(66, 1) + hand(142) + leg(94) + leg(114) + P('M84,98C92,91 116,91 124,98C127,130 125,170 126,202H82C83,170 81,130 84,98Z', C.brass, C.line, 1.1) + ln('M97,150C96,170 95,186 94,200M111,150C112,170 113,186 114,200', 1, C.brass2) + eyes([[104, 192], [92, 190], [116, 190]], .8) + pair(104, 106, 27, 79, .94, C.linen2) + eyes([[27, 36], [50, 62], [158, 62], [181, 36], [80, 128], [128, 128], [72, 176], [136, 176], [92, 152], [116, 152]], .8) +
+      use('eagle', 101, 30, .92) + use('lion', 71, 68, .82) + use('ox', 137, 68, .82) + use('man', 104, 70, 1.06) + use('wheel', 232, 188, 1) + word(226, 137, 'wheel in a wheel') + word(240, 60, 'four faces') + word(240, 78, 'four wings');
+    // Revelation 4:7-8: four beasts, each with one likeness and six wings, full of eyes.
+    const FORE = 'M-11,-9C-17,2 -13,12 -10,20L-9,33H9L10,20C13,12 17,2 11,-9Z', BODY = { lion: [C.sand, 'M-9,30q-6,8 1,9h9v-9ZM9,30q6,8 -1,9h-9v-9Z', FORE, 'M0,22V33M-7,-2l3,6l4,-4l4,4l3,-6M-5,5l5,5l5,-5'], ox: [C.wood, 'M-9,30l-2,9h9v-9ZM9,30l2,9h-9v-9Z', FORE, 'M0,22V33M-6,0Q0,8 6,0M-8,24q3,-2 6,0M8,24q-3,-2 -6,0'], man: [C.robe, 'M-7,33q-5,6 0,6h6v-6ZM7,33q5,6 0,6h-6v-6Z', 'M-10,-9C-15,4 -13,20 -15,35H15C13,20 15,4 10,-9Z', 'M-6,2C-7,14 -8,24 -9,34M6,2C7,14 8,24 9,34M0,6V34'], eagle: [C.wood2, 'M-8,30l-3,9l4,-4l2,5l3,-10ZM8,30l3,9l-4,-4l-2,5l-3,-10Z', 'M-10,-9C-16,8 -12,25 0,37C12,25 16,8 10,-9Z', 'M-8,2l3,5l3,-5M2,2l3,5l3,-5M-6,16l3,5l3,-5l3,5l3,-5M-3,25l3,5l3,-5'] };
+    const beast = (k, x, y, label) => `<g data-being="${k}">` + G(x, y, 1, pair(0, 8, 7, 34, .38, C.linen) + pair(0, 1, 9, -16, .44, C.linen) + pair(0, -6, 8, -62, .4, C.linen) + P(BODY[k][1], k === 'eagle' ? C.gold : BODY[k][0], C.line, .9) + P(BODY[k][2], BODY[k][0], C.line, 1) + ln(BODY[k][3], .8, C.line, 'opacity=".5"') + eyes([[-5, 12], [5, 12], [0, 20], [-5, 28], [5, 28], [-32, -3], [32, -3], [-46, -8], [46, -8], [-24, -32], [24, -32], [-26, 24], [26, 24]], .66) + use(k, k === 'eagle' ? -4 : 0, -18, .74)) + word(x, y + 54, label) + '</g>';
+    const beasts = glow(144, 122, 62) + P('M126,150V104Q144,82 162,104V150Z', C.gold, C.line, 1.1) + P('M132,128V106Q144,92 156,106V128Z', C.gold2, null) + R(120, 128, 48, 9, C.gold3, C.line, 1) + R(116, 150, 56, 6, C.gold, C.line, 1) + beast('lion', 72, 58, 'like a lion') + beast('ox', 216, 58, 'like a calf') + beast('man', 72, 178, 'a face as a man') + beast('eagle', 216, 178, 'like a flying eagle');
+    return { pictures: [seraph, cherub, beasts].map((g, i) => `<g data-kind="${['seraph', 'ezekiel', 'beasts'][i]}">${g}</g>`), defs: wingDefs(id) + `<defs><radialGradient id="${id}glow"><stop offset="0" style="stop-color:${C.light};stop-opacity:.75"/><stop offset="1" style="stop-color:${C.light};stop-opacity:0"/></radialGradient>${folds}${Object.entries(head).map(([k, g]) => `<g id="${id}${k}">${g}</g>`).join('')}</defs>` };
+  }
+  return Object.freeze({ heavenly });
 })();

@@ -141,6 +141,7 @@ const FOTVisuals = (() => {
     return art + v.items.map(([title, body, ref], i) => rect(658, TOP + i * h + 3, 280, h - 6) + block(658, TOP + i * h + 3, 280, h - 6, { title, body, ref, size: 17 })).join('');
   }
 
+  const artist = v => typeof FOTDrawingArt !== 'undefined' && FOTDrawingArt.artist[v.id] ? ' ' + e(FOTDrawingArt.artist[v.id]) : '';
   const LAYOUT = { flow, cards, table, line: timeline, tree, scene, art: v => (typeof FOTVisualArt !== 'undefined' ? FOTVisualArt[v.art] : null)?.(v, { text, block, rect, path, circle, arrow, TOP, BOTTOM }) || '' };
 
   // Who draws it: the first redrawn pictures, the pictures made from the drawing's own words, or the plain layouts below.
@@ -174,7 +175,7 @@ const FOTVisuals = (() => {
       const cls = [kind === 'future' && 'future', (last.includes(i + 1) || i + 2 === +v.aside) && 'end', i + 1 === +v.aside && 'aside'].filter(Boolean).join(' ');
       const pic = later(v.id) ? FOTDrawingPics.pic(v, i) : '';
       return `<li${cls || pic ? ` class="${cls}${pic ? ' has-pic' : ''}"` : ''}>${pic}${when ? `<em>${e(when)}</em>` : ''}<b>${e(title)}</b>${body ? `<span>${refCell(v, body) ? refHtml(body) : e(body)}</span>` : ''}${ref ? `<span class="refs">${refHtml(ref)}</span>` : ''}</li>`;
-    }).join('')}</ol><p class="fv-note"><b>${e(v.label)}</b> ${e(v.note)}</p>`;
+    }).join('')}</ol><p class="fv-note"><b>${e(v.label)}</b> ${e(v.note)}${artist(v)}</p>`;
   }
   function figure(id) {
     const v = byId(id);
@@ -259,7 +260,7 @@ const FOTVisuals = (() => {
       const parts = item => (v.type === 'tree' ? item.slice(3) : item).filter(x => x && !/^(past|present|future)$/.test(x));
       body = `<ul>${v.items.map(item => { const [first, ...rest] = parts(item); return `<li><b>${show(first)}</b>${rest.map(x => ' — ' + show(x)).join('')}</li>`; }).join('')}</ul>`;
     }
-    return `<section class="enc-sec fv-explain"><h2>Explanation</h2>${v.label ? `<p><b>${e(v.label)}</b></p>` : ''}${body}${v.note ? `<p>${show(v.note)}</p>` : ''}</section>`;
+    return `<section class="enc-sec fv-explain"><h2>Explanation</h2>${v.label ? `<p><b>${e(v.label)}</b></p>` : ''}${body}${v.note ? `<p>${show(v.note)}${artist(v)}</p>` : ''}</section>`;
   }
   // #/study/visuals shows every drawing; #/study/visuals/12 shows one, with its lessons.
   const GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy'], [78, 'Angels and Heavenly Beings']];
