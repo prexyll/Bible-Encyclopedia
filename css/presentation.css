@@ -1,5 +1,5 @@
 /* Phase 4 desktop lesson presentation preview. */
-#present-launch,#present-return{border:1px solid var(--gold);border-radius:6px;background:var(--p2);color:var(--ink);padding:9px 15px;cursor:pointer}
+#present-launch,#present-chart,#present-return{border:1px solid var(--gold);border-radius:6px;background:var(--p2);color:var(--ink);padding:9px 15px;cursor:pointer}
 #present-return{position:fixed;right:20px;bottom:20px;z-index:110}
 #presentation-overlay{position:fixed;inset:0;z-index:105;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
 #presentation-overlay header{flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px;background:var(--panel);border-bottom:1px solid var(--line);font:16px var(--fot-font)}
@@ -10,7 +10,7 @@
 #presentation-paper h2{font-size:1.12em;color:var(--gold);margin:0 0 1em}
 #presentation-paper p{font-size:1em;margin:0 0 .6em}
 #presentation-paper sup{font-size:.65em;color:var(--gold)}
-@media(max-width:800px){#present-launch,#present-return{display:none!important}}
+@media(max-width:800px){#present-launch,#present-chart,#present-return{display:none!important}}
 
 /* Persistent lesson heading, centered topic-opening slides, and distinct content hierarchy. */
 #presentation-paper.presentation-opening{display:flex;align-items:center;justify-content:center}
@@ -28,6 +28,10 @@
 
 /* Explicitly honor the hidden attribute despite the flex presentation layout. */
 #presentation-overlay[hidden],#present-return[hidden],#present-launch[hidden]{display:none!important}
+#presentation-paper[data-kind=art]{display:flex;flex-direction:column;width:min(1600px,100%);padding-block:10px}
+#presentation-paper[data-kind=art] .presentation-topic{margin:0 0 8px}
+#presentation-paper .presentation-art{flex:1;min-height:0}
+#presentation-paper .presentation-art svg{display:block;width:100%;height:100%;font-size:initial}
 
 /* Jesus lessons: the event name stays beside the lesson title, and the opening slide names the Gospels. */
 #presentation-paper .presentation-event{margin-right:.6em}

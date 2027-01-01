@@ -122,6 +122,22 @@ const Trib = (() => {
     });
     return sheetOf(960, 596, o, W(series));
   }
+  // ---------- for a projector: two judgments to a slide, in large letters ----------
+  function pair(series, from) {
+    least = 20;
+    const some = J(series).slice(from, from + 2);
+    let o = '';
+    some.forEach((s, k) => {
+      const w = 464, x = some.length > 1 ? 10 + k * 476 : 248, i = from + k;
+      o += rect(x, 8, w, 486, 'var(--panel)', HUE[series], 'stroke-width="3"') + rect(x + 60, 18, w - 76, 178, '#c9d3e4') + picture(series, i, `x="${x + 60}" y="18" width="${w - 76}" height="178"`);
+      o += `<circle cx="${x + 32}" cy="44" r="23" fill="${HUE[series]}"/>` + text(x + 32, 54, String(i + 1), 28, { bold: true, fill: '#fff' });
+      const more = (wrap(s.name, w - 24, 34).length - 1) * 41;
+      o += para(x + w / 2, 232, s.name, w - 24, 34, { bold: true }, 2) + para(x + w / 2, 278 + more, s.body, w - 24, 31, {}, more ? 4 : 5) + text(x + w / 2, 480, local(s.ref), 26, { bold: true, fill: HUE[series] });
+    });
+    return sheetOf(960, 552, o + para(480, 520, local(W(series + 'Where')), 940, 20, { fill: 'var(--mut)' }, 2), W(series));
+  }
+  const slides = () => SERIES.flatMap(series => [0, 2, 4, 6].map(from => ({ title: `${W(series)} · ${from < 6 ? `${from + 1}–${from + 2}` : 7}`, svg: pair(series, from) })));
+
   const NOTE = [['statedH', 'stated'], ['readH', 'read'], ['witnessH', 'flight'], ['rev8H', 'rev8'], ['rev11H', 'rev11']];
   const noteList = () => NOTE.map(([head, kind]) => ({ head: local(W(head)), lines: notes(kind), kind }));
 
@@ -133,9 +149,6 @@ const Trib = (() => {
       ${noteList().map(n => `<section class="enc-sec" data-note="${n.kind}"><h2>${esc_(n.head)}</h2><ul>${n.lines.map(x => `<li>${esc_(x)}</li>`).join('')}</ul></section>`).join('')}
       ${L() ? `<p class="meta">${esc_(W('translation'))}</p>` : ''}</div>`;
   }
-  // ---------- for slides, the Teaching Library and print ----------
-  const panels = () => SERIES.map(series => ({ id: series, title: W(series), svg: panel(series) }));
-
   if (typeof document !== 'undefined' && document.head) {
     const style = document.createElement('style');
     style.textContent = `.trib-list ol{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -144,5 +157,5 @@ const Trib = (() => {
 .trib-pic{display:block;height:150px;border-radius:8px;background:#c9d3e4}.trib-pic svg{display:block;width:100%;height:100%}`;
     document.head.append(style);
   }
-  return { overview, phone, panel, panels, html, notes: noteList, word: W, judgments: J, local };
+  return { overview, phone, panel, slides, html, notes: noteList, word: W, judgments: J, local };
 })();

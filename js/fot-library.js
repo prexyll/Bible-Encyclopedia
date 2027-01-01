@@ -559,7 +559,7 @@ const FOTLibrary = (() => {
   source('drawing', () => list(typeof FOT_VISUALS === 'undefined' ? undefined : FOT_VISUALS).map(v => entry('Drawings & Charts', drawingGroup(v.id), 'drawing:' + v.id, v.title, () => ({
     title: v.title, sections: [{ heading: v.title, text: '', refs: [], visual: v.id },
       // The Tribulation chart goes on with its three series and its notes, each on a slide of its own.
-      ...(v.art === 'tribulation' && typeof Trib !== 'undefined' ? [...Trib.panels().map(p => art(p.title, p.svg)), ...Trib.notes().map(n => sec(n.head, n.lines.join('\n')))] : [])],
+      ...(v.art === 'tribulation' && typeof Trib !== 'undefined' ? [...Trib.slides().map(p => art(p.title, p.svg)), ...Trib.notes().map(n => sec(n.head, n.lines.join('\n')))] : [])],
   }), { keys: (v.items || []).flat().filter(x => typeof x === 'string').slice(0, 8) })));
 
   // ---------- finding one item ----------

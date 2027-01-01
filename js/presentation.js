@@ -103,7 +103,7 @@ const PresentationSlides = (() => {
 })();
 
 const Presentation = (() => {
-  let root, paper, label, slides=[], whole=[], measured='', resized=0, index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
+  let root, paper, label, slides=[], whole=[], measured='', resized=0, index=0, timer=0, seconds=12, origin='', resume=false, lessonTitle='', edition='KJV', chosen='', stale=false, buildRevision=0, gospelEventIndex=null, charting=false, loading=false, anchor=null, hymnDeck=null, hymnLock=null;
   const available=()=>typeof window!=='undefined'&&typeof matchMedia==='function'&&typeof teachingDesktopAvailable==='function'&&teachingDesktopAvailable();
   const isLesson=()=>/^#\/study\/(gospel-roads\/three-standards$|(theo|visuals|lesson(?!\/comparative|\/bible-notes(?:\/(?:law|history|wisdom|major|minor|gospels|acts|paul|general|revelation))?$))\/)/.test(location.hash)||/^#\/study\/(?:lesson\/)?comparative\/(?!(?:organizations|movements|ideologies|fraternal|worldviews|roman-catholicism)$)[^/]+/.test(location.hash)||/^#\/study\/(term|name)\/./.test(location.hash);
   const stop=()=>{clearInterval(timer);timer=0;};
@@ -195,6 +195,11 @@ const Presentation = (() => {
     }
     return {title,slides:result};
   }
+  // The chart itself, as pictures (Bible Drawing 71): the whole seven years, then the judgments two at a time.
+  function chartDeck(){
+    const title=Trib.word('title');
+    return {title,slides:[{title,svg:Trib.overview()},...Trib.slides()].map((s,i)=>({title:s.title,html:s.svg,kind:'art',bare:i===0,sourceId:'chart-'+i}))};
+  }
   async function buildGospel(eventIndex,requestedEdition){
     const [title,refs,note]=GOSPEL_HARMONY[eventIndex];
     const prefix='gospel-'+eventIndex;
@@ -209,7 +214,8 @@ const Presentation = (() => {
     }
     return {title:'Chronological Gospel Harmony',slides:nextSlides};
   }
-  const body=(slide,heading)=>'<div class="presentation-lesson-title">'+(slide.event?'<span class="presentation-event">'+esc(slide.event)+'</span> <small>'+esc(heading)+'</small>':esc(heading))+'</div>'+
+  const body=(slide,heading)=>slide.kind==='art'?(slide.bare?'':'<h2 class="presentation-topic">'+esc(slide.title)+'</h2>')+'<div class="presentation-art">'+slide.html+'</div>':
+    '<div class="presentation-lesson-title">'+(slide.event?'<span class="presentation-event">'+esc(slide.event)+'</span> <small>'+esc(heading)+'</small>':esc(heading))+'</div>'+
     '<h2 class="presentation-topic">'+esc(slide.title)+'</h2><div class="presentation-body">'+slide.html+'</div>';
   const openingBody=slide=>'<div class="presentation-centered"><h1>'+esc(slide.title)+'</h1>'+(slide.lines||[]).map(line=>'<p class="presentation-label">'+esc(line)+'</p>').join('')+'</div>';
   const layout=()=>[paper.clientWidth,paper.clientHeight,getComputedStyle(paper).fontSize].join(' ');
@@ -262,7 +268,7 @@ const Presentation = (() => {
     // A very long title on a small screen is set smaller, so that it is all seen.
     const big=opening&&paper.querySelector('h1');
     if(big)for(let size=parseFloat(getComputedStyle(big).fontSize);paper.scrollHeight>paper.clientHeight+1&&size>28;)big.style.fontSize=(size-=4)+'px';
-    paper.translate=!(slide.ref||hymnDeck);
+    paper.translate=!(slide.ref||hymnDeck||slide.kind==='art');
     paper.scrollTop=0;
     label.textContent=(index+1)+' / '+slides.length;
     root.querySelector('[data-present-prev]').disabled=index===0;
@@ -298,7 +304,7 @@ const Presentation = (() => {
     const revision=++buildRevision,route=origin,eventIndex=gospelEventIndex;
     preparing(message);
     let deck;
-    try{deck=hymnDeck || (eventIndex===null?await build(requestedEdition):await buildGospel(eventIndex,requestedEdition));}
+    try{deck=hymnDeck || (charting?chartDeck():eventIndex===null?await build(requestedEdition):await buildGospel(eventIndex,requestedEdition));}
     catch{deck=null;}
     if(revision!==buildRevision||!visible()||location.hash!==route)return;
     if(!deck?.slides.length){loading=false;close();return;}
@@ -320,12 +326,13 @@ const Presentation = (() => {
   }
   // After a language change, a parked presentation is redrawn in the new Bible at the same slide.
   function refresh(){if(!stale)return false;stale=false;if(hymnDeck)return false;pickEdition();rebuild(edition,{preserveSlide:true,message:'Loading Scripture translation…'});return true;}
-  async function open(){
+  async function open(chart){
     if(!root||!available()||!isLesson())return;
+    charting=chart===true;
     hymnDeck=null;hymnLock=null;gospelEventIndex=null;origin=location.hash;resume=false;stale=false;slides=[];index=0;anchor=null;
     document.querySelector('#present-return')?.toggleAttribute('hidden',true);
     root.hidden=false;document.body.classList.add('presenting');
-    root.querySelector('[data-present-edition]').hidden=false;pickEdition();
+    root.querySelector('[data-present-edition]').hidden=charting;pickEdition();
     await rebuild(edition,{message:'Preparing complete lesson and Scripture slides…',focus:true});
   }
   async function changeEdition(value){
@@ -336,7 +343,7 @@ const Presentation = (() => {
   async function presentGospelEvent(eventIndex){
     const event=typeof GOSPEL_HARMONY!=='undefined'&&GOSPEL_HARMONY[eventIndex];
     if(!root||!event||!available())return;
-    hymnDeck=null;hymnLock=null;gospelEventIndex=eventIndex;origin=location.hash;resume=false;stale=false;slides=[];index=0;anchor=null;
+    hymnDeck=null;hymnLock=null;charting=false;gospelEventIndex=eventIndex;origin=location.hash;resume=false;stale=false;slides=[];index=0;anchor=null;
     document.querySelector('#present-return')?.toggleAttribute('hidden',true);
     root.hidden=false;document.body.classList.add('presenting');
     root.querySelector('[data-present-edition]').hidden=false;pickEdition();
@@ -364,7 +371,8 @@ const Presentation = (() => {
     root=document.createElement('section');root.id='presentation-overlay';root.hidden=true;root.setAttribute('aria-label','Lesson presentation');
     root.innerHTML='<header><button data-present-close type="button">Exit presentation</button><button data-present-lock-hymn type="button" hidden>Lock Cebuano</button><button data-present-prev type="button">◀ Previous</button><output id="presentation-count"></output><button data-present-next type="button">Next ▶</button><button data-present-play type="button">Play</button><label>Translation <select data-present-edition aria-label="Scripture translation"><option value="KJV">EN · KJV</option><option value="ADB">TL · ADB</option><option value="BUGNA">CEB · BUGNA</option></select></label><button data-present-language type="button" hidden></button><label>Seconds <input data-present-seconds type="number" min="3" max="300" value="12"></label><button data-present-ref type="button" hidden>Open in Bible</button></header><article id="presentation-paper" tabindex="-1"></article>';
     document.body.append(root);paper=root.querySelector('#presentation-paper');label=root.querySelector('#presentation-count');
-    const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=open;
+    const launch=document.createElement('button');launch.id='present-launch';launch.type='button';launch.textContent='Present Lesson';launch.onclick=()=>open();
+    const chart=document.createElement('button');chart.id='present-chart';chart.type='button';chart.textContent='Present Chart';chart.onclick=()=>open(true);
     const back=document.createElement('button');back.id='present-return';back.type='button';back.hidden=true;back.textContent='Return to Presentation';back.onclick=()=>{if(origin!==location.hash){location.hash=origin;return;}resume=false;back.hidden=true;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();};
     document.body.append(back);
     addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{if(visible()&&!loading&&!reflow())shrink();},120);});
@@ -391,7 +399,8 @@ const Presentation = (() => {
     const sync=()=>{
       if(resume&&location.hash===origin){back.hidden=true;resume=false;root.hidden=false;document.body.classList.add('presenting');if(!refresh()&&!reflow())show();}
       const page=document.querySelector('#view .page');
-      launch.remove();if(isLesson()&&page){const h=page.querySelector('h1');if(h)h.after(launch);else page.prepend(launch);}
+      launch.remove();chart.remove();if(isLesson()&&page){const h=page.querySelector('h1');if(h)h.after(launch);else page.prepend(launch);
+        if(page.querySelector('.trib-list'))launch.after(' ',chart);}
     };
     new MutationObserver(()=>{if(!visible())sync();}).observe(document.getElementById('view'),{childList:true,subtree:false});
     addEventListener('hashchange',()=>{if(visible())close(true);setTimeout(sync,0);});

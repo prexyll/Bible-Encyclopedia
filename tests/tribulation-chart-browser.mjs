@@ -33,12 +33,14 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang}: the page scrolls sideways`);
     const shown = page.locator(width < 700 ? '.fv-phone>svg' : '.fv-wide>svg');
     assert.deepEqual(await shown.evaluate(faults), [], `${lang} ${width}: the chart`);
-    // The three series as slides and on paper.
-    const panels = await page.evaluate(() => Trib.panels().map(p => p.svg));
-    assert.equal(panels.length, 3);
-    for (const svg of panels) {
+    // The three series on paper, and two judgments to a slide for a projector, in letters of 20 and more.
+    const sheets = await page.evaluate(() => ['seals', 'trumpets', 'vials'].map(s => Trib.panel(s)));
+    const slides = await page.evaluate(() => Trib.slides().map(p => p.svg));
+    assert.equal(slides.length, 12);
+    for (const svg of [...sheets, ...slides]) {
       await page.evaluate(s => { const d = document.createElement('div'); d.id = 'probe'; d.innerHTML = s; document.body.append(d); }, svg);
       assert.deepEqual(await page.locator('#probe svg').first().evaluate(faults), [], `${lang}: a series page`);
+      if (slides.includes(svg)) assert.deepEqual(await page.locator('#probe svg').first().evaluate(v => [...v.querySelectorAll('text')].filter(t => !t.closest('svg svg') && +t.getAttribute('font-size') < 20).map(t => t.textContent)), [], `${lang}: small letters on a slide`);
       await page.evaluate(() => document.getElementById('probe').remove());
     }
     if (lang === 'en') {
@@ -66,6 +68,25 @@ try {
   const taught = await lesson.evaluate(() => [...['seals', 'trumpets', 'vials'].flatMap(s => Trib.judgments(s).map(j => j.body)), ...Trib.notes().flatMap(n => n.lines)]);
   const flat = s => s.replace(/\s+/g, '');
   assert.deepEqual(taught.filter(line => !flat(said).includes(flat(line).slice(0, 25))), [], 'missing from Present Lesson');
+  // Present Chart shows the chart itself: the whole seven years, then the judgments, each picture filling its slide.
+  for (const [lang, width, height] of [['en', 1280, 720], ['ceb', 1920, 1080]]) {
+    const show = await open(lang, width, height, '#/study/visuals/71');
+    await show.locator('#present-chart').click();
+    await show.waitForFunction(() => /\d+ \/ \d+/.test(document.querySelector('#presentation-count')?.textContent || ''));
+    assert.equal(await show.locator('#presentation-count').textContent(), '1 / 13');
+    for (let i = 0; i < 13; i++) {
+      const at = await show.locator('#presentation-paper').evaluate(p => { const art = p.querySelector('.presentation-art svg'), box = art?.getBoundingClientRect();
+        return art && {scrolls: p.scrollHeight > p.clientHeight + 1, height: box.height, letters: Math.min(...[...art.querySelectorAll('text')].filter(t => !t.closest('svg svg')).map(t => +t.getAttribute('font-size'))) * art.getScreenCTM().a}; });
+      assert.ok(at && !at.scrolls && at.height > height * .6, `${lang}: chart slide ${i + 1} ${JSON.stringify(at)}`);
+      if (i) assert.ok(at.letters >= height / 40, `${lang}: letters on chart slide ${i + 1} are ${at.letters} px`);
+      const next = show.locator('[data-present-next]');
+      if (i < 12) await next.click(); else assert.ok(await next.isDisabled());
+    }
+    await show.keyboard.press('Escape');
+    await show.evaluate(() => { location.hash = '#/study/visuals/1'; });
+    await show.waitForFunction(() => !document.querySelector('.trib-list') && !document.querySelector('#present-chart'));
+    await show.context().close();
+  }
   // The Live window has no app around it: the chart it draws is still in the chosen language.
   for (const [lang, title] of [['tl', 'Kapighatian'], ['ceb', 'Kagul-anan']]) {
     const live = await open(lang, 1280, 720, 'fot-live.html');
