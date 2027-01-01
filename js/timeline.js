@@ -276,7 +276,7 @@ function viewTime(el) {
         const on = L.arcs.find(e => e.q.id === TL.sel), own = L.sets.find(g => g.list.includes(on)), topOf = own?.top;
         // A line with neither end on the screen is not drawn; the "‹ n ›" button lists those.
         const seen0 = v => v != null && !far0(v), here = g => seen0(g.a) || seen0(g.b) || seen0(g.c), gone = g => g.c != null && [g.a, g.b].every(v => v - sx < G - 1), pass = L.sets.filter(g => gone(g) && g.again || !here(g) && g.lo - sx < G && g.hi - sx > W).flatMap(g => g.list).filter(e => e !== on);
-        const lines = L.sets.filter(g => here(g) && !(gone(g) && g.again && !g.list.includes(on))).map(g => on && g.list.includes(on) ? { ...g, ...on, list: [on], me: true } : grps.includes(g) ? { ...g, pick: true } : g); if (on && !lines.some(g => g.me)) lines.push({ ...own, ...on, list: [on], me: true });
+        const lines = L.sets.filter(g => (here(g) || grps.includes(g)) && !(gone(g) && g.again && !g.list.includes(on))).map(g => on && g.list.includes(on) ? { ...g, ...on, list: [on], me: true } : grps.includes(g) ? { ...g, pick: true } : g); if (on && !lines.some(g => g.me)) lines.push({ ...own, ...on, list: [on], me: true });
         lines.forEach((g, i) => { if (gone(g)) lines[i] = { ...g, a: g.b, b: g.c, c: null, top: g.top2, fut: true }; }); // only its part still to come is on the screen
         for (const e of [...lines].sort((m, n) => !!(m.me || m.pick) - !!(n.me || n.pick))) {
           const { q, a, b, c, fut, me, list, type } = e, col = GCOL[q.group], tail = c != null && (me || e.pick || !e.again) && Math.abs(at(b) - at(c)) > 1, many = list.length > 1;

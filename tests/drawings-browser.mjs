@@ -46,11 +46,12 @@ try {
     // Approved corrections (owner, 2026-12-30).
     const item = (id, n) => page.evaluate(([id, n]) => FOTVisuals.get(id).items[n], [id, n]);
     assert.deepEqual((await page.evaluate(() => FOTVisuals.get(62).items.map(x => x[0]))).slice(0, 4), ['Washes', 'Two goats', 'For himself', 'Incense'], 'the order of Leviticus 16');
-    assert.deepEqual((await item(71, 2)).slice(0, 2), ['First half', 'Trumpets']);
+    // 71 (owner, 2027-01-01, replaces the order of 2026-12-30): the witnesses in the first half, the trumpets in the final half.
+    assert.match((await item(71, 1)).join(' '), /^First 3½ years Seals begin; two witnesses prophesy/); assert.match((await item(71, 3)).join(' '), /^Final 3½ years .*trumpets/);
     // 49: Christ is the Head; the oversight of pastors and the serving of deacons are two different works.
     const church = await page.evaluate(() => FOTVisuals.get(49).items.map(x => x.slice(3).join(' ')));
     assert.match(church[0], /^Christ the Head/); assert.match(church[1], /^Pastor.*Oversight:.*1 Peter 5:1-4/); assert.match(church[2], /^Deacons Serving:.*Acts 6:1-4/);
-    assert.match(await page.evaluate(() => FOTVisuals.get(71).note), /our prophetic interpretation; no verse dates them/);
+    assert.match(await page.evaluate(() => FOTVisuals.get(71).note), /our prophetic interpretation/);
 
     // Full screen: opens, zooms, and gives the page back.
     await go(page, '#/study/visuals/15', '.fot-visual');

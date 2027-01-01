@@ -19,6 +19,8 @@ const faults = svg => {
   boxes.forEach((a, i) => { if (a.l < -1 || a.r > W + 1 || a.b > H + 1) out.push(`${a.text} outside`); for (const b of boxes.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) out.push(`${a.text} on ${b.text}`); });
   for (const line of svg.querySelectorAll('line[stroke-dasharray="6 5"]')) { const x = +line.getAttribute('x1'), top = Math.min(+line.getAttribute('y1'), +line.getAttribute('y2')), bottom = Math.max(+line.getAttribute('y1'), +line.getAttribute('y2'));
     if (x === +line.getAttribute('x2')) for (const a of boxes) if (x > a.l + 1 && x < a.r - 1 && a.t < bottom && a.b > top) out.push(`the middle line crosses ${a.text}`); }
+  // Readable letters, as in every Bible Drawing: at least 14 in a picture 960 wide.
+  if (W === 960) for (const t of svg.querySelectorAll('text')) if (!t.closest('svg svg') && +t.getAttribute('font-size') < 14) out.push(`${t.textContent} has small letters`);
   return out;
 };
 try {
