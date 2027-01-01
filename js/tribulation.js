@@ -13,6 +13,7 @@ const Trib = (() => {
   const local = ref => { const ed = { tl: 'ADB', ceb: 'BUGNA' }[lang()]; return ed ? ref.replace(/^Revelation/, typeof bookName === 'function' ? bookName(66, ed) : ed === 'ADB' ? 'Pahayag' : 'Bugna') : ref; };
   const SERIES = ['seals', 'trumpets', 'vials'], ONE = { seals: 'seal', trumpets: 'trumpet', vials: 'vial' };
   const HUE = { seals: '#c4503c', trumpets: '#b8860b', vials: '#9a5cb8' };
+  const DEEP = { seals: '#a83a28', trumpets: '#7d5a00', vials: '#7d3f9c' }; // the same colours, dark enough under white letters
 
   // ---------- the 21 pictures ----------
   const SEAL_VIEW = [[7, 262, 211, 185], [207, 274, 211, 173], [393, 277, 211, 170], [601, 254, 211, 193], [49, 50, 161, 176], [326, 70, 164, 141], [603, 82, 134, 99]].map(v => v.join(' '));
@@ -34,57 +35,62 @@ const Trib = (() => {
 
   // ---------- drawing helpers ----------
   const width = (s, size) => [...s].reduce((n, c) => n + (/[ .,:;'’!|ijlt()-]/.test(c) ? .3 : /[MWmw—]/.test(c) ? .85 : /[A-Z0-9]/.test(c) ? .62 : .52), 0) * size;
-  function wrap(text, max, size) {
+  function wrap(text, max, size, bold = false) {
+    if (bold) max /= 1.09; // bold letters are wider
     const out = [''];
     for (const word of String(text).split(' ')) { const next = out.at(-1) ? `${out.at(-1)} ${word}` : word; if (out.at(-1) && width(next, size) > max) out.push(word); else out[out.length - 1] = next; }
-    return out;
+    return out.map(l => l.replace(/\u00a0/g, ' '));
   }
   const text = (x, y, s, size, { fill = 'var(--ink)', anchor = 'middle', bold = false } = {}) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${bold ? ' font-weight="700"' : ''}>${esc_(s)}</text>`;
   // Wrapped to a width and, if it would need more lines than it may have, set smaller.
   let least = 9; // in a picture 960 wide no letter is smaller than 14, as in the other Bible Drawings
   function para(x, y, s, max, size, o = {}, most = 9) {
-    let lines = wrap(s, max, size);
-    while (lines.length > most && size > least) lines = wrap(s, max, size -= .5);
+    let lines = wrap(s, max, size, o.bold);
+    while ((lines.length > most || lines.some(l => width(l, size) > (o.bold ? max / 1.09 : max))) && size > least) lines = wrap(s, max, size -= .5, o.bold);
     return lines.map((l, i) => text(x, y + i * size * 1.2, l, size, o)).join('');
   }
   const line = (x1, y1, x2, y2, stroke = 'var(--ink)', w = 2, more = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${more}/>`;
   const rect = (x, y, w, h, fill, stroke = 'none', more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" ${more}/>`;
   const sheetOf = (w, h, inner, title) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc_(title)}" font-family="inherit"><rect width="${w}" height="${h}" rx="14" fill="var(--bg)"/>${inner}</svg>`;
 
+  const tag = (series, x, y, w, size) => { const lines = wrap(W(series), w - 10, size), h = lines.length * size * 1.2 + 8; return rect(x, y, w, h, DEEP[series]) + lines.map((l, i) => text(x + w / 2, y + size + 2 + i * size * 1.2, l, size, { bold: true, fill: '#fff' })).join(''); };
+
   // ---------- the whole seven years, 960 × 540 ----------
+  // Also the slide on a projector: no letter under 16 (21 on a screen 720 high), the names 17 and more.
   function overview() {
-    least = 14;
-    const x0 = 92, x1 = 852, half = (x0 + x1) / 2, sw = (x1 - x0) / 7, tw = (x1 - half) / 7, base = 262, seals = J('seals');
-    let o = para(480, 32, W('title'), 930, 24, { bold: true, fill: 'var(--gold)' }, 1);
+    least = 16;
+    const x0 = 78, x1 = 826, half = (x0 + x1) / 2, sw = (x1 - x0) / 7, tw = (x1 - half) / 7, base = 282, seals = J('seals'), side = x1 + 12, sideW = 116;
+    let o = para(480, 33, W('title'), 936, 29, { bold: true, fill: 'var(--gold)' }, 1);
     // The Rapture, before the seven years.
-    o += `<path d="M36 ${base}V130H22L46 92L70 130H56V${base}Z" fill="var(--panel)" stroke="var(--gold)" stroke-width="2"/>` + `<text transform="translate(51 196) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc_(W('rapture'))}</text>`;
-    o += rect(x0, 50, half - x0 - 3, 30, 'var(--panel)') + para((x0 + half) / 2, 71, W('first'), half - x0 - 12, 17, { bold: true }, 1);
-    o += rect(half + 3, 50, x1 - half - 3, 30, 'var(--panel)', 'var(--gold)') + para((half + x1) / 2, 71, `${W('final')} — ${W('great')}`, x1 - half - 14, 17, { bold: true }, 1);
-    // The middle, broken where the name of seal 4 stands.
-    o += line(half, 84, half, 114, 'var(--ink)', 1.5, 'stroke-dasharray="6 5"') + line(half, 236, half, base, 'var(--ink)', 1.5, 'stroke-dasharray="6 5"');
+    o += `<path d="M26 ${base}V134H8L37 92L66 134H48V${base}Z" fill="var(--panel)" stroke="var(--gold)" stroke-width="2"/>` + `<text transform="translate(43 206) rotate(-90)" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc_(W('rapture'))}</text>`;
+    o += rect(x0, 46, half - x0 - 3, 46, 'var(--panel)') + para((x0 + half) / 2, 76, W('first'), half - x0 - 12, 22, { bold: true }, 1);
+    o += rect(half + 3, 46, x1 - half - 3, 46, 'var(--panel)', 'var(--gold)') + para((half + x1) / 2, 66, W('final'), x1 - half - 14, 20, { bold: true }, 1) + para((half + x1) / 2, 86, W('great'), x1 - half - 14, 18, { bold: true }, 1);
+    // Seven seals; the names stand low in the arcs, where they are wide.
     seals.forEach((s, i) => { const a = x0 + sw * i, c = a + sw / 2;
-      o += `<path d="M${a} ${base}C${a + 12} ${base - 210} ${a + sw - 12} ${base - 210} ${a + sw} ${base}" fill="${HUE.seals}" fill-opacity=".13" stroke="${HUE.seals}" stroke-width="2.5" stroke-dasharray="9 4"/>` + text(c, 140, String(i + 1), 26, { bold: true, fill: HUE.seals }) + para(c, 172, s.name, sw - 12, 14, {}, 4); });
-    o += text(x1 + 6, 158, '← 7', 15, { anchor: 'start', bold: true, fill: HUE.seals }) + para(x1 + 54, 176, W('seals'), 100, 14, { bold: true, fill: HUE.seals }, 3);
+      o += `<path d="M${a} ${base}C${a} ${base - 220} ${a + sw} ${base - 220} ${a + sw} ${base}" fill="${HUE.seals}" fill-opacity=".13" stroke="${HUE.seals}" stroke-width="3" stroke-dasharray="9 4"/>` + text(c, 158, String(i + 1), 30, { bold: true }) + para(c, 200, s.name, sw - 20, 17.5, {}, 3); });
+    o += line(half, 262, half, base, 'var(--ink)', 2, 'stroke-dasharray="6 5"') + tag('seals', side, 146, sideW, 18);
     // Trumpets: from the middle, ending with the seventh seal.
-    J('trumpets').forEach((_, i) => { const a = half + tw * i; o += `<path d="M${a} ${base}C${a + 5} ${base + 58} ${a + tw - 5} ${base + 58} ${a + tw} ${base}" fill="${HUE.trumpets}" fill-opacity=".16" stroke="${HUE.trumpets}" stroke-width="2.5" stroke-dasharray="7 4"/>` + text(a + tw / 2, base + 32, String(i + 1), 19, { bold: true, fill: HUE.trumpets }); });
-    o += para(x1 + 54, base + 26, W('trumpets'), 100, 14, { bold: true, fill: HUE.trumpets }, 3);
+    J('trumpets').forEach((_, i) => { const a = half + tw * i; o += `<path d="M${a} ${base}C${a + 3} ${base + 64} ${a + tw - 3} ${base + 64} ${a + tw} ${base}" fill="${HUE.trumpets}" fill-opacity=".16" stroke="${HUE.trumpets}" stroke-width="3" stroke-dasharray="7 4"/>` + text(a + tw / 2, base + 31, String(i + 1), 22, { bold: true }); });
+    o += tag('trumpets', side, base + 24, sideW, 18);
     // Vials: at the end, within the seventh trumpet, drawn larger so they can be numbered.
-    const vw = 40, vx = x1 - vw * 7, vy = base + 100;
-    o += `<path d="M${x1 - tw} ${base + 46}L${vx} ${vy - 8}M${x1} ${base + 46}V${vy - 8}" fill="none" stroke="${HUE.vials}" stroke-width="1.5" stroke-dasharray="3 5"/>`;
-    J('vials').forEach((_, i) => { const a = vx + vw * i; o += `<path d="M${a} ${vy}C${a + 4} ${vy + 42} ${a + vw - 4} ${vy + 42} ${a + vw} ${vy}" fill="${HUE.vials}" fill-opacity=".18" stroke="${HUE.vials}" stroke-width="2.5"/>` + text(a + vw / 2, vy + 23, String(i + 1), 17, { bold: true, fill: HUE.vials }); });
-    o += line(vx, vy, x1, vy, HUE.vials) + para(x1 + 54, vy + 16, W('vials'), 100, 14, { bold: true, fill: HUE.vials }, 3);
-    o += line(x0, base, x1, base, 'var(--ink)', 3.5);
-    const dot = x => `<circle cx="${x}" cy="${base}" r="5.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`;
-    // The two witnesses through the first half, the sealing before sea and trees are hurt, and the middle.
-    o += line(x0, base + 16, half - 4, base + 16, 'var(--gold)', 6) + para((x0 + half) / 2, base + 38, `${W('witnesses')} (Revelation 11:3-12)`.replace('Revelation', local('Revelation')), half - x0 - 12, 14, { bold: true }, 2);
-    o += para(x0 + 6, base + 78, `${W('covenant')} (Daniel 9:27)`, 330, 14, { anchor: 'start' }, 2) + para(x0 + 6, base + 112, `${W('sealed')} (${local('Revelation 7:1-8')})`, 330, 14, { anchor: 'start' }, 2);
-    o += para(x0 + 6, base + 152, `${W('abomination')} (Daniel 9:27; ${lang() === 'en' ? 'Matthew' : 'Mateo'} 24:15-16)`, 300, 14, { anchor: 'start', bold: true }, 3) + line(half, base + 8, half, base + 140, 'var(--ink)', 1) + line(half, base + 140, x0 + 300, base + 148, 'var(--ink)', 1);
-    // The great multitude: between seals 6 and 7, with no time of its own.
+    const vw = 42, vx = x1 - vw * 7, vy = base + 88;
+    o += `<path d="M${x1 - tw} ${base + 50}L${vx} ${vy - 6}M${x1} ${base + 50}V${vy - 6}" fill="none" stroke="${HUE.vials}" stroke-width="2" stroke-dasharray="3 5"/>`;
+    J('vials').forEach((_, i) => { const a = vx + vw * i; o += `<path d="M${a} ${vy}C${a + 3} ${vy + 48} ${a + vw - 3} ${vy + 48} ${a + vw} ${vy}" fill="${HUE.vials}" fill-opacity=".18" stroke="${HUE.vials}" stroke-width="3"/>` + text(a + vw / 2, vy + 25, String(i + 1), 21, { bold: true }); });
+    o += line(vx, vy, x1, vy, HUE.vials, 3) + tag('vials', side, vy, sideW, 18);
+    o += line(x0, base, x1, base, 'var(--ink)', 4);
+    const dot = x => `<circle cx="${x}" cy="${base}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+    // The first half: the two witnesses through it, the covenant, and the sealing before sea and trees are hurt.
+    const left = half - x0 - 14, at = ref => ` (${local(ref).replace(/ /g, '\u00a0')})`; // a reference is never divided
+    o += line(x0, base + 15, half - 5, base + 15, 'var(--gold)', 7) + para(x0 + 4, base + 41, W('witnesses') + at('Revelation 11:3-12'), left, 18, { anchor: 'start', bold: true }, 2);
+    o += para(x0 + 4, base + 94, W('covenant') + at('Daniel 9:27'), left, 18, { anchor: 'start' }, 2) + para(x0 + 4, base + 147, W('sealed') + at('Revelation 7:1-8'), left, 18, { anchor: 'start' }, 2);
+    // The middle of the week: a line down from it to its words.
+    o += line(half, base + 8, half, base + 182, 'var(--ink)', 2) + para(half + 9, base + 157, W('abomination') + at(`Daniel 9:27; ${lang() === 'en' ? 'Matthew' : 'Mateo'} 24:15-16`).replace(';\u00a0', '; '), 950 - half, 18, { anchor: 'start', bold: true }, 2);
+    // The great multitude: between seals 6 and 7, with no time of its own. One line, above the arcs.
     const m = x0 + sw * 6;
-    o += line(m, 106, m, base - 14, 'var(--ink)', 1) + `<path d="M${m} ${base - 5}l6 -9h-12z" fill="var(--ink)"/>` + para(950, 98, W('multitude'), 475, 14, { anchor: 'end' }, 1); // one line, above the arcs
-    o += dot(x0) + dot(half) + `<circle cx="${x1}" cy="${base}" r="7" fill="var(--ink)"/>` + para(x1 + 12, base - 30, W('returns'), 96, 14, { anchor: 'start', bold: true }, 2) + text(x1 + 12, base + 5, local('Revelation 19'), 14, { anchor: 'start', fill: 'var(--mut)' });
-    o += line(x0, 462, x1, 462, 'var(--gold)', 2) + line(x0, 452, x0, 462, 'var(--gold)', 2) + line(x1, 452, x1, 462, 'var(--gold)', 2) + rect(half - 60, 450, 120, 26, 'var(--bg)') + text(half, 469, W('years'), 19, { bold: true });
-    o += para(480, 498, W('label'), 920, 14, { fill: 'var(--mut)' }, 3);
+    o += line(m, 116, m, base - 14, 'var(--ink)', 1.5) + `<path d="M${m} ${base - 4}l7 -11h-14z" fill="var(--ink)"/>` + para(952, 110, W('multitude'), 860, 17, { anchor: 'end' }, 1);
+    o += dot(x0) + dot(half) + `<circle cx="${x1}" cy="${base}" r="8" fill="var(--ink)"/>` + para(side + 2, base - 44, W('returns'), sideW, 18, { anchor: 'start', bold: true }, 2) + para(side + 2, base + 6, local('Revelation 19'), sideW, 16, { anchor: 'start' }, 1);
+    o += line(x0, 486, x1, 486, 'var(--gold)', 3) + line(x0, 476, x0, 487, 'var(--gold)', 3) + line(x1, 476, x1, 487, 'var(--gold)', 3) + rect(half - 66, 473, 132, 26, 'var(--bg)') + text(half, 493, W('years'), 22, { bold: true });
+    o += para(480, 516, W('label'), 944, 16.5, {}, 2);
     return sheetOf(960, 540, o, W('title'));
   }
 
@@ -108,17 +114,17 @@ const Trib = (() => {
     return sheetOf(360, y1 + 160, o, W('title'));
   }
 
-  // ---------- one series, 960 × 596: four pictures and three ----------
+  // ---------- one series on paper, 960 × 596: four pictures and three ----------
   function panel(series) {
     least = 14;
-    let o = para(480, 34, W(series), 920, 25, { bold: true, fill: HUE[series] }, 1) + para(480, 58, local(W(series + 'Where')), 930, 14.5, { fill: 'var(--mut)' }, 2);
+    let o = para(480, 34, W(series), 920, 26, { bold: true }, 1) + para(480, 60, local(W(series + 'Where')), 930, 16, {}, 1);
     J(series).forEach((s, i) => {
       const w = 228, x = i < 4 ? 12 + i * 236 : 130 + (i - 4) * 236, y = i < 4 ? 82 : 336, h = 248;
       o += rect(x, y, w, h, 'var(--panel)', HUE[series], 'stroke-width="2"') + rect(x + 34, y + 6, w - 40, 76, '#c9d3e4') + picture(series, i, `x="${x + 34}" y="${y + 6}" width="${w - 40}" height="76"`);
-      o += `<circle cx="${x + 18}" cy="${y + 20}" r="13" fill="${HUE[series]}"/>` + text(x + 18, y + 25, String(i + 1), 15, { bold: true, fill: '#fff' });
+      o += `<circle cx="${x + 18}" cy="${y + 20}" r="13" fill="${DEEP[series]}"/>` + text(x + 18, y + 25, String(i + 1), 15, { bold: true, fill: '#fff' });
       // A long name takes a second line, and the description starts below it.
-      const more = (wrap(s.name, w - 10, 14.5).length - 1) * 17;
-      o += para(x + w / 2, y + 101, s.name, w - 10, 14.5, { bold: true }, 2) + para(x + w / 2, y + 120 + more, s.body, w - 12, 14, {}, 5) + text(x + w / 2, y + h - 8, local(s.ref), 14, { bold: true, fill: HUE[series] });
+      const more = (wrap(s.name, w - 10, 17, true).length - 1) * 20;
+      o += para(x + w / 2, y + 101, s.name, w - 10, 17, { bold: true }, 2) + para(x + w / 2, y + 122 + more, s.body, w - 12, 16, {}, more ? 4 : 5) + text(x + w / 2, y + h - 8, local(s.ref), 15, { bold: true });
     });
     return sheetOf(960, 596, o, W(series));
   }
@@ -130,11 +136,11 @@ const Trib = (() => {
     some.forEach((s, k) => {
       const w = 464, x = some.length > 1 ? 10 + k * 476 : 248, i = from + k;
       o += rect(x, 8, w, 486, 'var(--panel)', HUE[series], 'stroke-width="3"') + rect(x + 60, 18, w - 76, 178, '#c9d3e4') + picture(series, i, `x="${x + 60}" y="18" width="${w - 76}" height="178"`);
-      o += `<circle cx="${x + 32}" cy="44" r="23" fill="${HUE[series]}"/>` + text(x + 32, 54, String(i + 1), 28, { bold: true, fill: '#fff' });
-      const more = (wrap(s.name, w - 24, 34).length - 1) * 41;
-      o += para(x + w / 2, 232, s.name, w - 24, 34, { bold: true }, 2) + para(x + w / 2, 278 + more, s.body, w - 24, 31, {}, more ? 4 : 5) + text(x + w / 2, 480, local(s.ref), 26, { bold: true, fill: HUE[series] });
+      o += `<circle cx="${x + 32}" cy="44" r="23" fill="${DEEP[series]}"/>` + text(x + 32, 54, String(i + 1), 28, { bold: true, fill: '#fff' });
+      const more = (wrap(s.name, w - 24, 34, true).length - 1) * 41;
+      o += para(x + w / 2, 232, s.name, w - 24, 34, { bold: true }, 2) + para(x + w / 2, 278 + more, s.body, w - 24, 31, {}, more ? 4 : 5) + text(x + w / 2, 480, local(s.ref), 26, { bold: true });
     });
-    return sheetOf(960, 552, o + para(480, 520, local(W(series + 'Where')), 940, 20, { fill: 'var(--mut)' }, 2), W(series));
+    return sheetOf(960, 552, o + para(480, 520, local(W(series + 'Where')), 940, 20, {}, 2), W(series));
   }
   const slides = () => SERIES.flatMap(series => [0, 2, 4, 6].map(from => ({ title: `${W(series)} · ${from < 6 ? `${from + 1}–${from + 2}` : 7}`, svg: pair(series, from) })));
 
