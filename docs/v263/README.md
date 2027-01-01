@@ -98,6 +98,12 @@ line takes about 81 ms instead of 60 ms with the processor slowed 6 times. Regre
 beside the Millennium line gives a list without it; 2031: a tap beside the Babylon line opens the end panel). It does
 the same without this fix.
 
+### `language-browser` (2027-01-01)
+Failed once in a Full Regression: the English verse seemed to change after trying other languages. The words had not
+changed; the link number and ◆ mark had arrived between the two readings (the app adds them when their large file is
+there). The test now waits for the marks before both readings. With the marks held back for 1.2 s, the old test fails
+with the same message and the new one passes. The app is unchanged.
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.

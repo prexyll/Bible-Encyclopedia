@@ -24,7 +24,8 @@ try {
   const has = (selector, text) => page.locator(selector, {hasText: text}).first().waitFor({state: 'attached', timeout: 5000});
   await page.locator('#chart .chap').first().waitFor({state: 'attached'});
   assert.deepEqual(await bar(), ENGLISH);
-  const englishVerse = await (async () => { await go('#/bible/43/3'); await page.locator('#v16').waitFor(); return page.locator('#v16').textContent(); })();
+  // The link numbers are added after the words, when their large file arrives: wait for them before each comparison.
+  const englishVerse = await (async () => { await go('#/bible/43/3'); await page.locator('#v16 .xn').waitFor(); return page.locator('#v16').textContent(); })();
 
   for (const lang of ['tl', 'ceb', 'tl']) {
     const e = EXPECT[lang], say = m => `${m} (${lang})`;
@@ -52,7 +53,7 @@ try {
   assert.equal(await page.locator('#theme-toggle').getAttribute('title'), 'Color theme');
   assert.equal(await page.locator('#langs').getAttribute('aria-label'), 'Language');
   await go('#/bible/43/3');
-  await page.locator('#v16').waitFor();
+  await page.locator('#v16 .xn').waitFor();
   assert.equal(await page.locator('#v16').textContent(), englishVerse, 'the English verse is unchanged');
   await context.close();
   // No toolbar button is pushed off a phone's screen by the Legend button or by longer words, upright or sideways.
