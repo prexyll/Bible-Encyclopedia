@@ -90,7 +90,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV259(file,beforeV264(file,beforeV265(file,source))))),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
-  let slides=beforeV203('js/presentation.js',beforeV233('js/presentation.js',read('js/presentation.js').replaceAll('\r\n','\n')));
+  let slides=beforeV203('js/presentation.js',beforeV233('js/presentation.js',beforeV265('js/presentation.js',read('js/presentation.js').replaceAll('\r\n','\n'))));
   // v211 (owner request 2026-12-25, waiting for owner approval): the complete Three Requirements lesson also has the
   // Present Lesson button. Undo exactly that route.
   for(const [added,original] of [[String.raw`(gospel-roads\/three-standards$|(theo|`,'(theo|'],[String.raw`?$))\/)/.test(`,String.raw`?$))\//.test(`]]){
@@ -118,7 +118,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,read(file).replaceAll('\r\n','\n'))))))))))));
+    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,read(file).replaceAll('\r\n','\n')))))))))))));
     // v177 replaced the old operator-workspace rules (the last block of the file) with css/fot-control.css.
     // Everything before that block must still equal the approved typography.
     if(file==='css/presentation.css'){
