@@ -25,3 +25,13 @@ are the Daily Bible Reading files.
 - Crossword on a small phone: docs/known-defects/crossword-small-phone.md.
 - Presentation desk, slides in another language: the app waits for Chrome's own translator (`js/fot-translate.js`) without a time limit. In
   the test browser, which cannot download the translator's language files, a Bisaya lesson was then never ready. Not checked in an ordinary Chrome.
+
+## Checks (on `5525d1a9`, 2027-01-01, 2-core Linux)
+- Full Regression 94 of 94 (343 unit tests, the database tests, offline use, and updates from every older release on the list, v265 included).
+- Low-end devices and slow internet 2 of 2, stress 2 of 2. Front page 298 KB of 340 (v265: 298).
+- `tools/measure-updates.mjs`: small release 54 KB, ready after 2.3 s (fast line) and 7.3 s (very slow); major 375 KB, 2.2 and 14.6 s;
+  interrupted 388 KB, 36.4 s. v265 measured the same day: 54 KB, 2.5 and 7.2 s; 375 KB, 2.1 and 14.6 s; 388 KB, 36.3 s.
+- The real update v265 to v266, one device with 21 saved settings (reading progress with an earlier year, church details, print settings,
+  schedules, translations, ministry progress, theme, language) and two media files: it updated by itself, every one was unchanged, and
+  the only new entry was the app's own note of the update (`fot-switches`). Afterwards it opened offline, with Drawing 71.
+- Not tried: a real projector, phone, iPhone or Windows computer.
