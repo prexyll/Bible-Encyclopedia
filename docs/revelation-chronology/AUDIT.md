@@ -91,3 +91,17 @@ The master chart is approved, with these points. The sections above are the audi
   v264, not of this branch (no ministry code is changed): on v264, 27 of 200 crosswords on that screen scroll, by 2 to 13
   pixels. The words are chosen at random, so the test fails only sometimes.
 - Not merged and not published: waiting for the owner's decision on that fault.
+
+## Final visual review (2027-01-01): made beside v265, released after it as v266 (docs/v266/README.md)
+The placements and words are the approved ones; only the drawing changed.
+- Whole chart: no letter under 16 in a picture 960 wide (was 14). Seal names stay inside their arcs (they crossed the dashed lines), the
+  Cebuano heading stays in its box, a reference is never divided, and the words of the middle stand beside their own line. Series names
+  are white on a darker shade of their colour (gold and purple letters were weak on light themes). The arrow "← 7" is gone.
+- Printed series pages and the two-judgment slides: references and headings in the text colour; larger words on paper.
+- `tests/tribulation-chart-browser.mjs` now also checks names inside arcs, boxes and cards, and the larger letters.
+- The Timeline record (`tests/chart-v259/`) was made again after the owner's approval (`ee998214`), so `browser` and `mobile-compat` no longer wait.
+- Not tried on a real projector.
+
+**The Timeline test that failed now and then** (`timeline-leave-browser`) pressed + and then the right arrow at once. The arrow appears only
+with the next drawn frame, so on a busy computer it was not there yet. Shown by making the next frame 0.7 s late: the old step fails
+6 of 6 with the same message, the new one 0 of 6. The test now requires the arrow to appear, then presses it. Every other check is unchanged.

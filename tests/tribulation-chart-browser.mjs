@@ -20,7 +20,15 @@ const faults = svg => {
   for (const line of svg.querySelectorAll('line[stroke-dasharray="6 5"]')) { const x = +line.getAttribute('x1'), top = Math.min(+line.getAttribute('y1'), +line.getAttribute('y2')), bottom = Math.max(+line.getAttribute('y1'), +line.getAttribute('y2'));
     if (x === +line.getAttribute('x2')) for (const a of boxes) if (x > a.l + 1 && x < a.r - 1 && a.t < bottom && a.b > top) out.push(`the middle line crosses ${a.text}`); }
   // Readable letters, as in every Bible Drawing: at least 14 in a picture 960 wide.
-  if (W === 960) for (const t of svg.querySelectorAll('text')) if (!t.closest('svg svg') && +t.getAttribute('font-size') < 14) out.push(`${t.textContent} has small letters`);
+  // The whole chart and the projector slides: at least 16 (21 on a screen 720 high).
+  const least = H === 596 ? 14 : 16;
+  if (W === 960) for (const t of svg.querySelectorAll('text')) if (!t.closest('svg svg') && +t.getAttribute('font-size') < least) out.push(`${t.textContent} has small letters`);
+  // A heading stays inside its box, and nothing leaves the card it stands in.
+  for (const rect of svg.querySelectorAll('rect[rx="8"]')) { if (rect.closest('svg svg')) continue; const q = rect.getBBox();
+    for (const a of boxes) if (a.t < q.y + q.height && a.b > q.y && a.l < q.x + q.width && a.r > q.x && (a.l < q.x - .5 || a.r > q.x + q.width + .5 || a.b > q.y + q.height + .5 || a.t < q.y - .5)) out.push(`${a.text} crosses the edge of its box`); }
+  // A seal's name stays between the two sides of its arc.
+  for (const arc of svg.querySelectorAll('path[stroke-dasharray="9 4"]')) { const q = arc.getBBox(), P = (x, y) => Object.assign(svg.createSVGPoint(), {x, y});
+    for (const a of boxes) if (a.l + a.r > 2 * q.x && a.l + a.r < 2 * (q.x + q.width) && a.t > q.y && a.b < q.y + q.height) for (const x of [a.l, a.r]) if (!arc.isPointInFill(P(x, a.t))) out.push(`${a.text} crosses its arc`); }
   return out;
 };
 try {

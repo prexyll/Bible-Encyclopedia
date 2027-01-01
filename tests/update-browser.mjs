@@ -12,7 +12,7 @@ import { chromium, root, output, copyOf } from './browser-support.mjs';
 const { devices } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 // Releases that are already on readers' devices.
-const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613', v257: '1379be2', v258: '63e5151', v259: '7fb22bf', v260: '40fd5a2', v261: '896f3d9', v262: '81737383', v263: 'c5c26ba5', v264: '37211575' };
+const RELEASED = { v236: 'fe3ae4d', v238: 'db83413', v239: 'd2b9ba4', v240: 'f589232', v241: '2c7a7f1', v242: '9d827f3', v243: '6be0d6b', v244: '09d1096', v245: 'ca66f02', v255: '7945584', v256: '865d613', v257: '1379be2', v258: '63e5151', v259: '7fb22bf', v260: '40fd5a2', v261: '896f3d9', v262: '81737383', v263: 'c5c26ba5', v264: '37211575', v265: 'ec023e54' };
 // Two tests share this file, so that neither is near the runner's time limit:
 //   update-browser          every release: from the previous one (the last of RELEASED), then everything after it
 //   update-history-browser  readers who stayed away: every older release, and the installed app from v238 onward

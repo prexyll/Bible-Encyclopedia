@@ -147,7 +147,9 @@ try {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', {rate: 6});
     for (let i = 0; i < 12; i++) {
-      if (i % 4 === 2 && await page.locator('#goR').isHidden()) await page.locator('#zi').click({force: true}); // room to move right
+      // Room to move right. The arrow appears with the first step of the zoom, half a second later on a slow computer: it must appear
+      // (waitFor fails if it does not), and only then can it be pressed.
+      if (i % 4 === 2 && await page.locator('#goR').isHidden()) { await page.locator('#zi').click({force: true}); await page.locator('#goR').waitFor({state: 'visible', timeout: 10000}); }
       await page.locator(['#zi', '#zo', '#goR', '#zr'][i % 4]).click({force: true});
       await page.waitForTimeout((i % 3) * 90);
       await page.evaluate(h => { location.hash = h; }, ['#/about', '#/study', '#/end', '#/calendar'][i % 4]);

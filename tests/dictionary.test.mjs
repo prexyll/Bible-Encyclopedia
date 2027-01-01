@@ -7,6 +7,7 @@ import {beforeV260} from './approved-v260.mjs';
 import {beforeV261} from './approved-v261.mjs';
 import {beforeV263} from './approved-v263.mjs';
 import {beforeV265} from './approved-v265.mjs';
+import {beforeV266} from './approved-v266.mjs';
 import {beforeV264} from './approved-v264.mjs';
 import {beforeV241} from './approved-v241.mjs';
 import {beforeV246} from './approved-v246.mjs';
@@ -87,10 +88,10 @@ test('complete index stays outside startup and no frozen content changes are nee
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
   // v177 (owner request 2026-12-22) rebuilds the Control Center and Hymnal, so their page files left this list.
   const frozen=['db','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js'];
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV259(file,beforeV264(file,beforeV265(file,source))))),[]);
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV259(file,beforeV264(file,beforeV265(file,beforeV266(file,source)))))),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
-  let slides=beforeV203('js/presentation.js',beforeV233('js/presentation.js',beforeV265('js/presentation.js',read('js/presentation.js').replaceAll('\r\n','\n'))));
+  let slides=beforeV203('js/presentation.js',beforeV233('js/presentation.js',beforeV265('js/presentation.js',beforeV266('js/presentation.js',read('js/presentation.js').replaceAll('\r\n','\n')))));
   // v211 (owner request 2026-12-25, waiting for owner approval): the complete Three Requirements lesson also has the
   // Present Lesson button. Undo exactly that route.
   for(const [added,original] of [[String.raw`(gospel-roads\/three-standards$|(theo|`,'(theo|'],[String.raw`?$))\/)/.test(`,String.raw`?$))\//.test(`]]){
@@ -118,7 +119,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // Pin their reviewed contents instead of removing them from preservation coverage.
   for (const file of ['js/bible.js','css/presentation.css']) {
     const approved=execFileSync('git',['show','c5dea14c7f018a542bcf31c6a8dff29f0b7a2a95:'+file],{encoding:'utf8'});
-    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,read(file).replaceAll('\r\n','\n')))))))))))));
+    let current=beforeV189(file,beforeV233(file,beforeV234(file,beforeV240(file,beforeV241(file,beforeV257(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,beforeV266(file,read(file).replaceAll('\r\n','\n'))))))))))))));
     // v177 replaced the old operator-workspace rules (the last block of the file) with css/fot-control.css.
     // Everything before that block must still equal the approved typography.
     if(file==='css/presentation.css'){
@@ -154,7 +155,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   const surveyRows=s=>JSON.parse(s.match(/const SURVEY=(.*);/)[1]).map(({writer,...rest})=>rest);
   assert.deepEqual(surveyRows(read('data/survey.js')),surveyRows(relabel(execFileSync('git',['show','4e14fd9:data/survey.js'],{encoding:'utf8'}))),'the earlier survey');
   const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
-  assert.deepEqual(lessonRows(beforeV225('data/lessons.js',beforeV265('data/lessons.js',read('data/lessons.js').replaceAll('\r\n','\n')))).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,source)))))))))),added);
+  assert.deepEqual(lessonRows(beforeV225('data/lessons.js',beforeV265('data/lessons.js',beforeV266('data/lessons.js',read('data/lessons.js').replaceAll('\r\n','\n'))))).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,beforeV266(file,source))))))))))),added);
 });
 

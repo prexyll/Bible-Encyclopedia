@@ -1,6 +1,4 @@
-import fs from 'node:fs/promises';
 import path from 'node:path';
-import http from 'node:http';
 import os from 'node:os';
 import fsSync from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -41,21 +39,7 @@ export const frame=async page=>{await page.bringToFront();await page.evaluate(()
 // The first page is drawn before the reading font arrives; compare only once the font is in place.
 export const fontReady=async page=>{await page.waitForFunction(()=>!document.documentElement.classList.contains('fot-font-pending')&&document.fonts.status==='loaded');await frame(page);};
 export const fileURL=dir=>pathToFileURL(path.join(dir,'index.html')).href;
-export async function serve(dir){
-  const server=http.createServer(async(req,res)=>{
-    try{
-      const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '')||'index.html';
-      const target=path.resolve(dir,rel);
-      if(!target.startsWith(path.resolve(dir)+path.sep))throw Error('outside root');
-      const data=await fs.readFile(target),ext=path.extname(target);
-      res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'})[ext]||'application/octet-stream');
-      res.end(data);
-    }catch{res.statusCode=404;res.end('Not found');}
-  });
-  await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  return {url:'http://127.0.0.1:'+server.address().port+'/',close:()=>new Promise(r=>server.close(r))};
-}
-
+export {serve} from './test-server.mjs';
 export const launchOptions=process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{};
 // The language, as a reader chooses it: three buttons where there is room, one list on small screens (v261). A list that is
 // there but hidden, or a button that is hidden, is never pressed: the choice that can be seen is used.

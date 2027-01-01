@@ -1,3 +1,7 @@
+# v266 Tribulation chart readable from a distance - for the owner's review (2027-01-01)
+
+Branch `claude/v266-chart-readability`, from v265. Not merged, not published: docs/v266/README.md.
+
 # v264 Daily Bible Reading hotfix - approved for release (owner, 2027-01-01)
 
 Branch `claude/hotfix-reading-sequence`, from v263. Every reading plan begins with Genesis 1–3, whatever weekday its first day is: docs/v264/README.md.
