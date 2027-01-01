@@ -95,3 +95,11 @@ The placements and words are the approved ones; only the drawing changed.
 **The Timeline test that failed now and then** (`timeline-leave-browser`) pressed + and then the right arrow at once. The arrow appears only
 with the next drawn frame, so on a busy computer it was not there yet. Shown by making the next frame 0.7 s late: the old step fails
 6 of 6 with the same message, the new one 0 of 6. The test now requires the arrow to appear, then presses it. Every other check is unchanged.
+
+## Final checks on `214a38a2` (2027-01-01)
+Full Regression 93 of 94 (341 unit tests, all database tests, every older release updating to v265), low-end 2 of 2, stress 2 of 2, front page 298 KB of 340.
+Updates, `tools/measure-updates.mjs`: small 54 KB, major 375 KB (v264: 54 and 374).
+- The one that did not pass: `fot-library-browser` stopped for 15 minutes while the browser closed a page whose checks had all passed; the
+  offline part after it had not begun. Repeated two at a time under load: 10 of 10 on v265, 10 of 10 on v264. Cause in the browser not found.
+- `ministry-games-browser` passed here. It failed once in an earlier run of this day: a crossword made at random is 2-4 pixels too high on the
+  small phone. The ministry code is the same as in v264. Open, for a change of its own.
