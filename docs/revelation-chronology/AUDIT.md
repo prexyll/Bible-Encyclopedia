@@ -59,5 +59,14 @@ The master chart is approved, with these points. The sections above are the audi
 - Tagalog and Cebuano wording is new and needs a native speaker.
 - The drawing's title, the lesson, theology topic and prophecy views are English only, as before.
 - The Timeline prophecy lines end at new places, so the approved chart record (`tests/chart-v259/`) differs where the
-  Tribulation is. It is recorded again only after you have seen the change.
+  Tribulation is. It is recorded again only after you have seen the change. Until then `tests/browser.mjs` and
+  `tests/mobile-compat.mjs` fail. Checked (2027-01-01): with the old event days put back, all six records match exactly,
+  and every changed line belongs to the trumpets, vials, woman, mark, three angels or Babylon prophecies.
 - No other teacher has checked the chart.
+
+## Found by Full Regression and fixed
+- Some letters in the new chart were smaller than 14, the Bible Drawings minimum.
+- On a phone the drawing's own six steps were not listed under the chart.
+- Older fault, also in v263: lines listed after a tap near the right edge did not stay lit once the side panel narrowed
+  the chart. The moved lines exposed it.
+- Test only: one tap point fell on the edge of another line's name. The test now keeps its point 2 pixels clear.
