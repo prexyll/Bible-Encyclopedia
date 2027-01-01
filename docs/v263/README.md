@@ -67,6 +67,26 @@ Print Studio 244, Timeline and Prophecy 288). The one failure: `timeline-books-b
 the fault already listed above; it then passed 3 of 3 runs alone. **Its cause is still not found.** The map's own test
 passed.
 
+### The `timeline-books-browser` hang, investigated (2026-12-31 and 2027-01-01)
+**Cause: Chromium stops drawing the page.** In Chromium's own trace of a stalled page a new picture of the Timeline was
+waiting to be shown and never became ready (`has_pending_tree: true`, `pending_tree_is_ready_for_activation: false`),
+so the page got no more animation frames. The test's wait for a still chart then never ended.
+
+- The app's code kept working: timers ran, a tap opened the right popup. Blank pages in the same browser kept drawing.
+  Bringing the page forward or resizing it did not restart it.
+- It happened only under a heavy load (6 to 8 copies of the test at once; roughly 1 run in 20), in the headless shell,
+  in new headless Chromium and once in 64 runs of a visible browser. It was already seen on the published v262.
+- The two pictures of the first failure were of the two healthy languages: a stuck page cannot be photographed.
+- A visible browser on a virtual screen first failed for another reason: the screen's own mouse pointer lay under the
+  window. With the pointer outside the window those failures stopped.
+
+**Judged a test reliability problem, not a fault in the app's code.** What is not proven: that the size of the Timeline
+drawing plays no part, and that no real device under heavy load could meet it. It has not been seen outside these tests.
+
+Changes, with no check removed and no limit raised: the test runs alone (`tests/test-areas.mjs`); a page that gets no
+frame for 30 s fails with that message instead of hanging for 15 minutes; the failure helper lists any page it could not
+photograph. With frames switched off on purpose the test failed in 32 s with the message. Alone it passed 30 of 30.
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.
