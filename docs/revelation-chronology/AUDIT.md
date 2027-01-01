@@ -70,3 +70,14 @@ The master chart is approved, with these points. The sections above are the audi
 - Older fault, also in v263: lines listed after a tap near the right edge did not stay lit once the side panel narrowed
   the chart. The moved lines exposed it.
 - Test only: one tap point fell on the edge of another line's name. The test now keeps its point 2 pixels clear.
+
+## Output review and the v265 run (2027-01-01)
+- Fixed: Present Lesson on drawing 71 showed headings only; the Live window drew the main chart in English.
+- Fixed in a test: `offline-browser` failed at random, because the app could install the new version before the test had
+  switched its simulated failure on.
+- v264 (reading hotfix) merged. Full Regression 91 of 94; low-end 2 of 2; stress 2 of 2; updates and offline 4 of 4.
+- Open: `browser` and `mobile-compat` wait for approval of the Timeline record.
+- Open: `ministry-games-browser` failed once of the full runs (small phone, one crossword scrolls 2 px). It passed alone
+  here and on v264. No ministry code is changed on this branch. Folder:
+  `work/test-results/failures/2027-01-01T07-46-49-626Z-ministry-games-browser`.
+- Present Lesson shows the words only, no chart picture, as for every drawing.

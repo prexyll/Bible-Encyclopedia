@@ -213,3 +213,13 @@ The Bible text, Strong's and dictionary files have no version number: `offline-m
 
 The browser test needs Playwright and the `openssl` command, and opens real windows (on Linux without a screen, put `xvfb-run -a` before it).
 It cannot test a real iPhone, Android phone, Mac or Windows PC: check those by hand before release.
+
+## v265 (Revelation correction, on its review branch, not released; measured 2027-01-01)
+- Start, every request counted: front page 298 KB of 340 (v264: 298), Timeline and Prophecy 289, Print Studio 245, Teach 224.
+- `tools/measure-updates.mjs` (KB, then seconds until updated). Small release: fast 54 / 2.1, slow 48 / 3.9, very slow
+  48 / 6.9. Major release: fast 375 / 2.1, slow 370 / 6.0, very slow 370 / 14.4, interrupted 388 / 36.3.
+- The real v264 to v265 update is larger than these simulated releases: 24 files, about 692 KB compressed (worked out by
+  compressing the changed files, not measured in a browser). Most of it is `data/theology.js` (265 KB) and
+  `data/teaching-library.js` (137 KB): each is one file, so one changed topic sends all of it. Needs the owner's
+  acceptance before release.
+- Low-end and slow internet 2 of 2, stress 2 of 2. Memory and old-device page times were not measured separately.
