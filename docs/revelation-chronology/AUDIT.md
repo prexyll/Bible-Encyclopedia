@@ -81,3 +81,13 @@ The master chart is approved, with these points. The sections above are the audi
   here and on v264. No ministry code is changed on this branch. Folder:
   `work/test-results/failures/2027-01-01T07-46-49-626Z-ministry-games-browser`.
 - Present Lesson shows the words only, no chart picture, as for every drawing.
+
+## Final run, and one check that does not pass (2027-01-01)
+- The owner approved the screenshots and designs, the midpoint reference "Daniel 9:27; Matthew 24:15-16", and publishing
+  v265 if all required checks pass. The Timeline record was made again: only the six Tribulation lines moved.
+- Full Regression 93 of 94; low-end 2 of 2; stress 2 of 2; updates and offline 4 of 4; every start page within 340 KB
+  (front page 298).
+- Failed: `ministry-games-browser`, small phone (360x640), crossword, "the game scrolls". It is a fault of the published
+  v264, not of this branch (no ministry code is changed): on v264, 27 of 200 crosswords on that screen scroll, by 2 to 13
+  pixels. The words are chosen at random, so the test fails only sometimes.
+- Not merged and not published: waiting for the owner's decision on that fault.
