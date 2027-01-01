@@ -268,6 +268,9 @@ try {
 
   // ---------- 6. A new version: downloaded beside the old one, never switched under a presentation ----------
   step('new version while presenting');
+  // The changed Bible file fails first: the old version stays complete and in use. The failure is switched on before the
+  // new version is published, because the app looks for updates by itself and could otherwise install it first.
+  net.fail = url => url.searchParams.has('fot-offline') && url.pathname === '/data/bible/KJV/1.js';
   const next = version + 1, edit = (file, change) => fs.writeFileSync(path.join(site, file), change(fs.readFileSync(path.join(site, file), 'utf8')));
   for (const file of ['index.html', 'fot-live.html']) edit(file, s => s.replaceAll(`?v=${version}`, `?v=${next}`));
   edit('sw.js', s => s.replace(`be-v${version}`, `be-v${next}`));
@@ -285,8 +288,6 @@ try {
   await app.locator('.fot-go').click();
   await until('LIVE', () => app.evaluate(() => FOTShow.output() === 'live'));
   await app.evaluate(() => { window.__sameLoad = true; });
-  // The changed Bible file fails first: the old version stays complete and in use.
-  net.fail = url => url.searchParams.has('fot-offline') && url.pathname === '/data/bible/KJV/1.js';
   await app.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
   await until('update failure', () => app.evaluate(() => FOTOffline.update.phase === 'failed'), 120000);
   const during = () => app.evaluate(async () => ({

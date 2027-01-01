@@ -9,7 +9,7 @@ const open = async (lang, width, height, hash, theme = '') => {
   const context = await browser.newContext({viewport: {width, height}, offline: true}), page = await context.newPage();
   page.on('pageerror', e => errors.push(e.stack || e.message));
   await page.addInitScript(([l, t]) => { localStorage.setItem('be-lang', l); localStorage.setItem('be-new', '0'); if (t) localStorage.setItem('be-theme', t); }, [lang, theme]);
-  await page.goto(app + hash);
+  await page.goto(/\.html/.test(hash) ? app.replace(/index\.html$/, '') + hash : app + hash);
   return page;
 };
 // Names in a picture may not lie on each other, nor be crossed by the dashed line of the middle.
@@ -55,6 +55,23 @@ try {
     await print.getByRole('button', {name, exact: true}).click();
     await print.waitForFunction(n => document.querySelector('.pc-pic')?.textContent.includes(n.replace('The seven ', '').replace(/^./, c => c.toUpperCase())), name);
     assert.equal(await print.locator('.pc-pic').count(), 1, name);
+  }
+  // Present Lesson teaches the twenty-one judgments and the notes, not headings alone.
+  const lesson = await open('tl', 1366, 768, '#/study/visuals/71');
+  await lesson.locator('.trib-list ol>li').first().waitFor({state: 'attached', timeout: 60000});
+  await lesson.locator('#present-launch').click();
+  await lesson.waitForFunction(() => /\/ ?\d+/.test(document.querySelector('#presentation-count')?.textContent || ''));
+  let said = '';
+  for (let i = 0; i < 80; i++) { said += ' ' + await lesson.locator('#presentation-paper').innerText(); const next = lesson.locator('[data-present-next]'); if (await next.isDisabled()) break; await next.click(); await lesson.waitForTimeout(80); }
+  const taught = await lesson.evaluate(() => [...['seals', 'trumpets', 'vials'].flatMap(s => Trib.judgments(s).map(j => j.body)), ...Trib.notes().flatMap(n => n.lines)]);
+  const flat = s => s.replace(/\s+/g, '');
+  assert.deepEqual(taught.filter(line => !flat(said).includes(flat(line).slice(0, 25))), [], 'missing from Present Lesson');
+  // The Live window has no app around it: the chart it draws is still in the chosen language.
+  for (const [lang, title] of [['tl', 'Kapighatian'], ['ceb', 'Kagul-anan']]) {
+    const live = await open(lang, 1280, 720, 'fot-live.html');
+    await live.waitForFunction(() => typeof Trib !== 'undefined');
+    assert.match(await live.evaluate(() => FOTVisuals.svg(71)), new RegExp(title), lang + ': the Live chart');
+    await live.context().close();
   }
   // The Timeline, close on the seven years: every name ends inside them.
   const time = await open('en', 1600, 1700, '#/time');

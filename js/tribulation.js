@@ -3,13 +3,14 @@
 // Bible Drawing 71, so it opens full screen, presents and prints like the other drawings. Words: data/tribulation.js.
 // The pictures are the parts of the prophecy drawings (js/scenes.js). Also loaded by fot-live.html.
 const Trib = (() => {
-  const L = () => ({ tl: 1, ceb: 2 })[typeof LANG === 'undefined' ? 'en' : LANG] || 0;
+  const lang = () => { if (typeof LANG !== 'undefined') return LANG; try { return localStorage.getItem('be-lang') || 'en'; } catch { return 'en'; } };
+  const L = () => ({ tl: 1, ceb: 2 })[lang()] || 0;
   const W = key => TRIBULATION.words[key][L()];
   const J = series => TRIBULATION.judgments[series].map(([name, body, ref]) => ({ name: name[L()], body: body[L()], ref }));
   const notes = kind => TRIBULATION.notes[kind].map(n => n[L()]);
   const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // A reference in the reader's language ("Apocalipsis 6:1-2").
-  const local = ref => { const ed = typeof LANG === 'undefined' ? '' : { tl: 'ADB', ceb: 'BUGNA' }[LANG]; return ed && typeof bookName === 'function' ? ref.replace(/^Revelation/, bookName(66, ed)) : ref; };
+  const local = ref => { const ed = { tl: 'ADB', ceb: 'BUGNA' }[lang()]; return ed ? ref.replace(/^Revelation/, typeof bookName === 'function' ? bookName(66, ed) : ed === 'ADB' ? 'Pahayag' : 'Bugna') : ref; };
   const SERIES = ['seals', 'trumpets', 'vials'], ONE = { seals: 'seal', trumpets: 'trumpet', vials: 'vial' };
   const HUE = { seals: '#c4503c', trumpets: '#b8860b', vials: '#9a5cb8' };
 
@@ -127,10 +128,10 @@ const Trib = (() => {
   // ---------- on the page, under the chart: every judgment as text with its picture, readable at any size ----------
   function html() {
     const links = ref => typeof refLinks === 'function' && L() === 0 ? refLinks(ref) : esc_(local(ref));
-    return `<div class="trib-list">${SERIES.map(series => `<section data-series="${series}" style="--hue:${HUE[series]}"><h2>${esc_(W(series))}</h2><p class="hint">${esc_(local(W(series + 'Where')))}</p><ol>${J(series).map((s, i) =>
-      `<li><span class="trib-pic">${picture(series, i)}</span><b>${esc_(W(ONE[series]))} ${i + 1}. ${esc_(s.name)}</b><span>${esc_(s.body)}</span><span class="refs">${links(s.ref)}</span></li>`).join('')}</ol></section>`).join('')}
-      ${noteList().map(n => `<section data-note="${n.kind}"><h2>${esc_(n.head)}</h2><ul>${n.lines.map(x => `<li>${esc_(x)}</li>`).join('')}</ul></section>`).join('')}
-      ${L() ? `<p class="hint">${esc_(W('translation'))}</p>` : ''}</div>`;
+    return `<div class="trib-list">${SERIES.map(series => `<section class="enc-sec" data-series="${series}" style="--hue:${HUE[series]}"><h2>${esc_(W(series))}</h2><p class="trib-where">${esc_(local(W(series + 'Where')))}</p><ol>${J(series).map((s, i) =>
+      `<li><span class="trib-pic">${picture(series, i)}</span><b>${esc_(W(ONE[series]))} ${i + 1}. ${esc_(s.name)}</b><i hidden>: </i><span>${esc_(s.body)}</span> <span class="refs">${links(s.ref)}</span></li>`).join('')}</ol></section>`).join('')}
+      ${noteList().map(n => `<section class="enc-sec" data-note="${n.kind}"><h2>${esc_(n.head)}</h2><ul>${n.lines.map(x => `<li>${esc_(x)}</li>`).join('')}</ul></section>`).join('')}
+      ${L() ? `<p class="meta">${esc_(W('translation'))}</p>` : ''}</div>`;
   }
   // ---------- for slides, the Teaching Library and print ----------
   const panels = () => SERIES.map(series => ({ id: series, title: W(series), svg: panel(series) }));
@@ -139,6 +140,7 @@ const Trib = (() => {
     const style = document.createElement('style');
     style.textContent = `.trib-list ol{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .trib-list ol>li{display:flex;flex-direction:column;gap:.25em;padding:10px;border:2px solid var(--hue);border-radius:12px;background:var(--panel)}
+.trib-where{font-size:.9em;color:var(--mut)}
 .trib-pic{display:block;height:150px;border-radius:8px;background:#c9d3e4}.trib-pic svg{display:block;width:100%;height:100%}`;
     document.head.append(style);
   }
