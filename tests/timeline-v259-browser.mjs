@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import { chromium, launchOptions, root, fileURL, frame } from './browser-support.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
-const start = async (lang, width, height, touch) => {
+const start = async (lang, width, height, touch, today) => {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: !!touch, reducedMotion: 'reduce', offline: true }), page = await context.newPage();
   await context.addInitScript(lang => { if (location.protocol === 'file:') localStorage.setItem('be-lang', lang); }, lang);
-  page.on('pageerror', e => errors.push(lang + ': ' + e)); await page.goto(app + '#/time');
+  page.on('pageerror', e => errors.push(lang + ': ' + e)); if (today) await page.clock.setFixedTime(new Date(today));
+  await page.goto(app + '#/time');
   await page.waitForFunction(() => laterReady(['timelineBooks', 'timelinePeople']) && document.querySelector('#chart .who')); await frame(page); return page;
 };
 const view = (page, from, to) => page.evaluate(async ([from, to]) => {
@@ -21,8 +22,10 @@ const choose = async (page, act) => { await page.evaluate(act => { const b = doc
 try {
   await Promise.all([
     // ---------- Every line can be chosen by itself ----------
-    ...[[1366, 800, false, 0], [390, 844, true, 9]].map(async ([width, height, touch, miss]) => {
-      const page = await start('en', width, height, touch), wrong = []; let tapped = 0;
+    // The chart's "Today" follows the calendar and moves every line a little. 2027 is kept by name: there four lines end
+    // together on a phone, and two of them were left out of the list because the distance to a sharp bend was misjudged.
+    ...[[1366, 800, false, 0], [390, 844, true, 9], [390, 844, true, 9, '2027-06-01T12:00:00']].map(async ([width, height, touch, miss, today]) => {
+      const page = await start('en', width, height, touch, today), wrong = []; let tapped = 0;
       for (const [from, to] of touch ? [[-1500, 40], [-1500, -700], [-760, -560], [-620, -430], [-30, 60], [90, 2090], [2030, 2100]] : [[-1500, 40], [-760, -430], [90, 2090]]) {
         await view(page, from, to);
         const acts = await page.evaluate(() => [...document.querySelectorAll('#chart .arc')].map(e => e.dataset.act));

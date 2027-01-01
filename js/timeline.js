@@ -510,7 +510,10 @@ function viewTime(el) {
   // The prophecy line nearest to the finger or the mouse. Where several run together there, a list to choose from.
   const nearLine = (cx, cy, r) => {
     const box = chart.getBoundingClientRect(), x = cx - box.left, y = cy - box.top, L = lay?.lanes.find(l => l.id === 'arcs'); if (!L || y < L.y || y > L.y + L.h + 5) return null;
-    const near = $$('.arc', chart).map(g => { let d = 1e9; for (const p of $$('path[stroke]', g)) { const n = p.getTotalLength(), steps = Math.max(8, Math.min(80, n / 12)); let u = null; for (let i = 0; i <= steps; i++) { const v = p.getPointAtLength(n * i / steps), dy = y - L.y; if (u) { const a = v.x - u.x, b = v.y - u.y, f = Math.max(0, Math.min(1, ((x - u.x) * a + (dy - u.y) * b) / (a * a + b * b || 1))); d = Math.min(d, Math.hypot(u.x + f * a - x, u.y + f * b - dy)); } u = v; } } return { d, a: g.dataset.act }; }).filter(o => o.d <= r).sort((m, n) => m.d - n.d);
+    // How near a stretch of a path comes, measured in straight pieces: [distance, the piece]
+    const measure = (p, from, to, steps) => { let d = 1e9, at = 0, u = null; const dy = y - L.y; for (let i = 0; i <= steps; i++) { const v = p.getPointAtLength(from + (to - from) * i / steps); if (u) { const a = v.x - u.x, b = v.y - u.y, f = Math.max(0, Math.min(1, ((x - u.x) * a + (dy - u.y) * b) / (a * a + b * b || 1))), e = Math.hypot(u.x + f * a - x, u.y + f * b - dy); if (e < d) { d = e; at = i; } } u = v; } return [d, at]; };
+    // Long pieces cut a sharp bend short, by several pixels: measure the nearest stretch of a close line again, finely.
+    const near = $$('.arc', chart).map(g => { let d = 1e9; for (const p of $$('path[stroke]', g)) { const n = p.getTotalLength(), steps = Math.ceil(Math.max(8, Math.min(80, n / 12))); let [e, i] = measure(p, 0, n, steps); if (e < r + 8) e = Math.min(e, measure(p, n * Math.max(0, i - 2) / steps, n * Math.min(steps, i + 1) / steps, 12)[0]); d = Math.min(d, e); } return { d, a: g.dataset.act }; }).filter(o => o.d <= r).sort((m, n) => m.d - n.d);
     const ids = [...new Set(near.filter(o => o.d <= near[0].d + 3).flatMap(o => o.a.slice(o.a.indexOf(':') + 1).split(',')))];
     return ids.length > 1 ? 'ends:' + ids : ids.length ? 'pr:' + ids[0] : null;
   };

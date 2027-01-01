@@ -87,6 +87,17 @@ Changes, with no check removed and no limit raised: the test runs alone (`tests/
 frame for 30 s fails with that message instead of hanging for 15 minutes; the failure helper lists any page it could not
 photograph. With frames switched off on purpose the test failed in 32 s with the message. Alone it passed 30 of 30.
 
+### Lines left out of the list where several meet (found 2027-01-01, also in published v262)
+On a phone, a finger where four prophecy lines end together was given only two of them. The app measured each long curve
+in at most 80 straight pieces, which cut a sharp bend short by up to 6 px. It showed on 1 January, when "Today" moved
+to 2027 and shifted the chart. A close line is now measured again finely (`nearLine` in `js/timeline.js`). A tap on a
+line takes about 81 ms instead of 60 ms with the processor slowed 6 times. Regression test:
+`tests/timeline-v259-browser.mjs`, which keeps a 2027 clock and fails without the fix.
+
+**Still open, not changed here:** with the year forced to 2028 or 2031 the same test fails on another tap (2028: a tap
+beside the Millennium line gives a list without it; 2031: a tap beside the Babylon line opens the end panel). It does
+the same without this fix.
+
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.
