@@ -1,3 +1,8 @@
+# v264 Daily Bible Reading hotfix - approved for release (owner, 2027-01-01)
+
+Branch `claude/hotfix-reading-sequence`, from v263. Every reading plan begins with Genesis 1–3, whatever weekday its first day is: docs/v264/README.md.
+This replaces the older rule in this file that ties each kind of reading to a weekday. The Revelation correction follows as v265.
+
 # v263 Search, Timeline, usability and the Twelve Tribes map - approved and published (2027-01-01)
 
 Published as `c5c26ba5`; the live check is in docs/v263/README.md. Next, on a separate branch and only for the owner's review: the Revelation judgment chart after the owner's reference drawing (unified Tribulation chronology, with the combined Seals, Trumpets and Vials drawing).

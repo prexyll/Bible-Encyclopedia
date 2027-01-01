@@ -38,3 +38,8 @@ Run on the same files with the number 265, before the owner chose 264:
   the right arrow at once, but the arrow appears only when the chart has moved (454 ms on v263 and 672 ms here with the processor 6x
   slower, measured). The Timeline code and the test are the same bytes as in v263. Alone it passed 10 of 10 on both. The test should
   wait for the arrow; that is left for a separate change.
+
+Run again on the final v264 files: 341 of 341 unit tests; `reading-progress`, `reading-calendar`, `home`, `offline` and
+`timeline-leave` 5 of 5; `update-browser` (v263 to v264, interrupted and failed updates) 1 of 1. Start: front page 298 KB of 340
+(v263: 298). Update, v263 and v264 measured on the same computer: small release 54 and 54 KB, major release 374 and 374 KB, ready on a
+very slow line after 6.9 and 7.2 s (small), 14.3 and 14.3 s (major).
