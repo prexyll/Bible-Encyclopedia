@@ -39,12 +39,25 @@ are reported as theirs and stay. No Tribulation arrangement was found in the chi
 - **Vials.** They are the last plagues (15:1), fall on those who already have the mark (16:2), and end with "It is done"
   (16:17). Revelation 10:7 speaks of the "days" of the seventh angel. Their place inside trumpet 7 is interpretation.
 
-## Decisions needed
-1. **Two witnesses.** Revelation 11:12-14 ties their rising to the end of the second woe (trumpet 6), which on this
-   arrangement is near the end. Recommended: their 1,260 days are the **final** half.
-2. **Great multitude** (7:9-17). Recommended: show it between seals 6 and 7 as a vision, with no day of its own.
-3. **Approve the chart**, including the note on Revelation 8, or say what to change.
+## The owner's decisions (2027-01-01)
+The master chart is approved, with these points. The sections above are the audit as it was before the work.
 
-## Not done yet
-The app changes, translations, themes, zoom, fullscreen, Presentation, Print Studio, offline and startup checks. None of
-the chart has been checked by another teacher.
+- The Two Witnesses stay in the **first** 3½ years (so decision 1's recommendation was not taken). That their testimony
+  prepares Israel to refuse the Antichrist and flee at the middle is our prophetic interpretation: Scripture does not
+  state that cause. Texts connected: Revelation 11:3-12; Daniel 9:27; Matthew 24:15-21; Revelation 12:6, 13-17.
+- Seals, Trumpets and Vials follow the owner's drawing.
+- The great multitude stands between seals 6 and 7, with no date.
+- The other approved placements stay.
+
+## Applied on this branch (v264, not published)
+- One source, `content-review/tribulation/chart.json` (schema step v59, `tools/fot_tribulation.py`), makes
+  `data/tribulation.js`. `js/tribulation.js` draws it: Bible Drawing 71, the Teaching Library slides and Print Studio.
+- Timeline events redated, End Times page, prophecy views, the Seven Years lesson, theology topic 204, Study terms.
+- Test: `tests/tribulation-chart-browser.mjs`.
+
+## Still for the owner
+- Tagalog and Cebuano wording is new and needs a native speaker.
+- The drawing's title, the lesson, theology topic and prophecy views are English only, as before.
+- The Timeline prophecy lines end at new places, so the approved chart record (`tests/chart-v259/`) differs where the
+  Tribulation is. It is recorded again only after you have seen the change.
+- No other teacher has checked the chart.
