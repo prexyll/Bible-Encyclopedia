@@ -1,5 +1,6 @@
 // New Believers — Growing in Christ (v205): the 14-step course and its place on Study > Lessons.
 import {beforeV265} from './approved-v265.mjs';
+import {beforeV264} from './approved-v264.mjs';
 import {beforeV225} from './approved-labels.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

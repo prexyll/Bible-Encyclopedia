@@ -20,20 +20,21 @@ const own = JSON.stringify({ v: 1, mode: 'own', year: 2027, start: '2027-03-01',
 async function daily() {
   const { page, context } = await open('');
   const card = page.locator('#home-reading'); await card.locator('.rp-list li').first().waitFor();
-  assert.deepEqual(await card.locator('.rp-list a').allTextContents(), ['Psalms 27', 'Psalms 28', 'Psalms 29']);
+  assert.deepEqual(await card.locator('.rp-list a').allTextContents(), ['Matthew 26', 'Matthew 27', 'Matthew 28']);
   assert.ok(await page.evaluate(() => { const [hero, next] = document.querySelector('.home').children; return hero.classList.contains('hhero') && next.id === 'home-reading' && next.getBoundingClientRect().top < innerHeight; }), 'the first feature, in sight at once');
   assert.equal(await page.evaluate(() => typeof ReadingSchedule), 'undefined', 'the calendar is not loaded for the front page');
-  // Start today: 10 March 2027 is Day 1, a Wednesday, so the first Psalms.
+  // Start today: 10 March 2027 is Day 1, a Wednesday, and still begins with Genesis 1-3 (owner, 2027-01-01).
   await card.getByRole('link', { name: 'Choose your starting date' }).click(); await page.locator('[data-do=today]').click(); await page.locator('#rc-say', { hasText: 'Saved' }).waitFor();
-  await page.locator('#nav a[href="#/home"]').click(); await card.locator('.rp-list a', { hasText: 'Psalms 1' }).first().waitFor(); assert.match(await card.innerText(), /Day 1 of 364/);
+  await page.locator('#nav a[href="#/home"]').click(); await card.locator('.rp-list a', { hasText: 'Genesis 1' }).first().waitFor(); assert.match(await card.innerText(), /Wednesday, March 10, 2027 · Law · Day 1 of 364/);
   await card.locator('.rp-list a').first().click(); await page.locator('#v6').waitFor();
-  assert.equal(await page.evaluate(() => location.hash), '#/bible/19/1', 'the real Bible reader');
+  assert.equal(await page.evaluate(() => location.hash), '#/bible/1/1', 'the real Bible reader');
   assert.equal(await page.evaluate(() => localStorage.getItem('fot-reading').includes('"done":{}')), true, 'opening a chapter marks nothing');
-  const end = page.locator('.rp-end'); assert.match(await end.innerText(), /Mark as Read[\s\S]*Next Scheduled Reading: Psalms 2[\s\S]*Return to Reading Plan/);
-  await end.getByRole('button', { name: 'Mark as Read' }).click(); assert.match(await end.innerText(), /Psalms 1 · ✓ Read[\s\S]*Mark as Unread/); assert.match(await page.locator('.rp-top').innerText(), /1 of 2 read/);
-  await end.getByRole('button', { name: 'Mark as Unread' }).click(); assert.match(await page.locator('.rp-top').innerText(), /0 of 2 read/); await end.getByRole('button', { name: 'Mark as Read' }).click();
-  await end.getByRole('link', { name: /Next Scheduled Reading/ }).click(); await page.locator('#v12').waitFor(); assert.equal(await page.evaluate(() => location.hash), '#/bible/19/2');
-  await page.locator('.rp-end [data-rp]').click(); assert.match(await page.locator('.rp-end').innerText(), /Next Scheduled Reading: Job 1 \(March 11\)/, 'then the reading of the next day');
+  const end = page.locator('.rp-end'); assert.match(await end.innerText(), /Mark as Read[\s\S]*Next Scheduled Reading: Genesis 2[\s\S]*Return to Reading Plan/);
+  await end.getByRole('button', { name: 'Mark as Read' }).click(); assert.match(await end.innerText(), /Genesis 1 · ✓ Read[\s\S]*Mark as Unread/); assert.match(await page.locator('.rp-top').innerText(), /1 of 3 read/);
+  await end.getByRole('button', { name: 'Mark as Unread' }).click(); assert.match(await page.locator('.rp-top').innerText(), /0 of 3 read/); await end.getByRole('button', { name: 'Mark as Read' }).click();
+  await end.getByRole('link', { name: /Next Scheduled Reading/ }).click(); await page.locator('#v12').waitFor(); assert.equal(await page.evaluate(() => location.hash), '#/bible/1/2');
+  await page.locator('.rp-end [data-rp]').click(); await page.locator('.rp-end').getByRole('link', { name: /Genesis 3/ }).click(); await page.locator('.rp-end', { hasText: 'Genesis 3' }).waitFor();
+  await page.locator('.rp-end [data-rp]').click(); assert.match(await page.locator('.rp-end').innerText(), /Next Scheduled Reading: Joshua 1 \(March 11\)/, 'then the reading of the next day');
   // Another Bible in the reader keeps the plan; another chapter has no plan buttons; opening it again after a reload has them.
   await page.locator('[data-ed=ADB]').click(); await page.locator('.rp-end', { hasText: 'Mark as Unread' }).waitFor(); assert.equal(await page.locator('.rp-top').count(), 1);
   await page.reload(); await page.locator('.rp-end').waitFor(); assert.equal(await page.locator('[data-ed=ADB]').getAttribute('aria-pressed'), 'true', 'the chosen Bible is kept');
@@ -63,6 +64,52 @@ async function schedule() {
   // January 1 calendar: everything read stays.
   await page.locator('[name=rc-mode][value=year]').check(); await page.locator('[data-do=save]').click(); assert.equal(await read(), before); assert.match(await page.locator('#reading-part').innerText(), /Began: Friday, January 1, 2027/);
   await context.close(); ok('missed readings, month, year, two windows, new date, backup, restore and restart');
+}
+// The correction of 1 January 2027: what a reader of v263 had saved, the eight approved days, catch-up days, midnight and time zones.
+const isaiah = JSON.stringify({ v: 1, mode: 'year', year: 2027, start: '', from: '2027-01-01', done: { 5: [1, 2, 3, 4, 5, 6] }, past: {} });
+const WEEK = [['Law', 'Genesis 1–3'], ['History', 'Joshua 1–5'], ['Psalms', 'Psalms 1–2'], ['Poetry', 'Job 1–2'], ['Prophecy', 'Isaiah 1–6'], ['Gospels', 'Matthew 1–2'], ['Epistles', 'Romans 1–2'], ['Law', 'Genesis 4–7']];
+async function newYear() {
+  const { page, context } = await open('', { day: '2027-01-01', saved: isaiah }), card = page.locator('#home-reading'); await card.locator('.rp-list li').first().waitFor();
+  assert.deepEqual(await card.locator('.rp-list a').allTextContents(), ['Genesis 1', 'Genesis 2', 'Genesis 3']); assert.equal(await card.locator('.rp-list li.is').count(), 0, 'Genesis is not marked'); assert.match(await card.innerText(), /Friday, January 1, 2027 · Law[\s\S]*6 of 1189 chapters/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('fot-reading')), isaiah, 'opening the new version rewrites nothing');
+  const names = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  for (const [i, [kind, label]] of WEEK.entries()) {
+    await go(page, `#/reading/2027-01-0${i + 1}`, '#reading-day .reading-assignment'); await page.locator('#reading-day', { hasText: `January ${i + 1}, 2027` }).waitFor(); const text = await page.locator('#reading-day').innerText();
+    assert.ok(text.startsWith(`${kind} · Week ${i < 7 ? 1 : 2}`) && text.includes(label) && text.includes(names[i] + ', January'), text); if (label === 'Isaiah 1–6') assert.match(text, /✓ Completed/);
+  }
+  await go(page, '#/reading/2027-01-05', '#reading-week .reading-day-selected'); await page.locator('#reading-week h2', { hasText: 'Week 1 · January 1 – January 7' }).waitFor();
+  assert.deepEqual(await page.locator('.reading-day-card strong').allTextContents(), WEEK.slice(0, 7).map(([kind], i) => `${names[i]} · ${kind}`)); await page.screenshot({ path: path.join(output, 'reading-2027-week.png'), fullPage: true });
+  await go(page, '#/reading/month', '.rc-month'); assert.match(await page.locator('.rc-month a[href="#/reading/2027-01-05"]').getAttribute('class'), /is-done/); await page.screenshot({ path: path.join(output, 'reading-2027-month.png') });
+  // The last day of the year has no new reading: nothing to mark, and a friendly line instead.
+  for (const day of ['2027-12-31', '2028-12-30', '2028-12-31']) {
+    const end = await open('', { day, saved: isaiah.replaceAll('2027', day.slice(0, 4)) }); await end.page.locator('#home-reading', { hasText: 'Catch-up and review day' }).waitFor(); assert.equal(await end.page.locator('#home-reading [data-rp]').count(), 0); assert.match(await end.page.locator('#home-reading').innerText(), /Missed readings: 363/);
+    await go(end.page, '#/reading', '#reading-day h2'); await end.page.locator('#reading-day', { hasText: 'The 364 readings of the year' }).waitFor(); assert.equal(await end.page.locator('#reading-open, #reading-day [data-rp]').count(), 0); await end.context.close();
+  }
+  await context.close();
+  // Before, on and after midnight by the clock of the place where the reader is.
+  for (const timezoneId of ['Asia/Riyadh', 'Asia/Manila', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Europe/London']) {
+    const context = await browser.newContext({ timezoneId, viewport: computer }), page = await context.newPage(); page.on('pageerror', e => errors.push(e.stack));
+    await page.goto(app.replace('index.html', 'README.md')); await page.evaluate(s => { localStorage.setItem('be-lang', 'en'); localStorage.setItem('fot-reading', s); }, isaiah);
+    const local = (d, h, m) => page.evaluate(([d, h, m]) => new Date(2027, 0, d, h, m).getTime(), [d, h, m]);
+    await page.clock.setFixedTime(await local(1, 0, 0)); await page.goto(app); const first = page.locator('#home-reading .rp-list a').first(); await first.waitFor(); assert.equal(await first.textContent(), 'Genesis 1', timezoneId + ' 00:00');
+    await page.clock.setFixedTime(await local(1, 23, 59)); await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); assert.equal(await first.textContent(), 'Genesis 1', timezoneId + ' 23:59');
+    await page.clock.setFixedTime(await local(2, 0, 1)); await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.locator('#home-reading .rp-list a', { hasText: 'Joshua 1' }).waitFor(); assert.match(await page.locator('#home-reading').innerText(), /Saturday, January 2, 2027 · History/);
+    await context.close();
+  }
+  ok('1 January 2027: approved readings, Isaiah kept, catch-up days, midnight in five time zones');
+}
+// The first week, a catch-up day and the 52-week list in every language and every theme, on a computer and a phone.
+async function corrected() {
+  const THEMES = ['classic', 'white', 'olive', 'burgundy', 'navy'];
+  await Promise.all(THEMES.map(async (theme, i) => { for (const viewport of [computer, phone]) for (const lang of ['en', 'tl', 'ceb']) {
+    const { page, context } = await open('', { day: '2027-01-01', saved: isaiah, lang, theme, viewport }); await page.locator('#home-reading .rp-list li').first().waitFor();
+    const fits = async name => assert.ok(await page.evaluate(() => { const v = document.querySelector('#view'); return v.scrollWidth <= v.clientWidth + 1; }), `${name} ${theme} ${lang} ${viewport.width}`), shot = name => page.screenshot({ path: path.join(output, `fix-${name}-${theme}-${lang}-${viewport.width}.png`) });
+    assert.equal(await page.locator('#home-reading .rp-list a').count(), 3); assert.match(await page.locator('#home-reading .rp-list a').first().getAttribute('href'), /bible\/1\/1$/); await fits('home'); await page.locator('#home-reading').scrollIntoViewIfNeeded(); await shot('home');
+    await go(page, '#/reading', '#reading-week .reading-day-card'); assert.equal(await page.locator('.reading-day-card').count(), 7); await page.locator('#reading-all-weeks').click(); assert.equal(await page.locator('.reading-week-list p').count(), 364); await fits('day'); await shot('day');
+    await go(page, '#/reading/2027-12-31', '#reading-day h2'); await page.locator('#reading-day', { hasText: '364' }).waitFor(); await fits('catch-up'); const words = await page.locator('#reading-day').innerText(); if (lang !== 'en') assert.doesNotMatch(words, /Catch-up|readings|Friday|December/); if (i === 0) await shot('catchup');
+    await go(page, '#/reading/settings', '#rc-start'); assert.match(await page.locator('#reading-part').innerText(), /Genesis 1–3[\s\S]*Genesis 1–3/); await context.close();
+  } }));
+  ok('the corrected plan in 3 languages, 5 themes, computer and phone');
 }
 // Every part in each language and theme: nothing outside the screen, targets large enough, no English left on the page.
 async function looks() {
@@ -167,4 +214,4 @@ async function once() {
   }
   ok('language list: one choice is enough on 5 phones and tablets, nothing opens it again, focus kept with a keyboard');
 }
-try { await Promise.all([daily(), schedule(), looks(), order(), languages(), once()]); assert.deepEqual(errors, []); } finally { await browser.close(); }
+try { await Promise.all([daily(), schedule(), newYear(), corrected(), looks(), order(), languages(), once()]); assert.deepEqual(errors, []); } finally { await browser.close(); }

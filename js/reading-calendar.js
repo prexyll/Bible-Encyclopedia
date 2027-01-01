@@ -1,19 +1,19 @@
-// Phase 6 public reading calendar date rules.
-// Each weekday follows its own 52-entry reading column, beginning on the first
-// occurrence of that weekday on or after January 1. A 53rd occurrence repeats
-// week 52 and is explicitly identified as an extra year-end day.
-const READING_WEEKDAYS=['Epistles','Law','History','Psalms','Poetry','Prophecy','Gospels'];
+// Date rules of the 52-week reading plan (v264, owner 2027-01-01).
+// A plan always begins with the Monday column of data/reading-plan.js, whatever weekday its first day is: Law, History,
+// Psalms, Poetry, Prophecy, Gospels, Epistles. Only the days since the first day count. 364 days hold the whole plan;
+// day 365 (and 366 in a leap year) has no new reading and is for catching up or review.
+const READING_COLUMNS=['Epistles','Law','History','Psalms','Poetry','Prophecy','Gospels'];
+// passed: whole days since the first day. place: the reading's own place in data/reading-plan.js, never its date. Marks are saved by it.
+function readingAt(passed){
+ if(passed<0||passed>=364)return null;
+ const week=Math.floor(passed/7)+1,column=(passed+1)%7;
+ return {week,column,place:(week-1)*7+column};
+}
 function readingDateInfo(year,month,day){
  const date=new Date(Date.UTC(year,month-1,day));
  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)throw Error('Invalid date');
- const jan1=Date.UTC(year,0,1);
- const ordinal=Math.round((date.getTime()-jan1)/86400000);
- const weekday=date.getUTCDay();
- const janWeekday=new Date(jan1).getUTCDay();
- const firstOffset=(weekday-janWeekday+7)%7;
- const occurrence=Math.floor((ordinal-firstOffset)/7)+1;
- const extra=occurrence>52;
- return {year,month,day,ordinal,weekday,category:READING_WEEKDAYS[weekday],week:Math.min(52,occurrence),extra};
+ const ordinal=Math.round((date.getTime()-Date.UTC(year,0,1))/86400000),at=readingAt(ordinal);
+ return {year,month,day,ordinal,weekday:date.getUTCDay(),category:at?READING_COLUMNS[at.column]:'',week:at?at.week:0,extra:!at};
 }
 function readingToday(){const now=new Date();return readingDateInfo(now.getFullYear(),now.getMonth()+1,now.getDate());}
 // The assignments of data/reading-plan.js as books and chapters, shared by the front page, the reader and the calendar.

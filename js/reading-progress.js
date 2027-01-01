@@ -1,6 +1,6 @@
 // Personal progress in the 52-week reading plan (v261). The readings and their order stay in data/reading-plan.js and the
 // date rule in js/reading-calendar.js: a personal plan counts the same weeks from its own first day instead of January 1.
-// Progress is kept on this device only, by the reading's place in the plan (week and weekday) and never by date or
+// Progress is kept on this device only, by the reading's place in the plan (week and column) and never by date or
 // language. So another starting date or another Bible keeps every completed chapter.
 const ReadingPlan = (() => {
   const KEY = 'fot-reading', AT = 'fot-reading-at', DAYS = 364, DAY = 864e5, ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -9,7 +9,7 @@ const ReadingPlan = (() => {
       title: 'Daily Bible Reading', plan: 'Reading Plan', today: 'Today', mark: 'Mark as Read', unmark: 'Mark as Unread', read: 'Read', all: 'Mark all as Read', none: 'Mark all as Unread',
       next: 'Next Scheduled Reading', back: 'Return to Reading Plan', missed: 'Missed readings', catchup: 'Catch up', progress: 'Overall progress', day: 'Day', of: 'of', week: 'Week', chapters: 'chapters', dayMany: 'days',
       begin: 'Choose your starting date', beginHint: 'Follow the January 1 calendar, start today, or choose any date.', printed: 'You can also mark a chapter that you read in a printed Bible.',
-      before: 'Your plan begins on', after: 'Your plan ended on', extra: 'Extra day at the end of the year: the reading of Week 52 again.', done: 'Completed', part: 'Partly completed', miss: 'Missed', now: 'Today', coming: 'Coming', early: 'Before you began', last: 'This was the last reading of the plan.', complete: 'You have completed the whole plan.',
+      before: 'Your plan begins on', after: 'Your plan ended on', extra: 'Catch-up and review day', extraHint: 'The 364 readings of the year have all been given. Use this day to catch up or to review.', done: 'Completed', part: 'Partly completed', miss: 'Missed', now: 'Today', coming: 'Coming', early: 'Before you began', last: 'This was the last reading of the plan.', complete: 'You have completed the whole plan.',
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       kinds: ['Epistles', 'Law', 'History', 'Psalms', 'Poetry', 'Prophecy', 'Gospels'],
     },
@@ -17,7 +17,7 @@ const ReadingPlan = (() => {
       title: 'Araw-araw na Pagbasa ng Biblia', plan: 'Plano ng Pagbasa', today: 'Ngayon', mark: 'Markahang Nabasa', unmark: 'Markahang Hindi Nabasa', read: 'Nabasa', all: 'Markahang nabasa lahat', none: 'Markahang hindi nabasa lahat',
       next: 'Susunod na Nakatakdang Pagbasa', back: 'Bumalik sa Plano ng Pagbasa', missed: 'Mga hindi nabasa', catchup: 'Humabol', progress: 'Kabuuang pagsulong', day: 'Araw', of: 'sa', week: 'Linggo', chapters: 'kabanata', dayMany: 'araw',
       begin: 'Piliin ang petsa ng simula', beginHint: 'Sundin ang kalendaryong mula Enero 1, magsimula ngayon, o pumili ng anumang petsa.', printed: 'Maaari ring markahan ang kabanatang binasa mo sa nakalimbag na Biblia.',
-      before: 'Magsisimula ang plano mo sa', after: 'Natapos ang plano mo noong', extra: 'Dagdag na araw sa katapusan ng taon: muling basahin ang Linggo 52.', done: 'Tapos na', part: 'Hindi pa tapos', miss: 'Hindi nabasa', now: 'Ngayon', coming: 'Darating', early: 'Bago ka nagsimula', last: 'Ito ang huling pagbasa sa plano.', complete: 'Natapos mo na ang buong plano.',
+      before: 'Magsisimula ang plano mo sa', after: 'Natapos ang plano mo noong', extra: 'Araw ng paghabol at pagbabalik-aral', extraHint: 'Naibigay na ang lahat ng 364 na pagbasa ng taon. Gamitin ang araw na ito para humabol o magbalik-aral.', done: 'Tapos na', part: 'Hindi pa tapos', miss: 'Hindi nabasa', now: 'Ngayon', coming: 'Darating', early: 'Bago ka nagsimula', last: 'Ito ang huling pagbasa sa plano.', complete: 'Natapos mo na ang buong plano.',
       days: ['Linggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'], months: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre'],
       kinds: ['Mga Sulat', 'Kautusan', 'Kasaysayan', 'Mga Awit', 'Tula', 'Propesiya', 'Mga Ebanghelyo'],
     },
@@ -25,7 +25,7 @@ const ReadingPlan = (() => {
       title: 'Adlaw-adlaw nga Pagbasa sa Biblia', plan: 'Plano sa Pagbasa', today: 'Karon', mark: 'Markahi nga Nabasa', unmark: 'Markahi nga Wala Mabasa', read: 'Nabasa', all: 'Markahi nga nabasa tanan', none: 'Markahi nga wala mabasa tanan',
       next: 'Sunod nga Nakatakda nga Pagbasa', back: 'Balik sa Plano sa Pagbasa', missed: 'Mga wala mabasa', catchup: 'Apasa', progress: 'Kinatibuk-ang pag-uswag', day: 'Adlaw', of: 'sa', week: 'Semana', chapters: 'kapitulo', dayMany: 'ka adlaw',
       begin: 'Pilia ang petsa sa pagsugod', beginHint: 'Sunda ang kalendaryo nga gikan sa Enero 1, sugdi karong adlawa, o pagpili og bisan unsang petsa.', printed: 'Mahimo usab markahan ang kapitulo nga imong nabasa sa giimprinta nga Biblia.',
-      before: 'Magsugod ang imong plano sa', after: 'Natapos ang imong plano niadtong', extra: 'Dugang adlaw sa katapusan sa tuig: basaha pag-usab ang Semana 52.', done: 'Nahuman', part: 'Wala pa mahuman', miss: 'Wala mabasa', now: 'Karon', coming: 'Umaabot', early: 'Sa wala ka pa magsugod', last: 'Kini ang kataposang pagbasa sa plano.', complete: 'Nahuman na nimo ang tibuok plano.',
+      before: 'Magsugod ang imong plano sa', after: 'Natapos ang imong plano niadtong', extra: 'Adlaw sa pag-apas ug pagbalik-tuon', extraHint: 'Nahatag na ang tanang 364 ka pagbasa sa tuig. Gamita kining adlawa sa pag-apas o pagbalik-tuon.', done: 'Nahuman', part: 'Wala pa mahuman', miss: 'Wala mabasa', now: 'Karon', coming: 'Umaabot', early: 'Sa wala ka pa magsugod', last: 'Kini ang kataposang pagbasa sa plano.', complete: 'Nahuman na nimo ang tibuok plano.',
       days: ['Dominggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'], months: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Septiyembre', 'Oktubre', 'Nobyembre', 'Disyembre'],
       kinds: ['Mga Sulat', 'Kasugoan', 'Kasaysayan', 'Mga Salmo', 'Balak', 'Propesiya', 'Mga Ebanghelyo'],
     },
@@ -93,14 +93,16 @@ const ReadingPlan = (() => {
   const firstDay = s => s.mode === 'own' ? num(s.start) : num(`${s.year}-01-01`);
   const lastDay = s => firstDay(s) + DAYS - 1;
   function day(n, s = state()) {
-    const weekday = (n + 4) % 7, out = { n, iso: iso(n), weekday, kind: w('kinds')[weekday] };
+    const out = { n, iso: iso(n), weekday: (n + 4) % 7 };
     let first = firstDay(s), from = s.mode === 'own' ? first : num(s.from), done = s.done;
     if (s.mode === 'year' && yearOf(n) !== s.year) { const y = yearOf(n), past = s.past[y]; first = num(`${y}-01-01`); from = past ? num(past.from) : n + 1; done = past?.done || {}; }
     const passed = n - first;
-    if (passed < 0 || s.mode === 'own' && passed >= DAYS) return { ...out, outside: passed < 0 ? 'before' : 'after', state: 'none', chapters: [], done: [] };
-    const week = Math.min(52, Math.floor(passed / 7) + 1), place = (week - 1) * 7 + weekday, reading = readings()[place], read = done[place] || [], now = today();
+    const at = readingAt(passed);
+    // extra: the last day or two of a calendar year, after the 364 readings.
+    if (!at) return { ...out, outside: passed < 0 ? 'before' : s.mode === 'own' ? 'after' : 'extra', state: 'none', chapters: [], done: [] };
+    const { week, column, place } = at, reading = readings()[place], read = done[place] || [], now = today();
     const part = read.length > 0, full = read.length === reading.chapters.length;
-    return { ...out, week, place, passed, extra: passed >= DAYS, book: reading.book, chapters: reading.chapters, done: read,
+    return { ...out, kind: w('kinds')[column], week, place, passed, book: reading.book, chapters: reading.chapters, done: read,
       state: full ? 'done' : n === now ? 'today' : part ? 'part' : n > now ? 'next' : n < from ? 'early' : 'missed' };
   }
   const label = d => `${bookName(d.book, ED())} ${d.chapters[0]}${d.chapters.length > 1 ? '–' + d.chapters.at(-1) : ''}`;
@@ -122,7 +124,7 @@ const ReadingPlan = (() => {
     const here = day(n, s), rest = here.chapters.find(c => c > chapter && !here.done.includes(c));
     if (rest) return { d: here, chapter: rest };
     const end = s.mode === 'own' ? lastDay(s) : num(`${yearOf(n)}-12-31`);
-    for (let i = Math.max(n + 1, firstDay(s)); i <= end; i++) { const d = day(i, s), c = d.chapters.find(x => !d.done.includes(x)); if (c && !(d.place === here.place)) return { d, chapter: c }; }
+    for (let i = Math.max(n + 1, firstDay(s)); i <= end; i++) { const d = day(i, s), c = d.chapters.find(x => !d.done.includes(x)); if (c) return { d, chapter: c }; }
     return null;
   }
 
@@ -186,12 +188,14 @@ body.teaching .rp-top,body.teaching .rp-end{display:none}@media print{.rp-top,.r
   }
   function changed() { if (typeof document !== 'undefined') document.querySelectorAll('[data-rp-box]').forEach(box => box.rpDraw?.()); }
 
+  // A day without a reading: before the plan, after it, or a catch-up day at the end of a calendar year.
+  const outside = (d, s) => d.outside === 'extra' ? `<p><b>${w('extra')}</b></p><p>${w('extraHint')}</p>` : `<p><b>${w(d.outside)} ${long(d.outside === 'before' ? firstDay(s) : lastDay(s))}.</b></p>`;
   // The front page: today's readings and one line of progress. The calendar itself loads only when it is opened.
   function home(box) {
     mount(box, () => {
       const s = state(), on = Boolean(load()), d = day(today(), s), t = totals(s), late = missed(s).length;
       const head = `<h2>${w('title')}</h2><p class="rp-dim">${long(d.n)}${d.outside ? '' : ` · ${d.kind}`}${on && s.mode === 'own' && !d.outside ? ` · ${w('day')} ${d.passed + 1} ${w('of')} ${DAYS}` : ''}</p>`;
-      const body = d.outside ? `<p><b>${w(d.outside)} ${long(d.outside === 'before' ? t.first : t.last)}.</b></p>` : `${chapterList(d)}`;
+      const body = d.outside ? outside(d, s) : chapterList(d);
       const line = on ? `${progress(t)}<p>${w('progress')}: <b>${t.percent}%</b> · ${t.read} ${w('of')} ${t.all} ${w('chapters')}</p>` : `<p class="rp-dim">${w('beginHint')}</p>`;
       return `${head}${body}${line}<div class="rp-acts">${on ? '' : `<a class="btn main" href="#/reading/settings">${w('begin')}</a>`}${late ? `<a class="btn main" href="#/reading/missed">${w('missed')}: ${late} · ${w('catchup')}</a>` : ''}${d.outside ? '' : allButton(d)}<a class="btn" href="#/reading">${w('plan')}</a></div>`;
     });
@@ -224,6 +228,6 @@ body.teaching .rp-top,body.teaching .rp-end{display:none}@media print{.rp-top,.r
     // The app left open over midnight shows the new day. (The other two files may arrive after this one: nothing of theirs is used here.)
     const date = () => new Date().toDateString(); let shown = date(); document.addEventListener('visibilitychange', () => { if (!document.hidden && shown !== date()) { shown = date(); changed(); } });
   }
-  return Object.freeze({ KEY, AT, DAYS, w, num, iso, long, today, valid, yearOf, state, get started() { return Boolean(load()); }, firstDay, lastDay, day, label, missed, totals, next, mark, begin, restart, backup, open, restore, chapterList, allButton, progress, link, mount, home, reader });
+  return Object.freeze({ KEY, AT, DAYS, w, num, iso, long, today, valid, yearOf, state, get started() { return Boolean(load()); }, firstDay, lastDay, day, label, missed, totals, next, mark, begin, restart, backup, open, restore, chapterList, allButton, progress, link, outside, mount, home, reader });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = ReadingPlan;

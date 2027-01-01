@@ -49,7 +49,7 @@ The master chart is approved, with these points. The sections above are the audi
 - The great multitude stands between seals 6 and 7, with no date.
 - The other approved placements stay.
 
-## Applied on this branch (v264, not published)
+## Applied on this branch (v265, not published; v264 is the reading hotfix)
 - One source, `content-review/tribulation/chart.json` (schema step v59, `tools/fot_tribulation.py`), makes
   `data/tribulation.js`. `js/tribulation.js` draws it: Bible Drawing 71, the Teaching Library slides and Print Studio.
 - Timeline events redated, End Times page, prophecy views, the Seven Years lesson, theology topic 204, Study terms.
