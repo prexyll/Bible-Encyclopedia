@@ -549,8 +549,8 @@ const FOTLibrary = (() => {
     }, { refs: ['Daniel 9:24-27'] }),
   ]);
   source('reading', () => typeof READING_PLAN_52 === 'undefined' ? [] : [entry('Calendar & Reading', 'Reading plan', 'reading:52', '52-week Bible reading plan', () => {
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], credit = '52 Week Bible Reading Plan © Michael Coley (1995–2009). Used with permission. Source: Bible-Reading.com.';
-    return { title: '52-week Bible reading plan', credit, sections: Object.values(READING_PLAN_52).map((week, i) => table('Week ' + (i + 1), [['Day', 'Read'], ...week.map((r, d) => [days[d], r])])) };
+    const kinds = ['Law', 'History', 'Psalms', 'Poetry', 'Prophecy', 'Gospels', 'Epistles'], credit = '52 Week Bible Reading Plan © Michael Coley (1995–2009). Used with permission. Source: Bible-Reading.com.';
+    return { title: '52-week Bible reading plan', credit, sections: Object.values(READING_PLAN_52).map((week, i) => table('Week ' + (i + 1), [['Day', 'Read'], ...kinds.map((kind, d) => [`${i * 7 + d + 1} · ${kind}`, week[(d + 1) % 7]])])) };
   }, { keys: ['bible reading', 'daily reading'] })]);
 
   // ---------- drawings ----------
