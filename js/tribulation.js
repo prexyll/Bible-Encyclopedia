@@ -80,7 +80,7 @@ const Trib = (() => {
     o += para(x0 + 6, base + 152, `${W('abomination')} (Daniel 9:27)`, 300, 14, { anchor: 'start', bold: true }, 3) + line(half, base + 8, half, base + 140, 'var(--ink)', 1) + line(half, base + 140, x0 + 300, base + 148, 'var(--ink)', 1);
     // The great multitude: between seals 6 and 7, with no time of its own.
     const m = x0 + sw * 6;
-    o += line(m, 122, m, base - 14, 'var(--ink)', 1) + `<path d="M${m} ${base - 5}l6 -9h-12z" fill="var(--ink)"/>` + para(m, 98, W('multitude'), 250, 14, {}, 2);
+    o += line(m, 106, m, base - 14, 'var(--ink)', 1) + `<path d="M${m} ${base - 5}l6 -9h-12z" fill="var(--ink)"/>` + para(950, 98, W('multitude'), 475, 14, { anchor: 'end' }, 1); // one line, above the arcs
     o += dot(x0) + dot(half) + `<circle cx="${x1}" cy="${base}" r="7" fill="var(--ink)"/>` + para(x1 + 12, base - 30, W('returns'), 96, 14, { anchor: 'start', bold: true }, 2) + text(x1 + 12, base + 5, local('Revelation 19'), 14, { anchor: 'start', fill: 'var(--mut)' });
     o += line(x0, 462, x1, 462, 'var(--gold)', 2) + line(x0, 452, x0, 462, 'var(--gold)', 2) + line(x1, 452, x1, 462, 'var(--gold)', 2) + rect(half - 60, 450, 120, 26, 'var(--bg)') + text(half, 469, W('years'), 19, { bold: true });
     o += para(480, 498, W('label'), 920, 14, { fill: 'var(--mut)' }, 3);
