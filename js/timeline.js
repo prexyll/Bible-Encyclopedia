@@ -194,10 +194,15 @@ function viewTime(el) {
             } else { // like the chart: one line each, at its place in the seven years; a judgment keeps going while the next one starts
               const X = d => t0 + 8 + d / 2520 * (t1 - t0 - 16);
               [[t0 + 6, mid - 6, 0], [mid + 6, t1 - 6, 2]].forEach(([a, b, h]) => items.push({ k: 'trh', h, x: a, e: b, w: b - a, s: heads[h], fix: 0 })); // the middle is the dashed line
-              let r = 1; half.forEach(list => list.forEach(({ i, s: t }) => {
-                const e = TRIB[i], till = tribTill(e), at = X(e[4]), x = till ? at : Math.min(at, t1 - 4 - TW(t)), end = till === 'e' ? t1 - 4 : till === 'm' ? mid - 2 : x + TW(t), w = Math.max(end - x, TW(t));
-                items.push({ k: till ? 'trb' : 'tr', i, h: e[0], x, e: x + w, w, bar: till ? end - x : 0, s: t, fix: r++, g: /^Seal/.test(e[1]) ? 'sl' : /^Trumpet/.test(e[1]) ? 'tp' : /^Bowl/.test(e[1]) ? 'bw' : 'ot' });
-              }));
+              // One track after another: the seals, then the trumpets under them, then the vials, then the other events.
+              const track = e => /^Seal/.test(e[1]) ? 0 : /^Trumpet/.test(e[1]) ? 1 : /^Bowl/.test(e[1]) ? 2 : 3;
+              let r = 1; half.flat().sort((a, b) => track(a.e) - track(b.e) || a.e[4] - b.e[4] || a.i - b.i).forEach(({ i, s: t }) => {
+                const e = TRIB[i], till = tribTill(e), at = X(e[4]);
+                // Near the end of the seven years a name has no room after its mark: it then stands before it, and the bar stays put.
+                const off = till === 'e' && at + TW(t) > t1 - 4 ? TW(t) + 6 : 0, x = off ? at - off : till ? at : Math.min(at, t1 - 4 - TW(t));
+                const end = till === 'e' ? t1 - 4 : till === 'm' ? mid - 2 : x + TW(t), w = off ? end - x : Math.max(end - x, TW(t));
+                items.push({ k: till ? 'trb' : 'tr', i, h: e[0], x, e: x + w, w, off, bar: till ? end - x - off : 0, s: t, fix: r++, g: /^Seal/.test(e[1]) ? 'sl' : /^Trumpet/.test(e[1]) ? 'tp' : /^Bowl/.test(e[1]) ? 'bw' : 'ot' });
+              });
               tb = [t0 + 8, t1 - 8];
             }
             mid0 = narrow ? null : mid;
@@ -323,7 +328,7 @@ function viewTime(el) {
         for (const c of L.mix) if (vis(c.x, c.e)) {
           const y = L.top + c.r * 27;
           if (c.k === 'tr') { const x = c.x - sx; o.push(`<g class="ev tr h${c.h}${TL.sel === 'tr:' + c.i ? ' on' : ''}" data-act="tr:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
-          if (c.k === 'trb') { const x = c.x - sx; o.push(`<g class="trb ${c.g} h${c.h}${TL.sel === 'tr:' + c.i ? ' on' : ''}" data-act="tr:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect class="hit" width="${c.w}" height="23"/><rect class="tb" width="${c.bar}" height="23" fill="url(#tg-${c.g})"/><rect class="tl" width="4" height="23"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
+          if (c.k === 'trb') { const x = c.x - sx; o.push(`<g class="trb ${c.g} h${c.h}${TL.sel === 'tr:' + c.i ? ' on' : ''}" data-act="tr:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect class="hit" width="${c.w}" height="23"/><rect class="tb" x="${c.off}" width="${c.bar}" height="23" fill="url(#tg-${c.g})"/><rect class="tl" x="${c.off}" width="4" height="23"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'trh') { const x = c.x - sx; o.push(`<g class="trh h${c.h}" transform="translate(${x} ${y})"><rect width="${c.w}" height="23" rx="4"/><text x="${c.h === 1 ? c.w / 2 : 10}" y="16" ${c.h === 1 ? 'text-anchor="middle"' : ''}>${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'et') { const x = c.x - sx; o.push(`<g class="ev tr etn${TL.sel === 'et:' + c.i ? ' on' : ''}" data-act="et:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }
           if (c.k === 'ke') { const x = c.x - sx; o.push(`<g class="ev tr etn ke${TL.sel === 'ke:' + c.i ? ' on' : ''}" data-act="ke:${c.i}" transform="translate(${x} ${y})" tabindex="${x > G ? 0 : -1}" role="button" aria-label="${esc(c.s)}"><rect width="${c.w}" height="23" rx="11"/><text x="10" y="16">${esc(c.s)}</text></g>`); continue; }

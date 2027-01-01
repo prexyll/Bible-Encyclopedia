@@ -21,6 +21,7 @@ function viewer(el, p, step) {
     <div class="steps"><p class="lead">${esc(prophecyWords(p, p.sum))}</p>${timesOf(p)}${p.id === 'weeks' && crossYear() === 30 ? '<p class="note">This count of the weeks is worked out with the Cross in AD 33.</p>' : ''}${langNote()}${p.id === 'weeks' ? '<p><a class="btn main" href="#/calendar-tools/daniel">Open Seventy Weeks calculator and timeline</a></p>' : ''}
       <ol>${p.steps.map((s, j) => `<li data-n="${j + 1}"><button class="stepb" aria-expanded="false"><i>${j + 1}</i><span><b>${esc(s.t)}</b><em>${esc(prophecyWords(p, s.w))}</em></span></button><div class="sbody" hidden><p>${esc(s.x)}</p><div class="sv"></div></div></li>`).join('')}</ol>
       <div class="viewbox"><h2>How this is understood</h2><p>${esc(p.view)}</p>${p.src ? `<p class="hint">${esc(p.src)}</p>` : ''}</div>
+      ${['seals', 'trumpets', 'vials', 'witnesses', 'woman', 'sealed'].includes(p.id) ? `<p>${tribLink()}</p>` : ''}
       ${p.lessons?.length ? `<h2>${t('lessons')}</h2>${p.lessons.map(x => LESSONS.find(l => l[0] === x)).filter(Boolean).map(lChip).join('')}` : ''}
       ${termsFor(p)}<div id="pcon"></div><div class="row between">${prev ? `<a class="btn" href="#/prophecy/${prev.id}">← ${esc(pTitle(prev))}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/prophecy/${next.id}">${esc(pTitle(next))} →</a>` : ''}</div></div></div></div>`;
   connectStudy($('#pcon'), 'prophecy', p.id);
@@ -55,9 +56,9 @@ const termsFor = p => { const x = TERMS.filter(y => y.p === p.id); return x.leng
 // Short chart: [class, step in ENDTIMES, drawing, title, time, what happens, verse, part of the drawing to show]
 const ENDSHORT = [
   ['r1', 8, 'rapture', 'The Rapture', 'No date given', 'Christ takes His church up to meet Him in the air.', '1 Thessalonians 4:16-17'],
-  ['t1', 11, 'seals', 'First half', '3½ years: false peace', 'The Antichrist makes a covenant with many. The seals are opened, then the trumpets.', 'Daniel 9:27'],
+  ['t1', 11, 'seals', 'First half', '3½ years: false peace', 'The Antichrist makes a covenant with many. The first seals are opened, and two witnesses prophesy.', 'Daniel 9:27'],
   ['t2', 13, 'mark', 'Middle', 'After 3½ years', 'He breaks the covenant and sits in the Temple as God.', '2 Thessalonians 2:4'],
-  ['t3', 14, 'vials', 'Great Tribulation', '3½ years, 42 months', 'The mark of the beast, and the seven bowls of wrath poured out one after another.', 'Matthew 24:21'],
+  ['t3', 14, 'vials', 'Great Tribulation', '3½ years, 42 months', 'The mark of the beast. The trumpets sound, and the seven bowls of wrath come at the end.', 'Matthew 24:21'],
   ['a1', 16, 'coming', 'Armageddon', 'End of the 7 years', 'Christ comes back with His saints and defeats the armies.', 'Revelation 19:11-16'],
   ['m1', 18, 'millennium', 'The Millennium', '1,000 years', 'Satan is bound. Christ reigns from Jerusalem in peace.', 'Revelation 20:1-6'],
   ['k1', 19, 'millennium', 'Satan released', 'After the 1,000 years', 'Satan is loosed out of his prison and goes out to deceive the nations.', 'Revelation 20:7-8', '624 344 176 110'],
@@ -66,7 +67,7 @@ const ENDSHORT = [
 ];
 const endShort = () => { const card = ([c, i, pid, h, when, x, r, crop]) => `<div class="es ${c}"><button data-o="${i}"><span class="pic">${crop ? Art.svg(SCENES[pid]()).replace('viewBox="0 0 800 500"', `viewBox="${crop}"`) : Art.svg(SCENES[pid]())}</span><b>${h}</b><time>${when}</time><span>${x}</span></button>${refLink(refList(r)[0]).replace(/Thessalonians(?= \d)/g, 'Thess.')}</div>`;
   return `<h2 id="short">From the Rapture to the Kingdom</h2><div class="eshortw"><div class="eshort">${card(ENDSHORT[0])}<button class="esb heavenb" data-o="9">In heaven: the Judgment Seat of Christ and the Marriage of the Lamb</button><div class="esb sevenb">The Tribulation: 7 years</div>${ENDSHORT.slice(1).map(card).join('')}</div></div>
-    <p class="hint">The covenant of Daniel 9:27 starts the seven years. The Bible does not say how much time passes between the Rapture and that covenant. Tap a picture to read the verses.</p>${revOrder()}<h2>Full chart, from Babylon to eternity</h2>`; };
+    <p>${tribLink()}</p><p class="hint">The covenant of Daniel 9:27 starts the seven years. The Bible does not say how much time passes between the Rapture and that covenant. Tap a picture to read the verses.</p>${revOrder()}<h2>Full chart, from Babylon to eternity</h2>`; };
 const revOrder = () => `<h2 id="rev-order">Revelation 19–21 in order</h2><ol class="revorder">${REV_ORDER.map(([title, r], i) => `<li${i > 2 && i < 7 ? ' class="last"' : ''}><b>${title}</b> ${refLinks(r)}</li>`).join('')}</ol>${GOG_NOTES.map(([h, x, r]) => `<h3>${h}</h3><p>${x}</p><p>${refLinks(r)}</p>`).join('')}`;
 
 function viewEnd(el) {

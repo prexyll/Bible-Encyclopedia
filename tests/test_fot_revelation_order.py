@@ -46,8 +46,11 @@ class RevelationOrder(unittest.TestCase):
         script = step('fot_visuals_v57.sql')
         db.executescript(step('fot_gospel_requirements_v34.sql') if '"id":22,' in script else '')
         db.executescript(script)
+        # v59 corrects drawing 71 once more, and again only where it still holds the words it expects.
+        drawing = [line for line in step('fot_tribulation_v59.sql').splitlines() if line.startswith('UPDATE visual ')]
+        db.executescript('\n'.join(drawing))
         latest = dict(db.execute('SELECT id,payload FROM visual'))
-        named = {int(n) for n in re.findall(r'WHERE id=(\d+) AND', script)}
+        named = {int(n) for n in re.findall(r'WHERE id=(\d+) AND', script + '\n'.join(drawing))}
         self.assertEqual({i for i in latest if latest[i] != after[i]}, named)
         shown = (ROOT / visuals.ASSET).read_text(encoding='utf-8')
         for ident in named | {37, 77}:

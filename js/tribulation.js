@@ -1,0 +1,140 @@
+// The Tribulation chart (owner approved, 2027-01-01): the Rapture, then seven years; seven seals across them, seven
+// trumpets from the middle ending with the seventh seal, and seven vials at the end within the seventh trumpet. It is
+// Bible Drawing 71, so it opens full screen, presents and prints like the other drawings. Words: data/tribulation.js.
+// The pictures are the parts of the prophecy drawings (js/scenes.js). Also loaded by fot-live.html.
+const Trib = (() => {
+  const L = () => ({ tl: 1, ceb: 2 })[typeof LANG === 'undefined' ? 'en' : LANG] || 0;
+  const W = key => TRIBULATION.words[key][L()];
+  const J = series => TRIBULATION.judgments[series].map(([name, body, ref]) => ({ name: name[L()], body: body[L()], ref }));
+  const notes = kind => TRIBULATION.notes[kind].map(n => n[L()]);
+  const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // A reference in the reader's language ("Apocalipsis 6:1-2").
+  const local = ref => { const ed = typeof LANG === 'undefined' ? '' : { tl: 'ADB', ceb: 'BUGNA' }[LANG]; return ed && typeof bookName === 'function' ? ref.replace(/^Revelation/, bookName(66, ed)) : ref; };
+  const SERIES = ['seals', 'trumpets', 'vials'], ONE = { seals: 'seal', trumpets: 'trumpet', vials: 'vial' };
+  const HUE = { seals: '#c4503c', trumpets: '#b8860b', vials: '#9a5cb8' };
+
+  // ---------- the 21 pictures ----------
+  const SEAL_VIEW = [[7, 262, 211, 185], [207, 274, 211, 173], [393, 277, 211, 170], [601, 254, 211, 193], [49, 50, 161, 176], [326, 70, 164, 141], [603, 82, 134, 99]].map(v => v.join(' '));
+  const TRUMPET_VIEW = ['20 255 96 175', '122 278 104 154', '250 232 84 200', '326 255 112 178', '460 262 102 172', '576 256 106 178', '670 280 130 150'];
+  const VIAL_VIEW = ['30 322 66 112', '122 345 106 88', '243 286 92 148', '338 286 124 150', '462 288 102 144', '574 336 102 98', '690 282 96 152'];
+  const drawn = {};
+  let copies = 0;
+  function picture(series, i, at = '') {
+    if (typeof SCENES === 'undefined' || typeof DOMParser === 'undefined') return '';
+    const made = drawn[series] ||= (() => {
+      const doc = new DOMParser().parseFromString(`<div>${Art.svg(SCENES[series]())}</div>`, 'text/html'), svg = doc.querySelector('svg');
+      return { defs: [...svg.querySelectorAll('defs')].map(x => x.outerHTML).join(''), parts: [...svg.querySelectorAll('g.part')].map(g => { g.querySelectorAll('text').forEach(x => x.remove()); g.removeAttribute('class'); g.removeAttribute('style'); g.removeAttribute('data-p'); return g.outerHTML; }) };
+    })();
+    // Every copy has names of its own, so a hidden copy can never take the colours away from a shown one.
+    const own = 't' + ++copies, body = (made.defs + made.parts[i]).replace(/\bid="([^"]+)"/g, `id="${own}$1"`).replace(/url\(#/g, `url(#${own}`).replace(/href="#/g, `href="#${own}`);
+    const view = ({ seals: SEAL_VIEW, trumpets: TRUMPET_VIEW, vials: VIAL_VIEW })[series][i];
+    return `<svg ${at} viewBox="${view}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>`;
+  }
+
+  // ---------- drawing helpers ----------
+  const width = (s, size) => [...s].reduce((n, c) => n + (/[ .,:;'’!|ijlt()-]/.test(c) ? .3 : /[MWmw—]/.test(c) ? .85 : /[A-Z0-9]/.test(c) ? .62 : .52), 0) * size;
+  function wrap(text, max, size) {
+    const out = [''];
+    for (const word of String(text).split(' ')) { const next = out.at(-1) ? `${out.at(-1)} ${word}` : word; if (out.at(-1) && width(next, size) > max) out.push(word); else out[out.length - 1] = next; }
+    return out;
+  }
+  const text = (x, y, s, size, { fill = 'var(--ink)', anchor = 'middle', bold = false } = {}) => `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${bold ? ' font-weight="700"' : ''}>${esc_(s)}</text>`;
+  // Wrapped to a width and, if it would need more lines than it may have, set smaller.
+  function para(x, y, s, max, size, o = {}, most = 9) {
+    let lines = wrap(s, max, size);
+    while (lines.length > most && size > 9) lines = wrap(s, max, size -= .5);
+    return lines.map((l, i) => text(x, y + i * size * 1.2, l, size, o)).join('');
+  }
+  const line = (x1, y1, x2, y2, stroke = 'var(--ink)', w = 2, more = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${more}/>`;
+  const rect = (x, y, w, h, fill, stroke = 'none', more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" ${more}/>`;
+  const sheetOf = (w, h, inner, title) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc_(title)}" font-family="inherit"><rect width="${w}" height="${h}" rx="14" fill="var(--bg)"/>${inner}</svg>`;
+
+  // ---------- the whole seven years, 960 × 540 ----------
+  function overview() {
+    const x0 = 92, x1 = 852, half = (x0 + x1) / 2, sw = (x1 - x0) / 7, tw = (x1 - half) / 7, base = 262, seals = J('seals');
+    let o = para(480, 32, W('title'), 930, 24, { bold: true, fill: 'var(--gold)' }, 1);
+    // The Rapture, before the seven years.
+    o += `<path d="M36 ${base}V130H22L46 92L70 130H56V${base}Z" fill="var(--panel)" stroke="var(--gold)" stroke-width="2"/>` + `<text transform="translate(51 196) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc_(W('rapture'))}</text>`;
+    o += rect(x0, 50, half - x0 - 3, 30, 'var(--panel)') + para((x0 + half) / 2, 71, W('first'), half - x0 - 12, 17, { bold: true }, 1);
+    o += rect(half + 3, 50, x1 - half - 3, 30, 'var(--panel)', 'var(--gold)') + para((half + x1) / 2, 71, `${W('final')} — ${W('great')}`, x1 - half - 14, 17, { bold: true }, 1);
+    // The middle, broken where the name of seal 4 stands.
+    o += line(half, 84, half, 114, 'var(--ink)', 1.5, 'stroke-dasharray="6 5"') + line(half, 236, half, base, 'var(--ink)', 1.5, 'stroke-dasharray="6 5"');
+    seals.forEach((s, i) => { const a = x0 + sw * i, c = a + sw / 2;
+      o += `<path d="M${a} ${base}C${a + 12} ${base - 210} ${a + sw - 12} ${base - 210} ${a + sw} ${base}" fill="${HUE.seals}" fill-opacity=".13" stroke="${HUE.seals}" stroke-width="2.5" stroke-dasharray="9 4"/>` + text(c, 140, String(i + 1), 26, { bold: true, fill: HUE.seals }) + para(c, 172, s.name, sw - 14, 13.5, {}, 4); });
+    o += text(x1 + 6, 158, '← 7', 15, { anchor: 'start', bold: true, fill: HUE.seals }) + para(x1 + 54, 176, W('seals'), 100, 14, { bold: true, fill: HUE.seals }, 3);
+    // Trumpets: from the middle, ending with the seventh seal.
+    J('trumpets').forEach((_, i) => { const a = half + tw * i; o += `<path d="M${a} ${base}C${a + 5} ${base + 58} ${a + tw - 5} ${base + 58} ${a + tw} ${base}" fill="${HUE.trumpets}" fill-opacity=".16" stroke="${HUE.trumpets}" stroke-width="2.5" stroke-dasharray="7 4"/>` + text(a + tw / 2, base + 32, String(i + 1), 19, { bold: true, fill: HUE.trumpets }); });
+    o += para(x1 + 54, base + 26, W('trumpets'), 100, 14, { bold: true, fill: HUE.trumpets }, 3);
+    // Vials: at the end, within the seventh trumpet, drawn larger so they can be numbered.
+    const vw = 40, vx = x1 - vw * 7, vy = base + 100;
+    o += `<path d="M${x1 - tw} ${base + 46}L${vx} ${vy - 8}M${x1} ${base + 46}V${vy - 8}" fill="none" stroke="${HUE.vials}" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+    J('vials').forEach((_, i) => { const a = vx + vw * i; o += `<path d="M${a} ${vy}C${a + 4} ${vy + 42} ${a + vw - 4} ${vy + 42} ${a + vw} ${vy}" fill="${HUE.vials}" fill-opacity=".18" stroke="${HUE.vials}" stroke-width="2.5"/>` + text(a + vw / 2, vy + 23, String(i + 1), 17, { bold: true, fill: HUE.vials }); });
+    o += line(vx, vy, x1, vy, HUE.vials) + para(x1 + 54, vy + 16, W('vials'), 100, 14, { bold: true, fill: HUE.vials }, 3);
+    o += line(x0, base, x1, base, 'var(--ink)', 3.5);
+    const dot = x => `<circle cx="${x}" cy="${base}" r="5.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`;
+    // The two witnesses through the first half, the sealing before sea and trees are hurt, and the middle.
+    o += line(x0, base + 16, half - 4, base + 16, 'var(--gold)', 6) + para((x0 + half) / 2, base + 38, `${W('witnesses')} (Revelation 11:3-12)`.replace('Revelation', local('Revelation')), half - x0 - 12, 14, { bold: true }, 2);
+    o += para(x0 + 6, base + 78, `${W('covenant')} (Daniel 9:27)`, 250, 13, { anchor: 'start' }, 2) + para(x0 + 6, base + 112, `${W('sealed')} (${local('Revelation 7:1-8')})`, 250, 13, { anchor: 'start' }, 2);
+    o += para(x0 + 6, base + 152, `${W('abomination')} (Daniel 9:27)`, 290, 13.5, { anchor: 'start', bold: true }, 3) + line(half, base + 8, half, base + 140, 'var(--ink)', 1) + line(half, base + 140, x0 + 300, base + 148, 'var(--ink)', 1);
+    // The great multitude: between seals 6 and 7, with no time of its own.
+    const m = x0 + sw * 6;
+    o += line(m, 122, m, base - 14, 'var(--ink)', 1) + `<path d="M${m} ${base - 5}l6 -9h-12z" fill="var(--ink)"/>` + para(m, 98, W('multitude'), 190, 11.5, {}, 2);
+    o += dot(x0) + dot(half) + `<circle cx="${x1}" cy="${base}" r="7" fill="var(--ink)"/>` + para(x1 + 12, base - 30, W('returns'), 96, 14, { anchor: 'start', bold: true }, 2) + text(x1 + 12, base + 5, local('Revelation 19'), 11, { anchor: 'start', fill: 'var(--mut)' });
+    o += line(x0, 462, x1, 462, 'var(--gold)', 2) + line(x0, 452, x0, 462, 'var(--gold)', 2) + line(x1, 452, x1, 462, 'var(--gold)', 2) + rect(half - 60, 450, 120, 26, 'var(--bg)') + text(half, 469, W('years'), 19, { bold: true });
+    o += para(480, 498, W('label'), 920, 14, { fill: 'var(--mut)' }, 3);
+    return sheetOf(960, 540, o, W('title'));
+  }
+
+  // The same seven years from top to bottom, for an upright phone: seals on the left, trumpets and vials on the right.
+  function phone() {
+    const y0 = 100, step = 112, half = y0 + step * 3.5, y1 = y0 + step * 7, ty = (y1 - half) / 7, seals = J('seals');
+    let o = para(180, 22, W('title'), 340, 16, { bold: true, fill: 'var(--gold)' }, 3) + rect(110, 64, 140, 24, 'var(--panel)', 'var(--gold)') + text(180, 81, `↑ ${W('rapture')}`, 13, { bold: true });
+    seals.forEach((s, i) => { const y = y0 + step * i; o += rect(8, y + 2, 150, step - 4, 'var(--panel)', HUE.seals, 'stroke-width="2"') + text(83, y + 26, `${W('seal')} ${i + 1}`, 15, { bold: true, fill: HUE.seals }) + para(83, y + 46, s.name, 138, 14, {}, 3) + text(83, y + step - 12, local(s.ref), 11, { fill: 'var(--mut)' }); });
+    o += line(170, y0, 170, y1, 'var(--ink)', 3) + line(160, half, 352, half, 'var(--ink)', 2, 'stroke-dasharray="6 5"');
+    o += rect(184, y0 + 2, 168, 28, 'var(--panel)') + text(268, y0 + 21, W('first'), 14, { bold: true });
+    o += para(268, y0 + 60, W('covenant'), 160, 13, {}, 2) + para(268, y0 + 110, W('witnesses'), 160, 14, { bold: true }, 3) + text(268, y0 + 162, local('Revelation 11:3-12'), 11, { fill: 'var(--mut)' }) + para(268, y0 + 210, W('sealed'), 160, 13, {}, 2) + text(268, y0 + 245, local('Revelation 7:1-8'), 11, { fill: 'var(--mut)' });
+    o += rect(184, half - 70, 168, 64, 'var(--bg)', 'var(--gold)') + para(268, half - 52, W('abomination'), 158, 12, { bold: true }, 4);
+    o += rect(184, half + 6, 168, 28, 'var(--panel)', 'var(--gold)') + para(268, half + 25, W('final'), 160, 14, { bold: true }, 1);
+    J('trumpets').forEach((s, i) => { const y = half + 40 + (y1 - half - 40) / 7 * i, h = (y1 - half - 40) / 7; o += rect(184, y + 1, i === 6 ? 74 : 168, h - 2, 'var(--panel)', HUE.trumpets) + para(i === 6 ? 221 : 268, y + 15, `${i + 1}. ${s.name}`, i === 6 ? 68 : 158, 12, {}, 2); });
+    const h = (y1 - half - 40) / 7;
+    o += rect(262, y1 - h + 1, 90, h - 2, HUE.vials, 'none', 'fill-opacity=".25"') + para(307, y1 - h + 15, W('vials'), 84, 11, { bold: true }, 3);
+    const m = y0 + step * 6;
+    o += `<path d="M170 ${m}l10 -6v12z" fill="var(--ink)"/>` + para(8, y1 + 22, `▲ ${W('multitude')}`, 340, 12.5, { anchor: 'start' }, 2) + para(180, y1 + 62, `● ${W('returns')} — ${local('Revelation 19')}`, 340, 14, { bold: true }, 1);
+    o += para(180, y1 + 88, W('label'), 344, 12, { fill: 'var(--mut)' }, 5);
+    return sheetOf(360, y1 + 160, o, W('title'));
+  }
+
+  // ---------- one series, 960 × 540: four pictures and three ----------
+  function panel(series) {
+    let o = para(480, 34, W(series), 920, 25, { bold: true, fill: HUE[series] }, 1) + para(480, 58, local(W(series + 'Where')), 930, 14.5, { fill: 'var(--mut)' }, 2);
+    J(series).forEach((s, i) => {
+      const w = 228, x = i < 4 ? 12 + i * 236 : 130 + (i - 4) * 236, y = i < 4 ? 82 : 310, h = 222;
+      o += rect(x, y, w, h, 'var(--panel)', HUE[series], 'stroke-width="2"') + rect(x + 34, y + 6, w - 40, 92, '#c9d3e4') + picture(series, i, `x="${x + 34}" y="${y + 6}" width="${w - 40}" height="92"`);
+      o += `<circle cx="${x + 18}" cy="${y + 20}" r="13" fill="${HUE[series]}"/>` + text(x + 18, y + 25, String(i + 1), 15, { bold: true, fill: '#fff' });
+      o += para(x + w / 2, y + 118, s.name, w - 12, 15.5, { bold: true }, 1) + para(x + w / 2, y + 137, s.body, w - 14, 12.5, {}, 5) + text(x + w / 2, y + h - 8, local(s.ref), 12.5, { bold: true, fill: HUE[series] });
+    });
+    return sheetOf(960, 540, o, W(series));
+  }
+  const NOTE = [['statedH', 'stated'], ['readH', 'read'], ['witnessH', 'flight'], ['rev8H', 'rev8'], ['rev11H', 'rev11']];
+  const noteList = () => NOTE.map(([head, kind]) => ({ head: local(W(head)), lines: notes(kind), kind }));
+
+  // ---------- on the page, under the chart: every judgment as text with its picture, readable at any size ----------
+  function html() {
+    const links = ref => typeof refLinks === 'function' && L() === 0 ? refLinks(ref) : esc_(local(ref));
+    return `<div class="trib-list">${SERIES.map(series => `<section data-series="${series}" style="--hue:${HUE[series]}"><h2>${esc_(W(series))}</h2><p class="hint">${esc_(local(W(series + 'Where')))}</p><ol>${J(series).map((s, i) =>
+      `<li><span class="trib-pic">${picture(series, i)}</span><b>${esc_(W(ONE[series]))} ${i + 1}. ${esc_(s.name)}</b><span>${esc_(s.body)}</span><span class="refs">${links(s.ref)}</span></li>`).join('')}</ol></section>`).join('')}
+      ${noteList().map(n => `<section data-note="${n.kind}"><h2>${esc_(n.head)}</h2><ul>${n.lines.map(x => `<li>${esc_(x)}</li>`).join('')}</ul></section>`).join('')}
+      ${L() ? `<p class="hint">${esc_(W('translation'))}</p>` : ''}</div>`;
+  }
+  // ---------- for slides, the Teaching Library and print ----------
+  const panels = () => SERIES.map(series => ({ id: series, title: W(series), svg: panel(series) }));
+
+  if (typeof document !== 'undefined' && document.head) {
+    const style = document.createElement('style');
+    style.textContent = `.trib-list ol{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.trib-list ol>li{display:flex;flex-direction:column;gap:.25em;padding:10px;border:2px solid var(--hue);border-radius:12px;background:var(--panel)}
+.trib-pic{display:block;height:150px;border-radius:8px;background:#c9d3e4}.trib-pic svg{display:block;width:100%;height:100%}`;
+    document.head.append(style);
+  }
+  return { overview, phone, panel, panels, html, notes: noteList, word: W, judgments: J, local };
+})();

@@ -1,0 +1,78 @@
+// The Tribulation chart (Bible Drawing 71): twenty-one judgments with pictures in three languages, no name on another or
+// under the dashed middle, a phone layout, print pages and slides, and no name running past the end of the seven years on
+// the Timeline. Run:  node tests/tribulation-chart-browser.mjs
+import assert from 'node:assert/strict';
+import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
+
+const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [];
+const open = async (lang, width, height, hash, theme = '') => {
+  const context = await browser.newContext({viewport: {width, height}, offline: true}), page = await context.newPage();
+  page.on('pageerror', e => errors.push(e.stack || e.message));
+  await page.addInitScript(([l, t]) => { localStorage.setItem('be-lang', l); localStorage.setItem('be-new', '0'); if (t) localStorage.setItem('be-theme', t); }, [lang, theme]);
+  await page.goto(app + hash);
+  return page;
+};
+// Names in a picture may not lie on each other, nor be crossed by the dashed line of the middle.
+const faults = svg => {
+  const boxes = [...svg.querySelectorAll('text')].filter(t => !t.getAttribute('transform')).map(t => { const b = t.getBBox(); return {text: t.textContent, l: b.x, r: b.x + b.width, t: b.y + b.height * .16, b: b.y + b.height * .84, w: b.x + b.width, x: b.x}; });
+  const out = [], [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+  boxes.forEach((a, i) => { if (a.l < -1 || a.r > W + 1 || a.b > H + 1) out.push(`${a.text} outside`); for (const b of boxes.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) out.push(`${a.text} on ${b.text}`); });
+  for (const line of svg.querySelectorAll('line[stroke-dasharray="6 5"]')) { const x = +line.getAttribute('x1'), top = Math.min(+line.getAttribute('y1'), +line.getAttribute('y2')), bottom = Math.max(+line.getAttribute('y1'), +line.getAttribute('y2'));
+    if (x === +line.getAttribute('x2')) for (const a of boxes) if (x > a.l + 1 && x < a.r - 1 && a.t < bottom && a.b > top) out.push(`the middle line crosses ${a.text}`); }
+  return out;
+};
+try {
+  for (const [lang, width, height, theme] of [['en', 1280, 800, ''], ['tl', 390, 844, 'dark'], ['ceb', 900, 700, 'white']]) {
+    const page = await open(lang, width, height, '#/study/visuals/71', theme);
+    await page.locator('.trib-list ol>li .trib-pic svg').first().waitFor({state: 'attached', timeout: 60000});
+    assert.equal(await page.locator('.trib-list ol>li').count(), 21, lang);
+    const empty = await page.locator('.trib-pic svg').evaluateAll(all => all.filter(s => { const b = s.getBBox(), [x, y, w, h] = s.getAttribute('viewBox').split(' ').map(Number); return !(b.width && b.height && b.x < x + w && b.x + b.width > x && b.y < y + h && b.y + b.height > y); }).length);
+    assert.equal(empty, 0, `${lang}: a picture is empty`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang}: the page scrolls sideways`);
+    const shown = page.locator(width < 700 ? '.fv-phone>svg' : '.fv-wide>svg');
+    assert.deepEqual(await shown.evaluate(faults), [], `${lang} ${width}: the chart`);
+    // The three series as slides and on paper.
+    const panels = await page.evaluate(() => Trib.panels().map(p => p.svg));
+    assert.equal(panels.length, 3);
+    for (const svg of panels) {
+      await page.evaluate(s => { const d = document.createElement('div'); d.id = 'probe'; d.innerHTML = s; document.body.append(d); }, svg);
+      assert.deepEqual(await page.locator('#probe svg').first().evaluate(faults), [], `${lang}: a series page`);
+      await page.evaluate(() => document.getElementById('probe').remove());
+    }
+    if (lang === 'en') {
+      await page.getByRole('button', {name: 'Full screen and zoom'}).click();
+      await page.locator('.fv-view svg').first().waitFor();
+    }
+    await page.context().close();
+  }
+  // Print Studio: the whole chart and each series, one sheet each or the chart with its notes.
+  const print = await open('en', 1280, 900, '#/print/charts/tribulation:overview');
+  await print.locator('.pc-pic svg').first().waitFor({timeout: 60000});
+  assert.match(await print.locator('.pc-pic').first().textContent(), /Two witnesses/);
+  for (const name of ['The seven seals', 'The seven trumpets', 'The seven vials']) {
+    await print.getByRole('button', {name, exact: true}).click();
+    await print.waitForFunction(n => document.querySelector('.pc-pic')?.textContent.includes(n.replace('The seven ', '').replace(/^./, c => c.toUpperCase())), name);
+    assert.equal(await print.locator('.pc-pic').count(), 1, name);
+  }
+  // The Timeline, close on the seven years: every name ends inside them.
+  const time = await open('en', 1600, 1700, '#/time');
+  await time.waitForFunction(() => typeof TL !== 'undefined' && TL.k > 0, null, {timeout: 60000});
+  await time.evaluate(() => { location.hash = '#/study'; const p = PHASES[FUT + 1]; TL.k = 1450 / (toU(p[2]) - toU(p[1])); TL.x = toU(p[1]) - 20 / TL.k; setTimeout(() => { location.hash = '#/time'; }, 200); });
+  await time.locator('g.trb.tp').first().waitFor({timeout: 30000});
+  const over = await time.evaluate(() => {
+    const end = Math.max(...[...document.querySelectorAll('g.trb .tb')].map(r => r.getBoundingClientRect().right));
+    return [...document.querySelectorAll('g.trb text')].filter(t => t.getBoundingClientRect().right > end + 2).map(t => t.textContent);
+  });
+  assert.deepEqual(over, [], 'names past the end of the seven years');
+  assert.equal(await time.locator('g.trb.tp').count(), 7);
+  assert.equal(await time.locator('g.trb.sl').count(), 7);
+  assert.equal(await time.locator('g.trb.bw').count(), 7);
+  // The way to the chart from the prophecy pages and the End Times page.
+  for (const hash of ['#/prophecy/witnesses', '#/prophecy/seals', '#/end']) {
+    const page = await open('en', 1200, 800, hash);
+    await page.locator('a.trib-link[href="#/study/visuals/71"]').first().waitFor({timeout: 60000});
+    await page.context().close();
+  }
+  assert.deepEqual(errors, []);
+  console.log('PASS Tribulation chart: 21 judgments in three languages, phone, full screen, print and Timeline');
+} finally { await browser.close(); }

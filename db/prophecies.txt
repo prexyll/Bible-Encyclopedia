@@ -441,7 +441,7 @@ en: The Seven Seals
 tl: Ang Pitong Tatak
 ceb: Ang Pito ka Silyo
 sum: The Lamb opens the seals, and four horsemen ride out.
-view: This app: the seals in the first 3½ years; the seventh seal brings the trumpets, and the seventh trumpet brings the bowls in the Great Tribulation. Some futurists run them side by side. Historicist: Roman and church history. Idealist: what happens in every age.
+view: This app: the seals across the seven years, the trumpets from the middle, ending with the seventh seal, and the vials at the end, within the seventh trumpet. The placing is interpretation. Revelation 8:1-6 shows the seventh seal opened before the trumpets sound; many futurists therefore say the seventh seal brings them in. Historicist: Roman and church history. Idealist: what happens in every age.
 - White horse: false peace | Revelation 6:1-2 | A rider with a bow goes out to conquer. Our lessons see Antichrist. | Seal 1 | T fulfil
 - Red horse: war | Revelation 6:3-4 | Peace is taken from the earth. | Seal 2 | T fulfil
 - Black horse: famine | Revelation 6:5-6 | Food is weighed, and a day's pay buys one measure. | Seal 3 | T fulfil
@@ -483,7 +483,7 @@ en: The Two Witnesses
 tl: Ang Dalawang Saksi
 ceb: Ang Duha ka Saksi
 sum: Two prophets preach in Jerusalem for 1,260 days, are killed, and rise again.
-view: Often named as Moses and Elijah, or Enoch and Elijah, but the text gives no names. Others see the witnessing Church.
+view: Often named as Moses and Elijah, or Enoch and Elijah, but the text gives no names. Others see the witnessing Church. We place their 1,260 days in the first three and a half years. Our prophetic interpretation: their testimony prepares the Jewish people to recognize the deception of the Antichrist, refuse his worship and flee at the abomination of desolation. Scripture does not say that their ministry causes that flight. See Revelation 11:3-12; Daniel 9:27; Matthew 24:15-21; Revelation 12:6, 13-17. Others place them in the last half.
 - They prophesy 1,260 days | Revelation 11:3-4; Zechariah 4:11-14 | Two olive trees and two candlesticks. | Three and a half years | T fulfil
 - Power from God | Revelation 11:5-6 | Fire, no rain, and water turned to blood. | Like Elijah and Moses | T fulfil
 - Killed by the beast | Revelation 11:7-10 | The world sees their bodies for three and a half days. | Jerusalem | T fulfil
@@ -495,7 +495,7 @@ en: The Woman and the Dragon
 tl: Ang Babae at ang Dragon
 ceb: Ang Babaye ug ang Dragon
 sum: The vision looks back to the birth and ascension of Christ. Then it looks ahead to the Tribulation, when the dragon persecutes Israel and God keeps her.
-view: Our lessons: the woman is Israel. Others see God's people of all ages. Roman Catholics often see Mary.
+view: Our lessons: the woman is Israel. Others see God's people of all ages. Roman Catholics often see Mary. Our prophetic interpretation: the testimony of the two witnesses in the first half prepares Israel to flee at the middle (Daniel 9:27; Matthew 24:15-21; Revelation 11:3-12); Scripture does not state that cause.
 - A woman clothed with the sun | Revelation 12:1-2; Genesis 37:9 | Joseph's dream gives the key: sun, moon and twelve stars are Israel. | Israel | - lesson
 - The great red dragon | Revelation 12:3-4; Revelation 12:9 | Seven heads and ten horns. He is Satan. He stood ready to devour the child as soon as it was born. | History: Herod tried to kill Jesus | = past birth
 - The Man child caught up | Revelation 12:5; Psalms 2:7-9 | Christ was born, and was caught up to God and to His throne. He will rule all nations. | History: the birth and the Ascension | = past birth; 33:disputed past

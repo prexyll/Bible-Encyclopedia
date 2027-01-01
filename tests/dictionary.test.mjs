@@ -6,6 +6,7 @@ import {beforeV259} from './approved-v259.mjs';
 import {beforeV260} from './approved-v260.mjs';
 import {beforeV261} from './approved-v261.mjs';
 import {beforeV263} from './approved-v263.mjs';
+import {beforeV264} from './approved-v264.mjs';
 import {beforeV241} from './approved-v241.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import test from 'node:test';
@@ -85,7 +86,7 @@ test('complete index stays outside startup and no frozen content changes are nee
 test('Hymnal, Presentation and canonical content stay frozen except approved v137 typography',{skip:fs.existsSync(new URL('../fot-content-manifest.json',import.meta.url))},()=>{
   // v177 (owner request 2026-12-22) rebuilds the Control Center and Hymnal, so their page files left this list.
   const frozen=['db','js/fot-hymn-editor.js','js/fot-hymn-crypto.js','js/fot-private-hymn-slides.js','js/fot-media.js','js/fot-media-player.js'];
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f,beforeV259)),[]);
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--',...frozen],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&f!=='db/curriculum.txt'&&f!=='db/visuals.txt'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV259(file,beforeV264(file,source)))),[]);
   // Comparative studies (approved v166, Lessons route v167) add exactly two things to the slide builder: their route and
   // their table rows. Remove only those exact lines; everything else must equal the frozen file.
   let slides=beforeV203('js/presentation.js',beforeV233('js/presentation.js',read('js/presentation.js').replaceAll('\r\n','\n')));
@@ -143,7 +144,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   // v233 (waiting for owner approval): the glossary and profiles add generated data files; tests/test_fot_encyclopedia.py pins them.
   // v234 (waiting for owner approval): the Print Studio tracts; tests/test_fot_print.py pins them.
   // v257 (waiting for owner approval): the prophets and kings of the Timeline; tests/timeline-people.test.mjs pins them.
-  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/encyclopedia-index.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/encyclopedia-terms.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/jesus-lessons.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/print-sets.js','data/print-tracts.js','data/related-studies.js','data/survey.js','data/teaching-library.js','data/timeline-books.ceb.js','data/timeline-books.js','data/timeline-books.tl.js','data/timeline-people.ceb.js','data/timeline-people.js','data/timeline-people.tl.js','data/topic-lessons.ceb.js','data/topic-lessons.js','data/topic-lessons.tl.js','data/tribes.js','data/visuals.js'];
+  const added=['data/atlas-hills.js','data/atlas-holy.js','data/atlas.js','data/bc-ad-lessons.js','data/bible-history-lessons.js','data/calendar-lessons.js','data/church-history.js','data/comparative-studies.js','data/curriculum-lessons.js','data/discipleship.js','data/encyclopedia-index.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/encyclopedia-terms.js','data/fot-daniel-lesson.js','data/fot-english-hymns.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/gospel-chronology.js','data/gospel-harmony.js','data/historical-studies.js','data/jesus-lessons.js','data/map-study.js','data/map-wild.js','data/passage-notes.js','data/places.js','data/print-sets.js','data/print-tracts.js','data/related-studies.js','data/survey.js','data/teaching-library.js','data/timeline-books.ceb.js','data/timeline-books.js','data/timeline-books.tl.js','data/timeline-people.ceb.js','data/timeline-people.js','data/timeline-people.tl.js','data/topic-lessons.ceb.js','data/topic-lessons.js','data/topic-lessons.tl.js','data/tribes.js','data/tribulation.js','data/visuals.js'];
   // v204 (owner approval 2026-12-24): events 305-320 are appended. Everything before them must be exactly the approved file.
   const harmony=read('data/gospel-harmony.js').replaceAll('\r\n','\n'),block=/\n\/\/ Added by the chronology review[\s\S]*?(?=\n\];)/;
   assert.match(harmony,block);
@@ -152,7 +153,7 @@ test('Hymnal, Presentation and canonical content stay frozen except approved v13
   const surveyRows=s=>JSON.parse(s.match(/const SURVEY=(.*);/)[1]).map(({writer,...rest})=>rest);
   assert.deepEqual(surveyRows(read('data/survey.js')),surveyRows(relabel(execFileSync('git',['show','4e14fd9:data/survey.js'],{encoding:'utf8'}))),'the earlier survey');
   const lessonRows=s=>JSON.parse(s.match(/const LESSONS=(.*);/)[1]);
-  assert.deepEqual(lessonRows(beforeV225('data/lessons.js',read('data/lessons.js'))).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
-  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,source)))))))),added);
+  assert.deepEqual(lessonRows(beforeV225('data/lessons.js',beforeV264('data/lessons.js',read('data/lessons.js').replaceAll('\r\n','\n')))).slice(0,102),lessonRows(relabel(execFileSync('git',['show','4e14fd9:data/lessons.js'],{encoding:'utf8',maxBuffer:1e8}))),'the 102 earlier lessons');
+  assert.deepEqual(execFileSync('git',['diff','--name-only','4e14fd9','--','data'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&(added.includes(f)||f!=='data/lessons.js'&&!onlyRelabelled('4e14fd9',f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,source))))))))),added);
 });
 

@@ -828,19 +828,18 @@ theology: 198 199
 - The dead rise | The dead in Christ first | 1 Thessalonians 4:16
 - Caught up | To meet the Lord in the air | 1 Thessalonians 4:17
 - Changed | In the twinkling of an eye | 1 Corinthians 15:51-52
-== 71 | tribulation-chronology | line | The Tribulation in Order
+== 71 | tribulation-chronology | art | The Tribulation in Order
 label: Dispensational interpretation of the order. No dates are set
-note: That the trumpets fall in the first half is our prophetic interpretation; no verse dates them. Teachers arrange the judgments differently.
+note: The order inside the seals, trumpets and vials is the Bible's. Where each series stands in the seven years, and the two witnesses preparing Israel to flee, are our prophetic interpretation.
+art: tribulation
 lesson: 40
 theology: 204
-- Beginning | Covenant | For one week | Daniel 9:27 | future
-- First half | Seals | Opened by the Lamb | Revelation 6:1-17 | future
-- First half | Trumpets | From the seventh seal | Revelation 8:1-6 | future
-- Midst | Abomination | Sacrifice made to cease | Daniel 9:27; Matthew 24:15 | future
-- Second half | Great tribulation | Such as never was | Matthew 24:21 | future
-- Second half | Vials | The wrath of God | Revelation 16:1 | future
-- End | Armageddon | Kings gathered | Revelation 16:14-16 | future
-- After | Christ appears | In power and glory | Matthew 24:29-30 | future
+- Covenant for one week | The seven years begin | Daniel 9:27
+- First 3½ years | Seals begin; two witnesses prophesy 1,260 days | Revelation 6:1-2; Revelation 11:3-12
+- The middle | Abomination of desolation; Israel flees | Daniel 9:27; Matthew 24:15-21; Revelation 12:6
+- Final 3½ years | Seals go on; the trumpets sound | Matthew 24:21; Revelation 8:6
+- The end | Seven vials within the seventh trumpet | Revelation 15:1; Revelation 16:1
+- After | Christ appears in power and glory | Matthew 24:29-30
 
 == 72 | antichrist | flow | The Antichrist
 label: Interpretation: a future person (futurist). Other views exist

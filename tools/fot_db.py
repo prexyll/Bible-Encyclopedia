@@ -44,7 +44,7 @@ MASTER_GENERATED = frozenset(f"data/{name}.js" for name in (
     "atlas", "atlas-hills", "atlas-holy", "bc-ad-lessons", "bible-history-lessons", "calendar-lessons",
     "church-history", "comparative-studies", "curriculum-lessons", "discipleship", "fot-daniel-lesson", "fot-gospel-five-things",
     "fot-gospel-roads", "fot-gospel-three-standards", "historical-studies", "jesus-lessons", "map-study", "map-wild",
-    "related-studies", "topic-lessons", "tribes", "visuals",
+    "related-studies", "topic-lessons", "tribes", "tribulation", "visuals",
     "encyclopedia-index", "encyclopedia-terms", "encyclopedia-people", "encyclopedia-places",
     "print-tracts", "print-sets", "timeline-people", "timeline-people.tl", "timeline-people.ceb", "timeline-books", "timeline-books.tl", "timeline-books.ceb", "topic-lessons.tl", "topic-lessons.ceb"))
 # Built from the published files above, not written by hand and holding no teaching text: the Teaching Library's

@@ -148,10 +148,13 @@ const FOTVisuals = (() => {
   const first = id => typeof FOTDrawingArt !== 'undefined' && FOTDrawingArt.ids.includes(+id), later = id => typeof FOTDrawingPics !== 'undefined' && FOTDrawingPics.ids.includes(+id);
   const redrawn = id => first(id) || later(id);
   const small = (id, how) => first(id) ? FOTDrawingArt[how](+id) : later(id) ? FOTDrawingPics[how](byId(id)) : '';
+  // Drawing 71 is the Tribulation chart (js/tribulation.js), drawn in the reader's language.
+  const chart = v => v.art === 'tribulation' && typeof Trib !== 'undefined';
   // One picture, for slides, Live Output, full screen and wide pages.
   function svg(id) {
     const v = byId(id);
     if (!v) return '';
+    if (chart(v)) return Trib.overview();
     if (first(id)) return FOTDrawingArt.svg(+id);
     if (later(id)) return FOTDrawingPics.svg(v);
     const note = wrap(v.note || '', 900, 15), label = v.label || '';
@@ -180,6 +183,7 @@ const FOTVisuals = (() => {
   function figure(id) {
     const v = byId(id);
     if (!v) return '';
+    if (chart(v)) return `<figure class="fot-visual k-art has-phone" data-visual="${v.id}"><div class="fv-wide">${Trib.overview()}</div><div class="fv-phone">${Trib.phone()}</div><figcaption class="fot-visual-cap"><p>${refHtml(v.all.join('; '))}</p><p class="row"><button type="button" class="btn" data-fv-open="${v.id}">Full screen and zoom</button><a class="chip" href="#/study/visuals/${v.id}">Open this drawing</a></p></figcaption></figure>`;
     const phone = v.type === 'tree' && v.items[0].length < 6 || v.type === 'table' ? '' : `<div class="fv-phone">${later(id) && FOTDrawingPics.pic(v, 0) ? '' : redrawn(id) ? small(id, 'phone') : v.type === 'art' || v.type === 'scene' ? svg(id).replace(/<a [^>]*>|<\/a>/g, '') : ''}${words(v)}</div>`;
     return `<figure class="fot-visual k-${v.type}${phone ? ' has-phone' : ''}" data-visual="${v.id}">${v.type === 'table' ? tableHtml(v) : `<div class="fv-wide">${svg(v.id)}</div>${phone}`}<figcaption class="fot-visual-cap"><p>${refHtml(v.all.join('; '))}</p><p class="row"><button type="button" class="btn" data-fv-open="${v.id}">Full screen and zoom</button><a class="chip" href="#/study/visuals/${v.id}">Open this drawing</a></p></figcaption></figure>`;
   }
@@ -251,6 +255,7 @@ const FOTVisuals = (() => {
   const section = (kind, key) => { const list = linked(kind, key); return list.length ? `<section class="fot-visuals"><h2>${list.length > 1 ? 'Drawings' : 'Drawing'}</h2>${list.map(v => figure(v.id)).join('')}</section>` : ''; };
   // The drawing's own words as readable text, with each passage as a link.
   function explain(v) {
+    if (chart(v)) return Trib.html();
     const passages = x => typeof parseRef === 'function' && String(x).split(';').every(r => parseRef(r.trim()));
     const show = x => passages(x) ? refLinks(x) : typeof linkify === 'function' ? linkify(x) : e(x);
     let body;

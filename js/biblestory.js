@@ -38,7 +38,7 @@ const BSTORY = [
 // The last four parts of the timeline. The places on the chart are only an order: the Bible gives no dates.
 const ENDS = [
   { t: 'The Rapture', u: 'Rapture', when: 'No date given', pic: 'rapture', s: 'Christ comes in the air and takes His church up to meet Him. The dead in Christ rise first.', tell: [['1 Thessalonians', '4'], ['1 Corinthians', '15'], ['John', '14']], pr: ['rapture', 'bema', 'throne'] },
-  { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and rules by a false peace. The seals are opened; the seventh seal brings the trumpets. In the middle he defiles the Temple, and the seventh trumpet brings the bowls of wrath in the Great Tribulation.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'woman', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },
+  { t: 'The Tribulation', u: 'Tribulation', when: '7 years', pic: 'seals', s: 'The Antichrist makes a covenant for seven years and rules by a false peace. The seals are opened across the seven years, and the two witnesses prophesy in the first half. In the middle he defiles the Temple and Israel flees. In the Great Tribulation the trumpets sound, and the bowls of wrath come at the end.', tell: [['Daniel', '9-12'], ['Jeremiah', '30'], ['Matthew', '24'], ['2 Thessalonians', '2'], ['Revelation', '6-18']], pr: ['furnace', 'lions', 'timeend', 'olivet', 'woman', 'seals', 'sealed', 'trumpets', 'witnesses', 'mark', 'angels14', 'vials', 'babylon'] },
   { t: 'Armageddon', u: 'Armageddon', when: 'End of the 7 years', pic: 'coming', s: 'The armies of the world gather at Armageddon. Christ comes back with His saints and defeats them.', tell: [['Joel', '3'], ['Zechariah', '14'], ['Revelation', '16'], ['Revelation', '19']], pr: ['coming', 'olives', 'sheep', 'timeend'] },
   { t: 'The Millennium', u: 'Millennium', when: '1,000 years', pic: 'millennium', s: 'Satan is bound. Christ reigns from Jerusalem in peace for 1,000 years. Then Satan is released, and the final Gog and Magog rebellion is destroyed by fire from God (Revelation 20:7-10).', tell: [['Isaiah', '11'], ['Micah', '4'], ['Ezekiel', '40-48'], ['Revelation', '20-22']], pr: ['millennium', 'ezektemple', 'gog'] },
   { t: 'Eternity', u: 'Eternity', when: 'For ever', pic: 'newjerusalem', s: 'After the 1,000 years the dead stand before the Great White Throne. Death and hell and all whose names are not in the book of life are cast into the lake of fire. God makes a new heaven and a new earth, and the New Jerusalem comes down. God dwells with His people for ever.', tell: [['Revelation', '20-22'], ['Isaiah', '65'], ['2 Peter', '3']], pr: ['whitethrone', 'newjerusalem', 'timeend'] },
@@ -46,47 +46,50 @@ const ENDS = [
 const FUT = PHASES.length - ENDS.length; // the first future part
 // The Tribulation, event by event, in the order this app teaches. The Bible gives the order, not the dates.
 // [half: 0 first half, 1 middle, 2 second half, title, verses, prophecy, day 0-2520 (7 years of 360 days; the middle is day 1260; places follow the owner's chart, no dates set)]
+// The owner's chart (2027-01-01, Bible Drawing 71): seals across the seven years, trumpets from the middle ending with the seventh
+// seal, vials at the end within the seventh trumpet; the two witnesses in the first half. Which day an event stands on is
+// only for drawing: no verse dates a seal, trumpet or vial, and the great multitude has no time of its own.
 const TRIB = [
   [0, 'Covenant with many for seven years', 'Daniel 9:27', 'weeks', 0],
-  [0, 'They say: Peace and safety', '1 Thessalonians 5:3', 'weeks', 30],
   [0, 'Seal 1: white horse, Antichrist the false peace-maker', 'Revelation 6:1-2', 'seals', 0],
+  [0, 'Two witnesses prophesy 1,260 days', 'Revelation 11:3-6', 'witnesses', 0],
+  [0, 'They say: Peace and safety', '1 Thessalonians 5:3', 'weeks', 30],
   [0, 'Temple worship in Jerusalem again', 'Revelation 11:1-2; Daniel 9:27', 'weeks', 60],
   [0, '144,000 Jewish evangelists sealed', 'Revelation 7:1-8', 'sealed', 90],
-  [0, 'Two witnesses prophesy 1,260 days', 'Revelation 11:3-6', 'witnesses', 0],
-  [0, 'Seal 2: red horse, war', 'Revelation 6:3-4', 'seals', 150],
-  [0, 'Seal 3: black horse, famine', 'Revelation 6:5-6', 'seals', 300],
-  [0, 'Seal 4: pale horse, death and hell', 'Revelation 6:7-8', 'seals', 450],
-  [0, 'Seal 5: the martyrs under the altar', 'Revelation 6:9-11', 'seals', 600],
-  [0, 'Seal 6: great earthquake, stars fall', 'Revelation 6:12-17', 'seals', 750],
-  [0, 'A great multitude saved', 'Revelation 7:9-14', 'sealed', 780],
-  [0, 'Seal 7: silence, then the trumpets', 'Revelation 8:1-2', 'seals', 830],
-  [0, 'Trumpet 1: hail and fire, a third burned', 'Revelation 8:7', 'trumpets', 880],
-  [0, 'Trumpet 2: a burning mountain in the sea', 'Revelation 8:8-9', 'trumpets', 930],
-  [0, 'Trumpet 3: the star Wormwood', 'Revelation 8:10-11', 'trumpets', 980],
-  [0, 'Trumpet 4: sun, moon, stars a third dark', 'Revelation 8:12', 'trumpets', 1030],
-  [0, 'Trumpet 5: locusts from the pit', 'Revelation 9:1-11', 'trumpets', 1080],
-  [0, 'Trumpet 6: a third of men killed', 'Revelation 9:13-19', 'trumpets', 1130],
+  [0, 'Seal 2: red horse, war', 'Revelation 6:3-4', 'seals', 360],
+  [0, 'Seal 3: black horse, famine', 'Revelation 6:5-6', 'seals', 720],
+  [0, 'Seal 4: pale horse, death and hell', 'Revelation 6:7-8', 'seals', 1080],
   [1, 'The two witnesses killed, raised and taken up', 'Revelation 11:7-12', 'witnesses', 1260],
-  [1, 'Trumpet 7: then come the bowls', 'Revelation 11:15; Revelation 15:1', 'trumpets', 1260],
   [1, 'War in heaven, Satan cast down', 'Revelation 12:7-9', 'woman', 1260],
   [1, 'The beast’s deadly wound healed', 'Revelation 13:3', 'mark', 1260],
   [1, 'Antichrist defiles the Temple: abomination of desolation', 'Daniel 9:27; Matthew 24:15; 2 Thessalonians 2:4', 'weeks', 1260],
   [1, 'Israel flees to the wilderness', 'Revelation 12:6; Revelation 12:14; Matthew 24:16', 'woman', 1260],
   [2, 'The Great Tribulation begins', 'Matthew 24:21; Daniel 12:1', 'timeend', 1260],
   [2, 'The beast rules 42 months', 'Revelation 13:5-7', 'mark', 1260],
+  [2, 'Trumpet 1: hail and fire, a third burned', 'Revelation 8:7', 'trumpets', 1260],
   [2, 'The false prophet and the image', 'Revelation 13:11-15', 'mark', 1275],
   [2, 'The mark of the beast: 666', 'Revelation 13:16-18', 'mark', 1290],
   [2, 'Three angels warn the earth', 'Revelation 14:6-11', 'angels14', 1320],
-  [2, 'Bowl 1: sores on those with the mark', 'Revelation 16:2', 'vials', 1400],
-  [2, 'Bowl 2: the sea as blood', 'Revelation 16:3', 'vials', 1515],
-  [2, 'Bowl 3: rivers as blood', 'Revelation 16:4-7', 'vials', 1630],
-  [2, 'Bowl 4: scorching sun', 'Revelation 16:8-9', 'vials', 1745],
-  [2, 'Bowl 5: darkness', 'Revelation 16:10-11', 'vials', 1860],
-  [2, 'Bowl 6: Euphrates dried up', 'Revelation 16:12-16', 'vials', 1975],
-  [2, 'Bowl 7: the great earthquake', 'Revelation 16:17-21', 'vials', 2090],
-  [2, 'Babylon falls in one hour', 'Revelation 18:2; Revelation 18:10', 'babylon', 2250],
-  [2, 'Marriage of the Lamb in heaven', 'Revelation 19:7-9', 'coming', 2380],
-  [2, 'Armies gather at Armageddon', 'Revelation 16:16; Revelation 19:19', 'coming', 2470],
+  [2, 'Seal 5: the martyrs under the altar', 'Revelation 6:9-11', 'seals', 1440],
+  [2, 'Trumpet 2: a burning mountain in the sea', 'Revelation 8:8-9', 'trumpets', 1440],
+  [2, 'Trumpet 3: the star Wormwood', 'Revelation 8:10-11', 'trumpets', 1620],
+  [2, 'Seal 6: great earthquake, stars fall', 'Revelation 6:12-17', 'seals', 1800],
+  [2, 'Trumpet 4: sun, moon, stars a third dark', 'Revelation 8:12', 'trumpets', 1800],
+  [2, 'A great multitude saved', 'Revelation 7:9-14', 'sealed', 1980],
+  [2, 'Trumpet 5: locusts from the pit', 'Revelation 9:1-11', 'trumpets', 1980],
+  [2, 'Trumpet 6: a third of men killed', 'Revelation 9:13-19', 'trumpets', 2160],
+  [2, 'Seal 7: silence in heaven', 'Revelation 8:1-2', 'seals', 2160],
+  [2, 'Trumpet 7: then come the bowls', 'Revelation 11:15; Revelation 15:1', 'trumpets', 2340],
+  [2, 'Bowl 1: sores on those with the mark', 'Revelation 16:2', 'vials', 2350],
+  [2, 'Bowl 2: the sea as blood', 'Revelation 16:3', 'vials', 2375],
+  [2, 'Bowl 3: rivers as blood', 'Revelation 16:4-7', 'vials', 2400],
+  [2, 'Bowl 4: scorching sun', 'Revelation 16:8-9', 'vials', 2425],
+  [2, 'Bowl 5: darkness', 'Revelation 16:10-11', 'vials', 2450],
+  [2, 'Bowl 6: Euphrates dried up', 'Revelation 16:12-16', 'vials', 2470],
+  [2, 'Bowl 7: the great earthquake', 'Revelation 16:17-21', 'vials', 2490],
+  [2, 'Babylon falls in one hour', 'Revelation 18:2; Revelation 18:10', 'babylon', 2500],
+  [2, 'Marriage of the Lamb in heaven', 'Revelation 19:7-9', 'coming', 2505],
+  [2, 'Armies gather at Armageddon', 'Revelation 16:16; Revelation 19:19', 'coming', 2515],
 ];
 // After the 1,000 years, for ever. [title, verses, prophecy]
 const ETERNAL = [
@@ -118,9 +121,11 @@ const GOG_NOTES = [
   ['How this chart reads it', 'Biblical Truth \u2014 Rightly Divided is premillennial: the Second Coming of Revelation 19 comes first, then a literal thousand years, then this last rebellion. That reading is interpretation. Other Christians read the thousand years as the present age.', 'Revelation 19:11-16; Revelation 20:4-6'],
   ['Compare Ezekiel 38-39', 'Ezekiel also names Gog and Magog, and fire falls there too. Ezekiel tells of an army from the north against Israel, seven months of burying and seven years of burning weapons, and does not mention the thousand years. Revelation names nations from the four quarters of the earth. The shared names do not by themselves make them one war. Some read them as one; many see two.', 'Ezekiel 38:2; Ezekiel 38:15; Ezekiel 38:22; Ezekiel 39:9; Ezekiel 39:12; Revelation 20:8'],
 ];
-const TRIB_HALF = ['First 3½ years: Antichrist’s false peace, the seals and trumpets', 'The middle: the Temple defiled', 'Last 3½ years: the Great Tribulation, the bowls of wrath'];
+const TRIB_HALF = ['First 3½ years: Antichrist’s false peace, the two witnesses, seals 1 to 4', 'The middle: the Temple defiled, Israel flees', 'Last 3½ years: the Great Tribulation, seals 5 to 7, the trumpets and bowls'];
+// The way to the chart of the seven years (Bible Drawing 71), in the reader's language.
+const tribLink = () => `<a class="btn trib-link" href="#/study/visuals/71">${({ tl: 'Tsart ng Kapighatian: mga tatak, pakakak at mangkok', ceb: 'Tsart sa Kagul-anan: mga selyo, trompeta ug panaksan' })[LANG] || 'The Tribulation chart: seals, trumpets and vials'}</a>`;
 const endMid = id => { const i = Math.max(0, ENDS.findIndex(e => e.pr.includes(id))), p = PHASES[FUT + i]; return (p[1] + p[2]) / 2; };
-const endPanel = i => { const e = ENDS[i], back = i === 4 ? 'rv:7' : i ? `end:${i - 1}` : 'ch:14', next = i === 3 ? 'ke:0' : i < 3 ? `end:${i + 1}` : ''; openPanel(`<h2>${esc(tlw(e.t))}</h2><p class="meta">${tlw(e.when)}</p><span class="pic">${Art.svg(SCENES[e.pic]())}</span>${langNote()}<p>${esc(e.s)}</p><h3>${ceb('Read it in')}</h3><div class="bks">${e.tell.map(([b, c]) => chBook(b, c)).join('')}</div><h3>${t('prophecy')}</h3>${e.pr.filter(p => !['furnace', 'lions'].includes(p)).map(p => pChip(pById(p))).join('')}<p class="hint">This order follows Biblical Truth — Rightly Divided, a pretribulation view. Other Christians order some events differently. The Bible gives no dates for these events.</p><a class="btn main" href="#/end">${t('endtimes')}</a><div class="row between"><button class="btn" data-act="${back}">‹ ${t('prev')}</button>${next ? `<button class="btn" data-act="${next}">${t('next')} ›</button>` : ''}</div>`); };
+const endPanel = i => { const e = ENDS[i], back = i === 4 ? 'rv:7' : i ? `end:${i - 1}` : 'ch:14', next = i === 3 ? 'ke:0' : i < 3 ? `end:${i + 1}` : ''; openPanel(`<h2>${esc(tlw(e.t))}</h2><p class="meta">${tlw(e.when)}</p><span class="pic">${Art.svg(SCENES[e.pic]())}</span>${langNote()}<p>${esc(e.s)}</p><h3>${ceb('Read it in')}</h3><div class="bks">${e.tell.map(([b, c]) => chBook(b, c)).join('')}</div><h3>${t('prophecy')}</h3>${e.pr.filter(p => !['furnace', 'lions'].includes(p)).map(p => pChip(pById(p))).join('')}<p class="hint">This order follows Biblical Truth — Rightly Divided, a pretribulation view. Other Christians order some events differently. The Bible gives no dates for these events.</p>${i === 1 ? `<p>${tribLink()}</p>` : ''}<a class="btn main" href="#/end">${t('endtimes')}</a><div class="row between"><button class="btn" data-act="${back}">‹ ${t('prev')}</button>${next ? `<button class="btn" data-act="${next}">${t('next')} ›</button>` : ''}</div>`); };
 
 // When what each book tells about took place, in Bible order: [first year, last year]. It is not when the book was written.
 // A prophet's book stands on his ministry, a letter on the time it was sent, and Revelation on John's days at Patmos.

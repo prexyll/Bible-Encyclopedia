@@ -557,7 +557,9 @@ const FOTLibrary = (() => {
   const DRAWING_GROUPS = [[1, 'Rightly Dividing and Interpretation'], [9, 'Genesis and Early History'], [19, 'The Gospel, Salvation and Eternity'], [29, 'Satan and Spiritual Warfare'], [38, 'The Life of Christ'], [48, 'The Church and Doctrine'], [58, 'Tabernacle and Worship'], [68, 'Prophecy'], [78, 'Angels and Heavenly Beings']];
   const drawingGroup = id => [...DRAWING_GROUPS].reverse().find(g => id >= g[0])[1];
   source('drawing', () => list(typeof FOT_VISUALS === 'undefined' ? undefined : FOT_VISUALS).map(v => entry('Drawings & Charts', drawingGroup(v.id), 'drawing:' + v.id, v.title, () => ({
-    title: v.title, sections: [{ heading: v.title, text: '', refs: [], visual: v.id }],
+    title: v.title, sections: [{ heading: v.title, text: '', refs: [], visual: v.id },
+      // The Tribulation chart goes on with its three series and its notes, each on a slide of its own.
+      ...(v.art === 'tribulation' && typeof Trib !== 'undefined' ? [...Trib.panels().map(p => art(p.title, p.svg)), ...Trib.notes().map(n => sec(n.head, n.lines.join('\n')))] : [])],
   }), { keys: (v.items || []).flat().filter(x => typeof x === 'string').slice(0, 8) })));
 
   // ---------- finding one item ----------

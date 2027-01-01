@@ -89,10 +89,13 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 59), "Expected FOT schema-v2 through v58 master")
+    audit.require(version in range(2, 60), "Expected FOT schema-v2 through v59 master")
     if version >= 58:
         from fot_tribes import validate as validate_tribes
         validate_tribes(db)
+    if version >= 59:
+        from fot_tribulation import validate as validate_tribulation
+        validate_tribulation(db)
     if version >= 3:
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson").fetchone()[0] == 19, "Incomplete Phase 8 calendar lessons")
         audit.require(db.execute("SELECT count(*) FROM calendar_lesson_reference").fetchone()[0] >= 19, "Incomplete Phase 8 references")
@@ -383,14 +386,14 @@ def render_asset(db,path,treasury_data=None):
 # App files that only a later schema produces. An export from an older master would leave them out, or overwrite
 # newer content (the Gospel chronology) with the older records.
 APP_NEEDS = {"data/discipleship.js": 30, "data/gospel-chronology.js": 31, "data/jesus-lessons.js": 39,
-             "data/history.js": 56, "data/lessons.js": 40, "data/theology.js": 40, "data/map-study.js": 39,
+             "data/history.js": 59, "data/lessons.js": 59, "data/theology.js": 59, "data/map-study.js": 39,
              "data/related-studies.js": 33, "data/topic-lessons.js": 54, "data/timeline-people.js": 54,
              "data/topic-lessons.tl.js": 54, "data/topic-lessons.ceb.js": 54, "data/timeline-people.tl.js": 54, "data/timeline-people.ceb.js": 54,
              "data/timeline-books.js": 56, "data/timeline-books.tl.js": 56, "data/timeline-books.ceb.js": 56,
              "data/fot-gospel-five-things.js": 34, "data/fot-gospel-three-standards.js": 34,
-             "data/survey.js": 35, "data/visuals.js": 57, "data/comparative-studies.js": 44,
+             "data/survey.js": 35, "data/visuals.js": 59, "data/comparative-studies.js": 44,
              "data/encyclopedia-index.js": 45, "data/encyclopedia-terms.js": 45, "data/encyclopedia-people.js": 45, "data/encyclopedia-places.js": 45,
-             "data/print-tracts.js": 47, "data/print-sets.js": 57, "data/tribes.js": 58,
+             "data/print-tracts.js": 47, "data/print-sets.js": 57, "data/tribes.js": 58, "data/tribulation.js": 59,
              "data/bible/KJV/51.js": 48, "ministry/data/course.js": 49,
              "ministry/data/art.en.js": 53, "data/bible/BUGNA/43.js": 52}
 # The draft picture library is only in a review tree (fot_static_art.REVIEW).
@@ -527,6 +530,11 @@ def export(master,dest,root,allow_older=False):
                 raw = render_tribes(db)
                 (stage/tribes_asset).write_bytes(raw)
                 manifest["assets"].append({"path":tribes_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 59:
+                from fot_tribulation import render as render_tribulation, ASSET as tribulation_asset
+                raw = render_tribulation(db)
+                (stage/tribulation_asset).write_bytes(raw)
+                manifest["assets"].append({"path":tribulation_asset,"sha256":audit.digest(raw),"bytes":len(raw)})
             if version >= 57:
                 from fot_print_sets import render as render_print_sets, ASSET as print_sets_asset
                 raw = render_print_sets(db)
@@ -683,6 +691,9 @@ def verify_master_generated(database, generated):
         if version >= 58:
             from fot_tribes import render as render_tribes, ASSET as tribes_asset
             expected[tribes_asset] = render_tribes(db)
+        if version >= 59:
+            from fot_tribulation import render as render_tribulation, ASSET as tribulation_asset
+            expected[tribulation_asset] = render_tribulation(db)
         if version >= 57:
             from fot_print_sets import render as render_print_sets, ASSET as print_sets_asset
             expected[print_sets_asset] = render_print_sets(db)

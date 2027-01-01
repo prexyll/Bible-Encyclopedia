@@ -11,6 +11,7 @@ const PrintCharts = (() => {
     journey: ['Maps of the 40-year journey', ['maps', 'atlas', 'atlasHoly', 'atlasHills', 'mapWild', 'timeline'], () => Atlas.wild().map(e => [e.id, e.t]), (id, shape) => map('wilderness', Atlas.wild(), id, shape)],
     prophecy: ['Prophecy: Daniel, feasts, Revelation', ['timeline'], () => PROPHECIES.map(p => [p.id, p.en]), prophecy],
     tribes: ['The twelve tribes (Joshua 13–21)', ['maps', 'tribes'], () => [['map', Tribes.title()]], () => Tribes.sheet()],
+    tribulation: ['The Tribulation: seals, trumpets and vials', ['visuals', 'timeline'], () => [['overview', 'The whole seven years'], ['seals', 'The seven seals'], ['trumpets', 'The seven trumpets'], ['vials', 'The seven vials']], tribulation],
     chart: ['Large charts', ['timeline'], () => [['end', 'End Times chart, from Babylon to eternity'], ['disp', 'The seven dispensations'], ['chron', 'Bible chronology, all events'], ...PHASES.map((p, i) => [`chron-${i}`, `Bible chronology: ${p[0]}`]).filter((_, i) => byYear().some(({ y }) => phaseOf(y) === i))], chart],
   };
   const phaseOf = y => PHASES.findIndex(p => y < p[2]);
@@ -30,6 +31,12 @@ const PrintCharts = (() => {
     if (!p) throw new Error('No such lesson');
     const svg = Art.svg(SCENES[id]());
     return { title: p.en, svg, ...sizeOf(svg), words: [say(p.sum, 'ld'), ...p.steps.flatMap((s, i) => [{ tag: 'h2', text: s.t, num: i + 1, keep: true }, say(`${bothYears(s.w || '')}${s.w ? '. ' : ''}${s.x}`), say(names(s.r), 'also')])] };
+  }
+  // One picture to a sheet; the whole chart carries the notes that say what is Scripture and what is interpretation.
+  function tribulation(id) {
+    const svg = id === 'overview' ? Trib.overview() : Trib.panel(id);
+    return { title: id === 'overview' ? Trib.word('title') : Trib.word(id), own: true, svg, ...sizeOf(svg),
+      words: id === 'overview' ? Trib.notes().flatMap(n => [{ tag: 'h2', cls: 'lb', text: n.head, keep: true }, say(n.lines.join(' '))]) : [] };
   }
   const sizeOf = svg => { const [x, y, w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number); return { x, y, w, h }; };
   function chart(id) {
