@@ -1,4 +1,6 @@
-# v263 Search, Timeline and usability - for the owner's review, not merged, not published (2026-12-31)
+# v263 Search, Timeline, usability and the Twelve Tribes map - approved and published (2027-01-01)
+
+Published as `c5c26ba5`; the live check is in docs/v263/README.md. Next, on a separate branch and only for the owner's review: the Revelation judgment chart after the owner's reference drawing (unified Tribulation chronology, with the combined Seals, Trumpets and Vials drawing).
 
 Branch `claude/nifty-shannon-b6sl4j`, from v262. What changed, what is not checked and the figures: docs/v263/README.md and SPEED.md.
 - Front page start download 337 → 297 KB: history events load after the first page.

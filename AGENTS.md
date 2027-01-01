@@ -92,8 +92,8 @@ complexity and "AI slop"; stronger automated tests.
 - Measure before and after. Never call something faster, lighter or easier without figures or screenshots, and say what
   was not measured.
 
-## Where the work stands (owner, 2026-12-28)
-v262 is the current release, `81737383`, published on 2026-12-31: two small corrections to v261 (order of the front page, language list on phones; docs/v261/README.md). v261 (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings) was approved and published on 2026-12-31 as `896f3d9c` (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
+## Where the work stands (owner, 2027-01-01)
+v263 is the current release, `c5c26ba5`, published on 2027-01-01 (docs/v263/README.md). Before it: v262, `81737383`, published on 2026-12-31: two small corrections to v261 (order of the front page, language list on phones; docs/v261/README.md). v261 (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings) was approved and published on 2026-12-31 as `896f3d9c` (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and
 `preserve/children-youth-2026-12-27` branches (same commit) are kept unchanged as the record of the earlier work. No
 other feature or redesign is started.

@@ -107,4 +107,17 @@ with the same message and the new one passes. The app is unchanged.
 ## Not checked
 - No native-language review yet.
 - No test on a real phone or an old computer: the low-end figures come from a slowed browser.
-- The live site: nothing was published.
+- A real phone, printer or projector on the live version.
+
+## Published (2027-01-01)
+The owner approved the map and the release. `main` was moved forward to `c5c26ba5` without squashing, and GitHub Pages
+served `be-v263` about 75 s later. Final checks on that commit: Full Regression 92 of 92; low-end 2 of 2, stress 2 of 2
+and updates 4 of 4 on the same app code; front page 298 KB of 340.
+
+Live check, with a browser profile that had been set up on the live v262 before publishing: it was opened again and
+moved to v263 by itself; the church details, print settings and presets, both schedules, theme, language, reading
+progress and a media file were unchanged; 428 offline files; with the network off, the Timeline, a Bible chapter, Study,
+Print Studio and the Twelve Tribes map opened, with no page error.
+
+Accepted by the owner for this release: the tribal boundaries are approximate, and the new Tagalog and Cebuano wording
+still needs a native reader.

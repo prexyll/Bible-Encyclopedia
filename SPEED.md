@@ -78,7 +78,8 @@ that show their links load it. Those parts are asked for beside it (`rel=preload
 
 With the twelve tribes map (docs/twelve-tribes/) added to v263: the start is the same (front page 298 KB, Timeline and
 Prophecy 288); a small release still downloads 54 and 48 KB, a major one 374 and 368 KB (2 / 14.3 s; broken halfway
-387 KB, 36.3 s). The map opens in 97, 198 and 315 ms with the processor at full speed, 4× and 6× slower, and uses about
+387 KB, 36.3 s). Before release (2027-01-01) a finer measure of the prophecy lines made a tap on one take about
+81 ms instead of 60 ms with the processor 6× slower. The map opens in 97, 198 and 315 ms with the processor at full speed, 4× and 6× slower, and uses about
 10 MB of memory; its own two files are 14 KB compressed.
 
 | v262 → v263 (2026-12-31), the middle one of three runs each, same computer | v262 | v263 |
