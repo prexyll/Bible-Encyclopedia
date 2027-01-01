@@ -10,7 +10,7 @@ import {beforeV259,V259_FILES} from './approved-v259.mjs';
 import {beforeV260} from './approved-v260.mjs';
 import {beforeV261} from './approved-v261.mjs';
 import {beforeV263} from './approved-v263.mjs';
-import {beforeV265} from './approved-v265.mjs';
+import {beforeV264} from './approved-v264.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -64,12 +64,12 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v260 (waiting for owner approval): the other five parts of the Print Studio; tests/test_fot_print_sets.py pins the data file.
   'data/print-sets.js',...['base','pages','docs','handouts','booklets','cards','charts','custom'].map(n=>`js/print-${n}.js`)];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
-  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV265(file,source))))))))));
+  changed.splice(0,changed.length,...changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,source))))))))));
   assert.deepEqual(changed.sort(),listed.sort());
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,beforeV259(f,beforeV260(f,beforeV261(f,beforeV263(f,beforeV265(f,source))))))))))));
+    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,beforeV259(f,beforeV260(f,beforeV261(f,beforeV263(f,beforeV264(f,source))))))))))));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

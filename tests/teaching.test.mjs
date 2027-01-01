@@ -9,7 +9,7 @@ import {beforeV259,V259_FILES} from './approved-v259.mjs';
 import {beforeV260} from './approved-v260.mjs';
 import {beforeV261} from './approved-v261.mjs';
 import {beforeV263} from './approved-v263.mjs';
-import {beforeV265} from './approved-v265.mjs';
+import {beforeV264} from './approved-v264.mjs';
 import {beforeV246} from './approved-v246.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,12 +22,12 @@ test('v99 data, prophecy system, artwork, typography and palettes are preserved 
   // v234 (waiting for owner approval): the Print Studio tracts; tests/test_fot_print.py pins them.
   // v257 (waiting for owner approval): the prophets and kings of the Timeline; tests/timeline-people.test.mjs pins them.
   const listed=[...V259_FILES.filter(f=>f.startsWith('data/')),'data/timeline-people.js','data/timeline-people.tl.js','data/timeline-people.ceb.js','data/topic-lessons.tl.js','data/tribes.js','data/topic-lessons.ceb.js','data/print-tracts.js','data/print-sets.js','data/encyclopedia-index.js','data/encyclopedia-terms.js','data/encyclopedia-people.js','data/encyclopedia-places.js','data/teaching-library.js','data/topic-lessons.js','data/related-studies.js','data/jesus-lessons.js','data/discipleship.js','data/gospel-chronology.js','data/atlas-hills.js','data/atlas-holy.js','data/map-study.js','data/map-wild.js','data/atlas.js','data/places.js','data/visuals.js','db/visuals.txt','data/curriculum-lessons.js','db/curriculum.txt','data/fot-daniel-lesson.js','data/fot-gospel-five-things.js','data/fot-gospel-roads.js','data/fot-gospel-three-standards.js','data/comparative-studies.js','data/church-history.js','data/historical-studies.js','data/bible-history-lessons.js','data/bc-ad-lessons.js','data/calendar-lessons.js','data/fot-english-hymns.js','data/reading-plan.js','data/gospel-harmony.js','data/lessons.js','data/passage-notes.js','data/survey.js','db/lessons.txt','db/passage-notes.json'];
-  assert.deepEqual(changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV265(file,source)))))))),listed.sort());
+  assert.deepEqual(changed.filter(f=>listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,source)))))))),listed.sort());
   // The owner-authorized theology refactor is tested against exact v128 output for all lessons in lesson-renderer-parity.test.mjs.
   // The only authorized Prophecy change is its chart navigation row; preserve all other code exactly.
   const current=f=>{
     let source=fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
-    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,beforeV259(f,beforeV260(f,beforeV261(f,beforeV263(f,beforeV265(f,source))))))))))));
+    source=eden(f,beforeV189(f,beforeV233(f,beforeV234(f,beforeV240Timeline(f,beforeV241(f,beforeV257(f,beforeV259(f,beforeV260(f,beforeV261(f,beforeV263(f,beforeV264(f,source))))))))))));
     // Owner request 2026-12-22: the line colours are theme variables. Put the original values back; all other code must match.
     if(f==='js/timeline.js'){
       const original={messiah:'#f4dd94',nations:'#e88a35',daniel:'#7fb3d0',church:'#b6cf86',revelation:'#e08a7c',end:'#c9a4dc',given:'#f6efdb',lesson:'#8c9672',hole:'#232a1a'};

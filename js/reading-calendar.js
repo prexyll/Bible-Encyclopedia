@@ -1,4 +1,4 @@
-// Date rules of the 52-week reading plan (v265, owner 2027-01-01).
+// Date rules of the 52-week reading plan (v264, owner 2027-01-01).
 // A plan always begins with the Monday column of data/reading-plan.js, whatever weekday its first day is: Law, History,
 // Psalms, Poetry, Prophecy, Gospels, Epistles. Only the days since the first day count. 364 days hold the whole plan;
 // day 365 (and 366 in a leap year) has no new reading and is for catching up or review.
