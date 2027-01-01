@@ -33,6 +33,8 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang}: the page scrolls sideways`);
     const shown = page.locator(width < 700 ? '.fv-phone>svg' : '.fv-wide>svg');
     assert.deepEqual(await shown.evaluate(faults), [], `${lang} ${width}: the chart`);
+    // The midpoint names both passages: the break of the covenant, and the command to flee.
+    assert.match(await page.locator('.fv-wide>svg').evaluate(s => [...s.querySelectorAll('text')].map(t => t.textContent).join(' ')), lang === 'en' ? /\(Daniel 9:27;\s*Matthew\s+24:15-16\)/ : /\(Daniel 9:27;\s*Mateo\s+24:15-16\)/, lang);
     // The three series on paper, and two judgments to a slide for a projector, in letters of 20 and more.
     const sheets = await page.evaluate(() => ['seals', 'trumpets', 'vials'].map(s => Trib.panel(s)));
     const slides = await page.evaluate(() => Trib.slides().map(p => p.svg));

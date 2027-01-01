@@ -78,7 +78,7 @@ const Trib = (() => {
     // The two witnesses through the first half, the sealing before sea and trees are hurt, and the middle.
     o += line(x0, base + 16, half - 4, base + 16, 'var(--gold)', 6) + para((x0 + half) / 2, base + 38, `${W('witnesses')} (Revelation 11:3-12)`.replace('Revelation', local('Revelation')), half - x0 - 12, 14, { bold: true }, 2);
     o += para(x0 + 6, base + 78, `${W('covenant')} (Daniel 9:27)`, 330, 14, { anchor: 'start' }, 2) + para(x0 + 6, base + 112, `${W('sealed')} (${local('Revelation 7:1-8')})`, 330, 14, { anchor: 'start' }, 2);
-    o += para(x0 + 6, base + 152, `${W('abomination')} (Daniel 9:27)`, 300, 14, { anchor: 'start', bold: true }, 3) + line(half, base + 8, half, base + 140, 'var(--ink)', 1) + line(half, base + 140, x0 + 300, base + 148, 'var(--ink)', 1);
+    o += para(x0 + 6, base + 152, `${W('abomination')} (Daniel 9:27; ${lang() === 'en' ? 'Matthew' : 'Mateo'} 24:15-16)`, 300, 14, { anchor: 'start', bold: true }, 3) + line(half, base + 8, half, base + 140, 'var(--ink)', 1) + line(half, base + 140, x0 + 300, base + 148, 'var(--ink)', 1);
     // The great multitude: between seals 6 and 7, with no time of its own.
     const m = x0 + sw * 6;
     o += line(m, 106, m, base - 14, 'var(--ink)', 1) + `<path d="M${m} ${base - 5}l6 -9h-12z" fill="var(--ink)"/>` + para(950, 98, W('multitude'), 475, 14, { anchor: 'end' }, 1); // one line, above the arcs

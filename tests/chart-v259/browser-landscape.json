@@ -33,9 +33,8 @@
    "pr:candlesticks 352→352",
    "pr:throne 352→531",
    "ends:seals,sealed,witnesses 352→552",
-   "pr:trumpets 352→566",
-   "ends:woman,mark,angels14,vials 352→572",
-   "pr:babylon 352→588",
+   "ends:trumpets,woman,mark,angels14 352→572",
+   "ends:vials,babylon 352→590",
    "pr:gog 352→740",
    "pr:coming 352→614",
    "pr:olives 236→614",
@@ -45,7 +44,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "828d59446b98781f3107"
+  "all": "b3e158977f4f98410314"
  },
  "#zi": {
   "lines": [
@@ -76,10 +75,9 @@
    "pr:candlesticks 259→259",
    "pr:throne 259→581",
    "ends:seals,sealed,witnesses 259→620",
-   "pr:trumpets 259→645",
-   "ends:woman,mark,angels14 259→656",
-   "pr:vials 259→660",
-   "pr:babylon 259→684",
+   "ends:trumpets,woman,mark,angels14 259→656",
+   "pr:vials 259→687",
+   "pr:babylon 259→692",
    "pr:gog 259→832",
    "pr:coming 259→731",
    "pr:olives 100→731",
@@ -89,7 +87,7 @@
    "pr:whitethrone 259→832",
    "pr:newjerusalem 259→832"
   ],
-  "all": "d63cbbe3df62f90dde75"
+  "all": "408f86a27632863d0293"
  },
  "#goR": {
   "lines": [
@@ -109,10 +107,9 @@
    "ends:rapture,bema 100→280",
    "pr:throne 100→280",
    "ends:seals,sealed,witnesses 100→319",
-   "pr:trumpets 100→344",
-   "ends:woman,mark,angels14 100→355",
-   "pr:vials 100→359",
-   "pr:babylon 100→384",
+   "ends:trumpets,woman,mark,angels14 100→355",
+   "pr:vials 100→386",
+   "pr:babylon 100→391",
    "pr:gog 100→656",
    "pr:coming 100→430",
    "pr:olives 100→430",
@@ -122,7 +119,7 @@
    "pr:whitethrone 100→731",
    "pr:newjerusalem 100→806"
   ],
-  "all": "4c08e11b7971d0d35d7e"
+  "all": "f11f6333e048da7b86e1"
  },
  "#zo": {
   "lines": [
@@ -158,9 +155,8 @@
    "pr:candlesticks 352→352",
    "pr:throne 352→531",
    "ends:seals,sealed,witnesses 352→552",
-   "pr:trumpets 352→566",
-   "ends:woman,mark,angels14,vials 352→572",
-   "pr:babylon 352→588",
+   "ends:trumpets,woman,mark,angels14 352→572",
+   "ends:vials,babylon 352→590",
    "pr:gog 352→740",
    "pr:coming 352→614",
    "pr:olives 236→614",
@@ -170,7 +166,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "828d59446b98781f3107"
+  "all": "b3e158977f4f98410314"
  },
  "[data-scale=\"true\"]": {
   "lines": [
@@ -245,9 +241,8 @@
    "pr:candlesticks 352→352",
    "pr:throne 352→531",
    "ends:seals,sealed,witnesses 352→552",
-   "pr:trumpets 352→566",
-   "ends:woman,mark,angels14,vials 352→572",
-   "pr:babylon 352→588",
+   "ends:trumpets,woman,mark,angels14 352→572",
+   "ends:vials,babylon 352→590",
    "pr:gog 352→740",
    "pr:coming 352→614",
    "pr:olives 236→614",
@@ -257,7 +252,7 @@
    "pr:whitethrone 352→781",
    "pr:newjerusalem 352→823"
   ],
-  "all": "828d59446b98781f3107"
+  "all": "b3e158977f4f98410314"
  },
  "prophecy off": {
   "lines": [],
@@ -295,9 +290,8 @@
    "pr:candlesticks 223→223",
    "pr:throne 223→336",
    "ends:seals,sealed,witnesses 223→349",
-   "ends:trumpets,woman,mark 223→358",
-   "ends:angels14,vials 223→363",
-   "pr:babylon 223→372",
+   "ends:trumpets,woman,mark,angels14 223→362",
+   "ends:vials,babylon 223→373",
    "pr:gog 223→468",
    "pr:coming 223→389",
    "pr:olives 149→389",
@@ -308,7 +302,7 @@
    "pr:newjerusalem 223→521",
    "pr:seed 58→468"
   ],
-  "all": "26523d3597a9a80e6488"
+  "all": "587070ae65a32acefd9f"
  },
  "pr:kings": {
   "lines": [
@@ -342,9 +336,8 @@
    "pr:candlesticks 223→223",
    "pr:throne 223→336",
    "ends:seals,sealed,witnesses 223→349",
-   "ends:trumpets,woman,mark 223→358",
-   "ends:angels14,vials 223→363",
-   "pr:babylon 223→372",
+   "ends:trumpets,woman,mark,angels14 223→362",
+   "ends:vials,babylon 223→373",
    "pr:gog 223→468",
    "pr:coming 223→389",
    "pr:olives 149→389",
@@ -355,7 +348,7 @@
    "pr:newjerusalem 223→521",
    "pr:kings 146→362"
   ],
-  "all": "cd543ab54a51d712667d"
+  "all": "98693098fec90a9b4925"
  },
  "pr:newjerusalem": {
   "lines": [
@@ -390,9 +383,8 @@
    "pr:candlesticks 223→223",
    "pr:throne 223→336",
    "ends:seals,sealed,witnesses 223→349",
-   "ends:trumpets,woman,mark 223→358",
-   "ends:angels14,vials 223→363",
-   "pr:babylon 223→372",
+   "ends:trumpets,woman,mark,angels14 223→362",
+   "ends:vials,babylon 223→373",
    "pr:gog 223→468",
    "pr:coming 223→389",
    "pr:olives 149→389",
@@ -402,6 +394,6 @@
    "pr:whitethrone 223→494",
    "pr:newjerusalem 223→521"
   ],
-  "all": "34512bdb3d69a705a5c4"
+  "all": "e39740e58d7ddc8090db"
  }
 }

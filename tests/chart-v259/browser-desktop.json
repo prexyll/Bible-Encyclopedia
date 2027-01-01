@@ -33,9 +33,9 @@
    "pr:candlesticks 558→558",
    "pr:throne 558→878",
    "ends:seals,sealed,witnesses 558→917",
-   "pr:trumpets 558→942",
-   "ends:woman,mark,angels14,vials 558→953",
-   "pr:babylon 558→981",
+   "ends:trumpets,woman,mark,angels14 558→953",
+   "pr:vials 558→984",
+   "pr:babylon 558→989",
    "pr:gog 558→1253",
    "pr:coming 558→1028",
    "pr:olives 349→1028",
@@ -45,7 +45,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "40334c44fb34169be841"
+  "all": "d8fffafbd3a31f9a3f22"
  },
  "#zi": {
   "lines": [
@@ -77,10 +77,9 @@
    "pr:throne 391→968",
    "ends:seals,witnesses 391→1038",
    "pr:sealed 391→1043",
-   "pr:trumpets 391→1083",
-   "ends:woman,mark,angels14 391→1103",
-   "pr:vials 391→1110",
-   "pr:babylon 391→1154",
+   "ends:trumpets,woman,mark,angels14 391→1103",
+   "pr:vials 391→1159",
+   "pr:babylon 391→1167",
    "pr:gog 391→1428",
    "pr:coming 391→1238",
    "pr:olives 100→1238",
@@ -90,7 +89,7 @@
    "pr:whitethrone 391→1428",
    "pr:newjerusalem 391→1428"
   ],
-  "all": "d488ae13f37d12d3c513"
+  "all": "83bf13302e2f55661108"
  },
  "#goR": {
   "lines": [
@@ -111,10 +110,9 @@
    "pr:throne 100→429",
    "ends:seals,witnesses 100→499",
    "pr:sealed 100→504",
-   "pr:trumpets 100→544",
-   "ends:woman,mark,angels14 100→564",
-   "pr:vials 100→571",
-   "pr:babylon 100→615",
+   "ends:trumpets,woman,mark,angels14 100→564",
+   "pr:vials 100→620",
+   "pr:babylon 100→627",
    "pr:gog 100→1103",
    "pr:coming 100→699",
    "pr:olives 100→699",
@@ -124,7 +122,7 @@
    "pr:whitethrone 100→1238",
    "pr:newjerusalem 100→1373"
   ],
-  "all": "335cfc5d48414e6a463a"
+  "all": "56a131d3673330579f47"
  },
  "#zo": {
   "lines": [
@@ -160,9 +158,9 @@
    "pr:candlesticks 558→558",
    "pr:throne 558→878",
    "ends:seals,sealed,witnesses 558→917",
-   "pr:trumpets 558→942",
-   "ends:woman,mark,angels14,vials 558→953",
-   "pr:babylon 558→981",
+   "ends:trumpets,woman,mark,angels14 558→953",
+   "pr:vials 558→984",
+   "pr:babylon 558→989",
    "pr:gog 558→1253",
    "pr:coming 558→1028",
    "pr:olives 349→1028",
@@ -172,7 +170,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "40334c44fb34169be841"
+  "all": "d8fffafbd3a31f9a3f22"
  },
  "[data-scale=\"true\"]": {
   "lines": [
@@ -250,9 +248,9 @@
    "pr:candlesticks 558→558",
    "pr:throne 558→878",
    "ends:seals,sealed,witnesses 558→917",
-   "pr:trumpets 558→942",
-   "ends:woman,mark,angels14,vials 558→953",
-   "pr:babylon 558→981",
+   "ends:trumpets,woman,mark,angels14 558→953",
+   "pr:vials 558→984",
+   "pr:babylon 558→989",
    "pr:gog 558→1253",
    "pr:coming 558→1028",
    "pr:olives 349→1028",
@@ -262,7 +260,7 @@
    "pr:whitethrone 558→1328",
    "pr:newjerusalem 558→1403"
   ],
-  "all": "40334c44fb34169be841"
+  "all": "d8fffafbd3a31f9a3f22"
  },
  "prophecy off": {
   "lines": [],
@@ -301,9 +299,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -314,7 +311,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seed 92→926"
   ],
-  "all": "61c0eb8b11fcc1963b6e"
+  "all": "991d769acbad844e2b42"
  },
  "pr:abraham": {
   "lines": [
@@ -349,9 +346,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -362,7 +358,7 @@
    "pr:newjerusalem 427→1033",
    "pr:abraham 132→818"
   ],
-  "all": "3aef00a6b515aefee414"
+  "all": "16a304ff17a23b40bcea"
  },
  "pr:passover": {
   "lines": [
@@ -397,9 +393,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -410,7 +405,7 @@
    "pr:newjerusalem 427→1033",
    "pr:passover 146→415"
   ],
-  "all": "3b7328b2a52b72560699"
+  "all": "616d6ebfd17712f1f92f"
  },
  "pr:brazen": {
   "lines": [
@@ -445,9 +440,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -458,7 +452,7 @@
    "pr:newjerusalem 427→1033",
    "pr:brazen 151→415"
   ],
-  "all": "a1434a31522a5d27ca73"
+  "all": "0910fd9a93b5aae2bef9"
  },
  "pr:sceptre": {
   "lines": [
@@ -493,9 +487,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -506,7 +499,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sceptre 137→818"
   ],
-  "all": "66eb90d80254b302309d"
+  "all": "1edc223604be4f094795"
  },
  "pr:virgin": {
   "lines": [
@@ -541,9 +534,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -554,7 +546,7 @@
    "pr:newjerusalem 427→1033",
    "pr:virgin 236→361"
   ],
-  "all": "c0676463d54d164a3ec5"
+  "all": "596a49668c5cc33be887"
  },
  "pr:donkey": {
   "lines": [
@@ -589,9 +581,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -602,7 +593,7 @@
    "pr:newjerusalem 427→1033",
    "pr:donkey 277→415"
   ],
-  "all": "28f8cfda833b3efca76e"
+  "all": "45904b13a39e308082f8"
  },
  "pr:cross": {
   "lines": [
@@ -637,9 +628,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -650,7 +640,7 @@
    "pr:newjerusalem 427→1033",
    "pr:cross 205→415"
   ],
-  "all": "0d0d6d2338fcf8b88a31"
+  "all": "7f742e6e66411e32f48b"
  },
  "pr:servant": {
   "lines": [
@@ -685,9 +675,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -698,7 +687,7 @@
    "pr:newjerusalem 427→1033",
    "pr:servant 240→415"
   ],
-  "all": "d914cea0c3a98cae596b"
+  "all": "95c0715bfdaebac4da37"
  },
  "pr:resurrection": {
   "lines": [
@@ -733,9 +722,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -746,7 +734,7 @@
    "pr:newjerusalem 427→1033",
    "pr:resurrection 205→415"
   ],
-  "all": "19427c276f6f1d13b1a6"
+  "all": "b1a942bd3a85fa965bd9"
  },
  "pr:feasts": {
   "lines": [
@@ -781,9 +769,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -794,7 +781,7 @@
    "pr:newjerusalem 427→1033",
    "pr:feasts 146→818"
   ],
-  "all": "24f7411705ca98dd8ba6"
+  "all": "32f3b15595957bc22189"
  },
  "pr:nineveh": {
   "lines": [
@@ -829,9 +816,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -842,7 +828,7 @@
    "pr:newjerusalem 427→1033",
    "pr:nineveh 246→250"
   ],
-  "all": "ee062ae52ae2b3fcdd34"
+  "all": "469354ffc402e1118e09"
  },
  "pr:tyre": {
   "lines": [
@@ -877,9 +863,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -890,7 +875,7 @@
    "pr:newjerusalem 427→1033",
    "pr:tyre 253→319"
   ],
-  "all": "ce298ccb1765bb104c66"
+  "all": "efcf5e61d2a50864c4ab"
  },
  "pr:seventy": {
   "lines": [
@@ -925,9 +910,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -938,7 +922,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seventy 251→270"
   ],
-  "all": "88b6206e19813a560e93"
+  "all": "cb48a72b09f46639aece"
  },
  "pr:cyrus": {
   "lines": [
@@ -973,9 +957,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -986,7 +969,7 @@
    "pr:newjerusalem 427→1033",
    "pr:cyrus 240→270"
   ],
-  "all": "8b29648c20339033c003"
+  "all": "e25dbeb0574d82594b7d"
  },
  "pr:temple70": {
   "lines": [
@@ -1021,9 +1004,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1034,7 +1016,7 @@
    "pr:newjerusalem 427→1033",
    "pr:temple70 415→422"
   ],
-  "all": "ca06f3bd6d8380560a2c"
+  "all": "fef51c8c531e7a5ad190"
  },
  "pr:bones": {
   "lines": [
@@ -1069,9 +1051,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1082,7 +1063,7 @@
    "pr:newjerusalem 427→1033",
    "pr:bones 254→818"
   ],
-  "all": "1a8d55525cb36493cef1"
+  "all": "2d3b90b32b7535a3f47d"
  },
  "pr:statue": {
   "lines": [
@@ -1117,9 +1098,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1130,7 +1110,7 @@
    "pr:newjerusalem 427→1033",
    "pr:statue 251→764"
   ],
-  "all": "8998b31045623592df2f"
+  "all": "94caaa042bb2997dd325"
  },
  "pr:furnace": {
   "lines": [
@@ -1165,9 +1145,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1178,7 +1157,7 @@
    "pr:newjerusalem 427→1033",
    "pr:furnace 252→710"
   ],
-  "all": "e6aef2071e73bdc8e891"
+  "all": "978f151101662b4e459f"
  },
  "pr:tree": {
   "lines": [
@@ -1213,9 +1192,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1226,7 +1204,7 @@
    "pr:newjerusalem 427→1033",
    "pr:tree 259→262"
   ],
-  "all": "d13a22269bb2aa971f3a"
+  "all": "37ade2ff6012f55c335a"
  },
  "pr:wall": {
   "lines": [
@@ -1261,9 +1239,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1274,7 +1251,7 @@
    "pr:newjerusalem 427→1033",
    "pr:wall 270→270"
   ],
-  "all": "a7aa2d7d5236ca5255ec"
+  "all": "61f1d65e6a94f79392a2"
  },
  "pr:lions": {
   "lines": [
@@ -1309,9 +1286,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1322,7 +1298,7 @@
    "pr:newjerusalem 427→1033",
    "pr:lions 270→710"
   ],
-  "all": "34e9e82bcad3e23a080c"
+  "all": "15ae572172ae7b6e42f3"
  },
  "pr:beasts": {
   "lines": [
@@ -1357,9 +1333,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1370,7 +1345,7 @@
    "pr:newjerusalem 427→1033",
    "pr:beasts 265→764"
   ],
-  "all": "e02d05bbaf3b0974b4e1"
+  "all": "e7de452a83dc67d4ad3f"
  },
  "pr:ramgoat": {
   "lines": [
@@ -1405,9 +1380,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1418,7 +1392,7 @@
    "pr:newjerusalem 427→1033",
    "pr:ramgoat 265→710"
   ],
-  "all": "bbb333366e5ea6f44454"
+  "all": "15f88c3757155222b404"
  },
  "pr:weeks": {
   "lines": [
@@ -1453,9 +1427,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1466,7 +1439,7 @@
    "pr:newjerusalem 427→1033",
    "pr:weeks 270→685"
   ],
-  "all": "6cd06453902a05b3fab1"
+  "all": "38b7fbe29f7d8b340239"
  },
  "pr:kings": {
   "lines": [
@@ -1501,9 +1474,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1514,7 +1486,7 @@
    "pr:newjerusalem 427→1033",
    "pr:kings 271→710"
   ],
-  "all": "66840cadb7cfa9736323"
+  "all": "e52e038f93708887cd11"
  },
  "pr:timeend": {
   "lines": [
@@ -1549,9 +1521,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1562,7 +1533,7 @@
    "pr:newjerusalem 427→1033",
    "pr:timeend 271→979"
   ],
-  "all": "2329d728d639e48056c0"
+  "all": "f9a98b524e5b38c24f44"
  },
  "pr:pentecost": {
   "lines": [
@@ -1597,9 +1568,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1610,7 +1580,7 @@
    "pr:newjerusalem 427→1033",
    "pr:pentecost 225→710"
   ],
-  "all": "69eac56fc94ac31ade95"
+  "all": "ca4a7c261a111e9e910c"
  },
  "pr:olivet": {
   "lines": [
@@ -1645,9 +1615,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1658,7 +1627,7 @@
    "pr:newjerusalem 427→1033",
    "pr:olivet 415→710"
   ],
-  "all": "365692b75a59fcc31452"
+  "all": "af2d543937322d133cf1"
  },
  "pr:rapture": {
   "lines": [
@@ -1693,9 +1662,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1706,7 +1674,7 @@
    "pr:newjerusalem 427→1033",
    "pr:rapture 418→657"
   ],
-  "all": "7ed18983d683b5aa248a"
+  "all": "7da139c3ea606a286e0f"
  },
  "pr:bema": {
   "lines": [
@@ -1741,9 +1709,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1754,7 +1721,7 @@
    "pr:newjerusalem 427→1033",
    "pr:bema 419→657"
   ],
-  "all": "7e2d6f2e9d49ef01cb04"
+  "all": "c49e0cc1fdc6882b3242"
  },
  "pr:candlesticks": {
   "lines": [
@@ -1789,9 +1756,8 @@
    "ends:rapture,bema 418→657",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1802,7 +1768,7 @@
    "pr:newjerusalem 427→1033",
    "pr:candlesticks 427→427"
   ],
-  "all": "06e4fdad635721cee2b7"
+  "all": "c534dffe8baa22541338"
  },
  "pr:throne": {
   "lines": [
@@ -1837,9 +1803,8 @@
    "ends:rapture,bema 418→657",
    "pr:candlesticks 427→427",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1850,7 +1815,7 @@
    "pr:newjerusalem 427→1033",
    "pr:throne 427→657"
   ],
-  "all": "ff139a55016ebd7bee22"
+  "all": "b014e9ced8ca9b755db0"
  },
  "pr:seals": {
   "lines": [
@@ -1885,9 +1850,8 @@
    "ends:rapture,bema 418→657",
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1898,7 +1862,7 @@
    "pr:newjerusalem 427→1033",
    "pr:seals 427→685"
   ],
-  "all": "1192b39dae68f6b05364"
+  "all": "febec5446feb87752fb7"
  },
  "pr:sealed": {
   "lines": [
@@ -1933,9 +1897,8 @@
    "ends:rapture,bema 418→657",
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1946,7 +1909,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sealed 427→686"
   ],
-  "all": "63503a6c2685606e66ba"
+  "all": "d49e11ad2dab05772c23"
  },
  "pr:trumpets": {
   "lines": [
@@ -1982,8 +1945,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -1992,9 +1954,9 @@
    "pr:ezektemple 258→818",
    "pr:whitethrone 427→979",
    "pr:newjerusalem 427→1033",
-   "pr:trumpets 427→703"
+   "pr:trumpets 427→710"
   ],
-  "all": "c84ce78b8ad45d9dd1bc"
+  "all": "6a50a5f4f3b0cf271f76"
  },
  "pr:witnesses": {
   "lines": [
@@ -2029,9 +1991,8 @@
    "ends:rapture,bema 418→657",
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2042,7 +2003,7 @@
    "pr:newjerusalem 427→1033",
    "pr:witnesses 427→685"
   ],
-  "all": "f236ff772922c48edb81"
+  "all": "7f9071736fb79b7511fa"
  },
  "pr:woman": {
   "lines": [
@@ -2078,8 +2039,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "pr:babylon 427→731",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2090,7 +2050,7 @@
    "pr:newjerusalem 427→1033",
    "pr:woman 427→710"
   ],
-  "all": "c6d2904af2da8ea23cb1"
+  "all": "2c41210e4f5e252ce10a"
  },
  "pr:mark": {
   "lines": [
@@ -2126,8 +2086,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "pr:babylon 427→731",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2138,7 +2097,7 @@
    "pr:newjerusalem 427→1033",
    "pr:mark 427→710"
   ],
-  "all": "5aa8fa3c38a698207f82"
+  "all": "a37909390d544e6705a7"
  },
  "pr:angels14": {
   "lines": [
@@ -2174,8 +2133,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "pr:babylon 427→731",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2186,7 +2144,7 @@
    "pr:newjerusalem 427→1033",
    "pr:angels14 427→712"
   ],
-  "all": "2fc58d62175419d19453"
+  "all": "b25644a5047059b81af4"
  },
  "pr:vials": {
   "lines": [
@@ -2222,8 +2180,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2232,9 +2189,9 @@
    "pr:ezektemple 258→818",
    "pr:whitethrone 427→979",
    "pr:newjerusalem 427→1033",
-   "pr:vials 427→713"
+   "pr:vials 427→733"
   ],
-  "all": "99eb494c2c3a1818ac75"
+  "all": "cdcd6653b30eaf93c88f"
  },
  "pr:babylon": {
   "lines": [
@@ -2270,8 +2227,7 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
+   "ends:trumpets,woman,mark,angels14 427→710",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2280,9 +2236,9 @@
    "pr:ezektemple 258→818",
    "pr:whitethrone 427→979",
    "pr:newjerusalem 427→1033",
-   "pr:babylon 427→731"
+   "pr:babylon 427→736"
   ],
-  "all": "d500faf561a277141621"
+  "all": "965bc75cd067a1515b8e"
  },
  "pr:gog": {
   "lines": [
@@ -2318,9 +2274,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:coming 427→764",
    "pr:olives 277→764",
    "pr:sheep 415→764",
@@ -2330,7 +2285,7 @@
    "pr:newjerusalem 427→1033",
    "pr:gog 427→926"
   ],
-  "all": "2634085d8a4af95f5c0a"
+  "all": "6595a7a08e0c953de3fd"
  },
  "pr:coming": {
   "lines": [
@@ -2366,9 +2321,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:olives 277→764",
    "pr:sheep 415→764",
@@ -2378,7 +2332,7 @@
    "pr:newjerusalem 427→1033",
    "pr:coming 427→764"
   ],
-  "all": "f3704885e7a6de64de4e"
+  "all": "2126bc8dec092989ae72"
  },
  "pr:olives": {
   "lines": [
@@ -2414,9 +2368,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:sheep 415→764",
@@ -2426,7 +2379,7 @@
    "pr:newjerusalem 427→1033",
    "pr:olives 277→764"
   ],
-  "all": "c915c97c80de4c08ed33"
+  "all": "d34156e0f7f9fb47c351"
  },
  "pr:sheep": {
   "lines": [
@@ -2462,9 +2415,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2474,7 +2426,7 @@
    "pr:newjerusalem 427→1033",
    "pr:sheep 415→764"
   ],
-  "all": "b0d1cd43023ba32caafa"
+  "all": "5d6b01a88243c8f76017"
  },
  "pr:millennium": {
   "lines": [
@@ -2510,9 +2462,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2522,7 +2473,7 @@
    "pr:newjerusalem 427→1033",
    "pr:millennium 240→818"
   ],
-  "all": "b40843324c42fcffbcb7"
+  "all": "6bc3bd51bc568039cb0c"
  },
  "pr:ezektemple": {
   "lines": [
@@ -2558,9 +2509,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2570,7 +2520,7 @@
    "pr:newjerusalem 427→1033",
    "pr:ezektemple 258→818"
   ],
-  "all": "db1012dd0a3679a81f9f"
+  "all": "cf2ed9d77a59abee25ed"
  },
  "pr:whitethrone": {
   "lines": [
@@ -2606,9 +2556,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2618,7 +2567,7 @@
    "pr:newjerusalem 427→1033",
    "pr:whitethrone 427→979"
   ],
-  "all": "54e15f5d1aff29d9488b"
+  "all": "0f92227629ed1513c333"
  },
  "pr:newjerusalem": {
   "lines": [
@@ -2654,9 +2603,8 @@
    "pr:candlesticks 427→427",
    "pr:throne 427→657",
    "ends:seals,sealed,witnesses 427→685",
-   "pr:trumpets 427→703",
-   "ends:woman,mark,angels14,vials 427→710",
-   "pr:babylon 427→731",
+   "ends:trumpets,woman,mark,angels14 427→710",
+   "ends:vials,babylon 427→733",
    "pr:gog 427→926",
    "pr:coming 427→764",
    "pr:olives 277→764",
@@ -2666,6 +2614,6 @@
    "pr:whitethrone 427→979",
    "pr:newjerusalem 427→1033"
   ],
-  "all": "ebafdaffb60bdf15452d"
+  "all": "613ac2e66912dbd5d403"
  }
 }
