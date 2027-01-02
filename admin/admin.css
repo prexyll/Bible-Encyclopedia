@@ -10,7 +10,7 @@ textarea{width:100%;resize:vertical;line-height:1.5}
 .headrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.headrow h1{margin:.2em 0}
 .btn{min-height:44px;font-size:1rem}.btn.danger{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:700}.btn:disabled{opacity:.5;cursor:default}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tools .btn{min-height:44px;font-size:1rem;padding:8px 14px;white-space:normal}
-@media(max-width:960px){#menu{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}@media(max-width:600px){#bar{padding:6px 10px}#theme{max-width:130px}#bar .brand{font-size:1rem}}
+@media(max-width:1180px){#menu{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}@media(max-width:600px){#bar{padding:6px 10px}#theme{max-width:130px}#bar .brand{font-size:1rem}}
 .field{display:block;margin:12px 0}.field>span,.fieldbox>.label{display:block;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%}.field small,.label small{display:block;color:var(--mut);font-weight:400;font-size:.9rem;margin-top:4px}.label small{display:inline;margin-left:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:600px){.two{grid-template-columns:1fr}}
 .wrong{color:var(--red);font-weight:700;margin:6px 0}code{overflow-wrap:anywhere}

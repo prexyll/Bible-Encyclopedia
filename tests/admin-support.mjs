@@ -16,7 +16,7 @@ export async function startPanel(){
 }
 // A browser window that is signed in. The first one makes the password and chooses the master.
 export async function signIn(browser,info,{first=false,viewport={width:1440,height:900},...more}={}){
-  const context=await browser.newContext({viewport,...more}),page=await context.newPage();page.setDefaultTimeout(Number(process.env.WAIT)||20000);
+  const context=await browser.newContext({viewport,...more}),page=await context.newPage();if(process.env.THEME)await context.addInitScript(t=>{try{localStorage.setItem('be-theme',t);}catch{}},process.env.THEME);page.setDefaultTimeout(Number(process.env.WAIT)||20000);
   await page.goto(first?info.address:info.origin+'/');
   if(first){
     await page.getByLabel('New password').fill(PASSWORD);await page.getByLabel('The same password again').fill(PASSWORD);await page.getByRole('button',{name:'Start'}).click();
@@ -24,7 +24,7 @@ export async function signIn(browser,info,{first=false,viewport={width:1440,heig
   }else{await page.getByLabel('Administrator password').fill(PASSWORD);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Lessons',exact:true}).waitFor();}
   return page;
 }
-// Pictures for the owner's review, only when asked for: SHOTS=<folder>.
+// Pictures for the owner's review, only when asked for: SHOTS=<folder>, and THEME=<colours>.
 export const shot=async(page,name)=>{if(process.env.SHOTS){await page.waitForTimeout(300);await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')});}};
 export const go=(page,hash)=>page.evaluate(h=>{location.hash=h;},hash);
 export const VIEWS={Reading:'reading',Teaching:'teaching',Presentation:'slides',Mobile:'mobile',Print:'print'};

@@ -14,7 +14,7 @@ const Activations = (() => {
   }
   const passwordWindow = (x, title) => ask({ title, wide: true, ok: '', cancel: 'Close', body: [h('p', `For ${x.owner || x.church || 'this installation'}, Machine ID name ${x.name}, ${days(x)}.`), h('textarea.password', { readOnly: true, rows: 6, value: x.password, 'aria-label': 'Activation password', onfocus: e => e.target.select() }),
     h('div.tools', h('button.btn.main', { type: 'button', onclick: () => copy(x.password, 'Password') }, 'Copy Password'), h('button.btn', { type: 'button', onclick: () => copy(message(x), 'Message') }, 'Copy with instructions')),
-    h('p.hint', 'Send it by message, so that it can be pasted. It works only in the browser that made this Machine ID, and is typed one time.')] });
+    h('p.hint', 'Send it by message, so that it can be pasted. It works only in the browser that made this Machine ID, and is pasted one time.')] });
   const message = x => `Foundation of Truth — Cebuano hymnal\n\n1. Open Foundation of Truth in the same browser that gave the Machine ID.\n2. Open Hymnal, then Cebuano.\n3. Paste this password and press Activate. You do this only once.\n\n${x.password}\n`;
 
   async function add(list) {
@@ -80,7 +80,7 @@ const Activations = (() => {
       rows.replaceChildren(...found.map(x => h('tr', h('td', h('button.link', { onclick: () => one(x, draw) }, x.owner || x.church || x.name), h('small', x.church)), h('td', x.device), h('td', x.name), h('td', when(x.added).split(',').slice(0, 2).join(',')), h('td', x.expires ? days(x) : 'Permanent'), h('td', h(`span.state.is-${stateOf(x)}`, NAMES[stateOf(x)])),
         h('td', stateOf(x) === 'revoked' ? '' : h('button.btn', { onclick: () => copy(x.password, 'Password') }, 'Copy Password')))));
     }
-    whole.append(h('p.hint', 'The user opens Hymnal, then Cebuano, and sends you the Machine ID that stands there. One password works for one browser on one device, and is typed only once.'),
+    whole.append(h('p.hint', 'The user opens Hymnal, then Cebuano, and sends you the Machine ID that stands there. One password works for one browser on one device, and is pasted only once.'),
       h('div.finder', filter, q), count, h('div.scroll', h('table.list', h('thead', h('tr', ...['Owner', 'Device', 'ID name', 'Activation date', 'Valid', 'Status', ''].map(x => h('th', x)))), rows)));
     draw();
   };
