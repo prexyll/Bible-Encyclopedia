@@ -3,7 +3,7 @@
 Unrelated content generators are tiny fixture producers here; the full database
 integrity/content validators are exercised separately, including the real replay.
 """
-from contextlib import ExitStack
+from contextlib import ExitStack,closing
 import importlib
 import json
 from pathlib import Path
@@ -28,7 +28,7 @@ class ExportInventory(unittest.TestCase):
     def test_later_generated_assets_are_verified_not_ignored(self):
         with tempfile.TemporaryDirectory() as folder,ExitStack() as stack:
             root=Path(folder);database=root/'fixture.sqlite';out=root/'app';out.mkdir()
-            with sqlite3.connect(database) as db:
+            with closing(sqlite3.connect(database)) as db,db:  # closed too: Windows removes no folder with an open file in it
                 db.execute('PRAGMA user_version=27')
                 db.execute('CREATE TABLE content_release(baseline_commit TEXT)');db.execute("INSERT INTO content_release VALUES('fixture')")
                 db.execute('CREATE TABLE map_geometry(path TEXT,content TEXT)');db.execute("INSERT INTO map_geometry VALUES('data/atlas.js','map fixture')")
@@ -52,7 +52,7 @@ class ExportInventory(unittest.TestCase):
             for path,raw in expected.items():
                 f=out/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(raw)
             manifest={'baseline_commit':'fixture','schema_version':27,'mode':'structured SQL export','assets':[{'path':p,'sha256':master.audit.digest(raw),'bytes':len(raw)} for p,raw in expected.items()]}
-            (out/'fot-content-manifest.json').write_text(json.dumps(manifest))
+            (out/'fot-content-manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
             master.verify_master_generated(database,out)
             (out/'data/atlas.js').write_bytes(b'tampered')
             with self.assertRaisesRegex(ValueError,'Generated content differs'):master.verify_master_generated(database,out)

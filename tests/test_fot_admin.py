@@ -286,7 +286,7 @@ class Admin(unittest.TestCase):
 
     def test_18_no_secret_in_the_practice_repository(self):
         for branch in ('main', 'content-review'):
-            found = subprocess.run(['git', 'grep', '-lF', '-e', PASSWORD, '-e', json.loads(self.home.settings_file.read_text())['password']['hash'], branch], cwd=self.remote, capture_output=True, text=True)
+            found = subprocess.run(['git', 'grep', '-lF', '-e', PASSWORD, '-e', json.loads(self.home.settings_file.read_text(encoding='utf-8'))['password']['hash'], branch], cwd=self.remote, capture_output=True, text=True)
             self.assertEqual(found.stdout, '')
 
 

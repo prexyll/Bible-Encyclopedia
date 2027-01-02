@@ -24,7 +24,7 @@ class GeneratedMasterVerificationTests(unittest.TestCase):
                 db.commit()
             manifest={'baseline_commit':'baseline','schema_version':2,'mode':'structured SQL export','assets':[{'path':'data/lessons.js','sha256':master.audit.digest(b'lesson'),'bytes':6}]}
             manifest_path=app/'fot-content-manifest.json'
-            manifest_path.write_text(json.dumps(manifest))
+            manifest_path.write_text(json.dumps(manifest),encoding='utf-8')
             with patch.object(master,'validate') as validate, patch.object(master,'treasury',return_value=None), patch.object(master,'render_asset',return_value=b'lesson'), patch.object(master.dictionary,'render',return_value=b'dictionary'):
                 master.verify_master_generated(database,app)
                 validate.assert_called_once()

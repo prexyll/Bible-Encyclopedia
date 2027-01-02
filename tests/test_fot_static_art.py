@@ -15,11 +15,11 @@ import fot_static_art as art
 class StaticArt(unittest.TestCase):
     def setUp(self):
         self.db=sqlite3.connect(':memory:');self.addCleanup(self.db.close)
-        self.db.executescript(children.SQL_49.read_text())
+        self.db.executescript(children.SQL_49.read_text(encoding='utf-8'))
 
     def apply(self,*versions):
         import fot_updates
-        for script in [s for v in versions or (50,) for s in fot_updates.STEPS[v]]:self.db.executescript((ROOT/'tools'/script).read_text())
+        for script in [s for v in versions or (50,) for s in fot_updates.STEPS[v]]:self.db.executescript((ROOT/'tools'/script).read_text(encoding='utf-8'))
 
     def test_reuses_schema_and_preserves_lessons_and_course_fields(self):
         tables=self.db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' ORDER BY name").fetchall()

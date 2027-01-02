@@ -89,7 +89,7 @@ class Security(unittest.TestCase):
 
     def test_no_path_leaves_the_app(self):
         (self.panel.content.site / 'work').mkdir(exist_ok=True)
-        (self.panel.content.site / 'work/master.sqlite').write_text('secret')
+        (self.panel.content.site / 'work/master.sqlite').write_text('secret', encoding='utf-8')
         if os.name == 'posix':
             (self.panel.content.site / 'data/link.js').symlink_to(self.home.settings_file)
         for path in ('/app/work/master.sqlite', '/app/work%5Cmaster.sqlite', '/app/.git', '/app/%2egit/config', '/app/data/../.git', '/app/data/link.js', '/app/tools/fot_admin.py', '/app/CLAUDE.md', '/app/db/admin-edits.json',

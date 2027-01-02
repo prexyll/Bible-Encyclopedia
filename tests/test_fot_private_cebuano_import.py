@@ -14,7 +14,7 @@ class PrivateCebuanoImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp); dbfile=base/"candidate.sqlite"; source=base/"private.json"
             with closing(sqlite3.connect(dbfile)) as db, db:
-                db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text())
+                db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text(encoding='utf-8'))
                 db.execute("PRAGMA user_version=3")
             records=[{"language":"ceb","number":str(i),"title":f"Hymn {i}",
                       "english_reference":f"English {i}","raw_body":f"Verse {i}\nChorus {i}",
@@ -29,16 +29,16 @@ class PrivateCebuanoImportTests(unittest.TestCase):
             from fot_export_hymns import export
             output=base/"public.js"
             export(dbfile,output)
-            self.assertNotIn("Verse 254",output.read_text())
-            self.assertIn("Hymn 254",output.read_text())
+            self.assertNotIn("Verse 254",output.read_text(encoding='utf-8'))
+            self.assertIn("Hymn 254",output.read_text(encoding='utf-8'))
 
     def test_rejects_missing_number(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);dbfile=base/"candidate.sqlite";source=base/"bad.json"
             with closing(sqlite3.connect(dbfile)) as db, db:
-                db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text())
+                db.executescript((ROOT/"tools/fot_schema_v3_extension.sql").read_text(encoding='utf-8'))
                 db.execute("PRAGMA user_version=3")
-            source.write_text(json.dumps([{"language":"ceb","number":"1","title":"A","raw_body":"Text"}]*254))
+            source.write_text(json.dumps([{"language":"ceb","number":"1","title":"A","raw_body":"Text"}]*254),encoding='utf-8')
             with self.assertRaises(ValueError):
                 import_private(dbfile,source)
 if __name__=="__main__":
