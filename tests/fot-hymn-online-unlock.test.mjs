@@ -34,6 +34,20 @@ test('permanent unless an end date is chosen; new keys reach authorized installa
   assert.deepEqual((await A.open(first.password,a,turned)).hymns,hymns);
   await assert.rejects(A.open(gone.password,b,turned));
 });
+test('every key is new and random: nothing comes from the old shared password, and no two installations get the same letters',async()=>{
+  // Nothing goes in, so no old file or password can be behind the keys; two set-ups of the same hymns share nothing.
+  assert.equal(K.create.length,0);
+  const [one,two]=[await K.create(),await K.create()];
+  for(const pick of [k=>k.hymnal.key,k=>k.hymnal.id,k=>k.sign.d,k=>k.agree.d,k=>k.signer,k=>k.agreePublic])assert.notEqual(pick(one),pick(two));
+  const all=[one.hymnal.key,one.sign.d,one.agree.d].map(x=>Buffer.from(x,'base64').toString('hex'));assert.equal(new Set(all).size,3);assert.equal(Buffer.from(one.hymnal.key,'base64').length,32);
+  const pack=await K.lock(one,hymns),[a,b]=[await machine(),await machine()],wrapped=async m=>Buffer.from(A.parts.read32((await K.issue(one,m.id)).password).subarray(16,64)).toString('hex');
+  const [forA,forB,againA]=[await wrapped(a),await wrapped(b),await wrapped(a)];assert.equal(new Set([forA,forB,againA]).size,3,'the hymnal key is wrapped differently each time');
+  // The way of the old file (one password for everybody) opens nothing in the new one.
+  const old=require('../js/fot-hymn-crypto.js'),shared='one password for everybody',v1=await old.encrypt(Array.from({length:254},(_,i)=>({...hymns[0],number:String(i+1)})),shared);
+  assert.equal((await old.decrypt(v1,shared)).length,254);
+  await assert.rejects(old.decrypt({...v1,ciphertext:[...Buffer.from(pack.data,'base64')]},shared));await assert.rejects(old.decrypt(pack,shared));
+  await assert.rejects(A.open((await K.issue(one,a.id)).password,a,await K.lock(two,hymns)));
+});
 test('the locked file, the vault and the app hold no words, no master password and no private key',async()=>{
   const keys=await K.create(),file=K.file(await K.lock(keys,hymns)),vault=await K.newVault('a long administrator password'),box=await K.seal(vault,{keys});
   for(const text of [file,JSON.stringify(box)]){assert.doesNotMatch(text,/SECRET|Made up/);for(const secret of [keys.sign.d,keys.agree.d,keys.hymnal.key])assert.ok(!text.includes(secret));}
