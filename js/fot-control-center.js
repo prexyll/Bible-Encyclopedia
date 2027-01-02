@@ -140,6 +140,7 @@ function viewFOTControlCenter(target) {
     if (!file) return;
     if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return say('Choose a photo (PNG, JPG, WebP or GIF).');
     if (file.size > 25 * 1024 * 1024) return say('That photo is too large.');
+    if (!await FOTMedia.real(file, 'image')) return say('This file is not a photo inside. Choose a PNG, JPG, WebP or GIF.');
     useBackground({ id: 'photo', mediaId: await FOTShow.media.put(file), overlay: 'dark' });
   };
   const previewStatus = el('span', 'fot-badge'); previewHead.append(background, photoFile, previewStatus);
@@ -615,6 +616,7 @@ function viewFOTControlCenter(target) {
       const check = FOTMedia.validate({ id: 'local', type: kind, title: file.name, source: 'media/' + file.name.replace(/[?#%\\]/g, '') });
       if (!check.ok || (type === 'photo') !== (kind === 'image')) return say(type === 'photo' ? 'Choose a photo (PNG, JPG, WebP or GIF).' : 'Choose a video or audio file.');
       if (file.size > limit) return say('That file is too large.');
+      if (!await FOTMedia.real(file, kind)) return say('This file is not what its name says. Choose another file.');
       say('Adding file…');
       const mediaId = await FOTShow.media.put(file);
       caption.value = file.name;

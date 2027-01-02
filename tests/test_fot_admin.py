@@ -28,7 +28,7 @@ class Visitor:
 
     def send(self, method, path, body=None, **headers):
         c = http.client.HTTPConnection('127.0.0.1', self.port, timeout=120)
-        own = {'Origin': f'http://127.0.0.1:{self.port}'} if method == 'POST' else {}
+        own = {'Origin': f'http://127.0.0.1:{self.port}', 'Content-Type': 'application/json'} if method == 'POST' else {}
         if self.cookie:
             own['Cookie'] = self.cookie
         if self.token:
@@ -115,12 +115,12 @@ class Admin(unittest.TestCase):
             self.assertEqual(self.me.send('POST', '/api/status', {}, **header)[0].status, 403, header)
         self.assertEqual(self.me.send('GET', '/', Host='evil.example')[0].status, 403)
         r, _ = self.me.send('POST', '/api/status', {})
-        self.assertEqual((r.status, r.getheader('X-Frame-Options'), r.getheader('Cache-Control')), (200, 'SAMEORIGIN', 'no-store'))
+        self.assertEqual((r.status, r.getheader('X-Frame-Options'), r.getheader('Cache-Control')), (200, 'DENY', 'no-store'))
 
     def test_03_the_password_is_kept_only_as_a_hash_and_the_cookie_is_protected(self):
         text = self.home.settings_file.read_text(encoding='utf-8')
         self.assertNotIn(PASSWORD, text)
-        self.assertEqual(set(json.loads(text)['password']), {'salt', 'hash'})
+        self.assertEqual(set(json.loads(text)['password']), {'n', 'r', 'p', 'salt', 'hash'})
         r, _ = Visitor(self.panel.port).send('POST', '/api/login', {'password': PASSWORD})
         self.assertIn('HttpOnly', r.getheader('Set-Cookie'))
         self.assertIn('SameSite=Strict', r.getheader('Set-Cookie'))

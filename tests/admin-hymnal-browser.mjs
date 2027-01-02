@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {startPanel,signIn,go,shot,preview,PASSWORD,chromium,launchOptions} from './admin-support.mjs';
+import {serve} from './browser-support.mjs';
 import {machineId} from './hymnal-support.mjs';
 const {encrypt}=createRequire(import.meta.url)('../js/fot-hymn-crypto.js');
-const info=await startPanel(),browser=await chromium.launch(launchOptions),MASTER='practice master 1234';
+const info=await startPanel(),site=await serve(info.site),browser=await chromium.launch(launchOptions),MASTER='practice master 1234';
 const everything=()=>{let all='';const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()){if(e.name!=='.git')walk(p);}else if(!/\.(png|woff2)$/.test(p))all+=fs.readFileSync(p,'latin1');}};walk(info.home);return all;};
-// One person with the app: the app folder of the panel is the same app that is published.
-const user=async()=>{const context=await browser.newContext({viewport:{width:1000,height:800}}),page=await context.newPage();page.setDefaultTimeout(20000);await page.goto(info.origin+'/app/index.html#/hymnal');await page.getByRole('tab',{name:'Bisaya (Cebuano)',exact:true}).click();return page;};
+// One person with the app: the same folder that is published, from a web server of its own. The panel shows it to nobody else.
+const user=async()=>{const context=await browser.newContext({viewport:{width:1000,height:800}}),page=await context.newPage();page.setDefaultTimeout(20000);await page.goto(site.url+'index.html#/hymnal');await page.getByRole('tab',{name:'Bisaya (Cebuano)',exact:true}).click();return page;};
 const open=async p=>{await p.reload();await p.getByRole('tab',{name:'Bisaya (Cebuano)',exact:true}).click();};
 const activate=async(p,password)=>{await p.getByLabel('Activation password',{exact:true}).fill(password);await p.getByRole('button',{name:'Activate the Cebuano Hymnal',exact:true}).click();};
 try{
@@ -68,6 +69,6 @@ try{
   await fill('author','A Practice Writer');await fill('year','1875');await fill('category','Praise');await fill('source','Practice hymnal of 1875');await fill('rightsNote','Public domain');await fill('textCheck','Checked for the test');
   const ref=page.locator('[data-path="refs"]').getByLabel('Add a Bible verse');await ref.fill('Psalm 100:1');await ref.press('Enter');await page.getByRole('button',{name:'Psalm 100:1',exact:true}).waitFor();
   await page.getByRole('button',{name:'Save',exact:true}).click();await page.waitForURL(/hymns\/hymn\/E\d+$/).catch(async e=>{throw Error('The hymn was not saved: '+await page.locator('.save-state').innerText()+' '+(await page.locator('.wrong:visible').allInnerTexts()).join(' | '),{cause:e});});
-  await b.goto(info.origin+'/app/index.html#/hymnal');await b.reload();await b.getByRole('tab',{name:/^English/}).click();await b.locator('#view').getByRole('searchbox').first().fill('practice hymn');await shot(b,'hymn-in-app');await b.getByText('A Practice Hymn').first().waitFor();
+  await b.goto(site.url+'index.html#/hymnal');await b.reload();await b.getByRole('tab',{name:/^English/}).click();await b.locator('#view').getByRole('searchbox').first().fill('practice hymn');await shot(b,'hymn-in-app');await b.getByText('A Practice Hymn').first().waitFor();
   console.log('PASS: one setup, hymns, one password for each installation, reissue, revoke and English hymns in the panel');
-}finally{await browser.close();info.stop();}
+}finally{await browser.close();await site.close();info.stop();}

@@ -39,7 +39,16 @@ Problem = editor.Problem
 PORT, REVIEW = 8750, 'content-review'
 PACK = 'data/fot-cebuano-locked.js'
 EDITS = 'db/admin-edits.json'
-IDLE = 12 * 3600  # seconds without work before the panel asks for the password again
+IDLE, LONGEST = 2 * 3600, 12 * 3600  # seconds without work, and in all, before the panel asks for the password again
+# Only these parts of the app are shown in the preview: what the public site has too, and nothing else of the folder.
+SHOWN = {'css', 'js', 'data', 'icons', 'ministry', 'index.html', 'fot-live.html', 'sw.js', 'offline-manifest.json', 'manifest.webmanifest', 'icon.svg'}
+# A publish may change only these files. Anything else means that something is wrong, and nothing is sent.
+PUBLISHED = re.compile(r'data/[\w./-]+\.js|db/admin-edits\.json|index\.html|fot-live\.html|sw\.js|js/(?:main|study)\.js|offline-manifest\.json')
+LOCKED_DOWN = "; object-src 'none'; base-uri 'none'; form-action 'self'"
+# Styles may stand in the page (the theme colours of js/themes.js, and the browser's own editing commands); scripts never.
+PANEL_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'" + LOCKED_DOWN
+# The preview is the app itself. Whatever a lesson or a hymn holds, no script inside it can run and nothing leaves this computer.
+APP_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'" + LOCKED_DOWN
 mimetypes.add_type('text/javascript', '.js')
 mimetypes.add_type('application/manifest+json', '.webmanifest')
 
@@ -72,6 +81,10 @@ def run(*command, cwd=None, check=True, timeout=600):
     return done
 
 
+def log_mark(before, at, what):
+    return hashlib.sha256(json.dumps([before, at, what]).encode('utf-8')).hexdigest()
+
+
 class Home:
     """The private folder: settings, drafts, the key vault, backups and the working copy of the app."""
     def __init__(self, folder):
@@ -86,7 +99,9 @@ class Home:
         with closing(self.db()) as db:
             db.executescript('''CREATE TABLE IF NOT EXISTS draft(kind TEXT NOT NULL, item TEXT NOT NULL, language TEXT NOT NULL, title TEXT NOT NULL, record TEXT NOT NULL,
                                   base TEXT NOT NULL, saved_at TEXT NOT NULL, PRIMARY KEY(kind,item,language));
-                                CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT NOT NULL, what TEXT NOT NULL);''')
+                                CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT NOT NULL, what TEXT NOT NULL, mark TEXT NOT NULL);
+                                CREATE TRIGGER IF NOT EXISTS log_kept BEFORE UPDATE ON log BEGIN SELECT RAISE(ABORT,'the log is never changed'); END;
+                                CREATE TRIGGER IF NOT EXISTS log_kept_too BEFORE DELETE ON log BEGIN SELECT RAISE(ABORT,'the log is never changed'); END;''')
 
     def db(self):
         return sqlite3.connect(self.folder / 'admin.sqlite', isolation_level=None, timeout=10)
@@ -96,30 +111,54 @@ class Home:
         write_private(self.settings_file, json.dumps(self.settings, ensure_ascii=False, indent=1) + '\n')
 
     def log(self, what):
+        """The private record of what was done. Each line carries a mark made from the line before it, so a line that is
+        changed or taken out later is seen (log_whole). Never a password, a key, an activation password or hymn words."""
+        at, what = now(), ' '.join(str(what).split())[:400]
         with closing(self.db()) as db:
-            db.execute('INSERT INTO log(at,what) VALUES(?,?)', (now(), what[:400]))
+            db.execute('BEGIN IMMEDIATE')
+            last = db.execute('SELECT mark FROM log ORDER BY id DESC LIMIT 1').fetchone()
+            db.execute('INSERT INTO log(at,what,mark) VALUES(?,?,?)', (at, what, log_mark(last[0] if last else '', at, what)))
+            db.execute('COMMIT')
+
+    def log_whole(self):
+        before = ''
+        with closing(self.db()) as db:
+            for at, what, mark in db.execute('SELECT at,what,mark FROM log ORDER BY id'):
+                if mark != log_mark(before, at, what):
+                    return False
+                before = mark
+        return True
 
 
 # ---------- the administrator password ----------
 
-COST = {'n': 2 ** 15, 'r': 8, 'p': 1, 'maxmem': 64 * 1024 * 1024}
+COST = {'n': 2 ** 17, 'r': 8, 'p': 1}  # the OWASP advice for scrypt: 128 MB for each try
+
+
+def scrypt(password, salt, cost):
+    return hashlib.scrypt(password.encode('utf-8'), salt=salt, n=cost['n'], r=cost['r'], p=cost['p'], maxmem=256 * 1024 * 1024)
 
 
 def password_record(password):
     salt = secrets.token_bytes(16)
-    return {'salt': salt.hex(), 'hash': hashlib.scrypt(password.encode('utf-8'), salt=salt, **COST).hex()}
+    return {**COST, 'salt': salt.hex(), 'hash': scrypt(password, salt, COST).hex()}
 
 
 def right_password(record, password):
-    made = hashlib.scrypt(password.encode('utf-8'), salt=bytes.fromhex(record['salt']), **COST)
+    made = scrypt(password, bytes.fromhex(record['salt']), record)
     return hmac.compare_digest(made, bytes.fromhex(record['hash']))
 
 
+COMMON = ('password', 'qwerty', 'qwertyuiop', 'asdfghjkl', 'letmein', 'welcome', 'iloveyou', 'admin', 'administrator', 'foundationoftruth', 'foundation', 'foundationtruth', 'prexyll',
+          'jesus', 'jesuschrist', 'jesusislord', 'godisgood', 'godislove', 'bible', 'church', 'hymnal', 'abcdefghij', 'abcdefgh', 'changeme', 'baptist', 'cebuano')
+
+
 def good_password(password):
-    if not isinstance(password, str) or len(password) < 10:
+    if not isinstance(password, str) or not 10 <= len(password) <= 200:
         raise Problem('Choose a password of at least 10 letters. Four or five unrelated words are easy to remember and hard to guess.')
-    if len(set(password)) < 5 or password.isdigit():
-        raise Problem('This password is too easy to guess. Use words, not only numbers.')
+    plain = re.sub(r'[\W_\d]', '', password.lower())
+    if len(set(password)) < 5 or password.isdigit() or any(plain in (w, w * 2) for w in COMMON):
+        raise Problem('This password is too easy to guess. Use four or five unrelated words, not only numbers.')
     return password
 
 
@@ -161,8 +200,12 @@ class Content:
         return {'path': path, 'version': version, 'ready': ready, 'text': f'Version {version}.' + ('' if ready else ' It must be brought up to date before you can save lessons.')}
 
     def choose(self, path):
-        path = Path(str(path).strip().strip('"')).expanduser()
-        if not path.is_file():
+        try:
+            path = Path(str(path).strip().strip('"')).expanduser()
+            there = path.is_file()
+        except (OSError, ValueError, RuntimeError):
+            there = False
+        if not there:
             raise Problem('There is no file at that place.')
         try:
             with closing(editor.audit.connect_readonly(path)) as db:
@@ -226,7 +269,7 @@ class Content:
 
     def restore_backup(self, name, parts):
         folder = self.home.folder / 'backups' / name
-        if folder.parent != self.home.folder / 'backups' or not folder.is_dir():
+        if name not in {b['name'] for b in self.backups()}:
             raise Problem('There is no such backup.')
         self.backup('before putting back')
         if 'lessons' in parts:
@@ -409,6 +452,10 @@ class Content:
             run(node, 'tools/build-offline.mjs', cwd=self.site)
             guard.check(self.site)
             self.git('add', '-A')
+            others = [f for f in self.git('-c', 'core.quotepath=off', 'diff', '--cached', '--name-only', '--no-renames', 'HEAD').stdout.splitlines() if not PUBLISHED.fullmatch(f)]
+            if others:
+                self.refresh()
+                raise Problem('Nothing was published: files that a correction never changes are different: ' + ', '.join(others[:5]))
             title = f'Content: {len(changes)} change{"s" if len(changes) != 1 else ""} by the administrator' if changes else 'Cebuano hymnal: new locked file'
             lines = [f'- {c["what"]}: {c["title"]} ({editor.KINDS[c["kind"]]["label"]} {c["item"]}, {c["language"]})' for c in changes] + (['- Cebuano hymnal (locked)'] if hymnal else [])
             self.git('commit', '-m', title, '-m', '\n'.join(([note, ''] if note else []) + lines))
@@ -422,6 +469,8 @@ class Content:
                 self.refresh()
                 raise Problem('GitHub did not take the changes. They are still safe in your master. ' + done.stderr.strip()[-400:])
         self.git('fetch', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}', check=False)
+        if self.git('merge-base', '--is-ancestor', commit, f'refs/remotes/origin/{branch}', check=False).returncode:
+            tell('GitHub took the changes, but they could not be read back yet. Look at the branch on GitHub.')
         self.home.log(f'Published {len(changes)} change(s){" and the locked hymnal" if hymnal else ""} to {branch} as v{new}: {commit[:8]}')
         url = re.sub(r'\.git$', '', self.git('remote', 'get-url', 'origin').stdout.strip())
         return {'branch': branch, 'version': new, 'commit': commit, 'changes': len(changes), 'hymnal': hymnal, 'size': size,
@@ -469,19 +518,23 @@ class Panel:
 
     def sign_in(self):
         key = secrets.token_urlsafe(32)
-        self.sessions = {k: v for k, v in self.sessions.items() if v['seen'] > time.time() - IDLE}
-        self.sessions[key] = {'seen': time.time(), 'token': secrets.token_urlsafe(32)}
+        self.sessions = {k: v for k, v in self.sessions.items() if self.alive(v)}
+        self.sessions[key] = {'since': time.time(), 'seen': time.time(), 'token': secrets.token_urlsafe(32)}
         return key
+
+    @staticmethod
+    def alive(found):
+        return found['seen'] > time.time() - IDLE and found['since'] > time.time() - LONGEST
 
     def try_password(self, password):
         left = self.wait_until - time.time()
         if left > 0:
             raise Problem(f'Too many wrong passwords. Wait {int(left) + 1} seconds.')
-        if not right_password(self.home.settings['password'], str(password)):
+        if not isinstance(password, str) or len(password) > 1000 or not right_password(self.home.settings['password'], password):
             self.failed += 1
             if self.failed >= 5:
                 self.wait_until = time.time() + min(900, 30 * 2 ** (self.failed - 5))
-                self.home.log('Several wrong passwords at sign-in')
+            self.home.log(f'Wrong administrator password ({self.failed} in a row)')
             raise Problem('This is not the administrator password.')
         self.failed = 0
 
@@ -679,13 +732,27 @@ def api_password(p, q):
     if p.home.vault.exists():
         api_vault(p, {'box': q.get('box')})  # encrypted again by the page, with the new password
     p.home.keep(password=password_record(q['new']))
+    p.sessions.clear()  # every other window must sign in again; this one gets a new sign-in (do_POST)
     p.home.log('Administrator password changed')
     return {'changed': True}
 
 
 def api_log(p, _):
     with closing(p.home.db()) as db:
-        return {'log': [{'at': a, 'what': w} for a, w in db.execute('SELECT at,what FROM log ORDER BY id DESC LIMIT 300')]}
+        return {'log': [{'at': a, 'what': w} for a, w in db.execute('SELECT at,what FROM log ORDER BY id DESC LIMIT 300')], 'whole': p.home.log_whole()}
+
+
+EVENTS = {'activation made': 'Activation password made for', 'activation reissued': 'Activation reissued for', 'activation revoked': 'Activation revoked for',
+          'keys changed': 'Hymnal keys changed', 'vault opened': 'Key vault opened', 'hymnal set up': 'Cebuano hymnal set up'}
+
+
+def api_event(p, q):
+    """What the page did with the key vault, which this program cannot see. Only known words and the short name of a machine."""
+    about = str(q.get('about') or '')
+    if q.get('what') not in EVENTS or not re.fullmatch(r'[0-9A-Z]{4}-[0-9A-Z]{4}|', about):
+        raise Problem('The request cannot be read.')
+    p.home.log(f'{EVENTS[q["what"]]} {about}'.strip())
+    return {}
 
 
 def api_backup(p, q):
@@ -699,7 +766,7 @@ def api_backup(p, q):
 
 API = {'status': api_status, 'listing': api_listing, 'open': api_open, 'draft': api_draft, 'check': api_check, 'save': api_save, 'delete': api_delete, 'history': api_history,
        'revision': api_revision, 'restore': api_restore, 'settings': api_settings, 'master': api_master, 'pick': api_pick, 'vault': api_vault, 'pack': api_pack, 'original': api_original,
-       'password': api_password, 'log': api_log, 'backup': api_backup,
+       'password': api_password, 'log': api_log, 'event': api_event, 'backup': api_backup,
        'job': lambda p, q: p.job or {'running': False, 'lines': [], 'ok': None},
        'refresh': lambda p, q: p.start_job('refresh', lambda tell: p.content.refresh(fetch=True)),
        'update': lambda p, q: p.start_job('update', p.content.bring_up_to_date),
@@ -708,12 +775,12 @@ API = {'status': api_status, 'listing': api_listing, 'open': api_open, 'draft': 
 
 class Handler(BaseHTTPRequestHandler):
     server_version, sys_version, protocol_version = 'FOT', '', 'HTTP/1.1'
-    panel = None
+    panel, timeout = None, 60  # a line on which nothing comes is closed
 
     def log_message(self, *args):  # addresses are not written anywhere
         pass
 
-    def reply(self, status, body, kind='application/json', cookie=None, csp=True):
+    def reply(self, status, body, kind='application/json', cookie=None, csp=PANEL_CSP):
         raw = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', kind + ('; charset=utf-8' if kind.startswith(('text/', 'application/json')) else ''))
@@ -721,9 +788,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
-        self.send_header('X-Frame-Options', 'SAMEORIGIN')
-        if csp:
-            self.send_header('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header('X-Frame-Options', 'SAMEORIGIN' if csp == APP_CSP else 'DENY')
+        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+        self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
+        self.send_header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()')
+        self.send_header('Content-Security-Policy', csp)
         if cookie is not None:
             self.send_header('Set-Cookie', cookie)
         self.end_headers()
@@ -745,7 +814,7 @@ class Handler(BaseHTTPRequestHandler):
     def session(self):
         m = re.search(rf'(?:^|;\s*){self.cookie()}=([\w-]+)', self.headers.get('Cookie', ''))
         found = m and self.panel.sessions.get(m[1])
-        if found and found['seen'] > time.time() - IDLE:
+        if found and self.panel.alive(found):
             found['seen'] = time.time()
             return m[1], found
         return None, None
@@ -761,29 +830,38 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(ROOT / 'admin', 'index.html')
         if path == '/favicon.ico':
             return self.file(ROOT, 'icons/icon-192.png')
-        for start, folder, tops in (('/admin/', ROOT / 'admin', None), ('/fot/', ROOT, ('css', 'js', 'data', 'icons', 'fonts')), ('/app/', self.panel.content.app(), None)):
+        for start, folder, tops in (('/admin/', ROOT / 'admin', None), ('/fot/', ROOT, ('css', 'js', 'data', 'icons')), ('/app/', self.panel.content.app(), SHOWN)):
             if path.startswith(start):
-                name = path[len(start):] or 'index.html'
-                if tops and name.split('/')[0] not in tops:
-                    break
-                return self.file(folder, name, csp=start != '/app/')
+                # The preview holds lessons that are not published yet, so it is only for the one who signed in.
+                if start == '/app/' and not self.session()[1]:
+                    return self.reply(401, {'error': 'Sign in first.'})
+                return self.file(folder, path[len(start):] or 'index.html', tops, APP_CSP if start == '/app/' else PANEL_CSP)
         self.reply(404, {'error': 'Not found'})
 
     do_HEAD = do_GET
 
-    def file(self, folder, name, csp=True):
+    def file(self, folder, name, tops=None, csp=PANEL_CSP):
         folder = folder.resolve()
-        path = (folder / name).resolve()
-        hidden = any(part.startswith('.') for part in Path(name).parts) or name.split('/')[0] in ('work', 'node_modules')
-        if hidden or folder not in path.parents or not path.is_file():
+        # Judged by where the file really is, after links, "..", and the short names of Windows are worked out.
+        try:
+            path = (folder / name).resolve()
+            parts = path.relative_to(folder).parts
+            found = path.is_file() and not re.search(r'[\x00-\x1f:\\]', name) and not any(x.startswith('.') for x in parts) and (not tops or parts[0] in tops)
+        except (ValueError, OSError):
+            found = False
+        if not found:
             return self.reply(404, {'error': 'Not found'}, csp=csp)
         self.reply(200, path.read_bytes(), mimetypes.guess_type(path.name)[0] or 'application/octet-stream', csp=csp)
 
     def do_POST(self):
-        size = int(self.headers.get('Content-Length') or 0)
-        if not self.here() or self.headers.get('Origin') is None or size > 20_000_000:
+        size = self.headers.get('Content-Length') or ''
+        size = int(size) if re.fullmatch(r'\d{1,8}', size) else -1
+        if not self.here() or self.headers.get('Origin') is None or not 0 <= size <= 20_000_000:
             self.close_connection = True
             return self.reply(403, {'error': 'This panel answers only on this computer.'})
+        if self.headers.get_content_type() != 'application/json':  # a form on another page cannot send this kind
+            self.close_connection = True
+            return self.reply(415, {'error': 'The request cannot be read.'})
         raw, p = self.rfile.read(size), self.panel
         name = urlsplit(self.path).path.removeprefix('/api/')
         try:
@@ -812,18 +890,24 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(403, {'error': 'Open the panel again and sign in.'})
             if name == 'logout':
                 p.sessions.pop(key, None)
+                p.home.log('Signed out')
                 return self.reply(200, {}, cookie=f'{self.cookie()}=; Max-Age=0{attributes}')
             if name not in API:
                 return self.reply(404, {'error': 'Not found'})
-            self.reply(200, API[name](p, q))
+            out = API[name](p, q)
+            if name == 'password':
+                key = p.sign_in()
+                return self.reply(200, {**out, 'token': p.sessions[key]['token']}, cookie=f'{self.cookie()}={key}{attributes}')
+            self.reply(200, out)
         except Problem as error:
             self.reply(409 if isinstance(error, editor.Conflict) else 400, {'error': str(error), 'problems': error.problems})
-        except (KeyError, TypeError, IndexError, json.JSONDecodeError):
+        except (KeyError, TypeError, IndexError, AttributeError, ValueError, RecursionError):
             traceback.print_exc()
             self.reply(400, {'error': 'The request cannot be read. Nothing was saved.'})
         except Exception as error:  # noqa: BLE001
             traceback.print_exc()
-            self.reply(500, {'error': f'It did not work, and nothing was saved: {error}'})
+            p.home.log(f'Fault in “{name[:20]}”: {type(error).__name__}')
+            self.reply(500, {'error': 'It did not work, and nothing was saved. The window “FOT Administrator” shows what happened.'})
 
 
 class Server(ThreadingHTTPServer):

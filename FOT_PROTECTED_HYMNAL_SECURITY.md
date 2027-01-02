@@ -1,6 +1,7 @@
 # FOT Owner-Protected Cebuano Hymnal — security architecture
 
-Status: approved design requirement, NOT yet implemented or deployed.
+Status: **replaced by docs/v267/ACTIVATION.md** (v267): a random key instead of a shared password, one signed activation for each
+installation. This page is kept as the record of the earlier design.
 
 ## Threat model
 The Foundation of Truth website is published as static files on GitHub Pages. A UI-only password prompt, hidden menu, JavaScript password comparison, or password stored in SQLite/localStorage does not protect published hymn lyrics. Public GitHub repositories and Pages assets are downloadable without authentication. Never commit raw owner hymn text, private SQLite files, or encryption keys.

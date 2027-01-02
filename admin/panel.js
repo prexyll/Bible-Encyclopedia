@@ -36,10 +36,12 @@ const Panel = (() => {
       answer = await fetch('/api/' + name, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-FOT-Admin': token }, body: JSON.stringify(body) });
     } catch { throw Error('The panel does not answer. Is the window “FOT Administrator” still open on this computer? Start it again; your drafts are kept.'); }
     const out = await answer.json().catch(() => ({ error: 'The panel gave no answer.' }));
-    if (answer.ok) return out;
+    if (answer.ok) { if (name === 'password') setToken(out.token); return out; }
     if (answer.status === 401) { setToken(''); Panel.signIn?.(); }
     throw Object.assign(Error(out.error), { problems: out.problems || [], conflict: answer.status === 409 });
   }
+  // The private record of what was done with the key vault: only the kind of work and the short name of the machine.
+  const record = (what, about = '') => api('event', { what, about }).catch(() => {});
   const session = async () => (await fetch('/api/session', { credentials: 'same-origin' })).json();
   // Work that takes a while: shows each line of it in the box, and gives the result.
   async function job(name, body, box) {
@@ -96,5 +98,5 @@ const Panel = (() => {
     catch (error) { if (token) box.replaceChildren(h('div.page', h('h1', 'This page could not open'), h('p', error.message), h('p', h('button.btn', { onclick: open }, 'Try again')))); }
     document.title = `${$('h1', box)?.textContent || 'Administrator'} · Foundation of Truth`;
   };
-  return { $, $$, esc, h, say, when, clock, many, api, session, setToken, job, ask, sure, copy, field, pages, open, get signedIn() { return Boolean(token); } };
+  return { $, $$, esc, h, say, when, clock, many, api, record, session, setToken, job, ask, sure, copy, field, pages, open, get signedIn() { return Boolean(token); } };
 })();

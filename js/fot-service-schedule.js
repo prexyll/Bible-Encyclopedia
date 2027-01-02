@@ -15,7 +15,7 @@ const FOTServiceSchedule = (() => {
       throw Error('Manually entered hymn text is required.');
     if(input.type==='bible'&&!ref)
       throw Error('Bible reference required.');
-    const extra={};if(input.id)extra.id=String(input.id).slice(0,40);if(input.data){const data=JSON.stringify(input.data);if(data.length>200000)throw Error('Presentation item is too large.');extra.data=JSON.parse(data);}if(input.hymn)extra.hymn=FOTHymnEditor.normalize(input.hymn);if(input.media){const m=input.media;if(!m.local&&!FOTMedia.validate(m).ok)throw Error('Invalid media');if(m.local&&(!['image','video','audio'].includes(m.type)||!String(m.source).startsWith('blob:')))throw Error('Invalid local media');extra.media=Object.freeze({...m});}return Object.freeze({type:input.type,language:input.language,title,body,ref,...extra});
+    const extra={};if(input.id)extra.id=String(input.id).slice(0,40);if(input.data){const data=JSON.stringify(input.data);if(data.length>200000)throw Error('Presentation item is too large.');extra.data=JSON.parse(data);if(extra.data?.url!==undefined&&!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/.test(extra.data.url))throw Error('Invalid YouTube link');}if(input.hymn)extra.hymn=FOTHymnEditor.normalize(input.hymn);if(input.media){const m=input.media;if(!m.local&&!FOTMedia.validate(m).ok)throw Error('Invalid media');if(m.local&&(!['image','video','audio'].includes(m.type)||!String(m.source).startsWith('blob:')))throw Error('Invalid local media');extra.media=Object.freeze({...m});}return Object.freeze({type:input.type,language:input.language,title,body,ref,...extra});
   }
   function insert(schedule,input,at=schedule.length){
     if(!Array.isArray(schedule)||!Number.isInteger(at)||at<0||at>schedule.length)

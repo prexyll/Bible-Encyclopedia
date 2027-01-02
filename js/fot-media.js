@@ -37,10 +37,15 @@ const FOTMedia = (() => {
     }
     return localPath(item.source,item.type) ? {ok:true,online:false} : {ok:false,error:'Unsafe or unsupported local media path'};
   }
+  // The first bytes of the file itself: a name and a type can say anything.
+  const marks = { image: /^(?:\x89PNG\r\n\x1a\n|\xff\xd8\xff|GIF8[79]a|RIFF[\s\S]{4}WEBP)/, video: /^(?:[\s\S]{4}ftyp|\x1a\x45\xdf\xa3|OggS)/, audio: /^(?:ID3|\xff[\xe2-\xff]|OggS|RIFF[\s\S]{4}WAVE|[\s\S]{4}ftyp|\x1a\x45\xdf\xa3|fLaC)/ };
+  async function real(file, kind) {
+    return Object.hasOwn(marks, kind) && marks[kind].test(String.fromCharCode(...new Uint8Array(await file.slice(0, 16).arrayBuffer())));
+  }
   function embedUrl(item) {
     const result = validate(item);
     return result.ok && item.type === 'youtube' ? 'https://www.youtube-nocookie.com/embed/' + result.providerId : null;
   }
-  return Object.freeze({validate,youtubeId,embedUrl});
+  return Object.freeze({validate,youtubeId,embedUrl,real});
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTMedia;

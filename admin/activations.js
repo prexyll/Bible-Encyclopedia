@@ -1,6 +1,6 @@
 // The Activation Manager: one password for one installation of the app. The list is private: it is in the key vault.
 const Activations = (() => {
-  const { h, say, ask, sure, copy, when, many, field, pages } = Panel;
+  const { h, say, ask, sure, copy, when, many, field, pages, record } = Panel;
   const TODAY = () => new Date().toISOString().slice(0, 10), NAMES = { active: 'Active', ended: 'Ended', revoked: 'Revoked' };
   const stateOf = x => x.revoked ? 'revoked' : x.expires && x.expires < TODAY() ? 'ended' : 'active';
   const note = (x, what) => { x.history.unshift({ at: new Date().toISOString(), what }); };
@@ -26,7 +26,7 @@ const Activations = (() => {
       const clean = id.value.replace(/[^0-9a-z]/gi, '').toUpperCase(), same = list.find(y => y.id === clean);
       if (same) throw Error(`This installation is already in the list (${same.owner || same.church}). Open it there and reissue its password.`);
       const made = { key: crypto.randomUUID(), id: clean, owner: owner.value.trim(), church: church.value.trim(), device: device.value.trim(), remark: '', added: new Date().toISOString(), history: [] };
-      await give(made, expires.value, 'Password given'); list.unshift(made); await Hymnal.save(); return made;
+      await give(made, expires.value, 'Password given'); list.unshift(made); await Hymnal.save(); await record('activation made', made.name); return made;
     } });
     if (x) { Panel.open(); await passwordWindow(x, 'Activation password'); }
   }
@@ -45,7 +45,7 @@ const Activations = (() => {
     const expires = h('input', { type: 'date', min: TODAY(), value: x.expires && x.expires >= TODAY() ? x.expires : '' });
     const was = x.revoked;
     const ok = await ask({ title: 'Reissue the password', ok: 'Generate Password', body: [h('p', 'For the same installation: when the password was lost, or for another end date. A new browser or a cleared browser has a new Machine ID, and needs a new activation instead.'), field('End date', expires, 'Leave it empty for a permanent activation.')], go: async () => { await give(x, expires.value, was ? 'Authorized again' : 'Password reissued'); return true; } });
-    if (ok) await passwordWindow(x, 'New activation password');
+    if (ok) { await record('activation reissued', x.name); await passwordWindow(x, 'New activation password'); }
   }
   async function revoke(x) {
     const turn = h('input', { type: 'checkbox', checked: true });
@@ -59,7 +59,7 @@ const Activations = (() => {
           s.keys = next.keys; s.renewals = next.renewals;
           for (const made of next.issued) { const y = active.find(z => z.id === made.id); y.serials = [...(y.serials || []), made.serial]; y.serial = made.serial; y.password = made.password; note(y, 'New key given inside the locked file'); }
         }
-        await Hymnal.lock(); say('Revoked. Publish to make it work.', true); return true;
+        await Hymnal.lock(); await record('activation revoked', x.name); if (turn.checked) await record('keys changed'); say('Revoked. Publish to make it work.', true); return true;
       } catch (error) { for (const k of Object.keys(s)) delete s[k]; Object.assign(s, before); throw error; }
     } });
   }

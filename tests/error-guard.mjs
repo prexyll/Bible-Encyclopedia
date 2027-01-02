@@ -16,7 +16,8 @@ const watchContext = context => {
   context.pageErrorsWatched = true;
   // 'weberror' covers every page of the window, the ones opened later included.
   context.on('weberror', e => recordPageError(e.error()?.stack || e.error()?.message || e.error(), e.page()?.url()));
-  context.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') state.console.push(`${m.type()}  ${m.text().slice(0, 300)}`); if (state.console.length > 200) state.console.shift(); });
+  // Anything the Content Security Policy stops is a fault too: a page of the app must never need what the policy forbids (v267).
+  context.on('console', m => { if (m.type() === 'error' && /Content Security Policy/.test(m.text())) recordPageError(m.text(), m.page()?.url()); if (m.type() === 'error' || m.type() === 'warning') state.console.push(`${m.type()}  ${m.text().slice(0, 300)}`); if (state.console.length > 200) state.console.shift(); });
   return context;
 };
 const watchBrowser = browser => {

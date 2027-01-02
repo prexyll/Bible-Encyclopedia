@@ -17,6 +17,7 @@ const FOTOffice = (() => {
     if (u32(bytes, 0) !== 0x04034b50 || end < 0 || u32(bytes, end) !== 0x06054b50) throw damaged();
     const files = new Map();
     let at = u32(bytes, end + 16);
+    if (u16(bytes, end + 10) > 2000) throw damaged();
     for (let n = u16(bytes, end + 10); n > 0; n--) {
       if (u32(bytes, at) !== 0x02014b50) throw damaged();
       const nameLength = u16(bytes, at + 28), name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nameLength));
@@ -169,7 +170,7 @@ const FOTOffice = (() => {
     walk(sheet, {
       open(name, a) {
         if (name === 'row') { row = { number: Number(a.r) || rows.length + 1, cells: [] }; next = 0; }
-        else if (name === 'c' && row) cell = { at: a.r ? column(a.r) : next, type: a.t, value: '' };
+        else if (name === 'c' && row) { cell = { at: a.r ? column(a.r) : next, type: a.t, value: '' }; if (!(cell.at >= 0 && cell.at < 16384)) throw damaged(); }
         else if (name === 'rPh') guide++;
         else if (cell && (name === 'v' || name === 't')) reading = true; // the formula itself (f) is never read
       },

@@ -137,7 +137,7 @@ const PrintPages = (() => {
     let s = clean(spec.defaults, store.get(spec.key, {})), made = null, ticket = 0, timer = 0, alive = true, tab = 'pages', editing = false;
     spec.fix?.(s);
     el.innerHTML = `<div class="page full ps ps-editor">${LessonView.crumb(...spec.back)}<h1>${esc(spec.title)}</h1>${spec.lead ? `<p class="hint">${spec.lead}</p>` : ''}
-      <div class="ps-grid"><form class="ps-controls" onsubmit="return false"></form>
+      <div class="ps-grid"><form class="ps-controls"></form>
       <section class="ps-preview" aria-label="Preview">
         <div class="ps-actions"><button type="button" class="btn main" data-act="print" disabled>Print</button><button type="button" class="btn" data-act="pdf" disabled>Save as PDF</button>${spec.edited ? '<button type="button" class="btn" data-act="edit" aria-pressed="false">Change words</button><button type="button" class="btn" data-act="forget" hidden>Restore the words</button>' : ''}${spec.actions || ''}</div>
         <div class="ps-status" role="status" aria-live="polite">Preparing…</div>
@@ -146,6 +146,7 @@ const PrintPages = (() => {
         <p class="hint">In the print window choose the same paper size, Scale 100% (not “Fit to page”) and Margins: None. To save a PDF, choose “Save as PDF” as the printer.${spec.hint ? ' ' + spec.hint : ''}</p>
       </section></div></div>`;
     const root = el.querySelector('.ps-editor'), view = $('.ps-view', el), status = $('.ps-status', el), form = $('.ps-controls', el);
+    form.onsubmit = e => e.preventDefault();
     const drawControls = () => {
       const open = $$('details', form).map(d => d.open), focus = document.activeElement?.dataset?.set;
       form.innerHTML = spec.controls(s, field) + (spec.church === false ? '' : field.church());

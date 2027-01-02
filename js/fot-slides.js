@@ -217,6 +217,7 @@ const FOTSlides = (() => {
   }
 
   // Original backgrounds drawn in css/fot-stage.css. "light" ones use dark letters.
+  const YOUTUBE = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/;
   const BACKGROUNDS = Object.freeze([['classic', 'Classic Dark'], ['olive', 'Olive'], ['parchment', 'Parchment / Cream'], ['sky', 'Sky'],
     ['dawn', 'Gradient: Dawn'], ['deep', 'Gradient: Deep Blue'], ['forest', 'Gradient: Forest'],
     ['cross', 'Graphic: Cross and Light'], ['hills', 'Graphic: Hills'], ['vine', 'Graphic: Vine Corners']]);
@@ -250,9 +251,10 @@ const FOTSlides = (() => {
       if (media) { media.pause?.(); media.removeAttribute('src'); media = null; }
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
     }
+    // A saved or imported schedule can hold any words: only YouTube's own player address is ever opened (v267, docs/v267/SECURITY.md).
     function source(slide) {
       if (slide.blob) { const u = URL.createObjectURL(slide.blob); urls.push(u); return u; }
-      return slide.url || '';
+      return '';
     }
     function paint(behind) {
       canvas.querySelectorAll('.fot-photo-bg').forEach(n => n.remove());
@@ -322,7 +324,7 @@ const FOTSlides = (() => {
         main.append(media); return;
       }
       if (slide.kind === 'youtube') {
-        media = el('iframe', 'fot-media-fill'); media.title = slide.heading || 'YouTube'; media.src = slide.url;
+        media = el('iframe', 'fot-media-fill'); media.title = slide.heading || 'YouTube'; if (YOUTUBE.test(slide.url)) media.src = slide.url;
         media.setAttribute('allow', 'autoplay; encrypted-media; fullscreen'); media.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         main.append(media); return;
       }

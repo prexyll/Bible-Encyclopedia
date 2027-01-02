@@ -92,6 +92,15 @@ complexity and "AI slop"; stronger automated tests.
 - Measure before and after. Never call something faster, lighter or easier without figures or screenshots, and say what
   was not measured.
 
+## Corrections by the owner (v267, waiting for owner approval)
+- The owner corrects lessons and hymns in the Administrator panel (docs/v267/ADMINISTRATOR.md): one master lesson, one editor, one
+  Save, one Publish. Never make a second copy of a lesson for a display format. A lesson in the panel is saved by
+  `tools/fot_lesson_editor.py` in the SQLite master (schema v60).
+- `db/admin-edits.json` records published corrections. Never edit it by hand. A test that compares a file with approved text
+  reads it through `beforeAdminEdits` (tests/approved-v267.mjs) or `published` (tests/admin_edits.py).
+- Before you work on teaching data, bring the owner's published corrections into your master first; never overwrite them.
+- Never put the hymnal's words, keys, passwords, the key vault or `fot-cebuano-encrypted.json` in the repository, a log or a message.
+
 ## Where the work stands (owner, 2027-01-01)
 v264 is the current release, published on 2027-01-01: every reading plan begins with Genesis 1–3, counted in days from its first day and never by weekday (docs/v264/README.md). The next number, v265, is for the Revelation correction. Before it: v263, `c5c26ba5`, published on 2027-01-01 (docs/v263/README.md). Before it: v262, `81737383`, published on 2026-12-31: two small corrections to v261 (order of the front page, language list on phones; docs/v261/README.md). v261 (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings) was approved and published on 2026-12-31 as `896f3d9c` (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and

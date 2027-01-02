@@ -168,7 +168,7 @@ test('Control Center: selecting or changing language only builds Preview', () =>
 });
 
 test('the projector page takes messages only from the window that opened it and holds no controls', () => {
-  const live = read('fot-live.html');
+  const live = read('fot-live.html') + read('js/fot-live.js');
   assert.match(live, /event\.source !== window\.opener/);
   assert.match(live, /event\.origin !== location\.origin/);
   assert.match(live, /requestFullscreen\(\)/);

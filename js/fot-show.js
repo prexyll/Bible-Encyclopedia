@@ -41,10 +41,12 @@ const FOTShow = (() => {
   function forget(name) { const all = read(SAVED, {}); delete all[name]; write(SAVED, all); tell('saved'); }
   const exportText = () => JSON.stringify({ format: 'fot-schedule', version: 2, items: items() }, null, 2);
   function importText(text) {
-    const data = JSON.parse(text);
+    let data = null; try { data = JSON.parse(text); } catch { /* said below */ }
     if (data?.format !== 'fot-schedule' || !Array.isArray(data.items) || data.items.length > 500) throw Error('This is not a saved schedule file.');
-    commit(Object.freeze(restore(data.items)));
-    return data.items.length;
+    const good = restore(data.items);
+    if (data.items.length && !good.length) throw Error('Nothing in this file can be used. Your schedule was not changed.');
+    commit(Object.freeze(good));
+    return good.length;
   }
 
   // ---------- media files (kept in this browser only; memory if storage is blocked) ----------

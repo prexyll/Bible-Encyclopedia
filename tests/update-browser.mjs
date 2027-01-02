@@ -162,6 +162,15 @@ const save = page => page.evaluate(async () => {
   const db = await new Promise((ok, bad) => { const r = indexedDB.open('fot-media', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = bad; });
   await new Promise((ok, bad) => { const t = db.transaction('files', 'readwrite'); t.objectStore('files').put(new Blob(['a church picture'], { type: 'image/png' }), 'm1'); t.oncomplete = ok; t.onerror = bad; });
   db.close();
+  // Since v267: My Songs, and the hymnal activation with its key, which no script can read or copy. The stores of the app itself.
+  const store = async (name, place, options, put) => {
+    const d = await new Promise((ok, bad) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => r.result.createObjectStore(place, options); r.onsuccess = () => ok(r.result); r.onerror = bad; });
+    await new Promise((ok, bad) => { const t = d.transaction(place, 'readwrite'); put(t.objectStore(place)); t.oncomplete = ok; t.onerror = bad; });
+    d.close();
+  };
+  const curve = { name: 'ECDH', namedCurve: 'P-256' }, pair = await crypto.subtle.generateKey(curve, false, ['deriveBits']), raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  await store('fot-device', 'keep', undefined, s => { s.put({ privateKey: pair.privateKey, raw, made: '2027-01-02' }, 'installation'); s.put({ code: 'A-TEST-PASSWORD', serial: 7 }, 'activation'); });
+  await store('fot-my-songs', 'hymns', { keyPath: 'id' }, s => s.put({ id: 'h1', title: 'A song of the church' }));
   return kept;
 });
 async function stillSaved(page, kept) {
@@ -169,9 +178,14 @@ async function stillSaved(page, kept) {
     const db = await new Promise(ok => { const r = indexedDB.open('fot-media', 1); r.onsuccess = () => ok(r.result); });
     const blob = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get('m1'); r.onsuccess = () => ok(r.result); });
     db.close();
-    return { values: Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)])), media: blob && await blob.text() };
+    const read = (name, place, keys) => new Promise((ok, bad) => { const r = indexedDB.open(name, 1); r.onerror = bad; r.onsuccess = () => { const t = r.result.transaction(place), asked = keys.map(k => t.objectStore(place).get(k)); t.onerror = bad; t.oncomplete = () => { r.result.close(); ok(asked.map(x => x.result)); }; }; });
+    const [mine, activation] = await read('fot-device', 'keep', ['installation', 'activation']), [song] = await read('fot-my-songs', 'hymns', ['h1']);
+    // The saved private key still belongs to the saved public key: both sides of one exchange agree.
+    const curve = { name: 'ECDH', namedCurve: 'P-256' }, other = await crypto.subtle.generateKey(curve, false, ['deriveBits']), bits = async (key, pub) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: pub }, key, 256)).join();
+    const key = !mine.privateKey.extractable && await bits(mine.privateKey, other.publicKey) === await bits(other.privateKey, await crypto.subtle.importKey('raw', mine.raw, curve, false, []));
+    return { values: Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)])), media: blob && await blob.text(), key, code: activation.code, song: song.title };
   }, Object.keys(kept));
-  assert.deepEqual(found, { values: kept, media: 'a church picture' });
+  assert.deepEqual(found, { values: kept, media: 'a church picture', key: true, code: 'A-TEST-PASSWORD', song: 'A song of the church' });
 }
 
 async function installedApp(profile, dir) {

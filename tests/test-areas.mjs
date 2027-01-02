@@ -28,7 +28,12 @@ export const AREAS = {
   admin: {
     about: 'Administrator panel: lesson editor, hymnal, activations and publishing',
     files: [/^admin\//, /^tools\/fot_(admin|lesson_editor|lessons_v60)/, /^tests\/admin[-_]/],
-    tests: ['admin-lessons-browser', 'admin-kinds-browser', 'admin-hymnal-browser'],
+    tests: ['admin-lessons-browser', 'admin-kinds-browser', 'admin-hymnal-browser', 'admin-security-browser'],
+  },
+  security: {
+    about: 'Hostile words in every text box, file and saved setting; the Content Security Policy',
+    files: [/^js\/(?:fot-(?:office|media|show|service-schedule|slides|live|hymn-(?:editor|sheet)|my-songs)|core)\.js/, /^(?:index|fot-live)\.html/, /^tests\/security/],
+    tests: ['security-browser', 'admin-security-browser'],
   },
   children: {
     about: 'Children and Youth Ministry',

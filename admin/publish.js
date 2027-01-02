@@ -38,7 +38,7 @@
   };
 
   pages.settings = async box => {
-    const now = await api('status'), { log } = await api('log'), out = h('div.job', { hidden: true, role: 'status' });
+    const now = await api('status'), { log, whole } = await api('log'), out = h('div.job', { hidden: true, role: 'status' });
     const path = h('input', { type: 'text', value: now.master.path, placeholder: 'C:\\…\\fot-master.sqlite', spellcheck: false });
     const use = async () => { try { await api('master', { path: path.value }); say('This master is in use.'); Panel.open(); } catch (error) { say(error.message, true); } };
     const update = h('button.btn.main', { onclick: async () => { update.disabled = true; try { await job('update', {}, out); say('The master is up to date.'); Panel.open(); } catch (error) { say(error.message, true); update.disabled = false; } } }, 'Bring it up to date');
@@ -64,6 +64,6 @@
       h('section.viewbox', h('h2', 'Where Publish sends the changes'), h('p', now.live ? 'To the live app (main): everybody receives them.' : 'To a review branch. The live app does not change.'), field('Name of the review branch', branch), h('div.tools', h('button.btn', { onclick: async () => { try { await api('settings', { branch: branch.value }); say('Saved.'); Panel.open(); } catch (error) { say(error.message, true); } } }, 'Use this branch'), h('button.btn', { onclick: () => live(!now.live).catch(e => say(e.message, true)) }, now.live ? 'Publish to the review branch again' : 'Publish straight to the live app…')),
         now.problem ? h('p.wrong', now.problem) : null, h('p.hint', `Git: ${now.git ? 'found' : 'not found'}. Node.js: ${now.node ? 'found' : 'not found'}. The sign-in to GitHub is the one of Git on this computer; the panel keeps no GitHub password or token.`)),
       h('section.viewbox', h('h2', 'Administrator password'), h('p', 'It opens this panel and the key vault of the Cebuano hymnal.'), h('button.btn', { onclick: change }, 'Change the password…'), h('p.hint', 'Private folder: ', h('code', now.folder))),
-      h('section.viewbox', h('details', h('summary', h('b', 'What was done in this panel')), h('ul.plain', ...log.map(x => h('li', `${when(x.at)}: ${x.what}`)))))));
+      h('section.viewbox', h('details', h('summary', h('b', 'What was done in this panel')), whole ? h('p.hint', 'Private: it stays on this computer, and nothing in it can be changed or removed from here.') : h('p.wrong', 'This record was changed from outside the panel. Compare it with an earlier backup.'), h('ul.plain', ...log.map(x => h('li', `${when(x.at)}: ${x.what}`)))))));
   };
 })();

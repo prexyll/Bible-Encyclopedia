@@ -2,7 +2,7 @@
 // The vault holds the hymnal keys, the hymns and the activation list. It is opened and closed here, in this page, with the
 // administrator password; the server keeps only the encrypted box and never sees what is in it.
 const Hymnal = (() => {
-  const { h, api, say, ask, sure, when, many, field, pages } = Panel;
+  const { h, api, say, ask, sure, when, many, field, pages, record } = Panel;
   let vault = null, secret = null;
   Panel.lockVault = () => { vault = secret = null; };
   const save = async () => { await api('vault', { box: await HymnalKeys.seal(vault, secret) }); };
@@ -11,7 +11,7 @@ const Hymnal = (() => {
   async function open() {
     if (secret) return secret;
     const { box } = await api('vault'); if (!box) return null;
-    const take = async password => { const got = await HymnalKeys.unseal(password, box); vault = { salt: got.salt, key: got.key }; secret = got.secret; Panel.password = password; return secret; };
+    const take = async password => { const got = await HymnalKeys.unseal(password, box); vault = { salt: got.salt, key: got.key }; secret = got.secret; Panel.password = password; await record('vault opened'); return secret; };
     if (Panel.password) try { return await take(Panel.password); } catch { /* another password: ask */ }
     const typed = h('input', { type: 'password', autocomplete: 'current-password', required: true });
     const got = await ask({ title: 'Open the key vault', body: [h('p', 'The keys of the Cebuano hymnal and the list of activations are locked.'), field('Administrator password', typed)], ok: 'Open', go: () => take(typed.value) });
@@ -44,7 +44,7 @@ const Hymnal = (() => {
         state.textContent = 'Making new keys…';
         vault = await HymnalKeys.newVault(password); Panel.password = password;
         secret = { version: 1, keys: await HymnalKeys.create(), hymns: hymns.map(x => ({ language: 'ceb', number: String(x.number), title: x.title, raw_body: x.raw_body })), revoked: [], renewals: {}, registry: [], made: new Date().toISOString() };
-        await save(); await api('original', { text }); await lock();
+        await save(); await api('original', { text }); await lock(); await record('hymnal set up');
         say('The Cebuano hymnal is ready. Publish it, then give each church its own password.', true); Panel.open();
       } catch (error) { wrong.textContent = error.message; wrong.hidden = false; state.textContent = ''; if (!secret?.locked) Panel.lockVault(); }
       go.disabled = false;

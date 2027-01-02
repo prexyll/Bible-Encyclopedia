@@ -1,3 +1,8 @@
+# v267 Administrator panel, lesson editor, My Songs, Cebuano activation - for the owner's review (2027-01-02)
+
+Branch `claude/v267-admin-hymnal`, from v266. Not merged, not published: docs/v267/README.md. Before a merge the owner sets up the
+Cebuano hymnal once in the panel (docs/v267/ACTIVATION.md) and publishes it to the same branch.
+
 # v266 Tribulation chart readable from a distance - for the owner's review (2027-01-01)
 
 Branch `claude/v266-chart-readability`, from v265. Not merged, not published: docs/v266/README.md.

@@ -346,7 +346,7 @@ const PrintStudio = (() => {
     const tract = DATA.library.find(t => t.slug === slug && t.ready);
     let made = null, ticket = 0, timer = 0, tab = 'one', alive = true;
     el.innerHTML = `<div class="page full ps ps-editor">${LessonView.crumb('#/print/tracts', 'Gospel Tracts')}<h1>${esc(tract.title[settings.lang])}</h1>
-      <div class="ps-grid"><form class="ps-controls" onsubmit="return false">${controls(slug)}</form>
+      <div class="ps-grid"><form class="ps-controls">${controls(slug)}</form>
       <section class="ps-preview" aria-label="Preview">
         <div class="ps-actions"><button type="button" class="btn main" data-act="print" disabled>Print</button><button type="button" class="btn" data-act="pdf" disabled>Save as PDF</button>
           <label class="ps-wanted">Tracts needed <input type="number" data-set="wanted" min="1" max="100000" value="${settings.wanted}"></label></div>
@@ -357,6 +357,7 @@ const PrintStudio = (() => {
         <p class="hint" data-offline></p>
       </section></div></div>`;
     const view = $('.ps-view', el), status = $('.ps-status', el), form = $('.ps-controls', el);
+    form.onsubmit = e => e.preventDefault();
 
     function toggle() {
       const f = L.FORMATS[settings.format], two = Boolean(f.pieces[0].back);

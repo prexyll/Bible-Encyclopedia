@@ -1,5 +1,7 @@
 # FOT v132 — Create the owner's encrypted Cebuano Hymnal on Windows
 
+**No longer used since v267.** Set the hymnal up in the Administrator panel: docs/v267/ACTIVATION.md. The steps below are kept as a record.
+
 **Never enter your hymnal password in chat, GitHub, PowerShell command arguments, or source code.** Choose it only in the local browser form. Keep an independent, securely stored backup of the original 254-hymn source.
 
 ## 1. Update the isolated review worktree

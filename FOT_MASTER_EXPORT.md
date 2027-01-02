@@ -253,3 +253,9 @@ then running `fot_sync_master.py` on that copy ended with SAFE. The owner's own 
 `fot_sync_master.py` on it before release.
 
 Result on 2026-12-29 at schema v54 (branch `claude/study-navigation-improvements`): 470 exported files, 470 app files, 0 differences.
+
+## v60: lessons saved in the Administrator panel
+`tools/fot_lesson_editor.py` writes one lesson in the master and only its files in the app. A full export gives the same data
+(`fot_semantic_parity.mjs`). Translated lessons are exported as `data/<name>.tl.js` and `.ceb.js`, only when there are some. Two files are not in an
+export and stay as they are in the app: `data/teaching-library.js` (`tools/build-library.mjs` makes it) and `data/fot-cebuano-locked.js`
+(the panel makes it from the private key vault).
