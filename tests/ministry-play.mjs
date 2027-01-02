@@ -39,7 +39,9 @@ export const start = async (p, {teams = 1, seconds, level} = {}) => {
   await p.click(`.gs-who label:has(input[value="${teams}"])`); await p.waitForSelector(`.gs-who input[value="${teams}"]:checked`, {state: 'attached'});
   if (seconds !== undefined) await p.selectOption('[name=seconds]', String(seconds));
   if (level) await p.selectOption('[name=level]', String(level));
-  await p.click('.gs-play [data-act=start]'); await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)');
+  await p.evaluate(() => { const box = document.querySelector('#game-stage'), log = window.__presses = []; for (const k of ['pointerdown', 'pointerup', 'click']) box.addEventListener(k, e => { const r = box.querySelector('[data-act=start]')?.getBoundingClientRect(); log.push([k, Math.round(performance.now()), Math.round(e.clientX), Math.round(e.clientY), e.target.tagName + '.' + e.target.className, r && [r.left, r.top, r.width, r.height].map(Math.round).join()]); }, true); });
+  await p.click('.gs-play [data-act=start]');
+  await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)').catch(async e => { throw new Error(`${e.message}; what the page saw: ${JSON.stringify(await p.evaluate(() => ({at: Math.round(performance.now()), made: (window.__made || []).length, fonts: document.fonts.status, note: document.querySelector('.gs-play [role=alert]')?.textContent, presses: __presses})))}`); });
   await p.evaluate(() => document.querySelector('.gs-banner')?.remove());
 };
 export const open = async (p, age, kind, options = {}, lesson = '') => { await p.at(`${HOME}/${age}/games${lesson ? `/${lesson}` : ''}`); await p.click(`[data-game="${kind}"]`); await start(p, options); };
