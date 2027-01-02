@@ -290,11 +290,14 @@ var FOTScenes = globalThis.FOTScenes || (c => {
     const made = FOTMore.crossword(m.items), at = new Map(), numbers = new Map(), inside = new Map(); let over = false, word = made.words[0];
     for (const p of made.words) { numbers.set(`${p.y},${p.x}`, p.number); p.cells = p.letters.map((x, i) => { const k = `${p.y + (p.down ? i : 0)},${p.x + (p.down ? 0 : i)}`; at.set(k, x); inside.set(k, [...(inside.get(k) || []), p]); return k; }); }
     const clues = down => `<h3>${down ? w.down : w.across}</h3><ul>${made.words.map((p, i) => p.down === down ? `<li data-clue-of="${i}"><b>${p.number}.</b> ${esc(p.clue)} (${p.letters.length})</li>` : '').join('')}</ul>`;
+    // The letters are measured with every clue above the grid at once, one over the other, so no clue pushes the game off a small screen.
+    const size = cells(made.cols, made.rows, 0.54, 0.6, 64), line = p => `<b>${p.number} ${p.down ? w.down : w.across}</b> ${esc(p.clue)} (${p.letters.length}) ${icon('next')}`;
+    const write = html => { const now = $('[data-now]', play); if (now) now.innerHTML = html; }, every = `<span style="display:grid">${made.words.map(p => `<span style="grid-area:1/1">${line(p)}</span>`).join('')}</span>`;
     put(`<div class="gs-cross"><button type="button" class="gs-now" data-now></button><div class="gs-letters" data-cells style="--cols:${made.cols}" translate="no">${Array.from({ length: made.rows * made.cols }, (_, n) => { const k = `${Math.floor(n / made.cols)},${n % made.cols}`; return at.has(k) ? `<span><small>${numbers.get(k) || ''}</small><input data-cell="${k}" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${inside.get(k).map(p => `${p.number} ${p.down ? w.down : w.across}`).join(', ')}"></span>` : '<span></span>'; }).join('')}</div>
-      <div class="gs-side"><div class="gs-clue-list" data-fit>${clues(false)}${clues(true)}</div><p class="gs-buttons">${go('data-check', `✓ ${w.checkIt}`)}</p><div data-after></div></div></div>`, { resize: cells(made.cols, made.rows, 0.54, 0.6, 64) });
+      <div class="gs-side"><div class="gs-clue-list" data-fit>${clues(false)}${clues(true)}</div><p class="gs-buttons">${go('data-check', `✓ ${w.checkIt}`)}</p><div data-after></div></div></div>`, { resize: () => { size(); write(every); }, redraw: () => write(line(word)) });
     start();
     const inputs = $$('[data-cell]', play), cell = k => $(`[data-cell="${k}"]`, play);
-    const lead = p => { word = p; inputs.forEach(x => x.classList.toggle('on', p.cells.includes(x.dataset.cell))); $$('[data-clue-of]', play).forEach(x => x.classList.toggle('on', made.words[x.dataset.clueOf] === p)); $('[data-now]', play).innerHTML = `<b>${p.number} ${p.down ? w.down : w.across}</b> ${esc(p.clue)} (${p.letters.length}) ${icon('next')}`; };
+    const lead = p => { word = p; inputs.forEach(x => x.classList.toggle('on', p.cells.includes(x.dataset.cell))); $$('[data-clue-of]', play).forEach(x => x.classList.toggle('on', made.words[x.dataset.clueOf] === p)); write(line(p)); };
     lead(word);
     const root = $('.gs-cross', play), all = () => inputs.filter(x => x.value.toUpperCase() !== at.get(x.dataset.cell));
     root.addEventListener('focusin', e => { const k = e.target.dataset?.cell; if (!k || over) return; e.target.select(); const some = inside.get(k); lead(some.includes(word) ? word : some[0]); });

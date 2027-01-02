@@ -4,7 +4,7 @@
 // Run:  node tests/ministry-games-browser.mjs [name of a screen]
 import assert from 'node:assert/strict';
 import {chromium, launchOptions, root, fileURL} from './browser-support.mjs';
-import {HOME, SIZES, look, play, leave, finish} from './ministry-play.mjs';
+import {HOME, SIZES, look, play, leave, finish, seeded} from './ministry-play.mjs';
 
 const app = fileURL(root), browser = await chromium.launch(launchOptions), errors = [], played = new Set(); let cards = 0;
 const JOBS = [
@@ -82,10 +82,27 @@ const everyVerse = async ([width, height], lang) => {
   });
   assert.equal(r.seen, r.all); cards += r.seen; await context.close(); console.log(`${r.out.length ? 'FAIL' : 'PASS'} every memory verse, ${width}x${height} ${lang}: ${r.seen} views`); return r.out.slice(0, 3).map(x => `${width}x${height} ${lang}, ${x}`);
 };
+// Every clue of twenty crosswords on a small phone with four teams. The letters were measured before the clue was written above the grid,
+// so one clue in five pushed the game off the screen (found on Windows, 2027-01-02).
+const everyClue = async lang => {
+  const context = await browser.newContext({viewport: {width: 360, height: 640}, reducedMotion: 'reduce'}), p = await context.newPage(); p.setDefaultTimeout(15000); p.on('pageerror', e => errors.push(e.message));
+  await p.addInitScript(l => localStorage.setItem('be-lang', l), lang); await p.addInitScript(seeded, 7); await p.goto(app + `${HOME}/RT/games`); await p.locator('#view [data-game]').first().waitFor(); await play(p, 'crossword', {teams: 4, level: 2});
+  const r = await p.evaluate(async () => {
+    const box = document.querySelector('#game-stage'), area = box.querySelector('.gs-play'), all = FOTGames.builders(), make = all.crossword, some = [], out = [], tick = () => new Promise(go => setTimeout(go)); let seen = 0;
+    while (some.length < 20) some.push(...await make(__made.at(-1).c));
+    for (const card of some) {
+      all.crossword = async () => [card]; box.querySelector('[data-act=restart]').click(); box.querySelector('[data-act=replay]').click(); await tick(); await tick();
+      for (const _ of area.querySelectorAll('[data-clue-of]')) { seen++; const now = area.querySelector('[data-now]'); if (area.scrollHeight > area.clientHeight + 1) out.push(`${area.scrollHeight} in ${area.clientHeight}: ${now.innerText}`); if (now.querySelectorAll('b').length !== 1) out.push('more than one clue: ' + now.innerText.slice(0, 80)); now.click(); await tick(); }
+    }
+    return {seen, out};
+  });
+  assert.ok(r.seen >= 100, `only ${r.seen} clues`); cards += r.seen; await context.close(); console.log(`${r.out.length ? 'FAIL' : 'PASS'} every clue of the crosswords, small phone ${lang}: ${r.seen} clues, ${r.out.length} too tall`); return r.out.slice(0, 3).map(x => `crossword, small phone ${lang}, ${x}`);
+};
 try {
   const work = [...JOBS], faults = []; await Promise.all([0, 1, 2].map(async () => { for (let job; (job = work.shift());) faults.push(...await run(job)); }));
   if (!process.argv[2] || process.argv[2] === 'long') faults.push(...(await Promise.all([['small phone', 'en', 4], ['small phone', 'tl', 4], ['small phone', 'ceb', 4], ['phone, turned', 'tl', 2], ['phone, turned', 'tl', 4], ['phone, turned', 'ceb', 4], ['phone, turned', 'en', 4]].map(x => longest(...x)))).flat());
   if (!process.argv[2] || process.argv[2] === 'verses') faults.push(...(await Promise.all([[390, 844], [360, 740], [844, 390], [1280, 800]].map((size, i) => everyVerse(size, ['ceb', 'tl', 'ceb', 'en'][i])))).flat());
+  if (!process.argv[2] || process.argv[2] === 'clues') faults.push(...(await Promise.all(['en', 'tl', 'ceb'].map(everyClue))).flat());
   if (smallest.length) console.log('Promise and Fulfilment, smallest letters:', smallest.sort((a, b) => a[0] - b[0]).slice(0, 3).map(([px, at]) => `${px.toFixed(1)} px (${at})`).join(', '));
   assert.deepEqual(faults, []); assert.deepEqual([...new Set(errors)], []); if (!process.argv[2]) assert.equal(played.size, 46);
   console.log(`PASS ${played.size} activities, ${cards} views`);
