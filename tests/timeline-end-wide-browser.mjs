@@ -46,4 +46,27 @@ await timelineTest('Timeline end of story pictures: ' + sizes.join(', ') + ' x 5
     }
     await context.close();
   }
+
+  // A busy computer tells the page late that the panel made the chart narrower. The chart then measured its old width, and the tapped
+  // picture, or the end of a prophecy line, stayed behind the panel (found on Windows, 2027-01-02).
+  const context = await browser.newContext({viewport: {width: 1920, height: 1080}});
+  await context.addInitScript(() => { const Real = ResizeObserver; window.ResizeObserver = class extends Real { constructor(f) { super((...a) => setTimeout(f, document.querySelector('#panel')?.hidden === false ? 1500 : 0, ...a)); } }; });
+  const page = await context.newPage(); page.on('pageerror', e => errors.push('late width: ' + e.message));
+  const open = async () => { await page.goto('about:blank'); await page.goto(server.url + '#/time'); await page.locator('#head .era').first().waitFor(); await frame(page); await page.waitForTimeout(300); };
+  await open(); await bring(page, 'rv:7');
+  const p = await picture(page, era('rv:7'));
+  await page.mouse.click((p.left + p.right) / 2, p.top + 20); await page.waitForTimeout(1000);
+  const kept = await picture(page, era('rv:7')), edge = await page.evaluate(() => document.querySelector('#rows').getBoundingClientRect().right);
+  assert.ok(kept.shown && kept.width >= p.width - 2 && kept.right <= edge, 'late width: the panel covers the tapped picture ' + JSON.stringify(kept));
+  await open();
+  await bring(page, 'rv:7');
+  const spot = await page.evaluate(() => { // a prophecy line, tapped where the panel will stand
+    const at = document.querySelector('#rows').getBoundingClientRect();
+    for (let x = at.right - 60; x > at.right - 360; x -= 6) for (let y = at.top + 40; y < at.top + 400; y += 3) { const act = document.elementFromPoint(x, y)?.closest('.arc')?.dataset.act; if (act?.startsWith('pr:')) return {x, y, act}; }
+  });
+  assert.ok(spot, 'late width: no prophecy line to tap');
+  await page.mouse.click(spot.x, spot.y); await page.waitForTimeout(1000);
+  const end = await page.evaluate(act => ({right: document.querySelector(`.arc[data-act="${act}"] path[id]`)?.getBoundingClientRect().right, chart: document.querySelector('#rows').getBoundingClientRect().right}), spot.act);
+  assert.ok(end.right <= end.chart, 'late width: the end of the line is behind the panel ' + JSON.stringify({...spot, ...end}));
+  await context.close();
 });

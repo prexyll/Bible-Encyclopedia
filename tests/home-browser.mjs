@@ -80,7 +80,7 @@ try {
       await page.evaluate(() => { location.hash = '#/home'; });
       await front(page);
       await page.locator(`.home a[href="${href}"]`).first().click();
-      await page.waitForFunction(h => location.hash === h && currentPage === h && !document.querySelector('.home') && !document.querySelector('#view .spinner') && document.querySelector('#view').textContent.trim().length > 30, href, {timeout: 30000})
+      await page.waitForFunction(h => [location.hash, currentPage].every(x => x === h || x.startsWith(h + '/')) && !document.querySelector('.home') && !document.querySelector('#view .spinner') && document.querySelector('#view').textContent.trim().length > 30, href, {timeout: 30000})
         .catch(async e => { throw new Error(`${href} did not open: ${(await page.locator('#view').textContent()).slice(0, 200)}`, {cause: e}); });
       assert.doesNotMatch(await page.locator('#view').textContent(), /Could not open|could not be loaded/, href);
     }

@@ -1,4 +1,9 @@
 {
+  "js/timeline.js": [
+    ["lay = null; clamp(); draw(); }\n  const measure = () => { if (rows.clientWidth !== W) size(); }; // before a move beside the panel: a busy computer tells the new width late\n\n  // Pack labels", "lay = null; clamp(); draw(); }\n\n  // Pack labels"],
+    ["if (TL.sel !== id || p.given == null || !el.isConnected) return; measure(); const e =", "if (TL.sel !== id || p.given == null || !el.isConnected) return; const e ="],
+    ["if (n >= 0) later(() => { measure(); const s = SEGS", "if (n >= 0) later(() => { const s = SEGS"]
+  ],
  "js/bible.js": [
   [
    "  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => unmark(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';\n",

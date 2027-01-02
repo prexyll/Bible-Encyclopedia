@@ -112,6 +112,7 @@ function viewTime(el) {
   const X = y => G + (toU(y) - TL.x) * TL.k;
   const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
   function size() { const full = W && TL.k <= minK() * 1.02; W = rows.clientWidth; G = W < 700 ? 58 : 92; if (!TL.k) TL.k = startK(); else if (full) TL.k = minK(); lay = null; clamp(); draw(); }
+  const measure = () => { if (rows.clientWidth !== W) size(); }; // before a move beside the panel: a busy computer tells the new width late
 
   // Pack labels into rows; what does not fit becomes one "+n" chip.
   function pack(items, max) {
@@ -489,7 +490,7 @@ function viewTime(el) {
     else if (kind === 'who') TimelinePeople.panel(id);
     else if (kind === 'st') streamPanel(STREAMS[+id]);
     else if (kind === 'pr') { const p = pById(id); openPanel(`<h2>${esc(pTitle(p))}</h2>${pThumb(p)}<p>${esc(p.sum)}</p>${timesOf(p)}<a class="btn main" href="#/prophecy/${id}">${tlw('Open the drawing, step by step')}</a>${linkList(p)}`); setTimeout(() => { // move back until both the start and the end can be seen
-        if (TL.sel !== id || p.given == null || !el.isConnected) return; const e = [...Object.values(pEnds(p)), ...p.steps.flatMap(s => s.at.filter(a => a.k === 'past').map(a => linkYear(a, p)))].filter(y => y != null), a = Math.min(...e), b = Math.max(...e);
+        if (TL.sel !== id || p.given == null || !el.isConnected) return; measure(); const e = [...Object.values(pEnds(p)), ...p.steps.flatMap(s => s.at.filter(a => a.k === 'past').map(a => linkYear(a, p)))].filter(y => y != null), a = Math.min(...e), b = Math.max(...e);
         if (X(a) < G - 1 || X(b) > W - 2) range(a, b, .12);
         const L = lay?.lanes.find(l => l.id === 'arcs'), top = rows.getBoundingClientRect().top, pn = $('#panel'), low = rows.getBoundingClientRect().bottom, sheet = getComputedStyle(pn).position === 'absolute', free = (sheet ? Math.min(pn.offsetParent.getBoundingClientRect().bottom - pn.offsetHeight, low) : low) - top;
         if (L && (L.y + 148 - rows.scrollTop > free || L.y + 100 < rows.scrollTop)) rows.scrollTop = Math.max(0, L.y + 148 - free); // keep both ends above the panel
@@ -499,7 +500,7 @@ function viewTime(el) {
     draw();
     // The panel narrows the chart: keep the tapped step's picture whole, clear of the right arrow.
     const n = STEPS.findIndex(o => o.act === a);
-    if (n >= 0) later(() => { const s = SEGS[STEP1 + n], over = Math.min(X(s[2]) - (W - 44), X(s[1]) - G); if (over > 0) fly(TL.k, TL.x + over / TL.k, 260); }, 120);
+    if (n >= 0) later(() => { measure(); const s = SEGS[STEP1 + n], over = Math.min(X(s[2]) - (W - 44), X(s[1]) - G); if (over > 0) fly(TL.k, TL.x + over / TL.k, 260); }, 120);
   };
   const readYear = y => {
     TL.year = y; TL.sel = null; const span = Math.max(3, Math.min(60, 40 / TL.k * (toY(TL.x + 1) - toY(TL.x) || 1)));
