@@ -143,15 +143,17 @@ try {
   };
   const next = page.locator('.fot-live-panel').getByRole('button', { name: '▶', exact: true });
   const back = page.locator('.fot-live-panel').getByRole('button', { name: '◀', exact: true });
-  const now = () => page.evaluate(() => ({ index: FOTShow.live.index, total: FOTShow.live.deck.length, body: FOTShow.live.deck[FOTShow.live.index].body || '', kind: FOTShow.live.deck[FOTShow.live.index].kind,
+  const now = () => page.evaluate(() => ({ index: FOTShow.live.index, total: FOTShow.live.deck.length, marks: !!FOTShow.live.deck[FOTShow.live.index].marks, body: FOTShow.live.deck[FOTShow.live.index].body || '', kind: FOTShow.live.deck[FOTShow.live.index].kind,
     shape: FOTSlides.shape(), words: FOTShow.live.deck.map(s => s.body || '').join('').replace(/\s/g, '') }));
   // The window shows the slide the Control Center says is Live, in the same shape.
   const settled = async live => {
     for (let tries = 0; ; tries++) {
       const want = await now();
-      const got = await live.evaluate(() => ({ body: document.querySelector('.fot-main .fot-body')?.textContent || '', kind: [...document.querySelector('.fot-main').classList].find(c => c.startsWith('fot-kind-'))?.slice(9),
+      // A slide with marks (**, ~~, __) shows the words without them, and with at least one word bold, italic or underlined.
+      const words = want.marks ? want.body.replace(/\*\*|~~|__/g, '') : want.body, marked = want.marks && words !== want.body;
+      const got = await live.evaluate(() => ({ body: document.querySelector('.fot-main .fot-body')?.textContent || '', shown: !!document.querySelector('.fot-main .fot-body :is(strong, em, u)'), kind: [...document.querySelector('.fot-main').classList].find(c => c.startsWith('fot-kind-'))?.slice(9),
         width: parseFloat(document.querySelector('.fot-canvas').style.width), height: parseFloat(document.querySelector('.fot-canvas').style.height) }));
-      if (got.kind === want.kind && (want.kind === 'visual' || want.kind === 'art' || got.body === want.body) && got.width === want.shape.width && got.height === want.shape.height) return want;
+      if (got.kind === want.kind && (want.kind === 'visual' || want.kind === 'art' || got.body === words && (!marked || got.shown)) && got.width === want.shape.width && got.height === want.shape.height) return want;
       assert.ok(tries < 100, 'the window did not settle: ' + JSON.stringify({ got, want: { ...want, words: undefined } }));
       await live.waitForTimeout(100);
     }
