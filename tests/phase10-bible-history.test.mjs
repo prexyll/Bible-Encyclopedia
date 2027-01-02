@@ -19,7 +19,9 @@ test('fourteen SQL-generated lessons have sources, KJV references, sections and 
   }
 });
 test('overview and details render with KJV, static charts, sources and next/previous links',()=>{
-  const ctx=vm.createContext({FOT_BIBLE_HISTORY_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,scriptureTitle:english=>english,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,undefined); /* owner approval 2026-12-23: the passages follow the chosen language */return r.join(';')}},fillVerses:()=>{}});
+  const ctx=vm.createContext({FOT_BIBLE_HISTORY_LESSONS:data,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),parseRef:s=>s,scriptureTitle:english=>english,LessonView:{linkPanel,crumb:(href,label)=>'<p class="lesson-back"><a href="'+href+'">Back to '+label+'</a></p>',passages:(r,o)=>{assert.equal(o.edition,undefined); /* owner approval 2026-12-23: the passages follow the chosen language */return r.join(';')}},fillVerses:()=>{},refLink:(r,words)=>words,ownWords:(group,id,item)=>item,wordsNote:()=>''});
+  // The marks of a lesson (bold, lists), exactly as js/core.js draws them.
+  vm.runInContext(read('js/core.js').match(/\/\/ Emphasis in the text of a lesson[\s\S]*?\nconst richParas = .*\n/)[0],ctx);
   vm.runInContext(read('js/bible-history-lessons.js'),ctx);
   const el={};ctx.viewBibleHistoryLessons(el,[]);
   function assertStaticChart(html, rows){

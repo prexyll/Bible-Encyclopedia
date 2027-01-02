@@ -6,7 +6,7 @@ window.FOTPreview = (() => {
   const DATA = {
     lesson: [['lessons', 'curriculum'], () => LESSONS, x => x[0]], theology: [['theology'], () => THEOLOGY, x => x.n], topic: [['discipleship'], () => TOPIC_LESSONS, x => x.slug],
     disciple: [['discipleship'], () => DISCIPLESHIP.steps, x => x.step], jesus: [['jesus'], () => JESUS_LESSONS, x => x.n], study: [['jesus', 'related'], () => RELATED_STUDIES, x => x.id],
-    note: [['links', 'bibleNotes'], () => PASSAGE_NOTES, x => x.slug], calendar: [['calendarLessons'], () => FOT_CALENDAR_LESSONS, x => x.id], bcad: [['bcAd'], () => FOT_BC_AD_LESSONS, x => x.id],
+    note: [['links', 'bibleNotes'], () => PASSAGE_NOTES, x => x.id], calendar: [['calendarLessons'], () => FOT_CALENDAR_LESSONS, x => x.id], bcad: [['bcAd'], () => FOT_BC_AD_LESSONS, x => x.id],
     bh: [['bibleHistory'], () => FOT_BIBLE_HISTORY_LESSONS, x => x.id], history: [['historicalStudies', 'churchHistory'], () => FOT_HISTORICAL_STUDIES, x => x.id], daniel: [['lessons'], () => [FOT_DANIEL_LESSON], () => 'daniel'],
     five: [['lessons'], () => [FOT_GOSPEL_FIVE_THINGS], () => 'five'], road: [['lessons'], () => FOT_GOSPEL_ROADS, x => x.id], standards: [['lessons'], () => [FOT_GOSPEL_STANDARDS], () => 'standards'],
   };

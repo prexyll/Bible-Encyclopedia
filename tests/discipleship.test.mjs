@@ -1,6 +1,7 @@
 // New Believers — Growing in Christ (v205): the 14-step course and its place on Study > Lessons.
 import {beforeV265} from './approved-v265.mjs';
 import {beforeV266} from './approved-v266.mjs';
+import {beforeV267} from './approved-v267.mjs';
 import {beforeV264} from './approved-v264.mjs';
 import {beforeV225} from './approved-labels.mjs';
 import test from 'node:test';
@@ -68,7 +69,7 @@ test('step 2 teaches the Four Rights in the owner’s order, adds to the step an
 test('lessons, theology and the Gospel chronology are exactly as approved on main (v204)', () => {
   const lf = s => s.replaceAll('\r\n', '\n');
   for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'db/lessons.txt', 'db/curriculum.txt', 'db/theology.txt', 'data/gospel-harmony.js', 'data/gospel-chronology.js'])
-    assert.equal(beforeV225(f, beforeV265(f, beforeV266(f,lf(read(f))))), lf(execFileSync('git', ['show', '6d17060:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
+    assert.equal(beforeV225(f, beforeV265(f, beforeV266(f,beforeV267(f,lf(read(f)))))), lf(execFileSync('git', ['show', '6d17060:' + f], {encoding: 'utf8', maxBuffer: 1e8})), f);
 });
 
 test('Lessons shows the course first, its rows answer the search filter, and the route opens it', () => {

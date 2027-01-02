@@ -1,2 +1,3 @@
 # The same line endings on every computer: tests compare exact bytes (saved app files, frozen database steps).
 * text=auto eol=lf
+*.bat text eol=crlf

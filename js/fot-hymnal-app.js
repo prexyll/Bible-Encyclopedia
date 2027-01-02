@@ -77,6 +77,7 @@ function viewFOTHymnal(target) {
       const machine = await FOTActivation.installation();
       id.textContent = machine.id; name.textContent = `Short name of this installation: ${machine.name}`; copy.disabled = false;
     } catch (error) { id.textContent = '—'; message.textContent = error.message; go.disabled = code.disabled = true; }
+    if (!await vault.included().catch(() => true)) { box.children[1].textContent = 'The Cebuano hymnal is not in this version of the app yet. You can send your Machine ID already.'; go.disabled = code.disabled = true; }
     async function copyId() {
       const text = id.textContent;
       try { await navigator.clipboard.writeText(text); }

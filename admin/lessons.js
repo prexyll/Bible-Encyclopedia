@@ -45,7 +45,11 @@ const Lessons = (() => {
   }
 
   // ---------- one lesson ----------
-  const SCHEMA_MORE = { history: r => ({ open: `${{ 12: 'missionary-history', 13: 'philippine-history' }[r.module] || 'church-history'}/{id}` }) };
+  const SCHEMA_MORE = {
+    // The app has slides and a handout only for the notes that name their sources (js/fot-content.js).
+    note: r => r.sources?.length ? {} : { slides: '', print: '' },
+    history: r => ({ open: `${{ 12: 'missionary-history', 13: 'philippine-history' }[r.module] || 'church-history'}/{id}` }),
+  };
   async function edit(box, kind, item, language) {
     if (!kinds) await list();
     if (item === 'new') item = '';
@@ -74,7 +78,7 @@ const Lessons = (() => {
     function schemaNew() { return false; }
 
     const spec = () => ({ kind, item, language, record, english: now.english, status, words: schema.words ? WORD_FILES[schema.words] : '', open: schema.open, slides: schema.slides, print: schema.print, ...(SCHEMA_MORE[kind]?.(now.english || record) || {}) });
-    const preview = Preview.mount(view, { spec, ...(kind === 'hymn' ? { views: ['reading', 'slides', 'mobile', 'print'] } : {}) });
+    const preview = Preview.mount(view, { spec, views: ['reading', kind !== 'hymn' && 'teaching', (kind === 'hymn' || spec().slides) && 'slides', 'mobile', 'print'].filter(Boolean) });
     const fields = Fields.form(form, { schema, language, english: now.english, groups: groupList(), record, onchange(next, place) {
       record = next; const text = JSON.stringify(record);
       if (text === past[at]) return;
@@ -161,8 +165,8 @@ const Lessons = (() => {
       const back = (side, text) => h('button.btn', { type: 'button', onclick: async () => {
         try { await api('restore', { id: r.id, side }); done = true; say('The earlier text is back in the master. Publish to show it to everybody.'); Panel.closeWindow?.(true); if (!kind) Panel.open(); } catch (error) { say(error.message, true); }
       } }, text);
-      box.replaceChildren(h('h3', `${ACTION[r.action]} ${when(r.at)}`), r.note ? h('p', r.note) : null, ...lines.slice(0, 120).map(([s, t]) => h(s === '-' ? 'p.gone' : 'p.came', h('b', { 'aria-label': s === '-' ? 'Before' : 'After' }, s === '-' ? '− ' : '+ '), t)), lines.length ? null : h('p', 'The words are the same.'),
-        h('div.tools', r.hasBefore ? back('before', 'Put back the text before this change') : null, r.hasAfter && r !== all.find(x => x.kind === r.kind && x.item === r.item && x.language === r.language) ? back('after', 'Put back the text of this version') : null));
+      box.replaceChildren(...[h('h3', `${ACTION[r.action]} ${when(r.at)}`), r.note ? h('p', r.note) : null, ...lines.slice(0, 120).map(([s, t]) => h(s === '-' ? 'p.gone' : 'p.came', h('b', { 'aria-label': s === '-' ? 'Before' : 'After' }, s === '-' ? '− ' : '+ '), t)), lines.length ? null : h('p', 'The words are the same.'),
+        h('div.tools', r.hasBefore ? back('before', 'Put back the text before this change') : null, r.hasAfter && r !== all.find(x => x.kind === r.kind && x.item === r.item && x.language === r.language) ? back('after', 'Put back the text of this version') : null)].flat().filter(Boolean));
     }
     rows.append(...all.map(r => { const li = h('li', h('button.row', { type: 'button', onclick: () => look(r, li).catch(e => say(e.message)) }, h('span', h('b', kind ? `${ACTION[r.action]} ${when(r.at)}` : Words.plain(r.title)), h('small', [kind ? '' : `${ACTION[r.action]} · ${kinds[r.kind].one} ${/^[A-Z]?\d+$/.test(r.item) ? r.item : ''} · ${when(r.at)}`, r.language === 'en' ? '' : { tl: 'Tagalog', ceb: 'Cebuano' }[r.language], r.note].filter(Boolean).join(' · '))))); return li; }));
     const body = all.length ? [h('div.twoside', rows, box)] : [h('p', 'No change was saved here yet.')];

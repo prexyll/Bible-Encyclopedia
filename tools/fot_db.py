@@ -46,11 +46,16 @@ MASTER_GENERATED = frozenset(f"data/{name}.js" for name in (
     "fot-gospel-roads", "fot-gospel-three-standards", "historical-studies", "jesus-lessons", "map-study", "map-wild",
     "related-studies", "topic-lessons", "tribes", "tribulation", "visuals",
     "encyclopedia-index", "encyclopedia-terms", "encyclopedia-people", "encyclopedia-places",
-    "print-tracts", "print-sets", "timeline-people", "timeline-people.tl", "timeline-people.ceb", "timeline-books", "timeline-books.tl", "timeline-books.ceb", "topic-lessons.tl", "topic-lessons.ceb"))
+    "print-tracts", "print-sets", "timeline-people", "timeline-people.tl", "timeline-people.ceb", "timeline-books", "timeline-books.tl", "timeline-books.ceb", "topic-lessons.tl", "topic-lessons.ceb",
+    # v267: lessons the administrator translates (tools/fot_lesson_editor.py); each file is there only when it has a lesson.
+    *(f"{name}.{language}" for name in ("lessons", "theology", "discipleship", "jesus-lessons", "related-studies", "bible-history-lessons",
+                                        "bc-ad-lessons", "calendar-lessons") for language in ("tl", "ceb"))))
 # Built from the published files above, not written by hand and holding no teaching text: the Teaching Library's
 # search list (tools/build-library.mjs). The master does not import or export it; tests/fot-library.test.mjs
 # fails when it is out of date.
-DERIVED_ASSETS = frozenset({"data/teaching-library.js"})
+# The locked Cebuano hymnal is made in the Administrator panel from the key vault on the administrator's computer (docs/v267/ACTIVATION.md):
+# its words are private and never enter this database or the repository; tools/fot_public_asset_guard.py checks the file.
+DERIVED_ASSETS = frozenset({"data/teaching-library.js", "data/fot-cebuano-locked.js"})
 # JS-authored data added after the baseline that no master table holds yet. It is imported so nothing is lost.
 LEGACY_ADDITIONS = frozenset({"data/gospel-chronology.js"})
 

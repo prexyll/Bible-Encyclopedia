@@ -25,6 +25,11 @@ export const AREAS = {
     files: [/^js\/menus\.js$/, /^css\/menus\.css$/],
     tests: ['navigation-browser', 'back-state-browser', 'menu-layout-browser', 'home-browser', 'fot-control-editor-browser', 'public-release-browser'],
   },
+  admin: {
+    about: 'Administrator panel: lesson editor, hymnal, activations and publishing',
+    files: [/^admin\//, /^tools\/fot_(admin|lesson_editor|lessons_v60)/, /^tests\/admin[-_]/],
+    tests: ['admin-lessons-browser', 'admin-kinds-browser', 'admin-hymnal-browser'],
+  },
   children: {
     about: 'Children and Youth Ministry',
     files: [/^ministry\//, /^content-review\/children-youth\//, /^tools\/(fot_children|fot_art|public_release)/],

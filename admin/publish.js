@@ -13,12 +13,13 @@
       try {
         const r = await job('publish', { note: note.value }, out);
         out.append(...(r.nothing ? [h('p', h('b', 'There was nothing new to publish.'))] : [h('p', h('b', `Published ${many(r.changes + (r.hymnal ? 1 : 0), 'change')} to ${r.branch} as version ${r.version}.`)), h('p', r.branch === 'main' ? 'The live app shows it in a few minutes. Each device then updates by itself.' : 'The live app is not changed. It changes when this branch is merged into main.'), h('p.hint', `Commit ${r.commit.slice(0, 8)}`), r.compare ? h('p', h('a', { href: r.compare, target: '_blank', rel: 'noreferrer' }, 'See it on GitHub')) : null].filter(Boolean)));
-        list.replaceChildren(); say('Published.');
+        list.replaceChildren(); state.textContent = 'Everything you saved is published.'; say('Published.');
       } catch (error) { say(error.message, true); go.disabled = false; }
     } }, 'Publish');
+    const state = h('p', total ? `${many(total, 'saved change')} ${total === 1 ? 'is' : 'are'} not published yet.` : 'Everything you saved is published.');
     const list = h('ul.rows', ...changes.map(c => h('li', h('a.row', { href: c.what === 'removed' ? '#/history' : Lessons.href(c.kind, c.item, c.language) }, h('b.no', WHAT[c.what]), h('span', h('b', Words.plain(c.title)), h('small', [kinds[c.kind]?.one, LANG_NAME[c.language]].filter(Boolean).join(', ')))))), hymnal ? h('li', h('a.row', { href: '#/cebuano' }, h('b.no', 'New'), h('span', h('b', 'Cebuano hymnal (locked file)')))) : null);
     box.replaceChildren(h('div.page', h('h1', 'Publish'), now.problem ? h('div.banner', h('p', now.problem), h('button.btn', { onclick: async () => { await job('refresh', {}, out).catch(() => {}); Panel.open(); } }, 'Try again')) : null,
-      h('p', total ? `${many(total, 'saved change')} ${total === 1 ? 'is' : 'are'} not published yet.` : 'Everything you saved is published.'), list,
+      state, list,
       conflicts.length ? h('div.banner', h('p', 'The app has a newer text of these than your master, so they are not published: ' + conflicts.map(c => Words.plain(c.title)).join(', ') + '.')) : null,
       now.drafts.length ? h('p.hint', `${many(now.drafts.length, 'lesson')} still ${now.drafts.length === 1 ? 'has' : 'have'} unsaved changes. Those are not published.`) : null,
       total ? h('div.viewbox', field('A note for the record (not needed)', note), h('p', `It goes to ${target}. Only the files of these changes are sent.`), now.node && now.git ? null : h('p.wrong', `${now.git ? 'Node.js' : 'Git'} was not found on this computer. Publishing needs it.`), h('div.tools', go, h('a.btn', { href: '/app/', target: '_blank' }, 'Try the app with these changes'))) : h('p', h('a.btn', { href: '/app/', target: '_blank' }, 'Open the app as it is now')), out));

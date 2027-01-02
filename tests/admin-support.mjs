@@ -24,13 +24,15 @@ export async function signIn(browser,info,{first=false,viewport={width:1440,heig
   }else{await page.getByLabel('Administrator password').fill(PASSWORD);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Lessons',exact:true}).waitFor();}
   return page;
 }
+// Pictures for the owner's review, only when asked for: SHOTS=<folder>.
+export const shot=async(page,name)=>{if(process.env.SHOTS){await page.waitForTimeout(300);await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')});}};
 export const go=(page,hash)=>page.evaluate(h=>{location.hash=h;},hash);
 export const VIEWS={Reading:'reading',Teaching:'teaching',Presentation:'slides',Mobile:'mobile',Print:'print'};
 // The words that stand in one view of the preview, after it was drawn again.
 export async function preview(page,name){
   await page.evaluate(()=>{const b=document.querySelector('.le-view');delete b.dataset.shown;});
   await page.getByRole('group',{name:'Preview',exact:true}).getByRole('button',{name,exact:true}).click();
-  await page.locator(`.le-view[data-shown=${VIEWS[name]}]`).waitFor();
+  try{await page.locator(`.le-view[data-shown=${VIEWS[name]}]`).waitFor();}catch(e){throw Error(`${name} of ${page.url()} did not open: ${await page.locator('.pv-note').textContent()}`,{cause:e});}
   return page.evaluate(async v=>{
     const d=document.querySelector('.pv iframe').contentDocument,note=document.querySelector('.pv-note').textContent;if(note)throw Error(note);
     const words=()=>v==='slides'?d.querySelector('.fot-preview-slides')?.innerText:v==='print'?[...d.querySelectorAll('#view')].map(x=>x.innerText+[...x.querySelectorAll('iframe')].map(f=>f.contentDocument?.body?.innerText||'').join('\n')).join('\n'):d.querySelector('#view').innerText;

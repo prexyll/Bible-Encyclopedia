@@ -214,8 +214,18 @@ const TESTIMONY = [
 ];
 const testimonyHtml = () => `<section id="about-prexyll"><h2>About Prexyll</h2><p class="lead">My name is Prexyll Palma. Since 2013, I have been studying the Bible with the help of teachers and an online theology study program. By the help of the Holy Spirit, God let me realize that the Bible explains itself.</p>
   ${TESTIMONY.map(([h, words, refs]) => `<h3>${esc(h)}</h3><p>${esc(words)}</p>${LessonView.passages(refs.map(parseRef), {max:null, edition:'KJV'})}`).join('')}</section>`;
-function viewAbout(el) {
-  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v266</strong></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
+// The panel itself (admin/, tools/fot_admin.py) is not in the public app: it runs on the administrator's own computer.
+function viewAdministrator(el) {
+  el.innerHTML = `<div class="page"><p class="hint"><a href="#/about">${t('about')}</a></p><h1>Administrator</h1>
+  <p class="lead">The panel for correcting lessons, the official hymnal, and activation passwords runs only on the administrator’s own computer. It is not on this website, and this website cannot open it for anyone else.</p>
+  <h2>Open it</h2><ol><li>On that computer, start <b>FOT Administrator</b> in the project folder.</li><li>It opens in the browser by itself. When it is already running, use this button:</li></ol>
+  <p><a class="btn main" href="http://127.0.0.1:8750/" target="_blank" rel="noopener noreferrer">Open the Administrator panel</a></p>
+  <p>It asks for the administrator password. If the page does not open, the panel is not running on this computer.</p>
+  <h2>For everybody else</h2><p>To add your own songs, open <a href="#/hymnal">Hymnal</a> and choose My Songs. To use the Cebuano hymnal, open it there and send your Machine ID to the administrator.</p></div>`;
+}
+function viewAbout(el, p) {
+  if (p?.[0] === 'administrator') return viewAdministrator(el);
+  el.innerHTML = `<div class="page"><h1>${t('about')}</h1><p class="hint">Application version: <strong id="fot-version">v267</strong> · <a href="#/about/administrator">Administrator</a></p><p class="lead">See how the Bible connects: verse to verse, prophecy to history, word to meaning.</p><p class="by">Designed by <b>Prexyll Palma</b></p>
   ${testimonyHtml()}
   <h2>Teaching view</h2><p>Doctrine and prophecy follow Biblical Truth — Rightly Divided, a dispensational view. Where other Christians differ, the page says so. No date is set for any future event.</p>
   <h2>Dates</h2><p>Every event is marked as a known year, about this year, or disputed. Jesus was born about 4 BC (6 to 4 BC). The app places the Cross in AD 33. You can switch to AD 30 on the timeline, only to compare. There is no year 0.</p>

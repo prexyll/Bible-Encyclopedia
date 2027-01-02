@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {startPanel,signIn,go,preview,VIEWS,chromium,launchOptions} from './admin-support.mjs';
+import {startPanel,signIn,go,shot,preview,VIEWS,chromium,launchOptions} from './admin-support.mjs';
 const info=await startPanel(),browser=await chromium.launch(launchOptions);
 const data=name=>fs.readFileSync(path.join(info.site,'data',name),'utf8'),files=()=>Object.fromEntries(fs.readdirSync(path.join(info.site,'data')).filter(f=>f.endsWith('.js')).map(f=>[f,data(f)]));
 const field=(page,place)=>page.locator(`[data-path="${place}"]`).first();
@@ -30,10 +30,10 @@ try{
   await field(page,at+'.2').getByRole('button',{name:'Find a verse'}).click();
   const window_=page.getByRole('dialog');await window_.getByLabel('Book').selectOption({label:'Romans'});await window_.getByLabel('Chapter').selectOption('11');
   await window_.getByRole('button',{name:/^35 /}).click();await window_.getByRole('button',{name:/^36 /}).click();assert.equal(await window_.getByLabel('Type the verse').inputValue(),'Romans 11:35-36');
-  await window_.getByRole('button',{name:'Use this verse'}).click();await page.getByRole('button',{name:'Romans 11:35-36',exact:true}).waitFor();
+  await shot(page,'find-verse');await window_.getByRole('button',{name:'Use this verse'}).click();await page.getByRole('button',{name:'Romans 11:35-36',exact:true}).waitFor();
   const add=field(page,at+'.2').getByLabel('Add a Bible verse');await add.fill('Romans 99:1');await add.press('Enter');await page.getByText('Romans 99:1 is not in the King James Bible.').waitFor();await add.fill('');
   // 5. All five views show it before anything is saved, and no view shows a sign of the marks.
-  const five=async(p,where)=>{for(const name of Object.keys(VIEWS)){const words=await preview(p,name);for(const w of ['Two correction. Kept.','Strongword','A new point for the test','God made all things','Romans 11:35'])assert.ok(words.includes(w),`${where}, ${name}: ${w}\n${words.slice(0,1500)}`);assert.doesNotMatch(words,/\*\*|~~|__/,`${where}, ${name}: signs of the marks`);}};
+  const five=async(p,where)=>{for(const name of Object.keys(VIEWS)){const words=await preview(p,name);for(const w of ['Two correction. Kept.','Strongword','A new point for the test','God made all things','Romans 11:35'])assert.ok(words.includes(w),`${where}, ${name}: ${w}\n${words.slice(0,1500)}`);assert.doesNotMatch(words,/\*\*|~~|__/,`${where}, ${name}: signs of the marks`);await shot(p,'five-'+name.toLowerCase());}};
   await five(page,'before saving');
   assert.deepEqual(files(),before,'nothing is written before Save');
   // Undo and redo.
@@ -59,11 +59,11 @@ try{
   const app=await third.context().newPage();await app.goto(info.origin+'/app/index.html#/study/lesson/5');await app.getByText('A new point for the test').waitFor();assert.ok(await app.locator('#view b, #view strong').filter({hasText:'Strongword'}).count(),'bold in the app');await app.close();
   // 10. Publish to the review branch. main stays as it is.
   const git=(...x)=>execFileSync('git',['--git-dir',info.remote,...x],{encoding:'utf8',maxBuffer:1<<28}),main=git('rev-parse','main');
-  await go(third,'#/publish');await third.getByText('1 saved change is not published yet.').waitFor();await third.getByRole('button',{name:'Publish',exact:true}).click();await third.getByText(/Published 1 change to content-review/).waitFor({timeout:90000});
+  await go(third,'#/publish');await third.getByText('1 saved change is not published yet.').waitFor();await third.getByRole('button',{name:'Publish',exact:true}).click();await third.getByText(/Published 1 change to content-review/).waitFor({timeout:90000});await shot(third,'publish');
   assert.equal(git('rev-parse','main'),main);assert.match(git('show','content-review:data/lessons.js'),/A new point for the test/);
   const sent=git('diff','--name-only','main','content-review').trim().split('\n');assert.ok(!sent.some(f=>/^(css|admin|tools|tests)\//.test(f)),sent.join());
   // History: put the earlier text back.
-  await go(third,'#/history');await third.locator('.versions .row').first().click();await third.locator('.came').first().waitFor();await third.getByRole('button',{name:'Put back the text before this change'}).click();await third.getByText(/The earlier text is back/).waitFor();
+  await go(third,'#/history');await third.locator('.versions .row').first().click();await third.locator('.came').first().waitFor();await shot(third,'history');await third.getByRole('button',{name:'Put back the text before this change'}).click();await third.getByText(/The earlier text is back/).waitFor();
   assert.deepEqual(read(data('lessons.js')),a,'the lesson is as it was');
   // Signed out: the panel asks for the password again, and the server answers nothing.
   await third.setViewportSize({width:1280,height:800});await third.getByRole('button',{name:'Sign out'}).click();await third.getByLabel('Administrator password').fill('wrong password here');await third.getByRole('button',{name:'Sign in'}).click();await third.locator('.wrong:visible').waitFor();

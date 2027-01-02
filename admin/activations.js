@@ -81,7 +81,7 @@ const Activations = (() => {
         h('td', stateOf(x) === 'revoked' ? '' : h('button.btn', { onclick: () => copy(x.password, 'Password') }, 'Copy Password')))));
     }
     whole.append(h('p.hint', 'The user opens Hymnal, then Cebuano, and sends you the Machine ID that stands there. One password works for one browser on one device, and is typed only once.'),
-      h('div.finder', filter, q), count, h('div.scroll', h('table.list', h('thead', h('tr', ...['Owner', 'Device', 'ID name', 'Activated', 'Valid', 'Status', ''].map(x => h('th', x)))), rows)));
+      h('div.finder', filter, q), count, h('div.scroll', h('table.list', h('thead', h('tr', ...['Owner', 'Device', 'ID name', 'Activation date', 'Valid', 'Status', ''].map(x => h('th', x)))), rows)));
     draw();
   };
 })();

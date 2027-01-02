@@ -27,6 +27,7 @@ const FOTHymnVault = (() => {
     open, activate, forget, lock,
     get unlocked() { return records.length > 0; },
     get problem() { return problem; }, // why an activated installation did not open
+    included: async () => Boolean(await locked()), // false until the administrator has published the locked hymnal
     get expires() { return opened?.expires || ''; },
     records: () => records,
     find: number => records.find(x => String(x.number) === String(number)) || null,

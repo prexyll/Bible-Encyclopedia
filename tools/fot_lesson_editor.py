@@ -675,7 +675,7 @@ def save_english(db, kind, item, record, base, note, action, words_still_right):
         if not KINDS[kind].get('add'):
             raise Problem('A new lesson of this kind cannot be added here.')
         item, before = next_number(db, kind), None
-        record = [int(item), *record[1:]] if kind == 'lesson' else {'number': item, 'refsBy': 'FOT editor', **record}
+        record = [int(item), *record[1:]] if kind == 'lesson' else {'refsBy': 'FOT editor', **record, 'number': item}
     else:
         before = read(db, kind, item) if action != 'restore' or exists(db, kind, item) else None
         if base and (before is None or base != fingerprint(before)):
