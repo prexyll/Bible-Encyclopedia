@@ -31,6 +31,7 @@ a.row:hover,button.row:hover,.on>.row{background:var(--p2)}.row>span:not(.state)
 .window{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}.window.wide{width:min(820px,calc(100vw - 24px))}.window::backdrop{background:#0009}.window h2{margin:.1em 0 .6em}
 .window .row>select{flex:1}.row>select{width:auto}
 .still{display:block;margin:10px 0;padding-left:28px;text-indent:-28px}.still input{width:20px;height:20px;vertical-align:-4px;margin-right:4px;text-indent:0}
+.db-on{color:var(--gold)}.db-on::before{content:'● '}.db-off{color:var(--red)}
 .password{font-family:ui-monospace,Consolas,monospace;letter-spacing:.03em}
 .verses{height:min(44vh,420px);overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}.verses button{display:block;width:100%;padding:9px 12px;border:0;border-left:4px solid transparent;background:none;color:var(--ink);text-align:left;line-height:1.5}.verses button:hover{background:var(--p2)}.verses .on{border-left-color:var(--gold);background:var(--p2)}.verses sup{color:var(--gold)}
 .twoside{display:grid;grid-template-columns:minmax(220px,2fr) 3fr;gap:20px;align-items:start}@media(max-width:760px){.twoside{grid-template-columns:1fr}}.versions{max-height:62vh;overflow:auto}.changes p{overflow-wrap:anywhere}.gone{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red)}.came{border-left:3px solid var(--olive);padding-left:8px}

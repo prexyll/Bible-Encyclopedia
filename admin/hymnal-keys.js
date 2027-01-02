@@ -12,9 +12,12 @@ const HymnalKeys = (() => {
   const P = 2n ** 256n - 2n ** 224n + 2n ** 192n + 2n ** 96n - 1n, B = 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn;
   const power = (base, by) => { let out = 1n; for (base %= P; by; by >>= 1n, base = base * base % P) if (by & 1n) out = out * base % P; return out; };
   const number = bytes => BigInt('0x' + hex(bytes)), fill = n => Uint8Array.from(n.toString(16).padStart(64, '0').match(/../g), x => parseInt(x, 16));
+  // The Machine ID alone, when a whole message with a name and a church was pasted.
+  const onlyId = text => A.parts.within(text, 7, 8).replace(/[^0-9a-z]/gi, '').toUpperCase();
   async function readMachineId(text) {
-    const typed = String(text || '').replace(/[^0-9a-z]/gi, '').length;
-    if (typed !== 56) throw Error(`A Machine ID has 56 letters and numbers; this one has ${typed}. Ask for a fresh copy.`);
+    text = onlyId(text);
+    const typed = text.replace(/[^0-9a-z]/gi, '').length;
+    if (typed !== 56) throw Error(`A Machine ID has 56 letters and numbers; this one has ${typed}. Copy all of it and paste it again.`);
     const b = read32(text), key = b.subarray(0, 33), x = number(key.subarray(1));
     if (!same((await sha(join(ID, key))).subarray(0, 2), b.subarray(33)) || ![2, 3].includes(key[0]) || x >= P) throw Error('This Machine ID has a wrong letter. Ask for a fresh copy.');
     const square = (power(x, 3n) - 3n * x + B + 3n * P) % P;
@@ -91,6 +94,6 @@ const HymnalKeys = (() => {
     try { return { salt, key, secret: JSON.parse(new TextDecoder().decode(await subtle.decrypt({ name: 'AES-GCM', iv: unbase64(box.nonce), additionalData: bound }, key, unbase64(box.data)))) }; }
     catch { throw Error('The password does not open the key vault.'); }
   }
-  return Object.freeze({ ASSET, create, lock, file, issue, rotate, readMachineId, newVault, seal, unseal });
+  return Object.freeze({ ASSET, create, lock, file, issue, rotate, readMachineId, onlyId, newVault, seal, unseal });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = HymnalKeys;

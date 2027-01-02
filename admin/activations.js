@@ -1,6 +1,6 @@
 // The Activation Manager: one password for one installation of the app. The list is private: it is in the key vault.
 const Activations = (() => {
-  const { h, say, ask, sure, copy, when, many, field, pages, record } = Panel;
+  const { h, say, ask, sure, copy, whole, paste, when, many, field, pages, record } = Panel;
   const TODAY = () => new Date().toISOString().slice(0, 10), NAMES = { active: 'Active', ended: 'Ended', revoked: 'Revoked' };
   const stateOf = x => x.revoked ? 'revoked' : x.expires && x.expires < TODAY() ? 'ended' : 'active';
   const note = (x, what) => { x.history.unshift({ at: new Date().toISOString(), what }); };
@@ -12,18 +12,18 @@ const Activations = (() => {
     x.serials = [...(x.serials || []), made.serial]; note(x, `${what} (${days(x)})`);
     await Hymnal.save(); return x;
   }
-  const passwordWindow = (x, title) => ask({ title, wide: true, ok: '', cancel: 'Close', body: [h('p', `For ${x.owner || x.church || 'this installation'}, Machine ID name ${x.name}, ${days(x)}.`), h('textarea.password', { readOnly: true, rows: 6, value: x.password, 'aria-label': 'Activation password', onfocus: e => e.target.select() }),
+  const passwordWindow = (x, title) => ask({ title, wide: true, ok: '', cancel: 'Close', body: [h('p', `For ${x.owner || x.church || 'this installation'}, Machine ID name ${x.name}, ${days(x)}.`), whole({ className: 'password', rows: 6, value: x.password, 'aria-label': 'Activation password' }),
     h('div.tools', h('button.btn.main', { type: 'button', onclick: () => copy(x.password, 'Password') }, 'Copy Password'), h('button.btn', { type: 'button', onclick: () => copy(message(x), 'Message') }, 'Copy with instructions')),
-    h('p.hint', 'Send it by message, so that it can be pasted. It works only in the browser that made this Machine ID, and is pasted one time.')] });
+    h('p.hint', 'Send it by message, so that it can be pasted. Both buttons give a text that the app accepts. It works only in the browser that made this Machine ID, and is pasted one time.')] });
   const message = x => `Foundation of Truth — Cebuano hymnal\n\n1. Open Foundation of Truth in the same browser that gave the Machine ID.\n2. Open Hymnal, then Cebuano.\n3. Paste this password and press Activate. You do this only once.\n\n${x.password}\n`;
 
   async function add(list) {
     const id = h('textarea', { rows: 3, required: true, placeholder: 'Paste the Machine ID', autocomplete: 'off', spellcheck: false }), owner = h('input', { maxLength: 120, required: true }), church = h('input', { maxLength: 160 }), device = h('input', { maxLength: 160, placeholder: 'For example: laptop of the church, Chrome' });
     const expires = h('input', { type: 'date', min: TODAY() }), seen = h('p.hint', { role: 'status' });
     id.oninput = async () => { try { const key = await HymnalKeys.readMachineId(id.value), name = await FOTActivation.machineName?.(key); seen.textContent = name ? `Machine ID name: ${name}. The same name stands on the screen of the user.` : 'The Machine ID is complete.'; } catch (error) { seen.textContent = id.value.trim() ? error.message : ''; } };
-    const x = await ask({ title: 'New activation', wide: true, ok: 'Generate Password', body: [field('Machine ID', id), seen, h('div.two', field('Owner name', owner), field('Church name', church)), field('Device', device), field('End date', expires, 'Leave it empty for a permanent activation.')], go: async () => {
+    const x = await ask({ title: 'New activation', wide: true, ok: 'Generate Password', body: [field('Machine ID', id), h('div.tools', paste(id)), seen, h('div.two', field('Owner name', owner), field('Church name', church)), field('Device', device), field('End date', expires, 'Leave it empty for a permanent activation.')], go: async () => {
       await HymnalKeys.readMachineId(id.value);
-      const clean = id.value.replace(/[^0-9a-z]/gi, '').toUpperCase(), same = list.find(y => y.id === clean);
+      const clean = HymnalKeys.onlyId(id.value), same = list.find(y => y.id === clean);
       if (same) throw Error(`This installation is already in the list (${same.owner || same.church}). Open it there and reissue its password.`);
       const made = { key: crypto.randomUUID(), id: clean, owner: owner.value.trim(), church: church.value.trim(), device: device.value.trim(), remark: '', added: new Date().toISOString(), history: [] };
       await give(made, expires.value, 'Password given'); list.unshift(made); await Hymnal.save(); await record('activation made', made.name); return made;
@@ -35,7 +35,7 @@ const Activations = (() => {
     const act = async go => { try { Panel.closeWindow(); await go(); } catch (error) { say(error.message, true); } again(); };
     const state = stateOf(x);
     await ask({ title: x.owner || x.church || 'Activation', wide: true, ok: 'Save', cancel: 'Close', body: [h('p', h(`span.state.is-${state}`, NAMES[state]), ` ${days(x)}. Given ${x.given}.`), h('div.two', field('Owner name', owner), field('Church name', church)), field('Device', device), field('Notes', remark),
-      field('Machine ID', h('textarea', { readOnly: true, rows: 2, value: x.id.match(/.{1,7}/g).join('-') }), `Name: ${x.name}`),
+      field('Machine ID', whole({ rows: 2, value: x.id.match(/.{1,7}/g).join('-') }), `Name: ${x.name}`),
       h('div.tools', state !== 'revoked' ? h('button.btn', { type: 'button', onclick: () => act(() => passwordWindow(x, 'Activation password')) }, 'Show Password') : null,
         h('button.btn', { type: 'button', onclick: () => act(() => reissue(x)) }, state === 'revoked' ? 'Authorize again' : 'Reissue'), state !== 'revoked' ? h('button.btn', { type: 'button', onclick: () => act(() => revoke(x)) }, 'Revoke') : h('button.btn', { type: 'button', onclick: () => act(() => remove(x)) }, 'Remove from the list')),
       h('h3', 'History'), h('ul.plain', ...x.history.map(y => h('li', `${when(y.at)}: ${y.what}`)))], go: async () => { Object.assign(x, { owner: owner.value.trim(), church: church.value.trim(), device: device.value.trim(), remark: remark.value.trim() }); await Hymnal.save(); return true; } });

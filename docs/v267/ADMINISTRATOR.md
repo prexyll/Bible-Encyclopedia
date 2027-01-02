@@ -20,8 +20,15 @@ The browser opens by itself. In the app, **About → Administrator** also has a 
 **The first time**
 1. Choose your administrator password (10 letters or more). Write it down: nobody can bring it back. Do not use the old hymnal password.
 2. In **Settings**, choose your SQLite master. An older master is copied, brought up to version 60 and compared with the app; the
-   file you chose is not changed.
+   file you chose is not changed. You do this only once: see “The database” below.
 3. In **Cebuano hymnal**, choose `fot-cebuano-encrypted.json` and type its master password, once. See [ACTIVATION.md](ACTIVATION.md).
+
+## The database
+- The panel remembers the database and opens it by itself at every start, with your saved lessons, earlier versions and unpublished changes.
+- **Settings** shows its place, whether it is connected, and your last saved change.
+- It asks again only when the file is missing or cannot be opened. Connect the drive, then press **Try again**.
+- **Change Database…** is only for working with another file. The panel first says how many saved changes you would leave behind, and
+  makes a backup. It never writes over either file. Do not choose your first, original file again: your corrections are not in it.
 
 ## Correct a lesson
 1. **Lessons** → find it → open it.

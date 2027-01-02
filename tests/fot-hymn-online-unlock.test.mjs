@@ -63,3 +63,16 @@ test('the app never loads the administrator keys, and asks for no file and no sh
   assert.doesNotMatch(before,/hymnal-keys|fot-hymn-crypto/);
   assert.doesNotMatch(read('js/fot-hymn-vault.js')+read('js/fot-hymnal-app.js')+read('js/fot-control-center.js'),/Choose encrypted|type: ?'password'|FOTHymnCrypto/);
 });
+test('a password and a Machine ID are found in a whole message, and the checks stay as strict as before',async()=>{
+  const keys=await K.create(),pack=await K.lock(keys,hymns),[a,b]=[await machine(),await machine()],{password:p}=await K.issue(keys,a.id),{password:q}=await K.issue(keys,b.id);
+  const as={alone:p,'with spaces and a line end':`  ${p}\r\n`,'without dashes':p.replace(/-/g,''),'small letters':p.toLowerCase(),'instructions':`Foundation of Truth — Cebuano hymnal\n\n3. Paste this password and press Activate. You do this only once.\n\n${p}\n`,
+    'a word of eight letters before it':`Password - ${p} - thank you`,quoted:`“${p}”`,'broken lines':p.replace(/(.{72})/g,'$1\n'),'long dashes':p.replace(/-/g,' – '),'signs that cannot be seen':p.replace(/-/g,'-\u200b')+'\ufeff','the same one twice':`${p}\n${p}`};
+  for(const [how,text] of Object.entries(as)){assert.deepEqual((await A.open(text,a,pack)).hymns,hymns,how);await assert.rejects(A.open(text,b,pack),code('other'),how);}
+  await assert.rejects(A.open(`${p}\n${q}`,a,pack),/more than one code/);
+  for(const part of [p.slice(0,-1),p.slice(9),p.slice(0,90)])await assert.rejects(A.open('Paste this: '+part,a,pack),code('typing'));
+  await assert.rejects(A.open(a.id,a,pack),/A part of it is missing/);await assert.rejects(A.open('',a,pack),/Enter the activation password first/);
+  assert.deepEqual(await K.readMachineId(`Good morning.\nMachine ID: ${a.id}\nJuan Cruz, First Church`),a.raw);assert.equal(K.onlyId(`ID – ${a.id.toLowerCase()}.`),a.id.replace(/-/g,''));
+  await assert.rejects(K.readMachineId('Machine ID: '+a.id.slice(0,-1)));await assert.rejects(K.readMachineId(p));
+  // A very long text is answered at once.
+  for(const text of [' '.repeat(2e6)+'x','-'.repeat(2e6),'ABCDEFGH-'.repeat(2e5)]){const start=Date.now();await assert.rejects(A.parse(text));assert.ok(Date.now()-start<5000,`${Date.now()-start} ms`);}
+});

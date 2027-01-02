@@ -27,7 +27,8 @@ py -3 tests\admin-serve.py ..\fot-practice --bible
 On a Mac or Linux: `python3 tests/admin-serve.py ../fot-practice --bible`
 
 After a short time it shows three places: **Open in the browser**, **Practice master** and **Practice app**. Copy the first one into the
-browser. Keep the black window open; Ctrl+C stops it. Use a new folder name each time.
+browser. Keep the black window open; Ctrl+C stops it. Start it again with the
+same folder name to go on where you were.
 
 Then look at these things:
 
@@ -56,7 +57,8 @@ In **Hymnal → + Add Song**, paste a whole song with “Verse 1”, “Chorus�
 **Save and Add to Presentation Schedule** and **Present Now**. Close the app and open it again: the song must still be there.
 
 ## 5. Try it with your own master
-Double-click **FOT-Administrator.bat**. Choose your SQLite master in **Settings**. The panel copies it; your file is not changed.
+Double-click **FOT-Administrator.bat**. Choose your SQLite master in **Settings**, the first time only. The panel copies it; your file is not changed.
+Save a lesson, close the black window, and start the panel again: **Settings** must say **Connected**, and the lesson must still be there.
 **Publish** in this panel is real: it sends the changes to the review branch on GitHub, not to the live app. Do not turn on “Publish
 straight to the live app” before you have approved v267.
 

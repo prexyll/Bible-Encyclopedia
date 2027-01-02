@@ -9,7 +9,7 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-hymnal .fot-hymn-tabs [aria-selected=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:700}
 .fot-hymn-lock{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fot-hymn-lock p{flex-basis:100%;margin:0}
-.fot-hymn-status{color:var(--gold);min-height:1.2em;margin:6px 0}
+.fot-hymn-status{color:var(--gold);min-height:1.2em;margin:6px 0}.fot-hymn-status.is-wrong{color:var(--red);font-weight:700}
 .fot-hymn-tools{display:flex;flex-wrap:wrap;gap:8px}
 .fot-hymn-tools input{flex:1 1 220px}
 .fot-hymn-count{opacity:.8;margin:8px 0}

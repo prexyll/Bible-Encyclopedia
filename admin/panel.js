@@ -20,7 +20,10 @@ const Panel = (() => {
   }
   let told = 0;
   function say(text, long = false) {
-    const box = $('#toast'); box.textContent = text; box.classList.add('on');
+    // Above an open window: what stands behind one is dimmed, and a reader would not hear it.
+    const box = $('#toast'), window_ = $$('dialog[open]').at(-1) || document.body;
+    if (box.parentNode !== window_) window_.append(box);
+    box.textContent = text; box.classList.add('on');
     clearTimeout(told); told = setTimeout(() => box.classList.remove('on'), long ? 9000 : 4500);
   }
   const when = at => at ? new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
@@ -64,7 +67,7 @@ const Panel = (() => {
     return new Promise(done => {
       const wrong = h('p.wrong', { role: 'alert', hidden: true }), yes = ok && h(`button.btn.${danger ? 'danger' : 'main'}`, { type: 'submit' }, ok);
       const box = h(`dialog.window${wide ? '.wide' : ''}`, { 'aria-label': title });
-      const before = Panel.closeWindow, finish = value => { Panel.closeWindow = before; box.close(); box.remove(); done(value); };
+      const before = Panel.closeWindow, finish = value => { Panel.closeWindow = before; if (box.contains($('#toast'))) document.body.append($('#toast')); box.close(); box.remove(); done(value); };
       const form = h('form', { method: 'dialog', onsubmit: async e => {
         e.preventDefault(); wrong.hidden = true; if (yes) yes.disabled = true;
         try { const value = await go(); if (value !== false) finish(value ?? true); } catch (error) { wrong.textContent = error.message; wrong.hidden = false; }
@@ -77,10 +80,29 @@ const Panel = (() => {
     });
   }
   const sure = (title, text, ok, danger = true) => ask({ title, body: [].concat(text).map(x => h('p', x)), ok, danger });
+  // The clipboard: the browser's own way, then the older one, then by hand. Always the plain text, whole.
   async function copy(text, name) {
-    try { await navigator.clipboard.writeText(text); say(`${name} copied.`); }
-    catch { await ask({ title: `Copy the ${name.toLowerCase()}`, body: [h('textarea', { rows: 4, readOnly: true, value: text, onfocus: e => e.target.select() })], ok: '', cancel: 'Close' }); }
+    let done = false;
+    try { await navigator.clipboard.writeText(text); done = true; }
+    catch {
+      const back = document.activeElement, box = h('textarea', { readOnly: true, value: text, style: 'position:fixed;top:0;left:0;opacity:0' });
+      ($$('dialog[open]').at(-1) || document.body).append(box); box.focus(); box.select();
+      try { done = document.execCommand('copy'); } catch { /* by hand, below */ }
+      box.remove(); back?.focus?.();
+    }
+    if (done) return say(`${name} copied. You can paste it now.`);
+    $('#toast').classList.remove('on');
+    await ask({ title: `Copy the ${name.toLowerCase()} by hand`, body: [h('p', 'This browser does not let the button copy. The text below is chosen already: press Ctrl+C (Mac: ⌘C). With a finger: hold it, then press Copy.'), whole({ rows: 8, value: text, 'aria-label': name })], ok: '', cancel: 'Close' });
   }
+  // A text to copy: one click, a right-click or the Tab key chooses all of it, so that no letter is left behind.
+  // The press of a right-click takes the choice away again, and the menu then has no Copy: so it is made once more there.
+  const all = e => { if (e.target.selectionStart === e.target.selectionEnd) e.target.select(); };
+  const whole = props => h('textarea', { readOnly: true, spellcheck: false, ...props, onfocus: e => e.target.select(), onclick: all, oncontextmenu: all });
+  // A button that pastes into a box. Where the browser does not allow it, it says how to paste by hand.
+  const paste = input => h('button.btn', { type: 'button', onclick: async () => {
+    try { const text = await navigator.clipboard.readText(); if (!text.trim()) return say('Nothing is copied yet.'); input.value = text.trim(); input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); }
+    catch { input.focus(); input.select(); say('Press Ctrl+V to paste (Mac: ⌘V). With a finger: hold the box, then press Paste.', true); }
+  } }, 'Paste');
   const field = (label, input, hint) => h('label.field', h('span', label), input, hint && h('small', hint));
 
   // ---------- the pages ----------
@@ -98,5 +120,5 @@ const Panel = (() => {
     catch (error) { if (token) box.replaceChildren(h('div.page', h('h1', 'This page could not open'), h('p', error.message), h('p', h('button.btn', { onclick: open }, 'Try again')))); }
     document.title = `${$('h1', box)?.textContent || 'Administrator'} · Foundation of Truth`;
   };
-  return { $, $$, esc, h, say, when, clock, many, api, record, session, setToken, job, ask, sure, copy, field, pages, open, get signedIn() { return Boolean(token); } };
+  return { $, $$, esc, h, say, when, clock, many, api, record, session, setToken, job, ask, sure, copy, whole, paste, field, pages, open, get signedIn() { return Boolean(token); } };
 })();

@@ -6,7 +6,8 @@ export const SPEED = ['performance', 'teaching-performance'];
 // Run one at a time: the speed measurements, and the update tests, which are so long that running beside others took
 // them past the runner's time limit (Windows, 2026-12-27), and timeline-books, because under a heavy load Chromium
 // itself can stop drawing a page: it waits for ever to finish a new picture of the Timeline (docs/v263/README.md).
-export const ALONE = [...SPEED, 'update-browser', 'update-history-browser', 'timeline-books-browser'];
+// admin-clipboard uses the one clipboard of the computer, and its windows must stay in front.
+export const ALONE = [...SPEED, 'update-browser', 'update-history-browser', 'timeline-books-browser', 'admin-clipboard-browser'];
 
 // A change here can affect any page, so it runs the Full Regression.
 export const EVERYTHING = [
@@ -28,7 +29,7 @@ export const AREAS = {
   admin: {
     about: 'Administrator panel: lesson editor, hymnal, activations and publishing',
     files: [/^admin\//, /^tools\/fot_(admin|lesson_editor|lessons_v60)/, /^tests\/admin[-_]/],
-    tests: ['admin-lessons-browser', 'admin-kinds-browser', 'admin-hymnal-browser', 'admin-security-browser'],
+    tests: ['admin-lessons-browser', 'admin-kinds-browser', 'admin-hymnal-browser', 'admin-clipboard-browser', 'admin-security-browser'],
   },
   security: {
     about: 'Hostile words in every text box, file and saved setting; the Content Security Policy',
@@ -48,7 +49,7 @@ export const AREAS = {
   hymnal: {
     about: 'Hymnal',
     files: [/^js\/fot-(hymn|hymnal|private-hymn|activation|my-songs)/, /^css\/fot-hymnal\.css$/, /^data\/fot-(english-hymns|cebuano-locked)\.js$/, /^admin\/hymnal-keys\.js$/],
-    tests: ['fot-my-songs-browser', 'fot-hymnal-browser', 'fot-hymnal-hosted-browser', 'fot-hymn-sheet-browser', 'fot-hymn-verify-browser', 'fot-session-import-browser',
+    tests: ['admin-clipboard-browser', 'fot-my-songs-browser', 'fot-hymnal-browser', 'fot-hymnal-hosted-browser', 'fot-hymn-sheet-browser', 'fot-hymn-verify-browser', 'fot-session-import-browser',
       'fot-control-editor-browser', 'fot-presentation-browser'],
   },
   presentation: {

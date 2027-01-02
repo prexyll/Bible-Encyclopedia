@@ -36,7 +36,8 @@
       'Do not use the password of the old hymnal file.'], [field('New password', one, 'At least 10 letters. Four or five unrelated words are good.'), field('The same password again', two)], 'Start', async () => {
       if (one.value !== two.value) throw Error('The two passwords are not the same.');
       const { token } = await api('setup', { setup: key, password: one.value }); await inside(token, one.value);
-      say('Welcome. Choose your SQLite master in Settings first.', true); location.hash = '#/settings';
+      if ((await api('status')).master.state !== 'none') return say('The new password is in use.'); // the database stays connected
+      say('Welcome. Choose your SQLite master in Settings. The panel remembers it.', true); location.hash = '#/settings';
     });
   }
   Panel.signIn = () => { Panel.password = ''; Panel.lockVault?.(); signIn(); };

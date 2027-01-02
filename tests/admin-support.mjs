@@ -5,15 +5,17 @@ import os from 'node:os';
 import path from 'node:path';
 import {chromium,root,launchOptions} from './browser-support.mjs';
 export const PASSWORD='green river lamp seven';
-export async function startPanel(){
-  const folder=fs.mkdtempSync(path.join(fs.existsSync('/dev/shm')?'/dev/shm':os.tmpdir(),'fot-admin-'));
+// before: a panel that was stopped with quit(); the same folder is opened again, as on the next day.
+export async function startPanel(before){
+  const folder=before?.folder||fs.mkdtempSync(path.join(fs.existsSync('/dev/shm')?'/dev/shm':os.tmpdir(),'fot-admin-'));
   const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
   // A short folder name, as a person types it (v267: only a whole path worked).
   const child=spawn(python,[path.join(root,'tests/admin-serve.py'),'x','--bible'],{stdio:['pipe','pipe','inherit'],cwd:folder});
   const info=JSON.parse(await new Promise((ok,no)=>{let s='';child.stdout.on('data',d=>{s+=d;if(s.includes('\n'))ok(s.split('\n')[0]);});child.on('exit',c=>no(Error('The panel stopped: '+c)));}));
-  const stop=()=>{try{child.stdin.end();}catch{}child.kill();fs.rmSync(folder,{recursive:true,force:true});};
+  const quit=()=>new Promise(ok=>{if(child.exitCode!==null||child.signalCode)return ok();child.once('exit',ok);child.kill('SIGKILL');});
+  const stop=()=>{try{child.stdin.end();}catch{}child.kill();fs.rmSync(folder,{recursive:true,force:true,maxRetries:5});};
   process.on('exit',stop);
-  return {...info,origin:`http://127.0.0.1:${info.port}`,folder,stop};
+  return {...info,origin:`http://127.0.0.1:${info.port}`,folder,stop,quit};
 }
 // A browser window that is signed in. The first one makes the password and chooses the master.
 export async function signIn(browser,info,{first=false,viewport={width:1440,height:900},...more}={}){

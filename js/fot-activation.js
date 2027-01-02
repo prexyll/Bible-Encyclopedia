@@ -29,6 +29,15 @@ const FOTActivation = (() => {
   }
   // Spaces, dashes, line ends and small letters do not matter; O is read as 0, and I and L as 1.
   const tidy = text => String(text ?? '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  // The one code of so many groups inside a whole message, as people copy it from e-mail or chat: between other words, on
+  // several lines, with other dashes or signs that cannot be seen. Nothing found: the text as it is. It proves nothing;
+  // the checks that come after it are the same for every text.
+  function within(text, size, count) {
+    const clean = String(text ?? '').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').replace(/ ?[\u2010-\u2015\u2212-] ?/g, '-');
+    const found = clean.match(new RegExp(`(?<![0-9A-Z])(?:[0-9A-Z]{${size}}(?:-[0-9A-Z]{${size}}){${count - 1}}|[0-9A-Z]{${size * count}})(?![0-9A-Z]|-[0-9A-Z]{${size}}(?![0-9A-Z]))`, 'gi')) || [];
+    if (new Set(found.map(tidy)).size > 1) throw fail('typing', 'There is more than one code in this text. Paste only the newest one.');
+    return found[0] || clean;
+  }
   function read32(text) {
     const out = [];
     let held = 0, bits = 0;
@@ -55,10 +64,12 @@ const FOTActivation = (() => {
   const day = (date = new Date()) => Math.floor((date - Date.UTC(2020, 0, 1)) / 864e5);
   const dateOf = n => n ? new Date(Date.UTC(2020, 0, 1) + n * 864e5).toISOString().slice(0, 10) : '';
   const two = (b, i) => b[i] << 8 | b[i + 1];
+  const only = text => within(text, 8, LENGTH / 8);
   async function parse(text) {
+    text = only(text);
     const typed = tidy(text).length;
     if (!typed) throw fail('typing', 'Enter the activation password first.');
-    if (typed !== LENGTH) throw fail('typing', `The password has ${LENGTH} letters and numbers; this one has ${typed}. Copy all of it and try again.`);
+    if (typed !== LENGTH) throw fail('typing', `The password has ${LENGTH} letters and numbers; this one has ${typed}. ${typed < LENGTH ? 'A part of it is missing. Copy all of it and paste it again.' : 'Paste only the password, one time.'}`);
     const b = read32(text), check = (await sha(join(CODE, b.subarray(0, 128)))).subarray(0, 2);
     if (!same(check, b.subarray(128))) throw fail('typing', 'A letter of the password is wrong. Copy and paste it again.');
     if (b[0] !== 1) throw fail('typing', 'This password is for a newer version of the app. Let the app update, then try again.');
@@ -189,7 +200,7 @@ const FOTActivation = (() => {
   const activation = () => kept('activation').then(x => x || null);
   async function activate(text, pack) {
     const machine = await installation(), result = await open(text, machine, pack);
-    await keep('activation', { code: tidy(result.renewed || text), since: new Date().toISOString(), day: day(), serial: result.serial, expires: result.expires });
+    await keep('activation', { code: tidy(result.renewed || only(text)), since: new Date().toISOString(), day: day(), serial: result.serial, expires: result.expires });
     // Ask the browser not to clear it when space runs low. It may say no; nothing else changes then.
     try { await navigator.storage?.persist?.(); } catch { /* not offered */ }
     return result;
@@ -207,7 +218,7 @@ const FOTActivation = (() => {
   return Object.freeze({
     LENGTH, installation, activation, activate, reopen, forget, parse, open, machineId, machineName, groups,
     // For admin/hymnal-keys.js, so that both sides use the same rules.
-    parts: Object.freeze({ write32, read32, join, same, hex, base64, sha, utf8, wrapping, machineTag, renewalName, lockedWith, inflate, day, dateOf, ID, CODE, P256, SIGN }),
+    parts: Object.freeze({ write32, read32, within, join, same, hex, base64, sha, utf8, wrapping, machineTag, renewalName, lockedWith, inflate, day, dateOf, ID, CODE, P256, SIGN }),
   });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTActivation;

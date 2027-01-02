@@ -13,6 +13,10 @@ in the private folder. **Never publish the old file:** its master password can o
 2. In the panel: **Activations → + New activation**. Paste the ID, type the owner, church and device, press **Generate Password**.
 3. Press **Copy with instructions** and send it. The user pastes it once and presses **Activate**.
 
+**Copy and paste.** Use the buttons, Ctrl+C and Ctrl+V (Mac: ⌘), or right-click. On a phone, hold the box. The whole message may be
+pasted: the app and the panel find the password or the Machine ID in it. If a browser does not let a button copy, a box opens with the
+text already chosen. A red line says what is wrong: a part is missing, a letter is wrong, or the password is for another installation.
+
 It is permanent unless you choose an end date. The app never asks again: not after a restart, not after an update, not offline.
 The password has 208 letters and numbers because it holds the key for that one installation and your signature. It is pasted, not typed.
 

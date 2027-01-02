@@ -60,33 +60,42 @@ function viewFOTHymnal(target) {
   };
 
   // ---------- activation, once for each installation ----------
+  const COPIED = 'Machine ID copied. Paste it in your message to the administrator.';
   async function gatePanel() {
     const box = el('section', 'viewbox fot-hymn-activate'), code = el('textarea'), id = el('output', 'fot-hymn-id'), copy = button('Copy Machine ID', copyId, 'btn'), name = el('p', 'hint');
-    const go = button('Activate the Cebuano Hymnal', activate, 'btn main'), message = el('p', 'fot-hymn-status'); message.setAttribute('role', 'alert');
+    const go = button('Activate the Cebuano Hymnal', activate, 'btn main'), message = el('p', 'fot-hymn-status'), copied = el('p', 'fot-hymn-status'); message.setAttribute('role', 'alert'); copied.setAttribute('role', 'status');
+    let ready = true;
+    const tell = (text, wrong = true) => { message.textContent = text; message.classList.toggle('is-wrong', wrong); };
     code.rows = 4; code.autocomplete = 'off'; code.spellcheck = false; code.setAttribute('autocapitalize', 'characters'); code.setAttribute('aria-label', 'Activation password'); code.placeholder = 'Paste the activation password here';
     id.textContent = 'Preparing…'; id.setAttribute('aria-label', 'Machine ID'); copy.disabled = true;
     const list = el('ol'), step = (text, ...more) => { const li = el('li', '', text); li.append(...more); list.append(li); };
-    const row = el('div', 'fot-hymn-actions'); row.append(copy);
-    step('This is the Machine ID of this installation:', id, row, name);
+    const row = el('div', 'fot-hymn-actions'), row2 = el('div', 'fot-hymn-actions'); row.append(copy); row2.append(button('Paste', paste), go);
+    code.oninput = () => { if (message.classList.contains('is-wrong')) tell('', false); };
+    // Ctrl+C and right-click give the plain letters too, without the look of this box.
+    id.addEventListener('copy', e => { if (copy.disabled) return; e.preventDefault(); e.clipboardData.setData('text/plain', id.textContent); copied.textContent = COPIED; });
+    step('This is the Machine ID of this installation:', id, row, copied, name);
     step('Send it to the administrator of Foundation of Truth, with your name and your church.');
-    step('The administrator sends you a password for this installation only. Paste it here:', code, go, message);
+    step('The administrator sends you a password for this installation only. Paste it here:', code, row2, message);
     box.append(el('h2', '', 'Activate the Cebuano Hymnal'), el('p', '', 'The Cebuano hymnal is already in the app, locked. You enter the password once. After that it stays open on this device, also without internet, after a restart and after updates.'), list);
     gate.append(box);
-    if (vault.problem) message.textContent = vault.problem.message;
+    if (vault.problem) tell(vault.problem.message);
     try {
       const machine = await FOTActivation.installation();
       id.textContent = machine.id; name.textContent = `Short name of this installation: ${machine.name}`; copy.disabled = false;
-    } catch (error) { id.textContent = '—'; message.textContent = error.message; go.disabled = code.disabled = true; }
-    if (!await vault.included().catch(() => true)) { box.children[1].textContent = 'The Cebuano hymnal is not in this version of the app yet. You can send your Machine ID already.'; go.disabled = code.disabled = true; }
+    } catch (error) { id.textContent = '—'; tell(error.message); go.disabled = true; }
+    if (!await vault.included().catch(() => true)) { box.children[1].textContent = 'The Cebuano hymnal is not in this version of the app yet. You can send your Machine ID already, and enter the password after the next update.'; go.disabled = true; ready = false; }
     async function copyId() {
-      const text = id.textContent;
-      try { await navigator.clipboard.writeText(text); }
-      catch { const range = document.createRange(); range.selectNodeContents(id); const chosen = getSelection(); chosen.removeAllRanges(); chosen.addRange(range); if (!document.execCommand('copy')) return void (message.textContent = 'Press and hold the Machine ID to copy it.'); }
-      message.textContent = 'Machine ID copied. Paste it in your message to the administrator.';
+      try { await navigator.clipboard.writeText(id.textContent); }
+      catch { const range = document.createRange(); range.selectNodeContents(id); const chosen = getSelection(); chosen.removeAllRanges(); chosen.addRange(range); if (!document.execCommand('copy')) return void (copied.textContent = 'This browser does not let the button copy. The Machine ID is chosen: press Ctrl+C (Mac: ⌘C). With a finger: hold it, then press Copy.'); }
+      copied.textContent = COPIED;
+    }
+    async function paste() {
+      try { const text = await navigator.clipboard.readText(); if (!text.trim()) return tell('Nothing is copied yet. Copy the password first.'); code.value = text.trim(); tell(ready ? 'Pasted. Now press Activate the Cebuano Hymnal.' : 'Pasted. It can be used when the hymnal is in the app, after the next update.', false); }
+      catch { code.focus(); code.select(); tell('Press Ctrl+V to paste (Mac: ⌘V). With a finger: hold the box, then press Paste.', false); }
     }
     async function activate() {
-      go.disabled = true; message.textContent = 'Checking the password…';
-      try { await vault.activate(code.value); } catch (error) { message.textContent = error.message; code.focus(); }
+      go.disabled = true; tell('Checking the password…', false);
+      try { await vault.activate(code.value); } catch (error) { tell(error.message); code.focus(); }
       go.disabled = false;
     }
   }

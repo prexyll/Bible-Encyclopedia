@@ -39,9 +39,26 @@
 
   pages.settings = async box => {
     const now = await api('status'), { log, whole } = await api('log'), out = h('div.job', { hidden: true, role: 'status' });
-    const path = h('input', { type: 'text', value: now.master.path, placeholder: 'C:\\…\\fot-master.sqlite', spellcheck: false });
-    const use = async () => { try { await api('master', { path: path.value }); say('This master is in use.'); Panel.open(); } catch (error) { say(error.message, true); } };
-    const update = h('button.btn.main', { onclick: async () => { update.disabled = true; try { await job('update', {}, out); say('The master is up to date.'); Panel.open(); } catch (error) { say(error.message, true); update.disabled = false; } } }, 'Bring it up to date');
+    const db = now.master, place = value => h('input', { type: 'text', value, placeholder: 'C:\\…\\fot-master.sqlite', spellcheck: false });
+    const pick = input => h('button.btn', { type: 'button', onclick: async () => { try { const { path: p } = await api('pick'); if (p) { input.value = p; input.focus(); } } catch (error) { say(error.message, true); } } }, 'Choose a file…');
+    // Asked at the first set-up, and again only when the database is missing or cannot be opened.
+    const path = place(db.path), use = async () => { try { await api('master', { path: path.value }); say('This database is connected. The panel opens it by itself from now on.'); Panel.open(); } catch (error) { say(error.message, true); } };
+    const other = async () => {
+      const next = place('');
+      const to = await ask({ title: 'Change Database', ok: 'Change', body: [h('p', 'Only for working with another database. Your saved lessons are in the one that is connected now:'), h('p', h('code', db.path)), h('p', 'That file stays as it is, and a backup of it is made first.'), field('Place of the other database', next), pick(next)], go: async () => {
+        if (!next.value.trim()) throw Error('Choose the other database first.');
+        const { lost } = await api('master', { compare: next.value });
+        if (!lost) await api('master', { path: next.value, change: true });
+        return { path: next.value, lost };
+      } });
+      if (!to) return;
+      if (to.lost) {
+        if (!await sure('Leave your saved changes behind?', `${many(to.lost, 'saved change')} of the connected database ${to.lost === 1 ? 'is' : 'are'} not in the file you chose. You will not see ${to.lost === 1 ? 'it' : 'them'} there.`, 'Change all the same')) return;
+        await api('master', { path: to.path, change: true });
+      }
+      say('The other database is connected.'); Panel.open();
+    };
+    const update = h('button.btn.main', { onclick: async () => { update.disabled = true; try { await job('update', {}, out); say('The database is up to date and connected.'); Panel.open(); } catch (error) { say(error.message, true); update.disabled = false; } } }, 'Bring it up to date');
     const branch = h('input', { type: 'text', value: now.branch === 'main' ? '' : now.branch, placeholder: 'content-review', spellcheck: false });
     const live = async on => {
       if (!on) { await api('settings', { live: false }); return Panel.open(); }
@@ -59,8 +76,13 @@
       if (ok) say('The password is changed.');
     };
     box.replaceChildren(h('div.page', h('h1', 'Settings'),
-      h('section.viewbox', h('h2', 'SQLite master'), h('p', now.master.text), field('Place of the file on this computer', path), h('div.tools', h('button.btn', { onclick: async () => { try { const { path: p } = await api('pick'); if (p) { path.value = p; use(); } } catch (error) { say(error.message, true); } } }, 'Choose a file…'), h(`button.btn${now.master.ready ? '' : ''}`, { onclick: use }, 'Use this file'), now.master.path && !now.master.ready && now.master.version ? update : null),
-        now.master.path && !now.master.ready && now.master.version ? h('p.hint', 'A new file is made and compared with the app. The file you chose is not changed.') : null, out),
+      h('section.viewbox.database', h('h2', 'Database (SQLite master)'),
+        db.path ? h('p', h(`b.db-${db.ready ? 'on' : 'off'}`, { connected: 'Connected', old: 'Must be brought up to date', missing: 'Not found', unreadable: 'Cannot be opened' }[db.state])) : null, db.path ? h('p', h('code', db.path)) : null,
+        h(db.state === 'missing' || db.state === 'unreadable' ? 'p.wrong' : 'p', db.text, db.ready ? ` ${db.revisions ? `${many(db.revisions, 'saved change')}, the last on ${when(db.last)}.` : 'No change is saved yet.'}` : ''),
+        db.ready ? h('p.hint', 'The panel opens this database by itself each time it starts.') : null,
+        db.state === 'none' || db.state === 'missing' || db.state === 'unreadable' ? [field('Place of the file on this computer', path), h('div.tools', pick(path), h('button.btn.main', { onclick: use }, 'Use this file'), db.path ? h('button.btn', { onclick: async () => { await job('refresh', {}, out).catch(() => {}); Panel.open(); } }, 'Try again') : null)]
+          : h('div.tools', db.state === 'old' ? update : null, h('button.btn', { onclick: () => other().catch(e => say(e.message, true)) }, 'Change Database…')),
+        db.state === 'old' ? h('p.hint', 'A new file is made and compared with the app. The file you chose is not changed.') : null, out),
       h('section.viewbox', h('h2', 'Where Publish sends the changes'), h('p', now.live ? 'To the live app (main): everybody receives them.' : 'To a review branch. The live app does not change.'), field('Name of the review branch', branch), h('div.tools', h('button.btn', { onclick: async () => { try { await api('settings', { branch: branch.value }); say('Saved.'); Panel.open(); } catch (error) { say(error.message, true); } } }, 'Use this branch'), h('button.btn', { onclick: () => live(!now.live).catch(e => say(e.message, true)) }, now.live ? 'Publish to the review branch again' : 'Publish straight to the live app…')),
         now.problem ? h('p.wrong', now.problem) : null, h('p.hint', `Git: ${now.git ? 'found' : 'not found'}. Node.js: ${now.node ? 'found' : 'not found'}. The sign-in to GitHub is the one of Git on this computer; the panel keeps no GitHub password or token.`)),
       h('section.viewbox', h('h2', 'Administrator password'), h('p', 'It opens this panel and the key vault of the Cebuano hymnal.'), h('button.btn', { onclick: change }, 'Change the password…'), h('p.hint', 'Private folder: ', h('code', now.folder))),

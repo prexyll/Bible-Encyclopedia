@@ -181,25 +181,45 @@ class Content:
         if not path:
             raise Problem('Choose your SQLite master first: open Settings.')
         if not Path(path).is_file():
-            raise Problem(f'The master is not at its place any more: {path}')
+            raise Problem(f'The database is not at its place: {path}. Connect the drive where it is, or open Settings.')
         return Path(path)
 
     def db(self):
         return editor.connect(self.master())
 
     def master_state(self):
+        """The connected database. Its place is kept in the settings and opened by itself at every start; it is asked for
+        again only when it is missing or cannot be opened, and even then the place is not forgotten."""
         path = self.home.settings.get('master')
         if not path:
-            return {'path': '', 'ready': False, 'text': 'No SQLite master is chosen yet.'}
+            return {'path': '', 'ready': False, 'state': 'none', 'text': 'No database is connected yet. Choose your SQLite master once; the panel then opens it by itself.'}
+        try:
+            there = Path(path).is_file()
+        except OSError:
+            there = False
+        if not there:
+            return {'path': path, 'ready': False, 'state': 'missing', 'text': 'The database is not at its place. If it is on another drive, connect that drive and press Try again. Its place is remembered.'}
         try:
             with closing(editor.audit.connect_readonly(Path(path))) as db:
                 version = db.execute('PRAGMA user_version').fetchone()[0]
+                revisions, last = db.execute('SELECT count(*), max(saved_at) FROM lesson_revision').fetchone() if version >= 60 else (0, None)
         except (ValueError, sqlite3.Error, OSError) as error:
-            return {'path': path, 'ready': False, 'text': f'This file cannot be opened: {error}'}
+            return {'path': path, 'ready': False, 'state': 'unreadable', 'text': f'The database is there, but it cannot be opened: {error}'}
         ready = version >= 60
-        return {'path': path, 'version': version, 'ready': ready, 'text': f'Version {version}.' + ('' if ready else ' It must be brought up to date before you can save lessons.')}
+        return {'path': path, 'version': version, 'ready': ready, 'state': 'connected' if ready else 'old', 'revisions': revisions, 'last': last,
+                'text': f'Version {version}.' + ('' if ready else ' It must be brought up to date before you can save lessons.')}
 
-    def choose(self, path):
+    def not_in(self, path):
+        """How many saved changes of the connected database are not in another one."""
+        query = 'SELECT kind,item,language,saved_at,action FROM lesson_revision'
+        found = []
+        for file in (self.master(), path):
+            with closing(editor.audit.connect_readonly(Path(file))) as db:
+                has = db.execute("SELECT 1 FROM sqlite_master WHERE name='lesson_revision'").fetchone()
+                found.append(set(db.execute(query)) if has else set())
+        return len(found[0] - found[1])
+
+    def choose(self, path, sure=False):
         try:
             path = Path(str(path).strip().strip('"')).expanduser()
             there = path.is_file()
@@ -207,6 +227,7 @@ class Content:
             there = False
         if not there:
             raise Problem('There is no file at that place.')
+        path = path.resolve()
         try:
             with closing(editor.audit.connect_readonly(path)) as db:
                 if not db.execute("SELECT 1 FROM sqlite_master WHERE name='content_release' OR name='lesson_revision'").fetchone() or not db.execute("SELECT 1 FROM sqlite_master WHERE name='dataset_record'").fetchone():
@@ -215,8 +236,23 @@ class Content:
             if isinstance(error, Problem):
                 raise
             raise Problem('This file is not a SQLite master of Foundation of Truth.') from None
-        self.home.keep(master=str(path.resolve()))
-        self.home.log(f'Master chosen: {path.name}')
+        # The database in use is never left without being asked, and is copied first. Neither file is written over.
+        now_ = self.master_state()
+        if now_['ready'] and path != Path(now_['path']).resolve():
+            if not sure:
+                lost = self.not_in(path)
+                raise Problem('Another database is connected, and your saved lessons are in it. To leave it, use Change Database.'
+                              + (f' {lost} saved change{"s" if lost != 1 else ""} of the connected database {"are" if lost != 1 else "is"} not in the file you chose.' if lost else ''))
+            self.backup('before changing the database')
+        kept = self.home.folder / 'backups'
+        if kept in path.parents:  # a backup stays a backup: work goes on in a copy of it
+            folder = self.home.folder / 'masters' / datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+            folder.mkdir(parents=True)
+            with closing(editor.audit.connect_readonly(path)) as a, closing(sqlite3.connect(folder / 'fot-master.sqlite')) as b:
+                a.backup(b)
+            path = folder / 'fot-master.sqlite'
+        self.home.keep(master=str(path))
+        self.home.log(f'Database connected: {path.name}')
         self.refresh()
 
     def bring_up_to_date(self, tell):
@@ -234,14 +270,15 @@ class Content:
         for old in made[:-1]:  # the steps in between, made here a moment ago
             old.unlink()
         shutil.rmtree(folder / 'app', ignore_errors=True)
-        self.choose(final)
+        self.choose(final, sure=True)
         tell('The new master is in use. Your earlier file is unchanged; keep it as a backup.')
 
     # backups
 
     def backup(self, kind='by hand'):
         """A copy of the master, the drafts, the key vault and the locked hymnal, checked after writing."""
-        folder = self.home.folder / 'backups' / f'{datetime.now().strftime("%Y-%m-%d %H-%M-%S")} {kind}'
+        while (folder := self.home.folder / 'backups' / f'{datetime.now().strftime("%Y-%m-%d %H-%M-%S")} {kind}').exists():
+            time.sleep(.1)  # two in one second: each has its own folder
         folder.mkdir(parents=True)
         for source, name in ((self.home.settings.get('master') and self.master(), 'fot-master.sqlite'), (self.home.folder / 'admin.sqlite', 'admin.sqlite')):
             if source:
@@ -388,6 +425,8 @@ class Content:
                 self.apply()
             except Problem as error:
                 self.problem = str(error)
+            except sqlite3.Error as error:  # the panel opens all the same, and Settings asks for the database again
+                self.problem = f'The database cannot be opened: {error}. Open Settings.'
 
     def pending(self):
         if self.problem or not (self.site / 'index.html').is_file() or not self.home.settings.get('master'):
@@ -675,7 +714,13 @@ def api_settings(p, q):
 
 def api_master(p, q):
     with p.content.lock:
-        p.content.choose(q.get('path', ''))
+        if 'compare' in q:  # what would be left behind, asked before Change Database does anything
+            try:
+                path = Path(str(q['compare']).strip().strip('"')).expanduser()
+                return {'lost': p.content.not_in(path) if path.is_file() and p.content.master_state()['ready'] else 0}
+            except (ValueError, sqlite3.Error, OSError, RuntimeError):
+                return {'lost': 0}  # choose() says what is wrong with the file
+        p.content.choose(q.get('path', ''), sure=q.get('change') is True)
     return api_status(p, q)
 
 
@@ -950,6 +995,9 @@ def main():
     print('Open this address in the browser of this computer' + (' to choose your administrator password:' if panel.setup else ':'))
     print('  ' + panel.address() + '\n')
     print(f'Private folder: {home.folder}')
+    state = panel.content.master_state()
+    if state['path']:
+        print(f'Database: {state["path"]}\n  ' + ('Connected. ' if state['ready'] else '') + state['text'])
     if panel.content.problem:
         print('Note: ' + panel.content.problem)
     print('Close this window, or press Ctrl+C, to stop.', flush=True)
