@@ -75,7 +75,9 @@ try {
       const tall = [...main.children].reduce((n, k) => n + k.offsetHeight, 0) + (parseFloat(css.rowGap) || 0) * (main.children.length - 1);
       if (tall > room + 1 || (body && (body.scrollHeight - body.clientHeight > size * .2 || body.scrollWidth > body.clientWidth + 1)) || (table && table.offsetWidth > main.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) + 1))
         out.bad.push(`${where} clipped`);
-      if (body && body.textContent !== slide.body) out.bad.push(`${where} text changed`);
+      // Since v267 a bold, italic or underlined word is shown so; its marks (**, ~~, __) are never seen on a slide.
+      if (body && body.textContent !== (slide.marks ? slide.body.replace(/\*\*|~~|__/g, '') : slide.body)) out.bad.push(`${where} text changed`);
+      if (slide.marks && /\*\*|~~|__/.test(slide.body || '') && !body.querySelector('strong,em,u')) out.bad.push(`${where} lost its bold, italic or underlined words`);
     };
     for (const id of ids) {
       let deck;
