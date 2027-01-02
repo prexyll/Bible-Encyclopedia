@@ -15,7 +15,7 @@ const LessonView = (() => {
   function point({title, text, refs, rows = [], number, variant = 'lesson'}, quoteRenderer = passages) {
     const theology = variant === 'theology', tag = theology ? 'div' : 'section', heading = theology ? 'h3' : 'h2';
     const label = (number == null ? '' : number + '. ') + esc(title);
-    return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? `<p>${linkify(text)}</p>` : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
+    return `<${tag} class="lpt"><${heading}>${label}</${heading}>${text || theology ? richParas(text) : ''}${table(rows)}${quoteRenderer(refs.map(parseRef).filter(Boolean))}</${tag}>`;
   }
   // There is one Back, in the header. The page above is offered here only when Back would not open it.
   const cameFrom = href => typeof VISITED !== 'undefined' && VISITED.at(-2) === href;

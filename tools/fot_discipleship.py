@@ -65,7 +65,8 @@ def check_reference(db, text):
 def validate(db):
     rows = db.execute('SELECT step,title,payload FROM discipleship_step ORDER BY step').fetchall()
     require([r[0] for r in rows] == list(range(1, STEPS + 1)), 'The course must have steps 1 to 14')
-    require(tuple(r[1] for r in rows) == TITLES, 'Course subjects or their order changed')
+    # From v60 the administrator may change a title (tools/fot_lesson_editor.py).
+    require(db.execute('PRAGMA user_version').fetchone()[0] >= 60 or tuple(r[1] for r in rows) == TITLES, 'Course subjects or their order changed')
     require(db.execute('SELECT count(*) FROM discipleship_course').fetchone() == (1,), 'Missing course heading')
     payloads = lambda name: [json.loads(p) for p, in db.execute(
         "SELECT payload FROM dataset_record WHERE asset_path=? AND dataset_name=? ORDER BY ordinal", name)]

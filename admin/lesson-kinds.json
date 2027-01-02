@@ -1,0 +1,1374 @@
+{
+ "lesson": {
+  "label": "Bible lessons",
+  "one": "Bible lesson",
+  "id": 0,
+  "title": 1,
+  "group": 2,
+  "words": "lessons",
+  "add": true,
+  "delete": true,
+  "open": "study/lesson/{id}",
+  "slides": "lesson:{id}",
+  "print": "lesson:{id}",
+  "fields": [
+   {
+    "key": 1,
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": 2,
+    "label": "Group",
+    "type": "choice",
+    "choices": "lessonGroups",
+    "english": true,
+    "required": true
+   },
+   {
+    "key": 7,
+    "label": "Introduction",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": 8,
+    "label": "Teaching points",
+    "type": "items",
+    "item": {
+     "name": "Teaching point",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Explanation",
+       "type": "text"
+      },
+      {
+       "key": 2,
+       "label": "Bible verses",
+       "type": "refs"
+      },
+      {
+       "key": 3,
+       "label": "Table",
+       "type": "rows"
+      }
+     ],
+     "blank": [
+      "",
+      "",
+      [],
+      []
+     ]
+    },
+    "required": true
+   }
+  ]
+ },
+ "theology": {
+  "label": "Theology and doctrine",
+  "one": "theology study",
+  "id": "n",
+  "title": "t",
+  "group": "c",
+  "words": "theology",
+  "open": "study/theo/{id}",
+  "slides": "theology:{id}",
+  "print": "theology:{id}",
+  "fields": [
+   {
+    "key": "t",
+    "label": "Study title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "def",
+    "label": "Definition (introduction)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "main",
+    "label": "Main Scripture",
+    "type": "refs",
+    "required": true
+   },
+   {
+    "key": "p",
+    "label": "Teaching points",
+    "type": "items",
+    "item": {
+     "name": "Teaching point",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Level",
+       "type": "choice",
+       "choices": [
+        [
+         "F",
+         "Foundational"
+        ],
+        [
+         "I",
+         "Intermediate"
+        ],
+        [
+         "A",
+         "Advanced"
+        ]
+       ],
+       "english": true
+      },
+      {
+       "key": 1,
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 2,
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": 3,
+       "label": "Bible verses",
+       "type": "refs"
+      }
+     ],
+     "blank": [
+      "F",
+      "",
+      "",
+      []
+     ]
+    },
+    "required": true
+   },
+   {
+    "key": "ot",
+    "label": "Old Testament references",
+    "type": "refs"
+   },
+   {
+    "key": "nt",
+    "label": "New Testament references",
+    "type": "refs"
+   },
+   {
+    "key": "ex",
+    "label": "Bible examples and history",
+    "type": "text"
+   },
+   {
+    "key": "x",
+    "label": "Common misunderstandings",
+    "type": "items",
+    "item": {
+     "name": "Misunderstanding",
+     "fields": [
+      {
+       "key": 0,
+       "label": "The wrong idea",
+       "type": "rich",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "What the Bible says",
+       "type": "rich",
+       "required": true
+      },
+      {
+       "key": 2,
+       "label": "Bible verses",
+       "type": "refs"
+      }
+     ],
+     "blank": [
+      "",
+      "",
+      []
+     ]
+    }
+   },
+   {
+    "key": "app",
+    "label": "Practical application",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "end",
+    "label": "Conclusion",
+    "type": "text",
+    "required": true
+   }
+  ]
+ },
+ "topic": {
+  "label": "Topic lessons",
+  "one": "topic lesson",
+  "id": "slug",
+  "title": "t",
+  "group": "group",
+  "open": "study/lesson/{id}",
+  "slides": "topic:{id}",
+  "print": "topic:{id}",
+  "fields": [
+   {
+    "key": "t",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "group",
+    "label": "Group",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "main",
+    "label": "Main Scripture",
+    "type": "refline",
+    "required": true
+   },
+   {
+    "key": "summary",
+    "label": "Introduction",
+    "type": "rich",
+    "required": true
+   },
+   {
+    "key": "blocks",
+    "label": "Lesson",
+    "type": "blocks",
+    "kinds": [
+     "heading1",
+     "heading2",
+     "heading3",
+     "text",
+     "list",
+     "passage"
+    ],
+    "required": true
+   }
+  ]
+ },
+ "disciple": {
+  "label": "New Believers course",
+  "one": "course step",
+  "id": "step",
+  "title": "title",
+  "words": "discipleship",
+  "open": "study/lesson/discipleship/{id}",
+  "slides": "disciple:{id}",
+  "print": "step:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Step title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "objective",
+    "label": "Teaching objective",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "intro",
+    "label": "Introduction",
+    "type": "text",
+    "optional": true
+   },
+   {
+    "key": "rights",
+    "label": "The Four Rights of Biblical Baptism",
+    "type": "items",
+    "optional": true,
+    "fixed": true,
+    "item": {
+     "name": "Teaching",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "text",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refs"
+      },
+      {
+       "key": "rows",
+       "label": "Table",
+       "type": "rows",
+       "optional": true
+      }
+     ],
+     "blank": {}
+    }
+   },
+   {
+    "key": "teaching",
+    "label": "More about baptism",
+    "type": "items",
+    "optional": true,
+    "fixed": true,
+    "item": {
+     "name": "Teaching",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "text",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refs"
+      },
+      {
+       "key": "rows",
+       "label": "Table",
+       "type": "rows",
+       "optional": true
+      }
+     ],
+     "blank": {}
+    }
+   },
+   {
+    "key": "main",
+    "label": "Main Scripture",
+    "type": "refline",
+    "required": true
+   },
+   {
+    "key": "context",
+    "label": "In context",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "points",
+    "label": "Teaching points",
+    "type": "items",
+    "item": {
+     "name": "Teaching point",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": 2,
+       "label": "Bible verses",
+       "type": "refs"
+      }
+     ],
+     "blank": [
+      "",
+      "",
+      []
+     ]
+    }
+   },
+   {
+    "key": "duties",
+    "label": "Your responsibilities",
+    "type": "items",
+    "item": {
+     "name": "Responsibility",
+     "fields": [
+      {
+       "key": "kind",
+       "label": "What it is",
+       "type": "choice",
+       "choices": [
+        [
+         "command",
+         "Bible command"
+        ],
+        [
+         "promise",
+         "Bible promise"
+        ],
+        [
+         "pattern",
+         "Bible example"
+        ],
+        [
+         "teaching",
+         "Bible teaching"
+        ],
+        [
+         "practice",
+         "Church practice"
+        ],
+        [
+         "view",
+         "Interpretation"
+        ]
+       ],
+       "english": true
+      },
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "text",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline"
+      }
+     ],
+     "blank": {
+      "kind": "teaching",
+      "title": "",
+      "text": "",
+      "refs": ""
+     }
+    },
+    "required": true
+   },
+   {
+    "key": "apply",
+    "label": "Practical application",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "review",
+    "label": "Review questions",
+    "type": "lines",
+    "optional": true
+   },
+   {
+    "key": "related",
+    "label": "Related Scripture",
+    "type": "refline",
+    "required": true
+   },
+   {
+    "key": "next",
+    "label": "Conclusion: the next step",
+    "type": "text",
+    "required": true
+   }
+  ]
+ },
+ "jesus": {
+  "label": "Life of Jesus",
+  "one": "Life of Jesus lesson",
+  "id": "n",
+  "title": "t",
+  "group": "p",
+  "words": "jesus",
+  "open": "study/lesson/jesus-{id}",
+  "slides": "jesus:{id}",
+  "fields": [
+   {
+    "key": "t",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "blocks",
+    "label": "Lesson",
+    "type": "blocks",
+    "kinds": [
+     "heading1",
+     "heading2",
+     "heading3",
+     "text",
+     "list",
+     "table",
+     "passage",
+     "map"
+    ],
+    "required": true
+   }
+  ]
+ },
+ "study": {
+  "label": "Related studies",
+  "one": "related study",
+  "id": "id",
+  "title": "t",
+  "words": "related",
+  "open": "study/lesson/{id}",
+  "slides": "study:{id}",
+  "print": "study:{id}",
+  "fields": [
+   {
+    "key": "t",
+    "label": "Study title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "label",
+    "label": "Words on its button",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "back",
+    "label": "Name of the lesson it belongs to",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "blocks",
+    "label": "Lesson",
+    "type": "blocks",
+    "kinds": [
+     "heading2",
+     "heading3",
+     "text",
+     "list",
+     "table",
+     "passage",
+     "link"
+    ],
+    "required": true
+   }
+  ]
+ },
+ "note": {
+  "label": "Bible study notes",
+  "one": "study note",
+  "id": "id",
+  "title": "title",
+  "group": "topic",
+  "open": "study/lesson/bible-notes/{id}",
+  "slides": "note:{id}",
+  "print": "note:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "topic",
+    "label": "Topic",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "primary",
+    "label": "Main Scripture",
+    "type": "ref",
+    "required": true
+   },
+   {
+    "key": "explanation",
+    "label": "Explanation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "related",
+    "label": "Related Scripture",
+    "type": "refs"
+   }
+  ]
+ },
+ "calendar": {
+  "label": "Calendar lessons",
+  "one": "calendar lesson",
+  "id": "id",
+  "title": "title",
+  "words": "calendarLessons",
+  "open": "calendar-lessons/{id}",
+  "slides": "calendar:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "history",
+    "label": "Historical background",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "bible",
+    "label": "Biblical study and interpretation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "refs",
+    "label": "Bible verses",
+    "type": "refline",
+    "required": true
+   }
+  ]
+ },
+ "bcad": {
+  "label": "History of BC and AD",
+  "one": "BC and AD lesson",
+  "id": "id",
+  "title": "title",
+  "words": "bcAd",
+  "open": "bc-ad/{id}",
+  "slides": "bcad:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "summary",
+    "label": "Introduction",
+    "type": "rich",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "Sections",
+    "type": "items",
+    "item": {
+     "name": "Section",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Text",
+       "type": "text",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      ""
+     ]
+    },
+    "least": 3,
+    "required": true
+   },
+   {
+    "key": "chart",
+    "label": "Chart",
+    "type": "items",
+    "item": {
+     "name": "Chart row",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Name",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Meaning",
+       "type": "line",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      ""
+     ]
+    },
+    "least": 2,
+    "required": true
+   },
+   {
+    "key": "application",
+    "label": "Biblical study and interpretation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "refs",
+    "label": "Bible verses",
+    "type": "refs",
+    "required": true
+   },
+   {
+    "key": "sources",
+    "label": "Historical sources",
+    "type": "items",
+    "item": {
+     "name": "Source",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Title",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Web address (kept in the record, not shown)",
+       "type": "url",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      "https://"
+     ]
+    },
+    "english": true,
+    "required": true
+   }
+  ]
+ },
+ "bh": {
+  "label": "History of the Bible",
+  "one": "Bible history lesson",
+  "id": "id",
+  "title": "title",
+  "words": "bibleHistory",
+  "open": "bible-history/{id}",
+  "slides": "bh:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "summary",
+    "label": "Introduction",
+    "type": "rich",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "Sections",
+    "type": "items",
+    "item": {
+     "name": "Section",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Text",
+       "type": "text",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      ""
+     ]
+    },
+    "least": 3,
+    "required": true
+   },
+   {
+    "key": "chart",
+    "label": "Chart",
+    "type": "items",
+    "item": {
+     "name": "Chart row",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Name",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Meaning",
+       "type": "line",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      ""
+     ]
+    },
+    "least": 2,
+    "required": true
+   },
+   {
+    "key": "application",
+    "label": "Biblical study and interpretation",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "refs",
+    "label": "Bible verses",
+    "type": "refs",
+    "required": true
+   },
+   {
+    "key": "sources",
+    "label": "Historical sources",
+    "type": "items",
+    "item": {
+     "name": "Source",
+     "fields": [
+      {
+       "key": 0,
+       "label": "Title",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": 1,
+       "label": "Web address (kept in the record, not shown)",
+       "type": "url",
+       "required": true
+      }
+     ],
+     "blank": [
+      "",
+      "https://"
+     ]
+    },
+    "english": true,
+    "required": true
+   }
+  ]
+ },
+ "history": {
+  "label": "Church and mission history",
+  "one": "history study",
+  "id": "id",
+  "title": "title",
+  "group": "category",
+  "open": "church-history/{id}",
+  "slides": "study:{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "people",
+    "label": "People and places",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "date_note",
+    "label": "Note about the date",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "Sections",
+    "type": "items",
+    "item": {
+     "name": "Section",
+     "fields": [
+      {
+       "key": "heading",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "body",
+       "label": "Text",
+       "type": "text",
+       "least": 100,
+       "required": true
+      }
+     ],
+     "blank": {
+      "heading": "",
+      "body": ""
+     }
+    },
+    "least": 3,
+    "required": true
+   },
+   {
+    "key": "application",
+    "label": "Application",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "refs",
+    "label": "Bible verses",
+    "type": "refs",
+    "required": true
+   }
+  ]
+ },
+ "daniel": {
+  "label": "Daniel 9",
+  "one": "Daniel 9 lesson",
+  "id": "id",
+  "title": "title",
+  "open": "study/lesson/daniel-9-seventy-weeks",
+  "slides": "daniel",
+  "print": "daniel",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "summary",
+    "label": "Introduction",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "Sections",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Section",
+     "fields": [
+      {
+       "key": "heading",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "explanation",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline",
+       "required": true
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   },
+   {
+    "key": "timeline",
+    "label": "Chronological chart",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Row",
+     "fields": [
+      {
+       "key": "label",
+       "label": "Name",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "chronology",
+       "label": "When",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline"
+      }
+     ],
+     "blank": {}
+    }
+   },
+   {
+    "key": "notes",
+    "label": "Chronology and interpretation notes",
+    "type": "text",
+    "required": true
+   }
+  ]
+ },
+ "road": {
+  "label": "How to share the Gospel",
+  "one": "gospel road",
+  "id": "id",
+  "title": "title",
+  "open": "study/gospel-roads/{id}",
+  "slides": "gospel:road-{id}",
+  "print": "gospel:road-{id}",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "description",
+    "label": "Introduction",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "steps",
+    "label": "Steps",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Step",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline",
+       "required": true
+      },
+      {
+       "key": "explanation",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   }
+  ]
+ },
+ "five": {
+  "label": "How to share the Gospel",
+  "one": "Five Things lesson",
+  "id": "id",
+  "title": "title",
+  "open": "study/lesson/five-things-to-know-to-be-saved",
+  "slides": "gospel:five",
+  "print": "gospel:five",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "subtitle",
+    "label": "Under the title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "The main points",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Point",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "explanation",
+       "label": "Explanation",
+       "type": "text"
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline",
+       "required": true
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   },
+   {
+    "key": "sinTypes",
+    "label": "Two kinds of sin",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Kind of sin",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "explanation",
+       "label": "Explanation",
+       "type": "text",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline",
+       "required": true
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   },
+   {
+    "key": "requirements",
+    "label": "Three requirements of God",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Requirement",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline"
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   }
+  ]
+ },
+ "standards": {
+  "label": "How to share the Gospel",
+  "one": "Three Standards lesson",
+  "id": "title",
+  "title": "title",
+  "open": "study/gospel-roads/three-standards",
+  "slides": "gospel:standards",
+  "print": "gospel:standards",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Lesson title",
+    "type": "line",
+    "required": true
+   },
+   {
+    "key": "intro",
+    "label": "Introduction",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "sections",
+    "label": "Standards",
+    "type": "items",
+    "fixed": true,
+    "item": {
+     "name": "Standard",
+     "fields": [
+      {
+       "key": "title",
+       "label": "Heading",
+       "type": "line",
+       "required": true
+      },
+      {
+       "key": "refs",
+       "label": "Bible verses",
+       "type": "refline",
+       "required": true
+      },
+      {
+       "key": "points",
+       "label": "Teaching points",
+       "type": "items",
+       "item": {
+        "name": "Teaching point",
+        "fields": [
+         {
+          "key": "title",
+          "label": "Heading",
+          "type": "line",
+          "required": true
+         },
+         {
+          "key": "explanation",
+          "label": "Explanation",
+          "type": "text",
+          "required": true
+         },
+         {
+          "key": "refs",
+          "label": "Bible verses",
+          "type": "refline"
+         }
+        ],
+        "blank": {
+         "title": "",
+         "explanation": "",
+         "refs": ""
+        }
+       },
+       "required": true
+      }
+     ],
+     "blank": {}
+    },
+    "required": true
+   }
+  ]
+ },
+ "hymn": {
+  "label": "English hymns",
+  "one": "hymn",
+  "id": "number",
+  "title": "title",
+  "group": "category",
+  "add": true,
+  "delete": true,
+  "open": "hymnal",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Hymn title",
+    "type": "line",
+    "required": true,
+    "english": true
+   },
+   {
+    "key": "author",
+    "label": "Writer of the words",
+    "type": "line",
+    "required": true,
+    "english": true
+   },
+   {
+    "key": "year",
+    "label": "Year the words were written",
+    "type": "number",
+    "required": true,
+    "least": 1,
+    "most": 1930
+   },
+   {
+    "key": "category",
+    "label": "Subject",
+    "type": "line",
+    "required": true,
+    "english": true
+   },
+   {
+    "key": "refs",
+    "label": "Bible verses",
+    "type": "refline",
+    "required": true
+   },
+   {
+    "key": "parts",
+    "label": "Verses and chorus",
+    "type": "hymn",
+    "required": true
+   },
+   {
+    "key": "source",
+    "label": "Where the words were taken from",
+    "type": "line",
+    "required": true,
+    "english": true
+   },
+   {
+    "key": "rightsNote",
+    "label": "Why these words are free to use (public domain)",
+    "type": "line",
+    "required": true,
+    "english": true
+   },
+   {
+    "key": "textCheck",
+    "label": "How the words were checked",
+    "type": "line",
+    "required": true,
+    "english": true
+   }
+  ]
+ }
+}

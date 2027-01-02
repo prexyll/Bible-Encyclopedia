@@ -1,55 +1,56 @@
 // Lessons 103 and up. Loaded after the first page: adds data/curriculum-lessons.js to the lesson list,
-// then gives lessons related links, the tabernacle plan and the Satan timeline. Lessons are found by title.
+// then gives lessons related links, the tabernacle plan and the Satan timeline. Lessons are named by their number, which never
+// changes; the title shown is the one the lesson has now.
 Object.assign(LESSON_TOPICS, CURRICULUM_TOPICS);
 LESSONS.push(...CURRICULUM);
 for (const l of CURRICULUM) for (const book of l[5]) (BOOKLESSONS[book] ||= []).push([l[0], l[1], l[6].filter(r => r.startsWith(book + ' ')).length]); // the same shape as in data/lessons.js
 const LESSON_LINKS = (() => {
-  const L = title => ['lesson', title], theo = (n, name) => ['#/study/theo/' + n, 'Theology: ' + name],
+  const L = number => ['lesson', number], theo = (n, name) => ['#/study/theo/' + n, 'Theology: ' + name],
     study = (slug, name) => ['#/study/comparative/' + slug, name],
     share = ['#/study/lesson/five-things-to-know-to-be-saved', 'How to Share the Gospel'],
-    r1 = L('Why God Commands Us to Rightly Divide His Word'), r2 = L('How to Study the Bible by Rightly Dividing'), r3 = L('How to Teach the Bible by Rightly Dividing'),
-    r4 = L('Why Satan Opposes the Right Understanding of Scripture'), r5 = L('False Churches and Doctrinal Confusion'),
-    satan = L('Satan: His Origin, Work and Final Judgment'), babies = L('Where Do Babies Go When They Die?'), sleep = L('Refuting Soul Sleep'),
-    c1 = L('Augustine, John Calvin and Reformed Theology'), c2 = L('TULIP: The Five Points Examined'), c3 = L('Election, Foreknowledge and Human Responsibility'), c4 = L('Calvinism, Evangelism and the Gospel Invitation'),
-    g1 = L('Are Apostolic Sign Miracles for Today?'), g2 = L('Biblical Speaking in Tongues'), sound = L('Biblical Synthesis: How to Recognize Sound Doctrine and False Teaching');
+    r1 = L(103), r2 = L(104), r3 = L(105),
+    r4 = L(106), r5 = L(107),
+    satan = L(108), babies = L(110), sleep = L(111),
+    c1 = L(112), c2 = L(113), c3 = L(114), c4 = L(115),
+    g1 = L(116), g2 = L(117), sound = L(118);
   const church = ['#/church-history', 'Church History'], compare = ['#/study/comparative', 'Comparative Religion and Doctrinal Studies'],
-    baptist = ['lesson', 'What a Bible-Believing Baptist Church Stands For'], why = ['lesson', 'Why Baptist? When Did Baptists Begin?'],
-    music = ['lesson', 'Music and Worship'], hymnal = ['#/hymnal', 'Foundation of Truth Hymnal'];
+    baptist = L(24), why = L(119),
+    music = L(76), hymnal = ['#/hymnal', 'Foundation of Truth Hymnal'];
   return {
     [r1[1]]: [r2, r3, theo(12, 'Principles of Biblical Interpretation'), sound],
-    [r2[1]]: [r1, r3, L('The Seven Dispensations'), theo(226, 'Israel and the Church'), theo(247, 'Reading and Studying the Bible'), ['#/dispensations', 'Dispensations chart']],
+    [r2[1]]: [r1, r3, L(45), theo(226, 'Israel and the Church'), theo(247, 'Reading and Studying the Bible'), ['#/dispensations', 'Dispensations chart']],
     [r3[1]]: [r1, r2, share],
-    [r4[1]]: [satan, L('How Satan Attacks'), theo(177, 'Satan as the Deceiver'), r5],
-    [r5[1]]: [L('Beware of False Churches'), compare, theo(282, 'Recognizing False Teachers'), sound],
-    [satan[1]]: [L('How Satan Attacks'), L('Angels'), theo(170, 'The Origin of Satan'), theo(180, 'The Final Judgment of Satan'), theo(182, 'The Origin of Demons'), ['#/end', 'End Times chart'], r4],
-    'Where Did Cain Get His Wife?': [r2, ['#/time', 'Timeline']],
-    [babies[1]]: [sleep, L('What Happens at Death'), theo(89, 'Original Sin'), share],
-    [sleep[1]]: [L('What Happens at Death'), theo(193, 'The Intermediate State'), study('seventh-day-adventist', 'Comparative study: Seventh-day Adventism'), study('jehovahs-witnesses', 'Comparative study: Jehovah\'s Witnesses'), babies],
-    [c1[1]]: [c2, c3, c4, L('Calvinism and the Bible'), compare],
+    [r4[1]]: [satan, L(63), theo(177, 'Satan as the Deceiver'), r5],
+    [r5[1]]: [L(32), compare, theo(282, 'Recognizing False Teachers'), sound],
+    [satan[1]]: [L(63), L(94), theo(170, 'The Origin of Satan'), theo(180, 'The Final Judgment of Satan'), theo(182, 'The Origin of Demons'), ['#/end', 'End Times chart'], r4],
+    109: [r2, ['#/time', 'Timeline']],
+    [babies[1]]: [sleep, L(75), theo(89, 'Original Sin'), share],
+    [sleep[1]]: [L(75), theo(193, 'The Intermediate State'), study('seventh-day-adventist', 'Comparative study: Seventh-day Adventism'), study('jehovahs-witnesses', 'Comparative study: Jehovah\'s Witnesses'), babies],
+    [c1[1]]: [c2, c3, c4, L(82), compare],
     [c2[1]]: [c1, c3, c4, theo(121, 'Eternal Security of the Believer'), theo(267, 'Christian Perseverance'), compare],
     [c3[1]]: [c1, c2, c4, theo(116, 'Election and Predestination'), theo(22, 'The Sovereignty of God'), compare],
-    [c4[1]]: [c1, c2, c3, share, theo(109, 'Atonement'), L('Taking the Gospel to the World'), compare],
+    [c4[1]]: [c1, c2, c3, share, theo(109, 'Atonement'), L(22), compare],
     [g1[1]]: [g2, theo(67, 'The Gifts of the Holy Spirit'), study('pentecostal-charismatic', 'Comparative study: Pentecostal and Charismatic teaching')],
-    [g2[1]]: [g1, L('The Gift of Tongues in the Bible'), study('pentecostal-charismatic', 'Comparative study: Pentecostal and Charismatic teaching')],
+    [g2[1]]: [g1, L(77), study('pentecostal-charismatic', 'Comparative study: Pentecostal and Charismatic teaching')],
     [sound[1]]: [r1, r5, share, compare, theo(284, 'Testing Every Doctrine by Scripture')],
-    'The Seven Dispensations': [r2],
-    'How Satan Attacks': [satan, r4],
-    Angels: [satan],
-    'Beware of False Churches': [r5, sound],
-    'What Happens at Death': [sleep, babies],
-    'The Gift of Tongues in the Bible': [g2, g1],
-    'Calvinism and the Bible': [c1, c2, c3, c4],
-    'Why Baptist? When Did Baptists Begin?': [['#/study/story/baptist', 'The Trail of Blood: Baptist history'], ['#/study/story/smyth', 'Why John Smyth is not the founder of the Baptists'], church],
-    'The BAPTISTS Acronym Explained': [why, baptist, church],
-    'Why Biblical Doctrine Matters More Than a Church Name': [church, compare, baptist],
-    'Why Does God Want His People to Sing?': [music, hymnal],
-    'Why Use Hymns in Church?': [hymnal, music],
-    'Biblical Rhythm, Beat and Musical Order': [music, ['lesson', 'Why Some Churches Do Not Use Drums']],
-    'Why Some Churches Do Not Use Drums': [music, ['lesson', 'Biblical Rhythm, Beat and Musical Order']],
-    'Why Some Churches Reject Contemporary Worship Songs': [music, hymnal],
-    'The Difference Between Praise and Worship': [music, ['lesson', 'Outer Court, Holy Place and Most Holy Place']],
-    'Should Christians Dance in Worship?': [music, ['lesson', 'The Difference Between Praise and Worship']],
-    'Outer Court, Holy Place and Most Holy Place': [['lesson', 'The Difference Between Praise and Worship']],
+    45: [r2],
+    63: [satan, r4],
+    94: [satan],
+    32: [r5, sound],
+    75: [sleep, babies],
+    77: [g2, g1],
+    82: [c1, c2, c3, c4],
+    119: [['#/study/story/baptist', 'The Trail of Blood: Baptist history'], ['#/study/story/smyth', 'Why John Smyth is not the founder of the Baptists'], church],
+    120: [why, baptist, church],
+    121: [church, compare, baptist],
+    122: [music, hymnal],
+    123: [hymnal, music],
+    124: [music, L(125)],
+    125: [music, L(124)],
+    126: [music, hymnal],
+    127: [music, L(129)],
+    128: [music, L(127)],
+    129: [L(127)],
   };
 })();
 
@@ -97,13 +98,13 @@ document.addEventListener('click', e => {
 });
 
 function lessonExtra(l) {
-  const links = (Object.hasOwn(LESSON_LINKS, l[1]) ? LESSON_LINKS[l[1]] : null);
+  const links = LESSON_LINKS[l[0]];
   if (!links) return '';
   const rows = links.map(([to, name]) => {
     if (to !== 'lesson') return { href: to, label: name };
-    const found = LESSONS.find(x => x[1] === name);
-    return found && { href: '#/study/lesson/' + found[0], label: name };
+    const found = LESSONS.find(x => x[0] === name);
+    return found && { href: '#/study/lesson/' + name, label: found[1] };
   }).filter(Boolean);
-  return (l[1].startsWith('Satan:') ? satanTimeline() : '') + (l[1].startsWith('Outer Court') ? '<h2>The tabernacle plan</h2>' + tabernacleDiagram() : '') +
+  return (l[0] === 108 ? satanTimeline() : '') + (l[0] === 129 ? '<h2>The tabernacle plan</h2>' + tabernacleDiagram() : '') +
     `<h2>Related study</h2><div class="row">${rows.map(x => `<a class="chip" href="${x.href}">${esc(x.label)}</a>`).join(' ')}</div>`;
 }

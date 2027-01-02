@@ -157,8 +157,9 @@ def people(db, language):
 
 def validate(db):
     """Checks for a master at v54 or later."""
+    edited = db.execute('PRAGMA user_version').fetchone()[0] >= 60  # a lesson the administrator changed waits for its translation to be checked
     for language in LANGUAGES:
-        require(lessons(db, language).get(SLUG), f'The {language} Seven Feasts lesson is missing or out of date')
+        require(edited or lessons(db, language).get(SLUG), f'The {language} Seven Feasts lesson is missing or out of date')
         for x in lessons(db, language).values():
             require(all(body for _, _, body in x['blocks']), 'An empty translated block')
         missing = db.execute('SELECT count(*) FROM timeline_person').fetchone()[0] - len(people(db, language)['people'])
@@ -167,12 +168,14 @@ def validate(db):
         ON x.slug=b.slug AND x.ordinal=b.ordinal AND x.language=t.language WHERE b.kind<>'passage' AND x.body IS NULL LIMIT 1""").fetchone(), 'A lesson block is not translated')
 
 
+def file(kind, language, value):
+    name = f'{kind}.{language}'
+    return ('/* Generated from the Foundation of Truth SQLite master (schema v54). Do not edit. */\n'
+            f'(globalThis.FOT_TRANSLATED=globalThis.FOT_TRANSLATED||{{}})[{audit.dump(name)}]={audit.dump(value)};\n').encode('utf-8')
+
+
 def render(db):
     """The four files, each loaded only in its own language and with its own page."""
-    def file(kind, language, value):
-        name = f'{kind}.{language}'
-        return ('/* Generated from the Foundation of Truth SQLite master (schema v54). Do not edit. */\n'
-                f'(globalThis.FOT_TRANSLATED=globalThis.FOT_TRANSLATED||{{}})[{audit.dump(name)}]={audit.dump(value)};\n').encode('utf-8')
     return {asset(kind, language): file(kind, language, make(db, language))
             for kind, make in (('topic-lessons', lessons), ('timeline-people', people)) for language in LANGUAGES}
 

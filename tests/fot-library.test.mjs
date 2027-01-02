@@ -96,7 +96,7 @@ test('all 52 Jesus Ministry lessons are listed, searchable and complete', () => 
   let maps = 0; const drawings = new Set();
   for (const lesson of lessons) {
     const parts = library.find('jesus:' + lesson.n).make().sections.flatMap(s => s.parts || [s]);
-    const words = parts.map(p => p.text).join('\n'), refs = parts.flatMap(p => p.refs);
+    const words = flat(parts.map(p => p.text).join('\n')), refs = parts.flatMap(p => p.refs);
     for (const [kind, , body] of lesson.blocks) {
       if (kind === 'text') assert.ok(words.includes(flat(body)), `lesson ${lesson.n}: text missing: ${body.slice(0, 50)}`);
       if (kind === 'list') for (const x of JSON.parse(body)) assert.ok(words.includes(flat(x)), `lesson ${lesson.n}: list line missing`);

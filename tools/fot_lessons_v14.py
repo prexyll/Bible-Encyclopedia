@@ -40,9 +40,10 @@ def check_reference(db, text):
 
 
 def validate(db):
+    edited = version(db) >= 60  # the administrator may change the words (tools/fot_lesson_editor.py); the references are still checked
     for table, count in COUNTS.items():
         require(db.execute(f'SELECT count(*) FROM {table}').fetchone() == (count,), f'Incomplete {table}')
-    require([r[0] for r in db.execute('SELECT title FROM fot_gospel_sharing_section ORDER BY ordinal')] == FIVE, 'The original points changed')
+    require(edited or [r[0] for r in db.execute('SELECT title FROM fot_gospel_sharing_section ORDER BY ordinal')] == FIVE, 'The original points changed')
     require([r[0] for r in db.execute('SELECT id FROM fot_gospel_road ORDER BY rowid')] == ROADS, 'Gospel Roads changed')
     for table in ('daniel_seventy_weeks_section', 'daniel_seventy_weeks_timeline', 'fot_gospel_sharing_section', 'fot_gospel_sharing_part'):
         for refs, in db.execute(f'SELECT kjv_references FROM {table}').fetchall():
@@ -52,7 +53,7 @@ def validate(db):
         for refs, in db.execute(f'SELECT {column} FROM {table}').fetchall():
             for ref in refs.split(';'):
                 check_reference(db, ref.strip())
-    require([r[0] for r in db.execute("SELECT kjv_references FROM fot_gospel_sharing_part WHERE part_group='requirements' ORDER BY ordinal")][1:5]
+    require(edited or [r[0] for r in db.execute("SELECT kjv_references FROM fot_gospel_sharing_part WHERE part_group='requirements' ORDER BY ordinal")][1:5]
             == ['2 Corinthians 5:21', 'Romans 3:26', 'Romans 6:23', 'Matthew 3:17'], 'The approved Scripture order changed')
 
     if version(db) >= 34:
@@ -65,12 +66,13 @@ def version(db):
 
 def validate_requirements(db):
     """v34: three headings with their verses in Five Things, and the complete lesson under the same headings."""
-    require(db.execute('SELECT title,kjv_references FROM gospel_requirement ORDER BY ordinal').fetchall() == REQUIREMENTS,
+    edited = version(db) >= 60
+    require(edited or db.execute('SELECT title,kjv_references FROM gospel_requirement ORDER BY ordinal').fetchall() == REQUIREMENTS,
             'The three requirements, their verses or their order changed')
-    require([r[0] for r in db.execute('SELECT title FROM gospel_standard_part ORDER BY ordinal')] == [t for t, _ in REQUIREMENTS[1:]],
+    require(edited or [r[0] for r in db.execute('SELECT title FROM gospel_standard_part ORDER BY ordinal')] == [t for t, _ in REQUIREMENTS[1:]],
             'The complete lesson must use the three requirements as its structure')
     require(db.execute('SELECT count(*) FROM gospel_standard_study').fetchone() == (1,), 'Incomplete gospel_standard_study')
-    require(db.execute('SELECT count(DISTINCT part_ordinal),count(*) FROM gospel_standard_point').fetchone() == (3, 12),
+    require(edited or db.execute('SELECT count(DISTINCT part_ordinal),count(*) FROM gospel_standard_point').fetchone() == (3, 12),
             'Incomplete gospel_standard_point')
     for table in ('gospel_requirement', 'gospel_standard_part', 'gospel_standard_point'):
         for refs, in db.execute(f'SELECT kjv_references FROM {table}').fetchall():

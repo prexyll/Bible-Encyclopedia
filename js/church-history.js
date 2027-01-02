@@ -46,7 +46,7 @@ function viewChurchHistory(el, [id = '', tab = ''], phase = 11) {
       '</p><p><b>Period:</b> ' + esc(era?.title || '') + ' · <b>Place:</b> ' + esc(item.place || 'Not established') +
       '</p>' + richLesson(item) +
       '<p class="hint">Evidence classification: ' + esc(item.evidence) + '. Dates may be approximate.</p>' +
-      '<h2>Biblical Truth — Rightly Divided</h2><p>' + esc(item.application) + '</p>' +
+      '<h2>Biblical Truth — Rightly Divided</h2>' + richParas(item.application, '', rich) +
       relatedLinks(item) +
       '<h2>'+scriptureTitle('KJV Scripture','Scripture')+'</h2>' + LessonView.passages(item.refs.map(parseRef).filter(Boolean),{max:null}) +
       '<h2>Sources</h2><ul>' + item.sources.map(s => '<li>' +

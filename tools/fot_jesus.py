@@ -220,7 +220,8 @@ def validate_events(db):
                 f'Event marker does not match lesson {lesson}, block {block}')
         marked[lesson, block] = True
     missing = [key for key, names in heads.items() if len(names) > 1 and key not in marked]
-    require(not missing, f'Parallel headings without a marker: {missing}')
+    # From v60 the administrator may add a heading; the page then simply shows no marker under it.
+    require(not missing or db.execute('PRAGMA user_version').fetchone()[0] >= 60, f'Parallel headings without a marker: {missing}')
 
 
 def render(db):

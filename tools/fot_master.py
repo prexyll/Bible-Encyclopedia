@@ -89,7 +89,7 @@ def validate_writers(db):
 
 def validate(db, baseline=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    audit.require(version in range(2, 60), "Expected FOT schema-v2 through v59 master")
+    audit.require(version in range(2, 61), "Expected FOT schema-v2 through v60 master")
     if version >= 58:
         from fot_tribes import validate as validate_tribes
         validate_tribes(db)
@@ -558,6 +558,11 @@ def export(master,dest,root,allow_older=False):
             if version >= 56:
                 from fot_timeline_books import render as render_timeline_books
                 for asset_path, raw in render_timeline_books(db).items():
+                    (stage/asset_path).write_bytes(raw)
+                    manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
+            if version >= 60:
+                from fot_lesson_editor import render_words
+                for asset_path, raw in render_words(db).items():
                     (stage/asset_path).write_bytes(raw)
                     manifest["assets"].append({"path":asset_path,"sha256":audit.digest(raw),"bytes":len(raw)})
             (stage/"fot-content-manifest.json").write_text(audit.dump(manifest)+"\n",encoding="utf-8")

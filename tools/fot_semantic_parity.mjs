@@ -3,8 +3,9 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 const [exported, app = '.'] = process.argv.slice(2);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-// Built from the other data files by tools/build-library.mjs, so the master does not export it.
-const DERIVED = ['data/teaching-library.js'];
+// Built from the other data files by tools/build-library.mjs, so the master does not export it. The locked Cebuano hymnal is
+// made by the Administrator panel and is never in the master.
+const DERIVED = ['data/teaching-library.js', 'data/fot-cebuano-locked.js'];
 const list = root => walk(path.join(root, 'data')).map(f => path.relative(root, f).split(path.sep).join('/')).filter(f => !DERIVED.includes(f)).sort();
 // Object key order is not content; array order is.
 const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v === undefined ? '~undefined' : v;

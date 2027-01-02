@@ -49,7 +49,7 @@ def populate(db):
     db.execute("PRAGMA user_version=5")
 
 def validate(db):
-    if db.execute("PRAGMA user_version").fetchone()[0] not in range(5,60):
+    if db.execute("PRAGMA user_version").fetchone()[0] not in range(5,61):
         raise ValueError("Expected schema-v5 through v10 master")
     if db.execute("SELECT id FROM bible_history_lesson ORDER BY id").fetchall() != [(i,) for i in range(1,15)]:
         raise ValueError("Expected fourteen Bible history lessons")

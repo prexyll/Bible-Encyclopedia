@@ -33,7 +33,9 @@ def validate(db):
     items = records(db)
     total = db.execute("SELECT count(*) FROM hymn WHERE language='en'").fetchone()[0]
     require(len(items) == total and total >= STARTERS, 'Every English hymn needs its detail record')
-    require([r['number'] for r in items] == [f'E{i:03}' for i in range(1, total + 1)], 'English hymn numbers must be continuous')
+    # From v60 the administrator may remove a hymn; the numbers of the others stay (tools/fot_lesson_editor.py).
+    edited = db.execute('PRAGMA user_version').fetchone()[0] >= 60
+    require([r['number'] for r in items] == [f'E{i:03}' for i in range(1, total + 1)] or edited and len({r['number'] for r in items}) == total, 'English hymn numbers must be continuous')
     for r in items:
         require(r['rights'] == 'public-domain' and r['rightsNote'] and r['source'], 'Unpublishable rights: ' + r['number'])
         require(r['author'] and r['parts'] and r['order'], 'Incomplete hymn: ' + r['number'])

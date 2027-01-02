@@ -63,6 +63,8 @@ def validate(db):
         row = db.execute('SELECT lesson_id,after_block FROM related_study WHERE id=?', (study,)).fetchone()
         require(row and row[0] == lesson, f'Related study {study} must belong to lesson {lesson}')
         require(db.execute('SELECT count(*) FROM related_study_block WHERE study_id=?', (study,)).fetchone()[0] > 0, f'Related study {study} is empty')
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 60:
+        return  # the administrator may change lesson 8; the link stays with its block (tools/fot_lesson_editor.py)
     # The wine link stands in the part of lesson 8 that explains John 2:1-11.
     before = db.execute("SELECT kind,body FROM jesus_lesson_block WHERE lesson_id=8 AND ordinal<=(SELECT after_block FROM related_study WHERE id='wine') ORDER BY ordinal DESC").fetchall()
     section = [body for kind, body in before[:next((i for i, (kind, _) in enumerate(before) if kind == 'heading'), len(before))] if kind == 'passage']

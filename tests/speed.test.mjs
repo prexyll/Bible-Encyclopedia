@@ -19,7 +19,10 @@ test('files loaded later match the list in js/core.js', () => {
   const translated = new Function('return ' + read('js/core.js').match(/const TRANSLATED = (\{.*\});/)[1])();
   for (const g of Object.keys(translated)) assert.ok(groups[g], g);
   const own = Object.values(translated).flatMap(f => ['tl', 'ceb'].map(l => `${f}.${l}.js`));
-  assert.deepEqual([...Object.values(groups).flat(), ...own].sort(), names(later).sort());
+  // Lessons the administrator has written in Tagalog or Cebuano: a file is listed only when there is one (v267).
+  const lessons = Object.values(new Function('return ' + read('js/core.js').match(/const LESSON_WORDS = (\{.*\});/)[1])()).flatMap(f => ['tl', 'ceb'].map(l => `${f}.${l}.js`));
+  const listed = names(later).filter(f => !lessons.includes(f));
+  assert.deepEqual([...Object.values(groups).flat(), ...own].filter((f, i, all) => all.indexOf(f) === i).sort(), listed.sort());
   for (const f of names(later)) assert.ok(!names(first).includes(f), `${f} is also on the first page`);
 });
 test('sw.js saves every app file for offline use', () => {

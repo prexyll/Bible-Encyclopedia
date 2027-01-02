@@ -6,13 +6,13 @@ const FOTContent = (() => {
 
   // A related study in reading order: each passage is its own section, so its verses follow the words before them.
   function studySections(study) {
-    const sections = [], plain = s => s.replaceAll('**', '');
+    const sections = [], plain = s => s;
     let heading = study.t, open = null;
     const section = () => open ||= (sections.push({ heading, text: '', refs: [] }), sections[sections.length - 1]);
     const add = line => { const s = section(); s.text += (s.text ? '\n' : '') + line; };
     for (const [kind, , body] of study.blocks) {
       if (kind === 'link') break;
-      if (kind === 'heading') { heading = plain(body); open = null; }
+      if (kind === 'heading') { heading = body.replaceAll('**', ''); open = null; }
       else if (kind === 'passage') { const refs = body.split('|'); sections.push({ heading: refs.join(', '), text: '', refs }); open = null; }
       else if (kind === 'text') add(plain(body));
       else if (kind === 'list') JSON.parse(body).forEach(x => add('• ' + plain(x)));
@@ -35,20 +35,22 @@ const FOTContent = (() => {
       const [, kind, key] = id.match(/^(lesson|theology):(.+)$/) || (id === 'daniel' ? [0, 'lesson', 'daniel'] : id === 'gospel:five' ? [0, 'lesson', 'five-things'] : []);
       return kind ? FOTVisuals.linked(kind === 'lesson' ? 'lesson' : 'theology', key).map(v => ({ heading: 'Drawing: ' + v.title, text: '', refs: [], visual: v.id })) : [];
     };
-    const add = (group, id, title, make) => out.push({ group, id, title, make: () => { const doc = make(); doc.sections.push(...drawings(id)); return doc; } });
-    for (const l of typeof LESSONS !== 'undefined' ? LESSONS : []) add('Bible lessons', 'lesson:' + l[0], l[0] + '. ' + l[1], () => ({
+    const add = (group, id, title, make) => out.push({ group, id, title, make: (lang = 'en') => { const doc = make(lang); doc.sections.push(...drawings(id)); return doc; } });
+    // A lesson the administrator has written in this language is shown in those words (js/core.js, ownWords).
+    const own = (group, key, x, lang, make) => { const y = typeof ownWords === 'undefined' ? x : ownWords(group, key, x, lang); return { ...make(y), lang: y === x ? 'en' : lang }; };
+    for (const l of typeof LESSONS !== 'undefined' ? LESSONS : []) add('Bible lessons', 'lesson:' + l[0], l[0] + '. ' + l[1], lang => own('lessons', l[0], l, lang, l => ({
       title: l[1],
       sections: [{ heading: l[1], text: l[7], refs: [] }, ...l[8].map(p => ({
         heading: p[0], text: [p[1], ...(p[3] || []).map(row => row.filter(Boolean).join(' — '))].join('\n'), refs: p[2] || [],
         ...(p[3]?.length ? { intro: p[1], rows: p[3] } : {}) }))],
-    }));
-    for (const r of typeof THEOLOGY !== 'undefined' ? THEOLOGY : []) add('Theology', 'theology:' + r.n, r.n + '. ' + r.t, () => ({
+    })));
+    for (const r of typeof THEOLOGY !== 'undefined' ? THEOLOGY : []) add('Theology', 'theology:' + r.n, r.n + '. ' + r.t, lang => own('theology', r.n, r, lang, r => ({
       title: r.t,
       sections: [{ heading: 'Definition', text: r.def, refs: r.main }, ...r.p.map(p => ({ heading: p[1], text: p[2], refs: p[3] })),
         ...(r.ex ? [{ heading: 'Bible examples and history', text: r.ex, refs: [] }] : []),
         ...r.x.map(x => ({ heading: 'Common misunderstanding', text: 'Wrong: ' + x[0] + '\nThe Bible: ' + x[1], refs: x[2] })),
         { heading: 'Practical application', text: r.app, refs: [] }, { heading: 'Conclusion', text: r.end, refs: [] }].filter(s => s.text),
-    }));
+    })));
     // A doctrinal comparison keeps the name of its part in every heading.
     const PARTS = { teaching: 'Doctrine Being Taught', used: 'Scripture Used to Support the Doctrine', clarifies: 'Scripture That Clarifies the Doctrine', divide: 'Rightly Dividing Scripture', conclusion: 'Biblical Conclusion' };
     const compared = d => d.parts.map(p => ({ heading: PARTS[p.part] + ': ' + p.heading, text: p.body, refs: p.refs || [] }));
@@ -60,7 +62,7 @@ const FOTContent = (() => {
     }));
     for (const t of typeof FOT_COMPARATIVE !== 'undefined' ? FOT_COMPARATIVE.traditions || [] : []) for (const d of t.doctrines)
       add('Comparative Religion', `comparative:${t.slug}--${d.slug}`, `${t.name}: ${d.title}`, () => ({ title: `${t.name}: ${d.title}`, sections: compared(d) }));
-    for (const s of typeof RELATED_STUDIES !== 'undefined' ? RELATED_STUDIES : []) add('Related studies', 'study:' + s.id, s.t, () => ({ title: s.t, sections: studySections(s) }));
+    for (const s of typeof RELATED_STUDIES !== 'undefined' ? RELATED_STUDIES : []) add('Related studies', 'study:' + s.id, s.t, lang => own('related', s.id, s, lang, s => ({ title: s.t, sections: studySections(s) })));
     const five = typeof FOT_GOSPEL_FIVE_THINGS !== 'undefined' ? FOT_GOSPEL_FIVE_THINGS : null;
     const titled = list => (list || []).map(x => ({ heading: x.title, text: x.explanation, refs: split(x.refs) }));
     // A heading with its verses: the words on one slide, then the Scripture.
@@ -202,7 +204,7 @@ const FOTContent = (() => {
     const shown = result.body.status === 'unavailable' || result.body.status === 'original' ? source.from : lang;
     // On the page, slides are measured; without one (tests in Node) their size is estimated.
     const bodies = FOTSlides.canMeasure() ? FOTSlides.textPages(heading.text, result.body.text, footer) : pages(result.body.text);
-    return bodies.map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status }));
+    return bodies.map(body => ({ kind: 'text', heading: heading.text, body, footer, lang: shown, source: source.body, from: source.from, status: result.body.status, ...(result.marks ? { marks: true } : {}) }));
   }
 
   // The drawing uses the operator's colour theme on the live screen too.
@@ -247,12 +249,13 @@ const FOTContent = (() => {
     if (request.type === 'bible') slides = await scripture(request.ref, Object.keys(EDITION).find(k => EDITION[k] === request.edition) || lang, request.verses);
     else if (request.type === 'lesson') {
       // The Teaching Library loads what the item needs, then gives its sections. Without it, lessons still work.
-      const doc = typeof FOTLibrary !== 'undefined' ? await FOTLibrary.doc(request.id) : lesson(request.id)?.make();
+      const doc = typeof FOTLibrary !== 'undefined' ? await FOTLibrary.doc(request.id, lang) : lesson(request.id)?.make(lang);
       if (!doc) throw Error('This lesson is no longer available.');
       // A title the app's own data already has in this language is used as it is.
-      const words = async (text, own) => own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses, ctx.approved);
+      const mine = lang !== 'en' && doc.lang === lang, from = mine ? lang : 'en';
+      const words = async (text, own) => mine ? { text, status: 'original' } : own?.[lang] ? { text: own[lang], status: 'original' } : translated(text, lang, 'en', statuses, ctx.approved);
       const title = await words(doc.title, doc.own);
-      slides.push({ kind: 'title', heading: title.text, body: doc.credit || '', lang, source: doc.title, from: 'en', status: title.status });
+      slides.push({ kind: 'title', heading: title.text, body: doc.credit || '', lang, source: doc.title, from, status: title.status });
       const chosen = request.sections ? doc.sections.filter((_, i) => request.sections.includes(i)) : doc.sections;
       if (!chosen.length) throw Error('Select at least one lesson section.');
       const footer = doc.credit ? `${title.text} · ${doc.credit}` : title.text;
@@ -262,7 +265,7 @@ const FOTContent = (() => {
       for (const s of chosen.flatMap(x => x.parts ? [...(x.event ? [{ opens: x }] : []), ...x.parts.map(p => ({ ...p, heading: p.heading || x.heading, ...(x.event ? { of: x.heading } : {}) }))] : [x])) {
         if (s.opens) {
           const name = await words(s.opens.heading), lines = s.opens.event.length ? await words(s.opens.event.join('\n')) : { text: '' };
-          slides.push({ kind: 'title', heading: name.text, body: lines.text, footer: title.text, lang, source: s.opens.heading, from: 'en', status: name.status });
+          slides.push({ kind: 'title', heading: name.text, body: lines.text, footer: title.text, lang, source: s.opens.heading, from, status: name.status });
           continue;
         }
         if (s.visual) { slides.push({ kind: 'visual', heading: '', visual: s.visual, colors: themeColors(), footer: title.text, lang: 'en' }); continue; }
@@ -271,9 +274,10 @@ const FOTContent = (() => {
         if (s.art) { slides.push({ kind: 'art', heading: heading.text, art: s.art, ...(s.step ? { step: s.step } : {}), colors: themeColors(), footer: heading.text === title.text && !doc.credit ? '' : footer, lang: 'en' }); continue; }
         // In English a table is shown as a table; other languages keep the translated lines.
         // The library's own tables are names, dates and verses, so they stay tables and are labelled English.
-        const table = s.rows && (lang === 'en' || s.table), text = table ? s.intro : s.text;
-        if (text) slides.push(...textSlides(heading, { body: await translated(text, lang, 'en', statuses, ctx.approved) }, lang, { body: text, from: 'en' }, title.text, pages));
-        if (table) { slides.push(...tableSlides(heading.text, s.rows, title.text)); if (lang !== 'en') statuses.push('unavailable'); }
+        const table = s.rows && (lang === from || s.table), text = table ? s.intro : s.text;
+        // The emphasis of the lesson is kept in its own words. A translation is looked up, and shown, without it.
+        if (text) slides.push(...textSlides(heading, { body: lang === from ? { text: perWord(text), status: 'original' } : await translated(unmark(text), lang, 'en', statuses, ctx.approved), marks: lang === from }, lang, { body: unmark(text), from }, title.text, pages));
+        if (table) { slides.push(...tableSlides(heading.text, s.rows.map(r => r.map(c => lang === from ? perWord(c) : unmark(c))), title.text).map(x => ({ ...x, marks: true }))); if (lang !== from) statuses.push('unavailable'); }
         for (const ref of s.refs) {
           const found = parseRef(ref);
           if (found?.b && found.c) slides.push(...await scripture(found, lang, undefined, s.of ? (await words(s.of)).text : ''));

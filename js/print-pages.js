@@ -9,14 +9,14 @@ const PrintPages = (() => {
   // ---------- Words on pages ----------
   // A block: {id, tag, cls, text, cite, rows, lines, html, num, keep, split, edit, lang}. Blocks stand under each other.
   const attrs = b => `${b.lang ? ` lang="${b.lang}"` : ''}${b.edit ? ` data-e="${esc(b.id)}"${b.before ? ` data-before="${esc(b.before)} "` : ''}${b.after ? ` data-after=" ${esc(b.after)}"` : ''}` : ''}`;
-  const words = text => esc(text).replace(/\n/g, '<br>');
+  const words = (text, rich) => (rich ? marks(esc(text)) : esc(text)).replace(/\n/g, '<br>');
   function blockHTML(b) {
     const cls = `b ${b.cls || ''}`;
     if (b.html != null) return `<div class="${cls}">${b.html}</div>`;
     if (b.lines) return `<div class="${cls}">${'<i></i>'.repeat(b.lines)}</div>`;
-    if (b.tag === 'table') return `<table class="${cls} tb"${attrs(b)}><colgroup>${b.widths.map(w => `<col style="width:${w}%">`).join('')}</colgroup>${b.rows.map((r, i) => `<tr>${r.map((c, j) => (b.head && !i) || !j ? `<th>${words(c)}</th>` : `<td>${words(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    if (b.tag === 'table') return `<table class="${cls} tb"${attrs(b)}><colgroup>${b.widths.map(w => `<col style="width:${w}%">`).join('')}</colgroup>${b.rows.map((r, i) => `<tr>${r.map((c, j) => (b.head && !i) || !j ? `<th>${words(c, b.rich)}</th>` : `<td>${words(c, b.rich)}</td>`).join('')}</tr>`).join('')}</table>`;
     if (b.tag === 'blockquote') return `<blockquote class="${cls}${b.more ? ' more' : ''}"${b.big ? ` style="font-size:calc(var(--vz)*${b.big}em)"` : ''}><span${b.lang ? ` lang="${b.lang}"` : ''} data-w>${words(b.text)}</span>${b.more ? '' : ` <cite>${esc(b.cite)}</cite>`}</blockquote>`;
-    return `<${b.tag} class="${cls}${b.more ? ' more' : ''}"${b.style ? ` style="${b.style}"` : ''}>${b.num ? `<span class="num">${b.num}</span>` : ''}<span data-w${attrs(b)}>${words(b.text)}</span></${b.tag}>`;
+    return `<${b.tag} class="${cls}${b.more ? ' more' : ''}"${b.style ? ` style="${b.style}"` : ''}>${b.num ? `<span class="num">${b.num}</span>` : ''}<span data-w${attrs(b)}>${words(b.text, b.rich)}</span></${b.tag}>`;
   }
   // A long table is laid row by row, all with the same column widths, so it can go on over the next page.
   function rowsApart(blocks) {
@@ -43,12 +43,12 @@ const PrintPages = (() => {
       const span = q.el.querySelector('[data-w]'), all = q.b.text.split(' '), cite = q.el.querySelector('cite');
       if (cite) cite.remove();
       let low = 0, high = all.length - 1;
-      while (low < high) { const mid = (low + high + 1) >> 1; span.textContent = all.slice(0, mid).join(' '); if (q.el.getBoundingClientRect().height / scale <= left) low = mid; else high = mid - 1; }
+      while (low < high) { const mid = (low + high + 1) >> 1; span.innerHTML = words(all.slice(0, mid).join(' '), q.b.rich); if (q.el.getBoundingClientRect().height / scale <= left) low = mid; else high = mid - 1; }
       if (!low) return null;
       const a = { ...q.b, text: all.slice(0, low).join(' '), more: true }, z = { ...q.b, text: all.slice(low).join(' '), num: 0 };
       // Each piece knows the words before and after it, so that a change to one keeps the whole.
       a.after = z.text; z.before = [q.b.before, a.text].filter(Boolean).join(' ');
-      span.textContent = z.text; if (cite) span.after(' ', cite);
+      span.innerHTML = words(z.text, z.rich); if (cite) span.after(' ', cite);
       return [a, { b: z, el: q.el, h: q.el.getBoundingClientRect().height / scale }];
     }
     for (let i = 0; i < queue.length; i++) {

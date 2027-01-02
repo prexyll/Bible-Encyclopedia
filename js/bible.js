@@ -112,7 +112,7 @@ function guess(q) {
 }
 function viewSearch(el, [q = '']) {
   viewSearch.stop?.(); // one search at a time: an older one must never write into this page
-  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';
+  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => unmark(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';
   FOUND = {};
   if (!w) { el.innerHTML = `<div class="page"><h1>${t('search')}</h1><p>Type a word, a name or a verse in the search box.</p></div>`; return; }
   const strong = STRONGS.filter(s => hit(s[0], s[1], s[2], s[4]));

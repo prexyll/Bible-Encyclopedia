@@ -58,5 +58,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--master", type=Path, required=True)
     parser.add_argument("--folder", type=Path, required=True)
+    parser.add_argument("--app", type=Path, default=HERE.parent, help="the app folder to compare with (the Administrator panel gives its own)")
     args = parser.parse_args()
-    sys.exit(0 if sync(args.master, args.folder) else 1)
+    sys.exit(0 if sync(args.master, args.folder, args.app) else 1)

@@ -299,6 +299,7 @@ body:is([data-view="reading"],[data-view="gospel"],[data-view="words"]) #view>.p
 header#top #theme-menu{max-height:calc(100dvh - 120px);overflow:auto}
 @media (max-height:500px) and (orientation:landscape) and (max-width:1000px){#top::after{content:'';order:2;flex-basis:100%}#top{row-gap:0}header#top #find{max-width:none}}
 @media (min-width:701px) and (max-width:1060px) and (min-height:501px){header#top #nav{flex:1 0 auto}header#top #back{order:10;margin-left:auto}}
+.li{margin:.35em 0;padding-left:1.5em;text-indent:-1.5em}
 .hint.draft{border-left:3px solid var(--gold);padding-left:8px}
 /* v261: a globe, the word Language, and the languages by their full names (owner, 2026-12-31): three buttons where there is room, one list on phones, tablets and laptops. */
 #langs{border-color:var(--gold)}#lang-word{display:flex;align-items:center;gap:6px;padding:0 9px;font-size:.9rem;font-weight:700;color:var(--gold);white-space:nowrap;cursor:pointer}#lang-word svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}#lang-word+button{border-left:1px solid var(--line)}

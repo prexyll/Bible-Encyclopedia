@@ -123,7 +123,16 @@ const refLinks = s => refList(s).map(r => refLink(r)).join(' ');
 // turn verse names inside a sentence into links. Tagalog and Cebuano book names are matched whole ("Mga Romano 4:3").
 const BOOK_WORDS = [...new Set(BIBLE_BOOKS.flatMap(b => [b.ADB, b.BUGNA, arabic(b.BUGNA)]))].sort((a, b) => b.length - a.length).map(n => n.replace(/[ -]/g, '[ -]')).join('|');
 const REF_IN_TEXT = new RegExp(String.raw`((?<![\p{L}\p{N}])(?:${BOOK_WORDS})|\b(?:[1-3] )?[A-Z][a-z]+(?: of Solomon)?) (\d+(?::\d+(?:-\d+(?::\d+)?)?|(?:-\d+)?))(?![\d:])`, 'gu');
-const linkify = s => esc(s).replace(REF_IN_TEXT, (all, b, n) => { const r = /^(AD|BC|Lesson|Year|About|Born|Died)$/.test(b) ? null : parseRef(`${b} ${n}`); return r ? refLink(r, all) : all; });
+// Emphasis in the text of a lesson: **bold**, ~~italic~~ and __underlined__. The lesson editor writes these marks; readers never
+// see them. marks: for escaped text. unmark: the plain words. perWord: each word with its own marks, so a text can be cut anywhere.
+const MARKED = /(\*\*|~~|__)(?=\S)([^\n]*?\S)\1/g, MARK_TAG = { '**': 'strong', '~~': 'em', __: 'u' };
+const marks = html => html.replace(/(\*\*|~~|__) \1/g, ' ').replace(MARKED, (_, m, x) => `<${MARK_TAG[m]}>${marks(x)}</${MARK_TAG[m]}>`);
+const unmark = s => { const t = String(s ?? '').replace(MARKED, '$2'); return t === String(s ?? '') ? t : unmark(t); };
+const perWord = s => String(s ?? '').replace(MARKED, (_, m, x) => perWord(x).replace(/\S+/g, w => m + w + m));
+const rich = s => marks(esc(s));
+const linkify = s => marks(esc(s).replace(REF_IN_TEXT, (all, b, n) => { const r = /^(AD|BC|Lesson|Year|About|Born|Died)$/.test(b) ? null : parseRef(`${b} ${n}`); return r ? refLink(r, all) : all; }));
+// The paragraphs of a lesson text: one for each line. A line that starts with "• " or "1. " is an item of a list.
+const richParas = (s, cls = '', say = linkify) => String(s ?? '').split('\n').map(x => { const c = [cls, /^(•|\d+\.) /.test(x) ? 'li' : ''].filter(Boolean).join(' '); return `<p${c ? ` class="${c}"` : ''}>${say(x)}</p>`; }).join('');
 const keyOf = (b, c, v) => `${CODES[b - 1]}.${c}.${v}`;
 const unkey = k => { const [x, c, v] = k.split('.'); const b = CODES.indexOf(x) + 1; return { b, c: +c, v: +v, c2: +c, v2: +v }; };
 const covers = (r, b, c, v) => r.b === b && pad([b, c, v]) >= pad([r.b, r.c, r.v]) && pad([b, c, v]) <= (r.v ? pad([r.b, r.c2, r.v2]) : pad([r.b, r.c2, 999]));
@@ -197,11 +206,18 @@ function loadLaterFile(f) {
 // Tagalog and Cebuano words of a group, loaded only in that language. Without the file the page stays English.
 const TRANSLATED = { timelinePeople: 'data/timeline-people', timelineBooks: 'data/timeline-books', discipleship: 'data/topic-lessons', timeline: 'js/timeline-words' };
 const words2 = g => LANG !== 'en' && TRANSLATED[g] ? `${TRANSLATED[g]}.${LANG}.js` : '';
-const laterReady = groups => groups.every(g => laterDone.has(g) && (!words2(g) || laterDone.has(words2(g))));
+// Tagalog and Cebuano lessons the administrator has written (docs/v267/README.md): one file for each kind, listed in index.html when
+// there is one. ownWords gives a lesson in the chosen language, or the English master when it is not translated.
+const LESSON_WORDS = { lessons: 'data/lessons', theology: 'data/theology', discipleship: 'data/discipleship', jesus: 'data/jesus-lessons', related: 'data/related-studies', bibleHistory: 'data/bible-history-lessons', bcAd: 'data/bc-ad-lessons', calendarLessons: 'data/calendar-lessons' };
+const lessonWords = (g, lang = LANG) => { const f = `${LESSON_WORDS[g]}.${lang}.js`; return lang !== 'en' && LESSON_WORDS[g] && $('#later')?.content.querySelector(`script[src^="${f}?"]`) ? f : ''; };
+const loadLessonWords = (g, lang) => { const f = lessonWords(g, lang); return f ? loadLaterFile(f).then(() => laterDone.add(f), () => laterDone.add(f)) : Promise.resolve(); };
+const ownWords = (g, key, x, lang = LANG) => globalThis.FOT_TRANSLATED?.[LESSON_WORDS[g].slice(5) + '.' + lang]?.[key]?.x || x;
+const wordsNote = (g, key) => { const w = globalThis.FOT_TRANSLATED?.[LESSON_WORDS[g].slice(5) + '.' + LANG]?.[key]; return w && w.status !== 'reviewed' ? `<p class="hint draft" role="note">${LANG === 'tl' ? 'Burador na salin — sinusuri pa.' : 'Draft nga hubad — susihon pa.'}</p>` : ''; };
+const laterReady = groups => groups.every(g => laterDone.has(g) && (!words2(g) || laterDone.has(words2(g))) && (!lessonWords(g) || laterDone.has(lessonWords(g))));
 // The parts that wait for data/history.js are downloaded beside it, not after it. They still run in order.
 const warm = groups => { if (!laterWait['data/history.js']) for (const g of groups) if (FIRST[g]?.includes('history')) for (const f of [...LATER.history, ...LATER[g], words2(g)]) if (f && !laterWait[f]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: laterSrc(f) })); };
 // In one group the files run in order, because js/theology.js reads data/theology.js.
-const loadLater = groups => warm(groups) || Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
+const loadLater = groups => warm(groups) || Promise.all(groups.map(async g => { if (STYLES[g]) loadStyle(STYLES[g]); if (FIRST[g]) await loadLater(FIRST[g]); const w = words2(g); if (w && !laterDone.has(w)) { await loadLaterFile(w).catch(() => {}); laterDone.add(w); } await loadLessonWords(g); for (const f of LATER[g]) await loadLaterFile(f); laterDone.add(g); }));
 // Ask for the front page early.
 if (globalThis.location?.hash === '') for (const f of ['js/home.js', 'data/reading-plan.js', 'js/reading-calendar.js', 'js/reading-progress.js']) (laterWait[f] = fetchScript(f + new URL(document.currentScript.src).search).catch(e => { delete laterWait[f]; throw e; })).catch(() => {});
 
@@ -343,7 +359,7 @@ function versePanelNow(r) {
   const one = r.v && r.c === r.c2 && r.v === r.v2;
   const list = (title, html) => html ? `<section class="verse-section"><h3>${title}</h3><div>${html}</div></section>` : '';
   const [notes, using] = notesAt(r);
-  const noteHtml = notes.length || using.length ? langNote() + notes.map(n => `<article><h3><a href="${noteUrl(n)}">${esc(n.title)}</a></h3>${r.v ? '' : `<p class="tg">${refLink(parseRef(n.primary))}</p>`}<p>${esc(n.explanation)}</p>${noteSources(n)}<p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") + (using.length ? `<p>Notes on other passages that use this verse:</p><p>${using.map(n => `<a class="chip" href="${noteUrl(n)}">${esc(n.title)}</a>`).join('')}</p>` : '') : "";
+  const noteHtml = notes.length || using.length ? langNote() + notes.map(n => `<article><h3><a href="${noteUrl(n)}">${esc(n.title)}</a></h3>${r.v ? '' : `<p class="tg">${refLink(parseRef(n.primary))}</p>`}${richParas(n.explanation, '', rich)}${noteSources(n)}<p class="tg">${n.related.map(x => { const q = parseRef(x); return q ? refLink(q) : esc(x); }).join(" ")}</p></article>`).join("") + (using.length ? `<p>Notes on other passages that use this verse:</p><p>${using.map(n => `<a class="chip" href="${noteUrl(n)}">${esc(n.title)}</a>`).join('')}</p>` : '') : "";
   const rows = rs => rs.map(x => `<li>${refLink(x)}<div data-verse="${refData(x)}"></div></li>`).join('');
   const out = r.v ? crossOut(r.b, r.c, r.v) : [], back = r.v ? crossBack(r.b, r.c, r.v) : [];
   const k = `${r.b}.${r.c}.${r.v}`;

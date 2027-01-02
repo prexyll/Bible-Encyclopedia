@@ -26,6 +26,9 @@ const FOTLibrary = (() => {
     drawing: ['visuals'], map: ['atlas'], wild: ['atlas', 'mapWild'], event: ['atlas'], tribes: ['maps', 'tribes'],
     term: ['encyclopedia', 'encTerms'], gloss: ['encyclopedia', 'encTerms'], person: ['encyclopedia', 'encNames'], place: ['encyclopedia', 'encNames'],
   };
+  // The kinds the administrator can write in Tagalog and Cebuano (js/core.js, LESSON_WORDS).
+  const WORDED = { lesson: 'lessons', theology: 'theology', disciple: 'discipleship', jesus: 'jesus', study: 'related', bh: 'bibleHistory', bcad: 'bcAd', calendar: 'calendarLessons' };
+  const local = (kind, key, x, lang, make) => { const y = typeof ownWords === 'undefined' ? x : ownWords(WORDED[kind], key, x, lang); return { ...make(y), lang: y === x ? 'en' : lang }; };
   const loadOne = name => name.includes('/') ? loadLaterFile(name) : loadLater([name]);
   async function prepare(id) {
     if (typeof loadLater !== 'function') return;
@@ -103,7 +106,7 @@ const FOTLibrary = (() => {
     return entry('Bible Study Notes', bookGroup(b), x.id, x.title, x.make, { refs: [n.primary, ...(n.related || [])] });
   }));
 
-  source('disciple', () => (typeof DISCIPLESHIP === 'undefined' ? [] : DISCIPLESHIP.steps).map(s => entry('Discipleship', 'The 14 steps', 'disciple:' + s.step, `${s.step}. ${s.title}`, () => {
+  source('disciple', () => (typeof DISCIPLESHIP === 'undefined' ? [] : DISCIPLESHIP.steps).map(s => entry('Discipleship', 'The 14 steps', 'disciple:' + s.step, `${s.step}. ${s.title}`, lang => local('disciple', s.step, s, lang, s => {
     const KIND = { command: 'A command of Christ', promise: 'A promise', pattern: 'A pattern to follow', teaching: 'Teaching', practice: 'Good practice', view: 'Our teaching position' };
     // Names the lessons and theology studies the step points to, when they are loaded.
     const named = ([type, n]) => {
@@ -127,7 +130,7 @@ const FOTLibrary = (() => {
       ...topicLessons().filter(x => x.step === s.step).map(x => sec('Complete lesson on prayer', x.t)),
       ...(s.next ? [sec('Next step', s.next)] : []),
     ] };
-  }, { refs: [s.main, ...[...(s.rights || []), ...(s.teaching || [])].flatMap(x => x.refs), ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...[...(s.rights || []), ...(s.teaching || [])].map(x => x.title), ...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
+  }), { refs: [s.main, ...[...(s.rights || []), ...(s.teaching || [])].flatMap(x => x.refs), ...(s.points || []).flatMap(p => split(p[2])), ...(s.duties || []).flatMap(d => split(d.refs)), ...split(s.related)], keys: [...[...(s.rights || []), ...(s.teaching || [])].map(x => x.title), ...(s.points || []).map(p => p[0]), ...(s.duties || []).map(d => d.title)] })));
 
   // ---------- topic lessons (data/topic-lessons.js): the same record as the Study page ----------
   const topicLessons = () => list(typeof TOPIC_LESSONS === 'undefined' ? undefined : TOPIC_LESSONS);
@@ -173,12 +176,12 @@ const FOTLibrary = (() => {
     for (const [i, [kind, level, body]] of item.blocks.entries()) {
       if (kind === 'heading' && level < 3) { out.push(at = { heading: plain(body), text: '', refs: [], parts: [], at: i }); sub = ''; }
       else if (kind === 'heading') sub = plain(body);
-      else if (kind === 'text') words(plain(body));
-      else if (kind === 'list') words(JSON.parse(body).map((x, i) => (level ? i + 1 + '. ' : '• ') + plain(x)).join('\n'));
+      else if (kind === 'text') words(body);
+      else if (kind === 'list') words(JSON.parse(body).map((x, i) => (level ? i + 1 + '. ' : '• ') + x).join('\n'));
       else if (kind === 'table') {
-        const rows = JSON.parse(body).map(row => row.map(plain));
+        const rows = JSON.parse(body);
         // As on the Study page: the connections read as short lines, true comparisons stay as tables.
-        if (rows[0][0] === 'Type') words(rows.slice(1).map(([type, passage, note]) => `${type}: ${passage}. ${note}`).join('\n'));
+        if (rows[0][0] === 'Type') words(rows.slice(1).map(([type, passage, note]) => `**${plain(type)}:** ${passage}. ${note}`).join('\n'));
         else { const t = table('', rows); part({ text: t.text, intro: '', rows, table: true }); }
       } else if (kind === 'passage') part({ refs: split(body.split('|')) });
       else {
@@ -213,7 +216,7 @@ const FOTLibrary = (() => {
     // The 52 groups of the Gospel Chronology are the 52 lessons, in order, so the periods come from there.
     const periods = GOSPEL_CHRONOLOGY.periods.flatMap(p => p.groups.map(() => p.t));
     return JESUS_LESSONS.map(x => entry('Life of Christ', periods[x.n - 1], 'jesus:' + x.n, `${x.n}. ${x.t}`,
-      () => ({ title: x.t, sections: [...jesusSections(x), ...jesusDrawings(x.n)] }),
+      lang => local('jesus', x.n, x, lang, x => ({ title: x.t, sections: [...jesusSections(x), ...jesusDrawings(x.n)] })),
       { refs: passagesOf(x), keys: ['Jesus life and earthly ministry', ...x.blocks.filter(b => b[0] === 'heading' && !SAME_HEADING.test(b[2])).map(b => plain(b[2]))] }));
   });
 
@@ -411,13 +414,13 @@ const FOTLibrary = (() => {
   ]);
 
   // ---------- history lessons ----------
-  const history = (kind, sub, data) => source(kind, () => list(data()).map(item => entry('Church & World History', sub, `${kind}:${item.id}`, item.title, () => ({
+  const history = (kind, sub, data) => source(kind, () => list(data()).map(item => entry('Church & World History', sub, `${kind}:${item.id}`, item.title, lang => local(kind, item.id, item, lang, item => ({
     title: item.title, sections: [sec(item.title, item.summary, item.refs || []),
       ...item.sections.map(([h, body]) => sec(h, body)),
       ...(item.chart?.length ? [table('At a glance', [['', 'Meaning'], ...item.chart])] : []),
       ...(item.application ? [sec('Application', item.application)] : []),
       ...(item.sources?.length ? [sec('Sources', item.sources.map(s => [].concat(s.title || s[0] || s).join('')).join('\n'))] : [])],
-  }), { refs: split(item.refs || []), keys: item.sections.map(s => s[0]) })));
+  })), { refs: split(item.refs || []), keys: item.sections.map(s => s[0]) })));
   history('bh', 'History of the Bible', () => typeof FOT_BIBLE_HISTORY_LESSONS === 'undefined' ? undefined : FOT_BIBLE_HISTORY_LESSONS);
   history('bcad', 'BC and AD', () => typeof FOT_BC_AD_LESSONS === 'undefined' ? undefined : FOT_BC_AD_LESSONS);
   const MODULES = { 11: 'Church history', 12: 'Missionary history', 13: 'Philippine church history' };
@@ -519,9 +522,9 @@ const FOTLibrary = (() => {
   }), { keys: [s[4], s[1]] })));
 
   // ---------- Calendar and reading ----------
-  source('calendar', () => list(typeof FOT_CALENDAR_LESSONS === 'undefined' ? undefined : FOT_CALENDAR_LESSONS).map(x => entry('Calendar & Reading', 'Calendar lessons', 'calendar:' + x.id, x.title, () => ({
+  source('calendar', () => list(typeof FOT_CALENDAR_LESSONS === 'undefined' ? undefined : FOT_CALENDAR_LESSONS).map(x => entry('Calendar & Reading', 'Calendar lessons', 'calendar:' + x.id, x.title, lang => local('calendar', x.id, x, lang, x => ({
     title: x.title, sections: [sec('History', x.history), sec('The Bible', x.bible, x.refs || [])],
-  }), { refs: split(x.refs || []) })));
+  })), { refs: split(x.refs || []) })));
   source('calview', () => [
     entry('Calendar & Reading', 'Calendar charts', 'calview:feasts', 'The feasts of the LORD this year', () => {
       const now = new Date().getFullYear(), rows = [...FOTCalendarTools.feastDates(now + 3760), ...FOTCalendarTools.feastDates(now + 3761)].filter(f => f.date.endsWith(' ' + now));
@@ -584,8 +587,8 @@ const FOTLibrary = (() => {
       if (d.notes) out.push(sec('Chronology and interpretation notes', d.notes));
     }
     const l = id.startsWith('lesson:') && typeof LESSONS !== 'undefined' ? LESSONS.find(x => x[0] === +id.slice(7)) : null;
-    if (l?.[1].startsWith('Satan:') && typeof SATAN_STEPS !== 'undefined') out.push(table('Timeline of the ten steps', [['When', 'Step', 'Verses'], ...SATAN_STEPS.map(([w, title, refs]) => [w[0].toUpperCase() + w.slice(1), title, refs])]));
-    if (l?.[1].startsWith('Outer Court') && typeof tabernacleDiagram === 'function') {
+    if (l?.[0] === 108 && typeof SATAN_STEPS !== 'undefined') out.push(table('Timeline of the ten steps', [['When', 'Step', 'Verses'], ...SATAN_STEPS.map(([w, title, refs]) => [w[0].toUpperCase() + w.slice(1), title, refs])]));
+    if (l?.[0] === 129 && typeof tabernacleDiagram === 'function') {
       const plan = tabernacleDiagram();
       // The page's width limit is taken off, so the plan fills the slide.
       const drawing = plan.match(/<svg[\s\S]*<\/svg>/)?.[0].replace(' style="max-width:720px"', ''), names = [...plan.matchAll(/<li>(.*?)<\/li>/g)].map((m, i) => `${i + 1}. ${m[1]}`);
@@ -594,13 +597,14 @@ const FOTLibrary = (() => {
     return out;
   }
   // The item as sections ready for slides, with everything it needs loaded first.
-  async function doc(id) {
+  async function doc(id, lang = 'en') {
     await prepare(id);
+    if (WORDED[kindOf(id)] && typeof loadLessonWords === 'function') await loadLessonWords(WORDED[kindOf(id)], lang);
     const found = find(id);
     if (!found) return null;
     // Drawings that stand on their own do not need the hills; maps do.
     if (typeof loadLater === 'function' && (NEEDS[kindOf(id)] || []).includes('atlas')) await loadLater(['atlasHills', 'atlasHoly']);
-    const out = found.make();
+    const out = found.make(lang);
     out.sections.push(...extras(id));
     out.sections = out.sections.filter(s => s.parts?.length || s.text || s.rows || s.art || s.visual || s.refs?.length);
     return { ...out, library: true };

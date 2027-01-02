@@ -1,7 +1,7 @@
 // Jesus' life and earthly ministry: 52 lessons. The text comes from data/jesus-lessons.js, which the
 // SQLite master generates (schema v37); the related studies from data/related-studies.js (schema v33).
 // Scripture is shown by the shared lesson renderer.
-const studyInline = s => linkify(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const studyInline = linkify;
 // Flat markup in reading order, so Teaching and Presentation show it without any change to them.
 const studyBlock = ([kind, level, body]) => {
   if (kind === 'heading') return `<h2${level < 3 ? '' : ' class="jl-sub"'}>${studyInline(body)}</h2>`;
@@ -34,7 +34,7 @@ function viewJesusLessons(el, [id = '']) {
   // The eight periods come only from the Gospel Chronology. Its 52 groups are the 52 lessons, in the same order.
   const periodName = period => period.t.replace(/^(\d+)\.\s*/, 'Period $1 · ');
   loadStyle('jesus');
-  const base = '#/study/lesson/jesus', number = +id.slice(6) || 0, item = JESUS_LESSONS.find(x => x.n === number);
+  const base = '#/study/lesson/jesus', number = +id.slice(6) || 0, item = ownWords('jesus', number, JESUS_LESSONS.find(x => x.n === number));
   if (!item) {
     // One list in order: the lessons of each period under its name.
     let done = 0;
@@ -58,18 +58,18 @@ function viewJesusLessons(el, [id = '']) {
   }, []).map(([a, b]) => a === b ? a : a + '–' + b);
   const nav = LessonView.navigation(number > 1 ? { href: `${base}-${number - 1}`, label: '← Previous lesson' } : null,
     number < JESUS_LESSONS.length ? { href: `${base}-${number + 1}`, label: 'Next lesson →' } : null);
-  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>`
+  LessonView.mount(el, `<h1>${number}. ${esc(item.t)}</h1><p class="meta">${esc(periodName(period))} · Lesson ${number} of ${JESUS_LESSONS.length} · Gospel Chronology entries ${records.join(', ')}</p>${wordsNote('jesus', number)}`
     + `<div class="jesus-lesson">${item.blocks.map((b, i) => studyBlock(b) + jesusLabels(item, i) + related.filter(s => s.after === i).map(relatedLink).join('')).join('')}</div>` + nav, LessonView.crumb(base, 'Jesus’ Life and Ministry'));
 }
 // A study that stands beside a lesson (data/related-studies.js). It is not one of the 52 lessons.
 function viewRelatedStudy(el, id) {
   loadStyle('jesus');
-  const study = RELATED_STUDIES.find(s => s.id === id), lesson = `#/study/lesson/jesus-${study.lesson}`;
+  const study = ownWords('related', id, RELATED_STUDIES.find(s => s.id === id)), lesson = `#/study/lesson/jesus-${study.lesson}`;
   const back = LessonView.crumb(lesson, study.back);
   // The closing list of related lessons is navigation, so Presentation leaves it out of the slides.
   const first = study.blocks.findIndex(b => b[0] === 'link');
   const cut = first < 0 ? study.blocks.length : study.blocks.slice(0, first).map(b => b[0]).lastIndexOf('heading');
-  LessonView.mount(el, `<h1>${esc(study.t)}</h1><p class="meta">Related study for lesson ${study.lesson}</p>`
+  LessonView.mount(el, `<h1>${esc(study.t)}</h1><p class="meta">Related study for lesson ${study.lesson}</p>${wordsNote('related', id)}`
     + `<div class="jesus-lesson related-body">${study.blocks.slice(0, cut).map(studyBlock).join('')}</div>`
     + (first < 0 ? '' : `<nav class="related-links" aria-label="Related lessons">${study.blocks.slice(cut).map(studyBlock).join('')}</nav>`)
     , back);

@@ -33,6 +33,16 @@ const FOTSlides = (() => {
   }
 
   // Split long text into slide-sized pages without shrinking the projected letters.
+  // A lesson's **bold**, ~~italic~~ and __underlined__ words (js/core.js) as elements. The projector window has no js/core.js.
+  const MARK = /(\*\*|~~|__)(?=\S)([^\n]*?\S)\1/, TAG = { '**': 'strong', '~~': 'em', __: 'u' };
+  function write(node, text) {
+    let rest = String(text ?? '').replace(/(\*\*|~~|__) \1/g, ' '), m;
+    if (!MARK.test(rest)) { node.textContent = text ?? ''; return node; }
+    node.replaceChildren();
+    while ((m = MARK.exec(rest))) { node.append(rest.slice(0, m.index), write(node.ownerDocument.createElement(TAG[m[1]]), m[2])); rest = rest.slice(m.index + m[0].length); }
+    node.append(rest);
+    return node;
+  }
   function paginate(text, { chars = CHARS, lines = LINES } = {}) {
     const pages = [];
     let page = [], used = 0;
@@ -80,7 +90,7 @@ const FOTSlides = (() => {
   function textStage(doc, kind) {
     const s = stage(doc, kind), title = s.el('h2', 'fot-heading'), body = s.el('div', 'fot-body'), foot = s.el('p', 'fot-footer');
     return { done: s.done, fits(heading, text, size, footer = '') {
-      title.textContent = heading; body.textContent = text; body.style.fontSize = size + 'px'; foot.textContent = footer;
+      title.textContent = heading; write(body, text); body.style.fontSize = size + 'px'; foot.textContent = footer;
       s.main.replaceChildren(...[heading ? title : null, body, footer ? foot : null].filter(Boolean));
       return !spills(body, size) && !over(s.main);
     } };
@@ -163,7 +173,7 @@ const FOTSlides = (() => {
     title.textContent = heading; foot.textContent = footer;
     s.main.append(...[heading ? title : null, table, footer ? foot : null].filter(Boolean));
     const fits = batch => {
-      table.replaceChildren(...[head, ...batch].map((cells, i) => { const tr = s.el('tr'); tr.append(...cells.map(cell => { const c = s.el(i ? 'td' : 'th'); c.textContent = cell; return c; })); return tr; }));
+      table.replaceChildren(...[head, ...batch].map((cells, i) => { const tr = s.el('tr'); tr.append(...cells.map(cell => { const c = s.el(i ? 'td' : 'th'); return write(c, cell); })); return tr; }));
       return !over(s.main);
     };
     const groups = [];
@@ -317,11 +327,11 @@ const FOTSlides = (() => {
         main.append(media); return;
       }
       if (slide.heading) main.append(el(slide.kind === 'title' ? 'h1' : 'h2', 'fot-heading', slide.heading));
-      if (slide.body) main.append(slide.numbers ? numbered(slide) : el('div', 'fot-body', slide.body));
+      if (slide.body) main.append(slide.numbers ? numbered(slide) : slide.marks ? write(el('div', 'fot-body'), slide.body) : el('div', 'fot-body', slide.body));
       if (slide.kind === 'hymn') main.querySelector('.fot-body')?.setAttribute('dir', 'auto'); // songs in Hebrew, Arabic and so on
       if (slide.rows) {
         const table = el('table', 'fot-table');
-        slide.rows.forEach((cells, i) => { const tr = el('tr'); tr.append(...cells.map(cell => el(i ? 'td' : 'th', '', cell))); table.append(tr); });
+        slide.rows.forEach((cells, i) => { const tr = el('tr'); tr.append(...cells.map(cell => slide.marks ? write(el(i ? 'td' : 'th'), cell) : el(i ? 'td' : 'th', '', cell))); table.append(tr); });
         main.append(table);
       }
       if (slide.footer) main.append(el('p', 'fot-footer', slide.footer));

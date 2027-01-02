@@ -28,13 +28,16 @@ def render(db):
 
 def validate(db):
     rows = db.execute('SELECT id,topic_key,title,payload FROM curriculum_lesson ORDER BY id').fetchall()
-    if [r[0] for r in rows] != list(range(FIRST, FIRST + COUNT)):
+    # From v60 the administrator adds, changes and removes lessons (tools/fot_lesson_editor.py).
+    edited = db.execute('PRAGMA user_version').fetchone()[0] >= 60
+    if [r[0] for r in rows] != list(range(FIRST, FIRST + COUNT)) and not (edited and all(r[0] >= FIRST for r in rows)):
         raise ValueError('Curriculum lesson inventory mismatch')
     for number, topic, title, payload in rows:
         row = json.loads(payload)
         if row[:3] != [number, title, topic] or not row[7] or not row[8] or any(not p[1] and not p[3] for p in row[8]):
             raise ValueError(f'Curriculum lesson {number} is incomplete')
-    if db.execute("SELECT count(*) FROM dataset_record WHERE asset_path='data/lessons.js' AND dataset_name='LESSONS'").fetchone()[0] != 102:
+    first = db.execute("SELECT count(*) FROM dataset_record WHERE asset_path='data/lessons.js' AND dataset_name='LESSONS'").fetchone()[0]
+    if first != 102 and not (edited and first < 102):
         raise ValueError('The 102 earlier lessons changed')
 
 

@@ -6,7 +6,7 @@ import argparse,hashlib,json,os,sqlite3,tempfile
 HERE=Path(__file__).resolve().parent
 ASSET='data/historical-studies.js'
 COUNTS={7:{11:22},8:{11:22,12:12},9:{11:22,12:12,13:12},10:{11:22,12:12,13:12},11:{11:22,12:12,13:12},12:{11:22,12:12,13:12},13:{11:22,12:12,13:12},14:{11:22,12:12,13:12},15:{11:22,12:12,13:12},16:{11:22,12:12,13:12},17:{11:22,12:12,13:12},18:{11:22,12:12,13:12},19:{11:22,12:12,13:12},20:{11:22,12:12,13:12},21:{11:22,12:12,13:12},22:{11:22,12:12,13:12},23:{11:22,12:12,13:12}}
-COUNTS.update({v:COUNTS[23] for v in range(24,60)})
+COUNTS.update({v:COUNTS[23] for v in range(24,61)})
 SCHEMA='''
 CREATE TABLE historical_study(id INTEGER PRIMARY KEY,module INTEGER NOT NULL CHECK(module BETWEEN 11 AND 14),title TEXT NOT NULL,year INTEGER NOT NULL CHECK(year<>0),era INTEGER NOT NULL REFERENCES church_era(id),category TEXT NOT NULL,people TEXT NOT NULL,date_note TEXT NOT NULL,application TEXT NOT NULL,illustration TEXT NOT NULL);
 CREATE TABLE historical_section(study_id INTEGER REFERENCES historical_study(id),ordinal INTEGER CHECK(ordinal>0),heading TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(study_id,ordinal));
@@ -19,6 +19,10 @@ def validate(db):
  version=db.execute('PRAGMA user_version').fetchone()[0]
  if version not in COUNTS: raise ValueError('Unsupported historical-study schema')
  if db.execute('PRAGMA integrity_check').fetchall()!=[('ok',)] or db.execute('PRAGMA foreign_key_check').fetchall(): raise ValueError('Historical master integrity failed')
+ complete(db)
+
+def complete(db):
+ version=db.execute('PRAGMA user_version').fetchone()[0]
  if dict(db.execute('SELECT module,count(*) FROM historical_study GROUP BY module'))!=COUNTS[version]: raise ValueError('Historical study inventory mismatch')
  for ident, in db.execute('SELECT id FROM historical_study'):
   for table,minimum in [('historical_section',3),('historical_source',1),('historical_reference',1),('historical_location',1)]:
@@ -28,8 +32,9 @@ def validate(db):
  if db.execute("SELECT 1 FROM historical_source WHERE trim(title)='' OR trim(rights)='' LIMIT 1").fetchone(): raise ValueError('Missing historical source rights')
  if db.execute('SELECT 1 FROM historical_reference r WHERE (SELECT count(*) FROM canonical_verse v WHERE v.book_id=r.book_id AND v.chapter=r.chapter AND v.verse BETWEEN r.first_verse AND r.last_verse)<>r.last_verse-r.first_verse+1 LIMIT 1').fetchone(): raise ValueError('Invalid historical Scripture range')
 
-def render(db):
- validate(db)
+def render(db,checked=False):
+ # checked: the lesson editor reads one study from a master whose whole file was already checked
+ if not checked: validate(db)
  db.row_factory=sqlite3.Row
  try:
   studies=[]

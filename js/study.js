@@ -80,15 +80,15 @@ function viewStudy(el, [tab = '', id, at, sub]) {
   if (tab === 'gospel-roads') {
     if(id==='three-standards') {
       const lesson=FOT_GOSPEL_STANDARDS, passages=refs=>LessonView.passages(refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null});
-      return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.intro)}</p>
-      ${lesson.sections.map(s=>`<section class="lpt"><h2>${esc(s.title)}</h2>${passages(s.refs)}</section>${s.points.map(x=>`<section class="lpt"><h3>${esc(x.title)}</h3><p>${esc(x.explanation)}</p>${passages(x.refs)}</section>`).join('')}`).join('')}
+      return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1>${richParas(lesson.intro, 'lead', rich)}
+      ${lesson.sections.map(s=>`<section class="lpt"><h2>${esc(s.title)}</h2>${passages(s.refs)}</section>${s.points.map(x=>`<section class="lpt"><h3>${esc(x.title)}</h3>${richParas(x.explanation, '', rich)}${passages(x.refs)}</section>`).join('')}`).join('')}
       <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
     }
     const road=FOT_GOSPEL_ROADS.find(r=>r.id===id);
     if (road) return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(road.title)}</h1>
-      <p class="lead">${esc(road.description)}</p>
+      ${richParas(road.description, 'lead', rich)}
       <nav class="daniel-lesson-timeline" aria-label="Gospel road steps">${road.steps.map(s=>`<a class="section-panel" href="#road-step-${s.number}"><b>${s.number}. ${esc(s.title)}</b><small>${esc(s.refs)}</small></a>`).join('')}</nav>
-      ${road.steps.map(s=>`<section id="road-step-${s.number}" class="lpt"><h2>${s.number}. ${esc(s.title)}</h2><p>${esc(s.explanation)}</p>${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null})}</section>`).join('')}
+      ${road.steps.map(s=>`<section id="road-step-${s.number}" class="lpt"><h2>${s.number}. ${esc(s.title)}</h2>${richParas(s.explanation, '', rich)}${LessonView.passages(s.refs.split(';').map(x=>parseRef(x.trim())).filter(Boolean),{max:null})}</section>`).join('')}
       <p class="hint">All paths explain the same Gospel of salvation by grace through faith in Jesus Christ. This outline is a teaching method, not a separate plan of salvation.</p>
       <p><a class="btn" href="#/study/lesson/five-things-to-know-to-be-saved">Five Things People Need to Know to Be Saved</a></p>`);
     return listPage(`<h1>How to Share the Gospel</h1><p class="lead">Choose a Bible-based teaching path. Every road uses ${scriptureTitle('KJV Scripture','Scripture')} and leads to the same Gospel of Jesus Christ.</p>
@@ -104,21 +104,21 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     return page(`${LessonView.crumb('#/study/gospel-roads','Gospel Sharing')}<h1>${esc(lesson.title)}</h1>
       <p class="meta">${esc(lesson.subtitle)} · ${scriptureTitle('KJV Bible study','Bible study')}</p>
       <p class="lead">A practical gospel-sharing outline: Sin, Death, Judgment, Hell, Heaven, and how to respond to Jesus Christ.</p>
-      ${lesson.sections.map((s,i)=>s.title==='Sin' ? `<section class="lpt"><h2>${i+1}. Sin</h2>${lesson.sinTypes.map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.explanation)}</p>${passages(x.refs)}`).join('')}</section>${lesson.requirements.map((x,n)=>`<section class="lpt"${n?'':' id="three-requirements"'}><${n?'h3':'h2'}>${esc(x.title)}</${n?'h3':'h2'}>${x.refs?passages(x.refs):''}</section>`).join('')}<p><a class="btn" href="#/study/gospel-roads/three-standards">Complete lesson: ${esc(FOT_GOSPEL_STANDARDS.title)}</a></p>` : LessonView.point({number:i+1,title:s.title,text:esc(s.explanation),refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null}))).join('')}
+      ${lesson.sections.map((s,i)=>!i ? `<section class="lpt"><h2>${i+1}. Sin</h2>${lesson.sinTypes.map(x=>`<h3>${esc(x.title)}</h3>${richParas(x.explanation, '', rich)}${passages(x.refs)}`).join('')}</section>${lesson.requirements.map((x,n)=>`<section class="lpt"${n?'':' id="three-requirements"'}><${n?'h3':'h2'}>${esc(x.title)}</${n?'h3':'h2'}>${x.refs?passages(x.refs):''}</section>`).join('')}<p><a class="btn" href="#/study/gospel-roads/three-standards">Complete lesson: ${esc(FOT_GOSPEL_STANDARDS.title)}</a></p>` : LessonView.point({number:i+1,title:s.title,text:s.explanation,refs:s.refs.split(';').map(x=>x.trim())},refs=>LessonView.passages(refs,{max:null}))).join('')}
       ${drawings('lesson', 'five-things')}
       <p class="hint">Based on the supplied Five Things teaching outline. ${scriptureTitle('Scripture references are displayed from the KJV.','Scripture is shown in the Bible of the language you chose.')} Some references in the source notes require editorial checking.</p>`);
   }
   if (tab === 'lesson' && id === 'daniel-9-seventy-weeks') {
     const lesson = FOT_DANIEL_LESSON;
     const sections = lesson.sections.map(s => LessonView.point({
-      title:s.heading, text:esc(s.explanation), refs:s.refs.split(';').map(r=>r.trim()).filter(Boolean),
+      title:s.heading, text:s.explanation, refs:s.refs.split(';').map(r=>r.trim()).filter(Boolean),
       number:s.ordinal
     }, refs => LessonView.passages(refs, {max:null}))).join('').replace(/<p>(?=<a [^>]*>[^<]*<\/a> \(KJV\):)/g, '<p translate="no" lang="en">');
     const timeline = '<h2>Complete chronological chart</h2><ol class="daniel-lesson-timeline">'+
       lesson.timeline.map(x=>'<li><strong>'+esc(x.label)+'</strong><span>'+esc(x.chronology)+'</span><small>'+esc(x.kjv_references || x.refs)+'</small></li>').join('')+'</ol>';
     return page(`${LessonView.crumb('#/study/lesson','Lessons')}<h1>${esc(lesson.title)}</h1><p class="meta">Daniel 9:24–27 · Bible Prophecy · Complete Study</p>
-      <p class="lead">${esc(lesson.summary)}</p><p><a class="btn main" href="#/prophecy/weeks">Daniel 9 prophecy drawing</a> <a class="btn" href="#/calendar-tools/daniel">Seventy Weeks calculator</a></p>
-      ${sections}${timeline}${drawings('lesson', 'daniel')}<div class="viewbox"><h2>Chronology and interpretation notes</h2><p>${esc(lesson.notes)}</p></div>`);
+      ${richParas(lesson.summary, 'lead', rich)}<p><a class="btn main" href="#/prophecy/weeks">Daniel 9 prophecy drawing</a> <a class="btn" href="#/calendar-tools/daniel">Seventy Weeks calculator</a></p>
+      ${sections}${timeline}${drawings('lesson', 'daniel')}<div class="viewbox"><h2>Chronology and interpretation notes</h2>${richParas(lesson.notes, '', rich)}</div>`);
   }
   if (tab === 'reading') { viewReadingCalendar(el, [id]); return; }
   if (tab === 'gospel') { viewGospelHarmony(el); return; }
@@ -129,8 +129,8 @@ function viewStudy(el, [tab = '', id, at, sub]) {
     return listPage(`<h1>Hebrew and Greek words</h1><p class="hint">${STRONGS.length} key words from Strong's dictionaries. The meanings keep Strong's own short wording.</p>${STRONGS.map(wCard).join('')}`);
   }
   if (tab === 'lesson') {
-    const l = LESSONS.find(y => y[0] === +id);
-    if (l) { const ps = PROPHECIES.filter(p => p.lessons?.includes(l[0])), i = LESSONS.indexOf(l); return page(`${crumb}${LessonView.heading(l[0], l[1], LG[l[2]] || l[2])}<p class="lead">${linkify(l[7] || '')}</p>
+    const at = LESSONS.findIndex(y => y[0] === +id), l = at < 0 ? null : ownWords('lessons', +id, LESSONS[at]);
+    if (l) { const ps = PROPHECIES.filter(p => p.lessons?.includes(l[0])), i = at; return page(`${crumb}${LessonView.heading(l[0], l[1], LG[l[2]] || l[2])}${wordsNote('lessons', l[0])}${richParas(l[7] || '', 'lead')}
       ${lessonPoints(l, l[0] > 102 ? (refs, o) => quotes(refs, {...o, max: 200}) : quotes)}${drawings('lesson', l[0])}${typeof lessonExtra === 'function' ? lessonExtra(l) : ''}${l[5].length ? `<h2>Main Bible books</h2>${l[5].map(b => { const n = bookId(b); return n ? `<a class="chip" href="#/bible/${n}/1">${esc(bookName(n))}</a>` : ''; }).join('')}` : ''}${ps.length ? `<h2>Related prophecy</h2><p class="hint">Study more: the prophecy page that goes with this lesson.</p><div class="gallery">${ps.map(pThumb).join('')}</div>` : ''}
       ${LessonView.navigation(LESSONS[i - 1] && {href:'#/study/lesson/'+LESSONS[i - 1][0],label:'← '+t('prev')}, LESSONS[i + 1] && {href:'#/study/lesson/'+LESSONS[i + 1][0],label:t('next')+' →'})}`); }
     const gs = [...new Set(LESSONS.map(x => x[2]))];

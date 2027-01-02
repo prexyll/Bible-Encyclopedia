@@ -23,6 +23,7 @@ function app() {
     LESSONS: [['1', 'First Lesson', '', '', '', '', '', 'Opening words', [['Point one', 'God speaks.', ['John 3:16'], []], ['Point two', 'We listen.', [], []]]]],
     CEB: { 'First Lesson': 'Unang Leksyon' },
   });
+  vm.runInContext(read('js/core.js').match(/const MARKED = [\s\S]*?const perWord = .*;/)[0], context); // the emphasis marks of the lessons
   for (const f of ['fot-slides', 'fot-translate', 'fot-content', 'fot-service-schedule', 'fot-show'])
     vm.runInContext(read(`js/${f}.js`), context);
   vm.runInContext('globalThis.api={FOTSlides,FOTTranslate,FOTContent,FOTShow,FOTServiceSchedule}', context);
@@ -89,7 +90,7 @@ test('hymns are never translated, whatever language is selected', async () => {
   assert.deepEqual(Array.from(built.slides.slice(1), s => [s.heading, s.body]),
     [['Verse 1', 'First verse'], ['Chorus', 'Refrain words'], ['Verse 2', 'Second verse'], ['Chorus', 'Refrain words']]);
   assert.ok(built.slides.every(s => s.kind === 'hymn' && s.lang === 'en'));
-  await assert.rejects(FOTContent.build({ type: 'hymn', collection: 'ceb', number: '1' }, 'ceb', { hymn: () => null }), /Unlock/);
+  await assert.rejects(FOTContent.build({ type: 'hymn', collection: 'ceb', number: '1' }, 'ceb', { hymn: () => null }), /Activate the Cebuano hymnal/);
 });
 
 test('photos, media and long text become slides without shrinking the letters', async () => {

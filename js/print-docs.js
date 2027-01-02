@@ -11,6 +11,7 @@ const PrintDocs = (() => {
     studies: { name: 'Comparative and related studies', files: ['comparative', 'related', 'lessonText'] },
   };
   const KIND = { lesson: 'lessons', step: 'believers', topic: 'believers', tract: 'tracts', theology: 'theology', comparative: 'studies', study: 'studies', gospel: 'studies', daniel: 'studies', note: 'studies' };
+  const WORDED = { lesson: 'lessons', theology: 'theology', step: 'discipleship', study: 'related' };
   const load = id => loadLater(GROUPS[KIND[id.split(':')[0]]].files);
   const named = lang => PRINT_SETS.labels[lang];
   const refsOf = x => (Array.isArray(x) ? x : String(x || '').split(';')).map(s => s.trim()).filter(Boolean);
@@ -53,9 +54,9 @@ const PrintDocs = (() => {
       return { h: t.head, parts: [['text', t.text], ['refs', of(b, 'main', 'more')], ...(answer.length ? [['text', `${PRINT_TRACTS.labels[lang].provides}: ${t.answer}`], ['refs', answer]] : [])] };
     }) };
   }
-  function study(id) {
-    const doc = FOTContent.lesson(id).make(), flat = doc.sections.flatMap(s => s.parts || [s]).filter(s => !s.visual);
-    return { title: doc.title, main: [], lead: '', sections: flat.map(s => point(s.heading === doc.title ? '' : s.heading, s.rows ? s.intro : s.text, s.refs, s.rows)).filter(s => s.parts.length) };
+  function study(id, lang) {
+    const doc = FOTContent.lesson(id).make(lang), flat = doc.sections.flatMap(s => s.parts || [s]).filter(s => !s.visual);
+    return { title: doc.title, lang: doc.lang || 'en', main: [], lead: '', sections: flat.map(s => point(s.heading === doc.title ? '' : s.heading, s.rows ? s.intro : s.text, s.refs, s.rows)).filter(s => s.parts.length) };
   }
 
   // The lessons of one group: [id, title, languages its words are in].
@@ -71,10 +72,15 @@ const PrintDocs = (() => {
     const [kind, key] = [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)];
     if (kind === 'topic' && lang !== 'en') await loadLaterFile(`data/topic-lessons.${lang}.js`).catch(() => {});
     if (kind === 'step') await loadLater(['lessons', 'curriculum']);
+    if (WORDED[kind]) await loadLessonWords(WORDED[kind], lang);
+    // A lesson the administrator has written in this language (js/core.js, ownWords).
+    const own = (group, x, at, make) => { const y = ownWords(group, at, x, lang); return y === x ? make(x) : { ...make(y), lang, draft: globalThis.FOT_TRANSLATED[LESSON_WORDS[group].slice(5) + '.' + lang][at].status !== 'reviewed' }; };
     const has = (list_, test) => { const x = list_.find(test); if (!x) throw new Error('No such lesson'); return x; };
-    const doc = kind === 'lesson' ? lesson(has(LESSONS, l => l[0] === +key)) : kind === 'theology' ? theology(has(THEOLOGY, r => r.n === +key)) : kind === 'step' ? step(has(DISCIPLESHIP.steps, s => s.step === +key))
-      : kind === 'topic' ? topic(has(TOPIC_LESSONS, x => x.slug === key), lang) : kind === 'tract' ? tract(has(PRINT_TRACTS.library, t => t.slug === key && t.ready).slug, lang) : study(id);
-    return { id, lang: 'en', apply: '', end: '', review: [], ...doc };
+    const doc = kind === 'lesson' ? own('lessons', has(LESSONS, l => l[0] === +key), +key, lesson) : kind === 'theology' ? own('theology', has(THEOLOGY, r => r.n === +key), +key, theology) : kind === 'step' ? own('discipleship', has(DISCIPLESHIP.steps, s => s.step === +key), +key, step)
+      : kind === 'topic' ? topic(has(TOPIC_LESSONS, x => x.slug === key), lang) : kind === 'tract' ? tract(has(PRINT_TRACTS.library, t => t.slug === key && t.ready).slug, lang) : study(id, lang);
+    // Every word carries its own emphasis here, because the page cuts a text between words and sentences.
+    const part = ([k, v]) => [k, k === 'text' ? perWord(v) : k === 'list' ? v.map(perWord) : k === 'rows' ? v.map(r => r.map(perWord)) : v];
+    return { id, lang: 'en', apply: '', ...doc, ...(doc.more ? { more: perWord(doc.more) } : {}), lead: perWord(doc.lead), apply: perWord(doc.apply || ''), end: perWord(doc.end || ''), review: (doc.review || []).map(perWord), sections: doc.sections.map(s => ({ ...s, h: unmark(s.h), parts: s.parts.map(part) })) };
   }
 
   // ---------- Verses ----------
@@ -104,7 +110,7 @@ const PrintDocs = (() => {
     const T = named(o.lang), ed = EDITION[o.lang], short = o.length === 'one', trim = o.trim || 0, out = [], pre = o.key || '', words = doc.lang === 'en' ? 'en' : doc.lang === 'tl' ? 'fil' : 'ceb';
     let n = 0;
     const add = b => { out.push(b); return b; };
-    const text = (key, value, extra = {}) => { const id = pre + key, now = o.edits?.[id] ?? value; if (now) add({ id, tag: 'p', text: now, edit: true, split: true, lang: words, ...extra }); };
+    const text = (key, value, extra = {}) => { const id = pre + key, now = o.edits?.[id] ?? value; if (now) add({ id, tag: 'p', text: now, edit: true, split: true, rich: true, lang: words, ...extra }); };
     const heading = (key, value, extra = {}) => text(key, value, { tag: 'h2', keep: true, split: false, ...extra });
     const label = (value, cls = '') => add({ tag: 'h2', cls: 'lb ' + cls, text: value, keep: true });
     const named_ = (refs, written) => { if (refs.length) add({ tag: 'p', cls: 'also', text: `${written ? T.also : T.read}: ${refs.map(r => nameOf(r, ed)).join(' · ')}`, split: true }); };
@@ -136,7 +142,7 @@ const PrintDocs = (() => {
         else if (!o.words || trim > 2) return;
         else if (kind === 'text') { if (!short || !j || !s.parts.slice(0, j).some(p => p[0] === 'text')) text(`s${i}t${j}${short ? 's' : ''}`, `${s.wrong && !j ? T.bible + ': ' : ''}${local(short ? first(value) : value, ed)}`); }
         else if (kind === 'list') { if (!short) value.forEach((x, k) => text(`s${i}t${j}.${k}`, `${k + 1}. ${local(x, ed)}`, { cls: 'li' })); }
-        else if (!short) add({ tag: 'table', rows: value, lang: words });
+        else if (!short) add({ tag: 'table', rows: value, lang: words, rich: true });
       });
       if (s.h && refs.length && !s.wrong) asked.push([h, refs, s.parts.find(p => p[0] === 'text')?.[1] || '']);
       if (o.lines && s.h && !s.wrong && !part) add({ tag: 'div', cls: 'wl', lines: 2 });
@@ -156,7 +162,7 @@ const PrintDocs = (() => {
       if (chosen.length) label(T.questions);
       chosen.forEach(([q, answer, refs], i) => {
         text(`q${i}`, `${i + 1}. ${q}`, { cls: 'qu', keep: true, lang: '' });
-        if (o.teacher && answer) add({ tag: 'p', cls: 'an', text: `${T.answers}: ${first(answer)} (${refs.map(r => nameOf(r, ed)).join('; ')})`, split: true });
+        if (o.teacher && answer) add({ tag: 'p', cls: 'an', text: `${T.answers}: ${first(answer)} (${refs.map(r => nameOf(r, ed)).join('; ')})`, split: true, rich: true });
         else add({ tag: 'div', cls: 'wl', lines: short || o.tight ? 1 : 2 });
       });
     }

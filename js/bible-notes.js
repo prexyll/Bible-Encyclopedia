@@ -83,7 +83,7 @@ const BibleNotes = (() => {
   function note(el, id) {
     const n = PASSAGE_NOTES.find(x => x.id === id); if (!n) { location.replace(HOME); return; }
     const i = all().findIndex(x => x.n === n), step = (x, text) => x && { href: noteUrl(x.n), label: text }, at = parseRef(n.primary), kjv = refs => LessonView.passages(refs, { max: null });
-    LessonView.mount(el, `<h1>${esc(n.title)}</h1><p class="meta">${esc(n.topic)} · ${esc(n.primary)}</p>${langNote()}<p class="lead">${linkify(n.explanation)}</p>
+    LessonView.mount(el, `<h1>${esc(n.title)}</h1><p class="meta">${esc(n.topic)} · ${esc(n.primary)}</p>${langNote()}${richParas(n.explanation, 'lead')}
       ${LessonView.point({ title: 'Main passage', refs: [n.primary] }, kjv)}${n.related.length ? LessonView.point({ title: 'Related passages', refs: n.related }, kjv) : ''}
       ${noteSources(n)}<nav class="row" aria-label="Open in the Bible"><a class="btn" href="${refUrl(at)}">Open ${esc(refName(at))} in the Bible</a></nav>
       ${i < 0 ? '' : LessonView.navigation(step(all()[i - 1], '← ' + t('prev')), step(all()[i + 1], t('next') + ' →'))}`, LessonView.crumb(HOME, 'Bible Study Notes'));
