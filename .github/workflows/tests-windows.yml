@@ -32,7 +32,7 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install chromium
-          python -m pip install pypdf pillow
+          python -m pip install pypdf pillow numpy
       - name: Search the path as on a developer PC (Git's extra tools are not on it)
         shell: node {0}
         run: |

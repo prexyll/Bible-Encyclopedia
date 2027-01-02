@@ -81,7 +81,7 @@ history (the usual `git clone` does). Then, in the repository folder, once:
 
     npm install --no-save playwright
     npx playwright install chromium
-    python -m pip install pypdf pillow
+    python -m pip install pypdf pillow numpy
 
 If your copy of the repository was made before 2026-12-26, clone it again: an older copy may have Windows line endings,
 and two database tests compare exact bytes. After that the commands are the same as above, for example `node tests/run.mjs quick`. If PowerShell refuses to run
@@ -120,7 +120,7 @@ any test fails or takes more than 15 minutes, and prints how to run the failed o
 
 ## What the computer needs
 
-- Node 22 or newer, Python 3 with the `pypdf` and `pillow` packages, and Git with the full history (some tests take an older copy of the app from it).
+- Node 22 or newer, Python 3 with the `pypdf`, `pillow` and `numpy` packages, and Git with the full history (some tests take an older copy of the app from it).
 - Playwright for Node (`npm.cmd install --no-save playwright` on Windows, `npm install --no-save playwright` elsewhere),
   or `PLAYWRIGHT_MODULE` set to its `index.mjs`. Google Chrome for the tests that drive it directly.
 - On Linux without a screen, `xvfb-run`; the runner uses it by itself.
