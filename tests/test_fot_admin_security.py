@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import admin_master  # noqa: E402
@@ -47,6 +48,29 @@ class Security(unittest.TestCase):
 
     def setUp(self):
         self.panel.failed, self.panel.wait_until = 0, 0
+
+    def test_a_page_that_asks_for_everything_at_once_is_not_refused(self):
+        # On Windows the sixth file at one moment was refused, and the page opened without a part of its program (2027-01-02).
+        home = self.code['Home'](Path(self.temp.name) / 'busy')
+        server, panel = self.code['serve'](home, 0)  # nobody answers yet: all of them wait in the line
+        waiting = []
+        try:
+            for n in range(40):
+                try:
+                    waiting.append(socket.create_connection(('127.0.0.1', panel.port), timeout=3))
+                except OSError as error:
+                    self.fail(f'only {n} connections found a place: {error}')
+        finally:
+            for s in waiting:
+                s.close()
+            server.server_close()
+
+    def test_programs_never_get_the_input_of_the_panel(self):
+        # On Windows `git show` waited for ever while another part of the program read that input, and with it every page (2027-01-02).
+        with mock.patch('subprocess.run', wraps=subprocess.run) as run:
+            self.assertIn('const LESSONS', self.panel.content.at_head('data/lessons.js'))
+            self.panel.content.git('status', '--short')
+        self.assertEqual([c.kwargs.get('stdin') for c in run.call_args_list], [subprocess.DEVNULL] * 2)
 
     def raw(self, text):
         with socket.create_connection(('127.0.0.1', self.panel.port), timeout=10) as s:

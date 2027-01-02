@@ -53,7 +53,7 @@ async function everyPage(width, height) {
   for (const [menu, href] of [...['prophecy', 'map', 'survey', 'gospel', 'links', 'reading', 'dispensations', 'end'].map(n => ['study', '#/' + n]), ['time', '#/prophecy']]) {
     await press(page.locator(`#nav a[data-to="${menu}"]`));
     await press(page.locator(`${LINKS[menu]}[href="${href}"]`).first());
-    await page.waitForFunction(h => location.hash === h, href);
+    await page.waitForFunction(h => location.hash === h || location.hash.startsWith(h + '/'), href); // #/map goes on to #/map/bible/1 by itself, sometimes before this looks
   }
   const names = new Set([...links.keys()].map(h => h.split('/')[1]));
   for (const h of links.keys()) { const [, name, part] = h.split('/'); if (name === 'study' && part) names.add(part === 'word' ? 'words' : part); } // #/study/word draws the Words page

@@ -90,7 +90,10 @@ async function shelf() {
           cut: all('.ps-cover, .ps-book').filter(x => x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1).length, empty: all('.ps-book h2, .ps-book p, .ps-cover b, .ps-book a.btn').filter(x => !x.textContent.trim()).length, wide: document.documentElement.scrollWidth - innerWidth }; });
       sizes.add(...seen.size); assert.deepEqual({ ...seen, size: seen.size.length }, { cards: 10, cols, size: 1, whole: true, cut: 0, empty: 0, wide: 0 }, `${width} ${lang}`);
     }
-    await page.locator('.ps-book').last().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('.ps-book:last-child .ps-pic svg'));
+    await page.locator('.ps-book').last().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('.ps-book:last-child .ps-pic svg')).catch(async e => {
+      const now = () => page.evaluate(() => ({ top: document.querySelector('#view').scrollTop, tall: document.querySelector('#view').scrollHeight, drawn: [...document.querySelectorAll('.ps-pic')].map(x => +!!x.querySelector('svg')).join(''), state: document.visibilityState, at: performance.now() }));
+      throw Error(`${e.message} ${width} x ${height}: ${JSON.stringify(await now())}`);
+    });
     if (i < 5) { await page.evaluate(() => { document.querySelector('#view').scrollTop = 0; }); await page.screenshot({ path: path.join(output, `booklet-shelf-${width}.png`) }); }
     if (width === 1366) { // The full-size cover: after Select, in the preview.
       const small = await page.locator('.ps-pic').first().evaluate(x => x.offsetWidth); await page.locator('.ps-book a.btn').first().click(); await ready(page);

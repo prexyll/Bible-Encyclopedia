@@ -5,6 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {chromium,root,launchOptions} from './browser-support.mjs';
 export const PASSWORD='green river lamp seven';
+// Windows lets go of a folder a moment after the program in it has ended. A folder that stays is only mentioned: thrown from a
+// `finally`, that error would hide the real one.
+const remove=folder=>{for(let n=0;;n++){try{return fs.rmSync(folder,{recursive:true,force:true});}catch(e){if(n>=50)return console.warn('Temporary folder left behind: '+e.message);Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,200);}}};
 // before: a panel that was stopped with quit(); the same folder is opened again, as on the next day.
 export async function startPanel(before){
   const folder=before?.folder||fs.mkdtempSync(path.join(fs.existsSync('/dev/shm')?'/dev/shm':os.tmpdir(),'fot-admin-'));
@@ -13,7 +16,7 @@ export async function startPanel(before){
   const child=spawn(python,[path.join(root,'tests/admin-serve.py'),'x','--bible'],{stdio:['pipe','pipe','inherit'],cwd:folder});
   const info=JSON.parse(await new Promise((ok,no)=>{let s='';child.stdout.on('data',d=>{s+=d;if(s.includes('\n'))ok(s.split('\n')[0]);});child.on('exit',c=>no(Error('The panel stopped: '+c)));}));
   const quit=()=>new Promise(ok=>{if(child.exitCode!==null||child.signalCode)return ok();child.once('exit',ok);child.kill('SIGKILL');});
-  const stop=()=>{try{child.stdin.end();}catch{}child.kill();fs.rmSync(folder,{recursive:true,force:true,maxRetries:5});};
+  const stop=()=>{try{child.stdin.end();}catch{}child.kill();remove(folder);};
   process.on('exit',stop);
   return {...info,origin:`http://127.0.0.1:${info.port}`,folder,stop,quit};
 }

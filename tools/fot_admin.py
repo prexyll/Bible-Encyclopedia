@@ -363,7 +363,8 @@ class Content:
             raise Problem(f'The app on the branch “{base}” is older than this panel, so its lessons cannot be shown or published from here yet.')
 
     def at_head(self, path):
-        done = subprocess.run(['git', 'show', f'HEAD:{path}'], cwd=self.site, capture_output=True)
+        # Never with the panel's own input: on Windows, Git waits for ever when another part of the program is reading it.
+        done = subprocess.run(['git', 'show', f'HEAD:{path}'], cwd=self.site, stdin=subprocess.DEVNULL, capture_output=True)
         return done.stdout.decode('utf-8') if done.returncode == 0 else ''
 
     def differences(self):
@@ -957,6 +958,9 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    # A page asks for some twenty files at once. With Python's usual five places in the line, Windows refuses the others, and the
+    # page opens with a part missing.
+    request_queue_size = 128
 
     def handle_error(self, request, client_address):
         """A page that is left while it loads closes the line: that is no fault."""

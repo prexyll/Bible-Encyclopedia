@@ -23,7 +23,7 @@ try {
   await Promise.all(LANGS.map(async lang => {
     const page = await open(lang); await page.locator('#view [data-sheet=record]').waitFor();
     const got = await page.evaluate(async sheetsOf => {
-      const $1 = q => document.querySelector('#view ' + q), wait = async (f, what) => { for (let n = 0; !f(); n++) { if (n > 2500) throw Error(what); await new Promise(r => setTimeout(r, 3)); } }, out = [];
+      const $1 = q => document.querySelector('#view ' + q), wait = async (f, what) => { const from = performance.now(); for (let n = 0; !f(); n++) { if (n > 2500) throw Error(`${what}: ${Math.round(performance.now() - from)} ms, ${document.visibilityState}, note “${$1('[data-note]')?.textContent}”, sheets ${window.sheets.length}`); await new Promise(r => setTimeout(r, 3)); } }, out = [];
       const text = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', all = (e, q) => [...e.querySelectorAll(q)].map(text);
       for (const age of ['LE', 'BA', 'RT']) {
         const a = $1('[data-of-age]'), l = $1('[data-of-lesson]'); a.value = age; a.dispatchEvent(new Event('change', {bubbles: true}));
