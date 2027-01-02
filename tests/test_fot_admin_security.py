@@ -124,6 +124,21 @@ class Security(unittest.TestCase):
         self.assertEqual([x for x in self.contents() if 'sqlite_sequence' not in x], [x for x in before if 'sqlite_sequence' not in x])
         self.assertEqual(self.me.ok('status')['branch'], 'content-review')
 
+    def test_words_that_look_like_sql_are_kept_as_words(self):
+        # ZAP's active scan called this place "SQL injection", because each answer holds another time of day. It is not: the two
+        # opposite conditions are kept letter for letter, and the same number of drafts is there afterwards.
+        for words in ('x AND 1=1 -- ', 'x AND 1=2 -- ', "x'); DELETE FROM draft; --", "' UNION SELECT at FROM log --"):
+            count = len(self.me.ok('status')['drafts'])
+            self.me.ok('draft', kind='lesson', item='7', language='tl', record=[0, words], base=words)
+            self.assertEqual(self.me.ok('open', kind='lesson', item='7', language='tl')['draft']['record'], [0, words])
+            self.assertEqual(len(self.me.ok('status')['drafts']), count + 1)
+            self.me.ok('draft', kind='lesson', item='7', language='tl', record=None)
+            self.assertEqual(len(self.me.ok('status')['drafts']), count)
+        # And the one called "Spring4Shell": a name of a Java program in the address. This is no Java program, and nothing
+        # after the question mark is read: the answer is the ordinary one.
+        status, out = self.me.api('open?class.module.classLoader.DefaultAssertionStatus=nonsense', kind='lesson', item='5')
+        self.assertEqual((status, out), (200, self.me.ok('open', kind='lesson', item='5')))
+
     def send_raw(self, path, body):
         import http.client
         c = http.client.HTTPConnection('127.0.0.1', self.panel.port, timeout=30)
