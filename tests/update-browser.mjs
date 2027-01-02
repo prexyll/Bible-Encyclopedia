@@ -122,7 +122,15 @@ function watch(page) {
 }
 const version = page => page.evaluate(() => +document.querySelector('script[src^="js/main.js"]').src.split('v=')[1]);
 const onVersion = (page, v, ms) => until(`version ${v}`, async () => await version(page) === v && await page.evaluate(() => typeof FOTOffline === 'object' && !!FOTOffline), ms);
-const ready = page => until('offline code', () => page.evaluate(() => navigator.serviceWorker.controller && typeof FOTOffline === 'object' && !!FOTOffline));
+// When the first saving does not finish in time, the report says how far it came: the workers, the saved files, the last requests.
+const saving = page => Promise.race([sleep(5000).then(() => 'no answer from the page'), page.evaluate(async () => {
+  const reg = await navigator.serviceWorker.getRegistration(), one = w => w && w.state, caches_ = {};
+  for (const name of await caches.keys()) caches_[name] = (await (await caches.open(name)).keys()).length;
+  return { controller: one(navigator.serviceWorker.controller), registered: !!reg, installing: one(reg?.installing), waiting: one(reg?.waiting), active: one(reg?.active), caches_, offline: typeof FOTOffline, online: navigator.onLine };
+}).catch(e => e.message)]);
+const ready = page => until('offline code', () => page.evaluate(() => navigator.serviceWorker.controller && typeof FOTOffline === 'object' && !!FOTOffline)).catch(async e => {
+  throw new Error(`${e.message}: ${JSON.stringify(await saving(page))}; requests: ${net.requests.length}, the last: ${net.requests.slice(-12).join(' ')}; open connections: ${await new Promise(ok => server.getConnections((_, n) => ok(n)))}`);
+});
 const chip = page => page.evaluate(() => { const c = document.getElementById('offline-chip'); return c && !c.hidden ? c.innerText.replace(/\s+/g, ' ').trim() : ''; });
 const caches_ = page => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('be-')).join());
 const screenSeen = page => page.evaluate(() => { const v = +localStorage.getItem('test-screen'); localStorage.removeItem('test-screen'); return v; });

@@ -3,6 +3,10 @@ name: Tests on Windows
 # to a branch named claude/windows-... or codex/windows-...
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Names of browser tests to run on six computers at once, instead of the five levels (for a test that fails only sometimes)'
+        default: ''
   push:
     branches: ['claude/windows-**', 'codex/windows-**']
 permissions:
@@ -16,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        level: [quick, targeted, full, lowend, stress]
+        level: ${{ fromJSON(inputs.only && '["only 1","only 2","only 3","only 4","only 5","only 6"]' || '["quick","targeted","full","lowend","stress"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,14 +54,20 @@ jobs:
           process.exit(found ? 0 : 1);
       - name: Tests
         if: always()
-        run: node tests/run.mjs ${{ matrix.level }} ${{ matrix.level == 'targeted' && 'updates' || '' }}
+        shell: node {0}
+        env:
+          ONLY: ${{ inputs.only }}
+          LEVEL: ${{ matrix.level }}
+        run: |
+          const level = process.env.LEVEL.split(' ')[0], words = level === 'only' ? process.env.ONLY.split(/\s+/).filter(Boolean) : level === 'targeted' ? ['updates'] : [];
+          process.exit(require('child_process').spawnSync(process.execPath, ['tests/run.mjs', level, ...words], {stdio: 'inherit'}).status ?? 1);
       - name: Report
         if: always()
         shell: node {0}
         run: |
           const fs = require('fs'), dir = 'work/test-results';
           const say = (kind, title, text) => console.log(`::${kind} title=${title}::${text.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`);
-          for (const level of ['${{ matrix.level }}']) {
+          for (const level of ['${{ matrix.level }}'.split(' ')[0]]) {
             const file = `${dir}/last-${level}.json`;
             if (!fs.existsSync(file)) { say('error', level, 'no results'); continue; }
             const r = JSON.parse(fs.readFileSync(file, 'utf8')), bad = r.results.filter(t => t.status !== 'PASS');
