@@ -43,3 +43,36 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-sheet-dialog fieldset p{grid-column:1/-1;margin:0}
 .fot-sheet-dialog label{display:flex;flex-direction:column;font-size:.85em;min-width:0}
 .fot-sheet-dialog label input{flex:none;width:100%;min-width:0;box-sizing:border-box}
+
+.fot-hymnal .headrow h1{margin:0}
+.fot-hymnal button.btn.main{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:700}
+/* Activating the Cebuano hymnal: once for each device. */
+.fot-hymn-activate ol{padding-left:1.3em;margin:.6em 0}.fot-hymn-activate li{margin:0 0 1em}
+.fot-hymn-id{display:block;margin:6px 0;padding:10px 12px;border:1px dashed var(--gold);border-radius:6px;font:600 1.05rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.03em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.fot-hymn-activate textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0;font-family:ui-monospace,Consolas,monospace}
+/* Add and edit a hymn. */
+.fot-hymn-dialog{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;text-align:left;box-shadow:0 12px 40px #0008}
+.fot-hymn-dialog[open]{display:flex;flex-direction:column}
+.fot-hymn-dialog::backdrop{background:#0009}
+.fot-hymn-dialog [hidden]{display:none!important}
+.fot-hymn-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.fot-hymn-dialog header h2{margin:0;font-size:1.2rem}
+.fot-hymn-dialog .fot-sheet-close{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--p2);color:var(--ink);font-size:1.4rem;cursor:pointer}
+.fot-hymn-body{flex:1;min-height:0;overflow:auto;padding:12px 14px;overscroll-behavior:contain}
+.fot-hymn-dialog :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.fot-hymn-dialog textarea{line-height:1.5;resize:vertical}
+.fot-hymn-dialog :is(button,input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fot-hymn-dialog label>span{display:block;margin:0 0 3px;color:var(--mut);font-size:.92rem}
+.fot-hymn-field>span{color:var(--ink)!important;font-weight:700;font-size:1rem!important}
+.fot-hymn-names{display:grid;grid-template-columns:8em minmax(0,1fr) 12em;gap:10px;margin:12px 0}
+.fot-hymn-dialog details .fot-hymn-names{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fot-hymn-parts{display:grid;gap:10px;margin:12px 0}
+.fot-hymn-edit{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--p2)}
+.fot-hymn-edit-head{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.fot-hymn-edit-head select{width:auto;flex:1 1 8em;font-weight:700}
+.fot-hymn-same:not(:empty){display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:2px solid var(--gold)}.fot-hymn-same p{flex-basis:100%;margin:0}
+.fot-hymn-dialog footer{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.fot-hymn-dialog .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:620px){.fot-hymn-names,.fot-hymn-dialog details .fot-hymn-names{grid-template-columns:minmax(0,1fr)}.fot-hymn-dialog footer .btn{flex:1 1 45%}}
+@media(max-height:480px){.fot-hymn-dialog header{padding:4px 12px}.fot-hymn-dialog footer{padding:6px 12px}.fot-hymn-paste{height:6em}}
+.fot-sheet-same{list-style:none;padding:0;margin:6px 0}.fot-sheet-same li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.fot-sheet-same span{flex:1 1 200px;overflow-wrap:anywhere}
+.fot-sheet-dialog .fot-sheet-row{align-items:center}.fot-sheet-dialog label.fot-sheet-row{flex-direction:row;font-size:1em}

@@ -133,7 +133,7 @@ const FOTContent = (() => {
   // ---------- hymns: original words only, original order, never translated ----------
   function hymnParts(hymn) {
     if (hymn.order) return hymn.order.map(i => ({ kind: hymn.parts[i][0] === 'c' ? 'chorus' : 'verse', text: hymn.parts[i][1] }));
-    return hymn.parts.map(p => ({ kind: p.kind, text: p.text }));
+    return hymn.parts.map(p => ({ kind: p.kind, text: p.text, ...(p.name ? { label: p.name } : {}) }));
   }
   function hymnSlides(hymn, lang) {
     const footer = [hymn.number, hymn.title].filter(Boolean).join(' · ');
@@ -149,8 +149,6 @@ const FOTContent = (() => {
   }
   // The private Cebuano records keep their source text; only explicit markers are labelled.
   function privateHymn(record) {
-    // A hymn imported from Excel already has its parts in order.
-    if (record.parts) return { number: String(record.number), title: record.title, parts: record.parts };
     const blocks = String(record.raw_body).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
     const parts = [];
     for (const body of blocks) {
@@ -296,7 +294,7 @@ const FOTContent = (() => {
       if (!slides.length) throw Error('Type the text to present.');
     } else if (request.type === 'hymn') {
       const hymn = request.hymn || ctx.hymn?.(request.collection, request.number);
-      if (!hymn) throw Error(request.collection === 'ceb' ? 'Unlock the Cebuano hymns in Hymnal to show this hymn.' : 'This hymn is not available.');
+      if (!hymn) throw Error(request.collection === 'ceb' ? 'Activate the Cebuano hymnal in Hymnal to show this hymn.' : 'This hymn is not available.');
       slides = hymnSlides(hymn, request.collection || hymn.language || 'en');
     } else if (request.type === 'photo' || request.type === 'media') {
       if (request.url) slides = [{ kind: 'youtube', heading: request.title, url: request.url, lang }];

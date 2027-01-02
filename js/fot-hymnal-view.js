@@ -19,7 +19,7 @@ const FOTHymnalView = (() => {
 
   // In a list of both collections, English comes first, then Cebuano, each in its own number order.
   const byLanguage = (a, b) => Number(a.language === 'ceb') - Number(b.language === 'ceb');
-  const key = h => h.language + ':' + h.number;
+  const key = h => h.mine || h.language + ':' + h.number; // mine: the id of a hymn in My Hymnal
   let current = null; // the hymn that is open, for presenting it from a phone
   function select(hymns, { q = '', category = '', sort = 'number' } = {}) {
     const needle = plain(q), numeric = /^[a-z]?\d+$/i.test(String(q).trim());
@@ -36,7 +36,7 @@ const FOTHymnalView = (() => {
       : byLanguage(a, b) || a.number.localeCompare(b.number, undefined, { numeric: true }));
   }
 
-  function mount(target, hymns, { state = {}, doc = document, extra } = {}) {
+  function mount(target, hymns, { state = {}, doc = document, extra, tools: toolsFor } = {}) {
     const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const button = (text, action, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = action; return b; };
     const option = (value, text) => { const o = el('option', '', text); o.value = value; return o; };
@@ -68,7 +68,7 @@ const FOTHymnalView = (() => {
       list.replaceChildren(...matches.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE).map(h => {
         const item = el('li'), open = button('', () => show(h), 'fot-hymn-row');
         const words = el('span', 'fot-hymn-name');
-        words.append(el('b', '', h.title), el('small', '', [mixed && (h.language === 'ceb' ? 'Cebuano' : 'English'), h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
+        words.append(el('b', '', h.title), el('small', '', [h.mine && 'My Hymnal', (mixed || h.mine) && ({ ceb: 'Cebuano', tl: 'Tagalog' }[h.language] || 'English'), h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
         open.append(el('span', 'fot-hymn-number', h.number), words);
         item.append(open); return item;
       }));
@@ -101,8 +101,10 @@ const FOTHymnalView = (() => {
       previous.disabled = at <= 0; next.disabled = at < 0 || at >= matches.length - 1;
       bar.append(button('Back to hymn list', () => show(null)), previous, next);
       const parts = lyrics(hymn);
-      const heading = el('h2', '', `${hymn.number} · ${hymn.title}`); heading.tabIndex = -1; heading.translate = false;
+      const heading = el('h2', '', [hymn.number, hymn.title].filter(Boolean).join(' · ')); heading.tabIndex = -1; heading.translate = false;
       reader.append(bar, heading);
+      const own = toolsFor?.(hymn) || [];
+      if (own.length) { const row = el('div', 'fot-hymn-actions'); row.append(...own); reader.append(row); }
       const meta = [hymn.author, hymn.year || '', hymn.category].filter(Boolean).join(' · ');
       if (meta) reader.append(el('p', 'fot-hymn-meta', meta));
       if (hymn.refs) reader.append(references(hymn));
@@ -115,6 +117,7 @@ const FOTHymnalView = (() => {
       }
       if (!parts.length) words.append(el('p', '', 'Lyrics are not available.'));
       reader.append(words);
+      if (hymn.copyright) reader.append(el('p', 'fot-hymn-source', hymn.copyright));
       if (hymn.source) {
         const about = el('details', 'fot-hymn-source');
         about.append(el('summary', '', 'Text source and rights'), el('p', '', hymn.source),

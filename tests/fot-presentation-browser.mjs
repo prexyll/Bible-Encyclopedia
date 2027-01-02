@@ -1,14 +1,13 @@
 // Browser checks for the Control Center, the projector window and the Hymnal, opened from file://.
 // Run: node tests/fot-presentation-browser.mjs   (needs Chrome; screenshots go to screenshots/)
-// The Cebuano checks use made-up words and a random one-time passphrase, served from 127.0.0.1.
+// The Cebuano checks use made-up words and keys made for the test, served from 127.0.0.1.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { createRequire } from 'node:module';
 import { launch, REPO } from './cdp-support.mjs';
+import { lockedHymnal } from './hymnal-support.mjs';
 
 const out = path.join(REPO, 'screenshots');
 fs.mkdirSync(out, { recursive: true });
@@ -140,7 +139,7 @@ try {
   // Hymn (never translated), typed text, manual hymn, photo and sound.
   await run(`q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-library-body input[type=search]'),'amazing grace'); q('.fot-result').click(); await until(() => preview().includes('Amazing Grace')); btn('Add to Schedule').click()`);
   await run(`set(q('.fot-lang select'),'tl','change'); await wait(400); if (!preview().includes('Amazing Grace') || !text('.fot-library-body').includes('never translated')) throw Error('hymn language'); set(q('.fot-lang select'),'en','change')`);
-  await run(`q('.fot-manual').open=true; set(q('[aria-label="Content title"]'),'Service song'); btn('Add Verse').click(); set(q('[aria-label="verse 1"]'),'First test stanza'); btn('Add Chorus').click(); set(q('[aria-label="chorus 2"]'),'Test response'); btn('Preview this hymn').click(); await until(() => preview().includes('Service song')); q('.fot-preview .fot-row button[title="Next preview slide"]').click(); if (!preview().includes('First test stanza')) throw Error('verse'); btn('Add to Schedule').click()`);
+  await run(`btn('+ Add Hymn').click(); const d = () => q('.fot-hymn-dialog'); set(d().querySelector('.fot-hymn-paste'), 'Service song\\n\\n1. First test stanza\\n\\nChorus:\\nTest response'); await until(() => d().querySelectorAll('.fot-hymn-edit').length === 2); [...d().querySelectorAll('button')].find(b => b.textContent === 'Save and Add to Presentation Schedule').click(); await until(() => !d() && preview().includes('Service song')); q('.fot-preview .fot-row button[title="Next preview slide"]').click(); if (!preview().includes('First test stanza')) throw Error('verse')`);
   await run(`q('.fot-tabs [data-tab=text]').click(); set(q('.fot-library-body input'),'Welcome'); set(q('.fot-library-body textarea'),'Welcome to our worship service.'); btn('Preview text').click(); await until(() => preview().includes('worship service')); btn('Add to Schedule').click(); set(q('.fot-lang select'),'tl','change'); await wait(400); btn('Edit translation').click(); set(q('.fot-translation textarea'),'Maligayang pagdating.'); btn('Save translation').click(); await until(() => preview().includes('Maligayang pagdating')); set(q('.fot-lang select'),'en','change'); await until(() => preview().includes('worship service'))`);
   await run(`q('.fot-tabs [data-tab=media]').click()`);
   await page.files('.fot-library-body input[type=file]', [path.join(temp, 'sound.wav')]);
@@ -188,7 +187,7 @@ try {
   const verseOne = number => run(`return (()=>{const h=FOT_ENGLISH_HYMNS.find(x=>x.number==='${number}'); return h.parts[h.order[0]][1]})()`);
   for (const number of ['E001', 'E018']) {
     const stored = await verseOne(number);
-    await run(`q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-library-body input[type=search]'),'${number}'); all('.fot-result').find(x=>x.textContent.startsWith('${number} ')).click(); await until(() => preview().includes(${number === 'E001' ? "'Amazing Grace'" : "'All Creatures'"})); q('[title="Next preview slide"]').click(); btn('Go Live').click(); await wait(600)`);
+    await run(`q('.fot-tabs [data-tab=hymn]').click(); btn('All Hymns').click(); set(q('.fot-library-body input[type=search]'),'${number}'); all('.fot-result').find(x=>x.textContent.startsWith('${number} ')).click(); await until(() => preview().includes(${number === 'E001' ? "'Amazing Grace'" : "'All Creatures'"})); q('[title="Next preview slide"]').click(); btn('Go Live').click(); await wait(600)`);
     const read = `(()=>{const b=document.querySelector(SEL+' .fot-body'); return {text:b.textContent, space:getComputedStyle(b).whiteSpace, align:getComputedStyle(b).textAlign, fits:b.scrollHeight<=b.clientHeight+1}})()`;
     for (const [where, value] of [['preview', await page.eval(read.replace('SEL', "'.fot-preview'"))], ['live', await page.eval(read.replace('SEL', "'.fot-live-panel'"))], ['projector', await output.eval(read.replace('SEL', "''"))]])
       assert.deepEqual(value, { text: stored, space: 'pre-wrap', align: 'center', fits: true }, number + ' ' + where);
@@ -223,7 +222,8 @@ try {
   // ---------- Hymnal ----------
   await page.size(1366, 700);
   await open('#/hymnal');
-  await run(`if (q('.fot-hymn-count').textContent !== '292 hymns' || all('.fot-hymn-row').length !== 25) throw Error('list')`);
+  // The 292 official hymns and the one added in Presentation, which was kept.
+  await run(`await until(() => q('.fot-hymn-count')?.textContent === '293 hymns'); if (q('.fot-hymn-count').textContent !== '293 hymns' || all('.fot-hymn-row').length !== 25) throw Error('list')`);
   await page.shot(path.join(out, 'hymnal-list.png'));
   await run(`btn('Next page →').click(); if (!text('.fot-hymn-pager').includes('Page 2 of 12')) throw Error('pages'); set(q('.fot-hymn-tools input'),'wretch like me'); if (q('.fot-hymn-count').textContent !== '1 hymn') throw Error('lyric search'); q('.fot-hymn-row').click(); if (all('.fot-hymn-part').length < 3) throw Error('lyrics')`);
   await page.shot(path.join(out, 'hymnal-hymn.png'));
@@ -239,15 +239,12 @@ try {
   await page.size(1366, 700);
 
   // ---------- private Cebuano collection, with made-up words ----------
-  const FOTHymnCrypto = createRequire(import.meta.url)('../js/fot-hymn-crypto.js');
-  const pass = crypto.randomBytes(12).toString('hex');
-  const records = Array.from({ length: 254 }, (_, i) => ({ language: 'ceb', number: String(i + 1), title: 'Sulayan ' + (i + 1), raw_body: `1. PRIVATE-MARKER ${i + 1}\nikaduhang linya,\nikatulong linya.\n\nCoro:\nkoro sa sulay` }));
-  const hosted = JSON.stringify(await FOTHymnCrypto.encrypt(records, pass));
+  const hymnal = await lockedHymnal(i => `1. PRIVATE-MARKER ${i}\nikaduhang linya,\nikatulong linya.\n\nCoro:\nkoro sa sulay`);
   let requests = 0;
   const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
   server = http.createServer((req, res) => {
     const name = decodeURIComponent(req.url.split('?')[0]);
-    if (name === '/data/private/fot-cebuano-encrypted.json') { requests++; res.writeHead(200, { 'content-type': 'application/json' }); return res.end(hosted); }
+    if (name === '/data/fot-cebuano-locked.js') { requests++; res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(hymnal.file); }
     const file = path.join(REPO, name === '/' ? 'index.html' : name);
     if (!file.startsWith(path.resolve(REPO) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
@@ -255,18 +252,21 @@ try {
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   await page.eval(`location.href='http://127.0.0.1:${server.address().port}/index.html#/hymnal'; 1`);
   await browser.sleep(1500); await page.eval(HELPERS); await run(`await until(() => q('.fot-hymnal'))`);
-  const unlock = field => run(`set(q('[aria-label="Cebuano hymnal password"]'),${JSON.stringify(field)}); btn('Unlock Cebuano').click()`);
+  const enter = field => run(`set(q('[aria-label="Activation password"]'),${JSON.stringify(field)}); btn('Activate the Cebuano Hymnal').click()`);
+  const machine = async () => { await run(`await until(() => /^\\w{7}-/.test(text('.fot-hymn-id')))`); return run(`return q('.fot-hymn-id').textContent`); };
+  const unlock = async () => { await run(`btn('Bisaya (Cebuano)').click()`); await enter(await hymnal.password(await machine())); await run(`await until(() => text('.fot-hymn-gate').includes('This device is activated'))`); };
+  const giveUp = () => run(`FOTHymnVault.forget(); await until(() => !FOTHymnVault.unlocked); await wait(200)`);
   await run(`btn('Bisaya (Cebuano)').click()`);
-  assert.equal(requests, 0, 'the package is not fetched before unlock');
-  await unlock('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-status').includes('Unlock failed'))`);
-  await unlock(pass); await run(`await until(() => btn('Lock / Clear Imported Hymns'))`);
+  assert.equal(requests, 0, 'the locked hymnal is not fetched before it is needed');
+  await machine(); await enter('wrong-passphrase-value'); await run(`await until(() => text('.fot-hymn-activate').includes('The password has 208 letters'))`);
+  await unlock();
   await run(`q('.fot-hymn-row').click()`);
   assert.deepEqual(await run(`const p=q('.fot-hymn-part p'); return [p.textContent, getComputedStyle(p).whiteSpace, !!btn('Present Hymn')]`), ['1. PRIVATE-MARKER 1\nikaduhang linya,\nikatulong linya.', 'pre-wrap', false], 'Cebuano lines');
-  await run(`btn('Lock / Clear Imported Hymns').click(); await wait(300)`);
-  assert.equal(await run(`return document.body.textContent.includes('PRIVATE-MARKER')`), false, 'locking removes the words');
+  await giveUp();
+  assert.equal(await run(`return document.body.textContent.includes('PRIVATE-MARKER')`), false, 'giving the activation up removes the words');
   const hide = `Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'}); document.dispatchEvent(new Event('visibilitychange')); delete document.visibilityState;`;
-  // Hymns are imported in Hymnal only; Presentation reads the same collection (v200).
-  await unlock(pass); await run(`await until(() => btn('Lock / Clear Imported Hymns'))`);
+  // The hymnal is activated in Hymnal only; Presentation reads the same collection (v200).
+  await unlock();
   await run(`location.hash='#/control'; await until(() => q('.fot-cc')); localStorage.clear(); q('.fot-tabs [data-tab=hymn]').click(); set(q('.fot-lang select'),'ceb','change')`);
   await run(`await until(() => q('.fot-library-body .fot-result')); q('.fot-library-body .fot-result').click(); await until(() => preview().includes('Sulayan')); btn('Add to Schedule').click(); q('[title="Next preview slide"]').click(); btn('Go Live').click()`);
   for (const where of ['.fot-preview', '.fot-live-panel'])
@@ -280,7 +280,7 @@ try {
   assert.equal(await run(`return /PRIVATE-MARKER|Sulayan/.test(JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href)`), false, 'nothing private is stored');
   await run(`${hide} await wait(300)`);
   assert.match(await run(`return preview()`), /PRIVATE-MARKER/, 'hiding the window keeps the imported hymns');
-  await run(`btn('Lock / Clear Imported Hymns').click(); await wait(300)`);
+  await giveUp();
   assert.equal(await run(`return preview()`), '', 'Lock clears Preview');
   assert.match(await run(`return text('.fot-item')`), /Cebuano hymn #1 \(locked\)/);
   assert.equal(await run(`return live()`), logo, 'Lock removes the private slide from Live');

@@ -206,14 +206,14 @@ const FOTShow = (() => {
     changed();
   }
   const clearAlert = () => { live.alert = null; changed(); };
-  // Locking the private hymnal removes its words from the projector at once.
+  // Giving up the activation removes the Cebuano words from the projector at once.
   function dropPrivate() {
     if (!live.private) return;
     Object.assign(live, { deck: [], index: 0, title: '', private: false, standby: { kind: 'logo' }, rebuild: null });
     changed();
   }
   const toggleMedia = () => send({ action: 'media' });
-  // Heard on every page, so Lock in Hymnal also clears a private slide that is still Live.
+  // Heard on every page, so giving up the activation in Hymnal also clears a private slide that is still Live.
   if (typeof FOTHymnVault !== 'undefined') FOTHymnVault.subscribe(reason => { if (reason === 'user' || reason === 'leave') dropPrivate(); });
 
   return Object.freeze({

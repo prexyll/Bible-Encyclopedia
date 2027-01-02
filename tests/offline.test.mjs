@@ -24,8 +24,8 @@ test('offline-manifest.json is current (run node tools/build-offline.mjs)', () =
 
 test('every public app and data file is on the list', () => {
   const listed = new Set([...list.shell, ...list.library].map(x => plain(x[0])));
-  // Not used by the app: a catalogue file nothing loads, and the font notes.
-  const unused = ['js/fot-media-catalog.js', 'css/fonts/LICENSE.md', 'css/fonts/README.md', 'data/strongs/NOTICE.txt'];
+  // Not used by the app: a catalogue file nothing loads, the font notes, and the reader of the older hymnal file, which only the Administrator panel uses (v267).
+  const unused = ['js/fot-media-catalog.js', 'js/fot-hymn-crypto.js', 'css/fonts/LICENSE.md', 'css/fonts/README.md', 'data/strongs/NOTICE.txt'];
   const missing = ['css', 'data', 'icons', 'js'].flatMap(walk).filter(f => !f.startsWith('data/private/') && !unused.includes(f) && !listed.has(f));
   assert.deepEqual(missing, []);
   for (const page of ['index.html', 'fot-live.html']) {

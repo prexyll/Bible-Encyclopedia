@@ -64,9 +64,9 @@ function fotCombo(label, options, onPick) {
   return { element: box, input, set(text) { input.value = text; }, value: () => input.value.trim() };
 }
 
-// Lock also forgets what this page remembered about a private hymn, even when the page is closed.
+// Giving up the activation also forgets what this page remembered about a Cebuano hymn, even when the page is closed.
 if (typeof FOTHymnVault !== 'undefined') FOTHymnVault.subscribe(reason => {
-  if (reason !== 'user' && reason !== 'leave') return;
+  if (reason !== 'user') return;
   const request = FOTControlMemory.preview?.request;
   if (request?.type === 'hymn' && request.collection === 'ceb' && !request.hymn) FOTControlMemory.preview = null;
   if (FOTControlMemory.hymns) FOTControlMemory.hymns.q = '';
@@ -105,8 +105,7 @@ function viewFOTControlCenter(target) {
   const english = () => typeof FOT_ENGLISH_HYMNS !== 'undefined' ? FOT_ENGLISH_HYMNS : [];
   const findHymn = (collection, number) => {
     if (collection === 'ceb') { const r = vault?.find(number); return r ? FOTContent.privateHymn(r) : null; }
-    const own = vault?.added('en').find(h => h.number === number);
-    return english().find(h => h.number === number) || (own ? FOTContent.privateHymn(own) : null);
+    return english().find(h => h.number === number) || null;
   };
   const context = { hymn: findHymn, media: id => FOTShow.media.get(id) };
   const isPrivate = request => request?.type === 'hymn' && request.collection === 'ceb' && !request.hymn;
@@ -184,6 +183,9 @@ function viewFOTControlCenter(target) {
     previewStatus.textContent = 'Preparing…';
     try {
       request = { ...request, background: request.background || chosenBackground() };
+      // A hymn of My Hymnal is shown as it is now; if it was deleted, the words kept in the schedule are used.
+      const mine = request.mine && FOTMyHymns.get(request.mine);
+      if (mine) request.hymn = JSON.parse(JSON.stringify(FOTHymnEditor.normalize(mine)));
       const built = await FOTContent.build(request, lang.value, context);
       if (revision !== building) return false;
       keepBackground(request.background);
@@ -641,27 +643,28 @@ function viewFOTControlCenter(target) {
   // Hymns: the language only chooses the original-language collection. Words are never translated.
   const hymnState = FOTControlMemory.hymns ||= { q: '', filter: 'all' };
   function hymnTab(data) {
-    if (data?.collection && hymnState.filter !== 'all') hymnState.filter = data.collection;
+    if (data?.collection && hymnState.filter !== 'all') hymnState.filter = data.hymn ? 'mine' : data.collection;
     const results = el('div', 'fot-results'), tools = el('div', 'fot-column');
     const search = field('input', 'Search number, title or words', { type: 'search', value: hymnState.q });
     const words = parts => parts.map(p => p.text ?? p[1]).join(' ');
     const collections = {
-      en: () => [...english().map(h => ({ collection: 'en', number: h.number, title: h.title, text: () => words(h.parts || []) })),
-        ...(vault?.added('en') || []).map(h => ({ collection: 'en', number: h.number, title: h.title, text: () => words(h.parts) }))],
-      ceb: () => (vault?.records() || []).map(r => ({ collection: 'ceb', number: String(r.number), title: r.title, text: () => r.raw_body || words(r.parts) })),
+      en: () => english().map(h => ({ collection: 'en', number: h.number, title: h.title, text: () => words(h.parts || []) })),
+      ceb: () => (vault?.records() || []).map(r => ({ collection: 'ceb', number: String(r.number), title: r.title, text: () => r.raw_body })),
+      mine: () => FOTMyHymns.all().map(h => ({ mine: h, number: h.number, title: h.title, text: () => words(h.parts) })),
     };
-    const records = () => hymnState.filter === 'all' ? [...collections.en(), ...collections.ceb()] : collections[hymnState.filter]();
-    const pick = h => show({ type: 'hymn', collection: h.collection, number: h.number }, `${h.number} · ${h.title}`);
+    const records = () => hymnState.filter === 'all' ? [...collections.en(), ...collections.ceb(), ...collections.mine()] : collections[hymnState.filter]();
+    const name = h => [h.number, h.title].filter(Boolean).join(' · ');
+    const pick = h => h.mine ? pickMine(h.mine) : show({ type: 'hymn', collection: h.collection, number: h.number }, name(h));
     const filter = () => {
       hymnState.q = search.value;
       const q = search.value.trim().toLowerCase();
       const matches = records().filter(h => !q || (h.number + ' ' + h.title).toLowerCase().includes(q) || h.text().toLowerCase().includes(q));
-      results.replaceChildren(el('p', 'fot-hint', `${matches.length} hymn${matches.length === 1 ? '' : 's'}`), ...matches.map(h => button(`${h.number} · ${h.title}`, () => pick(h), 'fot-result')));
+      results.replaceChildren(el('p', 'fot-hint', `${matches.length} hymn${matches.length === 1 ? '' : 's'}`), ...matches.map(h => button(name(h) + (h.mine && hymnState.filter === 'all' ? ' (My Hymnal)' : ''), () => pick(h), 'fot-result')));
     };
     search.oninput = filter;
     const filters = el('div', 'fot-row fot-hymn-filters'); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Hymn collection');
     const press = () => [...filters.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === hymnState.filter)));
-    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)']]) {
+    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)'], ['mine', 'My Hymnal']]) {
       const b = button(label, () => { hymnState.filter = key; renderTab(); }); b.dataset.filter = key; filters.append(b);
     }
     press();
@@ -669,31 +672,28 @@ function viewFOTControlCenter(target) {
     if (vault) searchRow.append(FOTHymnSheet.mount(searchRow, { say }));
     const left = el('div', 'fot-column'); left.append(filters, searchRow, results);
     if (lang.value === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano. Hymns are never translated.'));
-    // The Cebuano hymns are imported once, on the Hymnal page. This list reads the same collection.
-    if (vault) {
-      if (hymnState.filter !== 'en' && !vault.unlocked) tools.append(el('p', 'fot-hint', 'Cebuano lyrics are private. Import and unlock them in Hymnal; they then appear here.'),
-        button('Open Hymnal to unlock', () => { FOTHymnalMemory.tab = 'ceb'; location.hash = '#/hymnal'; }));
-      if (vault.holding) tools.append(button('Lock / Clear Imported Hymns', () => vault.lock('user')));
-    }
-
-    // Manual entry (session only; kept from the earlier editor).
-    const manual = el('details', 'fot-manual'), title = field('input', 'Content title'), hymnLang = choose('Hymn language', [['en', 'English'], ['tl', 'Tagalog'], ['ceb', 'Bisaya (Cebuano)']], hymnState.filter === 'all' ? lang.value : hymnState.filter);
-    const text = field('textarea', 'Manual content text', { rows: 3 });
-    manual.append(el('summary', '', 'Create a hymn manually'), row(title, hymnLang), text);
-    const editor = FOTHymnEditor.mount(manual, { title, language: hymnLang, body: text });
-    const manualPreview = () => { try { const hymn = editor.read(); show({ type: 'hymn', collection: hymn.language, hymn: JSON.parse(JSON.stringify(hymn)) }, hymn.title); } catch (error) { say(error.message); } };
-    manual.append(row(button('Preview this hymn', manualPreview, 'fot-main-action'),
-      button('Export hymn JSON', () => {
-        try {
-          const url = URL.createObjectURL(new Blob([JSON.stringify(editor.read(), null, 2)], { type: 'application/json' })), a = el('a');
-          a.href = url; a.download = 'hymn.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (error) { say(error.message); }
-      })));
-    if (data?.hymn) { editor.load(data.hymn); manual.open = true; }
-    tools.append(manual);
+    // The Cebuano hymnal is activated once, on the Hymnal page. This list reads the same hymns.
+    if (vault && hymnState.filter !== 'en' && hymnState.filter !== 'mine' && !vault.unlocked) tools.append(el('p', 'fot-hint', vault.problem?.message || 'The Cebuano hymnal is locked. Activate it once in Hymnal; after that it opens here by itself.'),
+      button('Open Hymnal to activate', () => { FOTHymnalMemory.tab = 'ceb'; location.hash = '#/hymnal'; }));
+    tools.prepend(row(button('+ Add Hymn', () => hymnWindow(null), 'fot-main-action')));
+    const mine = preview?.request.mine && FOTMyHymns.get(preview.request.mine);
+    if (mine) tools.append(el('p', 'fot-hint', `“${mine.title}” is in My Hymnal.`), row(button('Edit Hymn', () => hymnWindow(mine)), button('Duplicate Hymn', () => FOTHymnEditor.duplicate(mine, hymnActions)), button('Delete Hymn', () => FOTHymnEditor.erase(mine, hymnActions))));
     body.append(left, tools);
     filter();
   }
+
+  // ---------- a person's own hymns ----------
+  const mineRequest = hymn => FOTHymnEditor.scheduleItem(hymn);
+  async function pickMine(hymn) { const { data, title } = mineRequest(hymn), ok = await show(data, title); if (tab === 'hymn') renderTab(); return ok; }
+  const hymnActions = {
+    say,
+    saved: hymn => { hymnState.q = ''; if (hymnState.filter !== 'all') hymnState.filter = 'mine'; return pickMine(hymn); },
+    schedule: async hymn => { FOTShow.add(mineRequest(hymn)); await pickMine(hymn); say(`“${hymn.title}” is saved and is in the schedule.`); },
+    // On the projector when it is connected; otherwise full screen on this device.
+    present: async hymn => { if (!await pickMine(hymn)) return; goLive(); if (!FOTShow.connected()) PhoneShow.open(); },
+    deleted: hymn => { if (preview?.request.mine === hymn.id) clearPreview(); renderTab(); },
+  };
+  const hymnWindow = hymn => FOTHymnEditor.open({ hymn, language: hymn?.language || (['en', 'ceb'].includes(hymnState.filter) ? hymnState.filter : lang.value), actions: hymnActions });
 
   // ---------- language, keyboard and updates ----------
   lang.onchange = () => {
@@ -725,13 +725,16 @@ function viewFOTControlCenter(target) {
     if (what === 'shape') { renderLive(); reshapePreview(); } else if (what === 'live') renderLive(); else renderSchedule();
   });
   const stopVault = vault?.subscribe(reason => {
-    if (reason === 'user' || reason === 'leave') {
+    if (reason === 'user') {
       if (preview && isPrivate(preview.request)) clearPreview();
-      say('Cebuano hymns locked.');
+      say('The Cebuano hymnal is closed.');
     }
     if (tab === 'hymn') renderTab();
     renderSchedule();
   });
+
+  const stopMine = FOTMyHymns.subscribe(() => { if (tab === 'hymn') renderTab(); });
+  vault?.open(); FOTMyHymns.load();
 
   // A saved A− / A+ setting applies to Preview before a projector is connected.
   FOTShow.reshape();
@@ -743,7 +746,7 @@ function viewFOTControlCenter(target) {
   return () => {
     ++building;
     document.removeEventListener('keydown', keys);
-    stopShow(); stopVault?.();
+    stopShow(); stopVault?.(); stopMine();
     previewScreen.dispose(); liveScreen.dispose(); page.remove();
   };
 }

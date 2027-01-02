@@ -212,7 +212,7 @@ const FOTOffline = (() => {
     } finally { preparing = false; }
   }
   const inUse = () => (typeof presenting === 'function' && presenting()) || (typeof holdingHymns === 'function' && holdingHymns());
-  // While this window teaches, presents or holds imported hymns, it holds a shared lock that every window can see.
+  // While this window teaches, presents or writes a hymn, it holds a shared lock that every window can see.
   let release = null, holding = null; // holding: ends when the lock is given back
   function markBusy() {
     if (!navigator.locks) return;
@@ -396,11 +396,11 @@ const FOTOffline = (() => {
     put(cState, 'textContent', offlineWords());
     put(cBar, 'hidden', phase !== 'downloading' && phase !== 'failed');
     cBar.setAttribute('value', percent(state));
-    put(cNote, 'textContent', phase === 'ready' ? `All public content is saved and checked on this device (${mb(state.total)} MB). Internet videos and your private hymns are not included.`
+    put(cNote, 'textContent', phase === 'ready' ? `All public content is saved and checked on this device (${mb(state.total)} MB). Internet videos are not included.`
       : phase === 'downloading' ? `${mb(state.done)} of ${mb(state.total)} MB saved on this device (${size ? `about ${mb(size.download)} MB to download` : 'compressed while downloading'}). You can keep using the app. If you close it, the download continues next time.`
       : phase === 'failed' ? state.message
       : phase === 'checking' ? 'Making sure every file is saved and correct.'
-      : `All Bibles, lessons, maps, drawings, dictionaries and Presentation: ${cost()}. Private Cebuano hymns are never included.`
+      : `All Bibles, lessons, maps, drawings, dictionaries and Presentation: ${cost()}. The Cebuano hymnal comes along locked.`
         + (byHand(how, browser) ? '' : ' It downloads by itself after you install.')
         + (size && free !== null && free < size.space ? ` Warning: only ${mb(free)} MB of storage is free here. Free some space first.` : ''));
     // Recovery only. Before installing, it is offered just where the browser cannot confirm an installation.

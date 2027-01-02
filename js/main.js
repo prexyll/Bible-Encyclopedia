@@ -78,8 +78,8 @@ const reading = () => {
   if (document.hidden) return false;
   return TEXT_PAGE.test(location.hash) || $('#view').scrollTop > 40 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || Date.now() - lastTouch < QUIET;
 };
-// A reload would drop the imported hymns, so an update also waits for Lock or for the app to be closed.
-const holdingHymns = () => typeof FOTHymnVault !== 'undefined' && FOTHymnVault.holding;
+// A hymn that is being written is not saved yet, so an update waits until its window is closed.
+const holdingHymns = () => !!$('.fot-hymn-dialog[open]');
 function refreshIfReady(newPage) {
   if (!updateReady || presenting() || holdingHymns() || !(newPage || !reading())) return false;
   updateReady = false; reloadHere(); return true;

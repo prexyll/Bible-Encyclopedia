@@ -46,24 +46,20 @@ test('duplicates, bad values and missing columns are reported', () => {
   const bad = list => Sheet.check(rows([Sheet.COLUMNS, ...list])).errors.map(e => e.messages.join(' ')).join(' | ');
   assert.match(bad([row('1', 'Cebuano', 'Verse', 1, 1, 'a'), row('2', 'Cebuano', 'Verse', 1, 1, 'b'), row('1', 'Cebuano', 'Verse', 1, 1, 'c')]), /used twice/);
   assert.match(bad([row('1', 'Cebuano', 'Verse', 1, 1, 'a', 'One'), row('1', 'Cebuano', 'Verse', 2, 1, 'b', 'Two')]), /two different titles/);
-  assert.match(bad([row('1', 'Latin', 'Verse', 1, 1, 'a')]), /English or Cebuano/);
+  assert.match(bad([row('1', 'Latin', 'Verse', 1, 1, 'a')]), /English, Tagalog or Cebuano/);
   assert.match(bad([row('1', 'Cebuano', 'Bridge', 0, 'x', 'a')]), /Verse or Chorus.*Part Number.*Line Number/);
   // A row that cannot be placed may be the end of the hymn above, so that hymn waits.
   assert.equal(Sheet.check(rows([Sheet.COLUMNS, row('1', 'Cebuano', 'Verse', 1, 1, 'a'), row('??', 'Cebuano', 'Verse', 1, 2, 'b')])).ready.length, 0);
   assert.throws(() => rows([['Title', 'Language'], ['x', 'English']]), /Hymn Number.*Lyrics Line/);
   assert.throws(() => rows([Sheet.COLUMNS]), /no hymn rows/);
 });
-test('imported hymns stay in memory, and the password package wins on a shared number', async () => {
-  const records = Array.from({length: 254}, (_, i) => ({language: 'ceb', number: String(i + 1), title: 'P' + (i + 1), raw_body: 'x'}));
-  globalThis.FOTHymnCrypto = {decrypt: async () => records};
-  const vault = require('../js/fot-hymn-vault.js'), heard = [];
-  vault.subscribe(reason => heard.push(reason));
-  vault.add([{language: 'ceb', number: '5', title: 'Mine', parts: []}, {language: 'ceb', number: '900', title: 'New', parts: []}, {language: 'en', number: 'E901', title: 'En', parts: []}]);
-  assert.equal(vault.unlocked, false); assert.equal(vault.holding, true); assert.equal(vault.records().length, 2);
-  await vault.unlock({size: 1, text: async () => '{"format":"fot-ceb-hymns"}'}, 'secret');
-  assert.equal(vault.records().length, 255); assert.equal(vault.find('5').title, 'P5'); assert.equal(vault.find('900').title, 'New'); assert.equal(vault.added('en').length, 1);
-  vault.lock('user');
-  assert.equal(vault.holding, false); assert.equal(vault.records().length, 0); assert.equal(vault.added('en').length, 0);
-  assert.deepEqual(heard, ['add', 'unlock', 'user']);
-  for (const f of ['js/fot-hymn-sheet.js', 'js/fot-hymn-vault.js']) assert.doesNotMatch(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), /localStorage|sessionStorage|indexedDB|console\./, f);
+test('CSV: quotes, commas, semicolons and empty cells are read like the same rows in Excel', () => {
+  const made = Sheet.rows(HYMNS).map(r => r.map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',')).join('\r\n') + '\r\n';
+  assert.deepEqual(words(Sheet.check(Sheet.table(Sheet.csv('\ufeff' + made))).ready), words(HYMNS));
+  const plain = [Sheet.COLUMNS, row('5', 'Tagalog', 'Verse', 1, 1, 'a, b')].map(r => r.join(';')).join('\n');
+  assert.deepEqual(Sheet.check(Sheet.table(Sheet.csv(plain))).ready.map(h => [h.language, h.number, h.parts[0].text]), [['tl', '5', 'a, b']]);
+  assert.throws(() => Sheet.csv('"open'), /not closed/);
+});
+test('importing writes only to My Hymnal, and this file keeps no words itself', () => {
+  assert.doesNotMatch(fs.readFileSync(new URL('../js/fot-hymn-sheet.js', import.meta.url), 'utf8'), /localStorage|sessionStorage|indexedDB|console\./);
 });

@@ -1,4 +1,4 @@
-// Imported hymns are shared by Hymnal and Presentation for the session, and Word/Excel slides go
+// An activated Cebuano hymnal is shared by Hymnal and Presentation and opens by itself, and Word/Excel slides go
 // Import → Preview → Schedule → Live. All hymn words here are made up. Run: node tests/fot-session-import-browser.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,17 +6,17 @@ import os from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {chromium, launchOptions, serve} from './browser-support.mjs';
-const require = createRequire(import.meta.url), crypto = require('../js/fot-hymn-crypto.js'), office = require('../js/fot-office.js');
+import {lockedHymnal, activate, keptWords} from './hymnal-support.mjs';
+const require = createRequire(import.meta.url), office = require('../js/fot-office.js');
 const {BACKGROUNDS} = require('../js/fot-slides.js');
 const out = process.env.VERIFY_OUTPUT, temp = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-session-'));
-const records = Array.from({length: 254}, (_, i) => ({language: 'ceb', number: String(i + 1), title: 'Sulayan ' + (i + 1), raw_body: `1. PRIVATE-MARKER ${i + 1}\nikaduhang linya,\n\nCoro:\nkoro sa sulay`}));
-const password = 'test-passphrase-only-123', pack = path.join(temp, 'test-package.json');
-fs.writeFileSync(pack, JSON.stringify(await crypto.encrypt(records, password)));
+const hymnal = await lockedHymnal();
 fs.writeFileSync(path.join(temp, 'broken.docx'), 'not an office file');
 const server = await serve(process.cwd()), browser = await chromium.launch(launchOptions), passed = [];
 try {
   for (const [name, width, height] of [['desktop', 1440, 900], ['portrait', 390, 844], ['landscape', 844, 390]]) {
     const context = await browser.newContext({viewport: {width, height}, isMobile: name !== 'desktop', hasTouch: name !== 'desktop', acceptDownloads: true});
+    await hymnal.serveTo(context);
     const page = await context.newPage(), errors = [], logs = [], urls = [];
     page.on('pageerror', e => errors.push(e.message)); page.on('console', m => logs.push(m.text()));
     context.on('request', r => urls.push(r.url()));
@@ -26,20 +26,14 @@ try {
     const preview = () => page.locator('.fot-preview .fot-main').innerText();
     const live = () => page.locator('.fot-live-panel .fot-main').innerText();
     const fits = async what => assert.ok(await page.evaluate(() => { const b = document.querySelector('.fot-library-body'); return b.scrollWidth - b.clientWidth; }) <= 1, `${what} is too wide on ${name}`);
-    const importHymns = async () => {
-      await page.getByRole('tab', {name: 'Bisaya (Cebuano)'}).click();
-      await page.getByLabel('Choose encrypted Cebuano hymnal').setInputFiles(pack);
-      await page.getByLabel('Cebuano hymnal password').fill(password);
-      await page.getByRole('button', {name: 'Unlock Cebuano'}).click();
-      await page.getByRole('button', {name: 'Lock / Clear Imported Hymns'}).waitFor();
-    };
     const hymnTab = async () => { await page.getByRole('tab', {name: 'Hymnal'}).click(); await page.getByLabel('Content language').selectOption('ceb'); };
 
     await page.goto(server.url + 'index.html#/hymnal'); await page.locator('.fot-hymnal').waitFor();
-    await importHymns();
-    // Hymnal → Presentation: no second import, same words and line breaks.
+    page.on('dialog', d => d.accept());
+    await activate(page, hymnal);
+    // Hymnal → Presentation: no second password, same words and line breaks.
     await go('#/control'); assert.ok(await unlocked(), 'kept when moving to Presentation'); await hymnTab();
-    assert.equal(await page.locator('.fot-library input[accept*=json], .fot-library input[type=password]').count(), 0, 'no import inside the Presentation hymn list');
+    assert.equal(await page.locator('.fot-library input[type=password], .fot-library textarea').count(), 0, 'no password is asked for in Presentation');
     await page.locator('.fot-library-body .fot-result', {hasText: '1 · Sulayan 1'}).first().click();
     await page.locator('.fot-preview .fot-body').waitFor({state: 'attached'}).catch(() => {});
     await page.getByRole('button', {name: 'Next preview slide'}).or(page.locator('[title="Next preview slide"]')).first().click();
@@ -55,21 +49,24 @@ try {
     assert.equal(await page.locator('.fot-hymn-row').first().isVisible(), true);
     await go('#/control'); await hymnTab(); assert.match(await live(), /PRIVATE-MARKER 1/, 'the Live slide stays while moving between pages');
     // Nothing private in storage, the address, the log, the export or the browser cache.
-    const stored = await page.evaluate(async () => JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + location.href + FOTShow.exportText() + JSON.stringify(await (globalThis.caches?.keys() || [])));
+    const stored = await page.evaluate(async () => FOTShow.exportText()) + await keptWords(page);
     assert.doesNotMatch(stored + logs.join() + urls.join(), /PRIVATE-MARKER|Sulayan/);
     assert.match(stored, /Cebuano hymn #1/);
-    // Lock from the Hymnal page clears the private slide from Live too.
-    await go('#/hymnal'); await page.getByRole('button', {name: 'Lock / Clear Imported Hymns'}).click();
-    assert.equal(await unlocked(), false);
+    // Reopening the app asks for nothing: the scheduled hymn shows again.
+    await page.reload(); await page.locator('.fot-cc').waitFor(); await page.waitForFunction(() => FOTHymnVault.unlocked);
+    await page.locator('.fot-item').first().click(); await page.waitForFunction(() => document.querySelector('.fot-preview .fot-main')?.innerText.includes('Sulayan 1'));
+    await page.getByRole('button', {name: 'Go Live'}).click();
+    // Giving the activation up on the Hymnal page clears the private slide from Live too.
+    await go('#/hymnal'); await page.getByRole('tab', {name: 'Bisaya (Cebuano)'}).click(); await page.getByText('This device is activated').click(); await page.getByRole('button', {name: 'Remove the activation from this device'}).click();
+    await page.waitForFunction(() => !FOTHymnVault.unlocked);
     await go('#/control'); assert.doesNotMatch(await live(), /PRIVATE|Sulayan/);
     assert.match(await page.locator('.fot-item').first().innerText(), /Cebuano hymn #1 \(locked\)/);
-    await page.locator('.fot-item').first().click(); await page.getByText('Unlock the Cebuano hymns in Hymnal to show this hymn.').waitFor();
-    // Reopening the app needs a new import; the saved reference then works again.
+    await page.locator('.fot-item').first().click(); await page.getByText('Activate the Cebuano hymnal in Hymnal to show this hymn.').waitFor();
+    // The saved reference works again after a new activation.
     await page.reload(); await page.locator('.fot-cc').waitFor(); assert.equal(await unlocked(), false);
-    await hymnTab(); await page.getByRole('button', {name: 'Open Hymnal to unlock'}).click(); await page.locator('.fot-hymnal').waitFor();
-    await importHymns(); await go('#/control'); await page.locator('.fot-item').first().click();
+    await hymnTab(); await page.getByRole('button', {name: 'Open Hymnal to activate'}).click(); await page.locator('.fot-hymnal').waitFor();
+    await activate(page, hymnal); await go('#/control'); await page.locator('.fot-item').first().click();
     await page.waitForFunction(() => document.querySelector('.fot-preview .fot-main')?.innerText.includes('Sulayan 1'));
-    await page.getByRole('button', {name: 'Lock / Clear Imported Hymns'}).or(page.getByRole('tab', {name: 'Hymnal'})).first().click();
 
     // Word and Excel: the reader is not loaded until it is asked for.
     await page.evaluate(() => { localStorage.clear(); }); await page.reload(); await page.locator('.fot-cc').waitFor();

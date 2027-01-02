@@ -172,8 +172,8 @@ const PhoneShow = (() => {
     if (path === 'hymnal') {
       const hymn = FOTHymnalView.opened?.();
       if (!hymn) throw Error(word('hymn'));
-      const own = hymn.collection === 'ceb' || hymn.language === 'ceb';
-      await put({ type: 'hymn', collection: own ? 'ceb' : 'en', number: hymn.number, hymn, isPrivate: own }, hymn.title); return open();
+      const own = hymn.language === 'ceb' && !hymn.mine;
+      await put({ type: 'hymn', collection: hymn.language, number: hymn.number, hymn, isPrivate: own }, hymn.title); return open();
     }
     const id = idOf(path);
     if (!id) throw Error(word('none'));
@@ -181,5 +181,11 @@ const PhoneShow = (() => {
     // A drawing or map opens at the picture itself; its title is one swipe back.
     await put({ type: 'lesson', id }, document.title, d => /^(drawing|map|wild|tribes):/.test(id) ? Math.max(0, d.findIndex(s => s.kind === 'visual' || s.kind === 'art')) : 0); open();
   }
-  return Object.freeze({ open, page, idOf, word, fill, unfill, get active() { return Boolean(box); } });
+  // A hymn that is not the one open on the page: Present Now in Hymnal.
+  async function hymn(request, title) {
+    await styles();
+    FOTSlides.setShape(FOTSlides.shapeFor(Math.max(innerWidth, innerHeight), Math.min(innerWidth, innerHeight), FOTShow.live.zoom));
+    await put(request, title); open();
+  }
+  return Object.freeze({ open, page, hymn, idOf, word, fill, unfill, get active() { return Boolean(box); } });
 })();

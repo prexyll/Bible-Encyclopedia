@@ -10,6 +10,7 @@ import https from 'node:https';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { chromium, root, output } from './browser-support.mjs';
+import { lockedHymnal, keptWords, ASSET } from './hymnal-support.mjs';
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fot-offline-'));
 const site = path.join(work, 'site');
@@ -211,26 +212,27 @@ try {
   await app.screenshot({ path: path.join(output, 'offline-presentation.png') });
   await projector.close();
 
-  // ---------- 4. Private hymns: unlocked words never reach any storage ----------
-  step('private hymn words stay out of storage');
+  // ---------- 4. The Cebuano hymnal: activated and opened with no internet, and its words reach no storage ----------
+  step('the locked hymnal works offline; its words stay out of storage');
+  const hymnal = await lockedHymnal(i => 'ZZPRIVATE words ' + i, i => 'ZZPRIVATE title ' + i);
   await go(app, '#/hymnal');
-  await app.evaluate(() => loadLater(['hymnal', 'present']));
+  assert.equal(await app.evaluate(async f => Boolean(await caches.match(new URL(f, location.href), { ignoreSearch: true })), ASSET), true, 'the locked hymnal is saved with the app');
+  await app.evaluate(text => { globalThis.madeUp = text; }, hymnal.file.slice(hymnal.file.indexOf('=') + 1).trim().replace(/;$/, ''));
+  await app.evaluate(async () => { await loadLater(['hymnal', 'present', 'cebuano']); });
+  const installation = await app.evaluate(async () => (await FOTActivation.installation()).id);
+  await app.evaluate(async code => { await FOTActivation.activate(code, JSON.parse(madeUp)); if ((await FOTActivation.reopen(JSON.parse(madeUp))).hymns.length !== 254) throw new Error('not opened again'); delete globalThis.madeUp; }, await hymnal.password(installation));
   results.privateLeaks = await app.evaluate(async () => {
-    const hymns = Array.from({ length: 254 }, (_, i) => ({ number: String(i + 1), language: 'ceb', title: 'ZZPRIVATE title ' + i, raw_body: 'ZZPRIVATE words ' + i }));
-    const sealed = await FOTHymnCrypto.encrypt(hymns, 'a long test password');
-    await FOTHymnVault.unlock(new File([JSON.stringify(sealed)], 'x.json'), 'a long test password');
     await fetch('data/private/fot-cebuano-encrypted.json').catch(() => {});
-    if (!FOTHymnVault.unlocked) throw new Error('not unlocked');
-    await new Promise(r => setTimeout(r, 1000));
     const leaks = [];
     for (const name of await caches.keys()) {
       const cache = await caches.open(name);
       for (const request of await cache.keys()) if (request.url.includes('/data/private/') || (await (await cache.match(request)).text()).includes('ZZPRIVATE')) leaks.push(name + ' ' + request.url);
     }
     for (const storage of [localStorage, sessionStorage]) if (JSON.stringify(storage).includes('ZZPRIVATE')) leaks.push('web storage');
-    FOTHymnVault.lock('user');
     return leaks;
   });
+  assert.doesNotMatch(await keptWords(app), /ZZPRIVATE/);
+  await app.evaluate(() => FOTActivation.forget());
   assert.deepEqual(results.privateLeaks, []);
 
   // ---------- 5. Saved files removed by the device: noticed, and repaired ----------

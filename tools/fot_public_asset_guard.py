@@ -1,10 +1,14 @@
 """Pre-deployment guard for FOT public assets.
 
 Blocks common private hymn export paths, plaintext/private source artifacts, and
-accidental credential files. Run before publishing static website assets.
+accidental credential files. Run before publishing static website assets; the Administrator
+panel runs it before every Publish.
 """
 from pathlib import Path
 import argparse
+import base64
+import json
+import re
 
 FORBIDDEN_NAMES = {
     "ceb_hymnal_review.json",
@@ -12,27 +16,38 @@ FORBIDDEN_NAMES = {
     "fot_english_bisaya_hymnal_private.sqlite",
     "fot_hymnal_private.json",
     "private-hymns.json",
+    # The older hymnal file, locked with one password for everybody. Its words could be opened by anyone who knows it.
+    "fot-cebuano-encrypted.json",
+    # The administrator's own files (tools/fot_admin.py). They belong in the folder outside the repository.
+    "vault.json",
+    "admin.sqlite",
     ".env",
     ".env.local",
 }
 PRIVATE_SUFFIXES = (".sqlite", ".sqlite3", ".db", ".apk")
-SAFE_ENCRYPTED = "fot-cebuano-encrypted.json"
+LOCKED = "fot-cebuano-locked.js"
+LOCKED_KEYS = {"format", "version", "count", "size", "keyId", "signer", "agree", "revoked", "renewals", "nonce", "data"}
+# A private key written as JSON: its "d" value stands beside the curve. No public file has one.
+PRIVATE_KEY = re.compile(r'"crv"\s*:\s*"P-256"[^{}]*"d"\s*:|"d"\s*:\s*"[\w-]{43}"[^{}]*"crv"\s*:|BEGIN (?:EC |RSA )?PRIVATE KEY')
 
-def valid_envelope(envelope):
-    if not isinstance(envelope, dict):
+
+def valid_locked(text):
+    """The locked Cebuano hymnal: nothing (not made yet), or exactly the known fields with unreadable contents."""
+    found = re.fullmatch(r"(?://[^\n]*\n)*const FOT_CEBUANO_LOCKED=(.*);\n?", text)
+    if not found:
         return False
-    if set(envelope) != {"format", "version", "kdf", "iterations", "salt", "nonce", "ciphertext"}:
+    pack = json.loads(found[1])
+    if pack is None:
+        return True
+    if not isinstance(pack, dict) or set(pack) != LOCKED_KEYS or pack["format"] != "fot-ceb-hymns" or pack["version"] != 2:
         return False
-    if envelope["format"] != "fot-ceb-hymns" or envelope["version"] != 1:
+    if len(base64.b64decode(pack["nonce"], validate=True)) != 12 or any(len(base64.b64decode(pack[k], validate=True)) != 65 for k in ("signer", "agree")):
         return False
-    if envelope["kdf"] != "PBKDF2-SHA256" or envelope["iterations"] != 600000:
-        return False
-    for field, length in (("salt", 16), ("nonce", 12)):
-        value = envelope[field]
-        if not isinstance(value, list) or len(value) != length or not all(type(n) is int and 0 <= n <= 255 for n in value):
-            return False
-    value = envelope["ciphertext"]
-    return isinstance(value, list) and len(value) >= 17 and all(type(n) is int and 0 <= n <= 255 for n in value)
+    body = base64.b64decode(pack["data"], validate=True)
+    # Encrypted bytes are spread evenly. Readable words, even packed ones, are not.
+    even = len(body) / 256
+    return len(body) >= 17 and (len(body) < 2000 or sum((body.count(n) - even) ** 2 / even for n in range(256)) < 450)
+
 
 def check(root: Path):
     if not root.is_dir():
@@ -50,16 +65,17 @@ def check(root: Path):
             problems.append(str(rel)+": database or APK must not be published")
         elif name.endswith((".pem", ".key", ".p12", ".pfx")):
             problems.append(str(rel)+": secret or certificate file")
-        elif "private" in parts and name.endswith((".json", ".txt", ".csv")) and name != SAFE_ENCRYPTED:
+        elif "private" in parts and name.endswith((".json", ".txt", ".csv")):
             problems.append(str(rel)+": private plaintext asset")
-        elif name == SAFE_ENCRYPTED:
-            import json
+        elif name == LOCKED:
             try:
-                envelope=json.loads(path.read_text(encoding="utf-8"))
-                if not valid_envelope(envelope):
-                    problems.append(str(rel)+": invalid encrypted package")
+                good = valid_locked(path.read_text(encoding="utf-8"))
             except (ValueError, UnicodeError):
+                good = False
+            if not good:
                 problems.append(str(rel)+": invalid encrypted package")
+        elif name.endswith((".json", ".js", ".html", ".txt")) and PRIVATE_KEY.search(path.read_text(encoding="utf-8", errors="ignore")):
+            problems.append(str(rel)+": private key")
     if problems:
         raise ValueError("Unsafe public deployment:\n" + "\n".join(problems))
     return True

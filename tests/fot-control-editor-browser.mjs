@@ -39,25 +39,23 @@ try{
   await p.setViewportSize({width:1366,height:768});await verifyMenuSwitching(p,host.url);
   await p.setViewportSize({width:1440,height:1000});
 
-  // A hymn made by hand: parts can be added, repeated and moved, and are shown in that order.
+  // A hymn pasted in: its parts can be repeated and moved, are shown in that order, and the hymn is kept.
   await tab(p,'Hymnal');
-  await p.getByText('Create a hymn manually',{exact:true}).click();
-  await p.getByLabel('Content title',{exact:true}).fill('Service test hymn');
-  await p.getByLabel('Hymn language',{exact:true}).selectOption('ceb');
-  await button(p,'Add Verse').click();await p.getByLabel('verse 1',{exact:true}).fill('First test stanza');
-  await button(p,'Add Chorus').click();await p.getByLabel('chorus 2',{exact:true}).fill('Test response');
-  await button(p,'Add Verse').click();await p.getByLabel('verse 3',{exact:true}).fill('Second test stanza');
-  await button(p,'Repeat this part').nth(1).click();          // verse, chorus, chorus, verse
-  await button(p,'Move up').nth(3).click();                   // verse, chorus, verse, chorus
+  await button(p,'+ Add Hymn').click();
+  const form=p.locator('.fot-hymn-dialog'),part=(name,i)=>form.locator('.fot-hymn-edit').nth(i).getByRole('button',{name});
+  await form.getByLabel('Paste the whole hymn here').fill('Service test hymn\n\n1. First test stanza\n\nChorus:\nTest response\n\n2. Second test stanza');
+  await form.locator('.fot-hymn-edit').nth(2).waitFor();
+  await form.getByLabel('Language').selectOption('ceb');
+  await part(/^Sing again/,1).click();                        // verse, chorus, verse, chorus
   await p.screenshot({path:output+'/hymnal-editor.png'});
-  await button(p,'Preview this hymn').click();
+  await form.getByRole('button',{name:'Save to My Hymnal',exact:true}).click();
+  await form.waitFor({state:'hidden'});
   const next=p.locator('[title="Next preview slide"]'),parts=[];
   await p.locator('.fot-preview .fot-heading',{hasText:'Service test hymn'}).waitFor();
   while(!await next.isDisabled()){await next.click();parts.push((await previewBody(p).innerText()).trim());}
   assert.deepEqual(parts,['First test stanza','Test response','Second test stanza','Test response']);
-  const download=p.waitForEvent('download');await button(p,'Export hymn JSON').click();
-  const saved=JSON.parse(await fs.readFile(await (await download).path(),'utf8'));
-  assert.equal(saved.title,'Service test hymn');assert.deepEqual(saved.parts.map(x=>x.text),parts);
+  const saved=await p.evaluate(()=>FOTMyHymns.all().map(h=>({title:h.title,language:h.language,parts:h.parts.map(x=>x.text)})));
+  assert.deepEqual(saved,[{title:'Service test hymn',language:'ceb',parts}]);
   await button(p,'Add to Schedule').click();
   assert.match(await scheduleText(p),/Service test hymn\s+Hymn · CEB/);
 
