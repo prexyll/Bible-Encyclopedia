@@ -63,9 +63,4 @@ Comparative studies, the Children and Youth lessons, the glossary and the Timeli
 Daniel’s Seventy Weeks, the Gospel outlines, church history and study notes can be corrected in English only.
 
 ## Try it without touching anything
-This opens the panel on a practice copy of the app with a practice “GitHub”, both in a new folder. It prints the address and the place
-of the practice master.
-
-```bash
-python3 tests/admin-serve.py practice-folder --bible
-```
+See [REVIEW-LOCALLY.md](REVIEW-LOCALLY.md): a practice copy of the app with a practice “GitHub”, in a new folder.

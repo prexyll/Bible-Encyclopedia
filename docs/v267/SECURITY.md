@@ -82,7 +82,23 @@ ZAP 2.17.1, its checksum compared with the one ZAP publishes. Everything ran on 
 - **ASVS 5.4.3:** no virus scan of imported files.
 
 ## 6. Broader tests
-BROADER
+The full list, with each failure and what was done about it, is in [TEST-REPORT.md](TEST-REPORT.md). In short, on commit `9d440925`,
+in a clean copy of the repository, on one Linux computer with Chromium:
+
+| Test | Result |
+|---|---|
+| Full regression | 100 of 100 passed, 45 min 16 s |
+| Low-end devices and slow internet | 2 of 2 passed |
+| Stress | 2 of 2 passed |
+| Automatic updates, from v266 and from every older release on the list | Passed (part of the full regression) |
+| Start size, every request counted, limit 340 KB | 300 KB front page; 290 Timeline and Prophecy; 246 Print Studio; 225 Teach |
+| The harmful YouTube address in a schedule file | v266: the program ran. v267: the file is refused and the schedule does not change |
+| Old hymnal file, its password, keys or plain Cebuano hymns in the repository | None found in 17,364 stored objects of all branches (1.15 GB); the search did find a known word put in as a control |
+| Activation: open once, close the browser, no internet, open again | Opens without a question |
+| Password of installation A in installation B | Refused. B opens with its own password |
+
+**The security work first made the start slower, and this was corrected.** With a policy in the page, Chrome asked for the scripts one by
+one. On a weak signal the first visit took 6.7 s instead of 2.7 s. It is 2.7 s again, and `tests/network-lowend.mjs` now checks it.
 
 ## 7. What the owner should do
 1. Turn on two-step sign-in (2FA) for the GitHub account, and protect the `main` branch.

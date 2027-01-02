@@ -2,7 +2,7 @@
 
 For the owner's review; not merged, not published. Asked for by the owner on 2027-01-01. Branch `claude/v267-admin-hymnal`, from v266
 (`24b84f78`). How to use it: [ADMINISTRATOR.md](ADMINISTRATOR.md) and [ACTIVATION.md](ACTIVATION.md). Pictures: [screens/](screens/).
-Security: [SECURITY.md](SECURITY.md).
+Security: [SECURITY.md](SECURITY.md). Tests: [TEST-REPORT.md](TEST-REPORT.md). **Try it yourself: [REVIEW-LOCALLY.md](REVIEW-LOCALLY.md).**
 
 ## What a person sees
 - **About → Administrator** says how the administrator opens the panel. Nothing else of it is in the public app.

@@ -26,9 +26,8 @@ py -3 tests\admin-serve.py ..\fot-practice --bible
 
 On a Mac or Linux: `python3 tests/admin-serve.py ../fot-practice --bible`
 
-After about a minute one line appears. In it, **address** is the page to open in the browser, **master** is the practice master, and
-**site** is the folder of the practice app. In that line a Windows path shows each `\` twice; type it once. Keep the black window open.
-Press Ctrl+C to stop. Use a new folder name each time.
+After a short time it shows three places: **Open in the browser**, **Practice master** and **Practice app**. Copy the first one into the
+browser. Keep the black window open; Ctrl+C stops it. Use a new folder name each time.
 
 Then look at these things:
 
@@ -37,14 +36,15 @@ Then look at these things:
 | Choose a password. In **Settings**, choose the practice master. | The lessons appear in **Lessons**. |
 | Open a lesson and change one sentence. | “Draft kept” appears, and the right side shows your words at once. |
 | Press Reading, Teaching, Presentation, Mobile and Print. | The same words in all five, without more work. |
-| Press **Save**, then **History**. | The earlier text is there. “Put back” brings it back. |
+| Press **Save**, then **History**. | Click the change in the list. “Put back the text before this change” brings the earlier text back. |
 | Close the window before Save, and open it again. | Your draft is still there. |
 | Press **Publish**. | It is sent to the practice “GitHub” only. |
 
 ## 3. Try the Cebuano hymnal with two browsers
 Still in the practice panel:
-1. **Cebuano hymnal:** choose your encrypted file and type its master password. Press **Set up the hymnal**, then **Publish**.
-2. Open `index.html` in the **site** folder with Chrome. Go to **Hymnal → Bisaya (Cebuano)** and press **Copy Machine ID**.
+1. **Cebuano hymnal:** choose your encrypted file and type its master password. If it asks, type your
+   panel password too. Press **Set up the hymnal**. Then open **Publish** and press the button.
+2. Open the **Practice app** file (`index.html`) with Chrome. Go to **Hymnal → Bisaya (Cebuano)** and press **Copy Machine ID**.
 3. **Activations → New activation:** paste the ID, type the owner, press **Generate Password**, copy it, and paste it in Chrome.
 4. Close Chrome, turn off the internet, and open the app again. The hymnal must still be open, without a question.
 5. Open the same `index.html` in Edge or Firefox and paste the **same** password. It must be refused. A new one for that browser must work.

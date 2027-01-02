@@ -1,5 +1,6 @@
 """Starts the Administrator panel on a practice copy of the app, for the browser tests. It writes one line of JSON with the
-address, and stops when its input is closed: python tests/admin-serve.py <new folder> [password]"""
+address, and stops when its input is closed: python tests/admin-serve.py <new folder> [--bible]
+A person who starts it gets the same in plain lines (docs/v267/REVIEW-LOCALLY.md)."""
 from pathlib import Path
 import json
 import subprocess
@@ -10,7 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import admin_master  # noqa: E402
 import admin_site  # noqa: E402
 
-folder = Path(sys.argv[1])
+folder = Path(sys.argv[1]).resolve()  # other folders are worked in later, so a short name must be made whole first
 app, remote = admin_site.build(folder / 'practice', bible=None if '--bible' in sys.argv else ('KJV/43.js', 'KJV/45.js', 'KJV/46.js', 'KJV/1.js', 'KJV/19.js'))
 master = admin_master.build(folder / 'master.sqlite')
 sys.path.insert(0, str(app / 'tools'))
@@ -24,5 +25,10 @@ server, panel = fot_admin.serve(home, 0)
 panel.content.refresh(fetch=None)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 print(json.dumps({'address': panel.address(), 'port': panel.port, 'master': str(master), 'home': str(home.folder), 'remote': str(remote), 'app': str(app), 'site': str(panel.content.site)}), flush=True)
-sys.stdin.read()
+if sys.stdin.isatty():
+    print(f'\nOpen in the browser:  {panel.address()}\nPractice master:      {master}\nPractice app:         {panel.content.site / "index.html"}\nStop with Ctrl+C.', flush=True)
+try:
+    sys.stdin.read()
+except KeyboardInterrupt:
+    pass
 server.shutdown()

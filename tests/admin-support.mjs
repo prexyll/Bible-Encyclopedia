@@ -8,7 +8,8 @@ export const PASSWORD='green river lamp seven';
 export async function startPanel(){
   const folder=fs.mkdtempSync(path.join(fs.existsSync('/dev/shm')?'/dev/shm':os.tmpdir(),'fot-admin-'));
   const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
-  const child=spawn(python,[path.join(root,'tests/admin-serve.py'),path.join(folder,'x'),'--bible'],{stdio:['pipe','pipe','inherit'],cwd:root});
+  // A short folder name, as a person types it (v267: only a whole path worked).
+  const child=spawn(python,[path.join(root,'tests/admin-serve.py'),'x','--bible'],{stdio:['pipe','pipe','inherit'],cwd:folder});
   const info=JSON.parse(await new Promise((ok,no)=>{let s='';child.stdout.on('data',d=>{s+=d;if(s.includes('\n'))ok(s.split('\n')[0]);});child.on('exit',c=>no(Error('The panel stopped: '+c)));}));
   const stop=()=>{try{child.stdin.end();}catch{}child.kill();fs.rmSync(folder,{recursive:true,force:true});};
   process.on('exit',stop);

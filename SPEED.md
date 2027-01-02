@@ -228,3 +228,16 @@ It cannot test a real iPhone, Android phone, Mac or Windows PC: check those by h
   `data/teaching-library.js` (137 KB): each is one file, so one changed topic sends all of it. Needs the owner's
   acceptance before release.
 - Low-end and slow internet 2 of 2, stress 2 of 2. Memory and old-device page times were not measured separately.
+
+## v267 (Administrator panel and hymnal, on its review branch, not released; measured 2027-01-02, v266 on the same computer and day)
+- Start, every request counted: front page 300 KB of 340, Timeline and Prophecy 290, Print Studio 246, Teach 225. The panel and the locked
+  hymnal are not part of it.
+- First visit until the Timeline is drawn: weak signal 2,662 ms (v266: 2,662), very slow line 8,212 ms (v266: 7,741); 217 KB (v266: 215).
+  Before the correction of the script places (“The speed limit”) it was 6,741 and 19,273 ms.
+- Processor 4× slower, in ms, v267 (v266): start 850 (893), Prophecy 378 (434), Bible chapter 147 (178), Lessons 182 (215), search again 137 (129).
+  6× slower: start 1,161 (1,171), Prophecy 558 (587), Bible chapter 165 (203), Lessons 356 (381), search again 289 (208). The last one
+  was 218 in another run of v267 on the same day, so it varies. Memory: 3 MB after opening and 18 MB after a tour, both the same.
+- `tools/measure-updates.mjs` (KB, then seconds until updated). Small release: fast 54 / 2.2, slow 48 / 3.8, very slow 48 / 6.8. Major
+  release: fast 377 / 2.0, slow 371 / 6.1, very slow 371 / 14.4, interrupted 390 / 36.3. v266: 54 / 2.3, 48 / 3.8, 48 / 6.9; 375 / 2.1,
+  370 / 6.3, 370 / 14.6, 388 / 36.3. The page is never unusable for longer than 1.2 s.
+- These are simulated releases. The real v266 to v267 update also brings the files that v267 changed: see docs/v267/TEST-REPORT.md.
