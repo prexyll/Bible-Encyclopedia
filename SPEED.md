@@ -59,6 +59,11 @@ The limit is 340 KB, for everything a first visit downloads before the app can b
 
 If one fails, it names the biggest files. Move something to "later". Do not raise the limit.
 
+**The scripts of the start stand in the head, each with `defer`** (`index.html` and `fot-live.html`, v267). Do not move them back to the end
+of the page. The page now has a security policy, and then Chrome asks for plain scripts one after another, each only when the one before
+has arrived. On a weak signal the first visit took 6.7 s instead of 2.7 s, and on a very slow line 19 s instead of 8 s, with the same
+number of KB, so the limit did not see it. `tests/network-lowend.mjs` now fails when they are not asked for together.
+
 | To start, v259 → v260 (KB) | Front page | Timeline | Prophecy | Teach | Print Studio |
 |---|---|---|---|---|---|
 | Final v260 (2026-12-31), `node tests/startup-browser.mjs [folder] --report` | 484 → 324 | 418 → 286 | 418 → 286 | 421 → 261 | 578 → 282 |

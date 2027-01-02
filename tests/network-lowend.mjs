@@ -2,6 +2,7 @@
 // recovers. (Updates over a poor connection are covered by update-browser and offline-browser.)
 // Run:  node tests/run.mjs lowend
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {chromium, launchOptions, root} from './browser-support.mjs';
 import {slowServer} from './slow-network-support.mjs';
 
@@ -27,12 +28,18 @@ try {
     server.use('verySlow');
     const context = await browser.newContext({viewport: {width: 390, height: 780}}), page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
-    const started = Date.now();
+    const started = Date.now(), asked = [];
+    page.on('request', r => { if (/\/(?:js|data)\/[^?]+\.js\?/.test(r.url())) asked.push(Date.now() - started); });
     await page.goto(server.url + '#/time', {waitUntil: 'commit'});
     await page.locator('#nav').waitFor({state: 'attached', timeout: 30000});
     await page.waitForFunction(() => document.body.innerText.trim().length > 0, null, {timeout: 30000});
     await page.locator('#chart .arc').first().waitFor({state: 'attached', timeout: 120000});
     console.log(`first visit at about 400 kbit/s: the Timeline after ${Math.round((Date.now() - started) / 1000)} s`);
+    // v267: with a security policy in the page, Chrome asked for the scripts of the start one after another, each only when
+    // the one before had arrived: 19 s here instead of 8 s. They must all be on their way together.
+    const first = fs.readFileSync(root + '/index.html', 'utf8').split('<template id="later">')[0].match(/<script src="/g).length, spread = asked[first - 1] - asked[0];
+    console.log(`the ${first} scripts of the start were asked for within ${spread} ms`);
+    assert.ok(spread < 4000, `the scripts of the start are asked for one by one: the last one ${spread} ms after the first`);
     noErrors('very slow first visit');
     await context.close();
   }

@@ -13,6 +13,22 @@
 <link rel="stylesheet" href="css/fonts.css?v=267">
 <link rel="stylesheet" href="css/app.css?v=267">
 <link rel="stylesheet" href="css/themes.css?v=267">
+<!-- "defer" and this place are needed: with a security policy, Chrome asks for plain scripts one by one (SPEED.md). -->
+<script src="data/books.js?v=267" defer></script>
+<script src="data/timeline.js?v=267" defer></script>
+<script src="data/terms.js?v=267" defer></script>
+<script src="js/art.js?v=267" defer></script>
+<script src="js/scenes.js?v=267" defer></script>
+<script src="js/stories.js?v=267" defer></script>
+<script src="js/core.js?v=267" defer></script>
+<script src="js/lesson-view.js?v=267" defer></script>
+<script src="js/biblestory.js?v=267" defer></script>
+<script src="js/dispensations.js?v=267" defer></script>
+<script src="js/ceb.js?v=267" defer></script>
+<script src="js/prophecy.js?v=267" defer></script>
+<script src="js/teaching-reader.js?v=267" defer></script>
+<script src="js/teaching.js?v=267" defer></script>
+<script src="js/main.js?v=267" defer></script>
 <script src="js/themes.js?v=267"></script>
 <link rel="stylesheet" href="css/teaching.css?v=267">
 </head>
@@ -33,21 +49,7 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This app needs JavaScript turned on.</noscript>
-<script src="data/books.js?v=267"></script>
-<script src="data/timeline.js?v=267"></script>
-<script src="data/terms.js?v=267"></script>
-<script src="js/art.js?v=267"></script>
-<script src="js/scenes.js?v=267"></script>
-<script src="js/stories.js?v=267"></script>
-<script src="js/core.js?v=267"></script>
-<script src="js/lesson-view.js?v=267"></script>
-<script src="js/biblestory.js?v=267"></script>
-<script src="js/dispensations.js?v=267"></script>
-<script src="js/ceb.js?v=267"></script>
-<script src="js/prophecy.js?v=267"></script>
 <!-- Loaded after the first page shows, or when a page needs them (LATER in js/core.js). See SPEED.md. -->
-<script src="js/teaching-reader.js?v=267"></script>
-<script src="js/teaching.js?v=267"></script>
 <template id="later">
 <script src="data/history.js?v=267"></script>
 <script src="js/timeline.js?v=267"></script>
@@ -184,7 +186,6 @@
 <script src="js/print-charts.js?v=267"></script>
 <script src="js/print-custom.js?v=267"></script>
 </template>
-<script src="js/main.js?v=267"></script>
 </body>
 </html>
 
