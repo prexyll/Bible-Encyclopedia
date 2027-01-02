@@ -41,6 +41,9 @@ export const start = async (p, {teams = 1, seconds, level} = {}) => {
   if (level) await p.selectOption('[name=level]', String(level));
   await p.evaluate(() => { const box = document.querySelector('#game-stage'), log = window.__presses = []; for (const k of ['pointerdown', 'pointerup', 'click']) box.addEventListener(k, e => { const r = box.querySelector('[data-act=start]')?.getBoundingClientRect(); log.push([k, Math.round(performance.now()), Math.round(e.clientX), Math.round(e.clientY), e.target.tagName + '.' + e.target.className, r && [r.left, r.top, r.width, r.height].map(Math.round).join()]); }, true); });
   await p.click('.gs-play [data-act=start]');
+  // Start can read 37 books of the Bible first. On a slow computer they came 16 to 33 seconds later (Windows, 2027-01-02). The app gives
+  // each file a minute (STALL_MS in js/core.js), then says so: the same here. From then on the game has the usual time to begin.
+  await p.waitForFunction(() => document.querySelector('.gs-play:not(:has(form)):not(:empty)') || !Object.keys(onTheWay).length, null, {timeout: 62000}).catch(() => {});
   await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)').catch(async e => {
     const seen = () => p.evaluate(() => ({at: Math.round(performance.now()), made: (window.__made || []).length, fonts: document.fonts.status, note: document.querySelector('.gs-play [role=alert]')?.textContent, waiting: Object.keys(onTheWay), presses: __presses}));
     const first = await seen(), late = await p.waitForFunction(() => document.querySelector('.gs-play:not(:has(form)):not(:empty)') || document.querySelector('.gs-play [role=alert]')?.textContent, null, {timeout: 75000}).then(() => 'later', () => 'never');
