@@ -1,6 +1,6 @@
 # v267: Administrator panel, one lesson editor, My Songs, and the Cebuano hymnal with one password for each installation
 
-For the owner's review; not merged, not published. Asked for by the owner on 2027-01-01. Branch `claude/v267-admin-hymnal`, from v266
+Asked for by the owner on 2027-01-01, tested by the owner on Windows, and approved for release on 2027-01-02. Branch `claude/v267-admin-hymnal`, from v266
 (`24b84f78`). How to use it: [ADMINISTRATOR.md](ADMINISTRATOR.md) and [ACTIVATION.md](ACTIVATION.md). Pictures: [screens/](screens/).
 Security: [SECURITY.md](SECURITY.md). Tests: [TEST-REPORT.md](TEST-REPORT.md). **Try it yourself: [REVIEW-LOCALLY.md](REVIEW-LOCALLY.md).**
 
@@ -35,10 +35,9 @@ made by the app's own code from that lesson; the preview is the app itself in a 
 | Projector page | `fot-live.html`, and its script, now in `js/fot-live.js`, so that no page holds a script |
 | Tests | `node tests/run.mjs targeted admin`, `node tests/run.mjs targeted security`, `node tests/run.mjs targeted hymnal`, `tests/test_fot_admin.py`, `tests/test_fot_lesson_editor.py` |
 
-## Still to be done by the owner, once
-`data/fot-cebuano-locked.js` is empty in this branch. The keys must be made on the owner's computer, never here. Until the owner has
-done the setup in the panel and published, the Cebuano tab says that the hymnal is not in this version yet.
-**Do that before v267 is merged**, or nobody can open the Cebuano hymnal in the new version.
+## The real hymnal
+The owner set it up on their own computer and published it on 2027-01-02 (`f0c8038d`). `data/fot-cebuano-locked.js` holds 254 hymns, locked
+with a new key. The keys are only on the owner's computer.
 
 ## Limits
 - One activation password is 208 letters and numbers: it is pasted, not typed.
