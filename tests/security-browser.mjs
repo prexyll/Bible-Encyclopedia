@@ -49,7 +49,7 @@ async function run(bypassCSP){
   assert.equal(await page.evaluate(()=>({}).title??Object.prototype.language??null),null,'nothing was written into every object');
   await open('#/hymnal');await page.getByRole('tab',{name:'My Songs',exact:true}).click();const own=page.locator('.fot-hymn-row');await own.first().waitFor();
   const many=await own.count();assert.ok(many>=4,'the songs are kept as words: '+many);
-  for(let i=0;i<many;i++){await own.nth(i).click();await clean(page,'song '+i);await page.goBack().catch(()=>{});if(!await own.count()){await open('#/hymnal');await page.getByRole('tab',{name:'My Songs',exact:true}).click();await own.first().waitFor();}}
+  for(let i=0;i<many;i++){await open('#/hymnal');await page.getByRole('tab',{name:'My Songs',exact:true}).click();await own.nth(i).click();await page.locator('.fot-hymn-words').first().waitFor();await clean(page,'song '+i);}
 
   // ---------- Presentation: schedule files, slides and media ----------
   await open('#/control');

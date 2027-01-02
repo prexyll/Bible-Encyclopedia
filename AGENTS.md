@@ -101,6 +101,15 @@ complexity and "AI slop"; stronger automated tests.
 - Before you work on teaching data, bring the owner's published corrections into your master first; never overwrite them.
 - Never put the hymnal's words, keys, passwords, the key vault or `fot-cebuano-encrypted.json` in the repository, a log or a message.
 
+## Security (permanent, owner 2027-01-01; read docs/v267/SECURITY.md)
+- Every page has a Content Security Policy: no script inside a page and none in an attribute (`onclick=`). When a browser test fails with
+  "Content Security Policy", correct the page, never the policy.
+- Words of a person, a file or a saved setting reach a page only through `esc()` or `textContent`. An address is opened only when it is checked.
+- Every import has a size limit, checks each field, and changes nothing when the file is wrong. Add it to `tests/security-browser.mjs`.
+- The panel: parameters in every SQL query, one transaction for each save, a fixed list of folders and files, a line in the private record.
+- Security tests run only on local copies, never on the public website. Never claim OWASP compliance; say what was tested and what remains.
+- After a change to an import, the panel, a page or the address: `node tests/run.mjs targeted security`.
+
 ## Where the work stands (owner, 2027-01-01)
 v264 is the current release, published on 2027-01-01: every reading plan begins with Genesis 1–3, counted in days from its first day and never by weekday (docs/v264/README.md). The next number, v265, is for the Revelation correction. Before it: v263, `c5c26ba5`, published on 2027-01-01 (docs/v263/README.md). Before it: v262, `81737383`, published on 2026-12-31: two small corrections to v261 (order of the front page, language list on phones; docs/v261/README.md). v261 (personal Daily Bible Reading on the front page, full language names, compact booklet page, corrected heavenly beings in the Bible Drawings) was approved and published on 2026-12-31 as `896f3d9c` (docs/v261/README.md; what remains: docs/children-youth-ministry/ROADMAP.md). Before it: v260, `40fd5a27`. The assignments in `data/reading-plan.js` are never changed or copied. Front-page and testing-system development are stopped. The next and final major
 content expansion is **Children and Youth Ministry**. The `codex/children-youth-ministry-planning` and

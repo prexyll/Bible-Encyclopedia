@@ -48,7 +48,11 @@ Good to know:
 
 ## Security
 - The panel answers only to this computer (127.0.0.1) and only after the password. The password is kept as a scrypt hash. Each
-  request needs the sign-in cookie and a token, and comes from the panel’s own page. Wrong passwords make it slower.
+  request needs the sign-in cookie and a token, and comes from the panel’s own page. After five wrong passwords you must wait.
+- The panel asks for the password again after 2 hours without work, and after 12 hours in all. Your drafts stay. A new password
+  ends the sign-in in every other window.
+- **Settings** shows the private record: sign-ins, wrong passwords, saves, publishing and activations. It also says if somebody
+  changed the record from outside. What was tested, and what remains: [SECURITY.md](SECURITY.md).
 - The private folder is `FOT-Admin` in your home folder: settings, drafts, backups and the locked key vault. Never put it in
   the project folder; the panel refuses that.
 - A forgotten panel password: close the panel and start it with `--new-password`. The key vault of the Cebuano hymnal still opens only

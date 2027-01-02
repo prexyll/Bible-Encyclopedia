@@ -2,6 +2,7 @@
 
 For the owner's review; not merged, not published. Asked for by the owner on 2027-01-01. Branch `claude/v267-admin-hymnal`, from v266
 (`24b84f78`). How to use it: [ADMINISTRATOR.md](ADMINISTRATOR.md) and [ACTIVATION.md](ACTIVATION.md). Pictures: [screens/](screens/).
+Security: [SECURITY.md](SECURITY.md).
 
 ## What a person sees
 - **About → Administrator** says how the administrator opens the panel. Nothing else of it is in the public app.
@@ -31,7 +32,8 @@ made by the app's own code from that lesson; the preview is the app itself in a 
 | Lesson editor | `tools/fot_lesson_editor.py`, `admin/lesson-kinds.json`, `admin/fields.js`, `words.js`, `preview.js`, `lessons.js` |
 | Keys and passwords | `admin/hymnal-keys.js` (makes), `js/fot-activation.js` (checks), `data/fot-cebuano-locked.js` (locked hymns) |
 | Hymnal of the app | `js/fot-hymnal-app.js`, `js/fot-hymn-vault.js`, `js/fot-hymn-sheet.js`, `js/fot-my-songs.js`, `js/fot-hymn-editor.js` |
-| Tests | `node tests/run.mjs targeted admin`, `node tests/run.mjs targeted hymnal`, `tests/test_fot_admin.py`, `tests/test_fot_lesson_editor.py` |
+| Projector page | `fot-live.html`, and its script, now in `js/fot-live.js`, so that no page holds a script |
+| Tests | `node tests/run.mjs targeted admin`, `node tests/run.mjs targeted security`, `node tests/run.mjs targeted hymnal`, `tests/test_fot_admin.py`, `tests/test_fot_lesson_editor.py` |
 
 ## Still to be done by the owner, once
 `data/fot-cebuano-locked.js` is empty in this branch. The keys must be made on the owner's computer, never here. Until the owner has

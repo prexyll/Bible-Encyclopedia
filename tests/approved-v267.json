@@ -1,8 +1,18 @@
 {
-"js/bible.js": [
-[
-"  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => unmark(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';\n",
-"  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';\n"
-]
-]
+ "js/bible.js": [
+  [
+   "  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => unmark(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';\n",
+   "  const w = q.toLowerCase().trim(), hit = (...s) => s.some(x => String(x).toLowerCase().includes(w)), sec = (h, a) => a.length ? `<h2>${h} (${a.length.toLocaleString()})</h2>${foundList('s' + Object.keys(FOUND).length, 30, a.length, i => a[i])}` : '';\n"
+  ]
+ ],
+ "js/fot-media.js": [
+  [
+   "  // The first bytes of the file itself: a name and a type can say anything.\n  const marks = { image: /^(?:\\x89PNG\\r\\n\\x1a\\n|\\xff\\xd8\\xff|GIF8[79]a|RIFF[\\s\\S]{4}WEBP)/, video: /^(?:[\\s\\S]{4}ftyp|\\x1a\\x45\\xdf\\xa3|OggS)/, audio: /^(?:ID3|\\xff[\\xe2-\\xff]|OggS|RIFF[\\s\\S]{4}WAVE|[\\s\\S]{4}ftyp|\\x1a\\x45\\xdf\\xa3|fLaC)/ };\n  async function real(file, kind) {\n    return Object.hasOwn(marks, kind) && marks[kind].test(String.fromCharCode(...new Uint8Array(await file.slice(0, 16).arrayBuffer())));\n  }\n",
+   ""
+  ],
+  [
+   "embedUrl,real}",
+   "embedUrl}"
+  ]
+ ]
 }

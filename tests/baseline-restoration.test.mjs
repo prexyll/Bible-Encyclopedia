@@ -69,7 +69,9 @@ test('prophecy, all content, artwork and other application modules exactly match
   // v264 (approved by the owner, 2027-01-01): the Tribulation chart and the sources that say its order; tests/test_fot_tribulation.py pins them.
   'data/tribulation.js','js/tribulation.js','db/prophecies.txt','db/theology.txt',
   // v267 (owner request 2027-01-01): My Songs, the activation of one installation and the locked Cebuano hymnal, loaded only on use.
-  'js/fot-my-songs.js','js/fot-activation.js','data/fot-cebuano-locked.js'];
+  'js/fot-my-songs.js','js/fot-activation.js','data/fot-cebuano-locked.js',
+  // v267 (owner request 2027-01-01, security): the script of the projector page, moved out of fot-live.html so that no page holds a script.
+  'js/fot-live.js'];
   // Files whose only change is the approved doctrinal label are accepted as unchanged.
   changed.splice(0,changed.length,...changed.filter(f=>!fromPanel(f)&&(listed.includes(f)||!onlyRelabelled(base,f,(file,source)=>beforeV246(file,beforeV241(file,beforeV259(file,beforeV260(file,beforeV261(file,beforeV263(file,beforeV264(file,beforeV265(file,beforeV266(file,beforeV267(file,source))))))))))))));
   assert.deepEqual(changed.sort(),listed.sort());
