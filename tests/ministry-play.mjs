@@ -41,7 +41,11 @@ export const start = async (p, {teams = 1, seconds, level} = {}) => {
   if (level) await p.selectOption('[name=level]', String(level));
   await p.evaluate(() => { const box = document.querySelector('#game-stage'), log = window.__presses = []; for (const k of ['pointerdown', 'pointerup', 'click']) box.addEventListener(k, e => { const r = box.querySelector('[data-act=start]')?.getBoundingClientRect(); log.push([k, Math.round(performance.now()), Math.round(e.clientX), Math.round(e.clientY), e.target.tagName + '.' + e.target.className, r && [r.left, r.top, r.width, r.height].map(Math.round).join()]); }, true); });
   await p.click('.gs-play [data-act=start]');
-  await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)').catch(async e => { throw new Error(`${e.message}; what the page saw: ${JSON.stringify(await p.evaluate(() => ({at: Math.round(performance.now()), made: (window.__made || []).length, fonts: document.fonts.status, note: document.querySelector('.gs-play [role=alert]')?.textContent, presses: __presses})))}`); });
+  await p.waitForSelector('.gs-play:not(:has(form)):not(:empty)').catch(async e => {
+    const seen = () => p.evaluate(() => ({at: Math.round(performance.now()), made: (window.__made || []).length, fonts: document.fonts.status, note: document.querySelector('.gs-play [role=alert]')?.textContent, waiting: Object.keys(onTheWay), presses: __presses}));
+    const first = await seen(), late = await p.waitForFunction(() => document.querySelector('.gs-play:not(:has(form)):not(:empty)') || document.querySelector('.gs-play [role=alert]')?.textContent, null, {timeout: 75000}).then(() => 'later', () => 'never');
+    throw new Error(`${e.message}; what the page saw: ${JSON.stringify(first)}; it went on ${late}: ${JSON.stringify(await seen())}`);
+  });
   await p.evaluate(() => document.querySelector('.gs-banner')?.remove());
 };
 export const open = async (p, age, kind, options = {}, lesson = '') => { await p.at(`${HOME}/${age}/games${lesson ? `/${lesson}` : ''}`); await p.click(`[data-game="${kind}"]`); await start(p, options); };
