@@ -94,9 +94,12 @@ async function until(what, check, ms = 60000) {
     await sleep(200);
   }
 }
+// Short folder names: with the name of the situation in it, a path in the browser's own cache passed the 260 characters that
+// Windows allows, and nothing could be saved for offline use (2027-01-02).
+const profiles = [], folder = name => { if (!profiles.includes(name)) profiles.push(name); return 'p' + profiles.indexOf(name); };
 async function launch(profile, device = {}) {
   const { defaultBrowserType, ...settings } = device;
-  const ctx = await chromium.launchPersistentContext(path.join(work, profile), {
+  const ctx = await chromium.launchPersistentContext(path.join(work, folder(profile)), {
     channel: 'chromium', headless: false, viewport: { width: 1280, height: 800 }, ...settings,
     args: ['--ignore-certificate-errors-spki-list=' + spki, '--autoplay-policy=no-user-gesture-required'],
   });
