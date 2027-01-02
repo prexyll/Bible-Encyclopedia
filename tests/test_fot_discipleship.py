@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_discipleship as course
 
 
@@ -36,9 +38,9 @@ class DiscipleshipCourseTest(unittest.TestCase):
         cls.db.close()
 
     def test_export_is_the_published_file(self):
-        published = (ROOT / course.ASSET).read_bytes().replace(b'\r\n', b'\n')
-        self.assertEqual(course.render(self.db), published)
-        self.assertEqual(course.render(self.db), published)
+        app_file = published(course.ASSET)
+        self.assertEqual(course.render(self.db), app_file)
+        self.assertEqual(course.render(self.db), app_file)
 
     def test_v36_only_adds_to_step_2_and_runs_once(self):
         now = dict(self.db.execute('SELECT step, payload FROM discipleship_step'))

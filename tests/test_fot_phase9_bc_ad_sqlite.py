@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_phase9_bc_ad_sqlite as phase9
 
 class Phase9Tests(unittest.TestCase):
@@ -31,7 +33,7 @@ class Phase9Tests(unittest.TestCase):
                 self.assertEqual(db.execute("PRAGMA integrity_check").fetchall(),[("ok",)])
                 self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(),[])
                 self.assertEqual(db.execute("SELECT count(*) FROM bc_ad_lesson").fetchone(),(9,))
-                self.assertEqual(phase9.render(db),(ROOT/"data/bc-ad-lessons.js").read_bytes().replace(b"\r\n", b"\n"))
+                self.assertEqual(phase9.render(db),published("data/bc-ad-lessons.js"))
             with self.assertRaises(ValueError): phase9.migrate(src,dest)
 
     def test_wrong_version_leaves_no_output(self):

@@ -4,10 +4,13 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_tribulation as tribulation
 
 
@@ -18,8 +21,13 @@ def shipped(path, name):
 
 class Tribulation(unittest.TestCase):
     def test_the_sql_step_and_the_app_file_match_their_sources(self):
-        self.assertEqual(tribulation.SQL.read_text(encoding='utf-8'), tribulation.step_sql())
-        self.assertEqual((ROOT / tribulation.ASSET).read_bytes().replace(b'\r\n', b'\n'), tribulation.build())
+        with tempfile.TemporaryDirectory() as folder:  # the app's files without later corrections from the Administrator panel
+            app = Path(folder)
+            for path in (*tribulation.FILES, 'js/reading-calendar.js'):
+                (app / path).parent.mkdir(exist_ok=True)
+                (app / path).write_bytes(published(path))
+            self.assertEqual(tribulation.SQL.read_text(encoding='utf-8'), tribulation.step_sql(app))
+        self.assertEqual(published(tribulation.ASSET), tribulation.build())
 
     def test_the_step_changes_only_named_records_that_still_hold_the_old_words(self):
         rows = [l for l in tribulation.SQL.read_text(encoding='utf-8').splitlines() if l.startswith('UPDATE ')]

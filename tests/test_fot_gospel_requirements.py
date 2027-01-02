@@ -8,6 +8,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_lessons_v14 as lessons  # noqa: E402
 
 SQL = (ROOT / 'tools' / 'fot_gospel_requirements_v34.sql').read_text(encoding='utf-8')
@@ -42,7 +44,7 @@ class Requirements(unittest.TestCase):
         self.upgrade()
         for path, raw in lessons.render(self.db).items():
             if path in ('data/fot-gospel-five-things.js', 'data/fot-gospel-three-standards.js'):
-                self.assertEqual((ROOT / path).read_bytes().replace(b'\r\n', b'\n'), raw, path)
+                self.assertEqual(published(path), raw, path)
 
     def test_earlier_wording_stays_in_the_master(self):
         tables = [t for t, in self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'fot_%' OR name LIKE 'daniel_%'")]

@@ -151,7 +151,7 @@ class Admin(unittest.TestCase):
         self.assertTrue(state['master']['ready'])
         self.assertEqual((state['problem'], state['branch'], state['pending']['changes']), ('', 'content-review', []))
         listing = self.me.ok('listing')
-        self.assertEqual(len(listing['lessons']['lesson']), 129)
+        self.assertGreaterEqual(len(listing['lessons']['lesson']), 129)  # lessons can be added in the panel
 
     def test_07_a_draft_is_kept_and_the_master_waits(self):
         opened = self.me.ok('open', kind='lesson', item='5')

@@ -161,19 +161,21 @@ class Editor(unittest.TestCase):
                 self.db.execute(sql)
 
     def test_add_and_remove_a_lesson(self):
+        top = max(int(n) for n, *_ in editor.listing(self.db)['lesson'])
         before, files = self.all(), [editor.render(self.db, a) for a in (editor.LESSONS, editor.CURRICULUM)]
         record = [0, 'A new lesson', 'salvation', 0, 0, [], [], 'The opening.', [['First', 'Words.', ['John 3:16'], []]]]
         added = editor.save(self.db, 'lesson', '', record)
-        self.assertEqual(added['item'], '130')
-        self.assertEqual(editor.read(self.db, 'lesson', '130')[3:7], [1, 0, ['John'], ['John 3:16']])
-        self.assertEqual(self.changed(before), [('lesson', '130')])
+        number = str(top + 1)  # the next one after the last lesson of the app
+        self.assertEqual(added['item'], number)
+        self.assertEqual(editor.read(self.db, 'lesson', number)[3:7], [1, 0, ['John'], ['John 3:16']])
+        self.assertEqual(self.changed(before), [('lesson', number)])
         with self.assertRaises(editor.Conflict):
-            editor.delete(self.db, 'lesson', '130', 'x')
-        editor.delete(self.db, 'lesson', '130', added['base'])
+            editor.delete(self.db, 'lesson', number, 'x')
+        editor.delete(self.db, 'lesson', number, added['base'])
         self.assertEqual(self.changed(before), [])
         self.assertEqual(editor.render(self.db, editor.LESSONS), files[0])
         # A number is never used again: a kept link or a saved note could point to the old lesson.
-        self.assertEqual(editor.save(self.db, 'lesson', '', record)['item'], '131')
+        self.assertEqual(editor.save(self.db, 'lesson', '', record)['item'], str(top + 2))
 
     def test_an_english_hymn_is_added_changed_and_removed(self):
         before, file = self.all(), editor.render(self.db, 'data/fot-english-hymns.js')

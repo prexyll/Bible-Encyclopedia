@@ -6,6 +6,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_feasts as feasts  # noqa: E402
 import fot_prayer as prayer  # noqa: E402
 import fot_timeline_people as people  # noqa: E402
@@ -39,7 +41,7 @@ class Step54(unittest.TestCase):
             db.executescript(local.SQL.read_text(encoding='utf-8'))
             local.validate(db)
             for path, raw in {people.ASSET: people.render(db), prayer.ASSET: prayer.render(db), **local.render(db)}.items():
-                self.assertEqual(raw, (ROOT / path).read_bytes().replace(b'\r\n', b'\n'), path)
+                self.assertEqual(raw, published(path), path)
             # When the English changes, its translation is out of date and the app shows the English again.
             db.execute("UPDATE timeline_person SET summary=summary||' New.' WHERE id='elijah'")
             db.execute("UPDATE topic_lesson_block SET body=body||' New.' WHERE slug='seven-feasts' AND kind='text' AND ordinal=(SELECT min(ordinal) FROM topic_lesson_block WHERE slug='seven-feasts' AND kind='text')")

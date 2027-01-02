@@ -7,6 +7,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(1, str(ROOT / 'tests'))
+from admin_edits import published  # noqa: E402
 import fot_jesus as jesus  # noqa: E402
 import fot_wise_men as wise  # noqa: E402
 from fot_map_study import render as render_map, rows as map_rows  # noqa: E402
@@ -48,7 +50,7 @@ class WiseMenStep(unittest.TestCase):
         jesus.validate_events(db)
 
     def test_app_files_match_the_master(self):
-        read = lambda path: (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
+        read = lambda path: published(path)
         self.assertEqual(jesus.render(self.db), read(jesus.ASSET))
         stored = self.db.execute('SELECT kind,id,ordinal,payload FROM map_study').fetchall()
         self.assertEqual(render_map(stored)['data/map-study.js'], read('data/map-study.js'))
