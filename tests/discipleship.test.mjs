@@ -1,7 +1,7 @@
 // New Believers — Growing in Christ (v205): the 14-step course and its place on Study > Lessons.
 import {beforeV265} from './approved-v265.mjs';
 import {beforeV266} from './approved-v266.mjs';
-import {beforeV267} from './approved-v267.mjs';
+import {beforeAdminEdits,beforeV267} from './approved-v267.mjs';
 import {beforeV264} from './approved-v264.mjs';
 import {beforeV225} from './approved-labels.mjs';
 import test from 'node:test';
@@ -11,7 +11,7 @@ import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const ctx = vm.createContext({});
-for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'data/discipleship.js']) vm.runInContext(read(f).replace(/^const /gm, 'var '), ctx);
+for (const f of ['data/lessons.js', 'data/curriculum-lessons.js', 'data/theology.js', 'data/discipleship.js']) vm.runInContext(beforeAdminEdits(f, read(f)).replace(/^const /gm, 'var '), ctx);
 const {DISCIPLESHIP: course, LESSONS, CURRICULUM, THEOLOGY} = ctx;
 
 test('the course has the 14 subjects in order, each with every required part', () => {

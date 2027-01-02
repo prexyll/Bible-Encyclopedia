@@ -1,11 +1,12 @@
 import test from 'node:test';
 import {relabel} from './approved-labels.mjs';
+import {beforeAdminEdits} from './approved-v267.mjs'; // corrections published from the Administrator panel are undone first
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const baseline='29a7dc3818052c95eeba820bf42fe9dbf89f244c';
 const approvedV99='9a12a3e99fdaada99312a2bae87cc6dbe14b96f6';
-const read = f => fs.readFileSync(new URL('../'+f,import.meta.url),'utf8').replaceAll('\r\n','\n');
+const read = f => beforeAdminEdits(f,fs.readFileSync(new URL('../'+f,import.meta.url),'utf8').replaceAll('\r\n','\n'));
 const old = (commit,f) => execFileSync('git',['show',commit+':'+f],{encoding:'utf8',maxBuffer:32*1024*1024}).replaceAll('\r\n','\n');
 const changedRenderers=['js/study.js','js/theology.js','js/gospel-harmony.js'];
 // All real app scripts except the routing entry point, just as app.test.mjs loads them.

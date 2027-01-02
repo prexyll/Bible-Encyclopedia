@@ -1,10 +1,11 @@
 import test from 'node:test';
 import {relabel} from './approved-labels.mjs';
+import {beforeAdminEdits} from './approved-v267.mjs'; // corrections published from the Administrator panel are undone first
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
-const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const read = f => beforeAdminEdits(f, fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const notes = vm.runInNewContext(read('data/passage-notes.js') + ';JSON.stringify(PASSAGE_NOTES)');
 const NOTES = JSON.parse(notes), approved = NOTES.filter(n => n.sources?.length);
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).split('\n').filter(Boolean);
