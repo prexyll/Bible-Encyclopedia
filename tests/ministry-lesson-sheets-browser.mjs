@@ -19,7 +19,8 @@ const open = async (lang, first = '#/teach/children/resources') => {
 };
 const printed = page => page.evaluate(() => window.sheets.length);
 try {
-  let count = 0;
+  // The checks wait until every language is read: while they run, the web server of this test answers nobody.
+  let count = 0, left = LANGS.length, everyone; const allRead = new Promise(ok => { everyone = ok; });
   await Promise.all(LANGS.map(async lang => {
     const page = await open(lang); await page.locator('#view [data-sheet=record]').waitFor();
     const got = await page.evaluate(async sheetsOf => {
@@ -45,6 +46,7 @@ try {
       return out;
     }, SHEETS);
     assert.equal(got.length, 335); await page.close();
+    if (!--left) everyone(); await allRead;
     const more = list(`ministry/data/more.${lang}.js`).terms, before = {}, course = list('ministry/data/course.js');
     for (const one of got) {
       const name = `${one.age}-${one.id}.${lang}`, bad = s => faults.push(`${name}: ${s}`), lesson = list(`ministry/data/${one.age}-${one.id}.${lang}.js`), bare = s => s.replace(/\s*\(?\[[^\]]*\]\)?/g, '').replace(/\s+/g, ' ').trim();

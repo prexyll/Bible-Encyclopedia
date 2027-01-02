@@ -26,7 +26,7 @@ try{
     for(const name of Object.keys(VIEWS)){const shown=await preview(page,name);if(name!=='Presentation')assert.match(shown,/<img src=x/,name+' shows the words');await clean(page,how+name);}
     await page.getByPlaceholder('What did you change? (not needed)').fill(BAD.slice(0,150));
     await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByText('Saved').first().waitFor();
-    await go(page,'#/history');await page.getByText('Creation in Six Days').first().click();await page.getByText('typed').first().waitFor();await clean(page,how+'history');
+    await go(page,'#/history');await page.locator('.versions').getByText('Creation in Six Days').first().click();await page.getByText('typed').first().waitFor();await clean(page,how+'history');
     await go(page,'#/lessons/lesson/5');await page.locator('.le-view[data-shown]').waitFor();await clean(page,how+'opened again');
     await page.context().close();
   }
