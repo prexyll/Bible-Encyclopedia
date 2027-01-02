@@ -173,7 +173,7 @@ const PhoneShow = (() => {
       const hymn = FOTHymnalView.opened?.();
       if (!hymn) throw Error(word('hymn'));
       const own = hymn.language === 'ceb' && !hymn.mine;
-      await put({ type: 'hymn', collection: hymn.language, number: hymn.number, hymn, isPrivate: own }, hymn.title); return open();
+      await put({ type: 'hymn', collection: hymn.language, number: hymn.number, hymn, isPrivate: own, ...(hymn.mine ? { mine: hymn.mine } : {}) }, hymn.title); return open();
     }
     const id = idOf(path);
     if (!id) throw Error(word('none'));

@@ -1,22 +1,18 @@
-// Many hymns at once: import from Excel, CSV, text or JSON with a check before adding, and export. One "Import / Export"
-// button and popup, used by Hymnal and Presentation. One hymn needs none of this: Add Hymn takes pasted words.
-// Imported hymns are saved in My Hymnal (js/fot-my-hymns.js). The Excel reader and writer (js/fot-office.js) is loaded
-// only when it is used.
+// Many songs at once: import from Excel, CSV, text or JSON with a check before adding, and export. One "Import / Export"
+// button and popup, used by Hymnal and Presentation. One song needs none of this: Add Song takes pasted words.
+// Imported songs are saved in My Songs (js/fot-my-songs.js), in any language. The Excel reader and writer
+// (js/fot-office.js) is loaded only when it is used.
 const FOTHymnSheet = (() => {
-  const COLUMNS = ['Hymn Number', 'Title', 'Language', 'Author', 'Composer', 'Category', 'Part Type', 'Part Number', 'Line Number', 'Lyrics Line'];
-  const OPTIONAL = new Set(['Author', 'Composer', 'Category']);
+  const songs = typeof FOTMySongs !== 'undefined' ? FOTMySongs : require('./fot-my-songs.js');
+  const COLUMNS = ['Song Number', 'Title', 'Language', 'Author', 'Composer', 'Category', 'Part Type', 'Part Number', 'Line Number', 'Lyrics Line'];
+  const ALSO = { 'Song Number': ['hymn number', 'number'] }, OPTIONAL = new Set(['Song Number', 'Language', 'Author', 'Composer', 'Category', 'Part Number']);
   const [NUMBER, TITLE, LANGUAGE, AUTHOR, COMPOSER, CATEGORY, TYPE, PART, LINE, WORDS] = COLUMNS.map((x, i) => i);
-  const LANGUAGES = { english: 'en', en: 'en', cebuano: 'ceb', 'cebuano / bisaya': 'ceb', bisaya: 'ceb', ceb: 'ceb', tagalog: 'tl', tl: 'tl', filipino: 'tl' };
-  const NAMES = { en: 'English', ceb: 'Cebuano', tl: 'Tagalog' };
-  const KINDS = { verse: 'verse', chorus: 'chorus', other: 'other' };
   const MAX_ROWS = 30000;
 
-  // English numbers look like E001; Cebuano numbers like 1, 25 or 25a. "E7" and "007" are written the usual way.
-  function hymnNumber(text, language) {
-    const t = String(text).trim();
-    if (language === 'en') { const m = /^e-?0*(\d{1,4})$/i.exec(t); return m && +m[1] ? 'E' + m[1].padStart(3, '0') : null; }
-    const m = /^0*(\d{1,4})([a-z]?)$/i.exec(t);
-    return m && +m[1] ? m[1] + m[2].toLowerCase() : null;
+  // A number is optional. "e7" and "007" are written the way the hymnals write them; any other number stays as typed.
+  function songNumber(text) {
+    const t = String(text).trim(), e = /^e-?0*(\d{1,4})$/i.exec(t), n = /^0*(\d{1,4})([a-z]?)$/i.exec(t);
+    return e && +e[1] ? 'E' + e[1].padStart(3, '0') : n && +n[1] ? n[1] + n[2].toLowerCase() : t.slice(0, 24);
   }
   const whole = text => /^\s*[1-9]\d{0,3}(\.0+)?\s*$/.test(text) ? Number(text) : 0;
 
@@ -25,95 +21,92 @@ const FOTHymnSheet = (() => {
     const filled = rows.filter(r => r.cells.some(x => String(x).trim()));
     if (!filled.length) throw Error('The first sheet is empty.');
     const heads = filled[0].cells.map(x => String(x).trim().toLowerCase());
-    const at = COLUMNS.map(name => heads.indexOf(name.toLowerCase()));
+    const at = COLUMNS.map(name => [name.toLowerCase(), ...(ALSO[name] || [])].map(x => heads.indexOf(x)).find(i => i >= 0) ?? -1);
     const missing = COLUMNS.filter((name, i) => at[i] < 0 && !OPTIONAL.has(name));
     if (missing.length) throw Error(`The first row needs these column names: ${missing.join(', ')}. Download the Excel template to see them.`);
-    if (filled.length === 1) throw Error('There are no hymn rows under the column names.');
+    if (filled.length === 1) throw Error('There are no song rows under the column names.');
     if (filled.length > MAX_ROWS) throw Error('This file has too many rows. Split it into smaller files.');
     return filled.slice(1).map(r => ({ row: r.number, values: at.map(i => i < 0 ? '' : String(r.cells[i] ?? '')) }));
   }
 
-  // Groups rows into hymns. A hymn with any wrong row is held back whole, so that no hymn arrives half.
-  // taken: a Set of "en:E001" and "ceb:5" already available.
-  function check(items, taken = new Set()) {
-    const errors = new Map(), hymns = new Map(), held = new Set();
-    let previous = null;
-    const wrong = (item, message) => errors.set(item, [...(errors.get(item) || []), message]);
+  // Groups rows into songs. A song with any wrong row is held back whole, so that no song arrives half.
+  // A row without number and title belongs to the song above it. Without a number, the title tells songs apart.
+  function check(items) {
+    const errors = new Map(), list = new Map(), held = new Set();
+    let song = null;
+    const wrong = (item, message) => { errors.set(item, [...(errors.get(item) || []), message]); if (song) held.add(song); };
     for (const item of items) {
-      const v = item.values, language = LANGUAGES[v[LANGUAGE].trim().toLowerCase()];
-      const number = language ? hymnNumber(v[NUMBER], language) : null;
-      if (!language) wrong(item, 'Language must be English, Tagalog or Cebuano.');
-      else if (!number) wrong(item, language === 'en' ? 'Hymn Number must look like E001.' : 'Hymn Number must be a number such as 25.');
-      // It may be a lost line of the hymn above it, so that one waits too.
-      if (!number) { if (previous) held.add(previous); continue; }
-      const key = language + ':' + number, title = v[TITLE].trim();
-      let hymn = hymns.get(key);
-      if (!hymn) hymns.set(key, hymn = { key, language, number, title, author: '', composer: '', category: '', parts: [], line: 0, first: item });
-      else if (previous !== key) wrong(item, `Hymn Number ${number} is used twice: it also starts at row ${hymn.first.row}.`);
-      previous = key;
-      if (title && !hymn.title) hymn.title = title;
-      if (title && title !== hymn.title) wrong(item, `Hymn ${number} has two different titles. Is the number used twice?`);
+      const v = item.values, number = songNumber(v[NUMBER]), title = v[TITLE].trim();
+      const spoken = v[LANGUAGE].trim() ? songs.language(v[LANGUAGE]) : null;
+      if (number || title) {
+        const same = song && (number ? song.number === number : song.title === title) && (!spoken || (spoken.code === song.language && spoken.name === song.languageName));
+        if (!same) {
+          const language = spoken || { code: 'und', name: '' }, key = [language.code, language.name, number ? '#' + number : title].join(':'), before = list.get(key);
+          if (before) { song = before; wrong(item, `${number ? `Song Number ${number}` : `“${title}”`} is used twice: it also starts at row ${before.first.row}.`); }
+          else list.set(key, song = { key, language: language.code, languageName: language.name, number, title, author: '', composer: '', category: '', parts: [], line: 0, first: item });
+        }
+      }
+      if (!song) { wrong(item, 'Write a Title.'); continue; }
+      if (title && !song.title) song.title = title;
+      if (title && title !== song.title) wrong(item, `Song ${number} has two different titles. Is the number used twice?`);
       if (title.length > 200) wrong(item, 'The title is longer than 200 letters.');
-      for (const [field, column] of [['author', AUTHOR], ['composer', COMPOSER], ['category', CATEGORY]]) hymn[field] ||= v[column].trim().slice(0, 120);
-      const kind = KINDS[v[TYPE].trim().toLowerCase()], part = whole(v[PART]) || (kind === 'chorus' && !v[PART].trim() ? 1 : 0), line = whole(v[LINE]);
-      if (!kind) wrong(item, 'Part Type must be Verse or Chorus.');
-      if (!part) wrong(item, 'Part Number must be 1, 2, 3 and so on.');
+      for (const [field, column] of [['author', AUTHOR], ['composer', COMPOSER], ['category', CATEGORY]]) song[field] ||= v[column].trim().slice(0, 120);
+      // Verse, Chorus, Refrain, Bridge, Ending; any other word is the name of a section of its own.
+      const typed = v[TYPE].trim(), known = Object.keys(songs.SECTIONS).find(k => k === typed.toLowerCase()), kind = typed && (known || 'other'), name = kind === 'other' && !known ? typed : '';
+      const part = whole(v[PART]) || (kind !== 'verse' && !v[PART].trim() ? 1 : 0), line = whole(v[LINE]);
+      if (!kind) wrong(item, 'Part Type must be Verse, Chorus, Refrain, Bridge, Ending or the name of a section.');
+      if (typed.length > 40) wrong(item, 'This Part Type is longer than 40 letters.');
+      if (kind && !part) wrong(item, 'Part Number must be 1, 2, 3 and so on.');
       if (!line) wrong(item, 'Line Number must be 1, 2, 3 and so on.');
       if (v[WORDS].length > 1000) wrong(item, 'This lyric line is longer than 1,000 letters.');
       if (!kind || !part || !line) continue;
       // Line 1 starts a part, so a chorus can be sung twice in a row. Other lines must follow in order.
-      const last = hymn.parts[hymn.parts.length - 1], same = last && last.kind === kind && last.part === part;
-      if (line === 1) hymn.parts.push({ kind, part, lines: [v[WORDS]], at: item });
-      else if (same && line === hymn.line + 1) last.lines.push(v[WORDS]);
-      else wrong(item, `Line Number ${line} is out of order. ${same ? `Line ${hymn.line + 1} was expected.` : 'A new part starts at line 1.'}`);
-      hymn.line = line;
+      const last = song.parts[song.parts.length - 1], same = last && last.kind === kind && last.name === name && last.part === part;
+      if (line === 1) song.parts.push({ kind, name, part, lines: [v[WORDS]], at: item });
+      else if (same && line === song.line + 1) last.lines.push(v[WORDS]);
+      else wrong(item, `Line Number ${line} is out of order. ${same ? `Line ${song.line + 1} was expected.` : 'A new part starts at line 1.'}`);
+      song.line = line;
     }
-    const ready = [], skipped = [];
-    for (const hymn of hymns.values()) {
-      if (!hymn.title) wrong(hymn.first, `Hymn ${hymn.number} needs a Title.`);
-      for (const part of hymn.parts) if (!part.lines.some(x => x.trim())) wrong(part.at, 'This verse or chorus has no words.');
-      if (hymn.parts.length > 200 || hymn.parts.reduce((n, p) => n + p.lines.join('\n').length, 0) > 49000) wrong(hymn.first, `Hymn ${hymn.number} is too long.`);
+    for (song of list.values()) {
+      if (!song.title) wrong(song.first, `Song ${song.number} needs a Title.`);
+      for (const part of song.parts) if (!part.lines.some(x => x.trim())) wrong(part.at, 'This section has no words.');
+      if (song.parts.length > 200 || song.parts.reduce((n, p) => n + p.lines.join('\n').length, 0) > 49000) wrong(song.first, `“${song.title}” is too long.`);
     }
-    const bad = new Set([...errors.keys()].map(item => { const l = LANGUAGES[item.values[LANGUAGE].trim().toLowerCase()]; return l && l + ':' + hymnNumber(item.values[NUMBER], l); }));
-    for (const hymn of hymns.values()) {
-      if (bad.has(hymn.key) || held.has(hymn.key) || !hymn.parts.length) continue;
-      if (taken.has(hymn.key)) { skipped.push({ number: hymn.number, language: hymn.language, title: hymn.title }); continue; }
-      let other = 0;
-      ready.push(Object.freeze({ language: hymn.language, number: hymn.number, title: hymn.title, author: hymn.author, composer: hymn.composer, category: hymn.category,
-        parts: Object.freeze(hymn.parts.map(p => Object.freeze({ kind: p.kind, text: p.lines.join('\n'),
-          label: p.kind === 'chorus' ? 'Chorus' : p.kind === 'verse' ? 'Verse ' + p.part : 'Part ' + (++other) }))) }));
-    }
-    return { ready, skipped, errors: items.filter(x => errors.has(x)).map(item => ({ item, messages: errors.get(item) })) };
+    const ready = [...list.values()].filter(s => !held.has(s) && s.parts.length).map(s => Object.freeze({ language: s.language, ...(s.language === 'und' && s.languageName ? { languageName: s.languageName } : {}), number: s.number, title: s.title, author: s.author, composer: s.composer, category: s.category,
+      parts: Object.freeze(songs.named(s.parts.map(p => ({ kind: p.kind, text: p.lines.join('\n'), ...(p.name ? { name: p.name } : {}) }))).map(Object.freeze)) }));
+    return { ready, errors: items.filter(x => errors.has(x)).map(item => ({ item, messages: errors.get(item) })) };
   }
 
-  // Hymns → sheet rows, one lyric line each, in the order they are sung.
-  // hymns: [{ language, number, title, author, composer, category, parts: [{ kind, label, text }] }]
-  function rows(hymns) {
+  // Songs → sheet rows, one lyric line each, in the order they are sung.
+  // list: [{ language, languageName, number, title, author, composer, category, parts: [{ kind, name, label, text }] }]
+  function rows(list) {
     const out = [COLUMNS];
-    for (const h of hymns) {
-      let verse = 0, other = 0;
+    for (const h of list) {
+      const counts = {};
+      let verse = 0;
       for (const p of h.parts) {
-        const given = Number(/\d+/.exec(p.label || '')?.[0]) || 0;
-        const [type, part] = p.kind === 'chorus' ? ['Chorus', 1] : p.kind === 'verse' ? ['Verse', verse = given || verse + 1] : ['Other', ++other];
-        p.text.split('\n').forEach((words, i) => out.push([h.number, h.title, NAMES[h.language], h.author || '', h.composer || '', h.category || '', type, part, i + 1, words]));
+        // The Cebuano hymnal labels its parts itself ("Stanza 2", "Part 1"); only a song of My Songs has named sections.
+        const given = Number(/\d+/.exec(p.label || '')?.[0]) || 0, type = p.kind === 'other' ? p.name || 'Other' : songs.SECTIONS[p.kind];
+        const part = p.kind === 'verse' ? verse = given || verse + 1 : p.kind === 'other' ? counts[type] = (counts[type] || 0) + 1 : 1;
+        p.text.split('\n').forEach((words, i) => out.push([h.number || '', h.title, songs.languageOf(h), h.author || '', h.composer || '', h.category || '', type, part, i + 1, words]));
       }
     }
     return out;
   }
 
-  const HELP = [['How to fill in the Hymns sheet: one row for each lyric line, in the order it is sung.'],
-    ['Hymn Number: English like E001, Tagalog and Cebuano like 25. When a number or title is already in the app, you are asked what to do.'],
-    ['Language: English, Tagalog or Cebuano. Title: the same on every row of a hymn. Author, Composer and Category are optional.'],
-    ['Part Type: Verse or Chorus. Part Number: verse 1, verse 2 and so on; a chorus is 1.'],
+  const HELP = [['How to fill in the Songs sheet: one row for each lyric line, in the order it is sung.'],
+    ['Song Number: optional. Title: the same on every row of a song. When a number or title is already in the app, you are asked what to do.'],
+    ['Language: any language, for example English, Tagalog, Ilocano or Spanish. Author, Composer and Category are optional.'],
+    ['Part Type: Verse, Chorus, Refrain, Bridge or Ending. Any other word becomes a section with that name. Part Number: verse 1, verse 2 and so on; other sections can be left empty.'],
     ['Line Number: starts again at 1 for every part. To sing the chorus again, write its lines again.'],
-    ['Lyrics Line: the words of one line, exactly as they should show. Delete the example hymns before you import.']];
+    ['Lyrics Line: the words of one line, exactly as they should show. Delete the example songs before you import.']];
   function sample() {
-    const hymn = (language, number, title, words) => ({ language, number, title, author: '', composer: '', category: 'Praise',
-      parts: [['verse', 'Verse 1', words + ' verse one, line one\n' + words + ' verse one, line two'], ['chorus', 'Chorus', words + ' chorus line'], ['verse', 'Verse 2', words + ' verse two, line one'], ['chorus', 'Chorus', words + ' chorus line']]
-        .map(([kind, label, text]) => ({ kind, label, text })) });
-    return rows([hymn('en', 'E901', 'Example English Hymn', 'Example'), hymn('ceb', '901', 'Pananglitan nga Awit', 'Pananglitan')]);
+    const song = (language, number, title, words) => ({ language, number, title, author: '', composer: '', category: 'Praise',
+      parts: [['verse', words + ' verse one, line one\n' + words + ' verse one, line two'], ['chorus', words + ' chorus line'], ['verse', words + ' verse two, line one'], ['bridge', words + ' bridge line'], ['chorus', words + ' chorus line']]
+        .map(([kind, text]) => ({ kind, text })) });
+    return rows([song('en', '901', 'Example English Song', 'Example'), song('ilo', '', 'Example Ilocano Song', 'Example')]);
   }
-  const sheets = (table, help) => [{ name: 'Hymns', widths: [14, 30, 12, 18, 18, 14, 11, 12, 12, 60], rows: table, choices: { C: ['English', 'Tagalog', 'Cebuano'], G: ['Verse', 'Chorus', 'Other'] } },
+  const sheets = (table, help) => [{ name: 'Songs', widths: [14, 30, 16, 18, 18, 14, 12, 12, 12, 60], rows: table, choices: { G: ['Verse', 'Chorus', 'Refrain', 'Bridge', 'Ending'] } },
     ...(help ? [{ name: 'Instructions', widths: [100], rows: help }] : [])];
 
   // Comma (or semicolon, or tab) separated text → the same rows as an Excel sheet.
@@ -144,7 +137,7 @@ const FOTHymnSheet = (() => {
     const dialog = el('dialog', 'fot-sheet-dialog'); dialog.setAttribute('aria-labelledby', 'fot-sheet-title');
     const head = el('div', 'fot-sheet-head'), title = el('h2', '', 'Import / Export'); title.id = 'fot-sheet-title';
     const bar = el('div', 'fot-sheet-menu'), area = el('div', 'fot-sheet-area');
-    const input = el('input'); input.type = 'file'; input.accept = '.xlsx,.csv,.txt,.json'; input.hidden = true; input.setAttribute('aria-label', 'Choose a hymn file');
+    const input = el('input'); input.type = 'file'; input.accept = '.xlsx,.csv,.txt,.json'; input.hidden = true; input.setAttribute('aria-label', 'Choose a song file');
     const office = async () => { await loadLater(['office']); return FOTOffice; };
     const tell = text => { say(text); note.textContent = text; };
     const note = el('p', 'fot-sheet-note'); note.setAttribute('role', 'status');
@@ -159,13 +152,13 @@ const FOTHymnSheet = (() => {
     const english = () => (typeof FOT_ENGLISH_HYMNS !== 'undefined' ? FOT_ENGLISH_HYMNS : []).map(h => ({ language: 'en', number: h.number, title: h.title, author: h.author, composer: h.composer, category: h.category,
       parts: FOTContent.hymnParts(h).map(p => ({ kind: p.kind, text: p.text })) }));
     const cebuano = () => vault.records().map(r => ({ language: 'ceb', author: r.author, composer: r.composer, category: r.category, ...FOTContent.privateHymn(r) }));
-    const mine = () => FOTMyHymns.all();
+    const mine = () => FOTMySongs.all();
 
     // found: { ready, errors } of a sheet, or { ready } of a text or JSON file. Nothing is saved before Import is pressed.
     function review({ ready, errors = [] }, fileName, items) {
-      const choices = new Map(), books = FOTMyHymns.official(), known = new Map(), seen = new Map();
+      const choices = new Map(), books = FOTMySongs.official(), known = new Map(), seen = new Map();
       for (const h of ready) {
-        const like = FOTMyHymns.alike(h, books), twin = seen.get(h.title.toLowerCase());
+        const like = FOTMySongs.alike(h, books), twin = seen.get(h.title.toLowerCase());
         if (like.length) known.set(h, like[0]); else if (twin) known.set(h, { hymn: twin, by: 'title', file: true });
         seen.set(h.title.toLowerCase(), h);
       }
@@ -173,8 +166,8 @@ const FOTHymnSheet = (() => {
       const chosen = () => ready.filter(h => !known.has(h) || choices.get(h) !== 'skip');
       function total() {
         const n = chosen().length;
-        summary.textContent = `${fileName}: ${count(n, 'hymn')} ready to import · ${ready.length - n} skipped · ${count(errors.length, 'row')} with errors`;
-        add.textContent = `Import ${count(n, 'hymn')}`; add.disabled = !n;
+        summary.textContent = `${fileName}: ${count(n, 'song')} ready to import · ${ready.length - n} skipped · ${count(errors.length, 'row')} with errors`;
+        add.textContent = `Import ${count(n, 'song')}`; add.disabled = !n;
       }
       area.replaceChildren(el('h3', '', 'Import preview'), summary);
       if (known.size) {
@@ -184,21 +177,21 @@ const FOTHymnSheet = (() => {
           choices.set(h, 'skip');
           const line = el('li'), box = ask(`What to do with ${h.title}`, own, v => { choices.set(h, v); total(); });
           boxes.push([h, box, own]);
-          line.append(el('span', '', `${[h.number, h.title].filter(Boolean).join(' · ')}: same ${by} as ${[old.number, old.title].filter(Boolean).join(' · ')} (${file ? 'in this file' : own ? 'My Hymnal' : 'official hymnal'})`), box); list.append(line);
+          line.append(el('span', '', `${[h.number, h.title].filter(Boolean).join(' · ')}: same ${by} as ${[old.number, old.title].filter(Boolean).join(' · ')} (${file ? 'in this file' : own ? 'My Songs' : 'official hymnal'})`), box); list.append(line);
         }
         for (const h of [...known.keys()].slice(100)) choices.set(h, 'skip');
         const all = ask('What to do with all of them', true, v => { for (const h of known.keys()) choices.set(h, v === 'replace' && !known.get(h).mine ? 'skip' : v); for (const [h, box] of boxes) box.value = choices.get(h); total(); });
         const line = el('label', 'fot-sheet-row'); line.append(el('span', '', 'For all of them:'), all);
-        area.append(el('p', 'fot-sheet-bad', `${count(known.size, 'hymn')} already in the app. An official hymn is never replaced.`), line, list);
+        area.append(el('p', 'fot-sheet-bad', `${count(known.size, 'song')} already in the app. An official hymn is never replaced.`), line, list);
       }
       if (ready.length) area.append(...ready.slice(0, 30).map(h => {
         const d = el('details'), words = el('div', 'fot-sheet-words'); words.translate = false;
-        for (const p of h.parts) words.append(el('b', '', p.label || p.name || (p.kind === 'chorus' ? 'Chorus' : p.kind === 'verse' ? 'Verse' : '')), el('p', '', p.text));
-        d.append(el('summary', '', `${[h.number, h.title].filter(Boolean).join(' · ')} (${NAMES[h.language]})`), words); return d;
+        for (const p of songs.named(h.parts)) words.append(el('b', '', p.label), el('p', '', p.text));
+        d.append(el('summary', '', `${[h.number, h.title].filter(Boolean).join(' · ')} (${songs.languageOf(h) || 'language not given'})`), words); return d;
       }), ...(ready.length > 30 ? [el('p', '', `… and ${ready.length - 30} more.`)] : []));
       const fields = [];
       if (errors.length) {
-        area.append(el('p', 'fot-sheet-bad', 'Correct the rows below and press Check again, or fix the file and import it again. A hymn with a wrong row is not imported.'));
+        area.append(el('p', 'fot-sheet-bad', 'Correct the rows below and press Check again, or fix the file and import it again. A song with a wrong row is not imported.'));
         for (const { item, messages } of errors.slice(0, 25)) {
           const set = el('fieldset'); set.append(el('legend', '', `Row ${item.row}`), el('p', 'fot-sheet-bad', messages.join(' ')));
           COLUMNS.forEach((name, i) => {
@@ -214,9 +207,9 @@ const FOTHymnSheet = (() => {
       async function importNow() {
         const list = chosen(); add.disabled = true;
         try {
-          await FOTMyHymns.saveAll(list.map(h => ({ ...h, parts: h.parts.map(({ kind, text, name, label }) => ({ kind, text, ...(kind === 'other' ? { name: name || label } : {}) })), id: choices.get(h) === 'replace' ? known.get(h).hymn.id : undefined })));
+          await FOTMySongs.saveAll(list.map(h => ({ ...h, parts: h.parts.map(({ kind, text, name }) => ({ kind, text, name })), id: choices.get(h) === 'replace' ? known.get(h).hymn.id : undefined })));
           dialog.close();
-          tell(`Imported ${count(list.length, 'hymn')} into My Hymnal; skipped ${ready.length - list.length}; ${count(errors.length, 'row')} with errors. They stay until you delete them.`);
+          tell(`Imported ${count(list.length, 'song')} into My Songs; skipped ${ready.length - list.length}; ${count(errors.length, 'row')} with errors. They stay until you delete them.`);
         } catch (error) { add.disabled = false; tell('Import failed: ' + error.message); }
       }
       actions.append(add, button('Cancel', () => { area.replaceChildren(); tell('Import cancelled. Nothing was added.'); }));
@@ -233,7 +226,7 @@ const FOTHymnSheet = (() => {
         else {
           await loadLater(['hymnEditor']);
           const found = kind === 'json' ? FOTHymnEditor.importJSON(await file.text()) : FOTHymnEditor.readMany(await file.text()).map(FOTHymnEditor.normalize);
-          if (!found.length) throw Error('No hymns were found in this file.');
+          if (!found.length) throw Error('No songs were found in this file.');
           review({ ready: found }, file.name);
         }
         tell('Check the import preview, then confirm.');
@@ -243,7 +236,7 @@ const FOTHymnSheet = (() => {
     function exportChoices() {
       const which = el('select'); which.setAttribute('aria-label', 'Hymns to export');
       const has = cebuano().length > 0, own = mine().length;
-      which.append(new Option('English hymns', 'en'), new Option(has ? 'Cebuano hymns (private)' : 'Cebuano hymns (not activated)', 'ceb'), new Option(`My Hymnal (${own})`, 'mine'), new Option('All available hymns', 'all'));
+      which.append(new Option('English hymns', 'en'), new Option(has ? 'Cebuano hymns (private)' : 'Cebuano hymns (not activated)', 'ceb'), new Option(`My Songs (${own})`, 'mine'), new Option('All available hymns', 'all'));
       which.options[1].disabled = !has; which.options[2].disabled = !own;
       area.replaceChildren(el('h3', '', 'Export to Excel'), which, button('Export', async () => {
         const choice = which.value, secret = choice === 'ceb' || choice === 'all' ? cebuano() : [];
@@ -251,27 +244,27 @@ const FOTHymnSheet = (() => {
         if (secret.length && !confirm(`The Excel file is NOT encrypted. Anyone who opens it can read all ${secret.length} private Cebuano hymns.\n\nExport them anyway?`)) return tell('Export cancelled. No file was made.');
         const list = [...(choice === 'en' || choice === 'all' ? english() : []), ...secret, ...(choice === 'mine' || choice === 'all' ? mine() : [])];
         try {
-          await save(secret.length ? (choice === 'ceb' ? 'fot-hymns-cebuano-PRIVATE.xlsx' : 'fot-hymns-all-PRIVATE.xlsx') : choice === 'mine' ? 'fot-my-hymnal.xlsx' : 'fot-hymns-english.xlsx', rows(list));
+          await save(secret.length ? (choice === 'ceb' ? 'fot-hymns-cebuano-PRIVATE.xlsx' : 'fot-hymns-all-PRIVATE.xlsx') : choice === 'mine' ? 'fot-my-songs.xlsx' : 'fot-hymns-english.xlsx', rows(list));
           area.replaceChildren(); tell(`Exported ${list.length} hymns to your downloads.`);
         } catch (error) { tell('Export failed: ' + error.message); }
       }), button('Cancel', () => area.replaceChildren()));
     }
 
-    const copy = button('Save a Copy of My Hymnal (.json)', () => { download('fot-my-hymnal.json', [FOTMyHymns.backup()], 'application/json'); tell(`A copy of ${count(mine().length, 'hymn')} is in your downloads. Import it on another device, or here if this browser is cleared.`); });
+    const copy = button('Save a Copy of My Songs (.json)', () => { download('fot-my-songs.json', [FOTMySongs.backup()], 'application/json'); tell(`A copy of ${count(mine().length, 'song')} is in your downloads. Import it on another device, or here if this browser is cleared.`); });
     bar.append(
-      button('Import Hymns from a File (Excel, CSV, TXT, JSON)', () => input.click()),
-      button('Download Excel Template (.xlsx)', async () => { try { await save('fot-hymn-template.xlsx', sample(), HELP); tell('Template saved to your downloads.'); } catch (error) { tell(error.message); } }),
+      button('Import Songs from a File (Excel, CSV, TXT, JSON)', () => input.click()),
+      button('Download Excel Template (.xlsx)', async () => { try { await save('fot-song-template.xlsx', sample(), HELP); tell('Template saved to your downloads.'); } catch (error) { tell(error.message); } }),
       button('Export Hymns to Excel (.xlsx)', exportChoices), copy);
     // Closing the popup drops a waiting preview, so no hymn words stay behind it.
     const reset = () => { area.replaceChildren(); note.textContent = ''; copy.disabled = !mine().length; };
     const close = button('×', () => dialog.close()); close.className = 'fot-sheet-close'; close.setAttribute('aria-label', 'Close Import / Export');
     head.append(title, close);
-    dialog.append(head, el('p', 'hint', 'For many hymns at once. To add one hymn, use Add Hymn and paste its words. In a text file, put a line of --- between hymns.'), bar, input, area, note);
+    dialog.append(head, el('p', 'hint', 'For many songs at once, in any language. To add one song, use Add Song and paste its words. In a text file, put a line of --- between songs.'), bar, input, area, note);
     dialog.addEventListener('close', reset);
     const open = button('Import / Export', () => { reset(); dialog.showModal(); }); open.setAttribute('aria-haspopup', 'dialog');
     root.append(open, dialog);
     return root;
   }
-  return Object.freeze({ COLUMNS, hymnNumber, table, check, rows, sample, csv, mount });
+  return Object.freeze({ COLUMNS, songNumber, table, check, rows, sample, csv, mount });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FOTHymnSheet;

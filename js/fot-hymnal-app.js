@@ -1,8 +1,8 @@
-// Hymnal page: the English hymnal, the Cebuano hymnal (locked until this installation is activated, once) and My Hymnal,
-// the hymns this person added. Reading and searching are here; the Presentation Control Center shows the same hymns.
+// Hymnal page: the English hymnal, the Cebuano hymnal (locked until this installation is activated, once) and My Songs,
+// the songs this person added, in any language. Reading and searching are here; the Presentation Control Center shows the same hymns.
 const FOTHymnalMemory = { tab: 'all', all: {}, en: {}, ceb: {}, mine: {} };
 
-// What both pages do with a hymn of My Hymnal. go: show it on the projector, or full screen on this device.
+// What both pages do with a song of My Songs. go: show it on the projector, or full screen on this device.
 const FOTHymnalActions = {
   async schedule(hymn, say) {
     await loadLater(['phoneShow', 'hymnEditor']);
@@ -28,21 +28,21 @@ function viewFOTHymnal(target) {
   const stage = el('div');
   const manual = el('a', '', 'To project hymns in a service, open Presentation → Content Library → Hymnal'); manual.href = '#/control';
   const say = text => { status.textContent = text || ''; };
-  top.append(el('h1', '', 'Hymnal'), button('+ Add Hymn', () => edit(null), 'btn main'));
-  page.append(top, el('p', 'hint', 'Hymns are shown in their original language and are never translated.'), tabs, gate, status, stage, manual);
+  top.append(el('h1', '', 'Hymnal'), button('+ Add Song', () => edit(null), 'btn main'));
+  page.append(top, el('p', 'hint', 'Hymns and songs are shown in their own language and are never translated.'), tabs, gate, status, stage, manual);
   target.replaceChildren(page);
 
   const english = FOTHymnal.normalize(typeof FOT_ENGLISH_HYMNS !== 'undefined' ? FOT_ENGLISH_HYMNS : []);
   const vault = FOTHymnVault;
   const cebuano = r => { const parts = FOTContent.privateHymn(r).parts; return { language: 'ceb', number: String(r.number), title: r.title, author: r.author || '', category: r.category || '', parts, lines: parts }; };
-  const own = h => { let verse = 0; return { ...h, mine: h.id, lines: h.parts.map(p => ({ kind: p.kind, text: p.text, label: p.kind === 'chorus' ? 'Chorus' : p.kind === 'verse' ? 'Verse ' + (++verse) : p.name || '' })) }; };
-  const collections = { en: () => english, ceb: () => vault.records().map(cebuano), mine: () => FOTMyHymns.all().map(own) };
+  const own = h => ({ ...h, mine: h.id, lines: FOTMySongs.named(h.parts) });
+  const collections = { en: () => english, ceb: () => vault.records().map(cebuano), mine: () => FOTMySongs.all().map(own) };
   collections.all = () => [...collections.en(), ...collections.ceb(), ...collections.mine()];
-  const LABEL = { all: 'All Hymns', en: 'English', ceb: 'Bisaya (Cebuano)', mine: 'My Hymnal' };
+  const LABEL = { all: 'All Hymns', en: 'English', ceb: 'Bisaya (Cebuano)', mine: 'My Songs' };
   let mounted = null, open = true;
   const excel = FOTHymnSheet.mount(page, { say });
 
-  // ---------- My Hymnal ----------
+  // ---------- My Songs ----------
   const actions = {
     say, schedule: h => FOTHymnalActions.schedule(h, say), present: h => FOTHymnalActions.present(h, say),
     saved(hymn) { if (!open) return; FOTHymnalMemory.tab = 'mine'; FOTHymnalMemory.mine = { open: hymn.id }; render(); },
@@ -50,13 +50,13 @@ function viewFOTHymnal(target) {
   };
   async function edit(hymn) {
     try { await loadLater(['hymnEditor']); } catch (error) { return say(error.message); }
-    if (open) FOTHymnEditor.open({ hymn, language: FOTHymnalMemory.tab === 'ceb' ? 'ceb' : hymn ? hymn.language : LANG, actions });
+    if (open) FOTHymnEditor.open({ hymn, language: FOTHymnalMemory.tab === 'ceb' ? 'ceb' : LANG, actions });
   }
   const tools = hymn => {
-    const run = action => async () => { try { await loadLater(['hymnEditor']); await action(FOTMyHymns.get(hymn.mine)); } catch (error) { say(error.message); } };
-    if (hymn.mine) return [button('Present Now', run(actions.present), 'btn main'), button('Add to Presentation Schedule', run(actions.schedule)), button('Edit Hymn', run(edit)), button('Duplicate Hymn', run(h => FOTHymnEditor.duplicate(h, actions))), button('Delete Hymn', run(h => FOTHymnEditor.erase(h, actions)))];
+    const run = action => async () => { try { await loadLater(['hymnEditor']); await action(FOTMySongs.get(hymn.mine)); } catch (error) { say(error.message); } };
+    if (hymn.mine) return [button('Present Now', run(actions.present), 'btn main'), button('Add to Presentation Schedule', run(actions.schedule)), button('Edit Song', run(edit)), button('Duplicate Song', run(h => FOTHymnEditor.duplicate(h, actions))), button('Delete Song', run(h => FOTHymnEditor.erase(h, actions)))];
     // A copy of an official English hymn can be changed; the official one stays as it is. The Cebuano words are not copied out.
-    return hymn.language !== 'en' ? [] : [button('Copy to My Hymnal', run(() => FOTHymnEditor.duplicate({ language: 'en', number: '', title: hymn.title, author: hymn.author, composer: hymn.composer, parts: FOTHymnalView.lyrics(hymn).map(p => ({ kind: p.kind, text: p.text })) }, actions)))];
+    return hymn.language !== 'en' ? [] : [button('Copy to My Songs', run(() => FOTHymnEditor.duplicate({ language: 'en', number: '', title: hymn.title, author: hymn.author, composer: hymn.composer, parts: FOTHymnalView.lyrics(hymn).map(p => ({ kind: p.kind, text: p.text })) }, actions)))];
   };
 
   // ---------- activation, once for each installation ----------
@@ -105,8 +105,8 @@ function viewFOTHymnal(target) {
     if (tab === 'ceb' && !vault.unlocked) return void gatePanel();
     if (tab === 'ceb') activated();
     if (tab === 'all' && !vault.unlocked) gate.append(el('p', 'hint', 'To open the Cebuano hymns, choose Bisaya (Cebuano). It is done once.'));
-    if (tab === 'mine' && !FOTMyHymns.all().length) return void stage.append(el('p', '', 'Your own hymns are kept here, apart from the official hymnal. Press Add Hymn and paste the words of a hymn.'), excel);
-    mounted = FOTHymnalView.mount(stage, collections[tab](), { state: FOTHymnalMemory[tab], extra: excel, tools });
+    if (tab === 'mine' && !FOTMySongs.all().length) return void stage.append(el('p', '', 'Your own songs and hymns are kept here, in any language, apart from the official hymnals. They are free and need no password. Press Add Song and paste the words of a song.'), excel);
+    mounted = FOTHymnalView.mount(stage, collections[tab](), { state: FOTHymnalMemory[tab], extra: excel, tools, noun: tab === 'mine' ? 'song' : 'hymn' });
   }
   for (const [key, label] of Object.entries(LABEL)) {
     const b = button(label, () => { FOTHymnalMemory.tab = key; say(''); render(); });
@@ -118,9 +118,9 @@ function viewFOTHymnal(target) {
     if (reason !== 'problem' || FOTHymnalMemory.tab === 'ceb') render();
     if (reason === 'user') say('The activation was removed from this device.');
   });
-  // A change of My Hymnal keeps the reader where they are.
-  const stopMine = FOTMyHymns.subscribe(() => { if (/all|mine/.test(FOTHymnalMemory.tab)) render(); });
+  // A change of My Songs keeps the reader where they are.
+  const stopMine = FOTMySongs.subscribe(() => { if (/all|mine/.test(FOTHymnalMemory.tab)) render(); });
   render();
-  vault.open(); FOTMyHymns.load();
+  vault.open(); FOTMySongs.load();
   return () => { open = false; stopVault(); stopMine(); mounted?.dispose(); page.remove(); };
 }

@@ -37,8 +37,8 @@ export const AREAS = {
   },
   hymnal: {
     about: 'Hymnal',
-    files: [/^js\/fot-(hymn|hymnal|private-hymn)/, /^css\/fot-hymnal\.css$/, /^data\/fot-english-hymns\.js$/],
-    tests: ['fot-hymnal-browser', 'fot-hymnal-hosted-browser', 'fot-hymn-sheet-browser', 'fot-hymn-verify-browser', 'fot-session-import-browser',
+    files: [/^js\/fot-(hymn|hymnal|private-hymn|activation|my-songs)/, /^css\/fot-hymnal\.css$/, /^data\/fot-(english-hymns|cebuano-locked)\.js$/, /^admin\/hymnal-keys\.js$/],
+    tests: ['fot-my-songs-browser', 'fot-hymnal-browser', 'fot-hymnal-hosted-browser', 'fot-hymn-sheet-browser', 'fot-hymn-verify-browser', 'fot-session-import-browser',
       'fot-control-editor-browser', 'fot-presentation-browser'],
   },
   presentation: {

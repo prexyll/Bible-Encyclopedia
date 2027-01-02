@@ -1,11 +1,12 @@
 // Presentation operator session model: pure, in-memory, no hymn catalog dependencies.
 // This module intentionally does not persist, broadcast or expose private hymn text.
 const FOTServiceSchedule = (() => {
+  // A person's own song may be in any language.
   const languages=new Set(['en','tl','ceb']);
   const types=new Set(['bible','lesson','media','manual-hymn','standby','hymn','text','photo']);
   const clean=s=>String(s??'').trim();
   function item(input) {
-    if(!input||!types.has(input.type)||!languages.has(input.language))
+    if(!input||!types.has(input.type)||!(languages.has(input.language)||input.type==='manual-hymn'&&/^[a-z]{2,3}$/.test(input.language)))
       throw Error('Invalid presentation item type or language.');
     const title=clean(input.title),body=clean(input.body),ref=clean(input.ref);
     if(!title||title.length>200||body.length>50000||ref.length>200)

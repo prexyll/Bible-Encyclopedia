@@ -64,11 +64,11 @@ body[data-view=hymnal] #view>.page{max-width:900px;width:100%;box-sizing:border-
 .fot-hymn-dialog :is(button,input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .fot-hymn-dialog label>span{display:block;margin:0 0 3px;color:var(--mut);font-size:.92rem}
 .fot-hymn-field>span{color:var(--ink)!important;font-weight:700;font-size:1rem!important}
-.fot-hymn-names{display:grid;grid-template-columns:8em minmax(0,1fr) 12em;gap:10px;margin:12px 0}
+.fot-hymn-names{display:grid;grid-template-columns:minmax(0,1fr) 12em 9em;gap:10px;margin:12px 0}
 .fot-hymn-dialog details .fot-hymn-names{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fot-hymn-parts{display:grid;gap:10px;margin:12px 0}
 .fot-hymn-edit{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--p2)}
-.fot-hymn-edit-head{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.fot-hymn-edit-head select{width:auto;flex:1 1 8em;font-weight:700}
+.fot-hymn-edit-head{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.fot-hymn-edit-head :is(select,input){width:auto;flex:1 1 8em}.fot-hymn-edit-head select{font-weight:700}
 .fot-hymn-same:not(:empty){display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:2px solid var(--gold)}.fot-hymn-same p{flex-basis:100%;margin:0}
 .fot-hymn-dialog footer{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .fot-hymn-dialog .btn:disabled{opacity:.45;cursor:not-allowed}

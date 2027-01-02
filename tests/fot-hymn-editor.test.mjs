@@ -13,7 +13,10 @@ const PASTED={
   'verse headings, and Chorus alone means sing it again':['My Song\n\nVerse 1\nA\nB\n\nChorus\nC\nD\n\nVerse 2\nE\nF\n\nChorus',{number:'',title:'My Song',kinds:['verse','chorus','verse','chorus'],words:['A\nB','C\nD','E\nF','C\nD']}],
   'only blank lines between verses':['My Song\n\nA\nB\n\nC\nD',{number:'',title:'My Song',kinds:['verse','verse'],words:['A\nB','C\nD']}],
   'Cebuano headings in brackets, Windows line ends':['Awit 25 - Ang Akong Awit\r\n\r\n[Berso 1]\r\nA\r\nB\r\n\r\n[Koro]\r\nC\r\n\r\n[Berso 2]\r\nD',{number:'25',title:'Ang Akong Awit',kinds:['verse','chorus','verse'],words:['A\nB','C','D']}],
-  'a bridge keeps its name':['My Song\n\n1. A\n\nBridge\nB',{number:'',title:'My Song',kinds:['verse','other'],words:['A','B']}],
+  'bridge, refrain and ending; Refrain alone means sing it again':['My Song\n\n1. A\n\nRefrain\nB\n\nBridge:\nC\n\nRefrain\n\nEnding\nD',{number:'',title:'My Song',kinds:['verse','refrain','bridge','refrain','ending'],words:['A','B','C','B','D']}],
+  'Spanish headings':['Mi Canto\n\nEstrofa 1\nA\n\nCoro\nB\n\nPuente\nC\n\nFinal\nD',{number:'',title:'Mi Canto',kinds:['verse','chorus','bridge','ending'],words:['A','B','C','D']}],
+  'a name in square brackets is a section of its own':['My Song\n\n[Verse 1]\nA\n\n[Response]\nB',{number:'',title:'My Song',kinds:['verse','other'],words:['A','B']}],
+  'letters of another writing stay as they are':['나의 노래\n\n1. 첫째 줄\n둘째 줄\n\n후렴\n셋째 줄',{number:'',title:'나의 노래',kinds:['verse','chorus'],words:['첫째 줄\n둘째 줄','셋째 줄']}],
   'a lyric line that begins with Chorus is not a heading':['My Song\n\n1. Chorus of angels sing\nB\n\n2. C\nD',{number:'',title:'My Song',kinds:['verse','verse'],words:['Chorus of angels sing\nB','C\nD']}],
 };
 for(const [name,[text,want]] of Object.entries(PASTED))test('pasted hymn: '+name,()=>{
@@ -26,3 +29,11 @@ test('author and copyright lines leave the lyrics, and nothing else is lost',()=
   const text='1. one\ntwo\n\n2. three\nfour';assert.match(editor.read(text).notes.join(),/first line is used/);assert.deepEqual(words(editor.read(text)),['one\ntwo','three\nfour']);
 });
 test('several hymns in one text file are divided at a line of dashes',()=>assert.deepEqual(editor.readMany('One\n\n1. a\n\n---\n\nTwo\n\n1. b').map(h=>h.title),['One','Two']));
+
+test('a song may be in any language, with or without a number, and its sections keep their names',()=>{
+  const song=more=>editor.normalize({title:'T',parts:[{kind:'verse',text:'a'},{kind:'bridge',text:'b'},{kind:'other',name:'Response',text:'c'},{kind:'ending',text:'d'}],...more});
+  assert.deepEqual(['Ilocano','ilo','Bisaya','Filipino','Ivatan',''].map(language=>{const s=song({language});return[s.language,s.languageName||'',s.number];}),[['ilo','',''],['ilo','',''],['ceb','',''],['tl','',''],['und','Ivatan',''],['und','','']]);
+  const again=editor.normalize(JSON.parse(JSON.stringify(song({language:'Ivatan'}))));assert.equal(again.languageName,'Ivatan');
+  assert.deepEqual(createRequire(import.meta.url)('../js/fot-my-songs.js').named(again.parts).map(p=>p.label),['Verse 1','Bridge','Response','Ending']);
+  assert.throws(()=>song({parts:[{kind:'solo',text:'x'}]}),/needs words/);
+});

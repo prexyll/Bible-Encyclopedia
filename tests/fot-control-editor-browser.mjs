@@ -41,23 +41,23 @@ try{
 
   // A hymn pasted in: its parts can be repeated and moved, are shown in that order, and the hymn is kept.
   await tab(p,'Hymnal');
-  await button(p,'+ Add Hymn').click();
+  await button(p,'+ Add Song').click();
   const form=p.locator('.fot-hymn-dialog'),part=(name,i)=>form.locator('.fot-hymn-edit').nth(i).getByRole('button',{name});
-  await form.getByLabel('Paste the whole hymn here').fill('Service test hymn\n\n1. First test stanza\n\nChorus:\nTest response\n\n2. Second test stanza');
+  await form.getByLabel('Paste the whole song here').fill('Service test hymn\n\n1. First test stanza\n\nChorus:\nTest response\n\n2. Second test stanza');
   await form.locator('.fot-hymn-edit').nth(2).waitFor();
-  await form.getByLabel('Language').selectOption('ceb');
+  await form.getByLabel('Language').fill('Ilocano');
   await part(/^Sing again/,1).click();                        // verse, chorus, verse, chorus
   await p.screenshot({path:output+'/hymnal-editor.png'});
-  await form.getByRole('button',{name:'Save to My Hymnal',exact:true}).click();
+  await form.getByRole('button',{name:'Save to My Songs',exact:true}).click();
   await form.waitFor({state:'hidden'});
   const next=p.locator('[title="Next preview slide"]'),parts=[];
   await p.locator('.fot-preview .fot-heading',{hasText:'Service test hymn'}).waitFor();
   while(!await next.isDisabled()){await next.click();parts.push((await previewBody(p).innerText()).trim());}
   assert.deepEqual(parts,['First test stanza','Test response','Second test stanza','Test response']);
-  const saved=await p.evaluate(()=>FOTMyHymns.all().map(h=>({title:h.title,language:h.language,parts:h.parts.map(x=>x.text)})));
-  assert.deepEqual(saved,[{title:'Service test hymn',language:'ceb',parts}]);
+  const saved=await p.evaluate(()=>FOTMySongs.all().map(h=>({title:h.title,language:h.language,parts:h.parts.map(x=>x.text)})));
+  assert.deepEqual(saved,[{title:'Service test hymn',language:'ilo',parts}]);
   await button(p,'Add to Schedule').click();
-  assert.match(await scheduleText(p),/Service test hymn\s+Hymn · CEB/);
+  assert.match(await scheduleText(p),/Service test hymn\s+Song · Ilocano/);
 
   // Live shows only what was sent with Go Live; moving through Preview afterwards changes nothing there.
   const popup=context.waitForEvent('page');await button(p,'Open Live Window').click();const live=await popup;await live.waitForLoadState();

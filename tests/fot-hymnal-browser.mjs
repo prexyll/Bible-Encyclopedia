@@ -39,7 +39,7 @@ try{
   assert.equal(await a.listed(),254);
   await a.page.getByLabel('Search hymns',{exact:true}).fill('Local test');await a.page.locator('.fot-hymn-row').click();
   assert.deepEqual(await a.page.locator('.fot-hymn-part p').allTextContents(),['First line\nSecond line','Next stanza\nLast line']);
-  assert.equal(await a.button('Copy to My Hymnal').count(),0,'the protected words are not copied out');
+  assert.equal(await a.button('Copy to My Songs').count(),0,'the protected words are not copied out');
   await a.context.close();
 
   // ---------- the computer was turned off and on ----------

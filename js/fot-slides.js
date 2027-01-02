@@ -318,6 +318,7 @@ const FOTSlides = (() => {
       }
       if (slide.heading) main.append(el(slide.kind === 'title' ? 'h1' : 'h2', 'fot-heading', slide.heading));
       if (slide.body) main.append(slide.numbers ? numbered(slide) : el('div', 'fot-body', slide.body));
+      if (slide.kind === 'hymn') main.querySelector('.fot-body')?.setAttribute('dir', 'auto'); // songs in Hebrew, Arabic and so on
       if (slide.rows) {
         const table = el('table', 'fot-table');
         slide.rows.forEach((cells, i) => { const tr = el('tr'); tr.append(...cells.map(cell => el(i ? 'td' : 'th', '', cell))); table.append(tr); });

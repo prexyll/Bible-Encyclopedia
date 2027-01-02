@@ -183,8 +183,8 @@ function viewFOTControlCenter(target) {
     previewStatus.textContent = 'Preparing…';
     try {
       request = { ...request, background: request.background || chosenBackground() };
-      // A hymn of My Hymnal is shown as it is now; if it was deleted, the words kept in the schedule are used.
-      const mine = request.mine && FOTMyHymns.get(request.mine);
+      // A hymn of My Songs is shown as it is now; if it was deleted, the words kept in the schedule are used.
+      const mine = request.mine && FOTMySongs.get(request.mine);
       if (mine) request.hymn = JSON.parse(JSON.stringify(FOTHymnEditor.normalize(mine)));
       const built = await FOTContent.build(request, lang.value, context);
       if (revision !== building) return false;
@@ -248,7 +248,7 @@ function viewFOTControlCenter(target) {
   };
   const itemName = item => item.data && isPrivate(item.data)
     ? (vault?.find(item.data.number) ? `#${item.data.number} ${vault.find(item.data.number).title}` : item.title + ' (locked)') : item.title;
-  const TYPE = { bible: 'Bible', lesson: 'Lesson', hymn: 'Hymn', 'manual-hymn': 'Hymn', text: 'Text', photo: 'Photo', media: 'Media', standby: 'Screen' };
+  const TYPE = { bible: 'Bible', lesson: 'Lesson', hymn: 'Hymn', 'manual-hymn': 'Song', text: 'Text', photo: 'Photo', media: 'Media', standby: 'Screen' };
   function renderSchedule() {
     const items = FOTShow.items();
     list.replaceChildren(...items.map((item, i) => {
@@ -256,7 +256,7 @@ function viewFOTControlCenter(target) {
       const open = button('', () => select(item), 'fot-item');
       // A library item says what it is: Lesson, Theology, Map, Chart and so on.
       const kind = item.type === 'lesson' && item.data && typeof FOTLibrary !== 'undefined' ? FOTLibrary.label(item.data.id) : TYPE[item.type];
-      open.append(el('b', '', itemName(item)), el('small', '', `${kind} · ${item.data?.edition || item.language.toUpperCase()}`));
+      open.append(el('b', '', itemName(item)), el('small', '', `${kind} · ${item.data?.edition || (item.data?.mine && item.data.hymn ? FOTMySongs.languageOf(item.data.hymn) || 'My Songs' : item.language.toUpperCase())}`));
       const up = button('↑', () => FOTShow.move(i, i - 1)), down = button('↓', () => FOTShow.move(i, i + 1));
       up.title = 'Move up'; down.title = 'Move down'; up.disabled = i === 0; down.disabled = i === items.length - 1;
       const edit = button('Edit', () => editItem(item));
@@ -274,8 +274,8 @@ function viewFOTControlCenter(target) {
   function select(item) {
     if (!item.data) return say('This older item has no source to preview.');
     stopEditing();
-    // A Bible item keeps its own edition; only other content sets the content language.
-    if (item.data.type !== 'bible') { lang.value = item.language; FOTControlMemory.lang = lang.value; }
+    // A Bible item keeps its own edition; and a song of My Songs its own language; only other content sets the content language.
+    if (item.data.type !== 'bible' && !item.data.mine) { lang.value = item.language; FOTControlMemory.lang = lang.value; }
     const data = { background: { id: 'classic' }, ...item.data };
     if (data.type === 'bible') picked.edition = data.edition || FOTContent.EDITION[item.language];
     const shown = show(data, itemName(item)).then(ok => { if (ok && preview) preview.item = item.id; return ok; });
@@ -287,8 +287,8 @@ function viewFOTControlCenter(target) {
   function editItem(item) {
     if (!item.data) return say('This older item cannot be edited.');
     editing = item.id;
-    // A Bible item keeps its own edition; only other content sets the content language.
-    if (item.data.type !== 'bible') { lang.value = item.language; FOTControlMemory.lang = lang.value; }
+    // A Bible item keeps its own edition; and a song of My Songs its own language; only other content sets the content language.
+    if (item.data.type !== 'bible' && !item.data.mine) { lang.value = item.language; FOTControlMemory.lang = lang.value; }
     const data = { background: { id: 'classic' }, ...item.data };
     if (data.type === 'bible') data.edition ||= FOTContent.EDITION[item.language];
     setTab({ bible: 'bible', lesson: 'lesson', hymn: 'hymn', text: 'text', photo: 'photo', media: 'media' }[data.type], data);
@@ -650,7 +650,7 @@ function viewFOTControlCenter(target) {
     const collections = {
       en: () => english().map(h => ({ collection: 'en', number: h.number, title: h.title, text: () => words(h.parts || []) })),
       ceb: () => (vault?.records() || []).map(r => ({ collection: 'ceb', number: String(r.number), title: r.title, text: () => r.raw_body })),
-      mine: () => FOTMyHymns.all().map(h => ({ mine: h, number: h.number, title: h.title, text: () => words(h.parts) })),
+      mine: () => FOTMySongs.all().map(h => ({ mine: h, number: h.number, title: h.title, text: () => words(h.parts) })),
     };
     const records = () => hymnState.filter === 'all' ? [...collections.en(), ...collections.ceb(), ...collections.mine()] : collections[hymnState.filter]();
     const name = h => [h.number, h.title].filter(Boolean).join(' · ');
@@ -659,30 +659,30 @@ function viewFOTControlCenter(target) {
       hymnState.q = search.value;
       const q = search.value.trim().toLowerCase();
       const matches = records().filter(h => !q || (h.number + ' ' + h.title).toLowerCase().includes(q) || h.text().toLowerCase().includes(q));
-      results.replaceChildren(el('p', 'fot-hint', `${matches.length} hymn${matches.length === 1 ? '' : 's'}`), ...matches.map(h => button(name(h) + (h.mine && hymnState.filter === 'all' ? ' (My Hymnal)' : ''), () => pick(h), 'fot-result')));
+      results.replaceChildren(el('p', 'fot-hint', `${matches.length} ${hymnState.filter === 'mine' ? 'song' : 'hymn'}${matches.length === 1 ? '' : 's'}`), ...matches.map(h => button(name(h) + (h.mine && hymnState.filter === 'all' ? ' (My Songs)' : ''), () => pick(h), 'fot-result')));
     };
     search.oninput = filter;
     const filters = el('div', 'fot-row fot-hymn-filters'); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Hymn collection');
     const press = () => [...filters.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === hymnState.filter)));
-    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)'], ['mine', 'My Hymnal']]) {
+    for (const [key, label] of [['all', 'All Hymns'], ['en', 'English'], ['ceb', 'Bisaya (Cebuano)'], ['mine', 'My Songs']]) {
       const b = button(label, () => { hymnState.filter = key; renderTab(); }); b.dataset.filter = key; filters.append(b);
     }
     press();
     const searchRow = el('div', 'fot-row'); searchRow.append(search);
     if (vault) searchRow.append(FOTHymnSheet.mount(searchRow, { say }));
     const left = el('div', 'fot-column'); left.append(filters, searchRow, results);
-    if (lang.value === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano. Hymns are never translated.'));
+    if (lang.value === 'tl') tools.append(el('p', 'fot-hint', 'There is no Tagalog hymn collection. Choose English or Cebuano, or add a song of your own. Hymns are never translated.'));
     // The Cebuano hymnal is activated once, on the Hymnal page. This list reads the same hymns.
     if (vault && hymnState.filter !== 'en' && hymnState.filter !== 'mine' && !vault.unlocked) tools.append(el('p', 'fot-hint', vault.problem?.message || 'The Cebuano hymnal is locked. Activate it once in Hymnal; after that it opens here by itself.'),
       button('Open Hymnal to activate', () => { FOTHymnalMemory.tab = 'ceb'; location.hash = '#/hymnal'; }));
-    tools.prepend(row(button('+ Add Hymn', () => hymnWindow(null), 'fot-main-action')));
-    const mine = preview?.request.mine && FOTMyHymns.get(preview.request.mine);
-    if (mine) tools.append(el('p', 'fot-hint', `“${mine.title}” is in My Hymnal.`), row(button('Edit Hymn', () => hymnWindow(mine)), button('Duplicate Hymn', () => FOTHymnEditor.duplicate(mine, hymnActions)), button('Delete Hymn', () => FOTHymnEditor.erase(mine, hymnActions))));
+    tools.prepend(row(button('+ Add Song', () => hymnWindow(null), 'fot-main-action')));
+    const mine = preview?.request.mine && FOTMySongs.get(preview.request.mine);
+    if (mine) tools.append(el('p', 'fot-hint', `“${mine.title}” is in My Songs.`), row(button('Edit Song', () => hymnWindow(mine)), button('Duplicate Song', () => FOTHymnEditor.duplicate(mine, hymnActions)), button('Delete Song', () => FOTHymnEditor.erase(mine, hymnActions))));
     body.append(left, tools);
     filter();
   }
 
-  // ---------- a person's own hymns ----------
+  // ---------- a person's own songs ----------
   const mineRequest = hymn => FOTHymnEditor.scheduleItem(hymn);
   async function pickMine(hymn) { const { data, title } = mineRequest(hymn), ok = await show(data, title); if (tab === 'hymn') renderTab(); return ok; }
   const hymnActions = {
@@ -693,7 +693,7 @@ function viewFOTControlCenter(target) {
     present: async hymn => { if (!await pickMine(hymn)) return; goLive(); if (!FOTShow.connected()) PhoneShow.open(); },
     deleted: hymn => { if (preview?.request.mine === hymn.id) clearPreview(); renderTab(); },
   };
-  const hymnWindow = hymn => FOTHymnEditor.open({ hymn, language: hymn?.language || (['en', 'ceb'].includes(hymnState.filter) ? hymnState.filter : lang.value), actions: hymnActions });
+  const hymnWindow = hymn => FOTHymnEditor.open({ hymn, language: (['en', 'ceb'].includes(hymnState.filter) ? hymnState.filter : lang.value), actions: hymnActions });
 
   // ---------- language, keyboard and updates ----------
   lang.onchange = () => {
@@ -733,8 +733,8 @@ function viewFOTControlCenter(target) {
     renderSchedule();
   });
 
-  const stopMine = FOTMyHymns.subscribe(() => { if (tab === 'hymn') renderTab(); });
-  vault?.open(); FOTMyHymns.load();
+  const stopMine = FOTMySongs.subscribe(() => { if (tab === 'hymn') renderTab(); });
+  vault?.open(); FOTMySongs.load();
 
   // A saved A− / A+ setting applies to Preview before a projector is connected.
   FOTShow.reshape();

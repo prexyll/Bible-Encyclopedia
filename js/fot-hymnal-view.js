@@ -15,11 +15,11 @@ const FOTHymnalView = (() => {
     if (hymn.chorus) list.push({ label: 'Chorus', kind: 'chorus', text: hymn.chorus });
     return list;
   }
-  const plain = s => String(s ?? '').toLocaleLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  const plain = s => String(s ?? '').normalize('NFC').toLocaleLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{M}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
   // In a list of both collections, English comes first, then Cebuano, each in its own number order.
   const byLanguage = (a, b) => Number(a.language === 'ceb') - Number(b.language === 'ceb');
-  const key = h => h.mine || h.language + ':' + h.number; // mine: the id of a hymn in My Hymnal
+  const key = h => h.mine || h.language + ':' + h.number; // mine: the id of a song in My Songs
   let current = null; // the hymn that is open, for presenting it from a phone
   function select(hymns, { q = '', category = '', sort = 'number' } = {}) {
     const needle = plain(q), numeric = /^[a-z]?\d+$/i.test(String(q).trim());
@@ -36,7 +36,7 @@ const FOTHymnalView = (() => {
       : byLanguage(a, b) || a.number.localeCompare(b.number, undefined, { numeric: true }));
   }
 
-  function mount(target, hymns, { state = {}, doc = document, extra, tools: toolsFor } = {}) {
+  function mount(target, hymns, { state = {}, doc = document, extra, tools: toolsFor, noun = 'hymn' } = {}) {
     const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const button = (text, action, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = action; return b; };
     const option = (value, text) => { const o = el('option', '', text); o.value = value; return o; };
@@ -54,7 +54,7 @@ const FOTHymnalView = (() => {
     if (extra) tools.append(extra);
     const count = el('p', 'fot-hymn-count'); count.setAttribute('role', 'status');
     const list = el('ul', 'fot-hymn-list');
-    const pager = el('nav', 'fot-hymn-pager'); pager.setAttribute('aria-label', 'Hymn pages');
+    const pager = el('nav', 'fot-hymn-pager'); pager.setAttribute('aria-label', noun === 'song' ? 'Song pages' : 'Hymn pages');
     listing.append(tools, count, list, pager);
     root.append(listing, reader); target.append(root);
 
@@ -64,11 +64,11 @@ const FOTHymnalView = (() => {
       matches = select(hymns, state);
       const pages = Math.max(1, Math.ceil(matches.length / PER_PAGE));
       state.page = Math.max(0, Math.min(state.page, pages - 1));
-      count.textContent = `${matches.length} hymn${matches.length === 1 ? '' : 's'}`;
+      count.textContent = `${matches.length} ${noun}${matches.length === 1 ? '' : 's'}`;
       list.replaceChildren(...matches.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE).map(h => {
         const item = el('li'), open = button('', () => show(h), 'fot-hymn-row');
         const words = el('span', 'fot-hymn-name');
-        words.append(el('b', '', h.title), el('small', '', [h.mine && 'My Hymnal', (mixed || h.mine) && ({ ceb: 'Cebuano', tl: 'Tagalog' }[h.language] || 'English'), h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
+        words.append(el('b', '', h.title), el('small', '', [h.mine && 'My Songs', h.mine ? FOTMySongs.languageOf(h) : mixed && (h.language === 'ceb' ? 'Cebuano' : 'English'), h.author, h.year || '', h.category].filter(Boolean).join(' · ')));
         open.append(el('span', 'fot-hymn-number', h.number), words);
         item.append(open); return item;
       }));
@@ -99,7 +99,7 @@ const FOTHymnalView = (() => {
       const bar = el('div', 'fot-hymn-actions');
       const previous = button('← Previous', () => show(matches[at - 1])), next = button('Next →', () => show(matches[at + 1]));
       previous.disabled = at <= 0; next.disabled = at < 0 || at >= matches.length - 1;
-      bar.append(button('Back to hymn list', () => show(null)), previous, next);
+      bar.append(button(`Back to ${noun} list`, () => show(null)), previous, next);
       const parts = lyrics(hymn);
       const heading = el('h2', '', [hymn.number, hymn.title].filter(Boolean).join(' · ')); heading.tabIndex = -1; heading.translate = false;
       reader.append(bar, heading);
@@ -108,7 +108,7 @@ const FOTHymnalView = (() => {
       const meta = [hymn.author, hymn.year || '', hymn.category].filter(Boolean).join(' · ');
       if (meta) reader.append(el('p', 'fot-hymn-meta', meta));
       if (hymn.refs) reader.append(references(hymn));
-      const words = el('div', 'fot-hymn-words'); words.translate = false; words.lang = hymn.language || 'en';
+      const words = el('div', 'fot-hymn-words'); words.translate = false; words.lang = hymn.language || 'en'; if (hymn.mine) heading.dir = words.dir = 'auto';
       for (const part of parts) {
         const section = el('section', 'fot-hymn-part fot-hymn-' + part.kind);
         if (part.label) section.append(el('h3', '', part.label));

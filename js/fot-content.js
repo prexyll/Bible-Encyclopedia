@@ -135,12 +135,14 @@ const FOTContent = (() => {
     if (hymn.order) return hymn.order.map(i => ({ kind: hymn.parts[i][0] === 'c' ? 'chorus' : 'verse', text: hymn.parts[i][1] }));
     return hymn.parts.map(p => ({ kind: p.kind, text: p.text, ...(p.name ? { label: p.name } : {}) }));
   }
-  function hymnSlides(hymn, lang) {
+  // A person's own song names its sections itself (js/fot-my-songs.js) and may have no number.
+  const SECTION = { chorus: 'Chorus', refrain: 'Refrain', bridge: 'Bridge', ending: 'Ending', other: '' };
+  function hymnSlides(hymn, lang, song = false) {
     const footer = [hymn.number, hymn.title].filter(Boolean).join(' · ');
-    const slides = [{ kind: 'hymn', heading: hymn.title, body: hymn.number ? 'Hymn ' + hymn.number : '', lang }];
+    const slides = [{ kind: 'hymn', heading: hymn.title, body: hymn.number ? (song ? 'Song ' : 'Hymn ') + hymn.number : '', lang }];
     let verse = 0;
     for (const part of hymnParts(hymn)) {
-      const label = part.label || (part.kind === 'chorus' ? 'Chorus' : part.kind === 'other' ? '' : 'Verse ' + (++verse));
+      const label = part.label || (SECTION[part.kind] ?? 'Verse ' + (++verse));
       // A verse stays on one slide unless it is genuinely too long; the renderer sizes the letters to fit.
       const pages = FOTSlides.canMeasure() ? FOTSlides.hymnPages(label, part.text, footer) : FOTSlides.paginate(part.text, { chars: 64, lines: 12 });
       for (const page of pages) slides.push({ kind: 'hymn', heading: label, body: page, footer, lang });
@@ -295,7 +297,7 @@ const FOTContent = (() => {
     } else if (request.type === 'hymn') {
       const hymn = request.hymn || ctx.hymn?.(request.collection, request.number);
       if (!hymn) throw Error(request.collection === 'ceb' ? 'Activate the Cebuano hymnal in Hymnal to show this hymn.' : 'This hymn is not available.');
-      slides = hymnSlides(hymn, request.collection || hymn.language || 'en');
+      slides = hymnSlides(hymn, request.collection || hymn.language || 'en', Boolean(request.mine));
     } else if (request.type === 'photo' || request.type === 'media') {
       if (request.url) slides = [{ kind: 'youtube', heading: request.title, url: request.url, lang }];
       else {
