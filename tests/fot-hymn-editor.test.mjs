@@ -28,6 +28,16 @@ test('author and copyright lines leave the lyrics, and nothing else is lost',()=
   assert.deepEqual([got.author,got.composer,got.copyright,words(got)],['A. Writer','B. Player','© 1999 Somebody',['A\nB']]);
   const text='1. one\ntwo\n\n2. three\nfour';assert.match(editor.read(text).notes.join(),/first line is used/);assert.deepEqual(words(editor.read(text)),['one\ntwo','three\nfour']);
 });
+test('a name between the title and verse 1 is the author, and verse 1 keeps its number',()=>{
+  for(const head of ['My Song\nJohn Newton','My Song\n\nJohn Newton','My Song\nby John Newton','901. My Song\nJohn Newton','My Song\n\n\nJohn Newton'])for(const verse of ['1. A','Verse 1\nA','1\nA']){
+    const got=editor.read(head+'\n\n'+verse+'\nB\n\n'+verse.replace('1','2'));assert.deepEqual([got.title,got.author,words(got)],['My Song','John Newton',['A\nB','A']],head+' / '+verse);assert.match(got.notes.join(),/taken as the author/);
+  }
+  assert.equal(editor.read('My Song\nJohn Newton, 1779\nWilliam Walker\n\n1. A').author,'John Newton, 1779; William Walker');
+  // Lines that do not read like a name, or that no first verse follows, are words of the song and stay there.
+  assert.deepEqual(words(editor.read('My Song\n\nCome and sing together\n\n1. A')),['Come and sing together','A']);
+  assert.deepEqual(words(editor.read('My Song\n\nHoly Holy\n\nChorus\nA')),['Holy Holy','A']);
+  assert.deepEqual(words(editor.read('My Song\n\nHoly Lord,\n\n1. A')),['Holy Lord,','A']);
+});
 test('several hymns in one text file are divided at a line of dashes',()=>assert.deepEqual(editor.readMany('One\n\n1. a\n\n---\n\nTwo\n\n1. b').map(h=>h.title),['One','Two']));
 
 test('a song may be in any language, with or without a number, and its sections keep their names',()=>{

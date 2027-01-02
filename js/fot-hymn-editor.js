@@ -79,14 +79,25 @@ const FOTHymnEditor = (() => {
     const firstBlock = lines.findIndex(x => !x), others = [];
     for (let i = firstBlock, n = 0; i >= 0 && i <= lines.length; i++) { if (lines[i] && !heading(lines[i])) n++; else if (n) { others.push(n); n = 0; } }
     const take = text => { lines.splice(0, 1); hymn.title = text; };
+    // One or two lines that read like names, straight before the verse with number 1, are who wrote it: "John Newton, 1779".
+    const names = from => {
+      const end = lines.indexOf('', from), then = end < 0 ? '' : lines.slice(end).find(Boolean) || '', found = lines.slice(from, end < 0 ? from : end);
+      return found.length && found.length < 3 && mark(then)?.kind === 'verse' && /^\D{0,12}1(?!\d)/.test(then)
+        && found.every(x => x.length < 80 && !mark(x) && !/[,;:!?]$/.test(x) && /\p{Lu}/u.test(x) && x.split(/[\s,()–-]+/).every(w => w.length < 4 || !/^\p{Ll}/u.test(w))) ? found : [];
+    };
+    const credited = names(1).length > 0;
     if (named && !heading(lines[0]) && !(/^\d{1,2}[.)]?\s/.test(lines[0]) && !alone) && (/\d{3}|[a-z]/i.test(named[1]) || /^(hymn|himno|awit|song|no|number|#)/i.test(lines[0]) || alone)) {
       hymn.number = named[1].toUpperCase().replace(/^(\d+)([A-Z])$/, (_, n, a) => n + a.toLowerCase());
       if (named[2]) take(named[2]);
       else { lines.splice(0, 1); while (lines.length && !lines[0]) lines.shift(); if (lines.length && !mark(lines[0])) take(lines[0]); }
     } else if (!mark(lines[0])) {
       // Written straight above the first verse, a title makes that verse one line longer than the others.
-      if (alone || (others.length && firstBlock > 1 && firstBlock - 1 === others[0])) take(lines[0]);
+      if (alone || credited || (others.length && firstBlock > 1 && firstBlock - 1 === others[0])) take(lines[0]);
       else { hymn.title = lines[0].replace(/[,;:.!?]+$/, ''); notes.push('No separate title was found, so the first line is used. Change it if it is wrong.'); }
+    }
+    if (hymn.title) {
+      const from = Math.max(0, lines.findIndex(Boolean)), who = names(from);
+      if (who.length) { lines.splice(0, from + who.length); hymn.author = [hymn.author, ...who.map(x => x.replace(/^by\s+/i, ''))].filter(Boolean).join('; '); notes.push(`“${who.join(', ')}” was taken as the author. Change it if it is wrong.`); }
     }
     hymn.title = hymn.title.replace(/^["“”'‘]+|["“”'’]+$/g, '').trim();
     if (/^(.{2,}?)\s*[([](?:no\.?|#)?\s*(\d{1,4})[)\]]$/i.test(hymn.title) && !hymn.number) { const m = /^(.{2,}?)\s*[([](?:no\.?|#)?\s*(\d{1,4})[)\]]$/i.exec(hymn.title); hymn.title = m[1]; hymn.number = m[2]; }
