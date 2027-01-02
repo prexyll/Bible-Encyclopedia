@@ -728,7 +728,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Set-Cookie', cookie)
         self.end_headers()
         if self.command != 'HEAD':
-            self.wfile.write(raw)
+            try:
+                self.wfile.write(raw)
+            except ConnectionError:  # the page was left while it loaded
+                self.close_connection = True
 
     def here(self):
         """Only this computer's own browser, and only pages that came from this panel."""
@@ -823,10 +826,19 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(500, {'error': f'It did not work, and nothing was saved: {error}'})
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        """A page that is left while it loads closes the line: that is no fault."""
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 def serve(home, port):
     panel = Panel(home, port)
     handler = type('PanelHandler', (Handler,), {'panel': panel})
-    server = ThreadingHTTPServer(('127.0.0.1', port), handler)
+    server = Server(('127.0.0.1', port), handler)
     server.daemon_threads = True
     panel.port = server.server_address[1]
     return server, panel

@@ -41,6 +41,7 @@ function applyTheme(id, save = false) {
 if (document.documentElement) applyTheme(savedTheme());
 document.addEventListener('DOMContentLoaded', () => {
   const picker = document.getElementById('theme-picker'), toggle = document.getElementById('theme-toggle'), menu = document.getElementById('theme-menu');
+  if (!menu) return; // the Administrator panel has a list of its own
   menu.innerHTML = Object.entries(THEMES).map(([id, theme]) => '<button type="button" class="rowb" data-theme-choice="' + id + '" aria-pressed="' + (id === savedTheme()) + '"><span aria-hidden="true" class="theme-swatch" style="background:' + theme.bg + ';border-color:' + theme.accent + ';color:' + (id === 'white' ? theme.ink : theme.primary) + '">●</span>' + theme.name + '</button>').join('');
   const close = () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
   toggle.onclick = () => { menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)); };
