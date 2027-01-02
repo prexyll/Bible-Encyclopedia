@@ -33,6 +33,8 @@ def build(folder, bible=('KJV/43.js', 'KJV/45.js')):
             shutil.copytree(source, app / top, ignore=small)
         elif source.exists():
             shutil.copyfile(source, app / top)
+    # As before the first set-up: no practice copy and no test holds the real hymnal of the app.
+    (app / 'data/fot-cebuano-locked.js').write_text('const FOT_CEBUANO_LOCKED=null;\n', encoding='utf-8', newline='\n')
     git(folder, 'init', '--quiet', '--bare', '-b', 'main', str(remote))
     git(app, 'init', '--quiet', '-b', 'main')
     for key, value in (('user.name', 'Test Administrator'), ('user.email', 'test@example.invalid'), ('commit.gpgsign', 'false'), ('core.autocrlf', 'false')):
